@@ -1,0 +1,2798 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "periop-anaesthesia-postoperative",
+    "title": "Anaesthesia, pain relief and postoperative complications",
+    "book": "bailey-love-28e",
+    "chapter": 23,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 36
+      },
+      {
+        "segment": "practice",
+        "minutes": 27
+      },
+      {
+        "segment": "pg",
+        "minutes": 33
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 24
+      }
+    ],
+    "aliases": [
+      "Malignant hyperthermia",
+      "LAST",
+      "Spinal anaesthesia",
+      "Epidural",
+      "Lignocaine maximum dose",
+      "WHO pain ladder",
+      "Postoperative fever",
+      "Clavien-Dindo",
+      "Postoperative delirium",
+      "Rapid sequence induction",
+      "Atelectasis",
+      "PONV"
+    ],
+    "alsoCovers": [
+      24
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Association of Anaesthetists: severe local anaesthetic toxicity",
+      "European Malignant Hyperthermia Group guidelines",
+      "ASRA: antithrombotic therapy and regional anaesthesia, 5th edition (2025)",
+      "ESAIC: postoperative delirium (2024)",
+      "ESC/ESAIC: non-cardiac surgery (2022)",
+      "ACC/AHA: perioperative cardiovascular management (2024)",
+      "KDIGO: acute kidney injury (2012)",
+      "ERAS Society: elective colorectal surgery (2018; updated 2025)",
+      "Clavien-Dindo classification (2004, 2009)",
+      "Fifth Consensus Guidelines: postoperative nausea and vomiting (2025)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-anp-dose",
+    "q-anp-fever"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-anp-ga",
+      "level": 1,
+      "text": "General anaesthesia and its crises",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-anp-drugs",
+      "caption": "The drugs a surgeon hears named",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "What it does",
+        "Remember"
+      ],
+      "rows": [
+        {
+          "id": "r-prop",
+          "cells": [
+            "Propofol",
+            "Induction, sedation, infusion",
+            "Drops blood pressure; prevents nausea"
+          ]
+        },
+        {
+          "id": "r-ket",
+          "cells": [
+            "Ketamine",
+            "Induction that holds the pressure up",
+            "Good in shock and at the roadside. Vivid dreams"
+          ]
+        },
+        {
+          "id": "r-vol",
+          "cells": [
+            "Sevoflurane, isoflurane, desflurane",
+            "Keep the patient asleep",
+            [
+              {
+                "text": "Trigger "
+              },
+              {
+                "text": "malignant hyperthermia",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sux",
+          "cells": [
+            "Suxamethonium",
+            "Paralysis in under a minute, gone in about 5 to 10",
+            "Raises potassium: avoid from 24 hours after a burn, and in crush, long immobility or nerve injury. Triggers malignant hyperthermia"
+          ]
+        },
+        {
+          "id": "r-roc",
+          "cells": [
+            "Rocuronium",
+            "Paralysis; 1.2 mg/kg for a rapid start",
+            [
+              {
+                "text": "Sugammadex",
+                "bold": true
+              },
+              {
+                "text": " reverses it: 2 to 4 mg/kg, 16 mg/kg straight after a large dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-neo",
+          "cells": [
+            "Neostigmine with glycopyrrolate",
+            "Reverses partial paralysis",
+            "Check with a nerve stimulator: weak muscles after surgery mean pneumonia"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anp-airway",
+      "content": [
+        {
+          "text": "The airway is held by a mask, a supraglottic device or a cuffed tracheal tube. Use a tube when the stomach may be full, the abdomen or chest is open, or the operation is long. "
+        },
+        {
+          "text": "Rapid sequence induction",
+          "bold": true
+        },
+        {
+          "text": " means full oxygenation first, then a sleep drug and a fast paralysing drug together, then a cuffed tube, with suction on. A steady "
+        },
+        {
+          "text": "capnograph trace",
+          "bold": true
+        },
+        {
+          "text": " proves the tube is in the trachea. No trace means wrong place: take it out. If you can neither intubate nor oxygenate, cut: scalpel, bougie, size 6 tube through the cricothyroid membrane."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-anp-pneumo",
+      "content": [
+        {
+          "text": "Sudden slow heart rate as the abdomen fills with gas is a vagal reflex. "
+        },
+        {
+          "text": "Let the gas out first",
+          "bold": true
+        },
+        {
+          "text": ", then give atropine 0.6 mg. A sudden fall in end-tidal carbon dioxide with collapse suggests gas embolism: stop the gas, release it, turn the patient left side and head down, and give 100% oxygen."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anp-mh",
+      "caption": "Malignant hyperthermia",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-what",
+          "cells": [
+            "What",
+            "An inherited fault of the muscle calcium channel (usually RYR1). A trigger drug makes every muscle contract and burn fuel"
+          ]
+        },
+        {
+          "id": "r-trig",
+          "cells": [
+            "Triggers",
+            [
+              {
+                "text": "Volatile agents and suxamethonium.",
+                "bold": true
+              },
+              {
+                "text": " Safe: propofol, opioids, nitrous oxide, rocuronium, all local anaesthetics"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-first",
+          "cells": [
+            "First signs",
+            [
+              {
+                "text": "Rising end-tidal carbon dioxide despite more ventilation, fast heart, tight jaw. "
+              },
+              {
+                "text": "Fever comes later",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-then",
+          "cells": [
+            "Then",
+            "Acidosis, high potassium, dark urine, clotting failure"
+          ]
+        },
+        {
+          "id": "r-treat",
+          "cells": [
+            "Treat",
+            [
+              {
+                "text": "Stop the trigger, high-flow 100% oxygen, call for help. "
+              },
+              {
+                "text": "Dantrolene 2 to 2.5 mg/kg IV",
+                "bold": true
+              },
+              {
+                "text": ", repeated about every 10 minutes until it settles; more than 10 mg/kg is sometimes needed. Cool, treat potassium, keep urine flowing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-after",
+          "cells": [
+            "After",
+            "Intensive care, as it can return. Refer the whole family for testing"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anp-anaph",
+      "content": [
+        {
+          "text": "Anaphylaxis",
+          "bold": true
+        },
+        {
+          "text": " in theatre shows as sudden collapse or a tight chest. The rash is often missing or under the drapes. The usual causes are antibiotics, muscle relaxants, chlorhexidine and blue dye. Give "
+        },
+        {
+          "text": "adrenaline 50 micrograms IV",
+          "bold": true
+        },
+        {
+          "text": " (0.5 mL of 1 in 10,000), repeated, if monitored; or 500 micrograms IM. Give fluid 500 mL to 1 L fast. Take tryptase as soon as the patient is stable, again at 1 to 2 hours, and once after 24 hours. Then refer, so that the next surgeon knows."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anp-mh",
+      "questionId": "q-anp-mh"
+    },
+    {
+      "type": "heading",
+      "id": "h-anp-regional",
+      "level": 1,
+      "text": "Spinal, epidural and local anaesthesia",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-anp-neuraxial",
+      "caption": "Spinal and epidural compared",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Spinal",
+        "Epidural"
+      ],
+      "rows": [
+        {
+          "id": "r-where",
+          "cells": [
+            "Where",
+            "Into the CSF, below the cord: L3/4 or lower",
+            "Into the epidural space, at any level"
+          ]
+        },
+        {
+          "id": "r-dose",
+          "cells": [
+            "Dose and speed",
+            "2 to 3 mL; works in minutes, dense",
+            "10 to 20 mL; 15 to 30 minutes"
+          ]
+        },
+        {
+          "id": "r-last",
+          "cells": [
+            "Lasts",
+            "About 2 to 3 hours, single shot",
+            "Days, through a catheter"
+          ]
+        },
+        {
+          "id": "r-use",
+          "cells": [
+            "Best for",
+            "Hernia, hip, prostate, perineum, caesarean section",
+            "Open chest and upper abdominal surgery"
+          ]
+        },
+        {
+          "id": "r-bp",
+          "cells": [
+            "Blood pressure",
+            "Falls fast",
+            "Falls slowly"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anp-neuro-comp",
+      "content": [
+        {
+          "text": "Both block sympathetic nerves, so vessels open and pressure falls. Treat with leg raise and a vasopressor (phenylephrine or ephedrine), not litres of fluid. A block above T4 slows the heart; one that reaches the neck stops breathing. Expect urinary retention. "
+        },
+        {
+          "text": "Post-dural puncture headache",
+          "bold": true
+        },
+        {
+          "text": " comes in 1 to 3 days, worse on sitting up and better lying flat. Give simple analgesia and fluids; if it is severe or lasts, an epidural blood patch usually cures it. Do not use either block with patient refusal, infection at the site, uncorrected shock, a clotting problem, raised intracranial pressure, or severe fixed-output heart disease such as tight aortic stenosis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anp-clot",
+      "caption": "Epidural and spinal timing with blood thinners",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Before the needle or before pulling the catheter"
+      ],
+      "rows": [
+        {
+          "id": "r-lmwhp",
+          "cells": [
+            "Enoxaparin, preventive dose",
+            "12 hours. Wait at least 4 hours after the catheter is out for the next dose"
+          ]
+        },
+        {
+          "id": "r-lmwht",
+          "cells": [
+            "Enoxaparin, treatment dose",
+            "24 hours. Never keep a catheter in on treatment doses, or on any twice-daily dose"
+          ]
+        },
+        {
+          "id": "r-ufh",
+          "cells": [
+            "Unfractionated heparin 5,000 units SC",
+            "4 to 6 hours"
+          ]
+        },
+        {
+          "id": "r-doac",
+          "cells": [
+            "DOAC, treatment dose",
+            "72 hours; longer for dabigatran with poor kidneys"
+          ]
+        },
+        {
+          "id": "r-clop",
+          "cells": [
+            "Clopidogrel",
+            "5 to 7 days"
+          ]
+        },
+        {
+          "id": "r-asp",
+          "cells": [
+            "Aspirin alone",
+            "Not a bar"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-anp-sch-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "79ea4eee19c1691a972b0df81b1e227b9cdb3fdbf8595862f5a66b4dea71ec92",
+        "width": 750,
+        "height": 615
+      },
+      "alt": "Sagittal MRI of the thoracic spine. Four red arrows from behind point to a long, bright band lying behind the spinal cord over several vertebral levels.",
+      "caption": "Thoracic epidural haematoma after removal of an epidural catheter in a 66-year-old woman. She had sudden back pain and weakness within minutes. She recovered without surgery, which is unusual: most need urgent decompression.",
+      "source": {
+        "origin": "open-licence",
+        "title": "MRI: thoracic spinal epidural haematoma after epidural catheter removal (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12353422/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Cureus 2025;17(7):e88030, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-anp-haematoma",
+      "title": "Where people go wrong: blaming the block for weak legs",
+      "content": [
+        {
+          "text": "A patient with an epidural cannot move the legs on day 2. The ward assumes the dose is too strong. It may be an "
+        },
+        {
+          "text": "epidural haematoma",
+          "bold": true
+        },
+        {
+          "text": ". Stop the infusion and recheck power every 30 minutes. If there is back pain, or power is not clearly coming back within 4 hours, get an MRI at once. Recovery is best if the cord is decompressed within about 8 to 12 hours of the first weakness. The danger peaks at insertion and "
+        },
+        {
+          "text": "at catheter removal",
+          "bold": true
+        },
+        {
+          "text": ". Fever with back pain days later suggests an abscess: same scan, same urgency."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anp-la",
+      "caption": "Local anaesthetic: maximum doses for infiltration",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Plain",
+        "With adrenaline",
+        "60 kg adult"
+      ],
+      "rows": [
+        {
+          "id": "r-lig",
+          "cells": [
+            "Lignocaine (lidocaine)",
+            [
+              {
+                "text": "3 mg/kg",
+                "bold": true
+              },
+              {
+                "text": ", up to 200 mg (US labels: 4.5 mg/kg)"
+              }
+            ],
+            [
+              {
+                "text": "7 mg/kg",
+                "bold": true
+              },
+              {
+                "text": ", up to 500 mg"
+              }
+            ],
+            "Plain 180 mg = 18 mL of 1%; with adrenaline 420 mg = 42 mL of 1%"
+          ]
+        },
+        {
+          "id": "r-bup",
+          "cells": [
+            "Bupivacaine, levobupivacaine",
+            [
+              {
+                "text": "2 mg/kg",
+                "bold": true
+              },
+              {
+                "text": ", up to 150 mg"
+              }
+            ],
+            "2 mg/kg (some allow 2.5 to 3)",
+            "120 mg = 24 mL of 0.5%"
+          ]
+        },
+        {
+          "id": "r-rop",
+          "cells": [
+            "Ropivacaine",
+            "3 mg/kg",
+            "3 mg/kg",
+            "180 mg = 24 mL of 0.75%"
+          ]
+        },
+        {
+          "id": "r-pril",
+          "cells": [
+            "Prilocaine",
+            "6 mg/kg, up to 400 mg",
+            "8 mg/kg, up to 600 mg",
+            "360 mg. Large doses cause methaemoglobinaemia"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anp-epidural",
+      "questionId": "q-anp-epidural"
+    },
+    {
+      "type": "pearl",
+      "id": "b-anp-la-pearl",
+      "content": [
+        {
+          "text": "1% means 10 mg in each mL.",
+          "bold": true
+        },
+        {
+          "text": " Work out the limit in mL before you draw it up, use lean weight, and add together every local anaesthetic given by anyone. Reduce the dose in the old, the frail and in liver disease. Bupivacaine is never used for a Bier block, because it poisons the heart."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-anp-last",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-prevent",
+          "text": "Prevent: aspirate before each injection, inject 3 to 5 mL at a time, watch the face and the monitor."
+        },
+        {
+          "id": "i-early",
+          "text": "Early signs: tingling lips, metallic taste, ringing ears, light-headedness, agitation. Then fits, coma, arrhythmia and arrest. Bupivacaine may stop the heart with no warning."
+        },
+        {
+          "id": "i-stop",
+          "text": "Stop injecting. Call for help and for the lipid. Give 100% oxygen and avoid acidosis. Stop fits with a small dose of midazolam."
+        },
+        {
+          "id": "i-lipid",
+          "text": [
+            {
+              "text": "20% lipid emulsion 1.5 mL/kg IV over 1 minute",
+              "bold": true
+            },
+            {
+              "text": " (about 100 mL), then 15 mL/kg an hour. Repeat the bolus twice at 5-minute intervals and double the rate if there is no response. Maximum 12 mL/kg."
+            }
+          ]
+        },
+        {
+          "id": "i-arrest",
+          "text": [
+            {
+              "text": "In arrest: long CPR (an hour or more is justified), adrenaline in "
+            },
+            {
+              "text": "small",
+              "bold": true
+            },
+            {
+              "text": " doses (1 microgram/kg or less), amiodarone for arrhythmia. No lignocaine, beta-blocker, calcium channel blocker or vasopressin. Propofol is not a substitute for lipid."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anp-dose",
+      "questionId": "q-anp-dose"
+    },
+    {
+      "type": "question",
+      "id": "b-q-anp-last",
+      "questionId": "q-anp-last"
+    },
+    {
+      "type": "heading",
+      "id": "h-anp-pain",
+      "level": 1,
+      "text": "Pain relief that lets the patient move",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-anp-pain-why",
+      "content": [
+        {
+          "text": "Good pain relief is measured by what the patient can do: take a deep breath, cough, sit up, walk. A score at rest is not enough. Uncontrolled pain leads to a poor cough, pneumonia, clots and, in about 1 in 10 after major surgery, pain that lasts beyond 3 months. "
+        },
+        {
+          "text": "Pain that suddenly gets worse, or needs rising doses, is a complication until you have examined the patient",
+          "bold": true
+        },
+        {
+          "text": ": a leak, a tight limb compartment, a retention."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anp-ladder",
+      "caption": "The WHO ladder, used in reverse after surgery",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Drugs for an adult",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            "1: mild",
+            "Paracetamol 1 g every 6 hours (15 mg/kg if under 50 kg; maximum 4 g). Ibuprofen 400 mg every 8 hours or diclofenac 50 mg every 8 hours",
+            "By the clock, not on request. No NSAID in AKI, ulcer, bleeding or heart failure"
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            "2: moderate",
+            "Add tramadol 50 to 100 mg every 6 hours, maximum 400 mg a day",
+            "Fits and serotonin syndrome with antidepressants. Codeine: not in children under 12 or breastfeeding"
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            "3: severe",
+            "Morphine 1 to 2 mg IV every 5 minutes until comfortable, then oral 5 to 10 mg every 4 hours or a patient-controlled pump",
+            "Halve in the old. In kidney failure use fentanyl"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anp-multi",
+      "content": [
+        {
+          "text": "The ladder was written for cancer pain, where you climb. After an operation you "
+        },
+        {
+          "text": "start high and step down",
+          "bold": true
+        },
+        {
+          "text": " over days. Use several weak effects together (multimodal analgesia): paracetamol and an NSAID for everyone who can take them, a nerve or wound block for the wound, and an opioid for what is left. Laparoscopic surgery needs port-site infiltration, a transversus abdominis plane block or a spinal, not an epidural. Do not give gabapentin or pregabalin to everyone: they add sedation and little relief. Stop opioids before discharge, or send only a few days' supply."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-anp-pca",
+      "content": [
+        {
+          "text": "A patient-controlled pump gives morphine 1 mg with a "
+        },
+        {
+          "text": "5-minute lockout",
+          "bold": true
+        },
+        {
+          "text": " and no background infusion. It is safe because a drowsy patient stops pressing, so only the patient may press. Sedation comes before slow breathing. If breathing falls below 8 a minute, or the patient is hard to wake: oxygen, stimulate, and naloxone 100 micrograms IV every 2 minutes until awake enough to breathe. It wears off before the morphine does, so keep watching."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anp-pain",
+      "questionId": "q-anp-pain"
+    },
+    {
+      "type": "heading",
+      "id": "h-anp-unwell",
+      "level": 1,
+      "text": "The unwell patient: fever, chest, heart and kidney",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-anp-fever",
+      "caption": "Fever by day",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "Think of",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-now",
+          "cells": [
+            "In theatre or within hours",
+            "Malignant hyperthermia, transfusion reaction, drug reaction",
+            "Stop the trigger"
+          ]
+        },
+        {
+          "id": "r-d1",
+          "cells": [
+            "Day 0 to 2",
+            [
+              {
+                "text": "Normal cytokine response. "
+              },
+              {
+                "text": "Do not miss",
+                "bold": true
+              },
+              {
+                "text": " streptococcal or clostridial wound infection, or aspiration"
+              }
+            ],
+            "Examine, look at the wound. No routine cultures if well"
+          ]
+        },
+        {
+          "id": "r-d3",
+          "cells": [
+            "Day 3 to 5",
+            "Pneumonia, urine infection, cannula infection; early leak",
+            "Examine, chest X-ray, urine, take out old lines"
+          ]
+        },
+        {
+          "id": "r-d5",
+          "cells": [
+            "Day 5 to 10",
+            [
+              {
+                "text": "Wound infection, leak, collection",
+                "bold": true
+              },
+              {
+                "text": "; DVT or embolism"
+              }
+            ],
+            "Open the wound; CT"
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            "After day 10",
+            "Deep abscess, C. difficile, drug fever, infected implant",
+            "CT, stool test, review the drug chart"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-anp-atelect",
+      "title": "Where people go wrong: it is only atelectasis",
+      "content": [
+        {
+          "text": "Collapse at the lung bases is common on day 1, and so is fever, but one does not cause the other: reviews found no link. Calling a fever atelectasis stops people looking. Early fever in a well patient is the response to surgery. "
+        },
+        {
+          "text": "Later fever, or any fever in a patient who looks ill, needs a source.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anp-chest",
+      "content": [
+        {
+          "text": "Chest.",
+          "bold": true
+        },
+        {
+          "text": " Pain, sedation and lying flat close the lung bases; secretions then become infected. Prevent it with a head-up position, deep breathing every hour, mouth care, early walking and good analgesia. Falling oxygen on day 1 to 3 is usually collapse, fluid overload or pneumonia. Treat with physiotherapy, oxygen to 94 to 98% (88 to 92% in carbon dioxide retainers), diuretic if wet, and CPAP or high-flow oxygen early. Hypoxia with a clear X-ray, especially from day 5, is "
+        },
+        {
+          "text": "pulmonary embolism",
+          "bold": true
+        },
+        {
+          "text": " until CT angiography says no. After recent surgery thrombolysis is dangerous: use heparin, and consider catheter or surgical removal if the patient is in shock."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anp-heart",
+      "content": [
+        {
+          "text": "Heart.",
+          "bold": true
+        },
+        {
+          "text": " Most heart attacks after surgery come within 3 days and are painless. Suspect one with new hypotension, breathlessness, confusion or arrhythmia. A troponin rise from ischaemia without other features is "
+        },
+        {
+          "text": "myocardial injury (MINS)",
+          "bold": true
+        },
+        {
+          "text": "; it still raises the risk of death. Correct the cause (bleeding, low pressure, hypoxia, fast rate), give aspirin and a statin when bleeding allows, and call cardiology. "
+        },
+        {
+          "text": "New atrial fibrillation:",
+          "bold": true
+        },
+        {
+          "text": " shock if the patient is collapsing from it. Otherwise correct potassium (above 4 mmol/L), magnesium and volume, control the rate with a beta-blocker or amiodarone, and look for sepsis or a leak."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anp-kidney",
+      "content": [
+        {
+          "text": "Kidney.",
+          "bold": true
+        },
+        {
+          "text": " AKI is a creatinine rise of 0.3 mg/dL within 48 hours, or to 1.5 times baseline in 7 days, or urine below 0.5 mL/kg an hour for 6 hours (KDIGO). Low urine on the first night is often the normal ADH response, so judge the whole patient. Do not give furosemide to make a number look better. Dialysis is for potassium that will not come down, fluid in the lungs, severe acidosis, or uraemic symptoms."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anp-af",
+      "questionId": "q-anp-af"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-anp-oliguria",
+      "title": "Low urine output after surgery",
+      "nodes": [
+        {
+          "id": "n-blocked",
+          "text": "Is the bladder full on scan, or the catheter blocked?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Flush or change the catheter, or pass one. Retention is common after spinal, hernia and pelvic surgery and with opioids. In men, tamsulosin and a trial without catheter in 1 to 3 days."
+            },
+            {
+              "label": "No",
+              "to": "n-shock"
+            }
+          ]
+        },
+        {
+          "id": "n-shock",
+          "text": "Fast heart, low pressure, cold hands, raised lactate?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-bleed"
+            },
+            {
+              "label": "No",
+              "to": "n-wet"
+            }
+          ]
+        },
+        {
+          "id": "n-bleed",
+          "text": "Bleeding: falling haemoglobin, full drain, swollen abdomen?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Blood, senior surgeon, theatre or embolisation."
+            },
+            {
+              "label": "No",
+              "outcome": "Fluid 250 to 500 mL and reassess after each. If no better: sepsis screen, antibiotics, CT, vasopressor, critical care."
+            }
+          ]
+        },
+        {
+          "id": "n-wet",
+          "text": "Wet: oedema, crackles, rising oxygen need?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Stop IV fluid. Echocardiogram. Furosemide for the lungs, not for the urine."
+            },
+            {
+              "label": "No",
+              "outcome": "Well patient: accept 0.3 to 0.5 mL/kg an hour on night 1. Stop NSAIDs and ACE inhibitors. If creatinine rises: ultrasound for a blocked or injured ureter."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anp-fever",
+      "questionId": "q-anp-fever"
+    },
+    {
+      "type": "heading",
+      "id": "h-anp-recover",
+      "level": 1,
+      "text": "Confusion, recovery and grading what went wrong",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-anp-delirium",
+      "content": [
+        {
+          "text": "Delirium",
+          "bold": true
+        },
+        {
+          "text": " affects up to half of older patients after major or emergency surgery. It comes on over hours to days, varies through the day, and is often quiet: the withdrawn patient is missed. Screen with the "
+        },
+        {
+          "text": "4AT",
+          "bold": true
+        },
+        {
+          "text": "; 4 or more suggests delirium. Then find the cause: pain, infection, hypoxia, retention, constipation, low sodium or glucose, drugs (opioids, anticholinergics, benzodiazepines), and alcohol withdrawal on day 2 to 4. Treat that. Bring back glasses, hearing aids, daylight, sleep, family and food; take out tubes. Haloperidol 0.5 mg is only for a patient in danger or great distress, and never in Parkinson's disease."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-anp-delirium-trap",
+      "title": "Where people go wrong: a sedative for the noisy patient",
+      "content": [
+        {
+          "text": "Lorazepam at 2 am makes delirium longer and hides the hypoxia or the leak that caused it. "
+        },
+        {
+          "text": "Examine first",
+          "bold": true
+        },
+        {
+          "text": ": oxygen level, glucose, bladder, abdomen, drug chart. Benzodiazepines are right for alcohol or benzodiazepine withdrawal, with thiamine given as well."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-anp-position",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pos-nerve",
+          "text": "Nerves: the ulnar at the elbow, the common peroneal at the neck of the fibula in leg supports, the brachial plexus when the arm is out beyond 90 degrees. Pad them. Test hand and foot movement on the first round."
+        },
+        {
+          "id": "i-pos-comp",
+          "text": "Calves: hours in the lithotomy position, legs high and head down, can cause compartment syndrome with no fracture. Lower the legs in long operations; severe calf pain afterwards is an emergency."
+        },
+        {
+          "id": "i-pos-skin",
+          "text": "Skin: heels, sacrum and the back of the head break down within hours. Turn every 2 to 4 hours, float the heels, and look at the skin daily."
+        },
+        {
+          "id": "i-pos-wound",
+          "text": "Wound: pink fluid through a laparotomy wound at day 5 to 10 is a burst abdomen until the fascia has been checked in theatre."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-anp-apfel",
+      "content": [
+        {
+          "text": "Count Apfel's four risks for nausea and vomiting: "
+        },
+        {
+          "text": "female, non-smoker, past motion sickness or postoperative vomiting, opioids after surgery",
+          "bold": true
+        },
+        {
+          "text": ". With 0 to 4 of them the chance is about 10, 20, 40, 60 and 80%. Old vs new: the 2025 consensus gives two drugs of different types to any adult at risk, not only those with a high score: dexamethasone 4 to 8 mg at induction and ondansetron 4 mg at the end. With three or more risks add propofol instead of vapour, spare opioids, and consider a third drug. But vomiting on day 3 with a swollen abdomen is not an anaesthetic side effect. It is ileus or obstruction: pass a nasogastric tube and look for the cause."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anp-delirium",
+      "questionId": "q-anp-delirium"
+    },
+    {
+      "type": "list",
+      "id": "b-anp-eras",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-e-day0",
+          "text": "Day 0: drink, sit out, chew gum. Stop IV fluids as soon as the patient drinks."
+        },
+        {
+          "id": "i-e-day1",
+          "text": "Day 1: food, walk four times, catheter out unless there is an epidural or low pelvic surgery. Regular paracetamol and NSAID."
+        },
+        {
+          "id": "i-e-tubes",
+          "text": "No routine nasogastric tube. Drains out when they stop being useful."
+        },
+        {
+          "id": "i-e-clot",
+          "text": "Enoxaparin 6 to 12 hours after surgery if dry; 28 days after major abdominal cancer surgery."
+        },
+        {
+          "id": "i-e-glu",
+          "text": "Glucose 100 to 180 mg/dL. Temperature 36 °C or more."
+        },
+        {
+          "id": "i-e-home",
+          "text": "Home when eating, walking, passing flatus and comfortable on tablets. Give written danger signs and a phone number that is answered."
+        },
+        {
+          "id": "i-e-fail",
+          "text": "If the patient falls off the pathway, look for a complication. Do not simply push harder."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anp-clavien",
+      "caption": "Clavien-Dindo: graded by the treatment needed",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "Treatment",
+        "Example"
+      ],
+      "rows": [
+        {
+          "id": "r-g1",
+          "cells": [
+            "I",
+            "None beyond antiemetic, antipyretic, analgesic, diuretic, electrolytes, physiotherapy; wound opened at the bedside",
+            "Ileus that settles; small wound infection opened on the ward"
+          ]
+        },
+        {
+          "id": "r-g2",
+          "cells": [
+            "II",
+            [
+              {
+                "text": "Other drugs, "
+              },
+              {
+                "text": "blood transfusion",
+                "bold": true
+              },
+              {
+                "text": ", parenteral nutrition"
+              }
+            ],
+            "Pneumonia on antibiotics; heparin for a DVT"
+          ]
+        },
+        {
+          "id": "r-g3",
+          "cells": [
+            "III",
+            [
+              {
+                "text": "Surgical, endoscopic or radiological procedure. "
+              },
+              {
+                "text": "a",
+                "bold": true
+              },
+              {
+                "text": ": no general anaesthetic. "
+              },
+              {
+                "text": "b",
+                "bold": true
+              },
+              {
+                "text": ": under general anaesthetic"
+              }
+            ],
+            "a: CT-guided drain. b: relaparotomy"
+          ]
+        },
+        {
+          "id": "r-g4",
+          "cells": [
+            "IV",
+            [
+              {
+                "text": "Life-threatening, needing intensive care. "
+              },
+              {
+                "text": "a",
+                "bold": true
+              },
+              {
+                "text": ": one organ (includes dialysis). "
+              },
+              {
+                "text": "b",
+                "bold": true
+              },
+              {
+                "text": ": more than one"
+              }
+            ],
+            "a: ventilated for pneumonia. b: septic shock with kidney failure"
+          ]
+        },
+        {
+          "id": "r-g5",
+          "cells": [
+            "V",
+            "Death",
+            "Any cause"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-anp-clavien-pearl",
+      "content": [
+        {
+          "text": "III or more is called "
+        },
+        {
+          "text": "major",
+          "bold": true
+        },
+        {
+          "text": ". Record the highest grade for each patient, up to 30 days and better to 90. Add \"d\" if there is lasting disability at discharge. The score compares units and surgeons only if everyone counts the small ones too."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-anp-india",
+      "content": [
+        {
+          "text": "Local habits that harm. "
+        },
+        {
+          "text": "Lignocaine",
+          "bold": true
+        },
+        {
+          "text": " is sold here as 2% (20 mg/mL): a 60 kg adult reaches the plain limit at only 9 mL, so dilute it to 1% or 0.5%. "
+        },
+        {
+          "text": "Dantrolene",
+          "bold": true
+        },
+        {
+          "text": " is not widely available in India; find out where your nearest stock is before you need it, and use a trigger-free anaesthetic for a patient with a family history. "
+        },
+        {
+          "text": "Opioids:",
+          "bold": true
+        },
+        {
+          "text": " the NDPS (Amendment) Act 2014 made morphine easier to hold for recognised medical institutions, yet many surgical wards still rely on diclofenac and tramadol alone. A ward can measure pain, give paracetamol by the clock and use local blocks at almost no cost."
+        }
+      ],
+      "sources": [
+        "NDPS (Amendment) Act 2014, Government of India",
+        "Association of Anaesthetists: management of severe local anaesthetic toxicity",
+        "European Malignant Hyperthermia Group guidelines"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-anp-clavien",
+      "questionId": "q-anp-clavien"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-anp-lesson",
+      "title": "Day 4 after a bowel resection: he is just not right",
+      "minutes": 5,
+      "reason": "Recognising a failing patient means weighing several small signs together and acting in order. Doing it with one unfolding case teaches the order better than a list.",
+      "intro": "Read the ward chart, pick the danger signs and act in the right order.",
+      "case": [
+        {
+          "text": "A 64-year-old man is on day 4 after a right hemicolectomy with a stapled join. He ate a little on day 2 but is now nauseated. The nurse says he is just not right."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-signs",
+          "prompt": "Sort the findings: danger sign, or expected on day 4?",
+          "hint": "Which ones should have settled by now, or are new?",
+          "why": [
+            {
+              "text": "New atrial fibrillation, a CRP that rises again and a fast breathing rate are how a leak first shows. Wound soreness and mild swelling of the feet are expected."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bn-danger",
+              "label": "Danger sign"
+            },
+            {
+              "id": "bn-expected",
+              "label": "Expected"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-af",
+              "text": "New atrial fibrillation at 128 a minute",
+              "bin": "bn-danger",
+              "why": "New atrial fibrillation after bowel surgery is a leak or sepsis until shown otherwise."
+            },
+            {
+              "id": "it-crp",
+              "text": "CRP 140 on day 2, now 235 mg/L",
+              "bin": "bn-danger",
+              "why": "CRP should fall after about 48 hours. A second rise means infection."
+            },
+            {
+              "id": "it-rr",
+              "text": "Breathing rate 25 a minute",
+              "bin": "bn-danger",
+              "why": "A fast breathing rate is the earliest and most often ignored sign of trouble."
+            },
+            {
+              "id": "it-sore",
+              "text": "Sore around the wound when he coughs",
+              "bin": "bn-expected",
+              "why": "Pain at a clean wound on movement is normal on day 4."
+            },
+            {
+              "id": "it-feet",
+              "text": "Mild swelling of both feet",
+              "bin": "bn-expected",
+              "why": "This is retained salt and water, which usually clears in recovery."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-order",
+          "prompt": "Put the first hour in order.",
+          "hint": "Airway and circulation, then cultures, then drugs, then the scan.",
+          "why": [
+            {
+              "text": "Oxygen and access come first. Cultures take a minute and must not delay antibiotics. CT comes once he is safe to move, with a senior surgeon already told."
+            }
+          ],
+          "items": [
+            {
+              "id": "it-o2",
+              "text": "Oxygen if hypoxic, IV access, monitor"
+            },
+            {
+              "id": "it-cult",
+              "text": "Blood cultures, lactate, blood gas"
+            },
+            {
+              "id": "it-abx",
+              "text": "Broad-spectrum antibiotics and a fluid bolus"
+            },
+            {
+              "id": "it-senior",
+              "text": "Call the senior surgeon"
+            },
+            {
+              "id": "it-ct",
+              "text": "CT abdomen with contrast"
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-ct",
+          "prompt": "What next?",
+          "adds": [
+            {
+              "text": "CT shows free gas and fluid beside the join. Blood pressure is 88/50 after 2 L of fluid, lactate 4.6 mmol/L. His abdomen is rigid."
+            }
+          ],
+          "hint": "Is this leak contained, and is he stable?",
+          "why": [
+            {
+              "text": "A free leak with shock needs source control within hours: wash out, take down the join and bring out the ends. Drains and antibiotics alone are for a contained leak in a stable patient."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-lap",
+              "text": "Return to theatre now",
+              "right": true
+            },
+            {
+              "id": "op-drain",
+              "text": "Percutaneous drain",
+              "why": "A drain suits a walled-off collection in a stable patient, not free fluid with shock."
+            },
+            {
+              "id": "op-abx",
+              "text": "Antibiotics alone and repeat CT tomorrow",
+              "why": "The source keeps contaminating the abdomen; delay raises the risk of death."
+            },
+            {
+              "id": "op-amio",
+              "text": "Amiodarone for the fast heart rate, and watch",
+              "why": "The rhythm is the result of sepsis. Treat the leak."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-grade",
+          "prompt": "He has a laparotomy, then 3 days on a ventilator and noradrenaline. Grade the complication by Clavien-Dindo.",
+          "why": [
+            {
+              "text": "The highest treatment needed sets the grade. The operation under general anaesthesia is IIIb, but failure of two organs in intensive care is higher."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Grade IVb",
+              "bold": true
+            },
+            {
+              "text": ": life-threatening, with more than one organ failing (lungs and circulation)."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A man on day 4 after a hemicolectomy has new atrial fibrillation at 128, a breathing rate of 25 and a CRP that has risen again from 140 to 235 mg/L. These are signs of an anastomotic leak until shown otherwise; wound soreness and mild foot swelling are expected. Give oxygen if needed, secure access, take cultures and a lactate, give broad-spectrum antibiotics and fluid, call the senior surgeon and get a contrast CT. Free gas and fluid with shock means theatre now: wash out, take down the join, bring out the ends. A percutaneous drain is for a contained collection in a stable patient. If he then needs a ventilator and a vasopressor, the complication is Clavien-Dindo grade IVb."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-anp-sum",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Rising end-tidal carbon dioxide with a stiff jaw: malignant hyperthermia. Stop the trigger, dantrolene 2 to 2.5 mg/kg."
+        },
+        {
+          "id": "p2",
+          "text": "Lignocaine 3 mg/kg plain, 7 with adrenaline. Bupivacaine 2 mg/kg. 1% is 10 mg/mL."
+        },
+        {
+          "id": "p3",
+          "text": "Local anaesthetic toxicity: 20% lipid 1.5 mL/kg, small doses of adrenaline."
+        },
+        {
+          "id": "p4",
+          "text": "Weak legs with an epidural: stop it, recheck, MRI if power is not returning by 4 hours."
+        },
+        {
+          "id": "p5",
+          "text": "After surgery start high on the pain ladder and step down, with paracetamol, NSAID and a block underneath."
+        },
+        {
+          "id": "p6",
+          "text": "Atelectasis does not explain fever. New atrial fibrillation or confusion after bowel surgery means look for a leak."
+        },
+        {
+          "id": "p7",
+          "text": "Check the bladder before you blame the kidney."
+        },
+        {
+          "id": "p8",
+          "text": "Clavien-Dindo: II drugs or blood, IIIa procedure, IIIb general anaesthetic, IV intensive care, V death."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-anp-mh",
+      "stem": [
+        {
+          "text": "Twenty minutes into a tonsillectomy under sevoflurane, end-tidal carbon dioxide climbs from 38 to 70 mmHg although ventilation has been doubled. The pulse is 140, the jaw is stiff and the temperature is 37.4 °C. What is the priority?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Deepen the anaesthetic with more sevoflurane"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Treat for sepsis with cultures and antibiotics"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Stop sevoflurane, give 100% oxygen and dantrolene 2.5 mg/kg"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Wait until the temperature passes 39 °C to be sure"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A fast pulse often means the patient is too light."
+            }
+          ],
+          "B": [
+            {
+              "text": "A fast heart rate and a rising temperature suggest infection."
+            }
+          ],
+          "D": [
+            {
+              "text": "The name of the condition makes fever sound essential."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Rising carbon dioxide that ventilation cannot control, with rigidity after a volatile agent, is malignant hyperthermia. Muscle makes the carbon dioxide first and the heat later. Early dantrolene saves lives."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "CO2 first, fever last."
+            }
+          ],
+          [
+            {
+              "text": "Turn off the vapour, turn up the oxygen, mix the dantrolene."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "This gives more of the trigger."
+            }
+          ],
+          "B": [
+            {
+              "text": "Sepsis does not double carbon dioxide in minutes."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Waiting for fever raises the death rate."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "European Malignant Hyperthermia Group: recognition and management of a crisis"
+          },
+          {
+            "source": "Bailey & Love 28e, Anaesthesia and pain relief; Postoperative care (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malignant hyperthermia"
+      ],
+      "teaches": [
+        "b-anp-mh"
+      ]
+    },
+    {
+      "id": "q-anp-epidural",
+      "stem": [
+        {
+          "text": "On day 3 after a gastrectomy the epidural catheter is removed 2 hours after a dose of enoxaparin 40 mg. Six hours later the patient has severe back pain and cannot lift either leg. What is the next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Emergency MRI of the spine and a call to the spinal surgeon"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Reassure: the block will wear off by morning"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "CT of the head for stroke"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Give naloxone"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Leg weakness is common while an epidural is running."
+            }
+          ],
+          "C": [
+            {
+              "text": "Sudden weakness suggests a stroke."
+            }
+          ],
+          "D": [
+            {
+              "text": "An epidural mixture often contains an opioid."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The catheter should come out 12 hours after a preventive dose. New weakness and pain after removal mean an epidural haematoma. The hours to decompression decide whether the legs recover."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Weak legs and back pain: scan now."
+            }
+          ],
+          [
+            {
+              "text": "Pulling the catheter is as risky as placing it."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "The infusion has stopped, so power should be returning, not going."
+            }
+          ],
+          "C": [
+            {
+              "text": "Weakness of both legs with back pain points to the spine."
+            }
+          ],
+          "D": [
+            {
+              "text": "Opioids do not paralyse legs."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ASRA: regional anaesthesia in patients on antithrombotic therapy, 5th edition (2025)"
+          },
+          {
+            "source": "Bailey & Love 28e, Anaesthesia and pain relief; Postoperative care (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "epidural haematoma"
+      ],
+      "teaches": [
+        "b-anp-haematoma",
+        "b-anp-clot"
+      ]
+    },
+    {
+      "id": "q-anp-last",
+      "stem": [
+        {
+          "text": "Two minutes after an axillary injection of bupivacaine, a 70 kg man complains of ringing ears, has a fit, and then goes into a broad-complex rhythm with no pulse. CPR is started. What else is specific to this arrest?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Lignocaine 100 mg IV"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "20% lipid emulsion 100 mL IV over 1 minute, and small doses of adrenaline"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Propofol 200 mg to stop the fit and supply lipid"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Stop CPR after 20 minutes if there is no output"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Lignocaine is an antiarrhythmic for ventricular rhythms."
+            }
+          ],
+          "C": [
+            {
+              "text": "Propofol comes in a lipid emulsion and stops fits."
+            }
+          ],
+          "D": [
+            {
+              "text": "Prolonged resuscitation usually has poor results."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Lipid draws bupivacaine away from heart muscle. The bolus is 1.5 mL/kg. Large doses of adrenaline worsen this arrest, so keep each to 1 microgram/kg or less."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Fat for the fat-soluble drug."
+            }
+          ],
+          [
+            {
+              "text": "Long CPR, small adrenaline."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "It is another local anaesthetic and adds to the toxicity."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Propofol holds too little lipid and depresses the heart."
+            }
+          ],
+          "D": [
+            {
+              "text": "Recovery after more than an hour is well described."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: management of severe local anaesthetic toxicity"
+          },
+          {
+            "source": "ASRA: local anaesthetic systemic toxicity checklist"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "local anaesthetic toxicity"
+      ],
+      "teaches": [
+        "b-anp-last"
+      ]
+    },
+    {
+      "id": "q-anp-dose",
+      "stem": [
+        {
+          "text": "You plan to repair a scalp wound in a 50 kg woman with 2% lignocaine without adrenaline. What is the largest safe volume?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "2.5 mL"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "25 mL"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "17.5 mL"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "7.5 mL"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "You may have used 1 mg/kg, or halved the dose for safety."
+            }
+          ],
+          "B": [
+            {
+              "text": "You may have counted 2% as 2 mg/mL and rounded, or used the wrong limit."
+            }
+          ],
+          "C": [
+            {
+              "text": "This is the right sum for the wrong drug."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The plain limit is 3 mg/kg: 150 mg. A 2% solution holds 20 mg in each mL. 150 divided by 20 is 7.5 mL. Dilute it to 1% to get 15 mL."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Percent times 10 gives mg per mL."
+            }
+          ],
+          [
+            {
+              "text": "Plain 3, with adrenaline 7."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Only 50 mg, well below the limit."
+            }
+          ],
+          "B": [
+            {
+              "text": "This is 500 mg, or 10 mg/kg: a toxic dose."
+            }
+          ],
+          "C": [
+            {
+              "text": "This is 350 mg, the limit with adrenaline."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: management of severe local anaesthetic toxicity"
+          },
+          {
+            "source": "Bailey & Love 28e, Anaesthesia and pain relief; Postoperative care (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "local anaesthetic dose"
+      ],
+      "teaches": [
+        "b-anp-la",
+        "b-anp-la-pearl"
+      ]
+    },
+    {
+      "id": "q-anp-pain",
+      "stem": [
+        {
+          "text": "A fit 35-year-old man is on day 1 after a tibial nail. His pain was controlled, but he has asked for three extra doses of morphine in 4 hours and screams when his toes are moved. What should you do?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Increase the morphine pump dose"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Ask for a femoral nerve block"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Remove dressings, examine the leg and call the surgeon for compartment syndrome"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Add pregabalin"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "He is in pain, and pain relief is his right."
+            }
+          ],
+          "B": [
+            {
+              "text": "A block would relieve pain without opioids."
+            }
+          ],
+          "D": [
+            {
+              "text": "Shooting pain on movement sounds like nerve pain."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Pain out of proportion that rises despite opioids, with pain on passive stretch, is compartment syndrome. More analgesia only hides it. He may need a fasciotomy within hours."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Rising need for morphine is a sign, not a nuisance."
+            }
+          ],
+          [
+            {
+              "text": "Examine before you prescribe."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "It masks the diagnosis while muscle dies."
+            }
+          ],
+          "B": [
+            {
+              "text": "A dense block removes the only early sign."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "It is too slow and misses the cause."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "BOAST: compartment syndrome of the limbs"
+          },
+          {
+            "source": "Bailey & Love 28e, Anaesthesia and pain relief; Postoperative care (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pain"
+      ],
+      "teaches": [
+        "b-anp-pain-why",
+        "b-anp-multi"
+      ]
+    },
+    {
+      "id": "q-anp-af",
+      "stem": [
+        {
+          "text": "On day 4 after an anterior resection a 69-year-old woman has new atrial fibrillation at 135 a minute, BP 118/70, temperature 38.1 °C and a CRP of 240 mg/L. Her abdomen is a little tender. What matters most?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Immediate electrical cardioversion"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Full-dose enoxaparin for stroke prevention"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A Holter monitor before discharge"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "CT of the abdomen and pelvis for a leak, while controlling rate and electrolytes"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The rate is fast and shocks work quickly."
+            }
+          ],
+          "B": [
+            {
+              "text": "Atrial fibrillation brings the risk of stroke to mind."
+            }
+          ],
+          "C": [
+            {
+              "text": "The rhythm may come and go."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Her pressure is stable, so the rhythm is not the emergency. Fever, a high CRP and new atrial fibrillation on day 4 mean an anastomotic leak until CT says otherwise."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "New AF after a bowel join: suspect the join."
+            }
+          ],
+          [
+            {
+              "text": "Treat the cause and the rhythm often settles."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Shock is for collapse caused by the rhythm, and it will recur while sepsis continues."
+            }
+          ],
+          "B": [
+            {
+              "text": "Anticoagulation is weighed later; she may need theatre today."
+            }
+          ],
+          "C": [
+            {
+              "text": "This delays the diagnosis."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACC/AHA: perioperative cardiovascular management (2024)"
+          },
+          {
+            "source": "Bailey & Love 28e, Anaesthesia and pain relief; Postoperative care (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "atrial fibrillation",
+        "leak"
+      ],
+      "teaches": [
+        "b-anp-heart"
+      ]
+    },
+    {
+      "id": "q-anp-fever",
+      "stem": [
+        {
+          "text": "A 40-year-old man has a temperature of 38.2 °C on the evening after a planned open cholecystectomy. He looks well, his wound is clean, and he is walking. What is the best response?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Examine him, encourage breathing and walking, and observe"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Blood, urine and sputum cultures, then a broad-spectrum antibiotic"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Label it atelectasis and stop looking at it"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "CT of the abdomen"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Fever suggests infection, and early antibiotics save lives in sepsis."
+            }
+          ],
+          "C": [
+            {
+              "text": "You were taught that day 1 fever is atelectasis."
+            }
+          ],
+          "D": [
+            {
+              "text": "A collection or bile leak is the feared complication."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Early fever in a well patient is the cytokine response to surgery. Examination is the test: it finds the rare early wound infection. Come back to him if it lasts, or if he looks ill."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Well on day 1: watch. Ill on any day: hunt."
+            }
+          ],
+          [
+            {
+              "text": "Always lift the dressing."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Cultures at this stage rarely grow anything, and antibiotics bring harm without a source."
+            }
+          ],
+          "C": [
+            {
+              "text": "Atelectasis does not cause the fever, and the label ends the search."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too early for a collection, and he is well."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Mavros et al. (Chest 2011): atelectasis and early postoperative fever"
+          },
+          {
+            "source": "Bailey & Love 28e, Anaesthesia and pain relief; Postoperative care (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "postoperative fever"
+      ],
+      "teaches": [
+        "b-anp-fever",
+        "b-anp-atelect"
+      ]
+    },
+    {
+      "id": "q-anp-delirium",
+      "stem": [
+        {
+          "text": "At 3 am on day 2 after a hip fracture repair, an 82-year-old woman pulls at her drip and does not know where she is. She was clear in the afternoon. What comes first?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Lorazepam 2 mg IM"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Check oxygen, glucose, bladder, pain and drugs, with a 4AT"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "CT of the head"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Wrist restraints"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It would settle her and let the ward sleep."
+            }
+          ],
+          "C": [
+            {
+              "text": "Sudden confusion at 82 suggests a stroke or bleed."
+            }
+          ],
+          "D": [
+            {
+              "text": "She may pull out her lines and be hurt."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A sudden, varying change is delirium. The causes are usually found at the bedside in minutes: hypoxia, a full bladder, pain, opioids, infection."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Sudden confusion is a symptom: find the cause."
+            }
+          ],
+          [
+            {
+              "text": "Look at the bladder before the brain."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Benzodiazepines make it worse and depress breathing."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Scan if there was a head injury, a focal sign, an anticoagulant, or no other cause."
+            }
+          ],
+          "D": [
+            {
+              "text": "Restraints raise distress and injury."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESAIC: postoperative delirium (2024 update)"
+          },
+          {
+            "source": "NICE CG103: delirium"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "delirium"
+      ],
+      "teaches": [
+        "b-anp-delirium",
+        "b-anp-delirium-trap"
+      ]
+    },
+    {
+      "id": "q-anp-clavien",
+      "stem": [
+        {
+          "text": "After a pancreatic resection, a patient has a collection drained by a radiologist under local anaesthetic. He also received two units of blood. What is his overall Clavien-Dindo grade?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "II"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "IIIb"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "IVa"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "IIIa"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Transfusion is the classic grade II event."
+            }
+          ],
+          "B": [
+            {
+              "text": "A drain in the abdomen sounds as serious as an operation."
+            }
+          ],
+          "C": [
+            {
+              "text": "A collection after pancreatic surgery can be life-threatening."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The grade follows the treatment. A radiological procedure without general anaesthesia is IIIa. The highest grade counts, so the transfusion (II) does not change it."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "a: awake. b: under a general anaesthetic."
+            }
+          ],
+          [
+            {
+              "text": "Grade by what you did, and report the highest."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "This is the grade of the transfusion alone."
+            }
+          ],
+          "B": [
+            {
+              "text": "IIIb needs a general anaesthetic."
+            }
+          ],
+          "C": [
+            {
+              "text": "He did not need intensive care for a failing organ."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Clavien-Dindo classification (Ann Surg 2004, 2009)"
+          },
+          {
+            "source": "Bailey & Love 28e, Anaesthesia and pain relief; Postoperative care (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "audit"
+      ],
+      "teaches": [
+        "b-anp-clavien",
+        "b-anp-clavien-pearl"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-anp-mhsign",
+      "front": [
+        {
+          "text": "Earliest sign of malignant hyperthermia"
+        }
+      ],
+      "back": [
+        {
+          "text": "Rising end-tidal carbon dioxide despite more ventilation. Fever is late."
+        }
+      ],
+      "sourceBlockId": "b-anp-mh",
+      "kind": "manual",
+      "sourcePart": "r-first"
+    },
+    {
+      "id": "c-anp-mhrx",
+      "front": [
+        {
+          "text": "Malignant hyperthermia: drug and dose"
+        }
+      ],
+      "back": [
+        {
+          "text": "Dantrolene 2 to 2.5 mg/kg IV, repeated about every 10 minutes."
+        }
+      ],
+      "sourceBlockId": "b-anp-mh",
+      "kind": "manual",
+      "sourcePart": "r-treat"
+    },
+    {
+      "id": "c-anp-sug",
+      "front": [
+        {
+          "text": "Sugammadex straight after a large dose of rocuronium"
+        }
+      ],
+      "back": [
+        {
+          "text": "16 mg/kg."
+        }
+      ],
+      "sourceBlockId": "b-anp-drugs",
+      "kind": "manual",
+      "sourcePart": "r-roc"
+    },
+    {
+      "id": "c-anp-vagal",
+      "front": [
+        {
+          "text": "Slow heart rate as the abdomen is inflated"
+        }
+      ],
+      "back": [
+        {
+          "text": "Release the gas first, then atropine 0.6 mg."
+        }
+      ],
+      "sourceBlockId": "b-anp-pneumo",
+      "kind": "auto"
+    },
+    {
+      "id": "c-anp-anaph",
+      "front": [
+        {
+          "text": "Anaphylaxis in theatre: adrenaline dose for an adult"
+        }
+      ],
+      "back": [
+        {
+          "text": "50 micrograms IV if monitored, repeated; or 500 micrograms IM."
+        }
+      ],
+      "sourceBlockId": "b-anp-anaph",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anp-lig",
+      "front": [
+        {
+          "text": "Lignocaine maximum dose"
+        }
+      ],
+      "back": [
+        {
+          "text": "3 mg/kg plain (200 mg); 7 mg/kg with adrenaline (500 mg)."
+        }
+      ],
+      "sourceBlockId": "b-anp-la",
+      "kind": "manual",
+      "sourcePart": "r-lig"
+    },
+    {
+      "id": "c-anp-bup",
+      "front": [
+        {
+          "text": "Bupivacaine maximum dose"
+        }
+      ],
+      "back": [
+        {
+          "text": "2 mg/kg (150 mg). Never for a Bier block."
+        }
+      ],
+      "sourceBlockId": "b-anp-la",
+      "kind": "manual",
+      "sourcePart": "r-bup"
+    },
+    {
+      "id": "c-anp-lipid",
+      "front": [
+        {
+          "text": "Lipid rescue for local anaesthetic toxicity"
+        }
+      ],
+      "back": [
+        {
+          "text": "20% emulsion 1.5 mL/kg over 1 minute, then 15 mL/kg an hour; maximum 12 mL/kg."
+        }
+      ],
+      "sourceBlockId": "b-anp-last",
+      "kind": "manual",
+      "sourcePart": "i-lipid"
+    },
+    {
+      "id": "c-anp-cath",
+      "front": [
+        {
+          "text": "Epidural catheter removal after preventive enoxaparin"
+        }
+      ],
+      "back": [
+        {
+          "text": "12 hours after the last dose; next dose 4 hours after removal."
+        }
+      ],
+      "sourceBlockId": "b-anp-clot",
+      "kind": "manual",
+      "sourcePart": "r-lmwhp"
+    },
+    {
+      "id": "c-anp-pdph",
+      "front": [
+        {
+          "text": "Post-dural puncture headache"
+        }
+      ],
+      "back": [
+        {
+          "text": "Worse sitting, better flat, starts in 1 to 3 days. Epidural blood patch if severe or lasting."
+        }
+      ],
+      "sourceBlockId": "b-anp-neuro-comp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anp-pca",
+      "front": [
+        {
+          "text": "Morphine pump: usual setting"
+        }
+      ],
+      "back": [
+        {
+          "text": "1 mg, 5-minute lockout, no background infusion."
+        }
+      ],
+      "sourceBlockId": "b-anp-pca",
+      "kind": "auto"
+    },
+    {
+      "id": "c-anp-painup",
+      "front": [
+        {
+          "text": "Pain that suddenly needs more opioid"
+        }
+      ],
+      "back": [
+        {
+          "text": "A complication until you have examined the patient: leak, compartment syndrome, retention."
+        }
+      ],
+      "sourceBlockId": "b-anp-pain-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anp-atel",
+      "front": [
+        {
+          "text": "Does atelectasis cause fever?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No. They are both common on day 1, but reviews found no link."
+        }
+      ],
+      "sourceBlockId": "b-anp-atelect",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anp-early",
+      "front": [
+        {
+          "text": "Severe wound infection in the first 48 hours: which organisms?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Streptococcus pyogenes or clostridia. Look at the wound that night."
+        }
+      ],
+      "sourceBlockId": "b-anp-fever",
+      "kind": "manual",
+      "sourcePart": "r-d1"
+    },
+    {
+      "id": "c-anp-af",
+      "front": [
+        {
+          "text": "New atrial fibrillation after bowel surgery"
+        }
+      ],
+      "back": [
+        {
+          "text": "Look for a leak or sepsis. Correct potassium and magnesium, control the rate."
+        }
+      ],
+      "sourceBlockId": "b-anp-heart",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anp-aki",
+      "front": [
+        {
+          "text": "AKI by KDIGO"
+        }
+      ],
+      "back": [
+        {
+          "text": "Creatinine up 0.3 mg/dL in 48 hours, or 1.5 times baseline in 7 days, or urine below 0.5 mL/kg an hour for 6 hours."
+        }
+      ],
+      "sourceBlockId": "b-anp-kidney",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anp-apfel",
+      "front": [
+        {
+          "text": "Apfel score: four risks"
+        }
+      ],
+      "back": [
+        {
+          "text": "Female, non-smoker, past motion sickness or postoperative vomiting, postoperative opioids."
+        }
+      ],
+      "sourceBlockId": "b-anp-apfel",
+      "kind": "auto"
+    },
+    {
+      "id": "c-anp-4at",
+      "front": [
+        {
+          "text": "4AT score that suggests delirium"
+        }
+      ],
+      "back": [
+        {
+          "text": "4 or more."
+        }
+      ],
+      "sourceBlockId": "b-anp-delirium",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anp-cd3",
+      "front": [
+        {
+          "text": "Clavien-Dindo IIIa against IIIb"
+        }
+      ],
+      "back": [
+        {
+          "text": "Both need a procedure. a: no general anaesthetic. b: general anaesthetic."
+        }
+      ],
+      "sourceBlockId": "b-anp-clavien",
+      "kind": "manual",
+      "sourcePart": "r-g3"
+    },
+    {
+      "id": "c-anp-cd2",
+      "front": [
+        {
+          "text": "Blood transfusion after surgery: Clavien-Dindo grade"
+        }
+      ],
+      "back": [
+        {
+          "text": "II."
+        }
+      ],
+      "sourceBlockId": "b-anp-clavien",
+      "kind": "manual",
+      "sourcePart": "r-g2"
+    }
+  ]
+}

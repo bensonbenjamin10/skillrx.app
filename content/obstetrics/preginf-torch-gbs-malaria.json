@@ -1,0 +1,1636 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "williams-obstetrics-26e",
+    "order": 1,
+    "highYield": true,
+    "slug": "preginf-torch-gbs-malaria",
+    "title": "Infections in pregnancy: TORCH, varicella, parvovirus, GBS, malaria, dengue and vaccines",
+    "chapter": 67,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 24
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "TORCH",
+      "TORCH panel",
+      "Congenital infection",
+      "CMV in pregnancy",
+      "Toxoplasmosis in pregnancy",
+      "Chickenpox in pregnancy",
+      "Parvovirus B19 in pregnancy",
+      "Group B streptococcus",
+      "Malaria in pregnancy",
+      "Dengue in pregnancy",
+      "Vaccines in pregnancy",
+      "Listeria in pregnancy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "European Congenital Infection Initiative (ECCI) consensus on congenital CMV (2024)",
+      "RCOG Green-top Guideline 13: chickenpox in pregnancy (2015)",
+      "UKHSA guidelines: post-exposure prophylaxis for chickenpox and shingles",
+      "ACOG Committee Opinion 797: prevention of group B streptococcal early-onset disease (2020)",
+      "RCOG Green-top Guideline 36: group B streptococcal disease (2017)",
+      "WHO guidelines for malaria (2022 onwards)",
+      "National drug policy on malaria (NVBDCP, 2013)",
+      "WHO dengue guidelines (2009)",
+      "Indian Society of Critical Care Medicine: peripartum infections (2024)",
+      "ACOG Committee Opinion 741: maternal immunization (2018)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "reviewModel": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T11:56:22Z"
+  },
+  "warmup": [
+    "q-pi-torch",
+    "q-pi-mal"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pi-think",
+      "level": 1,
+      "text": "Think in weeks, and read the serology",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pi-weeks",
+      "content": [
+        {
+          "text": "For most infections in pregnancy two rules hold. "
+        },
+        {
+          "text": "The later she is infected, the more often the baby is infected. The earlier she is infected, the worse the damage.",
+          "bold": true
+        },
+        {
+          "text": " So the first questions are always: how many weeks was she, and is this her first infection or an old one? A first infection has no antibody to protect the baby."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pi-table",
+      "caption": "Which infection does what",
+      "rowHeaders": true,
+      "columns": [
+        "Infection",
+        "Weeks of highest harm",
+        "What it does to the baby",
+        "What helps"
+      ],
+      "rows": [
+        {
+          "id": "r-rubella",
+          "cells": [
+            "Rubella",
+            "Up to 90% affected in the first 12 weeks; about 1 in 5 at 13 to 16; rare after 20",
+            "Cataract, deafness, patent ductus",
+            "No treatment. Vaccine before pregnancy"
+          ]
+        },
+        {
+          "id": "r-cmv",
+          "cells": [
+            "CMV",
+            "First trimester; passes to about 1 in 3 after a first infection",
+            [
+              {
+                "text": "Deafness",
+                "bold": true
+              },
+              {
+                "text": ", small head, calcium around the ventricles"
+              }
+            ],
+            "Valaciclovir 8 g a day, early"
+          ]
+        },
+        {
+          "id": "r-toxo",
+          "cells": [
+            "Toxoplasma",
+            "Severe if early; passes to about 15% early, over 60% late",
+            "Chorioretinitis, hydrocephalus, scattered calcium",
+            "Spiramycin; pyrimethamine with sulfadiazine"
+          ]
+        },
+        {
+          "id": "r-vzv",
+          "cells": [
+            "Varicella",
+            "First 20 weeks: 1 to 2%. Around birth: severe newborn disease",
+            "Skin scars, short limbs, eye and brain defects",
+            "Aciclovir; immunoglobulin for the newborn"
+          ]
+        },
+        {
+          "id": "r-parvo",
+          "cells": [
+            "Parvovirus B19",
+            "Before 20 weeks",
+            [
+              {
+                "text": "Anaemia and hydrops",
+                "bold": true
+              },
+              {
+                "text": "; no malformations"
+              }
+            ],
+            "Intrauterine transfusion"
+          ]
+        },
+        {
+          "id": "r-zika",
+          "cells": [
+            "Zika",
+            "First trimester, but any time",
+            "Small collapsed head, joint contractures, eye scars",
+            "No treatment. Mosquito and condom protection"
+          ]
+        },
+        {
+          "id": "r-listeria",
+          "cells": [
+            "Listeria",
+            "Third trimester",
+            "Stillbirth, preterm birth, newborn sepsis",
+            "Ampicillin in high dose"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pi-torch-trap",
+      "title": "Where people go wrong: a \"TORCH panel\" after a miscarriage",
+      "content": [
+        {
+          "text": "A panel of IgM tests is ordered for miscarriage or as routine, one comes back positive, and a healthy pregnancy is ended. "
+        },
+        {
+          "text": "IgM alone never proves a recent infection.",
+          "bold": true
+        },
+        {
+          "text": " It can last for months, cross-reacts and is often falsely positive. Routine TORCH panels are not recommended. Test one infection, for one reason: a rash, contact, or a scan finding."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pi-sero",
+      "caption": "Reading IgG and IgM",
+      "rowHeaders": true,
+      "columns": [
+        "IgG",
+        "IgM",
+        "Meaning",
+        "Next step"
+      ],
+      "rows": [
+        {
+          "id": "r-nn",
+          "cells": [
+            "Negative",
+            "Negative",
+            "Never infected, and can be",
+            "After contact, repeat in 2 to 4 weeks"
+          ]
+        },
+        {
+          "id": "r-pn",
+          "cells": [
+            "Positive",
+            "Negative",
+            "Old infection or vaccine",
+            "Reassure. No repeat"
+          ]
+        },
+        {
+          "id": "r-pp",
+          "cells": [
+            "Positive",
+            "Positive",
+            "Recent, or old with lingering IgM",
+            [
+              {
+                "text": "IgG avidity",
+                "bold": true
+              },
+              {
+                "text": ". High avidity in the first 12 to 16 weeks: infection before conception. Low: possibly recent"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-np",
+          "cells": [
+            "Negative",
+            "Positive",
+            "Very early, or false",
+            "Repeat both in 2 weeks. If IgG stays negative, it was false"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pi-scanfind",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-bowel",
+          "text": "Bright bowel, small baby, large ventricles, calcium in the brain or liver, fluid in the belly, a big placenta: look for infection."
+        },
+        {
+          "id": "i-amnio",
+          "text": [
+            {
+              "text": "PCR on amniotic fluid shows whether the baby is infected. Do it "
+            },
+            {
+              "text": "after 18 weeks for toxoplasma, from 17 weeks for CMV, and well after the mother's infection",
+              "bold": true
+            },
+            {
+              "text": " (at least 4 weeks for toxoplasma, 8 weeks for CMV). Many centres still wait until 20 to 21 weeks for CMV. Too early gives a false negative."
+            }
+          ]
+        },
+        {
+          "id": "i-meaning",
+          "text": "A positive PCR means infected, not damaged. Scans and MRI at about 32 weeks show damage."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pi-torch",
+      "questionId": "q-pi-torch"
+    },
+    {
+      "type": "heading",
+      "id": "h-pi-virus",
+      "level": 1,
+      "text": "Rash, contact and the viruses",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-pi-cmv",
+      "content": [
+        {
+          "text": "CMV",
+          "bold": true
+        },
+        {
+          "text": " is the commonest infection passed to babies and the main non-genetic cause of childhood deafness. It comes from the urine and saliva of toddlers. In India over 90% of women are already immune, so most infected babies follow reactivation or a new strain, and screening mothers is not useful. When a first infection is proved around conception or in the first trimester, start "
+        },
+        {
+          "text": "valaciclovir 2 g four times a day",
+          "bold": true
+        },
+        {
+          "text": " as early as you can and continue until amniocentesis. One trial cut transmission from 30% to 11%. Check creatinine every 1 to 2 weeks and tell her to drink 2 litres a day: about 1% get kidney injury."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pi-rubella",
+      "content": [
+        {
+          "text": "Rubella",
+          "bold": true
+        },
+        {
+          "text": " in the first 12 weeks harms up to 90% of babies. A rash with rubella IgM needs avidity or a fourfold rise in IgG. No drug helps; she is counselled and may choose to end the pregnancy within the law. A woman without immunity gets the MR or MMR vaccine "
+        },
+        {
+          "text": "after birth",
+          "bold": true
+        },
+        {
+          "text": ", and it is safe with breastfeeding. A vaccine given by mistake in early pregnancy has never been shown to harm a baby and is no reason for termination."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pi-vzv-alg",
+      "title": "She has been near someone with chickenpox",
+      "nodes": [
+        {
+          "id": "n-imm",
+          "text": "Has she had chickenpox, shingles or 2 vaccine doses?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Immune. Reassure."
+            },
+            {
+              "label": "No or unsure",
+              "to": "n-igg"
+            }
+          ]
+        },
+        {
+          "id": "n-igg",
+          "text": "Real contact (same room 15 minutes, or face to face). Varicella IgG within 1 to 2 days?",
+          "branches": [
+            {
+              "label": "Positive",
+              "outcome": "Immune. Reassure."
+            },
+            {
+              "label": "Negative",
+              "to": "n-pep"
+            },
+            {
+              "label": "No test available",
+              "outcome": "Treat as not immune, and count from the day of contact."
+            }
+          ]
+        },
+        {
+          "id": "n-pep",
+          "text": "Not immune, with no rash yet. Which day after contact is it?",
+          "branches": [
+            {
+              "label": "Up to day 14",
+              "outcome": "Aciclovir 800 mg four times a day from day 7 to day 14 after contact. If it cannot be used: varicella-zoster immunoglobulin, best within 4 days and up to day 10. If she comes after day 7, start then and give 7 days. She is infectious from day 8 to 28."
+            },
+            {
+              "label": "Rash has appeared",
+              "outcome": "Immunoglobulin no longer helps. Aciclovir 800 mg five times a day for 7 days."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pi-vzv",
+      "content": [
+        {
+          "text": "Chickenpox in pregnancy",
+          "bold": true
+        },
+        {
+          "text": " can kill the mother through pneumonia, most of all in late pregnancy and in smokers. Give aciclovir 800 mg five times a day for 7 days if she is seen within 24 hours of the rash; before 20 weeks discuss it, as it is probably safe. "
+        },
+        {
+          "text": "Breathless, drowsy, bleeding or a dense rash: admit to an isolation room and give aciclovir 10 mg/kg IV every 8 hours.",
+          "bold": true
+        },
+        {
+          "text": " Scan 5 weeks later, or at 16 to 20 weeks. If you can, delay a planned birth until 7 days after the rash starts. A baby whose mother gets the rash from "
+        },
+        {
+          "text": "5 days before to 2 days after birth",
+          "bold": true
+        },
+        {
+          "text": " needs immunoglobulin at once. The UK (UKHSA) now acts on a wider window, 7 days before to 7 days after, and gives IV aciclovir as well."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pi-vzv",
+      "questionId": "q-pi-vzv"
+    },
+    {
+      "type": "text",
+      "id": "b-pi-parvo",
+      "content": [
+        {
+          "text": "Parvovirus B19",
+          "bold": true
+        },
+        {
+          "text": " (slapped cheek disease) stops the fetus from making red cells. Before 20 weeks about 1 in 10 such pregnancies is lost; hydrops follows in a few in 100, usually 2 to 8 weeks later. Test IgG and IgM after contact. If she is infected, measure the "
+        },
+        {
+          "text": "middle cerebral artery peak flow every 1 to 2 weeks for 8 to 12 weeks",
+          "bold": true
+        },
+        {
+          "text": ". A value above 1.5 multiples of the median means anaemia: send her to a centre that can transfuse the fetus. Survivors usually do well."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pi-zika",
+      "content": [
+        {
+          "text": "Zika",
+          "bold": true
+        },
+        {
+          "text": " gives an itchy rash, red eyes and mild fever, or nothing. India had outbreaks in Jaipur (2018), Kerala (2021) and Pune (2024). Test by PCR through ICMR laboratories. If confirmed, scan every 3 to 4 weeks for head growth and brain calcium, and examine the baby's head, eyes and hearing even if scans were normal. Condoms are needed for the whole pregnancy if her partner may be infected. "
+        },
+        {
+          "text": "Chikungunya",
+          "bold": true
+        },
+        {
+          "text": " around birth infects about half the babies: watch them for a week for fever, poor feeding and fits."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pi-parvo",
+      "questionId": "q-pi-parvo"
+    },
+    {
+      "type": "heading",
+      "id": "h-pi-bact",
+      "level": 1,
+      "text": "Toxoplasma, listeria and group B streptococcus",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pi-toxo",
+      "content": [
+        {
+          "text": "Toxoplasma",
+          "bold": true
+        },
+        {
+          "text": " comes from undercooked meat, unwashed vegetables, soil and cat litter. Most mothers feel nothing. Prove recent infection by avidity in a reference laboratory. Start "
+        },
+        {
+          "text": "spiramycin 1 g three times a day",
+          "bold": true
+        },
+        {
+          "text": " (3 million units each) at once if she was infected before about 18 weeks. If amniotic PCR is positive, or she was infected after 18 weeks, change to "
+        },
+        {
+          "text": "pyrimethamine 50 mg a day, sulfadiazine 50 mg/kg twice a day (maximum 4 g a day) and folinic acid 10 to 20 mg a day",
+          "bold": true
+        },
+        {
+          "text": ", with weekly blood counts. Never give pyrimethamine in the first trimester. The infected baby is treated for 12 months."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pi-toxo-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "6721cf5a15875e629a8a1e9a726227ae1069ccdeffc39798afdc165fa3743b02",
+        "width": 684,
+        "height": 211
+      },
+      "alt": "Three CT views of a child's head without contrast: axial, coronal and sagittal. White spots and streaks of calcium are scattered through the brain substance and near the ventricles. The ventricles are large and dark, and brain tissue is thin.",
+      "caption": "Congenital toxoplasmosis on CT: calcium scattered through the brain as well as beside the ventricles, large ventricles and lost brain tissue. CMV calcium keeps close to the ventricles. Head size does not always help: this baby had a small head, although toxoplasma is known for a large one.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Congenital toxoplasmosis: brain calcification and ventriculomegaly on CT (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13733621/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Biomedica 2026;46(4):525-9, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-pi-calc",
+      "content": [
+        {
+          "text": "Calcium in the baby's brain. "
+        },
+        {
+          "text": "Toxoplasma: scattered, with a large head from hydrocephalus. CMV: around the ventricles, with a small head.",
+          "bold": true
+        },
+        {
+          "text": " The picture overlaps, so confirm by PCR."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pi-listeria",
+      "content": [
+        {
+          "text": "Listeria",
+          "bold": true
+        },
+        {
+          "text": " grows in the fridge: raw milk and its cheese, paneer from raw milk, cut fruit, cold meat. The mother has fever, backache and aches that pass for flu, and the baby may die. "
+        },
+        {
+          "text": "Take blood cultures from any pregnant woman with fever and no cause, before antibiotics.",
+          "bold": true
+        },
+        {
+          "text": " If listeria is likely, give ampicillin 2 g IV every 4 hours for at least 14 days, often with gentamicin. No cephalosporin works. Penicillin allergy: co-trimoxazole after the first trimester, or desensitise."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pi-gbs",
+      "content": [
+        {
+          "text": "Group B streptococcus",
+          "bold": true
+        },
+        {
+          "text": " lives in the bowel and vagina of 10 to 30% of pregnant women; in a study in Vellore it was 20%. It is harmless there, but at birth it can give the baby sepsis, pneumonia and meningitis, usually on day 1. Antibiotics before labour do not clear it for good. "
+        },
+        {
+          "text": "They must run during labour, starting at least 4 hours before birth.",
+          "bold": true
+        },
+        {
+          "text": " They prevent early disease, not the late form (after day 6)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pi-listeria",
+      "questionId": "q-pi-listeria"
+    },
+    {
+      "type": "table",
+      "id": "b-pi-gbs-who",
+      "caption": "Who gets antibiotics in labour",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "US (ACOG 2020)",
+        "UK (RCOG 2017)"
+      ],
+      "rows": [
+        {
+          "id": "r-screen",
+          "cells": [
+            "Routine swab?",
+            "Yes: vagina and rectum, at 36 weeks to 37 weeks 6 days",
+            "No. By risk factors; a swab is offered if GBS was found in an earlier pregnancy"
+          ]
+        },
+        {
+          "id": "r-always",
+          "cells": [
+            "Always treat",
+            [
+              {
+                "text": "Earlier baby with GBS disease; GBS in the urine in this pregnancy",
+                "bold": true
+              },
+              {
+                "text": "; positive swab"
+              }
+            ],
+            "The same"
+          ]
+        },
+        {
+          "id": "r-risk",
+          "cells": [
+            "Status not known",
+            "Labour before 37 weeks, membranes ruptured 18 hours or more, or fever of 38°C or more",
+            "Any preterm labour; fever of 38°C or more (broad cover)"
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            "Not needed",
+            "Planned caesarean before labour with membranes intact",
+            "The same"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pi-gbs-dose",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pen",
+          "text": "Benzylpenicillin 5 million units IV, then 2.5 to 3 million units every 4 hours until birth."
+        },
+        {
+          "id": "i-amp",
+          "text": "Or ampicillin 2 g IV, then 1 g every 4 hours."
+        },
+        {
+          "id": "i-low",
+          "text": "Mild penicillin allergy: cefazolin 2 g IV, then 1 g every 8 hours."
+        },
+        {
+          "id": "i-high",
+          "text": [
+            {
+              "text": "Severe allergy: clindamycin 900 mg IV every 8 hours "
+            },
+            {
+              "text": "only if the strain is sensitive",
+              "bold": true
+            },
+            {
+              "text": "; if not, vancomycin 20 mg/kg every 8 hours (maximum 2 g a dose)."
+            }
+          ]
+        },
+        {
+          "id": "i-fever",
+          "text": "Fever in labour: treat as intra-amniotic infection, with ampicillin and gentamicin, which also covers GBS."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-pi-tropical",
+      "level": 1,
+      "text": "Malaria and dengue",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pi-mal",
+      "content": [
+        {
+          "text": "Falciparum sticks in the placenta, so the blood film can be negative while the placenta is full. The mother gets severe anaemia, "
+        },
+        {
+          "text": "low glucose",
+          "bold": true
+        },
+        {
+          "text": " and lung oedema; the baby is miscarried, stillborn, early or small. Test every pregnant woman with fever in or from an endemic area, by film and rapid test, and repeat after 12 to 24 hours if negative. If it stays negative, look for an eschar: scrub typhus is treated with azithromycin in pregnancy. Admit falciparum in pregnancy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pi-gbs",
+      "questionId": "q-pi-gbs"
+    },
+    {
+      "type": "table",
+      "id": "b-pi-mal-rx",
+      "caption": "Malaria treatment by trimester",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "India (national drug policy)",
+        "WHO"
+      ],
+      "rows": [
+        {
+          "id": "r-f1",
+          "cells": [
+            "Falciparum, first trimester",
+            [
+              {
+                "text": "Oral quinine 10 mg/kg (salt) three times a day for 7 days.",
+                "bold": true
+              },
+              {
+                "text": " No artemisinin combination"
+              }
+            ],
+            [
+              {
+                "text": "Artemether-lumefantrine",
+                "bold": true
+              },
+              {
+                "text": " for 3 days (since 2022)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f23",
+          "cells": [
+            "Falciparum, second and third",
+            "Artesunate for 3 days with sulfadoxine-pyrimethamine on day 1. North-east: artemether-lumefantrine 80/480 mg twice a day for 3 days with fatty food",
+            "Any recommended artemisinin combination"
+          ]
+        },
+        {
+          "id": "r-vivax",
+          "cells": [
+            "Vivax, any trimester",
+            "Chloroquine 25 mg/kg base over 3 days (600, 600, 300 mg)",
+            "The same where chloroquine still works"
+          ]
+        },
+        {
+          "id": "r-severe",
+          "cells": [
+            "Severe malaria, any trimester",
+            [
+              {
+                "text": "Artesunate 2.4 mg/kg IV at 0, 12 and 24 hours, then daily.",
+                "bold": true
+              },
+              {
+                "text": " Do not wait to choose"
+              }
+            ],
+            "The same"
+          ]
+        },
+        {
+          "id": "r-pq",
+          "cells": [
+            "Primaquine, tafenoquine",
+            [
+              {
+                "text": "Never in pregnancy",
+                "bold": true
+              }
+            ],
+            "Never in pregnancy"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pi-mal-india",
+      "content": [
+        {
+          "text": "India and WHO differ in the first trimester. The national policy gives quinine, and the 2025 training module for health workers still says no artemisinin combination in the first 3 months. WHO changed in 2022, because artemether-lumefantrine did no more harm than quinine and women finish it. Indian researchers have asked for the same change. Until then: follow the policy, but "
+        },
+        {
+          "text": "use artemether-lumefantrine if quinine is not at hand or not tolerated, and write down why",
+          "bold": true
+        },
+        {
+          "text": ". Quinine causes low glucose: feed her and check the glucose. After vivax, give chloroquine 300 mg base once a week until birth and through breastfeeding, then test G6PD and give primaquine."
+        }
+      ],
+      "sources": [
+        "National drug policy on malaria (NVBDCP, 2013)",
+        "NCVBDC malaria training module for MPHW (2025)",
+        "WHO guidelines for malaria (2022)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pi-mal",
+      "questionId": "q-pi-mal"
+    },
+    {
+      "type": "text",
+      "id": "b-pi-dengue",
+      "content": [
+        {
+          "text": "Dengue",
+          "bold": true
+        },
+        {
+          "text": " is easily missed because pregnancy already lowers haematocrit, platelets and blood pressure and raises the pulse. Compare with her own booking values. A pooled analysis of 35 studies found stillbirth about 2.7 times as likely. Admit with any warning sign: abdominal pain, repeated vomiting, bleeding, drowsiness, or a rising haematocrit with falling platelets. Paracetamol only: "
+        },
+        {
+          "text": "no NSAID, and stop low-dose aspirin",
+          "bold": true
+        },
+        {
+          "text": ". Measured crystalloid, with no overload once leaking stops."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pi-dengue-birth",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-delay",
+          "text": "Avoid induction and planned caesarean in the critical phase, usually days 3 to 7. Wait for the platelets if mother and baby allow."
+        },
+        {
+          "id": "i-labour",
+          "text": "If labour comes: vaginal birth where possible, blood and platelets ready, and no intramuscular injections. For a caesarean, general anaesthesia is usually safer than a spinal (Indian critical care society, 2024). No platelet cut-off has been set for a spinal in dengue; the general obstetric one is 70,000/microlitre or more (SOAP)."
+        },
+        {
+          "id": "i-platelet",
+          "text": "Give platelets for bleeding or for surgery (aim for 50,000/microlitre or more), not for a number alone."
+        },
+        {
+          "id": "i-hellp",
+          "text": "Low platelets with raised enzymes may be HELLP. Hypertension and protein in the urine point to HELLP; fever and leakage to dengue. Both can be there."
+        },
+        {
+          "id": "i-baby",
+          "text": "Mother ill in the last 10 days: watch the baby for a week for fever and low platelets."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-pi-vacc",
+      "level": 1,
+      "text": "Vaccines and simple protection",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-pi-vacc",
+      "caption": "Vaccines in pregnancy",
+      "rowHeaders": true,
+      "columns": [
+        "Vaccine",
+        "When",
+        "Remember"
+      ],
+      "rows": [
+        {
+          "id": "r-td",
+          "cells": [
+            "Td (India, replaced TT)",
+            "At booking and 4 weeks later",
+            "One booster if she had 2 doses in a pregnancy within 3 years"
+          ]
+        },
+        {
+          "id": "r-tdap",
+          "cells": [
+            "Tdap",
+            "27 to 36 weeks, in every pregnancy",
+            "For whooping cough in the baby. Can replace one Td dose"
+          ]
+        },
+        {
+          "id": "r-flu",
+          "cells": [
+            "Influenza, inactivated",
+            "Any trimester, before or in season",
+            "Never the nasal live vaccine"
+          ]
+        },
+        {
+          "id": "r-rsv",
+          "cells": [
+            "RSV (bivalent, not adjuvanted)",
+            "US 32 to 36 weeks 6 days; UK from 28 weeks",
+            "Where licensed. Not needed if the baby will have nirsevimab"
+          ]
+        },
+        {
+          "id": "r-need",
+          "cells": [
+            "Hepatitis B, rabies, COVID-19, meningococcal",
+            "When there is a reason",
+            [
+              {
+                "text": "Rabies vaccine and immunoglobulin are never withheld",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-live",
+          "cells": [
+            "MMR, varicella, live nasal flu",
+            [
+              {
+                "text": "Not in pregnancy",
+                "bold": true
+              }
+            ],
+            "Give after birth; avoid pregnancy for 1 month"
+          ]
+        },
+        {
+          "id": "r-hpv",
+          "cells": [
+            "HPV",
+            "Wait until after birth",
+            "A dose by mistake is harmless"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pi-dengue",
+      "questionId": "q-pi-dengue"
+    },
+    {
+      "type": "pearl",
+      "id": "b-pi-flu",
+      "content": [
+        {
+          "text": "A pregnant woman with influenza is at high risk. Give "
+        },
+        {
+          "text": "oseltamivir 75 mg twice a day for 5 days on suspicion",
+          "bold": true
+        },
+        {
+          "text": ", in any trimester, without waiting for a test and even after 48 hours."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pi-protect",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-hands",
+          "text": "Wash hands after toddlers' nappies and saliva. Do not share their spoon."
+        },
+        {
+          "id": "i-food",
+          "text": "Boil milk. Cook meat through. Wash fruit and salad. No raw-milk paneer or street-cut fruit."
+        },
+        {
+          "id": "i-cat",
+          "text": "Gloves for gardening; someone else empties the cat litter each day."
+        },
+        {
+          "id": "i-net",
+          "text": "Insecticide-treated net, long sleeves and DEET repellent, day and night."
+        },
+        {
+          "id": "i-before",
+          "text": [
+            {
+              "text": "Before pregnancy",
+              "bold": true
+            },
+            {
+              "text": ": two doses of MR or MMR and of varicella vaccine if not immune."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pi-vacc",
+      "questionId": "q-pi-vacc"
+    },
+    {
+      "type": "summary",
+      "id": "b-pi-summary",
+      "points": [
+        {
+          "id": "p-igm",
+          "text": "IgM alone proves nothing. Ask for avidity. No routine TORCH panel."
+        },
+        {
+          "id": "p-cmv",
+          "text": "CMV: deafness; valaciclovir 8 g a day after a first infection in the first trimester."
+        },
+        {
+          "id": "p-vzv",
+          "text": "Chickenpox contact, not immune: aciclovir from day 7 to 14. Mother's rash 5 days before to 2 days after birth: immunoglobulin for the baby."
+        },
+        {
+          "id": "p-parvo",
+          "text": "Parvovirus: middle cerebral Doppler for 8 to 12 weeks."
+        },
+        {
+          "id": "p-toxo",
+          "text": "Toxoplasma: spiramycin early; pyrimethamine and sulfadiazine once the baby is infected."
+        },
+        {
+          "id": "p-gbs",
+          "text": "GBS: penicillin in labour, 4 hours or more before birth."
+        },
+        {
+          "id": "p-mal",
+          "text": "Malaria: quinine in the first trimester in India, artemether-lumefantrine by WHO; IV artesunate if severe, any week; never primaquine."
+        },
+        {
+          "id": "p-vacc",
+          "text": "Td, Tdap, influenza: yes. Live vaccines: after birth."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pi-torch",
+      "stem": "A healthy woman at 9 weeks had a \"TORCH panel\" after one earlier miscarriage. Toxoplasma IgM and IgG are positive. She has been told to end the pregnancy. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Termination, because the first trimester carries the worst damage"
+        },
+        {
+          "key": "B",
+          "text": "Pyrimethamine and sulfadiazine now"
+        },
+        {
+          "key": "C",
+          "text": "IgG avidity in a reference laboratory"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the whole panel each month"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Early infection is the most harmful, so a positive IgM at 9 weeks looks like a disaster.",
+          "B": "It is the well-known treatment for toxoplasmosis.",
+          "D": "Repeating a test feels careful."
+        },
+        "whyRight": "IgM can stay positive for months or years. High avidity means the infection is at least 3 to 4 months old, so it came before this pregnancy and the baby is not at risk. The panel should not have been sent for one miscarriage.",
+        "memoryCues": [
+          "IgM asks the question, avidity answers it."
+        ],
+        "allOptions": {
+          "A": "No recent infection has been shown.",
+          "B": "Pyrimethamine is not given in the first trimester, and the diagnosis is unproved.",
+          "C": "Correct: high avidity at 9 weeks puts the infection before conception.",
+          "D": "More false positives and more fear."
+        },
+        "references": [
+          {
+            "source": "Toxoplasma gondii in pregnancy: German working group recommendations (2023)"
+          },
+          {
+            "source": "Williams Obstetrics 26e, Infectious Diseases"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "toxoplasmosis",
+        "serology"
+      ],
+      "teaches": [
+        "b-pi-sero",
+        "b-pi-torch-trap"
+      ]
+    },
+    {
+      "id": "q-pi-vzv",
+      "stem": "A woman at 24 weeks sat for an hour beside her niece, who came out in chickenpox the next day. She has never had it, and her varicella IgG is negative. It is day 3 after contact and she is well. What do you give?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Aciclovir 800 mg four times a day from day 7 to day 14 after contact"
+        },
+        {
+          "key": "B",
+          "text": "Varicella vaccine today"
+        },
+        {
+          "key": "C",
+          "text": "Nothing until a rash appears"
+        },
+        {
+          "key": "D",
+          "text": "Rubella immunoglobulin"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Vaccination after contact works in healthy non-pregnant adults.",
+          "C": "Most adults recover, and treatment of a rash does work if given early.",
+          "D": "The idea of immunoglobulin after contact is right for varicella itself."
+        },
+        "whyRight": "She is not immune and the contact was real. Oral aciclovir from day 7 is now preferred to immunoglobulin, which is scarce; immunoglobulin up to day 10 remains the alternative. She should stay away from other pregnant women from day 8 to day 28.",
+        "memoryCues": [
+          "Contact day 0, tablets day 7."
+        ],
+        "allOptions": {
+          "A": "Correct: the current UK advice at any stage of pregnancy.",
+          "B": "A live vaccine, not given in pregnancy.",
+          "C": "Misses the chance to prevent pneumonia.",
+          "D": "The wrong virus, and not effective."
+        },
+        "references": [
+          {
+            "source": "UKHSA guidelines: post-exposure prophylaxis for chickenpox and shingles"
+          },
+          {
+            "source": "RCOG Green-top Guideline 13: chickenpox in pregnancy (2015)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "varicella",
+        "prophylaxis"
+      ],
+      "teaches": [
+        "b-pi-vzv-alg"
+      ]
+    },
+    {
+      "id": "q-pi-parvo",
+      "stem": "A schoolteacher at 17 weeks has a proven parvovirus B19 infection. The scan today is normal. What follow-up does she need?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Termination for the risk of malformation"
+        },
+        {
+          "key": "B",
+          "text": "One scan at 32 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Aciclovir for 7 days"
+        },
+        {
+          "key": "D",
+          "text": "Middle cerebral artery Doppler every 1 to 2 weeks for 8 to 12 weeks"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Rubella also gives a rash from schoolchildren, and there the malformation risk is high.",
+          "B": "A normal scan is comforting, and 32 weeks is a usual growth scan date.",
+          "C": "Aciclovir is the right answer for chickenpox."
+        },
+        "whyRight": "The virus kills red cell precursors. Peak flow above 1.5 multiples of the median predicts anaemia, and intrauterine transfusion saves most of these babies.",
+        "memoryCues": [
+          "Parvo: pale, not deformed. Doppler the brain artery."
+        ],
+        "allOptions": {
+          "A": "Parvovirus does not cause malformations.",
+          "B": "Hydrops usually appears 2 to 8 weeks after infection, so this is far too late.",
+          "C": "No antiviral works against parvovirus.",
+          "D": "Correct: it finds fetal anaemia before hydrops."
+        },
+        "references": [
+          {
+            "source": "SOGC guideline 316: parvovirus B19 infection in pregnancy (2014)"
+          },
+          {
+            "source": "Williams Obstetrics 26e, Infectious Diseases"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "parvovirus",
+        "hydrops"
+      ],
+      "teaches": [
+        "b-pi-parvo",
+        "b-pi-table"
+      ]
+    },
+    {
+      "id": "q-pi-listeria",
+      "stem": "A woman at 30 weeks has had fever and back pain for 2 days. Urine is clear and malaria and dengue tests are negative. She eats paneer made from raw milk. Blood culture is growing gram-positive rods. Which antibiotic?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ceftriaxone"
+        },
+        {
+          "key": "B",
+          "text": "Ampicillin 2 g IV every 4 hours"
+        },
+        {
+          "key": "C",
+          "text": "None: these are skin contaminants"
+        },
+        {
+          "key": "D",
+          "text": "Azithromycin"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the usual first choice for fever in pregnancy on Indian wards.",
+          "C": "Laboratories often report them as diphtheroids.",
+          "D": "It is a familiar and safe choice in pregnancy."
+        },
+        "whyRight": "Unexplained fever in the third trimester with gram-positive rods is listeriosis. High-dose ampicillin crosses to the fetus. Tell the paediatrician, and send the placenta and cord blood for culture if she delivers.",
+        "memoryCues": [
+          "Fever, fridge food, rods: ampicillin."
+        ],
+        "allOptions": {
+          "A": "No cephalosporin kills listeria.",
+          "B": "Correct: for at least 14 days, often with gentamicin.",
+          "C": "Gram-positive rods in a pregnant woman are listeria until proved otherwise.",
+          "D": "Not reliable for listeria."
+        },
+        "references": [
+          {
+            "source": "ACOG Committee Opinion 614: Listeria exposure in pregnancy (2014)"
+          },
+          {
+            "source": "Williams Obstetrics 26e, Infectious Diseases"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "listeria",
+        "fever"
+      ],
+      "teaches": [
+        "b-pi-listeria"
+      ]
+    },
+    {
+      "id": "q-pi-gbs",
+      "stem": "A woman at 39 weeks is in early labour. Her swab this time was negative for GBS, but her first baby had GBS meningitis on day 1. She has no allergy. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing, as the swab is negative"
+        },
+        {
+          "key": "B",
+          "text": "Oral amoxicillin until birth"
+        },
+        {
+          "key": "C",
+          "text": "Benzylpenicillin 5 million units IV now, then 2.5 to 3 million units every 4 hours"
+        },
+        {
+          "key": "D",
+          "text": "Caesarean to avoid the vagina"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A negative result within 5 weeks is usually reliable, and for other women it settles the question.",
+          "B": "It is simple and covers GBS in the laboratory.",
+          "D": "The baby meets the bacteria in the birth canal, so avoiding it seems logical."
+        },
+        "whyRight": "Two histories override any swab: an earlier baby with invasive GBS disease, and GBS in the urine in this pregnancy. Treatment works best when it starts at least 4 hours before birth.",
+        "memoryCues": [
+          "Past baby or present urine: always penicillin."
+        ],
+        "allOptions": {
+          "A": "An earlier affected baby means treatment whatever the swab shows.",
+          "B": "Oral drugs do not reach the baby well enough.",
+          "C": "Correct: started early in labour.",
+          "D": "Not a reason for caesarean. Antibiotics in labour are the prevention."
+        },
+        "references": [
+          {
+            "source": "ACOG Committee Opinion 797: prevention of group B streptococcal early-onset disease (2020)"
+          },
+          {
+            "source": "RCOG Green-top Guideline 36: group B streptococcal disease (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "GBS",
+        "intrapartum prophylaxis"
+      ],
+      "teaches": [
+        "b-pi-gbs-who",
+        "b-pi-gbs-dose"
+      ]
+    },
+    {
+      "id": "q-pi-mal",
+      "stem": "A woman at 10 weeks in Odisha has fever, is drowsy and has fitted once. Falciparum is seen on the film, and glucose is 42 mg/dL. After correcting the glucose, what is the drug of choice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral quinine for 7 days"
+        },
+        {
+          "key": "B",
+          "text": "Artesunate 2.4 mg/kg IV"
+        },
+        {
+          "key": "C",
+          "text": "Chloroquine by nasogastric tube"
+        },
+        {
+          "key": "D",
+          "text": "Artemether-lumefantrine tablets"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The Indian policy says quinine in the first trimester. That is for women who are not severely ill.",
+          "C": "Chloroquine is known to be the safe antimalarial of pregnancy.",
+          "D": "WHO recommends it in the first trimester, for uncomplicated disease only."
+        },
+        "whyRight": "Severe malaria threatens her life, and IV artesunate saves more lives than quinine. The first trimester is not a reason to wait. Check glucose at least every 4 hours and keep fluids strict.",
+        "memoryCues": [
+          "Severe is artesunate, whatever the week."
+        ],
+        "allOptions": {
+          "A": "For uncomplicated falciparum in the first trimester. She cannot swallow, and quinine lowers glucose.",
+          "B": "Correct: for severe malaria in every trimester.",
+          "C": "Falciparum is resistant to it.",
+          "D": "An oral drug is not for severe malaria."
+        },
+        "references": [
+          {
+            "source": "WHO guidelines for malaria (2022 onwards)"
+          },
+          {
+            "source": "National drug policy on malaria (NVBDCP, 2013)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "malaria",
+        "artesunate"
+      ],
+      "teaches": [
+        "b-pi-mal-rx",
+        "b-pi-mal"
+      ]
+    },
+    {
+      "id": "q-pi-dengue",
+      "stem": "A woman at 37 weeks is on day 5 of dengue. Platelets are 38,000/microlitre, haematocrit has risen from 33 to 40% and she has abdominal pain. She has a caesarean booked for tomorrow because of a previous caesarean. She is not in labour, and the CTG is normal. What is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Go ahead with the caesarean before platelets fall further"
+        },
+        {
+          "key": "B",
+          "text": "Transfuse platelets to 100,000, then operate"
+        },
+        {
+          "key": "C",
+          "text": "Give diclofenac for pain and review tomorrow"
+        },
+        {
+          "key": "D",
+          "text": "Postpone, admit to high-dependency care, give measured crystalloid and repeat the haematocrit every few hours"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It seems wise to operate before things get worse.",
+          "B": "A low number begs to be corrected.",
+          "C": "Fever and pain relief is what she asks for."
+        },
+        "whyRight": "Day 5 with a rising haematocrit is the leaking phase. Unless mother or baby is in danger, wait 2 to 3 days until leakage stops and platelets rise. Blood should be ready in case labour starts.",
+        "memoryCues": [
+          "In the critical phase, hold the knife."
+        ],
+        "allOptions": {
+          "A": "Surgery during leakage and falling platelets risks shock and heavy bleeding.",
+          "B": "Transfused platelets are destroyed quickly, and volume adds to fluid overload.",
+          "C": "NSAIDs increase bleeding. The pain is a warning sign.",
+          "D": "Correct: birth is safer after the critical phase."
+        },
+        "references": [
+          {
+            "source": "WHO dengue guidelines (2009)"
+          },
+          {
+            "source": "National guidelines for clinical management of dengue fever (NVBDCP, 2015)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "dengue",
+        "timing of birth"
+      ],
+      "teaches": [
+        "b-pi-dengue-birth",
+        "b-pi-dengue"
+      ]
+    },
+    {
+      "id": "q-pi-vacc",
+      "stem": "A woman at 15 weeks was bitten by a stray dog an hour ago, with a deep bleeding wound on the leg. She was given MR vaccine 6 weeks before she knew she was pregnant. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Full rabies treatment now, and no action about the MR vaccine"
+        },
+        {
+          "key": "B",
+          "text": "Rabies vaccine after the baby is born"
+        },
+        {
+          "key": "C",
+          "text": "Rabies vaccine now, but no immunoglobulin"
+        },
+        {
+          "key": "D",
+          "text": "Rabies treatment, and termination for the MR vaccine"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Vaccines are often put off in pregnancy.",
+          "C": "Immunoglobulin is a blood product, and people hesitate to give it in pregnancy.",
+          "D": "The vaccine is live and is avoided in pregnancy, so an accident sounds dangerous."
+        },
+        "whyRight": "Wash the wound with soap and water for 15 minutes, then give rabies vaccine with immunoglobulin into and around the wound. Pregnancy changes nothing. Mistaken MR vaccine in early pregnancy needs reassurance only.",
+        "memoryCues": [
+          "Rabies: never wait. MR by mistake: never terminate."
+        ],
+        "allOptions": {
+          "A": "Correct: rabies is always fatal, and accidental MR vaccine has not harmed babies.",
+          "B": "Rabies would kill her long before.",
+          "C": "A deep bleeding bite needs both.",
+          "D": "No case of congenital rubella syndrome from the vaccine has been shown."
+        },
+        "references": [
+          {
+            "source": "WHO position paper: rabies vaccines (2018)"
+          },
+          {
+            "source": "National Rabies Control Programme, India"
+          },
+          {
+            "source": "WHO position paper: rubella vaccines (2020)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "rabies",
+        "MR vaccine"
+      ],
+      "teaches": [
+        "b-pi-vacc",
+        "b-pi-rubella"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pi-rule",
+      "front": "Fetal infection: how do weeks change risk and damage?",
+      "back": "Later: passes more often. Earlier: worse damage.",
+      "sourceBlockId": "b-pi-weeks",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pi-avidity",
+      "front": "IgM and IgG both positive in early pregnancy. Next test?",
+      "back": "IgG avidity. High means infection before conception.",
+      "sourceBlockId": "b-pi-sero",
+      "kind": "manual",
+      "sourcePart": "r-pp"
+    },
+    {
+      "id": "c-pi-amnio",
+      "front": "When is amniotic PCR reliable for CMV?",
+      "back": "From 17 weeks (many centres wait for 20 to 21), and at least 8 weeks after the mother's infection.",
+      "sourceBlockId": "b-pi-scanfind",
+      "kind": "manual",
+      "sourcePart": "i-amnio"
+    },
+    {
+      "id": "c-pi-cmv",
+      "front": "First CMV infection in the first trimester: drug and dose?",
+      "back": "Valaciclovir 2 g four times a day until amniocentesis. Watch the creatinine.",
+      "sourceBlockId": "b-pi-cmv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pi-vzv-baby",
+      "front": "Mother's chickenpox rash: when does the newborn need immunoglobulin?",
+      "back": "Rash from 5 days before to 2 days after birth. UK: 7 days before to 7 days after, with IV aciclovir too.",
+      "sourceBlockId": "b-pi-vzv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pi-vzv-pep",
+      "front": "Non-immune pregnant woman exposed to chickenpox?",
+      "back": "Aciclovir 800 mg four times a day from day 7 to 14 after contact; or immunoglobulin up to day 10.",
+      "sourceBlockId": "b-pi-vzv-alg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pi-parvo",
+      "front": "Parvovirus in pregnancy: what do you measure?",
+      "back": "Middle cerebral artery peak flow every 1 to 2 weeks for 8 to 12 weeks. Above 1.5 MoM: anaemia.",
+      "sourceBlockId": "b-pi-parvo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pi-calc",
+      "front": "Brain calcium: toxoplasma or CMV?",
+      "back": "Toxoplasma: scattered, hydrocephalus. CMV: around the ventricles, small head.",
+      "sourceBlockId": "b-pi-calc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pi-toxo",
+      "front": "Toxoplasma at 12 weeks, baby not known to be infected?",
+      "back": "Spiramycin 1 g three times a day.",
+      "sourceBlockId": "b-pi-toxo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pi-listeria",
+      "front": "Antibiotic for listeria in pregnancy?",
+      "back": "Ampicillin 2 g IV every 4 hours, 14 days or more. Never a cephalosporin.",
+      "sourceBlockId": "b-pi-listeria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pi-gbs-always",
+      "front": "GBS: who is treated in labour whatever the swab shows?",
+      "back": "Earlier baby with GBS disease, or GBS in the urine in this pregnancy.",
+      "sourceBlockId": "b-pi-gbs-who",
+      "kind": "manual",
+      "sourcePart": "r-always"
+    },
+    {
+      "id": "c-pi-gbs-dose",
+      "front": "GBS penicillin dose in labour?",
+      "back": "5 million units IV, then 2.5 to 3 million units every 4 hours.",
+      "sourceBlockId": "b-pi-gbs-dose",
+      "kind": "manual",
+      "sourcePart": "i-pen"
+    },
+    {
+      "id": "c-pi-mal1",
+      "front": "Uncomplicated falciparum in the first trimester: India and WHO?",
+      "back": "India: oral quinine for 7 days. WHO since 2022: artemether-lumefantrine.",
+      "sourceBlockId": "b-pi-mal-rx",
+      "kind": "manual",
+      "sourcePart": "r-f1"
+    },
+    {
+      "id": "c-pi-malsev",
+      "front": "Severe malaria at 8 weeks?",
+      "back": "IV artesunate 2.4 mg/kg at 0, 12, 24 hours, then daily.",
+      "sourceBlockId": "b-pi-mal-rx",
+      "kind": "manual",
+      "sourcePart": "r-severe"
+    },
+    {
+      "id": "c-pi-vivax",
+      "front": "Vivax in pregnancy: after chloroquine?",
+      "back": "Chloroquine 300 mg base weekly until birth and through breastfeeding; then G6PD test and primaquine.",
+      "sourceBlockId": "b-pi-mal-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pi-dengue",
+      "front": "Dengue near term: planned birth?",
+      "back": "Avoid it in the critical phase, about days 3 to 7.",
+      "sourceBlockId": "b-pi-dengue-birth",
+      "kind": "manual",
+      "sourcePart": "i-delay"
+    },
+    {
+      "id": "c-pi-live",
+      "front": "Vaccines not given in pregnancy?",
+      "back": "MMR or MR, varicella, live nasal influenza. HPV waits too.",
+      "sourceBlockId": "b-pi-vacc",
+      "kind": "manual",
+      "sourcePart": "r-live"
+    }
+  ]
+}

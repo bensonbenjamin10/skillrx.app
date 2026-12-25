@@ -1,0 +1,2133 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "thorax-lung-cancer-empyema-drain",
+    "title": "Chest surgery: lung cancer resection, drains, empyema, infected lung and the mediastinum",
+    "book": "bailey-love-28e",
+    "chapter": 60,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 34
+      },
+      {
+        "segment": "practice",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 30
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "Lobectomy",
+      "VATS",
+      "Intercostal drain",
+      "ICD insertion",
+      "Decortication",
+      "Empyema thoracis",
+      "Bronchopleural fistula",
+      "Thymoma",
+      "Pulmonary hydatid cyst",
+      "Pectus excavatum",
+      "Pancoast tumour",
+      "Haemoptysis surgery"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ACCP guideline on fitness for lung cancer resection (2013)",
+      "IASLC TNM classification, 9th edition (2024)",
+      "ERAS and ESTS guideline on lung surgery (2019)",
+      "BTS guideline on pleural disease (2023)",
+      "AATS consensus guideline on empyema (2017)",
+      "WHO consolidated guidelines on tuberculosis, drug-resistant TB treatment",
+      "WHO guidelines on cystic echinococcosis (2025)",
+      "MGTX trial of thymectomy in myasthenia gravis (2016)",
+      "ESMO guideline on thymic epithelial tumours (2015)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T19:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-tx-ppo",
+    "q-tx-stage3"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tx-lungca",
+      "level": 1,
+      "text": "Lung cancer: can it come out, and can the patient take it?",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-tx-anat",
+      "content": [
+        {
+          "text": "The right lung has three lobes and ten segments; the left has two lobes and eight or nine. For fitness sums count "
+        },
+        {
+          "text": "19 working segments",
+          "bold": true
+        },
+        {
+          "text": ": right upper 3, middle 2, right lower 5, left upper 5, left lower 4. At the hilum the "
+        },
+        {
+          "text": "vein lies in front, then artery, then bronchus",
+          "bold": true
+        },
+        {
+          "text": " from front to back. The "
+        },
+        {
+          "text": "phrenic nerve runs in front of the hilum and the vagus behind it",
+          "bold": true
+        },
+        {
+          "text": ". The left recurrent laryngeal nerve hooks under the aortic arch, where nodes at stations 4L and 5 are cleared. The right main bronchus is wider and more vertical, so foreign bodies go there."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tx-stage",
+      "content": [
+        {
+          "text": "Two questions come first: "
+        },
+        {
+          "text": "is it resectable, and is the patient operable?",
+          "bold": true
+        },
+        {
+          "text": " Staging needs contrast CT, "
+        },
+        {
+          "text": "PET-CT",
+          "bold": true
+        },
+        {
+          "text": ", brain MRI for stage II and above, and tissue. Sample enlarged or PET-positive mediastinal nodes by "
+        },
+        {
+          "text": "EBUS",
+          "bold": true
+        },
+        {
+          "text": " (with or without oesophageal ultrasound) before you refuse or offer surgery; in India tuberculosis also lights up. If needle samples are negative but suspicion is high, do a mediastinoscopy. The "
+        },
+        {
+          "text": "9th edition TNM",
+          "bold": true
+        },
+        {
+          "text": " splits N2 into "
+        },
+        {
+          "text": "N2a (one station) and N2b (more than one)",
+          "bold": true
+        },
+        {
+          "text": ". T3 is over 5 to 7 cm, chest wall, or a second nodule in the same lobe. T4 is over 7 cm, or invades mediastinum, great vessels, carina, spine or diaphragm. Test EGFR, ALK and PD-L1 before any treatment plan."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tx-fit",
+      "caption": "Is the patient fit? A stepwise check (ACCP 2013)",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Result",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-ppo",
+          "cells": [
+            "Predicted postoperative (ppo) FEV1 and DLCO",
+            [
+              {
+                "text": "Both over 60%",
+                "bold": true
+              }
+            ],
+            "Low risk: operate"
+          ]
+        },
+        {
+          "id": "r-walk",
+          "cells": [
+            "If either is under 60% and both are over 30%",
+            [
+              {
+                "text": "Climbs "
+              },
+              {
+                "text": "22 m",
+                "bold": true
+              },
+              {
+                "text": " of stairs, or walks "
+              },
+              {
+                "text": "400 m",
+                "bold": true
+              },
+              {
+                "text": " on the shuttle test"
+              }
+            ],
+            "Low risk: operate"
+          ]
+        },
+        {
+          "id": "r-cpet",
+          "cells": [
+            "If either is under 30%, or the simple test is failed",
+            "Exercise test with VO2 max",
+            [
+              {
+                "text": "Over 20 mL/kg/min",
+                "bold": true
+              },
+              {
+                "text": ": low risk. 10 to 20: moderate risk. "
+              },
+              {
+                "text": "Under 10: high risk",
+                "bold": true
+              },
+              {
+                "text": "; choose a smaller resection or no surgery"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-heart",
+          "cells": [
+            "Heart",
+            "Angina, failure, arrhythmia or poor exercise",
+            "Cardiology review first"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tx-calc",
+      "content": [
+        {
+          "text": "For a lobectomy, "
+        },
+        {
+          "text": "ppo value = present value x (19 minus segments removed) / 19",
+          "bold": true
+        },
+        {
+          "text": ". A man with an FEV1 of 60% who loses his right upper lobe keeps 60 x 16/19, about 50%. For a pneumonectomy use a perfusion scan to share out the function. Get the patient ready: stop tobacco, treat COPD, start chest physiotherapy and exercise, and correct anaemia and poor nutrition."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tx-extent",
+      "caption": "How much lung to take",
+      "rowHeaders": true,
+      "columns": [
+        "Operation",
+        "When"
+      ],
+      "rows": [
+        {
+          "id": "r-lob",
+          "cells": [
+            [
+              {
+                "text": "Lobectomy",
+                "bold": true
+              },
+              {
+                "text": " with node dissection"
+              }
+            ],
+            "The standard for a fit patient with a tumour confined to a lobe"
+          ]
+        },
+        {
+          "id": "r-seg",
+          "cells": [
+            [
+              {
+                "text": "Segmentectomy",
+                "bold": true
+              },
+              {
+                "text": " or wide wedge"
+              }
+            ],
+            [
+              {
+                "text": "Peripheral tumour of "
+              },
+              {
+                "text": "2 cm or less",
+                "bold": true
+              },
+              {
+                "text": ", node-negative (JCOG0802, CALGB 140503), or poor lung reserve"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sleeve",
+          "cells": [
+            "Sleeve lobectomy",
+            "Central tumour at a lobar opening: cut out the ring of bronchus and rejoin, to avoid pneumonectomy"
+          ]
+        },
+        {
+          "id": "r-pneu",
+          "cells": [
+            "Pneumonectomy",
+            "Last choice. Higher risk of death, more so on the right"
+          ]
+        },
+        {
+          "id": "r-wall",
+          "cells": [
+            "Lobe with chest wall in one piece",
+            "Direct rib invasion"
+          ]
+        },
+        {
+          "id": "r-sbrt",
+          "cells": [
+            "No operation: stereotactic radiotherapy",
+            "Stage I in an unfit or unwilling patient"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tx-ppo",
+      "questionId": "q-tx-ppo"
+    },
+    {
+      "type": "list",
+      "id": "b-tx-op",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-pos",
+          "text": [
+            {
+              "text": "Double-lumen tube, lateral position, the lung on that side let down. "
+            },
+            {
+              "text": "Keyhole (VATS) or robotic",
+              "bold": true
+            },
+            {
+              "text": " surgery causes less pain and fewer complications than a posterolateral thoracotomy, with equal cancer control in early disease."
+            }
+          ]
+        },
+        {
+          "id": "i-look",
+          "text": "Look for pleural deposits first. If they are there, take a biopsy and stop."
+        },
+        {
+          "id": "i-vein",
+          "text": [
+            {
+              "text": "Staple the "
+            },
+            {
+              "text": "vein, the arterial branches and the bronchus",
+              "bold": true
+            },
+            {
+              "text": " separately. Protect the phrenic nerve and the vein of the lobe you are keeping. A torn pulmonary artery is the feared event: press on it, then get control."
+            }
+          ]
+        },
+        {
+          "id": "i-test",
+          "text": "Before you staple the bronchus, clamp it and inflate the lung: the remaining lobe must rise."
+        },
+        {
+          "id": "i-nodes",
+          "text": [
+            {
+              "text": "Clear nodes from at least "
+            },
+            {
+              "text": "three mediastinal stations including the subcarinal (7)",
+              "bold": true
+            },
+            {
+              "text": ", plus hilar nodes. At risk: recurrent laryngeal nerve, thoracic duct, oesophagus."
+            }
+          ]
+        },
+        {
+          "id": "i-leak",
+          "text": "Test the stump under water. Leave one drain. Give an intercostal, paravertebral or erector spinae block."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tx-neo",
+      "content": [
+        {
+          "text": "For "
+        },
+        {
+          "text": "resectable stage II, IIIA and selected IIIB (N2) cancer without EGFR or ALK change",
+          "bold": true
+        },
+        {
+          "text": ", drug treatment now comes first. Three cycles of "
+        },
+        {
+          "text": "nivolumab with platinum chemotherapy",
+          "bold": true
+        },
+        {
+          "text": " gave a complete pathological response in 24% against 2%, and "
+        },
+        {
+          "text": "5-year survival of 65% against 55%",
+          "bold": true
+        },
+        {
+          "text": " (CheckMate 816). Pembrolizumab before and after surgery also improved survival (KEYNOTE-671). Operate about 4 to 6 weeks after the last cycle. Expect sticky, scarred hilar tissue, and check for pneumonitis and thyroid or adrenal failure. EGFR- or ALK-positive patients go on to targeted tablets after resection. Bulky or multistation N2 disease that cannot be cleared is treated by chemoradiation, not by the knife."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tx-comp",
+      "caption": "After lung resection: what goes wrong",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Clue",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-air",
+          "cells": [
+            "Prolonged air leak (over 5 days)",
+            "Bubbling persists",
+            "Wait, with a portable valve at home if the lung is up; then blood patch, valve or re-operation"
+          ]
+        },
+        {
+          "id": "r-bpf",
+          "cells": [
+            [
+              {
+                "text": "Bronchopleural fistula",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Watery brown sputum, fever, new air, "
+              },
+              {
+                "text": "falling fluid level after pneumonectomy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Sit up, "
+              },
+              {
+                "text": "operated side down",
+                "bold": true
+              },
+              {
+                "text": ", drain, antibiotics; then close the stump under a muscle flap"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-af",
+          "cells": [
+            "Atrial fibrillation",
+            "Days 2 to 4",
+            "Potassium, magnesium, rate control"
+          ]
+        },
+        {
+          "id": "r-pneum",
+          "cells": [
+            "Sputum retention, pneumonia",
+            "Weak cough, collapse",
+            "Pain relief, physiotherapy, bronchoscopy"
+          ]
+        },
+        {
+          "id": "r-chyle",
+          "cells": [
+            "Chylothorax",
+            "Milky drain on feeding",
+            "Fat-free or parenteral feeding; duct ligation or embolisation if high output"
+          ]
+        },
+        {
+          "id": "r-tors",
+          "cells": [
+            "Torsion of the remaining lobe",
+            "Dense lobe, fever, haemoptysis",
+            "Urgent bronchoscopy or CT, and re-operation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tx-special",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "Pancoast tumour",
+          "bold": true
+        },
+        {
+          "text": " without N2 disease gets chemoradiation first, then removal in one piece with the ribs. A typical "
+        },
+        {
+          "text": "carcinoid",
+          "bold": true
+        },
+        {
+          "text": " often bleeds when biopsied and shows little on ordinary PET; it is cured by a lung-sparing resection with nodes. "
+        },
+        {
+          "text": "Lung metastases",
+          "bold": true
+        },
+        {
+          "text": " from colorectal cancer or sarcoma can be removed when the primary is controlled, all deposits can be cleared, and reserve allows. For "
+        },
+        {
+          "text": "mesothelioma",
+          "bold": true
+        },
+        {
+          "text": ", MARS 2 found that extended pleurectomy with decortication gave shorter survival than chemotherapy alone, so surgery is no longer routine."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tx-bpf",
+      "questionId": "q-tx-bpf"
+    },
+    {
+      "type": "heading",
+      "id": "h-tx-air",
+      "level": 1,
+      "text": "Chest drains and pneumothorax",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-tx-where",
+      "content": [
+        {
+          "text": "Put a drain in the "
+        },
+        {
+          "text": "triangle of safety",
+          "bold": true
+        },
+        {
+          "text": ": behind the edge of pectoralis major, in front of latissimus dorsi, above the level of the nipple (about the "
+        },
+        {
+          "text": "5th space",
+          "bold": true
+        },
+        {
+          "text": "), below the axilla. Fluid is marked with "
+        },
+        {
+          "text": "ultrasound at the bedside",
+          "bold": true
+        },
+        {
+          "text": ". Check the side against the film. Correct clotting unless it is an emergency. A drain of "
+        },
+        {
+          "text": "14 Fr or less",
+          "bold": true
+        },
+        {
+          "text": " over a wire suits air and most fluid; use a 28 to 32 Fr tube for trauma with blood."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tx-drain",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ready",
+          "text": [
+            {
+              "text": "Consent, side check, patient propped up with the arm behind the head. Full asepsis. Infiltrate up to "
+            },
+            {
+              "text": "3 mg/kg of plain lidocaine",
+              "bold": true
+            },
+            {
+              "text": ", down to the pleura. "
+            },
+            {
+              "text": "You should draw back air or fluid with the needle; if you cannot, stop.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-cut",
+          "text": [
+            {
+              "text": "Cut 2 to 3 cm along the upper border of the rib below, because the "
+            },
+            {
+              "text": "vein, artery and nerve run under the rib above",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-blunt",
+          "text": [
+            {
+              "text": "Open the muscle with a blunt clamp, enter the pleura with control, and "
+            },
+            {
+              "text": "sweep a finger",
+              "bold": true
+            },
+            {
+              "text": " to feel for adherent lung. "
+            },
+            {
+              "text": "Never use a trocar.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-pass",
+          "text": "Guide the tube in: towards the apex for air, towards the base for fluid. All side holes must be inside."
+        },
+        {
+          "id": "i-seal",
+          "text": [
+            {
+              "text": "Join to an "
+            },
+            {
+              "text": "underwater seal kept below the chest",
+              "bold": true
+            },
+            {
+              "text": ". Stitch, dress, and take a film."
+            }
+          ]
+        },
+        {
+          "id": "i-watch",
+          "text": [
+            {
+              "text": "Look for "
+            },
+            {
+              "text": "swing",
+              "bold": true
+            },
+            {
+              "text": " (the tube is in the pleura) and "
+            },
+            {
+              "text": "bubbling",
+              "bold": true
+            },
+            {
+              "text": " (air leak). No swing means it is blocked, kinked, outside, or the lung is fully up."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tx-clamp",
+      "title": "Clamping a bubbling drain",
+      "content": [
+        {
+          "text": "A bubbling drain is letting out air. "
+        },
+        {
+          "text": "Clamp it for a transfer and you can make a tension pneumothorax.",
+          "bold": true
+        },
+        {
+          "text": " Keep the bottle below the chest instead. The one time to clamp is with a large effusion: let out no more than about "
+        },
+        {
+          "text": "1.5 L at a time",
+          "bold": true
+        },
+        {
+          "text": ", and stop for cough or tightness, to prevent re-expansion oedema."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tx-remove",
+      "content": [
+        {
+          "text": "Remove the drain",
+          "bold": true
+        },
+        {
+          "text": " when the lung is up, the bubbling has stopped, also on coughing, and the fluid is not pus, blood or chyle. After lung resection the ERAS and ESTS guideline accepts up to "
+        },
+        {
+          "text": "450 mL of clear fluid a day",
+          "bold": true
+        },
+        {
+          "text": ". Pull briskly while the patient holds a breath out or strains, tie the stitch, and repeat the film if symptoms return. Do not add suction as a habit; consider it if the lung stays down after about 48 hours."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tx-drain",
+      "questionId": "q-tx-drain"
+    },
+    {
+      "type": "text",
+      "id": "b-tx-ptx",
+      "content": [
+        {
+          "text": "In spontaneous pneumothorax most patients never meet a surgeon. Call one for a "
+        },
+        {
+          "text": "second attack on the same side, a first on the other side, both sides at once, blood in the pleura, a leak that persists beyond about 5 days or a lung that will not expand",
+          "bold": true
+        },
+        {
+          "text": ", after a first attack in a pilot or diver, and early in secondary disease. The operation is keyhole "
+        },
+        {
+          "text": "bullectomy with pleurectomy or pleural abrasion",
+          "bold": true
+        },
+        {
+          "text": "; a few per cent recur. Chemical pleurodesis is for those unfit for surgery. A young woman with right-sided attacks around her periods may have diaphragmatic endometriosis: inspect the diaphragm."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-tx-pus",
+      "level": 1,
+      "text": "Empyema: drain early, peel late",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-tx-stages",
+      "caption": "Three stages, three treatments",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "What is there",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            [
+              {
+                "text": "1. Exudative",
+                "bold": true
+              },
+              {
+                "text": " (first days)"
+              }
+            ],
+            [
+              {
+                "text": "Thin, free fluid. Complicated if "
+              },
+              {
+                "text": "pH under 7.2",
+                "bold": true
+              },
+              {
+                "text": ", glucose low or organisms seen"
+              }
+            ],
+            "Antibiotics; drain if complicated"
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            [
+              {
+                "text": "2. Fibrinopurulent",
+                "bold": true
+              },
+              {
+                "text": " (about 1 to 3 weeks)"
+              }
+            ],
+            [
+              {
+                "text": "Pus, fibrin, "
+              },
+              {
+                "text": "walls between pockets",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Drain, then enzymes or "
+              },
+              {
+                "text": "VATS",
+                "bold": true
+              },
+              {
+                "text": " to break the walls and wash"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            [
+              {
+                "text": "3. Organising",
+                "bold": true
+              },
+              {
+                "text": " (after about 3 to 6 weeks)"
+              }
+            ],
+            [
+              {
+                "text": "A thick "
+              },
+              {
+                "text": "peel traps the lung",
+                "bold": true
+              },
+              {
+                "text": "; ribs crowd together"
+              }
+            ],
+            [
+              {
+                "text": "Decortication",
+                "bold": true
+              },
+              {
+                "text": ", by keyhole or thoracotomy"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tx-emp-rx",
+      "content": [
+        {
+          "text": "Suspect empyema when pneumonia does not settle in a few days. Contrast CT shows enhancing, separated pleural layers (the split pleura sign) around a lens-shaped collection. Send fluid for pH, culture in blood culture bottles, cytology and "
+        },
+        {
+          "text": "TB tests",
+          "bold": true
+        },
+        {
+          "text": ". Give antibiotics that cover anaerobes, for example co-amoxiclav 1.2 g IV every 8 hours, or piperacillin-tazobactam for hospital infection. "
+        },
+        {
+          "text": "Aminoglycosides work poorly in pus.",
+          "bold": true
+        },
+        {
+          "text": " Feed the patient, and give a clot-prevention dose of heparin. Treatment usually lasts 2 to 6 weeks."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-tx-emp-algo",
+      "title": "Pleural infection",
+      "nodes": [
+        {
+          "id": "n-pus",
+          "text": "Is there pus, organisms, pH under 7.2, or a large or walled-off collection?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Antibiotics; repeat ultrasound if fever goes on."
+            },
+            {
+              "label": "Yes",
+              "to": "n-drain"
+            }
+          ]
+        },
+        {
+          "id": "n-drain",
+          "text": "Put in a drain under ultrasound, and give antibiotics. At 24 to 48 hours: is the fever settling and the lung up?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Remove the drain when dry; finish the antibiotics."
+            },
+            {
+              "label": "No, fluid remains",
+              "to": "n-peel"
+            }
+          ]
+        },
+        {
+          "id": "n-peel",
+          "text": "What does the CT show?",
+          "branches": [
+            {
+              "label": "Walls between pockets, lung still soft, fit",
+              "outcome": "VATS clearance early, or alteplase 10 mg with DNase 5 mg into the pleura twice a day for 3 days. Move to surgery if this fails."
+            },
+            {
+              "label": "Thick peel, trapped lung, fit",
+              "outcome": "Decortication."
+            },
+            {
+              "label": "Too frail for surgery",
+              "outcome": "Enzymes, further image-guided drains, or later an open drainage window with rib resection."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tx-decort",
+      "content": [
+        {
+          "text": "Decortication",
+          "bold": true
+        },
+        {
+          "text": " strips the fibrous peel off the lung, and often off the chest wall and diaphragm, so the lung can fill the space. It works only if the lung beneath can expand. Expect bleeding and air leaks, and protect the phrenic nerve and subclavian vessels. If the lung will not fill the space, fill it with muscle or omentum, or bring the ribs in (thoracoplasty). An "
+        },
+        {
+          "text": "open window",
+          "bold": true
+        },
+        {
+          "text": " (Eloesser flap or Clagett procedure) drains a chronic space or a fistula in a sick patient."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tx-stage3",
+      "questionId": "q-tx-stage3"
+    },
+    {
+      "type": "india",
+      "id": "b-tx-india-tb",
+      "content": [
+        {
+          "text": "Tuberculosis changes the plan for a pleural space.",
+          "bold": true
+        },
+        {
+          "text": " A TB effusion is lymphocytic with a high ADA, settles on drugs, and seldom needs a drain. A TB "
+        },
+        {
+          "text": "empyema",
+          "bold": true
+        },
+        {
+          "text": " holds pus and bacilli, often with a fistula. Give anti-TB drugs first and drain it. Decorticate only when a trapped lung still limits the patient after some months of treatment, because much of the thickening clears. Send tissue for NAAT, culture and histology, look for rifampicin resistance, and notify on Ni-kshay. Do not remove a drain early from a pyopneumothorax: expect weeks."
+        }
+      ],
+      "sources": [
+        "National Tuberculosis Elimination Programme, Ni-kshay notification",
+        "INDEX-TB guidelines, ICMR"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-tx-infect",
+      "level": 1,
+      "text": "Tuberculosis, bronchiectasis, haemoptysis and hydatid",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-tx-tb",
+      "caption": "When the infected lung needs a surgeon",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Indications",
+        "Before and after"
+      ],
+      "rows": [
+        {
+          "id": "r-tb",
+          "cells": [
+            [
+              {
+                "text": "Pulmonary tuberculosis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Localised cavity with "
+              },
+              {
+                "text": "drug-resistant disease",
+                "bold": true
+              },
+              {
+                "text": " or cultures still positive after 4 to 6 months of supervised treatment; massive haemoptysis; destroyed lung; fistula or empyema; a mass that may be cancer"
+              }
+            ],
+            [
+              {
+                "text": "Operate on an effective regimen, best when "
+              },
+              {
+                "text": "cultures have turned negative",
+                "bold": true
+              },
+              {
+                "text": ", and after at least 2 months of drugs. WHO supports lobectomy or wedge beside drugs in resistant TB, but not pneumonectomy. Finish the drugs afterwards"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bx",
+          "cells": [
+            [
+              {
+                "text": "Bronchiectasis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Disease "
+              },
+              {
+                "text": "limited to a lobe or segment",
+                "bold": true
+              },
+              {
+                "text": " that keeps flaring on full medical care, or bleeds"
+              }
+            ],
+            "CT map, treat Pseudomonas and look for immune or ciliary disease first. Remove all of the bad area; keep what is good"
+          ]
+        },
+        {
+          "id": "r-asp",
+          "cells": [
+            "Aspergilloma",
+            "Repeated or large haemoptysis in a fit patient",
+            "Dense adhesions and heavy bleeding; embolise if unfit"
+          ]
+        },
+        {
+          "id": "r-abs",
+          "cells": [
+            "Lung abscess",
+            "Failure of 6 to 8 weeks of antibiotics, bleeding, or suspected cancer",
+            "Most settle on antibiotics; try a needle drain first"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-tx-haem-algo",
+      "title": "Life-threatening haemoptysis",
+      "nodes": [
+        {
+          "id": "n-air",
+          "text": "Sit up or bleeding side down; oxygen, cross-match, tranexamic acid. Can the patient clear the airway?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Intubate with a large single-lumen tube, or into the good side; block the bleeding bronchus. Then go on as below."
+            },
+            {
+              "label": "Yes",
+              "to": "n-ct"
+            }
+          ]
+        },
+        {
+          "id": "n-ct",
+          "text": "CT angiogram, with bronchoscopy if the side is unclear. Is bronchial artery embolisation available?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-bae"
+            },
+            {
+              "label": "No",
+              "outcome": "Hold with a balloon blocker or cold saline and adrenaline down the scope; transfer or operate."
+            }
+          ]
+        },
+        {
+          "id": "n-bae",
+          "text": "Embolise. Did the bleeding stop?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat the cause. Plan elective resection if disease is localised and the patient fit: bleeding often returns."
+            },
+            {
+              "label": "No",
+              "outcome": "Emergency lobectomy, if the side is certain and the reserve allows."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tx-hyd",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "lung hydatid cyst",
+          "bold": true
+        },
+        {
+          "text": " grows faster than a liver one and is often single. Intact, it is a smooth round shadow. When it leaks, a crescent of air appears; when it bursts, the patient coughs "
+        },
+        {
+          "text": "salty water and grape-skin membranes",
+          "bold": true
+        },
+        {
+          "text": ", sometimes with wheeze, rash or anaphylaxis, and the crumpled membrane floats on the fluid ("
+        },
+        {
+          "text": "water lily sign",
+          "bold": true
+        },
+        {
+          "text": "). Serology can be negative. Scan the liver too. "
+        },
+        {
+          "text": "Do not needle it.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tx-hyd-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "088ee0b19327fe78de4501643519225a1a17852a0b29d09ce55961b18cd4d4aa",
+        "width": 793,
+        "height": 464
+      },
+      "alt": "Six panels from different patients with burst lung hydatid cysts. A: chest X-ray with a cavity in the right mid zone holding a fluid level broken by an irregular shadow (arrow). B: axial CT, lung window, a large air-filled cavity with crumpled membrane lying at its base (arrow). C: axial CT with thin folded membranes inside the fluid. D: axial CT with an air-fluid level in a cyst. E and F: frontal and lateral X-rays with two curved lines of air, one inside the other (arrows).",
+      "caption": "Burst hydatid cysts. In A and B the collapsed membrane floats on the fluid: the water lily sign. A cavity with a wavy, lumpy fluid level is not a simple abscess.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Ruptured lung hydatid cysts on X-ray and CT, with the water lily sign (Figure 8)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13178500/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray and CT: Eurasian J Med 2026;58(2):e251325, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-tx-hyd-trap",
+      "title": "Treating it like the liver cyst",
+      "content": [
+        {
+          "text": "PAIR is a good treatment for selected liver cysts. "
+        },
+        {
+          "text": "It is not used in the lung",
+          "bold": true
+        },
+        {
+          "text": ": puncture can spill into the bronchi and pleura, with anaphylaxis, flooding and spread. A smooth round shadow in someone from a sheep-rearing or dog-keeping area should make you put the biopsy needle down and ask about hydatid first."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tx-hyd-op",
+      "content": [
+        {
+          "text": "Surgery is the treatment for most lung cysts.",
+          "bold": true
+        },
+        {
+          "text": " Use a double-lumen tube so fluid cannot flood the good lung, and pack around the cyst with scolicide-soaked swabs. Deliver it whole, or empty it and lift out the membrane. "
+        },
+        {
+          "text": "Close every bronchial opening",
+          "bold": true
+        },
+        {
+          "text": ", then obliterate the cavity with stitches (capitonnage). Keep the lung: do a lobectomy only when the lobe is destroyed. "
+        },
+        {
+          "text": "Albendazole",
+          "bold": true
+        },
+        {
+          "text": ": WHO (2025, cysts up to 5 cm) advises "
+        },
+        {
+          "text": "none before surgery",
+          "bold": true
+        },
+        {
+          "text": ", since a weakened wall may burst, and a course afterwards when fluid has spilled or may have. The dose is 10 to 15 mg/kg a day in two doses (up to 400 mg twice a day). Tablets alone are for patients who cannot have surgery; cure is less certain."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tx-hyd",
+      "questionId": "q-tx-hyd"
+    },
+    {
+      "type": "heading",
+      "id": "h-tx-med",
+      "level": 1,
+      "text": "Mediastinum, thymus, chest wall and airway",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-tx-masses",
+      "caption": "Masses by compartment, and how to get the diagnosis",
+      "rowHeaders": true,
+      "columns": [
+        "Compartment",
+        "Usual masses",
+        "Surgeon's first move"
+      ],
+      "rows": [
+        {
+          "id": "r-pre",
+          "cells": [
+            "Prevascular (front)",
+            [
+              {
+                "text": "Thymoma, lymphoma, germ cell tumour",
+                "bold": true
+              },
+              {
+                "text": ", goitre"
+              }
+            ],
+            [
+              {
+                "text": "Young man: AFP, beta-hCG and LDH. Suspected lymphoma: "
+              },
+              {
+                "text": "core or open biopsy",
+                "bold": true
+              },
+              {
+                "text": ". Small, well-defined thymoma: remove without biopsy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vis",
+          "cells": [
+            "Visceral (middle)",
+            "Nodes (TB, sarcoid, lymphoma, metastasis), bronchogenic and oesophageal cysts",
+            "EBUS sample. Remove a cyst that causes symptoms, grows or is infected"
+          ]
+        },
+        {
+          "id": "r-para",
+          "cells": [
+            "Paravertebral (back)",
+            [
+              {
+                "text": "Nerve sheath tumours",
+                "bold": true
+              },
+              {
+                "text": "; neuroblastoma in small children"
+              }
+            ],
+            [
+              {
+                "text": "MRI for growth through the spinal foramen ("
+              },
+              {
+                "text": "dumb-bell tumour",
+                "bold": true
+              },
+              {
+                "text": "): plan with a neurosurgeon"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tx-thym",
+      "content": [
+        {
+          "text": "Thymoma",
+          "bold": true
+        },
+        {
+          "text": ": a third or more of patients have "
+        },
+        {
+          "text": "myasthenia gravis",
+          "bold": true
+        },
+        {
+          "text": ", and 10 to 15% of myasthenia patients have a thymoma. Red cell aplasia and low immunoglobulins are the other links. So test "
+        },
+        {
+          "text": "acetylcholine receptor antibodies before any anterior mass operation",
+          "bold": true
+        },
+        {
+          "text": ", even without symptoms, because an unprepared patient may not breathe after anaesthesia. Remove the whole thymus with the fat between the two phrenic nerves, without opening the capsule. Invasive tumours need chemotherapy first if they look irresectable, and radiotherapy after incomplete removal. Follow up for at least 10 years: recurrence is late and pleural."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tx-thymstage",
+      "caption": "Staging a thymoma: Masaoka-Koga beside TNM 9th edition",
+      "rowHeaders": true,
+      "columns": [
+        "Extent",
+        "Masaoka-Koga",
+        "TNM 9"
+      ],
+      "rows": [
+        {
+          "id": "r-t1",
+          "cells": [
+            "Within the capsule, or into nearby fat",
+            "I, or II if through the capsule",
+            [
+              {
+                "text": "T1a 5 cm or less, T1b over 5 cm",
+                "bold": true
+              },
+              {
+                "text": ". Mediastinal pleura no longer changes T"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t2",
+          "cells": [
+            "Pericardium, lung or phrenic nerve",
+            "III",
+            [
+              {
+                "text": "T2",
+                "bold": true
+              },
+              {
+                "text": " (lung and phrenic nerve were T3 in the 8th edition)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t3",
+          "cells": [
+            "Superior vena cava, brachiocephalic vein, chest wall",
+            "III",
+            "T3"
+          ]
+        },
+        {
+          "id": "r-t4",
+          "cells": [
+            "Aorta, heart muscle, trachea, oesophagus",
+            "III",
+            "T4"
+          ]
+        },
+        {
+          "id": "r-m",
+          "cells": [
+            "Pleural or pericardial deposits; nodes; distant spread",
+            "IVa; IVb; IVb",
+            "M1a; N1 or N2; M1b"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tx-mg",
+      "content": [
+        {
+          "text": "Thymectomy also helps "
+        },
+        {
+          "text": "myasthenia without a thymoma",
+          "bold": true
+        },
+        {
+          "text": ". In the MGTX trial, adults under 65 with generalised, acetylcholine receptor-positive disease had milder weakness and needed about half the prednisone over 3 years. It is planned, never an emergency: bring the weakness under control first, with IVIG or plasma exchange if breathing or swallowing is poor. Avoid long-acting muscle relaxants, and watch for a crisis afterwards."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tx-thym",
+      "questionId": "q-tx-thym"
+    },
+    {
+      "type": "text",
+      "id": "b-tx-wall",
+      "content": [
+        {
+          "text": "Pectus excavatum",
+          "bold": true
+        },
+        {
+          "text": " (sunken sternum) is repaired for breathlessness, heart compression or distress, usually in the early to mid teens. A "
+        },
+        {
+          "text": "Haller index over about 3.25",
+          "bold": true
+        },
+        {
+          "text": " on CT marks a severe one. The Nuss operation passes a curved bar behind the sternum for 2 to 3 years; the feared injury is to the heart. Pectus carinatum often responds to a brace. "
+        },
+        {
+          "text": "Chondrosarcoma",
+          "bold": true
+        },
+        {
+          "text": " is the commonest primary cancer of the chest wall: it needs wide removal, not chemotherapy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tx-airway",
+      "content": [
+        {
+          "text": "An "
+        },
+        {
+          "text": "inhaled foreign body",
+          "bold": true
+        },
+        {
+          "text": " in a child gives sudden choking, a one-sided wheeze and air trapping. A normal film does not clear the child: go to "
+        },
+        {
+          "text": "rigid bronchoscopy",
+          "bold": true
+        },
+        {
+          "text": ". Narrowing of the trachea weeks after a long intubation is often called asthma; think of "
+        },
+        {
+          "text": "stridor and a flat flow loop",
+          "bold": true
+        },
+        {
+          "text": ", open it with a rigid scope if urgent, and cure it by cutting out the ring and rejoining. Bleeding from a tracheostomy after the first days may be a fistula to the brachiocephalic artery: overinflate the cuff, press forward with a finger, and go to theatre."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-tx-sum",
+      "points": [
+        {
+          "id": "p-1",
+          "text": "Fit for lobectomy: ppo FEV1 and DLCO over 60%, or stairs 22 m or shuttle 400 m, or VO2 max over 20 mL/kg/min. Under 10 is high risk."
+        },
+        {
+          "id": "p-2",
+          "text": "Lobectomy with nodes is standard; segmentectomy or wedge for peripheral node-negative tumours of 2 cm or less."
+        },
+        {
+          "id": "p-3",
+          "text": "Clear three mediastinal stations including the subcarinal."
+        },
+        {
+          "id": "p-4",
+          "text": "Resectable stage II and III without EGFR or ALK change: chemotherapy with immunotherapy before surgery."
+        },
+        {
+          "id": "p-5",
+          "text": "Drain through the triangle of safety, above the rib, finger first, no trocar. Never clamp a bubbling drain."
+        },
+        {
+          "id": "p-6",
+          "text": "Pull the drain when the lung is up, bubbling has stopped and clear fluid is up to 450 mL a day after resection."
+        },
+        {
+          "id": "p-7",
+          "text": "Empyema: stage 1 drugs and drain, stage 2 VATS or alteplase with DNase, stage 3 decortication."
+        },
+        {
+          "id": "p-8",
+          "text": "Falling fluid level with brown sputum after pneumonectomy: bronchopleural fistula. Operated side down, drain."
+        },
+        {
+          "id": "p-9",
+          "text": "Big haemoptysis: bleeding side down, airway, embolise, then surgery for localised disease."
+        },
+        {
+          "id": "p-10",
+          "text": "Lung hydatid: never needle, no PAIR. No albendazole before surgery. Remove, close bronchial openings, albendazole after any spill."
+        },
+        {
+          "id": "p-11",
+          "text": "Anterior mass: antibody test for myasthenia; tumour markers in a young man; core biopsy for lymphoma."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tx-ppo",
+      "stem": "A 66-year-old ex-smoker has a 4 cm node-negative cancer of the right upper lobe. FEV1 is 60% and DLCO 57% of predicted. He walks to the market without stopping. What should you do next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Refuse surgery and refer for radiotherapy"
+        },
+        {
+          "key": "B",
+          "text": "Stair climb or shuttle walk test, and offer lobectomy if he passes"
+        },
+        {
+          "key": "C",
+          "text": "Pneumonectomy, to be sure of clearance"
+        },
+        {
+          "key": "D",
+          "text": "Wedge resection, because lobectomy is unsafe"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "An FEV1 of 60% looks too low at first sight. What matters is the predicted value after surgery, and how he exercises.",
+          "C": "Bigger seems safer for the cancer. It adds risk and no benefit when a lobectomy clears it.",
+          "D": "Saving lung is a good instinct. At 4 cm a small resection risks local recurrence, and he has not failed any test."
+        },
+        "whyRight": [
+          {
+            "text": "He loses 3 of 19 segments: ppo FEV1 is 60 x 16/19, about "
+          },
+          {
+            "text": "50%",
+            "bold": true
+          },
+          {
+            "text": ", and ppo DLCO about 48%. Both sit between 30 and 60%, so a "
+          },
+          {
+            "text": "simple exercise test",
+            "bold": true
+          },
+          {
+            "text": " decides. If he climbs 22 m or walks 400 m, lobectomy is low risk. If not, measure VO2 max."
+          }
+        ],
+        "memoryCues": [
+          "19 segments: 3, 2, 5 on the right; 5, 4 on the left.",
+          "60 and 30: go, or test harder."
+        ],
+        "allOptions": {
+          "A": "Denies him a cure.",
+          "B": "Correct.",
+          "C": "Never the first choice.",
+          "D": "Only for small tumours or poor reserve."
+        },
+        "references": [
+          {
+            "source": "ACCP guideline on fitness for lung cancer resection (2013)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "lung cancer",
+        "fitness"
+      ],
+      "teaches": [
+        "b-tx-fit",
+        "b-tx-calc"
+      ]
+    },
+    {
+      "id": "q-tx-bpf",
+      "stem": "Nine days after a right pneumonectomy a man coughs up a cupful of thin brown fluid and becomes breathless. The film shows that the fluid level in the right chest has dropped by two rib spaces, with more air above it. What should you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lay him on his left side and start physiotherapy"
+        },
+        {
+          "key": "B",
+          "text": "Give a diuretic for pulmonary oedema"
+        },
+        {
+          "key": "C",
+          "text": "Sit him up tilted to the right, give oxygen, and put a drain in the right space"
+        },
+        {
+          "key": "D",
+          "text": "Reassure him: the space is filling as expected"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Physiotherapy suits retained sputum. With the good side down, infected fluid pours into his only lung.",
+          "B": "Oedema is a real risk after pneumonectomy. It does not lower a fluid level.",
+          "D": "The space does fill with fluid, so the level should rise. A fall is the alarm."
+        },
+        "whyRight": [
+          {
+            "text": "After pneumonectomy the fluid level climbs. A "
+          },
+          {
+            "text": "fall with brown watery sputum means the bronchial stump has opened",
+            "bold": true
+          },
+          {
+            "text": " and the space is emptying into the left lung. Protect that lung: operated side down, drain the space, antibiotics, then bronchoscopy and repair under a muscle flap."
+          }
+        ],
+        "memoryCues": [
+          "Level up is normal, level down is a leak.",
+          "Bad side down protects the good lung."
+        ],
+        "allOptions": {
+          "A": "Floods the good lung.",
+          "B": "Misses the leak.",
+          "C": "Correct.",
+          "D": "The level is moving the wrong way."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, The thorax"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "pneumonectomy",
+        "bronchopleural fistula"
+      ],
+      "teaches": [
+        "b-tx-comp"
+      ]
+    },
+    {
+      "id": "q-tx-drain",
+      "stem": "A ventilated man has a chest drain for a pneumothorax, and it is still bubbling. Before he goes for a CT, a porter asks for the tube to be clamped so that the bottle can lie on the bed. What is the right instruction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Leave the tube open and carry the bottle below chest level"
+        },
+        {
+          "key": "B",
+          "text": "Clamp for the journey and release in the scanner"
+        },
+        {
+          "key": "C",
+          "text": "Remove the drain, since the lung was up on the last film"
+        },
+        {
+          "key": "D",
+          "text": "Put the bottle on his chest with the tube open"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The journey is short, so clamping seems harmless. On positive pressure, tension can build in minutes.",
+          "C": "An expanded lung is one condition for removal. The leak must also have stopped.",
+          "D": "An open tube sounds safe. With the bottle above the chest, water runs back into the pleura."
+        },
+        "whyRight": [
+          {
+            "text": "Bubbling means "
+          },
+          {
+            "text": "air is still leaking",
+            "bold": true
+          },
+          {
+            "text": ". Close the exit in a ventilated patient and it becomes a tension pneumothorax. The underwater seal works only when it is "
+          },
+          {
+            "text": "below the chest",
+            "bold": true
+          },
+          {
+            "text": ", so it travels that way, unclamped."
+          }
+        ],
+        "memoryCues": [
+          "If it bubbles, never clamp.",
+          "Bottle low, tube open."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Risks tension.",
+          "C": "Too early.",
+          "D": "Siphons water into the chest."
+        },
+        "references": [
+          {
+            "source": "BTS guideline on pleural disease (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "chest drain"
+      ],
+      "teaches": [
+        "b-tx-clamp"
+      ]
+    },
+    {
+      "id": "q-tx-stage3",
+      "stem": "A 35-year-old man had pneumonia seven weeks ago and has had a small drain for three weeks. He has no fever now but is breathless. CT shows a 12 mm pleural peel, a trapped lower lobe and crowded ribs. He is otherwise fit; TB tests are negative. What is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A larger drain on suction"
+        },
+        {
+          "key": "B",
+          "text": "Alteplase and DNase through the drain"
+        },
+        {
+          "key": "C",
+          "text": "Six more weeks of antibiotics"
+        },
+        {
+          "key": "D",
+          "text": "Decortication"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Suction seems able to pull the lung out. A stiff peel holds it and the lung tears instead.",
+          "B": "Enzymes work well on soft fibrin in the second stage. They do not dissolve mature fibrous tissue.",
+          "C": "Antibiotics clear the infection. They do not free the lung."
+        },
+        "whyRight": [
+          {
+            "text": "Seven weeks on, with a thick peel, trapped lung and crowded ribs, he is in the "
+          },
+          {
+            "text": "organising stage",
+            "bold": true
+          },
+          {
+            "text": ". Only removing the peel lets the lung expand. He is fit, so offer decortication."
+          }
+        ],
+        "memoryCues": [
+          "Fluid: drain. Pockets: VATS. Peel: decorticate.",
+          "Enzymes eat fibrin, not scar."
+        ],
+        "allOptions": {
+          "A": "The lung cannot expand.",
+          "B": "Too late for enzymes.",
+          "C": "Leaves him breathless.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "AATS consensus guideline on empyema (2017)"
+          },
+          {
+            "source": "BTS guideline on pleural disease (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "empyema",
+        "decortication"
+      ],
+      "teaches": [
+        "b-tx-stages",
+        "b-tx-emp-algo"
+      ]
+    },
+    {
+      "id": "q-tx-hyd",
+      "stem": "A 24-year-old shepherd from Himachal Pradesh has a smooth, round 7 cm shadow in the right lower lobe on a film taken for a job. He feels well. CT shows a thin-walled cyst of water density. Liver ultrasound is normal and hydatid serology is negative. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CT-guided needle biopsy"
+        },
+        {
+          "key": "B",
+          "text": "Planned surgical removal, treating it as a hydatid cyst"
+        },
+        {
+          "key": "C",
+          "text": "PAIR under albendazole cover"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the film in a year"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A round shadow usually means get tissue. A needle here can burst the cyst and cause anaphylaxis.",
+          "C": "PAIR is right for many liver cysts. It is not used in the lung.",
+          "D": "He is well, so waiting is tempting. A 7 cm lung cyst can burst at any time, into the bronchus or the pleura."
+        },
+        "whyRight": [
+          {
+            "text": "Water density, a thin wall and his work make this a hydatid cyst, and "
+          },
+          {
+            "text": "negative serology is common with an intact lung cyst",
+            "bold": true
+          },
+          {
+            "text": ". Remove it with lung-sparing surgery: isolate the good lung, lift out the cyst, close the bronchial openings, and give albendazole afterwards if fluid may have spilled."
+          }
+        ],
+        "memoryCues": [
+          "Negative serology does not clear a lung cyst.",
+          "Lung cyst: knife, not needle."
+        ],
+        "allOptions": {
+          "A": "Dangerous.",
+          "B": "Correct.",
+          "C": "Not in the lung.",
+          "D": "Risks rupture."
+        },
+        "references": [
+          {
+            "source": "WHO guidelines on cystic echinococcosis (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hydatid"
+      ],
+      "teaches": [
+        "b-tx-hyd",
+        "b-tx-hyd-trap"
+      ]
+    },
+    {
+      "id": "q-tx-thym",
+      "stem": "A 48-year-old woman has a well-defined 4 cm mass in front of the ascending aorta, found by chance. She mentions that her eyelids droop in the evening. What must be done before the operation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Needle biopsy of the mass"
+        },
+        {
+          "key": "B",
+          "text": "AFP and beta-hCG only"
+        },
+        {
+          "key": "C",
+          "text": "Acetylcholine receptor antibodies and a neurology review to control myasthenia"
+        },
+        {
+          "key": "D",
+          "text": "A course of steroids to shrink the mass"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Tissue before surgery is a good general rule. A small encapsulated thymoma is removed whole, and a needle may seed the pleura.",
+          "B": "Markers matter in young men with an anterior mass. They do not explain drooping lids.",
+          "D": "Steroids may shrink lymphoma or thymoma and hide the diagnosis. The need is to find and treat the myasthenia."
+        },
+        "whyRight": [
+          {
+            "text": "Evening ptosis with an anterior mass is "
+          },
+          {
+            "text": "thymoma with myasthenia",
+            "bold": true
+          },
+          {
+            "text": " until disproved. An untreated patient may be unable to breathe after surgery. Confirm with antibodies, treat, plan the anaesthetic, then remove the whole thymus."
+          }
+        ],
+        "memoryCues": [
+          "Anterior mass: ask about lids, speech and swallowing.",
+          "No surprises for the anaesthetist."
+        ],
+        "allOptions": {
+          "A": "Avoid when it looks resectable.",
+          "B": "Not the key test here.",
+          "C": "Correct.",
+          "D": "Masks the diagnosis."
+        },
+        "references": [
+          {
+            "source": "ESMO guideline on thymic epithelial tumours (2015)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "thymoma",
+        "myasthenia"
+      ],
+      "teaches": [
+        "b-tx-thym"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tx-ppo",
+      "front": "Formula for predicted FEV1 after lobectomy?",
+      "back": "Present FEV1 x (19 minus segments removed) / 19.",
+      "sourceBlockId": "b-tx-calc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tx-fit",
+      "front": "Two simple exercise results that allow lung resection?",
+      "back": "22 m of stairs, or 400 m on the shuttle walk.",
+      "sourceBlockId": "b-tx-fit",
+      "kind": "manual",
+      "sourcePart": "r-walk"
+    },
+    {
+      "id": "c-tx-vo2",
+      "front": "VO2 max cut-offs for lung resection?",
+      "back": "Over 20 mL/kg/min low risk; under 10 high risk.",
+      "sourceBlockId": "b-tx-fit",
+      "kind": "manual",
+      "sourcePart": "r-cpet"
+    },
+    {
+      "id": "c-tx-seg",
+      "front": "When is segmentectomy or wedge enough for lung cancer?",
+      "back": "Peripheral, node-negative, 2 cm or less; or poor lung reserve.",
+      "sourceBlockId": "b-tx-extent",
+      "kind": "manual",
+      "sourcePart": "r-seg"
+    },
+    {
+      "id": "c-tx-816",
+      "front": "CheckMate 816: what was given, and 5-year survival?",
+      "back": "Nivolumab with platinum chemotherapy before surgery; 65% against 55%.",
+      "sourceBlockId": "b-tx-neo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tx-tri",
+      "front": "Borders of the triangle of safety?",
+      "back": "Pectoralis major in front, latissimus dorsi behind, nipple level (5th space) below, axilla above.",
+      "sourceBlockId": "b-tx-where",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tx-rib",
+      "front": "Why go in at the upper border of a rib?",
+      "back": "The vein, artery and nerve run under the lower border of the rib above.",
+      "sourceBlockId": "b-tx-drain",
+      "kind": "manual",
+      "sourcePart": "i-cut"
+    },
+    {
+      "id": "c-tx-450",
+      "front": "Clear drain output that still allows removal after lung resection?",
+      "back": "Up to 450 mL a day, with no air leak and the lung up (ERAS and ESTS 2019).",
+      "sourceBlockId": "b-tx-remove",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tx-ptx",
+      "front": "Name four reasons to refer a pneumothorax for surgery.",
+      "back": "Recurrence on the same side, attack on the other side, leak beyond about 5 days or lung not expanding, blood in the pleura.",
+      "sourceBlockId": "b-tx-ptx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tx-emp",
+      "front": "Three stages of empyema and the treatment of each?",
+      "back": "Exudative: antibiotics, drain. Fibrinopurulent: VATS or enzymes. Organising: decortication.",
+      "sourceBlockId": "b-tx-stages",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tx-tpa",
+      "front": "Intrapleural enzyme doses for empyema?",
+      "back": "Alteplase 10 mg and DNase 5 mg, twice a day for 3 days.",
+      "sourceBlockId": "b-tx-emp-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tx-tb",
+      "front": "Best time to resect resistant TB?",
+      "back": "On an effective regimen, when cultures have turned negative, with localised disease and enough reserve.",
+      "sourceBlockId": "b-tx-tb",
+      "kind": "manual",
+      "sourcePart": "r-tb"
+    },
+    {
+      "id": "c-tx-haem",
+      "front": "First-line procedure for life-threatening haemoptysis?",
+      "back": "Bronchial artery embolisation, once the airway is safe.",
+      "sourceBlockId": "b-tx-haem-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tx-lily",
+      "front": "What is the water lily sign?",
+      "back": "The collapsed membrane of a burst lung hydatid cyst floating on the fluid.",
+      "sourceBlockId": "b-tx-hyd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tx-cap",
+      "front": "What is capitonnage?",
+      "back": "Stitching the hydatid cavity closed after its bronchial openings are sutured.",
+      "sourceBlockId": "b-tx-hyd-op",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tx-thym",
+      "front": "Test to do before removing any thymic mass?",
+      "back": "Acetylcholine receptor antibodies, to find silent myasthenia.",
+      "sourceBlockId": "b-tx-thym",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tx-t2",
+      "front": "Thymoma into lung or phrenic nerve: T stage in TNM 9?",
+      "back": "T2 (it was T3 in the 8th edition).",
+      "sourceBlockId": "b-tx-thymstage",
+      "kind": "manual",
+      "sourcePart": "r-t2"
+    },
+    {
+      "id": "c-tx-haller",
+      "front": "Haller index that marks a severe pectus excavatum?",
+      "back": "Over about 3.25.",
+      "sourceBlockId": "b-tx-wall",
+      "kind": "manual"
+    }
+  ]
+}

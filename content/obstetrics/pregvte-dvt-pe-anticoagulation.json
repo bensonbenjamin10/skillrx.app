@@ -1,0 +1,1887 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "pregvte-dvt-pe-anticoagulation",
+    "title": "Venous thromboembolism in pregnancy: risk score, imaging, heparin doses and birth",
+    "book": "williams-obstetrics-26e",
+    "chapter": 55,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 31
+      },
+      {
+        "segment": "practice",
+        "minutes": 28
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 19
+      }
+    ],
+    "aliases": [
+      "DVT in pregnancy",
+      "Pulmonary embolism in pregnancy",
+      "PE in pregnancy",
+      "VTE prophylaxis after caesarean",
+      "LMWH in pregnancy",
+      "Enoxaparin in pregnancy",
+      "Thrombophilia in pregnancy",
+      "Factor V Leiden in pregnancy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "RCOG Green-top Guideline 37a: reducing the risk of VTE (2015), with the position statement amending scores and doses",
+      "RCOG Green-top Guideline 37b: acute management of VTE (2015)",
+      "ACOG Practice Bulletin 196: thromboembolism in pregnancy (2018)",
+      "ASH guideline: VTE in the context of pregnancy (2018)",
+      "SOAP consensus statement: neuraxial procedures and thromboprophylaxis (2018)",
+      "Highlow trial (Lancet 2022)",
+      "Artemis study: pregnancy-adapted YEARS (NEJM 2019)",
+      "ESC guideline: acute pulmonary embolism (2019)",
+      "AHA/ACC guideline: acute pulmonary embolism (2026)",
+      "Indian perspective review: thromboembolic disorders in pregnancy (Indian J Med Res 2023)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-pv-dose",
+    "q-pv-neur"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pv-risk",
+      "level": 1,
+      "text": "Who will clot, and who gets heparin",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-pv-why",
+      "content": [
+        {
+          "text": "Pregnancy supplies all of Virchow’s triad: clotting factors rise and protein S falls, veins slacken, and birth bruises the pelvic vessels. VTE complicates about "
+        },
+        {
+          "text": "1 to 2 in 1,000 pregnancies",
+          "bold": true
+        },
+        {
+          "text": ", some 4 to 5 times the rate outside pregnancy. Risk is present from the first trimester. Day for day it is "
+        },
+        {
+          "text": "highest in the first 3 weeks after birth",
+          "bold": true
+        },
+        {
+          "text": " and settles by 6 to 12 weeks. About three in four events are leg clots, nearly all on the left and often high, in the iliac and femoral veins, because the right iliac artery crosses the left iliac vein."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pv-score",
+      "caption": "RCOG score, as amended by the position statement of September 2026 (the 2015 guideline is being rewritten)",
+      "columns": [
+        "Points",
+        "Risk factors"
+      ],
+      "rows": [
+        {
+          "id": "r-sc-4",
+          "cells": [
+            [
+              {
+                "text": "4",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Previous VTE (unless one event after major surgery); "
+              },
+              {
+                "text": "BMI 50 or more",
+                "bold": true
+              },
+              {
+                "text": "; any operation in pregnancy or after birth (not perineal repair); ovarian hyperstimulation; infection needing admission or IV antibiotics; immobility or dehydration"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-3",
+          "cells": [
+            [
+              {
+                "text": "3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "VTE provoked by major surgery; high-risk thrombophilia; cancer, heart failure, active lupus, inflammatory arthritis or bowel disease, nephrotic syndrome, sickle cell disease, type 1 diabetes with kidney disease, injecting drugs; "
+              },
+              {
+                "text": "hyperemesis",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sc-2",
+          "cells": [
+            [
+              {
+                "text": "2",
+                "bold": true
+              }
+            ],
+            "BMI 40 to 49; caesarean in labour"
+          ]
+        },
+        {
+          "id": "r-sc-1",
+          "cells": [
+            [
+              {
+                "text": "1",
+                "bold": true
+              }
+            ],
+            "Age over 35; BMI 30 to 39; parity 3 or more; smoking; gross varicose veins; family history in a first-degree relative; low-risk thrombophilia; pre-eclampsia; twins; IVF; planned caesarean; mid-cavity or rotational birth; labour over 24 hours; bleeding over 1 litre; preterm birth; stillbirth"
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "table",
+      "id": "b-pv-act",
+      "caption": "What the total means",
+      "columns": [
+        "Total",
+        "Give prophylactic LMWH"
+      ],
+      "rows": [
+        {
+          "id": "r-ac-4",
+          "cells": [
+            [
+              {
+                "text": "4 or more before birth",
+                "bold": true
+              }
+            ],
+            "From the first trimester"
+          ]
+        },
+        {
+          "id": "r-ac-3",
+          "cells": [
+            [
+              {
+                "text": "3 before birth",
+                "bold": true
+              }
+            ],
+            "From 28 weeks"
+          ]
+        },
+        {
+          "id": "r-ac-2",
+          "cells": [
+            [
+              {
+                "text": "2 or more after birth",
+                "bold": true
+              }
+            ],
+            "For at least 10 days"
+          ]
+        },
+        {
+          "id": "r-ac-6w",
+          "cells": [
+            "Had LMWH before birth, previous VTE, high-risk thrombophilia, or BMI 50 or more",
+            [
+              {
+                "text": "For "
+              },
+              {
+                "text": "6 weeks",
+                "bold": true
+              },
+              {
+                "text": " after birth"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ac-adm",
+          "cells": [
+            "Admitted at any stage; or a passing risk such as hyperemesis",
+            "While the risk lasts and for 7 days after"
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "pearl",
+      "id": "b-pv-pearl-when",
+      "content": [
+        {
+          "text": "Score her "
+        },
+        {
+          "text": "at booking, at 28 weeks, at every admission, after birth and at any readmission",
+          "bold": true
+        },
+        {
+          "text": ". Most preventable deaths have a missed or unrepeated score behind them. Everyone, whatever the score: drink, walk early, do not lie still."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pv-score",
+      "questionId": "q-pv-score"
+    },
+    {
+      "type": "table",
+      "id": "b-pv-dose",
+      "caption": "Prophylactic LMWH, once daily under the skin, by current weight",
+      "columns": [
+        "Weight",
+        "Enoxaparin",
+        "Dalteparin"
+      ],
+      "rows": [
+        {
+          "id": "r-ds-100",
+          "cells": [
+            [
+              {
+                "text": "Under 100 kg",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "40 mg",
+                "bold": true
+              }
+            ],
+            "5,000 units"
+          ]
+        },
+        {
+          "id": "r-ds-129",
+          "cells": [
+            "100 to 129 kg",
+            "60 mg",
+            "7,500 units"
+          ]
+        },
+        {
+          "id": "r-ds-169",
+          "cells": [
+            "130 to 169 kg",
+            "80 mg",
+            "10,000 units"
+          ]
+        },
+        {
+          "id": "r-ds-170",
+          "cells": [
+            "170 kg or more",
+            "0.6 mg/kg",
+            "75 units/kg"
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "text",
+      "id": "b-pv-dose-new",
+      "content": [
+        {
+          "text": "Old and new.",
+          "bold": true
+        },
+        {
+          "text": " The 2015 RCOG table changed dose at 50, 91 and 131 kg: 20 mg under 50 kg, 40 mg to 90 kg, 60 mg to 130 kg, 80 mg to 170 kg. Many hospital charts still show it. The doses above replace it, and from 100 kg enoxaparin may be split into two doses a day. ACOG lists enoxaparin 40 mg once daily and adjusts at the extremes of weight. In the "
+        },
+        {
+          "text": "Highlow trial",
+          "bold": true
+        },
+        {
+          "text": " (1,110 women with a past clot), a weight-adjusted middle dose was no better than the fixed low dose: recurrence 2% against 3%, bleeding the same. Halve the dose or use unfractionated heparin if creatinine clearance is below 30 mL/min."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pv-trap-lowdose",
+      "title": "Where people go wrong: no heparin because she is mobile",
+      "content": [
+        {
+          "text": "A woman of 38 with BMI 34 has an emergency caesarean after 26 hours of labour, then bleeds 1.2 litres. She is up by evening and goes home on day 3 with iron tablets. "
+        },
+        {
+          "text": "Her score is 6.",
+          "bold": true
+        },
+        {
+          "text": " Walking does not cancel it. Do not wait for a transfused woman to look ill: start LMWH once bleeding has stopped, and give her the remaining syringes to take home."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-pv-dx",
+      "level": 1,
+      "text": "Finding the clot",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pv-dvt",
+      "content": [
+        {
+          "text": "Leg",
+          "bold": true
+        },
+        {
+          "text": ": swelling of one leg, a calf 2 cm or more bigger than the other, pain in the left leg, and above all swelling of the whole thigh or pain in the buttock or lower abdomen (iliac clot). Do a "
+        },
+        {
+          "text": "compression ultrasound",
+          "bold": true
+        },
+        {
+          "text": " of the whole proximal vein the same day. If imaging will take time, start treatment first. If it is negative and you still suspect a clot, repeat on days 3 and 7. For a suspected iliac clot with a normal scan, add iliac Doppler or MR venography without contrast."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pv-dvt-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "8e4b7d0d143849efb27d392072b5e60e59f367fdf5db6557b68067409e63b920",
+        "width": 750,
+        "height": 788
+      },
+      "alt": "Greyscale ultrasound across the groin. A red arrow points to a large round vein filled with grey, speckled material. A smaller dark round artery lies beside it.",
+      "caption": [
+        {
+          "text": "Left iliofemoral clot in a pregnant woman. The common femoral vein (arrow) is wide, filled with grey clot, and did not flatten under the probe; the black circle beside it is the artery. "
+        },
+        {
+          "text": "A vein that will not compress is a clot.",
+          "bold": true
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Thrombus in the left common femoral vein in pregnancy, compression ultrasound (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12284382/",
+        "licence": "cc-by-4.0",
+        "credit": "Ultrasound: Cureus 2025;17(6):e86570, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-pv-pe",
+      "content": [
+        {
+          "text": "Lung",
+          "bold": true
+        },
+        {
+          "text": ": sudden breathlessness, chest pain on breathing in, a fast pulse, haemoptysis, collapse. Signs are few and the saturation can be normal. An ECG and a chest film come first: they find other causes and choose the scan. D-dimer rises through pregnancy, so "
+        },
+        {
+          "text": "a high value proves nothing",
+          "bold": true
+        },
+        {
+          "text": ". RCOG and ACOG advise against using it. The pregnancy-adapted YEARS rule does use it, in a set order, and the 2026 American guideline accepts that as reasonable."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pv-alg",
+      "title": "Suspected pulmonary embolism in pregnancy",
+      "nodes": [
+        {
+          "id": "n-stab",
+          "text": "Shock (systolic under 90 mmHg) or arrest?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "High-risk embolism: call the arrest and obstetric teams, bedside echo, unfractionated heparin, consider thrombolysis."
+            },
+            {
+              "label": "No",
+              "to": "n-leg"
+            }
+          ]
+        },
+        {
+          "id": "n-leg",
+          "text": "Start LMWH if there will be a delay. Signs in the leg?",
+          "branches": [
+            {
+              "label": "Yes, and ultrasound shows a clot",
+              "outcome": "Treat as VTE. No chest scan is needed."
+            },
+            {
+              "label": "No, or the ultrasound is clear",
+              "to": "n-years"
+            }
+          ]
+        },
+        {
+          "id": "n-years",
+          "text": "Does your unit use pregnancy-adapted YEARS? (Leg signs, haemoptysis, embolism the likeliest diagnosis)",
+          "branches": [
+            {
+              "label": "Yes: no item, D-dimer under 1,000 ng/mL; or any item, under 500",
+              "outcome": "Embolism excluded."
+            },
+            {
+              "label": "Yes, but above the limit",
+              "to": "n-cxr"
+            },
+            {
+              "label": "No",
+              "to": "n-cxr"
+            }
+          ]
+        },
+        {
+          "id": "n-cxr",
+          "text": "Chest film?",
+          "branches": [
+            {
+              "label": "Normal",
+              "outcome": "Perfusion scan (V/Q), or CTPA if quicker. If the result is unclear, do the other."
+            },
+            {
+              "label": "Abnormal, or asthma",
+              "outcome": "CT pulmonary angiogram."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pv-scan",
+      "caption": "CTPA or perfusion scan: what to tell her",
+      "columns": [
+        "Question",
+        "CT pulmonary angiogram",
+        "V/Q or perfusion scan"
+      ],
+      "rows": [
+        {
+          "id": "r-ct-fet",
+          "cells": [
+            "Dose to the baby",
+            "About 0.01 to 0.7 mGy",
+            "About 0.1 to 0.8 mGy"
+          ]
+        },
+        {
+          "id": "r-ct-br",
+          "cells": [
+            "Dose to her breasts",
+            [
+              {
+                "text": "10 to 70 mGy",
+                "bold": true
+              }
+            ],
+            "Under 1 mGy"
+          ]
+        },
+        {
+          "id": "r-ct-good",
+          "cells": [
+            "Best when",
+            "Film abnormal, asthma, unstable, or no nuclear medicine",
+            "Film normal"
+          ]
+        },
+        {
+          "id": "r-ct-bf",
+          "cells": [
+            "Breastfeeding",
+            "No need to stop",
+            "Follow local advice; many stop for about 12 hours"
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "pearl",
+      "id": "b-pv-pearl-rad",
+      "content": [
+        {
+          "text": "Both scans give the baby far less than the 50 to 100 mGy at which harm is considered. "
+        },
+        {
+          "text": "The dangerous choice is not to scan.",
+          "bold": true
+        },
+        {
+          "text": " In the Artemis study, pregnancy-adapted YEARS spared 39% of women a CT, 65% in the first trimester and 32% in the third, with a 3-month clot rate of 0.21%."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pv-image",
+      "questionId": "q-pv-image"
+    },
+    {
+      "type": "text",
+      "id": "b-pv-odd",
+      "content": [
+        {
+          "text": "Clots elsewhere.",
+          "bold": true
+        },
+        {
+          "text": " Headache that builds over days, fits, a focal sign or papilloedema, mostly in the weeks after birth: "
+        },
+        {
+          "text": "cerebral venous thrombosis",
+          "bold": true
+        },
+        {
+          "text": ". Do MR or CT venography and give LMWH even if the infarct has bled. Fever that will not settle on antibiotics after birth, with pain in the right side: ovarian vein or septic pelvic thrombosis. Do a contrast CT; add heparin to the antibiotics. A clot in a surface vein of 5 cm or more, or near the groin junction, needs LMWH too."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-pv-rx",
+      "level": 1,
+      "text": "Treating it, through birth and beyond",
+      "minutes": 10
+    },
+    {
+      "type": "table",
+      "id": "b-pv-rx",
+      "caption": "Treatment-dose anticoagulation",
+      "columns": [
+        "Drug",
+        "Dose",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-rx-enox",
+          "cells": [
+            [
+              {
+                "text": "Enoxaparin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "1 mg/kg every 12 hours",
+                "bold": true
+              },
+              {
+                "text": " (or 1.5 mg/kg once daily)"
+              }
+            ],
+            "Two doses a day suit late pregnancy and heavy women"
+          ]
+        },
+        {
+          "id": "r-rx-dalt",
+          "cells": [
+            "Dalteparin",
+            "100 units/kg every 12 hours (or 200 units/kg once daily)",
+            "Same rules"
+          ]
+        },
+        {
+          "id": "r-rx-ufh",
+          "cells": [
+            [
+              {
+                "text": "Unfractionated heparin IV",
+                "bold": true
+              }
+            ],
+            "80 units/kg bolus, then 18 units/kg an hour; aPTT 1.5 to 2.5 times control",
+            "Shock, birth or surgery very near, severe kidney failure. Reversible with protamine"
+          ]
+        },
+        {
+          "id": "r-rx-fond",
+          "cells": [
+            "Fondaparinux",
+            "7.5 mg once daily (5 mg under 50 kg, 10 mg over 100 kg)",
+            "Heparin allergy or heparin-induced thrombocytopenia"
+          ]
+        },
+        {
+          "id": "r-rx-no",
+          "cells": [
+            [
+              {
+                "text": "Not in pregnancy",
+                "bold": true
+              }
+            ],
+            "Warfarin (except some metal valves); every DOAC",
+            "Both cross the placenta"
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "table",
+      "id": "b-pv-band",
+      "caption": "Enoxaparin treatment dose at a glance (early-pregnancy weight, RCOG)",
+      "columns": [
+        "Weight",
+        "Twice daily",
+        "Or once daily"
+      ],
+      "rows": [
+        {
+          "id": "r-wb-1",
+          "cells": [
+            "Under 50 kg",
+            "40 mg",
+            "60 mg"
+          ]
+        },
+        {
+          "id": "r-wb-2",
+          "cells": [
+            "50 to 69 kg",
+            "60 mg",
+            "90 mg"
+          ]
+        },
+        {
+          "id": "r-wb-3",
+          "cells": [
+            "70 to 89 kg",
+            "80 mg",
+            "120 mg"
+          ]
+        },
+        {
+          "id": "r-wb-4",
+          "cells": [
+            "90 to 109 kg",
+            "100 mg",
+            "150 mg"
+          ]
+        },
+        {
+          "id": "r-wb-5",
+          "cells": [
+            "110 to 125 kg",
+            "120 mg",
+            "180 mg"
+          ]
+        },
+        {
+          "id": "r-bd-over",
+          "cells": [
+            "Over 125 kg",
+            "Ask a haematologist",
+            "Ask a haematologist"
+          ]
+        }
+      ],
+      "rowHeaders": true,
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pv-monitor",
+      "content": [
+        {
+          "text": "How long",
+          "bold": true
+        },
+        {
+          "text": ": the rest of pregnancy and "
+        },
+        {
+          "text": "at least 6 weeks after birth, and 3 months in all",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Monitoring",
+          "bold": true
+        },
+        {
+          "text": ": count, creatinine and liver tests before starting. Routine anti-Xa levels do not help most women. Check a level at under 50 kg, at 90 kg or more, or with kidney disease: 0.5 to 1.2 IU/mL, 3 hours after the dose (RCOG). Platelets need watching on unfractionated heparin (every 2 to 3 days from day 4 to 14), not on LMWH alone. Raise the leg, walk early, and use a stocking for comfort: it does not prevent post-thrombotic syndrome."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pv-dose",
+      "questionId": "q-pv-dose"
+    },
+    {
+      "type": "table",
+      "id": "b-pv-neur",
+      "caption": "LMWH and the spinal needle",
+      "columns": [
+        "Dose she is on",
+        "Last dose before spinal or epidural",
+        "Next dose after"
+      ],
+      "rows": [
+        {
+          "id": "r-nx-low",
+          "cells": [
+            [
+              {
+                "text": "Prophylactic",
+                "bold": true
+              },
+              {
+                "text": " (enoxaparin 40 mg daily)"
+              }
+            ],
+            [
+              {
+                "text": "12 hours",
+                "bold": true
+              }
+            ],
+            "4 hours after the spinal or after the catheter comes out (RCOG). SOAP also waits 12 hours from the needle"
+          ]
+        },
+        {
+          "id": "r-nx-mid",
+          "cells": [
+            "In between (over 40 mg a day)",
+            "12 to 24 hours; most units wait 24",
+            "As above, after a senior decision"
+          ]
+        },
+        {
+          "id": "r-nx-high",
+          "cells": [
+            [
+              {
+                "text": "Treatment",
+                "bold": true
+              },
+              {
+                "text": " (1 mg/kg)"
+              }
+            ],
+            [
+              {
+                "text": "24 hours",
+                "bold": true
+              }
+            ],
+            "Full dose: 24 hours after the needle and at least 4 after the catheter is out (SOAP)"
+          ]
+        },
+        {
+          "id": "r-nx-cath",
+          "cells": [
+            "Taking a catheter out",
+            "At least 12 hours after a prophylactic dose",
+            "Then wait 4 hours"
+          ]
+        },
+        {
+          "id": "r-nx-ufh",
+          "cells": [
+            "IV unfractionated heparin",
+            "4 to 6 hours, with a normal aPTT",
+            "1 hour or more"
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-pv-mn",
+      "mnemonic": "12, 24, 4",
+      "expansion": [
+        {
+          "text": "12",
+          "bold": true
+        },
+        {
+          "text": " hours after a prophylactic dose, "
+        },
+        {
+          "text": "24",
+          "bold": true
+        },
+        {
+          "text": " hours after a treatment dose, then the needle. "
+        },
+        {
+          "text": "4",
+          "bold": true
+        },
+        {
+          "text": " hours after the catheter is out, then the next prophylactic dose."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pv-birth",
+      "title": "Birth on treatment-dose LMWH",
+      "nodes": [
+        {
+          "id": "n-how",
+          "text": "How is she coming to birth?",
+          "branches": [
+            {
+              "label": "Labour begins by itself",
+              "outcome": "She takes no more injections and comes in. Epidural only 24 hours after the last treatment dose; other pain relief until then."
+            },
+            {
+              "label": "Planned",
+              "to": "n-recent"
+            }
+          ]
+        },
+        {
+          "id": "n-recent",
+          "text": "Was the clot in the last 2 to 4 weeks?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Plan with haematology: IV heparin, stopped 6 hours before induction, a spinal or caesarean (RCOG). A removable vena cava filter if anticoagulation must stop."
+            },
+            {
+              "label": "No",
+              "to": "n-mode"
+            }
+          ]
+        },
+        {
+          "id": "n-mode",
+          "text": "Mode? (Decided for obstetric reasons, not because of the clot)",
+          "branches": [
+            {
+              "label": "Induction",
+              "outcome": "Last treatment dose 24 hours before."
+            },
+            {
+              "label": "Caesarean",
+              "outcome": "Last treatment dose 24 hours before. Consider a wound drain and interrupted skin stitches."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pv-restart",
+      "content": [
+        {
+          "text": "After birth",
+          "bold": true
+        },
+        {
+          "text": ": check for bleeding and a wound or vulval haematoma. If she was on treatment dose and is dry, RCOG gives a prophylactic dose 4 hours after caesarean (and 4 hours after the catheter is out), then the treatment dose 8 to 12 hours later. SOAP is slower: no treatment dose until 24 hours after a spinal or epidural. Agree one plan with the anaesthetist. On prophylactic LMWH, American practice restarts 4 to 6 hours after vaginal birth and 6 to 12 hours after caesarean. Wait longer after any bleed. If she bleeds on LMWH, protamine reverses only part of it. IV heparin is the safer choice when bleeding risk is high."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pv-neur",
+      "questionId": "q-pv-neur"
+    },
+    {
+      "type": "text",
+      "id": "b-pv-massive",
+      "content": [
+        {
+          "text": "Massive (high-risk) embolism",
+          "bold": true
+        },
+        {
+          "text": ": systolic under 90 for 15 minutes, a pressor, or arrest. The 2026 American scheme calls this category E. Oxygen, a small fluid challenge only, noradrenaline, IV heparin, and a bedside echo for a big right ventricle. "
+        },
+        {
+          "text": "Thrombolysis is not barred by pregnancy when life is at stake",
+          "bold": true
+        },
+        {
+          "text": ": alteplase 100 mg over 2 hours (10 mg bolus, then 90 mg), or 50 mg as a bolus in arrest. In a review of treated women, 94% survived; major bleeding hit 18% in pregnancy but "
+        },
+        {
+          "text": "58% after birth",
+          "bold": true
+        },
+        {
+          "text": ", and about 12% lost the baby. So in the first days after birth, think first of catheter or surgical removal, or ECMO, if they can be reached in time. In arrest: uterus to the left, and empty it by about 5 minutes."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pv-after",
+      "caption": "Going home: which anticoagulant?",
+      "columns": [
+        "Drug",
+        "How",
+        "Breastfeeding"
+      ],
+      "rows": [
+        {
+          "id": "r-ho-lm",
+          "cells": [
+            "LMWH",
+            "Same dose, no blood tests",
+            [
+              {
+                "text": "Yes",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-war",
+          "cells": [
+            [
+              {
+                "text": "Warfarin",
+                "bold": true
+              }
+            ],
+            "Start from about day 5 when bleeding has settled. Overlap with LMWH for at least 5 days and until INR is 2 to 3 on two days",
+            [
+              {
+                "text": "Yes",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ho-doac",
+          "cells": [
+            "DOACs",
+            "An easy choice if she is not breastfeeding",
+            [
+              {
+                "text": "No",
+                "bold": true
+              },
+              {
+                "text": " by RCOG and ACOG. The baby gets about 1 to 3% of the mother’s weight-adjusted dose with rivaroxaban, but 13 to 18% with apixaban. Data come from a few dozen women"
+              }
+            ]
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "question",
+      "id": "b-q-pv-massive",
+      "questionId": "q-pv-massive"
+    },
+    {
+      "type": "text",
+      "id": "b-pv-later",
+      "content": [
+        {
+          "text": "See her at 6 to 12 weeks and at 3 months: decide whether to stop, look for post-thrombotic syndrome and lasting breathlessness (chronic thromboembolic disease), and plan the next pregnancy. "
+        },
+        {
+          "text": "No oestrogen, ever",
+          "bold": true
+        },
+        {
+          "text": ": an IUD, implant or progestogen-only pill. Warfarin needs reliable contraception."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-pv-thromb",
+      "level": 1,
+      "text": "Past clots and thrombophilia",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-pv-past",
+      "caption": "A past clot: the plan for this pregnancy",
+      "columns": [
+        "History",
+        "Before birth",
+        "After birth"
+      ],
+      "rows": [
+        {
+          "id": "r-pa-sur",
+          "cells": [
+            "One clot after major surgery, nothing else",
+            "RCOG: from 28 weeks. ACOG: watch only",
+            "6 weeks"
+          ]
+        },
+        {
+          "id": "r-pa-unp",
+          "cells": [
+            [
+              {
+                "text": "Unprovoked, or linked to the pill or pregnancy",
+                "bold": true
+              }
+            ],
+            "Prophylactic LMWH from the positive test",
+            "6 weeks"
+          ]
+        },
+        {
+          "id": "r-pa-two",
+          "cells": [
+            "Two or more clots, or on lifelong treatment",
+            "Treatment or middle dose, with haematology",
+            "Back to the long-term drug"
+          ]
+        },
+        {
+          "id": "r-pa-war",
+          "cells": [
+            [
+              {
+                "text": "On warfarin or a DOAC now",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Test early. Change to LMWH "
+              },
+              {
+                "text": "before 6 weeks",
+                "bold": true
+              }
+            ],
+            "Warfarin or LMWH if breastfeeding"
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "table",
+      "id": "b-pv-tphil",
+      "caption": "Inherited thrombophilia with no past clot",
+      "columns": [
+        "Type",
+        "Before birth",
+        "After birth"
+      ],
+      "rows": [
+        {
+          "id": "r-tp-at",
+          "cells": [
+            [
+              {
+                "text": "Antithrombin deficiency",
+                "bold": true
+              },
+              {
+                "text": " (the worst)"
+              }
+            ],
+            "LMWH throughout, often above the usual dose. Heparin needs antithrombin to work, so check levels",
+            "6 weeks"
+          ]
+        },
+        {
+          "id": "r-tp-hom",
+          "cells": [
+            "Homozygous factor V Leiden or prothrombin gene; one of each",
+            "LMWH throughout",
+            "6 weeks"
+          ]
+        },
+        {
+          "id": "r-tp-cs",
+          "cells": [
+            "Protein C or S deficiency",
+            "RCOG: high risk, 3 points. ACOG: low risk, watch",
+            "6 weeks by RCOG; ACOG if family history or other risks"
+          ]
+        },
+        {
+          "id": "r-tp-het",
+          "cells": [
+            "Heterozygous factor V Leiden or prothrombin gene",
+            "1 point. Watch unless other risks",
+            "10 days if the score reaches 2; 6 weeks with a family history"
+          ]
+        }
+      ],
+      "rowHeaders": true,
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pv-trap-screen",
+      "title": "Where people go wrong: the thrombophilia panel for a lost pregnancy",
+      "content": [
+        {
+          "text": "Inherited thrombophilia is not a proven cause of miscarriage, growth restriction or pre-eclampsia, and heparin does not prevent them. "
+        },
+        {
+          "text": "Do not test for it after pregnancy loss; test for antiphospholipid antibodies.",
+          "bold": true
+        },
+        {
+          "text": " Protein S is low in every pregnancy, and an acute clot or heparin lowers antithrombin. MTHFR variants mean nothing. Test only where the answer changes the plan: a past clot, or a parent or sibling with a known high-risk defect. DNA tests can be done at any time."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pv-thromb",
+      "questionId": "q-pv-thromb"
+    },
+    {
+      "type": "india",
+      "id": "b-pv-india",
+      "content": [
+        {
+          "text": "In a Mumbai cohort of 34,720 antenatal women, about 1 in 1,000 had a leg clot with symptoms, so Indian women are not spared; more than half presented in the "
+        },
+        {
+          "text": "first trimester",
+          "bold": true
+        },
+        {
+          "text": ". Cerebral venous thrombosis after birth is a long-known Indian problem. Studies here link it to the custom of "
+        },
+        {
+          "text": "restricting water after birth",
+          "bold": true
+        },
+        {
+          "text": ": tell families to let her drink and walk. LMWH can cost about ten times as much as unfractionated heparin. Where she cannot buy it, unfractionated heparin 5,000 units twice daily under the skin is a usable prophylactic dose, with platelets checked. Women on rifampicin should not be sent home on a DOAC. India has no single national score in wide use, so choose one, usually RCOG’s, and put it on the caesarean checklist."
+        }
+      ],
+      "sources": [
+        "Indian perspective review: thromboembolic disorders in pregnancy (Indian J Med Res 2023)",
+        "Mumbai antenatal DVT cohort (Thrombosis Journal 2007)",
+        "RCOG Green-top Guideline 37a: reducing the risk of VTE (2015), with the position statement amending scores and doses"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pv-post",
+      "questionId": "q-pv-post"
+    },
+    {
+      "type": "summary",
+      "id": "b-pv-sum",
+      "points": [
+        {
+          "id": "p-1",
+          "text": "Highest daily risk: the first 3 weeks after birth. Left leg, iliofemoral."
+        },
+        {
+          "id": "p-2",
+          "text": "RCOG: 4 points, from the first trimester; 3, from 28 weeks; 2 after birth, 10 days."
+        },
+        {
+          "id": "p-3",
+          "text": "Prophylaxis: enoxaparin 40 mg a day under 100 kg, 60 mg to 129 kg, 80 mg to 169 kg."
+        },
+        {
+          "id": "p-4",
+          "text": "Leg signs: ultrasound first. Normal film: perfusion scan. Abnormal film: CTPA. Never refuse a scan."
+        },
+        {
+          "id": "p-5",
+          "text": "Treatment: enoxaparin 1 mg/kg every 12 hours to at least 6 weeks after birth and 3 months in all."
+        },
+        {
+          "id": "p-6",
+          "text": "Needle 12 hours after a prophylactic dose, 24 after a treatment dose; next dose 4 hours after the catheter is out."
+        },
+        {
+          "id": "p-7",
+          "text": "Shock: IV heparin and alteplase, even in pregnancy. After birth, prefer catheter, surgery or ECMO."
+        },
+        {
+          "id": "p-8",
+          "text": "Breastfeeding: LMWH or warfarin, not a DOAC. No oestrogen later."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pv-score",
+      "stem": "A 37-year-old with BMI 32 has twins and is otherwise well at booking. By the RCOG score, what is her antenatal plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No LMWH before birth; score again after"
+        },
+        {
+          "key": "B",
+          "text": "LMWH from the first trimester"
+        },
+        {
+          "key": "C",
+          "text": "LMWH from 28 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Aspirin instead of LMWH"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Each factor looks minor.",
+          "B": "Several risks together sound high.",
+          "D": "It is given to women with twins anyway."
+        },
+        "whyRight": [
+          {
+            "text": "Age over 35 (1), BMI 30 to 39 (1), twins (1): "
+          },
+          {
+            "text": "3 points, LMWH from 28 weeks",
+            "bold": true
+          },
+          {
+            "text": ". After birth she will almost surely need at least 10 days."
+          }
+        ],
+        "memoryCues": [
+          "4 now, 3 at 28, 2 after."
+        ],
+        "allOptions": {
+          "A": "Three small factors reach the line.",
+          "B": "That needs 4 points.",
+          "C": "Correct: total 3.",
+          "D": "Aspirin is for pre-eclampsia, not for clots here."
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 37a: reducing the risk of VTE (2015), with the position statement amending scores and doses"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "risk-score",
+        "prophylaxis"
+      ],
+      "teaches": [
+        "b-pv-score",
+        "b-pv-act"
+      ]
+    },
+    {
+      "id": "q-pv-image",
+      "stem": "At 24 weeks a woman has sudden pleuritic pain and breathlessness. Legs are normal, BP 118/70, saturation 95%, chest film clear. The unit does not use YEARS. Next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "D-dimer; stop if it is raised only a little"
+        },
+        {
+          "key": "B",
+          "text": "LMWH now, then a perfusion scan or CTPA"
+        },
+        {
+          "key": "C",
+          "text": "Wait until after birth to avoid radiation"
+        },
+        {
+          "key": "D",
+          "text": "Leg ultrasound; if normal, reassure"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It rules out clots in other adults.",
+          "C": "Protecting the baby from X-rays.",
+          "D": "No radiation, and it often finds the clot."
+        },
+        "whyRight": [
+          {
+            "text": "Treat on suspicion and "
+          },
+          {
+            "text": "scan today",
+            "bold": true
+          },
+          {
+            "text": ". With a clear film a perfusion scan spares her breasts; CTPA is fine if it is quicker. The baby gets under 1 mGy either way."
+          }
+        ],
+        "memoryCues": [
+          "Heparin first, scan second, never neither."
+        ],
+        "allOptions": {
+          "A": "Outside a tested rule it cannot decide in pregnancy.",
+          "B": "Correct.",
+          "C": "Untreated embolism kills; the dose to the baby is trivial.",
+          "D": "A normal leg scan does not exclude embolism."
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 37b: acute management of VTE (2015)"
+          },
+          {
+            "source": "ESC guideline: acute pulmonary embolism (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pulmonary-embolism",
+        "imaging"
+      ],
+      "teaches": [
+        "b-pv-pe",
+        "b-pv-alg",
+        "b-pv-scan"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "The question behind the question",
+          "body": "Families and doctors fear the scan. Compare it with the risk of a missed embolism."
+        },
+        {
+          "kind": "compare",
+          "title": "To the baby",
+          "body": "CTPA about 0.01 to 0.7 mGy; perfusion scan about 0.1 to 0.8 mGy. Concern begins at 50 to 100."
+        },
+        {
+          "kind": "compare",
+          "title": "To her",
+          "body": "CTPA gives her breasts 10 to 70 mGy, a perfusion scan under 1."
+        },
+        {
+          "kind": "recap",
+          "title": "So",
+          "body": "Film normal: perfusion scan. Film abnormal: CTPA. Leg signs: ultrasound first."
+        }
+      ]
+    },
+    {
+      "id": "q-pv-dose",
+      "stem": "A woman of 72 kg at 18 weeks has a left femoral clot. Kidney function is normal. Which prescription?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Enoxaparin 40 mg once daily for 6 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Rivaroxaban 15 mg twice daily"
+        },
+        {
+          "key": "C",
+          "text": "Warfarin, INR 2 to 3"
+        },
+        {
+          "key": "D",
+          "text": "Enoxaparin 80 mg twice daily until at least 6 weeks after birth"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the dose on every ward chart.",
+          "B": "It is the usual first choice outside pregnancy.",
+          "C": "The second trimester is past the embryopathy window."
+        },
+        "whyRight": [
+          {
+            "text": "Treatment is "
+          },
+          {
+            "text": "1 mg/kg every 12 hours",
+            "bold": true
+          },
+          {
+            "text": ": 70 to 89 kg takes 80 mg. Go on through pregnancy and at least 6 weeks after, 3 months in all."
+          }
+        ],
+        "memoryCues": [
+          "Prophylaxis 40; treatment 1 per kg, twice."
+        ],
+        "allOptions": {
+          "A": "A prophylactic dose will not treat a clot.",
+          "B": "DOACs cross the placenta.",
+          "C": "It still harms the fetal brain and bleeds at birth.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 37b: acute management of VTE (2015)"
+          },
+          {
+            "source": "ACOG Practice Bulletin 196: thromboembolism in pregnancy (2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "treatment",
+        "lmwh"
+      ],
+      "teaches": [
+        "b-pv-rx",
+        "b-pv-band"
+      ]
+    },
+    {
+      "id": "q-pv-neur",
+      "stem": "A woman on enoxaparin 40 mg daily took a dose at 8 pm. She is in labour at 2 am and asks for an epidural. When is it first safe?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Now; the dose is small"
+        },
+        {
+          "key": "B",
+          "text": "Midnight the next day"
+        },
+        {
+          "key": "C",
+          "text": "8 am"
+        },
+        {
+          "key": "D",
+          "text": "After a normal aPTT"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "40 mg is a low dose.",
+          "B": "24 hours is a number people remember.",
+          "D": "It is the test for heparin."
+        },
+        "whyRight": [
+          {
+            "text": "After a "
+          },
+          {
+            "text": "prophylactic",
+            "bold": true
+          },
+          {
+            "text": " dose wait "
+          },
+          {
+            "text": "12 hours",
+            "bold": true
+          },
+          {
+            "text": ": 8 am. Offer other pain relief now."
+          }
+        ],
+        "memoryCues": [
+          "12 for low, 24 for high."
+        ],
+        "allOptions": {
+          "A": "Six hours is within the peak effect; an epidural clot can paralyse.",
+          "B": "24 hours is for treatment doses.",
+          "C": "Correct: 12 hours after 8 pm.",
+          "D": "aPTT does not measure LMWH."
+        },
+        "references": [
+          {
+            "source": "SOAP consensus statement: neuraxial procedures and thromboprophylaxis (2018)"
+          },
+          {
+            "source": "RCOG Green-top Guideline 37a: reducing the risk of VTE (2015), with the position statement amending scores and doses"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "neuraxial",
+        "lmwh"
+      ],
+      "teaches": [
+        "b-pv-neur",
+        "b-pv-mn"
+      ]
+    },
+    {
+      "id": "q-pv-massive",
+      "stem": "At 30 weeks a woman collapses: BP 68/40 on noradrenaline, saturation 82%, huge right ventricle on echo. Heparin is running. No catheter laboratory within 2 hours. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Alteplase IV"
+        },
+        {
+          "key": "B",
+          "text": "Nothing more: pregnancy forbids thrombolysis"
+        },
+        {
+          "key": "C",
+          "text": "Immediate caesarean, then decide"
+        },
+        {
+          "key": "D",
+          "text": "CTPA before any treatment"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Pregnancy is on the list of contraindications.",
+          "C": "It would free the lungs and save the baby.",
+          "D": "The diagnosis should be proved first."
+        },
+        "whyRight": [
+          {
+            "text": "Shock from embolism kills within the hour. Pregnancy is a "
+          },
+          {
+            "text": "relative",
+            "bold": true
+          },
+          {
+            "text": " contraindication and is overruled by a dying mother. Survival after thrombolysis in pregnancy is about 94% in the reports."
+          }
+        ],
+        "memoryCues": [
+          "Relative means yes, when she is dying."
+        ],
+        "allOptions": {
+          "A": "Correct: 100 mg over 2 hours, or 50 mg bolus in arrest.",
+          "B": "It is a relative bar only.",
+          "C": "Surgery on heparin in shock may kill her; and it rules out thrombolysis.",
+          "D": "She is too unstable, and echo has answered."
+        },
+        "references": [
+          {
+            "source": "ESC guideline: acute pulmonary embolism (2019)"
+          },
+          {
+            "source": "AHA/ACC guideline: acute pulmonary embolism (2026)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "massive-embolism",
+        "thrombolysis"
+      ],
+      "teaches": [
+        "b-pv-massive"
+      ]
+    },
+    {
+      "id": "q-pv-thromb",
+      "stem": "A healthy woman at 8 weeks has never clotted. She carries one copy of factor V Leiden, found after her aunt’s DVT. No other risk factor. Plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "LMWH from now to 6 weeks after birth"
+        },
+        {
+          "key": "B",
+          "text": "Watch before birth, score again after it"
+        },
+        {
+          "key": "C",
+          "text": "Warfarin through pregnancy"
+        },
+        {
+          "key": "D",
+          "text": "LMWH only during labour"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A gene for clotting sounds dangerous.",
+          "C": "It prevents clots.",
+          "D": "Labour feels like the danger point."
+        },
+        "whyRight": [
+          {
+            "text": "Heterozygous factor V Leiden with no clot is "
+          },
+          {
+            "text": "low risk: 1 point",
+            "bold": true
+          },
+          {
+            "text": ". Watch, and score again at 28 weeks, on admission and after birth."
+          }
+        ],
+        "memoryCues": [
+          "One copy, one point."
+        ],
+        "allOptions": {
+          "A": "That plan is for a past clot or a high-risk defect.",
+          "B": "Correct. An aunt is not a first-degree relative.",
+          "C": "Never for this, and it harms the fetus.",
+          "D": "Heparin in labour bars an epidural and adds bleeding."
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 37a: reducing the risk of VTE (2015), with the position statement amending scores and doses"
+          },
+          {
+            "source": "ACOG Practice Bulletin 196: thromboembolism in pregnancy (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "thrombophilia"
+      ],
+      "teaches": [
+        "b-pv-tphil",
+        "b-pv-score"
+      ]
+    },
+    {
+      "id": "q-pv-post",
+      "stem": "Day 6 after birth: a breastfeeding woman who had an embolism at 34 weeks hates injections. Bleeding is light. What can she change to?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Apixaban"
+        },
+        {
+          "key": "B",
+          "text": "Aspirin"
+        },
+        {
+          "key": "C",
+          "text": "Nothing until the baby is weaned"
+        },
+        {
+          "key": "D",
+          "text": "Warfarin, overlapping with LMWH until INR is 2 to 3"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A tablet, no monitoring.",
+          "B": "It thins the blood and is mild.",
+          "C": "All tablets seem to reach milk."
+        },
+        "whyRight": [
+          {
+            "text": "Warfarin",
+            "bold": true
+          },
+          {
+            "text": " does not reach milk in amounts that matter. Overlap with LMWH for at least 5 days and until the INR is in range on two days."
+          }
+        ],
+        "memoryCues": [
+          "In milk: heparin yes, warfarin yes, DOAC no."
+        ],
+        "allOptions": {
+          "A": "Apixaban does reach milk; guidelines advise against it.",
+          "B": "Far too weak for a recent embolism.",
+          "C": "There is a safe tablet now.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 37b: acute management of VTE (2015)"
+          },
+          {
+            "source": "ACOG Practice Bulletin 196: thromboembolism in pregnancy (2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "postpartum",
+        "breastfeeding"
+      ],
+      "teaches": [
+        "b-pv-after"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pv-when",
+      "front": "When is the daily risk of VTE highest?",
+      "back": "The first 3 weeks after birth.",
+      "sourceBlockId": "b-pv-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pv-left",
+      "front": "Which leg, and which veins?",
+      "back": "Left; iliac and femoral.",
+      "sourceBlockId": "b-pv-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pv-432",
+      "front": "RCOG totals 4, 3 and 2: what do they start?",
+      "back": "4: LMWH from the first trimester. 3: from 28 weeks. 2 after birth: 10 days.",
+      "sourceBlockId": "b-pv-act",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pv-40",
+      "front": "Prophylactic enoxaparin at 85 kg and at 110 kg (current RCOG)?",
+      "back": "40 mg and 60 mg once daily.",
+      "sourceBlockId": "b-pv-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pv-highlow",
+      "front": "What did the Highlow trial show?",
+      "back": "Middle-dose LMWH was no better than a fixed low dose for women with a past clot.",
+      "sourceBlockId": "b-pv-dose-new",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pv-us",
+      "front": "Suspected embolism with leg signs: first test?",
+      "back": "Compression ultrasound. A leg clot settles it.",
+      "sourceBlockId": "b-pv-alg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pv-years",
+      "front": "YEARS in pregnancy: D-dimer limits?",
+      "back": "No item: under 1,000 ng/mL. Any item: under 500.",
+      "sourceBlockId": "b-pv-alg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pv-breast",
+      "front": "CTPA or perfusion scan: which spares the breasts?",
+      "back": "Perfusion scan.",
+      "sourceBlockId": "b-pv-scan",
+      "kind": "manual",
+      "sourcePart": "r-ct-br"
+    },
+    {
+      "id": "c-pv-cvt",
+      "front": "Building headache and a fit 10 days after birth?",
+      "back": "Cerebral venous thrombosis. Venography, and LMWH even if it has bled.",
+      "sourceBlockId": "b-pv-odd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pv-treat",
+      "front": "Enoxaparin treatment dose and length?",
+      "back": "1 mg/kg every 12 hours; to at least 6 weeks after birth and 3 months in all.",
+      "sourceBlockId": "b-pv-rx",
+      "kind": "manual",
+      "sourcePart": "r-rx-enox"
+    },
+    {
+      "id": "c-pv-xa",
+      "front": "Who needs anti-Xa levels on treatment?",
+      "back": "Under 50 kg, 90 kg or more, or kidney disease.",
+      "sourceBlockId": "b-pv-monitor",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pv-needle",
+      "front": "12, 24, 4?",
+      "back": "Hours after a prophylactic dose, hours after a treatment dose, hours after the catheter is out.",
+      "sourceBlockId": "b-pv-mn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pv-lysis",
+      "front": "Major bleeding after thrombolysis: in pregnancy and after birth?",
+      "back": "About 18% and 58%.",
+      "sourceBlockId": "b-pv-massive",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pv-war",
+      "front": "On warfarin and trying to conceive: when to change?",
+      "back": "Test early; LMWH before 6 weeks.",
+      "sourceBlockId": "b-pv-past",
+      "kind": "manual",
+      "sourcePart": "r-pa-war"
+    },
+    {
+      "id": "c-pv-screen",
+      "front": "Test for inherited thrombophilia after miscarriage?",
+      "back": "No. Test for antiphospholipid antibodies.",
+      "sourceBlockId": "b-pv-trap-screen",
+      "kind": "manual"
+    }
+  ]
+}
