@@ -8,7 +8,7 @@ import { z } from 'zod';
 
 /** The colours a drawing may use, by name; `packages/tokens` (`drawing`) holds their values. */
 export const PAINTS = [
-  'ink', 'paper', 'label', 'teal', 'tealText', 'tealSoft', 'tealTint', 'tealWash', 'gold', 'skin', 'skinDeep', 'skinShade', 'tissue', 'tissuePale', 'blood', 'bloodSoft', 'blueTint', 'blue', 'night', 'amberTint', 'grey',
+  'ink', 'paper', 'label', 'teal', 'tealText', 'tealSoft', 'tealTint', 'tealWash', 'gold', 'skin', 'skinDeep', 'skinShade', 'tissue', 'tissuePale', 'blood', 'bloodSoft', 'blueTint', 'blue', 'night', 'amberTint', 'grey', 'tealMid', 'plum', 'plumDeep',
 ] as const;
 export const Paint = z.enum(PAINTS);
 export type Paint = z.infer<typeof Paint>;

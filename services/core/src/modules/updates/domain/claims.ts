@@ -25,7 +25,7 @@ export const quoteFound = (quote: string, original: string): boolean => {
   return q.length >= QUOTE_LEAST && squash(original).includes(q);
 };
 
-const WORDS: Record<string, string> = { zero: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10', eleven: '11', twelve: '12' };
+const WORDS: Record<string, string> = { zero: '0', none: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10', eleven: '11', twelve: '12' };
 
 /** The numbers written in digits: "3,000" and "3000" are one; "1.0" and "1" are one. */
 export function numbersOf(text: string): string[] {
