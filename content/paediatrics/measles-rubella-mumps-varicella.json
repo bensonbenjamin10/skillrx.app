@@ -1,0 +1,1689 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "measles-rubella-mumps-varicella",
+    "title": "Fever with a rash: measles, rubella, chickenpox, mumps and their look-alikes",
+    "chapter": 293,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "Chickenpox",
+      "Varicella",
+      "German measles",
+      "Rubella",
+      "Koplik spots",
+      "Slapped cheek",
+      "Fifth disease",
+      "Sixth disease",
+      "Molluscum",
+      "Warts",
+      "Viral exanthem",
+      "Vitamin A in measles"
+    ],
+    "alsoCovers": [
+      295,
+      300,
+      303,
+      298,
+      767,
+      708
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "IAP Standard Treatment Guidelines 2022: measles",
+      "IAP Standard Treatment Guidelines 2022: varicella",
+      "IAP-ACVIP recommended schedule 2025 (Indian Pediatrics 2026)",
+      "National Immunization Schedule, MoHFW",
+      "WHO position paper on measles vaccines, 2017",
+      "CDC: measles immune globulin after exposure",
+      "WHO: mpox guidance"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-mrv-vita",
+    "q-mrv-vzq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mrv-look",
+      "level": 1,
+      "text": "Read the rash in one minute",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mrv-first",
+      "content": [
+        {
+          "text": "Most rashes with fever are harmless viruses. Three are not, so look for them first. "
+        },
+        {
+          "text": "Does the rash fade under a glass?",
+          "bold": true
+        },
+        {
+          "text": " Does the child look ill? Has the fever passed 5 days?"
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-mrv-steps",
+      "title": "Fever with a rash: the first look",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Purple spots that do not fade, or shock, a stiff neck or drowsiness?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat as meningococcal sepsis now: ceftriaxone, fluids, oxygen. Think of dengue and scrub typhus too"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Blisters?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Chickenpox if there are crops at every stage. Palms, soles and mouth: hand, foot and mouth disease. Deep, all one stage: mpox"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Cough, runny nose and red eyes before a rash that began on the face?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Suspected measles. Isolate, vitamin A, notify, send samples"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Fever for 5 days or more, red eyes with no pus, red lips or swollen hands?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Kawasaki disease, or the inflammatory illness after COVID-19: echo and admit"
+            },
+            {
+              "label": "No",
+              "outcome": "Match the timing in the table. Ask about drugs. See again in 48 hours if unsure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mrv-table",
+      "caption": "Fever and rash side by side",
+      "rowHeaders": true,
+      "columns": [
+        "Illness",
+        "Fever and rash timing",
+        "Rash",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r-mea",
+          "cells": [
+            [
+              {
+                "text": "Measles",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Fever 2 to 4 days, then rash with "
+              },
+              {
+                "text": "higher",
+                "bold": true
+              },
+              {
+                "text": " fever"
+              }
+            ],
+            "Red, blotchy, joins up; face then down. Leaves brown stain",
+            "Koplik spots, three Cs, miserable child"
+          ]
+        },
+        {
+          "id": "r-rub",
+          "cells": [
+            [
+              {
+                "text": "Rubella",
+                "bold": true
+              }
+            ],
+            "Rash on day 1, mild fever",
+            "Pink, separate spots, gone in 3 days",
+            "Nodes behind the ears and neck. Home for 7 days from the rash, away from pregnant women"
+          ]
+        },
+        {
+          "id": "r-ros",
+          "cells": [
+            [
+              {
+                "text": "Roseola",
+                "bold": true
+              },
+              {
+                "text": " (HHV-6 and 7)"
+              }
+            ],
+            [
+              {
+                "text": "High fever 3 to 5 days, rash "
+              },
+              {
+                "text": "as fever stops",
+                "bold": true
+              }
+            ],
+            "Rose-pink on the trunk",
+            "Age 6 to 24 months; febrile seizure"
+          ]
+        },
+        {
+          "id": "r-par",
+          "cells": [
+            [
+              {
+                "text": "Fifth disease",
+                "bold": true
+              },
+              {
+                "text": " (parvovirus B19)"
+              }
+            ],
+            "Mild illness, then rash",
+            [
+              {
+                "text": "Slapped cheeks",
+                "bold": true
+              },
+              {
+                "text": ", then lace on the arms"
+              }
+            ],
+            "Well child. Not infectious once the rash is out"
+          ]
+        },
+        {
+          "id": "r-sca",
+          "cells": [
+            [
+              {
+                "text": "Scarlet fever",
+                "bold": true
+              }
+            ],
+            "Rash within 1 to 2 days",
+            "Fine, like sandpaper",
+            "Strep throat, strawberry tongue"
+          ]
+        },
+        {
+          "id": "r-vz",
+          "cells": [
+            [
+              {
+                "text": "Chickenpox",
+                "bold": true
+              }
+            ],
+            "Rash on day 1 or 2",
+            "Itchy crops: spots, blisters and crusts together",
+            "Scalp and trunk first, sores in the mouth"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mrv-ros",
+      "content": "In roseola the parents fear the rash, but it is the sign of recovery. Before it comes, a hot infant with no focus still needs a urine test. HHV-6 causes many first febrile seizures."
+    },
+    {
+      "type": "text",
+      "id": "b-mrv-parvo",
+      "content": [
+        {
+          "text": "Parvovirus B19",
+          "bold": true
+        },
+        {
+          "text": " stops red cell making for about a week. A healthy child does not notice. In "
+        },
+        {
+          "text": "thalassaemia, sickle cell disease or spherocytosis",
+          "bold": true
+        },
+        {
+          "text": " the haemoglobin crashes with almost no reticulocytes: transfuse. In early and mid pregnancy it can cause fetal anaemia and hydrops, so tell pregnant contacts to see their doctor. Teenagers may get sore joints."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mrv-roseq",
+      "questionId": "q-mrv-roseq"
+    },
+    {
+      "type": "heading",
+      "id": "h-mrv-mea",
+      "level": 1,
+      "text": "Measles: vitamin A, isolate, notify",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-mrv-course",
+      "content": [
+        {
+          "text": "Measles is the most infectious illness in the ward. It hangs in room air for up to 2 hours, and about 9 in 10 non-immune contacts catch it. After 10 to 14 days come fever, "
+        },
+        {
+          "text": "cough, coryza and conjunctivitis",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Koplik spots",
+          "bold": true
+        },
+        {
+          "text": ", white grains on a red cheek lining, come 1 to 2 days before the rash. The child spreads it from "
+        },
+        {
+          "text": "4 days before to 4 days after",
+          "bold": true
+        },
+        {
+          "text": " the rash starts. Isolate for that time (IAP says to day 5), in a room with its own air if you can."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mrv-comp",
+      "caption": "What kills or harms",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "When",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-pne",
+          "cells": [
+            [
+              {
+                "text": "Pneumonia",
+                "bold": true
+              },
+              {
+                "text": ": the main killer"
+              }
+            ],
+            "First 2 weeks; fever that stays or returns after day 3 of rash",
+            "Oxygen, antibiotic for bacterial infection"
+          ]
+        },
+        {
+          "id": "r-dia",
+          "cells": [
+            "Diarrhoea, mouth sores, weight loss",
+            "First weeks",
+            "ORS, zinc, feeds. Check for wasting"
+          ]
+        },
+        {
+          "id": "r-eye",
+          "cells": [
+            [
+              {
+                "text": "Corneal ulcer and blindness",
+                "bold": true
+              }
+            ],
+            "With low vitamin A",
+            "Vitamin A, antibiotic eye ointment, eye doctor. No steroid drops"
+          ]
+        },
+        {
+          "id": "r-ear",
+          "cells": [
+            "Otitis media; croup",
+            "First weeks",
+            "As usual"
+          ]
+        },
+        {
+          "id": "r-enc",
+          "cells": [
+            "Encephalitis, about 1 in 1,000",
+            "Days to 2 weeks after the rash",
+            "Intensive care"
+          ]
+        },
+        {
+          "id": "r-ssp",
+          "cells": [
+            [
+              {
+                "text": "SSPE",
+                "bold": true
+              },
+              {
+                "text": ": school failure, jerks, then coma"
+              }
+            ],
+            "7 to 10 years later, most after measles under 2 years",
+            "No cure. The vaccine prevents it"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mrv-vita",
+      "caption": "Vitamin A for every child with measles, by mouth",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Day 1",
+        "Day 2"
+      ],
+      "rows": [
+        {
+          "id": "r-u6",
+          "cells": [
+            "Under 6 months",
+            "50,000 IU",
+            "50,000 IU"
+          ]
+        },
+        {
+          "id": "r-m6",
+          "cells": [
+            "6 to 11 months",
+            [
+              {
+                "text": "1 lakh IU",
+                "bold": true
+              }
+            ],
+            "1 lakh IU"
+          ]
+        },
+        {
+          "id": "r-y1",
+          "cells": [
+            "12 months and over",
+            [
+              {
+                "text": "2 lakh IU",
+                "bold": true
+              }
+            ],
+            "2 lakh IU"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mrv-vit3",
+      "content": [
+        {
+          "text": "Give a "
+        },
+        {
+          "text": "third dose 2 to 6 weeks later",
+          "bold": true
+        },
+        {
+          "text": " if there are eye signs of deficiency: night blindness, Bitot spots or a dry or ulcerated cornea. A recent programme dose does not cancel treatment. No antiviral is proven. Do not give antibiotics just to prevent infection in a mild case."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mrv-pep",
+      "caption": "A measles contact who is not immune",
+      "rowHeaders": true,
+      "columns": [
+        "Contact",
+        "What to give",
+        "Limit"
+      ],
+      "rows": [
+        {
+          "id": "r-v6",
+          "cells": [
+            [
+              {
+                "text": "6 months and over",
+                "bold": true
+              },
+              {
+                "text": ", well"
+              }
+            ],
+            "MR or MMR vaccine. Before 9 months it is an extra dose",
+            [
+              {
+                "text": "Within "
+              },
+              {
+                "text": "72 hours",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-u6",
+          "cells": [
+            "Under 6 months, or 6 to 11 months and past 72 hours",
+            [
+              {
+                "text": "Immunoglobulin "
+              },
+              {
+                "text": "0.5 mL/kg IM, at most 15 mL",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Within "
+              },
+              {
+                "text": "6 days",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ic",
+          "cells": [
+            "Severe immune deficiency, or a non-immune pregnant woman",
+            "IVIG 400 mg/kg",
+            "Within 6 days"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mrv-vita",
+      "questionId": "q-mrv-vita"
+    },
+    {
+      "type": "list",
+      "id": "b-mrv-dx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-who",
+          "text": [
+            {
+              "text": "A suspected case is "
+            },
+            {
+              "text": "fever with a blotchy rash",
+              "bold": true
+            },
+            {
+              "text": " in a child. Tell the district surveillance unit the same day."
+            }
+          ]
+        },
+        {
+          "id": "i-igm",
+          "text": [
+            {
+              "text": "Blood for measles and rubella "
+            },
+            {
+              "text": "IgM",
+              "bold": true
+            },
+            {
+              "text": ". It can be negative in the first 3 days of rash."
+            }
+          ]
+        },
+        {
+          "id": "i-pcr",
+          "text": [
+            {
+              "text": "Throat swab for "
+            },
+            {
+              "text": "RT-PCR",
+              "bold": true
+            },
+            {
+              "text": ", best in the first week."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mrv-pepq",
+      "questionId": "q-mrv-pepq"
+    },
+    {
+      "type": "heading",
+      "id": "h-mrv-vz",
+      "level": 1,
+      "text": "Chickenpox and mpox",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-mrv-vzcourse",
+      "content": [
+        {
+          "text": "Chickenpox appears "
+        },
+        {
+          "text": "10 to 21 days",
+          "bold": true
+        },
+        {
+          "text": " after contact. New crops come for 3 to 5 days, so spots, blisters and crusts lie side by side. The child is infectious from 2 days before the rash until "
+        },
+        {
+          "text": "all blisters are crusted",
+          "bold": true
+        },
+        {
+          "text": ", about 5 to 7 days. On a ward, isolate a non-immune contact from day 8 to day 21, or to day 28 after VZIG. A vaccinated child may have only a few flat spots. The virus then sleeps in nerve roots and may return as "
+        },
+        {
+          "text": "shingles",
+          "bold": true
+        },
+        {
+          "text": ", which is mild in most children."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mrv-vzwho",
+      "caption": "Who needs aciclovir",
+      "rowHeaders": true,
+      "columns": [
+        "Child",
+        "Dose",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-no",
+          "cells": [
+            "Healthy child, 12 years or under",
+            [
+              {
+                "text": "None",
+                "bold": true
+              }
+            ],
+            "Paracetamol, cut nails, calamine, fluids"
+          ]
+        },
+        {
+          "id": "r-or",
+          "cells": [
+            "Over 12 years; long-term skin or lung disease; on steroids or aspirin; second case in a home",
+            [
+              {
+                "text": "20 mg/kg a dose by mouth, at most 800 mg, 4 times a day for 5 days",
+                "bold": true
+              }
+            ],
+            "Start within 24 hours of the rash"
+          ]
+        },
+        {
+          "id": "r-iv",
+          "cells": [
+            [
+              {
+                "text": "Weak immunity",
+                "bold": true
+              },
+              {
+                "text": ", pneumonia, encephalitis"
+              }
+            ],
+            [
+              {
+                "text": "10 mg/kg IV every 8 hours",
+                "bold": true
+              },
+              {
+                "text": ", 7 to 10 days, until no new spots for 48 hours"
+              }
+            ],
+            "Start even if late. Run over 1 hour, with good fluids; watch creatinine"
+          ]
+        },
+        {
+          "id": "r-nb",
+          "cells": [
+            "Newborn with chickenpox in the first 2 weeks",
+            "IV aciclovir 20 mg/kg every 8 hours. Some guides use 10 to 15 mg/kg when the brain is spared",
+            "Admit"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mrv-aspirin",
+      "title": "Where people go wrong: aspirin or ibuprofen for chickenpox fever",
+      "content": [
+        {
+          "text": "Aspirin",
+          "bold": true
+        },
+        {
+          "text": " with chickenpox can cause Reye syndrome: vomiting, drowsiness and liver failure. "
+        },
+        {
+          "text": "Ibuprofen",
+          "bold": true
+        },
+        {
+          "text": " is linked with deep strep infection of the spots. Give paracetamol. A child on day 4 with new high fever and one very painful, red, swollen area may have "
+        },
+        {
+          "text": "necrotising fasciitis",
+          "bold": true
+        },
+        {
+          "text": ": surgeon, penicillin and clindamycin today."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mrv-ataxia",
+      "content": [
+        {
+          "text": "A wobbly child about a week after chickenpox, alert and with no fever, most likely has "
+        },
+        {
+          "text": "cerebellar ataxia",
+          "bold": true
+        },
+        {
+          "text": ". It clears in weeks. Drowsiness, fits or fever mean encephalitis: scan, lumbar puncture and IV aciclovir."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mrv-vzq",
+      "questionId": "q-mrv-vzq"
+    },
+    {
+      "type": "table",
+      "id": "b-mrv-vzpep",
+      "caption": "A chickenpox contact who is not immune",
+      "rowHeaders": true,
+      "columns": [
+        "Contact",
+        "Give",
+        "When"
+      ],
+      "rows": [
+        {
+          "id": "r-well",
+          "cells": [
+            "Healthy, 12 months and over",
+            "Varicella vaccine",
+            "Within 3 to 5 days"
+          ]
+        },
+        {
+          "id": "r-ic",
+          "cells": [
+            "Weak immunity; non-immune pregnant woman; very preterm baby",
+            [
+              {
+                "text": "VZIG 125 units for every 10 kg IM, at most 625 units",
+                "bold": true
+              },
+              {
+                "text": " (62.5 units at 2 kg or less)"
+              }
+            ],
+            "Best within 96 hours, up to 10 days"
+          ]
+        },
+        {
+          "id": "r-nb",
+          "cells": [
+            [
+              {
+                "text": "Newborn whose mother's rash began from 5 days before to 2 days after birth",
+                "bold": true
+              }
+            ],
+            "VZIG 125 units at once (62.5 units at 2 kg or less), and watch for 28 days",
+            "At birth"
+          ]
+        },
+        {
+          "id": "r-nov",
+          "cells": [
+            "No VZIG",
+            "IVIG 400 mg/kg, or oral aciclovir for 7 days from day 7 after contact",
+            "Aciclovir 10 mg/kg (IAP) or 20 mg/kg (US), at most 800 mg, 4 times a day"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mrv-mpox",
+      "content": [
+        {
+          "text": "Mpox",
+          "bold": true
+        },
+        {
+          "text": " starts 3 to 21 days after close contact, with fever and "
+        },
+        {
+          "text": "swollen nodes",
+          "bold": true
+        },
+        {
+          "text": ", then firm, deep, painful spots that are "
+        },
+        {
+          "text": "all at one stage",
+          "bold": true
+        },
+        {
+          "text": " in each area, often on the face, palms and soles. Send a swab of a lesion for PCR through the district surveillance unit. Isolate until all crusts have fallen and new skin has formed. Care is supportive: pain, skin, eyes and fluids. Young children and those with weak immunity do worst. In trials tecovirimat did not speed healing."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mrv-newborn",
+      "questionId": "q-mrv-newborn"
+    },
+    {
+      "type": "heading",
+      "id": "h-mrv-mumps",
+      "level": 1,
+      "text": "Mumps, skin viruses and the vaccines",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mrv-mumpsw",
+      "content": [
+        {
+          "text": "Mumps",
+          "bold": true
+        },
+        {
+          "text": " begins 16 to 18 days after contact. A tender swelling "
+        },
+        {
+          "text": "hides the angle of the jaw",
+          "bold": true
+        },
+        {
+          "text": " and lifts the ear lobe, first on one side and then often on both. It lasts about a week. Keep the child home for "
+        },
+        {
+          "text": "5 days",
+          "bold": true
+        },
+        {
+          "text": " from the swelling. Swab the inner cheek for PCR if proof is needed. Treatment is pain relief and soft, bland food."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mrv-mumpsc",
+      "caption": "Mumps can also",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Clue",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-men",
+          "cells": [
+            "Meningitis: common and mild",
+            "Headache, stiff neck; lymphocytes in CSF, sugar can be low",
+            "Rule out bacteria and TB"
+          ]
+        },
+        {
+          "id": "r-orc",
+          "cells": [
+            "Orchitis after puberty",
+            "Painful testis about a week later, mostly one side",
+            "Rule out torsion. Rest, ice. Sterility is rare"
+          ]
+        },
+        {
+          "id": "r-pan",
+          "cells": [
+            "Pancreatitis",
+            "Upper belly pain. Amylase is high from the parotid alone",
+            [
+              {
+                "text": "Test "
+              },
+              {
+                "text": "lipase",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ear",
+          "cells": [
+            "Deafness, one ear",
+            "Child holds the phone to one side",
+            "Test hearing"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mrv-skin",
+      "caption": "Viruses that live in the skin",
+      "rowHeaders": true,
+      "columns": [
+        "Virus",
+        "Looks like",
+        "Tell the parents"
+      ],
+      "rows": [
+        {
+          "id": "r-mol",
+          "cells": [
+            [
+              {
+                "text": "Molluscum",
+                "bold": true
+              }
+            ],
+            "Pearly bumps with a central dimple",
+            "Clears alone, often in 6 to 12 months, sometimes longer. Swimming and school are fine; do not share towels"
+          ]
+        },
+        {
+          "id": "r-war",
+          "cells": [
+            [
+              {
+                "text": "Warts",
+                "bold": true
+              },
+              {
+                "text": " (HPV)"
+              }
+            ],
+            "Rough, with black dots; pain on the sole",
+            "Many go within 2 years. Salicylic acid daily for up to 12 weeks, not on the face"
+          ]
+        },
+        {
+          "id": "r-hfm",
+          "cells": [
+            [
+              {
+                "text": "Hand, foot and mouth",
+                "bold": true
+              }
+            ],
+            "Small grey blisters, mouth sores",
+            "About a week. Fluids. Danger: jerks, drowsiness, fast pulse"
+          ]
+        },
+        {
+          "id": "r-ecz",
+          "cells": [
+            [
+              {
+                "text": "Eczema herpeticum",
+                "bold": true
+              }
+            ],
+            "Punched-out sores over eczema, fever",
+            "Emergency: aciclovir today, eye check"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mrv-mumpsq",
+      "questionId": "q-mrv-mumpsq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-mrv-genital",
+      "content": "Warts or molluscum on the genitals of a child are often innocent spread, but always take a careful history, examine fully and think of sexual abuse. When there is concern, follow the POCSO duty to report."
+    },
+    {
+      "type": "table",
+      "id": "b-mrv-vax",
+      "caption": "Vaccines",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Free national schedule",
+        "IAP schedule"
+      ],
+      "rows": [
+        {
+          "id": "r-mr",
+          "cells": [
+            "Measles and rubella",
+            [
+              {
+                "text": "MR",
+                "bold": true
+              },
+              {
+                "text": " at 9 to 12 months and 16 to 24 months"
+              }
+            ],
+            [
+              {
+                "text": "MMR",
+                "bold": true
+              },
+              {
+                "text": " at 9 months, 15 months and 4 to 6 years"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mu",
+          "cells": [
+            "Mumps",
+            "Not included",
+            "In MMR"
+          ]
+        },
+        {
+          "id": "r-va",
+          "cells": [
+            "Chickenpox",
+            "Not included",
+            "15 months and 18 to 19 months, at least 3 months apart"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mrv-contra",
+      "content": [
+        {
+          "text": "These are live vaccines. Do not give them in pregnancy or severe immune deficiency (in HIV, CD4 below 15%). A pregnant mother at home is "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " a reason to wait. Give two live injected vaccines on the same day or 4 weeks apart. Antibody blocks them: after measles immunoglobulin 0.5 mL/kg wait 6 months, after VZIG 5 months, after IVIG 400 mg/kg 8 months (CDC). Rubella matters most for the unborn baby: a mild rash in the child, but deafness, cataract and heart defects if a mother is infected in the first months."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mrv-india",
+      "content": [
+        {
+          "text": "Every fever with a blotchy rash is counted, tested and followed under India's "
+        },
+        {
+          "text": "measles-rubella surveillance",
+          "bold": true
+        },
+        {
+          "text": ". After a confirmed case, teams give an extra MR dose around it, from 6 months of age if the health department says so, whatever the child had before. India aimed to end measles and rubella by 2026, and cases are still being reported, mostly in children who missed doses. Your part is simple: check the card at every visit, and report on suspicion."
+        }
+      ],
+      "sources": [
+        "MoHFW: measles and rubella surveillance guidelines",
+        "National Immunization Schedule, MoHFW"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mrv-vaxq",
+      "questionId": "q-mrv-vaxq"
+    },
+    {
+      "type": "case",
+      "id": "b-mrv-case",
+      "title": "Fever that came back",
+      "presentation": "A 2-year-old from a construction site, never vaccinated, has had a measles rash for 5 days. The fever had settled but is back. She breathes 56 times a minute, with ribs drawing in. Her left eye is cloudy.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What has happened?",
+          "reveal": "Pneumonia after measles, and a corneal ulcer from lack of vitamin A."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you give now?",
+          "reveal": "Oxygen, IV antibiotic for severe pneumonia, vitamin A 2 lakh IU today and tomorrow, antibiotic eye drops, a loose shield, and an eye doctor today."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What else must you check?",
+          "reveal": "Weight, arm circumference and feet for severe malnutrition. Sugar. Danger signs."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "And before she goes home?",
+          "reveal": "A third vitamin A dose at 2 to 6 weeks. Her other vaccines. Her siblings and the site: vaccine and a report to surveillance."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-mrv-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Rash that does not fade, or an ill child: treat as sepsis first."
+        },
+        {
+          "id": "p-b",
+          "text": "Measles: vitamin A on 2 days, 50,000 IU, 1 lakh or 2 lakh by age. A third dose for eye signs."
+        },
+        {
+          "id": "p-c",
+          "text": "Contacts of measles: vaccine within 72 hours from 6 months, immunoglobulin within 6 days if younger."
+        },
+        {
+          "id": "p-d",
+          "text": "Chickenpox: oral aciclovir over 12 years or at risk, IV if immunity is weak. No aspirin, no ibuprofen."
+        },
+        {
+          "id": "p-e",
+          "text": "Mother's chickenpox from 5 days before to 2 days after birth: VZIG for the baby."
+        },
+        {
+          "id": "p-f",
+          "text": "Report every fever with a blotchy rash."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mrv-roseq",
+      "stem": "A 10-month-old had fever of 39.5 C for 4 days and one brief seizure. Today the fever has gone and pink spots cover his trunk. He is playing. What is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Measles"
+        },
+        {
+          "key": "B",
+          "text": "Drug allergy to paracetamol"
+        },
+        {
+          "key": "C",
+          "text": "Rubella"
+        },
+        {
+          "key": "D",
+          "text": "Roseola"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fever for 4 days, then a rash",
+          "B": "The rash followed the medicine",
+          "C": "The spots are pink"
+        },
+        "whyRight": "HHV-6 gives 3 to 5 days of high fever and then a rash as it falls. No treatment is needed.",
+        "memoryCues": [
+          "Fever off, rash on."
+        ],
+        "allOptions": {
+          "A": "In measles fever climbs as the rash appears, and the child is miserable with cough and red eyes",
+          "B": "The timing with the end of fever is typical of a virus",
+          "C": "Rubella rash comes on the first day with little fever",
+          "D": "Rash as the fever stops, at 6 to 24 months"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: measles"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "roseola"
+      ],
+      "teaches": [
+        "b-mrv-table",
+        "b-mrv-ros"
+      ]
+    },
+    {
+      "id": "q-mrv-vita",
+      "stem": "A 14-month-old has measles on day 3 of the rash. He had 1 lakh IU of vitamin A with his MR vaccine at 9 months. His eyes are normal. What vitamin A does he need?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 lakh IU today and 2 lakh IU tomorrow"
+        },
+        {
+          "key": "B",
+          "text": "None, since he had a dose at 9 months"
+        },
+        {
+          "key": "C",
+          "text": "1 lakh IU once"
+        },
+        {
+          "key": "D",
+          "text": "2 lakh IU today, tomorrow and at 4 weeks"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Extra vitamin A can be toxic",
+          "C": "That is the dose he had last time",
+          "D": "Three doses is a known plan"
+        },
+        "whyRight": "Two doses a day apart lower deaths and protect the eyes in young children. Past doses do not change this.",
+        "memoryCues": [
+          "Two days, two lakh from one year."
+        ],
+        "allOptions": {
+          "A": "Treatment dose for 12 months and over",
+          "B": "Measles uses up the stores. Treatment is given whatever came before",
+          "C": "It is the dose for 6 to 11 months, and two days are needed",
+          "D": "The third dose is for eye signs of deficiency"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: measles"
+          },
+          {
+            "source": "WHO position paper on measles vaccines, 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "measles",
+        "vitamin A"
+      ],
+      "teaches": [
+        "b-mrv-vita",
+        "b-mrv-vit3"
+      ]
+    },
+    {
+      "id": "q-mrv-pepq",
+      "stem": "A 7-month-old, well baby shared a ward bay with a child whose measles rash started today. They were together yesterday and today. What do you give?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing, since he is too young for the vaccine"
+        },
+        {
+          "key": "B",
+          "text": "Vitamin A 1 lakh IU for 2 days"
+        },
+        {
+          "key": "C",
+          "text": "MR vaccine today, and count it as an extra dose"
+        },
+        {
+          "key": "D",
+          "text": "MR vaccine now, and skip the 9-month dose"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The first dose is due at 9 months",
+          "B": "It is right for measles at this age",
+          "D": "He has had one dose"
+        },
+        "whyRight": "Vaccine within 72 hours can stop or soften the illness. After that, up to day 6, immunoglobulin is the option.",
+        "memoryCues": [
+          "Vaccine in 3 days, globulin in 6."
+        ],
+        "allOptions": {
+          "A": "In an outbreak or after contact it can be given from 6 months",
+          "B": "It treats measles. It does not prevent infection",
+          "C": "He is 6 months or over and within 72 hours",
+          "D": "Antibody from the mother weakens this dose, so both routine doses still count"
+        },
+        "references": [
+          {
+            "source": "CDC: measles immune globulin after exposure"
+          },
+          {
+            "source": "WHO position paper on measles vaccines, 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "measles",
+        "post-exposure"
+      ],
+      "teaches": [
+        "b-mrv-pep",
+        "b-mrv-course"
+      ]
+    },
+    {
+      "id": "q-mrv-vzq",
+      "stem": "A 7-year-old on chemotherapy for leukaemia has had chickenpox for 4 days. New blisters are still coming and she has belly pain. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Admit and give IV aciclovir 10 mg/kg every 8 hours"
+        },
+        {
+          "key": "B",
+          "text": "Paracetamol and calamine, since she is past 72 hours"
+        },
+        {
+          "key": "C",
+          "text": "Oral aciclovir 20 mg/kg 4 times a day at home"
+        },
+        {
+          "key": "D",
+          "text": "VZIG today"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Early treatment works best",
+          "C": "It is the usual chickenpox dose",
+          "D": "It protects children on chemotherapy"
+        },
+        "whyRight": "Severe belly or back pain can come before the signs of organ spread. Send liver enzymes, platelets, clotting and a chest film.",
+        "memoryCues": [
+          "Weak immunity means a vein."
+        ],
+        "allOptions": {
+          "A": "Weak immunity with new spots: treat however late, and belly pain can mean spread to the gut or liver",
+          "B": "Time limits apply to healthy patients. She can die of spread",
+          "C": "Too little is absorbed for a child with weak immunity",
+          "D": "It prevents disease after contact. It does not treat it"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: varicella"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "varicella",
+        "aciclovir"
+      ],
+      "teaches": [
+        "b-mrv-vzwho",
+        "b-mrv-aspirin"
+      ]
+    },
+    {
+      "id": "q-mrv-newborn",
+      "stem": "A mother developed chickenpox 2 days before a term birth. The baby is well. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure her, since her antibodies protect the baby"
+        },
+        {
+          "key": "B",
+          "text": "Give VZIG, or IVIG if there is none, keep breastfeeding, and watch closely for 28 days"
+        },
+        {
+          "key": "C",
+          "text": "Give varicella vaccine at birth"
+        },
+        {
+          "key": "D",
+          "text": "Wait, and give oral aciclovir if spots appear"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Most infections in the mother do give antibody",
+          "C": "It works after contact in older children",
+          "D": "He is well today"
+        },
+        "whyRight": "Severe disease in this window kills some untreated babies. VZIG lowers severity, so any spot or fever still needs IV aciclovir.",
+        "memoryCues": [
+          "Five before, two after."
+        ],
+        "allOptions": {
+          "A": "Antibody takes about 5 days to reach the baby. This baby got the virus without it",
+          "B": "Highest-risk window: 5 days before to 2 days after birth",
+          "C": "It is a live vaccine for 12 months and over",
+          "D": "Disease can be fatal. Prevent it now, and use IV drug if spots appear"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: varicella"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "neonatal varicella"
+      ],
+      "teaches": [
+        "b-mrv-vzpep",
+        "b-mrv-vzwho"
+      ]
+    },
+    {
+      "id": "q-mrv-mumpsq",
+      "stem": "A 6-year-old has had a painful swelling over the left jaw for 2 days that lifts the ear lobe. He vomits today, with pain in the upper belly. Which blood test helps most?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amylase"
+        },
+        {
+          "key": "B",
+          "text": "Lipase"
+        },
+        {
+          "key": "C",
+          "text": "Mumps IgG"
+        },
+        {
+          "key": "D",
+          "text": "ASO titre"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the classic pancreas test",
+          "C": "It proves infection",
+          "D": "Neck swelling can be strep"
+        },
+        "whyRight": "In mumps amylase is raised by the salivary glands. Raised lipase points to pancreatitis. Most cases settle with fluids and pain relief.",
+        "memoryCues": [
+          "Mumps belly: lipase."
+        ],
+        "allOptions": {
+          "A": "The swollen parotid raises it on its own",
+          "B": "It comes from the pancreas and not from the salivary glands",
+          "C": "A single IgG may be from the past and tells nothing of the belly pain",
+          "D": "The swelling is the parotid, not a node"
+        },
+        "references": [
+          {
+            "source": "CDC: mumps, clinical overview"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "mumps"
+      ],
+      "teaches": [
+        "b-mrv-mumpsw",
+        "b-mrv-mumpsc"
+      ]
+    },
+    {
+      "id": "q-mrv-vaxq",
+      "stem": "A 15-month-old had MMR at 9 months. His mother is 10 weeks pregnant. By the IAP schedule, what does he get today?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing live until the baby is born"
+        },
+        {
+          "key": "B",
+          "text": "MMR only, and chickenpox vaccine after 1 week"
+        },
+        {
+          "key": "C",
+          "text": "Chickenpox vaccine only, since MMR is complete"
+        },
+        {
+          "key": "D",
+          "text": "MMR and chickenpox vaccine at different sites"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Live vaccines are avoided in pregnancy",
+          "B": "Two live vaccines feel like too much",
+          "C": "He has had one dose"
+        },
+        "whyRight": "The vaccine viruses of measles, rubella and mumps do not spread from the child. Spread of the chickenpox vaccine virus is very rare, and only if he gets a rash.",
+        "memoryCues": [
+          "Vaccinate the child, not the pregnant mother."
+        ],
+        "allOptions": {
+          "A": "That is for the pregnant woman herself, not for her child",
+          "B": "If not given the same day, two live injected vaccines wait 4 weeks",
+          "C": "One dose at 9 months leaves many children unprotected",
+          "D": "Both are due at 15 months and can go together. An immune child protects his mother"
+        },
+        "references": [
+          {
+            "source": "IAP-ACVIP recommended schedule 2025 (Indian Pediatrics 2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "immunisation"
+      ],
+      "teaches": [
+        "b-mrv-vax",
+        "b-mrv-contra"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mrv-1",
+      "front": "When is a child with measles infectious?",
+      "back": "From 4 days before to 4 days after the rash starts.",
+      "sourceBlockId": "b-mrv-course",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mrv-2",
+      "front": "High fever for 4 days, then a pink rash as it stops?",
+      "back": "Roseola (HHV-6).",
+      "sourceBlockId": "b-mrv-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mrv-3",
+      "front": "Thalassaemia, sudden pallor and almost no reticulocytes?",
+      "back": "Aplastic crisis from parvovirus B19.",
+      "sourceBlockId": "b-mrv-parvo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mrv-4",
+      "front": "Vitamin A for measles at 8 months?",
+      "back": "1 lakh IU a day for 2 days.",
+      "sourceBlockId": "b-mrv-vita",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mrv-5",
+      "front": "Who gets a third vitamin A dose?",
+      "back": "A child with eye signs of deficiency, 2 to 6 weeks later.",
+      "sourceBlockId": "b-mrv-vit3",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mrv-6",
+      "front": "Measles contact aged 4 months: what, and by when?",
+      "back": "Immunoglobulin 0.5 mL/kg IM, at most 15 mL, within 6 days.",
+      "sourceBlockId": "b-mrv-pep",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mrv-7",
+      "front": "Jerks and falling marks years after measles?",
+      "back": "SSPE.",
+      "sourceBlockId": "b-mrv-comp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mrv-8",
+      "front": "Oral aciclovir dose for chickenpox?",
+      "back": "20 mg/kg a dose, at most 800 mg, 4 times a day for 5 days.",
+      "sourceBlockId": "b-mrv-vzwho",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mrv-9",
+      "front": "Chickenpox with leukaemia?",
+      "back": "IV aciclovir 10 mg/kg every 8 hours, even if late.",
+      "sourceBlockId": "b-mrv-vzwho",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mrv-10",
+      "front": "VZIG dose?",
+      "back": "125 units for every 10 kg IM, at most 625 units.",
+      "sourceBlockId": "b-mrv-vzpep",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mrv-11",
+      "front": "Two fever drugs to avoid in chickenpox?",
+      "back": "Aspirin and ibuprofen.",
+      "sourceBlockId": "b-mrv-aspirin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mrv-12",
+      "front": "Mpox or chickenpox: the stage of the spots?",
+      "back": "Mpox: all at one stage, deep, with swollen nodes. Chickenpox: all stages together.",
+      "sourceBlockId": "b-mrv-mpox",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mrv-13",
+      "front": "How long off school with mumps?",
+      "back": "5 days from the start of swelling.",
+      "sourceBlockId": "b-mrv-mumpsw",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mrv-14",
+      "front": "IAP ages for MMR?",
+      "back": "9 months, 15 months, 4 to 6 years.",
+      "sourceBlockId": "b-mrv-vax",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mrv-15",
+      "front": "IAP ages for chickenpox vaccine?",
+      "back": "15 months and 18 to 19 months.",
+      "sourceBlockId": "b-mrv-vax",
+      "kind": "manual"
+    }
+  ]
+}

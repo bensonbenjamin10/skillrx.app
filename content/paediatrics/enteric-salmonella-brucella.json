@@ -1,0 +1,1523 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "enteric-salmonella-brucella",
+    "title": "Typhoid, other Salmonella, brucellosis and leptospirosis in children",
+    "chapter": 244,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "practice",
+        "minutes": 23
+      },
+      {
+        "segment": "pg",
+        "minutes": 24
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 19
+      }
+    ],
+    "aliases": [
+      "Enteric fever in children",
+      "Typhoid fever",
+      "Paratyphoid",
+      "Widal test",
+      "Typhidot",
+      "Cefixime dose in typhoid",
+      "Drug-resistant typhoid",
+      "Non-typhoidal Salmonella",
+      "Undulant fever",
+      "Malta fever",
+      "Weil disease",
+      "Faine criteria"
+    ],
+    "alsoCovers": [
+      253,
+      266
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "IAP Standard Treatment Guidelines 2022: enteric fever",
+      "NCDC and ICMR: National Treatment Guidelines for Antimicrobial Use, version 2 (2025)",
+      "IAP-ACVIP immunization recommendations 2025",
+      "IDSA guidelines on infectious diarrhoea (2017)",
+      "IAP Standard Treatment Guidelines 2022: leptospirosis",
+      "MSF Clinical guidelines: brucellosis",
+      "MSF Clinical guidelines: leptospirosis",
+      "Ioannina recommendations on human brucellosis (2007)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-ent-abxq",
+    "q-ent-widalq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ent-suspect",
+      "level": 1,
+      "text": "Fever with no focus: is it typhoid?",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ent-what",
+      "content": [
+        {
+          "text": "Enteric fever",
+          "bold": true
+        },
+        {
+          "text": " is typhoid (Salmonella Typhi, most cases) or paratyphoid (Paratyphi A or B). The germ comes only from people, through stool, water and food. It enters by the gut, hides inside macrophages and seeds the marrow, liver and gut wall. So the child has a blood infection, often with little diarrhoea."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ent-age",
+      "caption": "It looks different by age",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Picture"
+      ],
+      "rows": [
+        {
+          "id": "r-young",
+          "cells": [
+            [
+              {
+                "text": "Under 5 years",
+                "bold": true
+              }
+            ],
+            "Fever, vomiting, loose stools, poor feeding. Easily called viral fever or gastroenteritis"
+          ]
+        },
+        {
+          "id": "r-old",
+          "cells": [
+            [
+              {
+                "text": "Older child",
+                "bold": true
+              }
+            ],
+            "Fever that climbs over 5 to 7 days, belly pain, no appetite, headache, dry cough, coated tongue, dull look"
+          ]
+        },
+        {
+          "id": "r-signs",
+          "cells": [
+            [
+              {
+                "text": "Signs by week 2",
+                "bold": true
+              }
+            ],
+            "Soft spleen, large liver, tender belly, pulse slow for the fever in some"
+          ]
+        },
+        {
+          "id": "r-rash",
+          "cells": [
+            [
+              {
+                "text": "Rose spots",
+                "bold": true
+              }
+            ],
+            "Hardly ever seen in Indian children. Do not wait for them"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ent-blood",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-wbc",
+          "text": [
+            {
+              "text": "White cells "
+            },
+            {
+              "text": "normal or low",
+              "bold": true
+            },
+            {
+              "text": ", with neutrophils in the majority."
+            }
+          ]
+        },
+        {
+          "id": "i-eos",
+          "text": [
+            {
+              "text": "Eosinophils absent or nearly so",
+              "bold": true
+            },
+            {
+              "text": ". A normal eosinophil count makes typhoid less likely."
+            }
+          ]
+        },
+        {
+          "id": "i-plt",
+          "text": "Platelets a little low, liver enzymes a little high."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ent-tests",
+      "caption": "Culture first",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "When",
+        "Truth"
+      ],
+      "rows": [
+        {
+          "id": "r-bc",
+          "cells": [
+            [
+              {
+                "text": "Blood culture",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Before the first antibiotic",
+                "bold": true
+              },
+              {
+                "text": ", at any week"
+              }
+            ],
+            "Best test. Yield is highest in week 1 and falls later. Volume matters: send as much as the bottle for that age allows"
+          ]
+        },
+        {
+          "id": "r-bm",
+          "cells": [
+            [
+              {
+                "text": "Marrow culture",
+                "bold": true
+              }
+            ],
+            "Fever of unknown origin, or antibiotics already given",
+            "Highest yield, stays positive for days on treatment"
+          ]
+        },
+        {
+          "id": "r-widal",
+          "cells": [
+            [
+              {
+                "text": "Widal",
+                "bold": true
+              }
+            ],
+            "Only from week 2",
+            "IAP reads O and H of 1:160 or more as positive, but one raised titre proves little. Past infection, vaccines, malaria and other Salmonella all raise it"
+          ]
+        },
+        {
+          "id": "r-dot",
+          "cells": [
+            [
+              {
+                "text": "Typhidot and other rapid tests",
+                "bold": true
+              }
+            ],
+            "Not to decide treatment",
+            "Too many false results either way"
+          ]
+        },
+        {
+          "id": "r-stool",
+          "cells": [
+            "Stool and urine culture",
+            "Not for diagnosis",
+            "Low yield. Use to look for carriers"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ent-widal",
+      "title": "Where people go wrong: the Widal on day 3",
+      "content": [
+        {
+          "text": "A Widal in the first week is negative in true typhoid, and often positive in a child with a virus who had typhoid before. It leads to a needless antibiotic, or false comfort. "
+        },
+        {
+          "text": "Take the blood culture on the first visit you suspect typhoid.",
+          "bold": true
+        },
+        {
+          "text": " In an endemic season, also test for malaria, dengue and scrub typhus."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ent-widalq",
+      "questionId": "q-ent-widalq"
+    },
+    {
+      "type": "heading",
+      "id": "h-ent-treat",
+      "level": 1,
+      "text": "Treat, then wait for the fever to fall",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-ent-abx",
+      "caption": "Antibiotics for enteric fever in a child",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Drug and dose",
+        "Most in a day",
+        "How long"
+      ],
+      "rows": [
+        {
+          "id": "r-cef",
+          "cells": [
+            [
+              {
+                "text": "Home, first choice (IAP)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cefixime 20 mg/kg/day by mouth",
+                "bold": true
+              },
+              {
+                "text": ", in 2 doses"
+              }
+            ],
+            "1,200 mg",
+            "14 days, or 7 days after the fever goes if that is later"
+          ]
+        },
+        {
+          "id": "r-azi",
+          "cells": [
+            [
+              {
+                "text": "Home, first choice (NCDC-ICMR 2025)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Azithromycin 20 mg/kg once a day by mouth",
+                "bold": true
+              }
+            ],
+            "1 g",
+            "7 days"
+          ]
+        },
+        {
+          "id": "r-cro",
+          "cells": [
+            [
+              {
+                "text": "Hospital",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Ceftriaxone 100 mg/kg/day IV",
+                "bold": true
+              },
+              {
+                "text": ", in 1 or 2 doses"
+              }
+            ],
+            "4 g",
+            "10 to 14 days. Change to oral once well and eating"
+          ]
+        },
+        {
+          "id": "r-cot",
+          "cells": [
+            [
+              {
+                "text": "Sensitive on the report",
+                "bold": true
+              }
+            ],
+            "Co-trimoxazole 10 mg/kg/day of trimethoprim, in 2 doses",
+            "320 mg trimethoprim",
+            "14 days"
+          ]
+        },
+        {
+          "id": "r-xdr",
+          "cells": [
+            [
+              {
+                "text": "Ceftriaxone resistant",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Azithromycin if stable. "
+              },
+              {
+                "text": "Meropenem 20 mg/kg every 8 hours",
+                "bold": true
+              },
+              {
+                "text": " if ill or complicated"
+              }
+            ],
+            "3 g meropenem",
+            "By response, 10 to 14 days"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ent-which",
+      "content": [
+        {
+          "text": "IAP keeps azithromycin in reserve. The national guideline puts it first by mouth. "
+        },
+        {
+          "text": "Either is right.",
+          "bold": true
+        },
+        {
+          "text": " Pick one drug, give the full dose and length, and let the culture decide. Do not start two together. Quinolones are not used blindly in India, as most strains no longer respond."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ent-admit",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-oral",
+          "text": "Vomits every dose, or is dry"
+        },
+        {
+          "id": "i-belly",
+          "text": "Severe belly pain, a swollen belly, or blood in the stool"
+        },
+        {
+          "id": "i-mind",
+          "text": "Drowsy, confused or fitting"
+        },
+        {
+          "id": "i-shock",
+          "text": "Cold hands, a weak pulse or low blood pressure"
+        },
+        {
+          "id": "i-other",
+          "text": "Bleeding, jaundice, or under 1 year of age"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ent-fever",
+      "content": [
+        {
+          "text": "Fever takes 4 to 7 days to go, even on the right drug.",
+          "bold": true
+        },
+        {
+          "text": " What should improve sooner is the child: eating, playing, longer gaps between spikes. A child who is better but still warm on day 5 needs patience, not a new antibiotic. Give paracetamol 15 mg/kg, fluids and normal soft food."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ent-day7",
+      "title": "Still febrile on a proper dose",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "How many full days of the right dose?",
+          "branches": [
+            {
+              "label": "Under 7, and the child looks better",
+              "outcome": "Go on. Same drug"
+            },
+            {
+              "label": "Under 7, but the child looks worse",
+              "to": "n-n2"
+            },
+            {
+              "label": "7 or more",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Read the culture. Is the strain resistant to this drug?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Change by the report"
+            },
+            {
+              "label": "Sensitive, or no growth",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Does the child look toxic, or are the spikes higher?",
+          "branches": [
+            {
+              "label": "No, clearly less ill",
+              "outcome": "The same antibiotic can go on to day 10 (IAP). Check the dose and the drip site"
+            },
+            {
+              "label": "Yes",
+              "outcome": "Look for a complication, an abscess, HLH (falling counts, high ferritin), malaria, hepatitis A or drug fever. Culture again. If no growth at all, question the diagnosis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ent-abxq",
+      "questionId": "q-ent-abxq"
+    },
+    {
+      "type": "table",
+      "id": "b-ent-comp",
+      "caption": "Complications, mostly in week 2 or 3",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Clue",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-perf",
+          "cells": [
+            [
+              {
+                "text": "Gut perforation",
+                "bold": true
+              }
+            ],
+            "Sudden or worse belly pain, guarding, fast pulse. The temperature may fall",
+            [
+              {
+                "text": "Nil by mouth, fluids, erect film or ultrasound, add metronidazole, "
+              },
+              {
+                "text": "surgeon now",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bleed",
+          "cells": [
+            [
+              {
+                "text": "Gut bleeding",
+                "bold": true
+              }
+            ],
+            "Black stool or fresh blood, falling Hb",
+            "Cross-match, transfuse, watch for perforation"
+          ]
+        },
+        {
+          "id": "r-brain",
+          "cells": [
+            [
+              {
+                "text": "Encephalopathy or shock",
+                "bold": true
+              }
+            ],
+            "Dull, muttering, coma, low pressure",
+            [
+              {
+                "text": "Exclude meningitis and low sugar. IAP: "
+              },
+              {
+                "text": "dexamethasone 3 mg/kg once, then 1 mg/kg every 6 hours for 2 days",
+                "bold": true
+              },
+              {
+                "text": ". The evidence is one small, old trial"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hlh",
+          "cells": [
+            "HLH",
+            "Fever goes on, liver and spleen grow, counts fall",
+            "Ferritin, triglycerides, fibrinogen. Refer"
+          ]
+        },
+        {
+          "id": "r-heart",
+          "cells": [
+            "Myocarditis, hepatitis, nephritis",
+            "Breathless, jaundice, puffy",
+            "ECG, liver and kidney tests"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-ent-fall",
+      "title": "The fever falls, and the child is worse",
+      "presentation": "A 10-year-old on day 16 of untreated typhoid suddenly has worse belly pain. His temperature drops from 39.5 to 36.8 C. Pulse is 140, and the belly is stiff.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "Is he getting better?",
+          "reveal": [
+            {
+              "text": "No. A falling temperature with a rising pulse and a stiff belly means "
+            },
+            {
+              "text": "perforation",
+              "bold": true
+            },
+            {
+              "text": " or a big bleed."
+            }
+          ]
+        },
+        {
+          "id": "s-s2",
+          "prompt": "First steps?",
+          "reveal": "Oxygen, fluids, ceftriaxone with metronidazole, stomach tube, cross-match. Call the surgeon before the film."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "Where is the hole?",
+          "reveal": "Usually the last part of the ileum, where the Peyer patches ulcerate. Early surgery saves lives."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ent-day7q",
+      "questionId": "q-ent-day7q"
+    },
+    {
+      "type": "text",
+      "id": "b-ent-after",
+      "content": [
+        {
+          "text": "Relapse",
+          "bold": true
+        },
+        {
+          "text": " is a second, milder fever 2 to 3 weeks after cure, in about 5 to 20 in 100 children. Culture again, and give the same drug. "
+        },
+        {
+          "text": "Carriers",
+          "bold": true
+        },
+        {
+          "text": " (stool positive beyond 3 months) are rare in children, so do not screen after recovery. If one is found, IAP treats with co-trimoxazole for 6 to 12 weeks, or high-dose amoxicillin for 4 to 6 weeks."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ent-nts",
+      "level": 1,
+      "text": "Other Salmonella, and prevention",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-ent-ntstab",
+      "caption": "Non-typhoidal Salmonella: from eggs, poultry, milk and pet reptiles",
+      "rowHeaders": true,
+      "columns": [
+        "Child",
+        "Antibiotic?",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-well",
+          "cells": [
+            [
+              {
+                "text": "Well child, loose stools",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No.",
+                "bold": true
+              },
+              {
+                "text": " ORS, food, and zinc up to 5 years"
+              }
+            ],
+            "It does not shorten the illness, and shedding lasts longer"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            [
+              {
+                "text": "Under 3 months",
+                "bold": true
+              }
+            ],
+            "Yes, after a blood culture. CSF too if ill or if blood is positive",
+            "The germ spreads to blood and brain easily"
+          ]
+        },
+        {
+          "id": "r-risk",
+          "cells": [
+            [
+              {
+                "text": "Sickle cell disease, HIV, weak immunity, severe malnutrition",
+                "bold": true
+              }
+            ],
+            "Yes",
+            "Bone infection and lasting blood infection"
+          ]
+        },
+        {
+          "id": "r-inv",
+          "cells": [
+            [
+              {
+                "text": "Blood, bone or brain infection",
+                "bold": true
+              }
+            ],
+            "Ceftriaxone 100 mg/kg/day, at most 4 g. About 10 to 14 days for blood, 4 weeks or more for brain, 4 to 6 weeks for bone",
+            "Look for a focus if culture stays positive"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ent-vacc",
+      "content": [
+        {
+          "text": "Typhoid conjugate vaccine: one dose, 0.5 mL IM, from 6 months of age",
+          "bold": true
+        },
+        {
+          "text": ", usually at 6 to 9 months. IAP in 2025 again advised no booster. It does not cover Paratyphi A, so a vaccinated child with long fever still needs a blood culture. Boiled or treated water, hand washing with soap and hot fresh food prevent both. Report cases to the district surveillance unit."
+        }
+      ],
+      "sources": [
+        "IAP-ACVIP immunization recommendations 2025",
+        "IAP Standard Treatment Guidelines 2022: enteric fever"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ent-ntsq",
+      "questionId": "q-ent-ntsq"
+    },
+    {
+      "type": "heading",
+      "id": "h-ent-zoo",
+      "level": 1,
+      "text": "Two fevers from animals: brucellosis and leptospirosis",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ent-bruc",
+      "content": [
+        {
+          "text": "Brucellosis",
+          "bold": true
+        },
+        {
+          "text": " comes from "
+        },
+        {
+          "text": "raw milk",
+          "bold": true
+        },
+        {
+          "text": ", soft cheese, or handling goats, sheep and cattle that miscarry. Think of it in a child with fever that comes and goes for weeks, sweats, tiredness, "
+        },
+        {
+          "text": "a painful hip, knee or sacroiliac joint",
+          "bold": true
+        },
+        {
+          "text": ", and a large liver and spleen. The count is normal or low. It is taken for TB, typhoid, arthritis or leukaemia."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ent-bructx",
+      "caption": "Brucellosis: prove it, and use two drugs",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-dx",
+          "cells": [
+            [
+              {
+                "text": "Tests",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Agglutination titre 1:160 or more with a fitting illness, or a fourfold rise. Blood or marrow culture: "
+              },
+              {
+                "text": "warn the laboratory",
+                "bold": true
+              },
+              {
+                "text": ", as it infects staff"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-u8",
+          "cells": [
+            [
+              {
+                "text": "Under 8 years, 6 weeks",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Co-trimoxazole",
+                "bold": true
+              },
+              {
+                "text": " 4 mg/kg of trimethoprim twice a day (at most 160 mg a dose) "
+              },
+              {
+                "text": "with rifampicin",
+                "bold": true
+              },
+              {
+                "text": " 15 to 20 mg/kg once a day (at most 600 mg)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o8",
+          "cells": [
+            [
+              {
+                "text": "8 years and over, 6 weeks",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Doxycycline",
+                "bold": true
+              },
+              {
+                "text": " 2 mg/kg twice a day (at most 100 mg a dose) "
+              },
+              {
+                "text": "with rifampicin",
+                "bold": true
+              },
+              {
+                "text": ", as above"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gent",
+          "cells": [
+            [
+              {
+                "text": "Instead of rifampicin",
+                "bold": true
+              }
+            ],
+            "Gentamicin 5 mg/kg once a day for the first 1 to 2 weeks. Useful if TB is not yet ruled out"
+          ]
+        },
+        {
+          "id": "r-deep",
+          "cells": [
+            [
+              {
+                "text": "Spine, brain or heart valve",
+                "bold": true
+              }
+            ],
+            "Longer, often three drugs, with a specialist"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ent-rif",
+      "content": [
+        {
+          "text": "Rule out TB before giving rifampicin for a long fever.",
+          "bold": true
+        },
+        {
+          "text": " Two drugs for brucellosis are too few for TB: they hide it and make it resistant. And never treat brucellosis with one drug, as it often relapses."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ent-brucq",
+      "questionId": "q-ent-brucq"
+    },
+    {
+      "type": "text",
+      "id": "b-ent-lepto",
+      "content": [
+        {
+          "text": "Leptospirosis",
+          "bold": true
+        },
+        {
+          "text": " follows wading in flood or paddy water fouled by rat or cattle urine, 2 to 26 days before. Most children have sudden fever, headache and "
+        },
+        {
+          "text": "sore calves",
+          "bold": true
+        },
+        {
+          "text": ". The best clue is "
+        },
+        {
+          "text": "red eyes without pus",
+          "bold": true
+        },
+        {
+          "text": ". A few go on to jaundice, kidney injury, bleeding into the lung, myocarditis or meningitis. In "
+        },
+        {
+          "text": "Weil disease",
+          "bold": true
+        },
+        {
+          "text": " bilirubin is very high while the enzymes are only mildly raised."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ent-leptotx",
+      "caption": "Leptospirosis: do not wait for the test",
+      "rowHeaders": true,
+      "columns": [
+        "Severity",
+        "Treatment",
+        "How long"
+      ],
+      "rows": [
+        {
+          "id": "r-mild",
+          "cells": [
+            [
+              {
+                "text": "Mild, 8 years and over",
+                "bold": true
+              }
+            ],
+            "Doxycycline 2 mg/kg twice a day, at most 100 mg a dose. It also covers scrub typhus",
+            "7 days"
+          ]
+        },
+        {
+          "id": "r-mildy",
+          "cells": [
+            [
+              {
+                "text": "Mild, under 8 years",
+                "bold": true
+              }
+            ],
+            "Amoxicillin 25 mg/kg twice a day, at most 1 g a dose. Or azithromycin 10 mg/kg once a day, at most 500 mg",
+            "Amoxicillin 7 days, azithromycin 3 days"
+          ]
+        },
+        {
+          "id": "r-sev",
+          "cells": [
+            [
+              {
+                "text": "Severe",
+                "bold": true
+              }
+            ],
+            "Ceftriaxone 80 to 100 mg/kg once a day, at most 2 g. Or benzylpenicillin 50,000 units/kg every 6 hours, at most 2 million units a dose",
+            "7 days"
+          ]
+        },
+        {
+          "id": "r-sup",
+          "cells": [
+            [
+              {
+                "text": "Support",
+                "bold": true
+              }
+            ],
+            "Fluids with care, early dialysis, oxygen. Watch for a brief worse fever and low pressure after the first dose",
+            "As needed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ent-leptoprev",
+      "content": "Keep children out of flood water, cover cuts, store food away from rats, and boil water after a flood."
+    },
+    {
+      "type": "question",
+      "id": "b-q-ent-leptoq",
+      "questionId": "q-ent-leptoq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-ent-leptodx",
+      "content": [
+        {
+          "text": "IgM turns positive from about "
+        },
+        {
+          "text": "day 5",
+          "bold": true
+        },
+        {
+          "text": ", so a negative test early means nothing. PCR on blood helps in the first week. The modified Faine score adds clinical, exposure and laboratory points: "
+        },
+        {
+          "text": "25 or more in all makes it likely",
+          "bold": true
+        },
+        {
+          "text": ". If scrub typhus is possible, look for an eschar and cover it with doxycycline at any age."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-ent-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Long fever, low eosinophils: blood culture before the first antibiotic. No early Widal."
+        },
+        {
+          "id": "p-b",
+          "text": "Home: cefixime 20 mg/kg/day for 14 days or azithromycin 20 mg/kg/day for 7. Hospital: ceftriaxone 100 mg/kg/day."
+        },
+        {
+          "id": "p-c",
+          "text": "Fever takes 4 to 7 days to fall. Look for trouble if the child is worse, or not better by day 7."
+        },
+        {
+          "id": "p-d",
+          "text": "Other Salmonella diarrhoea: antibiotics only under 3 months, with weak immunity, or with spread."
+        },
+        {
+          "id": "p-e",
+          "text": "Brucellosis: two drugs for 6 weeks. Leptospirosis: treat on suspicion."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ent-widalq",
+      "stem": "A 7-year-old has had fever for 5 days, belly pain and a coated tongue. She has had no antibiotic. White cells are 4,800 with no eosinophils. What is the most useful test now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Widal, and treat if O is 1:80"
+        },
+        {
+          "key": "B",
+          "text": "Blood culture before any antibiotic"
+        },
+        {
+          "key": "C",
+          "text": "Typhidot IgM"
+        },
+        {
+          "key": "D",
+          "text": "Stool culture"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is quick and cheap",
+          "C": "IgM sounds like proof of new infection",
+          "D": "The germ is shed in stool"
+        },
+        "whyRight": "A positive culture proves the diagnosis and gives the sensitivity. It also gives you the confidence to wait when fever takes a week to fall.",
+        "memoryCues": [
+          "Culture first, Widal never first."
+        ],
+        "allOptions": {
+          "A": "It is too early. 1:80 is common in healthy Indian children",
+          "B": "Highest yield in week 1, and it tells you which drug will work",
+          "C": "False results are common, and it gives no drug sensitivity",
+          "D": "Yield is poor early on, and a carrier can be positive too"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: enteric fever"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "diagnosis",
+        "Widal"
+      ],
+      "teaches": [
+        "b-ent-tests",
+        "b-ent-blood"
+      ]
+    },
+    {
+      "id": "q-ent-abxq",
+      "stem": "A 9-year-old, 25 kg, has Salmonella Typhi in blood, sensitive to ceftriaxone, azithromycin and cefixime. On day 4 of ceftriaxone 2.5 g a day she eats and plays, but still reaches 38.6 C each evening. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Add azithromycin"
+        },
+        {
+          "key": "B",
+          "text": "Change to meropenem"
+        },
+        {
+          "key": "C",
+          "text": "Start dexamethasone"
+        },
+        {
+          "key": "D",
+          "text": "Go on with ceftriaxone"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Two drugs seem stronger",
+          "B": "Lasting fever looks like resistance",
+          "C": "It brings fever down fast"
+        },
+        "whyRight": "The germ sits inside cells, so fever lags behind recovery. Her sensitive culture and her appetite both say the drug works.",
+        "memoryCues": [
+          "Treat the child, not the chart, until day 7."
+        ],
+        "allOptions": {
+          "A": "No proven need. She is responding, and it costs you the reserve drug",
+          "B": "The strain is sensitive. Carbapenems are for resistant or very ill children",
+          "C": "It is only for shock, coma or altered senses",
+          "D": "Fever lasts 4 to 7 days on the right drug, and she is better"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: enteric fever"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "treatment",
+        "defervescence"
+      ],
+      "teaches": [
+        "b-ent-abx",
+        "b-ent-fever"
+      ]
+    },
+    {
+      "id": "q-ent-day7q",
+      "stem": "A 6-year-old with culture-proven typhoid, sensitive to ceftriaxone, has had the right dose for 8 days. Fever still reaches 40 C. She looks ill. The spleen is bigger, Hb has fallen to 7.5, platelets are 45,000 and ferritin is 9,000 ng/mL. What is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ceftriaxone needs 3 more days"
+        },
+        {
+          "key": "B",
+          "text": "Haemophagocytic lymphohistiocytosis set off by typhoid"
+        },
+        {
+          "key": "C",
+          "text": "Typhoid relapse"
+        },
+        {
+          "key": "D",
+          "text": "Drug fever"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fever can last a week",
+          "C": "The fever is back",
+          "D": "Beta-lactams can cause it"
+        },
+        "whyRight": "At 7 days of the right drug, a toxic child has a complication until you have looked. Check triglycerides and fibrinogen, and refer the same day.",
+        "memoryCues": [
+          "Fever up, counts down, ferritin sky high."
+        ],
+        "allOptions": {
+          "A": "She is worse, not better, with counts falling after day 7",
+          "B": "Fever, large spleen, falling counts and very high ferritin fit",
+          "C": "It never went. Relapse comes 2 to 3 weeks after recovery",
+          "D": "A child with drug fever looks well, and ferritin and counts stay near normal"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: enteric fever"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "clinical failure",
+        "HLH"
+      ],
+      "teaches": [
+        "b-ent-day7",
+        "b-ent-comp"
+      ]
+    },
+    {
+      "id": "q-ent-ntsq",
+      "stem": "Two brothers have loose stools after eating undercooked eggs. Stool grows Salmonella Typhimurium from both. The 6-year-old is well and drinking. The 6-week-old has a fever of 38.4 C. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cefixime for both"
+        },
+        {
+          "key": "B",
+          "text": "No antibiotic for either"
+        },
+        {
+          "key": "C",
+          "text": "ORS for the older boy. Cultures and IV ceftriaxone for the infant"
+        },
+        {
+          "key": "D",
+          "text": "Ciprofloxacin for both"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The same germ suggests the same treatment",
+          "B": "Most Salmonella diarrhoea needs none",
+          "D": "It works on many gut germs"
+        },
+        "whyRight": "The stool report does not decide treatment. Age, immunity and signs of spread do.",
+        "memoryCues": [
+          "Treat the host, not the stool report."
+        ],
+        "allOptions": {
+          "A": "It prolongs shedding in the well boy, and the infant needs hospital",
+          "B": "Under 3 months, blood infection and meningitis are a real risk",
+          "C": "Antibiotics go to the child at risk of spread",
+          "D": "Not needed in one, and a poor first choice for a febrile young infant"
+        },
+        "references": [
+          {
+            "source": "IDSA guidelines on infectious diarrhoea (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "non-typhoidal Salmonella"
+      ],
+      "teaches": [
+        "b-ent-ntstab"
+      ]
+    },
+    {
+      "id": "q-ent-brucq",
+      "stem": "A 5-year-old from a goat-keeping family has had on-and-off fever for 6 weeks, sweats and a painful hip. He drinks raw goat milk. Brucella agglutination is 1:640. TB tests and chest film are clear. Which treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Co-trimoxazole and rifampicin for 6 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Doxycycline alone for 6 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Ceftriaxone for 14 days"
+        },
+        {
+          "key": "D",
+          "text": "Co-trimoxazole and rifampicin until the fever goes"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is the backbone drug",
+          "C": "It treats typhoid, which looks similar",
+          "D": "The fever often goes in a week"
+        },
+        "whyRight": "Six weeks and two drugs keep relapse low. See him for a year: relapse is most likely in the first 6 months. The whole family must boil milk, and should be asked about fever.",
+        "memoryCues": [
+          "Two drugs, six weeks, boil the milk."
+        ],
+        "allOptions": {
+          "A": "Two drugs that reach inside cells, safe at his age, for long enough",
+          "B": "One drug relapses, and long doxycycline is avoided under 8 years",
+          "C": "Too short, and weak against Brucella inside cells",
+          "D": "Stopping early is the main reason for relapse"
+        },
+        "references": [
+          {
+            "source": "Ioannina recommendations on human brucellosis (2007)"
+          },
+          {
+            "source": "MSF Clinical guidelines: brucellosis"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "brucellosis"
+      ],
+      "teaches": [
+        "b-ent-bruc",
+        "b-ent-bructx"
+      ]
+    },
+    {
+      "id": "q-ent-leptoq",
+      "stem": "Nine days after floods in Kerala, a 10-year-old has high fever, sore calves, red eyes without pus and jaundice. Bilirubin is 14, ALT 110 and creatinine 2.4 mg/dL. Platelets are 60,000. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Send IgM, and treat when it is positive"
+        },
+        {
+          "key": "B",
+          "text": "Treat as hepatitis A with rest"
+        },
+        {
+          "key": "C",
+          "text": "Oral amoxicillin at home"
+        },
+        {
+          "key": "D",
+          "text": "Admit, give IV ceftriaxone now, and watch urine, breathing and bleeding"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Proof before treatment is a good habit",
+          "B": "Fever and jaundice fit",
+          "C": "It works in mild disease"
+        },
+        "whyRight": "Bilirubin far out of proportion to ALT, with kidney injury and sore calves after a flood, is Weil disease. Add doxycycline if scrub typhus is possible.",
+        "memoryCues": [
+          "Flood, calves, red eyes, yellow skin."
+        ],
+        "allOptions": {
+          "A": "He is severely ill, and early tests can be negative",
+          "B": "Hepatitis A gives an ALT in the thousands and does not hurt the calves or kidneys",
+          "C": "Jaundice and kidney injury make this severe",
+          "D": "Weil disease: treat on suspicion and be ready for dialysis"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: leptospirosis"
+          },
+          {
+            "source": "MSF Clinical guidelines: leptospirosis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "leptospirosis"
+      ],
+      "teaches": [
+        "b-ent-lepto",
+        "b-ent-leptotx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ent-1",
+      "front": "Best test for typhoid in week 1?",
+      "back": "Blood culture, before antibiotics.",
+      "sourceBlockId": "b-ent-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-2",
+      "front": "Which white cell is typically absent in typhoid?",
+      "back": "The eosinophil.",
+      "sourceBlockId": "b-ent-blood",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-3",
+      "front": "Cefixime dose for typhoid?",
+      "back": "20 mg/kg/day in 2 doses, at most 1,200 mg, for 14 days.",
+      "sourceBlockId": "b-ent-abx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-4",
+      "front": "Azithromycin for typhoid?",
+      "back": "20 mg/kg once a day, at most 1 g, for 7 days.",
+      "sourceBlockId": "b-ent-abx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-5",
+      "front": "Ceftriaxone in hospital?",
+      "back": "100 mg/kg/day IV, at most 4 g.",
+      "sourceBlockId": "b-ent-abx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-6",
+      "front": "How long does fever last on the right drug?",
+      "back": "4 to 7 days.",
+      "sourceBlockId": "b-ent-fever",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-7",
+      "front": "When is dexamethasone used in typhoid?",
+      "back": "Shock, coma or altered senses only: 3 mg/kg, then 1 mg/kg every 6 hours for 2 days.",
+      "sourceBlockId": "b-ent-comp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-9",
+      "front": "Below what age does Salmonella diarrhoea need an antibiotic?",
+      "back": "3 months.",
+      "sourceBlockId": "b-ent-ntstab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-10",
+      "front": "Typhoid conjugate vaccine?",
+      "back": "One dose from 6 months, no booster.",
+      "sourceBlockId": "b-ent-vacc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-11",
+      "front": "Brucellosis under 8 years?",
+      "back": "Co-trimoxazole with rifampicin for 6 weeks.",
+      "sourceBlockId": "b-ent-bructx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-12",
+      "front": "Brucellosis from 8 years?",
+      "back": "Doxycycline with rifampicin for 6 weeks, or with gentamicin at the start.",
+      "sourceBlockId": "b-ent-bructx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-13",
+      "front": "Eye sign of leptospirosis?",
+      "back": "Red eyes without pus.",
+      "sourceBlockId": "b-ent-lepto",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ent-14",
+      "front": "Severe leptospirosis?",
+      "back": "Ceftriaxone or benzylpenicillin IV for 7 days.",
+      "sourceBlockId": "b-ent-leptotx",
+      "kind": "manual"
+    }
+  ]
+}
