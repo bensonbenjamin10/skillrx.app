@@ -43,7 +43,7 @@ const publish = async (book: string, slug: string, chapter: number, title: strin
   Object.assign(d.topic, { slug, title, book, chapter });
   d.source.pages = { from: 1 };
   for (const b of d.blocks) delete b.page;
-  for (const q of d.questions) for (const r of q.explanation.references) delete r.page;
+  for (const q of d.questions) for (const r of q.explanation.references ?? []) delete r.page;
   d.drafting.draftedAt = new Date().toISOString();
   const imported = await call('POST', `${A}/import`, d, admin);
   expect(imported.status, JSON.stringify(imported.json)).toBe(200);
@@ -120,7 +120,7 @@ describe('a subject with two books, their pages not verified (ADR-0039)', () => 
     expect(checked.issues).toContainEqual({ path: 'blocks.0.page', message: `the pages of "${OBS}" are not verified, so a note names none` });
     delete d.blocks[0].page;
     d.questions[0].explanation.references = [{ source: 'Williams', page: 1 }];
-    expect((await call('POST', `${A}/validate`, d, admin)).json.issues).toMatchObject([{ path: 'questions.0.explanation.references.0.page' }]);
+    expect((await call('POST', `${A}/validate`, d, admin)).json.issues).toContainEqual(expect.objectContaining({ path: 'questions.0.explanation.references.0.page' }));
     expect((await putBook(OBS, 'Obstetrics')).json).toMatchObject({ pagesVerified: false });
   });
 

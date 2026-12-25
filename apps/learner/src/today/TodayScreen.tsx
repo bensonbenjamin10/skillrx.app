@@ -29,6 +29,8 @@ import { headStartOffered, skipOffer } from '../meter/model';
 import { WeekCard } from './WeekCard';
 import { useStartRecall } from '../recall/useStartRecall';
 import { takeFlash } from '../states/flash';
+import { UpdatesRow } from '../updates/feed/UpdatesRow';
+import { useRowOnToday } from '../updates/useRowOnToday';
 
 const open = (slug: string) => router.push({ pathname: '/topic/[slug]', params: { slug } });
 // Today's "Resume listening" (R1-163): the note opens and Listen starts at her place, one tap.
@@ -52,10 +54,14 @@ export function TodayScreen() {
   const meter = useTodayMeter();
   // Pull to refresh (and Check again, and a saved switch) reads the plan and the meter together.
   const reloadMeter = meter.reload;
+  // "New in Medicine" (ADR-0038): Today waits for it a moment, so it never comes in under the doctor's finger.
+  const updates = useRowOnToday(load.state === 'ready');
+  const reloadUpdates = updates.reload;
   const refreshAll = useCallback(() => {
     refresh();
     reloadMeter();
-  }, [refresh, reloadMeter]);
+    reloadUpdates();
+  }, [refresh, reloadMeter, reloadUpdates]);
   // A line left by the screen the doctor just closed ("3 rated. The rest wait on Today." from recall): taken once.
   const [flash, setFlash] = useState<string | null>(null);
   useFocusEffect(
@@ -94,7 +100,7 @@ export function TodayScreen() {
   }, [needsGoal, openSwitch]);
 
   if (view.kind === 'onboarding') return <Redirect href="/start" />;
-  if (view.kind !== 'ready' || load.state !== 'ready' || !load.data.today)
+  if (view.kind !== 'ready' || load.state !== 'ready' || !load.data.today || updates.waiting)
     return (
       <>
         <AppScreen nav={nav} overlay={overlay} panel={plan.panel}>
@@ -157,6 +163,8 @@ export function TodayScreen() {
           <View style={[two ? styles.main : undefined, lc === 'phone' ? styles.stackPhone : styles.stack]}>
             {main}
             {resume}
+            {/* What is new in her subject stands under the day's reading, never before it (board Main, 25 Dec). */}
+            {updates.feed ? <UpdatesRow feed={updates.feed} layoutClass={lc} bleed={lc === 'phone' ? layout.gutter : 0} /> : null}
             {/* Beside a tall week the free reading line stands under the session, never far below both (board TodaySide). */}
             {two ? meterLine : null}
           </View>

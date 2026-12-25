@@ -8,6 +8,7 @@ import { AdMeasurementRow } from '../me/ad/AdMeasurementRow';
 import { DELETION_WINDOW_DAYS, meRowDetail } from '../me/deletion/words';
 import { openManageSubscription } from '../me/deletion/manageSubscription';
 import { useYourPlan } from '../me/plan/useYourPlan';
+import { useIsAdmin } from '../updates/review/useIsAdmin';
 import { MenuRow } from './MenuRow';
 import { ShortcutsRow } from './ShortcutsRow';
 
@@ -21,6 +22,7 @@ import { ShortcutsRow } from './ShortcutsRow';
  */
 export function MeMenu({ open, name, onClose, onChangeGoal, onPlans }: { open: boolean; name: string | null; onClose: () => void; onChangeGoal: () => void; onPlans: () => void }) {
   const { signOut } = useSession();
+  const admin = useIsAdmin(open);
   const plan = useYourPlan(open);
   // iOS drops a modal presented while another is still dismissing: open the switch once Me has gone (onDismiss, iOS
   // only). Android and web present it straight after closing.
@@ -78,6 +80,20 @@ export function MeMenu({ open, name, onClose, onChangeGoal, onPlans }: { open: b
             }}
           />
           <View style={styles.rule} />
+          {/* Admin doctors only (ADR-0038 §4): the updates that wait for a sign-off, and doctors' questions. */}
+          {admin ? (
+            <>
+              <MenuRow
+                label="Updates to check"
+                detail="Sign off what is new, and answer doctors"
+                onPress={() => {
+                  onClose();
+                  router.push('/updates/review');
+                }}
+              />
+              <View style={styles.rule} />
+            </>
+          ) : null}
           {/* The tabs' shortcuts are the web's, at every width, wherever a mouse or trackpad says a keyboard may be;
               a touch-only phone browser has none to switch. */}
           {Platform.OS === 'web' && hasFinePointer(true) ? (

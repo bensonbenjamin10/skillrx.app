@@ -38,7 +38,6 @@ And the three books written without their print carry page 1 on every chapter, w
 - A subject's order is set by which book is added first: Williams Obstetrics goes in before Williams Gynecology.
 - When a radiation physics or radiobiology note is published, it joins the radiation oncology plan by the same rule.
 - An app older than this change cannot read `pages: null`. It matters only to a doctor whose subject has such a book.
-
 - Two books of one subject must not share a part's name: Plan with Rx names a part by its title. The two Williams
   books share none.
 

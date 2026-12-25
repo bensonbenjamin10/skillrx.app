@@ -9,6 +9,9 @@ import type { ContentPack, PackEntry } from './pack';
 /** The repository's `content/` folder; the build copies the whole repository, so it sits beside `services/`. */
 export const PACK_ROOT = fileURLToPath(new URL('../../../../../../content', import.meta.url));
 
+/** `content/updates` holds daily updates (ADR-0038), which are not notes: they are imported one by one, by their own tool. */
+const NOT_A_SUBJECT = 'updates';
+
 type Index = { entries: PackEntry[]; unreadable: string[]; files: Map<string, string> };
 
 /**
@@ -65,7 +68,7 @@ export class FileContentPack implements ContentPack {
   private async topicFiles(): Promise<string[]> {
     let subjects: string[];
     try {
-      subjects = (await readdir(this.root, { withFileTypes: true })).filter((e) => e.isDirectory()).map((e) => e.name).sort();
+      subjects = (await readdir(this.root, { withFileTypes: true })).filter((e) => e.isDirectory() && e.name !== NOT_A_SUBJECT).map((e) => e.name).sort();
     } catch (e) {
       log.error('CONTENT_PACK_MISSING', 'content/ is not in this build', { error: e instanceof Error ? e.name : 'unknown' });
       throw new AppError('DEPENDENCY_UNAVAILABLE', 'This server was built without the content folder, so there is nothing to load from.');
