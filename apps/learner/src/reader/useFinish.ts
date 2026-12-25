@@ -2,6 +2,7 @@ import type { CompletionResponse } from '@skillrx/contracts';
 import { router } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { rememberCompletion } from '../first-win/completion';
+import { skipSplash } from '../open/scene/moods';
 import { useSession } from '../session/context';
 
 export type FinishState = { state: 'idle' } | { state: 'sending' } | { state: 'failed'; offline: boolean } | { state: 'done'; result: CompletionResponse };
@@ -15,8 +16,10 @@ export const finishFailedLine = (offline: boolean): string =>
 /** Out of the note: to the first win after the doctor's first finish ever (spine step 9), otherwise to Today. */
 export function leaveNote(slug: string, first: boolean): void {
   if (router.canDismiss()) router.dismissAll();
-  if (first) router.replace({ pathname: '/first-win', params: { slug } });
-  else router.replace('/today');
+  if (first) {
+    skipSplash();
+    router.replace({ pathname: '/first-win', params: { slug } });
+  } else router.replace('/today');
 }
 
 /**

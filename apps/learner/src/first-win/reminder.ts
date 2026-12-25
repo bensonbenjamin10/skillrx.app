@@ -11,6 +11,12 @@ export function timeLabel(hhmm: string): string {
   return `${hour}${m ? `:${String(m).padStart(2, '0')}` : ''}\u00a0${h < 12 ? 'am' : 'pm'}`;
 }
 
+/** Rx's words on the first note done. */
+export const winLine = (name: string | null): { line: string; strong: string } => {
+  const strong = name ? `First note done, ${name.replace(/ /g, '\u00a0')}.` : 'First note done.';
+  return { strong, line: `${strong} Same time tomorrow?` };
+};
+
 /** Moves "HH:MM" by `minutes`, wrapping round the day. */
 export function shiftTime(hhmm: string, minutes: number): string {
   const [h, m] = hhmm.split(':').map(Number) as [number, number];

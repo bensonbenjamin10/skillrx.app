@@ -32,6 +32,8 @@ const subscribe = (l: () => void) => {
 
 export const useMood = (): Told => useSyncExternalStore(subscribe, () => told, () => told);
 export const setArrived = (): void => tell({ arrived: true });
+/** The scene is met from inside the app (the first win): it is not the app opening, so no splash. */
+export const skipSplash = (): void => tell({ arrived: true, landed: true });
 export const setLanded = (): void => tell({ landed: true });
 
 /** Sets the scene for the screen in front. `on`: it is in front (a step behind it on the stack says nothing). */

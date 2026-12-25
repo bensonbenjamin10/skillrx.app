@@ -1271,8 +1271,9 @@ and when they finish.
   to; Updates to check only for an admin. The plan, the profile and the account must load; the rest may fail alone, and
   when the page cannot load the settings still stand, so she can always sign out.
 - `/first-win` follows the finish the server marks `firstFinish`. It is read only: it shows the reader's answer, or
-  after a reload `GET /v1/learning/topics/:slug/summary` (a topic not finished goes to Today). Blocks in the topic and
-  checks, then "When should Rx remind you?" (9 pm to start). Choosing app notifications asks for permission first;
+  after a reload `GET /v1/learning/topics/:slug/summary` (a topic not finished goes to Today). It stands over the
+  opening's notes (ADR-0042) with her exam pinned to them and the sky at the hour she picks: sections, checks and cards,
+  then "When should I call you back?": 6:30 am, 1 pm or 9 pm (to start), or any other time. Choosing app notifications asks for permission first;
   the reminder is then saved with `push` as the answer allows; a refusal shows the notifications-off state. The web
   offers no push and no browser prompt: it says reminders come by WhatsApp.
 - `/notifications` (Me → Notifications, engagement.md) changes the time and channels with the same picker, or turns the reminder off; `/reminder` redirects there.

@@ -11,6 +11,11 @@ export const MOOD = {
   save: { dawn: 0.85, pace: 0 } as Mood,
   signIn: { dawn: 0, pace: 0 } as Mood,
   code: (saving: boolean, digits: number, wrong: boolean): Mood => ({ dawn: saving ? 0.85 : 0, pace: wrong ? 0 : 0.4 + digits * 0.25 }),
+  /** The sky at the hour she asks to be called back. */
+  callBack: (time: string): Mood => {
+    const h = Number(time.slice(0, 2));
+    return { dawn: h >= 6 && h < 17 ? 1 : h === 5 || h === 17 || h === 18 ? 0.5 : 0, pace: 1 };
+  },
   in: { dawn: 1, pace: 1.8 } as Mood,
 } as const;
 
