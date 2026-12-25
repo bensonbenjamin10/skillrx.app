@@ -7,8 +7,8 @@
  * the same name. iOS and web never use it.
  *
  * A production build on EAS stops when a setting it needs is missing: the app would build and install, but sell no plan
- * ("Checkout opens soon") or get no push. EAS sets EAS_BUILD_PROFILE and EAS_BUILD_PLATFORM on its builder only, so
- * local, preview and web builds, and reading the config on a laptop, never stop here.
+ * ("Checkout opens soon") or get no push. Only an EAS build job sets EAS_BUILD_PROFILE and EAS_BUILD_PLATFORM (also
+ * `eas build --local`), so preview and web builds, plain Gradle builds and reading the config never stop here.
  */
 const PRODUCTION_NEEDS = {
   android: ['GOOGLE_SERVICES_JSON', 'EXPO_PUBLIC_REVENUECAT_ANDROID_KEY'],

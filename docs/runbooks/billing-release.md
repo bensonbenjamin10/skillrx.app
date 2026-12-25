@@ -178,8 +178,8 @@ private store keys, and review sign-in values server-side or in the relevant pro
 
   Run EAS from `apps/learner` and verify its environment, release signing, Android application bundle output,
   and iOS distribution build. Set
-  the version and unique Android version code and iOS build number before building, and keep the artifact
-  tied to the reviewed commit. Keep signing credentials in the approved signing system.
+  the version in `app.json` before building (EAS sets the Android version code and iOS build number), and keep
+  the artifact tied to the reviewed commit. Keep signing credentials in the approved signing system.
   [Expo monorepo builds](https://docs.expo.dev/build-reference/build-with-monorepos/) ·
   [Expo store submission](https://docs.expo.dev/deploy/submit-to-app-stores/)
 - **iOS.** Upload the signed build to App Store Connect for `app.skillrx`, test it through TestFlight,

@@ -56,6 +56,7 @@ describe('app.config.js', () => {
   it('stops a production store build that would sell no plan or get no push, naming what is missing', () => {
     expect(onEas('production', 'android')).toThrow('GOOGLE_SERVICES_JSON and EXPO_PUBLIC_REVENUECAT_ANDROID_KEY');
     expect(onEas('production', 'android', { GOOGLE_SERVICES_JSON: '/f.json' })).toThrow('set EXPO_PUBLIC_REVENUECAT_ANDROID_KEY in');
+    expect(onEas('production', 'android', { GOOGLE_SERVICES_JSON: '/f.json', EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: ' ' })).toThrow('set EXPO_PUBLIC_REVENUECAT_ANDROID_KEY in');
     expect(onEas('production', 'ios')).toThrow('set EXPO_PUBLIC_REVENUECAT_IOS_KEY in');
   });
 
@@ -63,6 +64,7 @@ describe('app.config.js', () => {
     expect(onEas('production', 'android', { GOOGLE_SERVICES_JSON: '/f.json', EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: 'k' })).not.toThrow();
     expect(onEas('production', 'ios', { EXPO_PUBLIC_REVENUECAT_IOS_KEY: 'k' })).not.toThrow();
     expect(onEas('preview', 'android')).not.toThrow();
+    expect(onEas('production', '')).not.toThrow();
     expect(onEas('', '')).not.toThrow();
   });
 });
