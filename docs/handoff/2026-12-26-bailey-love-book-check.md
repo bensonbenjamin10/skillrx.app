@@ -6,7 +6,7 @@ No book text or picture is in this repository. Full reports per note: project sh
 
 ## What is done and what is next
 1. Done: corrections and short additions, reviewed (pull request 300).
-2. Done: real chapter titles and page numbers in `book.json`, the contents file, its hash, and each note's `source.pages` (the pull request after 300).
+2. Done: real chapter titles and page numbers in `book.json`, the contents file, its hash, and each note's `source.pages` (pull request 303).
    Pages were read by script from the PDF's printed page numbers. `pagesVerified` is now true in the repository.
 3. Then on staging: deploy, Benson confirms the contents import, mark the book's pages verified, load the changed surgery notes as drafts,
    Benson publishes. The nine surgery corrections from the earlier fact check are held for this, so each note is published once.
