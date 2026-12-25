@@ -223,6 +223,35 @@ export const level = {
   float: { shadowColor: color.ink, shadowOpacity: 0.12, shadowRadius: 24, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
 } as const;
 
+/**
+ * The opening's moving notes (ADR-0042): the sky behind them, from the first question (`night`) to the plan made
+ * (`dawn`), top to bottom; the pages and what is drawn on them; and the panel's own few colours.
+ */
+export const openNotes = {
+  night: ['#064A43', '#0A6A5E', '#0B7A6B'],
+  dawn: ['#0A6D60', '#17988A', '#7FD4B4'],
+  glow: '#FFF6DA',
+  shade: 'rgba(6,60,54,0.34)', // over a page that is not in front
+  shadow: 'rgba(0,30,30,0.35)',
+  mark: '#FFF1A8', // the highlighter over a key line
+  fever: '#C8372D',
+  feverTint: '#FFF5F2',
+  beatTint: '#FDEEEE',
+  murmur: '#3B4A9E',
+  murmurTint: '#EEF1FB',
+  chartTint: '#F4FAF8',
+  chartTrack: '#DFE9E6',
+  chartMid: '#3FA595',
+  bone: '#DFE5EA', // the lines of a page not spelled out
+  boneQuiet: '#C3CCD6',
+  outline: 'rgba(255,255,255,0.55)', // "I have an account" over the sky
+  outlineFill: 'rgba(6,40,36,0.45)',
+  examMonth: '#A1291F', // the month on the exam's flag
+  late: '#7A3606', // Rx's words when the finish falls after the exam: 8:1 on lateTint
+  lateTint: '#FFF3D6',
+  sun: '#FFE08A', // the finish on the plan's track
+} as const;
+
 /** Digits of one width (premium pass SH1): every count, time and date, so a number never shifts its line as it changes. */
 export const numerals = { fontVariant: ['tabular-nums'] } as const;
 
@@ -235,7 +264,8 @@ export const touchTarget = 44;
  */
 export const type = {
   /** The one big number of her plan before sign-up ("512 days", board OP4). */
-  hero: { size: 44, line: 50 },
+  /** The days to her exam on the opening's plan (ADR-0042). */
+  count: { size: 68, line: 70 },
   display: { size: 30, line: 36 },
   /** Every full-screen step's page title (sign-in, onboarding, first win, reminder; round 2, A10). */
   pageTitle: { size: 28, line: 34 },

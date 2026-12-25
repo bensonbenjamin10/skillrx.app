@@ -10,6 +10,11 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
+      /* The opening and sign-in start on their own teal (tokens openNotes.night), set below before the first paint. */
+      html.opening,
+      .opening body {
+        background-color: #0a6a5e;
+      }
       /* These styles make the body full-height. The app frame colour (tokens color.frame) shows from the first paint,
          so the page never flashes white while the app starts (docs/canon/05_DESIGN_GATE.md item 6). */
       html,
@@ -28,6 +33,9 @@
         flex: 1;
       }
     </style>
+    <script>
+      if (/^\/($|start(\/|$)|sign-in(\/|$))/.test(location.pathname)) document.documentElement.className = 'opening';
+    </script>
   </head>
 
   <body>

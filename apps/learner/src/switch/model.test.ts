@@ -1,91 +1,86 @@
-import type { OnboardingOptions, PathProfile, SwitchPreviewResponse } from '@skillrx/contracts';
+import type { PathProfile, PublicPreviewOptions, SwitchPreviewResponse } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
-import { changeLines, earlierLine, goalLine, needsYear, NO_CHANGE, shownGoal, stageDetail, withExam, withMinutes, withStage } from './model';
+import { changePairs, earlierLine, goalLine, keptLine, shownGoal, stillNeeds, withDate, withExam, withMinutes, withSpecialty, withStage, withYear } from './model';
 
-const options: OnboardingOptions = {
+const exam = (id: string, name: string, month: number) => ({ id, name, calendar: { kind: 'months' as const, months: [month] }, announcedDate: null, when: '', country: 'India' });
+const options: PublicPreviewOptions = {
   segments: [
     { id: 'pg', title: 'PG aspirant', subtitle: 'NEET PG', hasSpecialty: false, hasResidencyYear: false, examIds: ['neet-pg'] },
     { id: 'resident', title: 'Resident', subtitle: 'Learn your specialty', hasSpecialty: true, hasResidencyYear: true, examIds: ['exit-exam'] },
+    { id: 'practice', title: 'Clinical practice', subtitle: 'Stay sharp', hasSpecialty: true, hasResidencyYear: false, examIds: ['neet-ss'] },
   ],
-  specialties: [{ id: 'general-medicine', name: 'General Medicine', degree: 'MD', textbook: "Harrison’s 21e" }],
-  exams: [
-    { id: 'neet-pg', name: 'NEET PG', segments: ['pg'], calendar: { kind: 'months', months: [8] }, status: 'usual', announcedDate: null },
-    { id: 'exit-exam', name: 'Exit exam', segments: ['resident'], calendar: { kind: 'months', months: [5] }, status: 'usual', announcedDate: null },
-  ],
+  specialties: [{ id: 'general-medicine', name: 'General Medicine', short: 'Medicine', degree: 'MD', group: 'medical', names: [], notes: 545 }],
+  exams: [exam('neet-pg', 'NEET PG', 8), exam('exit-exam', 'Exit exam', 5), exam('neet-ss', 'NEET SS', 3)],
   dailyMinutes: [15, 30, 45, 60],
 };
+const [pg, resident, practice] = options.segments as [PublicPreviewOptions['segments'][number], PublicPreviewOptions['segments'][number], PublicPreviewOptions['segments'][number]];
 const preview = (daysLeft: number) => ({ monthsLeft: 1, daysLeft, rounds: 1, pathDoneBy: '2027-04-01', firstMock: '2027-01-03', roundsByMinutes: [], provisional: true });
 const saved = {
   segment: 'resident', residencyYear: 1, specialtyId: 'general-medicine', examId: 'exit-exam', targetDate: '2028-05-15', targetDateSetBy: 'calendar',
   dailyMinutes: 30, textbook: "Harrison’s 21e", step: 'done', completedAt: '2026-12-01T00:00:00.000Z', preview: preview(521), reminder: null, timezone: 'Asia/Kolkata',
 } as PathProfile;
+const change = (over: object) => ({ profile: saved, changed: true, restarts: true, today: { status: 'ready', finishBy: '2027-08-10' }, topicsKept: 0, topicsElsewhere: 0, ...over }) as unknown as SwitchPreviewResponse;
 
-describe('the switch sheet', () => {
+describe('Change my goal', () => {
   it('a new stage starts the goal over but keeps a daily time already picked; the saved stage again is no change', () => {
-    expect(withStage({ examId: 'exit-exam', dailyMinutes: 45 }, saved, 'pg', null, false)).toEqual({ segment: 'pg', residencyYear: null, dailyMinutes: 45 });
-    expect(withStage({ segment: 'pg' }, saved, 'resident', 1, true)).toEqual({});
-    expect(withStage({}, saved, 'resident', 2, true)).toEqual({ segment: 'resident', residencyYear: 2 });
+    expect(withStage({ examId: 'exit-exam', dailyMinutes: 45 }, saved, pg)).toEqual({ segment: 'pg', residencyYear: null, dailyMinutes: 45 });
+    expect(withStage({ segment: 'pg', dailyMinutes: 45 }, saved, resident)).toEqual({ dailyMinutes: 45 });
+    // The stage already chosen, tapped again, undoes nothing.
+    expect(withStage({ residencyYear: 2 }, saved, resident)).toEqual({ residencyYear: 2 });
   });
-  it('a new exam drops a date picked for the old one; a resident switching in waits for their year', () => {
+  it('a specialty she has named comes along to a stage that has one', () => {
+    expect(withStage({}, saved, practice)).toEqual({ segment: 'practice', residencyYear: null, specialtyId: 'general-medicine' });
+    expect(withStage({}, { ...saved, segment: 'pg', specialtyId: null }, practice)).toEqual({ segment: 'practice', residencyYear: null });
+  });
+  it('never chooses a specialty or a year for her', () => {
+    expect(stillNeeds(options.segments, { segment: 'resident', residencyYear: null })).toBe('specialty');
+    expect(stillNeeds(options.segments, { segment: 'resident', residencyYear: null, specialtyId: 'general-medicine' })).toBe('year');
+    expect(stillNeeds(options.segments, { segment: 'pg', residencyYear: null })).toBeNull();
+    expect(stillNeeds(options.segments, { dailyMinutes: 45 })).toBeNull();
+  });
+  it('a new exam or year drops a date picked for the old one; a date can go back to the usual', () => {
     expect(withExam({ segment: 'pg', targetDate: '2027-08-01' }, 'neet-pg')).toEqual({ segment: 'pg', examId: 'neet-pg' });
-    expect(withMinutes({}, 60)).toEqual({ dailyMinutes: 60 });
-    expect(needsYear(options, { segment: 'resident', residencyYear: null })).toBe(true);
-    expect(needsYear(options, { segment: 'pg', residencyYear: null })).toBe(false);
+    expect(withYear({ targetDate: '2027-08-01', examId: 'neet-ss' }, 2)).toEqual({ examId: 'neet-ss', residencyYear: 2 });
+    expect(withDate({ examId: 'neet-ss', targetDate: '2027-08-01' }, null)).toEqual({ examId: 'neet-ss' });
+    expect(withDate({}, '2027-08-01')).toEqual({ targetDate: '2027-08-01' });
+    expect(withMinutes(withSpecialty({}, 'general-medicine'), 60)).toEqual({ specialtyId: 'general-medicine', dailyMinutes: 60 });
   });
-  it('names the goal as the board does', () => {
+  it('names a goal in one line', () => {
     expect(goalLine(options, saved)).toBe('MD General Medicine exit exam · May 2028');
     expect(goalLine(options, { segment: 'pg', specialtyId: null, examId: 'neet-pg', targetDate: '2027-08-18' })).toBe('NEET PG · Aug 2027');
-    expect(stageDetail(options, saved)).toBe('MD General Medicine · Year 1');
   });
-  it('says what the switch changes from the server’s preview, and what stays', () => {
-    const p = {
-      profile: { ...saved, segment: 'pg', residencyYear: null, specialtyId: null, examId: 'neet-pg', targetDate: '2027-08-18', dailyMinutes: 45, preview: preview(250) },
-      changed: true,
-      restarts: true,
-      today: { status: 'ready', session: { topic: { title: 'Community-acquired pneumonia', minutes: 13 } }, next: null },
-      topicsKept: 1,
-      topicsElsewhere: 0,
-    } as unknown as SwitchPreviewResponse;
-    expect(changeLines(saved, p)).toEqual([
-      'Weeks left: 35 (was 74)',
-      'Daily time: 45 min (was 30 min)',
-      'Today: Community-acquired pneumonia, about 13 min',
-      'Your plan starts again from today.',
-      'Your 1 finished topic stays finished; your reading and cards always stay.',
+  it('shows old and new from the server’s two plans, and the old only where it differs', () => {
+    expect(changePairs(saved, '2027-11-20', change({ profile: { ...saved, preview: preview(250) } }))).toEqual([
+      { label: 'Weeks left', was: '74', now: '35' },
+      { label: 'Notes done by', was: 'Nov 2027', now: 'Aug 2027' },
     ]);
-    // Only the new path's topics count on it; the rest stay in the doctor's history.
-    expect(changeLines(saved, { ...p, topicsKept: 2, topicsElsewhere: 1 }).at(-1)).toBe('Your 2 finished topics stay finished, and 1 more stays in your history; your reading and cards always stay.');
-    expect(changeLines(saved, { ...p, topicsKept: 0, topicsElsewhere: 3 }).at(-1)).toBe('Your 3 finished topics stay in your history; your reading and cards always stay.');
-    expect(changeLines(saved, { ...p, topicsKept: 0, topicsElsewhere: 0 }).at(-1)).toBe('Your reading and cards always stay.');
-    expect(NO_CHANGE).toMatch(/^Pick a new stage or goal/);
+    expect(changePairs(saved, '2027-08-01', change({}))).toEqual([
+      { label: 'Weeks left', was: null, now: '74' },
+      { label: 'Notes done by', was: null, now: 'Aug 2027' },
+    ]);
+    // Nothing published for the new goal yet: said, never a made-up month. Nothing left to read: no line.
+    expect(changePairs(saved, '2027-11-20', change({ today: { status: 'noTopics', finishBy: null } }))[1]).toEqual({ label: 'Notes done by', was: 'Nov 2027', now: 'On the way' });
+    expect(changePairs(saved, null, change({ today: { status: 'pathDone', finishBy: null } }))).toHaveLength(1);
   });
-  it('a day set off, or a day already done, is not called today’s topic: the topic the plan picks up with is named as next', () => {
-    const off = { status: 'dayOff', session: null, next: { title: 'Infective endocarditis', minutes: 18 } };
-    const p = { profile: { ...saved, dailyMinutes: 45 }, changed: true, restarts: false, today: off, topicsKept: 0, topicsElsewhere: 0 } as unknown as SwitchPreviewResponse;
-    expect(changeLines(saved, p)).toContain('Today: a day off, as you planned. Next: Infective endocarditis, about 18 min');
-    expect(changeLines(saved, { ...p, today: { ...off, next: null } } as unknown as SwitchPreviewResponse)).toContain('Today: a day off, as you planned.');
-    expect(changeLines(saved, { ...p, today: { ...off, status: 'doneToday' } } as unknown as SwitchPreviewResponse)).toContain('Today: all done. Next: Infective endocarditis, about 18 min');
-  });
-  it('a daily time change alone does not say the plan starts again', () => {
-    const p = { profile: { ...saved, dailyMinutes: 45 }, changed: true, restarts: false, today: null, topicsKept: 1, topicsElsewhere: 0 } as unknown as SwitchPreviewResponse;
-    const lines = changeLines(saved, p);
-    expect(lines).toContain('Same plan, same start: only the daily time changes.');
-    expect(lines.join(' ')).not.toMatch(/starts again/);
+  it('says what stays, whatever path it counts on', () => {
+    expect(keptLine({ topicsKept: 40, topicsElsewhere: 1 })).toBe('Your 41 finished notes, cards and answers stay.');
+    expect(keptLine({ topicsKept: 1, topicsElsewhere: 0 })).toBe('Your 1 finished note, cards and answers stay.');
+    expect(keptLine({ topicsKept: 0, topicsElsewhere: 0 })).toBe('Your reading, cards and answers stay.');
   });
   it('keeps the earlier goal in view, with its daily time when that changed too', () => {
     const line = earlierLine(options, { changedAt: '2026-12-11T06:00:00.000Z', from: saved, to: { ...saved, segment: 'pg' }, topicsFinished: 1 });
-    expect(line).toBe('Earlier: Resident, MD General Medicine exit exam · May 2028 · 1 topic finished · changed 11 Dec');
-    const faster = earlierLine(options, { changedAt: '2026-12-11T06:00:00.000Z', from: saved, to: { ...saved, segment: 'pg', dailyMinutes: 45 }, topicsFinished: 1 });
-    expect(faster).toBe('Earlier: Resident, MD General Medicine exit exam · May 2028 · 30 min a day · 1 topic finished · changed 11 Dec');
+    expect(line).toBe('Earlier: Resident, MD General Medicine exit exam · May 2028 · 1 note finished · changed 11 Dec');
+    const faster = earlierLine(options, { changedAt: '2026-12-11T06:00:00.000Z', from: saved, to: { ...saved, segment: 'pg', dailyMinutes: 45 }, topicsFinished: 2 });
+    expect(faster).toBe('Earlier: Resident, MD General Medicine exit exam · May 2028 · 30 min a day · 2 notes finished · changed 11 Dec');
   });
-  it('keeps the goal rows while a preview loads or after it is refused, so the doctor can fix the field', () => {
-    const pg = { ...saved, segment: 'pg', residencyYear: null, specialtyId: null, examId: 'neet-pg' } as PathProfile;
-    const ready = { state: 'ready', data: { profile: pg } } as unknown as Parameters<typeof shownGoal>[1];
-    expect(shownGoal({}, { state: 'none' }, pg, saved)).toBe(saved);
-    expect(shownGoal({ segment: 'pg' }, ready, null, saved)).toBe(pg);
-    expect(shownGoal({ segment: 'pg', targetDate: '2026-01-01' }, { state: 'error', message: 'The exam date must be in the future.' }, pg, saved)).toBe(pg);
-    expect(shownGoal({ segment: 'pg' }, { state: 'loading' }, pg, saved)).toBe(pg);
-    // A stage change refused before any answer: the saved goal's rows stay, never none.
+  it('keeps the choices while a preview loads or after it is refused, so the doctor can fix one', () => {
+    const to = { ...saved, segment: 'pg', residencyYear: null, specialtyId: null, examId: 'neet-pg' } as PathProfile;
+    const ready = { state: 'ready', data: { profile: to } } as unknown as Parameters<typeof shownGoal>[1];
+    expect(shownGoal({}, { state: 'none' }, to, saved)).toBe(saved);
+    expect(shownGoal({ segment: 'pg' }, ready, null, saved)).toBe(to);
+    expect(shownGoal({ segment: 'pg', targetDate: '2026-01-01' }, { state: 'error', message: 'The exam date must be in the future.' }, to, saved)).toBe(to);
+    expect(shownGoal({ segment: 'pg' }, { state: 'loading' }, to, saved)).toBe(to);
+    // A stage change refused before any answer: the saved goal's choices stay, never none.
     expect(shownGoal({ segment: 'pg' }, { state: 'error', message: 'Your exam date has passed; choose a new one.' }, null, saved)).toBe(saved);
   });
 });

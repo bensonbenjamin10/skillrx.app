@@ -6,7 +6,7 @@
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Amends:** ADR-0034 points 1 and 2 (the steps and how they look; what is asked, stored and sent does not change),
   canon 03 steps 1 to 6. Replaces the pickers row of R1-261.
-- **Related:** ADR-0038 and ADR-0041 (the updates' moving drawings, whose spirit this follows), LEDGER R1-277..280,
+- **Related:** ADR-0038 and ADR-0041 (the updates' moving drawings, whose spirit this follows), LEDGER R1-278..281,
   boards https://claude.ai/artifact/MRaPQU2n5fTsSSoPmecrk8 (private until Benson sets its sharing)
 
 ## Context
