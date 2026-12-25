@@ -374,7 +374,7 @@
         },
         {
           "title": "Look again before the next one",
-          "line": "Capillary refill, lactate, and the lungs for oedema.",
+          "line": "Capillary refill, and lactate where you have it.",
           "at": [
             {
               "layer": "level",
@@ -392,7 +392,7 @@
         },
         {
           "title": "Still low after early fluid?",
-          "line": "Start noradrenaline early. Do not keep pouring fluid.",
+          "line": "In adults, start noradrenaline early.",
           "at": [
             {
               "layer": "level",
@@ -413,8 +413,8 @@
           ]
         },
         {
-          "title": "Hold the pressure, no higher",
-          "line": "Aim for a mean pressure of 60 to 65 mmHg in most adults.",
+          "title": "Aim for 60 to 65",
+          "line": "The mean pressure in mmHg, for most adults.",
           "at": [
             {
               "layer": "level",
@@ -440,6 +440,13 @@
       "type": "para",
       "id": "b4",
       "text": "WHO makes no formal recommendation on the volume or speed of fluid. The 250 mL is its practical advice, and it needs someone at the bedside to look again each time."
+    },
+    {
+      "type": "number",
+      "id": "keep",
+      "value": "60 to 65",
+      "unit": "mmHg",
+      "line": "The mean pressure to aim for in most adults. Never below 60. Not for pregnant women."
     },
     {
       "type": "heading",
@@ -706,6 +713,18 @@
       "type": "para",
       "id": "b13",
       "text": "Most of these are conditional recommendations on low certainty evidence. Two are strong: do not use hydroxyethyl starch to resuscitate adults or children, and in adults start with noradrenaline rather than dopamine."
+    },
+    {
+      "type": "check",
+      "id": "check",
+      "question": "An adult with septic shock is still hypotensive after about a litre of fluid in small boluses. What does WHO suggest next?",
+      "options": [
+        "More boluses, and a vasopressor much later",
+        "Start noradrenaline early",
+        "Start dopamine"
+      ],
+      "right": 1,
+      "why": "In adults whose first fluid was not enough, WHO suggests a vasopressor early rather than late, and noradrenaline rather than dopamine."
     }
   ],
   "notes": [
@@ -880,5 +899,934 @@
       "url": "https://iris.who.int/server/api/core/bitstreams/c17e7392-f326-4057-956b-34eed2e749a7/content",
       "sourceName": "WHO"
     }
-  ]
+  ],
+  "film": {
+    "alt": "Film: sepsis fluid in small boluses, a look again after each, early noradrenaline, and a mean pressure of 60 to 65",
+    "scenes": [
+      {
+        "look": "deep",
+        "title": "30 mL/kg for everyone?",
+        "line": "WHO now sets fluid to the patient.",
+        "say": "30 mL/kg for everyone with sepsis? WHO now asks for fluid that is set to the patient.",
+        "layers": [
+          {
+            "id": "trace",
+            "loop": "blink",
+            "every": 1.6,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M0 262h70l10-20 12 20h18l10 34 18-104 16 90 10-20h96l10-20 12 20h18l10 34 18-104 16 90 10-20h46",
+                "stroke": "mint",
+                "width": 5
+              }
+            ]
+          },
+          {
+            "id": "number",
+            "enter": "pop",
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 160,
+                "say": "30",
+                "size": 150,
+                "anchor": "middle",
+                "fill": "paper",
+                "bold": true,
+                "count": true
+              }
+            ]
+          },
+          {
+            "id": "unit",
+            "enter": "up",
+            "after": 0.4,
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 212,
+                "say": "mL/kg",
+                "size": 32,
+                "anchor": "middle",
+                "fill": "sun",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "id": "was",
+            "enter": "pop",
+            "after": 2.4,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 96,
+                "y": 226,
+                "w": 208,
+                "h": 42,
+                "r": 21,
+                "fill": "rose"
+              },
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 254,
+                "say": "the earlier guide",
+                "size": 22,
+                "anchor": "middle",
+                "fill": "paper",
+                "bold": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "look": "ocean",
+        "title": "Give a small bolus",
+        "line": "Such as 250 mL, set to the patient.",
+        "say": "Give a small bolus, such as 250 millilitres, set to the patient in front of you.",
+        "layers": [
+          {
+            "id": "bag",
+            "enter": "down",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 172,
+                "y": 28,
+                "w": 56,
+                "h": 22,
+                "r": 8,
+                "fill": "tealText"
+              },
+              {
+                "kind": "rect",
+                "x": 132,
+                "y": 44,
+                "w": 136,
+                "h": 186,
+                "r": 28,
+                "fill": "paper"
+              }
+            ]
+          },
+          {
+            "id": "fluid",
+            "clip": {
+              "x": 140,
+              "y": 52,
+              "w": 120,
+              "h": 170,
+              "r": 22
+            },
+            "after": 0.3,
+            "enter": "fade",
+            "then": {
+              "after": 1.4,
+              "secs": 4,
+              "dy": 56
+            },
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 84,
+                "w": 120,
+                "h": 200,
+                "r": 0,
+                "fill": "sky",
+                "fade": "aqua"
+              }
+            ]
+          },
+          {
+            "id": "bubble",
+            "after": 0.6,
+            "loop": "bubble",
+            "far": 80,
+            "every": 1.8,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 170,
+                "cy": 205,
+                "rx": 5,
+                "ry": 5,
+                "fill": "paper"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 214,
+                "cy": 210,
+                "rx": 4,
+                "ry": 4,
+                "fill": "paper"
+              }
+            ]
+          },
+          {
+            "id": "bubble-2",
+            "after": 1.4,
+            "loop": "bubble",
+            "far": 70,
+            "every": 2.1,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 192,
+                "cy": 208,
+                "rx": 3.5,
+                "ry": 3.5,
+                "fill": "paper"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 236,
+                "cy": 202,
+                "rx": 5,
+                "ry": 5,
+                "fill": "paper"
+              }
+            ]
+          },
+          {
+            "id": "port",
+            "enter": "down",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 186,
+                "y": 226,
+                "w": 28,
+                "h": 34,
+                "r": 9,
+                "fill": "tealWash"
+              }
+            ]
+          },
+          {
+            "id": "drop",
+            "after": 0.8,
+            "loop": "drip",
+            "far": 56,
+            "every": 0.9,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M200 264c7 10 10 15 10 20a10 10 0 0 1-20 0c0-5 3-10 10-20z",
+                "fill": "sky"
+              }
+            ]
+          },
+          {
+            "id": "amount",
+            "enter": "pop",
+            "after": 1.2,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 262,
+                "y": 196,
+                "w": 122,
+                "h": 64,
+                "r": 22,
+                "fill": "sun"
+              },
+              {
+                "kind": "text",
+                "x": 323,
+                "y": 238,
+                "say": "250 mL",
+                "size": 27,
+                "anchor": "middle",
+                "fill": "ink",
+                "bold": true,
+                "count": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "look": "ember",
+        "title": "Look again, every time",
+        "line": "Capillary refill, and lactate.",
+        "say": "Then look again after each one. Capillary refill, and lactate where you have it, guide the next.",
+        "layers": [
+          {
+            "id": "finger",
+            "enter": "up",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M150 350V190C150 116 176 74 224 74S298 116 298 190V350z",
+                "fill": "skin",
+                "stroke": "skinDeep"
+              },
+              {
+                "kind": "path",
+                "d": "M270 350V190c0-50-10-86-28-108 36 14 56 52 56 108V350z",
+                "fill": "skinDeep"
+              }
+            ]
+          },
+          {
+            "id": "nail",
+            "enter": "up",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M178 186c0-50 16-82 46-82s46 32 46 82c0 26-20 36-46 36s-46-10-46-36z",
+                "fill": "plum"
+              },
+              {
+                "kind": "path",
+                "d": "M194 172c0-28 6-46 18-56",
+                "stroke": "paper",
+                "width": 5
+              }
+            ]
+          },
+          {
+            "id": "blanch",
+            "after": 0.9,
+            "loop": "blink",
+            "every": 2.4,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M178 186c0-50 16-82 46-82s46 32 46 82c0 26-20 36-46 36s-46-10-46-36z",
+                "fill": "tissuePale"
+              }
+            ]
+          },
+          {
+            "id": "refill",
+            "enter": "pop",
+            "after": 1.4,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 18,
+                "y": 62,
+                "w": 126,
+                "h": 48,
+                "r": 24,
+                "fill": "paper"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 42,
+                "cy": 86,
+                "rx": 12,
+                "ry": 12,
+                "fill": "teal"
+              },
+              {
+                "kind": "path",
+                "d": "M36 86l5 5 8-10",
+                "stroke": "paper",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 62,
+                "y": 92,
+                "say": "Refill",
+                "size": 18,
+                "anchor": "start",
+                "fill": "ink",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "id": "lactate",
+            "enter": "pop",
+            "after": 2.3,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 18,
+                "y": 122,
+                "w": 126,
+                "h": 48,
+                "r": 24,
+                "fill": "paper"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 42,
+                "cy": 146,
+                "rx": 12,
+                "ry": 12,
+                "fill": "teal"
+              },
+              {
+                "kind": "path",
+                "d": "M36 146l5 5 8-10",
+                "stroke": "paper",
+                "width": 3
+              },
+              {
+                "kind": "text",
+                "x": 62,
+                "y": 152,
+                "say": "Lactate",
+                "size": 18,
+                "anchor": "start",
+                "fill": "ink",
+                "bold": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "look": "dusk",
+        "title": "Still low? Noradrenaline",
+        "line": "Early, in adults. Not in pregnancy.",
+        "say": "In adults still low after the first fluid, WHO suggests noradrenaline early. Not in children, and not in pregnancy.",
+        "layers": [
+          {
+            "id": "vessel",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": -20,
+                "y": 186,
+                "w": 440,
+                "h": 150,
+                "r": 0,
+                "fill": "rose"
+              },
+              {
+                "kind": "rect",
+                "x": -20,
+                "y": 206,
+                "w": 440,
+                "h": 110,
+                "r": 0,
+                "fill": "crimson"
+              }
+            ]
+          },
+          {
+            "id": "cells-0",
+            "loop": "stream",
+            "far": 280,
+            "every": 2.3,
+            "after": 0,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": -10,
+                "cy": 234,
+                "rx": 20,
+                "ry": 14,
+                "fill": "coral"
+              },
+              {
+                "kind": "ellipse",
+                "cx": -10,
+                "cy": 234,
+                "rx": 10,
+                "ry": 6,
+                "fill": "rose"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 48,
+                "cy": 252,
+                "rx": 20,
+                "ry": 14,
+                "fill": "coral"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 48,
+                "cy": 252,
+                "rx": 10,
+                "ry": 6,
+                "fill": "rose"
+              }
+            ]
+          },
+          {
+            "id": "cells-1",
+            "loop": "stream",
+            "far": 280,
+            "every": 2.6,
+            "after": 0,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 96,
+                "cy": 284,
+                "rx": 20,
+                "ry": 14,
+                "fill": "coral"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 96,
+                "cy": 284,
+                "rx": 10,
+                "ry": 6,
+                "fill": "rose"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 154,
+                "cy": 264,
+                "rx": 20,
+                "ry": 14,
+                "fill": "coral"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 154,
+                "cy": 264,
+                "rx": 10,
+                "ry": 6,
+                "fill": "rose"
+              }
+            ]
+          },
+          {
+            "id": "cells-2",
+            "loop": "stream",
+            "far": 280,
+            "every": 2.2,
+            "after": 0.2,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 196,
+                "cy": 238,
+                "rx": 20,
+                "ry": 14,
+                "fill": "coral"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 196,
+                "cy": 238,
+                "rx": 10,
+                "ry": 6,
+                "fill": "rose"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 254,
+                "cy": 256,
+                "rx": 20,
+                "ry": 14,
+                "fill": "coral"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 254,
+                "cy": 256,
+                "rx": 10,
+                "ry": 6,
+                "fill": "rose"
+              }
+            ]
+          },
+          {
+            "id": "cells-3",
+            "loop": "stream",
+            "far": 280,
+            "every": 2.9,
+            "after": 0.5,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 40,
+                "cy": 268,
+                "rx": 20,
+                "ry": 14,
+                "fill": "coral"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 40,
+                "cy": 268,
+                "rx": 10,
+                "ry": 6,
+                "fill": "rose"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 98,
+                "cy": 248,
+                "rx": 20,
+                "ry": 14,
+                "fill": "coral"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 98,
+                "cy": 248,
+                "rx": 10,
+                "ry": 6,
+                "fill": "rose"
+              }
+            ]
+          },
+          {
+            "id": "cells-4",
+            "loop": "stream",
+            "far": 280,
+            "every": 2.5,
+            "after": 0.8,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 150,
+                "cy": 300,
+                "rx": 20,
+                "ry": 14,
+                "fill": "coral"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 150,
+                "cy": 300,
+                "rx": 10,
+                "ry": 6,
+                "fill": "rose"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 208,
+                "cy": 280,
+                "rx": 20,
+                "ry": 14,
+                "fill": "coral"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 208,
+                "cy": 280,
+                "rx": 10,
+                "ry": 6,
+                "fill": "rose"
+              }
+            ]
+          },
+          {
+            "id": "cells-5",
+            "loop": "stream",
+            "far": 280,
+            "every": 2.4,
+            "after": 1.1,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 260,
+                "cy": 262,
+                "rx": 20,
+                "ry": 14,
+                "fill": "coral"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 260,
+                "cy": 262,
+                "rx": 10,
+                "ry": 6,
+                "fill": "rose"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 318,
+                "cy": 242,
+                "rx": 20,
+                "ry": 14,
+                "fill": "coral"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 318,
+                "cy": 242,
+                "rx": 10,
+                "ry": 6,
+                "fill": "rose"
+              }
+            ]
+          },
+          {
+            "id": "wall-top",
+            "then": {
+              "after": 2,
+              "secs": 2.4,
+              "dy": 18
+            },
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M-20 186H420V206C300 206 280 206 200 206S100 206-20 206z",
+                "fill": "rose"
+              }
+            ]
+          },
+          {
+            "id": "wall-foot",
+            "then": {
+              "after": 2,
+              "secs": 2.4,
+              "dy": -18
+            },
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M-20 336H420V316H-20z",
+                "fill": "rose"
+              }
+            ]
+          },
+          {
+            "id": "plunger",
+            "enter": "left",
+            "then": {
+              "after": 1.2,
+              "secs": 4,
+              "dx": 34
+            },
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 48,
+                "y": 92,
+                "w": 110,
+                "h": 16,
+                "r": 6,
+                "fill": "lilac"
+              },
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 72,
+                "w": 16,
+                "h": 56,
+                "r": 7,
+                "fill": "paper"
+              }
+            ]
+          },
+          {
+            "id": "syringe",
+            "enter": "left",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 116,
+                "y": 66,
+                "w": 190,
+                "h": 68,
+                "r": 16,
+                "fill": "paper"
+              },
+              {
+                "kind": "rect",
+                "x": 124,
+                "y": 74,
+                "w": 174,
+                "h": 52,
+                "r": 10,
+                "fill": "sun",
+                "fade": "amber"
+              },
+              {
+                "kind": "rect",
+                "x": 304,
+                "y": 92,
+                "w": 36,
+                "h": 16,
+                "r": 5,
+                "fill": "lilac"
+              },
+              {
+                "kind": "text",
+                "x": 211,
+                "y": 107,
+                "say": "noradrenaline",
+                "size": 22,
+                "anchor": "middle",
+                "fill": "ink",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "id": "dose",
+            "after": 1.3,
+            "loop": "drip",
+            "far": 62,
+            "every": 0.8,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 334,
+                "cy": 128,
+                "rx": 6,
+                "ry": 6,
+                "fill": "sun"
+              }
+            ]
+          },
+          {
+            "id": "dose-2",
+            "after": 1.7,
+            "loop": "drip",
+            "far": 66,
+            "every": 0.8,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 328,
+                "cy": 122,
+                "rx": 5,
+                "ry": 5,
+                "fill": "sun"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "look": "azure",
+        "title": "Aim for 60 to 65",
+        "line": "Mean pressure, in most adults.",
+        "say": "And aim for a mean pressure of 60 to 65 in most adults, never below 60. In pregnancy, the target is set for each patient.",
+        "layers": [
+          {
+            "id": "dial",
+            "enter": "pop",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M86.0 283.1A128 128 0 0 1 112.9 131.2",
+                "stroke": "rose",
+                "width": 14
+              },
+              {
+                "kind": "path",
+                "d": "M174.0 99.7A128 128 0 0 1 314.0 283.1",
+                "stroke": "amber",
+                "width": 14
+              },
+              {
+                "kind": "path",
+                "d": "M116.8 127.8A128 128 0 0 1 168.9 100.8",
+                "stroke": "mint",
+                "width": 14
+              },
+              {
+                "kind": "text",
+                "x": 135,
+                "y": 166,
+                "say": "60",
+                "size": 20,
+                "anchor": "middle",
+                "fill": "paper",
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 184,
+                "y": 140,
+                "say": "65",
+                "size": 20,
+                "anchor": "middle",
+                "fill": "paper",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "id": "needle",
+            "pivot": {
+              "x": 200,
+              "y": 225
+            },
+            "enter": "pop",
+            "then": {
+              "after": 1,
+              "secs": 2.2,
+              "turn": 70.2
+            },
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M201.8 238.9L91.9 239.2L198.2 211.1z",
+                "fill": "paper"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 200,
+                "cy": 225,
+                "rx": 16,
+                "ry": 16,
+                "fill": "paper"
+              }
+            ]
+          },
+          {
+            "id": "target",
+            "enter": "up",
+            "after": 1.6,
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 318,
+                "say": "60 to 65",
+                "size": 46,
+                "anchor": "middle",
+                "fill": "paper",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "id": "unit",
+            "enter": "up",
+            "after": 1.9,
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 200,
+                "y": 344,
+                "say": "mmHg",
+                "size": 18,
+                "anchor": "middle",
+                "fill": "mint",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "id": "heart",
+            "enter": "pop",
+            "after": 0.6,
+            "loop": "beat",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M334 104C300 76 304 52 322 52c8 0 12 6 12 12 0-6 4-12 12-12 18 0 22 24-12 52z",
+                "fill": "rose"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

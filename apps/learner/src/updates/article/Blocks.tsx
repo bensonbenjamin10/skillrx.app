@@ -4,8 +4,11 @@ import type { UpdatesLayout } from '@skillrx/ui';
 import { StyleSheet, Text, View } from 'react-native';
 import { PictureFrame } from '../../reader/blocks/media/PictureFrame';
 import { SceneView } from '../drawing/SceneView';
+import { ChartFigure } from './ChartFigure';
+import { CheckCard } from './CheckCard';
 import { CompareTable } from './CompareTable';
 import { FilmFigure } from './FilmFigure';
+import { NumberCard } from './NumberCard';
 import { Prose } from './Prose';
 import { StepFigure } from './StepFigure';
 
@@ -28,6 +31,12 @@ export function Blocks({ blocks, layout }: { blocks: readonly UpdateBlock[]; lay
         return <StepFigure key={b.id} block={b} width={width} />;
       case 'film':
         return <FilmFigure key={b.id} block={b} width={width} height={layout.film} />;
+      case 'number':
+        return <NumberCard key={b.id} block={b} />;
+      case 'chart':
+        return <ChartFigure key={b.id} block={b} />;
+      case 'check':
+        return <CheckCard key={b.id} block={b} />;
       case 'drawing':
         return (
           <View key={b.id} style={styles.card}>

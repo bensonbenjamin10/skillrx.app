@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { ContentId, Slug } from './content-blocks';
+import { ChartBlock, CheckBlock, NumberBlock, WRONG_OPTION } from './update-extras';
+import { Film, filmLines, sceneSeconds } from './update-film';
 import { Scene, sceneWords, Step, stepIssues } from './update-scene';
 
 /**
@@ -52,6 +54,9 @@ export const UpdateBlock = z.discriminatedUnion('type', [
       credit: z.string().trim().min(2).max(200),
     })
     .strict(),
+  NumberBlock,
+  ChartBlock,
+  CheckBlock,
 ]);
 export type UpdateBlock = z.infer<typeof UpdateBlock>;
 
@@ -87,6 +92,8 @@ export const UpdateDocument = z
     change: words(20, 360),
     source: UpdateSource,
     hero: Scene,
+    /** The film it opens with, in the picture's place (ADR-0041). The picture still stands on its card. */
+    film: Film.optional(),
     blocks: z.array(UpdateBlock).min(2).max(30),
     notes: z.array(UpdateNoteLink).max(4),
     claims: z.array(UpdateClaim).min(1).max(40),
@@ -127,6 +134,12 @@ export function blockWords(b: UpdateBlock): string[] {
       return [...b.columns, ...b.rows.flatMap((r) => [r.label, ...r.cells])];
     case 'picture':
       return [b.alt, b.caption];
+    case 'number':
+      return [`${b.value}${b.unit ? ` ${b.unit}` : ''}. ${b.line}`];
+    case 'chart':
+      return [`${b.title} (${b.unit})`, ...b.bars.map((x) => `${x.group ? `${x.group}, ` : ''}${x.label}: ${x.shown}`)];
+    case 'check':
+      return [`${b.question} Answer: ${b.options[b.right]}.`, b.why];
   }
 }
 
@@ -138,11 +151,13 @@ const altOf = (b: UpdateBlock): string[] => (b.type === 'drawing' || b.type === 
  * a screen reader says for each drawing, and the line on each note. Nothing a doctor may read or hear is left out, so
  * the check of an update reads this. A table's row is one line, read with its columns.
  */
-export const updateLines = (d: Pick<UpdateDocument, 'title' | 'summary' | 'change' | 'hero' | 'blocks'> & { notes: ReadonlyArray<{ line: string }> }): Array<{ where: string; words: string }> => [
+export const updateLines = (d: Pick<UpdateDocument, 'title' | 'summary' | 'change' | 'hero' | 'blocks'> & { film?: Film | null; notes: ReadonlyArray<{ line: string }> }): Array<{ where: string; words: string }> => [
   { where: 'title', words: d.title },
   { where: 'summary', words: d.summary },
   { where: 'what changes', words: d.change },
   ...[d.hero.alt, ...sceneWords(d.hero)].map((words) => ({ where: 'top drawing', words })),
+  ...(d.film ? filmLines(d.film) : []),
+  ...d.blocks.flatMap((b) => (b.type === 'check' ? b.options.flatMap((o, i) => (i === b.right ? [] : [{ where: WRONG_OPTION, words: o }])) : [])),
   ...d.blocks.flatMap((b) =>
     (b.type === 'table' ? b.rows.map((r) => `${r.label}. ${b.columns[0]}: ${r.cells[0]}. ${b.columns[1]}: ${r.cells[1]}.`) : [...altOf(b), ...blockWords(b)]).map((words) => ({ where: b.type, words })),
   ),
@@ -153,12 +168,12 @@ export const updateLines = (d: Pick<UpdateDocument, 'title' | 'summary' | 'chang
 export const filmSeconds = (steps: readonly unknown[]): number => steps.length * FILM_STEP_SECONDS;
 
 /** Whole minutes to read it, its films included: at least 1. */
-export function updateMinutes(d: Pick<UpdateDocument, 'change' | 'blocks'>): number {
+export function updateMinutes(d: Pick<UpdateDocument, 'change' | 'film' | 'blocks'>): number {
   const count = [d.change, ...d.blocks.flatMap(blockWords)].join(' ').split(/\s+/).filter(Boolean).length;
-  const films = d.blocks.reduce((n, b) => n + (b.type === 'film' ? filmSeconds(b.steps) : 0), 0);
+  const films = d.blocks.reduce((n, b) => n + (b.type === 'film' ? filmSeconds(b.steps) : 0), d.film ? sceneSeconds(d.film, null).reduce((a, b) => a + b, 0) : 0);
   return Math.max(1, Math.round(count / WORDS_PER_MINUTE + films / 60));
 }
 
 /** What moves in it, for the card's label: a film before an animation. */
-export const updateMedia = (d: Pick<UpdateDocument, 'blocks'>): 'film' | 'animation' | null =>
-  d.blocks.some((b) => b.type === 'film') ? 'film' : d.blocks.some((b) => b.type === 'animation') ? 'animation' : null;
+export const updateMedia = (d: Pick<UpdateDocument, 'film' | 'blocks'>): 'film' | 'animation' | null =>
+  d.film || d.blocks.some((b) => b.type === 'film') ? 'film' : d.blocks.some((b) => b.type === 'animation') ? 'animation' : null;

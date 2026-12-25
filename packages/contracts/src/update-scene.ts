@@ -9,6 +9,8 @@ import { z } from 'zod';
 /** The colours a drawing may use, by name; `packages/tokens` (`drawing`) holds their values. */
 export const PAINTS = [
   'ink', 'paper', 'label', 'teal', 'tealText', 'tealSoft', 'tealTint', 'tealWash', 'gold', 'skin', 'skinDeep', 'skinShade', 'tissue', 'tissuePale', 'blood', 'bloodSoft', 'blueTint', 'blue', 'night', 'amberTint', 'grey', 'tealMid', 'plum', 'plumDeep',
+  // Bolder ones, for films (ADR-0041).
+  'navy', 'sky', 'aqua', 'mint', 'coral', 'rose', 'crimson', 'violet', 'lilac', 'sun', 'amber', 'cocoa',
 ] as const;
 export const Paint = z.enum(PAINTS);
 export type Paint = z.infer<typeof Paint>;
@@ -20,7 +22,8 @@ const N = z.number().min(-SCENE_SIDE_MAX).max(SCENE_SIDE_MAX * 2);
 const Size = z.number().positive().max(SCENE_SIDE_MAX * 2);
 const LayerId = z.string().regex(/^[a-z][a-z0-9-]{0,23}$/, 'a layer is named in lowercase, like drip');
 
-const look = { fill: Paint.optional(), stroke: Paint.optional(), width: z.number().positive().max(14).optional() };
+/** `fade`: the fill runs from its colour at the top of the shape to this one at its foot. */
+const look = { fill: Paint.optional(), fade: Paint.optional(), stroke: Paint.optional(), width: z.number().positive().max(14).optional() };
 /** Path data only: commands and numbers. */
 const PathData = z.string().min(3).max(900).regex(/^[MmLlHhVvCcSsQqTtAaZz0-9\s.,-]+$/, 'path data is commands and numbers only').regex(/^\s*[Mm]/, 'a path starts with a move');
 
@@ -28,7 +31,7 @@ export const Shape = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('path'), d: PathData, ...look }).strict(),
   z.object({ kind: z.literal('rect'), x: N, y: N, w: Size, h: Size, r: z.number().min(0).max(80).optional(), ...look }).strict(),
   z.object({ kind: z.literal('ellipse'), cx: N, cy: N, rx: Size, ry: Size, turn: z.number().min(-180).max(180).optional(), ...look }).strict(),
-  z.object({ kind: z.literal('text'), x: N, y: N, say: z.string().min(1).max(28), size: z.number().min(11).max(24), anchor: z.enum(['start', 'middle', 'end']).default('middle'), fill: Paint.default('label'), bold: z.boolean().optional() }).strict(),
+  z.object({ kind: z.literal('text'), x: N, y: N, say: z.string().min(1).max(28), size: z.number().min(11).max(160), anchor: z.enum(['start', 'middle', 'end']).default('middle'), fill: Paint.default('label'), bold: z.boolean().optional(), /** Its first number counts up from 0 as it comes in. */ count: z.boolean().optional() }).strict(),
 ]);
 export type Shape = z.infer<typeof Shape>;
 
@@ -85,4 +88,4 @@ export function stepIssues(scene: Scene, steps: readonly Step[]): Array<{ path: 
 }
 
 /** Every word a drawing shows, for the checks that read it. */
-export const sceneWords = (scene: Scene): string[] => scene.layers.flatMap((l) => l.shapes.flatMap((s) => (s.kind === 'text' ? [s.say] : [])));
+export const sceneWords = (scene: Pick<Scene, 'layers'>): string[] => scene.layers.flatMap((l) => l.shapes.flatMap((s) => (s.kind === 'text' ? [s.say] : [])));

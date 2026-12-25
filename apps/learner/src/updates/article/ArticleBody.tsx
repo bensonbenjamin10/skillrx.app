@@ -3,6 +3,7 @@ import { color, font, radius, readerTheme, updateType } from '@skillrx/tokens';
 import type { UpdatesLayout } from '@skillrx/ui';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { FilmHero } from '../film/FilmHero';
 import { SceneView } from '../drawing/SceneView';
 import { articleMeta, kickerOf } from '../words';
 import { Blocks } from './Blocks';
@@ -19,6 +20,12 @@ const t = readerTheme.paper;
  */
 export function ArticleBody({ article, layout, meta, children, next }: { article: UpdateArticle; layout: UpdatesLayout['article']; meta?: string; children?: ReactNode; next?: ReactNode }) {
   const title = layout.wide ? updateType.titleWide : updateType.title;
+  const change = (
+    <View style={styles.change}>
+      <Text style={styles.changeHead}>What changes for you</Text>
+      <Prose text={article.change} />
+    </View>
+  );
   return (
     <>
       <View style={styles.head}>
@@ -28,11 +35,16 @@ export function ArticleBody({ article, layout, meta, children, next }: { article
         </Text>
         <Text style={styles.meta}>{meta ?? articleMeta(article)}</Text>
       </View>
-      <SceneView scene={article.hero} width={layout.width} height={layout.hero} radius={radius.card} />
-      <View style={styles.change}>
-        <Text style={styles.changeHead}>What changes for you</Text>
-        <Prose text={article.change} />
-      </View>
+      {article.film ? (
+        <FilmHero key={`${article.slug} ${article.version}`} film={article.film} layout={layout}>
+          {change}
+        </FilmHero>
+      ) : (
+        <>
+          <SceneView scene={article.hero} width={layout.width} height={layout.hero} radius={radius.card} />
+          {change}
+        </>
+      )}
       <Blocks blocks={article.blocks} layout={layout} />
       {children}
       <SourceLine source={article.source} />

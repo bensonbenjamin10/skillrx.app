@@ -22,6 +22,9 @@ const tick: Layer = {
   ],
 };
 
+/** What stands in a film's scene that could not be drawn: it says nothing of its own, whatever the scene's words are. */
+export const NEUTRAL: { w: number; h: number; layers: Layer[] } = { w: 340, h: 190, layers: [pages] };
+
 export const STOCK_HEROES: Record<UpdateKind, Scene> = {
   guideline: base('Drawing: a guideline page with a tick', [pages, tick]),
   trial: base('Drawing: two groups followed over time, one line staying higher than the other', [

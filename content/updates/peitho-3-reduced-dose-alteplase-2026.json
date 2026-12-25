@@ -80,6 +80,731 @@
       }
     ]
   },
+  "film": {
+    "alt": "Film: a reduced dose of alteplase in intermediate-risk pulmonary embolism, with no clear gain and more severe bleeding",
+    "scenes": [
+      {
+        "look": "deep",
+        "title": "A smaller dose for PE?",
+        "line": "Clot in the lung, right heart under strain.",
+        "say": "A clot in the lung artery, and the right heart under strain. Would a smaller dose of alteplase help?",
+        "layers": [
+          {
+            "id": "airway",
+            "enter": "down",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M186 22V96M214 22V96",
+                "stroke": "lilac",
+                "width": 9
+              }
+            ]
+          },
+          {
+            "id": "lungs",
+            "enter": "pop",
+            "loop": "float",
+            "every": 3.4,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M182 96C140 66 82 122 66 214C58 262 74 292 104 286L168 262C180 257 186 246 186 232Z",
+                "fill": "coral",
+                "fade": "rose"
+              },
+              {
+                "kind": "path",
+                "d": "M218 96C260 66 318 122 334 214C342 262 326 292 296 286L232 262C220 257 214 246 214 232Z",
+                "fill": "coral",
+                "fade": "rose"
+              },
+              {
+                "kind": "path",
+                "d": "M296 286C326 292 342 262 334 214C330 190 322 168 312 150C318 200 312 250 270 276Z",
+                "fill": "crimson"
+              }
+            ]
+          },
+          {
+            "id": "artery",
+            "enter": "raise",
+            "after": 0.5,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M200 330V200M200 200C176 160 138 168 104 214M200 200C224 160 262 168 296 214",
+                "stroke": "sky",
+                "width": 14
+              }
+            ]
+          },
+          {
+            "id": "halo",
+            "after": 1.3,
+            "loop": "blink",
+            "every": 1.4,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 248,
+                "cy": 170,
+                "rx": 34,
+                "ry": 34,
+                "fill": "sun"
+              }
+            ]
+          },
+          {
+            "id": "clot",
+            "enter": "pop",
+            "after": 1.2,
+            "loop": "beat",
+            "every": 1.4,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 248,
+                "cy": 170,
+                "rx": 22,
+                "ry": 17,
+                "fill": "plumDeep",
+                "stroke": "paper",
+                "width": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "look": "ember",
+        "title": "Alteplase, reduced dose",
+        "line": "At most 50 mg, over 15 minutes.",
+        "say": "The trial added reduced-dose alteplase to anticoagulation: 0.6 mg/kg, up to 50 mg, over 15 minutes.",
+        "layers": [
+          {
+            "id": "plunger",
+            "enter": "left",
+            "then": {
+              "after": 1.4,
+              "secs": 4,
+              "dx": 44
+            },
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 60,
+                "y": 150,
+                "w": 120,
+                "h": 18,
+                "r": 6,
+                "fill": "lilac"
+              },
+              {
+                "kind": "rect",
+                "x": 50,
+                "y": 126,
+                "w": 18,
+                "h": 66,
+                "r": 8,
+                "fill": "paper"
+              }
+            ]
+          },
+          {
+            "id": "syringe",
+            "enter": "left",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 130,
+                "y": 112,
+                "w": 190,
+                "h": 94,
+                "r": 20,
+                "fill": "paper"
+              },
+              {
+                "kind": "rect",
+                "x": 140,
+                "y": 122,
+                "w": 170,
+                "h": 74,
+                "r": 13,
+                "fill": "sun",
+                "fade": "amber"
+              },
+              {
+                "kind": "rect",
+                "x": 318,
+                "y": 148,
+                "w": 34,
+                "h": 22,
+                "r": 6,
+                "fill": "lilac"
+              },
+              {
+                "kind": "path",
+                "d": "M352 159H392",
+                "stroke": "paper",
+                "width": 5
+              }
+            ]
+          },
+          {
+            "id": "dose",
+            "enter": "pop",
+            "after": 0.6,
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 225,
+                "y": 170,
+                "say": "0.6 mg/kg",
+                "size": 32,
+                "anchor": "middle",
+                "fill": "ink",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "id": "drop-1",
+            "after": 1.4,
+            "loop": "drip",
+            "far": 90,
+            "every": 1,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 388,
+                "cy": 200,
+                "rx": 8,
+                "ry": 10,
+                "fill": "sun"
+              }
+            ]
+          },
+          {
+            "id": "drop-2",
+            "after": 1.9,
+            "loop": "drip",
+            "far": 80,
+            "every": 1.1,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 380,
+                "cy": 206,
+                "rx": 6,
+                "ry": 8,
+                "fill": "sun"
+              }
+            ]
+          },
+          {
+            "id": "clock",
+            "enter": "pop",
+            "after": 1,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 92,
+                "cy": 276,
+                "rx": 50,
+                "ry": 50,
+                "fill": "paper"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 92,
+                "cy": 276,
+                "rx": 40,
+                "ry": 40,
+                "fill": "amberTint"
+              },
+              {
+                "kind": "path",
+                "d": "M92 276V246",
+                "stroke": "ink",
+                "width": 6
+              }
+            ]
+          },
+          {
+            "id": "hand",
+            "after": 1,
+            "enter": "fade",
+            "loop": "spin",
+            "every": 4,
+            "pivot": {
+              "x": 92,
+              "y": 276
+            },
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M92 276V240",
+                "stroke": "rose",
+                "width": 5
+              }
+            ]
+          },
+          {
+            "id": "time",
+            "enter": "up",
+            "after": 1.3,
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 240,
+                "y": 290,
+                "say": "15 min",
+                "size": 44,
+                "anchor": "middle",
+                "fill": "paper",
+                "bold": true,
+                "count": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "look": "ocean",
+        "title": "No clear gain",
+        "line": "14 of 399 patients against 20 of 399.",
+        "say": "At 30 days, 14 patients had died, decompensated or had another embolism, against 20 on placebo. Not a clear gain.",
+        "layers": [
+          {
+            "id": "ground",
+            "enter": "stretch",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 44,
+                "y": 270,
+                "w": 312,
+                "h": 8,
+                "r": 4,
+                "fill": "paper"
+              }
+            ]
+          },
+          {
+            "id": "alteplase",
+            "enter": "raise",
+            "after": 0.5,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 84,
+                "y": 144,
+                "w": 96,
+                "h": 126,
+                "r": 14,
+                "fill": "sun",
+                "fade": "amber"
+              }
+            ]
+          },
+          {
+            "id": "alteplase-n",
+            "enter": "fade",
+            "after": 0.8,
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 132,
+                "y": 128,
+                "say": "14",
+                "size": 56,
+                "anchor": "middle",
+                "fill": "paper",
+                "bold": true,
+                "count": true
+              }
+            ]
+          },
+          {
+            "id": "alteplase-w",
+            "enter": "fade",
+            "after": 0.5,
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 132,
+                "y": 304,
+                "say": "Alteplase",
+                "size": 22,
+                "anchor": "middle",
+                "fill": "paper",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "id": "placebo",
+            "enter": "raise",
+            "after": 1.1,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 222,
+                "y": 90,
+                "w": 96,
+                "h": 180,
+                "r": 14,
+                "fill": "tealWash",
+                "fade": "tealMid"
+              }
+            ]
+          },
+          {
+            "id": "placebo-n",
+            "enter": "fade",
+            "after": 1.4000000000000001,
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 270,
+                "y": 74,
+                "say": "20",
+                "size": 56,
+                "anchor": "middle",
+                "fill": "paper",
+                "bold": true,
+                "count": true
+              }
+            ]
+          },
+          {
+            "id": "placebo-w",
+            "enter": "fade",
+            "after": 1.1,
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 270,
+                "y": 304,
+                "say": "Placebo",
+                "size": 22,
+                "anchor": "middle",
+                "fill": "paper",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "id": "spark",
+            "loop": "float",
+            "every": 2,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 40,
+                "cy": 120,
+                "rx": 6,
+                "ry": 6,
+                "fill": "mint"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 364,
+                "cy": 170,
+                "rx": 8,
+                "ry": 8,
+                "fill": "mint"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "look": "dusk",
+        "title": "Severe bleeds: only with it",
+        "line": "6 with alteplase, none with placebo.",
+        "say": "Severe bleeding came only with alteplase: 6 patients, 2 of them with bleeding inside the skull.",
+        "layers": [
+          {
+            "id": "bleed-0",
+            "enter": "down",
+            "after": 0.3,
+            "loop": "float",
+            "every": 2.4,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M72 70c16 26 26 40 26 54a26 26 0 0 1-52 0c0-14 10-28 26-54z",
+                "fill": "rose",
+                "fade": "crimson"
+              }
+            ]
+          },
+          {
+            "id": "bleed-1",
+            "enter": "down",
+            "after": 0.58,
+            "loop": "float",
+            "every": 2.6,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M134 70c16 26 26 40 26 54a26 26 0 0 1-52 0c0-14 10-28 26-54z",
+                "fill": "rose",
+                "fade": "crimson"
+              }
+            ]
+          },
+          {
+            "id": "bleed-2",
+            "enter": "down",
+            "after": 0.86,
+            "loop": "float",
+            "every": 2.8,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M196 70c16 26 26 40 26 54a26 26 0 0 1-52 0c0-14 10-28 26-54z",
+                "fill": "rose",
+                "fade": "crimson"
+              }
+            ]
+          },
+          {
+            "id": "bleed-3",
+            "enter": "down",
+            "after": 1.14,
+            "loop": "float",
+            "every": 3.0,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M72 170c16 26 26 40 26 54a26 26 0 0 1-52 0c0-14 10-28 26-54z",
+                "fill": "rose",
+                "fade": "crimson"
+              }
+            ]
+          },
+          {
+            "id": "bleed-4",
+            "enter": "down",
+            "after": 1.42,
+            "loop": "float",
+            "every": 3.2,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M134 170c16 26 26 40 26 54a26 26 0 0 1-52 0c0-14 10-28 26-54z",
+                "fill": "rose",
+                "fade": "crimson"
+              }
+            ]
+          },
+          {
+            "id": "bleed-5",
+            "enter": "down",
+            "after": 1.7,
+            "loop": "float",
+            "every": 3.4,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M196 170c16 26 26 40 26 54a26 26 0 0 1-52 0c0-14 10-28 26-54z",
+                "fill": "rose",
+                "fade": "crimson"
+              }
+            ]
+          },
+          {
+            "id": "divide",
+            "enter": "raise",
+            "after": 0.2,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 248,
+                "y": 64,
+                "w": 5,
+                "h": 220,
+                "r": 2,
+                "fill": "violet"
+              }
+            ]
+          },
+          {
+            "id": "none",
+            "enter": "pop",
+            "after": 2,
+            "loop": "float",
+            "every": 3,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 322,
+                "cy": 164,
+                "rx": 46,
+                "ry": 46,
+                "stroke": "lilac",
+                "width": 9
+              }
+            ]
+          },
+          {
+            "id": "words",
+            "enter": "up",
+            "after": 1.2,
+            "shapes": [
+              {
+                "kind": "text",
+                "x": 134,
+                "y": 312,
+                "say": "Alteplase: 6",
+                "size": 24,
+                "anchor": "middle",
+                "fill": "paper",
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "x": 322,
+                "y": 312,
+                "say": "Placebo: 0",
+                "size": 24,
+                "anchor": "middle",
+                "fill": "paper",
+                "bold": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "look": "azure",
+        "title": "Rescue stayed open",
+        "line": "For patients who decompensated.",
+        "say": "In stable patients, adding it was no better. If a patient decompensated, the trial still allowed rescue reperfusion.",
+        "layers": [
+          {
+            "id": "monitor",
+            "enter": "up",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 40,
+                "y": 46,
+                "w": 320,
+                "h": 206,
+                "r": 26,
+                "fill": "paper"
+              },
+              {
+                "kind": "rect",
+                "x": 56,
+                "y": 62,
+                "w": 288,
+                "h": 174,
+                "r": 16,
+                "fill": "navy"
+              },
+              {
+                "kind": "rect",
+                "x": 172,
+                "y": 252,
+                "w": 56,
+                "h": 34,
+                "r": 0,
+                "fill": "lilac"
+              },
+              {
+                "kind": "rect",
+                "x": 124,
+                "y": 282,
+                "w": 152,
+                "h": 16,
+                "r": 8,
+                "fill": "paper"
+              }
+            ]
+          },
+          {
+            "id": "trace",
+            "enter": "stretch",
+            "after": 0.5,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M56 168h52l10-18 12 18h16l10 26 18-86 16 74 10-14h40l10-18 12 18h12l10 26 18-86 16 74 10-14h16",
+                "stroke": "mint",
+                "width": 6
+              }
+            ]
+          },
+          {
+            "id": "scan",
+            "show": 0.35,
+            "after": 1,
+            "loop": "stream",
+            "far": 250,
+            "every": 2.4,
+            "clip": {
+              "x": 56,
+              "y": 62,
+              "w": 288,
+              "h": 174,
+              "r": 16
+            },
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 56,
+                "y": 62,
+                "w": 26,
+                "h": 174,
+                "r": 0,
+                "fill": "aqua"
+              }
+            ]
+          },
+          {
+            "id": "heart",
+            "enter": "pop",
+            "after": 0.9,
+            "loop": "beat",
+            "every": 1.2,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M240 128C206 100 210 76 228 76c8 0 12 6 12 12 0-6 4-12 12-12 18 0 22 24-12 52z",
+                "fill": "rose"
+              }
+            ]
+          },
+          {
+            "id": "ready",
+            "enter": "pop",
+            "after": 2.2,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 338,
+                "cy": 268,
+                "rx": 44,
+                "ry": 44,
+                "fill": "sun"
+              },
+              {
+                "kind": "path",
+                "d": "M318 268l14 15 26-30",
+                "stroke": "ink",
+                "width": 9
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "blocks": [
     {
       "type": "para",
@@ -106,296 +831,52 @@
       "text": "What happened"
     },
     {
-      "type": "animation",
-      "id": "b5",
-      "scene": {
-        "w": 340,
-        "h": 190,
-        "ground": "tealWash",
-        "alt": "Animation: bars comparing alteplase and placebo",
-        "layers": [
-          {
-            "id": "key",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 18,
-                "y": 14,
-                "w": 13,
-                "h": 13,
-                "r": 3,
-                "fill": "teal"
-              },
-              {
-                "kind": "text",
-                "x": 37,
-                "y": 25,
-                "say": "Alteplase",
-                "size": 13,
-                "anchor": "start",
-                "fill": "label"
-              },
-              {
-                "kind": "rect",
-                "x": 112,
-                "y": 14,
-                "w": 13,
-                "h": 13,
-                "r": 3,
-                "fill": "grey"
-              },
-              {
-                "kind": "text",
-                "x": 131,
-                "y": 25,
-                "say": "Placebo",
-                "size": 13,
-                "anchor": "start",
-                "fill": "label"
-              }
-            ]
-          },
-          {
-            "id": "gain-a",
-            "clip": {
-              "x": 50,
-              "y": 40,
-              "w": 34,
-              "h": 110
-            },
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 50,
-                "y": 150,
-                "w": 34,
-                "h": 56,
-                "fill": "teal"
-              }
-            ]
-          },
-          {
-            "id": "gain-p",
-            "clip": {
-              "x": 92,
-              "y": 40,
-              "w": 34,
-              "h": 110
-            },
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 92,
-                "y": 150,
-                "w": 34,
-                "h": 80,
-                "fill": "grey"
-              }
-            ]
-          },
-          {
-            "id": "bleed-a",
-            "clip": {
-              "x": 212,
-              "y": 40,
-              "w": 34,
-              "h": 110
-            },
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 212,
-                "y": 150,
-                "w": 34,
-                "h": 24,
-                "fill": "gold"
-              }
-            ]
-          },
-          {
-            "id": "gain-words",
-            "show": 0,
-            "shapes": [
-              {
-                "kind": "text",
-                "x": 67,
-                "y": 88,
-                "say": "14",
-                "size": 14,
-                "anchor": "middle",
-                "fill": "ink",
-                "bold": true
-              },
-              {
-                "kind": "text",
-                "x": 109,
-                "y": 64,
-                "say": "20",
-                "size": 14,
-                "anchor": "middle",
-                "fill": "ink",
-                "bold": true
-              }
-            ]
-          },
-          {
-            "id": "bleed-words",
-            "show": 0,
-            "shapes": [
-              {
-                "kind": "text",
-                "x": 229,
-                "y": 120,
-                "say": "6",
-                "size": 14,
-                "anchor": "middle",
-                "fill": "ink",
-                "bold": true
-              },
-              {
-                "kind": "text",
-                "x": 271,
-                "y": 144,
-                "say": "0",
-                "size": 14,
-                "anchor": "middle",
-                "fill": "ink",
-                "bold": true
-              }
-            ]
-          },
-          {
-            "id": "line",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M28 150H312",
-                "stroke": "ink",
-                "width": 2.5
-              }
-            ]
-          },
-          {
-            "id": "words",
-            "shapes": [
-              {
-                "kind": "text",
-                "x": 88,
-                "y": 172,
-                "say": "Main outcome",
-                "size": 13,
-                "anchor": "middle",
-                "fill": "label"
-              },
-              {
-                "kind": "text",
-                "x": 250,
-                "y": 172,
-                "say": "Severe bleeding",
-                "size": 13,
-                "anchor": "middle",
-                "fill": "label"
-              }
-            ]
-          },
-          {
-            "id": "syringe",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M170 52v12M160 52h20",
-                "stroke": "ink",
-                "width": 3
-              },
-              {
-                "kind": "rect",
-                "x": 158,
-                "y": 64,
-                "w": 24,
-                "h": 44,
-                "r": 4,
-                "fill": "paper",
-                "stroke": "ink",
-                "width": 2.5
-              },
-              {
-                "kind": "rect",
-                "x": 161,
-                "y": 82,
-                "w": 18,
-                "h": 24,
-                "r": 2,
-                "fill": "tealSoft"
-              },
-              {
-                "kind": "path",
-                "d": "M170 108v18",
-                "stroke": "ink",
-                "width": 2.5
-              }
-            ]
-          }
-        ]
-      },
-      "steps": [
+      "type": "chart",
+      "id": "c-main",
+      "title": "Within 30 days, by group",
+      "unit": "patients, about 400 in each group",
+      "bars": [
         {
-          "title": "Half got a reduced dose of alteplase",
-          "line": "0.6 mg/kg, at most 50 mg, over 15 minutes. Both groups had anticoagulation.",
-          "at": []
+          "group": "Death, decompensation or another PE",
+          "label": "Alteplase",
+          "value": 14,
+          "shown": "14",
+          "tone": "new"
         },
         {
-          "title": "Main outcome: no clear gain",
-          "line": "14 patients with alteplase and 20 with placebo.",
-          "at": [
-            {
-              "layer": "syringe",
-              "show": 0
-            },
-            {
-              "layer": "gain-a",
-              "dy": -56
-            },
-            {
-              "layer": "gain-p",
-              "dy": -80
-            },
-            {
-              "layer": "gain-words",
-              "show": 1
-            }
-          ]
+          "group": "Death, decompensation or another PE",
+          "label": "Placebo",
+          "value": 20,
+          "shown": "20",
+          "tone": "old"
         },
         {
-          "title": "Severe bleeding: only with alteplase",
-          "line": "6 patients, against none with placebo.",
-          "at": [
-            {
-              "layer": "syringe",
-              "show": 0
-            },
-            {
-              "layer": "gain-a",
-              "dy": -56
-            },
-            {
-              "layer": "gain-p",
-              "dy": -80
-            },
-            {
-              "layer": "gain-words",
-              "show": 1
-            },
-            {
-              "layer": "bleed-a",
-              "dy": -24
-            },
-            {
-              "layer": "bleed-words",
-              "show": 1
-            }
-          ]
+          "group": "Severe bleeding",
+          "label": "Alteplase",
+          "value": 6,
+          "shown": "6",
+          "tone": "harm"
+        },
+        {
+          "group": "Severe bleeding",
+          "label": "Placebo",
+          "value": 0,
+          "shown": "0",
+          "tone": "old"
         }
       ]
+    },
+    {
+      "type": "para",
+      "id": "b7",
+      "text": "The main outcome was death from any cause, haemodynamic decompensation or symptomatic recurrent embolism within 30 days. The odds ratio was 0.69, with an interval from 0.34 to 1.38: a real benefit, no benefit and harm all fit."
+    },
+    {
+      "type": "number",
+      "id": "keep",
+      "value": "6 of 395",
+      "unit": "patients",
+      "line": "Severe bleeding with alteplase. With placebo it was none of 400."
     },
     {
       "type": "table",
@@ -423,11 +904,6 @@
       ]
     },
     {
-      "type": "para",
-      "id": "b7",
-      "text": "The main outcome was death from any cause, haemodynamic decompensation or symptomatic recurrent embolism within 30 days. The odds ratio was 0.69, with an interval from 0.34 to 1.38: a real benefit, no benefit and harm all fit."
-    },
-    {
       "type": "heading",
       "id": "b8",
       "text": "How to read it"
@@ -440,6 +916,18 @@
         "Two of the bleeds were inside the skull. None was fatal.",
         "The trial allowed rescue reperfusion when a patient decompensated. It does not say to withhold it then."
       ]
+    },
+    {
+      "type": "check",
+      "id": "check",
+      "question": "A stable adult with intermediate-risk PE is on anticoagulation. What did adding reduced-dose alteplase do in PEITHO-3?",
+      "options": [
+        "It clearly lowered deaths at 30 days",
+        "No clear gain, and more severe bleeding",
+        "No clear gain, and no more bleeding"
+      ],
+      "right": 1,
+      "why": "The main outcome was no better than with placebo, and all the severe bleeds were in the alteplase group."
     }
   ],
   "notes": [
@@ -522,7 +1010,7 @@
     {
       "id": "c11",
       "text": "Severe bleeding: 6 of 395 (2%) against none of 400",
-      "quote": "bleeding occurred within 30 days in six (2%) of 395 patients in the alteplase group and none of 400 patients in the placebo group",
+      "quote": "fatal or GUSTO severe or life-threatening bleeding occurred within 30 days in six (2%) of 395 patients in the alteplase group and none of 400 patients in the placebo group",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43186684/",
       "sourceName": "Lancet"
     },

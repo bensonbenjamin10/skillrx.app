@@ -12,6 +12,7 @@ import { FINDS, type Finds } from '../repository/finds';
 import { UpdatesCheckingService } from './checking.service';
 import { hashUpdate } from './hash';
 import { NEWS_FEEDS, type NewsFeeds, ORIGINALS, type Originals } from './ports';
+import { UpdatesReadingService } from './reading.service';
 import { UpdatesWriterService } from './writer.service';
 
 const DAY_MS = 86_400_000;
@@ -41,6 +42,7 @@ export class UpdatesEngineService {
     @Inject(ORIGINALS) private readonly originals: Originals,
     @Inject(UpdatesWriterService) private readonly writer: UpdatesWriterService,
     @Inject(UpdatesCheckingService) private readonly checking: UpdatesCheckingService,
+    @Inject(UpdatesReadingService) private readonly reading: UpdatesReadingService,
     @Inject(CatalogueService) private readonly catalogue: CatalogueService,
     @Inject(TopicMapService) private readonly topics: TopicMapService,
     @Inject(ENV) private readonly env: Env,
@@ -162,6 +164,7 @@ export class UpdatesEngineService {
       return 'left';
     }
     await this.finds.settle(find.id, { state: 'written', why: 'Written', text: original });
+    void this.reading.voiceOf(document); // recorded meanwhile, for the doctor who opens it
     log.info('UPDATE_DRAFTED', `update ${u.slug}`, { origin: 'engine', claims: claims.length, secondReading: !!second, look: claims.filter((c) => c.state === 'look').length });
     return 'written';
   }

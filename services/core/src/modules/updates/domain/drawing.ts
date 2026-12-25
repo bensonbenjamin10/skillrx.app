@@ -9,10 +9,10 @@ export const SCENE_H = 190;
 
 export const DRAW_SYSTEM = [
   'You draw small flat medical pictures for a doctors\' app, as shapes. The box is 340 wide and 190 high, 0,0 at the top left; keep everything inside',
-  'it with 10 to spare. Style: calm, flat, a few large simple shapes with rounded corners, no shading tricks, no tiny detail, generous empty space.',
-  'One clear subject in the middle. Show the real thing the update is about (an organ, a drug, a drip, a scan, a chart), never a person\'s face and',
-  'never a logo. Colours are names, used as they are named: teal and tealSoft lead, gold for the one thing to notice, skin and skinDeep for skin,',
-  'tissue and tissuePale for organs, blood for blood, ink for thin lines, paper for white, grey for quiet parts, tealWash or tealTint for the ground.',
+  'it with 10 to spare. Style: bold, vivid and clean: one strong subject, large, filling most of the box, of a few simple shapes with rounded',
+  'corners, a darker plane on the side away from the light, one bright accent, no tiny detail. Show the real thing the update is about (an organ, a drug, a drip, a scan, a chart), never a person\'s face and',
+  'never a logo. Colours are names, used as they are named: teal, aqua and tealSoft lead, gold, sun or coral for the one thing to notice, skin and skinDeep for skin,',
+  'tissue and tissuePale for organs, blood for blood, ink for thin lines, paper for white, grey for quiet parts, tealTint, blueTint, amberTint, or a deep navy, for the ground.',
   'Every shape has a layer name (one lowercase word) and shapes of one thing share a layer; at most 12 layers and 45 shapes, drawn in order, the first at the back.',
   'path: d with commands and numbers only, starting with M, coordinates inside the box. rect: x, y, w, h, r. ellipse: x and y are its centre, w and h its half width and half height.',
   'text: x, y is the middle of its baseline, size 13 to 16, at most 3 texts of 1 to 3 words, on empty ground, never crossing a shape or each other.',
@@ -37,7 +37,7 @@ const paints = new Set<string>(PAINTS);
 const paint = (p: string | null) => (p && paints.has(p) ? { p } : null);
 const given = (o: Record<string, unknown>) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined));
 
-function shapeOf(s: FlatShape): Record<string, unknown> {
+export function shapeOf(s: FlatShape): Record<string, unknown> {
   const look = given({ fill: paint(s.fill)?.p, stroke: paint(s.stroke)?.p, width: s.stroke ? s.width : null });
   if (s.kind === 'path') return { kind: 'path', d: (s.d ?? '').trim(), ...look };
   if (s.kind === 'rect') return { kind: 'rect', x: s.x, y: s.y, w: s.w, h: s.h, ...given({ r: s.r }), ...look };

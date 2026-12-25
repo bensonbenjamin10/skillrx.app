@@ -29,7 +29,7 @@
 
 ## Not in this version
 
-Camera video, sound, generated photographs, NICE and CDSCO (no feed a machine may read), a daily notification.
+Camera video, generated photographs, NICE and CDSCO (no feed a machine may read), a daily notification.
 Next, as Benson set out: live and recorded classes, then topic discussions.
 
 ## 25 Dec, 16:10 IST: "the updates are not showing"
@@ -39,3 +39,17 @@ without a word. That page now says it is for reviewing doctors, which number (la
 Sign out. The role is read again each time the page or the Me menu opens. Benson chose to review with the admin number,
 so `ADMIN_PHONES` is unchanged. The three drafts are for General Medicine (one also General Surgery): once published
 they show on Today only to doctors who study those, so not on the admin account, which is set to Radiation Oncology.
+
+## 25 Dec, evening IST: livelier updates, with sound (R1-276, ADR-0041)
+
+- Benson, 4:08 pm: the animation was sluggish, no sound or music, make it more vibrant. The animation is fixed in PR 271. The
+  mock-up of a film with music and voice, a number to keep, a true chart and a quick check was approved at 4:13 pm:
+  https://claude.ai/artifact/ErowUkdWWZM4g5Xx5ZTZU3 (private: Benson must set its sharing). Its source is in the shared
+  files folder, `skillrx/updates/livelier-mock-up.html`.
+- 4:15 pm: remake the three loaded updates in that style, and start Radiation Oncology, General Surgery, and Obstetrics &
+  Gynaecology. The three are remade in `content/updates/` and take the place of the waiting drafts at the first start
+  after the deploy. The specialties are switched on by `UPDATES_SPECIALTIES` on the server.
+- Still true: nothing reaches a learner before Benson signs it off, and no picture is an AI-made clinical photograph.
+- The sepsis film says less than the mock-up did, because the review found lines the guideline does not support ("do not keep
+  pouring fluid", "the lungs for oedema", the struck-out 30). It now also says who it is not for.
+- Listen for on a real iPhone: the music's volume under Rx, and "Music off".

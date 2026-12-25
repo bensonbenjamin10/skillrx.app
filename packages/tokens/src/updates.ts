@@ -27,7 +27,32 @@ export const drawing = {
   grey: '#8C97A8',
   plum: '#D98BB0',
   plumDeep: '#8A3E66',
+  navy: '#0B2F52',
+  sky: '#6FE0FF',
+  aqua: '#1C9BE6',
+  mint: '#38E6C3',
+  coral: '#FF8A5C',
+  rose: '#FF5A6E',
+  crimson: '#C81F45',
+  violet: '#5B35D5',
+  lilac: '#CDBFFF',
+  sun: '#FFD166',
+  amber: '#FFB02E',
+  cocoa: '#8A4B3A',
 } as const;
+
+/** What a film's scene stands on (contracts' `FILM_LOOKS`): its colour from top to foot, and two large soft rounds drifting over it. */
+export const filmLook = {
+  ocean: { top: '#14B39C', foot: '#0A5F70', round: '#C9FFF1' },
+  deep: { top: '#0B2F52', foot: '#0A1830', round: '#17A08C' },
+  ember: { top: '#FF8A5C', foot: '#D23A5C', round: '#FFE1A8' },
+  dusk: { top: '#5B35D5', foot: '#23125F', round: '#FF7AC6' },
+  sunrise: { top: '#FFB02E', foot: '#E4572E', round: '#FFF3C4' },
+  azure: { top: '#2B8CF0', foot: '#12307A', round: '#8FF0FF' },
+} as const;
+
+/** The words under a film's picture, and the shade that holds them. */
+export const filmWords = { title: { size: 26, line: 31 }, line: { size: 16, line: 22 }, shade: '#04101E', ink: '#FFFFFF', soft: '#E6F4F3', track: 'rgba(255,255,255,0.3)' } as const;
 
 /** The sizes only an update's boards use; everything else on them is `type`'s. */
 export const updateType = {
@@ -39,6 +64,8 @@ export const updateType = {
   /** Its name on See all, and on Today's row. */
   story: { size: 21, line: 27 },
   tile: { size: 16, line: 21 },
+  /** The one number to keep. */
+  number: { fontSize: 46, lineHeight: 54 },
   /** The line under a title, a table's cells, a film's caption. */
   meta: { size: 14, line: 20 },
 } as const;
