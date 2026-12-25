@@ -42,6 +42,11 @@ export class DrizzleArticles implements Articles {
     return rows.map((r) => ({ id: r.id, live: liveOf(r)! }));
   }
 
+  async latest(max: number): Promise<ReadableUpdate[]> {
+    const rows = await this.handle.db.select().from(articles).where(readable).orderBy(desc(articles.publishedAt), desc(articles.id)).limit(max);
+    return rows.map((r) => ({ id: r.id, live: liveOf(r)! }));
+  }
+
   async readable(slug: string): Promise<ReadableUpdate | null> {
     const [r] = await this.handle.db.select().from(articles).where(and(readable, eq(articles.slug, slug))).limit(1);
     return r ? { id: r.id, live: liveOf(r)! } : null;
