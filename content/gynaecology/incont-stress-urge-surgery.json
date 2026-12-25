@@ -1,0 +1,1712 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "incont-stress-urge-surgery",
+    "title": "Leaking urine: stress, urgency, mixed and overflow incontinence and their surgery",
+    "book": "williams-gynecology-4e",
+    "chapter": 23,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 38
+      },
+      {
+        "segment": "practice",
+        "minutes": 36
+      },
+      {
+        "segment": "pg",
+        "minutes": 32
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 24
+      }
+    ],
+    "aliases": [
+      "SUI",
+      "Stress urinary incontinence",
+      "Overactive bladder",
+      "OAB",
+      "Urge incontinence",
+      "Urodynamics",
+      "TVT",
+      "TOT",
+      "Mid-urethral sling",
+      "Burch colposuspension",
+      "Mirabegron",
+      "Kegel exercises"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "NICE NG123: Urinary incontinence and pelvic organ prolapse in women",
+      "AUA/SUFU guideline: idiopathic overactive bladder (2024)",
+      "VALUE, TOMUS and SISTEr trials (stress incontinence)",
+      "ABC and ROSETTA trials (overactive bladder)",
+      "FDA prescribing information: overactive bladder drugs"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "reviewModel": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T17:30:00+05:30"
+  },
+  "warmup": [
+    "q-inc-type",
+    "q-inc-drug"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-inc-types",
+      "level": 1,
+      "text": "Types of leakage and why they happen",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-inc-def",
+      "content": [
+        {
+          "text": "Urinary incontinence is any involuntary loss of urine. A woman stays dry when three things work: the bladder fills at low pressure, the urethra closes, and the tissue under the urethra stays firm so that a cough presses the urethra shut. "
+        },
+        {
+          "text": "Stress",
+          "bold": true
+        },
+        {
+          "text": " leakage is a failure of the outlet. "
+        },
+        {
+          "text": "Urgency",
+          "bold": true
+        },
+        {
+          "text": " leakage is a failure of storage. The two need different treatment, so naming the type comes before everything else."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-inc-kinds",
+      "caption": "What she tells you, and what it means",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Her story",
+        "Mechanism"
+      ],
+      "rows": [
+        {
+          "id": "r-sui",
+          "cells": [
+            "Stress",
+            [
+              {
+                "text": "Leaks "
+              },
+              {
+                "text": "with",
+                "bold": true
+              },
+              {
+                "text": " a cough, sneeze, laugh, jump or lift. Small spurts, no warning, dry at night"
+              }
+            ],
+            "Loss of support under the urethra (hypermobility), a weak sphincter (intrinsic sphincter deficiency), or both"
+          ]
+        },
+        {
+          "id": "r-uui",
+          "cells": [
+            "Urgency",
+            "A sudden desire that cannot be put off, then a leak on the way. Often frequency and nocturia",
+            "Detrusor contracts during filling. No cause is found in most; stroke, multiple sclerosis or a stone in some"
+          ]
+        },
+        {
+          "id": "r-mix",
+          "cells": [
+            "Mixed",
+            "Both",
+            "Treat the one that troubles her more first"
+          ]
+        },
+        {
+          "id": "r-over",
+          "cells": [
+            "Overflow",
+            "Dribbling, poor stream, a feeling of not emptying. Few other symptoms if the nerves are damaged",
+            "A bladder that cannot contract (diabetes, spinal disease, drugs) or an outlet that is blocked (large prolapse, tight sling)"
+          ]
+        },
+        {
+          "id": "r-cont",
+          "cells": [
+            "Continuous",
+            "Wet day and night, with or without normal voiding",
+            [
+              {
+                "text": "Fistula",
+                "bold": true
+              },
+              {
+                "text": " until excluded. In a girl who has never been dry: ectopic ureter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-func",
+          "cells": [
+            "Functional",
+            "The bladder works but she cannot reach or use the toilet",
+            "Arthritis, dementia, distance to a toilet"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-inc-risk",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-stress",
+          "text": [
+            {
+              "text": "Stress:",
+              "bold": true
+            },
+            {
+              "text": " vaginal birth, above all with forceps; obesity; chronic cough; hysterectomy; high-impact sport."
+            }
+          ]
+        },
+        {
+          "id": "i-urge",
+          "text": [
+            {
+              "text": "Urgency:",
+              "bold": true
+            },
+            {
+              "text": " age, obesity, diabetes, neurological disease, caffeine. Vaginal birth matters less here."
+            }
+          ]
+        },
+        {
+          "id": "i-sphinct",
+          "text": [
+            {
+              "text": "A weak sphincter:",
+              "bold": true
+            },
+            {
+              "text": " previous continence surgery, pelvic radiotherapy, damage to the sacral nerves, urethral tissue thinned after the menopause."
+            }
+          ]
+        },
+        {
+          "id": "i-drugs",
+          "text": [
+            {
+              "text": "Drugs:",
+              "bold": true
+            },
+            {
+              "text": " alpha-blockers such as prazosin relax the urethra; ACE inhibitors cause cough; diuretics fill the bladder fast; anticholinergics and opioids cause retention."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-inc-type",
+      "questionId": "q-inc-type"
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-inc-diappers",
+      "mnemonic": "DIAPPERS",
+      "expansion": [
+        {
+          "text": "Causes of recent, reversible leakage, mostly in older women: "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "elirium, "
+        },
+        {
+          "text": "I",
+          "bold": true
+        },
+        {
+          "text": "nfection, "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "trophic vaginitis, "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "harmaceuticals, "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "sychological causes, "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "xcess urine (high glucose, heart failure, diuretics), "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "estricted mobility, "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "tool impaction. Look for these before you label her for life."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-inc-assess",
+      "level": 1,
+      "text": "Assessment and urodynamics",
+      "minutes": 9
+    },
+    {
+      "type": "list",
+      "id": "b-inc-exam",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-hist",
+          "text": "Ask what she is doing when she leaks, how many pads she uses, what she drinks, and what she most wants to change. Ask about births, surgery, radiotherapy, bowel control and back pain."
+        },
+        {
+          "id": "i-cough",
+          "text": [
+            {
+              "text": "Cough stress test:",
+              "bold": true
+            },
+            {
+              "text": " with a comfortably full bladder, watch the urethra as she coughs, lying and then standing. A spurt "
+            },
+            {
+              "text": "with",
+              "bold": true
+            },
+            {
+              "text": " the cough is stress leakage. A gush some seconds "
+            },
+            {
+              "text": "after",
+              "bold": true
+            },
+            {
+              "text": " it is a detrusor contraction set off by the cough."
+            }
+          ]
+        },
+        {
+          "id": "i-pelvis",
+          "text": "Look for prolapse, thin vaginal skin, a scar, a mass, and urine pooling in the vagina. Repeat the cough test with any prolapse reduced."
+        },
+        {
+          "id": "i-floor",
+          "text": "Check by finger that she can contract her pelvic floor. Many women push down instead of squeezing, and training done that way does not help."
+        },
+        {
+          "id": "i-nerve",
+          "text": "Test the S2 to S4 segments: perineal feeling, anal tone, and the bulbocavernosus reflex."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-inc-tests",
+      "caption": "First tests, and tests that can wait",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "When",
+        "What it gives"
+      ],
+      "rows": [
+        {
+          "id": "r-dip",
+          "cells": [
+            "Urine dipstick",
+            "Every woman",
+            "Infection, blood, glucose. Treat an infection, then ask again about leakage"
+          ]
+        },
+        {
+          "id": "r-diary",
+          "cells": [
+            "Bladder diary, at least 3 days",
+            "Every woman",
+            "Volumes, times, leaks. Shows whether she drinks 4 litres a day"
+          ]
+        },
+        {
+          "id": "r-pvr",
+          "cells": [
+            "Residual volume, by scan",
+            "Voiding symptoms, repeated infections, prolapse, neurological disease, before botulinum toxin",
+            "Under 100 mL is usually taken as normal. Over about 200 mL suggests retention"
+          ]
+        },
+        {
+          "id": "r-cysto",
+          "cells": [
+            "Cystoscopy",
+            "Blood in the urine, bladder pain, repeated infections, previous mesh, suspected fistula",
+            "Tumour, stone, mesh in the bladder. Not for simple leakage"
+          ]
+        },
+        {
+          "id": "r-old",
+          "cells": [
+            "Q-tip and Bonney tests, pad test",
+            "Not needed routinely (NICE)",
+            "A Q-tip angle over 30 degrees shows hypermobility, which does not decide treatment"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-inc-refer",
+      "content": [
+        {
+          "text": "Refer early for blood in the urine, a palpable bladder after voiding, a pelvic mass, a suspected fistula or nerve disease, previous continence or pelvic cancer surgery, and previous pelvic radiotherapy. New leakage with leg weakness or numbness around the saddle area is "
+        },
+        {
+          "text": "cauda equina compression",
+          "bold": true
+        },
+        {
+          "text": ": an MRI the same day."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-inc-uds",
+      "caption": "Urodynamics: what each part measures",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "What is done",
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "id": "r-flow",
+          "cells": [
+            "Uroflow",
+            "She voids on a flow meter",
+            "A slow, broken stream: obstruction or a weak detrusor"
+          ]
+        },
+        {
+          "id": "r-fill",
+          "cells": [
+            "Filling cystometry",
+            [
+              {
+                "text": "Catheters measure bladder and abdominal pressure. "
+              },
+              {
+                "text": "Detrusor pressure = bladder minus abdominal",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Detrusor contractions during filling: "
+              },
+              {
+                "text": "detrusor overactivity",
+                "bold": true
+              },
+              {
+                "text": ". Leakage on coughing with no detrusor contraction: "
+              },
+              {
+                "text": "urodynamic stress incontinence",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-void",
+          "cells": [
+            "Pressure-flow study",
+            "Pressure is measured while she voids",
+            "High pressure with low flow is obstruction. Low pressure with low flow is a weak detrusor"
+          ]
+        },
+        {
+          "id": "r-ureth",
+          "cells": [
+            "Urethral function",
+            "Leak point pressure; urethral closure pressure",
+            "Leak point under 60 cm H2O, or closure pressure under 20 cm H2O, suggests a weak sphincter"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-inc-value",
+      "content": [
+        {
+          "text": "She leaks when she coughs in front of you, the story fits, and she empties well: operate without urodynamics.",
+          "bold": true
+        },
+        {
+          "text": " In the VALUE trial office assessment alone gave the same result at 1 year (77% success in both groups). NICE asks for urodynamics before stress incontinence surgery only if urgency dominates or the type is unclear, she has voiding symptoms, she has anterior or apical prolapse, or a previous operation failed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-inc-cough",
+      "questionId": "q-inc-cough"
+    },
+    {
+      "type": "trap",
+      "id": "b-inc-trap-dry",
+      "title": "Where people go wrong: overactive bladder is not detrusor overactivity",
+      "content": [
+        {
+          "text": "Overactive bladder is a "
+        },
+        {
+          "text": "symptom",
+          "bold": true
+        },
+        {
+          "text": " diagnosis: urgency, usually with frequency and nocturia, and no infection or other cause. Leakage is not required. Detrusor overactivity is a "
+        },
+        {
+          "text": "finding",
+          "bold": true
+        },
+        {
+          "text": " on cystometry. Many women with an overactive bladder have a normal cystometry, so treat the symptoms and do not make her prove them. The FUTURE trial found that adding urodynamics did not improve results in women whose tablets had failed; critics dispute this, and NICE still offers urodynamics before botulinum toxin or a nerve stimulator."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-inc-stress",
+      "level": 1,
+      "text": "Stress incontinence: training, then surgery",
+      "minutes": 12
+    },
+    {
+      "type": "text",
+      "id": "b-inc-pfmt",
+      "content": [
+        {
+          "text": "Start with "
+        },
+        {
+          "text": "supervised pelvic floor muscle training for at least 3 months",
+          "bold": true
+        },
+        {
+          "text": ", with at least 8 contractions 3 times a day (NICE). Teach her to squeeze just before a cough. If it helps, she continues for life. Advise weight loss if her BMI is over 30, treat the cough and constipation, and consider an incontinence ring pessary if she leaks only at exercise. Vaginal oestrogen helps urgency and thin tissue; oral HRT should not be given for leakage. "
+        },
+        {
+          "text": "Duloxetine",
+          "bold": true
+        },
+        {
+          "text": " 40 mg twice a day by mouth reduces leaks but causes nausea and must be tapered; NICE keeps it for women who do not want surgery or cannot have it. It is not licensed for this in the United States."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-inc-ops",
+      "caption": "Operations for stress incontinence",
+      "rowHeaders": true,
+      "columns": [
+        "Operation",
+        "What is done",
+        "For and against"
+      ],
+      "rows": [
+        {
+          "id": "r-tvt",
+          "cells": [
+            "Retropubic mid-urethral sling (TVT)",
+            "Polypropylene tape under the mid-urethra, passed behind the pubic bone, laid without tension",
+            "Short, high cure. Bladder perforation in about 5%, difficulty voiding. Permanent mesh"
+          ]
+        },
+        {
+          "id": "r-tot",
+          "cells": [
+            "Transobturator sling (TOT)",
+            "The same tape, passed out through the obturator foramen",
+            [
+              {
+                "text": "Few bladder injuries. "
+              },
+              {
+                "text": "More groin and thigh pain",
+                "bold": true
+              },
+              {
+                "text": ", harder to remove, less good for a weak sphincter"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pvs",
+          "cells": [
+            "Fascial sling (pubovaginal)",
+            "A strip of her own rectus sheath under the bladder neck",
+            [
+              {
+                "text": "No mesh. "
+              },
+              {
+                "text": "Best choice for a weak sphincter, or when the urethra is damaged or being repaired.",
+                "bold": true
+              },
+              {
+                "text": " More retention and urgency"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-burch",
+          "cells": [
+            "Colposuspension (Burch)",
+            "The tissue beside the bladder neck is stitched to the iliopectineal (Cooper) ligament, open or by laparoscopy",
+            "No mesh. Posterior vaginal prolapse may follow; difficulty voiding"
+          ]
+        },
+        {
+          "id": "r-bulk",
+          "cells": [
+            "Urethral bulking",
+            "Gel such as polyacrylamide is injected around the urethra through a cystoscope",
+            "Local anaesthetic, low risk. Less effective, often repeated. For the frail, or for a woman who chooses less risk"
+          ]
+        },
+        {
+          "id": "r-aus",
+          "cells": [
+            "Artificial sphincter",
+            "An inflatable cuff around the bladder neck",
+            "Only after other surgery fails, in special centres"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-inc-trials",
+      "content": [
+        {
+          "text": "What the trials say. TOMUS: objective cure at 1 year was 81% with retropubic and 78% with transobturator slings; surgery for voiding trouble was needed in 2.7% against none, and leg or groin nerve symptoms came in 4% against 9%. SISTEr: a fascial sling controlled stress leakage better than colposuspension at 2 years (66% against 49%), with more infections and voiding trouble. A Finnish trial at 5 years: 93% were highly satisfied after a retropubic tape and 75% after polyacrylamide gel, but complications were twice as common with the tape. NICE offers "
+        },
+        {
+          "text": "colposuspension, fascial sling or retropubic tape",
+          "bold": true
+        },
+        {
+          "text": " as equal first choices, and does not offer the transobturator route unless there is a reason to avoid the retropubic space."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-inc-tvt",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-t1",
+          "text": "Empty the bladder. Mark two exit points just above the pubic bone, 2 cm each side of the midline."
+        },
+        {
+          "id": "i-t2",
+          "text": [
+            {
+              "text": "Make a 1 to 1.5 cm vaginal incision under the "
+            },
+            {
+              "text": "mid-urethra",
+              "bold": true
+            },
+            {
+              "text": ". Dissect a tunnel on each side towards the pubic ramus."
+            }
+          ]
+        },
+        {
+          "id": "i-t3",
+          "text": [
+            {
+              "text": "Turn the urethra and bladder neck away with a rigid catheter guide. Pass each needle upwards, "
+            },
+            {
+              "text": "hugging the back of the pubic bone",
+              "bold": true
+            },
+            {
+              "text": ". Drift to the side risks the obturator and external iliac vessels; drift backwards risks bladder and bowel."
+            }
+          ]
+        },
+        {
+          "id": "i-t4",
+          "text": [
+            {
+              "text": "Cystoscopy with both needles in place",
+              "bold": true
+            },
+            {
+              "text": " and the bladder full (300 mL). If a needle is in the bladder, remove it, pass it again, and leave a catheter for 1 to 2 days."
+            }
+          ]
+        },
+        {
+          "id": "i-t5",
+          "text": [
+            {
+              "text": "Pull the tape through and lay it "
+            },
+            {
+              "text": "loose",
+              "bold": true
+            },
+            {
+              "text": ": scissors should slip between the tape and the urethra. Remove the sleeves, trim the ends below the skin, and close the vagina."
+            }
+          ]
+        },
+        {
+          "id": "i-t6",
+          "text": "She voids before going home. Check the residual volume."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-inc-surgery",
+      "questionId": "q-inc-surgery"
+    },
+    {
+      "type": "table",
+      "id": "b-inc-comp",
+      "caption": "After a sling: problem and answer",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-ret",
+          "cells": [
+            "She cannot pass urine",
+            [
+              {
+                "text": "Catheter or self-catheterisation; most settle in days. If not, loosen the tape through the same incision "
+              },
+              {
+                "text": "within 2 weeks",
+                "bold": true
+              },
+              {
+                "text": ". Later, cut it in the midline"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-urg",
+          "cells": [
+            "New urgency",
+            [
+              {
+                "text": "Exclude infection, obstruction and "
+              },
+              {
+                "text": "tape in the bladder or urethra",
+                "bold": true
+              },
+              {
+                "text": " (cystoscopy). Then treat as overactive bladder"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-exp",
+          "cells": [
+            "Tape seen or felt in the vagina",
+            "Small and painless: vaginal oestrogen and review. Otherwise trim and close, or remove the part"
+          ]
+        },
+        {
+          "id": "r-ero",
+          "cells": [
+            "Tape in the bladder or urethra: blood, infections, stones",
+            "Remove it. Repair the urethra; use her own fascia if she needs another sling"
+          ]
+        },
+        {
+          "id": "r-bleed",
+          "cells": [
+            "Low blood pressure and pain above the pubic bone after surgery",
+            "Retropubic haematoma: scan, compress, transfuse; explore if it grows"
+          ]
+        },
+        {
+          "id": "r-pain",
+          "cells": [
+            "Lasting groin or pelvic pain",
+            "Specialist mesh centre. Removal may not cure the pain"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-inc-trap-mesh",
+      "title": "Where people go wrong: treating all mesh as one thing",
+      "content": [
+        {
+          "text": "The FDA stopped the sale of "
+        },
+        {
+          "text": "transvaginal mesh for prolapse",
+          "bold": true
+        },
+        {
+          "text": " in 2019. That order did not cover mid-urethral slings, which stay in use in the United States, Europe and India. The United Kingdom paused both in 2018, and tapes are now rarely placed there. So the honest consent is this: a tape is effective, it is "
+        },
+        {
+          "text": "permanent",
+          "bold": true
+        },
+        {
+          "text": ", complete removal may be impossible, and there are mesh-free operations of similar success. Record the device name, and examine her vagina within 6 months."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-inc-tape",
+      "questionId": "q-inc-tape"
+    },
+    {
+      "type": "india",
+      "id": "b-inc-india",
+      "content": [
+        {
+          "text": "Few women bring this up, so ask. In a hospital survey of 3,000 Indian women about "
+        },
+        {
+          "text": "1 in 5",
+          "bold": true
+        },
+        {
+          "text": " leaked urine; nearly three quarters of them had stress leakage. Age over 40, several births, vaginal delivery, hysterectomy, asthma, and tea and tobacco use were linked with it. Tea is the caffeine to cut. Pelvic floor training costs nothing and can start at the antenatal visit. Where tapes are out of reach, colposuspension and a fascial sling need only sutures and a surgeon who does them often."
+        }
+      ],
+      "sources": [
+        "Prevalence and risk factors of urinary incontinence in Indian women: hospital-based survey, 2013 (PMC3649597)"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-inc-urge",
+      "level": 1,
+      "text": "Overactive bladder, mixed and overflow leakage",
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-inc-first",
+      "content": [
+        {
+          "text": "Begin with habits: less caffeine, sensible fluids, weight loss, bowels open. Then "
+        },
+        {
+          "text": "bladder training for at least 6 weeks",
+          "bold": true
+        },
+        {
+          "text": ": she passes urine by the clock, then lengthens the gap by 15 minutes or so each week, holding on with a pelvic floor squeeze. Give vaginal oestrogen if she is past the menopause with thin or dry tissue. Add a tablet if training is not enough. The 2024 American guideline lets a woman choose any treatment without failing each step first."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-inc-drugs",
+      "caption": "Drugs for overactive bladder (adult doses, by mouth)",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Remember"
+      ],
+      "rows": [
+        {
+          "id": "r-mira",
+          "cells": [
+            [
+              {
+                "text": "Mirabegron",
+                "bold": true
+              },
+              {
+                "text": " (beta-3 agonist)"
+              }
+            ],
+            "United States label: 25 mg once a day, up to 50 mg after 4 to 8 weeks. Europe and Japan: 50 mg once a day from the start. Maximum 25 mg if eGFR is 15 to 29 or in moderate liver disease",
+            [
+              {
+                "text": "Can raise blood pressure: "
+              },
+              {
+                "text": "not if 180/110 mmHg or more",
+                "bold": true
+              },
+              {
+                "text": ". No dry mouth, no effect on memory"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vibe",
+          "cells": [
+            "Vibegron (beta-3 agonist)",
+            "75 mg once a day",
+            "No clear effect on blood pressure"
+          ]
+        },
+        {
+          "id": "r-soli",
+          "cells": [
+            "Solifenacin",
+            "5 mg once a day, maximum 10 mg",
+            "Maximum 5 mg in severe kidney disease or with strong CYP3A4 inhibitors"
+          ]
+        },
+        {
+          "id": "r-tolt",
+          "cells": [
+            "Tolterodine, extended release",
+            "4 mg once a day",
+            "2 mg in kidney or liver disease"
+          ]
+        },
+        {
+          "id": "r-dari",
+          "cells": [
+            "Darifenacin",
+            "7.5 mg once a day, maximum 15 mg",
+            "More constipation"
+          ]
+        },
+        {
+          "id": "r-tros",
+          "cells": [
+            "Trospium",
+            "20 mg twice a day, on an empty stomach",
+            "Enters the brain least. Once a day in severe kidney disease"
+          ]
+        },
+        {
+          "id": "r-oxy",
+          "cells": [
+            "Oxybutynin",
+            "Extended release 5 to 10 mg once a day, maximum 30 mg",
+            [
+              {
+                "text": "Cheapest, most dry mouth and confusion. "
+              },
+              {
+                "text": "Avoid the immediate-release tablet in frail older women",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-inc-trap-brain",
+      "title": "Where people go wrong: an anticholinergic for an 80-year-old who already takes amitriptyline",
+      "content": [
+        {
+          "text": "Anticholinergic effects add up across drugs. Together they cause confusion, falls, constipation and retention, and long use is linked with dementia. Count the load first, and choose a beta-3 agonist or trospium in older women. Do not give an anticholinergic with untreated narrow-angle glaucoma, urinary retention or a stomach that does not empty. Allow "
+        },
+        {
+          "text": "at least 4 weeks",
+          "bold": true
+        },
+        {
+          "text": " before you call a tablet a failure."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-inc-third",
+      "caption": "When tablets fail or do not suit",
+      "rowHeaders": true,
+      "columns": [
+        "Treatment",
+        "How",
+        "Tell her"
+      ],
+      "rows": [
+        {
+          "id": "r-botox",
+          "cells": [
+            "OnabotulinumtoxinA into the detrusor",
+            [
+              {
+                "text": "100 units",
+                "bold": true
+              },
+              {
+                "text": " through a cystoscope, repeated when symptoms return, usually after 6 months or more"
+              }
+            ],
+            [
+              {
+                "text": "Complete dryness in 27% against 13% with tablets in one trial. Infection in about 1 in 3. "
+              },
+              {
+                "text": "About 1 in 20 need a catheter for a time: she must be willing to self-catheterise",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-snm",
+          "cells": [
+            "Sacral neuromodulation",
+            "A lead beside the S3 nerve root; a test phase first, then a buried stimulator",
+            "Similar benefit to botulinum toxin over 2 years. Also treats retention without obstruction and faecal leakage. Repeat surgery for batteries and leads"
+          ]
+        },
+        {
+          "id": "r-ptns",
+          "cells": [
+            "Tibial nerve stimulation",
+            "A fine needle above the ankle, 30 minutes a week for 12 weeks, then top-ups",
+            "Very safe, many visits. NICE keeps it for women who decline the two above"
+          ]
+        },
+        {
+          "id": "r-cysto",
+          "cells": [
+            "Bladder enlargement with bowel, or diversion",
+            "Major surgery, last resort",
+            "Lifelong self-catheterisation, mucus, stones, small cancer risk"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-inc-drug",
+      "questionId": "q-inc-drug"
+    },
+    {
+      "type": "text",
+      "id": "b-inc-mixed",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "mixed",
+          "bold": true
+        },
+        {
+          "text": " leakage treat the more troublesome part first: pelvic floor training for 3 months plus bladder training for 6 weeks covers both. Try a bladder drug before stress surgery. A sling can cure the stress part and leave the urgency, or make it worse, so say so before the operation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-inc-botox",
+      "questionId": "q-inc-botox"
+    },
+    {
+      "type": "text",
+      "id": "b-inc-over",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "overflow",
+          "bold": true
+        },
+        {
+          "text": " the bladder never empties. Relieve it with a catheter, then find the cause: a drug, faecal loading, a large prolapse, a tight sling, a pelvic mass, diabetes or a spinal lesion. If it will not contract, teach "
+        },
+        {
+          "text": "clean intermittent self-catheterisation",
+          "bold": true
+        },
+        {
+          "text": " 4 to 6 times a day. This is safer than a long-term catheter; if she needs one, a suprapubic catheter spares the urethra. After childbirth with an epidural, a woman who has not voided in 6 hours needs a residual check: one missed night of overdistension can damage the detrusor."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-inc-case",
+      "title": "Two leaks, one woman",
+      "presentation": "A 52-year-old teacher, para 3, BMI 31, leaks when she coughs and also rushes to the toilet 12 times a day. She drinks six cups of tea. The dipstick is clear and the residual volume is 20 mL. She leaks on the cough test. She asks for \"the tape operation\".",
+      "steps": [
+        {
+          "id": "s-first",
+          "prompt": "What do you start with?",
+          "reveal": "Tea down to one or two cups, weight loss, supervised pelvic floor training for 3 months and bladder training for 6 weeks. Both types are being treated, and nothing has been cut."
+        },
+        {
+          "id": "s-second",
+          "prompt": "At 3 months urgency is still the worse problem. Her blood pressure is 128/80. Next?",
+          "reveal": "Mirabegron, or solifenacin if she prefers it and has no other anticholinergic drugs. Review at 4 weeks or later. She is not ready for a sling: it would not treat what troubles her most."
+        },
+        {
+          "id": "s-third",
+          "prompt": "The urgency settles. She still soaks a pad at badminton and now wants surgery. Is urodynamics needed?",
+          "reveal": "Now stress leakage dominates, it has been seen on examination, and she empties well, so NICE would not ask for it. If the picture were unclear, or she had voiding symptoms or prolapse, it would. Offer colposuspension, a fascial sling or a retropubic tape, with bulking as the low-risk option."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-inc-summary",
+      "points": [
+        {
+          "id": "p-1",
+          "text": "Leak with the cough: stress. Leak after a rush: urgency. Wet all the time: fistula. Dribbling with a full bladder: overflow."
+        },
+        {
+          "id": "p-2",
+          "text": "Everyone gets a dipstick and a 3-day diary. Measure the residual volume if she voids poorly."
+        },
+        {
+          "id": "p-3",
+          "text": "Urodynamics is for unclear, urgency-led, recurrent or prolapse cases and for voiding symptoms, not for simple demonstrated stress leakage."
+        },
+        {
+          "id": "p-4",
+          "text": "Stress: 3 months of supervised training, then a choice of colposuspension, fascial sling or retropubic tape. Bulking is gentler and weaker."
+        },
+        {
+          "id": "p-5",
+          "text": "Retropubic: bladder perforation and retention. Transobturator: groin pain. Weak sphincter: fascial sling."
+        },
+        {
+          "id": "p-6",
+          "text": "Urgency: 6 weeks of bladder training, then mirabegron or an anticholinergic. Mind the blood pressure and the memory."
+        },
+        {
+          "id": "p-7",
+          "text": "Tablets fail: 100 units of botulinum toxin (catheter risk), or sacral neuromodulation."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-inc-type",
+      "stem": "A 34-year-old had a hysterectomy 10 days ago. For two days her pad has been wet all the time, awake and asleep. She also passes normal amounts of urine in the toilet. What is the most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stress incontinence from loss of urethral support"
+        },
+        {
+          "key": "B",
+          "text": "Detrusor overactivity after bladder dissection"
+        },
+        {
+          "key": "C",
+          "text": "Overflow from an overdistended bladder"
+        },
+        {
+          "key": "D",
+          "text": "A fistula between the urinary tract and the vagina"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Hysterectomy is linked with later stress leakage.",
+          "B": "The bladder is irritable for a while after dissection.",
+          "C": "Retention is common in the first days after pelvic surgery."
+        },
+        "whyRight": [
+          {
+            "text": "Leakage that never stops, day or night, means that urine is bypassing the sphincter. After hysterectomy that is a "
+          },
+          {
+            "text": "fistula",
+            "bold": true
+          },
+          {
+            "text": ". Normal voids continue when the hole is small, or when one ureter leaks and the other still fills the bladder."
+          }
+        ],
+        "memoryCues": [
+          "Wet all the time = a hole, not a weak valve.",
+          "She voids and she is wet: think ureter."
+        ],
+        "allOptions": {
+          "A": "Stress leakage comes with effort and stops at rest and in sleep.",
+          "B": "Urgency leakage comes in episodes, after a strong desire.",
+          "C": "Overflow gives dribbling with a poor stream and a full bladder, not normal voids.",
+          "D": "Correct: continuous leakage soon after pelvic surgery."
+        },
+        "references": [
+          {
+            "source": "NICE NG123: Urinary incontinence and pelvic organ prolapse in women"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-inc-kinds"
+      ]
+    },
+    {
+      "id": "q-inc-cough",
+      "stem": "During a cough stress test nothing leaks at the moment of the cough. About 5 seconds later a large gush comes that she cannot stop. What does this show?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intrinsic sphincter deficiency"
+        },
+        {
+          "key": "B",
+          "text": "A detrusor contraction set off by the cough"
+        },
+        {
+          "key": "C",
+          "text": "Urethral hypermobility"
+        },
+        {
+          "key": "D",
+          "text": "A normal test"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A large loss sounds like a very weak sphincter.",
+          "C": "She leaked in a stress test, so stress leakage seems proved.",
+          "D": "The cough itself caused no leak."
+        },
+        "whyRight": [
+          {
+            "text": "Timing separates the two. Stress leakage is a spurt "
+          },
+          {
+            "text": "at the same moment",
+            "bold": true
+          },
+          {
+            "text": " as the cough. A delayed, prolonged gush is a "
+          },
+          {
+            "text": "detrusor contraction",
+            "bold": true
+          },
+          {
+            "text": " provoked by it, and a sling will not cure that."
+          }
+        ],
+        "memoryCues": [
+          "With the cough: stress. After the cough: detrusor."
+        ],
+        "allOptions": {
+          "A": "A weak sphincter leaks during the cough, with little effort.",
+          "B": "Correct: a delayed gush is detrusor overactivity.",
+          "C": "Hypermobility gives a spurt during the cough.",
+          "D": "Any involuntary loss is abnormal."
+        },
+        "references": [
+          {
+            "source": "ICS terminology of lower urinary tract function"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "examination"
+      ],
+      "teaches": [
+        "b-inc-exam",
+        "b-inc-uds"
+      ]
+    },
+    {
+      "id": "q-inc-surgery",
+      "stem": "A 48-year-old leaks only on coughing, and you see it happen. She empties to 15 mL and has no prolapse or urgency. Three months of supervised training have failed and she wants surgery. She does not want any mesh. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Colposuspension or a fascial sling, with no urodynamics first"
+        },
+        {
+          "key": "B",
+          "text": "Multichannel urodynamics before any discussion of surgery"
+        },
+        {
+          "key": "C",
+          "text": "A transobturator tape"
+        },
+        {
+          "key": "D",
+          "text": "Anterior colporrhaphy with bladder neck plication"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Testing before an operation feels thorough.",
+          "C": "It is quick and avoids the bladder.",
+          "D": "It is an old and simple vaginal operation without mesh."
+        },
+        "whyRight": [
+          {
+            "text": "Pure stress leakage that has been demonstrated, with normal emptying, does not need urodynamics (VALUE trial, NICE). Both "
+          },
+          {
+            "text": "colposuspension and the fascial sling",
+            "bold": true
+          },
+          {
+            "text": " are mesh-free and are offered as equal first choices beside the retropubic tape."
+          }
+        ],
+        "memoryCues": [
+          "Seen, simple, empties well: skip urodynamics.",
+          "No mesh: Burch or fascia."
+        ],
+        "allOptions": {
+          "A": "Correct: two mesh-free operations of proven benefit.",
+          "B": "It did not improve results in uncomplicated stress leakage.",
+          "C": "A transobturator tape is mesh, which she has refused.",
+          "D": "NICE says not to offer anterior repair for stress leakage: it fails early."
+        },
+        "references": [
+          {
+            "source": "NICE NG123: Urinary incontinence and pelvic organ prolapse in women"
+          },
+          {
+            "source": "VALUE trial: urodynamic testing before stress-incontinence surgery, 2012 (PMC3386296)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "surgery"
+      ],
+      "teaches": [
+        "b-inc-value",
+        "b-inc-ops",
+        "b-inc-trials"
+      ]
+    },
+    {
+      "id": "q-inc-tape",
+      "stem": "Nine days after a retropubic tape a woman still cannot pass more than 60 mL. The residual volume is 550 mL. She is well, with no haematoma. Best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start solifenacin"
+        },
+        {
+          "key": "B",
+          "text": "Leave a catheter in and review in 6 months"
+        },
+        {
+          "key": "C",
+          "text": "Loosen the tape through the vaginal incision now"
+        },
+        {
+          "key": "D",
+          "text": "Remove the whole tape through the abdomen"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Voiding symptoms after a sling are often blamed on an irritable bladder.",
+          "B": "Most retention after a sling gets better alone.",
+          "D": "The tape is the cause, so taking it all out seems complete."
+        },
+        "whyRight": [
+          {
+            "text": "Most retention settles in a few days. When it is severe and lasts beyond a week, the tape can still be "
+          },
+          {
+            "text": "pulled down gently through the same incision within about 2 weeks",
+            "bold": true
+          },
+          {
+            "text": ", before it scars in. Later the tape is cut in the midline."
+          }
+        ],
+        "memoryCues": [
+          "Under 2 weeks: loosen. Later: cut.",
+          "Never give a bladder relaxant to a full bladder."
+        ],
+        "allOptions": {
+          "A": "An anticholinergic makes retention worse.",
+          "B": "Waiting loses the easy chance to loosen, and overdistension harms the detrusor.",
+          "C": "Correct: early loosening is simple and keeps the benefit.",
+          "D": "Complete removal is major surgery and brings the leakage back."
+        },
+        "references": [
+          {
+            "source": "Evidence summary: urinary retention after pelvic floor surgery, 2026 (PMC13189488)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "complications"
+      ],
+      "teaches": [
+        "b-inc-comp"
+      ]
+    },
+    {
+      "id": "q-inc-drug",
+      "stem": "A 78-year-old has urgency leakage that bladder training has not cured. She takes amitriptyline at night, and her daughter reports poor memory. Blood pressure 134/78, residual volume 30 mL. Which drug is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immediate-release oxybutynin"
+        },
+        {
+          "key": "B",
+          "text": "Solifenacin 10 mg"
+        },
+        {
+          "key": "C",
+          "text": "Desmopressin at night"
+        },
+        {
+          "key": "D",
+          "text": "Mirabegron"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is cheap and well known.",
+          "B": "It is taken once a day and is more selective for the bladder.",
+          "C": "She is older, and nocturia is likely to trouble her."
+        },
+        "whyRight": [
+          {
+            "text": "Mirabegron",
+            "bold": true
+          },
+          {
+            "text": ", a beta-3 agonist, relaxes the detrusor without anticholinergic effects. She already has an anticholinergic load from amitriptyline and a memory problem. Her blood pressure is safe for it. Review the amitriptyline too."
+          }
+        ],
+        "memoryCues": [
+          "Beta-3 spares the brain; check the BP.",
+          "Count the anticholinergics before adding one."
+        ],
+        "allOptions": {
+          "A": "It enters the brain easily: NICE says to avoid it in frail older women.",
+          "B": "Still anticholinergic, and at the maximum dose from the start.",
+          "C": "It treats night-time urine volume, not urgency, and can cause dangerous low sodium at her age.",
+          "D": "Correct: works on the bladder with no anticholinergic load."
+        },
+        "references": [
+          {
+            "source": "NICE NG123: Urinary incontinence and pelvic organ prolapse in women"
+          },
+          {
+            "source": "AUA/SUFU guideline: idiopathic overactive bladder (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "drugs"
+      ],
+      "teaches": [
+        "b-inc-drugs",
+        "b-inc-trap-brain"
+      ]
+    },
+    {
+      "id": "q-inc-botox",
+      "stem": "A 45-year-old with proven detrusor overactivity has failed solifenacin and mirabegron. She chooses botulinum toxin. What must be settled before the injection?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A starting dose of 300 units"
+        },
+        {
+          "key": "B",
+          "text": "That she will do self-catheterisation, or accept a catheter, if she cannot empty"
+        },
+        {
+          "key": "C",
+          "text": "A permanent suprapubic catheter for the first month"
+        },
+        {
+          "key": "D",
+          "text": "A normal nerve conduction study of the pudendal nerve"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "High doses are used in neurological bladders.",
+          "C": "Retention is the risk everyone remembers.",
+          "D": "The toxin acts on nerves, so testing one seems logical."
+        },
+        "whyRight": [
+          {
+            "text": "The main risk is not emptying. About 1 in 20 women need a catheter for a time, so treat only if she is "
+          },
+          {
+            "text": "willing to self-catheterise or accept a catheter",
+            "bold": true
+          },
+          {
+            "text": ". The starting dose is 100 units, and infection is common."
+          }
+        ],
+        "memoryCues": [
+          "Botox: 100 units, and the catheter talk first."
+        ],
+        "allOptions": {
+          "A": "The first dose for idiopathic overactivity is 100 units.",
+          "B": "Correct: NICE makes this a condition of treatment.",
+          "C": "Most women never need a catheter.",
+          "D": "It adds nothing to this decision."
+        },
+        "references": [
+          {
+            "source": "NICE NG123: Urinary incontinence and pelvic organ prolapse in women"
+          },
+          {
+            "source": "ABC trial: anticholinergic therapy vs onabotulinumtoxinA, 2012 (PMC3543828)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "overactive bladder"
+      ],
+      "teaches": [
+        "b-inc-third"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-inc-cont",
+      "front": "Continuous leakage, day and night: think of what?",
+      "back": "A fistula. In a girl who has never been dry, an ectopic ureter.",
+      "sourceBlockId": "b-inc-kinds",
+      "kind": "manual",
+      "sourcePart": "r-cont"
+    },
+    {
+      "id": "c-inc-two",
+      "front": "Two ways the outlet fails in stress incontinence?",
+      "back": "Urethral hypermobility (lost support) and intrinsic sphincter deficiency.",
+      "sourceBlockId": "b-inc-kinds",
+      "kind": "manual",
+      "sourcePart": "r-sui"
+    },
+    {
+      "id": "c-inc-diap",
+      "front": "DIAPPERS stands for?",
+      "back": "Delirium, infection, atrophy, pharmaceuticals, psychological, excess urine, restricted mobility, stool.",
+      "sourceBlockId": "b-inc-diappers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-inc-delay",
+      "front": "Cough test: leak several seconds after the cough. Meaning?",
+      "back": "Detrusor contraction set off by the cough, not stress leakage.",
+      "sourceBlockId": "b-inc-exam",
+      "kind": "manual",
+      "sourcePart": "i-cough"
+    },
+    {
+      "id": "c-inc-pdet",
+      "front": "Detrusor pressure equals?",
+      "back": "Bladder pressure minus abdominal pressure.",
+      "sourceBlockId": "b-inc-uds",
+      "kind": "manual",
+      "sourcePart": "r-fill"
+    },
+    {
+      "id": "c-inc-when",
+      "front": "When is urodynamics needed before stress incontinence surgery (NICE)?",
+      "back": "Urgency-led or unclear type, voiding symptoms, anterior or apical prolapse, or a previous failed operation.",
+      "sourceBlockId": "b-inc-value",
+      "kind": "manual"
+    },
+    {
+      "id": "c-inc-oab",
+      "front": "Overactive bladder against detrusor overactivity?",
+      "back": "The first is a symptom diagnosis. The second is a finding on cystometry.",
+      "sourceBlockId": "b-inc-trap-dry",
+      "kind": "manual"
+    },
+    {
+      "id": "c-inc-pfmt",
+      "front": "Pelvic floor training for stress leakage: how long and how much?",
+      "back": "Supervised, at least 3 months, at least 8 contractions 3 times a day.",
+      "sourceBlockId": "b-inc-pfmt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-inc-isd",
+      "front": "Best operation for a weak sphincter or a damaged urethra?",
+      "back": "A fascial (pubovaginal) sling from her own rectus sheath.",
+      "sourceBlockId": "b-inc-ops",
+      "kind": "manual",
+      "sourcePart": "r-pvs"
+    },
+    {
+      "id": "c-inc-routes",
+      "front": "Retropubic against transobturator tape: typical harm of each?",
+      "back": "Retropubic: bladder perforation, voiding trouble. Transobturator: groin and thigh pain.",
+      "sourceBlockId": "b-inc-trials",
+      "kind": "manual"
+    },
+    {
+      "id": "c-inc-burch",
+      "front": "Burch colposuspension: stitched to what, and what may follow?",
+      "back": "The iliopectineal (Cooper) ligament. Posterior vaginal prolapse.",
+      "sourceBlockId": "b-inc-ops",
+      "kind": "manual",
+      "sourcePart": "r-burch"
+    },
+    {
+      "id": "c-inc-loose",
+      "front": "Retention after a tape: when can it still be loosened?",
+      "back": "Within about 2 weeks. Later, cut it in the midline.",
+      "sourceBlockId": "b-inc-comp",
+      "kind": "manual",
+      "sourcePart": "r-ret"
+    },
+    {
+      "id": "c-inc-bt",
+      "front": "Bladder training: how long before you judge it?",
+      "back": "At least 6 weeks.",
+      "sourceBlockId": "b-inc-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-inc-mira",
+      "front": "Mirabegron: dose and main caution?",
+      "back": "25 to 50 mg once a day (maximum 25 mg in severe kidney disease). Not if blood pressure is 180/110 mmHg or more.",
+      "sourceBlockId": "b-inc-drugs",
+      "kind": "manual",
+      "sourcePart": "r-mira"
+    },
+    {
+      "id": "c-inc-soli",
+      "front": "Solifenacin: dose and maximum?",
+      "back": "5 mg once a day, maximum 10 mg.",
+      "sourceBlockId": "b-inc-drugs",
+      "kind": "manual",
+      "sourcePart": "r-soli"
+    },
+    {
+      "id": "c-inc-btx",
+      "front": "Botulinum toxin for overactive bladder: first dose and main risk?",
+      "back": "100 units. Retention needing a catheter in about 1 in 20, and infections.",
+      "sourceBlockId": "b-inc-third",
+      "kind": "manual",
+      "sourcePart": "r-botox"
+    },
+    {
+      "id": "c-inc-snm",
+      "front": "Sacral neuromodulation: which root?",
+      "back": "S3, with a test phase first.",
+      "sourceBlockId": "b-inc-third",
+      "kind": "manual",
+      "sourcePart": "r-snm"
+    }
+  ]
+}

@@ -1,0 +1,1494 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "paedsurg-oa-diaphragm-abdominal-wall",
+    "title": "Oesophageal atresia, diaphragmatic hernia, abdominal wall defects and biliary atresia",
+    "book": "bailey-love-28e",
+    "chapter": 18,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 36
+      },
+      {
+        "segment": "practice",
+        "minutes": 28
+      },
+      {
+        "segment": "pg",
+        "minutes": 31
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 23
+      }
+    ],
+    "aliases": [
+      "TOF",
+      "Tracheo-oesophageal fistula",
+      "VACTERL",
+      "Congenital diaphragmatic hernia",
+      "CDH",
+      "Bochdalek hernia",
+      "Gastroschisis",
+      "Omphalocele",
+      "Exomphalos",
+      "Kasai operation",
+      "Neonatal cholestasis",
+      "Neonatal surgical care"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ERNICA guideline: omphalocele (2026)",
+      "ERNICA consensus: oesophageal atresia with distal fistula",
+      "ESPGHAN-NASPGHAN guidelines: oesophageal atresia (2016)",
+      "CDH EURO Consortium consensus (2015 update)",
+      "TOTAL trials (N Engl J Med 2021)",
+      "IAP consensus: neonatal cholestasis (2014)",
+      "START trial (JAMA 2014)",
+      "ESAIC guidelines: preoperative fasting in children (2022)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T19:08:22+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-poa-gas",
+    "q-poa-ba"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-poa-care",
+      "level": 1,
+      "text": "Keeping a newborn safe around surgery",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-poa-why",
+      "content": [
+        {
+          "text": "Most birth defects do not need surgery in the first hour. A cold, dry baby with low glucose does badly with any operation. "
+        },
+        {
+          "text": "Stabilise, look for other defects, then operate.",
+          "bold": true
+        },
+        {
+          "text": " The exceptions are few: suspected volvulus, perforation, and exposed or dying bowel."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-poa-safe",
+      "caption": "The newborn before, during and after theatre",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Why it matters",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-heat",
+          "cells": [
+            "Heat loss",
+            "Large surface, little fat. Cold causes acidosis, bleeding and pauses in breathing",
+            "Warm theatre, warm mattress and fluids, wrap head and limbs, cover exposed bowel"
+          ]
+        },
+        {
+          "id": "r-sugar",
+          "cells": [
+            "Low glucose",
+            "Small liver stores",
+            "Dextrose from birth; check often; aim above 47 mg/dL (2.6 mmol/L)"
+          ]
+        },
+        {
+          "id": "r-fluid",
+          "cells": [
+            "Fluid",
+            "Kidneys handle neither excess nor lack",
+            "About 60 mL/kg on day 1, rising daily to about 150 by the end of the week. Replace gut losses separately"
+          ]
+        },
+        {
+          "id": "r-blood",
+          "cells": [
+            "Blood",
+            "Whole volume is only 80 to 90 mL/kg: 25 mL lost by a 3 kg baby is a tenth",
+            "Weigh swabs, cross-match, vitamin K 1 mg IM (0.5 mg if under 1 kg)"
+          ]
+        },
+        {
+          "id": "r-apnoea",
+          "cells": [
+            "Pauses in breathing after anaesthesia",
+            "The brain's drive to breathe is immature, above all in babies born early",
+            "Overnight monitoring for a former preterm baby until about 60 weeks after the mother's last period"
+          ]
+        },
+        {
+          "id": "r-fast",
+          "cells": [
+            "Fasting",
+            "Long fasts cause low glucose",
+            "European guidance: clear fluid up to 1 hour, breast milk 3 hours, formula 4 hours. American: 2, 4 and 6 hours"
+          ]
+        },
+        {
+          "id": "r-pain",
+          "cells": [
+            "Pain",
+            "Newborns feel it and it harms them",
+            "Local block, paracetamol by weight, careful low-dose opioid with monitoring"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-poa-one",
+      "content": "One defect should make you look for others. Order an echocardiogram, a kidney ultrasound and a look at the spine, limbs and anus before you plan the operation."
+    },
+    {
+      "type": "heading",
+      "id": "h-poa-oa",
+      "level": 1,
+      "text": "Oesophageal atresia and tracheo-oesophageal fistula",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-poa-oawhat",
+      "content": [
+        {
+          "text": "The gullet and windpipe fail to separate cleanly. In about 85% the upper gullet ends blind and the lower part opens into the back of the trachea near the carina. The baby drools, froths, and chokes or turns blue at the first feed. Before birth the mother may have too much amniotic fluid and the scan a small stomach. The real danger is the fistula: "
+        },
+        {
+          "text": "stomach acid runs up into the lungs, and ventilator gas runs down into the stomach.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-poa-types",
+      "caption": "Gross types: read the stomach gas",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Anatomy",
+        "Share",
+        "Gas in the abdomen"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "A",
+            "Atresia alone, usually a long gap",
+            "About 8%",
+            "None"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "B",
+            "Fistula from the upper pouch",
+            "About 1%",
+            "None"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "C",
+            "Fistula from the lower gullet",
+            "About 85%",
+            "Present"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "D",
+            "Fistulas from both",
+            "About 1%",
+            "Present"
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            "E (H-type)",
+            "Fistula without atresia",
+            "About 4%",
+            "Present. Choking with feeds, repeated pneumonia, found late"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-poa-film",
+      "kind": "scan",
+      "asset": {
+        "sha256": "9e107da9322bb22ca36b421a176ad0d0deba99acbc5cbe10c74e1ea90a8c5275",
+        "width": 750,
+        "height": 629
+      },
+      "alt": "Chest radiograph of a newborn. A thin feeding tube comes down from the mouth and stops in the upper chest, marked by a blue arrow. The word LEFT is printed at the upper right.",
+      "caption": "The tube stops in the blind upper pouch (arrow). Next look at the abdomen: gas there means a fistula from the lower gullet; no gas means none. In this baby the atresia had no lower fistula.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest radiograph showing a nasogastric tube stopping in the upper pouch in oesophageal atresia (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13175424/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2026;18(4):e107048, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "list",
+      "id": "b-poa-oafirst",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-tube",
+          "text": "Pass a stiff 8 to 10 Fr tube. It stops about 10 cm from the gum. Take a film with the tube in place. Avoid contrast: it spills into the lungs."
+        },
+        {
+          "id": "i-suck",
+          "text": "Put a double-lumen (Replogle) tube in the pouch on continuous suction. Without one, suck out the pouch every few minutes. Nurse head up."
+        },
+        {
+          "id": "i-bag",
+          "text": "Avoid bag-mask ventilation and routine intubation. Gas goes down the fistula, splints the diaphragm and can burst the stomach. If the baby must be ventilated, place the tube tip beyond the fistula, use low pressures, and close the fistula urgently."
+        },
+        {
+          "id": "i-echo",
+          "text": "Echocardiogram before surgery: it shows heart defects and which side the aortic arch lies on. The surgeon goes in on the side away from the arch."
+        },
+        {
+          "id": "i-vact",
+          "text": "Complete the VACTERL search: vertebra, anus, cardiac, trachea and oesophagus, renal, limb."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-poa-spitz",
+      "content": [
+        {
+          "text": "Outlook.",
+          "bold": true
+        },
+        {
+          "text": " The Spitz groups use two facts: birth weight below 1,500 g and a major heart defect. With neither, over 90% survive; with one, roughly 60 to 80%; with both, half or fewer. A fit baby is repaired in the first day or two. A tiny or unstable baby may have only the fistula tied, with a gastrostomy, and the join done later."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-poa-gas",
+      "questionId": "q-poa-gas"
+    },
+    {
+      "type": "list",
+      "id": "b-poa-oaop",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-scope",
+          "text": "Bronchoscopy first if available: it finds the fistula, a second upper fistula, and a floppy trachea."
+        },
+        {
+          "id": "i-enter",
+          "text": [
+            {
+              "text": "Right side of the chest, fourth space, staying "
+            },
+            {
+              "text": "outside the pleura",
+              "bold": true
+            },
+            {
+              "text": " so that a leak does not become an empyema. Thoracoscopy is an option in expert centres."
+            }
+          ]
+        },
+        {
+          "id": "i-azygos",
+          "text": [
+            {
+              "text": "Divide the azygos vein if it is in the way. The fistula lies beneath it. "
+            },
+            {
+              "text": "Protect the vagus nerve",
+              "bold": true
+            },
+            {
+              "text": " on the lower gullet."
+            }
+          ]
+        },
+        {
+          "id": "i-fist",
+          "text": "Close the fistula flush with the trachea, without narrowing it. A long stump becomes a pocket."
+        },
+        {
+          "id": "i-join",
+          "text": "Free the upper pouch well, since its blood supply is good. Free the lower part less. Join end to end over a fine feeding tube."
+        },
+        {
+          "id": "i-long",
+          "text": "Ends that will not meet (long gap, usually type A): gastrostomy, wait about 8 to 12 weeks for growth, or stretch the ends with traction sutures. Replace with stomach or colon only if that fails."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-poa-oacomp",
+      "caption": "After repair",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Clue",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-leak",
+          "cells": [
+            "Leak",
+            "Saliva in the drain, pneumothorax, sepsis in the first week",
+            "Most small ones close with drainage, antibiotics and tube feeding. A total breakdown needs surgery"
+          ]
+        },
+        {
+          "id": "r-strict",
+          "cells": [
+            "Stricture (30 to 50%)",
+            "Slow feeds, choking, food sticking",
+            "Contrast study, dilatation, repeated if needed; treat reflux"
+          ]
+        },
+        {
+          "id": "r-reflux",
+          "cells": [
+            "Reflux (very common)",
+            "Vomiting, chest infections, stricture that returns",
+            "Proton pump inhibitor through the first year; fundoplication if it fails"
+          ]
+        },
+        {
+          "id": "r-trach",
+          "cells": [
+            "Floppy trachea",
+            "Barking cough, blue spells while feeding",
+            "Most improve with age. Aortopexy or tracheal surgery for life-threatening spells"
+          ]
+        },
+        {
+          "id": "r-refist",
+          "cells": [
+            "Fistula returns",
+            "Cough with every feed, repeated pneumonia",
+            "Prone tube study of the gullet and bronchoscopy; close it by surgery or endoscopy"
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            "Adult life",
+            "Poor movement of the gullet, reflux",
+            "Endoscopy during childhood and again in adult life, for oesophagitis and Barrett's change"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-poa-htype",
+      "title": "Where people go wrong: the \"asthmatic\" baby",
+      "content": [
+        {
+          "text": "A baby who coughs with every feed, has a gassy belly and gets pneumonia again and again may have an "
+        },
+        {
+          "text": "H-type fistula",
+          "bold": true
+        },
+        {
+          "text": ". A normal barium swallow does not exclude it. Ask for contrast run in through a tube as it is drawn up the gullet with the baby prone, plus bronchoscopy. Most are repaired through the neck, and the recurrent laryngeal nerve is the structure at risk."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-poa-gap",
+      "questionId": "q-poa-gap"
+    },
+    {
+      "type": "heading",
+      "id": "h-poa-cdh",
+      "level": 1,
+      "text": "Congenital diaphragmatic hernia",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-poa-cdhwhat",
+      "content": [
+        {
+          "text": "About 1 baby in 3,000 to 5,000 has a hole in the diaphragm. About 85% are on the left and at the back (Bochdalek). Bowel in the chest from early fetal life leaves "
+        },
+        {
+          "text": "both lungs small, with thick-walled arteries",
+          "bold": true
+        },
+        {
+          "text": ". So the killer is not the hole. It is small lungs and "
+        },
+        {
+          "text": "persistent pulmonary hypertension",
+          "bold": true
+        },
+        {
+          "text": ". The baby is breathless at birth with a hollow (scaphoid) belly, a barrel chest, and heart sounds shifted to the right. The front (Morgagni) type is small, on the right, and often found by chance later."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-poa-fetal",
+      "content": [
+        {
+          "text": "Before birth",
+          "bold": true
+        },
+        {
+          "text": ", ultrasound compares the lung area with the head: the observed-to-expected lung-to-head ratio. In a left hernia, below 25% is severe wherever the liver lies. The liver up in the chest makes the outlook worse at any ratio. A balloon placed in the fetal windpipe (FETO) raised survival from 15% to 40% in severe left hernia in the TOTAL trial, at the cost of early rupture of membranes and preterm birth. It showed no clear gain in moderate disease. Delivery should be at a surgical centre."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-poa-cdhimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "abbf95b728a8c5f5d8b2b2e3fa4dd831c5ecc60ab931b4538b4c1b9ac19f2033",
+        "width": 666,
+        "height": 705
+      },
+      "alt": "Chest and abdominal radiograph of a newborn. The left chest is filled with many small round gas shadows of bowel. The heart is pushed to the baby's right, and little gas is seen in the abdomen. Tubes are in place.",
+      "caption": "Left congenital diaphragmatic hernia: loops of bowel in the left chest, and the heart pushed to the right.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Plain radiograph of a newborn with left congenital diaphragmatic hernia (Figure 13)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11110943/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: BJS Open 2024;8(3):zrae028, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "list",
+      "id": "b-poa-cdhfirst",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-nobag",
+          "text": [
+            {
+              "text": "No bag and mask.",
+              "bold": true
+            },
+            {
+              "text": " It fills the bowel in the chest. Intubate at birth if the baby is in distress or the hernia is known to be severe."
+            }
+          ]
+        },
+        {
+          "id": "i-ng",
+          "text": "Large nasogastric tube on suction at once."
+        },
+        {
+          "id": "i-gentle",
+          "text": "Gentle ventilation: peak pressure 25 cm of water or less, and accept a carbon dioxide of 50 to 70 mmHg. Aim for a saturation of 80 to 95% in the right hand (before the duct)."
+        },
+        {
+          "id": "i-pht",
+          "text": "Echocardiogram for lung pressure and heart function. Support the circulation. Inhaled nitric oxide is tried when lung pressure is high, though proof of benefit is thin."
+        },
+        {
+          "id": "i-ecmo",
+          "text": "ECMO, where it exists, for the baby who still fails."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-poa-cdhalgo",
+      "title": "When to repair the diaphragm",
+      "nodes": [
+        {
+          "id": "n-stable",
+          "text": "Is the baby stable: right-hand saturation 85 to 95% on under 50% oxygen, normal blood pressure, lactate below 3 mmol/L, urine above 1 mL/kg/h?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-size"
+            },
+            {
+              "label": "No",
+              "outcome": "Keep treating the lungs and the heart. Emergency repair does not help and adds stress."
+            }
+          ]
+        },
+        {
+          "id": "n-size",
+          "text": "At operation, will the edges meet without tension?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Close with non-absorbable stitches."
+            },
+            {
+              "label": "No",
+              "outcome": "Patch or muscle flap, shaped as a dome. Expect a higher chance of the hernia returning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-poa-cdhop",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-cut",
+          "text": "Cut below the ribs on the side of the hernia. Keyhole repair through the chest suits only the stable baby, and hernias return more often."
+        },
+        {
+          "id": "i-reduce",
+          "text": "Bring the bowel, spleen and liver down gently. The spleen tears easily."
+        },
+        {
+          "id": "i-sac",
+          "text": "Look for a sac (present in a minority) and remove it. Check that the gut is rotated."
+        },
+        {
+          "id": "i-close",
+          "text": "Repair the diaphragm. Do not force a tight belly shut: leave the skin only, or a temporary cover."
+        },
+        {
+          "id": "i-lung",
+          "text": "Do not try to blow the small lung up. Avoid routine suction on a chest drain."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-poa-cdh",
+      "questionId": "q-poa-cdh"
+    },
+    {
+      "type": "text",
+      "id": "b-poa-cdhlate",
+      "content": [
+        {
+          "text": "Later:",
+          "bold": true
+        },
+        {
+          "text": " the hernia can return, most often after a patch. Survivors may have chronic lung disease, reflux, poor growth, hearing loss, a curved spine and slow development. They need planned follow-up for years. A child or adult can also present late, with chest or bowel symptoms and a film mistaken for pneumonia or a lung cyst."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-poa-wall",
+      "level": 1,
+      "text": "Gastroschisis and exomphalos",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-poa-wallt",
+      "caption": "Two defects of the abdominal wall",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Gastroschisis",
+        "Exomphalos (omphalocele)"
+      ],
+      "rows": [
+        {
+          "id": "r-site",
+          "cells": [
+            "Site",
+            [
+              {
+                "text": "Small hole just to the "
+              },
+              {
+                "text": "right",
+                "bold": true
+              },
+              {
+                "text": " of a normal cord"
+              }
+            ],
+            "Through the umbilical ring; the cord sits on top"
+          ]
+        },
+        {
+          "id": "r-sac",
+          "cells": [
+            "Cover",
+            "None: bowel lies bare and thick",
+            [
+              {
+                "text": "A "
+              },
+              {
+                "text": "sac",
+                "bold": true
+              },
+              {
+                "text": ", which may have burst"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cont",
+          "cells": [
+            "Contents",
+            "Bowel, sometimes stomach",
+            "Bowel, often liver"
+          ]
+        },
+        {
+          "id": "r-mother",
+          "cells": [
+            "Mother",
+            "Typically young",
+            "Often older"
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            "Other defects",
+            "Few, but bowel atresia in about 1 in 10",
+            "Common: heart, trisomy 13, 18 and 21, Beckwith-Wiedemann syndrome (low glucose, large tongue, large organs)"
+          ]
+        },
+        {
+          "id": "r-fate",
+          "cells": [
+            "What decides the outcome",
+            "The state of the bowel",
+            "The other defects and small lungs"
+          ]
+        },
+        {
+          "id": "r-speed",
+          "cells": [
+            "Urgency",
+            "Within hours",
+            "Not an emergency if the sac is whole"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-poa-gast",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-wrap",
+          "text": "Put the baby's lower body and bowel in a clean clear bag, or wrap the bowel in cling film, at once. It stops loss of heat and water. Do not use wet gauze: it chills."
+        },
+        {
+          "id": "i-side",
+          "text": "Lay the baby on the right side and support the bowel so that its mesentery does not kink. If the bowel is dusky at a tight hole, widen the hole."
+        },
+        {
+          "id": "i-fluid",
+          "text": "These babies need far more fluid than usual. Give boluses and watch the urine. Nasogastric tube, antibiotics, vitamin K, glucose."
+        },
+        {
+          "id": "i-close",
+          "text": [
+            {
+              "text": "Return the bowel in one stage if it goes in easily, by stitches or by laying the cord over the hole (sutureless). If not, use a "
+            },
+            {
+              "text": "silo",
+              "bold": true
+            },
+            {
+              "text": ": a clear bag from which the bowel is eased in over some days."
+            }
+          ]
+        },
+        {
+          "id": "i-press",
+          "text": [
+            {
+              "text": "Do not overfill. A pressure above 20 mmHg in the bladder or stomach, high ventilator pressures, poor urine or blue legs mean "
+            },
+            {
+              "text": "compartment syndrome",
+              "bold": true
+            },
+            {
+              "text": ": open it again."
+            }
+          ]
+        },
+        {
+          "id": "i-after",
+          "text": "The bowel is slow for weeks, so plan parenteral nutrition. Atresia is usually joined 4 to 6 weeks later, when the bowel is soft."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-poa-exom",
+      "content": [
+        {
+          "text": "Exomphalos.",
+          "bold": true
+        },
+        {
+          "text": " Keep the sac whole, cover it, and check the glucose, the heart and the genes. A small defect is closed in one stage when the baby is fit. In a "
+        },
+        {
+          "text": "giant",
+          "bold": true
+        },
+        {
+          "text": " one (the liver outside, too big to close), one choice is stepwise reduction and closure. The other is to let skin grow over the sac and repair the hernia later, not before one year of age. The second is safer when the lungs are small. Old and new: povidone-iodine and silver were painted on the sac for decades. The 2026 ERNICA guideline "
+        },
+        {
+          "text": "advises against",
+          "bold": true
+        },
+        {
+          "text": " them, because iodine and silver are absorbed, and suggests honey or saline dressings."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-poa-wall",
+      "questionId": "q-poa-wall"
+    },
+    {
+      "type": "question",
+      "id": "b-q-poa-exom",
+      "questionId": "q-poa-exom"
+    },
+    {
+      "type": "heading",
+      "id": "h-poa-ba",
+      "level": 1,
+      "text": "Biliary atresia: the jaundice that cannot wait",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-poa-bawhat",
+      "content": [
+        {
+          "text": "In biliary atresia the bile ducts scar and close during the first weeks of life. The baby looks well and is born at a good weight, but "
+        },
+        {
+          "text": "jaundice lasts beyond 2 weeks, the stools turn pale and the urine dark",
+          "bold": true
+        },
+        {
+          "text": ". Without treatment the liver becomes cirrhotic and most children die before the age of 2 to 3. The operation works best early."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-poa-milk",
+      "title": "Where people go wrong: \"it is only breast-milk jaundice\"",
+      "content": [
+        {
+          "text": "Breast-milk jaundice has yellow stools and unconjugated bilirubin. Every baby still jaundiced at 2 weeks (3 weeks if preterm) needs two things: someone to "
+        },
+        {
+          "text": "look at the stool",
+          "bold": true
+        },
+        {
+          "text": ", and a "
+        },
+        {
+          "text": "split bilirubin",
+          "bold": true
+        },
+        {
+          "text": ". A conjugated or direct bilirubin above 1 mg/dL (17 micromol/L) is never normal. Refer the same day."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-poa-baalgo",
+      "title": "Jaundice after 2 weeks of age",
+      "nodes": [
+        {
+          "id": "n-split",
+          "text": "Direct (conjugated) bilirubin above 1 mg/dL, or pale stool?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Unconjugated: check feeding, thyroid, haemolysis. Breast-milk jaundice is likely in a thriving baby."
+            },
+            {
+              "label": "Yes",
+              "to": "n-us"
+            }
+          ]
+        },
+        {
+          "id": "n-us",
+          "text": "Give vitamin K. Treat sepsis. Fasting ultrasound: small or absent gallbladder, or a triangular cord at the liver hilum?",
+          "branches": [
+            {
+              "label": "Choledochal cyst seen",
+              "outcome": "Different disease: cyst excision with a bile duct join."
+            },
+            {
+              "label": "Suspicious, unclear or normal (a normal scan does not exclude atresia)",
+              "to": "n-bx"
+            }
+          ]
+        },
+        {
+          "id": "n-bx",
+          "text": "Liver biopsy (or go straight to theatre when the baby is near 60 days). Bile duct proliferation and plugs?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Theatre: cholangiogram on the table. If the ducts are closed, go on to the Kasai operation."
+            },
+            {
+              "label": "No",
+              "outcome": "Look for medical causes: infection, alpha-1 antitrypsin deficiency, galactosaemia, Alagille syndrome."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-poa-kasai",
+      "content": [
+        {
+          "text": "Kasai portoenterostomy.",
+          "bold": true
+        },
+        {
+          "text": " First, an operative cholangiogram through the gallbladder proves the diagnosis. Then the whole scarred duct is removed up to the liver hilum, where a cone of fibrous tissue is cut across, level with the liver surface and between the portal vein branches. A loop of jejunum (Roux-en-Y, about 40 cm) is joined to this raw area. The portal vein and hepatic arteries are at risk. Aim for surgery "
+        },
+        {
+          "text": "before 60 days of age",
+          "bold": true
+        },
+        {
+          "text": ", and the earlier the better. After 90 days success is much less likely, and transplant should be discussed first."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-poa-baafter",
+      "caption": "After the Kasai operation",
+      "rowHeaders": true,
+      "columns": [
+        "Issue",
+        "What to know"
+      ],
+      "rows": [
+        {
+          "id": "r-drain",
+          "cells": [
+            "Did it work?",
+            "Stool turns coloured and jaundice clears over 3 to 6 months. If not, refer for transplant now"
+          ]
+        },
+        {
+          "id": "r-chol",
+          "cells": [
+            "Cholangitis",
+            "The commonest complication, mostly in the first 2 years. Fever, or paler stool: IV antibiotics that cover gut bacteria, at once"
+          ]
+        },
+        {
+          "id": "r-nutr",
+          "cells": [
+            "Nutrition",
+            "High calories, medium-chain fat, vitamins A, D, E and K, ursodeoxycholic acid"
+          ]
+        },
+        {
+          "id": "r-ster",
+          "cells": [
+            "Steroids",
+            "High doses did not clearly improve bile drainage in the START trial, and are not routine"
+          ]
+        },
+        {
+          "id": "r-ph",
+          "cells": [
+            "Portal hypertension",
+            "Varices and a large spleen can come even when the jaundice clears"
+          ]
+        },
+        {
+          "id": "r-tx",
+          "cells": [
+            "Long term",
+            "About a third to a half keep their own liver at 5 years. It is the commonest reason for liver transplant in children"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-poa-india",
+      "content": "In India biliary atresia still reaches the surgeon late: in one Mumbai series the median age at the Kasai operation was two and a half months. The Indian Academy of Pediatrics asks for a direct bilirubin in every baby jaundiced beyond 2 weeks and early referral when stools are pale. Ask about stool colour at the 6-week vaccination visit: that one question can save a liver. A baby seen after 90 days should be assessed for living-donor transplant alongside, or in place of, a Kasai.",
+      "sources": [
+        "Indian Academy of Pediatrics consensus on neonatal cholestasis (2014)",
+        "Shah I et al, antibiotic prophylaxis after Kasai, Mumbai (PMC13271707)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-poa-ba",
+      "questionId": "q-poa-ba"
+    },
+    {
+      "type": "summary",
+      "id": "b-poa-summary",
+      "points": [
+        {
+          "id": "p-care",
+          "text": "Warm, glucose, fluids, vitamin K, and a search for other defects before any planned operation."
+        },
+        {
+          "id": "p-oa",
+          "text": "Tube stops at 10 cm: oesophageal atresia. Gas in the stomach means a lower fistula. Suction, head up, no bag and mask."
+        },
+        {
+          "id": "p-spitz",
+          "text": "Spitz: birth weight under 1,500 g and major heart defect set the outlook."
+        },
+        {
+          "id": "p-oalate",
+          "text": "After repair: leak, stricture, reflux, floppy trachea, and endoscopy for life."
+        },
+        {
+          "id": "p-cdh",
+          "text": "Diaphragmatic hernia: intubate, empty the stomach, ventilate gently, repair when stable."
+        },
+        {
+          "id": "p-gast",
+          "text": "Gastroschisis: right of the cord, no sac. Clear wrap, fluids, silo if tight, pressure below 20 mmHg."
+        },
+        {
+          "id": "p-exom",
+          "text": "Exomphalos: sac and syndromes. Not urgent if whole. No iodine or silver on the sac (ERNICA 2026)."
+        },
+        {
+          "id": "p-ba",
+          "text": "Jaundice at 2 weeks: look at the stool, split the bilirubin. Kasai before 60 days."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-poa-gas",
+      "stem": "A newborn froths at the mouth and a tube stops at 10 cm. The film shows a large gas-filled stomach. He is breathing on his own. Which action is most dangerous?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Suction of the upper pouch"
+        },
+        {
+          "key": "B",
+          "text": "Nursing head up"
+        },
+        {
+          "key": "C",
+          "text": "Echocardiogram before surgery"
+        },
+        {
+          "key": "D",
+          "text": "Bag-mask ventilation to improve his saturation"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Any tube in a blocked gullet sounds risky.",
+          "B": "Babies are usually nursed flat.",
+          "C": "It might delay the operation."
+        },
+        "whyRight": "Gas in the stomach proves a fistula from the lower gullet. Positive pressure takes the easy path through it. The stomach blows up, pushes on the lungs, and may burst. If ventilation cannot be avoided, use low pressures with the tube tip beyond the fistula and get to theatre.",
+        "memoryCues": [
+          "Gas below: fistula below. Do not blow into it.",
+          "No gas below: long gap likely."
+        ],
+        "allOptions": {
+          "A": "Suction is the first treatment. It prevents aspiration.",
+          "B": "Head up keeps acid out of the lungs.",
+          "C": "It is needed: heart defects are common and the arch decides the side of approach.",
+          "D": "Correct. Gas passes through the fistula into the stomach."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Neonatal surgery (background reading)"
+          },
+          {
+            "source": "ERNICA consensus on oesophageal atresia with fistula"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "oesophageal atresia"
+      ],
+      "teaches": [
+        "b-poa-types",
+        "b-poa-oafirst"
+      ]
+    },
+    {
+      "id": "q-poa-gap",
+      "stem": "A tube stops in the upper chest of a 2.8 kg newborn and the abdomen has no gas at all on the film. What is the most likely plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urgent closure of the fistula today"
+        },
+        {
+          "key": "B",
+          "text": "Gastrostomy, suction of the pouch, and a delayed join after some weeks"
+        },
+        {
+          "key": "C",
+          "text": "Contrast swallow to measure the gap from above"
+        },
+        {
+          "key": "D",
+          "text": "Immediate replacement of the gullet with colon"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Most babies with this disease have a lower fistula.",
+          "C": "The gap must be measured somehow.",
+          "D": "The ends will not reach."
+        },
+        "whyRight": "A gasless abdomen in oesophageal atresia means pure atresia (type A) or a fistula from the upper pouch only (type B). The gap is long. Feeding through a gastrostomy lets the ends grow for about 8 to 12 weeks before a join. An upper fistula is looked for by bronchoscopy.",
+        "memoryCues": [
+          "No gas, long gap, no rush."
+        ],
+        "allOptions": {
+          "A": "No gas below means no lower fistula, so there is nothing to close in a hurry.",
+          "B": "Correct. This is type A, and the gap is usually long.",
+          "C": "Contrast spills into the lungs. The gap is measured with instruments in both ends, the lower one through the gastrostomy.",
+          "D": "The baby's own gullet is best. Most ends can be joined after growth or traction."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Neonatal surgery (background reading)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "oesophageal atresia",
+        "long gap"
+      ],
+      "teaches": [
+        "b-poa-types",
+        "b-poa-oaop"
+      ]
+    },
+    {
+      "id": "q-poa-cdh",
+      "stem": "A term baby known to have a left diaphragmatic hernia is blue and gasping at birth. What should the team do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intubate, ventilate gently, and pass a large nasogastric tube"
+        },
+        {
+          "key": "B",
+          "text": "Bag-mask ventilation with 100% oxygen"
+        },
+        {
+          "key": "C",
+          "text": "Left chest drain"
+        },
+        {
+          "key": "D",
+          "text": "Emergency repair within the hour"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is the first step for most blue babies.",
+          "C": "No breath sounds on one side suggests a pneumothorax.",
+          "D": "The hole looks like the problem."
+        },
+        "whyRight": "The lungs are small and their vessels clamp down with low oxygen and acidosis. Gentle ventilation through a tube, with the stomach on suction, gives the best chance. Repair waits until the baby is stable.",
+        "memoryCues": [
+          "Known hernia: tube in the trachea, tube in the stomach, no mask.",
+          "Physiology first, hole second."
+        ],
+        "allOptions": {
+          "A": "Correct. It avoids filling the bowel in the chest and empties the stomach.",
+          "B": "It pushes gas into the bowel in the chest and squeezes the lungs further.",
+          "C": "The drain will go into bowel or liver.",
+          "D": "The lungs and their blood vessels are the problem. Repair follows stability."
+        },
+        "references": [
+          {
+            "source": "CDH EURO Consortium consensus (2015 update)"
+          },
+          {
+            "source": "TOTAL trials (N Engl J Med 2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diaphragmatic hernia"
+      ],
+      "teaches": [
+        "b-poa-cdhwhat",
+        "b-poa-cdhfirst"
+      ]
+    },
+    {
+      "id": "q-poa-wall",
+      "stem": "A baby is born in a district hospital with bowel outside the abdomen, no sac, and a normal cord to the left of the hole. The surgical centre is 3 hours away. What matters most now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cover the bowel with warm wet gauze"
+        },
+        {
+          "key": "B",
+          "text": "Push the bowel back and stitch the skin"
+        },
+        {
+          "key": "C",
+          "text": "Clear plastic wrap, right side down, IV fluids, tube, warmth, then transfer"
+        },
+        {
+          "key": "D",
+          "text": "Send for chromosomes before transfer"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Moist dressings are taught for exposed bowel.",
+          "B": "It seems to solve the problem before the journey.",
+          "D": "Abdominal wall defects go with trisomies."
+        },
+        "whyRight": "A hole to the right of a normal cord with no sac is gastroschisis. The bare bowel loses heat and water fast, and a kinked mesentery kills it. Wrapping, support, fluid and warmth decide whether the bowel arrives alive.",
+        "memoryCues": [
+          "Gastroschisis: right, raw, rare other defects.",
+          "Exomphalos: sac, syndromes."
+        ],
+        "allOptions": {
+          "A": "Wet gauze cools the baby and dries onto the bowel.",
+          "B": "Forcing it in without help can cause compartment syndrome.",
+          "C": "Correct. It protects heat, water and the blood supply of the bowel.",
+          "D": "That is exomphalos. Gastroschisis is rarely part of a syndrome."
+        },
+        "references": [
+          {
+            "source": "ERNICA guidelines: gastroschisis and omphalocele"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "gastroschisis",
+        "exomphalos"
+      ],
+      "teaches": [
+        "b-poa-wallt",
+        "b-poa-gast"
+      ]
+    },
+    {
+      "id": "q-poa-exom",
+      "stem": "A stable baby has a giant exomphalos with an intact sac containing liver, and small lungs. Following the 2026 European guideline, what is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urgent primary closure on day 1"
+        },
+        {
+          "key": "B",
+          "text": "Daily povidone-iodine to toughen the sac"
+        },
+        {
+          "key": "C",
+          "text": "Excise the sac and apply a silo on day 1"
+        },
+        {
+          "key": "D",
+          "text": "Protect the sac with a non-toxic dressing and repair the hernia after the first birthday"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "An organ outside the body looks like an emergency.",
+          "B": "This was standard for decades.",
+          "C": "Silos work well in gastroschisis."
+        },
+        "whyRight": "With small lungs or pulmonary hypertension, raising the pressure in the belly can be fatal. Non-operative care lets skin cover the sac. The remaining hernia is closed later, not before one year.",
+        "memoryCues": [
+          "Sac whole: time is on your side."
+        ],
+        "allOptions": {
+          "A": "The sac protects it. Forcing the liver in would crush the lungs and the great veins.",
+          "B": "Iodine is absorbed and can suppress the thyroid. The guideline advises against it.",
+          "C": "An intact sac is the best cover there is, and small lungs argue against early closure.",
+          "D": "Correct. Skin grows over the sac while the lungs grow."
+        },
+        "references": [
+          {
+            "source": "ERNICA evidence-based guideline on omphalocele (2026)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "exomphalos"
+      ],
+      "teaches": [
+        "b-poa-exom"
+      ]
+    },
+    {
+      "id": "q-poa-ba",
+      "stem": "A thriving 6-week-old is jaundiced. Total bilirubin 8 mg/dL, direct 5 mg/dL. The stool in the nappy is cream-coloured. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop breast milk for 48 hours and repeat"
+        },
+        {
+          "key": "B",
+          "text": "Vitamin K and same-week work-up at a centre that does the Kasai operation"
+        },
+        {
+          "key": "C",
+          "text": "Phototherapy"
+        },
+        {
+          "key": "D",
+          "text": "Ursodeoxycholic acid and review at 3 months"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Breast-milk jaundice is common in a thriving baby.",
+          "C": "It is the treatment for newborn jaundice.",
+          "D": "It improves bile flow."
+        },
+        "whyRight": "Direct bilirubin above 1 mg/dL with pale stool is biliary atresia until disproved. Work-up must be quick (ultrasound, biopsy, operative cholangiogram) so that surgery happens before 60 days. Vitamin K comes first because absorption fails without bile and babies can bleed into the brain.",
+        "memoryCues": [
+          "Pale stool plus direct bilirubin: count the days.",
+          "Before 60 days."
+        ],
+        "allOptions": {
+          "A": "That jaundice is unconjugated with yellow stools. This delay costs liver.",
+          "B": "Correct. He has about 2 weeks before outcomes fall.",
+          "C": "It works on unconjugated bilirubin. Here it can bronze the skin and help nobody.",
+          "D": "It does not open a closed duct. By 3 months the Kasai is likely to fail."
+        },
+        "references": [
+          {
+            "source": "Indian Academy of Pediatrics consensus on neonatal cholestasis (2014)"
+          },
+          {
+            "source": "START trial (JAMA 2014)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "biliary atresia",
+        "neonatal cholestasis"
+      ],
+      "teaches": [
+        "b-poa-bawhat",
+        "b-poa-milk",
+        "b-poa-baalgo"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-poa-apn",
+      "front": "Until what age does a former preterm baby need monitoring overnight after anaesthesia?",
+      "back": "About 60 weeks after the mother's last period.",
+      "sourceBlockId": "b-poa-safe",
+      "kind": "manual",
+      "sourcePart": "r-apnoea"
+    },
+    {
+      "id": "c-poa-vol",
+      "front": "Blood volume of a newborn?",
+      "back": "80 to 90 mL/kg.",
+      "sourceBlockId": "b-poa-safe",
+      "kind": "manual",
+      "sourcePart": "r-blood"
+    },
+    {
+      "id": "c-poa-gross",
+      "front": "Commonest type of oesophageal atresia, and the film?",
+      "back": "Type C (85%): blind upper pouch, fistula from the lower gullet. Tube stops high, gas in the stomach.",
+      "sourceBlockId": "b-poa-types",
+      "kind": "manual",
+      "sourcePart": "r-c"
+    },
+    {
+      "id": "c-poa-gasless",
+      "front": "Oesophageal atresia with a gasless abdomen means what?",
+      "back": "No lower fistula: type A (or B). Expect a long gap.",
+      "sourceBlockId": "b-poa-types",
+      "kind": "manual",
+      "sourcePart": "r-a"
+    },
+    {
+      "id": "c-poa-spitz",
+      "front": "Two factors in the Spitz groups?",
+      "back": "Birth weight below 1,500 g and a major heart defect.",
+      "sourceBlockId": "b-poa-spitz",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poa-oastr",
+      "front": "A child after oesophageal atresia repair feeds slowly and food sticks. Likely cause?",
+      "back": "Anastomotic stricture (30 to 50%). Contrast study, dilate, treat reflux.",
+      "sourceBlockId": "b-poa-oacomp",
+      "kind": "manual",
+      "sourcePart": "r-strict"
+    },
+    {
+      "id": "c-poa-cdhkill",
+      "front": "What kills in diaphragmatic hernia?",
+      "back": "Small lungs and persistent pulmonary hypertension, not the hole.",
+      "sourceBlockId": "b-poa-cdhwhat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poa-cdhvent",
+      "front": "Ventilation targets in diaphragmatic hernia?",
+      "back": "Peak pressure 25 cm of water or less, carbon dioxide 50 to 70 mmHg, right-hand saturation 80 to 95%.",
+      "sourceBlockId": "b-poa-cdhfirst",
+      "kind": "manual",
+      "sourcePart": "i-gentle"
+    },
+    {
+      "id": "c-poa-cdhfeto",
+      "front": "Who gained from FETO in the TOTAL trial?",
+      "back": "Severe left hernia: survival rose from 15% to 40%, with more preterm births. No clear gain in moderate disease.",
+      "sourceBlockId": "b-poa-fetal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poa-gastro",
+      "front": "Gastroschisis against exomphalos: three differences?",
+      "back": "Gastroschisis: right of the cord, no sac, few other defects. Exomphalos: through the umbilical ring, sac, trisomies and heart defects.",
+      "sourceBlockId": "b-poa-wallt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poa-silo",
+      "front": "When reducing gastroschisis, which abdominal pressure is too high?",
+      "back": "Above 20 mmHg. Suspect compartment syndrome and open again.",
+      "sourceBlockId": "b-poa-gast",
+      "kind": "manual",
+      "sourcePart": "i-press"
+    },
+    {
+      "id": "c-poa-beck",
+      "front": "Exomphalos, large tongue, low glucose?",
+      "back": "Beckwith-Wiedemann syndrome. Check glucose early and often.",
+      "sourceBlockId": "b-poa-wallt",
+      "kind": "manual",
+      "sourcePart": "r-other"
+    },
+    {
+      "id": "c-poa-baage",
+      "front": "By what age should the Kasai operation be done?",
+      "back": "Before 60 days. After 90 days discuss transplant first.",
+      "sourceBlockId": "b-poa-kasai",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poa-basplit",
+      "front": "Which bilirubin result in a 2-week-old is never normal?",
+      "back": "Direct (conjugated) bilirubin above 1 mg/dL (17 micromol/L).",
+      "sourceBlockId": "b-poa-milk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poa-bachol",
+      "front": "Fever in a child after a Kasai operation?",
+      "back": "Cholangitis until proved otherwise. IV antibiotics at once.",
+      "sourceBlockId": "b-poa-baafter",
+      "kind": "manual",
+      "sourcePart": "r-chol"
+    }
+  ]
+}

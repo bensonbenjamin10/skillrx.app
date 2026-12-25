@@ -1,0 +1,2543 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "oncol-surgical-principles",
+    "title": "Surgical oncology: biopsy, staging, margins and multimodal treatment",
+    "book": "bailey-love-28e",
+    "chapter": 12,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 30
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "Sentinel node",
+      "TNM staging",
+      "Neoadjuvant therapy",
+      "Tumour markers",
+      "Core biopsy",
+      "Cancer screening",
+      "R0 resection",
+      "Tumour lysis syndrome",
+      "Palliative surgery",
+      "Lead-time bias",
+      "RECIST"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "AJCC Cancer Staging Manual, 8th edition and Version 9 updates",
+      "UK guidelines for soft tissue sarcomas (2025)",
+      "NCCN guidelines by site",
+      "ESMO early breast cancer (2024)",
+      "RECIST 1.1 (2009)",
+      "MSLT-II (2017); ACOSOG Z0011",
+      "MoHFW operational framework: common cancers (2016)",
+      "ICMR National Cancer Registry Programme (2022)",
+      "NFHS-5 (2019 to 2021)",
+      "ASCO: sentinel lymph node biopsy in early breast cancer (2025)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-onc-sarcoma",
+    "q-onc-sentinel"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-onc-find",
+      "level": 1,
+      "text": "Finding cancer early",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-onc-biology",
+      "content": [
+        {
+          "text": "Surgery cures more solid cancers than any other single treatment, but only while the disease can be removed whole. Biology and stage set the odds; the first operation is the part you control. A cancer spreads in four ways: directly into neighbours, through lymphatics, through the blood, and across body cavities such as the peritoneum. Carcinomas usually reach nodes first. Sarcomas usually go by blood to the lungs, so routine node dissection is not done. Exceptions with node spread include epithelioid, clear cell, synovial and angiosarcoma, and rhabdomyosarcoma. Many cancers that look local have already seeded cells elsewhere. Those micrometastases, not the scar, explain most later deaths, and are why drugs are added to a clean operation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-onc-screen",
+      "caption": "What makes a screening programme worth having",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "What you want"
+      ],
+      "rows": [
+        {
+          "id": "r-disease",
+          "cells": [
+            "The disease",
+            "Common and serious, with a stage you can find before symptoms"
+          ]
+        },
+        {
+          "id": "r-test",
+          "cells": [
+            "The test",
+            "Safe, cheap, acceptable, with few false alarms"
+          ]
+        },
+        {
+          "id": "r-treat",
+          "cells": [
+            "The treatment",
+            "Works better early than late, and is available to everyone who tests positive"
+          ]
+        },
+        {
+          "id": "r-proof",
+          "cells": [
+            "The proof",
+            [
+              {
+                "text": "Fewer "
+              },
+              {
+                "text": "deaths from that cancer",
+                "bold": true
+              },
+              {
+                "text": " in a randomised trial, not longer survival after diagnosis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-onc-bias",
+      "title": "Where people go wrong: believing a longer survival",
+      "content": [
+        {
+          "text": "Screened patients always seem to live longer. In "
+        },
+        {
+          "text": "lead-time bias",
+          "bold": true
+        },
+        {
+          "text": " the clock starts earlier and the date of death does not move. In "
+        },
+        {
+          "text": "length bias",
+          "bold": true
+        },
+        {
+          "text": " screening picks up slow cancers, because fast ones appear between rounds. In "
+        },
+        {
+          "text": "overdiagnosis",
+          "bold": true
+        },
+        {
+          "text": " it finds cancers that would never have caused harm. Only a fall in deaths across the whole invited group settles the question."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-onc-genes",
+      "caption": "Inherited risk where surgery prevents cancer",
+      "rowHeaders": true,
+      "columns": [
+        "Condition",
+        "Gene",
+        "Operation to discuss"
+      ],
+      "rows": [
+        {
+          "id": "r-brca",
+          "cells": [
+            "Breast and ovarian cancer",
+            "BRCA1, BRCA2",
+            "Removal of tubes and ovaries at about 35 to 40 (BRCA1) or 40 to 45 (BRCA2); mastectomy is a choice"
+          ]
+        },
+        {
+          "id": "r-fap",
+          "cells": [
+            "Familial adenomatous polyposis",
+            "APC",
+            "Colectomy, usually in the late teens or early 20s"
+          ]
+        },
+        {
+          "id": "r-lynch",
+          "cells": [
+            "Lynch syndrome",
+            "MLH1, MSH2, MSH6, PMS2, EPCAM",
+            "Regular colonoscopy; consider wider colectomy if cancer appears; removal of uterus and ovaries after childbearing, by gene"
+          ]
+        },
+        {
+          "id": "r-men2",
+          "cells": [
+            "Multiple endocrine neoplasia type 2",
+            "RET",
+            "Thyroidectomy in childhood; the variant sets the age"
+          ]
+        },
+        {
+          "id": "r-cdh1",
+          "cells": [
+            "Hereditary diffuse gastric cancer",
+            "CDH1",
+            "Total gastrectomy, usually in early adult life"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-onc-leadtime",
+      "questionId": "q-onc-leadtime"
+    },
+    {
+      "type": "india",
+      "id": "b-onc-india",
+      "content": [
+        {
+          "text": "The National Cancer Registry Programme estimated about "
+        },
+        {
+          "text": "14.6 lakh new cancers in 2022",
+          "bold": true
+        },
+        {
+          "text": ", and that about 1 Indian in 9 will develop cancer in a lifetime. The national programme screens for three cancers in people aged 30 to 65, every 5 years: oral (visual examination), breast (clinical examination) and cervical (visual inspection with acetic acid). Uptake is very low: in NFHS-5 only 1.9% of women aged 30 to 49 had ever been screened for cervical cancer and 0.9% for breast. Prevention has begun too: since February 2026 girls aged 14 are offered one free dose of HPV vaccine. Examine the mouth, breasts and neck of every surgical patient. For many it is the only screening they will get."
+        }
+      ],
+      "sources": [
+        "ICMR National Cancer Registry Programme estimates (2022)",
+        "MoHFW operational framework: management of common cancers (2016)",
+        "National Family Health Survey 5 (2019 to 2021)",
+        "MoHFW: national HPV vaccination programme (28 February 2026)"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-onc-stage",
+      "level": 1,
+      "text": "Proving it and staging it",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-onc-first",
+      "content": [
+        {
+          "text": "Two rules come before any cancer operation. "
+        },
+        {
+          "text": "Get tissue",
+          "bold": true
+        },
+        {
+          "text": " before you commit the patient to major surgery, unless one of the exceptions below applies. "
+        },
+        {
+          "text": "Stage before you cut",
+          "bold": true
+        },
+        {
+          "text": ", because a scan done after a poor operation is hard to read. Then take the case to a multidisciplinary team, where surgeon, oncologists, radiologist and pathologist agree the order of treatment."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-onc-biopsy",
+      "caption": "Choosing the biopsy",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "Gives",
+        "Best for",
+        "Limits"
+      ],
+      "rows": [
+        {
+          "id": "r-fna",
+          "cells": [
+            "Fine-needle aspiration",
+            "Cells",
+            "Thyroid nodule, enlarged node in known cancer",
+            "No architecture: cannot show invasion or type a lymphoma"
+          ]
+        },
+        {
+          "id": "r-core",
+          "cells": [
+            "Core needle",
+            "A cylinder of tissue, enough for receptors and gene tests",
+            "Breast, soft tissue, liver, most deep masses",
+            "Sampling error: repeat if it does not fit the picture"
+          ]
+        },
+        {
+          "id": "r-incis",
+          "cells": [
+            "Incisional",
+            "A wedge",
+            "Large mass when core has failed; edge of a large ulcer",
+            "Bleeding and spill; plan the scar"
+          ]
+        },
+        {
+          "id": "r-excis",
+          "cells": [
+            "Excisional",
+            "The whole lesion",
+            "Suspected melanoma (2 mm margin); a whole node for lymphoma",
+            "Never for a deep or large soft tissue lump"
+          ]
+        },
+        {
+          "id": "r-endo",
+          "cells": [
+            "Endoscopic",
+            "Mucosa",
+            "Gut, bladder and airway lesions; take several bites",
+            "May miss cancer lying under the mucosa"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-onc-rules",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-tract",
+          "text": "Limb or trunk mass that may be sarcoma: image first (MRI), then core biopsy at the centre that will operate. Put the track where it can be removed with the tumour."
+        },
+        {
+          "id": "i-long",
+          "text": "If an open biopsy is unavoidable, cut along the length of the limb, never across it. Open no new planes and stop all bleeding."
+        },
+        {
+          "id": "i-refer",
+          "text": "A soft tissue lump larger than about 5 cm, deep to fascia, growing, or back after excision is sarcoma until shown otherwise."
+        },
+        {
+          "id": "i-form",
+          "text": [
+            {
+              "text": "Send tissue in formalin. Send it "
+            },
+            {
+              "text": "fresh",
+              "bold": true
+            },
+            {
+              "text": " for suspected lymphoma (flow cytometry) and for culture if tuberculosis is possible."
+            }
+          ]
+        },
+        {
+          "id": "i-label",
+          "text": "Orient the specimen with sutures and say so on the form."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-onc-nobiopsy",
+      "title": "Where people go wrong: a needle into everything",
+      "content": [
+        {
+          "text": "Some masses should not be biopsied through the skin. "
+        },
+        {
+          "text": "Testis",
+          "bold": true
+        },
+        {
+          "text": ": remove it through the groin; a scrotal needle or cut opens a new lymph route. "
+        },
+        {
+          "text": "Resectable pancreatic head mass",
+          "bold": true
+        },
+        {
+          "text": " with typical imaging, and "
+        },
+        {
+          "text": "hepatocellular carcinoma",
+          "bold": true
+        },
+        {
+          "text": " with typical imaging in a cirrhotic liver: treat without tissue. "
+        },
+        {
+          "text": "Suspicious ovarian mass that looks confined",
+          "bold": true
+        },
+        {
+          "text": ": rupture raises the stage. "
+        },
+        {
+          "text": "Adrenal mass",
+          "bold": true
+        },
+        {
+          "text": ": exclude phaeochromocytoma with plasma or urine metanephrines first. But if chemotherapy will come before surgery, you need tissue, even in the pancreas."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-onc-sarcoma",
+      "questionId": "q-onc-sarcoma"
+    },
+    {
+      "type": "table",
+      "id": "b-onc-tnm",
+      "caption": "Reading a TNM stage",
+      "rowHeaders": true,
+      "columns": [
+        "Term",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-t",
+          "cells": [
+            "T, N, M",
+            "Size or depth of the primary; regional nodes; distant spread"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "c and p",
+            "Clinical (examination, scans, biopsy) and pathological (after resection)"
+          ]
+        },
+        {
+          "id": "r-y",
+          "cells": [
+            "y",
+            "After neoadjuvant treatment: ypT0 N0 means no cancer left in the specimen"
+          ]
+        },
+        {
+          "id": "r-r",
+          "cells": [
+            "r and a",
+            "At recurrence; found first at autopsy"
+          ]
+        },
+        {
+          "id": "r-grade",
+          "cells": [
+            "Grade",
+            "How abnormal the cells look. Not the same as stage. In sarcoma it is part of the stage"
+          ]
+        },
+        {
+          "id": "r-res",
+          "cells": [
+            "R0, R1, R2",
+            "Residual tumour: none; microscopic; visible"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-onc-markers",
+      "caption": "Tumour markers: what each is for",
+      "rowHeaders": true,
+      "columns": [
+        "Marker",
+        "Cancer",
+        "Beware"
+      ],
+      "rows": [
+        {
+          "id": "r-cea",
+          "cells": [
+            "CEA",
+            "Colorectal: baseline, then follow-up",
+            "Raised by smoking and liver disease. Not a screening test"
+          ]
+        },
+        {
+          "id": "r-ca199",
+          "cells": [
+            "CA 19-9",
+            "Pancreas and bile duct",
+            [
+              {
+                "text": "Raised by "
+              },
+              {
+                "text": "jaundice of any cause",
+                "bold": true
+              },
+              {
+                "text": ": repeat after drainage. Some people (Lewis-negative) never make it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ca125",
+          "cells": [
+            "CA 125",
+            "Ovary",
+            "Raised in endometriosis, tuberculosis, any ascites"
+          ]
+        },
+        {
+          "id": "r-afp",
+          "cells": [
+            "AFP",
+            "Liver cell cancer, yolk sac tumour",
+            "Raised in pregnancy and hepatitis. A pure seminoma never makes it"
+          ]
+        },
+        {
+          "id": "r-hcg",
+          "cells": [
+            "Beta-hCG",
+            "Choriocarcinoma, some seminoma",
+            "Pregnancy"
+          ]
+        },
+        {
+          "id": "r-psa",
+          "cells": [
+            "PSA",
+            "Prostate",
+            "Retention, infection, a recent catheter"
+          ]
+        },
+        {
+          "id": "r-calc",
+          "cells": [
+            "Calcitonin; thyroglobulin",
+            "Medullary thyroid cancer; follow-up of papillary and follicular cancer",
+            "Thyroglobulin is only useful once the thyroid is out, and antibodies to it spoil the test"
+          ]
+        },
+        {
+          "id": "r-ldh",
+          "cells": [
+            "LDH",
+            "Lymphoma, melanoma, germ cell tumours",
+            "Any cell breakdown"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-onc-ajcc",
+      "content": [
+        {
+          "text": "Stage groups put TNM combinations with similar survival together. The AJCC and UICC publish them. The 8th edition added biology: receptors in breast cancer, HPV status in the oropharynx. "
+        },
+        {
+          "text": "Old vs new:",
+          "bold": true
+        },
+        {
+          "text": " AJCC now updates one organ at a time as \"Version 9\", so name the version you used. Most advanced solid tumours need contrast CT of chest, abdomen and pelvis; early breast cancer without symptoms does not. MRI is better for rectum, cervix, liver, brain and soft tissue. FDG PET-CT finds hidden spread before a large operation, for example in oesophageal and lung cancer, but misses mucinous and small lesions and lights up tuberculosis. Staging laparoscopy finds small peritoneal deposits that CT misses in stomach and pancreas."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-onc-ca199",
+      "questionId": "q-onc-ca199"
+    },
+    {
+      "type": "heading",
+      "id": "h-onc-cure",
+      "level": 1,
+      "text": "Operating for cure: margins and nodes",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-onc-enbloc",
+      "content": [
+        {
+          "text": "A curative cancer operation removes the tumour with a cuff of normal tissue, its involved neighbours and, for most carcinomas, the draining nodes, "
+        },
+        {
+          "text": "in one piece",
+          "bold": true
+        },
+        {
+          "text": ". If it is stuck to another organ, take part of that organ with it: many of these adhesions hold cancer, you cannot tell which by feel, and peeling them apart spills it."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-onc-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-explore",
+          "text": "Look first for spread that would change the plan: peritoneum, liver, distant nodes. Biopsy what you find."
+        },
+        {
+          "id": "i-handle",
+          "text": "Touch the tumour as little as possible. Do not open it or grip it with toothed forceps."
+        },
+        {
+          "id": "i-vessel",
+          "text": "Control the main vessels at their origin. The nodes lie along them, so a high tie also gives a proper node harvest."
+        },
+        {
+          "id": "i-plane",
+          "text": "Stay in the embryological plane (mesorectum, mesocolon). Tearing it leaves cancer behind."
+        },
+        {
+          "id": "i-wound",
+          "text": "Protect the wound and use a bag for laparoscopic specimens."
+        },
+        {
+          "id": "i-clean",
+          "text": "Change gloves and instruments before you take a graft or open a second field."
+        },
+        {
+          "id": "i-clip",
+          "text": "Mark a doubtful margin with clips for radiotherapy, and ink and orient the specimen."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-onc-margins",
+      "caption": "How wide is wide enough?",
+      "rowHeaders": true,
+      "columns": [
+        "Cancer",
+        "Margin aimed for"
+      ],
+      "rows": [
+        {
+          "id": "r-breast",
+          "cells": [
+            "Invasive breast cancer, conserved",
+            "No ink on tumour"
+          ]
+        },
+        {
+          "id": "r-dcis",
+          "cells": [
+            "Pure DCIS, conserved",
+            "2 mm"
+          ]
+        },
+        {
+          "id": "r-mel",
+          "cells": [
+            "Melanoma",
+            "1 cm up to 1 mm thick; 1 to 2 cm from 1 to 2 mm; 2 cm above 2 mm"
+          ]
+        },
+        {
+          "id": "r-bcc",
+          "cells": [
+            "Low-risk basal cell carcinoma",
+            "4 mm"
+          ]
+        },
+        {
+          "id": "r-rect",
+          "cells": [
+            "Rectum",
+            "More than 1 mm around the mesorectum; 1 to 2 cm below the tumour"
+          ]
+        },
+        {
+          "id": "r-colon",
+          "cells": [
+            "Colon",
+            "About 5 cm each side, with the node-bearing mesentery"
+          ]
+        },
+        {
+          "id": "r-oral",
+          "cells": [
+            "Oral cavity",
+            "More than 5 mm on the slide, so cut about 1 cm in life"
+          ]
+        },
+        {
+          "id": "r-sarc",
+          "cells": [
+            "Soft tissue sarcoma",
+            "About 1 cm or an intact fascia; close beside a nerve or vessel if radiotherapy is given"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-onc-frozen",
+      "title": "Where people go wrong: trusting the wrong margin",
+      "content": [
+        {
+          "text": "Tissue shrinks once it is cut and fixed, so a 5 mm margin on the slide needs more in the patient. The margin that fails is usually the "
+        },
+        {
+          "text": "deep or circumferential",
+          "bold": true
+        },
+        {
+          "text": " one, not the ends you can see. Frozen section helps when the answer will change the operation that day: a pancreatic neck, a bile duct, an oesophageal end, doubtful peritoneal nodules. It is poor at typing lymphoma, follicular thyroid lesions and pigmented lesions."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-onc-nodes",
+      "content": [
+        {
+          "text": "Taking nodes does three jobs: it stages, it controls disease in that basin, and in some cancers it may improve cure. Count matters. A colon specimen should hold at least "
+        },
+        {
+          "text": "12 nodes",
+          "bold": true
+        },
+        {
+          "text": " and a gastrectomy at least 16; fewer means the stage may be wrong. But removing normal nodes does not help survival in breast cancer or melanoma, and it costs lymphoedema, seroma and nerve injury."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-onc-margin",
+      "questionId": "q-onc-margin"
+    },
+    {
+      "type": "text",
+      "id": "b-onc-sentinel",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "sentinel node",
+          "bold": true
+        },
+        {
+          "text": " is the first node to receive lymph from the tumour. If it is clear, the rest usually are. Inject technetium-99m colloid, blue dye or indocyanine green around the primary, then remove every hot, blue or fluorescent node. It suits a cancer with a predictable lymph route and nodes that are "
+        },
+        {
+          "text": "clinically and radiologically negative",
+          "bold": true
+        },
+        {
+          "text": ": breast, melanoma, vulva, penis, endometrium, early mouth cancer. If a node is already palpable, put a needle in it instead. Blue dye can cause anaphylaxis, and it falsely lowers the pulse oximeter reading."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-onc-sentinel-pearl",
+      "content": [
+        {
+          "text": "A positive sentinel node no longer means automatic clearance. "
+        },
+        {
+          "text": "Breast",
+          "bold": true
+        },
+        {
+          "text": ": with 1 or 2 positive nodes, conservation and whole-breast radiotherapy, dissection can be left out (Z0011). ASCO (2025) goes further: no routine sentinel biopsy at age 50 or over after menopause, if the axilla is clear on ultrasound and the cancer is 2 cm or less, grade 1 or 2, hormone receptor positive and HER2 negative, treated by conservation. "
+        },
+        {
+          "text": "Melanoma",
+          "bold": true
+        },
+        {
+          "text": ": ultrasound follow-up is as good for survival as completion dissection (MSLT-II)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-onc-sentinel",
+      "questionId": "q-onc-sentinel"
+    },
+    {
+      "type": "heading",
+      "id": "h-onc-combine",
+      "level": 1,
+      "text": "Combining surgery with drugs and radiotherapy",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-onc-neo",
+      "caption": "Before or after? The logic",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Neoadjuvant (before)",
+        "Adjuvant (after)"
+      ],
+      "rows": [
+        {
+          "id": "r-local",
+          "cells": [
+            "Local effect",
+            "Shrinks the tumour, clears margins, may save the organ",
+            "None: the operation is done"
+          ]
+        },
+        {
+          "id": "r-micro",
+          "cells": [
+            "Micrometastases",
+            "Treated weeks earlier",
+            "Treated once the wound heals"
+          ]
+        },
+        {
+          "id": "r-info",
+          "cells": [
+            "Information",
+            "Shows whether the cancer responds, and may change later drugs",
+            "True stage is known, so few are overtreated"
+          ]
+        },
+        {
+          "id": "r-tol",
+          "cells": [
+            "Tolerance",
+            "Most complete it",
+            "Many never start or finish after a big operation"
+          ]
+        },
+        {
+          "id": "r-risk",
+          "cells": [
+            "Risk",
+            "Progression during treatment, toxicity before surgery, original stage lost",
+            "Delay if there is a leak or infection"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-onc-partners",
+      "caption": "What each partner treatment does, and what it costs",
+      "rowHeaders": true,
+      "columns": [
+        "Treatment",
+        "How it works",
+        "What the surgeon sees"
+      ],
+      "rows": [
+        {
+          "id": "r-p-rt",
+          "cells": [
+            "Radiotherapy",
+            "Breaks DNA. Small daily doses (fractions) let normal tissue repair while cancer cannot; oxygen makes it work better",
+            "Early: sore skin, mucositis, diarrhoea. Late: fibrosis, stricture, fistula, second cancer"
+          ]
+        },
+        {
+          "id": "r-p-chemo",
+          "cells": [
+            "Cytotoxic drugs",
+            "Kill dividing cells, a fixed share with each cycle, so they are given in repeated cycles and combinations",
+            "Low neutrophils at about 7 to 14 days. Fever then is an emergency: antibiotics within the hour"
+          ]
+        },
+        {
+          "id": "r-p-horm",
+          "cells": [
+            "Hormone treatment",
+            "Starves receptor-positive breast and prostate cancer",
+            "Tamoxifen raises clot risk. Aromatase inhibitors and androgen deprivation thin bone"
+          ]
+        },
+        {
+          "id": "r-p-target",
+          "cells": [
+            "Targeted drugs",
+            "Block one driver: HER2, EGFR, KIT",
+            "Needs a tissue test first. Imatinib shrinks a gastrointestinal stromal tumour before surgery"
+          ]
+        },
+        {
+          "id": "r-p-immune",
+          "cells": [
+            "Checkpoint inhibitors",
+            "Take the brake off T cells",
+            "Inflammation of any organ, even months after the last dose"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-onc-neo-ex",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-breast",
+          "text": "Breast: HER2-positive or triple-negative of stage II to III, inflammatory, or to allow conservation."
+        },
+        {
+          "id": "i-rect",
+          "text": "Rectum: threatened margin or low, locally advanced cancer. Radiotherapy with chemotherapy, sometimes with no operation if the cancer vanishes."
+        },
+        {
+          "id": "i-ogj",
+          "text": "Oesophagus and stomach: chemotherapy around surgery, or chemoradiotherapy for squamous cancer of the oesophagus."
+        },
+        {
+          "id": "i-panc",
+          "text": "Pancreas: borderline resectable."
+        },
+        {
+          "id": "i-bone",
+          "text": "Osteosarcoma, Ewing sarcoma, Wilms tumour by protocol."
+        },
+        {
+          "id": "i-dmmr",
+          "text": [
+            {
+              "text": "Mismatch repair deficient",
+              "bold": true
+            },
+            {
+              "text": " colorectal cancer: immunotherapy first gives very deep responses. Test every colorectal cancer for it before planning treatment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-onc-restage",
+      "content": [
+        {
+          "text": "Restage after neoadjuvant treatment and before surgery. RECIST 1.1 adds up the longest diameters of the target lesions (short axis for nodes). "
+        },
+        {
+          "text": "Partial response",
+          "bold": true
+        },
+        {
+          "text": " is a fall of 30% or more. "
+        },
+        {
+          "text": "Progression",
+          "bold": true
+        },
+        {
+          "text": " is a rise of 20% or more, and at least 5 mm, above the smallest sum, or any new lesion. Resect what the original disease requires unless a trial has shown you can do less. Mark the tumour with a clip or tattoo before it disappears."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-onc-neo",
+      "questionId": "q-onc-neo"
+    },
+    {
+      "type": "table",
+      "id": "b-onc-gaps",
+      "caption": "Drugs and the knife: gaps and hazards",
+      "rowHeaders": true,
+      "columns": [
+        "Treatment",
+        "What the surgeon must know"
+      ],
+      "rows": [
+        {
+          "id": "r-chemo",
+          "cells": [
+            "Cytotoxic chemotherapy",
+            "Operate when counts recover, usually about 3 to 6 weeks after the last dose; in breast cancer survival is worse beyond 8 weeks. After surgery start again within about 8 weeks, once healed"
+          ]
+        },
+        {
+          "id": "r-bev",
+          "cells": [
+            "Bevacizumab",
+            [
+              {
+                "text": "Stops wounds healing; bowel may perforate. Leave "
+              },
+              {
+                "text": "about 6 weeks before",
+                "bold": true
+              },
+              {
+                "text": " elective surgery (never under 28 days) and 6 to 8 weeks after"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ici",
+          "cells": [
+            "Checkpoint inhibitors",
+            "Can destroy the adrenal, thyroid or pituitary: check cortisol, TSH and sodium. Colitis can perforate"
+          ]
+        },
+        {
+          "id": "r-anthra",
+          "cells": [
+            "Doxorubicin, trastuzumab",
+            "Heart failure: echocardiogram first"
+          ]
+        },
+        {
+          "id": "r-bleo",
+          "cells": [
+            "Bleomycin",
+            "Lung injury worsened by high oxygen: tell the anaesthetist"
+          ]
+        },
+        {
+          "id": "r-rt",
+          "cells": [
+            "Radiotherapy",
+            "Tissue is most friendly between about 4 and 12 weeks. Later, fibrosis and poor blood supply"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-onc-delay",
+      "content": [
+        {
+          "text": "Delay costs lives. In a large meta-analysis each "
+        },
+        {
+          "text": "4 weeks",
+          "bold": true
+        },
+        {
+          "text": " added to the wait for cancer surgery raised the risk of death by about 6 to 8%. Two weeks spent on nutrition, anaemia and a proper stage is time well used. Two months lost between clinics is not."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-onc-advanced",
+      "level": 1,
+      "text": "Advanced disease, emergencies and follow-up",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-onc-mets",
+      "content": [
+        {
+          "text": "Stage IV is not always beyond cure. "
+        },
+        {
+          "text": "Metastasectomy",
+          "bold": true
+        },
+        {
+          "text": " is worth discussing when the primary is or can be controlled, the deposits are few and all removable, the patient is fit, and enough organ will be left. A long interval since the primary and response to drugs are good signs. The best results are colorectal metastases in liver and lung, sarcoma in lung, and selected neuroendocrine, kidney and melanoma deposits. Cytoreduction with heated chemotherapy has its clearest role in pseudomyxoma peritonei."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-onc-pall",
+      "content": [
+        {
+          "text": "Palliative surgery",
+          "bold": true
+        },
+        {
+          "text": " treats a symptom, not a scan. Ask what bothers the patient most, how long they are likely to live, how many of those days the operation will take, and whether a stent, radiotherapy or drugs would do as well. Diffuse peritoneal disease, large ascites, low albumin and a patient who spends most of the day in bed (ECOG 3 or 4) all predict that surgery will not help."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-onc-pall-tab",
+      "caption": "Common problems and the least invasive answer",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "First choices"
+      ],
+      "rows": [
+        {
+          "id": "r-goo",
+          "cells": [
+            "Gastric outlet obstruction",
+            "Stent if life is short; gastrojejunostomy (surgical or by endoscopic ultrasound) if longer"
+          ]
+        },
+        {
+          "id": "r-jaundice",
+          "cells": [
+            "Malignant jaundice",
+            "Metal biliary stent; bypass if found unresectable at operation"
+          ]
+        },
+        {
+          "id": "r-bowel",
+          "cells": [
+            "Bowel obstruction",
+            "One level in a fit patient: resect, bypass, stoma or colonic stent. Many levels: dexamethasone, octreotide, venting gastrostomy"
+          ]
+        },
+        {
+          "id": "r-bleed",
+          "cells": [
+            "Bleeding tumour",
+            "Radiotherapy, embolisation, endoscopy; resection last"
+          ]
+        },
+        {
+          "id": "r-bone",
+          "cells": [
+            "Long bone deposit",
+            "Mirels score of 9 or more: fix it before it breaks, then radiotherapy"
+          ]
+        },
+        {
+          "id": "r-cord",
+          "cells": [
+            "Back pain with leg weakness",
+            "Dexamethasone 16 mg a day, whole-spine MRI within 24 hours, then surgery or radiotherapy"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-onc-algo",
+      "title": "A patient with a suspected solid cancer",
+      "nodes": [
+        {
+          "id": "n-emerg",
+          "text": "Obstructed, perforated, bleeding, or losing leg power?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat the emergency with the smallest safe step (stoma, stent, washout, dexamethasone and MRI). Stage and plan afterwards."
+            },
+            {
+              "label": "No",
+              "to": "n-tissue"
+            }
+          ]
+        },
+        {
+          "id": "n-tissue",
+          "text": "Is there a tissue diagnosis?",
+          "branches": [
+            {
+              "label": "No, and biopsy is safe",
+              "outcome": "Image, then core or endoscopic biopsy along a planned track. Then come back to this step."
+            },
+            {
+              "label": "Yes, or an accepted exception",
+              "to": "n-stage"
+            }
+          ]
+        },
+        {
+          "id": "n-stage",
+          "text": "Staged, and discussed by the team. Distant spread?",
+          "branches": [
+            {
+              "label": "No",
+              "to": "n-local"
+            },
+            {
+              "label": "Yes, few and all removable",
+              "outcome": "Systemic treatment and metastasectomy in an agreed order."
+            },
+            {
+              "label": "Yes, not removable",
+              "outcome": "Systemic treatment and early palliative care. Operate only for a symptom."
+            }
+          ]
+        },
+        {
+          "id": "n-local",
+          "text": "Can it be removed with clear margins now, and is surgery first the best order?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Optimise, then resect in one piece with the right nodes. Adjuvant treatment by final stage."
+            },
+            {
+              "label": "No",
+              "outcome": "Neoadjuvant treatment, restage, then resect if it has not progressed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-onc-pall",
+      "questionId": "q-onc-pall"
+    },
+    {
+      "type": "text",
+      "id": "b-onc-tls",
+      "content": [
+        {
+          "text": "Tumour lysis syndrome",
+          "bold": true
+        },
+        {
+          "text": " follows the first treatment, sometimes even a dose of steroid, in bulky, fast-growing cancers: high-grade lymphoma, acute leukaemia, and now and then small cell or germ cell tumours. Dying cells release potassium, phosphate and nucleic acid. Phosphate binds calcium, and urate blocks the tubules. Laboratory lysis is two or more of: urate 8 mg/dL or more, potassium 6 mmol/L or more, phosphate 4.5 mg/dL or more (6.5 in a child), calcium 7 mg/dL or less. Add a creatinine of 1.5 times normal, an arrhythmia or a fit, and it is clinical lysis. Prevent it with 2 to 3 L/m2 of IV fluid a day and allopurinol; give rasburicase 0.2 mg/kg when risk is high."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-onc-tls-trap",
+      "title": "Where people go wrong: three reflexes in tumour lysis",
+      "content": [
+        {
+          "text": "Do not alkalinise the urine: calcium phosphate settles in the tubules. Do not give calcium for a low number alone: treat only tetany, fits or ECG change. Do not give rasburicase without thinking of "
+        },
+        {
+          "text": "G6PD deficiency",
+          "bold": true
+        },
+        {
+          "text": ", which is common in many Indian communities and leads to haemolysis. And do not biopsy a neck lump under steroids: they can melt a lymphoma before you have a diagnosis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-onc-follow",
+      "content": [
+        {
+          "text": "Follow-up has four jobs: find a recurrence that can still be treated, find a second primary, manage late effects, and answer fear. Test only where finding disease early changes the outcome. Take a tumour marker "
+        },
+        {
+          "text": "before treatment",
+          "bold": true
+        },
+        {
+          "text": " and follow the trend: one that stays raised after an apparently complete operation means disease is still there. Colorectal cancer earns CEA, CT and colonoscopy, because liver metastases can be cured. In breast cancer, mammography is enough: routine scans in a well patient do not lengthen life. Audit your own margins, node counts, 30-day and 90-day deaths and local recurrence."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-onc-tls",
+      "questionId": "q-onc-tls"
+    },
+    {
+      "type": "summary",
+      "id": "b-onc-sum",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Only a fall in deaths proves screening works. India screens mouth, breast and cervix from 30 to 65, every 5 years."
+        },
+        {
+          "id": "p2",
+          "text": "Tissue and stage first. Core biopsy is the default. Image a soft tissue lump before touching it, and plan the track."
+        },
+        {
+          "id": "p3",
+          "text": "Do not needle a testis. Exclude phaeochromocytoma before an adrenal biopsy."
+        },
+        {
+          "id": "p4",
+          "text": "One piece, clear deep margin, enough nodes. The margin depends on the cancer."
+        },
+        {
+          "id": "p5",
+          "text": "Sentinel biopsy is for clinically negative nodes."
+        },
+        {
+          "id": "p6",
+          "text": "Neoadjuvant treatment shrinks, tests biology and treats micrometastases early. Restage before you operate."
+        },
+        {
+          "id": "p7",
+          "text": "Bevacizumab: about 6 weeks off before surgery."
+        },
+        {
+          "id": "p8",
+          "text": "Palliative surgery treats a symptom. A few removable metastases may still be cured."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-onc-leadtime",
+      "stem": [
+        {
+          "text": "A new scan for pancreatic cancer finds tumours a year earlier than symptoms do. Five-year survival in scanned patients is 20%, against 10% in others. Which finding would show that the scan saves lives?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A larger share of stage I cancers in scanned patients"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Longer median survival after diagnosis in scanned patients"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A higher number of cancers found in the scanned group"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Fewer deaths from pancreatic cancer in the group randomised to scanning"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Early stage usually means better outcome, so a shift looks like success."
+            }
+          ],
+          "B": [
+            {
+              "text": "Longer survival sounds like the same thing as fewer deaths."
+            }
+          ],
+          "C": [
+            {
+              "text": "Finding more cancers feels like the purpose of a screening test."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Counting deaths in everyone randomised removes lead-time bias, length bias and overdiagnosis. The date of diagnosis no longer matters."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Survival starts at diagnosis; mortality counts deaths in everyone."
+            }
+          ],
+          [
+            {
+              "text": "Move the start line and the race looks longer."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "A stage shift is expected from any earlier test and may be overdiagnosis."
+            }
+          ],
+          "B": [
+            {
+              "text": "Lead time alone lengthens survival even if every patient dies on the same day."
+            }
+          ],
+          "C": [
+            {
+              "text": "More cancers found may only mean harmless ones found."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct: disease-specific mortality in a randomised comparison."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "WHO: principles of screening (Wilson and Jungner)"
+          },
+          {
+            "source": "Bailey & Love 28e, Principles of oncology (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "screening",
+        "bias"
+      ],
+      "teaches": [
+        "b-onc-bias",
+        "b-onc-screen"
+      ]
+    },
+    {
+      "id": "q-onc-sarcoma",
+      "stem": [
+        {
+          "text": "A 42-year-old man has a painless 8 cm lump deep in the front of the thigh that has grown over 4 months. A colleague has booked excision under local anaesthetic as a lipoma. What should be done first?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Excision biopsy with a 1 cm margin"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "MRI of the thigh, then a planned core biopsy"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Incisional biopsy through a transverse cut"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Fine-needle aspiration in clinic today"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "One operation that removes the lump and gives a diagnosis seems efficient."
+            }
+          ],
+          "C": [
+            {
+              "text": "An open wedge gives plenty of tissue."
+            }
+          ],
+          "D": [
+            {
+              "text": "It is quick, cheap and harmless."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A lump over about 5 cm, deep to fascia and growing is a sarcoma until shown otherwise. MRI shows its planes while they are clean. Core biopsy at the operating centre gives type and grade along a track that can be removed later."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Big, deep, growing: scan, core, refer."
+            }
+          ],
+          [
+            {
+              "text": "Shelling out a sarcoma leaves its pseudocapsule, and cancer, behind."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "An unplanned excision contaminates planes and leads to a bigger second operation."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: imaging first, then a planned core."
+            }
+          ],
+          "C": [
+            {
+              "text": "A transverse scar crosses compartments and cannot be taken out in line with the limb."
+            }
+          ],
+          "D": [
+            {
+              "text": "Cells alone rarely give the type or grade of a sarcoma."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "UK guidelines for the management of soft tissue sarcomas (2025)"
+          },
+          {
+            "source": "ESMO: soft tissue and visceral sarcomas"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "biopsy",
+        "sarcoma"
+      ],
+      "teaches": [
+        "b-onc-rules",
+        "b-onc-biopsy"
+      ]
+    },
+    {
+      "id": "q-onc-ca199",
+      "stem": [
+        {
+          "text": "A 61-year-old woman has painless jaundice with a bilirubin of 16 mg/dL. CT shows a 2 cm pancreatic head mass with clean vessels. CA 19-9 is 900 U/mL. What does this value mean?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It proves metastatic disease, so surgery is not an option"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It confirms cancer, so staging can stop"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It cannot be read reliably until the jaundice is relieved"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It is a false result, because she is Lewis-negative"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Very high values do go with advanced disease, so 900 looks decisive."
+            }
+          ],
+          "B": [
+            {
+              "text": "A high marker with a mass seems to close the case."
+            }
+          ],
+          "D": [
+            {
+              "text": "You remember that the Lewis blood group affects this test."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Cholestasis of any cause raises CA 19-9, because it leaves in bile. The value must be repeated when bilirubin has fallen. Then a persistently very high level is a reason to look harder for hidden spread."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "CA 19-9 climbs with bilirubin."
+            }
+          ],
+          [
+            {
+              "text": "Lewis-negative people make too little, not too much."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "No marker level alone proves metastases."
+            }
+          ],
+          "B": [
+            {
+              "text": "Markers support a diagnosis; staging still decides treatment."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct: repeat it after drainage or surgery."
+            }
+          ],
+          "D": [
+            {
+              "text": "Lewis-negative patients have low or absent CA 19-9."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NCCN: pancreatic adenocarcinoma"
+          },
+          {
+            "source": "Bailey & Love 28e, Principles of oncology (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tumour markers"
+      ],
+      "teaches": [
+        "b-onc-markers"
+      ]
+    },
+    {
+      "id": "q-onc-margin",
+      "stem": [
+        {
+          "text": "A surgeon excises a squamous cancer of the lateral tongue and wants more than 5 mm of clear margin on the pathology report. What margin should he cut in the patient?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "About 1 cm in every direction, including deep"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Exactly 5 mm at the surface"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "3 mm if frozen section is available"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "5 cm, as in the colon"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The target is 5 mm, so cutting 5 mm sounds exact."
+            }
+          ],
+          "C": [
+            {
+              "text": "Frozen section seems to allow a tighter cut."
+            }
+          ],
+          "D": [
+            {
+              "text": "A wide margin feels safest in cancer."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Tongue muscle contracts when cut, and shrinks again in formalin. About 1 cm in life is needed to leave more than 5 mm on the slide. The deep margin is the one most often short."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Cut 1 cm to read 5 mm."
+            }
+          ],
+          [
+            {
+              "text": "Look at the deep margin first."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: allows for shrinkage in three dimensions."
+            }
+          ],
+          "B": [
+            {
+              "text": "This will usually be reported as close."
+            }
+          ],
+          "C": [
+            {
+              "text": "Frozen section samples a few points; it does not replace an adequate cut."
+            }
+          ],
+          "D": [
+            {
+              "text": "Colon length margins follow the mesenteric nodes and do not apply here."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "NCCN: head and neck cancers"
+          },
+          {
+            "source": "Bailey & Love 28e, Principles of oncology (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "margins"
+      ],
+      "teaches": [
+        "b-onc-margins",
+        "b-onc-frozen"
+      ]
+    },
+    {
+      "id": "q-onc-sentinel",
+      "stem": [
+        {
+          "text": "Which patient is the right one for sentinel node biopsy?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Breast cancer with a hard axillary node, needle positive"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Melanoma 2.5 mm thick with a palpable groin node"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Retroperitoneal liposarcoma"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Melanoma 1.8 mm thick with no palpable nodes"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Breast cancer is the classic use of the technique."
+            }
+          ],
+          "B": [
+            {
+              "text": "A thick melanoma has a high risk of node spread, so sampling nodes seems right."
+            }
+          ],
+          "C": [
+            {
+              "text": "Staging the nodes before a major resection sounds thorough."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Sentinel biopsy looks for hidden spread when nodes are clinically and radiologically clear. A melanoma over 1 mm has enough risk to make it worthwhile."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Sentinel is for the node you cannot feel."
+            }
+          ],
+          [
+            {
+              "text": "If you can feel it, needle it."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Spread to the node is already proven."
+            }
+          ],
+          "B": [
+            {
+              "text": "A palpable node needs ultrasound and a needle; tumour may block the tracer from it."
+            }
+          ],
+          "C": [
+            {
+              "text": "Sarcomas spread by blood, and there is no single draining basin."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct: intermediate thickness, clinically clear basin."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "MSLT-I and MSLT-II (N Engl J Med 2014, 2017)"
+          },
+          {
+            "source": "ACOSOG Z0011 (JAMA 2017)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sentinel node"
+      ],
+      "teaches": [
+        "b-onc-sentinel"
+      ]
+    },
+    {
+      "id": "q-onc-neo",
+      "stem": [
+        {
+          "text": "A fit 38-year-old woman has a 3 cm triple-negative breast cancer, node negative, that could be removed today with clear margins. The team advises chemotherapy with immunotherapy first. What is the best reason?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "It treats hidden spread early and shows the response, which guides later drugs"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "It makes surgery unnecessary if the lump disappears"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "It gives a more accurate pathological stage"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It removes the need for any treatment after surgery"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "Tumours do sometimes vanish completely, so an operation looks redundant."
+            }
+          ],
+          "C": [
+            {
+              "text": "More information usually means a better stage."
+            }
+          ],
+          "D": [
+            {
+              "text": "Treatment given before seems to replace treatment given after."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Death from this cancer comes from micrometastases, and drugs reach them weeks earlier when given first. The specimen then shows whether they worked, and residual cancer changes the next treatment."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Neoadjuvant: a live test of the drugs."
+            }
+          ],
+          [
+            {
+              "text": "Residual cancer means change the plan."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: early systemic control plus information."
+            }
+          ],
+          "B": [
+            {
+              "text": "Surgery is still standard in breast cancer, even after a complete clinical response."
+            }
+          ],
+          "C": [
+            {
+              "text": "The original pathological stage is lost, which is a cost of this approach."
+            }
+          ],
+          "D": [
+            {
+              "text": "Radiotherapy and further drugs are often still needed."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESMO: early breast cancer (2024)"
+          },
+          {
+            "source": "NCCN: breast cancer"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "neoadjuvant"
+      ],
+      "teaches": [
+        "b-onc-neo",
+        "b-onc-neo-ex"
+      ]
+    },
+    {
+      "id": "q-onc-pall",
+      "stem": [
+        {
+          "text": "A 70-year-old man with widespread peritoneal deposits and tense ascites from gastric cancer vomits from small bowel obstruction at several levels. He is in bed most of the day. What is the best plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Laparotomy and multiple bypasses"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Dexamethasone and octreotide, with a venting gastrostomy if vomiting persists"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Total parenteral nutrition until he is fit for resection"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Colonic stent"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Obstruction is a surgical problem, so an operation seems due."
+            }
+          ],
+          "C": [
+            {
+              "text": "He is malnourished, and feeding him looks like the first step."
+            }
+          ],
+          "D": [
+            {
+              "text": "Stents are the less invasive choice in malignant obstruction."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Many levels, ascites and poor performance status all predict that surgery will not relieve him and may take up his remaining time. Drugs that cut oedema and secretions, and a vent if needed, control vomiting."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Many levels, much ascites, mostly in bed: medical care."
+            }
+          ],
+          [
+            {
+              "text": "Treat the vomiting, not the scan."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "High mortality, and he is likely to obstruct again."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: symptom control with the least burden. Drain the ascites before a gastrostomy."
+            }
+          ],
+          "C": [
+            {
+              "text": "He will not become fit for resection of diffuse disease."
+            }
+          ],
+          "D": [
+            {
+              "text": "A colonic stent does nothing for blocks in the small bowel."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "MASCC: malignant bowel obstruction (2021)"
+          },
+          {
+            "source": "SWOG S1316 (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "palliative surgery"
+      ],
+      "teaches": [
+        "b-onc-pall",
+        "b-onc-pall-tab"
+      ]
+    },
+    {
+      "id": "q-onc-tls",
+      "stem": [
+        {
+          "text": "Twelve hours after the first steroid dose for a bulky abdominal Burkitt lymphoma, a boy has urate 12 mg/dL, potassium 6.1 mmol/L, phosphate 7 mg/dL and calcium 6.8 mg/dL. He feels well and his ECG is normal. Which step would do harm?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Raising the IV fluid rate"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Checking G6PD status before rasburicase"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "IV calcium gluconate to correct the calcium"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Repeat electrolytes in 4 to 6 hours"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "You worry about fluid overload in a boy with a kidney at risk."
+            }
+          ],
+          "B": [
+            {
+              "text": "Waiting for a test looks like dangerous delay."
+            }
+          ],
+          "D": [
+            {
+              "text": "Repeated tests may seem to add little."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "His phosphate is high. Extra calcium will combine with it and settle in the kidneys and tissues. Give calcium only for tetany, fits or ECG changes of low calcium or high potassium."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "High phosphate plus calcium makes stone."
+            }
+          ],
+          [
+            {
+              "text": "Treat the patient, not the calcium."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Fluid is the most important treatment while urine flows."
+            }
+          ],
+          "B": [
+            {
+              "text": "Rasburicase can cause severe haemolysis in G6PD deficiency. Ask and test when time allows."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct: harmful without symptoms or ECG change."
+            }
+          ],
+          "D": [
+            {
+              "text": "Values change within hours, so frequent checks are right."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Cairo and Bishop: tumour lysis syndrome classification (2004)"
+          },
+          {
+            "source": "British Society for Haematology: tumour lysis syndrome"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "tumour lysis"
+      ],
+      "teaches": [
+        "b-onc-tls",
+        "b-onc-tls-trap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-onc-proof",
+      "front": [
+        {
+          "text": "What proves that a screening test works?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Fewer deaths from that cancer in a randomised trial. Longer survival may only be lead time."
+        }
+      ],
+      "sourceBlockId": "b-onc-screen",
+      "kind": "manual",
+      "sourcePart": "r-proof"
+    },
+    {
+      "id": "c-onc-length",
+      "front": [
+        {
+          "text": "Length bias"
+        }
+      ],
+      "back": [
+        {
+          "text": "Screening picks up slow cancers, because fast ones appear between rounds."
+        }
+      ],
+      "sourceBlockId": "b-onc-bias",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onc-india",
+      "front": [
+        {
+          "text": "India: which cancers are screened, at what age, how often?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Oral, breast and cervical, 30 to 65 years, every 5 years."
+        }
+      ],
+      "sourceBlockId": "b-onc-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onc-lump",
+      "front": [
+        {
+          "text": "Features of a soft tissue lump that mean sarcoma until shown otherwise"
+        }
+      ],
+      "back": [
+        {
+          "text": "Over about 5 cm, deep to fascia, growing, or back after excision. MRI, then planned core biopsy."
+        }
+      ],
+      "sourceBlockId": "b-onc-rules",
+      "kind": "manual",
+      "sourcePart": "i-refer"
+    },
+    {
+      "id": "c-onc-testis",
+      "front": [
+        {
+          "text": "Why no scrotal biopsy for a testicular mass?"
+        }
+      ],
+      "back": [
+        {
+          "text": "It opens a new lymph route. Remove the testis through the groin."
+        }
+      ],
+      "sourceBlockId": "b-onc-nobiopsy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onc-yp",
+      "front": [
+        {
+          "text": "What does ypT0 N0 mean?"
+        }
+      ],
+      "back": [
+        {
+          "text": "After neoadjuvant treatment, no cancer was found in the specimen or nodes."
+        }
+      ],
+      "sourceBlockId": "b-onc-tnm",
+      "kind": "manual",
+      "sourcePart": "r-y"
+    },
+    {
+      "id": "c-onc-r",
+      "front": [
+        {
+          "text": "R0, R1, R2"
+        }
+      ],
+      "back": [
+        {
+          "text": "No residual tumour; microscopic; visible."
+        }
+      ],
+      "sourceBlockId": "b-onc-tnm",
+      "kind": "manual",
+      "sourcePart": "r-res"
+    },
+    {
+      "id": "c-onc-ca199",
+      "front": [
+        {
+          "text": "Two traps with CA 19-9"
+        }
+      ],
+      "back": [
+        {
+          "text": "Jaundice of any cause raises it. Lewis-negative people do not make it."
+        }
+      ],
+      "sourceBlockId": "b-onc-markers",
+      "kind": "manual",
+      "sourcePart": "r-ca199"
+    },
+    {
+      "id": "c-onc-mel",
+      "front": [
+        {
+          "text": "Melanoma excision margins"
+        }
+      ],
+      "back": [
+        {
+          "text": "1 cm up to 1 mm thick; 1 to 2 cm for 1 to 2 mm; 2 cm above 2 mm."
+        }
+      ],
+      "sourceBlockId": "b-onc-margins",
+      "kind": "manual",
+      "sourcePart": "r-mel"
+    },
+    {
+      "id": "c-onc-nodes",
+      "front": [
+        {
+          "text": "Least number of nodes in a colon and a gastric cancer specimen"
+        }
+      ],
+      "back": [
+        {
+          "text": "12 and 16."
+        }
+      ],
+      "sourceBlockId": "b-onc-nodes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onc-sln",
+      "front": [
+        {
+          "text": "Sentinel node biopsy: the condition that must be met"
+        }
+      ],
+      "back": [
+        {
+          "text": "Nodes clear on examination and imaging. A palpable node needs a needle."
+        }
+      ],
+      "sourceBlockId": "b-onc-sentinel",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onc-slnpos",
+      "front": [
+        {
+          "text": "Positive sentinel node in melanoma: next step?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No routine completion dissection; ultrasound follow-up (MSLT-II)."
+        }
+      ],
+      "sourceBlockId": "b-onc-sentinel-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-onc-bev",
+      "front": [
+        {
+          "text": "Bevacizumab before elective surgery"
+        }
+      ],
+      "back": [
+        {
+          "text": "Stop about 6 weeks before, never under 28 days. Restart 6 to 8 weeks after."
+        }
+      ],
+      "sourceBlockId": "b-onc-gaps",
+      "kind": "manual",
+      "sourcePart": "r-bev"
+    },
+    {
+      "id": "c-onc-recist",
+      "front": [
+        {
+          "text": "RECIST 1.1: partial response and progression"
+        }
+      ],
+      "back": [
+        {
+          "text": "Fall of 30% or more. Rise of 20% or more and at least 5 mm above the smallest sum, or a new lesion."
+        }
+      ],
+      "sourceBlockId": "b-onc-restage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onc-delay",
+      "front": [
+        {
+          "text": "What does each 4-week delay in cancer surgery do?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Raises the risk of death by about 6 to 8%."
+        }
+      ],
+      "sourceBlockId": "b-onc-delay",
+      "kind": "auto"
+    },
+    {
+      "id": "c-onc-tls",
+      "front": [
+        {
+          "text": "Tumour lysis: the four blood changes"
+        }
+      ],
+      "back": [
+        {
+          "text": "High urate, potassium and phosphate; low calcium."
+        }
+      ],
+      "sourceBlockId": "b-onc-tls",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onc-tlsno",
+      "front": [
+        {
+          "text": "Three things not to do in tumour lysis"
+        }
+      ],
+      "back": [
+        {
+          "text": "No urine alkalinisation, no calcium for a number alone, no rasburicase without thinking of G6PD."
+        }
+      ],
+      "sourceBlockId": "b-onc-tls-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-onc-mirels",
+      "front": [
+        {
+          "text": "Mirels score that calls for prophylactic fixation"
+        }
+      ],
+      "back": [
+        {
+          "text": "9 or more."
+        }
+      ],
+      "sourceBlockId": "b-onc-pall-tab",
+      "kind": "manual",
+      "sourcePart": "r-bone"
+    }
+  ]
+}

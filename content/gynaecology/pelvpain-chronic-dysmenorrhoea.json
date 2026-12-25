@@ -1,0 +1,2172 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "pelvpain-chronic-dysmenorrhoea",
+    "title": "Pelvic pain, dysmenorrhoea and pain with sex",
+    "book": "williams-gynecology-4e",
+    "chapter": 11,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 43
+      },
+      {
+        "segment": "practice",
+        "minutes": 40
+      },
+      {
+        "segment": "pg",
+        "minutes": 38
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 28
+      }
+    ],
+    "aliases": [
+      "Dysmenorrhoea",
+      "Period pain",
+      "Chronic pelvic pain",
+      "CPP",
+      "Bladder pain syndrome",
+      "Interstitial cystitis",
+      "Pelvic congestion syndrome",
+      "Vaginismus",
+      "Dyspareunia",
+      "Myofascial pelvic pain",
+      "Carnett test",
+      "IBS"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ACOG Practice Bulletin 218: chronic pelvic pain (2020)",
+      "ACOG Committee Opinion 760: dysmenorrhea and endometriosis in the adolescent",
+      "AUA guideline: interstitial cystitis/bladder pain syndrome (2022)",
+      "EAU guidelines on chronic pelvic pain",
+      "Rome IV criteria",
+      "GaPP2 trial (Lancet 2020)",
+      "Indian Pharmacopoeia Commission: mefenamic acid alert (2023)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T19:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-pelvpain-dys",
+    "q-pelvpain-carnett"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pelvpain-acute",
+      "level": 1,
+      "text": "Acute pelvic pain: the first hour",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-pelvpain-start",
+      "content": [
+        {
+          "text": "Pelvic pain of days is a different problem from pelvic pain of months. In "
+        },
+        {
+          "text": "acute",
+          "bold": true
+        },
+        {
+          "text": " pain the task is to find the few conditions that cost a life, a tube or an ovary. Take the pulse and blood pressure, do an "
+        },
+        {
+          "text": "hCG test on every woman who could be pregnant",
+          "bold": true
+        },
+        {
+          "text": ", whatever she says about dates, and give pain relief at once: it does not hide the diagnosis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pelvpain-acute",
+      "caption": "Six causes not to miss",
+      "rowHeaders": true,
+      "columns": [
+        "Diagnosis",
+        "The story",
+        "First move"
+      ],
+      "rows": [
+        {
+          "id": "r-ect",
+          "cells": [
+            [
+              {
+                "text": "Ectopic pregnancy",
+                "bold": true
+              }
+            ],
+            "Missed period, one-sided pain, spotting, fainting, shoulder tip pain",
+            "hCG and transvaginal scan. Shock: theatre, not the scanner"
+          ]
+        },
+        {
+          "id": "r-tors",
+          "cells": [
+            [
+              {
+                "text": "Ovarian torsion",
+                "bold": true
+              }
+            ],
+            "Sudden one-sided pain with vomiting, comes and goes; a known cyst",
+            [
+              {
+                "text": "Laparoscopy and untwist. "
+              },
+              {
+                "text": "Normal Doppler does not exclude it",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rupt",
+          "cells": [
+            [
+              {
+                "text": "Ruptured or bleeding cyst",
+                "bold": true
+              }
+            ],
+            "Sudden pain mid-cycle or later, often after sex or exercise",
+            "Stable: pain relief, repeat haemoglobin. Unstable or falling haemoglobin: laparoscopy. Ask about anticoagulants"
+          ]
+        },
+        {
+          "id": "r-pid",
+          "cells": [
+            [
+              {
+                "text": "Pelvic inflammatory disease",
+                "bold": true
+              }
+            ],
+            "Both sides, over days, discharge, fever or none; tender cervix",
+            "Treat on suspicion. Look for an abscess"
+          ]
+        },
+        {
+          "id": "r-app",
+          "cells": [
+            [
+              {
+                "text": "Appendicitis",
+                "bold": true
+              }
+            ],
+            "Starts at the navel, moves right; no appetite",
+            "Surgeon early; ultrasound, then CT or, in pregnancy, MRI"
+          ]
+        },
+        {
+          "id": "r-stone",
+          "cells": [
+            [
+              {
+                "text": "Ureteric stone, pyelonephritis",
+                "bold": true
+              }
+            ],
+            "Loin to groin, restless; or fever with a tender loin",
+            [
+              {
+                "text": "Urine, kidney function, low-dose CT or ultrasound. "
+              },
+              {
+                "text": "Fever with a blocked kidney is an emergency",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pelvpain-algo",
+      "title": "A woman with sudden pelvic pain",
+      "nodes": [
+        {
+          "id": "n1",
+          "text": "Is she shocked, or is the abdomen rigid?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Two large cannulas, blood, call seniors, hCG at the bedside. Free fluid with a positive test: straight to theatre."
+            },
+            {
+              "label": "No",
+              "to": "n2"
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "text": "What is the hCG?",
+          "branches": [
+            {
+              "label": "Positive, no pregnancy seen in the uterus",
+              "outcome": "Ectopic pregnancy until proved otherwise."
+            },
+            {
+              "label": "Positive, pregnancy in the uterus",
+              "outcome": "Think of miscarriage, corpus luteum bleed, torsion, a degenerating fibroid, appendicitis."
+            },
+            {
+              "label": "Negative",
+              "to": "n3"
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "text": "Which story fits?",
+          "branches": [
+            {
+              "label": "Sudden, one-sided, vomiting",
+              "outcome": "Torsion: scan now, laparoscopy if it is likely."
+            },
+            {
+              "label": "Tender cervix, uterus or adnexa",
+              "outcome": "PID: swabs, then ceftriaxone, doxycycline and metronidazole today."
+            },
+            {
+              "label": "Pain moving to the right lower side",
+              "outcome": "Surgical review for appendicitis."
+            },
+            {
+              "label": "Loin pain or urinary symptoms",
+              "outcome": "Urine test and kidney imaging."
+            },
+            {
+              "label": "None of these",
+              "outcome": "Scan, observe, examine again in a few hours."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pelvpain-again",
+      "content": [
+        {
+          "text": "Examine again.",
+          "bold": true
+        },
+        {
+          "text": " When the first look is unclear and she is stable, the same doctor examining again after 4 to 6 hours finds more than another blood test. A normal white count excludes nothing here."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pelvpain-torsion",
+      "questionId": "q-pelvpain-torsion"
+    },
+    {
+      "type": "heading",
+      "id": "h-pelvpain-dys",
+      "level": 1,
+      "text": "Dysmenorrhoea: treat first, investigate second",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-pelvpain-dystypes",
+      "caption": "Primary or secondary?",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Primary",
+        "Secondary"
+      ],
+      "rows": [
+        {
+          "id": "r-start",
+          "cells": [
+            "Starts",
+            "6 to 12 months after the first period, once cycles ovulate",
+            [
+              {
+                "text": "Years later; or "
+              },
+              {
+                "text": "from the very first period",
+                "bold": true
+              },
+              {
+                "text": " when outflow is blocked"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-time",
+          "cells": [
+            "Timing",
+            "With the bleed or a few hours before; settles in 2 to 3 days",
+            "Days before, through the bleed and after"
+          ]
+        },
+        {
+          "id": "r-with",
+          "cells": [
+            "With it",
+            "Nausea, loose stool, headache, thigh ache",
+            "Pain with sex, on opening the bowels; heavy or irregular bleeding"
+          ]
+        },
+        {
+          "id": "r-exam",
+          "cells": [
+            "Examination",
+            "Normal",
+            "Tender nodules, fixed or bulky uterus, mass"
+          ]
+        },
+        {
+          "id": "r-cause",
+          "cells": [
+            "Cause",
+            "Prostaglandins",
+            "Endometriosis, adenomyosis, fibroids, PID, copper IUD, blocked outflow, cervical stenosis"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pelvpain-why",
+      "content": [
+        {
+          "text": "Primary dysmenorrhoea",
+          "bold": true
+        },
+        {
+          "text": " is chemistry. When progesterone falls, the endometrium releases prostaglandin F2-alpha. The uterus squeezes hard, its vessels close and the muscle aches from lack of blood. The same prostaglandins reach the gut and cause the nausea and loose stool. So a drug that blocks prostaglandin synthesis treats the cause, and works best "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " the prostaglandin is made. A typical story needs "
+        },
+        {
+          "text": "no pelvic examination and no scan",
+          "bold": true
+        },
+        {
+          "text": " before treatment in an adolescent."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pelvpain-nsaid",
+      "caption": "NSAIDs for period pain, by mouth with food",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Maximum in 24 hours"
+      ],
+      "rows": [
+        {
+          "id": "r-ibu",
+          "cells": [
+            "Ibuprofen",
+            "400 mg every 6 to 8 hours",
+            "2,400 mg on prescription (1,200 mg without)"
+          ]
+        },
+        {
+          "id": "r-nap",
+          "cells": [
+            "Naproxen",
+            "500 mg, then 250 mg every 6 to 8 hours",
+            "1,250 mg on the first day, then 1,000 mg"
+          ]
+        },
+        {
+          "id": "r-mef",
+          "cells": [
+            "Mefenamic acid",
+            "500 mg three times a day; or 500 mg, then 250 mg every 6 hours",
+            "1,500 mg"
+          ]
+        },
+        {
+          "id": "r-para",
+          "cells": [
+            "Paracetamol, if NSAIDs cannot be used",
+            "1 g every 6 hours",
+            "4 g; less if she is small or has liver disease"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pelvpain-nsaidrules",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-when",
+          "text": [
+            {
+              "text": "Start the day before, or at the first sign",
+              "bold": true
+            },
+            {
+              "text": ", and take it "
+            },
+            {
+              "text": "by the clock",
+              "bold": true
+            },
+            {
+              "text": " for 2 to 3 days, not \"when it is bad\""
+            }
+          ]
+        },
+        {
+          "id": "i-try",
+          "text": [
+            {
+              "text": "Three cycles",
+              "bold": true
+            },
+            {
+              "text": " is a fair trial. If one fails, try another class once"
+            }
+          ]
+        },
+        {
+          "id": "i-avoid",
+          "text": [
+            {
+              "text": "Avoid",
+              "bold": true
+            },
+            {
+              "text": " with peptic ulcer, kidney disease, aspirin-sensitive asthma, a bleeding disorder, dehydration, or when trying to conceive around ovulation"
+            }
+          ]
+        },
+        {
+          "id": "i-heat",
+          "text": [
+            {
+              "text": "Add heat",
+              "bold": true
+            },
+            {
+              "text": " (about 40 °C to the lower abdomen) and regular exercise. High-frequency TENS helps some women"
+            }
+          ]
+        },
+        {
+          "id": "i-horm",
+          "text": [
+            {
+              "text": "Hormones",
+              "bold": true
+            },
+            {
+              "text": " are equal first choices, and best if she also wants contraception: combined pill, cyclic or without breaks; LNG-IUS; implant; DMPA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pelvpain-dystrap",
+      "title": "Where people go wrong: \"it is normal, it will go when you have a baby\"",
+      "content": [
+        {
+          "text": "Pain that stops school or work is not normal, and pregnancy is not a treatment. If a "
+        },
+        {
+          "text": "correctly taken",
+          "bold": true
+        },
+        {
+          "text": " NSAID and a hormone have not worked in "
+        },
+        {
+          "text": "3 to 6 months",
+          "bold": true
+        },
+        {
+          "text": ", look for a cause. In adolescents who fail treatment, endometriosis is the commonest one. Scan, by the abdomen if she has never had sex, and refer."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pelvpain-adeno",
+      "content": [
+        {
+          "text": "Adenomyosis",
+          "bold": true
+        },
+        {
+          "text": " belongs on the list for a woman, often past 35, with heavy, painful periods and a bulky, tender uterus. Ultrasound shows a globular uterus with cysts and bright islands in the muscle. LNG-IUS is the usual first treatment, and hysterectomy the cure when her family is complete. Details are in \"Endometriosis: diagnosis, treatment and fertility\"."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pelvpain-indiadys",
+      "content": [
+        {
+          "text": "Mefenamic acid is the usual period tablet in India, often sold with dicyclomine or drotaverine. The added antispasmodic has little good evidence. In 2023 the Indian Pharmacopoeia Commission warned that mefenamic acid can cause "
+        },
+        {
+          "text": "DRESS",
+          "bold": true
+        },
+        {
+          "text": ", a severe drug reaction with fever, rash, swollen glands and hepatitis, usually 2 to 8 weeks after the start. Tell her to stop and come back if a rash or fever appears. Ask about school: many girls miss days and tell no one. In an Indian woman with pelvic pain and scanty periods, infertility or weight loss, think of genital tuberculosis."
+        }
+      ],
+      "sources": [
+        "Indian Pharmacopoeia Commission: drug safety alert on mefenamic acid (2023)",
+        "INDEX-TB Guidelines 2016"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pelvpain-dys",
+      "questionId": "q-pelvpain-dys"
+    },
+    {
+      "type": "heading",
+      "id": "h-pelvpain-chronic",
+      "level": 1,
+      "text": "Chronic pelvic pain: assess, then build a plan",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-pelvpain-cdef",
+      "content": [
+        {
+          "text": "Chronic pelvic pain",
+          "bold": true
+        },
+        {
+          "text": " is pain felt to come from the pelvis that lasts "
+        },
+        {
+          "text": "more than 6 months",
+          "bold": true
+        },
+        {
+          "text": " (ACOG) and affects her life. ICD-11 calls any pain chronic from 3 months, so do not wait for 6 to begin care. Up to about 1 woman in 4 has it. It is a symptom with several sources at once: uterus and ovaries, bladder, bowel, muscles, nerves, and a nervous system that has turned up its own volume ("
+        },
+        {
+          "text": "central sensitisation",
+          "bold": true
+        },
+        {
+          "text": "). Endometriosis and bladder pain syndrome are the two commonest partners. A clean laparoscopy does not mean the pain is not real."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pelvpain-hx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-map",
+          "text": [
+            {
+              "text": "Let her draw it.",
+              "bold": true
+            },
+            {
+              "text": " Where, how long, and what it stops her from doing. Set goals by function, not by a score of zero"
+            }
+          ]
+        },
+        {
+          "id": "i-four",
+          "text": [
+            {
+              "text": "Four links:",
+              "bold": true
+            },
+            {
+              "text": " periods, passing urine, opening the bowels, sex"
+            }
+          ]
+        },
+        {
+          "id": "i-move",
+          "text": [
+            {
+              "text": "Movement:",
+              "bold": true
+            },
+            {
+              "text": " worse on standing or lifting (muscle, nerve), worse by evening (veins)"
+            }
+          ]
+        },
+        {
+          "id": "i-past",
+          "text": [
+            {
+              "text": "Past:",
+              "bold": true
+            },
+            {
+              "text": " operations, infections, births, falls"
+            }
+          ]
+        },
+        {
+          "id": "i-mood",
+          "text": [
+            {
+              "text": "Sleep, mood, violence.",
+              "bold": true
+            },
+            {
+              "text": " Ask everyone, in private, and say why: \"Pain and stress feed each other.\" Not \"it is in your mind\""
+            }
+          ]
+        },
+        {
+          "id": "i-red",
+          "text": [
+            {
+              "text": "Red flags:",
+              "bold": true
+            },
+            {
+              "text": " weight loss, bleeding after sex or after the menopause, blood in stool or urine, a mass, new bowel change after 50"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pelvpain-exam",
+      "caption": "Examine in this order, the painful part last",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "How",
+        "What it tells you"
+      ],
+      "rows": [
+        {
+          "id": "r-carnett",
+          "cells": [
+            [
+              {
+                "text": "Carnett test",
+                "bold": true
+              }
+            ],
+            "Press the sore point while she lifts her head and shoulders",
+            [
+              {
+                "text": "Worse:",
+                "bold": true
+              },
+              {
+                "text": " abdominal wall (trigger point, trapped nerve, scar, hernia). Better: deeper organ"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-back",
+          "cells": [
+            "Back, hips, sacroiliac joints",
+            "Flex, abduct and rotate the hip (FABER)",
+            "Joint or muscle source"
+          ]
+        },
+        {
+          "id": "r-one",
+          "cells": [
+            [
+              {
+                "text": "One finger",
+                "bold": true
+              },
+              {
+                "text": " in the vagina"
+              }
+            ],
+            "Press each levator and obturator in turn, then bladder base and urethra",
+            "Tight, tender muscle that copies her pain"
+          ]
+        },
+        {
+          "id": "r-two",
+          "cells": [
+            "Two hands, then speculum",
+            "Uterus, uterosacrals, adnexa",
+            "Nodules, fixed uterus, mass"
+          ]
+        },
+        {
+          "id": "r-tests",
+          "cells": [
+            "Tests",
+            "hCG, urine, chlamydia and gonorrhoea NAAT when at risk, transvaginal ultrasound. Others only if the story points there",
+            "CA-125 is not a pain test"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pelvpain-steps",
+      "caption": "Stepwise care: run the steps together, not one at a time",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "What",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            "1. Explain",
+            "Name the sources found, and what central sensitisation means",
+            "A good first visit changes outcome"
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            "2. Treat each source",
+            "Hormones if cyclical, bladder and bowel care, trigger points",
+            [
+              {
+                "text": "A trial of cycle suppression for 3 to 6 months",
+                "bold": true
+              },
+              {
+                "text": " can come before laparoscopy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            "3. Move and calm",
+            [
+              {
+                "text": "Pelvic floor physiotherapy, cognitive behaviour therapy",
+                "bold": true
+              },
+              {
+                "text": ", sleep, paced exercise, yoga"
+              }
+            ],
+            "Recommended by ACOG for every woman with a muscle or mood part"
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            "4. Nerve pain drugs",
+            "Duloxetine 30 mg daily for 1 to 2 weeks, then 60 mg; or amitriptyline 10 mg at night, up to 50 to 75 mg",
+            "Only when the pain has nerve features. Not both without care: serotonin"
+          ]
+        },
+        {
+          "id": "r-s5",
+          "cells": [
+            "5. Laparoscopy",
+            "For a mass, suspected endometriosis after failed hormones, or infertility",
+            [
+              {
+                "text": "Do not divide adhesions routinely",
+                "bold": true
+              },
+              {
+                "text": ", and do not cut the uterosacral nerves"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s6",
+          "cells": [
+            "6. Pain clinic",
+            "Nerve blocks, a full team",
+            "Refer early, not last"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pelvpain-gaba",
+      "title": "Where people go wrong: gabapentin for everyone, and opioids",
+      "content": [
+        {
+          "text": "In the "
+        },
+        {
+          "text": "GaPP2 trial",
+          "bold": true
+        },
+        {
+          "text": " (Lancet 2020) gabapentin was no better than placebo for chronic pelvic pain without a visible cause, and gave more side effects. Keep gabapentinoids for clear nerve pain. "
+        },
+        {
+          "text": "Opioids are not a treatment for chronic pelvic pain",
+          "bold": true
+        },
+        {
+          "text": ": tolerance, constipation and dependence make it worse."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pelvpain-carnett",
+      "questionId": "q-pelvpain-carnett"
+    },
+    {
+      "type": "question",
+      "id": "b-q-pelvpain-steps",
+      "questionId": "q-pelvpain-steps"
+    },
+    {
+      "type": "heading",
+      "id": "h-pelvpain-sources",
+      "level": 1,
+      "text": "Bladder, bowel, muscles and veins",
+      "minutes": 10
+    },
+    {
+      "type": "table",
+      "id": "b-pelvpain-bps",
+      "caption": "Bladder pain syndrome (interstitial cystitis)",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-b1",
+          "cells": [
+            "What is it?",
+            [
+              {
+                "text": "Pain, pressure or discomfort felt to come from the bladder, with frequency or urgency, for "
+              },
+              {
+                "text": "more than 6 weeks",
+                "bold": true
+              },
+              {
+                "text": ", and "
+              },
+              {
+                "text": "no infection or other cause",
+                "bold": true
+              },
+              {
+                "text": " (AUA 2022)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b2",
+          "cells": [
+            "Clue",
+            "Worse as the bladder fills, better after emptying. Many \"recurrent cystitis\" stories with sterile cultures"
+          ]
+        },
+        {
+          "id": "r-b3",
+          "cells": [
+            "Tests",
+            [
+              {
+                "text": "Urine microscopy and culture, bladder diary, residual volume. "
+              },
+              {
+                "text": "Cystoscopy",
+                "bold": true
+              },
+              {
+                "text": " if there is blood in the urine, smoking, age over 50 or suspected Hunner lesions. No potassium test"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b4",
+          "cells": [
+            "First",
+            [
+              {
+                "text": "Explain; find her own food triggers; timed voiding; stress care; "
+              },
+              {
+                "text": "hands-on pelvic floor therapy. Not Kegel exercises",
+                "bold": true
+              },
+              {
+                "text": ", which tighten a tight muscle"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b5",
+          "cells": [
+            "Tablets",
+            [
+              {
+                "text": "Amitriptyline 10 mg at night, raised slowly as far as 75 mg. Pentosan polysulfate 100 mg three times a day is an option, but it can "
+              },
+              {
+                "text": "damage the macula",
+                "bold": true
+              },
+              {
+                "text": ": retinal examination first and later"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b6",
+          "cells": [
+            "Into the bladder",
+            "Dimethyl sulfoxide, heparin or lidocaine by catheter"
+          ]
+        },
+        {
+          "id": "r-b7",
+          "cells": [
+            "Hunner lesion",
+            "Burn it or inject triamcinolone: relief is often quick"
+          ]
+        },
+        {
+          "id": "r-b8",
+          "cells": [
+            "Not advised",
+            [
+              {
+                "text": "Long courses of antibiotics",
+                "bold": true
+              },
+              {
+                "text": ", long-term steroid tablets"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pelvpain-ibs",
+      "caption": "Irritable bowel syndrome",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-i1",
+          "cells": [
+            "Rome IV",
+            [
+              {
+                "text": "Abdominal pain "
+              },
+              {
+                "text": "at least 1 day a week for 3 months",
+                "bold": true
+              },
+              {
+                "text": ", with two of: linked to opening the bowels, change in frequency, change in form. Onset at least 6 months ago"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-i2",
+          "cells": [
+            "Tests",
+            "Full blood count, CRP or faecal calprotectin, coeliac serology. Colonoscopy for red flags, not for all"
+          ]
+        },
+        {
+          "id": "r-i3",
+          "cells": [
+            "Food",
+            "Regular meals, soluble fibre such as ispaghula; a supervised low-FODMAP diet if that fails"
+          ]
+        },
+        {
+          "id": "r-i4",
+          "cells": [
+            "Drugs",
+            "Cramps: mebeverine 135 mg three times a day before meals. Constipation: polyethylene glycol. Diarrhoea: loperamide. Pain that lasts: amitriptyline 10 mg at night"
+          ]
+        },
+        {
+          "id": "r-i5",
+          "cells": [
+            "In the clinic",
+            "Symptoms may peak with periods. So do those of bowel endometriosis: blood in stool with periods needs imaging"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pelvpain-myo",
+      "content": [
+        {
+          "text": "Pelvic floor myofascial pain",
+          "bold": true
+        },
+        {
+          "text": " is common and missed, because a two-finger examination presses past it. The levator is short, tight and tender, and pressing it brings back her pain. There may be pain with sex, slow urine flow and constipation. Treatment is "
+        },
+        {
+          "text": "down-training",
+          "bold": true
+        },
+        {
+          "text": ": breathing, release by hand, stretching, no Kegels. Trigger points can be injected with 1% lidocaine, 1 to 3 mL each. Botulinum toxin is kept for women in whom physiotherapy has failed; its benefit is uncertain."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pelvpain-rare",
+      "style": "bullet",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "items": [
+        {
+          "id": "i-pud",
+          "text": [
+            {
+              "text": "Pudendal neuralgia:",
+              "bold": true
+            },
+            {
+              "text": " burning in the vulva, perineum or anus, worse sitting, eased on a toilet seat, and it does not wake her. A pudendal nerve block that relieves it supports the diagnosis"
+            }
+          ]
+        },
+        {
+          "id": "i-remn",
+          "text": [
+            {
+              "text": "Ovarian remnant:",
+              "bold": true
+            },
+            {
+              "text": " cyclical pain or a mass after both ovaries were removed. FSH in the premenopausal range in a woman off hormones points to it. Scan, then specialist excision"
+            }
+          ]
+        },
+        {
+          "id": "i-adh",
+          "text": [
+            {
+              "text": "Adhesions:",
+              "bold": true
+            },
+            {
+              "text": " common after surgery and often painless. Dividing them helps bowel obstruction, not most chronic pain"
+            }
+          ]
+        },
+        {
+          "id": "i-hern",
+          "text": [
+            {
+              "text": "Hernia and scar nerve:",
+              "bold": true
+            },
+            {
+              "text": " inguinal, femoral or port-site pain on straining; ilioinguinal or iliohypogastric nerve pain after a Pfannenstiel cut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pelvpain-pcs",
+      "caption": "Pelvic venous disorder (pelvic congestion)",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-p1",
+          "cells": [
+            "Who",
+            "Usually a mother between 20 and 50. Almost never after the menopause"
+          ]
+        },
+        {
+          "id": "r-p2",
+          "cells": [
+            "Pain",
+            [
+              {
+                "text": "Dull ache, heavy by evening, "
+              },
+              {
+                "text": "worse on standing and after sex, better lying down",
+                "bold": true
+              },
+              {
+                "text": ". Varicose veins of vulva, buttock or thigh"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-p3",
+          "cells": [
+            "Imaging",
+            [
+              {
+                "text": "Doppler ultrasound: ovarian vein of "
+              },
+              {
+                "text": "about 6 mm or more with backward flow",
+                "bold": true
+              },
+              {
+                "text": ", and dilated veins around the uterus. MR or CT venography; catheter venography when treatment is planned"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-p4",
+          "cells": [
+            "Caution",
+            [
+              {
+                "text": "Wide pelvic veins are common in mothers without pain. "
+              },
+              {
+                "text": "Veins alone are not the diagnosis",
+                "bold": true
+              },
+              {
+                "text": ": exclude other sources first"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-p5",
+          "cells": [
+            "Look upstream",
+            "Compression of the left renal vein (nutcracker) or left iliac vein (May-Thurner) changes the treatment"
+          ]
+        },
+        {
+          "id": "r-p6",
+          "cells": [
+            "Treatment",
+            [
+              {
+                "text": "Progestogen such as medroxyprogesterone 30 mg daily for some months, or a GnRH agonist with add-back. "
+              },
+              {
+                "text": "Embolisation of the ovarian vein",
+                "bold": true
+              },
+              {
+                "text": " helps most selected women, but good trials are few"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pelvpain-ct",
+      "kind": "scan",
+      "asset": {
+        "sha256": "c72bcadf809bd33613ac6438d95a28ff9d687e79a09ec2c06047f50f20764b3f",
+        "width": 1600,
+        "height": 1031
+      },
+      "alt": "Coronal CT slice of an adult pelvis. The uterus lies above the dome of the bladder. Bright, round and tubular veins, much wider than normal, cluster along both sides of the uterus, most on the right side of the picture. Two black arrows point to them.",
+      "caption": "Dilated veins around the uterus (arrows) in a 42-year-old with 6 years of pelvic pain; they measured up to 13 mm. The picture supports pelvic venous disorder, but cannot prove that the veins cause the pain.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Dilated periuterine veins on coronal pelvic CT (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13750248/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Cureus 2026;18(10):e117767, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-pelvpain-bps",
+      "questionId": "q-pelvpain-bps"
+    },
+    {
+      "type": "heading",
+      "id": "h-pelvpain-sex",
+      "level": 1,
+      "text": "Pain with sex",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-pelvpain-dysp",
+      "caption": "Ask one question first: at the entrance, or deep?",
+      "rowHeaders": true,
+      "columns": [
+        "Site",
+        "Causes",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-d1",
+          "cells": [
+            [
+              {
+                "text": "At the entrance",
+                "bold": true
+              }
+            ],
+            "Low oestrogen (menopause, breastfeeding), vulvodynia, candida, lichen sclerosus or planus, episiotomy scar, vaginismus",
+            "Look at the skin, cotton bud test, one finger on the pelvic floor"
+          ]
+        },
+        {
+          "id": "r-d2",
+          "cells": [
+            [
+              {
+                "text": "Deep",
+                "bold": true
+              }
+            ],
+            "Endometriosis, adenomyosis, PID, ovarian mass, fixed retroverted uterus, bladder or bowel pain, pelvic veins",
+            "Bimanual examination and transvaginal scan"
+          ]
+        },
+        {
+          "id": "r-d3",
+          "cells": [
+            [
+              {
+                "text": "Every time, with anyone",
+                "bold": true
+              }
+            ],
+            "Points to a physical cause, or long-standing vaginismus",
+            "Treat what you find"
+          ]
+        },
+        {
+          "id": "r-d4",
+          "cells": [
+            [
+              {
+                "text": "Only sometimes",
+                "bold": true
+              }
+            ],
+            "Low arousal, a relationship under strain, coercion",
+            "Talk to her alone. Ask about safety"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pelvpain-vag",
+      "content": [
+        {
+          "text": "Vaginismus",
+          "bold": true
+        },
+        {
+          "text": " is a tightening of the pelvic floor she cannot control when anything approaches the vagina, with fear of the pain. DSM-5 joins it with dyspareunia as "
+        },
+        {
+          "text": "genito-pelvic pain/penetration disorder",
+          "bold": true
+        },
+        {
+          "text": ", present for at least 6 months. The circle is pain, fear, spasm, more pain. It may begin with a painful first attempt, strict upbringing, assault, or a rough examination. She is not refusing, and force makes it worse."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pelvpain-vagrx",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-v1",
+          "text": [
+            {
+              "text": "Explain",
+              "bold": true
+            },
+            {
+              "text": " with a model and a mirror. Stop all attempts at penetration for now, and keep other intimacy"
+            }
+          ]
+        },
+        {
+          "id": "i-v2",
+          "text": [
+            {
+              "text": "Release:",
+              "bold": true
+            },
+            {
+              "text": " slow breathing and pelvic floor physiotherapy"
+            }
+          ]
+        },
+        {
+          "id": "i-v3",
+          "text": [
+            {
+              "text": "Graded dilators or her own finger",
+              "bold": true
+            },
+            {
+              "text": ", a size at a time, in her own hands, with lubricant, most days for weeks"
+            }
+          ]
+        },
+        {
+          "id": "i-v4",
+          "text": [
+            {
+              "text": "Sex or cognitive behaviour therapy",
+              "bold": true
+            },
+            {
+              "text": ", with the partner when she wants him there. Together these work for most couples"
+            }
+          ]
+        },
+        {
+          "id": "i-v5",
+          "text": [
+            {
+              "text": "Failed?",
+              "bold": true
+            },
+            {
+              "text": " Botulinum toxin to the pelvic floor in a specialist unit. "
+            },
+            {
+              "text": "Never cut the hymen or \"stretch\" under anaesthesia as a cure",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-v6",
+          "text": [
+            {
+              "text": "Wants a baby now?",
+              "bold": true
+            },
+            {
+              "text": " Self-insemination at home is possible while treatment goes on"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pelvpain-gsm",
+      "content": [
+        {
+          "text": "Low oestrogen",
+          "bold": true
+        },
+        {
+          "text": " is the cause most easily treated. Start with a regular vaginal moisturiser and lubricant. If that is not enough, give vaginal estradiol 10 micrograms nightly for 2 weeks and then twice a week, or estriol cream on the same plan. Very little is absorbed, and no progestogen is needed. After breast cancer, decide with the oncologist."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pelvpain-consent",
+      "content": [
+        {
+          "text": "Give her control of the examination: she may put in the speculum herself, and \"stop\" means stop. If she cannot be examined today, "
+        },
+        {
+          "text": "treat on the story",
+          "bold": true
+        },
+        {
+          "text": " and examine in a few weeks."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pelvpain-vaginismus",
+      "questionId": "q-pelvpain-vaginismus"
+    },
+    {
+      "type": "summary",
+      "id": "b-pelvpain-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Acute pain: hCG first. Ectopic, torsion, ruptured cyst, PID, appendix, stone. Doppler flow does not exclude torsion."
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Primary dysmenorrhoea: NSAID "
+            },
+            {
+              "text": "from the day before, by the clock, for 3 cycles",
+              "bold": true
+            },
+            {
+              "text": "; or a hormone. No examination needed in a typical teenager."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Ibuprofen 400 mg, maximum 2.4 g. Naproxen 500 then 250 mg. Mefenamic acid 500 mg three times a day."
+        },
+        {
+          "id": "p4",
+          "text": "No better in 3 to 6 months: look for endometriosis."
+        },
+        {
+          "id": "p5",
+          "text": [
+            {
+              "text": "Chronic: over 6 months. Four links, Carnett test, "
+            },
+            {
+              "text": "one finger on the pelvic floor",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "text": "Treat every source at once. Physiotherapy and cognitive behaviour therapy early. No opioids, no routine adhesiolysis."
+        },
+        {
+          "id": "p7",
+          "text": "Bladder pain syndrome: over 6 weeks with sterile urine. IBS: Rome IV. Pelvic veins: worse standing, 6 mm with reflux."
+        },
+        {
+          "id": "p8",
+          "text": "Pain with sex: entrance or deep? Vaginismus: education, release, dilators in her own hands."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pelvpain-torsion",
+      "stem": "A 19-year-old has 5 hours of sudden left pelvic pain that comes in waves, with vomiting. hCG is negative. Ultrasound shows a 7 cm left ovary with a cyst; blood flow is seen on Doppler. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Discharge with ibuprofen and rescan in 6 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Laparoscopy as soon as possible"
+        },
+        {
+          "key": "C",
+          "text": "Ceftriaxone, doxycycline and metronidazole"
+        },
+        {
+          "key": "D",
+          "text": "MRI in the morning"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Flow is present, so the ovary seems safe.",
+          "C": "She is young with pelvic pain.",
+          "D": "The scan does not settle it, so better imaging seems wise."
+        },
+        "whyRight": [
+          {
+            "text": "Sudden one-sided pain, vomiting and an enlarged ovary make "
+          },
+          {
+            "text": "torsion",
+            "bold": true
+          },
+          {
+            "text": ". Flow can persist because the ovary has two arteries. Only surgery proves it and treats it."
+          }
+        ],
+        "memoryCues": [
+          "Torsion is a story, not a Doppler.",
+          "Untwist, do not remove."
+        ],
+        "allOptions": {
+          "A": "That is for a simple cyst without severe pain.",
+          "B": "Correct: the story is torsion. Untwist and keep the ovary.",
+          "C": "PID builds up over days, and both sides are tender.",
+          "D": "Each hour costs ovary."
+        },
+        "references": [
+          {
+            "source": "ACOG Committee Opinion 783: adnexal torsion in adolescents"
+          },
+          {
+            "source": "Williams Gynecology 4e, Pelvic Pain (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "emergency"
+      ],
+      "teaches": [
+        "b-pelvpain-acute"
+      ]
+    },
+    {
+      "id": "q-pelvpain-dys",
+      "stem": "A 16-year-old has cramps on the first 2 days of each period, with nausea and loose stool, since her second year of periods. She takes one ibuprofen 200 mg when the pain is worst. She is not sexually active, and the abdomen is normal. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Laparoscopy"
+        },
+        {
+          "key": "B",
+          "text": "Bimanual examination and CA-125"
+        },
+        {
+          "key": "C",
+          "text": "Tramadol for the first 2 days"
+        },
+        {
+          "key": "D",
+          "text": "Ibuprofen 400 mg every 8 hours by the clock, from the day before the bleed, and review after 3 cycles"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Endometriosis is often missed in girls.",
+          "B": "A full work-up feels thorough.",
+          "C": "A stronger drug seems the answer when one tablet fails."
+        },
+        "whyRight": [
+          {
+            "text": "The story is "
+          },
+          {
+            "text": "primary dysmenorrhoea",
+            "bold": true
+          },
+          {
+            "text": ", and the drug has not failed: the "
+          },
+          {
+            "text": "dose and the timing",
+            "bold": true
+          },
+          {
+            "text": " have. Block prostaglandin before it is made."
+          }
+        ],
+        "memoryCues": [
+          "Before the bleed, by the clock, three cycles.",
+          "No examination is needed in a typical teenage story."
+        ],
+        "allOptions": {
+          "A": "The story is primary, and she has not had proper treatment.",
+          "B": "Neither is needed. CA-125 does not diagnose period pain.",
+          "C": "An opioid does not touch the cause, and brings dependence and nausea.",
+          "D": "Correct: right dose, right time, fair trial. A hormone is a good alternative."
+        },
+        "references": [
+          {
+            "source": "ACOG Committee Opinion 760: dysmenorrhea and endometriosis in the adolescent"
+          },
+          {
+            "source": "Williams Gynecology 4e, Pelvic Pain (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "treatment",
+        "adolescent"
+      ],
+      "teaches": [
+        "b-pelvpain-nsaid",
+        "b-pelvpain-nsaidrules"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Did ibuprofen fail?",
+          "body": "She took a third of a proper dose, hours too late."
+        },
+        {
+          "kind": "concept",
+          "title": "Where the pain comes from",
+          "body": "Falling progesterone, prostaglandin, squeeze, no blood flow, pain."
+        },
+        {
+          "kind": "compare",
+          "title": "Late or early",
+          "body": "Late: the prostaglandin is already made. Early: less is made."
+        },
+        {
+          "kind": "recap",
+          "title": "Prescription",
+          "body": "400 mg three times a day with food, from the day before, for 2 to 3 days."
+        }
+      ]
+    },
+    {
+      "id": "q-pelvpain-carnett",
+      "stem": "A 38-year-old has had a sharp, fingertip-sized pain beside her caesarean scar for a year. It is worse when she lifts her child. Pressing there hurts more when she raises her head. Ultrasound is normal. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Local anaesthetic injection at the point"
+        },
+        {
+          "key": "B",
+          "text": "Diagnostic laparoscopy"
+        },
+        {
+          "key": "C",
+          "text": "Hysterectomy"
+        },
+        {
+          "key": "D",
+          "text": "A GnRH agonist for 3 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A year of pain after surgery suggests adhesions.",
+          "C": "Her family may be complete and the pain is low.",
+          "D": "It is a common step in pelvic pain."
+        },
+        "whyRight": [
+          {
+            "text": "Pain that "
+          },
+          {
+            "text": "rises when the abdominal muscles tighten",
+            "bold": true
+          },
+          {
+            "text": " comes from the wall: a trapped cutaneous nerve or a trigger point at the end of the scar. An injection of local anaesthetic is both test and treatment. If there were a "
+          },
+          {
+            "text": "lump that swells with periods",
+            "bold": true
+          },
+          {
+            "text": ", think of scar endometriosis."
+          }
+        ],
+        "memoryCues": [
+          "Carnett positive: the wall is at fault.",
+          "One fingertip, one nerve."
+        ],
+        "allOptions": {
+          "A": "Correct: a positive Carnett test puts the pain in the wall. Relief proves it.",
+          "B": "It looks inside the abdomen. The pain is in the wall.",
+          "C": "The uterus has nothing to do with it.",
+          "D": "The pain has no cycle."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 218: chronic pelvic pain (2020)"
+          },
+          {
+            "source": "Williams Gynecology 4e, Pelvic Pain (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "examination"
+      ],
+      "teaches": [
+        "b-pelvpain-exam"
+      ]
+    },
+    {
+      "id": "q-pelvpain-steps",
+      "stem": "A 33-year-old has had pelvic pain for 3 years. Two laparoscopies were normal. The pelvic floor is tight and tender on both sides, she sleeps badly, and codeine has stopped helping. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A third laparoscopy to divide fine adhesions"
+        },
+        {
+          "key": "B",
+          "text": "Change codeine to morphine"
+        },
+        {
+          "key": "C",
+          "text": "Pelvic floor physiotherapy with cognitive behaviour therapy, and a plan to come off codeine"
+        },
+        {
+          "key": "D",
+          "text": "Gabapentin 2,700 mg daily as the main treatment"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Something must have been missed.",
+          "B": "The drug has stopped working, so a stronger one seems logical.",
+          "D": "It is a familiar drug for chronic pain."
+        },
+        "whyRight": [
+          {
+            "text": "The examination has found a source: "
+          },
+          {
+            "text": "the pelvic floor",
+            "bold": true
+          },
+          {
+            "text": ". Physiotherapy with psychological treatment, sleep and a slow withdrawal of codeine fits the cause."
+          }
+        ],
+        "memoryCues": [
+          "Normal laparoscopy: put a finger on the muscle.",
+          "Function first, score second."
+        ],
+        "allOptions": {
+          "A": "Dividing adhesions does not help chronic pain and risks the bowel.",
+          "B": "More opioid brings more tolerance, not more function.",
+          "C": "Correct: it treats the muscle, the sleep and the sensitised system.",
+          "D": "No better than placebo in GaPP2 for this group."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 218: chronic pelvic pain (2020)"
+          },
+          {
+            "source": "GaPP2 trial, Lancet 2020;396:909-917"
+          },
+          {
+            "source": "Williams Gynecology 4e, Pelvic Pain (background reading)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "treatment"
+      ],
+      "teaches": [
+        "b-pelvpain-steps"
+      ]
+    },
+    {
+      "id": "q-pelvpain-bps",
+      "stem": "A 35-year-old has had 5 months of bladder pressure that builds as the bladder fills and eases when she passes urine, 16 times a day. Four cultures were sterile, and there is no blood in the urine. She has had five courses of antibiotics. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low-dose nitrofurantoin for 6 months"
+        },
+        {
+          "key": "B",
+          "text": "Kegel exercises, 50 a day"
+        },
+        {
+          "key": "C",
+          "text": "Oral prednisolone"
+        },
+        {
+          "key": "D",
+          "text": "Explain bladder pain syndrome; food triggers, timed voiding, hands-on pelvic floor therapy, and amitriptyline 10 mg at night if needed"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It feels like cystitis, and prophylaxis stops cystitis.",
+          "B": "Pelvic floor exercise is good for so many bladder problems.",
+          "C": "The old name, interstitial cystitis, suggests inflammation."
+        },
+        "whyRight": [
+          {
+            "text": "Pain with filling, relief on emptying and "
+          },
+          {
+            "text": "sterile urine for more than 6 weeks",
+            "bold": true
+          },
+          {
+            "text": " make bladder pain syndrome. Start with explanation, behaviour and pelvic floor release. Amitriptyline is a reasonable first tablet."
+          }
+        ],
+        "memoryCues": [
+          "Fills and hurts, empties and eases.",
+          "Sterile urine: stop the antibiotics."
+        ],
+        "allOptions": {
+          "A": "Cultures are sterile. AUA advises against long antibiotic courses here.",
+          "B": "They tighten a pelvic floor that is already tight.",
+          "C": "Long-term steroid tablets are not advised.",
+          "D": "Correct: more than 6 weeks, sterile urine, pain with filling."
+        },
+        "references": [
+          {
+            "source": "AUA guideline: interstitial cystitis/bladder pain syndrome (2022)"
+          },
+          {
+            "source": "Williams Gynecology 4e, Pelvic Pain (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bladder"
+      ],
+      "teaches": [
+        "b-pelvpain-bps"
+      ]
+    },
+    {
+      "id": "q-pelvpain-vaginismus",
+      "stem": "A couple, married for 14 months, have never managed intercourse. Each attempt brings burning and a tight \"wall\". She draws back when you approach with one finger, and the vulva looks normal. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hymenectomy under anaesthesia"
+        },
+        {
+          "key": "B",
+          "text": "Education, pelvic floor release and graded dilators in her own hands, with sex therapy"
+        },
+        {
+          "key": "C",
+          "text": "Clomiphene and timed intercourse"
+        },
+        {
+          "key": "D",
+          "text": "Alcohol or a sedative before sex"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A \"wall\" sounds like a thick hymen.",
+          "C": "The families may be asking about a baby.",
+          "D": "Relaxation sounds like the answer."
+        },
+        "whyRight": [
+          {
+            "text": "This is "
+          },
+          {
+            "text": "vaginismus",
+            "bold": true
+          },
+          {
+            "text": ". Success comes from control: she learns to release the muscle and moves up through dilator sizes herself. Stop attempts at penetration while she learns."
+          }
+        ],
+        "memoryCues": [
+          "Her hands, her pace.",
+          "The muscle is the wall, not the hymen."
+        ],
+        "allOptions": {
+          "A": "The hymen is not the obstacle, and force deepens the fear.",
+          "B": "Correct: it breaks the circle of pain, fear and spasm.",
+          "C": "There is no intercourse to time.",
+          "D": "It takes away consent and teaches nothing."
+        },
+        "references": [
+          {
+            "source": "Williams Gynecology 4e, Pelvic Pain (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sexual health"
+      ],
+      "teaches": [
+        "b-pelvpain-vag",
+        "b-pelvpain-vagrx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pelvpain-hcg",
+      "front": "First test in any woman of reproductive age with acute pelvic pain",
+      "back": "hCG.",
+      "sourceBlockId": "b-pelvpain-start",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pelvpain-tors",
+      "front": "Does normal Doppler flow exclude torsion?",
+      "back": [
+        {
+          "text": "No.",
+          "bold": true
+        },
+        {
+          "text": " The ovary has two arteries. Go by the story and operate."
+        }
+      ],
+      "sourceBlockId": "b-pelvpain-acute",
+      "kind": "manual",
+      "sourcePart": "r-tors"
+    },
+    {
+      "id": "c-pelvpain-when",
+      "front": "When does primary dysmenorrhoea start?",
+      "back": "6 to 12 months after the first period, when cycles ovulate.",
+      "sourceBlockId": "b-pelvpain-dystypes",
+      "kind": "manual",
+      "sourcePart": "r-start"
+    },
+    {
+      "id": "c-pelvpain-pg",
+      "front": "Which prostaglandin causes primary dysmenorrhoea?",
+      "back": "Prostaglandin F2-alpha from the endometrium as progesterone falls.",
+      "sourceBlockId": "b-pelvpain-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pelvpain-ibu",
+      "front": "Ibuprofen for period pain: dose and maximum",
+      "back": "400 mg every 6 to 8 hours, from the day before or first sign; maximum 2,400 mg a day on prescription.",
+      "sourceBlockId": "b-pelvpain-nsaid",
+      "kind": "manual",
+      "sourcePart": "r-ibu"
+    },
+    {
+      "id": "c-pelvpain-nap",
+      "front": "Naproxen for period pain: dose and maximum",
+      "back": "500 mg, then 250 mg every 6 to 8 hours; 1,250 mg on day 1, then 1,000 mg a day.",
+      "sourceBlockId": "b-pelvpain-nsaid",
+      "kind": "manual",
+      "sourcePart": "r-nap"
+    },
+    {
+      "id": "c-pelvpain-6m",
+      "front": "NSAID and hormone have failed for 3 to 6 months. What next?",
+      "back": [
+        {
+          "text": "Look for a secondary cause, above all "
+        },
+        {
+          "text": "endometriosis",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "sourceBlockId": "b-pelvpain-dystrap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pelvpain-def",
+      "front": "Chronic pelvic pain: how long?",
+      "back": [
+        {
+          "text": "More than "
+        },
+        {
+          "text": "6 months",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "sourceBlockId": "b-pelvpain-cdef",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pelvpain-carn",
+      "front": "What does a positive Carnett test mean?",
+      "back": [
+        {
+          "text": "Pain worse with tensed muscles comes from the "
+        },
+        {
+          "text": "abdominal wall",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "sourceBlockId": "b-pelvpain-exam",
+      "kind": "manual",
+      "sourcePart": "r-carnett"
+    },
+    {
+      "id": "c-pelvpain-gapp",
+      "front": "What did GaPP2 show?",
+      "back": "Gabapentin was no better than placebo for chronic pelvic pain without a visible cause.",
+      "sourceBlockId": "b-pelvpain-gaba",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pelvpain-bpsdef",
+      "front": "Bladder pain syndrome: time and urine",
+      "back": [
+        {
+          "text": "More than 6 weeks",
+          "bold": true
+        },
+        {
+          "text": ", with no infection or other cause."
+        }
+      ],
+      "sourceBlockId": "b-pelvpain-bps",
+      "kind": "manual",
+      "sourcePart": "r-b1"
+    },
+    {
+      "id": "c-pelvpain-pps",
+      "front": "Eye risk of pentosan polysulfate",
+      "back": [
+        {
+          "text": "Pigmentary "
+        },
+        {
+          "text": "maculopathy",
+          "bold": true
+        },
+        {
+          "text": ": retinal examination before and during treatment."
+        }
+      ],
+      "sourceBlockId": "b-pelvpain-bps",
+      "kind": "manual",
+      "sourcePart": "r-b5"
+    },
+    {
+      "id": "c-pelvpain-rome",
+      "front": "Rome IV: how often is the pain in IBS?",
+      "back": "At least 1 day a week for 3 months, with two bowel links.",
+      "sourceBlockId": "b-pelvpain-ibs",
+      "kind": "manual",
+      "sourcePart": "r-i1"
+    },
+    {
+      "id": "c-pelvpain-vein",
+      "front": "Pelvic venous pain: pattern and vein size",
+      "back": "Worse standing and after sex, better lying down; ovarian vein about 6 mm or more with reflux.",
+      "sourceBlockId": "b-pelvpain-pcs",
+      "kind": "manual",
+      "sourcePart": "r-p3"
+    },
+    {
+      "id": "c-pelvpain-kegel",
+      "front": "Kegel exercises for a tight, painful pelvic floor?",
+      "back": [
+        {
+          "text": "No.",
+          "bold": true
+        },
+        {
+          "text": " It needs release, not strength."
+        }
+      ],
+      "sourceBlockId": "b-pelvpain-myo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pelvpain-vagcard",
+      "front": "First-line care of vaginismus",
+      "back": "Education, pelvic floor release, graded dilators in her own hands, sex or cognitive behaviour therapy.",
+      "sourceBlockId": "b-pelvpain-vagrx",
+      "kind": "manual",
+      "sourcePart": "i-v3"
+    }
+  ]
+}

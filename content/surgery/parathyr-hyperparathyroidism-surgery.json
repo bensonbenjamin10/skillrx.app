@@ -1,0 +1,1589 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "parathyr-hyperparathyroidism-surgery",
+    "title": "Hyperparathyroidism: indications, localisation and parathyroidectomy",
+    "book": "bailey-love-28e",
+    "chapter": 56,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 29
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 24
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Parathyroidectomy",
+      "Parathyroid adenoma",
+      "PHPT",
+      "Tertiary hyperparathyroidism",
+      "Hungry bone syndrome",
+      "Miami criterion",
+      "Intraoperative PTH",
+      "Parathyroid carcinoma",
+      "Sestamibi scan",
+      "MEN1 parathyroid surgery"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Fifth International Workshop: primary hyperparathyroidism (2022)",
+      "AAES guidelines: parathyroidectomy for primary hyperparathyroidism (2016)",
+      "NICE NG132: primary hyperparathyroidism (2019)",
+      "KDIGO: CKD mineral and bone disorder (2017)",
+      "MEN1: recommendations and guidelines, Lancet Diabetes Endocrinol (2025)",
+      "Society for Endocrinology: acute hypocalcaemia in adults"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "reviewModel": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T17:45:00+05:30"
+  },
+  "warmup": [
+    "q-ph-who",
+    "q-ph-hungry"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ph-anat",
+      "level": 1,
+      "text": "Where the glands hide, and what makes them overwork",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ph-embryo",
+      "content": [
+        {
+          "text": "Embryology explains the search. The "
+        },
+        {
+          "text": "superior",
+          "bold": true
+        },
+        {
+          "text": " glands come from the "
+        },
+        {
+          "text": "fourth",
+          "bold": true
+        },
+        {
+          "text": " pharyngeal pouch and travel a short way, so they are constant: behind the upper half of the thyroid lobe, close to where the recurrent laryngeal nerve enters the larynx. The "
+        },
+        {
+          "text": "inferior",
+          "bold": true
+        },
+        {
+          "text": " glands come from the "
+        },
+        {
+          "text": "third",
+          "bold": true
+        },
+        {
+          "text": " pouch with the thymus and travel far, so they can stop anywhere from the angle of the jaw to the pericardium. Remember that the pouches cross over: the lower gland has the higher pouch."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ph-gland",
+      "content": "A normal gland is tan or caramel coloured, flat, about the size of a lentil and weighs 30 to 50 mg. In the classic autopsy series 84% of people had four glands, 13% had more than four (the extra one most often in the thymus) and 3% had only three to be found. Both glands on a side usually live on the inferior thyroid artery. The superior gland lies deep to (behind) the plane of the recurrent nerve; the inferior lies in front of it."
+    },
+    {
+      "type": "table",
+      "id": "b-ph-ectopic",
+      "caption": "Where a missing gland is found",
+      "rowHeaders": true,
+      "columns": [
+        "Missing gland",
+        "Look here, in this order"
+      ],
+      "rows": [
+        {
+          "id": "r-sup",
+          "cells": [
+            [
+              {
+                "text": "Superior",
+                "bold": true
+              },
+              {
+                "text": " adenoma"
+              }
+            ],
+            "Behind the upper pole; in the tracheo-oesophageal groove; behind the oesophagus; down into the posterior mediastinum. A big one slides down under its own weight and may lie below the inferior gland"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            [
+              {
+                "text": "Inferior",
+                "bold": true
+              },
+              {
+                "text": " adenoma"
+              }
+            ],
+            "Around the lower pole; the thyrothymic ligament; the thymus and anterior mediastinum; high in the carotid sheath (undescended)"
+          ]
+        },
+        {
+          "id": "r-either",
+          "cells": [
+            "Either",
+            "Inside the thyroid lobe, under its capsule or in its substance"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ph-normal",
+      "content": "Count what you see. Four normal glands and a high PTH mean a fifth gland. Three normal glands mean the fourth is the culprit, and its type (upper or lower) tells you where to look."
+    },
+    {
+      "type": "table",
+      "id": "b-ph-types",
+      "caption": "Three kinds of hyperparathyroidism",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Glands",
+        "Calcium",
+        "PTH",
+        "Phosphate"
+      ],
+      "rows": [
+        {
+          "id": "r-prim",
+          "cells": [
+            [
+              {
+                "text": "Primary",
+                "bold": true
+              }
+            ],
+            "One adenoma in about 80 to 85%; several glands in 10 to 15%; cancer in under 1%",
+            "High",
+            "High, or normal when it should be low",
+            "Low or low-normal"
+          ]
+        },
+        {
+          "id": "r-sec",
+          "cells": [
+            [
+              {
+                "text": "Secondary",
+                "bold": true
+              }
+            ],
+            "All four enlarge to answer a low calcium: kidney failure, vitamin D deficiency, malabsorption",
+            "Low or normal",
+            "High",
+            "High in kidney failure; low in vitamin D deficiency"
+          ]
+        },
+        {
+          "id": "r-tert",
+          "cells": [
+            [
+              {
+                "text": "Tertiary",
+                "bold": true
+              }
+            ],
+            "Glands driven for years now work on their own, typically after a kidney transplant",
+            "High",
+            "High",
+            "Often low once a transplanted kidney works"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ph-ectopic",
+      "questionId": "q-ph-ectopic"
+    },
+    {
+      "type": "heading",
+      "id": "h-ph-who",
+      "level": 1,
+      "text": "Who needs an operation",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ph-dx",
+      "content": [
+        {
+          "text": "The diagnosis is made in the laboratory: raised albumin-adjusted calcium with a PTH that is high or not suppressed, on two occasions. Before listing the patient, measure vitamin D, creatinine and eGFR, and urine calcium. "
+        },
+        {
+          "text": "Familial hypocalciuric hypercalcaemia",
+          "bold": true
+        },
+        {
+          "text": " looks the same on blood tests, but the kidney holds calcium: a calcium to creatinine clearance ratio "
+        },
+        {
+          "text": "under 0.01",
+          "bold": true
+        },
+        {
+          "text": " suggests it, and parathyroid surgery does not help. Between 0.01 and 0.02 the two overlap, so test the CASR gene. Vitamin D deficiency, kidney failure and thiazides make the ratio falsely low. Thiazides and lithium also raise calcium. If calcium stays normal with a high PTH, first treat the causes of secondary disease (low vitamin D, kidney disease, poor absorption); what is left is normocalcaemic primary disease, and it needs a specialist opinion before surgery."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ph-signs",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-bone",
+          "text": "Bone: pain, fragility fracture, osteoporosis worst at the distal third of the radius, brown tumours, subperiosteal erosion of the phalanges."
+        },
+        {
+          "id": "i-stone",
+          "text": "Kidney: stones, nephrocalcinosis, polyuria, falling eGFR."
+        },
+        {
+          "id": "i-gut",
+          "text": "Abdomen: constipation, pancreatitis, peptic ulcer."
+        },
+        {
+          "id": "i-mind",
+          "text": "Mind and muscle: fatigue, low mood, poor memory, weak thighs."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ph-who",
+      "content": [
+        {
+          "text": "Operate on every patient with symptoms: stones, fracture, bone disease, pancreatitis, or clear symptoms of high calcium. Nothing else cures. In a patient "
+        },
+        {
+          "text": "without",
+          "bold": true
+        },
+        {
+          "text": " symptoms any one of the criteria below is enough. A fit patient who meets none may still choose surgery."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ph-criteria",
+      "caption": "Surgery without symptoms: Fifth International Workshop, 2022",
+      "rowHeaders": true,
+      "columns": [
+        "Domain",
+        "Criterion (any one)"
+      ],
+      "rows": [
+        {
+          "id": "r-ca",
+          "cells": [
+            "Calcium",
+            [
+              {
+                "text": "More than "
+              },
+              {
+                "text": "1 mg/dL (0.25 mmol/L)",
+                "bold": true
+              },
+              {
+                "text": " above the upper limit of normal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bone",
+          "cells": [
+            "Skeleton",
+            [
+              {
+                "text": "T-score "
+              },
+              {
+                "text": "-2.5 or lower",
+                "bold": true
+              },
+              {
+                "text": " at spine, hip, femoral neck or distal third of the radius; or a vertebral fracture on imaging"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-kid",
+          "cells": [
+            "Kidney",
+            [
+              {
+                "text": "eGFR "
+              },
+              {
+                "text": "below 60",
+                "bold": true
+              },
+              {
+                "text": "; stone or nephrocalcinosis on imaging; urine calcium above 250 mg a day in women or 300 mg a day in men"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-age",
+          "cells": [
+            "Age",
+            [
+              {
+                "text": "Under 50",
+                "bold": true
+              },
+              {
+                "text": " years"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ph-nice",
+      "content": "NICE (2019) uses a simpler rule: refer for surgery if there are symptoms, end-organ disease (stones, fragility fracture or osteoporosis), or an adjusted calcium of 2.85 mmol/L (11.4 mg/dL) or more. In pregnancy, a high calcium endangers the fetus; when surgery is needed, the second trimester is the safest time."
+    },
+    {
+      "type": "question",
+      "id": "b-q-ph-who",
+      "questionId": "q-ph-who"
+    },
+    {
+      "type": "trap",
+      "id": "b-ph-scan-trap",
+      "title": "Where people go wrong: the scan that makes the decision",
+      "content": [
+        {
+          "text": "A negative scan does not undo the diagnosis, and a positive one does not make it. Imaging is ordered "
+        },
+        {
+          "text": "after",
+          "bold": true
+        },
+        {
+          "text": " the decision to operate, only to choose the side and the size of the operation. Sending a patient away because the sestamibi was clear is a common and costly error: small adenomas and four-gland disease are the ones scans miss."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ph-india",
+      "content": "In the Indian PHPT Registry (464 patients, 2018) the mean age was about 41 and about 95% had symptoms, with bone disease in over half and stones in about a third. Adenomas are larger and vitamin D deficiency is common. Three habits follow. Test calcium in a young adult with a stone, pancreatitis, or a lytic bone lesion, before a brown tumour is curetted as a giant cell tumour. Replace vitamin D before surgery, with calcium checked. Expect hungry bone, and do not send a patient with bone disease home on day one.",
+      "sources": [
+        "Bhadada SK et al, Indian PHPT Registry, J Bone Miner Metab 2018"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ph-nonop",
+      "content": "When surgery is refused or unsafe: keep drinking, keep a normal calcium diet, stop thiazides, keep vitamin D replete. Cinacalcet lowers calcium but does not protect bone; a bisphosphonate or denosumab protects bone but barely changes calcium. Check calcium and eGFR yearly and bone density every 1 to 2 years."
+    },
+    {
+      "type": "question",
+      "id": "b-q-ph-fhh",
+      "questionId": "q-ph-fhh"
+    },
+    {
+      "type": "heading",
+      "id": "h-ph-op",
+      "level": 1,
+      "text": "Finding the gland and taking it out",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-ph-loc",
+      "caption": "Localisation before surgery",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "What it gives",
+        "Weakness"
+      ],
+      "rows": [
+        {
+          "id": "r-us",
+          "cells": [
+            [
+              {
+                "text": "Ultrasound",
+                "bold": true
+              },
+              {
+                "text": " by a neck expert"
+              }
+            ],
+            "First test. Cheap, shows the thyroid as well, can guide a needle washout for PTH",
+            "Blind behind the trachea and in the chest"
+          ]
+        },
+        {
+          "id": "r-mibi",
+          "cells": [
+            [
+              {
+                "text": "99mTc-sestamibi",
+                "bold": true
+              },
+              {
+                "text": " with SPECT/CT"
+              }
+            ],
+            "Adenoma keeps tracer after the thyroid has cleared it; finds ectopic glands",
+            "Misses small glands and hyperplasia; thyroid nodules mislead"
+          ]
+        },
+        {
+          "id": "r-4dct",
+          "cells": [
+            [
+              {
+                "text": "4D-CT",
+                "bold": true
+              }
+            ],
+            "Adenoma brightens early and washes out; superb road map, good for redo surgery",
+            "Radiation to the thyroid"
+          ]
+        },
+        {
+          "id": "r-pet",
+          "cells": [
+            [
+              {
+                "text": "18F-fluorocholine PET/CT",
+                "bold": true
+              }
+            ],
+            "Most sensitive in recent series; used when the others disagree or are negative",
+            "Cost and access"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ph-mibi",
+      "kind": "scan",
+      "asset": {
+        "sha256": "9bcf726b93ead4e96e980ce3bd3d071485c9c568eaa50758b7135338169686a7",
+        "width": 750,
+        "height": 733
+      },
+      "alt": "Three colour nuclear medicine images of the neck and chest labelled A, B and C. In each, an arrow points to a small round hot focus in the midline of the chest, well below the thyroid. It is faint in A and bright in B and C.",
+      "caption": "A gland that never stopped descending: sestamibi collects at one spot behind the sternum (arrows) and stays there on the late image (C). A neck operation alone would have missed it.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Sestamibi images of an ectopic mediastinal parathyroid gland (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13086919/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Cureus 2026;18(4):e107144, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-ph-choice",
+      "caption": "Which operation",
+      "rowHeaders": true,
+      "columns": [
+        "Operation",
+        "When",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-foc",
+          "cells": [
+            [
+              {
+                "text": "Focused",
+                "bold": true
+              },
+              {
+                "text": " (one gland, 2 to 3 cm cut)"
+              }
+            ],
+            "One adenoma, seen on the same spot by two scans; no family history, no lithium, no goitre needing surgery",
+            "Day case, less early low calcium. Needs intraoperative PTH or very sound imaging"
+          ]
+        },
+        {
+          "id": "r-bne",
+          "cells": [
+            [
+              {
+                "text": "Bilateral exploration",
+                "bold": true
+              },
+              {
+                "text": " (all four glands seen)"
+              }
+            ],
+            "Scans negative or in conflict, multigland disease, MEN or family history, lithium, PTH that does not fall",
+            "The standard against which others are judged; cure above 95% in expert hands"
+          ]
+        },
+        {
+          "id": "r-sub",
+          "cells": [
+            [
+              {
+                "text": "Subtotal",
+                "bold": true
+              },
+              {
+                "text": " (three and a half glands)"
+              }
+            ],
+            "MEN1, four-gland hyperplasia, renal disease",
+            "Leave the most normal-looking gland, about 50 mg, with a good vessel, marked with a clip"
+          ]
+        },
+        {
+          "id": "r-tot",
+          "cells": [
+            [
+              {
+                "text": "Total with autotransplant",
+                "bold": true
+              }
+            ],
+            "Renal disease, some MEN1",
+            "Pieces of gland go into a forearm pocket; early low calcium is certain"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ph-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "s-pos",
+          "text": "Head-up, neck extended. Mark the skin under ultrasound. For the focused approach cut 2 to 3 cm over the gland, or enter lateral to the strap muscles."
+        },
+        {
+          "id": "s-plane",
+          "text": "Lift the lobe medially and enter the space between it and the carotid sheath. Find the inferior thyroid artery and the recurrent nerve; the nerve is the map."
+        },
+        {
+          "id": "s-find",
+          "text": "Look for the gland in its fat. A dry field matters: blood stains everything the colour of a parathyroid."
+        },
+        {
+          "id": "s-out",
+          "text": "Lift the adenoma by its fat, never by its capsule. A torn capsule seeds cells (parathyromatosis). Clip the pedicle on the gland, away from the nerve."
+        },
+        {
+          "id": "s-pth",
+          "text": "Take blood for PTH; wait for the result before closing."
+        },
+        {
+          "id": "s-prove",
+          "text": "Frozen section or PTH in a needle washout proves that the tissue is parathyroid. It cannot reliably tell adenoma from hyperplasia; that needs a look at a second gland."
+        },
+        {
+          "id": "s-close",
+          "text": "Close loosely. Watch the neck: haematoma is rare and kills in the same way as after thyroidectomy. Warn beforehand of nerve injury (hoarse voice), low calcium, and a failed operation."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ph-choice",
+      "questionId": "q-ph-choice"
+    },
+    {
+      "type": "text",
+      "id": "b-ph-iopth",
+      "content": [
+        {
+          "text": "Intraoperative PTH",
+          "bold": true
+        },
+        {
+          "text": " works because PTH has a half-life of 3 to 5 minutes. Take a sample before the cut and another just before the gland is clipped. The "
+        },
+        {
+          "text": "Miami criterion",
+          "bold": true
+        },
+        {
+          "text": " for cure is a fall of "
+        },
+        {
+          "text": "more than 50% from the higher of these at 10 minutes",
+          "bold": true
+        },
+        {
+          "text": " after removal. Adding \"and into the normal range\" makes the test stricter. If PTH does not fall, first repeat it at 15 to 20 minutes, because handling the gland can push PTH up; if it is still high, explore the other glands."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ph-alg",
+      "title": "Proven primary hyperparathyroidism, listed for surgery",
+      "nodes": [
+        {
+          "id": "n1",
+          "text": "Family history, MEN, lithium, or previous neck surgery?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Bilateral exploration, planned with genetics. Redo surgery: fluorocholine PET or 4D-CT first, in an expert unit."
+            },
+            {
+              "label": "No",
+              "to": "n2"
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "text": "Do ultrasound and a second scan show one gland on the same spot?",
+          "branches": [
+            {
+              "label": "No, or negative",
+              "outcome": "Third-line scan if available. If still negative, bilateral exploration by an experienced surgeon."
+            },
+            {
+              "label": "Yes",
+              "to": "n3"
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "text": "Focused removal. Has PTH fallen by more than 50% at 10 minutes?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Close. Check calcium next day and at 6 months."
+            },
+            {
+              "label": "No",
+              "outcome": "Repeat at 15 to 20 minutes. Still high: explore the other three glands."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ph-missing",
+      "title": "Where people go wrong: the empty neck",
+      "content": "No adenoma is found, and the surgeon starts removing normal glands to be safe. That leaves the disease and adds hypoparathyroidism. Identify each normal gland, leave it, and work out which gland is missing. Then search its own route: for a superior gland, behind the oesophagus; for an inferior gland, the thymus through the neck, the carotid sheath, then the thyroid lobe on that side. Do not split the sternum at the first operation. Close, scan again, and return with a plan."
+    },
+    {
+      "type": "question",
+      "id": "b-q-ph-iopth",
+      "questionId": "q-ph-iopth"
+    },
+    {
+      "type": "heading",
+      "id": "h-ph-after",
+      "level": 1,
+      "text": "After the operation: hungry bone, and the failed neck",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ph-hungry",
+      "content": [
+        {
+          "text": "Calcium reaches its lowest at 2 to 4 days. A mild dip is common and needs oral calcium for a week or two. "
+        },
+        {
+          "text": "Hungry bone syndrome",
+          "bold": true
+        },
+        {
+          "text": " is deeper and longer: calcium stays low beyond day 4, with low phosphate, low magnesium and a high alkaline phosphatase, because starved bone pulls in mineral. Expect it with a high alkaline phosphatase, brown tumours, a large adenoma, low vitamin D, or kidney failure. Low phosphate with a normal or high PTH separates it from hypoparathyroidism, where phosphate is high."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ph-hrx",
+      "caption": "Treating low calcium after parathyroidectomy",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-sym",
+          "cells": [
+            "Tetany, long QT, or adjusted calcium below 7.6 mg/dL (1.9 mmol/L)",
+            [
+              {
+                "text": "10 to 20 mL of 10% "
+              },
+              {
+                "text": "calcium gluconate",
+                "bold": true
+              },
+              {
+                "text": " in 50 to 100 mL of 5% dextrose IV over 10 minutes with ECG monitoring; repeat until symptoms go"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "To keep it up",
+            "100 mL of 10% calcium gluconate in 1 L of saline or dextrose at 50 to 100 mL an hour, adjusted to calcium. A central line if it will run for days"
+          ]
+        },
+        {
+          "id": "r-oral",
+          "cells": [
+            "From the first day",
+            [
+              {
+                "text": "Oral elemental calcium 3 to 4 g a day in divided doses, and "
+              },
+              {
+                "text": "calcitriol 2 to 4 micrograms a day",
+                "bold": true
+              },
+              {
+                "text": " in established hungry bone; far more than after thyroidectomy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mg",
+          "cells": [
+            "Not responding",
+            "Correct magnesium. Do not chase the low phosphate unless it is severe: it binds the calcium you are giving"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ph-pearl-hungry",
+      "content": "The risk of hungry bone is written on the preoperative form: high alkaline phosphatase, low vitamin D, bone lesions. See those three together, and book the bed, the calcitriol and the calcium before the knife."
+    },
+    {
+      "type": "question",
+      "id": "b-q-ph-hungry",
+      "questionId": "q-ph-hungry"
+    },
+    {
+      "type": "text",
+      "id": "b-ph-fail",
+      "content": [
+        {
+          "text": "Cure",
+          "bold": true
+        },
+        {
+          "text": " is a normal calcium at 6 months. High calcium within 6 months is "
+        },
+        {
+          "text": "persistent",
+          "bold": true
+        },
+        {
+          "text": " disease, usually a missed gland or unrecognised multigland disease. High calcium after a normal spell of more than 6 months is "
+        },
+        {
+          "text": "recurrent",
+          "bold": true
+        },
+        {
+          "text": " disease: think of MEN1, spilt cells or cancer. Before any redo, prove the diagnosis again, exclude familial hypocalciuric hypercalcaemia, read the first operation note and histology, look at both cords, and get two scans that agree. Selective venous sampling is the last resort."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ph-special",
+      "level": 1,
+      "text": "Crisis, renal disease, MEN and cancer",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ph-crisis",
+      "content": [
+        {
+          "text": "Parathyroid crisis",
+          "bold": true
+        },
+        {
+          "text": ": calcium usually above 14 mg/dL with confusion, vomiting, dehydration or kidney injury. Give 0.9% saline first, about 200 to 300 mL an hour adjusted to urine output, then calcitonin 4 IU/kg every 12 hours for the first two days. Cinacalcet helps. Zoledronic acid 4 mg acts from day 2 to 4, but it deepens the fall after surgery, so keep it for when surgery must wait. Localise and operate within days, once the volume is restored and the heart is safe. No furosemide until the volume is restored."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ph-men",
+      "content": [
+        {
+          "text": "MEN1",
+          "bold": true
+        },
+        {
+          "text": ": every gland is diseased, usually by the 20s. The 2025 guideline advises subtotal parathyroidectomy (3 to 3.5 glands) with "
+        },
+        {
+          "text": "removal of the thymus through the neck",
+          "bold": true
+        },
+        {
+          "text": "; one-sided clearance suits only selected cases. If a gastrinoma is present, fixing the calcium lowers gastrin and acid. "
+        },
+        {
+          "text": "MEN2A",
+          "bold": true
+        },
+        {
+          "text": ": disease is mild; remove only enlarged glands, usually during the thyroidectomy, after a "
+        },
+        {
+          "text": "phaeochromocytoma has been excluded",
+          "bold": true
+        },
+        {
+          "text": ". Test for genes when the patient is under 30, has several glands involved, a family history, or cancer."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ph-cancer",
+      "content": [
+        {
+          "text": "Parathyroid cancer",
+          "bold": true
+        },
+        {
+          "text": " is under 1%. Suspect it when calcium is above 14 mg/dL, PTH is many times normal, the lump can be felt, or bone and kidney disease come together. At operation the gland is grey-white, hard and stuck. Do not peel it off and do not biopsy it: take it "
+        },
+        {
+          "text": "en bloc with the thyroid lobe",
+          "bold": true
+        },
+        {
+          "text": " and any stuck tissue, with central nodes if enlarged. Test for CDC73. Recurrence is common (30 to 60% in many series), often years later, and is treated by surgery again. Cinacalcet controls calcium, which is what kills. Radiotherapy and chemotherapy do little. The AJCC system defines T, N and M but gives no stage groups."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ph-shell",
+      "title": "Where people go wrong: shelling out a stuck gland",
+      "content": "The gland is hard and will not lift off the thyroid, so it is dissected out piece by piece. The capsule tears, and a curable cancer becomes neck disease for life. Stuck, hard and pale means cancer until proved otherwise: stop, widen the field, and take the lobe with it. Frozen section will not settle the question; the look of the gland should."
+    },
+    {
+      "type": "table",
+      "id": "b-ph-renal",
+      "caption": "Surgery in kidney disease",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Secondary, on dialysis",
+        "Tertiary, after a transplant"
+      ],
+      "rows": [
+        {
+          "id": "r-first",
+          "cells": [
+            "First treatment",
+            "Phosphate control, vitamin D analogues, a calcimimetic (KDIGO)",
+            "Wait and recheck: many settle in the first year. Cinacalcet for high calcium"
+          ]
+        },
+        {
+          "id": "r-when",
+          "cells": [
+            "Operate when",
+            "PTH stays very high despite drugs, with high calcium or phosphate, bone pain or fracture, itching, or calciphylaxis. KDIGO (2017) gives no single figure; the older US K/DOQI guideline used above 800 pg/mL, the Japanese guideline above 500",
+            "Calcium still high at about 12 months, or earlier if severe, with bone loss, stones or a falling graft"
+          ]
+        },
+        {
+          "id": "r-what",
+          "cells": [
+            "Operation",
+            "Subtotal, or total with forearm autotransplant, plus the thymus through the neck. Total without a graft only if no transplant is planned",
+            "Subtotal is usual. Too little gland left harms the graft and the patient"
+          ]
+        },
+        {
+          "id": "r-care",
+          "cells": [
+            "Afterwards",
+            "Severe hungry bone is common: planned IV calcium and calcitriol, calcium checks every 4 to 6 hours for the first 2 to 3 days, dialysis with a high-calcium bath",
+            "Watch creatinine as well as calcium"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ph-cancer",
+      "questionId": "q-ph-cancer"
+    },
+    {
+      "type": "summary",
+      "id": "b-ph-summary",
+      "points": [
+        {
+          "id": "p-anat",
+          "text": "Superior gland: fourth pouch, constant, behind the nerve. Inferior: third pouch with the thymus, wanders, in front of the nerve."
+        },
+        {
+          "id": "p-dx",
+          "text": "Diagnose by calcium and PTH, exclude familial hypocalciuric hypercalcaemia, and only then scan."
+        },
+        {
+          "id": "p-who",
+          "text": "Operate for symptoms, or calcium 1 mg/dL above normal, T-score -2.5, vertebral fracture, eGFR under 60, stones, high urine calcium, age under 50."
+        },
+        {
+          "id": "p-op",
+          "text": "Two scans agree: focused operation with PTH falling over 50% at 10 minutes. Otherwise see all four glands."
+        },
+        {
+          "id": "p-miss",
+          "text": "Missing superior: behind the oesophagus. Missing inferior: thymus."
+        },
+        {
+          "id": "p-hungry",
+          "text": "Hungry bone: low calcium with low phosphate past day 4. IV calcium gluconate, calcitriol 2 to 4 micrograms a day, magnesium."
+        },
+        {
+          "id": "p-ren",
+          "text": "Renal: subtotal, or total with autotransplant. After a transplant, wait about a year unless severe."
+        },
+        {
+          "id": "p-ca",
+          "text": "Hard, pale, stuck gland: en bloc with the thyroid lobe."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ph-ectopic",
+      "stem": "A man with primary hyperparathyroidism has a neck exploration. Both superior glands and the left inferior gland are normal. No gland is found near the right lower pole. Where do you look next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Behind the oesophagus"
+        },
+        {
+          "key": "B",
+          "text": "The thyrothymic ligament and thymus"
+        },
+        {
+          "key": "C",
+          "text": "Through a median sternotomy into the aortopulmonary window"
+        },
+        {
+          "key": "D",
+          "text": "The submandibular triangle"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the classic hiding place, but for a superior gland, and both superiors are accounted for.",
+          "C": "Some glands do lie there, but the thymus can be reached through the neck first, and a sternotomy is planned only after a scan.",
+          "D": "An undescended gland can lie high in the carotid sheath, so a high search feels logical. It is much rarer."
+        },
+        "whyRight": "The missing gland is an inferior one. It comes from the third pouch together with the thymus, so it is most often found along the thyrothymic ligament or in the thymus, which can be drawn up through the neck incision.",
+        "memoryCues": [
+          "Inferior gland, third pouch, thymus.",
+          "Name the missing gland before you search."
+        ],
+        "allOptions": {
+          "A": "Route of a superior gland.",
+          "B": "Correct: the inferior gland travels with the thymus.",
+          "C": "Never the next step at a first operation.",
+          "D": "Rare; look after the thymus."
+        },
+        "references": [
+          {
+            "source": "AAES guidelines: parathyroidectomy for primary hyperparathyroidism (2016)"
+          },
+          {
+            "source": "Bailey & Love 28e, The parathyroid glands"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ectopic parathyroid",
+        "embryology"
+      ],
+      "teaches": [
+        "b-ph-ectopic",
+        "b-ph-embryo"
+      ]
+    },
+    {
+      "id": "q-ph-who",
+      "stem": "Which patient, all with proven primary hyperparathyroidism and no symptoms, meets a 2022 workshop criterion for surgery? The upper limit of calcium is 10.4 mg/dL.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Age 62, calcium 10.9, eGFR 82, T-score -1.8, clear renal ultrasound"
+        },
+        {
+          "key": "B",
+          "text": "Age 70, calcium 11.0, eGFR 71, T-score -2.1, clear renal ultrasound"
+        },
+        {
+          "key": "C",
+          "text": "Age 58, calcium 10.8, eGFR 88, T-score -1.0, nephrocalcinosis on ultrasound"
+        },
+        {
+          "key": "D",
+          "text": "Age 55, calcium 11.2, eGFR 65, T-score -2.0, urine calcium 180 mg a day"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The calcium is raised, but by only 0.5 mg/dL; more than 1 mg/dL is needed.",
+          "B": "Osteopenia looks alarming at 70, but the cut-off is -2.5.",
+          "D": "Everything is close to a limit, which feels like enough. None is crossed."
+        },
+        "whyRight": "Kidney stones or nephrocalcinosis on imaging meet the kidney criterion even with no symptoms. That is why every patient has renal imaging.",
+        "memoryCues": [
+          "One over, under 50, bone at -2.5, kidney below 60 or with a stone."
+        ],
+        "allOptions": {
+          "A": "No criterion met; may still choose surgery.",
+          "B": "No criterion met.",
+          "C": "Correct: silent stones or nephrocalcinosis count.",
+          "D": "No criterion met."
+        },
+        "references": [
+          {
+            "source": "Fifth International Workshop: primary hyperparathyroidism (2022)"
+          },
+          {
+            "source": "Bailey & Love 28e, The parathyroid glands"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "indications",
+        "asymptomatic hyperparathyroidism"
+      ],
+      "teaches": [
+        "b-ph-criteria"
+      ]
+    },
+    {
+      "id": "q-ph-fhh",
+      "stem": "A healthy 28-year-old has calcium 10.9 mg/dL and PTH at the upper end of normal. Her mother had a parathyroidectomy that did not work. Vitamin D is normal. The calcium to creatinine clearance ratio is 0.006. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No operation; test the CASR gene and reassure her"
+        },
+        {
+          "key": "B",
+          "text": "Sestamibi scan and focused parathyroidectomy"
+        },
+        {
+          "key": "C",
+          "text": "Bilateral exploration, as she is under 30"
+        },
+        {
+          "key": "D",
+          "text": "Start cinacalcet to protect her kidneys"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "High calcium with unsuppressed PTH is primary disease nine times out of ten. The low urine calcium is the exception.",
+          "C": "Young age and a family history do suggest MEN1, but MEN1 gives a high urine calcium.",
+          "D": "A raised calcium invites a drug. Her kidneys are not at risk, because little calcium reaches the urine."
+        },
+        "whyRight": "A ratio under 0.01, mild lifelong hypercalcaemia and a relative whose surgery failed point to an inactivating CASR change. The parathyroids sense calcium at a higher set point. Surgery does not cure it and is not needed.",
+        "memoryCues": [
+          "Failed parathyroidectomy in the family: check the urine.",
+          "Ratio under 0.01: leave the neck alone."
+        ],
+        "allOptions": {
+          "A": "Correct: this is familial hypocalciuric hypercalcaemia.",
+          "B": "Will not help; the glands are reset, not diseased.",
+          "C": "Right for MEN1, wrong here.",
+          "D": "Not needed in a well patient."
+        },
+        "references": [
+          {
+            "source": "Fifth International Workshop: primary hyperparathyroidism (2022)"
+          },
+          {
+            "source": "AAES guidelines: parathyroidectomy for primary hyperparathyroidism (2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "FHH",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-ph-dx"
+      ]
+    },
+    {
+      "id": "q-ph-choice",
+      "stem": "A 36-year-old man with primary hyperparathyroidism has a brother with a pituitary tumour and an uncle with a gastrinoma. Ultrasound and sestamibi agree on one 14 mm gland at the left lower pole. Which operation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Focused removal of the left inferior gland"
+        },
+        {
+          "key": "B",
+          "text": "Left hemithyroidectomy with the gland"
+        },
+        {
+          "key": "C",
+          "text": "Wait and repeat the scan in a year"
+        },
+        {
+          "key": "D",
+          "text": "Bilateral exploration with subtotal parathyroidectomy and thymectomy through the neck"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Two scans that agree are the usual ticket to a focused operation. The family history cancels it.",
+          "B": "Taking tissue en bloc is right for a hard, stuck cancer, not for hyperplasia.",
+          "C": "He has no stated symptoms, but he is under 50, which is a criterion on its own."
+        },
+        "whyRight": "The family pattern is MEN1. All glands are hyperplastic, and a scan lights up only the largest. The 2025 guideline advises removal of 3 to 3.5 glands with the thymus, where extra glands hide.",
+        "memoryCues": [
+          "MEN1: think four glands, whatever the scan shows."
+        ],
+        "allOptions": {
+          "A": "Leaves three diseased glands behind.",
+          "B": "No sign of cancer.",
+          "C": "Delay costs bone.",
+          "D": "Correct: MEN1 affects every gland."
+        },
+        "references": [
+          {
+            "source": "MEN1: recommendations and guidelines, Lancet Diabetes Endocrinol (2025)"
+          },
+          {
+            "source": "AAES guidelines: parathyroidectomy for primary hyperparathyroidism (2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "MEN1",
+        "choice of operation"
+      ],
+      "teaches": [
+        "b-ph-choice"
+      ]
+    },
+    {
+      "id": "q-ph-iopth",
+      "stem": "During a focused parathyroidectomy PTH was 310 pg/mL before the incision and 420 just before the gland was clipped. Ten minutes after removal it is 190. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Failure: it must fall below 155, half of the first sample"
+        },
+        {
+          "key": "B",
+          "text": "Failure: it must be normal at 10 minutes"
+        },
+        {
+          "key": "C",
+          "text": "Cure is likely: it has fallen by more than half from the highest value"
+        },
+        {
+          "key": "D",
+          "text": "Nothing: samples are valid only at 30 minutes"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The baseline looks like the natural reference, but the higher of the two pre-excision values is used.",
+          "B": "Some units do add this rule. The Miami criterion does not.",
+          "D": "Waiting longer feels safer, but PTH halves every 3 to 5 minutes, so 10 minutes is enough."
+        },
+        "whyRight": "The Miami criterion compares the 10-minute value with the highest value before excision, because handling the gland squeezes PTH into the blood. A fall of more than 50% predicts cure.",
+        "memoryCues": [
+          "Highest before, ten minutes after, more than half."
+        ],
+        "allOptions": {
+          "A": "Uses the wrong reference value.",
+          "B": "A stricter rule, not the standard one.",
+          "C": "Correct: 420 to 190 is a fall of 55%.",
+          "D": "Ten minutes covers two or more half-lives."
+        },
+        "references": [
+          {
+            "source": "AAES guidelines: parathyroidectomy for primary hyperparathyroidism (2016)"
+          },
+          {
+            "source": "Bailey & Love 28e, The parathyroid glands"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "intraoperative PTH",
+        "Miami criterion"
+      ],
+      "teaches": [
+        "b-ph-iopth"
+      ]
+    },
+    {
+      "id": "q-ph-hungry",
+      "stem": "A 34-year-old had an adenoma of 6 g removed. Alkaline phosphatase was 5 times normal. On day 5 her adjusted calcium is 7.1 mg/dL, phosphate 1.7 mg/dL, magnesium low and PTH 74 pg/mL. She has cramps. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IV calcium gluconate, then an infusion, with high-dose calcitriol, oral calcium and magnesium"
+        },
+        {
+          "key": "B",
+          "text": "IV phosphate to correct the low phosphate"
+        },
+        {
+          "key": "C",
+          "text": "Re-explore: the other glands have been damaged"
+        },
+        {
+          "key": "D",
+          "text": "Oral calcium carbonate alone and review in a week"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The phosphate is the most abnormal number, but giving it binds calcium and makes tetany worse.",
+          "C": "Low calcium after neck surgery suggests hypoparathyroidism, but then PTH would be low and phosphate high.",
+          "D": "This is enough for the usual dip after day 2, not for symptoms at 7.1."
+        },
+        "whyRight": "Low calcium with low phosphate, low magnesium and a PTH that has answered is hungry bone. She is symptomatic and below 7.6 mg/dL, so she needs IV calcium now, then an infusion, calcitriol 2 to 4 micrograms a day and magnesium, often for weeks.",
+        "memoryCues": [
+          "Hungry bone eats calcium and phosphate.",
+          "High ALP before, trouble after."
+        ],
+        "allOptions": {
+          "A": "Correct: symptomatic hungry bone.",
+          "B": "Avoid unless phosphate is dangerously low.",
+          "C": "PTH of 74 excludes it.",
+          "D": "Too little and too slow."
+        },
+        "references": [
+          {
+            "source": "Society for Endocrinology: acute hypocalcaemia in adults"
+          },
+          {
+            "source": "Bailey & Love 28e, The parathyroid glands"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hungry bone",
+        "hypocalcaemia"
+      ],
+      "teaches": [
+        "b-ph-hungry",
+        "b-ph-hrx"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Two reasons for low calcium",
+          "body": "After parathyroid surgery, calcium falls either because PTH is gone or because bone is grabbing mineral."
+        },
+        {
+          "kind": "compare",
+          "title": "Read the phosphate",
+          "body": [
+            {
+              "text": "No PTH: the kidney keeps phosphate, so it is "
+            },
+            {
+              "text": "high",
+              "bold": true
+            },
+            {
+              "text": ". Hungry bone: bone takes phosphate too, so it is "
+            },
+            {
+              "text": "low",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "kind": "case",
+          "title": "Her numbers",
+          "body": "Phosphate 1.7, PTH 74: PTH is there and working. Bone is the thief."
+        },
+        {
+          "kind": "recap",
+          "title": "So",
+          "body": "Fill the bone: calcium, calcitriol, magnesium. Not phosphate, not a second operation."
+        }
+      ]
+    },
+    {
+      "id": "q-ph-cancer",
+      "stem": "A 52-year-old man has calcium 15.1 mg/dL, PTH 14 times normal and a palpable neck lump. At operation a hard, grey-white gland is stuck to the left thyroid lobe. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Take an incision biopsy for frozen section"
+        },
+        {
+          "key": "B",
+          "text": "Free the gland from the thyroid and remove it alone"
+        },
+        {
+          "key": "C",
+          "text": "Remove the gland en bloc with the left thyroid lobe, capsule unbroken"
+        },
+        {
+          "key": "D",
+          "text": "Close and give radiotherapy first"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Proof before a bigger operation sounds prudent. Frozen section is unreliable here, and cutting the capsule spreads cells.",
+          "B": "That is right for every adenoma. Here it leaves tumour on the lobe.",
+          "D": "Shrinking a fixed cancer first works in some sites, but parathyroid cancer responds poorly."
+        },
+        "whyRight": "Very high calcium, very high PTH, a palpable mass and a stuck pale gland mean cancer. The first operation is the best chance of cure: en bloc removal with the thyroid lobe and stuck tissue, without breaking the capsule.",
+        "memoryCues": [
+          "Hard, pale, stuck: take the lobe too."
+        ],
+        "allOptions": {
+          "A": "Spills tumour and rarely answers.",
+          "B": "High risk of local recurrence.",
+          "C": "Correct.",
+          "D": "No role before surgery."
+        },
+        "references": [
+          {
+            "source": "AAES guidelines: parathyroidectomy for primary hyperparathyroidism (2016)"
+          },
+          {
+            "source": "Bailey & Love 28e, The parathyroid glands"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "parathyroid carcinoma",
+        "en bloc resection"
+      ],
+      "teaches": [
+        "b-ph-cancer",
+        "b-ph-shell"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ph-pouch",
+      "front": "Pharyngeal pouch of the superior and inferior parathyroids?",
+      "back": "Superior: fourth. Inferior: third, with the thymus.",
+      "sourceBlockId": "b-ph-embryo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ph-four",
+      "front": "How often are there more than four parathyroids, and where is the extra one?",
+      "back": "About 13%; most often in the thymus.",
+      "sourceBlockId": "b-ph-gland",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ph-sup",
+      "front": "Missing superior adenoma: where?",
+      "back": "Tracheo-oesophageal groove, behind the oesophagus, posterior mediastinum.",
+      "sourceBlockId": "b-ph-ectopic",
+      "kind": "manual",
+      "sourcePart": "r-sup"
+    },
+    {
+      "id": "c-ph-inf",
+      "front": "Missing inferior adenoma: where?",
+      "back": "Thyrothymic ligament and thymus; then carotid sheath; then inside the thyroid.",
+      "sourceBlockId": "b-ph-ectopic",
+      "kind": "manual",
+      "sourcePart": "r-inf"
+    },
+    {
+      "id": "c-ph-crit",
+      "front": "Workshop 2022 criteria for surgery without symptoms?",
+      "back": "Calcium over 1 mg/dL above normal; T-score -2.5 or vertebral fracture; eGFR under 60, stones or high urine calcium; age under 50.",
+      "sourceBlockId": "b-ph-criteria",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ph-fhh",
+      "front": "Calcium to creatinine clearance ratio under 0.01?",
+      "back": "Familial hypocalciuric hypercalcaemia: do not operate.",
+      "sourceBlockId": "b-ph-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ph-scan",
+      "front": "What is a parathyroid scan for?",
+      "back": "To choose the operation once surgery is decided. Never to make or exclude the diagnosis.",
+      "sourceBlockId": "b-ph-scan-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ph-foc",
+      "front": "When is a focused parathyroidectomy right?",
+      "back": "Two scans agree on one gland; no MEN, family history or lithium; intraoperative PTH available.",
+      "sourceBlockId": "b-ph-choice",
+      "kind": "manual",
+      "sourcePart": "r-foc"
+    },
+    {
+      "id": "c-ph-miami",
+      "front": "Miami criterion?",
+      "back": "PTH falls by more than 50% from the highest pre-excision value, 10 minutes after removal.",
+      "sourceBlockId": "b-ph-iopth",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ph-capsule",
+      "front": "Why must the adenoma capsule not be torn?",
+      "back": "Spilt cells seed the neck: parathyromatosis.",
+      "sourceBlockId": "b-ph-steps",
+      "kind": "manual",
+      "sourcePart": "s-out"
+    },
+    {
+      "id": "c-ph-nofind",
+      "front": "No adenoma found: what must you not do?",
+      "back": "Remove normal glands, or split the sternum at the first operation.",
+      "sourceBlockId": "b-ph-missing",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ph-hb",
+      "front": "Hungry bone against hypoparathyroidism?",
+      "back": "Hungry bone: low phosphate, PTH normal or high. Hypoparathyroidism: high phosphate, low PTH.",
+      "sourceBlockId": "b-ph-hungry",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ph-hbrx",
+      "front": "Calcitriol dose in established hungry bone?",
+      "back": "2 to 4 micrograms a day, with 3 to 4 g of elemental calcium.",
+      "sourceBlockId": "b-ph-hrx",
+      "kind": "manual",
+      "sourcePart": "r-oral"
+    },
+    {
+      "id": "c-ph-pers",
+      "front": "Persistent or recurrent hyperparathyroidism?",
+      "back": "Persistent: calcium high within 6 months. Recurrent: after more than 6 months of normal calcium.",
+      "sourceBlockId": "b-ph-fail",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ph-tert",
+      "front": "Tertiary hyperparathyroidism after a transplant: when to operate?",
+      "back": "Calcium still high at about 12 months, or earlier if severe or the graft suffers. Subtotal.",
+      "sourceBlockId": "b-ph-renal",
+      "kind": "manual",
+      "sourcePart": "r-when"
+    },
+    {
+      "id": "c-ph-men1",
+      "front": "Parathyroid operation in MEN1?",
+      "back": "Subtotal (3 to 3.5 glands) with thymectomy through the neck.",
+      "sourceBlockId": "b-ph-men",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ph-ca",
+      "front": "Operation for parathyroid cancer?",
+      "back": "En bloc with the thyroid lobe on that side, capsule intact.",
+      "sourceBlockId": "b-ph-cancer",
+      "kind": "manual"
+    }
+  ]
+}

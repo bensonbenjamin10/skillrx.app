@@ -1,0 +1,48 @@
+# Media plan: paediatric urology (ch. 20, order 1)
+
+- `h-puro-udt`: none. The algorithm does the work; a clinical photograph of a child's genitalia is not needed.
+- `h-puro-hypo`: none, for the same reason. The three parts are easy to describe.
+- `h-puro-vur`: `b-puro-film` (grade V reflux on a cystourethrogram).
+- `h-puro-puv`: none here; the film above comes from a boy with valves and its caption says so.
+- `h-puro-mass`: none. The comparison table teaches the difference.
+
+No lesson: nothing here is taught better by steps than by the algorithm and questions.
+
+## Coverage map
+- Undescended, retractile, ectopic, ascending and impalpable testis; orchidopexy; cancer and fertility: `h-puro-udt`
+- Hypospadias, repair, fistula, follow-up: `h-puro-hypo`
+- Urine infection, reflux grades, prophylaxis, injection, reimplantation: `h-puro-vur`
+- Posterior urethral valves and valve bladder: `h-puro-puv`
+- Exstrophy and epispadias; Wilms tumour and neuroblastoma in brief: `h-puro-mass`
+- Left out: PUJ obstruction, duplex kidney and ureterocele, stones ("Urinary stones, hydronephrosis and renal tuberculosis"); torsion ("Torsion, scrotal swellings and testicular tumours"); phimosis (chapter 85); neurogenic bladder ("Haematuria, bladder cancer and bladder emergencies").
+
+## Verify
+Confirmed by the builder (25 Dec 2026):
+- EAU/ESPU 2026 full text (uroweb PDF): orchidopexy before 12 months and by 18; no hormones for descent; relative risk of cancer 2.2 before and 5.4 after 13 years; atrophy 1.8%, 28.1%, 8.2%; stages about 6 months apart; hypospadias 6 to 18 months, 30 degrees, 48% reoperation in 15 years; reflux resolution near 80% and 30 to 50%; injection 78.5%, 72%, 63%, 51% by grade; reimplantation 92 to 98%; cystourethrogram under 2 years; valve ablation at 5, 7 and 12 o'clock, cold knife, check within 3 months; nadir creatinine 0.85 mg/dL; about 20% to kidney failure; circumcision.
+- Indian Society of Pediatric Nephrology 2024 (PMC11450833): all of `b-puro-indiavur` and the 3-month age limit for co-trimoxazole and nitrofurantoin.
+- PREDICT 21.2% against 35.6%, scars and resistance (PMC11296590). RIVUR (PMC13860695, EAU text).
+- Valves 1 in 4,000 (PMC13212451). Hypospadias 1 in 300 (PMC13825237). ICMR prefers the SIOP route (PMC11649054). FH outcomes and INRG groups match the radiation oncology notes on Wilms tumour and neuroblastoma.
+- Orchidopexy ages match the note "Torsion, scrotal swellings and testicular tumours".
+
+From memory, please check:
+1. About 1 in 30 term boys at birth; 8 in 10 undescended testes palpable.
+2. Tunnel length 5 times the ureteric width (Paquin).
+3. Exstrophy 1 in 30,000 to 50,000; thread on the cord and clear film; timing of closure.
+4. DMSA at 4 to 6 months; NICE NG224 and AAP selective cystourethrogram.
+5. 5 or 6 Fr feeding tube, not a balloon catheter, in newborn valves.
+6. Complications in about 1 in 10 distal hypospadias repairs. Repair of a fistula after 6 months.
+7. Amoxicillin or cefalexin for prophylaxis below 3 months.
+
+### Review, 25 Dec 2026 (a different agent)
+- Corrected: distal hypospadias complications, 15.9% distal against 41.2% mid-shaft in one 2026 series (PMC13885598). The lower end, 1 in 10, is from memory.
+- Confirmed: undescended testis in 1 to 4% of term boys, 80% palpable (PMC12941772, PMC13441027); exstrophy 2.4 per 100,000, or 1 in 30,000 to 50,000 (PMC13594753, PMC13378153); cefalexin preferred in young infants, co-trimoxazole and nitrofurantoin over 3 months, no prophylaxis while antenatal hydronephrosis awaits tests, 7 to 10 days of treatment (PMC11450833); amoxicillin favoured at 2 months and younger (PMC12581236).
+- UNCHECKED: tunnel 5 times the ureteric width; thread and clear film in exstrophy; DMSA at 4 to 6 months; NICE and AAP wording on the cystourethrogram; feeding tube size in valves; the 6-month wait before fistula repair.
+- Picture: downloaded, sha256 match, CC BY. An X-ray only; no child is identifiable and there is no genital photograph.
+
+## Pictures to import
+
+| Library id | S3 file URL | Title | Credit | sha256 |
+|---|---|---|---|---|
+| paedurol-vur-grade5-vcug | https://pmc-oa-opendata.s3.amazonaws.com/PMC10315171.1/cureus-0015-00000039880-i02.jpg | Voiding cystourethrogram showing grade 5 reflux in a newborn with posterior urethral valves (Figure 2) | X-ray: Cureus 2023;15(6):e39880, CC BY 4.0, via PMC | e69e087c416278f23befbdb035cc96cc6fc7d2283336cf38f7c16567965415c2 |
+
+`license_code` "CC BY" in the PMC open-data JSON, looked at by eye; no text or marker on the film.

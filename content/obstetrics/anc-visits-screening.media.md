@@ -34,3 +34,5 @@ Corrected later on 25 Dec 2026, from the programme flowchart viewed as an image 
 Corrected: clinic algorithm now sends haemoglobin below 7, not below 5, to an FRU. Added: group B streptococcus and third-trimester HIV and syphilis tests.
 
 - UNCHECKED: CVS 0.2% (agrees with memory of the same review); group B streptococcus weeks (ACOG 797, from memory); ACOG Committee Opinion 718 still current; whether a maternal RSV vaccine is licensed in India (CDSCO lists could not be opened; the note says check locally).
+
+Corrected 25 Dec 2026 by the reviewer of the hyperemesis note: `i-nvp` no longer uses ketones to define hyperemesis. RCOG Green-top Guideline 69 (2024, read in full): ketonuria does not show dehydration or severity; inability to eat or drink normally defines it; day care before admission.

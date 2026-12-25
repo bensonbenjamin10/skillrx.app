@@ -1,0 +1,2568 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "periop-high-risk-patient",
+    "title": "Preoperative assessment and the high-risk surgical patient",
+    "book": "bailey-love-28e",
+    "chapter": 21,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 30
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "Preoperative assessment",
+      "ASA grade",
+      "RCRI",
+      "Fasting before surgery",
+      "WHO surgical safety checklist",
+      "Prehabilitation",
+      "Bridging anticoagulation",
+      "Informed consent",
+      "Caprini score",
+      "Fitness for surgery",
+      "NPO guidelines"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ESC/ESAIC: non-cardiac surgery (2022)",
+      "ACC/AHA: perioperative cardiovascular management (2024)",
+      "ASA: preoperative fasting (2017; update 2023)",
+      "Multisociety guidance: GLP-1 receptor agonists before procedures (2024)",
+      "Association of Anaesthetists: glucocorticoids in the peri-operative period (2020)",
+      "NICE NG45: routine preoperative tests; NG89: venous thromboembolism",
+      "WHO Surgical Safety Checklist (2009)",
+      "BRIDGE (2015); PAUSE (2019); POISE-3 (2022); PREHAB (2023)",
+      "NFHS-5 (2019 to 2021); ICMR-INDIAB (2023)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-hrp-bridge",
+    "q-hrp-fast"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hrp-see",
+      "level": 1,
+      "text": "Sizing up the risk",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hrp-why",
+      "content": [
+        {
+          "text": "Most deaths after surgery happen in a small group of patients. They are older, frail, have failing organs, or come as emergencies. They seldom die on the table. They die on the ward, days later, from pneumonia, sepsis, heart injury or kidney failure. So preoperative care asks four questions. Is this the right operation for this patient? What is likely to go wrong? What can be improved in the time available? Where should the patient go afterwards?"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hrp-asa",
+      "caption": "ASA physical status",
+      "rowHeaders": true,
+      "columns": [
+        "Class",
+        "Patient",
+        "Example"
+      ],
+      "rows": [
+        {
+          "id": "r-1",
+          "cells": [
+            "I",
+            "Healthy",
+            "Non-smoker, no disease"
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            "II",
+            "Mild systemic disease",
+            "Controlled hypertension or diabetes, smoker, pregnancy, BMI 30 to 40"
+          ]
+        },
+        {
+          "id": "r-3",
+          "cells": [
+            "III",
+            "Severe systemic disease that limits",
+            "Poorly controlled diabetes, COPD, dialysis, MI over 3 months ago, BMI 40 or more"
+          ]
+        },
+        {
+          "id": "r-4",
+          "cells": [
+            "IV",
+            "Severe disease that is a constant threat to life",
+            "MI or stroke within 3 months, sepsis, severe valve disease"
+          ]
+        },
+        {
+          "id": "r-5",
+          "cells": [
+            "V",
+            "Not expected to survive without the operation",
+            "Ruptured aortic aneurysm, massive trauma"
+          ]
+        },
+        {
+          "id": "r-6",
+          "cells": [
+            "VI",
+            "Brain-dead organ donor",
+            [
+              {
+                "text": "Add "
+              },
+              {
+                "text": "E",
+                "bold": true
+              },
+              {
+                "text": " to any class for an emergency"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hrp-reserve",
+      "content": [
+        {
+          "text": "ASA class says how ill the patient is, not how big the operation is. "
+        },
+        {
+          "text": "Functional capacity",
+          "bold": true
+        },
+        {
+          "text": " adds the reserve. Ask whether they can climb two flights of stairs without stopping: about 4 METs or more. A questionnaire is more honest than your guess: a Duke Activity Status Index (DASI) of 34 or less marks poor reserve. For major surgery in doubtful patients, cardiopulmonary exercise testing measures it: an anaerobic threshold below about 11 mL/kg a minute means higher risk. "
+        },
+        {
+          "text": "Frailty",
+          "bold": true
+        },
+        {
+          "text": " is separate from age. Score it in everyone over 65 with the Clinical Frailty Scale; 5 or more needs a geriatric opinion."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hrp-score",
+      "content": [
+        {
+          "text": "Put a number on the risk and write it down. SORT, P-POSSUM or the ACS NSQIP calculator serve planned surgery, and the NELA score serves emergency laparotomy. A predicted 30-day death risk of "
+        },
+        {
+          "text": "5% or more",
+          "bold": true
+        },
+        {
+          "text": " is high risk: consultant surgeon and anaesthetist in theatre, and critical care afterwards."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hrp-asa",
+      "questionId": "q-hrp-asa"
+    },
+    {
+      "type": "table",
+      "id": "b-hrp-tests",
+      "caption": "Tests: only where the answer changes something",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Who needs it"
+      ],
+      "rows": [
+        {
+          "id": "r-fbc",
+          "cells": [
+            "Full blood count",
+            "Major surgery, expected blood loss, suspected anaemia, kidney or heart disease"
+          ]
+        },
+        {
+          "id": "r-renal",
+          "cells": [
+            "Creatinine and electrolytes",
+            "Major surgery; diabetes, kidney or heart disease; diuretics or ACE inhibitors"
+          ]
+        },
+        {
+          "id": "r-hba1c",
+          "cells": [
+            "HbA1c",
+            "Known diabetes with no result in 3 months; in India, before major surgery in any adult at risk"
+          ]
+        },
+        {
+          "id": "r-ecg",
+          "cells": [
+            "ECG",
+            "Heart disease, age 65 or more or risk factors, before intermediate or major surgery"
+          ]
+        },
+        {
+          "id": "r-echo",
+          "cells": [
+            "Echocardiogram",
+            "New murmur, unexplained breathlessness, heart failure that has changed. Not for everyone over 60"
+          ]
+        },
+        {
+          "id": "r-coag",
+          "cells": [
+            "Clotting screen",
+            "Bleeding history, liver disease, anticoagulants, sepsis"
+          ]
+        },
+        {
+          "id": "r-group",
+          "cells": [
+            "Group and screen",
+            "Any operation where transfusion is possible"
+          ]
+        },
+        {
+          "id": "r-preg",
+          "cells": [
+            "Pregnancy test",
+            "Offer to anyone who could be pregnant, with consent"
+          ]
+        },
+        {
+          "id": "r-cxr",
+          "cells": [
+            "Chest X-ray, spirometry",
+            "New chest signs or lung resection. Not routine"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hrp-tests-trap",
+      "title": "Where people go wrong: a battery of tests as a safety net",
+      "content": [
+        {
+          "text": "Routine tests in a healthy patient having a hernia repair find false alarms, delays and cost, not safety. A history of exercise tolerance, bleeding and previous anaesthetics finds more. Always ask: any relative who died or was very ill under anaesthesia? Any trouble opening the mouth or moving the neck? Loose teeth? Snoring?"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hrp-airway",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-aw-mouth",
+          "text": "Mouth: opening under 3 cm (about two fingers) is a warning. Loose teeth, a large tongue and oral submucous fibrosis count too."
+        },
+        {
+          "id": "i-aw-malla",
+          "text": "Mallampati, sitting, mouth open, tongue out, no sound. I: whole uvula and pillars. II: most of the uvula. III: only its base. IV: hard palate alone. III and IV warn of difficulty."
+        },
+        {
+          "id": "i-aw-neck",
+          "text": "Neck: poor extension, a thyroid to chin distance under 6 cm, a thick neck, past radiotherapy, burns or a goitre."
+        },
+        {
+          "id": "i-aw-sum",
+          "text": "No single sign is reliable. Several together, or a past difficult intubation, mean a call to the anaesthetist before the day of surgery."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hrp-organs",
+      "level": 1,
+      "text": "Heart, lungs, kidney and liver",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-hrp-rcri",
+      "caption": "Revised Cardiac Risk Index: one point each",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Counts when"
+      ],
+      "rows": [
+        {
+          "id": "r-surg",
+          "cells": [
+            "High-risk surgery",
+            "Inside the abdomen or chest, or a vascular operation above the groin"
+          ]
+        },
+        {
+          "id": "r-ihd",
+          "cells": [
+            "Ischaemic heart disease",
+            "Past MI, angina, positive stress test, nitrates or Q waves"
+          ]
+        },
+        {
+          "id": "r-hf",
+          "cells": [
+            "Heart failure",
+            "History or signs"
+          ]
+        },
+        {
+          "id": "r-cva",
+          "cells": [
+            "Stroke or TIA",
+            "Any in the past"
+          ]
+        },
+        {
+          "id": "r-dm",
+          "cells": [
+            "Diabetes",
+            [
+              {
+                "text": "On "
+              },
+              {
+                "text": "insulin",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ckd",
+          "cells": [
+            "Kidney",
+            [
+              {
+                "text": "Creatinine above "
+              },
+              {
+                "text": "2 mg/dL",
+                "bold": true
+              },
+              {
+                "text": " (177 µmol/L)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hrp-rcri-use",
+      "content": [
+        {
+          "text": "In the pooled data used by the Canadian guideline (2017) the risk of a major cardiac event is about 4% with 0 points, 6% with 1, 10% with 2 and 15% with 3 or more. The score sorts patients; it does not cancel operations. In people with known heart disease, or aged 65 or more, or with risk factors, ESC 2022 advises troponin before intermediate or high-risk surgery and again at "
+        },
+        {
+          "text": "24 and 48 hours",
+          "bold": true
+        },
+        {
+          "text": ". Most heart injury after surgery is painless, because the patient is full of analgesics."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hrp-cardiac",
+      "title": "Is the heart ready for this operation?",
+      "nodes": [
+        {
+          "id": "n-emerg",
+          "text": "Is it an emergency?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Operate. Treat heart problems alongside, with invasive monitoring and critical care."
+            },
+            {
+              "label": "No",
+              "to": "n-active"
+            }
+          ]
+        },
+        {
+          "id": "n-active",
+          "text": "Unstable angina, recent MI, decompensated heart failure, serious arrhythmia, or severe symptomatic valve disease?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Postpone, if the disease allows it, and treat the heart first with a cardiologist."
+            },
+            {
+              "label": "No",
+              "to": "n-low"
+            }
+          ]
+        },
+        {
+          "id": "n-low",
+          "text": "Low-risk operation (cataract, breast, hernia), under 1%?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Go ahead with no more cardiac tests."
+            },
+            {
+              "label": "No",
+              "to": "n-cap"
+            }
+          ]
+        },
+        {
+          "id": "n-cap",
+          "text": "Good capacity: two flights of stairs, or DASI above 34?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Go ahead. Troponin surveillance if at risk."
+            },
+            {
+              "label": "No or unknown",
+              "to": "n-change"
+            }
+          ]
+        },
+        {
+          "id": "n-change",
+          "text": "Would a stress test or echocardiogram change the plan?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Test, then decide with the team: optimise, choose a smaller operation, or accept the risk."
+            },
+            {
+              "label": "No",
+              "outcome": "Go ahead on best medical treatment, with troponin before and after and a higher level of care."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hrp-wait",
+      "caption": "How long to wait for planned surgery",
+      "rowHeaders": true,
+      "columns": [
+        "After",
+        "Wait"
+      ],
+      "rows": [
+        {
+          "id": "r-acs",
+          "cells": [
+            "Acute coronary syndrome with a stent",
+            "12 months"
+          ]
+        },
+        {
+          "id": "r-pci",
+          "cells": [
+            "Drug-eluting stent for stable disease",
+            "6 months"
+          ]
+        },
+        {
+          "id": "r-time",
+          "cells": [
+            "Time-critical surgery (cancer) after a stent",
+            [
+              {
+                "text": "At least 3 months if possible (ACC/AHA 2024). "
+              },
+              {
+                "text": "Never stop dual antiplatelets within 30 days",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-balloon",
+          "cells": [
+            "Balloon angioplasty alone",
+            "14 days"
+          ]
+        },
+        {
+          "id": "r-stroke",
+          "cells": [
+            "Stroke",
+            "At least 3 months (ACC/AHA 2024). Old advice was 6 to 9 months (AHA/ASA 2021); larger data show the extra risk falls mostly within 3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hrp-bb",
+      "title": "Where people go wrong: a beta-blocker to protect the heart",
+      "content": [
+        {
+          "text": "In POISE, high-dose metoprolol started just before surgery reduced heart attacks but "
+        },
+        {
+          "text": "increased strokes and deaths",
+          "bold": true
+        },
+        {
+          "text": ". Continue a beta-blocker the patient already takes. Do not start one on the day. If there is a separate reason for it, start more than a week ahead and titrate."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hrp-stent",
+      "questionId": "q-hrp-stent"
+    },
+    {
+      "type": "table",
+      "id": "b-hrp-lung",
+      "caption": "Lungs, kidney, liver and cardiac devices",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "Risk",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-smoke",
+          "cells": [
+            "Smoking",
+            "More wound infection, hernia and pneumonia",
+            "Stop at least 4 weeks before. Stopping later still helps; never tell a patient it is too late"
+          ]
+        },
+        {
+          "id": "r-copd",
+          "cells": [
+            "COPD, asthma",
+            "Pneumonia, respiratory failure",
+            "Inhalers up to and on the day; treat an infection and wait; teach breathing exercises before surgery"
+          ]
+        },
+        {
+          "id": "r-osa",
+          "cells": [
+            "Sleep apnoea",
+            "Airway obstruction with opioids",
+            "STOP-BANG 5 or more is high risk. Bring the CPAP machine; keep opioids low; monitor oxygen overnight"
+          ]
+        },
+        {
+          "id": "r-ckd",
+          "cells": [
+            "Kidney disease",
+            "AKI, high potassium, bleeding",
+            "No NSAIDs or dehydration. Dialyse the day before; protect the fistula arm; check potassium on the morning"
+          ]
+        },
+        {
+          "id": "r-liver",
+          "cells": [
+            "Cirrhosis",
+            "Bleeding, liver failure, encephalopathy",
+            "Child-Pugh A may be accepted; avoid elective surgery in C. Drain ascites, treat varices first"
+          ]
+        },
+        {
+          "id": "r-jaundice",
+          "cells": [
+            "Obstructive jaundice",
+            "Bleeding, cholangitis, AKI",
+            "Vitamin K 10 mg IV, fluids, antibiotics at the procedure"
+          ]
+        },
+        {
+          "id": "r-device",
+          "cells": [
+            "Pacemaker or defibrillator (ICD)",
+            "Diathermy can stop pacing or set off a shock",
+            "Check the device first. Use bipolar, or short monopolar bursts with the plate placed so that current avoids the chest. Turn off ICD shocks with external pads on, and turn them back on before the patient leaves monitoring"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hrp-capacity",
+      "questionId": "q-hrp-capacity"
+    },
+    {
+      "type": "heading",
+      "id": "h-hrp-drugs",
+      "level": 1,
+      "text": "Drugs: stop, continue or replace",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-hrp-anticoag",
+      "caption": "Blood thinners before high bleeding-risk surgery",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Stop",
+        "Restart"
+      ],
+      "rows": [
+        {
+          "id": "r-warf",
+          "cells": [
+            "Warfarin",
+            "5 days before. Check INR the day before: 1.5 or less",
+            "Evening of surgery or next day"
+          ]
+        },
+        {
+          "id": "r-xa",
+          "cells": [
+            "Apixaban, rivaroxaban, edoxaban",
+            "Skip 2 full days before the day of surgery (1 day if bleeding risk is low)",
+            "48 to 72 hours after (24 hours if low risk)"
+          ]
+        },
+        {
+          "id": "r-dabi",
+          "cells": [
+            "Dabigatran",
+            [
+              {
+                "text": "Skip 2 days; "
+              },
+              {
+                "text": "4 days if creatinine clearance is below 50 mL/min",
+                "bold": true
+              }
+            ],
+            "As above"
+          ]
+        },
+        {
+          "id": "r-asp",
+          "cells": [
+            "Aspirin",
+            "Usually continue. Stop for brain, spinal canal and back-of-eye surgery",
+            "Next day"
+          ]
+        },
+        {
+          "id": "r-p2y",
+          "cells": [
+            "Clopidogrel; ticagrelor; prasugrel",
+            "5 days; 3 to 5 days; 7 days",
+            "24 to 48 hours, when bleeding is controlled"
+          ]
+        },
+        {
+          "id": "r-lmwh",
+          "cells": [
+            "Low molecular weight heparin",
+            "Preventive dose 12 hours before; treatment dose 24 hours before",
+            "Preventive dose 6 to 12 hours after; treatment dose 48 to 72 hours"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hrp-bridge",
+      "title": "Where people go wrong: bridging everyone on warfarin",
+      "content": [
+        {
+          "text": "Bridging means covering the gap with full-dose heparin. In the BRIDGE trial, patients with atrial fibrillation who were bridged had "
+        },
+        {
+          "text": "more major bleeding and no fewer strokes",
+          "bold": true
+        },
+        {
+          "text": ". Bridge only at high clot risk: a mechanical mitral valve or older mechanical aortic valve, stroke or venous thrombosis in the last 3 months, severe thrombophilia. In India add rheumatic mitral stenosis with atrial fibrillation. "
+        },
+        {
+          "text": "Never bridge a DOAC.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hrp-reverse",
+      "content": [
+        {
+          "text": "If surgery cannot wait: for warfarin give vitamin K 5 to 10 mg IV with four-factor prothrombin complex concentrate (25 to 50 units/kg by INR); fresh frozen plasma 15 mL/kg is second best. For dabigatran, idarucizumab 5 g IV. For factor Xa inhibitors, prothrombin complex concentrate is widely used. If the operation can wait even 12 to 24 hours, waiting is often the safest reversal of a DOAC."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hrp-dm",
+      "caption": "Diabetes drugs",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Before surgery",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-sglt",
+          "cells": [
+            "SGLT2 inhibitors (-gliflozins)",
+            [
+              {
+                "text": "Stop "
+              },
+              {
+                "text": "3 days",
+                "bold": true
+              },
+              {
+                "text": " before; ertugliflozin 4 days. UK advice is shorter: the day before and the day itself"
+              }
+            ],
+            "Ketoacidosis with near-normal glucose"
+          ]
+        },
+        {
+          "id": "r-glp",
+          "cells": [
+            "GLP-1 agonists (semaglutide, liraglutide), tirzepatide",
+            "Most continue. Clear liquids only for 24 hours before if the dose is rising or high, or there is nausea or bloating",
+            "Food stays in the stomach: aspiration"
+          ]
+        },
+        {
+          "id": "r-met",
+          "cells": [
+            "Metformin",
+            "Omit on the day; restart when eating, with stable kidneys",
+            "Lactic acidosis if AKI follows"
+          ]
+        },
+        {
+          "id": "r-su",
+          "cells": [
+            "Sulfonylureas",
+            "Omit on the day",
+            "Hypoglycaemia while fasting"
+          ]
+        },
+        {
+          "id": "r-basal",
+          "cells": [
+            "Long-acting insulin",
+            [
+              {
+                "text": "Give about 75 to 80% of the dose. "
+              },
+              {
+                "text": "Never stop it in type 1",
+                "bold": true
+              }
+            ],
+            "Ketoacidosis"
+          ]
+        },
+        {
+          "id": "r-bolus",
+          "cells": [
+            "Mealtime insulin",
+            "Omit while fasting",
+            "Hypoglycaemia"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hrp-bridge",
+      "questionId": "q-hrp-bridge"
+    },
+    {
+      "type": "trap",
+      "id": "b-hrp-euglyc",
+      "title": "Where people go wrong: a normal glucose rules out ketoacidosis",
+      "content": [
+        {
+          "text": "A patient on dapagliflozin is vomiting, breathless and tachycardic on day 1. The glucose is 160 mg/dL, so the ward blames pain. SGLT2 inhibitors cause "
+        },
+        {
+          "text": "euglycaemic ketoacidosis",
+          "bold": true
+        },
+        {
+          "text": ". Measure blood ketones and a blood gas in any unwell patient who took one in the last week. Treat with insulin and dextrose together."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hrp-other",
+      "caption": "Everything else on the drug chart",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Plan"
+      ],
+      "rows": [
+        {
+          "id": "r-bb",
+          "cells": [
+            "Beta-blockers, statins, inhalers, antiepileptics, thyroxine",
+            "Continue, including the morning of surgery"
+          ]
+        },
+        {
+          "id": "r-park",
+          "cells": [
+            "Levodopa",
+            "Never miss a dose. Give by nasogastric tube if needed. No metoclopramide or haloperidol"
+          ]
+        },
+        {
+          "id": "r-ace",
+          "cells": [
+            "ACE inhibitors, ARBs",
+            "For hypertension, omitting them for 24 hours reduces low pressure under anaesthesia. In Stop-or-Not (2024), continuing them against stopping 48 hours before caused more hypotension (54% against 41%) but the same rate of death and major complications (22% each). Usually continue in heart failure"
+          ]
+        },
+        {
+          "id": "r-diur",
+          "cells": [
+            "Diuretics",
+            "Omit on the morning unless there is heart failure"
+          ]
+        },
+        {
+          "id": "r-ster",
+          "cells": [
+            "Prednisolone 5 mg a day or more for 4 weeks",
+            [
+              {
+                "text": "Take the usual dose. Hydrocortisone "
+              },
+              {
+                "text": "100 mg IV at induction",
+                "bold": true
+              },
+              {
+                "text": ", then 200 mg over 24 hours for major surgery"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oest",
+          "cells": [
+            "Combined pill, oestrogen HRT",
+            "Discuss stopping 4 weeks before major surgery, with other contraception"
+          ]
+        },
+        {
+          "id": "r-mtx",
+          "cells": [
+            "Methotrexate",
+            "Continue. Time biologics to the end of the dosing interval"
+          ]
+        },
+        {
+          "id": "r-herb",
+          "cells": [
+            "Herbal and traditional medicines",
+            "Ask by name; stop 2 weeks before. Some thin the blood, and some hold steroids or heavy metals"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hrp-sglt2",
+      "questionId": "q-hrp-sglt2"
+    },
+    {
+      "type": "heading",
+      "id": "h-hrp-better",
+      "level": 1,
+      "text": "Making the patient fitter in the time you have",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hrp-anaemia",
+      "content": [
+        {
+          "text": "Anaemia",
+          "bold": true
+        },
+        {
+          "text": " before major surgery is a haemoglobin below 13 g/dL in men and, for this purpose, in women too. It raises transfusion, infection and death. Check ferritin: below 30 ng/mL is iron deficiency; with inflammation, below 100 or a transferrin saturation under 20% counts. With 6 weeks or more, give oral iron once a day or on alternate days. With less time, or if it fails, give IV iron. Look for the cause: iron deficiency in an adult may be the cancer itself. Do not transfuse to reach a number: the usual trigger is 7 g/dL, or 8 with heart disease."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hrp-txa",
+      "content": [
+        {
+          "text": "Tranexamic acid",
+          "bold": true
+        },
+        {
+          "text": " 1 g IV at the start and 1 g at the end of major surgery lowers bleeding: 9.1% against 11.7% in POISE-3. Vascular events were alike (14.2% against 13.9%), though the trial fell just short of proving safety. It is cheap. Weigh it up after a recent clot or stent, and avoid it with a history of seizures if you can."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hrp-glucose",
+      "content": [
+        {
+          "text": "Diabetes.",
+          "bold": true
+        },
+        {
+          "text": " Aim for an HbA1c below about 8 to 8.5% before elective surgery, but do not delay a cancer operation for long to get there. Put the patient first on the list. Keep glucose between 100 and 180 mg/dL. Use a variable-rate insulin infusion with dextrose and potassium if more than one meal will be missed, or if type 1 diabetes is unstable. "
+        },
+        {
+          "text": "Nutrition:",
+          "bold": true
+        },
+        {
+          "text": " more than 10% weight loss in 6 months means 10 to 14 days of feeding first."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hrp-prehab",
+      "caption": "Prehabilitation: use the weeks of waiting",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "What to prescribe"
+      ],
+      "rows": [
+        {
+          "id": "r-ex",
+          "cells": [
+            "Exercise",
+            "Brisk walking or cycling most days and resistance work 2 or 3 times a week. Two to four weeks is enough to gain"
+          ]
+        },
+        {
+          "id": "r-food",
+          "cells": [
+            "Food",
+            "Protein 1.2 to 1.5 g/kg a day, supplements if weight is falling"
+          ]
+        },
+        {
+          "id": "r-mind",
+          "cells": [
+            "Mind",
+            "Clear information, sleep, a named contact"
+          ]
+        },
+        {
+          "id": "r-habit",
+          "cells": [
+            "Habits",
+            "No tobacco. No alcohol for 4 weeks if drinking heavily; watch for withdrawal"
+          ]
+        },
+        {
+          "id": "r-breath",
+          "cells": [
+            "Breathing",
+            [
+              {
+                "text": "Incentive spirometer or deep breathing taught "
+              },
+              {
+                "text": "before",
+                "bold": true
+              },
+              {
+                "text": " the operation"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hrp-prehab-pearl",
+      "content": [
+        {
+          "text": "In the PREHAB trial of bowel cancer surgery (2023), four weeks of supervised exercise, nutrition, support and stopping smoking cut severe complications from "
+        },
+        {
+          "text": "29.7% to 17.1%",
+          "bold": true
+        },
+        {
+          "text": ". The gain is greatest in those who start weakest."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hrp-anaemia",
+      "questionId": "q-hrp-anaemia"
+    },
+    {
+      "type": "india",
+      "id": "b-hrp-india",
+      "content": [
+        {
+          "text": "Three things change the Indian preoperative clinic. "
+        },
+        {
+          "text": "Anaemia",
+          "bold": true
+        },
+        {
+          "text": " affects 57% of women aged 15 to 49 and 25% of men, so test at the first visit. "
+        },
+        {
+          "text": "Diabetes",
+          "bold": true
+        },
+        {
+          "text": " affects about 11% of adults, and many do not know it. "
+        },
+        {
+          "text": "Rheumatic heart disease",
+          "bold": true
+        },
+        {
+          "text": " still brings young people with mitral stenosis or mechanical valves; listen to every heart. On consent, the Supreme Court in Samira Kohli v. Dr Prabha Manchanda (2008) held that consent must be real and informed, and that consent for a diagnostic procedure does not cover a treatment operation done at the same time, unless life or health is in immediate danger."
+        }
+      ],
+      "sources": [
+        "National Family Health Survey 5 (2019 to 2021)",
+        "ICMR-INDIAB study (2023)",
+        "Supreme Court of India: Samira Kohli v. Dr Prabha Manchanda (2008)"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-hrp-day",
+      "level": 1,
+      "text": "Consent, fasting and the checklist",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hrp-consent",
+      "content": [
+        {
+          "text": "Consent",
+          "bold": true
+        },
+        {
+          "text": " is a conversation, and the form only records it. A capable adult needs to know the diagnosis, what will be done, the benefits, the common and the serious risks that matter to "
+        },
+        {
+          "text": "this",
+          "bold": true
+        },
+        {
+          "text": " patient, the alternatives including no operation, and who will operate. Have it days before, in a language they use. Record a refusal too. In an emergency, when the patient cannot consent and no one can speak for them, do what is needed to save life or prevent serious harm, no more, and write down why."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hrp-fast",
+      "caption": "Fasting before anaesthesia (ASA)",
+      "rowHeaders": true,
+      "columns": [
+        "Intake",
+        "Stop"
+      ],
+      "rows": [
+        {
+          "id": "r-clear",
+          "cells": [
+            "Clear fluids (water, black tea, pulp-free juice)",
+            [
+              {
+                "text": "2 hours. European guidance allows children until "
+              },
+              {
+                "text": "1 hour",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-breast",
+          "cells": [
+            "Breast milk",
+            "4 hours"
+          ]
+        },
+        {
+          "id": "r-formula",
+          "cells": [
+            "Formula or animal milk; tea with milk",
+            "6 hours"
+          ]
+        },
+        {
+          "id": "r-light",
+          "cells": [
+            "Light meal",
+            "6 hours"
+          ]
+        },
+        {
+          "id": "r-fat",
+          "cells": [
+            "Fried or fatty food, meat",
+            "8 hours"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hrp-npo",
+      "title": "Where people go wrong: nil by mouth from midnight",
+      "content": [
+        {
+          "text": "It leaves patients thirsty, dry and resistant to insulin, and does not empty the stomach any better. Give water until 2 hours before. Fasting does not protect everyone: in "
+        },
+        {
+          "text": "obstruction, peritonitis, trauma, late pregnancy, gastroparesis or on a GLP-1 agonist",
+          "bold": true
+        },
+        {
+          "text": " the stomach may be full after any fast. Tell the anaesthetist, pass a nasogastric tube in obstruction, and plan a rapid sequence induction."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hrp-vte",
+      "caption": "Venous thrombosis: Caprini score and what to give",
+      "rowHeaders": true,
+      "columns": [
+        "Score",
+        "Prevention"
+      ],
+      "rows": [
+        {
+          "id": "r-low",
+          "cells": [
+            "0 to 2",
+            "Walk early; add stockings or calf pumps at 1 to 2"
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            "3 to 4",
+            "Enoxaparin 40 mg SC once a day, or calf pumps if bleeding risk is high"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            "5 or more (cancer, age, major surgery, past clot)",
+            [
+              {
+                "text": "Enoxaparin "
+              },
+              {
+                "text": "and",
+                "bold": true
+              },
+              {
+                "text": " calf pumps until mobile, at least 7 days"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cancer",
+          "cells": [
+            "Major abdominal or pelvic cancer surgery",
+            [
+              {
+                "text": "Enoxaparin for "
+              },
+              {
+                "text": "28 days",
+                "bold": true
+              },
+              {
+                "text": ", including at home"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-renal",
+          "cells": [
+            "Creatinine clearance below 30 mL/min",
+            "Unfractionated heparin 5,000 units SC every 8 to 12 hours, or a lower enoxaparin dose"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hrp-fast",
+      "questionId": "q-hrp-fast"
+    },
+    {
+      "type": "table",
+      "id": "b-hrp-who",
+      "caption": "WHO Surgical Safety Checklist",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "When",
+        "What is said aloud"
+      ],
+      "rows": [
+        {
+          "id": "r-in",
+          "cells": [
+            "Sign in",
+            "Before anaesthesia",
+            "Identity, site, procedure, consent. Site marked. Allergy? Difficult airway? Blood loss over 500 mL expected (7 mL/kg in a child)?"
+          ]
+        },
+        {
+          "id": "r-out",
+          "cells": [
+            "Time out",
+            "Before the incision",
+            "Everyone gives name and role. Patient, site, procedure again. Antibiotic within 60 minutes? Imaging on view? Critical steps and worries"
+          ]
+        },
+        {
+          "id": "r-signout",
+          "cells": [
+            "Sign out",
+            "Before leaving theatre",
+            "Procedure recorded. Counts correct. Specimen labelled. Equipment faults. Plan for recovery"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hrp-who-pearl",
+      "content": [
+        {
+          "text": "In the eight-hospital study of 2009, which included a hospital in New Delhi, deaths fell from "
+        },
+        {
+          "text": "1.5% to 0.8%",
+          "bold": true
+        },
+        {
+          "text": " and complications from 11% to 7%. The paper does not do this; the pause and the talking do. The operating surgeon marks the site with the patient awake."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hrp-checklist",
+      "questionId": "q-hrp-checklist"
+    },
+    {
+      "type": "summary",
+      "id": "b-hrp-sum",
+      "points": [
+        {
+          "id": "p1",
+          "text": "State the risk in numbers. Predicted death of 5% or more means senior staff and critical care."
+        },
+        {
+          "id": "p2",
+          "text": "RCRI: major surgery, IHD, heart failure, stroke, insulin, creatinine above 2 mg/dL."
+        },
+        {
+          "id": "p3",
+          "text": "Stent: wait 6 months if stable, 12 after an acute coronary syndrome. Never start a beta-blocker on the day."
+        },
+        {
+          "id": "p4",
+          "text": "Warfarin off 5 days; bridge only high clot risk. DOAC: skip 2 days for major surgery, never bridge."
+        },
+        {
+          "id": "p5",
+          "text": "SGLT2 inhibitor off 3 days (ertugliflozin 4). GLP-1 agonist: mostly continue, liquid diet if at risk."
+        },
+        {
+          "id": "p6",
+          "text": "Prednisolone 5 mg or more for 4 weeks: hydrocortisone at induction."
+        },
+        {
+          "id": "p7",
+          "text": "Treat iron deficiency and train the patient while they wait."
+        },
+        {
+          "id": "p8",
+          "text": "Clear fluids until 2 hours, light meal until 6. Enoxaparin for 28 days after major abdominal cancer surgery."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hrp-asa",
+      "stem": [
+        {
+          "text": "A 58-year-old man needs a planned hemicolectomy. He has diabetes with an HbA1c of 10.2% and COPD that stops him after one flight of stairs. He is not in distress at rest. What is his ASA class?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "II"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "III"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "IV"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "IIIE"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "He walks in and is comfortable, so the disease looks mild."
+            }
+          ],
+          "C": [
+            {
+              "text": "Two serious diseases together sound like a threat to life."
+            }
+          ],
+          "D": [
+            {
+              "text": "A cancer operation feels urgent."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "His systemic disease is severe and limits him, but it is not a constant threat to life. That is class III. The operation is planned, so there is no E."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "II: present. III: limits. IV: threatens."
+            }
+          ],
+          [
+            {
+              "text": "E is for emergencies only."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Class II disease is controlled and does not limit activity."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: poorly controlled diabetes and limiting COPD."
+            }
+          ],
+          "C": [
+            {
+              "text": "Class IV would be, for example, respiratory failure at rest or an MI in the last 3 months."
+            }
+          ],
+          "D": [
+            {
+              "text": "An operation booked for next week is not an emergency."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "American Society of Anesthesiologists: physical status classification"
+          },
+          {
+            "source": "Bailey & Love 28e, Pre-operative care including the high-risk patient (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ASA"
+      ],
+      "teaches": [
+        "b-hrp-asa"
+      ]
+    },
+    {
+      "id": "q-hrp-stent",
+      "stem": [
+        {
+          "text": "A 63-year-old man had a drug-eluting stent for an acute coronary syndrome 4 months ago and takes aspirin and ticagrelor. He has a reducible inguinal hernia with mild discomfort. What do you advise?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Stop both drugs 7 days before and repair it next week"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Stop ticagrelor and bridge with enoxaparin"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Repair it now under general anaesthesia on both drugs"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Wait until 12 months after the stent, then review"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Bleeding in the groin is a surgeon's immediate worry."
+            }
+          ],
+          "B": [
+            {
+              "text": "Bridging sounds like a safe way to cover the gap."
+            }
+          ],
+          "C": [
+            {
+              "text": "Keeping both drugs protects the stent."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "After an acute coronary syndrome, elective surgery waits 12 months, because early surgery carries a high risk of stent thrombosis and MI. A mildly symptomatic hernia can be watched safely, with advice on strangulation."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Stable 6, syndrome 12."
+            }
+          ],
+          [
+            {
+              "text": "Heparin does not protect a stent."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Stopping both within months of a stent risks thrombosis and death."
+            }
+          ],
+          "B": [
+            {
+              "text": "Heparin does not block platelets and does not replace a P2Y12 inhibitor."
+            }
+          ],
+          "C": [
+            {
+              "text": "This adds bleeding and cardiac risk for no gain in an elective case."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct: the hernia can wait; the stent cannot be risked."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACC/AHA: perioperative cardiovascular management for noncardiac surgery (2024)"
+          },
+          {
+            "source": "ESC/ESAIC: patients undergoing non-cardiac surgery (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "stent",
+        "antiplatelet"
+      ],
+      "teaches": [
+        "b-hrp-wait"
+      ]
+    },
+    {
+      "id": "q-hrp-capacity",
+      "stem": [
+        {
+          "text": "A 71-year-old woman with controlled hypertension needs a planned gastrectomy. She climbs three flights to her flat every day without stopping. Her ECG is normal. What cardiac test does she need next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "None; proceed, with troponin surveillance"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Dobutamine stress echocardiogram"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Coronary angiogram"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Metoprolol from the morning of surgery"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "High-risk surgery at 71 seems to call for a stress test."
+            }
+          ],
+          "C": [
+            {
+              "text": "Certainty about the coronaries looks like the safest course."
+            }
+          ],
+          "D": [
+            {
+              "text": "A beta-blocker sounds like protection."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Good functional capacity and no active heart condition mean a stress test would not change the plan. Her age puts her in the group for troponin before surgery and at 24 and 48 hours."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Two flights of stairs beats a treadmill."
+            }
+          ],
+          [
+            {
+              "text": "Test only if the result changes the plan."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct: good reserve and no active disease."
+            }
+          ],
+          "B": [
+            {
+              "text": "Stress testing is for poor capacity before high-risk surgery, when it would alter management."
+            }
+          ],
+          "C": [
+            {
+              "text": "Routine revascularisation before surgery does not help stable patients."
+            }
+          ],
+          "D": [
+            {
+              "text": "Starting on the day raised strokes and deaths in POISE."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ESC/ESAIC: patients undergoing non-cardiac surgery (2022)"
+          },
+          {
+            "source": "ACC/AHA: perioperative cardiovascular management for noncardiac surgery (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "functional capacity"
+      ],
+      "teaches": [
+        "b-hrp-cardiac",
+        "b-hrp-reserve",
+        "b-hrp-rcri-use"
+      ]
+    },
+    {
+      "id": "q-hrp-bridge",
+      "stem": [
+        {
+          "text": "A 74-year-old man takes warfarin for atrial fibrillation. He has hypertension and diabetes, and no stroke or valve disease. He is listed for a sigmoid colectomy. What is the right plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Stop warfarin 5 days before and give enoxaparin 1 mg/kg twice a day until the night before"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Continue warfarin and give plasma in theatre"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Stop warfarin 5 days before, no bridging, check INR the day before"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Switch to apixaban until the morning of surgery"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Five days unprotected in atrial fibrillation feels dangerous."
+            }
+          ],
+          "B": [
+            {
+              "text": "Plasma seems to offer control on the day."
+            }
+          ],
+          "D": [
+            {
+              "text": "A short-acting drug looks more flexible."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "BRIDGE showed that heparin in patients like him added major bleeding without preventing strokes. Five days off brings the INR down."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "AF alone: no bridge."
+            }
+          ],
+          [
+            {
+              "text": "Bridge for metal in the mitral position, or a clot in the last 3 months."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "A last treatment dose the night before is also too late: it needs 24 hours."
+            }
+          ],
+          "B": [
+            {
+              "text": "Plasma corrects poorly and adds volume."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "A DOAC taken that morning means operating fully anticoagulated."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "BRIDGE (N Engl J Med 2015)"
+          },
+          {
+            "source": "ESC/ESAIC: patients undergoing non-cardiac surgery (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "anticoagulation"
+      ],
+      "teaches": [
+        "b-hrp-anticoag",
+        "b-hrp-bridge"
+      ]
+    },
+    {
+      "id": "q-hrp-sglt2",
+      "stem": [
+        {
+          "text": "On the first evening after a laparoscopic cholecystectomy, a woman who took empagliflozin that morning is nauseated and breathing at 30 a minute. SpO2 is 98% on air and glucose is 170 mg/dL. Which test makes the diagnosis?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Chest X-ray"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Blood ketones and a blood gas"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "D-dimer"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "HbA1c"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A fast breathing rate after surgery suggests the chest."
+            }
+          ],
+          "C": [
+            {
+              "text": "Pulmonary embolism is the feared cause of breathlessness."
+            }
+          ],
+          "D": [
+            {
+              "text": "She has diabetes, so her control seems relevant."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Deep fast breathing with a normal saturation points to metabolic acidosis. SGLT2 inhibitors keep glucose near normal while ketones rise. The drug should have stopped 3 days before."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Gliflozin plus unwell equals ketones."
+            }
+          ],
+          [
+            {
+              "text": "Fast breathing with clear lungs: think acid."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "A normal saturation makes a lung cause less likely, and an X-ray would miss the acidosis."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct: shows ketosis with a raised anion gap acidosis."
+            }
+          ],
+          "C": [
+            {
+              "text": "D-dimer is raised after any operation."
+            }
+          ],
+          "D": [
+            {
+              "text": "HbA1c says nothing about tonight."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "FDA: SGLT2 inhibitor labels, temporary interruption for surgery"
+          },
+          {
+            "source": "Centre for Perioperative Care: perioperative diabetes"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SGLT2",
+        "ketoacidosis"
+      ],
+      "teaches": [
+        "b-hrp-dm",
+        "b-hrp-euglyc"
+      ]
+    },
+    {
+      "id": "q-hrp-anaemia",
+      "stem": [
+        {
+          "text": "A 45-year-old woman with fibroids needs a planned hysterectomy in 8 weeks. Haemoglobin is 8.6 g/dL and ferritin 6 ng/mL. She has no symptoms at rest. What is the best plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Transfuse 2 units the evening before surgery"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Proceed, as the haemoglobin is above 7 g/dL"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Give erythropoietin alone"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Treat with iron now, IV if oral iron fails or time runs short, and control the bleeding"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "A transfusion corrects the number at once."
+            }
+          ],
+          "B": [
+            {
+              "text": "You know that 7 g/dL is the transfusion trigger."
+            }
+          ],
+          "C": [
+            {
+              "text": "Erythropoietin raises haemoglobin without blood."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "This is iron deficiency with time to treat it. Correcting it before surgery lowers the chance of transfusion and complications."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "A trigger for transfusion is not a target for surgery."
+            }
+          ],
+          [
+            {
+              "text": "Weeks in hand: iron. Days in hand: IV iron."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Transfusion carries immune, infective and volume risks and is avoidable here."
+            }
+          ],
+          "B": [
+            {
+              "text": "A level of 7 is when to transfuse, not when to start an elective operation."
+            }
+          ],
+          "C": [
+            {
+              "text": "Without iron it will not work, and it adds clot risk."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "International consensus: perioperative anaemia and iron deficiency (2017)"
+          },
+          {
+            "source": "Anaemia Mukt Bharat"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "anaemia"
+      ],
+      "teaches": [
+        "b-hrp-anaemia"
+      ]
+    },
+    {
+      "id": "q-hrp-fast",
+      "stem": [
+        {
+          "text": "Which patient still has a high risk of aspiration after 8 hours without food?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "A man with small bowel obstruction"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "A woman for thyroidectomy who drank water 2 hours ago"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A child for herniotomy who had apple juice 2 hours ago"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A man for hernia repair who had toast 7 hours ago"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "A drink so close to surgery looks careless."
+            }
+          ],
+          "C": [
+            {
+              "text": "Children seem to be at more risk."
+            }
+          ],
+          "D": [
+            {
+              "text": "Solid food on the day of surgery feels wrong."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Fasting times assume a stomach that empties. In obstruction it refills with secretions. He needs a nasogastric tube and a rapid sequence induction."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Fasting rules need a working gut."
+            }
+          ],
+          [
+            {
+              "text": "Blocked, bleeding, pregnant, peritonitic: assume full."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Clear fluid leaves the stomach within 2 hours."
+            }
+          ],
+          "C": [
+            {
+              "text": "Clear juice is allowed until 2 hours, and until 1 hour in European paediatric guidance."
+            }
+          ],
+          "D": [
+            {
+              "text": "A light meal is allowed until 6 hours."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ASA: practice guidelines for preoperative fasting (2017; update 2023)"
+          },
+          {
+            "source": "ESAIC: preoperative fasting in children (2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "fasting"
+      ],
+      "teaches": [
+        "b-hrp-fast",
+        "b-hrp-npo"
+      ]
+    },
+    {
+      "id": "q-hrp-checklist",
+      "stem": [
+        {
+          "text": "During the time out for a left nephrectomy, the scan on the screen shows the tumour in the right kidney. The consent form says left. The surgeon is sure it is left. What should happen?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Start, and check the kidney by palpation"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Follow the consent form, as it is the legal document"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Stop. Do not cut until the scan, notes and form agree"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Ask the anaesthetist to decide"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "You expect to feel the tumour once inside."
+            }
+          ],
+          "B": [
+            {
+              "text": "The signed form seems to have the final word."
+            }
+          ],
+          "D": [
+            {
+              "text": "A neutral person could break the tie."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A mismatch at time out is exactly what the pause is for. Any member can stop the list. Resolve it from the source images, the report and, if need be, by waking the patient."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Mismatch means stop."
+            }
+          ],
+          [
+            {
+              "text": "Anyone in the room may call it."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "By then the wrong side is open, and a central tumour may not be felt."
+            }
+          ],
+          "B": [
+            {
+              "text": "A form can carry the same mistake."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "No single opinion settles it; the evidence does."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "WHO: Surgical Safety Checklist (2009)"
+          },
+          {
+            "source": "Haynes et al. (N Engl J Med 2009)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "safety"
+      ],
+      "teaches": [
+        "b-hrp-who",
+        "b-hrp-consent"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hrp-asa3",
+      "front": [
+        {
+          "text": "ASA III against ASA IV"
+        }
+      ],
+      "back": [
+        {
+          "text": "III: severe disease that limits. IV: a constant threat to life, such as an MI within 3 months."
+        }
+      ],
+      "sourceBlockId": "b-hrp-asa",
+      "kind": "manual",
+      "sourcePart": "r-4"
+    },
+    {
+      "id": "c-hrp-5",
+      "front": [
+        {
+          "text": "Predicted 30-day death that defines high risk"
+        }
+      ],
+      "back": [
+        {
+          "text": "5% or more: consultants in theatre, critical care after."
+        }
+      ],
+      "sourceBlockId": "b-hrp-score",
+      "kind": "auto"
+    },
+    {
+      "id": "c-hrp-cap",
+      "front": [
+        {
+          "text": "Quick test of functional capacity"
+        }
+      ],
+      "back": [
+        {
+          "text": "Two flights of stairs without stopping (about 4 METs). DASI of 34 or less is poor."
+        }
+      ],
+      "sourceBlockId": "b-hrp-reserve",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hrp-rcri",
+      "front": [
+        {
+          "text": "RCRI: the six items"
+        }
+      ],
+      "back": [
+        {
+          "text": "High-risk surgery, ischaemic heart disease, heart failure, stroke or TIA, insulin, creatinine above 2 mg/dL."
+        }
+      ],
+      "sourceBlockId": "b-hrp-rcri",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hrp-trop",
+      "front": [
+        {
+          "text": "Troponin surveillance: when?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Before surgery and at 24 and 48 hours in at-risk patients (ESC 2022)."
+        }
+      ],
+      "sourceBlockId": "b-hrp-rcri-use",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hrp-des",
+      "front": [
+        {
+          "text": "Wait for elective surgery after a drug-eluting stent"
+        }
+      ],
+      "back": [
+        {
+          "text": "6 months if placed for stable disease; 12 months after an acute coronary syndrome."
+        }
+      ],
+      "sourceBlockId": "b-hrp-wait",
+      "kind": "manual",
+      "sourcePart": "r-pci"
+    },
+    {
+      "id": "c-hrp-bb",
+      "front": [
+        {
+          "text": "Beta-blocker on the morning of surgery"
+        }
+      ],
+      "back": [
+        {
+          "text": "Continue one already taken. Do not start: POISE showed more strokes and deaths."
+        }
+      ],
+      "sourceBlockId": "b-hrp-bb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hrp-bridge",
+      "front": [
+        {
+          "text": "Who needs bridging off warfarin?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mechanical mitral or older aortic valve, stroke or VTE within 3 months, severe thrombophilia, rheumatic mitral stenosis with AF."
+        }
+      ],
+      "sourceBlockId": "b-hrp-bridge",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hrp-dabi",
+      "front": [
+        {
+          "text": "Dabigatran before major surgery when creatinine clearance is below 50"
+        }
+      ],
+      "back": [
+        {
+          "text": "Skip 4 days."
+        }
+      ],
+      "sourceBlockId": "b-hrp-anticoag",
+      "kind": "manual",
+      "sourcePart": "r-dabi"
+    },
+    {
+      "id": "c-hrp-p2y",
+      "front": [
+        {
+          "text": "Clopidogrel, ticagrelor, prasugrel: days off"
+        }
+      ],
+      "back": [
+        {
+          "text": "5; 3 to 5; 7."
+        }
+      ],
+      "sourceBlockId": "b-hrp-anticoag",
+      "kind": "manual",
+      "sourcePart": "r-p2y"
+    },
+    {
+      "id": "c-hrp-sglt",
+      "front": [
+        {
+          "text": "SGLT2 inhibitor before surgery"
+        }
+      ],
+      "back": [
+        {
+          "text": "Stop 3 days before (ertugliflozin 4). If unwell later, check ketones whatever the glucose."
+        }
+      ],
+      "sourceBlockId": "b-hrp-dm",
+      "kind": "manual",
+      "sourcePart": "r-sglt"
+    },
+    {
+      "id": "c-hrp-steroid",
+      "front": [
+        {
+          "text": "Steroid cover for major surgery"
+        }
+      ],
+      "back": [
+        {
+          "text": "Hydrocortisone 100 mg IV at induction, then 200 mg over 24 hours, if on prednisolone 5 mg or more for 4 weeks."
+        }
+      ],
+      "sourceBlockId": "b-hrp-other",
+      "kind": "manual",
+      "sourcePart": "r-ster"
+    },
+    {
+      "id": "c-hrp-ferr",
+      "front": [
+        {
+          "text": "Ferritin that means iron deficiency"
+        }
+      ],
+      "back": [
+        {
+          "text": "Below 30 ng/mL; below 100 if there is inflammation."
+        }
+      ],
+      "sourceBlockId": "b-hrp-anaemia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hrp-prehab",
+      "front": [
+        {
+          "text": "PREHAB trial result"
+        }
+      ],
+      "back": [
+        {
+          "text": "Severe complications fell from 29.7% to 17.1% after 4 weeks of prehabilitation."
+        }
+      ],
+      "sourceBlockId": "b-hrp-prehab-pearl",
+      "kind": "auto"
+    },
+    {
+      "id": "c-hrp-fast",
+      "front": [
+        {
+          "text": "Fasting: clear fluid, breast milk, formula or light meal, fatty meal"
+        }
+      ],
+      "back": [
+        {
+          "text": "2, 4, 6 and 8 hours."
+        }
+      ],
+      "sourceBlockId": "b-hrp-fast",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hrp-28",
+      "front": [
+        {
+          "text": "Enoxaparin after major abdominal or pelvic cancer surgery"
+        }
+      ],
+      "back": [
+        {
+          "text": "40 mg SC a day for 28 days."
+        }
+      ],
+      "sourceBlockId": "b-hrp-vte",
+      "kind": "manual",
+      "sourcePart": "r-cancer"
+    },
+    {
+      "id": "c-hrp-who",
+      "front": [
+        {
+          "text": "WHO checklist: the three stages"
+        }
+      ],
+      "back": [
+        {
+          "text": "Sign in before anaesthesia, time out before incision, sign out before leaving theatre."
+        }
+      ],
+      "sourceBlockId": "b-hrp-who",
+      "kind": "manual"
+    }
+  ]
+}
