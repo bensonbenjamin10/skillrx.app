@@ -38,6 +38,8 @@ Reviewer (25 Dec 2026), note read whole; both pictures downloaded, looked at, sh
 14. DGHS allows a first-generation cephalosporin after escharotomy or fasciotomy: added.
 15. Added: frostbite (37 to 39 °C, about 30 minutes, ibuprofen, thrombolysis within 24 hours: PMC11855094; iloprost within 48 hours PMC10712146, 72 hours PMC12975545). Late amputation: UNCHECKED (standard teaching).
 
+- Fact check 25 Dec 2026: confirmed fluid rate change of 20% (PMC3097558, PMC11571863); urine 75 to 100 mL an hour in myoglobinuria (Vanderbilt electrical injury protocol, vumc.org). Could not confirm the change by a third (protocols seen use 10 to 25%), or 15 to 20% TBSA as the exact excision limit (Vanderbilt 2026 allows no more than 20 to 30%, so the note is on the cautious side).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

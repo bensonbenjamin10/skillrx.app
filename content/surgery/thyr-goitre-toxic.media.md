@@ -48,6 +48,8 @@ These lines replace the UNCHECKED lines above where they differ. A PMCID is the 
 - Confirmed: steroid cover when radioiodine is given in orbitopathy (PMC13341189).
 - UNCHECKED: carbimazole 20 to 40 mg a day as the starting range (standard teaching); storm mortality 8 to 25%; 8% toxic after subtotal thyroidectomy; no iodine in toxic nodular disease (builder read it in ATA 2016).
 
+- Fact check 25 Dec 2026: confirmed carbimazole 20 to 40 mg a day, within the label range of 20 to 60 mg (SmPC, medicines.org.uk 14324) and the Scottish formulary range of 15 to 40 mg; no preoperative iodine in toxic nodular disease (ATA 2016 guideline text).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

@@ -20,6 +20,7 @@
 
 ## Verify
 
+- Fact check 25 Dec 2026: confirmed anti-D at least 500 IU with a Kleihauer test after version (Frimley breech and ECV guideline; SHOT aide-memoire 2023); 2.5 to 3.8 kg for vaginal breech (French college criteria, in PMC12672572); unstable lie: version booked from 39+0 with same-day induction (Frimley guideline). HSE Ireland (2026) also allows waiting to 41 weeks for the lie to correct.
 - Checked 25 Dec 2026: version success 40 and 60%, terbutaline 250 micrograms SC 10 to 15 minutes before, 4 attempts in 10 minutes, bradycardia under 3 minutes, 0.5% emergency caesarean, reversion about 3% (Norfolk and Norwich guideline, citing RCOG 20a). Severe harm 0.24% of 12,955, four in five vaginal births after success, Dutch rate 50 to 80%, no harm shown with one scar, PREMODA 8105 (PMC13704564).
 - Checked: Term Breech Trial 1.6% against 5%; RCOG 20b: 0.5, 2 and 1 per 1000; 3.8 kg, 10th centile, footling, hyperextended neck; 2 hours passive, 5 and 3 minutes; Burns-Marshall not advised; incisions at 2, 6 and 10 o'clock (RCOG 20b copy, through WebFetch); about 40% emergency caesarean (Oman Royal Hospital 2024, citing RCOG).
 - Checked: nitroglycerin 0.05 to 0.2 mg IV and terbutaline for a trapped head (FEBRASGO 2024, PMC11075396).

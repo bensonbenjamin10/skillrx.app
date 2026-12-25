@@ -47,6 +47,8 @@ This section gives the current state of every item marked "open at that review" 
 - Confirmed: NICE NG232 CT criteria and the anticoagulant rule (PMC12599852); extradural thresholds (PMC9927871); subdural thresholds (PMC10185923, PMC8964656); pressure targets (PMC11377672); PECARN (PMC12317874); Dex-CSDH (PMC13725177); RESCUE-ASDH (PMC13633613); POLAR (PMC13704286); BEST:TRIP (PMC13221341); heparin at 24 to 72 hours after a stable CT (PMC13860413).
 - UNCHECKED: NICE 2 g tranexamic acid within 2 hours; contusion thresholds (20 mL, 5 mm, 50 mL); Santarius 48-hour drain figure; GCS-P.
 
+- Fact check 25 Dec 2026: confirmed Tranexamic acid 2 g within 2 hours, GCS 12 or less (NICE) (NICE NG232 rationale, https://www.nice.org.uk/guidance/ng232/chapter/rationale-and-impact; https://gpnotebook.com/en-GB/pages/trauma-medicine/tranexamic-acid-use-in-head-injury); Contusion: GCS 6 to 8, over 20 mL, 5 mm shift; any over 50 mL (Brain Trauma Foundation abstract, https://cbic.weill.cornell.edu/publications/surgical-management-traumatic-parenchymal-lesions).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

@@ -31,3 +31,5 @@ Reviewer (25 Dec 2026), note read whole:
 
 UNCHECKED, standard teaching:
 - START limits; NDMA guideline year 2007; crush risk rising after about 4 hours; UK triage tools' wording.
+
+- Fact check 25 Dec 2026: confirmed START limits: over 30 breaths a minute, refill over 2 seconds or no radial pulse, unable to obey (PMC8548919, PMC8369703, Wikipedia START page); crush over 4 hours counts as prolonged and crush syndrome can occur in under 1 hour (CDC fact sheet, acep.org).

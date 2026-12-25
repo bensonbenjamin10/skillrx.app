@@ -47,6 +47,8 @@ Reviewer's check, 25 Dec 2026 (a different agent). This list wins where it diffe
 - UNCHECKED: share of WHO groups; intramural fibroid size (single studies use 4 cm, PMC12787123); WHO 2010 semen column; doxycycline 100 mg twice a day for 5 days (used in practice, PMC11980343; ACOG text not opened).
 - Picture: downloaded, sha256 matches, CC BY 4.0, margins clean, caption matches the source.
 
+Fact check 25 Dec 2026: confirmed doxycycline 100 mg twice a day for 5 days when the tubes are dilated, or with past pelvic infection (PMC4800103, a review citing ACOG).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

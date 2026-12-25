@@ -39,6 +39,8 @@ From memory, please check:
 - UNCHECKED: tunnel 5 times the ureteric width; thread and clear film in exstrophy; DMSA at 4 to 6 months; NICE and AAP wording on the cystourethrogram; feeding tube size in valves; the 6-month wait before fistula repair.
 - Picture: downloaded, sha256 match, CC BY. An X-ray only; no child is identifiable and there is no genital photograph.
 
+- Fact check 25 Dec 2026: confirmed 5 or 6 Fr feeding tube, not a balloon, in valves (PMC6322183 (5 or 6 Fr), PMC8092428, https://www.baus.org.uk/_userfiles/pages/files/professionals/bsot/TJW-Posterior-urethral-valves.pdf (balloon can block the ureters)); DMSA scan at 4 to 6 months (PMC12727856 (quoting NICE), PMC6782125, PMC9404756).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

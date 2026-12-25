@@ -55,3 +55,5 @@ Builder's check, 25 Dec 2026. "Read" means an open-access text, abstract or a pa
 - Added from general teaching: vulvar haematoma; desquamative inflammatory vaginitis.
 - Picture: downloaded, sha256 matches, caption and arrows match the source, CC BY 4.0, no names on it.
 - UNCHECKED: age 40 rule for a new Bartholin mass; hydrocortisone 25 mg suppository; amitriptyline ceiling; doxycycline 12 weeks; clindamycin or hydrocortisone for about 4 weeks in desquamative vaginitis; types I and IV in India; exact title of the WHO 2025 guideline.
+
+Fact check 25 Dec 2026: confirmed amitriptyline 10 mg up to 75 mg (BASHH 2024); hydrocortisone 25 mg vaginal suppository (60-patient series, PMID 12151163, which used one and a half twice a day and tapered); doxycycline for 12 weeks (BAD regimen in PMC12961893); vaginal clindamycin 2% or hydrocortisone for 4 to 6 weeks (PMC8340364); biopsy from age 40 (AAFP 2019).

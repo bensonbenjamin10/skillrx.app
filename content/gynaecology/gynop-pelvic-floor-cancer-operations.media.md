@@ -44,3 +44,5 @@ Builder's check, 25 Dec 2026. "Read" means the source, its abstract or a passage
 - Added: mesh stitch on S1 below the L5-S1 disc (recalled standard teaching, UNCHECKED); RACC, as in the cervical cancer note.
 - Picture: downloaded, sha256 matches, labels match the caption. Licence CC BY confirmed in the PMC open-access record.
 - UNCHECKED: which gynaecological cancer operations PM-JAY pays for (package manual did not open); pelvic dissection limits, removal of the highest uterosacral stitch, early removal of a sacrospinous stitch.
+
+Fact check 25 Dec 2026: confirmed removing the uterosacral stitch for a blocked ureter (PMC7812174), removing a sacrospinous stitch for severe nerve pain (PMC9545288, PMC13257654), limits of pelvic dissection (PMC7825766, PMC8870911); could not confirm that the highest uterosacral stitch goes first.

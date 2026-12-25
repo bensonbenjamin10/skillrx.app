@@ -49,6 +49,8 @@ Reviewer's check, 25 Dec 2026 (a different agent). This list wins where it diffe
 - UNCHECKED: metformin 1.5 to 2 g with clomiphene.
 - Picture: downloaded, sha256 matches, CC BY 4.0, margins clean, caption matches the source.
 
+Fact check 25 Dec 2026: confirmed heparin through the first trimester after OHSS (PMC13885158), drainage indications, albumin every 4 to 12 hours and duration by risk (Norfolk and Norwich OHSS guideline G26, on RCOG 2016), metformin with clomiphene at 1.7 g (PMC12114445) and 2 g a day (PMC13864984); could not confirm RCOG 2026 wording (full text closed).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

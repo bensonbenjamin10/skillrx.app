@@ -24,3 +24,5 @@
 - Corrected: phosphate limit is 6.5 mg/dL in a child; "about half" of adhesions removed (series vary, 70% in PMC8273713); routine CT staging no longer implied for early breast cancer.
 - Added: ASCO 2025 on leaving out sentinel biopsy (PubMed 40209128); HPV vaccination launched 28 February 2026 (PIB 2234009); table of radiotherapy and drug classes, with neutropenic fever.
 - UNCHECKED: sarcoma and oral margins (agree with general teaching); restart of chemotherapy within about 8 weeks; gene-specific surgery other than BRCA; neutrophil low point 7 to 14 days (from memory).
+
+- Fact check 25 Dec 2026: confirmed Neutrophil low point at 7 to 14 days (PMC9715510, PMC13381977); Chemotherapy restarted within about 8 weeks of surgery (ESMO localised colon cancer guideline 2020, https://discovery.ucl.ac.uk/10106865/1/1-s2.0-S0923753420399324-main.pdf).

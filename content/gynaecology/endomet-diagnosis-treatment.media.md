@@ -42,6 +42,8 @@ Reviewed 25 Dec 2026 by a second agent (claude-opus-5-6).
 11. Picture: downloaded, sha256 and size match, CC BY 4.0, caption agrees with the source legend, margins clean.
 12. UNCHECKED: norethisterone acetate up to 15 mg (label maximum as known); full text of ACOG 2026.
 
+Fact check 25 Dec 2026: confirmed norethisterone acetate 5 mg raised by 2.5 mg every 2 weeks to 15 mg (US label, 2007; PMC12704687).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

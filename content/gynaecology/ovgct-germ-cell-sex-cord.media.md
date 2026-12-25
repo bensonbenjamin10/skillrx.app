@@ -43,6 +43,8 @@ Review, 25 Dec 2026 (a different agent; every block, question and card read):
 4. Added: residual mass after BEP (PMC12411830 for teratoma; the dysgerminoma line is general knowledge).
 5. UNCHECKED: contraception for about 2 years; PM-JAY cover for these packages.
 
+Fact check 25 Dec 2026: confirmed as one accepted interval: guidelines range from 6 to 12 months up to 2 years, because of early relapse (FIGO advice 2025, PMC12447687).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

@@ -18,6 +18,7 @@
 
 ## Verify
 
+- Fact check 25 Dec 2026: confirmed newborn blood volume about 80 mL/kg (PMC4689991; RANZCOG C-Obs 28 uses 90); hourly checks at first, then 2-hourly (RANZCOG C-Obs 28; Western Australia neonatal guideline; PMC6313086); the three forceps checks (gfmer.ch, Obstetrics Simplified).
 - Checked 25 Dec 2026, RCOG 26 (copy, through WebFetch): station classes, prerequisites, 32 and 36 weeks, 3 pulls then 3 gentle, 2 detachments, failure factors, 17.4% against 8.4%, 1 in 256 and 1 in 334, 15 and 30 minutes, catheter 6 to 12 hours, 80 to 90% unassisted next time. Injury rates agree with RCOG Consent Advice 11.
 - Checked: RCOG 15 to 20 minutes, FIGO 2025 limits, ACOG no fixed numbers and 34 weeks (PMC13024969).
 - Checked: ANODE 11% against 19%, 1 g with 200 mg, within 6 hours, sphincter tears excluded (PMC6584562, PMC6056933); 3427 women randomised (3420 after 7 withdrew).

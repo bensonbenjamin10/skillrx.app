@@ -45,6 +45,8 @@ From memory, please check:
 - UNCHECKED: the NOTTO points could not be read again (the site refused the connection), so the builder's reading stands alone, and the document has no date. Several states allocate mainly by seniority within blood group (PMC13134797).
 - UNCHECKED, from memory: belatacept and Epstein-Barr status (added), the work-up list (added), donor pressure target, azithromycin, visit spacing, one-year wait before pregnancy.
 
+- Fact check 25 Dec 2026: confirmed belatacept and Epstein-Barr status (PMC11755230; PMC4888760), azithromycin interacts far less (PMC13807403; PMC11231487), donor mean pressure 65 mmHg or more (Indian Society of Critical Care Medicine PMC11369920), one-year wait before pregnancy (KDIGO and AST, in PMC13882803 and PMC4442883).
+
 ## Pictures to import
 
 None.

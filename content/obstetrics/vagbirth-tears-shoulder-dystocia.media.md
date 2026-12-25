@@ -18,6 +18,7 @@
 
 ## Verify
 
+- Fact check 25 Dec 2026: confirmed lidocaine 3 mg/kg, at most 20 mL of 1% (Royal Hospital for Women, Sydney); metronidazole with a cephalosporin for sphincter repair as unit practice (Cwm Taf and Royal Hospital for Women guidelines; RCOG 29 says only broad-spectrum); cord clamping: NICE NG235 1.10.14, 1 to 5 minutes (page read), WHO 1 to 3 minutes and ACOG 30 to 60 seconds (PMC12704974).
 - Checked 25 Dec 2026: repair layers, sutures, overlap or end to end, no figure-of-eight, laxatives, recurrence 5.1 to 10.7%, buttonhole (IUGA 2026, PMC13486146). FOGSI-ICOG GCPR on fogsi.org (read through WebFetch): laxatives after 48 hours, review 7 to 10 days and 6 to 12 weeks, 2.1% in one south Indian centre.
 - Checked: shoulder dystocia incidence 0.58 to 0.70%, haemorrhage 11%, severe tear 3.8%, 5-minute interval (NHS Lanarkshire 2026, citing RCOG 42); plexus injury 2 to 16% and recurrence 1 in 10 (Hywel Dda guideline page).
 - Checked: cord prolapse 0.1 to 0.6%, breech just over 1% (RCOG 50 page); bladder 500 to 750 mL (Royal Hospital for Women 2025).

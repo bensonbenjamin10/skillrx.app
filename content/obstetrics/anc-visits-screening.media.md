@@ -36,3 +36,5 @@ Corrected: clinic algorithm now sends haemoglobin below 7, not below 5, to an FR
 - UNCHECKED: CVS 0.2% (agrees with memory of the same review); group B streptococcus weeks (ACOG 797, from memory); ACOG Committee Opinion 718 still current; whether a maternal RSV vaccine is licensed in India (CDSCO lists could not be opened; the note says check locally).
 
 Corrected 25 Dec 2026 by the reviewer of the hyperemesis note: `i-nvp` no longer uses ketones to define hyperemesis. RCOG Green-top Guideline 69 (2024, read in full): ketonuria does not show dehydration or severity; inability to eat or drink normally defines it; day care before admission.
+
+- Fact check 25 Dec 2026: confirmed group B streptococcus at 36+0 to 37+6 weeks (ACOG 797, as quoted in PMC12421952). Could not confirm an Indian licence for a maternal RSV vaccine: only a June 2025 CDSCO panel nod for a phase 3 trial in adults was found (Medical Dialogues). FOGSI 2026 advises one dose in the third trimester. The note says check locally, left as written.

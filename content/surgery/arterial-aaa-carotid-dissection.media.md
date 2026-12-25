@@ -39,6 +39,8 @@ Review, 25 Dec 2026:
 - Confirmed: CT within 30 days of EVAR (PMC13315340); hyperperfusion days 3 to 8 after endarterectomy (PMC13846796); venous outlet lysis within 14 days (PMC13847273, PMC13670993).
 - UNCHECKED: ESVS wording preferring EVAR; ACC/AHA surveillance intervals; clamp order in open repair.
 
+- Fact check 25 Dec 2026: confirmed ACC/AHA 2022 intervals (PMC9860464); could not confirm iliacs before the neck: a bench study and one book chapter clamp the neck first. Left unchanged for a vascular surgeon to settle.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

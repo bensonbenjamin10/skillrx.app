@@ -27,3 +27,4 @@ Confirmed:
 Removed: haemoglobin of 13 g/dL as a cut-off for poor plasma expansion (no source found; now "high or rising").
 
 - UNCHECKED: uric acid 2.5 to 4 early and 5.5 to 6 as a pointer; fibrinogen lower end 300 mg/dL; tidal volume 40%; axis shift of 15 degrees; ACOG Practice Bulletin 207 number and year; saturation target 94%.
+- Fact check 25 Dec 2026: confirmed oxygen target 94% (BTS oxygen guideline, 94 to 98% in pregnancy, PMC5531304); corrected fibrinogen from 300 to 600 to about 370 to 620 mg/dL near term (third trimester 373 to 619, perinatology.com reference table).

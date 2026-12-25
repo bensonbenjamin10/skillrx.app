@@ -39,6 +39,8 @@ Reviewed 25 Dec 2026 (second agent):
 
 UNCHECKED: blue dye anaphylaxis, amputation level for nail melanoma, PHACE work-up, neurofibroma and Merkel features beyond the margin (standard teaching).
 
+- Fact check 25 Dec 2026: confirmed blue dye anaphylaxis (PMC13611372, PMC10264870); nail melanoma amputation at the first unaffected joint, with no survival gain from a more proximal level (PMC8497149, PMC12597040, PMC10047828).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

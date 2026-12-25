@@ -42,6 +42,8 @@ Checked by the reviewer (Claude, 25 Dec 2026):
 - Caspofungin 70 then 50 mg (PMC13089233) and vancomycin load 25 to 30 mg/kg (PMC13589384): confirmed. Amoxicillin-clavulanate 1.2 g every 8 hours is the usual label dose; WSES (PMC6947898) gives 1.2 to 2.2 g every 6 hours, so follow local policy.
 - UNCHECKED: ICMR's preference for a beta-lactam with inhibitor in community infection; COLOPEC and STRASS were confirmed by the builder only.
 
+- Fact check 25 Dec 2026: confirmed ICMR choice for community infection: cefoperazone-sulbactam, or piperacillin-tazobactam; a carbapenem if severe (ICMR 2019, Table 5.1).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

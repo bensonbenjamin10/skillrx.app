@@ -41,3 +41,5 @@ Corrected:
 - Added: cardiac arrest in pregnancy; the 20 to 24 week limits of the MTP Act.
 
 UNCHECKED: 300 to 500 mL returned at birth; red-flag vital signs; aortic size for caesarean in ESC 2025 (45 mm is from memory of 2018); the MTP Rules category list and the arrest steps (memory).
+
+- Fact check 25 Dec 2026: confirmed caesarean to be considered at 45 mm or more, vaginal birth or caesarean at 40 to 45 mm, 37 weeks in vascular Ehlers-Danlos (ESC 2025, full text); pulse 120 and saturation 94% (ACOG cardiovascular algorithm); uterine displacement from 20 weeks, IV line above the diaphragm, no drugs withheld (ESC 2025), birth by 5 minutes (PMC13427297). Corrected: breathing rate red flag 30 to 25 (ACOG cardiovascular algorithm, kansaspqc.kdhe.ks.gov).

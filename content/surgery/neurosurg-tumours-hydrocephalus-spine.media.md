@@ -42,6 +42,8 @@ Reviewed 25 Dec 2026 (second agent):
 
 UNCHECKED: Index-TB wording on hydrocephalus; timing of diabetes insipidus and low sodium after pituitary surgery; craniospinal radiation only over 3 years of age; Spetzler-Martin management by grade; disc surgery after about 6 weeks; ETV age limit of 1 year.
 
+- Fact check 25 Dec 2026: confirmed diabetes insipidus 1 to 3 days after pituitary surgery (PMC8407907); low sodium at about 1 week (PMC13078946); craniospinal radiation for patients over 3 years, avoided or delayed below that (PMC13024765, PMC13453439).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

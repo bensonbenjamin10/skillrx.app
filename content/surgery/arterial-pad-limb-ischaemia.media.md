@@ -35,6 +35,8 @@ Review, 25 Dec 2026:
 - Added: rivaroxaban 2.5 mg twice daily with aspirin as an option at low bleeding risk (IWGDF/ESVS/SVS 2023). Heparin is withheld if dissection is possible.
 - UNCHECKED: Fogarty sizes; about 6 hours of muscle tolerance; saphenous vein of about 3 mm; graft failure times; fibula cut 1 to 2 cm higher; second look at 48 hours; sympathectomy benefit in Buerger disease; the 147-patient Buerger series (taken from the medicine note).
 
+- Fact check 25 Dec 2026: confirmed about 6 hours (PMC1117769), second look at 48 to 72 hours (PMC13317954), Fogarty 4 to 5 Fr proximal and 2 to 3 Fr distal (PMC6857913, PMC13212160).
+
 ## Pictures to import
 
 None new. The Buerger angiogram (sha256 895aab51...) is already listed for the medicine note pad-peripheral-artery-disease; do not import it twice.

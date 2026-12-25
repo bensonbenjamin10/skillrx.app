@@ -36,6 +36,8 @@ These lines replace the builder lines above where they differ. A PMCID is an ope
 - Picture: sha256 and CC BY licence confirmed, looked at, caption matches.
 - UNCHECKED: ESMO 2025 wording on surgery first for T3a and T3b, and on intervals.
 
+- Fact check 25 Dec 2026: confirmed C-reactive protein 150 mg/L after day 3 (PMC11543634; PMC11679563; PMC13800500), surgery 8 to 12 weeks after long course: as practice in current series; ESMO 2025 text not opened (PMC13707219; PMC12296789), lateral node under 4 mm safe to watch (PMC10762530; PMC10218116).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |
