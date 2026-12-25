@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
   line: { flexDirection: 'row', alignItems: 'center', columnGap: space.xs },
   name: { flexShrink: 1, minWidth: 0, fontFamily: font.heading, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line, color: color.ink },
   wideName: { fontSize: type.noteTitle.size, lineHeight: type.noteTitle.line },
-  longName: { fontSize: type.title.size, lineHeight: type.title.line },
+  longName: { fontSize: type.headline.size, lineHeight: type.headline.line },
   // Its touch room is wider than its drawing, and takes none from the lines above and below.
   edit: { minWidth: touchTarget, minHeight: touchTarget, marginVertical: -5, paddingHorizontal: space.sm, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.7 },

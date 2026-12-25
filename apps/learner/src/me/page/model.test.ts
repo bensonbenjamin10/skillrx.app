@@ -49,7 +49,7 @@ describe('where the plan stands', () => {
   });
   it('says a date gone by is past, never that the exam is today', () => {
     const t = trackOf(plan({ date: '2028-05-18', finishBy: '2028-06-01', exam: { id: 'exit', name: 'Exit exam', date: '2028-05-15', daysLeft: 0 } }));
-    expect(t.title).toBe('Exam date passed');
+    expect(t.title).toBe('Date passed');
     expect(t.line).toContain('15 May');
     expect(t.ends.map((e) => e.label)).toEqual(['Read', 'Exit exam']);
   });

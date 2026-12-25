@@ -1261,7 +1261,7 @@ and when they finish.
   one column on a phone, two on a tablet, three from 1100 wide (`meLayoutFor` in `packages/ui`). Who she is (initials,
   her name with a pencil, `PATCH /v1/me`; stage, year and specialty). Where the plan stands: "On track", "A little
   behind" (`onPace` false, the finish still before the exam), "Behind" in amber (the finish after it), "Starting soon"
-  (no notes out yet), "All read"; under it the server's `line` from `GET /v1/path/plan`, and the road from today to the
+  (no notes out yet), "All read", and "Date passed" once an exam date she set herself has gone by; under it the server's `line` from `GET /v1/path/plan`, and the road from today to the
   exam with the finish on it. This week: Today's seven days ticked, with how many notes were read on a day of more than
   one (`readOn` on the plan's notes; a note read before the last change of goal is in no week of this plan, so its day
   is ticked and not counted). What she kept: saved, marks, cards due today, got wrong; the last two of
