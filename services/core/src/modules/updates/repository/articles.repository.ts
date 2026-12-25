@@ -1,19 +1,20 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { ClaimCheck, SecondReading, UpdateDocument } from '@skillrx/contracts';
+import { changesBetween, type ClaimCheck, type SecondReading, type UpdateDocument } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { articles, events } from '@skillrx/db/schema/updates';
 import { and, arrayContains, desc, eq, gte, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import { currentTraceId } from '../../../platform/trace';
-import type { LiveVersion, ReadableUpdate, StoredUpdate } from '../domain/model';
+import type { Correction, LiveVersion, ReadableUpdate, StoredUpdate } from '../domain/model';
 import type { Verdict } from '../domain/lifecycle';
 import type { Articles, Over, NewDraft, Outcome, SignOff } from './articles';
 
 type Row = typeof articles.$inferSelect;
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
 
+const correctionsOf = (r: Row): Correction[] => (r.corrections as Array<Omit<Correction, 'at'> & { at: string }>).map((c) => ({ ...c, at: new Date(c.at) }));
 const liveOf = (r: Row): LiveVersion | null =>
-  r.live ? { document: r.live as UpdateDocument, hash: r.liveHash!, version: r.liveVersion, publishedAt: r.publishedAt!, checkedAt: r.checkedAt!, checkedBy: r.checkedBy! } : null;
+  r.live ? { document: r.live as UpdateDocument, hash: r.liveHash!, version: r.liveVersion, publishedAt: r.publishedAt!, checkedAt: r.checkedAt!, checkedBy: r.checkedBy!, corrections: correctionsOf(r) } : null;
 const toUpdate = (r: Row): StoredUpdate => ({
   id: r.id,
   slug: r.slug,
@@ -119,11 +120,12 @@ export class DrizzleArticles implements Articles {
   }
 
   publish(id: string, decide: (u: StoredUpdate | null) => Verdict, by: SignOff, now: Date): Promise<Outcome> {
-    return this.change(id, decide, 'published', by.actorId, { checkedBy: by.checkedBy, seen: by.seen }, now, (u) => ({
+    return this.change(id, decide, 'published', by.actorId, { checkedBy: by.checkedBy, seen: by.seen, correction: by.correction }, now, (u) => ({
       ...NO_DRAFT,
       live: u.draft!.document,
       liveHash: u.draft!.hash,
       liveVersion: (u.live?.version ?? 0) + 1,
+      corrections: u.live && by.correction ? [{ version: u.live.version + 1, at: now, note: by.correction, changes: changesBetween(u.live.document, u.draft!.document) }, ...u.live.corrections] : (u.live?.corrections ?? []),
       specialties: u.draft!.document.specialties,
       publishedAt: u.live?.publishedAt ?? now,
       checkedAt: now,

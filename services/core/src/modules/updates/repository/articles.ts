@@ -16,6 +16,8 @@ export interface SignOff {
   actorId: string;
   checkedBy: string;
   seen: readonly string[];
+  /** What was wrong in the version doctors read until now; null: nothing. */
+  correction: string | null;
 }
 export type Outcome = { kind: 'done' | 'same'; update: StoredUpdate } | { kind: 'no'; refusal: Extract<Verdict, { kind: 'no' }>['refusal'] };
 

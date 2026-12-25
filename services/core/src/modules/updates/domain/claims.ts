@@ -40,6 +40,8 @@ export function numbersOf(text: string): string[] {
   const found = text.normalize('NFKC').replace(/(\d)[,\s\u00a0](?=\d{3}\b)/g, '$1').replace(/(\d)·(\d)/g, '$1.$2').match(/\d+(?:\.\d+)?/g) ?? [];
   return found.map((n) => (n.includes('.') ? String(Number(n)) : n.replace(/^0+(?=\d)/, '')));
 }
+/** Whether a line says this number, in digits or in a word the check counts. */
+export const saysNumber = (line: string, n: string): boolean => numbersOf(line).includes(n) || wordNumbers(line, 3).includes(n);
 /** The numbers written as words. "One", "two" and "none" mostly count nothing ("one of these"): `from` leaves them out. */
 const wordNumbers = (text: string, from: number): string[] => (text.toLowerCase().match(/[a-z]+/g) ?? []).flatMap((w) => (WORDS[w] && Number(WORDS[w]) >= from ? [WORDS[w]] : []));
 const numbersIn = (sources: readonly string[]): Set<string> => {
@@ -58,20 +60,24 @@ export interface Doubt {
   why: string;
 }
 
+const NOT_FOUND = 'These words were not found in the original';
+const NOT_QUOTED = 'not in the words quoted';
+/** Whether what is wrong with a claim is the words copied from the original, not what is said of them. */
+export const quoteAtFault = (c: ClaimCheck): boolean => c.why === NOT_FOUND || c.why.includes(NOT_QUOTED);
 const checkOf = (c: UpdateClaim, state: ClaimCheck['state'], why: string): ClaimCheck => ({ id: c.id, text: c.text, state, why, quote: c.quote, url: c.url, sourceName: c.sourceName });
 
 function oneClaim(c: UpdateClaim, originals: ReadonlyMap<string, string>, doubt: Doubt | undefined): ClaimCheck {
   if (!c.quote || !c.url) return checkOf(c, 'unsourced', 'No original is attached');
   const original = originals.get(c.url);
   if (original === undefined) return checkOf(c, 'look', 'The original could not be opened by the checker');
-  if (!quoteFound(c.quote, original)) return checkOf(c, 'look', 'These words were not found in the original');
+  if (!quoteFound(c.quote, original)) return checkOf(c, 'look', NOT_FOUND);
   const have = numbersIn([c.quote]);
   const stray = [...numbersOf(c.text), ...wordNumbers(c.text, 2)].find((n) => !have.has(n));
   // "-2.5" in the claim needs a "-2.5" in the quote.
   const said = squash(c.quote);
   const fall = squash(c.text).match(/~\.?\d+(?:\.\d+)?/g)?.find((n) => !said.includes(n));
-  if (fall) return checkOf(c, 'look', `${fall.replace('~', '−')} is not in the words quoted: look at its sign`);
-  if (stray) return checkOf(c, 'look', `${stray} is not in the words quoted`);
+  if (fall) return checkOf(c, 'look', `${fall.replace('~', '−')} is ${NOT_QUOTED}: look at its sign`);
+  if (stray) return checkOf(c, 'look', `${stray} is ${NOT_QUOTED}`);
   if (doubt) return checkOf(c, 'look', doubt.why);
   return checkOf(c, 'supported', `In ${c.sourceName}’s own words`);
 }
@@ -99,6 +105,6 @@ const markOf = (s: string): string => {
   for (const c of s) h = BigInt.asUintN(64, (h ^ BigInt(c.codePointAt(0)!)) * 0x100000001b3n);
   return h.toString(36);
 };
-const short = (s: string): string => (s.length > 200 ? `${s.slice(0, 199).trimEnd()}…` : s);
+export const short = (s: string): string => (s.length > 200 ? `${s.slice(0, 199).trimEnd()}…` : s);
 
 export const waiting = (claims: readonly ClaimCheck[]) => ({ look: claims.filter((c) => c.state === 'look').length, unsourced: claims.filter((c) => c.state === 'unsourced').length });

@@ -63,4 +63,5 @@ they show on Today only to doctors who study those, so not on the admin account,
 - 7:19 pm: Benson said yes to three next steps: the engine reads the full paper where it is free, the reviewing doctor can fix a marked line, and
   doctors see what was corrected and when.
 - The first of the three is R1-292. The boards for the other two (Fix the words; Corrected on, and "Corrected since you read it") are at the foot of
-  the updates canvas, https://claude.ai/artifact/H9EnyGoUbJen4rcce2kkJ7 (private: Benson must set its sharing), and wait for Benson's approval.
+  the updates canvas, https://claude.ai/artifact/H9EnyGoUbJen4rcce2kkJ7 (private: Benson must set its sharing), and were
+  approved by Benson at 8:06 pm IST. Built as R1-293 (ADR-0043).

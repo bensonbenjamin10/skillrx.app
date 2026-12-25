@@ -10,6 +10,8 @@ import { StateOf } from '../StateOf';
 import { cardMeta } from '../words';
 import { usePageTitle } from '../../nav/usePageTitle';
 import { ClaimsPanel } from './ClaimsPanel';
+import { FixSheet } from './FixSheet';
+import { PublishSheet } from './PublishSheet';
 import { useReview } from './useReview';
 import { WordsSheet } from './WordsSheet';
 import { standingOf } from './words';
@@ -57,7 +59,7 @@ export function ReviewPage({ id }: { id: string }) {
     );
   const claims = review ? (
     <>
-      <ClaimsPanel review={review} sentBackFor={r.sentBackFor} read={r.read} onRead={r.onRead} />
+      <ClaimsPanel review={review} sentBackFor={r.sentBackFor} read={r.read} onRead={r.onRead} mine={r.mine} onFix={r.onFix} />
       <View style={styles.more}>
         <Button label="Discard this draft" variant="link" onPress={r.discard} disabled={r.busy} />
         {/* What doctors read now may be the wrong one: taking it away never waits for the new draft. */}
@@ -65,7 +67,13 @@ export function ReviewPage({ id }: { id: string }) {
       </View>
     </>
   ) : null;
-  const sheet = <WordsSheet ask={r.ask} onClose={r.closeAsk} />;
+  const sheet = (
+    <>
+      <WordsSheet ask={r.ask} onClose={r.closeAsk} />
+      <FixSheet fix={r.fix} onSave={r.saveFix} onClose={r.closeFix} />
+      <PublishSheet version={r.replaces} withdrawn={!!detail?.withdrawn} onPublish={r.publishNew} onClose={r.closePublish} />
+    </>
+  );
   if (check.split && claims)
     return (
       <>

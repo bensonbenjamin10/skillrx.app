@@ -2,7 +2,8 @@ import type { UpdateCard } from '@skillrx/contracts';
 import { color, font, radius, type, updateType } from '@skillrx/tokens';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SceneView } from '../drawing/SceneView';
-import { cardMeta, kickerOf } from '../words';
+import { cardMeta, correctedSaid, kickerOf } from '../words';
+import { CorrectedPill } from './CorrectedPill';
 import { MediaPill } from './MediaPill';
 
 /** The picture's height over the words on a phone, on a tablet's first card, and its box beside the words. */
@@ -12,11 +13,12 @@ const PICTURE = { phone: 196, first: 320, side: { width: 280, height: 212 } } as
 export function StoryCard({ update: u, width, shape, onOpen }: { update: UpdateCard; width: number; shape: 'phone' | 'first' | 'side'; onOpen: () => void }) {
   const side = shape === 'side';
   return (
-    <Pressable accessibilityRole="link" accessibilityLabel={`${kickerOf(u)}. ${u.title}. ${u.summary} ${cardMeta(u)}`} onPress={onOpen} style={({ pressed }) => [styles.card, side && styles.row, pressed && styles.pressed]}>
+    <Pressable accessibilityRole="link" accessibilityLabel={`${correctedSaid(u)}${kickerOf(u)}. ${u.title}. ${u.summary} ${cardMeta(u)}`} onPress={onOpen} style={({ pressed }) => [styles.card, side && styles.row, pressed && styles.pressed]}>
       <SceneView scene={u.hero} width={side ? PICTURE.side.width : width - 2} height={side ? PICTURE.side.height : PICTURE[shape === 'first' ? 'first' : 'phone']} quiet>
         <MediaPill media={u.media} />
       </SceneView>
       <View style={[styles.words, side && styles.beside]}>
+        {u.correctedSinceRead ? <CorrectedPill /> : null}
         <Text style={[styles.kicker, u.india && styles.india]}>{kickerOf(u)}</Text>
         <Text style={styles.title}>{u.title}</Text>
         <Text numberOfLines={side ? 3 : undefined} style={styles.summary}>

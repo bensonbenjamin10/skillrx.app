@@ -62,6 +62,7 @@ export * from './update-doc';
 export * from './update-extras';
 export * from './update-film';
 export * from './update-correction';
+export * from './update-places';
 export * from './updates';
 export * from './updates-admin';
 

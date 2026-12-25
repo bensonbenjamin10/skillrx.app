@@ -5,7 +5,7 @@ import { ClaimRow } from './ClaimRow';
 import { checkHeading } from './words';
 
 /** What the doctor who signs off needs beside the update (board Approve): every claim with its original, and the notes it touches. */
-export function ClaimsPanel({ review, sentBackFor, read, onRead }: { review: NonNullable<AdminUpdateDetail['review']>; sentBackFor: string | null; read: ReadonlySet<string>; onRead: (id: string) => void }) {
+export function ClaimsPanel({ review, sentBackFor, read, onRead, mine, onFix }: { review: NonNullable<AdminUpdateDetail['review']>; sentBackFor: string | null; read: ReadonlySet<string>; onRead: (id: string) => void; mine: ReadonlySet<string>; onFix: (id: string) => void }) {
   const h = checkHeading(review.claims, read, review.secondReading);
   // What needs the doctor comes first.
   const order = { unsourced: 0, look: 1, supported: 2 } as const;
@@ -18,7 +18,7 @@ export function ClaimsPanel({ review, sentBackFor, read, onRead }: { review: Non
       <Text style={styles.body}>{sentBackFor ?? h.body}</Text>
       <View role="list">
         {claims.map((c) => (
-          <ClaimRow key={c.id} claim={c} read={read.has(c.id)} onRead={() => onRead(c.id)} />
+          <ClaimRow key={c.id} claim={c} read={read.has(c.id)} mine={mine.has(c.id)} onRead={() => onRead(c.id)} onFix={!sentBackFor && c.state === 'look' && review.places[c.id]?.length ? () => onFix(c.id) : null} />
         ))}
       </View>
       {review.unseen.length ? (

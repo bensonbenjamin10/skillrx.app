@@ -1,4 +1,4 @@
-import type { ClaimCheck, SecondReading, UpdateDocument } from '@skillrx/contracts';
+import type { ClaimCheck, SecondReading, UpdateChange, UpdateDocument } from '@skillrx/contracts';
 
 /** An update as stored: the draft that waits for a sign-off, and what was signed off last. */
 export interface StoredUpdate {
@@ -19,6 +19,16 @@ export interface LiveVersion {
   publishedAt: Date;
   checkedAt: Date;
   checkedBy: string;
+  /** Newest first. */
+  corrections: Correction[];
+}
+
+/** A live version said something wrong: the version that put it right, the signing doctor's line on it, and the words that changed. */
+export interface Correction {
+  version: number;
+  at: Date;
+  note: string;
+  changes: UpdateChange[];
 }
 
 /** An update a learner may read: live and not withdrawn. */

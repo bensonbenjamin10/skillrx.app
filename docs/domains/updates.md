@@ -11,7 +11,8 @@ https://claude.ai/artifact/ErowUkdWWZM4g5Xx5ZTZU3, approved the same day (privat
 
 | Table | Holds |
 | --- | --- |
-| `updates.articles` | One row per update (`slug`): the draft that waits, with its hash and checked claims, and the live version, who checked it and when, and a withdrawal |
+| `updates.articles` | One row per update (`slug`): the draft that waits, with its hash and checked claims, and the live version, who checked it and when, a withdrawal, and each correction of what was live (`corrections`: the doctor's line and the words that changed) |
+| `updates.opens` | The newest version of an update a doctor opened, to mark one corrected since then |
 | `updates.events` | What was done to each update and by whom: drafted, sent back, published (with the claims the doctor read themselves), withdrawn. Append only |
 | `updates.saves` | A doctor's bookmarks |
 | `updates.asks` | Rx's answers used, by India day: the ask's id and the doctor, never the words |
@@ -70,7 +71,13 @@ discard, publish, send back, withdraw, run the engine; questions, answer one, le
   waiting are one question. Only its asker sees it until it is answered; then everyone does, with no asker named.
 - **Telling.** Every five minutes, 8 am to 10 pm India time, the admins with a phone are pushed one message for the
   questions not yet told of; if no push is taken they are tried again. The asker is pushed once, at the first answer.
-- **Deleting an account** removes its saves, asks and questions (`UpdatesEraser`).
+- **Deleting an account** removes its saves, asks, questions and what it opened (`UpdatesEraser`).
+
+- **Putting a line right** (ADR-0043). A claim to look at comes with the places that speak of it (`domain/places.ts`, over `updatePlaces` in contracts).
+  The reviewing doctor's words make a new draft (`POST …/:id/words`), checked and read again from the start; ticks for the same doubt about the same words stand.
+- **Corrections.** Publishing over a live version, the doctor says whether it was wrong, and what, in one line (the server refuses a publish that does not say). The line and the words that changed
+  (`changesBetween`; none when more than 12 places did) stand on the update, and the list marks it for doctors who opened an earlier version until they open it again.
+  Only what is published this way is told as corrected.
 
 ## In the app
 
