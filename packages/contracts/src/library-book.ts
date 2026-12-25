@@ -18,7 +18,8 @@ import { route } from './route';
  * parts are listed (Home, a part's switcher) it comes last, and only when some chapter sits in no part.
  * Names are the book's own, as printed; a note's title is ours.
  *
- * The book is the one with live notes, as in the Library today: a subject whose book has its contents but no note
+ * A subject may have several books with live notes (ADR-0039): `books` on Home lists them, `:subject` as a book's slug
+ * asks for that one, and a specialty id or `own` for the first. A subject whose book has its contents but no note
  * published yet answers `book: null` on Home, and its other three routes are NOT_FOUND.
  */
 
@@ -98,10 +99,12 @@ const PartRef = z.object({ number: PartNumber, /** Null only for part 0. */ titl
 /**
  * A chapter's pages in the book. `to` equals `from` for a chapter one page long; it is null ONLY when the chapter's
  * last page is not known (the book's last chapter), which then holds every page from its first.
+ * The whole is null while the book's pages are not checked against the print: no page is shown, and Find by page finds none.
  */
 export const ChapterPages = z
   .object({ from: z.number().int().positive(), to: z.number().int().positive().nullable() })
-  .refine((p) => p.to === null || p.to >= p.from, { message: 'a chapter ends on or after its first page', path: ['to'] });
+  .refine((p) => p.to === null || p.to >= p.from, { message: 'a chapter ends on or after its first page', path: ['to'] })
+  .nullable();
 export type ChapterPages = z.infer<typeof ChapterPages>;
 
 /**
@@ -114,6 +117,11 @@ export const LibraryHome = z.object({
   /** The subject the doctor's goal learns on (only then can a note be `today`). */
   own: z.boolean(),
   book: BookRef.nullable(),
+  /**
+   * Every book of the subject with live notes, `book` among them, in the order the plan reads them (ADR-0039): its
+   * counts, and whether it holds today's topic. Empty when `book` is null, and from a server older than this field.
+   */
+  books: z.array(BookRef.extend({ notes: Count, read: Count, today: z.boolean() })).default([]),
   elsewhere: Library.shape.elsewhere,
   /**
    * The `hash` of this book's {@link LibraryContents} now; null exactly when `book` is. The app fetches the contents
@@ -254,7 +262,7 @@ export const LibraryContents = LibraryContentsShape.superRefine((c, ctx) => {
   const place = new Map<number, number>();
   c.chapters.forEach((ch, i) => {
     if (i > 0 && ch.number <= c.chapters[i - 1]!.number) say(['chapters', i, 'number'], 'chapter numbers rise through the book');
-    if (ch.pages.to === null && i !== c.chapters.length - 1) say(['chapters', i, 'pages', 'to'], 'only the last chapter may have no last page');
+    if (ch.pages?.to === null && i !== c.chapters.length - 1) say(['chapters', i, 'pages', 'to'], 'only the last chapter may have no last page');
     place.set(ch.number, i);
   });
   const slugs = new Set<string>();
@@ -307,7 +315,7 @@ export type LibraryContentsResponse = z.infer<typeof LibraryContentsResponse>;
 export const LibraryStatesResponse = z.object({ states: LibraryStates.nullable() });
 export type LibraryStatesResponse = z.infer<typeof LibraryStatesResponse>;
 
-/** `own`: the subject the doctor's goal learns on. Otherwise a specialty id. */
+/** `own`: the subject the doctor's goal learns on. Otherwise a specialty id, or the slug of a book with live notes. */
 export const LIBRARY_OWN_SUBJECT = 'own';
 export const LibraryBookParams = z.object({ subject: z.string().trim().min(1).max(60) }).strict();
 /** A part number in a path: digits only, no sign, exponent, spaces or leading zero ("0", "5", "20"). */

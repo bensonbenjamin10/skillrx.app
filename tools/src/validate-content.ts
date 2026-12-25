@@ -42,6 +42,9 @@ const fail = (file: string, msg: string) => {
 
 type BookFile = { slug: string; book: unknown; chapters: { number: number; title: string; part?: string; pages: { from: number; to?: number } }[] };
 
+/** False: the book's pages are placeholders, not read from the print. */
+const pagesVerified = (b: BookFile): boolean => (b.book as { pagesVerified?: boolean }).pagesVerified ?? true;
+
 /** The book's contents file, if it has one, and book.json's chapters against it. */
 function checkContents(dir: string, subject: string, bookFile: BookFile): void {
   const name = `${bookFile.slug}.contents.json`;
@@ -60,6 +63,7 @@ function checkContents(dir: string, subject: string, bookFile: BookFile): void {
   }
   const file = r.data;
   if (file.slug !== bookFile.slug) fail(at, `slug "${file.slug}" is not "${bookFile.slug}"`);
+  if ((file.pagesVerified ?? true) !== pagesVerified(bookFile)) fail(at, `"pagesVerified" is not what ${subject}/book.json says`);
   const issues = contentsIssues(file);
   for (const i of issues.slice(0, 50)) fail(at, `${i.path}: ${i.message}`);
   if (issues.length) return;
@@ -115,6 +119,7 @@ function checkSubject(dir: string, subject: string, tuning: AuthoringTuning | un
       const p = d.source.pages;
       if (p.from < ch.pages.from || (p.to ?? p.from) > to) fail(`${subject}/${f}`, `source.pages ${p.from}-${p.to ?? p.from} outside chapter pages ${ch.pages.from}-${to}`);
     }
+    if (!pagesVerified(bookFile)) for (const b of d.blocks) if (b.page) fail(`${subject}/${f}`, `block ${b.id} names a page, and the book's pages are not verified`);
     const words = JSON.stringify(d.blocks).split(/\s+/).length;
     const media = d.blocks.filter((b) => (MEDIA_BLOCK_TYPES as readonly string[]).includes(b.type)).length;
     const slots = mediaSlots(d);

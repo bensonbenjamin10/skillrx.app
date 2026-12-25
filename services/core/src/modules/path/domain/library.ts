@@ -1,4 +1,5 @@
-import { type BookToc, type Library, type LibraryNote, minutesOf } from '@skillrx/contracts';
+import { type Library, type LibraryNote, minutesOf } from '@skillrx/contracts';
+import { inOrder, type PlanMap } from './plan-map';
 import type { Plan } from './planner';
 
 /** The doctor's state in a note they touched (learning's `ShelfNote`, by shape). */
@@ -19,7 +20,7 @@ export interface LibraryInput {
   /** True when this is the subject the doctor's goal learns on: only then is a note `today`. */
   own: boolean;
   /** The subject's live topic map; null when nothing is published for it. */
-  map: BookToc | null;
+  map: PlanMap | null;
   /** The plan laid over the map's topics: each note's minutes at the doctor's depth and pace, and Today's topic. */
   plan: Plan;
   shelf: readonly ShelfEntry[];
@@ -74,7 +75,7 @@ export function libraryFrom(i: LibraryInput): Library {
   const todaySlug = todaySlugOf(i.plan, i.own);
 
   const parts = new Map<string | null, LibraryNote[]>();
-  for (const c of [...i.map.chapters].sort((a, b) => a.number - b.number)) {
+  for (const c of [...i.map.chapters].sort(inOrder)) {
     const notes = parts.get(c.part) ?? [];
     for (const t of [...c.topics].sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug))) {
       const mine = shelf.get(t.slug);

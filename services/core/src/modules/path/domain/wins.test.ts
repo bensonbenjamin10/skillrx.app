@@ -25,7 +25,7 @@ const book = bookOf(
   chapter(7, 'The heart', null, ['f']),
 );
 const days = (last: string, n: number) => new Set(Array.from({ length: n }, (_, k) => addDays(last, -k)));
-const base: WinInput = { book, finished: [], tz, day, active: new Set(), off: new Set() };
+const base: WinInput = { books: [book], finished: [], tz, day, active: new Set(), off: new Set() };
 const done = (slug: string, d: string) => ({ topicSlug: slug, completedAt: evening(d) });
 
 describe('winOf (R1-213): the win of a reading day', () => {
@@ -68,6 +68,6 @@ describe('winOf (R1-213): the win of a reading day', () => {
 
   it('a finished part comes before a streak; nothing published, no part', () => {
     expect(winOf({ ...base, finished: [done('f', day)], active: days(day, 7) })).toMatchObject({ kind: 'part' });
-    expect(winOf({ ...base, book: null, finished: [done('f', day)] })).toBeNull();
+    expect(winOf({ ...base, books: [], finished: [done('f', day)] })).toBeNull();
   });
 });

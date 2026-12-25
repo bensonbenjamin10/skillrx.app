@@ -46,7 +46,7 @@ export function tocOfBook(map: BookMap): BookToc {
         number: c.number,
         title: c.title,
         part: c.part,
-        pages: { from: c.pages.from, ...(c.pages.to !== null ? { to: c.pages.to } : {}) },
+        pages: c.pages && { from: c.pages.from, ...(c.pages.to !== null ? { to: c.pages.to } : {}) },
         topics: c.topics.map(({ aliases: _aliases, alsoCovers: _alsoCovers, ...t }) => t),
       })),
   };

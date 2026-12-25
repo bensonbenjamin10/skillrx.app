@@ -8,7 +8,8 @@ import { formatDayMonth, type Library, type LibraryNote } from '@skillrx/contrac
 /** The India date of an instant, as "12 Dec 2026" (the reviewer signs off in India time). */
 const indiaDay = (iso: string): string => formatDayMonth(new Date(new Date(iso).getTime() + 330 * 60_000).toISOString().slice(0, 10), true);
 
-const pages = (p: LibraryNote['chapter']['pages']): string => (p.to === undefined || p.to === p.from ? `p ${p.from}` : `pp ${p.from}–${p.to}`);
+/** Null where the server sends none: the book's pages are not checked against the print. */
+const pages = (p: LibraryNote['chapter']['pages']): string | null => (!p ? null : p.to === undefined || p.to === p.from ? `p ${p.from}` : `pp ${p.from}–${p.to}`);
 
 /** Where the doctor stands in a note, as the Library and the Path both carry it (the plan's week only in the Library). */
 export type Standing = Pick<LibraryNote, 'state' | 'minutes' | 'minutesLeft' | 'checks' | 'checksAnswered' | 'checksRight'> & { planWeek?: number | null };
@@ -45,5 +46,5 @@ export function comingCopy(l: Pick<Library, 'subject' | 'elsewhere'>): { title: 
   };
 }
 
-/** The book's chapter as printed, in the preview and the reader's first screen (rule 3): "From the book: Ch 128 · Infective Endocarditis · pp 1022–1033". */
-export const bookLine = (n: LibraryNote): string => `From the book: Ch ${n.chapter.number} · ${n.chapter.title} · ${pages(n.chapter.pages)}`;
+/** The book's chapter as printed, in the preview and the reader's first screen (rule 3): "From the book: Ch 128 · Infective Endocarditis · pp 1022–1033", without the pages where the book's are not verified. */
+export const bookLine = (n: LibraryNote): string => `From the book: ${[`Ch ${n.chapter.number}`, n.chapter.title, pages(n.chapter.pages)].filter(Boolean).join(' · ')}`;

@@ -126,7 +126,7 @@ const getTopicLive = readTool({
         badges: ['Live'],
         facts: [
           { label: 'Trust line', value: `Reviewed by ${tr.reviewedBy} · ${when(tr.reviewedAt)}` },
-          { label: 'Source', value: `${tr.book.title} ${tr.book.edition}, ch. ${tr.chapter.number} ${tr.chapter.title}, pp. ${tr.pages.from}${tr.pages.to ? `–${tr.pages.to}` : ''}` },
+          { label: 'Source', value: `${tr.book.title} ${tr.book.edition}, ch. ${tr.chapter.number} ${tr.chapter.title}${tr.pages ? `, pp. ${tr.pages.from}${tr.pages.to ? `–${tr.pages.to}` : ''}` : ' (pages not verified, so not shown)'}` },
           { label: 'Guidelines', value: tr.guidelines.join('; ') || '—' },
           { label: 'Contents', value: `${t.blocks.length} blocks · ${t.questions.length} questions · ${t.cards.length} cards · ${t.warmup.length} warm-up` },
           ...liveConcepts(t),

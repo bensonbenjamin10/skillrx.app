@@ -31,7 +31,7 @@ const service = (metering: ReadingAllowance['metering']) => {
     learningSpecialtyId: (id: string) => id,
     specialty: (id: string) => ({ id, name: 'General Medicine', textbook: 'Book 1e' }),
   } as unknown as CatalogueService;
-  const sources = { book: async () => book } as unknown as PlanSources;
+  const sources = { books: async () => [book] } as unknown as PlanSources;
   const shelves = { shelf: async () => [] } as unknown as ShelfService;
   const reading = { allowance: vi.fn(), metering: vi.fn(metering) };
   return { svc: new LibraryBookService(plans, catalogue, sources, shelves, reading as unknown as ReadingAllowance), reading };

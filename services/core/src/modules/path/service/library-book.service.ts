@@ -6,16 +6,30 @@ import { log } from '../../../platform/log';
 import { READING_ALLOWANCE, type ReadingAllowance } from '../../../platform/reading';
 import { CatalogueService } from '../../curriculum';
 import { ShelfService } from '../../learning';
+import { joinBooks } from '../domain/plan-map';
 import { type BookInput, contentsFrom, emptyHome, homeFrom, partFrom, statesFrom } from '../domain/library-book';
 import { LaidPlanService, type SavedGoal } from './laid-plan.service';
 import { PlanSources, topicsOf } from './plan-sources.service';
+
+/** Who asks and for what: the doctor's goal, the subject, and the book by its slug when one was named. */
+interface Place {
+  mine: SavedGoal;
+  subject: BookInput['subject'];
+  own: boolean;
+  slug: string | null;
+}
+/** The book asked for, and every book of its subject with live notes. */
+interface Books {
+  book: BookMap;
+  all: BookMap[];
+}
 
 /** Every note metered: the contract's default, for the states route and when billing cannot answer. */
 const everyNote = (): boolean => true;
 
 /**
  * The Library at full-book scale (R1-95): Home, one part, the book's contents for Find, and the doctor's states.
- * Each request reads the whole book ONCE through content's service, lays the plan over that same read (the planner
+ * Each request reads the subject's whole books ONCE through content's service, lays the plan over that same read (the planner
  * Today uses, so "today" and every minute agree with Today and the Path), and asks learning for the doctor's shelf.
  * A fixed number of queries whatever the size of the book. Every answer is null until onboarding is finished, or
  * while the goal cannot be planned (the same doctors Today has no plan for).
@@ -33,15 +47,15 @@ export class LibraryBookService {
   async home(doctorId: string, subjectParam: string, now = new Date()): Promise<LibraryHomeResponse> {
     const at = await this.place(doctorId, subjectParam, now);
     if (!at) return { home: null };
-    const book = await this.sources.book(at.subject.id);
-    if (!book) return { home: emptyHome(at.subject, at.own, await this.elsewhere(at.subject.id)) };
-    return { home: homeFrom(await this.input(doctorId, at, book, true), this.hashOf(book)) };
+    const shelf = await this.booksAt(at);
+    if (!shelf) return { home: emptyHome(at.subject, at.own, await this.elsewhere(at.subject.id)) };
+    return { home: homeFrom(await this.input(doctorId, at, shelf, true), hash(contentsFrom(shelf.book))) };
   }
 
   async part(doctorId: string, subjectParam: string, number: number, now = new Date()): Promise<LibraryPartResponse> {
     const at = await this.place(doctorId, subjectParam, now);
     if (!at) return { part: null };
-    const part = partFrom(await this.input(doctorId, at, await this.bookOf(at.subject.id), true), number);
+    const part = partFrom(await this.input(doctorId, at, await this.bookOf(at), true), number);
     if (!part) throw new AppError('NOT_FOUND', 'No such part in this book.');
     return { part };
   }
@@ -50,7 +64,7 @@ export class LibraryBookService {
   async contents(doctorId: string, subjectParam: string, now = new Date()): Promise<LibraryContentsResponse> {
     const at = await this.place(doctorId, subjectParam, now);
     if (!at) return { contents: null };
-    const contents = contentsFrom(await this.bookOf(at.subject.id));
+    const contents = contentsFrom((await this.bookOf(at)).book);
     return { contents: { hash: hash(contents), ...contents } };
   }
 
@@ -58,37 +72,48 @@ export class LibraryBookService {
     const at = await this.place(doctorId, subjectParam, now);
     if (!at) return { states: null };
     // States rows carry no `metered`, so billing is not asked (review m2).
-    return { states: statesFrom(await this.input(doctorId, at, await this.bookOf(at.subject.id), false)) };
-  }
-
-  /** The doctor's goal and the subject asked for: `own`, or a specialty id. Null: no plan yet. */
-  private async place(doctorId: string, subjectParam: string, now: Date): Promise<{ mine: SavedGoal; subject: BookInput['subject']; own: boolean } | null> {
-    const mine = await this.plans.saved(doctorId, now);
-    if (!mine) return null;
-    const ownId = this.catalogue.learningSpecialtyId(mine.goal.specialtyId);
-    const subject = this.catalogue.specialty(subjectParam === LIBRARY_OWN_SUBJECT ? ownId : subjectParam);
-    if (!subject) throw new AppError('NOT_FOUND', 'No such subject.');
-    return { mine, subject: { id: subject.id, name: subject.name, textbook: subject.textbook }, own: subject.id === ownId };
-  }
-
-  private async bookOf(subjectId: string): Promise<BookMap> {
-    const book = await this.sources.book(subjectId);
-    if (!book) throw new AppError('NOT_FOUND', 'Nothing is published for this subject yet.');
-    return book;
+    return { states: statesFrom(await this.input(doctorId, at, await this.bookOf(at), false)) };
   }
 
   /**
-   * The plan laid over the book just read, the doctor's shelf for this book's notes only, and, when `metering` (Home
+   * The doctor's goal and what was asked for: `own`, a specialty id, or the slug of one book with live notes (its
+   * subject is then the book's, ADR-0039). Null: no plan yet.
+   */
+  private async place(doctorId: string, asked: string, now: Date): Promise<Place | null> {
+    const mine = await this.plans.saved(doctorId, now);
+    if (!mine) return null;
+    const ownId = this.catalogue.learningSpecialtyId(mine.goal.specialtyId);
+    const named = this.catalogue.specialty(asked === LIBRARY_OWN_SUBJECT ? ownId : asked);
+    const subject = named ?? this.catalogue.specialty((await this.sources.specialtyOfBook(asked)) ?? '');
+    if (!subject) throw new AppError('NOT_FOUND', 'No such subject.');
+    return { mine, subject: { id: subject.id, name: subject.name, textbook: subject.textbook }, own: subject.id === ownId, slug: named ? null : asked };
+  }
+
+  /** The subject's books with live notes, and the one asked for (the first, when none is named). Null: nothing is published. */
+  private async booksAt(at: Place): Promise<Books | null> {
+    const all = await this.sources.books(at.subject.id);
+    const book = at.slug === null ? all[0] : all.find((b) => b.book.slug === at.slug);
+    return book ? { book, all } : null;
+  }
+
+  private async bookOf(at: Place): Promise<Books> {
+    const books = await this.booksAt(at);
+    if (!books) throw new AppError('NOT_FOUND', 'Nothing is published for this subject yet.');
+    return books;
+  }
+
+  /**
+   * The plan laid over the books just read, the doctor's shelf for their notes only, and, when `metering` (Home
    * and a part, whose rows carry `metered`), which notes billing meters for them now (asked once, beside the shelf,
    * whatever the number of rows: R1-186). Otherwise every note reads as metered, the contract's safe default.
    */
-  private async input(doctorId: string, at: { mine: SavedGoal; subject: BookInput['subject']; own: boolean }, book: BookMap, metering: boolean): Promise<BookInput> {
-    const laid = await this.plans.lay(doctorId, at.mine.goal, at.mine.when, at.subject.id, null, { map: tocOfBook(book) });
+  private async input(doctorId: string, at: Place, { book, all }: Books, metering: boolean): Promise<BookInput> {
+    const laid = await this.plans.lay(doctorId, at.mine.goal, at.mine.when, at.subject.id, null, { map: joinBooks(all.map(tocOfBook)) });
     const [shelf, metered] = await Promise.all([
       this.shelves.shelf(doctorId, { slugs: laid.topics.map((t) => t.slug), finished: laid.finished, segment: at.mine.goal.segment }),
       metering ? this.metering(doctorId, at.mine.when.at) : everyNote,
     ]);
-    return { subject: at.subject, own: at.own, book, plan: laid.plan, shelf, metered };
+    return { subject: at.subject, own: at.own, book, books: all, plan: laid.plan, shelf, metered };
   }
 
   /**
@@ -100,10 +125,6 @@ export class LibraryBookService {
       log.error('LIBRARY_METERING_UNAVAILABLE', 'which notes are metered could not be read; every Library row says metered', { error: e instanceof Error ? e.message : String(e) });
       return everyNote;
     });
-  }
-
-  private hashOf(book: BookMap): string {
-    return hash(contentsFrom(book));
   }
 
   /** While a subject has no notes: the pilot subject, when it is another one and has notes to open meanwhile. */

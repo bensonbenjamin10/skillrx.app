@@ -19,6 +19,8 @@ export const books = content.table('books', {
   /** How page refs name the book ("H21" in "H21 p.134"). */
   shortLabel: text('short_label').notNull(),
   specialtyId: text('specialty_id').notNull(),
+  /** False: the chapters' pages are placeholders nobody has checked against the print, and no learner answer names one. */
+  pagesVerified: boolean('pages_verified').notNull().default(true),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });

@@ -6,6 +6,8 @@ export interface BookRecord {
   edition: string;
   shortLabel: string;
   specialtyId: string;
+  /** False: its chapters' pages are placeholders, and learners are never shown one. */
+  pagesVerified: boolean;
   updatedAt: Date;
 }
 

@@ -25,6 +25,9 @@ export async function resolveDocument(catalogue: Catalogue, doc: TopicDocument):
   const p = doc.source.pages;
   if (p.from < chapter.pageFrom || (chapter.pageTo !== null && (p.to ?? p.from) > chapter.pageTo))
     return { ok: false, issues: [{ path: 'source.pages', message: `pages ${p.from}–${p.to ?? p.from} are outside chapter ${chapter.number} (pages ${chapter.pageFrom}–${chapter.pageTo ?? '…'})` }] };
+  // While the book's pages are placeholders no block may name one: the reader would print it beside the block.
+  const paged = book.pagesVerified ? [] : doc.blocks.flatMap((b, n) => (b.page ? [{ path: `blocks.${n}.page`, message: `the pages of "${book.slug}" are not verified, so a block names none` }] : []));
+  if (paged.length) return { ok: false, issues: paged };
   // Find reads the printed chapter name already and lists the note under it ("In Ch 130 · Infectious Arthritis").
   // The same words as another name would turn that line into "Also called …", which is not what the book says.
   const printed = foldForFind(chapter.title);

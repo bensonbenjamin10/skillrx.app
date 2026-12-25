@@ -7,8 +7,8 @@ export type ImportDecision = { plan: ImportPlan; detail: Record<string, unknown>
 
 /** Port: a book's numbered contents (parts, sections, chapters) as a whole. Implemented by contents.repository.ts. */
 export interface BookContentsStore {
-  /** What is stored of the book, and the notes that hang off its chapters; null when there is no such book. */
-  read(bookSlug: string): Promise<{ stored: StoredContents; notes: StoredNote[] } | null>;
+  /** What is stored of the book, the notes that hang off its chapters, and whether its pages are checked; null when there is no such book. */
+  read(bookSlug: string): Promise<{ stored: StoredContents; notes: StoredNote[]; pagesVerified: boolean } | null>;
   /** The book's last contents import, from the audit trail; null when there was none. */
   lastImport(bookSlug: string): Promise<{ hash: string; at: Date } | null>;
   /**

@@ -114,12 +114,14 @@ export class DrizzleTopics implements Topics {
 
   async live(slug: string): Promise<LiveTopic | null> {
     const [r] = await this.handle.db
-      .select({ slug: topics.slug, version: versionCols, document: topicVersions.document })
+      .select({ slug: topics.slug, version: versionCols, document: topicVersions.document, pagesVerified: books.pagesVerified })
       .from(topics)
+      .innerJoin(chapters, eq(chapters.id, topics.chapterId))
+      .innerJoin(books, eq(books.id, chapters.bookId))
       .innerJoin(topicVersions, and(eq(topicVersions.id, topics.liveVersionId), eq(topicVersions.status, 'published')))
       .where(eq(topics.slug, slug))
       .limit(1);
-    return r ? { slug: r.slug, version: toVersion(r.version), document: upgradeStored(r.document as TopicDocument | TopicDocumentV1) } : null;
+    return r ? { slug: r.slug, pagesVerified: r.pagesVerified, version: toVersion(r.version), document: upgradeStored(r.document as TopicDocument | TopicDocumentV1) } : null;
   }
 
   async liveSlugs(slugs: readonly string[]): Promise<string[]> {

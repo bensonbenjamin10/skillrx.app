@@ -143,7 +143,7 @@ the admin routes are what the ops connector (next item) calls in process, so eac
 | `GET /v1/topics/:slug` | doctor | The live version: topic (title, high-yield, segments with minutes), version number and date, trust line, warm-up ids, blocks, questions, cards, and `concepts` (the concepts it links or declares that have a live home; see "Concepts"). Never a draft: never published, withdrawn and unknown are all `NOT_FOUND`. |
 | `GET /v1/books` | doctor | Books with at least one live topic, with the count. |
 | `GET /v1/books/:slug/toc` | doctor | A book's chapters with their live topics in order (title, order, high-yield, segments and minutes, version, `sections`: the note's level-1 headings, `checks`: its number of question blocks, `reviewedBy` and `reviewedAt` from the live version's sign-off, `liveSince`: the topic's first sign-off since it was last withdrawn, which a revision does not move, so the planner knows how long a note has been there to read), each chapter with its `part`. Empty chapters left out. |
-| `PUT /v1/admin/content/books/:slug` `{title, edition, shortLabel, specialtyId}` | admin | Creates or updates a book. `shortLabel`: up to 12 letters or digits ("H21"). Unknown specialty: `VALIDATION_FAILED`. |
+| `PUT /v1/admin/content/books/:slug` `{title, edition, shortLabel, specialtyId, pagesVerified?}` | admin | Creates or updates a book. `pagesVerified` false: its chapters' pages are placeholders, not checked against the print; every learner answer then has `pages: null`, a note may not name a page on a block, and its contents file must say `"pagesVerified": false` too (the file may then start every chapter on page 1). Left out, the book keeps what it has (a new one: true). `shortLabel`: up to 12 letters or digits ("H21"). Unknown specialty: `VALIDATION_FAILED`. |
 | `PUT /v1/admin/content/books/:slug/chapters/:number` `{title, pages:{from,to?}}` | admin | Creates or updates a chapter. `:number` is plain digits (`20`, not `020` or `2e1`). No book: `NOT_FOUND`. A book whose contents were imported: `CONFLICT` (its chapters change with its contents file). |
 | `GET /v1/admin/content/books/:slug/contents` | admin | The book's contents as stored: parts with their sections and chapter counts, every chapter (title, part, section, pages, live notes and drafts), and the last import (`hash`, `at`) or null. |
 | `POST /v1/admin/content/books/:slug/contents/preview` (the contents file) | admin | What importing the file would change; writes nothing. A file for another book or one that breaks a rule: `VALIDATION_FAILED` with the issues. See "The contents import". |
@@ -923,13 +923,14 @@ adding a block type, is not additive: it needs a new `CONTENT_SCHEMA_VERSION`.
 - **The topic payload carries answers for offline reading; grading, attempts and access stay server-side.** Questions
   arrive with `correct` and the explanation so the reader works offline; attempts, Sure/Guess, results and the meter
   are recorded and decided by the server (`learning`, R1-04; the meter, R1-08).
-- The planner (path, R1-06) reads the live topic map through `TopicMapService.liveMap(specialtyId)` (content's index):
-  the TOC of that specialty's book with the most live topics, or null when none is live.
-- The Library at full-book scale (path, R1-95) reads the same book WHOLE through `TopicMapService.liveBook(specialtyId)`:
-  `BookMap` (`packages/contracts/src/book-map.ts`), the book's numbered parts and their sections, EVERY chapter with
+- The planner (path, R1-06) reads the live topic map through `TopicMapService.liveMaps(specialtyId)` (content's index):
+  the TOC of each of that specialty's books with live topics, in the order the books were added (ADR-0039); empty when
+  none is live.
+- The Library at full-book scale (path, R1-95) reads the same books WHOLE through `TopicMapService.liveBooks(specialtyId)`:
+  a `BookMap` each (`packages/contracts/src/book-map.ts`), the book's numbered parts and their sections, EVERY chapter with
   the part and section it sits in (null: in none) and its pages, and each chapter's live notes with their other names
-  (`aliases`). `tocOfBook(map)` is exactly what `liveMap` answers, so one read serves the Library and the planner.
-  A fixed number of queries whatever the size of the book: six (the books, then `Catalogue.toc`'s four, which now
+  (`aliases`). `tocOfBook(map)` is exactly what `liveMaps` answers for it, so one read serves the Library and the planner.
+  A fixed number of queries whatever the size of the book: six for one book, five more for each other (the books, then `Catalogue.toc`'s four, which now
   also read each chapter's part and section number, then `Catalogue.parts`), seven while old versions' summaries are
   still being filled. A chapter saved without a last page (the admin's route allows it) is answered as ending where
   the next chapter begins (`lastPage`), the rule a contents file is read by, so only the book's last chapter is ever

@@ -12,8 +12,8 @@ export type NudgeWin = { kind: 'part'; number: number | null; part: string; note
 export const STREAK_WINS: readonly number[] = [30, 7];
 
 export interface WinInput {
-  /** Her whole book, every chapter with or without a note (content's book map). Null: nothing published. */
-  book: BookMap | null;
+  /** Her subject's whole books, every chapter with or without a note (content's book maps). Empty: nothing published. */
+  books: readonly BookMap[];
   /** Her finished topics, with when she finished each. */
   finished: ReadonlyArray<{ topicSlug: string; completedAt: Date }>;
   tz: string;
@@ -27,8 +27,10 @@ export interface WinInput {
 
 /** The win of `day`, a finished part before a streak, or null. */
 export function winOf(i: WinInput): NudgeWin | null {
-  const part = partFinishedOn(i);
-  if (part) return part;
+  for (const book of i.books) {
+    const part = partFinishedOn(book, i);
+    if (part) return part;
+  }
   if (!i.active.has(i.day)) return null;
   const { streak } = weekOf(i.day, i.active, i.off);
   return STREAK_WINS.includes(streak) ? { kind: 'streak', days: streak } : null;
@@ -40,8 +42,7 @@ export function winOf(i: WinInput): NudgeWin | null {
  * notes. A part with a chapter still on the way is never done; a chapter in no part is in none. A note published into
  * a part after she finished it opens the part again, and finishing that note is a win again.
  */
-function partFinishedOn({ book, finished, tz, day }: WinInput): NudgeWin | null {
-  if (!book) return null;
+function partFinishedOn(book: BookMap, { finished, tz, day }: WinInput): NudgeWin | null {
   const when = new Map(finished.map((f) => [f.topicSlug, f.completedAt.getTime()]));
   const cover = new Map<number, string>();
   for (const c of book.chapters) for (const t of c.topics) for (const n of t.alsoCovers) if (!cover.has(n)) cover.set(n, t.slug);

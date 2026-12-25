@@ -135,7 +135,7 @@ const TABLES: Record<string, Entry> = {
   'ops.mcp_confirmations': erased('a change they previewed (and any admin\'s preview of a change to them: see the test below)', (d) => ({ token_hash: `t-${d.tag}`, doctor_id: d.id, grant_id: d.grant, tool: 'publish_topic', tier: 'live', steps: j([]), summary: j({ title: 'Publish a note' }), expires_at: LATER })),
   'ops.mcp_tool_calls': kept('what an admin did through the connector: the audit trail, as content keeps its own', 'id doctor_id grant_id client_name tool tier phase outcome args_hash error_code duration_ms trace_id created_at', (d) => ({ doctor_id: d.id, grant_id: d.grant, client_name: 'Claude', tool: 'list_topics', tier: 'read', phase: 'read', outcome: 'ok', args_hash: 'h', duration_ms: 5, trace_id: `trace-${d.tag}` })),
 
-  'content.books': stays('none', 'the textbooks', 'id slug title short_label edition specialty_id created_at updated_at'),
+  'content.books': stays('none', 'the textbooks', 'id slug title short_label edition specialty_id pages_verified created_at updated_at'),
   'content.book_parts': stays('none', "a book's numbered parts, as printed", 'id book_id number title created_at updated_at'),
   'content.book_sections': stays('none', 'the numbered sections inside a part, as printed', 'id part_id number title created_at updated_at'),
   'content.chapters': stays('none', 'their chapters', 'id book_id number part part_id section_id title page_from page_to created_at updated_at'),
