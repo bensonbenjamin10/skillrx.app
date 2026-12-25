@@ -1,0 +1,53 @@
+# updates
+
+Owns the `updates` Postgres schema (migration 0065): daily updates for a specialty, from a new original document to a
+doctor's phone (R1-272). Decision: [ADR-0038](../adr/ADR-0038-daily-updates-and-their-content-engine.md). Boards:
+https://claude.ai/artifact/H9EnyGoUbJen4rcce2kkJ7, approved by Benson 25 Dec 2026 (private until Benson sets its sharing).
+
+## Tables
+
+| Table | Holds |
+| --- | --- |
+| `updates.articles` | One row per update (`slug`): the draft that waits, with its hash and checked claims, and the live version, who checked it and when, and a withdrawal |
+| `updates.versions` | Every signed-off version, kept as it was signed |
+| `updates.saves` | A doctor's bookmarks |
+| `updates.asks` | Rx's answers used, by India day: the ask's id and the doctor, never the words |
+| `updates.questions` | Questions for a reviewing doctor and their answers |
+| `updates.finds`, `updates.engine_days` | What the engine found and chose, and each specialty's day |
+
+The format is `packages/contracts/src/update-doc.ts` (parts, source, claims, notes touched) and `update-scene.ts`
+(drawings and steps). Reviewed drafts from people are kept in `content/updates/<slug>.json`.
+
+## Routes
+
+Learner (`updates.*`): `GET /v1/updates` · `GET /v1/updates/:slug` · `PUT …/:slug/saved` · `POST …/:slug/ask` ·
+`POST …/:slug/questions` · `DELETE /v1/update-questions/:id`. Admin (`updatesAdmin.*`): list, detail, save a draft,
+discard, publish, send back, withdraw, questions, answer, run the engine.
+
+## Rules
+
+- **Who sees what.** The feed is the specialty the doctor is learning, published in the last 90 days, and what they
+  saved, newest first, at most 60. The meter is never asked. An article leaves out its claims.
+- **Sign-off.** `publish` takes the hash read and the `look` claims the doctor says they read. It refuses a changed
+  draft, one sent back, any `unsourced` claim, a `look` claim not ticked, and an admin with no public name.
+- **The check.** `domain/claims.ts`: each quote is looked for in the original (spaces, dashes and quote marks evened
+  out); each number the update states is looked for in its claims; then the second reader's doubts turn a claim to `look`.
+  An original that cannot be opened turns its claims to `look`, never to `supported`.
+- **The engine.** `service/engine.service.ts`, once an India day after 5 am a specialty, under a claim on the day so
+  two servers never both run it. At most two drafts a day, none while six wait. A draft sent back is written again with
+  the reason. It has no path to `publish`. Env: `UPDATES_ENGINE_ENABLED` (off), `UPDATES_SPECIALTIES`.
+- **Sources** (`adapters/news`): WHO, ICMR, the FDA (news and cancer approvals) and named journals through PubMed. Only
+  named hosts are read.
+- **Asking.** Rx (`ai`'s grounded ask) answers from the update's words alone; 15 an India day, six a minute; a failure is
+  given back. A question to a reviewing doctor: five waiting at most; only its asker sees it until it is answered.
+- **Deleting an account** removes its saves, asks and questions (`UpdatesEraser`).
+
+## In the app
+
+`apps/learner/src/updates`: Today's row (`feed/UpdatesRow`, under the session), `/updates`, `/updates/:slug`, and for
+admins Me → Updates to check (`/updates/review`). From 1120 wide the list stands beside the open update
+(`packages/ui/src/updatesLayout.ts`). Today waits at most 1.5 s for the row once the plan is there; a row that comes
+later appears the next time Today opens, so nothing moves under a finger. Colours of drawings and the article's own type
+sizes are `packages/tokens/src/updates.ts`, taken from the approved boards.
+
+Admin connector: `docs/domains/ops.md`, the update tools.
