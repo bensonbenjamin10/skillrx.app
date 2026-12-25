@@ -3,10 +3,10 @@
 - **What:** notes for Bailey & Love 28e (`content/surgery`), Williams Obstetrics 26e (`content/obstetrics`) and Williams
   Gynecology 4e (`content/gynaecology`), written without the books at Benson's request (25 Dec 2026).
 - **Done:** wave 1, 24 notes (PR 266). Wave 2, 22 notes (PR 273). Wave 3, 25 notes and the books' contents files (PR 280). Waves 4
-  and 5, 67 notes (PR 283). Wave 6, 43 lighter notes. 181 in all, over 202 of the 206 chapters. Each built, then reviewed and
+  and 5, 67 notes (PR 283). Wave 6, 43 lighter notes. Then obstetrics 7 and 8, two notes. 183 in all, over 204 of the 206 chapters. Each built, then reviewed and
   source-checked by a different agent.
-- **No note of its own:** gynaecology 7 (ectopic) and 37 (molar disease), taught in the obstetrics notes; obstetrics 7 and 8
-  (embryo development, teratology): the planned note was stopped by an automatic safety filter and is not written.
+- **No note of its own:** gynaecology 7 (ectopic) and 37 (molar disease), taught in the obstetrics notes. Obstetrics 7 and 8 were written later the same
+  day, on Benson's request, as `embryo-development-milestones` and `teratol-drugs-in-pregnancy` (safe prescribing).
 - **Brief, plan and tools:** project shared files, `content/chapter-maps/surg-obgyn-run/` (`BRIEF.md`, `PLAN.md`, `epmc.py`).
   `PLAN.md` lists all waves by chapter.
 - **Pages:** every page is the placeholder 1. Chapter lists are from public listings, not the print.

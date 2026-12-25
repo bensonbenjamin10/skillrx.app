@@ -1,11 +1,11 @@
 # Surgery and OBGYN notes: facts we could not verify
 
-25 December 2026. For Dr Benson Benjamin, to read before publishing the 181 drafts.
+25 December 2026. For Dr Benson Benjamin, to read before publishing the 183 drafts.
 
 These are the facts that a separate reviewer could not confirm from an open source. Most are standard teaching that both the writer and the reviewer believe is right, but nobody has seen it in a source. The drafts do not show this.
 
-- **Part 1** has the doses, limits and other facts that could affect patient care: 138 notes. This selection is Claude's judgement, not a clinical review.
-- **Part 2** has every open item, note by note, as the reviewers wrote it: 177 notes. The code after each title is the note's name in SkillRx.
+- **Part 1** has the doses, limits and other facts that could affect patient care: 140 notes. This selection is Claude's judgement, not a clinical review.
+- **Part 2** has every open item, note by note, as the reviewers wrote it: 179 notes. The code after each title is the note's name in SkillRx.
 - **Four notes have no open item that changes care:** Preterm labour, PPROM and chorioamnionitis; Hyperparathyroidism; Shoulder, elbow, wrist and hand; Urinary stones, hydronephrosis and renal tuberculosis.
 
 **One choice for you:** the notes do not agree on the maximum dose of plain lignocaine. Some say 3 mg/kg and some say 4.5 mg/kg.
@@ -21,6 +21,8 @@ A number beginning with PMC or PMID is the paper where a nearby fact was confirm
 | 2 | Pelvis, fetal skull and uterine shape: the anatomy of birth | Lignocaine 4.5 mg/kg and 300 mg. |
 | 4 | Maternal changes in pregnancy and the values that mislead | Oxygen saturation target 94%; fibrinogen lower limit 300 mg/dL. |
 | 5 | The placenta and cord: how they form, what they make, how they fail | Progesterone until 10 weeks after loss of the corpus luteum. |
+| 7 | How the embryo and fetus develop: the timeline, the scan and the newborn | About half of babies with an atrioventricular septal defect have trisomy 21 (used in counselling); newborn haemoglobin 15 to 17 g/dL near term. |
+| 8 | Safe prescribing in pregnancy: what to avoid, what to use instead and how to counsel | Co-trimoxazole prevention going on in pregnancy with HIV; paracetamol reduction under 50 kg; statins going on at very high risk; tafenoquine label; fathers on cyclophosphamide; antithyroid dose limits in breastfeeding (methimazole 20 mg, propylthiouracil 450 mg); the helpline number for reporting side effects. Indomethacin for preterm labour is allowed to 32 weeks as an exception to no NSAIDs after 28 weeks: please confirm. |
 | 9 | Preconception care: folic acid, chronic illness, vaccines and carrier testing | Leflunomide wash-out; changing warfarin before 6 weeks; varicella doses 4 to 8 weeks apart; weekly iron and folic acid dose. |
 | 10 | Antenatal care: dating, visits, screening, supplements and vaccines | Group B streptococcus testing weeks (from memory of ACOG); whether a maternal RSV vaccine is licensed in India. |
 | 11 | Miscarriage and recurrent loss: diagnosis, treatment and the MTP Act | Lignocaine 4.5 mg/kg (other notes use 3 mg/kg); bleeding limit of two pads an hour for two hours; heparin for 6 weeks after birth. |
@@ -185,6 +187,24 @@ A number beginning with PMC or PMID is the paper where a nearby fact was confirm
 **5. The placenta and cord: how they form, what they make, how they fail** (`placenta-implantation-abnormalities`)
 - Review, added: amnion nodosum and amniotic bands (from general knowledge, UNCHECKED).
 - Progesterone until 10 weeks after loss of the corpus luteum (no open source found).
+
+**7. How the embryo and fetus develop: the timeline, the scan and the newborn** (`embryo-development-milestones`)
+- Haemoglobin near term. Changed from 17 to "about 15 to 17 g/dL" from general knowledge; no open source found.
+- About half of babies with an atrioventricular septal defect have trisomy 21. Sources found give heart defects within trisomy 21, not the reverse.
+- HbF "about 70 to 80%" as the usual figure at term; the range 50 to 95% is sourced.
+- Behaviour milestones in the growth table (eye opening, sleep states, response to sound, suck and swallow at 34 weeks), from general teaching.
+
+**8. Safe prescribing in pregnancy: what to avoid, what to use instead and how to counsel** (`teratol-drugs-in-pregnancy`)
+- The 1 in 100 share is a teaching estimate with no single source; the measured share in Utah was under 0.1%.
+- Tafenoquine label page not read; the bar in pregnancy follows the malaria note.
+- Spironolactone, finasteride and danazol effects on the fetus (memory; spironolactone agrees with the hypertension note).
+- Ashwagandha, papaya seed and aloe: no good human safety data found, advice is precautionary (PMC12472958 for ashwagandha).
+- Co-trimoxazole prevention going on in pregnancy with HIV (WHO, from memory; agrees with the HIV note).
+- Cyclophosphamide stopped 3 months before conception follows the lupus note; raising it with a father's specialist is from memory plus its absence from the EULAR list for men.
+- Paracetamol reduction under 50 kg, statins going on at very high risk (memory).
+- PvPI helpline number and app rest on one paper (PMC12270453); the IPC page confirms forms and centres only.
+- Methimazole 20 mg and propylthiouracil 450 mg limits in milk follow the thyroid note.
+- Preterm labour note allows indomethacin to 32 weeks, this note bars ordinary NSAID courses after 28; the exception is stated, Benson to confirm.
 
 **9. Preconception care: folic acid, chronic illness, vaccines and carrier testing** (`preconc-preconception-care`)
 - Varicella doses 4 to 8 weeks apart; weekly IFA dose; leflunomide wash-out; warfarin change before 6 weeks; ATA 2026 section on radioiodine (not reached).
