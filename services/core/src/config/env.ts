@@ -216,6 +216,8 @@ const Env = z.object({
    * each specialty listed and writes drafts for a doctor to sign off. Off by default; it can never publish.
    */
   UPDATES_ENGINE_ENABLED: flag,
+  /** The updates that came with the build wait as drafts a minute after boot. */
+  UPDATES_LOAD_SHIPPED: flagOn,
   /** The specialties the engine writes for, comma-separated ids from the catalogue. */
   UPDATES_SPECIALTIES: z.string().default('').transform((s) => (s.trim() ? s.split(',').map((x) => x.trim()).filter(Boolean) : ['general-medicine'])),
   /** The WhatsApp sender for reminders: `whatsapp:+<number>`, `+<number>` or a Messaging Service SID (MG…). */

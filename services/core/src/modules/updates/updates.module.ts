@@ -11,6 +11,8 @@ import { DrizzleUpdateDoctors } from './repository/doctors.repository';
 import { UpdatesEraser } from './repository/eraser.repository';
 import { FINDS } from './repository/finds';
 import { DrizzleFinds } from './repository/finds.repository';
+import { SHIPPED } from './repository/shipped';
+import { FileShippedUpdates } from './repository/shipped.files';
 import { UpdatesAskingService } from './service/asking.service';
 import { UpdatesCheckingService } from './service/checking.service';
 import { UpdatesEngineScheduler } from './service/engine.scheduler';
@@ -39,6 +41,7 @@ import { UpdatesWriterService } from './service/writer.service';
     UpdatesEraser,
     { provide: ARTICLES, useClass: DrizzleArticles },
     { provide: UPDATE_DOCTORS, useClass: DrizzleUpdateDoctors },
+    { provide: SHIPPED, useFactory: () => new FileShippedUpdates() },
     { provide: FINDS, useClass: DrizzleFinds },
   ],
   exports: [UpdatesEraser],

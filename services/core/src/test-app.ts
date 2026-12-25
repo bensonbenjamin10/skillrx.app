@@ -46,6 +46,7 @@ export async function buildTestApp(
     WAITLIST_PER_DAY: 1000,
     WAITLIST_PURGE_ENABLED: false, // tests call WaitlistService.purge(now) themselves
     UPDATES_ENGINE_ENABLED: false,
+    UPDATES_LOAD_SHIPPED: false, // tests call UpdatesReviewService.loadShipped() themselves
     UPDATES_SPECIALTIES: ['general-medicine'],
     REMINDERS_ENABLED: false, // the scheduler's timer stays off in tests; they call RemindersService.tick(now)
     ...env,

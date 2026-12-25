@@ -40,6 +40,11 @@ start from new medical sources, where a wrong number harms a patient.
    reviewing doctor, at most five waiting; the answer stands under the update for everyone and the asker is never named.
    Doctors do not write to each other here: topic discussions are their own step (canon 02).
 
+7. **An update kept in the repository is put before a doctor by the deploy that brings it** (added 25 Dec 2026, when
+   Benson asked for the first three to be loaded). ADR-0037 refused this for notes, where hundreds of drafts nobody asked
+   for would fill the queue. Updates are few, each was reviewed in a merge, and an unread one goes stale in weeks. It
+   is a draft only, comes once, and one that was ever here is left alone. It counts towards the six that make the engine wait.
+
 ## Consequences
 
 - A person must sign off, so updates come as often as a doctor reads drafts. The engine stops at six waiting drafts.
