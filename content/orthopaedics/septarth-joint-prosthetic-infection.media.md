@@ -37,3 +37,13 @@ Checked 25 Dec 2026:
 | child-hip-effusion-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC11857996.1/pediatrrep-17-00014-g006.jpg | Ultrasound of both hips in a child: right hip effusion (Figure 6) | Ultrasound: Pediatr Rep 2025;17(1):14, CC BY 4.0, via PMC | 10f8d4ade6aa54d62b4e6f1f816d82e864f38ff4a18128cd5009866ada2fa5d7 |
 
 759 x 346 px. `license_code` "CC BY". Viewed: side labels only, no names. The source reports crystals in the aspirate and no growth; the caption says so.
+
+### Review
+
+Independent review, 25 Dec 2026.
+
+- Confirmed by opening the source: EBJIS DAIR limits, 4 to 6 samples, 12 weeks with 1 week by vein (PMC12132041); DATIPO 18.1 and 9.4% (PMC13799069); INFORM (PMC9645409); ICM scoring (PMC8559719, PMC7171844); 10,000 and 90% in the first 6 weeks (PMC13830961); EBJIS cut-offs (PMC11784516); Lucknow series (PMC13552155); repeat surgery 11 to 40% (PMC13831888); Gachter (PMC12876799). Doses equal FACTS.md and the surgery and medicine notes.
+- Corrected: ICM score, 2 to 5 is "possible" before surgery and 4 to 5 "inconclusive" after operative findings (table and card); summary limit for a replaced joint now excludes the early weeks.
+- Added: DAIR within days, on a planned list with modular parts and an experienced team (PMC12132041). Removed: none.
+- Picture downloaded, viewed, sha256 and CC BY match, caption matches the source legend.
+- UNCHECKED: needle routes, Choi type wording (standard teaching).

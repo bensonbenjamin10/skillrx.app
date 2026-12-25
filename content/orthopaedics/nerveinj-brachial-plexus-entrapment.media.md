@@ -34,6 +34,16 @@ Builder, 25 Dec 2026:
 - Standard teaching, from memory: signs of avulsion, Erb, Klumpke, Narakas order, trumpet sign, McGowan grades, entrapment sites, the six CTS-6 items, structures at risk.
 - Left out for want of a source: CTS-6 point cut-off; Toronto score cut-off; steroid dose in regional pain syndrome.
 
+### Review
+
+Reviewer, 25 Dec 2026:
+
+- Confirmed by opening the source: BOAST December 2021, point 6 (24 hours); Royal College of Physicians 2018 PDF (pamidronate 60 mg once under 6 months, no routine guanethidine, surgery 1 year after the active phase, amputation rarely justified); INSTINCTS (PMC6196880); Indian series (PMC3580349); birth palsy at 1 and 3 months (PMC6461077); electromyography at 4 to 6 weeks (PMC11629760); fusion position (PMC11355288); outlet syndrome 95% (PMC13023622); vitamin C (PMC12664365). Lignocaine matches FACTS.md.
+- Corrected: the card on Horner sign now says "probably" torn.
+- Removed: nothing.
+- Picture: downloaded and looked at; sha256, caption and CC BY 4.0 match.
+- UNCHECKED: Narakas order, McGowan grades, CTS-6 item list, entrapment signs (standard teaching).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

@@ -30,6 +30,16 @@ Checked while building:
 - Embolisation is stated without a time limit: sources differ (PMC11674545).
 - Standard teaching, not opened: Harrington classes, SINS items, soft tissue tumour table, nodal spread list.
 
+### Review
+
+Reviewer, 25 Dec 2026:
+
+- Confirmed by opening the source: NICE NG234 1.5.2 and 1.8.1 (MRI within 24 hours, dexamethasone 16 mg, taper); MRI within a week for pain (PMC13761652); SINS bands (PMC13838085); Mirels specificity (PMC13543789) and humerus (PMC13859750); 30 mm cortical involvement (PMC11630055); retreatment after 8 Gy (PMC13821233); 50 Gy against 60 to 66 Gy (PMC13426042); follow-up (PMC10527323).
+- Corrected: zoledronic acid now gives the reduced dose at clearance 30 to 60 mL/min (PMC12384113); residual tumour "half or more" is now "about half" (sources 24% to 60%); contrast in myeloma: hydrate and ask, not a blanket ban.
+- Removed: "within a day or so" for cord surgery in the answer to `q-mms-cord`; now "urgently".
+- Picture: downloaded and looked at; sha256, caption and CC BY 4.0 match.
+- UNCHECKED: Harrington classes, SINS item list, soft tissue tumour table, nodal spread list (standard teaching).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

@@ -36,3 +36,13 @@ All CC BY (licence read in the PMC open-data JSON), looked at, no faces or names
 | Library id | File | Title | Credit | sha256 |
 |---|---|---|---|---|
 | elbow-valgus-lateral-condyle-nonunion | https://pmc-oa-opendata.s3.amazonaws.com/PMC7513666.1/moj-14-126-f2.jpg | Elbow radiographs: cubitus valgus with lateral condyle non-union, before and after osteotomy (Figure 2) | X-ray: Malays Orthop J 2020;14(2):126-9, CC BY 4.0, via PMC | 458d79007bf9da5ae647151f701e961dd8162e3c4e0fdddd5edbe54922539435 |
+
+### Review
+
+Reviewed 25 Dec 2026 by a second agent.
+
+- Confirmed: Range, stiffness timings, indomethacin trial, radiotherapy trial (PubMed 20810853), ectopic bone timing, biceps strength, osteochondritis at 3 and 6 months, replacement limits and survival (44% at 10 years, under 40): sources opened. Cochrane review on blood products: cochrane.org page opened.
+- Corrected: added Hastings and Graham classes (PMC4045344) and Morrey's names for extrinsic and intrinsic.
+- Removed: none.
+- Pictures: viewed, sha256 recomputed from the listed file, caption and alt match.
+- UNCHECKED: carrying angle range, ages in the loose body table (standard teaching).

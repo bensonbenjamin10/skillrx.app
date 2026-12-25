@@ -37,3 +37,13 @@ Licence read from the PMC S3 record: CC BY for each. Looked at: no face, no pati
 |---|---|---|---|---|
 | osteoid-osteoma-ct-nidus | https://pmc-oa-opendata.s3.amazonaws.com/PMC13485783.1/fmed-13-1890873-g004.jpg | CT findings in osteoid osteoma: nidus, sclerosis and central calcification (Figure 4) | CT: Front Med (Lausanne) 2026;13:1890873, CC BY 4.0, via PMC | 49400d8d8b196fcdc4802544b16c8a47a918fe3b60b2e35beb41652b4d4b0a82 |
 | abc-proximal-humerus-fracture-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13256405.1/diagnostics-16-01657-g001.jpg | Radiographs of a proximal humeral aneurysmal bone cyst with pathological fracture in a child (Figure 1) | Radiographs: Diagnostics (Basel) 2026;16(11):1657, CC BY 4.0, via PMC | abc1beee0d6e891ce16c076d3e5bbfe67b27d32f9a62cb7e4f10f9e3fcb43f64 |
+
+### Review
+
+Reviewed 25 Dec 2026 by a different agent.
+
+- Confirmed (sources opened): ablation 84 to 90%, over 95% after a repeat (PMC13571910), osteoblastoma 2 cm (PMC13762300), steroid 42%, 16 of 38 (PMC13126734), aneurysmal cyst recurrence (PMC13047836), non-ossifying fibroma half width (PMC12470324), single-site histiocytosis (PMC13804179). PARITY: infection 15.0% with 5 days, 16.7% with 1 day; antibiotic complications 5.1 v 1.6% (ascopost.com report of the trial). No drug dose in this note. Agrees with surgery/bonetum.
+- Corrected: none. Removed: none.
+- Added: cap over 2 cm in an adult (surgery/bonetum), vertebral haemangioma signs (PMC13633518).
+- UNCHECKED: names of the biopsy routes; Lodwick wording.
+- Pictures: downloaded, sha256 and CC BY licence match, captions and alt text match what is seen, no face or patient name.

@@ -37,3 +37,12 @@ Licence read from the PMC S3 record: CC BY for each. Looked at: no face, no pati
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|
 | multiple-exostoses-forearm-xray-ct-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC11810139.1/cureus-0017-00000077295-i02.jpg | Forearm osteochondromas in multiple hereditary exostoses: radiograph, 3D CT and MRI (Figure 2) | Radiograph, CT and MRI: Cureus 2025;17(1):e77295, CC BY 4.0, via PMC | bee31c6f79c911926db862784c9e6acdeacf5d003381e96421360300e0e4bf4b |
+
+### Review
+
+Reviewed 25 Dec 2026 by a different agent.
+
+- Confirmed (sources opened): achondroplasia MRI by 3 months, sleep study by 6 months, no early upright sitting (PMC13217056), vosoritide (PMC13732916), rods 33 to 55% (PMC13605614, PMC13310948), nerve sheath tumour 8 to 13% (PMC13605925), 1 and 10%, cap 2 cm (PMC11845651), Ollier 30 to 50% (PMC13858754, PMC13690521), 5 mm gap (PMC12315429), limb length 2 and 5 cm (PMC13207326), fewer than three rays (PMC11879310), single hip before 12 months (PMC12994275). OI dose matches FACTS.md.
+- Corrected: none. Removed: none.
+- UNCHECKED: dwarfism listed in the 2016 Act; Masada and Aitken wording.
+- Pictures: downloaded, sha256 and CC BY licence match, captions and alt text match what is seen, no face or patient name.

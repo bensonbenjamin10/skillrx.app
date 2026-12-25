@@ -35,3 +35,13 @@ Standard teaching (not opened in a source): Martel sign, hook spurs, SLAC wrist 
 | cppd-knee-chondrocalcinosis-menisci (already in the library) | https://pmc-oa-opendata.s3.amazonaws.com/PMC13786977.1/13256_2026_6535_Fig2_HTML.webp | Knee radiographs: chondrocalcinosis of the medial and lateral menisci (Figure 2) | Radiographs: J Med Case Rep 2026;20:772, CC BY 4.0, via PMC | a1817ecd769ca920df2fcc6527c5f51657c086b954e9f4c76e0127c676a98dd1 |
 
 750 x 511 and 1599 x 788 px, CC BY in the PMC open-data JSON, viewed. No names or faces. Title and credit of the second copied from the medicine note.
+
+### Review
+
+Independent review, 25 Dec 2026.
+
+- Confirmed by opening the source: flares after surgery 17 to 40.3%, colchicine 3 days before to 6 days after (PMC12825664); COLCHICORT doses (PMC13034091) and equal relief (PMC10961350); EULAR 2023 imaging without a needle (PMC11103298); urate dissolves in formalin (PMC8463704); alizarin red (PMC3914332). Gout doses equal FACTS.md and the medicine note.
+- Corrected: "never operate in an acute attack" now allows for an infected joint or tophus (text and card), because the note itself asks for washout then. Colchicine prevention in CPPD: lower if the kidneys are poor.
+- Removed: none.
+- Both pictures downloaded, viewed, sha256 and CC BY match, captions match the source legends.
+- UNCHECKED: hook spurs, wrist collapse pattern in CPPD, conditions for a reverse shoulder (standard teaching).

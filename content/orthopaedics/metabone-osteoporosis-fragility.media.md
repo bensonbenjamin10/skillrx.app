@@ -33,3 +33,12 @@ Checked 25 Dec 2026:
 | Library id | S3 file | Title | Credit | sha256 |
 | --- | --- | --- | --- | --- |
 | mbo-atypical-femoral-fracture | https://pmc-oa-opendata.s3.amazonaws.com/PMC12225746.1/cureus-0017-00000085295-i01.jpg | Atypical femoral fracture: transverse subtrochanteric break with medial spike (Figure 1) | Radiograph: Cureus 2025;17(6):e85295, CC BY 4.0, via PMC | 3a62fabafcc1c1849ec98da74962f8ab3395c5e9070f265ab39b3903c9d9eca8 |
+
+### Review
+
+Reviewed 25 Dec 2026 by a different agent.
+
+- Confirmed (sources opened): HORIZON 28% (PMC12409151), L1 100 HU (PMC13796540), calcitonin 50 to 100 IU up to 4 weeks (PMC12417299), brace (PMC13069740), VERTOS IV (PMC10965423), India 1 to 9% (PMC13325840), Asian hazard ratio 4.84 (PMC13629411), other femur 28 to 40% and 47% v 97% (PMC12766619), plates 31.3 v 12.9% (PMC12504398), slow union (PMC12916922), cement indications (NICE TA279 page). Drug doses match FACTS.md.
+- Added: osteopenia range and FRAX, Genant grades (medicine/osteo-diagnosis), review at 5 years oral or 3 years IV and no holiday from denosumab (medicine/osteo-treatment).
+- UNCHECKED: fracture liaison odds ratio 0.70 (the builder cites the paper; the reviewer could not open it); a third of mineral lost before a film changes; Singh index.
+- Pictures: downloaded, sha256 and CC BY licence match, captions and alt text match what is seen, no face or patient name.

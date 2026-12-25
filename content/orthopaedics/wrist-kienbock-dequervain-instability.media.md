@@ -35,3 +35,14 @@ All CC BY (licence read in the PMC open-data JSON), looked at, no faces or names
 |---|---|---|---|---|
 | wrist-kienbock-films | https://pmc-oa-opendata.s3.amazonaws.com/PMC11283645.1/cureus-0016-00000063352-i01.jpg | Wrist radiographs: Kienböck disease with lunate sclerosis and fragmentation (Figure 1) | X-ray: Cureus 2024;16(6):e63352, CC BY 4.0, via PMC | 8595c34e602021cfb506c1a8f60fdf89d7153db34469d06bd11bded0509ba3e9 |
 | wrist-scapholunate-gap-ct-arthrogram | https://pmc-oa-opendata.s3.amazonaws.com/PMC8544666.1/tomography-07-00042-g007.jpg | Wrist radiograph and CT arthrogram: scapholunate ligament rupture with diastasis (Figure 7) | X-ray and CT: Tomography 2021;7(4):488-503, CC BY 4.0, via PMC | 81c81cf7ead3ab4aea7da52ee9f09183d26581b8958cbdb3feda1af168bcd2a2 |
+
+### Review
+
+Reviewed 25 Dec 2026 by a second agent.
+
+- Confirmed: De Quervain 3 to 4 weeks, ganglion rates, Kienböck stages, ages and 2 to 3 mm, scapholunate angles, gap and 6 weeks, wafer 2 to 3 mm, ulnar-side care 3 to 6 months: sources opened. Tuberculosis regimen matches FACTS.md. Fusion angle: PMC13123357 used 17 degrees; the range 10 to 20 is standard teaching (PMC13653879 gave no text).
+- Corrected: summary said aspiration usually fails, the text often: now often. Added Gilula, Lister, Geissler, wrist replacement, ulnar club hand.
+- Removed: none.
+- Pictures: viewed, sha256 recomputed from the listed file, caption and alt match.
+- UNCHECKED: Bayne and Klug features, radial slope and tilt, ulnar club hand line (standard teaching).
+- Settled 26 Dec 2026: wrist fusion now says 10 to 15 degrees of extension (PMC10293482, PMC13412425).

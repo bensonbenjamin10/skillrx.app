@@ -37,3 +37,13 @@ Licence read from the PMC S3 record: CC BY for each. Looked at: no face, no pati
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|
 | rickets-wrist-cupping-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13811499.1/cureus-0018-00000118677-i03.webp | Lateral wrist radiograph in nutritional rickets: metaphyseal cupping and fraying (Figure 3) | Radiograph: Cureus 2026;18(10):e118677, CC BY 4.0, via PMC | 5ad1428435f03903d466b1cbc241be31d6e9db5519449a0f3fbc21178ad338e0 |
+
+### Review
+
+Reviewed 25 Dec 2026 by a different agent.
+
+- Confirmed (sources opened): burosumab (PMC7136170), surgery after 12 months of best treatment (PMC8378329), guided growth 2 to 3 years before maturity (PMC12037658), recurrence under 10 (PMC10329340), scurvy 100 to 300 mg (PMC13425545), osteopetrosis drilling (PMC13839675), forearm membrane (PMC9450208). Vitamin D, calcium, zoledronic acid match FACTS.md. The advice to watch healed rickets under 8 for a year is the conclusion of one prospective study of 109 knees (PMC13051127, OP-43, read), and the note now says so.
+- Corrected: renal slip was worded as if pinning waited for elective control.
+- Added: causes of osteomalacia (tenofovir: medicine/bonemin note), reasons for parathyroid surgery (medicine/calcium-hyperparathyroidism), Wimberger corner sign.
+- UNCHECKED: Trummerfeld and Pelkan wording.
+- Pictures: downloaded, sha256 and CC BY licence match, captions and alt text match what is seen, no face or patient name.

@@ -31,6 +31,16 @@ Checked while building:
 - Standard teaching, not opened: gait classifications, tendon transfer rules, polio operations, spina bifida motor levels, RBSK, disability Act and Niramaya cover.
 - Left without a number for want of a source: how long to wait after polio before transfer; age for triple arthrodesis; how long botulinum lasts.
 
+### Review
+
+Reviewer, 25 Dec 2026:
+
+- Confirmed by opening the source: British Columbia quick guide 2018, every cell of the film schedule; AACPDM pathway (30%, 30 degrees, maturity, scoliosis); reconstruction over 40% (PMC13026989, PMC11062292); multilevel surgery at 8 to 11 years (PMC13391973); baclofen withdrawal; Duchenne curve and vital capacity (PMC11239163, PMC12088117, PMC13026293); spinal muscular atrophy 40 to 50 degrees; folic acid; MOMS. Botulinum matches FACTS.md.
+- Added: modified Ashworth scale; rhizotomy usually at 4 to 7 years, GMFCS II or III (PMC13125063); puberty stated in `q-nmd-dmd`, because the rule in the note depends on it.
+- Removed: nothing.
+- Picture: downloaded and looked at; sha256, 25% on the marked side and CC BY 4.0 match.
+- UNCHECKED: gait classifications, polio operations, spina bifida motor levels, transfer rules, Indian scheme names (standard teaching). No waiting time after polio and no age for triple arthrodesis are given: no source found on a second search.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

@@ -39,3 +39,12 @@ Standard teaching (not opened in a source): cartilage enzymes, night cry, obliqu
 | tbs-dactylitis-hand-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC10421797.1/247_2023_5648_Fig37_HTML.jpg | Hand radiograph in an infant: tuberculous dactylitis, spina ventosa (Figure 37) | X-ray: Pediatr Radiol 2023;53(9):1799-828, CC BY 4.0, via PMC | 3546127de36b89a3d901af24daeaef479f86be6d0afc77f4e0dc8945c5ef10c7 |
 
 Both 644 px wide, licence CC BY in the PMC open-data JSON, viewed. No names or faces.
+
+### Review
+
+Independent review, 25 Dec 2026.
+
+- Confirmed by opening the source: traction on both legs, spica 4 to 6 weeks, 10-year wait (PMC4292318); hip fusion position (PMC10745000); knee fusion position (PMC4543454); knee replacement and two stages (PMC11086042, PMC12422661); dactylitis under 6 (PMC13722826); itraconazole 200 mg twice daily (PMC13050299), 9 to 12 months and co-trimoxazole (cdc.gov/mycetoma, read direct); nerve weakness under 6 months (PMC5643133). Course and pyridoxine equal FACTS.md; brucella and leprosy values equal the medicine notes.
+- Added: kissing sequestra (PMC2766888). Corrected: none. Removed: none.
+- Both pictures downloaded, viewed, sha256 and CC BY match, captions match the source legends.
+- UNCHECKED: 6 weeks as the point to biopsy an unexplained joint; first foci in the hip (standard teaching).

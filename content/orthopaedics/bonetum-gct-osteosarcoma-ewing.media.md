@@ -21,13 +21,23 @@ Checked while building:
 - Chondroblastoma recurrence 5 to 14%: PMC13782119. H3 K36M: PMC13657339. H3.3 G34W: PMC13743633.
 - MAP doses, 90% necrosis: FACTS.md. EURAMOS-1, 60 to 70% cure: repo. Adjuvant chemotherapy within 21 days: PMC11351074. MAP under 40: PMC11723950.
 - Suspected primary with fracture: external splintage, internal fixation contraindicated, fracture may heal on chemotherapy: PMC11723950.
-- VDC/IE every 2 weeks, indications for added radiotherapy: PMC11723950. Local treatment at week 12 to 15: PMC12390909.
+- VDC/IE every 2 weeks, indications for added radiotherapy: PMC11723950. Local treatment at week 13: PMC12390909.
 - Atypical cartilaginous tumour, observe or curette; axial tumours wide: PMC11723950, PMC10046282.
 - Rotationplasty in young children: PMC12731801. Distal femoral plate about 70% of femoral growth: PMC13747371.
 - PARITY, one day against five: PMC13509453. Infection commonest at the proximal tibia: PMC11506460.
 - Follow-up 2 to 4 months for 3 years, 6-monthly years 4 and 5, then yearly: PMC11723950.
 - OGS-12 and failure to complete the protocol: PMC11892611.
 - Standard teaching, not opened: Campanacci grades, Henderson types, Enneking pelvic zones, cortical scalloping over two thirds, surgical steps, chondroblastoma histology.
+
+### Review
+
+Reviewer, 25 Dec 2026:
+
+- Confirmed by opening the source: UK 2025 guideline (PMC11723950) for follow-up intervals, no internal fixation of a suspected primary, two-weekly VDC/IE, denosumab use; OGS-12 and protocol completion (PMC11892611); chondroblastoma recurrence (PMC13782119); PARITY colitis counts (PMC13509453); distal femoral growth 70% (PMC13747371); rotationplasty (PMC12731801). MAP and denosumab doses match FACTS.md.
+- Corrected: Ewing local treatment "week 12 to 15" is now "about week 13", the only week the source gives (text, summary, card).
+- Removed: nothing else.
+- Pictures: both downloaded and looked at; sha256, caption, side and CC BY 4.0 match.
+- UNCHECKED: Campanacci, Henderson and Enneking pelvic zone tables, histology and mutation names, surgical steps (standard teaching).
 
 ## Pictures to import
 

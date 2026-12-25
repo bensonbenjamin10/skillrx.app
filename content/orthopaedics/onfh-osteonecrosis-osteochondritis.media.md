@@ -32,3 +32,12 @@ Checked 25 Dec 2026:
 | Library id | S3 file | Title | Credit | sha256 |
 | --- | --- | --- | --- | --- |
 | onc-bilateral-onfh | https://pmc-oa-opendata.s3.amazonaws.com/PMC13326886.1/EOR-2025-0222fig1.jpg | Bilateral osteonecrosis of the femoral head on radiograph, CT and MRI (Figure 1) | Radiograph, CT and MRI: EFORT Open Rev 2026;11(7):791-802, CC BY 4.0, via PMC | 674dd77c8118f76e70af4dd81eec419bc9f0ddaad0924a475d1863c5c4fddea7 |
+
+### Review
+
+Reviewed 25 Dec 2026 by a different agent.
+
+- Confirmed (sources opened): ARCO alcohol criteria (PMC10505838), ARCO 3A/3B (PMC11169878), Steinberg sizes (PMC13333094), Kerboul groups (PMC13777860), core decompression entry, 3 mm pins, 3 to 5 mm, 0.9% (PMC12046901), limited weight 6 to 12 weeks (PMC13636308), knee insufficiency fracture 4 to 8 weeks (PMC12583073), OCD 3 to 6 months, 61%, 86 and 91%, Wilson test (PMC11346800, PMC13241550), repair sizes (PMC13778696). Agrees with surgery/hipdis.
+- Corrected: none. Removed: none.
+- UNCHECKED: timing of cell death; ages in the eponym table.
+- Pictures: downloaded, sha256 and CC BY licence match, captions and alt text match what is seen, no face or patient name.

@@ -32,3 +32,12 @@ Checked 25 Dec 2026:
 ## Pictures to import
 
 None.
+
+### Review
+
+Independent review, 25 Dec 2026.
+
+- Confirmed by opening the source: warfarin 871 procedures and 1.5% (PMC9898419); Beighton cut-offs (PMC13739981); 30-second Trendelenburg (PMC13198614); late bone scan 2 to 4 hours (PMC10889833); core biopsy 91.4% (PMC13640154). Joint fluid ranges match the medicine note.
+- Added: nerve conduction and EMG (can look normal in the first 2 to 3 weeks, PMC13869240) and diagnostic local anaesthetic injection.
+- Corrected: none. Removed: none.
+- UNCHECKED: portal nerves, ranges of movement, line names, MRI signal table (standard teaching, no treatment depends on them).

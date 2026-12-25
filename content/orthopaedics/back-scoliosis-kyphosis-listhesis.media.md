@@ -39,3 +39,14 @@ Checked 25 Dec 2026:
 |---|---|---|---|---|
 | scoliosis-cobb-angles-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC12269717.1/cureus-0017-00000086210-i01.jpg | X-rays: Cobb angles in thoracic and lumbar scoliosis (Figure 1) | Radiographs: Cureus 2025;17(6):e86210, CC BY 4.0, via PMC | 6218283ac6ae0ce81f2ad28b59847bad48c2a5b66fe0aa70cb1a9090fbdbfca0 |
 | spondylolisthesis-l5-s1-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC13242273.1/cureus-0018-00000108446-i01.jpg | Sagittal MRI: spondylolisthesis of L5 on S1 (Figure 1) | MRI: Cureus 2026;18(5):e108446, CC BY 4.0, via PMC | d51369f71765f1437ca018f011dfb4bab6881e2becf3b8698ea191b59df6ea91 |
+
+### Review
+
+Independent review, 25 Dec 2026 (claude-opus-5-6). Whole note, every question, card and table read.
+
+- Confirmed in the source: brace range (PMC6790111); 68% (PMC13322468); worsening after growth (PMC13073979); Lenke criteria (PMC13820761); chest height and 45% (PMC5994631); casting before 18 months (PMC13525098); bar with hemivertebra (PMC2856388); tethering 16% (PMC11645900); pressure above 80 to 85 mmHg (PMC10964892); Scheuermann brace and surgery (PMC9780615, PMC8405265); pars 3 to 6% (PMC13805160).
+- Corrected: the plan had no branch for 41 to 44 degrees; it now runs 25 to 45, then 45 to 50 or more. Alt text of the slip MRI (the white line lies on the S1 end plate) and the grade (35%, from the report). "Nearly all at L5" is now "most".
+- Added: infantile and juvenile age groups.
+- Pictures: both downloaded, sha256 match, no names, CC BY 4.0 in the article text.
+- Removed: nothing.
+- UNCHECKED: Lenke fusion table and modifiers, Wiltse, Risser, normal kyphosis range, brace apex T7, age groups (standard teaching).

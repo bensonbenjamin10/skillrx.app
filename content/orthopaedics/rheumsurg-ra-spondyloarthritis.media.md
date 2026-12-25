@@ -37,3 +37,13 @@ Standard teaching (not opened in a source): Larsen grades, order of operations, 
 | ra-atlantoaxial-flexion-xray (already in the library) | https://pmc-oa-opendata.s3.amazonaws.com/PMC13083769.1/ar-41-2-100_f001.jpg | Lateral cervical spine X-ray in flexion: anterior atlantoaxial subluxation, atlanto-dens interval 4.0 mm (Figure 1) | X-ray: Arch Rheumatol 2026;41(2):100-7, CC BY 4.0, via PMC | dd68d424c14095ef09ba6e9b3b51d221678b7f4270735488b7845e50512aed3b |
 
 777 x 485 px, CC BY in the PMC open-data JSON, viewed. Title and credit copied from the ra-diagnosis note.
+
+### Review
+
+Independent review, 25 Dec 2026.
+
+- Confirmed by opening the source: every drug timing, 3 days, 14 days, steroid rule and exceptions (AAHKS summary PDF); all neck numbers (emedicine topic551); subaxial 3.5 mm (PMC12594712); infection hazard 4.08 and 10 mg prednisolone (PMC13380023); elbow limits (PMC13103257); 45 degrees (PMC13220003); cup opening (PMC13199752); indomethacin (PMC12134758) and radiation (PMC11979413); uveitis every 3 months and its risk group (PMC6777949).
+- Added: X-ray signs of ankylosing spondylitis, Andersson lesion, psoriatic and reactive arthritis in `b-ras-asfilm`; surgery advised by authors from a front gap of 8 to 10 mm (emedicine topic551).
+- Corrected: none. Removed: none.
+- Picture downloaded, viewed, sha256 and CC BY match.
+- UNCHECKED: Larsen and Nalebuff wording, order of operations (standard teaching).

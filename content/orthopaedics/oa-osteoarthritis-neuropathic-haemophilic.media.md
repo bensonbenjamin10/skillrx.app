@@ -34,3 +34,13 @@ Checked 25 Dec 2026:
 | --- | --- | --- | --- | --- |
 | oan-charcot-shoulder | https://pmc-oa-opendata.s3.amazonaws.com/PMC13463264.1/cureus-0018-00000112565-i01.jpg | Charcot shoulder with humeral head deformity and loose bodies, in syringomyelia (Figure 1) | Radiograph: Cureus 2026;18(7):e112565, CC BY 4.0, via PMC | 772738ee5098f993c4c37bdf5c347bf5f9c200daa9d101d77a4eed1d06ecbff9 |
 | oan-haemophilic-knee | https://pmc-oa-opendata.s3.amazonaws.com/PMC9276882.1/10195_2022_648_Fig5_HTML.jpg | Haemophilic arthropathy of the knee before and after total knee arthroplasty (Fig. 5) | Radiographs: J Orthop Traumatol 2022;23(1):31, CC BY 4.0, via PMC | d0ed812e2705fd0ed8c26888af46baeace347ce1567c6b94d76d1b14c339476c |
+
+### Review
+
+Reviewed 25 Dec 2026 by a different agent.
+
+- Confirmed (sources opened): factor levels A and B (PMC8791143 table), STEP 9 (PMC13466628), diclofenac gel 4 g four times a day (PMC12513045), triamcinolone trial (PMC13513164, PMC12711363), Charcot shoulder 76 to 81% (PMC13656534), Charcot knee series (PMC13818356), Fujisawa (PMC13825408), non-removable knee-high cast, total contact cast first, no bisphosphonate or denosumab (IWGDF 2023 PDF), clot drugs case by case (PMC13720666), infection 6 v 1.2% (PMC13499158), no injection within 3 months (FACTS.md, PMC13589641). NICE recommendations page did not open for the reviewer; the rationale page shows no locked-knee exception.
+- Corrected: "unless locked" was given as NICE's exception; it is not. Haemophilia bleeding "25% against 3%" removed (the same paper gives 32% for knees). Blood precautions now for every patient.
+- Added: total contact cast by name, drugs not to use in active Charcot, partial knee replacement.
+- UNCHECKED: Pettersson 0 to 13; six Ds; layers of cartilage.
+- Pictures: downloaded, sha256 and CC BY licence match, captions and alt text match what is seen, no face or patient name.

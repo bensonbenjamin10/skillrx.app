@@ -35,3 +35,14 @@ No active lesson.
 ## Pictures to import
 
 None new. `b-ne-ra-image` reuses sha256 dd68d424c14095ef09ba6e9b3b51d221678b7f4270735488b7845e50512aed3b with its first title and credit.
+
+### Review
+
+Independent review, 25 Dec 2026 (claude-opus-5-6). Whole note, every question, card and table read.
+
+- Confirmed in the source: mJOA bands and advice (PMC5684840, PMC13612752); 15 degrees, 90%, surgery about 1 year (PMC10778664); collar and traction by the first week (PMC12646854); Fielding types (PMC13054314); 3 mm, 14 mm (PMC7141180, PMC4553335); 60% canal filling (PMC12518910); fusion complications (PMC11216642); C5 palsy (PMC12960464); basilar invagination in India (PMC9732616).
+- Corrected: mild myelopathy row now carries the AO Spine 2026 lean to surgery when pain and disability are high.
+- Added: Nurick grades.
+- Picture: reused library file; text in caption agrees with the rheumatoid note.
+- Removed: nothing.
+- UNCHECKED: root table, surgical landmarks, Ranawat and Nurick wording, grip count of 20, child gap of 5 mm (standard teaching).

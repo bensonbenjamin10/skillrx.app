@@ -35,3 +35,15 @@ No active lesson: the algorithm carries the decision.
 ## Pictures to import
 
 None new. `b-bk-ces-image` reuses sha256 af20f830e5c45ba4fb18830ec3083c036c32697ad0cbbebc605aa0bd85e27706 with its first title and credit.
+
+### Review
+
+Independent review, 25 Dec 2026 (claude-opus-5-6). Whole note, every question, card and table read.
+
+- Confirmed in the source: English pathway PDF opened (MRI within 4 hours, 200 and 600 mL, no rectal examination needed, retention within 24 hours of MRI, sciatica on both sides without other signs is an urgent referral, up to two weeks); 24 to 48 hours (PMC13646788, PMC13265969); disc shrinkage (PMC12554994); recurrence (PMC13747712); 12 and 10 mm (PMC13214234); NORDSTEN 5 years (PMC11304163); antibiotics no gain (PMC13824891); India 90.2 million (PMC13893438). FACTS.md values match.
+- Corrected: warning table and algorithm disagreed on sciatica on both sides without saddle or bladder signs; both now follow the pathway.
+- Added: route to a far lateral fragment (Wiltse).
+- Schizas C and D: the source is a study of adults with achondroplasia; wording kept because it is general teaching.
+- Removed: nothing.
+- UNCHECKED: test angles, Schober, Schizas and Modic wording, Waddell count (standard teaching).
+- Not opened again by the reviewer: NICE NG59 text (agrees with medicine/backpain-red-flags-sciatica and general knowledge).

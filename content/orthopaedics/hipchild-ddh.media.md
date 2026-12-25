@@ -15,7 +15,7 @@ No active lesson: the algorithm carries the decision. A film with drawn lines (P
 - Plan by age, Pavlik harness -> `h-ddx-early`
 - Closed reduction, arthrogram, spica, open reduction -> `h-ddx-mid`
 - Walking child, osteotomies, avascular necrosis, adult dysplasia, follow-up -> `h-ddx-late`
-- Left out: a fixed upper age for reduction (debated), Crowe grades, amount of lengthening safe for the sciatic nerve (no source read), rates of avascular necrosis.
+- Left out: a fixed upper age for reduction (debated), amount of lengthening safe for the sciatic nerve (no source read), rates of avascular necrosis.
 
 ## Verify
 
@@ -36,3 +36,15 @@ Checked 25 Dec 2026:
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|
 | ddh-left-dislocation-before-after-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13255421.1/sicotj-12-37-fig2.jpg | X-rays: left hip dislocation in DDH before and after open reduction (Figure 2) | Radiographs: SICOT J 2026;12:37, CC BY 4.0, via PMC | 9d246d40a69597999497b8f5c3493ab3b2f696385095f15a54b4590d3c7e4bee |
+
+### Review
+
+Independent review, 25 Dec 2026 (claude-opus-5-6). Whole note, every question, card and table read.
+
+- Confirmed in the source: 23 hours, 4 weeks, Pavlik disease (PMC12917048); obturator dislocation (PMC13144667); Graf angles (PMC8213240; PMC9040221 prints IIc and D reversed); spica 95 to 100 and 40 to 50 degrees (PMC13063323), 12 weeks (PMC9458947); dye pool 5 mm (PMC13665787); safe zone 30 degrees (PMC10837516); index 30 degrees (PMC12796260); centre-edge angle (PMC13636846); late reduction debate (PMC6284078); triradiate cartilage (PMC12337780).
+- Corrected: the note cites the Dutch guideline but did not say that it allows the harness 6 to 8 weeks (PMC9458947). Said once now, and the harness question states that the scan shows no gain.
+- Added: Crowe grades.
+- Picture: downloaded, sha256 match, enlarged: the small left head lies above and outside as captioned. CC BY 4.0.
+- Removed: nothing.
+- UNCHECKED: Tönnis, IHDI, Kalamchi and MacEwen, Crowe, operation steps (standard teaching).
+- Not opened again by the reviewer: the India surveillance guideline (schedule matches the reviewed surgery note word for word).

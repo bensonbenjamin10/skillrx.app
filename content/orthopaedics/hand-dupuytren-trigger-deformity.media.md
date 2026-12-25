@@ -38,3 +38,13 @@ All CC BY (licence read in the PMC open-data JSON), looked at, no faces or names
 |---|---|---|---|---|
 | hand-ra-ulnar-deviation-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC9498090.1/diagnostics-12-02134-g005.jpg | Hand radiograph: advanced rheumatoid arthritis with MCP destruction and ulnar deviation (Figure 5) | X-ray: Diagnostics (Basel) 2022;12(9):2134, CC BY 4.0, via PMC | 4939d53c9850950d4f8059ece46842d66beaf499d5ed723373f7ba3ae854d35f |
 | hand-vaughan-jackson-finger-drop | https://pmc-oa-opendata.s3.amazonaws.com/PMC11081403.1/cureus-0016-00000057913-i03.jpg | Clinical photograph: ring and little finger drop from extensor tendon rupture in rheumatoid arthritis (Figure 3) | Photograph: Cureus 2024;16(4):e57913, CC BY 4.0, via PMC | 3d221ed9443b1993ffeecfcba866d5d6482fdfce4ff395f748e76616c7147f63 |
+
+### Review
+
+Reviewed 25 Dec 2026 by a second agent.
+
+- Confirmed: Collagenase withdrawal, trigger grades and steroid, mallet 6 to 8 weeks, Eaton stages, recovery to 6 months, camptodactyly 60 degrees, double thumb at 12 months, Pune study: sources opened. Syndactyly order and 6-month gap: Orthobullets page opened. Biologic and methotrexate advice agrees with the rheumatoid surgery note. Lignocaine matches FACTS.md.
+- Corrected: trigger thumb now also gives the shorter series (32.8%, PMC13064945); web creep range (PMC11980011). Added the Oberg, Manske and Tonkin scheme.
+- Removed: none.
+- Pictures: viewed, sha256 recomputed from the listed file, caption and alt match.
+- UNCHECKED: Nalebuff, Blauth and Wassel details, small-thumb plan (standard teaching).

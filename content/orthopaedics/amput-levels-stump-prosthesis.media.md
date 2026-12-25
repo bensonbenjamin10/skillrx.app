@@ -40,4 +40,14 @@ Standard teaching, from knowledge: names and features of each level, myodesis an
 
 | Library id | File | Title | Credit | sha256 |
 |---|---|---|---|---|
-| amput-stump-overgrowth-child | https://pmc-oa-opendata.s3.amazonaws.com/PMC13549361.1/CRO-2026-4411786-g007.webp | Below-knee stump in a child: bone overgrowth pressing on the skin (Figure 1) | Photograph: Case Rep Orthop 2026;2026:4411786, CC BY 4.0, via PMC | 201fce4d1c4cc792a31270637d955798d775c0cbd76267473cc576a86e057be1 |
+| amput-stump-overgrowth-child | https://pmc-oa-opendata.s3.amazonaws.com/PMC13549361.1/CRO-2026-4411786-g007.webp | Below-knee stump in a child: bone overgrowth pressing on the skin (Figure 1) | Photograph: Case Rep Orthop 2026;2026:4411786, CC BY 4.0, via PMC | 3cc2f9c39dfa8c4be169b97409379f0aaa0378ea2208af4e2a89f3832f797b46 |
+
+### Review
+
+Reviewed 25 Dec 2026 by a second agent.
+
+- Confirmed: Tibia, femur, oxygen, energy, phantom pain, reinnervation trial, osseointegration, first fitting at 6 to 8 weeks: sources in Verify opened. ADIP limits, 3 years and 1 year, uncertified amputee: scheme PDF opened. Rigid dressing in theatre or within 3 days: ACI guide opened.
+- Corrected: picture sha256 (note, table here and image register) did not match the file at the listed URL; now 3cc2f9c3, picture viewed. Added: through-knee result in LEAP (PubMed 15292410), Boyd and Pirogoff, arm prostheses, name of the nerve interface.
+- Removed: none.
+- Pictures: viewed, sha256 recomputed from the listed file, caption and alt match.
+- UNCHECKED: Boyd and Pirogoff, arm prosthesis types, gait faults, order of bones that overgrow.

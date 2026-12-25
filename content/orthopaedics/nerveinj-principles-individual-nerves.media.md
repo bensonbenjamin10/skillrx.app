@@ -30,6 +30,17 @@ Builder, 25 Dec 2026:
 - Standard teaching, from memory: Sunderland grades, neurapraxia up to about 12 weeks, MRC scale, levels and signs of each palsy, principles of tendon transfer, named hand transfers, suture size.
 - Left out for want of a source: weeks of splinting after nerve repair; distances for the radial nerve on the humerus.
 
+### Review
+
+Reviewer, 25 Dec 2026:
+
+- Confirmed by opening the source: BOAST December 2021 PDF, points 5 to 7 (24 hours, joint at once, before fixation, new palsy); studies at 3 to 4 weeks (PMC13869240); end plates 12 to 18 months (PMC9775635); 3 days, 3 weeks and 6 months (PMC13280257); conduits to 3 cm (PMC13263082); radial palsy 10 to 12% and 94% recovery (PMC13784446); sciatic palsy up to 10% (PMC13605015) and 1% (PMC12617613); no proven lengthening limit (PMC13839458); peroneal 38% (PMC13713267).
+- Corrected: anaesthetic for nerve repair is general without a long-acting relaxant; a regional block hides the signs afterwards.
+- Added: injection palsy of the sciatic nerve in a child.
+- Removed: nothing.
+- Picture: downloaded and looked at; sha256, panels and CC BY 4.0 match.
+- UNCHECKED: Sunderland table, levels and signs, named hand transfers, suture size (standard teaching).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

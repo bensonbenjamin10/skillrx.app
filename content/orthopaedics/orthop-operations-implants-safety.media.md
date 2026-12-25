@@ -34,6 +34,17 @@ Builder, 25 Dec 2026:
 - Standard teaching, from memory: stress, strain, thickness cubed and radius to the fourth, graft properties, CORA, bearing failure, positioning injuries, crest harvest.
 - Left out for want of a source: tourniquet rest interval, knee fusion angles, a distance from the iliac spine for harvest.
 
+### Review
+
+Reviewer, 25 Dec 2026:
+
+- Confirmed by opening the source: BOAST tourniquet limits and under 120 minutes (tabulated in PMC11872162), which sources the time limit in FACTS.md; HbA1c (PMC12565546); smoking (PMC12895171); stiffness (PMC13608771); Masquelet (PMC13796347); Ilizarov latency (PMC13054848); hip and ankle fusion (PMC10745000, PMC11305085); cement syndrome grades (PMC9696240); 7 ppb (PMC9047081); single 7 Gy (PMC12339630); ASR hip in India (PMC11686521); knee price cap still renewed (Medical Dialogues, 2026). Antibiotic, clot and tranexamic acid values match FACTS.md.
+- Corrected: frame time is 30 to 50 days per centimetre, with consolidation twice the distraction time (PMC13507790); it said "a month or more".
+- Added: sharps injury and HIV prophylaxis within 2 and 72 hours (repo hiv-prevention).
+- Removed: nothing.
+- Picture: downloaded and looked at; sha256 and CC BY 4.0 match. The paper's legend swaps E and F; our caption follows the picture.
+- UNCHECKED: plate and nail stiffness rules, graft properties, CORA, crest harvest, positioning injuries (standard teaching).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |
