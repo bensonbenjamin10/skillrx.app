@@ -9,7 +9,7 @@ https://claude.ai/artifact/H9EnyGoUbJen4rcce2kkJ7, approved by Benson 25 Dec 202
 | Table | Holds |
 | --- | --- |
 | `updates.articles` | One row per update (`slug`): the draft that waits, with its hash and checked claims, and the live version, who checked it and when, and a withdrawal |
-| `updates.versions` | Every signed-off version, kept as it was signed |
+| `updates.events` | What was done to each update and by whom: drafted, sent back, published (with the claims the doctor read themselves), withdrawn. Append only |
 | `updates.saves` | A doctor's bookmarks |
 | `updates.asks` | Rx's answers used, by India day: the ask's id and the doctor, never the words |
 | `updates.questions` | Questions for a reviewing doctor and their answers |

@@ -16,7 +16,7 @@ start from new medical sources, where a wrong number harms a patient.
 
 ## Decision
 
-1. **A context of its own.** `updates` owns the articles, their versions, saves, questions and the engine's finds. It
+1. **A context of its own.** `updates` owns the articles, a record of each sign-off, saves, questions and the engine's finds. It
    reads the specialty, the names of live notes, the reviewer's public name and library pictures through the other
    contexts' services.
 2. **Free, finite and second to studying.** The meter is never asked. The row stands under the day's session. The list
