@@ -1,0 +1,1636 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "metabone-osteoporosis-fragility",
+    "title": "Osteoporosis for the surgeon: bone physiology, fragility fractures and the atypical femur",
+    "book": "apley-solomon-10e",
+    "chapter": 7,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 21
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Fragility fracture",
+      "Fracture liaison service",
+      "FLS",
+      "Atypical femoral fracture",
+      "AFF",
+      "Vertebral compression fracture",
+      "Vertebroplasty",
+      "Kyphoplasty",
+      "Bisphosphonate fracture",
+      "Singh index",
+      "Bone remodelling",
+      "Low bone density"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ASBMR Task Force: atypical femoral fractures (2013)",
+      "AFOS consensus on atypical femoral fractures (2025)",
+      "NICE TA279: Vertebroplasty and kyphoplasty (2013)",
+      "NICE CG124: Hip fracture",
+      "NOGG: UK osteoporosis guideline (2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:20:34+05:30"
+  },
+  "warmup": [
+    "q-mbo-work",
+    "q-mbo-aff"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mbo-bone",
+      "level": 1,
+      "text": "Bone: what it is made of and what controls it",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mbo-comp",
+      "content": [
+        {
+          "text": "Bone is a living composite. About two thirds of its dry weight is "
+        },
+        {
+          "text": "mineral",
+          "bold": true
+        },
+        {
+          "text": " (calcium hydroxyapatite), which resists compression. The rest is mostly "
+        },
+        {
+          "text": "type I collagen",
+          "bold": true
+        },
+        {
+          "text": ", which resists tension and gives toughness. "
+        },
+        {
+          "text": "Cortical",
+          "bold": true
+        },
+        {
+          "text": " bone, in shafts, is dense and turns over slowly. "
+        },
+        {
+          "text": "Trabecular",
+          "bold": true
+        },
+        {
+          "text": " bone, in vertebrae and metaphyses, has a huge surface and turns over fast. So bone loss shows first in the spine and wrist, and later at the hip."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mbo-cells",
+      "rowHeaders": true,
+      "columns": [
+        "Cell",
+        "Comes from",
+        "Job",
+        "Marker"
+      ],
+      "rows": [
+        {
+          "id": "r-blast",
+          "cells": [
+            "Osteoblast",
+            "Mesenchymal stem cell",
+            "Lays osteoid; makes RANKL and osteoprotegerin",
+            "Alkaline phosphatase, P1NP (formation)"
+          ]
+        },
+        {
+          "id": "r-cyte",
+          "cells": [
+            "Osteocyte",
+            "Osteoblast buried in bone",
+            "Senses load; makes sclerostin and FGF23",
+            "None in routine use"
+          ]
+        },
+        {
+          "id": "r-clast",
+          "cells": [
+            "Osteoclast",
+            "Monocyte line",
+            "Dissolves mineral with acid, then collagen with cathepsin K",
+            "CTX (resorption)"
+          ]
+        }
+      ],
+      "caption": "Resorption takes about 3 weeks and refilling about 3 months, so any rise in turnover loses bone"
+    },
+    {
+      "type": "table",
+      "id": "b-mbo-horm",
+      "rowHeaders": true,
+      "columns": [
+        "Hormone",
+        "Trigger",
+        "Calcium",
+        "Phosphate",
+        "Main action"
+      ],
+      "rows": [
+        {
+          "id": "r-pth",
+          "cells": [
+            "Parathyroid hormone",
+            "Low calcium",
+            "Up",
+            "Down",
+            "Bone gives up calcium, the kidney saves calcium and wastes phosphate, and makes calcitriol"
+          ]
+        },
+        {
+          "id": "r-vitd",
+          "cells": [
+            "Calcitriol (active vitamin D)",
+            "PTH, low phosphate",
+            "Up",
+            "Up",
+            "Gut absorbs calcium and phosphate"
+          ]
+        },
+        {
+          "id": "r-calci",
+          "cells": [
+            "Calcitonin",
+            "High calcium",
+            "Down slightly",
+            "Down",
+            "Rests osteoclasts; small role in adults"
+          ]
+        },
+        {
+          "id": "r-fgf",
+          "cells": [
+            "FGF23, from osteocytes",
+            "High phosphate",
+            "Little change",
+            "Down",
+            "Kidney wastes phosphate, less calcitriol"
+          ]
+        }
+      ],
+      "caption": "Who moves calcium and phosphate"
+    },
+    {
+      "type": "text",
+      "id": "b-mbo-load",
+      "content": [
+        {
+          "text": "Wolff's law:",
+          "bold": true
+        },
+        {
+          "text": " bone grows where it is loaded and fades where it is not. Loading lowers sclerostin, which frees the osteoblast. Bed rest, a paralysed limb and a stiff plate do the opposite. Mass peaks by the late twenties, falls quickly for some years after menopause as oestrogen no longer restrains RANKL, then falls slowly in both sexes. Osteoporotic bone is "
+        },
+        {
+          "text": "normal bone but too little of it",
+          "bold": true
+        },
+        {
+          "text": ", with thin cortices and broken struts. In osteomalacia the bone is badly mineralised."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mbo-bloods",
+      "rowHeaders": true,
+      "columns": [
+        "Condition",
+        "Calcium",
+        "Phosphate",
+        "Alkaline phosphatase",
+        "PTH"
+      ],
+      "rows": [
+        {
+          "id": "r-op",
+          "cells": [
+            "Osteoporosis",
+            "Normal",
+            "Normal",
+            "Normal (up for weeks after a fracture)",
+            "Normal"
+          ]
+        },
+        {
+          "id": "r-om",
+          "cells": [
+            "Osteomalacia",
+            "Low or low-normal",
+            "Low",
+            "High",
+            "High"
+          ]
+        },
+        {
+          "id": "r-php",
+          "cells": [
+            "Primary hyperparathyroidism",
+            "High",
+            "Low or low-normal",
+            "Normal or high",
+            "High, or not suppressed"
+          ]
+        },
+        {
+          "id": "r-pag",
+          "cells": [
+            "Paget disease",
+            "Normal",
+            "Normal",
+            "High",
+            "Normal"
+          ]
+        },
+        {
+          "id": "r-mm",
+          "cells": [
+            "Myeloma",
+            "High or normal",
+            "Varies",
+            "Usually normal",
+            "Low if calcium is high"
+          ]
+        }
+      ],
+      "caption": "Weak bone on a film is not always osteoporosis: read the bloods"
+    },
+    {
+      "type": "heading",
+      "id": "h-mbo-dx",
+      "level": 1,
+      "text": "The first fracture: make the diagnosis",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mbo-def",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "fragility fracture",
+          "bold": true
+        },
+        {
+          "text": " follows a fall from standing height or less, or no fall at all. The main sites are spine, hip, wrist, upper humerus and pelvis. A fragility fracture of the "
+        },
+        {
+          "text": "hip or spine is osteoporosis, whatever the T-score",
+          "bold": true
+        },
+        {
+          "text": ". Without one, the diagnosis needs a DXA T-score of -2.5 or lower. After any fracture the risk of the next is highest in the first 2 years. This is called imminent risk, and it is why the treatment starts on the fracture ward."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mbo-horm",
+      "questionId": "q-mbo-horm"
+    },
+    {
+      "type": "list",
+      "id": "b-mbo-work",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-bl",
+          "text": [
+            {
+              "text": "Everyone:",
+              "bold": true
+            },
+            {
+              "text": " blood count, corrected calcium, phosphate, alkaline phosphatase, creatinine, liver tests, 25-hydroxyvitamin D, TSH."
+            }
+          ]
+        },
+        {
+          "id": "i-more",
+          "text": [
+            {
+              "text": "By suspicion:",
+              "bold": true
+            },
+            {
+              "text": " testosterone in men; protein electrophoresis and free light chains if there is anaemia, a high ESR or a vertebral fracture that does not fit; coeliac antibodies; PTH."
+            }
+          ]
+        },
+        {
+          "id": "i-drug",
+          "text": [
+            {
+              "text": "Drugs:",
+              "bold": true
+            },
+            {
+              "text": " steroids, aromatase inhibitors, androgen deprivation, antiepileptics, too much thyroxine."
+            }
+          ]
+        },
+        {
+          "id": "i-dxa",
+          "text": [
+            {
+              "text": "DXA",
+              "bold": true
+            },
+            {
+              "text": " of hip and spine gives a baseline. Do not wait for it after a hip fracture. A worn or fractured spine reads falsely high."
+            }
+          ]
+        },
+        {
+          "id": "i-spinefilm",
+          "text": [
+            {
+              "text": "Lateral spine film",
+              "bold": true
+            },
+            {
+              "text": ", or vertebral assessment on the DXA machine. About two in three vertebral fractures were never diagnosed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mbo-path",
+      "title": "Where people go wrong: calling every low-energy fracture osteoporosis",
+      "content": [
+        {
+          "text": "Look at the bone beside the break. A lytic area, a missing pedicle, a fracture above T7, pain before the fall, weight loss or a known cancer means a "
+        },
+        {
+          "text": "pathological fracture",
+          "bold": true
+        },
+        {
+          "text": " until imaging and, if needed, biopsy say otherwise. Putting a nail through an unrecognised sarcoma can cost the limb. In a young adult use the Z-score and look for a cause."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mbo-xray",
+      "content": [
+        {
+          "text": "What a plain film can tell you.",
+          "bold": true
+        },
+        {
+          "text": " Bone looks thin on a film only after about a third of its mineral has gone. In the upper femur the trabecular lines vanish in order, with the principal compressive group last: this is the "
+        },
+        {
+          "text": "Singh index",
+          "bold": true
+        },
+        {
+          "text": ", 6 (normal) down to 1. It is repeatable enough for a viva, not for a diagnosis. A CT done for any reason can help too: L1 trabecular bone of "
+        },
+        {
+          "text": "100 Hounsfield units or less",
+          "bold": true
+        },
+        {
+          "text": " suggests osteoporosis. Order a DXA."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mbo-elective",
+      "content": [
+        {
+          "text": "Before planned surgery.",
+          "bold": true
+        },
+        {
+          "text": " Weak bone raises the risk of a fracture around a hip or knee replacement, loose pedicle screws and cage subsidence. In an older patient with a previous fracture, long steroid use or thin cortices, measure bone density and vitamin D before the operation. Before a spinal fusion in severe osteoporosis, many surgeons treat with a bone-building drug first."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-mbo-fix",
+      "level": 1,
+      "text": "Fixing weak bone, and the crushed vertebra",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-mbo-aim",
+      "content": [
+        {
+          "text": "The aim is "
+        },
+        {
+          "text": "one operation that lets the patient bear weight the next day",
+          "bold": true
+        },
+        {
+          "text": ". Old people who cannot partly load a limb simply do not walk. Bone fails, not metal: screws cut out, plates pull off. So spread the load, support the bone from inside, accept some shortening, and replace the joint when the head is likely to die or the fixation to fail."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mbo-tech",
+      "rowHeaders": true,
+      "columns": [
+        "Problem in weak bone",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-pull",
+          "cells": [
+            "Screws pull out one by one",
+            "Locking plate: screws and plate act as one fixed-angle unit. Use a long plate with well-spaced screws"
+          ]
+        },
+        {
+          "id": "r-bend",
+          "cells": [
+            "Plate far from the load axis",
+            "Intramedullary nail, over the full length of the bone where a second fracture is likely"
+          ]
+        },
+        {
+          "id": "r-cut",
+          "cells": [
+            "Cut-out from the femoral head",
+            "Good reduction, screw central and deep, tip-apex distance under 25 mm"
+          ]
+        },
+        {
+          "id": "r-void",
+          "cells": [
+            "A hole after reducing the metaphysis",
+            "Fill it with bone graft, substitute or cement; impact the fragments"
+          ]
+        },
+        {
+          "id": "r-hold",
+          "cells": [
+            "Poor hold in vertebra or head",
+            "Cement around the screw tips"
+          ]
+        },
+        {
+          "id": "r-joint",
+          "cells": [
+            "Head dead or joint crushed",
+            "Replacement: cemented stem at the hip, reverse shoulder for a bad four-part humerus"
+          ]
+        }
+      ],
+      "caption": "Changing the technique to suit the bone",
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mbo-sites",
+      "rowHeaders": true,
+      "columns": [
+        "Fragility fracture",
+        "What matters most"
+      ],
+      "rows": [
+        {
+          "id": "r-hip",
+          "cells": [
+            "Hip",
+            "Surgery the same or next day, geriatrician, stand on day 1"
+          ]
+        },
+        {
+          "id": "r-wrist",
+          "cells": [
+            "Distal radius",
+            "Often the first warning, in the fifties. Cast or plate by need, and start the bone work-up"
+          ]
+        },
+        {
+          "id": "r-hum",
+          "cells": [
+            "Upper humerus",
+            "Most do well in a sling with early movement"
+          ]
+        },
+        {
+          "id": "r-pelvis",
+          "cells": [
+            "Pubic rami and sacrum",
+            "Look at the back of the ring on CT or MRI if she cannot walk. Pain relief and walking; fix for lasting disability"
+          ]
+        },
+        {
+          "id": "r-peri",
+          "cells": [
+            "Around an implant",
+            "Is the implant loose? Tight: plate. Loose: revise"
+          ]
+        }
+      ],
+      "caption": "By site"
+    },
+    {
+      "type": "text",
+      "id": "b-mbo-vert",
+      "content": [
+        {
+          "text": "The crushed vertebra.",
+          "bold": true
+        },
+        {
+          "text": " Sudden midline pain after bending or lifting, usually near T12 and L1. Check the legs, bladder and perianal feeling. Take a standing film. MRI with fat suppression shows whether the break is fresh (oedema), and helps tell cancer or infection from osteoporosis. Give paracetamol and a short opioid with a laxative. Get the patient up within days. A brace may ease pain, but trials show little lasting difference with or without one. Injected calcitonin 50 to 100 IU daily for up to 4 weeks can ease acute pain in hospital, but long use is linked to cancer."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-mbo-valg",
+      "title": "An older patient with a painful vertebral fracture",
+      "nodes": [
+        {
+          "id": "n-mbo-flag",
+          "text": "Any weakness, bladder trouble, cancer, fever or destroyed pedicle?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Urgent MRI and spinal opinion. This is not a simple osteoporotic fracture."
+            },
+            {
+              "label": "No",
+              "to": "n-mbo-pain"
+            }
+          ]
+        },
+        {
+          "id": "n-mbo-pain",
+          "text": "After good pain relief and getting up, is pain still severe?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Walk, extensor exercises, and start the bone drug now. Film again if pain or stoop grows."
+            },
+            {
+              "label": "Yes",
+              "to": "n-mbo-fresh"
+            }
+          ]
+        },
+        {
+          "id": "n-mbo-fresh",
+          "text": "Does tenderness match a level that MRI shows to be unhealed?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Discuss vertebroplasty or kyphoplasty, with honest talk about the trials."
+            },
+            {
+              "label": "No",
+              "outcome": "Look for another cause: facet joints, another level, hip, sacrum."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mbo-screw",
+      "questionId": "q-mbo-screw"
+    },
+    {
+      "type": "text",
+      "id": "b-mbo-vp",
+      "content": [
+        {
+          "text": "Cement: what the evidence says.",
+          "bold": true
+        },
+        {
+          "text": " Against a sham procedure, VERTOS IV and earlier trials found no clear extra pain relief in recent fractures. Against ordinary care, open trials found faster relief. NICE (TA279) accepts vertebroplasty, or kyphoplasty without a stent, only for severe continuing pain from a recent unhealed fracture despite the best pain relief, with the level confirmed by examination and imaging. Risks are cement in the canal, veins or lungs. Avoid it with infection or a clotting disorder. Decompress and fix when nerves are pressed or the spine is unstable."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mbo-work",
+      "questionId": "q-mbo-work"
+    },
+    {
+      "type": "heading",
+      "id": "h-mbo-next",
+      "level": 1,
+      "text": "Stopping the second fracture",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mbo-fls",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "fracture liaison service",
+          "bold": true
+        },
+        {
+          "text": " (FLS) is a named coordinator, usually a nurse, who finds every patient over 50 with a fragility fracture, tests, starts treatment and checks that it goes on. A meta-analysis of 16 studies linked such services to fewer later fractures (odds ratio 0.70). A small unit can begin with one notebook, one nurse and a phone."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mbo-five",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-find",
+          "text": [
+            {
+              "text": "Find:",
+              "bold": true
+            },
+            {
+              "text": " every fragility fracture on the ward and in the plaster room, and silent vertebral fractures on films."
+            }
+          ]
+        },
+        {
+          "id": "i-test",
+          "text": [
+            {
+              "text": "Test:",
+              "bold": true
+            },
+            {
+              "text": " bloods, DXA where available, fall risk."
+            }
+          ]
+        },
+        {
+          "id": "i-treat",
+          "text": [
+            {
+              "text": "Treat:",
+              "bold": true
+            },
+            {
+              "text": " vitamin D and calcium, then the drug, before discharge or at a dated visit."
+            }
+          ]
+        },
+        {
+          "id": "i-fall",
+          "text": [
+            {
+              "text": "Falls:",
+              "bold": true
+            },
+            {
+              "text": " sedatives, standing blood pressure, eyesight, footwear, a grab bar in the toilet, balance and strength training."
+            }
+          ]
+        },
+        {
+          "id": "i-follow",
+          "text": [
+            {
+              "text": "Follow:",
+              "bold": true
+            },
+            {
+              "text": " ring at 3 months and at 12. Half of patients stop tablets within a year."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mbo-drugs",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "The surgeon should know"
+      ],
+      "rows": [
+        {
+          "id": "r-alen",
+          "cells": [
+            "Alendronate",
+            "70 mg by mouth once a week",
+            "Empty stomach, plain water, upright for 30 minutes. Not with a creatinine clearance under 35 mL/min or a diseased gullet"
+          ]
+        },
+        {
+          "id": "r-zol",
+          "cells": [
+            "Zoledronic acid",
+            "5 mg IV once a year, over at least 15 minutes",
+            "Same creatinine limit. Correct vitamin D and calcium first. Fever for a day or two is common"
+          ]
+        },
+        {
+          "id": "r-deno",
+          "cells": [
+            "Denosumab",
+            "60 mg SC every 6 months",
+            [
+              {
+                "text": "Never miss or stop without a follow-on drug",
+                "bold": true
+              },
+              {
+                "text": ": vertebrae can break in a row. Watch calcium in kidney disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-teri",
+          "cells": [
+            "Teriparatide",
+            "20 micrograms SC daily, up to 2 years",
+            "Builds bone. Not after skeletal radiotherapy, or with bone cancer, Paget disease or high calcium"
+          ]
+        },
+        {
+          "id": "r-romo",
+          "cells": [
+            "Romosozumab",
+            "210 mg SC monthly for 12 months",
+            "Builds bone. Not within a year of a heart attack or stroke"
+          ]
+        }
+      ],
+      "caption": "Doses. After either bone-building drug, follow with a bisphosphonate or denosumab or the gain is lost"
+    },
+    {
+      "type": "text",
+      "id": "b-mbo-when",
+      "content": [
+        {
+          "text": "When to start.",
+          "bold": true
+        },
+        {
+          "text": " Bisphosphonates do not delay union in any way that matters, so do not wait for callus. In the HORIZON recurrent fracture trial, zoledronic acid was given within 90 days of hip fracture repair. It cut new fractures, and deaths fell by 28%. Wait at least 2 weeks after the fracture for the first infusion, and refill vitamin D first. With recent vertebral fractures or several fractures the risk is very high: consider a bone-building drug first."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mbo-gap",
+      "title": "Where people go wrong: treating the fracture and not the bone",
+      "content": "The hip unites, the wound is dry, and the summary says 'physiotherapy, review at 6 weeks'. Nobody wrote the word osteoporosis. The next fracture then arrives through the same door. Write the diagnosis, the drug and the date of the next dose on the discharge card."
+    },
+    {
+      "type": "india",
+      "id": "b-mbo-india",
+      "content": "Fracture services are rare in India: a 2026 review put them in only 1 to 9% of hospitals. Yet Indian patients break hips about ten years earlier than Western ones. Low dietary calcium and vitamin D deficiency are the rule. Refill with cholecalciferol 60,000 IU weekly for 8 weeks, then 60,000 IU monthly, and avoid injections of 600,000 IU. Weekly alendronate and yearly zoledronic acid are cheap and available. A yearly infusion at the follow-up visit suits a patient who will not keep taking tablets.",
+      "sources": [
+        "Multidisciplinary approach to osteoporosis care in India, 2026 (PMC13325840)",
+        "Indian Menopause Society: postmenopausal osteoporosis guidelines, update 2019-2020"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mbo-start",
+      "questionId": "q-mbo-start"
+    },
+    {
+      "type": "heading",
+      "id": "h-mbo-aff",
+      "level": 1,
+      "text": "The atypical femoral fracture",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-mbo-affdef",
+      "content": [
+        {
+          "text": "Long suppression of osteoclasts stops bone from repairing its own tiny cracks. A "
+        },
+        {
+          "text": "stress fracture",
+          "bold": true
+        },
+        {
+          "text": " then grows from the outer cortex of the femur, where tension is highest. Risk climbs after 3 to 5 years of a bisphosphonate, and falls soon after stopping. In a large Californian study Asian women had nearly "
+        },
+        {
+          "text": "five times",
+          "bold": true
+        },
+        {
+          "text": " the risk of White women. Denosumab, steroids and a bowed femur add to it. In the first years of treatment many more hip fractures are prevented than atypical ones caused."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mbo-affcrit",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-m0",
+          "text": [
+            {
+              "text": "Place:",
+              "bold": true
+            },
+            {
+              "text": " anywhere from just below the lesser trochanter to just above the supracondylar flare. Then at least "
+            },
+            {
+              "text": "four of these five",
+              "bold": true
+            },
+            {
+              "text": ":"
+            }
+          ]
+        },
+        {
+          "id": "i-m1",
+          "text": "Little or no trauma."
+        },
+        {
+          "id": "i-m2",
+          "text": [
+            {
+              "text": "Line starts at the "
+            },
+            {
+              "text": "lateral cortex",
+              "bold": true
+            },
+            {
+              "text": " and is mostly transverse; it may turn oblique as it crosses."
+            }
+          ]
+        },
+        {
+          "id": "i-m3",
+          "text": [
+            {
+              "text": "A complete break goes through both cortices, often with a "
+            },
+            {
+              "text": "medial spike",
+              "bold": true
+            },
+            {
+              "text": ". An incomplete one involves only the lateral cortex."
+            }
+          ]
+        },
+        {
+          "id": "i-m4",
+          "text": "Not comminuted, or only slightly."
+        },
+        {
+          "id": "i-m5",
+          "text": [
+            {
+              "text": "Local thickening of the lateral cortex: a "
+            },
+            {
+              "text": "beak",
+              "bold": true
+            },
+            {
+              "text": " or flare."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-mbo-aff-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "3a62fabafcc1c1849ec98da74962f8ab3395c5e9070f265ab39b3903c9d9eca8",
+        "width": 750,
+        "height": 893
+      },
+      "alt": "Front-view radiograph of a right hip and thigh. The femoral shaft is broken straight across a hand's breadth below the hip. The upper piece is tilted outwards. The lower piece has a sharp point on its inner side. There are no loose fragments.",
+      "caption": "A complete atypical femoral fracture after long bisphosphonate use. The line is transverse and clean, starts at the outer cortex and ends in a medial spike. Now film the other femur.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Atypical femoral fracture: transverse subtrochanteric break with medial spike (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12225746/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: Cureus 2025;17(6):e85295, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-mbo-prod",
+      "content": [
+        {
+          "text": "Weeks of dull thigh or groin pain",
+          "bold": true
+        },
+        {
+          "text": " in a patient on a bisphosphonate or denosumab is a warning. Film the "
+        },
+        {
+          "text": "whole length of both femurs",
+          "bold": true
+        },
+        {
+          "text": ". The other side is affected in about 28 to 40%. If films are normal and the pain is real, get an MRI."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mbo-vert",
+      "questionId": "q-mbo-vert"
+    },
+    {
+      "type": "table",
+      "id": "b-mbo-afftx",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Bone",
+        "Drug"
+      ],
+      "rows": [
+        {
+          "id": "r-comp",
+          "cells": [
+            "Complete fracture",
+            "Long cephalomedullary nail. Plates needed revision more often (31% against 13%)",
+            "Stop the bisphosphonate or denosumab. Calcium and vitamin D"
+          ]
+        },
+        {
+          "id": "r-incp",
+          "cells": [
+            "Incomplete, with pain or a visible black line",
+            "Preventive nail: 97% healed. Without surgery nearly half went on to break or needed an operation",
+            "As above"
+          ]
+        },
+        {
+          "id": "r-incn",
+          "cells": [
+            "Incomplete, little pain, no line",
+            "Limited weight, no impact, films every few weeks. Nail it if pain or a line appears",
+            "As above; teriparatide may help"
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            "Other femur",
+            "Image it now, even if painless",
+            "Tell the patient what to report"
+          ]
+        }
+      ],
+      "caption": "Treating the bone and changing the drug"
+    },
+    {
+      "type": "list",
+      "id": "b-mbo-affop",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-bow",
+          "text": [
+            {
+              "text": "Bowed femur:",
+              "bold": true
+            },
+            {
+              "text": " a straight nail can straighten the bow, open the medial side, lengthen the leg or burst the shaft. Measure the bow and canal first. Choose a nail to match, or rotate or shorten the plan."
+            }
+          ]
+        },
+        {
+          "id": "i-ream",
+          "text": [
+            {
+              "text": "Hard, narrow canal:",
+              "bold": true
+            },
+            {
+              "text": " ream slowly, well over the size of the nail. Bone inside the canal at the beak can push the reamer inwards."
+            }
+          ]
+        },
+        {
+          "id": "i-red",
+          "text": [
+            {
+              "text": "Avoid varus and a gap",
+              "bold": true
+            },
+            {
+              "text": " on the lateral side: both lead to non-union."
+            }
+          ]
+        },
+        {
+          "id": "i-slow",
+          "text": [
+            {
+              "text": "Expect slow union",
+              "bold": true
+            },
+            {
+              "text": ", often twice the usual time. Late failure of the nail means it has not joined."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mbo-after",
+      "content": [
+        {
+          "text": "What next for the skeleton?",
+          "bold": true
+        },
+        {
+          "text": " She still has osteoporosis. Teriparatide is the usual choice after an atypical fracture. It suits the biology and may speed union, though no large trial proves it. Stopping "
+        },
+        {
+          "text": "denosumab",
+          "bold": true
+        },
+        {
+          "text": " brings the rebound in bone loss, so plan its replacement with a specialist before the next dose is due. Do not restart a bisphosphonate as a routine."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-mbo-sum",
+      "points": [
+        {
+          "id": "p-1",
+          "text": "PTH raises calcium and lowers phosphate. Osteoporosis has normal bloods; osteomalacia does not."
+        },
+        {
+          "id": "p-2",
+          "text": "Hip or spine fragility fracture is osteoporosis, whatever the T-score. Rule out myeloma, metastasis and osteomalacia."
+        },
+        {
+          "id": "p-3",
+          "text": "Weak bone: fixed angles, long nails, cement, or replace the joint. The patient must load the limb next day."
+        },
+        {
+          "id": "p-4",
+          "text": "Crushed vertebra: check nerves, get up early. Cement only for severe pain from a proven unhealed level."
+        },
+        {
+          "id": "p-5",
+          "text": "Find, test, treat, prevent falls, follow. Start the drug without waiting for union; zoledronic acid from 2 weeks."
+        },
+        {
+          "id": "p-6",
+          "text": "Never stop denosumab without a follow-on drug."
+        },
+        {
+          "id": "p-7",
+          "text": "Thigh pain on a bisphosphonate: film both femurs. Painful incomplete atypical fracture: nail it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mbo-aff",
+      "questionId": "q-mbo-aff"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mbo-horm",
+      "stem": "A woman of 61 breaks her wrist in a simple fall. Calcium is 11.4 mg/dL, phosphate 2.3 mg/dL, and PTH is above normal. Kidney function is normal. What explains this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Postmenopausal osteoporosis"
+        },
+        {
+          "key": "B",
+          "text": "Osteomalacia"
+        },
+        {
+          "key": "C",
+          "text": "Primary hyperparathyroidism"
+        },
+        {
+          "key": "D",
+          "text": "Bone metastases"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Her age, sex and wrist fracture fit perfectly.",
+          "B": "Low phosphate and high PTH are typical of it.",
+          "D": "Cancer in bone raises calcium."
+        },
+        "whyRight": "PTH should fall when calcium is high. Here it is high, so the gland is the cause. It takes calcium from bone and wastes phosphate in the urine. The thin bone may improve after the adenoma is removed.",
+        "memoryCues": [
+          "High calcium, PTH not low: the gland did it."
+        ],
+        "allOptions": {
+          "A": "Osteoporosis alone leaves calcium, phosphate and PTH normal.",
+          "B": "There the calcium is low or low-normal.",
+          "C": "Correct: refer, and measure forearm density too.",
+          "D": "High calcium from cancer switches PTH off."
+        },
+        "references": [
+          {
+            "source": "Apley & Solomon 10e, Metabolic and endocrine bone disorders (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "calcium",
+        "parathyroid"
+      ],
+      "teaches": [
+        "b-mbo-bloods",
+        "b-mbo-horm"
+      ]
+    },
+    {
+      "id": "q-mbo-work",
+      "stem": "A man of 66 has a fracture of T5 after lifting a bucket. He is pale and has lost 5 kg. On the front view one pedicle of T5 is missing. What should you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MRI and a myeloma and cancer screen, with a biopsy if needed"
+        },
+        {
+          "key": "B",
+          "text": "DXA and weekly alendronate"
+        },
+        {
+          "key": "C",
+          "text": "A brace and a film in 6 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Vertebroplasty this week"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A low-energy vertebral fracture in an older man is often osteoporotic.",
+          "C": "Most vertebral fractures settle this way.",
+          "D": "Cement relieves a painful level."
+        },
+        "whyRight": "A fracture above T7, a lost pedicle, anaemia and weight loss each point away from osteoporosis. Together they mean a pathological fracture. Name the disease before you treat the bone.",
+        "memoryCues": [
+          "Missing pedicle: missing diagnosis."
+        ],
+        "allOptions": {
+          "A": "Correct: metastasis and myeloma lead the list.",
+          "B": "A low T-score would not explain the pedicle.",
+          "C": "Six lost weeks risk the spinal cord.",
+          "D": "It would bury the diagnosis under cement."
+        },
+        "references": [
+          {
+            "source": "Apley & Solomon 10e, Metabolic and endocrine bone disorders (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pathological fracture",
+        "spine"
+      ],
+      "teaches": [
+        "b-mbo-path",
+        "b-mbo-work"
+      ]
+    },
+    {
+      "id": "q-mbo-start",
+      "stem": "A woman of 74 is 2 weeks from a nail for a trochanteric fracture. Creatinine clearance is 55 mL/min, and vitamin D and calcium are now normal. She lives far away and seldom keeps appointments. Which plan is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait for union at 3 months, then start tablets"
+        },
+        {
+          "key": "B",
+          "text": "Denosumab now, next dose when she can come"
+        },
+        {
+          "key": "C",
+          "text": "DXA first, treat if the T-score is -2.5 or lower"
+        },
+        {
+          "key": "D",
+          "text": "Zoledronic acid 5 mg IV before she goes home"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It sounds wise not to disturb healing bone.",
+          "B": "One injection under the skin is easy.",
+          "C": "A T-score is the usual way to diagnose osteoporosis."
+        },
+        "whyRight": "A hip fragility fracture is osteoporosis already. One infusion protects for a year and does not delay union in any way that matters. Two weeks have passed, kidney function allows it, and vitamin D is replete.",
+        "memoryCues": [
+          "Hip fixed, bone still broken: treat before the gate."
+        ],
+        "allOptions": {
+          "A": "Risk is highest now, and she may not return.",
+          "B": "A late dose brings rebound vertebral fractures. She is the wrong patient for it.",
+          "C": "The hip fracture has made the diagnosis.",
+          "D": "Correct: one visit, one year of cover."
+        },
+        "references": [
+          {
+            "source": "Lyles KW et al. Zoledronic acid after hip fracture (HORIZON recurrent fracture trial). N Engl J Med 2007"
+          },
+          {
+            "source": "NICE CG124: Hip fracture"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "osteoporosis",
+        "secondary prevention"
+      ],
+      "teaches": [
+        "b-mbo-when",
+        "b-mbo-drugs"
+      ]
+    },
+    {
+      "id": "q-mbo-vert",
+      "stem": "A woman of 78 has a wedge fracture of L1 after a coughing fit 5 days ago. There are no nerve signs. Pain has eased with paracetamol, and she can walk to the toilet. Her daughter asks for cement. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kyphoplasty tomorrow to restore height"
+        },
+        {
+          "key": "B",
+          "text": "Keep walking, start osteoporosis treatment, no cement now"
+        },
+        {
+          "key": "C",
+          "text": "Strict bed rest for 6 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Pedicle screws from T12 to L2"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Restoring height sounds better than leaving a wedge.",
+          "C": "Rest is the old treatment for a broken bone.",
+          "D": "Fixation holds a fracture still."
+        },
+        "whyRight": "Her pain is settling and nerves are normal. Cement was no better than sham in blinded trials of recent fractures. NICE keeps it for severe pain that continues despite the best pain relief.",
+        "memoryCues": [
+          "Pain settling: no cement. Bone weak: treat it."
+        ],
+        "allOptions": {
+          "A": "Her pain is no longer severe, and the procedure has risks.",
+          "B": "Correct: early walking and secondary prevention.",
+          "C": "It brings clots, pneumonia and more bone loss.",
+          "D": "For an unstable spine or pressed nerves. Screws hold badly in this bone."
+        },
+        "references": [
+          {
+            "source": "NICE TA279: Vertebroplasty and kyphoplasty for osteoporotic vertebral fractures (2013)"
+          },
+          {
+            "source": "VERTOS IV: vertebroplasty versus sham (BMJ 2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vertebral fracture",
+        "vertebroplasty"
+      ],
+      "teaches": [
+        "b-mbo-vert",
+        "b-mbo-vp",
+        "b-mbo-valg"
+      ]
+    },
+    {
+      "id": "q-mbo-aff",
+      "stem": "A woman of 68 has taken alendronate for 9 years. She has had right thigh pain for 6 weeks. The film shows a beak on the outer cortex below the lesser trochanter with a black line across it. What do you offer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop alendronate, protect weight and nail the femur"
+        },
+        {
+          "key": "B",
+          "text": "Switch to denosumab and film in 6 months"
+        },
+        {
+          "key": "C",
+          "text": "Rest for 2 weeks, then normal walking"
+        },
+        {
+          "key": "D",
+          "text": "Biopsy for a bone tumour"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Denosumab is a different drug class.",
+          "C": "Stress fractures in runners heal with rest.",
+          "D": "Local thick cortex can be an osteoid osteoma or a tumour."
+        },
+        "whyRight": "Pain with a visible line in a beaked lateral cortex is an incomplete atypical fracture about to complete. A preventive nail healed 97% in pooled reports, while nearly half treated without surgery broke or came to an operation. Film the other femur the same day.",
+        "memoryCues": [
+          "Beak, black line, pain: nail."
+        ],
+        "allOptions": {
+          "A": "Correct: and image the left femur.",
+          "B": "Denosumab also suppresses turnover and causes the same fracture.",
+          "C": "This bone cannot repair itself in 2 weeks.",
+          "D": "The site, drug history and transverse line make the diagnosis."
+        },
+        "references": [
+          {
+            "source": "ASBMR Task Force: atypical femoral fractures, second report (2013)"
+          },
+          {
+            "source": "Asian Federation of Osteoporosis Societies: consensus on atypical femoral fractures (2025)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "atypical femoral fracture",
+        "bisphosphonate"
+      ],
+      "teaches": [
+        "b-mbo-afftx",
+        "b-mbo-affcrit",
+        "b-mbo-prod"
+      ]
+    },
+    {
+      "id": "q-mbo-screw",
+      "stem": "A man of 81 with thin bone breaks the shaft of the humerus just above an old plate. You decide to fix it. Which choice best suits his bone?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Short plate with ordinary screws, close together"
+        },
+        {
+          "key": "B",
+          "text": "Two crossed wires and a sling"
+        },
+        {
+          "key": "C",
+          "text": "Long locking plate that overlaps the old one, with spaced screws"
+        },
+        {
+          "key": "D",
+          "text": "Screws only, across the fracture"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Closely packed screws look strong.",
+          "B": "Less metal means less damage to weak bone.",
+          "D": "Lag screws compress a fracture well."
+        },
+        "whyRight": "In weak bone, single screws pull out in turn. Locked screws share the load as one unit, and a long plate lowers the stress on each. Overlap removes the weak gap between two implants.",
+        "memoryCues": [
+          "Weak bone: long, locked, no gaps."
+        ],
+        "allOptions": {
+          "A": "It concentrates stress and pulls out.",
+          "B": "It cannot hold a shaft.",
+          "C": "Correct: spreads the load over good length.",
+          "D": "Screws alone cut out of thin cortex."
+        },
+        "references": [
+          {
+            "source": "Apley & Solomon 10e, Metabolic and endocrine bone disorders (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fixation",
+        "osteoporosis"
+      ],
+      "teaches": [
+        "b-mbo-tech"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mbo-coll",
+      "front": "Which collagen is in bone, and what does it resist?",
+      "back": "Type I; tension. Mineral resists compression.",
+      "sourceBlockId": "b-mbo-comp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mbo-pth",
+      "front": "PTH: effect on calcium and phosphate?",
+      "back": "Calcium up, phosphate down.",
+      "sourceBlockId": "b-mbo-horm",
+      "kind": "manual",
+      "sourcePart": "r-pth"
+    },
+    {
+      "id": "c-mbo-scl",
+      "front": "What does the osteocyte make to brake bone formation?",
+      "back": "Sclerostin. Loading lowers it.",
+      "sourceBlockId": "b-mbo-cells",
+      "kind": "manual",
+      "sourcePart": "r-cyte"
+    },
+    {
+      "id": "c-mbo-om",
+      "front": "Bloods in osteomalacia?",
+      "back": "Calcium low or low-normal, phosphate low, alkaline phosphatase and PTH high.",
+      "sourceBlockId": "b-mbo-bloods",
+      "kind": "manual",
+      "sourcePart": "r-om"
+    },
+    {
+      "id": "c-mbo-dx",
+      "front": "When is it osteoporosis whatever the T-score?",
+      "back": "After a fragility fracture of the hip or spine.",
+      "sourceBlockId": "b-mbo-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mbo-hu",
+      "front": "L1 reading on a CT that suggests osteoporosis?",
+      "back": "100 Hounsfield units or less. Confirm with DXA.",
+      "sourceBlockId": "b-mbo-xray",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mbo-ped",
+      "front": "Vertebral fracture above T7, or with a missing pedicle?",
+      "back": "Suspect metastasis or myeloma.",
+      "sourceBlockId": "b-mbo-path",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mbo-lock",
+      "front": "Why a locking plate in weak bone?",
+      "back": "Screws and plate act as one fixed-angle unit, so screws do not pull out one by one.",
+      "sourceBlockId": "b-mbo-tech",
+      "kind": "manual",
+      "sourcePart": "r-pull"
+    },
+    {
+      "id": "c-mbo-vp",
+      "front": "NICE conditions for vertebral cement?",
+      "back": "Severe continuing pain, a recent unhealed fracture, best pain relief has failed, and the level is confirmed.",
+      "sourceBlockId": "b-mbo-vp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mbo-zol",
+      "front": "Zoledronic acid after a hip fracture: dose, timing, limit?",
+      "back": "5 mg IV yearly, from 2 weeks after the fracture, not if creatinine clearance is under 35 mL/min.",
+      "sourceBlockId": "b-mbo-when",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mbo-deno",
+      "front": "What happens if denosumab is stopped with nothing after it?",
+      "back": "Rebound bone loss and multiple vertebral fractures.",
+      "sourceBlockId": "b-mbo-drugs",
+      "kind": "manual",
+      "sourcePart": "r-deno"
+    },
+    {
+      "id": "c-mbo-romo",
+      "front": "Who must not have romosozumab?",
+      "back": "Anyone within a year of a heart attack or stroke.",
+      "sourceBlockId": "b-mbo-drugs",
+      "kind": "manual",
+      "sourcePart": "r-romo"
+    },
+    {
+      "id": "c-mbo-crit",
+      "front": "Atypical femoral fracture: how many major features?",
+      "back": "At least four of five, in the shaft between the lesser trochanter and the supracondylar flare.",
+      "sourceBlockId": "b-mbo-affcrit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mbo-thigh",
+      "front": "Thigh pain on a long-term bisphosphonate: first test?",
+      "back": "Full-length films of both femurs.",
+      "sourceBlockId": "b-mbo-prod",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mbo-affn",
+      "front": "Implant for a complete atypical fracture?",
+      "back": "A long cephalomedullary nail. Plates fail more often.",
+      "sourceBlockId": "b-mbo-afftx",
+      "kind": "manual",
+      "sourcePart": "r-comp"
+    },
+    {
+      "id": "c-mbo-bow",
+      "front": "Danger of a straight nail in a bowed femur?",
+      "back": "A medial gap, a longer leg, or a burst shaft.",
+      "sourceBlockId": "b-mbo-affop",
+      "kind": "manual",
+      "sourcePart": "i-bow"
+    }
+  ]
+}
