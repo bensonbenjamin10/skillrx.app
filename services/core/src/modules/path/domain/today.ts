@@ -13,7 +13,7 @@ export interface ChosenFirst {
 export const topicWire = (t: Timed, tasterSlug: string | null): TodayTopic => ({
   slug: t.slug,
   title: t.title,
-  chapter: t.chapter,
+  chapter: { number: t.chapter.number, title: t.chapter.title },
   highYield: t.highYield,
   minutes: t.minutes,
   noteMinutes: t.noteMinutes,
@@ -46,14 +46,16 @@ export function reasonFor(p: Plan, topic: Timed, tasterSlug: string | null, exam
 
 /** The path's chapters in the order the plan takes them, with how many of each chapter's topics are finished. */
 export function chaptersOf(p: Plan): Today['progress']['chapters'] {
-  const out: Today['progress']['chapters'] = [];
+  // Two books of a subject both have a Chapter 1.
+  const out = new Map<string, Today['progress']['chapters'][number]>();
   for (const t of p.queue) {
-    let c = out.find((x) => x.number === t.chapter.number);
-    if (!c) out.push((c = { number: t.chapter.number, title: t.chapter.title, done: 0, total: 0 }));
+    const key = `${t.chapter.bookAt ?? 0}.${t.chapter.number}`;
+    const c = out.get(key) ?? { number: t.chapter.number, title: t.chapter.title, done: 0, total: 0 };
+    out.set(key, c);
     c.total += 1;
     if (t.done) c.done += 1;
   }
-  return out;
+  return [...out.values()];
 }
 
 /**

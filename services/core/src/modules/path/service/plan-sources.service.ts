@@ -1,20 +1,21 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { readingDate, type BookMap, type BookToc, type SegmentId } from '@skillrx/contracts';
+import { readingDate, type BookMap, type SegmentId } from '@skillrx/contracts';
 import { CatalogueService } from '../../curriculum';
 import { TopicMapService } from '../../content';
+import { joinBooks, type PlanMap } from '../domain/plan-map';
 import { noteMinutes, type Finished, type MapTopic } from '../domain/planner';
 
 /** The moment a note was first published; NaN when there is none or it cannot be read. */
 const liveAt = (since: string | null | undefined): number => (since ? Date.parse(since) : Number.NaN);
 
 /** A topic map's topics as the planner takes them, each with the reading day (in `tz`, the doctor's zone; it turns at 4 am) and the moment it was first published. */
-export function topicsOf(map: BookToc | null, tz = 'UTC'): MapTopic[] {
+export function topicsOf(map: PlanMap | null, tz = 'UTC'): MapTopic[] {
   if (!map) return [];
   return map.chapters.flatMap((c) =>
     c.topics.map((t) => ({
       slug: t.slug,
       title: t.title,
-      chapter: { number: c.number, title: c.title },
+      chapter: { number: c.number, title: c.title, ...(c.bookAt ? { bookAt: c.bookAt } : {}) },
       order: t.order,
       highYield: t.highYield,
       segments: t.segments,
@@ -39,7 +40,7 @@ export function passOf(topics: readonly MapTopic[], segment: SegmentId, planned:
 }
 
 /**
- * The planner's inputs from other contexts: the live topic map of the doctor's textbook (content, through its
+ * The planner's inputs from other contexts: the live topic maps of the doctor's textbooks (content, through its
  * exported service) and the curriculum's planned pass. Never another context's tables.
  */
 @Injectable()
@@ -49,17 +50,22 @@ export class PlanSources {
     @Inject(CatalogueService) private readonly catalogue: CatalogueService,
   ) {}
 
-  /** The live topic map of the textbook the goal learns on; null when nothing is published for it. */
-  map(specialtyId: string | null): Promise<BookToc | null> {
-    return this.maps.liveMap(this.catalogue.learningSpecialtyId(specialtyId));
+  /** The live topic map of the textbooks the goal learns on, as one; null when nothing is published for it. */
+  async map(specialtyId: string | null): Promise<PlanMap | null> {
+    return joinBooks(await this.maps.liveMaps(this.catalogue.learningSpecialtyId(specialtyId)));
   }
 
-  /** The same textbook, whole: its parts and sections and every chapter (the Library at full-book scale). */
-  book(specialtyId: string | null): Promise<BookMap | null> {
-    return this.maps.liveBook(this.catalogue.learningSpecialtyId(specialtyId));
+  /** The same textbooks, whole: their parts and sections and every chapter (the Library at full-book scale). */
+  books(specialtyId: string | null): Promise<BookMap[]> {
+    return this.maps.liveBooks(this.catalogue.learningSpecialtyId(specialtyId));
   }
 
-  /** The live topics of the textbook the goal learns on, with their chapters. Empty when none is published. */
+  /** The specialty of a book with live notes, by the book's slug; null for any other slug. */
+  specialtyOfBook(slug: string): Promise<string | null> {
+    return this.maps.specialtyOfBook(slug);
+  }
+
+  /** The live topics of the textbooks the goal learns on, with their chapters. Empty when none is published. */
   async topics(specialtyId: string | null): Promise<MapTopic[]> {
     return topicsOf(await this.map(specialtyId));
   }

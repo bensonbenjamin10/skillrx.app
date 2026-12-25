@@ -1,5 +1,6 @@
-import { addDays, daysBetween, type BookToc, type DailyMinutes, type PathNote, type PathPlan, type PathWeek } from '@skillrx/contracts';
+import { addDays, daysBetween, type DailyMinutes, type PathNote, type PathPlan, type PathWeek } from '@skillrx/contracts';
 import { standing, todaySlugOf, type ShelfEntry } from './library';
+import { inOrder, type PlanMap } from './plan-map';
 import type { Plan } from './planner';
 import { firstMockAhead } from './preview';
 import { examWord } from './today';
@@ -8,8 +9,8 @@ import { dayFar } from './weeks-view';
 export interface PathPlanInput {
   /** The plan laid over the live notes of the doctor's textbook (the same one Today reads). */
   plan: Plan;
-  /** The textbook's live topic map, for the book's parts; null when nothing is published. */
-  map: BookToc | null;
+  /** The live topic map of the subject's books, for their parts; null when nothing is published. */
+  map: PlanMap | null;
   /** The doctor's dates: today, the day the plan started, and the week of the plan today falls in. */
   today: string;
   start: string;
@@ -76,10 +77,10 @@ export function paceLine(i: { dailyMinutes: number; total: number; finishBy: str
 }
 
 /** The path's topics by the book's part, in book order; chapters with no part set make one group, last. */
-export function partsOf(map: BookToc | null, p: Plan): PathPlan['parts'] {
+export function partsOf(map: PlanMap | null, p: Plan): PathPlan['parts'] {
   const done = new Set(p.queue.filter((t) => t.done).map((t) => t.slug));
   const parts = new Map<string | null, { read: number; total: number }>();
-  for (const c of [...(map?.chapters ?? [])].sort((a, b) => a.number - b.number)) {
+  for (const c of [...(map?.chapters ?? [])].sort(inOrder)) {
     if (!c.topics.length) continue;
     const part = parts.get(c.part) ?? { read: 0, total: 0 };
     part.total += c.topics.length;

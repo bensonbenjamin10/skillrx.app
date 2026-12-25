@@ -40,7 +40,8 @@ const ChapterRef = z.object({ number: z.number().int(), title: z.string() });
 export const TrustLine = z.object({
   book: BookRef,
   chapter: ChapterRef,
-  pages: ReadPageRef,
+  /** Null: the book's pages are not checked against the print (`pagesVerified` false), so none is named. */
+  pages: ReadPageRef.nullable(),
   guidelines: z.array(z.string()),
   reviewedBy: z.string(),
   reviewedAt: z.iso.datetime(),
@@ -63,7 +64,7 @@ export const TopicRead = z.object({
 });
 export type TopicRead = z.infer<typeof TopicRead>;
 
-export const BookSummary = BookRef.extend({ specialtyId: z.string(), liveTopics: z.number().int().nonnegative() });
+export const BookSummary = BookRef.extend({ specialtyId: z.string(), pagesVerified: z.boolean().default(true), liveTopics: z.number().int().nonnegative() });
 export const BookList = z.object({ books: z.array(BookSummary) });
 export type BookList = z.infer<typeof BookList>;
 
@@ -74,7 +75,8 @@ export const BookToc = z.object({
     ChapterRef.extend({
       /** The part of the book the chapter sits in ("Infectious diseases"); null until an admin sets it. */
       part: z.string().nullable().default(null),
-      pages: ReadPageRef,
+      /** Null while the book's pages are not checked against the print. */
+      pages: ReadPageRef.nullable(),
       topics: z.array(
         z.object({
           slug: Slug,
@@ -101,11 +103,15 @@ export type BookToc = z.infer<typeof BookToc>;
 
 // ---- Admin: catalogue ----
 
+/**
+ * `pagesVerified`: false for a book whose chapter pages are placeholders, not checked against the print: learners then
+ * see its chapters without pages. Left out, a book keeps what it has; a new book's pages count as verified.
+ */
 export const UpsertBookBody = z
-  .object({ title: z.string().trim().min(1).max(200), edition: z.string().trim().min(1).max(40), shortLabel: BookShortLabel, specialtyId: z.string().min(1) })
+  .object({ title: z.string().trim().min(1).max(200), edition: z.string().trim().min(1).max(40), shortLabel: BookShortLabel, specialtyId: z.string().min(1), pagesVerified: z.boolean().optional() })
   .strict();
 export type UpsertBookBody = z.infer<typeof UpsertBookBody>;
-export const AdminBook = BookRef.extend({ specialtyId: z.string(), updatedAt: z.iso.datetime() });
+export const AdminBook = BookRef.extend({ specialtyId: z.string(), pagesVerified: z.boolean().default(true), updatedAt: z.iso.datetime() });
 
 /** `part`: the part of the book the chapter sits in. Left out, the chapter keeps the part it has; null clears it. */
 export const ChapterPart = z.string().trim().min(1).max(120);

@@ -1,0 +1,1 @@
+ALTER TABLE "content"."books" ADD COLUMN "pages_verified" boolean DEFAULT true NOT NULL;

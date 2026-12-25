@@ -37,6 +37,8 @@ export interface SavedFact extends SavedAsk {
 /** The live version of a topic. The trust line comes from the version's provenance alone. */
 export interface LiveTopic {
   slug: string;
+  /** The book's: false when its pages are placeholders, so the trust line names none. */
+  pagesVerified: boolean;
   version: VersionRecord;
   document: TopicDocument;
 }

@@ -1,12 +1,14 @@
 import { addDays, daysBetween, type SegmentId } from '@skillrx/contracts';
 import { orderWith, type FirstChoice } from './first';
 import { minutesOfDay, replay, weight, type DayMinutes } from './gap';
+import { inOrder } from './plan-map';
 
 /**
  * The planner (R1-06), pure. It is deliberately simple, so Rx can explain every number it shows
  * (docs/domains/path.md):
  *
- * 1. Order: the taster first, then the high-yield topics in book order, then the rest in book order.
+ * 1. Order: the taster first, then the high-yield topics in book order, then the rest in book order (a subject's
+ *    second book follows its first in each: ADR-0040).
  * 2. Minutes: each note's minutes at the doctor's depth (the nearest depth the note has when it lacks theirs), times
  *    the doctor's reading pace once they have finished a note at a believable speed.
  * 3. Days: what is unread is laid end to end from today, a day holding the daily time (or the minutes the doctor set
@@ -28,7 +30,7 @@ import { minutesOfDay, replay, weight, type DayMinutes } from './gap';
 export interface MapTopic {
   slug: string;
   title: string;
-  chapter: { number: number; title: string };
+  chapter: { number: number; title: string; /** Its book's place among the subject's books; absent: the first. */ bookAt?: number };
   order: number;
   highYield: boolean;
   segments: ReadonlyArray<{ segment: SegmentId; minutes: number }>;
@@ -67,7 +69,7 @@ export function noteMinutes(t: MapTopic, segment: SegmentId): number {
 
 /** Step 1: the taster, then high-yield in book order, then the rest in book order. */
 export function orderTopics(topics: readonly MapTopic[], tasterSlug: string | null): MapTopic[] {
-  const book = (a: MapTopic, b: MapTopic) => a.chapter.number - b.chapter.number || a.order - b.order || a.slug.localeCompare(b.slug);
+  const book = (a: MapTopic, b: MapTopic) => inOrder(a.chapter, b.chapter) || a.order - b.order || a.slug.localeCompare(b.slug);
   const taster = topics.filter((t) => t.slug === tasterSlug);
   const rest = topics.filter((t) => t.slug !== tasterSlug);
   return [...taster, ...rest.filter((t) => t.highYield).sort(book), ...rest.filter((t) => !t.highYield).sort(book)];

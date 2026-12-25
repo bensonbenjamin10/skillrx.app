@@ -14,7 +14,7 @@ export type NoteState = z.infer<typeof NoteState>;
 export const LibraryNote = z.object({
   slug: Slug,
   title: z.string(),
-  chapter: z.object({ number: z.number().int(), title: z.string(), pages: ReadPageRef }),
+  chapter: z.object({ number: z.number().int(), title: z.string(), /** Null while the book's pages are not checked against the print. */ pages: ReadPageRef.nullable() }),
   state: NoteState,
   /** The doctor's estimate for the whole note: its minutes at their depth and pace (the same number Today shows). */
   minutes: z.number().int().positive(),

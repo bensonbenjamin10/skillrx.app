@@ -102,7 +102,7 @@ export class UpdatesEngineService {
     const since = new Date(now.getTime() - LOOK_BACK_DAYS * DAY_MS);
     const { items, silent } = await this.feeds.latest(specialtyId, since);
     const found = await this.finds.keep(specialtyId, items, now);
-    const notes = ((await this.topics.liveMap(specialtyId))?.chapters ?? []).flatMap((c) => c.topics.map((t) => ({ slug: t.slug, title: t.title })));
+    const notes = (await this.topics.liveMaps(specialtyId)).flatMap((m) => m.chapters).flatMap((c) => c.topics.map((t) => ({ slug: t.slug, title: t.title })));
     const have = await this.articles.list(LISTED);
     const mine = have.filter((u) => (u.draft ?? u.live)!.document.specialties.includes(specialtyId));
     const quiet = silent.length ? ` ${silent.join(', ')} did not answer.` : '';

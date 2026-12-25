@@ -88,6 +88,9 @@ beforeAll(async () => {
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
+  // A plan takes every live book of the subject (ADR-0040): what other suites left live in the same database is withdrawn.
+  await sql`update content.topics set live_version_id = null, withdrawn_at = now()
+    where chapter_id in (select c.id from content.chapters c join content.books b on b.id = c.book_id where b.specialty_id = 'obgyn')`;
   app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [phone(0)], LEARNER_WEB_URL: 'https://app.example.test' }, [{ token: PUSH, value: fakePush }, { token: WHATSAPP, value: null }]);
   admin = (await signIn(phone(0))).access;
   await call('PATCH', '/v1/me', { displayName: 'Cw Admin' }, admin);

@@ -66,10 +66,10 @@ const tryLibraryFind = readTool({
   name: 'try_library_find',
   title: 'Try the Library’s Find box',
   description:
-    'Shows what the Library’s Find box lists for what a doctor types: a note’s name or another name for it (“AKI”), a printed chapter name, “ch 128”, “p 2300” or “part 5”. It runs the app’s own rule over the book’s contents as the app reads them, so the rows and their order are the app’s. Leave subject out for the book of your own subject, or give a specialty id (list_onboarding_options) to read another subject’s book; give part to look inside one part only. Use it to check that a note is found by the names doctors use before or after it is signed off (a name takes effect when its note is published).',
+    'Shows what the Library’s Find box lists for what a doctor types: a note’s name or another name for it (“AKI”), a printed chapter name, “ch 128”, “p 2300” or “part 5”. It runs the app’s own rule over the book’s contents as the app reads them, so the rows and their order are the app’s. Leave subject out for the book of your own subject, or give a specialty id (list_onboarding_options) to read another subject’s book, or a book’s slug (list_books) when a subject has several; give part to look inside one part only. Use it to check that a note is found by the names doctors use before or after it is signed off (a name takes effect when its note is published).',
   capability: 'content.read',
   tier: 'read',
-  input: z.object({ q: z.string().trim().min(1).max(80), subject: z.string().trim().min(1).max(60).optional(), part: z.number().int().min(0).max(999).optional() }),
+  input: z.object({ q: z.string().trim().min(1).max(80), subject: z.string().trim().min(1).max(64).optional(), part: z.number().int().min(0).max(999).optional() }),
   async run({ api }, input) {
     const r = await callJson<LibraryContentsResponse>(api, { method: 'GET', path: `/v1/library/subjects/${seg(input.subject ?? LIBRARY_OWN_SUBJECT)}/contents` });
     if (!r.contents)

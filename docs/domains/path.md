@@ -89,8 +89,8 @@ Second goals ("+ Add a second goal" on the board) are not built: one goal per do
 
 ## The planner (`domain/planner.ts`, pure)
 
-Its input is content's live topic map for the doctor's specialty (`TopicMapService.liveMap`: the book of that
-specialty with the most live topics, its TOC with each note's minutes per depth, high-yield flag, sections and number
+Its input is content's live topic maps for the doctor's specialty (`TopicMapService.liveMaps`: every book of that
+specialty with live topics, joined by `joinBooks` in the order the books were added, ADR-0040; each its TOC with each note's minutes per depth, high-yield flag, sections and number
 of checks) and learning's finished topics (`ProgressService.finished`). It is deliberately simple, so Rx can explain
 every number:
 
@@ -912,7 +912,7 @@ to open a part, see every chapter in it, and find one chapter fast by name, abbr
 
 Four reads, in `routes.path` (`libraryHome`, `libraryPart`, `libraryContents`, `libraryStates`), served by
 `LibraryBookController` and `LibraryBookService`; the rules are pure, in `domain/library-book.ts`. The old
-`/v1/library` pair is unchanged and stays until the new screens replace the old ones.
+`/v1/library` pair stays until the new screens replace the old ones; for a subject with several books it lists all their notes in one, under the first book's name.
 
 | Route | Answer | What it is |
 | --- | --- | --- |
@@ -921,18 +921,23 @@ Four reads, in `routes.path` (`libraryHome`, `libraryPart`, `libraryContents`, `
 | `GET /v1/library/subjects/:subject/contents` | `LibraryContents` | What Find needs of the book, the same for every doctor, named by `hash` |
 | `GET /v1/library/subjects/:subject/states` | `LibraryStates` | The doctor's state and minutes in every live note |
 
-`:subject` is a specialty id, or `own` for the subject the doctor's goal learns on (the route contract has no query
+`:subject` is a specialty id, a book's slug, or `own` for the subject the doctor's goal learns on (the route contract has no query
 strings). `:number` is digits only (`5`, never `05`), so one part has one address. Part `0` stands for the chapters
 that sit in no part (a book whose contents were never imported); where parts are listed it comes last, and only when
 some chapter sits in no part. Each answer is null until onboarding is finished, as `/v1/library` is. Shapes:
 `packages/contracts/src/library-book.ts`.
 
-NOT_FOUND (404) is the answer for: a subject that is no specialty; a part the book does not have (0 when every
+NOT_FOUND (404) is the answer for: a subject that is no specialty and no book with live notes; a part the book does not have (0 when every
 chapter sits in a part, a number past the last); a part number that is not plain digits (`05`, `five`, `1.5`); and,
 on the three routes other than Home, a subject with nothing published.
 
-**One read of the book for each request.** The service asks content once for the whole book (`TopicMapService.liveBook`:
-the book `liveMap` would choose, with its parts, sections and every chapter; six queries), derives the planner's
+**A subject with several books** (ADR-0040): Home's `books` lists them with their notes, how many are read and which
+holds today's topic; `:subject` as a book's slug answers that book (its subject is the book's, `own` as usual), and
+`own` or a specialty id the first. The plan is laid over all of them; each answer lists one. `pages` is null in every
+answer for a book whose pages are not verified.
+
+**One read of the books for each request.** The service asks content once for the subject's whole books (`TopicMapService.liveBooks`,
+with their parts, sections and every chapter; six queries for one book), derives the planner's
 map from that same read (`tocOfBook`, the chapters that have notes) and hands it to `LaidPlanService.lay`, so "today",
 every minute and every plan week are the ones Today and the Path answer; then asks learning for the doctor's shelf in
 this book. The number of queries does not grow with the book (a whole Home is about a dozen, none made twice).

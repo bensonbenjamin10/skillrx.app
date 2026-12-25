@@ -7,8 +7,8 @@ import { alias } from 'drizzle-orm/pg-core';
 import { DB } from '../../../platform/database.module';
 import type { BookRecord, ChapterRecord } from '../domain/model';
 import { summaryOf, type VersionSummary } from '../domain/version-summary';
-import { writeAudit } from './audit.repository';
-import type { AuditRecord, BookParts, Catalogue, TocTopic } from './catalogue';
+import { type Tx, writeAudit } from './audit.repository';
+import type { AuditRecord, BookFields, BookParts, Catalogue, TocTopic } from './catalogue';
 import type { Actor } from './topics';
 import { LOCKS } from '../../../platform/locks';
 
@@ -22,6 +22,7 @@ const bookCols = {
   edition: books.edition,
   shortLabel: books.shortLabel,
   specialtyId: books.specialtyId,
+  pagesVerified: books.pagesVerified,
   updatedAt: books.updatedAt,
 };
 const chapterCols = {
@@ -54,19 +55,49 @@ export class DrizzleCatalogue implements Catalogue {
     return r ?? null;
   }
 
-  async upsertBook(slug: string, b: { title: string; edition: string; shortLabel: string; specialtyId: string }, actor: Actor, now: Date) {
+  async upsertBook(slug: string, { pagesVerified, ...rest }: BookFields, actor: Actor, now: Date) {
     return this.handle.db.transaction(async (tx) => {
       // Insert-or-nothing, then lock: two first PUTs on one slug make one book, and the later one updates it.
-      const ins = await tx.insert(books).values({ slug, ...b, createdAt: now, updatedAt: now }).onConflictDoNothing({ target: books.slug }).returning({ id: books.id });
+      const ins = await tx.insert(books).values({ slug, ...rest, pagesVerified: pagesVerified ?? true, createdAt: now, updatedAt: now }).onConflictDoNothing({ target: books.slug }).returning({ id: books.id });
       const created = ins.length > 0;
       const [cur] = await tx.select(bookCols).from(books).where(eq(books.slug, slug)).for('update').limit(1);
-      const same = cur!.title === b.title && cur!.edition === b.edition && cur!.shortLabel === b.shortLabel && cur!.specialtyId === b.specialtyId;
+      // Left out, the book keeps what it says of its pages.
+      const b = { ...rest, pagesVerified: pagesVerified ?? cur!.pagesVerified };
+      const same = cur!.title === b.title && cur!.edition === b.edition && cur!.shortLabel === b.shortLabel && cur!.specialtyId === b.specialtyId && cur!.pagesVerified === b.pagesVerified;
       if (same && !created) return { book: cur!, changed: false };
+      if (!created && b.pagesVerified !== cur!.pagesVerified) {
+        const refused = b.pagesVerified ? await this.placeholders(tx, cur!.id) : await this.namesPages(tx, cur!.id);
+        if (refused) return b.pagesVerified ? ('placeholders' as const) : ('names-pages' as const);
+      }
       const [book] = same ? [cur!] : await tx.update(books).set({ ...b, updatedAt: now }).where(eq(books.id, cur!.id)).returning(bookCols);
-      const before = created ? null : { title: cur!.title, edition: cur!.edition, shortLabel: cur!.shortLabel, specialtyId: cur!.specialtyId };
+      const before = created ? null : { title: cur!.title, edition: cur!.edition, shortLabel: cur!.shortLabel, specialtyId: cur!.specialtyId, pagesVerified: cur!.pagesVerified };
       await writeAudit(tx, actor, { action: created ? 'content.book.create' : 'content.book.update', target: `book:${slug}`, version: null, detail: { before, after: b } }, now);
       return { book: book!, changed: true };
     });
+  }
+
+  /** Two chapters of the book start on one page: its pages are still placeholders. */
+  private async placeholders(tx: Tx, bookId: string): Promise<boolean> {
+    const rows = await tx.select({ page: chapters.pageFrom }).from(chapters).where(eq(chapters.bookId, bookId)).groupBy(chapters.pageFrom).having(sql`count(*) > 1`).limit(1);
+    return rows.length > 0;
+  }
+
+  /** A live note or a draft of the book names a page (what `pagesNamed` finds). */
+  private async namesPages(tx: Tx, bookId: string): Promise<boolean> {
+    const rows = await tx
+      .select({ id: topicVersions.id })
+      .from(topicVersions)
+      .innerJoin(topics, eq(topics.id, topicVersions.topicId))
+      .innerJoin(chapters, eq(chapters.id, topics.chapterId))
+      .where(
+        and(
+          eq(chapters.bookId, bookId),
+          or(eq(topicVersions.id, topics.liveVersionId), eq(topicVersions.status, 'draft')),
+          sql`(jsonb_path_exists(${topicVersions.document}, '$.blocks[*].page') or jsonb_path_exists(${topicVersions.document}, '$.questions[*].explanation.references[*].page'))`,
+        ),
+      )
+      .limit(1);
+    return rows.length > 0;
   }
 
   async upsertChapter(bookSlug: string, number: number, { part, ...c }: { title: string; pageFrom: number; pageTo: number | null; part?: string | null }, actor: Actor, now: Date) {
@@ -95,7 +126,7 @@ export class DrizzleCatalogue implements Catalogue {
     });
   }
 
-  async books(): Promise<Array<BookRecord & { liveTopics: number }>> {
+  async books(): Promise<Array<BookRecord & { liveTopics: number; createdAt: Date }>> {
     const live = this.handle.db
       .select({ bookId: chapters.bookId, n: count().as('n') })
       .from(topics)
@@ -104,7 +135,7 @@ export class DrizzleCatalogue implements Catalogue {
       .groupBy(chapters.bookId)
       .as('live');
     const rows = await this.handle.db
-      .select({ ...bookCols, liveTopics: sql<number>`coalesce(${live.n}, 0)::int` })
+      .select({ ...bookCols, createdAt: books.createdAt, liveTopics: sql<number>`coalesce(${live.n}, 0)::int` })
       .from(books)
       .leftJoin(live, eq(live.bookId, books.id))
       .orderBy(asc(books.title));

@@ -42,7 +42,7 @@ export function contentsCard(p: ContentsPreview): Pick<PreparedChange, 'headline
       })),
     ],
     impact:
-      'Learners will see this: the book’s chapters take their printed names, parts and pages in the Library, the Path and Your weeks, at once. No note is touched: each keeps the chapter name and pages it was signed off with until it is replaced.',
+      'Learners will see this: the book’s chapters take their printed names, parts and pages in the Library, the Path and Your weeks, at once (no pages, for a book whose pages are not verified). No note is touched: each keeps the chapter name and pages it was signed off with until it is replaced.',
     warnings: [...p.warnings.map((w) => w.message), ...(p.warningsLeftOut ? [`And ${p.warningsLeftOut} more of the same kinds.`] : [])],
     undo: 'Nothing is deleted. To put names or pages back, the file is corrected in the repository and imported again.',
   };

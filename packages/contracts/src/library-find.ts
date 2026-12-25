@@ -99,7 +99,8 @@ interface ChapterIx {
   number: number;
   part: number;
   section: number | null;
-  from: number;
+  /** Null: the book's pages are not checked, so no page finds this chapter. */
+  from: number | null;
   /** Null: the last page is not known (the book's last chapter), so it holds every page from its first. */
   to: number | null;
   title: Name;
@@ -124,7 +125,7 @@ const indexes = new WeakMap<LibraryContents, Index>();
 function indexOf(contents: LibraryContents): Index {
   const had = indexes.get(contents);
   if (had) return had;
-  const chapters: ChapterIx[] = contents.chapters.map((c) => ({ number: c.number, part: c.part, section: c.section, from: c.pages.from, to: c.pages.to, title: name(c.title), notes: [], covered: null }));
+  const chapters: ChapterIx[] = contents.chapters.map((c) => ({ number: c.number, part: c.part, section: c.section, from: c.pages?.from ?? null, to: c.pages?.to ?? null, title: name(c.title), notes: [], covered: null }));
   const byNumber = new Map(chapters.map((c) => [c.number, c] as const));
   contents.notes.forEach((n, seq) => {
     const c = byNumber.get(n.chapter);
@@ -230,7 +231,7 @@ export function findInLibrary(contents: LibraryContents, query: string, options:
     }
     case 'page': {
       const page = a.n;
-      const holds = ix.chapters.filter((c) => inPart(c.part) && c.from <= page && (c.to === null || page <= c.to));
+      const holds = ix.chapters.filter((c) => inPart(c.part) && c.from !== null && c.from <= page && (c.to === null || page <= c.to));
       return { ...nothing('page', page), rows: onceEach(holds.flatMap(rowsOf)) };
     }
     case 'number': {

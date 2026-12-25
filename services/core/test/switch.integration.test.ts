@@ -18,8 +18,8 @@ const run = String(Date.now()).slice(-8);
 const adminPhone = `+91985${run.slice(1)}`;
 const doctorPhone = `+91984${run.slice(1)}`;
 const otherPhone = `+91983${run.slice(1)}`;
-// Every medicine pack goes into this run's book, so it is the medicine book with the most live topics (the one a PG
-// aspirant and a medicine resident learn on), whatever other suites left live in the same database.
+// Every medicine pack goes into this run's book. A plan takes every live medicine book (ADR-0040), so what other suites
+// left live in the same database is withdrawn first.
 const book = `switch-book-${run}`;
 const PACKS = ['fever-of-unknown-origin', 'community-acquired-pneumonia', 'infective-endocarditis', 'acute-kidney-injury', 'diabetic-ketoacidosis'];
 const A = '/v1/admin/content';
@@ -56,6 +56,8 @@ beforeAll(async () => {
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
+  await sql`update content.topics set live_version_id = null, withdrawn_at = now()
+    where chapter_id in (select c.id from content.chapters c join content.books b on b.id = c.book_id where b.specialty_id = 'general-medicine')`;
   app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone] });
   admin = await signIn(adminPhone);
   doctor = await signIn(doctorPhone);
