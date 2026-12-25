@@ -1,0 +1,1804 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "metab-injury-response",
+    "title": "Metabolic response to injury and enhanced recovery (ERAS)",
+    "book": "bailey-love-28e",
+    "chapter": 1,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "practice",
+        "minutes": 19
+      },
+      {
+        "segment": "pg",
+        "minutes": 25
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "ERAS",
+      "Ebb and flow",
+      "Stress response to surgery",
+      "SIRS",
+      "Fast-track surgery",
+      "Enhanced recovery",
+      "Surgical stress",
+      "Carbohydrate loading"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ERAS Society: elective colorectal surgery (2018; updated 2025)",
+      "ESPEN: clinical nutrition in surgery (2021)",
+      "Surviving Sepsis Campaign 2026",
+      "Association of Anaesthetists: glucocorticoids in the peri-operative period (2020)",
+      "NICE-SUGAR (2009)",
+      "RELIEF (2018)",
+      "PADDI (2021)",
+      "ICMR-INDIAB (2023)",
+      "NFHS-5 (2019 to 2021)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T16:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-mir-ebb",
+    "q-mir-eras"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mir-switch",
+      "level": 1,
+      "text": "What an injury switches on",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mir-why",
+      "content": [
+        {
+          "text": "Every operation, fracture or burn starts the same built-in programme: hold on to salt and water, release fuel, and send amino acids to the wound, the liver and the immune system. It is useful for days. When the injury is large, repeated or infected, the same programme "
+        },
+        {
+          "text": "eats muscle, raises glucose and leaks fluid",
+          "bold": true
+        },
+        {
+          "text": ", and the patient does badly. The size of the response follows the size of the injury, so the surgeon controls much of it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mir-two",
+      "content": [
+        {
+          "text": "Two messages start it. "
+        },
+        {
+          "text": "Nerves",
+          "bold": true
+        },
+        {
+          "text": " carry pain from the wound to the hypothalamus, which drives the pituitary, the adrenals and the sympathetic system. "
+        },
+        {
+          "text": "Damaged cells",
+          "bold": true
+        },
+        {
+          "text": " release danger signals (DAMPs), and bacteria add their own (PAMPs); both act on toll-like receptors on macrophages and neutrophils, which release cytokines. Regional anaesthesia blocks the first message. Only smaller wounds, less dead tissue and no infection reduce the second."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mir-hormones",
+      "caption": "Hormones after injury",
+      "rowHeaders": true,
+      "columns": [
+        "Hormone",
+        "Change",
+        "What it does"
+      ],
+      "rows": [
+        {
+          "id": "r-cort",
+          "cells": [
+            "ACTH and cortisol",
+            [
+              {
+                "text": "Up",
+                "bold": true
+              },
+              {
+                "text": " within minutes"
+              }
+            ],
+            "Breaks down muscle, makes glucose, supports vessel tone, dampens inflammation"
+          ]
+        },
+        {
+          "id": "r-cat",
+          "cells": [
+            "Adrenaline and noradrenaline",
+            "Up at once",
+            "Tachycardia, vasoconstriction, glycogen and fat breakdown"
+          ]
+        },
+        {
+          "id": "r-gluc",
+          "cells": [
+            "Glucagon",
+            "Up",
+            "Liver glucose output rises"
+          ]
+        },
+        {
+          "id": "r-ins",
+          "cells": [
+            "Insulin",
+            [
+              {
+                "text": "Low at first, then high but ineffective",
+                "bold": true
+              }
+            ],
+            "Insulin resistance: high glucose with continued protein loss"
+          ]
+        },
+        {
+          "id": "r-adh",
+          "cells": [
+            "ADH, renin and aldosterone",
+            "Up",
+            "Salt and water kept, potassium lost, small volume of concentrated urine"
+          ]
+        },
+        {
+          "id": "r-gh",
+          "cells": [
+            "Growth hormone and prolactin",
+            "Up, but IGF-1 falls",
+            "Fat breakdown without the building effect"
+          ]
+        },
+        {
+          "id": "r-thy",
+          "cells": [
+            "Thyroid",
+            "T3 falls, reverse T3 rises, TSH normal or low",
+            "Sick euthyroid state: do not treat the numbers"
+          ]
+        },
+        {
+          "id": "r-sex",
+          "cells": [
+            "Testosterone and oestrogen",
+            "Down",
+            "Less anabolism"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mir-cyto",
+      "caption": "Mediators from the wound",
+      "rowHeaders": true,
+      "columns": [
+        "Mediator",
+        "Role"
+      ],
+      "rows": [
+        {
+          "id": "r-tnf",
+          "cells": [
+            "TNF-alpha and IL-1",
+            "First to rise, within hours: fever, leaky vessels, more cytokines"
+          ]
+        },
+        {
+          "id": "r-il6",
+          "cells": [
+            "IL-6",
+            [
+              {
+                "text": "Tracks the size of the injury",
+                "bold": true
+              },
+              {
+                "text": " and tells the liver to make acute-phase proteins"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-il8",
+          "cells": [
+            "IL-8",
+            "Draws neutrophils"
+          ]
+        },
+        {
+          "id": "r-il10",
+          "cells": [
+            "IL-10",
+            "Brake: limits inflammation, and in excess leaves the patient open to infection"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mir-crp",
+      "content": [
+        {
+          "text": "C-reactive protein (CRP)",
+          "bold": true
+        },
+        {
+          "text": " starts to rise about 6 hours after surgery and peaks at about 48 hours, even when all is well. It should then fall. A value still near 150 mg/L or more on days 3 to 5 after bowel surgery, or a second rise, means "
+        },
+        {
+          "text": "look for a leak or a collection",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mir-hormone",
+      "questionId": "q-mir-hormone"
+    },
+    {
+      "type": "table",
+      "id": "b-mir-acute",
+      "caption": "What the liver changes",
+      "rowHeaders": true,
+      "columns": [
+        "Direction",
+        "Proteins"
+      ],
+      "rows": [
+        {
+          "id": "r-up",
+          "cells": [
+            "Rise",
+            "CRP, fibrinogen, ferritin, haptoglobin, caeruloplasmin, alpha-1 antitrypsin, procalcitonin, hepcidin"
+          ]
+        },
+        {
+          "id": "r-down",
+          "cells": [
+            "Fall",
+            [
+              {
+                "text": "Albumin",
+                "bold": true
+              },
+              {
+                "text": ", transferrin, transthyretin (prealbumin)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mir-alb",
+      "title": "Where people go wrong: reading low albumin as poor nutrition",
+      "content": [
+        {
+          "text": "Albumin can fall by 10 g/L in the first days after major surgery. Nobody starves that fast: it has "
+        },
+        {
+          "text": "leaked out of the vessels and been diluted",
+          "bold": true
+        },
+        {
+          "text": ", and the liver is busy with other proteins. It marks illness, and predicts trouble, but it does not measure nutrition. Use weight loss, intake and muscle. Do not give albumin to correct the number."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mir-crp",
+      "questionId": "q-mir-crp"
+    },
+    {
+      "type": "heading",
+      "id": "h-mir-phases",
+      "level": 1,
+      "text": "Ebb, flow and recovery",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-mir-phase",
+      "caption": "The phases compared",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Ebb",
+        "Flow: catabolic",
+        "Recovery: anabolic"
+      ],
+      "rows": [
+        {
+          "id": "r-time",
+          "cells": [
+            "When",
+            "First 24 to 48 hours",
+            "About day 3 to day 10; longer with sepsis or burns",
+            "Weeks to months"
+          ]
+        },
+        {
+          "id": "r-met",
+          "cells": [
+            "Metabolic rate",
+            [
+              {
+                "text": "Low",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "High",
+                "bold": true
+              }
+            ],
+            "Returns to normal"
+          ]
+        },
+        {
+          "id": "r-co",
+          "cells": [
+            "Cardiac output",
+            "Low",
+            "High",
+            "Normal"
+          ]
+        },
+        {
+          "id": "r-temp",
+          "cells": [
+            "Temperature",
+            "Low",
+            "Mild fever",
+            "Normal"
+          ]
+        },
+        {
+          "id": "r-sub",
+          "cells": [
+            "Fuel",
+            "Glycogen used; high glucose, low insulin",
+            "Muscle and fat broken down; high glucose, high insulin",
+            "Protein and fat rebuilt"
+          ]
+        },
+        {
+          "id": "r-look",
+          "cells": [
+            "At the bedside",
+            "Cold, pale, tachycardic, little urine",
+            "Warm, flushed, tired, losing weight",
+            "Hungry, passing extra urine, stronger"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mir-ebb",
+      "content": [
+        {
+          "text": "Ebb",
+          "bold": true
+        },
+        {
+          "text": " is a survival state: catecholamines, cortisol and aldosterone protect circulating volume and save energy. Its length depends on you. Stopping bleeding, replacing volume and warming the patient end it. A patient who stays cold and acidotic at 24 hours has not been resuscitated, or is still bleeding. "
+        },
+        {
+          "text": "Flow",
+          "bold": true
+        },
+        {
+          "text": " begins once perfusion returns. The change was described by David Cuthbertson, who measured nitrogen in the urine of people with fractures."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-mir-mn",
+      "mnemonic": "Ebb is empty, flow is fire",
+      "expansion": [
+        {
+          "text": "Ebb",
+          "bold": true
+        },
+        {
+          "text": ": empty circulation, cold, slow metabolism. "
+        },
+        {
+          "text": "Flow",
+          "bold": true
+        },
+        {
+          "text": ": hot, fast metabolism, burning muscle."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mir-ebb",
+      "questionId": "q-mir-ebb"
+    },
+    {
+      "type": "text",
+      "id": "b-mir-ree",
+      "content": [
+        {
+          "text": "Resting energy use rises with the insult: about "
+        },
+        {
+          "text": "10% after uncomplicated elective surgery",
+          "bold": true
+        },
+        {
+          "text": ", more after major trauma, more again with sepsis, and most of all after a large burn. Fever adds roughly 10% for each degree Celsius. Modern care has made these rises smaller, so overfeeding is now a real risk. Measured (indirect calorimetry) beats calculated in the critically ill."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-mir-catab",
+      "level": 1,
+      "text": "Where the muscle goes",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mir-protein",
+      "content": [
+        {
+          "text": "Muscle is the body's store of amino acids. In the flow phase the ubiquitin-proteasome system breaks it down faster than it can be rebuilt. "
+        },
+        {
+          "text": "Alanine and glutamine",
+          "bold": true
+        },
+        {
+          "text": " travel to the liver and gut; the liver makes glucose from them, and the nitrogen leaves as urea. The muscles that suffer include the diaphragm and intercostals, which is why catabolic patients cannot cough or come off a ventilator. Thigh muscle in critically ill patients shrank by nearly a fifth in 10 days in one well-known study (JAMA 2013)."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mir-n",
+      "content": [
+        {
+          "text": "1 g of nitrogen = 6.25 g of protein = about 30 g of wet muscle.",
+          "bold": true
+        },
+        {
+          "text": " A patient losing 20 g of nitrogen a day loses about 600 g of muscle a day."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mir-starve",
+      "caption": "Simple starvation and injury are not the same",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Starvation",
+        "Injury or sepsis"
+      ],
+      "rows": [
+        {
+          "id": "r-rate",
+          "cells": [
+            "Metabolic rate",
+            "Falls",
+            [
+              {
+                "text": "Rises",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fuel",
+          "cells": [
+            "Main fuel",
+            "Fat and ketones after a few days",
+            "Fat and protein; ketone rise is blunted"
+          ]
+        },
+        {
+          "id": "r-prot",
+          "cells": [
+            "Protein",
+            [
+              {
+                "text": "Spared",
+                "bold": true
+              },
+              {
+                "text": " as ketones feed the brain"
+              }
+            ],
+            [
+              {
+                "text": "Broken down",
+                "bold": true
+              },
+              {
+                "text": " however much you feed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-glu",
+          "cells": [
+            "Blood glucose",
+            "Low to normal, insulin low",
+            "High, insulin high, tissues resistant"
+          ]
+        },
+        {
+          "id": "r-feed",
+          "cells": [
+            "Giving glucose",
+            "Stops protein breakdown",
+            "Reduces it only partly"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mir-nitrogen",
+      "questionId": "q-mir-nitrogen"
+    },
+    {
+      "type": "text",
+      "id": "b-mir-glucose",
+      "content": [
+        {
+          "text": "Liver glycogen is gone within about a day. After that the liver makes glucose from lactate, glycerol and amino acids, and cortisol, catecholamines and cytokines stop muscle from taking it up. This "
+        },
+        {
+          "text": "insulin resistance",
+          "bold": true
+        },
+        {
+          "text": " is greatest in the first days and can last for weeks after major surgery. High glucose glycates proteins, impairs neutrophils and feeds wound infection."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mir-tight",
+      "title": "Where people go wrong: chasing a normal glucose",
+      "content": [
+        {
+          "text": "Intensive insulin looked logical. In NICE-SUGAR a target of 81 to 108 mg/dL gave "
+        },
+        {
+          "text": "more deaths",
+          "bold": true
+        },
+        {
+          "text": " than a target of 180 mg/dL or less, with far more hypoglycaemia. Start insulin when glucose is 180 mg/dL (10 mmol/L) or more, and aim for about 140 to 180 mg/dL in the critically ill."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mir-water",
+      "content": [
+        {
+          "text": "Fluid",
+          "bold": true
+        },
+        {
+          "text": " follows the same rule. ADH and aldosterone keep salt and water whatever the body needs, so a fall in urine output on the first night is often normal physiology. Check perfusion before giving litres. Low-sodium fluid given while ADH is high causes "
+        },
+        {
+          "text": "hyponatraemia",
+          "bold": true
+        },
+        {
+          "text": ". Fluid also moves into the tissues through leaky capillaries, and comes back in recovery: the brisk diuresis on days 2 to 4 is a good sign, and a bad moment for a weak heart."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mir-glucose",
+      "questionId": "q-mir-glucose"
+    },
+    {
+      "type": "heading",
+      "id": "h-mir-harm",
+      "level": 1,
+      "text": "When the response does harm",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-mir-sirs",
+      "caption": "SIRS: two or more of four",
+      "rowHeaders": true,
+      "columns": [
+        "Sign",
+        "Cut-off"
+      ],
+      "rows": [
+        {
+          "id": "r-t",
+          "cells": [
+            "Temperature",
+            "Above 38 or below 36 °C"
+          ]
+        },
+        {
+          "id": "r-hr",
+          "cells": [
+            "Heart rate",
+            "Above 90 a minute"
+          ]
+        },
+        {
+          "id": "r-rr",
+          "cells": [
+            "Breathing",
+            "Above 20 a minute, or PaCO2 below 32 mmHg"
+          ]
+        },
+        {
+          "id": "r-wbc",
+          "cells": [
+            "White cells",
+            "Above 12,000 or below 4,000/mm3, or more than 10% immature forms"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mir-cars",
+      "content": [
+        {
+          "text": "SIRS describes inflammation, not infection: a pancreatitis or a clean hip replacement can meet it. Since 2016 "
+        },
+        {
+          "text": "sepsis",
+          "bold": true
+        },
+        {
+          "text": " has meant organ dysfunction from infection, not SIRS plus infection. A compensatory anti-inflammatory response runs beside it from the start. Too much of the first causes early organ failure; too much of the second causes late infection. In a few patients both continue for weeks: persistent inflammation, immunosuppression and catabolism (PICS), a bed-bound patient with a low lymphocyte count, a raised CRP and wasting that feeding does not reverse."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mir-second",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-shock",
+          "text": [
+            {
+              "text": "Ongoing shock",
+              "bold": true
+            },
+            {
+              "text": " or hidden bleeding."
+            }
+          ]
+        },
+        {
+          "id": "i-sepsis",
+          "text": [
+            {
+              "text": "Sepsis",
+              "bold": true
+            },
+            {
+              "text": ": a leak, a collection, a line, a chest."
+            }
+          ]
+        },
+        {
+          "id": "i-dead",
+          "text": [
+            {
+              "text": "Dead tissue",
+              "bold": true
+            },
+            {
+              "text": " left behind; a tight limb or abdominal compartment."
+            }
+          ]
+        },
+        {
+          "id": "i-cold",
+          "text": [
+            {
+              "text": "Cold",
+              "bold": true
+            },
+            {
+              "text": ": shivering raises oxygen demand and catecholamines."
+            }
+          ]
+        },
+        {
+          "id": "i-pain",
+          "text": [
+            {
+              "text": "Pain",
+              "bold": true
+            },
+            {
+              "text": ", fear and lost sleep."
+            }
+          ]
+        },
+        {
+          "id": "i-starve",
+          "text": [
+            {
+              "text": "Starvation and bed rest",
+              "bold": true
+            },
+            {
+              "text": ", which add muscle loss of their own."
+            }
+          ]
+        },
+        {
+          "id": "i-op",
+          "text": [
+            {
+              "text": "Another long operation",
+              "bold": true
+            },
+            {
+              "text": " in the first days: the second hit. This is the reasoning behind damage control surgery."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mir-steroid",
+      "title": "Where people go wrong: the patient who cannot mount a response",
+      "content": [
+        {
+          "text": "A patient on prednisolone 5 mg a day or more for 4 weeks may have suppressed adrenals. Unexplained hypotension after surgery that ignores fluid and vasopressors may be adrenal crisis. Prevent it: the Association of Anaesthetists (2020) advises "
+        },
+        {
+          "text": "hydrocortisone 100 mg IV at induction, then 200 mg over 24 hours",
+          "bold": true
+        },
+        {
+          "text": " by infusion for major surgery, stepping down as the patient recovers. Treat a suspected crisis with 100 mg IV at once."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mir-second",
+      "questionId": "q-mir-second"
+    },
+    {
+      "type": "heading",
+      "id": "h-mir-eras",
+      "level": 1,
+      "text": "Blunting the response: ERAS",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-mir-eras",
+      "content": [
+        {
+          "text": "Enhanced Recovery After Surgery (ERAS)",
+          "bold": true
+        },
+        {
+          "text": " is a bundle of small steps, each of which removes one trigger. No single step does it: results improve as more of them are followed. The numbers below come from the ERAS Society colorectal guideline; other operations have their own versions."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mir-eras-tab",
+      "caption": "ERAS from clinic to ward",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Do",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-clinic",
+          "cells": [
+            "Clinic",
+            [
+              {
+                "text": "Explain the plan; stop smoking at least "
+              },
+              {
+                "text": "4 weeks",
+                "bold": true
+              },
+              {
+                "text": " before; treat anaemia, usually with iron; screen nutrition; exercise training for the frail"
+              }
+            ],
+            "Reserve before the hit"
+          ]
+        },
+        {
+          "id": "r-fast",
+          "cells": [
+            "Night before and morning",
+            [
+              {
+                "text": "Food until "
+              },
+              {
+                "text": "6 hours",
+                "bold": true
+              },
+              {
+                "text": ", clear fluids until "
+              },
+              {
+                "text": "2 hours",
+                "bold": true
+              },
+              {
+                "text": " before anaesthesia; carbohydrate drink; no long-acting sedative"
+              }
+            ],
+            "Less thirst, less insulin resistance"
+          ]
+        },
+        {
+          "id": "r-bowel",
+          "cells": [
+            "Bowel",
+            "No routine mechanical preparation for colonic surgery in the 2018 guideline; if it is used, add oral antibiotics",
+            "Less fluid loss"
+          ]
+        },
+        {
+          "id": "r-theatre",
+          "cells": [
+            "Theatre",
+            [
+              {
+                "text": "Minimal access surgery",
+                "bold": true
+              },
+              {
+                "text": ", antibiotic within 60 minutes of incision, warmth, short-acting drugs, nausea prevention, balanced fluid"
+              }
+            ],
+            "Smaller wound signal"
+          ]
+        },
+        {
+          "id": "r-pain",
+          "cells": [
+            "Pain",
+            "Paracetamol and an NSAID if safe; thoracic epidural for open surgery; spinal or abdominal wall block for laparoscopy; opioids as rescue",
+            "Blocks nerve signals, protects the gut"
+          ]
+        },
+        {
+          "id": "r-tubes",
+          "cells": [
+            "Tubes",
+            "No routine nasogastric tube or drain; urinary catheter out on day 1 to 3",
+            "Tubes keep patients in bed"
+          ]
+        },
+        {
+          "id": "r-after",
+          "cells": [
+            "Ward",
+            [
+              {
+                "text": "Drink and eat from the "
+              },
+              {
+                "text": "first day",
+                "bold": true
+              },
+              {
+                "text": ", out of bed on the day of surgery, stop IV fluid early, thromboprophylaxis"
+              }
+            ],
+            "Feeds gut and muscle"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mir-cho",
+      "content": [
+        {
+          "text": "A usual carbohydrate load is a 12.5% maltodextrin drink: "
+        },
+        {
+          "text": "800 mL the evening before and 400 mL two to three hours before",
+          "bold": true
+        },
+        {
+          "text": " anaesthesia. It moves the patient from fasted to fed and lowers insulin resistance. The benefit in complications is small. Do not give it with delayed gastric emptying or in an emergency; evidence in diabetes is thin."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mir-blunt",
+      "content": [
+        {
+          "text": "Which step reduces which signal? A "
+        },
+        {
+          "text": "thoracic epidural",
+          "bold": true
+        },
+        {
+          "text": " started before the incision and kept going blunts the cortisol, catecholamine and glucose rise after open surgery, but does little to cytokines, which reach the brain in the blood. "
+        },
+        {
+          "text": "Laparoscopy",
+          "bold": true
+        },
+        {
+          "text": " does the opposite: IL-6 and CRP rise less because there is less tissue injury, while cortisol changes less clearly. A single dose of dexamethasone (4 to 8 mg) prevents nausea and lowers CRP; it raises glucose briefly, and a single 8 mg dose did not increase wound infection in the PADDI trial."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mir-fluid",
+      "caption": "Fluid: neither dry nor drowned",
+      "rowHeaders": true,
+      "columns": [
+        "Error",
+        "What happens"
+      ],
+      "rows": [
+        {
+          "id": "r-wet",
+          "cells": [
+            "Too much",
+            "Bowel oedema, ileus, poor anastomotic healing, lung water. A weight gain above about 2.5 kg is a warning"
+          ]
+        },
+        {
+          "id": "r-dry",
+          "cells": [
+            "Too little",
+            "Kidney injury: in RELIEF a very restrictive plan after major abdominal surgery gave more of it, and no better disability-free survival"
+          ]
+        },
+        {
+          "id": "r-right",
+          "cells": [
+            "Aim",
+            "About 1 to 2 L positive at the end of major surgery; boluses guided by stroke volume in high-risk patients; a vasopressor for epidural hypotension in a well-filled patient"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mir-epidural",
+      "questionId": "q-mir-epidural"
+    },
+    {
+      "type": "text",
+      "id": "b-mir-nutr",
+      "content": [
+        {
+          "text": "Feeding cannot stop catabolism, but starvation speeds it up.",
+          "bold": true
+        },
+        {
+          "text": " Aim for 25 to 30 kcal/kg and about 1.5 g/kg of protein a day (ESPEN), by mouth first, then by tube, and by vein only if the gut fails. In the first days of critical illness start below target and build up. If the patient has lost more than 10% of weight in 6 months, feed for 7 to 14 days before major elective surgery. "
+        },
+        {
+          "text": "Walking and resistance exercise",
+          "bold": true
+        },
+        {
+          "text": " make the protein count."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mir-eras",
+      "questionId": "q-mir-eras"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-mir-notrec",
+      "title": "Day 3 after a bowel resection: the patient is not recovering",
+      "nodes": [
+        {
+          "id": "n-shock",
+          "text": "Tachycardic, hypotensive, confused or passing little urine?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Resuscitate, take cultures and lactate, start antibiotics, call a senior. Contrast CT if it will not delay theatre."
+            },
+            {
+              "label": "No",
+              "to": "n-crp"
+            }
+          ]
+        },
+        {
+          "id": "n-crp",
+          "text": "Is the CRP falling from its 48-hour peak?",
+          "branches": [
+            {
+              "label": "No: near 150 mg/L or more, or rising",
+              "outcome": "Leak or collection until shown otherwise. Examine, then contrast CT."
+            },
+            {
+              "label": "Yes",
+              "to": "n-simple"
+            }
+          ]
+        },
+        {
+          "id": "n-simple",
+          "text": "What is holding the patient back?",
+          "branches": [
+            {
+              "label": "Pain",
+              "outcome": "Add regional and non-opioid analgesia."
+            },
+            {
+              "label": "Vomiting, distension",
+              "outcome": "Ileus: check potassium and magnesium, cut opioids and excess fluid, tube only if vomiting."
+            },
+            {
+              "label": "Weakness, poor intake",
+              "outcome": "Supplements, protein, physiotherapy, stop the drip."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mir-india",
+      "content": [
+        {
+          "text": "Two things make the Indian surgical patient start with less reserve. "
+        },
+        {
+          "text": "Anaemia",
+          "bold": true
+        },
+        {
+          "text": " affects 57% of women aged 15 to 49 and 25% of men in the National Family Health Survey, and "
+        },
+        {
+          "text": "diabetes",
+          "bold": true
+        },
+        {
+          "text": " about 11% of adults, many of them undiagnosed. So check haemoglobin and HbA1c or glucose at the first clinic visit, not the evening before. ERAS does not need costly equipment: shorter fasting, warmth, early removal of tubes, paracetamol, a local anaesthetic block and a walk on day 0 are cheap. The commonest failure is a morning list that keeps a patient dry from the previous dinner until the afternoon."
+        }
+      ],
+      "sources": [
+        "National Family Health Survey 5 (2019 to 2021)",
+        "ICMR-INDIAB study (Lancet Diabetes Endocrinol 2023)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-mir-sum",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Nerves and cytokines both start the response; its size follows the size of the injury."
+        },
+        {
+          "id": "p2",
+          "text": [
+            {
+              "text": "Ebb",
+              "bold": true
+            },
+            {
+              "text": ": cold, low output, low metabolism, 24 to 48 hours. "
+            },
+            {
+              "text": "Flow",
+              "bold": true
+            },
+            {
+              "text": ": hot, high output, catabolic, about day 3 to 10. Then recovery."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "text": "Cortisol, glucagon and catecholamines rise; insulin is low, then high and ineffective."
+        },
+        {
+          "id": "p4",
+          "text": "CRP peaks at 48 hours. Still near 150 mg/L on days 3 to 5: look for a leak. Albumin is not a nutrition test."
+        },
+        {
+          "id": "p5",
+          "text": "1 g of nitrogen is 6.25 g of protein and about 30 g of muscle."
+        },
+        {
+          "id": "p6",
+          "text": "Insulin from 180 mg/dL, target about 140 to 180 mg/dL. Tight control kills."
+        },
+        {
+          "id": "p7",
+          "text": "ERAS: food to 6 hours, clear fluid to 2 hours, small wound, warmth, regional block, no needless tubes, food and walking from day 0 to 1."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mir-hormone",
+      "stem": "A fit 40-year-old has an open sigmoid colectomy. On the first evening glucose is 190 mg/dL and he has no diabetes. Which hormone pattern explains this best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low cortisol, low glucagon, high insulin"
+        },
+        {
+          "key": "B",
+          "text": "High cortisol, high glucagon, insulin that is low or not working"
+        },
+        {
+          "key": "C",
+          "text": "High T3 and high insulin sensitivity"
+        },
+        {
+          "key": "D",
+          "text": "High IGF-1 with low growth hormone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A rise in insulin is the usual reply to a high glucose.",
+          "C": "A fast pulse and warm skin suggest thyroid excess.",
+          "D": "Growth hormone does affect glucose."
+        },
+        "whyRight": "Surgery raises cortisol, catecholamines and glucagon. Insulin release is held down at first and later rises, but muscle and fat resist it. The liver keeps making glucose, so the level rises without diabetes.",
+        "memoryCues": [
+          "Everything that raises glucose goes up.",
+          "Insulin: low, then loud but ignored."
+        ],
+        "allOptions": {
+          "A": "This would lower glucose.",
+          "B": "Correct. Counter-regulatory hormones win.",
+          "C": "T3 falls after injury, and tissues become resistant to insulin.",
+          "D": "The reverse: growth hormone rises and IGF-1 falls."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Metabolic response to injury (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "endocrine"
+      ],
+      "teaches": [
+        "b-mir-hormones"
+      ]
+    },
+    {
+      "id": "q-mir-crp",
+      "stem": "A woman is on day 4 after an elective right hemicolectomy. She has mild distension, pulse 98, and temperature 37.6 °C. CRP was 160 mg/L on day 2 and is 210 mg/L today. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat CRP in 48 hours, as it always peaks late"
+        },
+        {
+          "key": "B",
+          "text": "Give albumin"
+        },
+        {
+          "key": "C",
+          "text": "Start oral antibiotics and discharge"
+        },
+        {
+          "key": "D",
+          "text": "Examine her carefully and arrange a contrast CT"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "CRP does rise after every operation.",
+          "B": "Albumin is probably low too.",
+          "C": "Infection is likely."
+        },
+        "whyRight": "CRP should fall after about 48 hours. A level near 150 mg/L or more on days 3 to 5, and above all a second rise, suggests an anastomotic leak or a collection, often before the abdomen shows it.",
+        "memoryCues": [
+          "Peak at 48, then down the gate.",
+          "CRP rising on day 4: think leak."
+        ],
+        "allOptions": {
+          "A": "The normal peak is at about 48 hours. A rise on day 4 is not normal.",
+          "B": "It treats a number and not the cause.",
+          "C": "This hides a leak. Find the source first.",
+          "D": "Correct. A leak or collection must be excluded."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Metabolic response to injury (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "crp",
+        "leak"
+      ],
+      "teaches": [
+        "b-mir-crp"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Two reasons for a high CRP",
+          "body": "The knife raises it, and infection raises it. Time tells them apart."
+        },
+        {
+          "kind": "concept",
+          "title": "The normal curve",
+          "body": "Up from 6 hours, peak at about 48 hours, then a steady fall."
+        },
+        {
+          "kind": "compare",
+          "title": "Two patients on day 4",
+          "body": "160 then 90 mg/L: recovering. 160 then 210 mg/L: something new."
+        },
+        {
+          "kind": "recap",
+          "title": "Back to her",
+          "body": "Hers rose. Look for the leak."
+        }
+      ]
+    },
+    {
+      "id": "q-mir-ebb",
+      "stem": "A man reaches intensive care 6 hours after a crush injury. He is pale, 35 °C, pulse 124, with low cardiac output, lactate 5 mmol/L and glucose 210 mg/dL. Which phase is he in, and what ends it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ebb; restoring volume, controlling bleeding and warming"
+        },
+        {
+          "key": "B",
+          "text": "Flow; high-protein feeding"
+        },
+        {
+          "key": "C",
+          "text": "Flow; a beta-blocker"
+        },
+        {
+          "key": "D",
+          "text": "Recovery; observation"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "High glucose is seen in flow as well.",
+          "C": "He has a tachycardia, and beta-blockers do blunt flow in burns.",
+          "D": "The bleeding may seem to be over."
+        },
+        "whyRight": "Cold skin, low output, low temperature and high lactate are the ebb phase. It lasts until perfusion is restored, so resuscitation is the treatment. Glucose is high in both phases, so it does not separate them.",
+        "memoryCues": [
+          "Ebb: empty and cold.",
+          "You end the ebb."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Flow is hot, with a high output. Feeding now does not restore perfusion.",
+          "C": "His pulse is keeping him alive. A beta-blocker could stop his heart.",
+          "D": "Recovery takes weeks to begin."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Metabolic response to injury (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "phases"
+      ],
+      "teaches": [
+        "b-mir-phase",
+        "b-mir-ebb"
+      ]
+    },
+    {
+      "id": "q-mir-nitrogen",
+      "stem": "A septic patient loses 16 g of nitrogen a day in urine and other losses, and receives 50 g of protein a day. What is the approximate daily nitrogen balance?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Minus 16 g"
+        },
+        {
+          "key": "B",
+          "text": "Plus 34 g"
+        },
+        {
+          "key": "C",
+          "text": "Minus 8 g"
+        },
+        {
+          "key": "D",
+          "text": "Zero"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "That is the loss in the question.",
+          "B": "50 minus 16 is 34.",
+          "D": "Feeding seems generous enough."
+        },
+        "whyRight": "Protein is about 16% nitrogen, so divide protein by 6.25. He receives 8 g of nitrogen and loses 16 g: a balance of minus 8 g, or about 240 g of wet muscle a day.",
+        "memoryCues": [
+          "Protein over 6.25 is nitrogen.",
+          "1 g N, 30 g of muscle."
+        ],
+        "allOptions": {
+          "A": "It ignores what he is given.",
+          "B": "This subtracts nitrogen from protein. Convert first.",
+          "C": "Correct. 50 divided by 6.25 is 8 g in, 16 g out.",
+          "D": "Intake is half the loss."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Metabolic response to injury (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "nitrogen"
+      ],
+      "teaches": [
+        "b-mir-n",
+        "b-mir-protein"
+      ]
+    },
+    {
+      "id": "q-mir-glucose",
+      "stem": "A ventilated patient after an emergency laparotomy has glucose readings of 196 and 204 mg/dL. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No insulin unless above 300 mg/dL"
+        },
+        {
+          "key": "B",
+          "text": "Start insulin and aim for about 140 to 180 mg/dL"
+        },
+        {
+          "key": "C",
+          "text": "Start insulin and aim for 80 to 110 mg/dL"
+        },
+        {
+          "key": "D",
+          "text": "Stop all feeding"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Stress hyperglycaemia was once seen as harmless.",
+          "C": "An early single-centre trial favoured tight control.",
+          "D": "Less glucose in should mean less in the blood."
+        },
+        "whyRight": "Insulin is started at 180 mg/dL or more. A moderate target gives most of the benefit without the hypoglycaemia that tight control brings.",
+        "memoryCues": [
+          "Start at 180, stay under 180, never chase 100."
+        ],
+        "allOptions": {
+          "A": "Untreated high glucose raises infection.",
+          "B": "Correct.",
+          "C": "NICE-SUGAR showed more deaths and more hypoglycaemia.",
+          "D": "Starvation adds to catabolism. Keep feeding and give insulin."
+        },
+        "references": [
+          {
+            "source": "NICE-SUGAR (N Engl J Med 2009)"
+          },
+          {
+            "source": "Surviving Sepsis Campaign 2026"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "glucose"
+      ],
+      "teaches": [
+        "b-mir-tight",
+        "b-mir-glucose"
+      ]
+    },
+    {
+      "id": "q-mir-second",
+      "stem": "A man with bilateral femoral fractures and a lung contusion has just been resuscitated. Lactate is 4.8 mmol/L and temperature 34.9 °C. Why are the femurs fixed externally today and nailed some days later?",
+      "options": [
+        {
+          "key": "A",
+          "text": "External fixation gives better union"
+        },
+        {
+          "key": "B",
+          "text": "Nails need a CT that is not available"
+        },
+        {
+          "key": "C",
+          "text": "He needs 7 days of antibiotics first"
+        },
+        {
+          "key": "D",
+          "text": "A long operation now is a second hit on a primed immune system"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is a definitive treatment for some open fractures.",
+          "B": "Planning is often the cause of delays.",
+          "C": "Infection worries every fracture surgeon."
+        },
+        "whyRight": "The first injury primes neutrophils and endothelium. Long surgery, blood loss and marrow fat in a cold, acidotic patient add a second hit and may cause lung and other organ failure. Damage control limits the first operation.",
+        "memoryCues": [
+          "Two hits hurt more than one."
+        ],
+        "allOptions": {
+          "A": "Nailing gives better union in the femur. The delay is about physiology.",
+          "B": "Imaging is not the reason.",
+          "C": "A closed fracture needs a single prophylactic dose.",
+          "D": "Correct. Short surgery first, definitive surgery once he is warm and clear of acidosis."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Metabolic response to injury (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "second-hit",
+        "damage-control"
+      ],
+      "teaches": [
+        "b-mir-second"
+      ]
+    },
+    {
+      "id": "q-mir-epidural",
+      "stem": "A thoracic epidural is started before an open gastrectomy and kept for 48 hours. What does it blunt best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The cortisol and glucose response"
+        },
+        {
+          "key": "B",
+          "text": "The IL-6 rise"
+        },
+        {
+          "key": "C",
+          "text": "The fall in albumin"
+        },
+        {
+          "key": "D",
+          "text": "Wound bacterial load"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "An epidural is often described as abolishing the stress response.",
+          "C": "Less stress should mean less loss.",
+          "D": "Better perfusion might help the wound."
+        },
+        "whyRight": "The wound signals by nerves and by cytokines. A block of the thoracic segments cuts the first, so cortisol, catecholamines, glucose and insulin resistance rise less. IL-6 depends on tissue damage and is reduced by smaller wounds.",
+        "memoryCues": [
+          "Epidural: nerves. Laparoscopy: cytokines."
+        ],
+        "allOptions": {
+          "A": "Correct. It blocks nerve signals from the wound.",
+          "B": "Cytokines reach the brain and liver through the blood, so a nerve block does little.",
+          "C": "That is mostly capillary leak, driven by inflammation.",
+          "D": "It has no direct effect on bacteria."
+        },
+        "references": [
+          {
+            "source": "ERAS Society guideline: elective colorectal surgery (2018; updated 2025)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "epidural",
+        "cytokines"
+      ],
+      "teaches": [
+        "b-mir-blunt",
+        "b-mir-two"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Two wires",
+          "body": "The wound has two ways to call for help: a telephone line and a letter."
+        },
+        {
+          "kind": "concept",
+          "title": "The telephone",
+          "body": "Pain fibres reach the hypothalamus at once. Local anaesthetic cuts the line."
+        },
+        {
+          "kind": "concept",
+          "title": "The letter",
+          "body": "IL-6 travels in the blood. Only less damage means fewer letters."
+        },
+        {
+          "kind": "recap",
+          "title": "So",
+          "body": "Block for cortisol. Smaller wound for IL-6."
+        }
+      ]
+    },
+    {
+      "id": "q-mir-eras",
+      "stem": "A healthy 52-year-old is booked for an elective laparoscopic colectomy at 10 am. Which order fits ERAS?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nil by mouth from midnight, IV fluids from 6 am"
+        },
+        {
+          "key": "B",
+          "text": "Normal breakfast at 8 am"
+        },
+        {
+          "key": "C",
+          "text": "Light meal until 4 am, clear carbohydrate drink finished by 8 am"
+        },
+        {
+          "key": "D",
+          "text": "Nasogastric tube and drain planned in advance"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This was the rule for decades.",
+          "B": "Early feeding is an ERAS idea.",
+          "D": "They seem to protect the join."
+        },
+        "whyRight": "With normal gastric emptying, solids are safe until 6 hours and clear fluids until 2 hours before anaesthesia. A carbohydrate drink in that window reduces thirst and insulin resistance.",
+        "memoryCues": [
+          "6 for solids, 2 for clear."
+        ],
+        "allOptions": {
+          "A": "It causes thirst and insulin resistance without making anaesthesia safer.",
+          "B": "Solids need 6 hours.",
+          "C": "Correct.",
+          "D": "Neither is routine. They slow recovery."
+        },
+        "references": [
+          {
+            "source": "ERAS Society guideline: elective colorectal surgery (2018; updated 2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "eras",
+        "fasting"
+      ],
+      "teaches": [
+        "b-mir-eras-tab",
+        "b-mir-cho"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-mir-signals",
+      "front": "Two signals that start the response to injury?",
+      "back": "Pain nerves to the hypothalamus, and cytokines from damaged tissue.",
+      "sourceBlockId": "b-mir-two",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mir-insulin",
+      "front": "Insulin after injury?",
+      "back": "Low in the ebb phase, high but ineffective in the flow phase.",
+      "sourceBlockId": "b-mir-hormones",
+      "kind": "manual",
+      "sourcePart": "r-ins"
+    },
+    {
+      "id": "c-mir-il6",
+      "front": "Which cytokine tracks the size of the injury?",
+      "back": "IL-6. It also drives acute-phase proteins.",
+      "sourceBlockId": "b-mir-cyto",
+      "kind": "manual",
+      "sourcePart": "r-il6"
+    },
+    {
+      "id": "c-mir-crpc",
+      "front": "When does CRP peak after uncomplicated surgery?",
+      "back": "At about 48 hours. Near 150 mg/L or more on days 3 to 5: look for a leak.",
+      "sourceBlockId": "b-mir-crp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mir-albumin",
+      "front": "Why does albumin fall on day 1?",
+      "back": "Capillary leak, dilution and changed liver priorities. Not starvation.",
+      "sourceBlockId": "b-mir-alb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mir-ebb",
+      "front": "Ebb phase in one line?",
+      "back": "First 24 to 48 hours: cold, low output, low metabolic rate.",
+      "sourceBlockId": "b-mir-phase",
+      "kind": "manual",
+      "sourcePart": "r-met"
+    },
+    {
+      "id": "c-mir-flow",
+      "front": "Flow phase in one line?",
+      "back": "About day 3 to 10: warm, high output, catabolic.",
+      "sourceBlockId": "b-mir-mn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mir-ree",
+      "front": "Rise in energy use after uncomplicated elective surgery?",
+      "back": "About 10%.",
+      "sourceBlockId": "b-mir-ree",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mir-nitro",
+      "front": "1 g of nitrogen equals?",
+      "back": "6.25 g of protein, about 30 g of wet muscle.",
+      "sourceBlockId": "b-mir-n",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mir-starv",
+      "front": "Main difference between starvation and injury?",
+      "back": "Starvation spares protein and slows metabolism. Injury does neither.",
+      "sourceBlockId": "b-mir-starve",
+      "kind": "manual",
+      "sourcePart": "r-prot"
+    },
+    {
+      "id": "c-mir-gluc",
+      "front": "When to start insulin in the critically ill, and the target?",
+      "back": "At 180 mg/dL or more; aim for about 140 to 180 mg/dL.",
+      "sourceBlockId": "b-mir-tight",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mir-sirsc",
+      "front": "SIRS criteria?",
+      "back": "Two of: temperature above 38 or below 36 °C, pulse above 90, breathing above 20, white cells above 12,000 or below 4,000/mm3.",
+      "sourceBlockId": "b-mir-sirs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mir-steroidc",
+      "front": "Steroid cover for major surgery in a patient on long-term prednisolone?",
+      "back": "Hydrocortisone 100 mg IV at induction, then 200 mg over 24 hours.",
+      "sourceBlockId": "b-mir-steroid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mir-fast",
+      "front": "ERAS fasting times?",
+      "back": "Solids 6 hours, clear fluids 2 hours.",
+      "sourceBlockId": "b-mir-eras-tab",
+      "kind": "manual",
+      "sourcePart": "r-fast"
+    },
+    {
+      "id": "c-mir-choc",
+      "front": "Carbohydrate drink volumes?",
+      "back": "800 mL the evening before, 400 mL two to three hours before anaesthesia (12.5%).",
+      "sourceBlockId": "b-mir-cho",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mir-epi",
+      "front": "Epidural or laparoscopy: which lowers cortisol, which lowers IL-6?",
+      "back": "Epidural lowers cortisol. Laparoscopy lowers IL-6.",
+      "sourceBlockId": "b-mir-blunt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mir-feed",
+      "front": "Energy and protein targets after major surgery?",
+      "back": "25 to 30 kcal/kg and about 1.5 g/kg of protein a day (ESPEN).",
+      "sourceBlockId": "b-mir-nutr",
+      "kind": "manual"
+    }
+  ]
+}

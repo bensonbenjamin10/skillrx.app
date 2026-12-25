@@ -1,0 +1,1943 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "endomca-hyperplasia-staging",
+    "title": "Endometrial hyperplasia and cancer: diagnosis, staging and treatment",
+    "book": "williams-gynecology-4e",
+    "chapter": 33,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Uterine cancer",
+      "Carcinoma endometrium",
+      "Corpus cancer",
+      "Atypical hyperplasia",
+      "EIN",
+      "FIGO 2023 endometrial staging",
+      "Lynch syndrome",
+      "POLE",
+      "Type 1 and type 2 endometrial cancer"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "FIGO staging of endometrial cancer (2023), with FIGO 2009",
+      "FIGO cancer report: cancer of the corpus uteri (2025 update)",
+      "ESGO/ESTRO/ESP guidelines: endometrial carcinoma (2025)",
+      "RCOG/BSGE Green-top 67: endometrial hyperplasia (2016)",
+      "ESGO/ESHRE/ESGE: fertility-sparing treatment of endometrial carcinoma (2023)",
+      "NCCN: uterine neoplasms",
+      "WHO classification of female genital tumours (2020)",
+      "ACOG 2026: evaluation of postmenopausal bleeding",
+      "Manchester International Consensus: gynaecological cancer in Lynch syndrome"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T15:45:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-eca-stage",
+    "q-eca-hyper"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-eca-hyper",
+      "level": 1,
+      "text": "Hyperplasia, and who gets cancer",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-eca-estrogen",
+      "content": [
+        {
+          "text": "Most endometrial cancer grows out of one problem: "
+        },
+        {
+          "text": "oestrogen without enough progesterone",
+          "bold": true
+        },
+        {
+          "text": ". The lining proliferates, turns into hyperplasia, then into atypical hyperplasia, and then into a low-grade endometrioid cancer that is usually found early because it bleeds. A smaller group arises in an older woman with a thin, atrophic lining. These are serous, clear cell and other high-grade cancers. They carry p53 faults, have little to do with oestrogen, and may have left the uterus when they are found. The old names for the two groups, type 1 and type 2, still explain the biology, but histology and molecular class now decide treatment."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-eca-risk",
+      "caption": "Who is at risk, and why",
+      "rowHeaders": true,
+      "columns": [
+        "Factor",
+        "Mechanism or size",
+        "What to do with it"
+      ],
+      "rows": [
+        {
+          "id": "r-obesity",
+          "cells": [
+            "Obesity, type 2 diabetes",
+            "Fat converts androgens to oestrogen. The risk rises steadily with BMI",
+            "The largest avoidable cause. Weight loss belongs in the plan"
+          ]
+        },
+        {
+          "id": "r-anov",
+          "cells": [
+            "PCOS and long anovulation",
+            "Years of oestrogen with no progesterone",
+            "Make sure she bleeds at least every 3 months, or give a progestogen or LNG-IUS"
+          ]
+        },
+        {
+          "id": "r-estro",
+          "cells": [
+            "Oestrogen-only HRT with a uterus; oestrogen-secreting tumour (granulosa cell)",
+            "Unopposed oestrogen",
+            "Always add a progestogen if she has a uterus"
+          ]
+        },
+        {
+          "id": "r-tam",
+          "cells": [
+            "Tamoxifen after the menopause",
+            "Blocks oestrogen in the breast, stimulates the endometrium: roughly 2 to 4 times the risk",
+            "No routine scans if she has no symptoms. Investigate any bleeding"
+          ]
+        },
+        {
+          "id": "r-repro",
+          "cells": [
+            "Never pregnant, early menarche, late menopause",
+            "More unopposed cycles",
+            "Raises suspicion, not a test by itself"
+          ]
+        },
+        {
+          "id": "r-lynch",
+          "cells": [
+            "Lynch syndrome",
+            "Faulty DNA mismatch repair",
+            "See the last section"
+          ]
+        },
+        {
+          "id": "r-protect",
+          "cells": [
+            "Combined pill, LNG-IUS, pregnancies",
+            "Progestogen effect",
+            [
+              {
+                "text": "They "
+              },
+              {
+                "text": "lower",
+                "bold": true
+              },
+              {
+                "text": " the risk; protection from the pill lasts for years after stopping"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-eca-hyper",
+      "caption": "Hyperplasia: one question, is there atypia? (WHO)",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Without atypia",
+        "Atypical hyperplasia, also called EIN"
+      ],
+      "rows": [
+        {
+          "id": "r-risk",
+          "cells": [
+            "Risk",
+            "Under 5 in 100 progress to cancer over 20 years; most regress",
+            "A cancer may already be present: up to about 4 in 10 hysterectomy specimens in some series"
+          ]
+        },
+        {
+          "id": "r-first",
+          "cells": [
+            "First choice",
+            "LNG-IUS (52 mg)",
+            "Total hysterectomy, minimally invasive, with no morcellation"
+          ]
+        },
+        {
+          "id": "r-second",
+          "cells": [
+            "Second choice",
+            "Continuous oral progestogen: medroxyprogesterone 10 to 20 mg a day, or norethisterone 10 to 15 mg a day. Cyclical courses regress fewer lesions",
+            "Progestogen only if she wants a pregnancy or cannot have surgery"
+          ]
+        },
+        {
+          "id": "r-adnexa",
+          "cells": [
+            "Tubes and ovaries",
+            "Not an issue",
+            "After the menopause remove both. Before it, remove the tubes and decide about the ovaries with her"
+          ]
+        },
+        {
+          "id": "r-follow",
+          "cells": [
+            "Biopsies",
+            "Every 6 months; treat for at least 6 months; discharge after two clear in a row if low risk. BMI 35 or more, or oral treatment: then once a year",
+            "Every 3 months until two in a row are clear, then every 6 to 12 months until she has a hysterectomy"
+          ]
+        },
+        {
+          "id": "r-surgery",
+          "cells": [
+            "When to operate",
+            "Progression to atypia, no regression after 12 months, relapse after treatment, or bleeding that persists",
+            "At diagnosis if family is complete; otherwise after childbearing"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-eca-trap-hyper",
+      "title": "Where people go wrong: old names, wrong operation",
+      "content": [
+        {
+          "text": "Reports still say simple or complex hyperplasia. The word that matters is "
+        },
+        {
+          "text": "atypia",
+          "bold": true
+        },
+        {
+          "text": "; ask the pathologist if the report leaves it out. Then avoid two operations. Endometrial ablation for hyperplasia hides the cavity in scar and makes later biopsies unreliable. A subtotal hysterectomy, or cutting up the uterus with a morcellator, can leave or spread a cancer that no one knew was there."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-eca-regress",
+      "content": [
+        {
+          "text": "In hyperplasia without atypia, remove the oestrogen source first. Stop unopposed HRT, look for an ovarian tumour if nothing else explains it, treat anovulation, and help with weight. "
+        },
+        {
+          "text": "Observation alone is allowed",
+          "bold": true
+        },
+        {
+          "text": " when the cause can be reversed, but progestogen regresses more lesions."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-eca-q-hyper",
+      "questionId": "q-eca-hyper"
+    },
+    {
+      "type": "heading",
+      "id": "h-eca-dx",
+      "level": 1,
+      "text": "Bleeding to diagnosis",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-eca-present",
+      "content": [
+        {
+          "text": "Nine in ten postmenopausal women with this cancer have bled.",
+          "bold": true
+        },
+        {
+          "text": " Turn it round, and about 1 in 10 women with postmenopausal bleeding have the cancer; atrophy is the usual cause, but cancer is excluded every time. Before the menopause the clue is irregular, prolonged or bleeding between periods, mostly with obesity or PCOS. Less often the first sign is a watery or pus-stained discharge, a uterus full of pus (pyometra), or atypical glandular cells on a cervical smear. A normal smear says nothing about the endometrium. Late disease causes pelvic pain, bloating, a cough or leg swelling."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-eca-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-exam",
+          "text": [
+            {
+              "text": "Examine:",
+              "bold": true
+            },
+            {
+              "text": " speculum and bimanual, to exclude a cervical or vaginal cause and to feel for a bulky or fixed uterus and an adnexal mass."
+            }
+          ]
+        },
+        {
+          "id": "i-scan",
+          "text": [
+            {
+              "text": "Transvaginal ultrasound:",
+              "bold": true
+            },
+            {
+              "text": " thickness, regularity, the ovaries. After the menopause, 4 mm or less makes cancer unlikely. A serous cancer can hide behind a thin line."
+            }
+          ]
+        },
+        {
+          "id": "i-biopsy",
+          "text": [
+            {
+              "text": "Office suction biopsy (Pipelle type):",
+              "bold": true
+            },
+            {
+              "text": " histology and grade. ACOG 2026 advises ultrasound and biopsy together for most women with postmenopausal bleeding."
+            }
+          ]
+        },
+        {
+          "id": "i-hyst",
+          "text": [
+            {
+              "text": "Hysteroscopy with directed biopsy:",
+              "bold": true
+            },
+            {
+              "text": " inadequate or benign sample with continuing bleeding, a focal lesion, or a stenosed cervix."
+            }
+          ]
+        },
+        {
+          "id": "i-ihc",
+          "text": [
+            {
+              "text": "On the biopsy itself:",
+              "bold": true
+            },
+            {
+              "text": " ask for MMR proteins, p53 and oestrogen receptor. POLE sequencing where it can be done and would change treatment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-eca-algo",
+      "title": "Postmenopausal bleeding",
+      "nodes": [
+        {
+          "id": "n1",
+          "text": "Speculum: is there a visible cervical, vaginal or vulval lesion?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Biopsy that lesion and stage it by its own system."
+            },
+            {
+              "label": "No",
+              "to": "n2"
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "text": "Transvaginal ultrasound with an office biopsy. What does the biopsy show?",
+          "branches": [
+            {
+              "label": "Cancer",
+              "to": "n4"
+            },
+            {
+              "label": "Atypical hyperplasia",
+              "outcome": "Expert pathology review, then total hysterectomy; progestogen only for fertility or if she is unfit."
+            },
+            {
+              "label": "Hyperplasia without atypia",
+              "outcome": "LNG-IUS, or a continuous oral progestogen, with a biopsy at 6 months."
+            },
+            {
+              "label": "Benign or insufficient",
+              "to": "n3"
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "text": "Has the bleeding stopped, with a fully seen lining of 4 mm or less and no strong risk factor?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat atrophy if present. Tell her to return with any further bleeding."
+            },
+            {
+              "label": "No",
+              "outcome": "Hysteroscopy with directed biopsy."
+            }
+          ]
+        },
+        {
+          "id": "n4",
+          "text": "Low-grade endometrioid on biopsy, or high-grade (grade 3, serous, clear cell, carcinosarcoma)?",
+          "branches": [
+            {
+              "label": "Low-grade",
+              "outcome": "Pelvic MRI or expert ultrasound for depth and cervix; chest X-ray; then surgery with sentinel nodes."
+            },
+            {
+              "label": "High-grade",
+              "outcome": "Add CT of chest, abdomen and pelvis (or PET-CT) for spread before surgery."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-eca-mri",
+      "kind": "scan",
+      "asset": {
+        "sha256": "157138e19ae1abba3149f62906be9e3ac08142da7cca1cbdfcee36131d9083e8",
+        "width": 785,
+        "height": 665
+      },
+      "alt": "Four pelvic MRI panels. The sagittal and axial T2 images show a grey mass filling the cavity of the uterus. The two contrast images show the bright line under the endometrium; in the last, a yellow outline traces it and breaks into dashes where the tumour interrupts it.",
+      "caption": "MRI of an endometrioid cancer in a 40-year-old. The mass fills the cavity (A, B). After contrast (C, D), the bright line beneath the lining is broken where the tumour enters the muscle: the dashed part of the yellow outline. An unbroken line argues against invasion.",
+      "source": {
+        "origin": "open-licence",
+        "title": "MRI of endometrioid carcinoma interrupting subendometrial enhancement (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13025262/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Cancers (Basel) 2026;18(6):1005, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-eca-q-biopsy",
+      "questionId": "q-eca-biopsy"
+    },
+    {
+      "type": "heading",
+      "id": "h-eca-stage",
+      "level": 1,
+      "text": "Staging and molecular class",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-eca-types",
+      "content": [
+        {
+          "text": "Two features set the scene before you stage. First, "
+        },
+        {
+          "text": "histological type",
+          "bold": true
+        },
+        {
+          "text": ". Non-aggressive means endometrioid grade 1 or 2. Aggressive means grade 3 endometrioid, serous, clear cell, undifferentiated, mixed, mesonephric-like and gastrointestinal mucinous types, and carcinosarcoma, which is a carcinoma that has changed and not a sarcoma. Second, "
+        },
+        {
+          "text": "lymphovascular space invasion (LVSI)",
+          "bold": true
+        },
+        {
+          "text": ". None or focal is one group. Substantial, 5 or more vessels in the WHO definition, is a strong warning of nodal spread and relapse."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-eca-figo",
+      "caption": "FIGO 2023 beside FIGO 2009",
+      "rowHeaders": true,
+      "columns": [
+        "2023 stage",
+        "What it means",
+        "Same tumour in 2009"
+      ],
+      "rows": [
+        {
+          "id": "r-ia",
+          "cells": [
+            "IA1, IA2, IA3",
+            [
+              {
+                "text": "IA1:",
+                "bold": true
+              },
+              {
+                "text": " non-aggressive type, in a polyp or confined to the endometrium. "
+              },
+              {
+                "text": "IA2:",
+                "bold": true
+              },
+              {
+                "text": " non-aggressive, under half the myometrium, no or focal LVSI. "
+              },
+              {
+                "text": "IA3:",
+                "bold": true
+              },
+              {
+                "text": " low-grade endometrioid in both uterus and one ovary, with limits (below)"
+              }
+            ],
+            "IA, IA, and IIIA for the ovary"
+          ]
+        },
+        {
+          "id": "r-ib",
+          "cells": [
+            "IB",
+            "Non-aggressive, half the myometrium or more, no or focal LVSI",
+            "IB"
+          ]
+        },
+        {
+          "id": "r-ic",
+          "cells": [
+            "IC",
+            "Aggressive type confined to a polyp or the endometrium",
+            "IA"
+          ]
+        },
+        {
+          "id": "r-iia",
+          "cells": [
+            "IIA",
+            "Non-aggressive, invades the cervical stroma",
+            "II"
+          ]
+        },
+        {
+          "id": "r-iib",
+          "cells": [
+            "IIB",
+            "Non-aggressive with substantial LVSI",
+            "IA or IB: LVSI did not count"
+          ]
+        },
+        {
+          "id": "r-iic",
+          "cells": [
+            "IIC",
+            [
+              {
+                "text": "Aggressive type with "
+              },
+              {
+                "text": "any",
+                "bold": true
+              },
+              {
+                "text": " myometrial invasion"
+              }
+            ],
+            "IA or IB; II if it was in the cervical stroma"
+          ]
+        },
+        {
+          "id": "r-iiia",
+          "cells": [
+            "IIIA",
+            [
+              {
+                "text": "IIIA1:",
+                "bold": true
+              },
+              {
+                "text": " ovary or tube (unless IA3). "
+              },
+              {
+                "text": "IIIA2:",
+                "bold": true
+              },
+              {
+                "text": " uterine serosa"
+              }
+            ],
+            "IIIA"
+          ]
+        },
+        {
+          "id": "r-iiib",
+          "cells": [
+            "IIIB",
+            [
+              {
+                "text": "IIIB1:",
+                "bold": true
+              },
+              {
+                "text": " vagina or parametria. "
+              },
+              {
+                "text": "IIIB2:",
+                "bold": true
+              },
+              {
+                "text": " pelvic peritoneum"
+              }
+            ],
+            "IIIB; pelvic peritoneum was IVB"
+          ]
+        },
+        {
+          "id": "r-iiic",
+          "cells": [
+            "IIIC",
+            [
+              {
+                "text": "IIIC1:",
+                "bold": true
+              },
+              {
+                "text": " pelvic nodes. "
+              },
+              {
+                "text": "IIIC2:",
+                "bold": true
+              },
+              {
+                "text": " para-aortic nodes, up to the renal vessels. Add i for micrometastasis (over 0.2 to 2 mm), ii for macrometastasis"
+              }
+            ],
+            "IIIC1, IIIC2"
+          ]
+        },
+        {
+          "id": "r-iv",
+          "cells": [
+            "IVA, IVB, IVC",
+            [
+              {
+                "text": "IVA:",
+                "bold": true
+              },
+              {
+                "text": " bladder or bowel mucosa. "
+              },
+              {
+                "text": "IVB:",
+                "bold": true
+              },
+              {
+                "text": " peritoneum beyond the pelvis. "
+              },
+              {
+                "text": "IVC:",
+                "bold": true
+              },
+              {
+                "text": " distant, including lung, liver, bone, and nodes above the renal vessels or outside the abdomen"
+              }
+            ],
+            "IVA; the rest IVB"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-eca-ia3",
+      "content": [
+        {
+          "text": "IA3 is an exception for a good tumour.",
+          "bold": true
+        },
+        {
+          "text": " It needs low-grade endometrioid cancer in both sites, under half the myometrium, no substantial LVSI, and one ovary with an intact capsule. Miss any of these and it is IIIA1. Isolated tumour cells of 0.2 mm or less in a node do not make stage IIIC."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-eca-q-stage",
+      "questionId": "q-eca-stage"
+    },
+    {
+      "type": "table",
+      "id": "b-eca-mol",
+      "caption": "The four molecular classes, tested in this order",
+      "rowHeaders": true,
+      "columns": [
+        "Class",
+        "Test and share",
+        "Behaviour",
+        "What it changes"
+      ],
+      "rows": [
+        {
+          "id": "r-pole",
+          "cells": [
+            "POLEmut",
+            "Sequencing of the POLE exonuclease domain; roughly 5 to 10 in 100",
+            "Excellent, even when it looks high-grade",
+            [
+              {
+                "text": "Stage I or II becomes "
+              },
+              {
+                "text": "IAm-POLEmut",
+                "bold": true
+              },
+              {
+                "text": ": no adjuvant treatment"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mmrd",
+          "cells": [
+            "MMRd",
+            "Loss of MLH1, PMS2, MSH2 or MSH6 on staining; 25 to 30 in 100",
+            "Intermediate. Adding chemotherapy to radiotherapy did not help in PORTEC-3",
+            "Lynch testing. Checkpoint inhibitors work best here"
+          ]
+        },
+        {
+          "id": "r-p53",
+          "cells": [
+            "p53abn",
+            "Abnormal p53 stain, with the two above excluded",
+            "Worst; most serous cancers",
+            [
+              {
+                "text": "With any myometrial invasion becomes "
+              },
+              {
+                "text": "IICm-p53abn",
+                "bold": true
+              },
+              {
+                "text": ": chemotherapy and radiotherapy. Test HER2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nsmp",
+          "cells": [
+            "NSMP (no specific profile)",
+            "None of the above; the commonest class",
+            "Good if low-grade and oestrogen receptor positive; poor if receptor negative or high-grade",
+            "Oestrogen receptor now splits this class (ESGO 2025)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-eca-trap-mol",
+      "title": "Where people go wrong: p53 read alone",
+      "content": [
+        {
+          "text": "About 3 to 6 in 100 tumours have two classifiers. A POLE-mutated or MMR-deficient tumour may also stain abnormal for p53, as a passenger. It behaves like its first class, so it is "
+        },
+        {
+          "text": "classed as POLEmut or MMRd, not as p53abn",
+          "bold": true
+        },
+        {
+          "text": ". If POLE was not tested, say so in the report and do not assume it. The molecular stage changes only stages I and II; in III and IV the class is recorded but the stage stays."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-eca-india",
+      "content": [
+        {
+          "text": "FIGO 2023 with molecular class needs POLE sequencing, which many Indian centres cannot get. "
+        },
+        {
+          "text": "MMR and p53 staining cost little and can be done in most referral laboratories",
+          "bold": true
+        },
+        {
+          "text": ", so ask for them on every case and send for POLE when a high-grade early tumour might be spared chemotherapy. Record both the 2009 and the 2023 stage, because most trials that guide treatment used 2009. Case numbers in India have climbed steadily since 1990, with obesity and diabetes behind much of the rise. FOGSI advises sampling for abnormal bleeding from the age of 40. In a woman with pus in the uterus or a thickened lining and a benign report, remember tuberculous endometritis as well as cancer."
+        }
+      ],
+      "sources": [
+        "National Cancer Grid (India) guidelines: gynaecological cancers",
+        "FOGSI Good Clinical Practice Recommendations on AUB"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-eca-q-p53",
+      "questionId": "q-eca-p53"
+    },
+    {
+      "type": "heading",
+      "id": "h-eca-surgery",
+      "level": 1,
+      "text": "Surgery, nodes and adjuvant treatment",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-eca-op",
+      "content": [
+        {
+          "text": "The standard is "
+        },
+        {
+          "text": "total hysterectomy with removal of both tubes and ovaries, by laparoscopy or robot",
+          "bold": true
+        },
+        {
+          "text": ". In GOG LAP2 and in LACE, keyhole surgery gave the same survival as open surgery with fewer complications and a shorter stay. This is the opposite of cervical cancer, where LACC showed that minimally invasive radical hysterectomy costs lives. The uterus must come out whole. Do not perforate it, do not morcellate, and change to open surgery if it will not fit. Ovaries may be kept in a premenopausal woman with a low-grade tumour, under half the myometrium, normal-looking ovaries and no Lynch or BRCA variant; take the tubes. Radical hysterectomy is not needed for cervical stromal invasion if clear margins can be had without it."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-eca-op-steps",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "style": "number",
+      "items": [
+        {
+          "id": "i-open",
+          "text": "Enter and inspect the whole abdomen: diaphragm, liver, omentum, bowel, both ovaries. Biopsy anything abnormal. Washings are optional and no longer change the stage."
+        },
+        {
+          "id": "i-inject",
+          "text": "Before any uterine manipulator goes in, inject indocyanine green into the cervix at 3 and 9 o'clock, superficial and deep."
+        },
+        {
+          "id": "i-map",
+          "text": "Open the pelvic side walls and follow the green channels to the first node on each side. The usual sites are medial to the external iliac vessels and the obturator fossa; a few drain to the presacral area."
+        },
+        {
+          "id": "i-danger",
+          "text": "At risk here: obturator nerve (weak thigh adduction), genitofemoral nerve, external iliac vein, ureter."
+        },
+        {
+          "id": "i-seal",
+          "text": "Seal the tubes early to stop spill, then complete the hysterectomy. The ureter passes under the uterine artery about 1.5 to 2 cm lateral to the cervix."
+        },
+        {
+          "id": "i-out",
+          "text": "Remove the uterus intact through the vagina, in a bag if it is large."
+        },
+        {
+          "id": "i-oment",
+          "text": "Serous, carcinosarcoma or undifferentiated: add an infracolic omentectomy. Advanced disease: remove all visible tumour if possible."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-eca-nodes",
+      "caption": "What to do with the nodes",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Node surgery"
+      ],
+      "rows": [
+        {
+          "id": "r-low",
+          "cells": [
+            "Grade 1 or 2, under half the myometrium, looks confined",
+            "Sentinel mapping, or none. Full lymphadenectomy gives no survival gain and causes lymphoedema"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            "Deep invasion, high grade or p53abn, looks confined",
+            "Sentinel mapping with ultrastaging is accepted instead of full dissection"
+          ]
+        },
+        {
+          "id": "r-fail",
+          "cells": [
+            "No node found on one side",
+            [
+              {
+                "text": "Re-inject. If it still fails, dissect "
+              },
+              {
+                "text": "that side only",
+                "bold": true
+              },
+              {
+                "text": ", in higher-risk tumours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bulky",
+          "cells": [
+            "Enlarged node",
+            "Remove it whatever the mapping shows. Do not strip the whole chain to look for more"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-eca-fires",
+      "content": [
+        {
+          "text": "In the FIRES trial, sentinel mapping found nodal disease with a "
+        },
+        {
+          "text": "sensitivity of 97.2% and a negative predictive value of 99.6%",
+          "bold": true
+        },
+        {
+          "text": ". It counts only if you map, and ultrastaging (thin sections with cytokeratin staining) is what finds the small deposits."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-eca-q-sentinel",
+      "questionId": "q-eca-sentinel"
+    },
+    {
+      "type": "table",
+      "id": "b-eca-adj",
+      "caption": "Adjuvant treatment by risk group (ESGO/ESTRO/ESP 2025, simplified)",
+      "rowHeaders": true,
+      "columns": [
+        "Risk group",
+        "Who",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-low",
+          "cells": [
+            "Low",
+            [
+              {
+                "text": "IA low-grade that is MMRd, or NSMP receptor-positive; "
+              },
+              {
+                "text": "any stage I or II POLEmut",
+                "bold": true
+              }
+            ],
+            "None"
+          ]
+        },
+        {
+          "id": "r-int",
+          "cells": [
+            "Intermediate",
+            "IB low-grade MMRd or NSMP receptor-positive; IIA NSMP receptor-positive; IIC MMRd without cervical spread or substantial LVSI",
+            "Vaginal brachytherapy. Leaving it out is an option, mainly under 60 years"
+          ]
+        },
+        {
+          "id": "r-hi",
+          "cells": [
+            "High-intermediate",
+            "IIA MMRd; IIB (substantial LVSI) MMRd or NSMP receptor-positive; IIC MMRd with cervical spread or substantial LVSI",
+            "Pelvic external beam radiotherapy. Brachytherapy alone is an option when nodes are clear"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            "High",
+            [
+              {
+                "text": "p53abn with any myometrial invasion",
+                "bold": true
+              },
+              {
+                "text": "; NSMP that is receptor-negative or high-grade, with invasion; stage III and IVA (POLEmut: uncertain)"
+              }
+            ],
+            "Radiotherapy with chemotherapy. Consider adding a checkpoint inhibitor in stage III to IVA MMRd"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-eca-portec",
+      "content": [
+        {
+          "text": "PORTEC-3",
+          "bold": true
+        },
+        {
+          "text": " is the trial behind the last row. It gave pelvic radiotherapy with two cycles of cisplatin, then four of carboplatin and paclitaxel, against radiotherapy alone in high-risk disease. In the p53abn group, 5-year recurrence-free survival was 59% with chemotherapy and 36% without. POLEmut did well in both arms, and MMRd gained nothing from chemotherapy. The 10-year results say the same. If molecular testing is not available, use grade, depth, LVSI and stage, and accept that some women will be overtreated."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-eca-q-adjuvant",
+      "questionId": "q-eca-adjuvant"
+    },
+    {
+      "type": "heading",
+      "id": "h-eca-beyond",
+      "level": 1,
+      "text": "Fertility, Lynch, advanced disease and follow-up",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-eca-fert",
+      "caption": "Keeping the uterus: who, how, how long (ESGO/ESHRE/ESGE 2023)",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Rule"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "Who qualifies",
+            [
+              {
+                "text": "Strong wish for pregnancy; "
+              },
+              {
+                "text": "atypical hyperplasia or grade 1 endometrioid cancer confined to the endometrium",
+                "bold": true
+              },
+              {
+                "text": " on MRI or expert ultrasound; no spread. Grade 2, or 1 to 2 mm of invasion, only case by case"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-first",
+          "cells": [
+            "Before starting",
+            "Hysteroscopic biopsy, expert pathology, molecular class, fertility assessment, weight plan. Exclude pregnancy, clots and breast cancer. Tell her this is not the standard treatment"
+          ]
+        },
+        {
+          "id": "r-drug",
+          "cells": [
+            "Treatment",
+            "Hysteroscopic resection of the lesion, then megestrol 160 to 320 mg a day or medroxyprogesterone 400 to 600 mg a day by mouth, or an LNG-IUS, or both"
+          ]
+        },
+        {
+          "id": "r-check",
+          "cells": [
+            "Check",
+            "Hysteroscopic biopsy every 3 to 6 months, with the LNG-IUS left in place"
+          ]
+        },
+        {
+          "id": "r-goal",
+          "cells": [
+            "Goal",
+            "Two clear biopsies at least 3 months apart, usually within 6 to 12 months and never beyond 15. About 3 in 4 respond"
+          ]
+        },
+        {
+          "id": "r-stop",
+          "cells": [
+            "Stop and operate",
+            "Progression, no response, or childbearing complete. Relapse is common, so conceive soon, with IVF if needed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-eca-lynch",
+      "content": [
+        {
+          "text": "Every endometrial cancer should have MMR staining, at any age.",
+          "bold": true
+        },
+        {
+          "text": " Loss of MSH2 or MSH6 leads straight to germline testing. Loss of MLH1 with PMS2 is usually an acquired silencing of the gene, so test the tumour for MLH1 promoter methylation first; if there is none, test the germline. By 75 years the risk of endometrial or ovarian cancer is about 43% with an MLH1 variant, 53% with MSH2, 50% with MSH6 and 23% with PMS2 (Prospective Lynch Syndrome Database). Offer hysterectomy with removal of tubes and ovaries once her family is complete, from 35 to 40 years for MLH1, MSH2 and MSH6 (Manchester consensus). For PMS2 the evidence is too weak for a strong recommendation, so decide with her. Give HRT until the usual age of menopause. Until then, teach her to report bleeding. Yearly scan and biopsy from 35 is offered in many clinics, but no trial shows that it saves lives. Her relatives need testing, and all carriers need colonoscopy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-eca-adv",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "caption": "Advanced and recurrent disease",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "First choice"
+      ],
+      "rows": [
+        {
+          "id": "r-vault",
+          "cells": [
+            "Relapse at the vaginal vault only, no earlier radiotherapy",
+            "Radical radiotherapy, with intent to cure. Local control is around 9 in 10 in salvage series"
+          ]
+        },
+        {
+          "id": "r-dmmr",
+          "cells": [
+            "Stage III to IV or relapse, MMRd",
+            [
+              {
+                "text": "Carboplatin (AUC 5) and paclitaxel (175 mg/m2) with "
+              },
+              {
+                "text": "dostarlimab",
+                "bold": true
+              },
+              {
+                "text": " (500 mg every 3 weeks for 6 doses, then 1,000 mg every 6 weeks) or pembrolizumab. In RUBY the risk of progression fell by about 70%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pmmr",
+          "cells": [
+            "Stage III to IV or relapse, MMR intact",
+            "The same chemotherapy; adding a checkpoint inhibitor gives a smaller gain. Add trastuzumab for HER2-positive serous cancer or carcinosarcoma"
+          ]
+        },
+        {
+          "id": "r-second",
+          "cells": [
+            "Progress after platinum, no earlier checkpoint inhibitor",
+            "MMRd: pembrolizumab or dostarlimab alone. MMR intact: lenvatinib with pembrolizumab"
+          ]
+        },
+        {
+          "id": "r-hormone",
+          "cells": [
+            "Slow-growing, low-grade, receptor-positive; or too frail for chemotherapy",
+            "Megestrol 160 mg a day or medroxyprogesterone 200 mg a day by mouth; letrozole 2.5 mg a day is another option"
+          ]
+        },
+        {
+          "id": "r-bleed",
+          "cells": [
+            "Unfit for surgery, bleeding",
+            "Radiotherapy, or an LNG-IUS for a low-grade early tumour"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-eca-follow",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-visit",
+          "text": [
+            {
+              "text": "Visits:",
+              "bold": true
+            },
+            {
+              "text": " every 3 to 6 months for 2 to 3 years, then every 6 to 12 months to 5 years. Low-risk women can be seen less often or call when they need to."
+            }
+          ]
+        },
+        {
+          "id": "i-do",
+          "text": [
+            {
+              "text": "At each visit:",
+              "bold": true
+            },
+            {
+              "text": " ask about bleeding, pain, cough and leg swelling; speculum and pelvic examination. Most relapses come in the first 3 years."
+            }
+          ]
+        },
+        {
+          "id": "i-dont",
+          "text": [
+            {
+              "text": "Do not",
+              "bold": true
+            },
+            {
+              "text": " do vault smears or routine CT in a well woman."
+            }
+          ]
+        },
+        {
+          "id": "i-life",
+          "text": [
+            {
+              "text": "What usually kills a woman cured of stage I disease is heart disease.",
+              "bold": true
+            },
+            {
+              "text": " Treat weight, blood pressure and glucose."
+            }
+          ]
+        },
+        {
+          "id": "i-hrt",
+          "text": [
+            {
+              "text": "HRT",
+              "bold": true
+            },
+            {
+              "text": " may be considered after surgery for low-grade, low-risk disease, by shared decision."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-eca-q-lynch",
+      "questionId": "q-eca-lynch"
+    },
+    {
+      "type": "summary",
+      "id": "b-eca-sum",
+      "points": [
+        {
+          "id": "p-atypia",
+          "text": "Hyperplasia without atypia: LNG-IUS, biopsy every 6 months. With atypia: total hysterectomy, because cancer may already be there."
+        },
+        {
+          "id": "p-pmb",
+          "text": "Postmenopausal bleeding is cancer until excluded: ultrasound with biopsy, then hysteroscopy if the answer is unclear or bleeding continues."
+        },
+        {
+          "id": "p-stage",
+          "text": "FIGO 2023 adds type, LVSI and molecular class: aggressive type with any invasion is IIC, substantial LVSI is IIB, POLEmut is IAm, invasive p53abn is IICm."
+        },
+        {
+          "id": "p-op",
+          "text": "Minimally invasive total hysterectomy with both tubes and ovaries, uterus intact, sentinel nodes with ultrastaging."
+        },
+        {
+          "id": "p-adj",
+          "text": "Low risk: nothing. Intermediate: vaginal brachytherapy. High-intermediate: pelvic radiotherapy. High: chemotherapy with radiotherapy."
+        },
+        {
+          "id": "p-fert",
+          "text": "Fertility sparing: grade 1, endometrium only. Resect, progestogen, two clear biopsies 3 months apart, then conceive soon."
+        },
+        {
+          "id": "p-mmr",
+          "text": "MMR staining for all: it finds Lynch families and the tumours that respond to immunotherapy."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-eca-hyper",
+      "stem": [
+        {
+          "text": "A 51-year-old with heavy irregular bleeding has a BMI of 37. Biopsy: hyperplasia without atypia. What is the best treatment?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Endometrial ablation"
+        },
+        {
+          "key": "B",
+          "text": "Total hysterectomy with both tubes and ovaries"
+        },
+        {
+          "key": "C",
+          "text": "LNG-IUS, with a repeat biopsy at 6 months"
+        },
+        {
+          "key": "D",
+          "text": "Norethisterone from day 15 to day 25 of each cycle"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It treats heavy bleeding, and she is near the menopause.",
+          "B": "Hysterectomy is right for atypia, and the word hyperplasia sounds like cancer.",
+          "D": "A progestogen is the right idea; the schedule is wrong."
+        },
+        "whyRight": [
+          {
+            "text": "Fewer than 5 in 100 progress over 20 years, so she does not need surgery first. "
+          },
+          {
+            "text": "The LNG-IUS regresses more lesions than tablets",
+            "bold": true
+          },
+          {
+            "text": " and controls bleeding. RCOG advises at least 6 months of treatment with a biopsy every 6 months."
+          }
+        ],
+        "memoryCues": [
+          "No atypia: device. Atypia: hysterectomy.",
+          "Continuous, not cyclical."
+        ],
+        "allOptions": {
+          "A": "Contraindicated: it scars the cavity and hides later cancer.",
+          "B": "For atypia, progression, or failure after 12 months.",
+          "C": "Correct: first choice, and it treats the bleeding too.",
+          "D": "Cyclical courses regress fewer lesions; oral treatment must be continuous."
+        },
+        "references": [
+          {
+            "source": "RCOG/BSGE Green-top 67: endometrial hyperplasia (2016)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "Hyperplasia"
+      ],
+      "teaches": [
+        "b-eca-hyper"
+      ]
+    },
+    {
+      "id": "q-eca-biopsy",
+      "stem": [
+        {
+          "text": "A 63-year-old has bled twice in 2 months. The endometrium measures 7 mm and an office biopsy reports \"insufficient tissue\". What next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Hysteroscopy with directed biopsy"
+        },
+        {
+          "key": "B",
+          "text": "Reassure: insufficient tissue means atrophy"
+        },
+        {
+          "key": "C",
+          "text": "Vaginal oestrogen for 3 months, then rescan"
+        },
+        {
+          "key": "D",
+          "text": "Total hysterectomy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Atrophy is the commonest cause of postmenopausal bleeding and gives scanty samples.",
+          "C": "Atrophy is common and this treats it.",
+          "D": "It would settle the question in one step."
+        },
+        "whyRight": [
+          {
+            "text": "An insufficient sample is "
+          },
+          {
+            "text": "not a negative result",
+            "bold": true
+          },
+          {
+            "text": " when the lining is over 4 mm and she keeps bleeding. A polyp or focal cancer needs to be seen and sampled."
+          }
+        ],
+        "memoryCues": [
+          "Insufficient is not benign.",
+          "Still bleeding: look inside."
+        ],
+        "allOptions": {
+          "A": "Correct: sees the cavity and samples the lesion.",
+          "B": "Safe only with a fully seen lining of 4 mm or less and no more bleeding.",
+          "C": "Delays the diagnosis.",
+          "D": "No operation for cancer without histology; the plan depends on it."
+        },
+        "references": [
+          {
+            "source": "ACOG 2026: evaluation of postmenopausal bleeding"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "Postmenopausal bleeding"
+      ],
+      "teaches": [
+        "b-eca-steps",
+        "b-eca-algo"
+      ]
+    },
+    {
+      "id": "q-eca-stage",
+      "stem": [
+        {
+          "text": "Hysterectomy shows a serous carcinoma invading 2 mm of a 15 mm myometrium. LVSI is absent and the nodes are clear. What is the stage in FIGO 2009 and in FIGO 2023?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "IA in both"
+        },
+        {
+          "key": "B",
+          "text": "IB, then IC"
+        },
+        {
+          "key": "C",
+          "text": "IA, then IIB"
+        },
+        {
+          "key": "D",
+          "text": "IA, then IIC"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Less than half the myometrium was IA, and the depth has not changed.",
+          "B": "IC is the new stage for aggressive types.",
+          "C": "Stage II is right, and B follows from the old letter."
+        },
+        "whyRight": [
+          {
+            "text": "FIGO 2023 puts "
+          },
+          {
+            "text": "any aggressive type with any myometrial invasion in IIC",
+            "bold": true
+          },
+          {
+            "text": ". In 2009 only depth counted, so the same tumour was IA."
+          }
+        ],
+        "memoryCues": [
+          "Aggressive and invading: IIC.",
+          "Aggressive but still in the lining: IC."
+        ],
+        "allOptions": {
+          "A": "True only for 2009.",
+          "B": "It invades less than half, so not IB in 2009; and IC needs no invasion at all.",
+          "C": "IIB is substantial LVSI in a non-aggressive type.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "FIGO staging of endometrial cancer (2023)"
+          },
+          {
+            "source": "Williams Gynecology 4e, Endometrial Cancer (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "FIGO 2023"
+      ],
+      "teaches": [
+        "b-eca-figo",
+        "b-eca-types"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "What changed?",
+          "body": "FIGO 2009 asked how far. FIGO 2023 asks how far and how bad."
+        },
+        {
+          "kind": "concept",
+          "title": "Bad means two things",
+          "body": "An aggressive histological type, or substantial LVSI. Either can lift a uterus-confined tumour to stage II."
+        },
+        {
+          "kind": "compare",
+          "title": "IC against IIC",
+          "body": "Aggressive type in the endometrium or a polyp only: IC. As soon as it touches muscle: IIC."
+        },
+        {
+          "kind": "case",
+          "title": "Try it",
+          "body": "Grade 1 endometrioid, 30% invasion, 7 vessels with tumour. LVSI is substantial, so this is IIB, not IA2."
+        },
+        {
+          "kind": "recap",
+          "title": "One line",
+          "body": "A = stroma of the cervix, B = blood and lymph vessels, C = cell type."
+        }
+      ]
+    },
+    {
+      "id": "q-eca-p53",
+      "stem": [
+        {
+          "text": "A grade 3 endometrioid cancer invades 40% of the myometrium; nodes are clear. POLE sequencing shows a pathogenic mutation, and p53 staining is abnormal. What follows?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Class p53abn: chemotherapy and pelvic radiotherapy"
+        },
+        {
+          "key": "B",
+          "text": "Class POLEmut, stage IAm-POLEmut: no adjuvant treatment"
+        },
+        {
+          "key": "C",
+          "text": "Class NSMP: decide by oestrogen receptor"
+        },
+        {
+          "key": "D",
+          "text": "Pembrolizumab for 2 years"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Abnormal p53 and grade 3 both suggest the worst group.",
+          "C": "Two conflicting markers feel like no specific profile.",
+          "D": "POLE tumours carry many mutations, which suggests immunotherapy."
+        },
+        "whyRight": [
+          {
+            "text": "With two classifiers, "
+          },
+          {
+            "text": "POLEmut takes priority",
+            "bold": true
+          },
+          {
+            "text": "; the p53 change is a passenger. Outcome is excellent, and stage I to II POLEmut is low risk with no adjuvant treatment."
+          }
+        ],
+        "memoryCues": [
+          "Order: POLE, MMR, p53, then the rest.",
+          "POLE forgives grade 3."
+        ],
+        "allOptions": {
+          "A": "Right only if POLE and MMR were normal.",
+          "B": "Correct.",
+          "C": "NSMP needs all tests to be negative.",
+          "D": "Used in advanced or recurrent disease, not in early POLEmut."
+        },
+        "references": [
+          {
+            "source": "ESGO/ESTRO/ESP guidelines: endometrial carcinoma (2025)"
+          },
+          {
+            "source": "FIGO staging of endometrial cancer (2023)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "Molecular class"
+      ],
+      "teaches": [
+        "b-eca-mol",
+        "b-eca-trap-mol"
+      ]
+    },
+    {
+      "id": "q-eca-sentinel",
+      "stem": [
+        {
+          "text": "During sentinel mapping for a grade 3 cancer confined to the uterus, a green node is found on the right. The left side fails to map, even after re-injection. What do you do?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Accept the right node as representative"
+        },
+        {
+          "key": "B",
+          "text": "Full pelvic and para-aortic dissection on both sides"
+        },
+        {
+          "key": "C",
+          "text": "Left pelvic lymphadenectomy only"
+        },
+        {
+          "key": "D",
+          "text": "Close, and give pelvic radiotherapy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The uterus is a midline organ, so one side feels enough.",
+          "B": "High grade suggests that more nodes are better.",
+          "D": "Radiotherapy would treat any hidden node."
+        },
+        "whyRight": [
+          {
+            "text": "Each side drains on its own. In a higher-risk tumour the rule is a "
+          },
+          {
+            "text": "side-specific dissection",
+            "bold": true
+          },
+          {
+            "text": " of the side that did not map; the mapped side is spared lymphoedema."
+          }
+        ],
+        "memoryCues": [
+          "Map each side or dissect that side.",
+          "Re-inject first."
+        ],
+        "allOptions": {
+          "A": "A negative right node says nothing about the left.",
+          "B": "Adds harm on the right for no benefit.",
+          "C": "Correct.",
+          "D": "Treats without staging, and may be too much or too little."
+        },
+        "references": [
+          {
+            "source": "ESGO/ESTRO/ESP guidelines: endometrial carcinoma (2025)"
+          },
+          {
+            "source": "FIRES trial"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Sentinel node"
+      ],
+      "teaches": [
+        "b-eca-nodes",
+        "b-eca-op-steps"
+      ]
+    },
+    {
+      "id": "q-eca-adjuvant",
+      "stem": [
+        {
+          "text": "After surgery a 66-year-old has a p53-abnormal endometrioid cancer with 60% myometrial invasion and clear nodes. MMR is intact and POLE is normal. What does she need?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Observation"
+        },
+        {
+          "key": "B",
+          "text": "Vaginal brachytherapy alone"
+        },
+        {
+          "key": "C",
+          "text": "Pelvic radiotherapy alone"
+        },
+        {
+          "key": "D",
+          "text": "Pelvic radiotherapy with platinum chemotherapy"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The nodes are clear and all the tumour is out.",
+          "B": "Brachytherapy is the usual answer for deep invasion.",
+          "C": "It covers the pelvis, where clear nodes suggest the risk lies."
+        },
+        "whyRight": [
+          {
+            "text": "Invasive p53abn is high risk whatever the depth (IICm-p53abn). In PORTEC-3, "
+          },
+          {
+            "text": "chemotherapy added to radiotherapy raised 5-year recurrence-free survival from 36% to 59%",
+            "bold": true
+          },
+          {
+            "text": " in this class."
+          }
+        ],
+        "memoryCues": [
+          "p53 abnormal: p for platinum.",
+          "Clear nodes do not cancel p53."
+        ],
+        "allOptions": {
+          "A": "Right for POLEmut or low-risk disease.",
+          "B": "For intermediate risk, such as IB low-grade NSMP.",
+          "C": "Suits high-intermediate risk, such as IIB.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "PORTEC-3"
+          },
+          {
+            "source": "ESGO/ESTRO/ESP guidelines: endometrial carcinoma (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Adjuvant treatment"
+      ],
+      "teaches": [
+        "b-eca-adj"
+      ]
+    },
+    {
+      "id": "q-eca-lynch",
+      "stem": [
+        {
+          "text": "Tumour staining in a 58-year-old shows loss of MLH1 and PMS2. What is the next test?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "MLH1 promoter methylation on the tumour"
+        },
+        {
+          "key": "B",
+          "text": "Germline MSH2 sequencing"
+        },
+        {
+          "key": "C",
+          "text": "BRCA1 and BRCA2 testing"
+        },
+        {
+          "key": "D",
+          "text": "None: she is over 50"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "MSH2 is the gene most tied to gynaecological cancer in Lynch syndrome.",
+          "C": "BRCA is the best-known hereditary cancer gene.",
+          "D": "Old criteria used 50 years as a cut-off."
+        },
+        "whyRight": [
+          {
+            "text": "MLH1 loss is "
+          },
+          {
+            "text": "usually acquired",
+            "bold": true
+          },
+          {
+            "text": ", by methylation of its promoter. Methylation present makes Lynch syndrome very unlikely. If it is absent, she needs germline testing."
+          }
+        ],
+        "memoryCues": [
+          "MLH1: check methylation first. MSH2 or MSH6: go straight to the germline.",
+          "PMS2 falls with its partner MLH1."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "MSH2 staining is intact, so this gene is not the suspect.",
+          "C": "BRCA loss does not cause MMR loss.",
+          "D": "MMR testing is for every age."
+        },
+        "references": [
+          {
+            "source": "ESGO/ESTRO/ESP guidelines: endometrial carcinoma (2025)"
+          },
+          {
+            "source": "Manchester International Consensus: gynaecological cancer in Lynch syndrome"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Lynch syndrome"
+      ],
+      "teaches": [
+        "b-eca-lynch"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-eca-atypia",
+      "front": "Hyperplasia: which single word decides treatment?",
+      "back": "Atypia. Without it, LNG-IUS; with it, total hysterectomy.",
+      "sourceBlockId": "b-eca-hyper",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eca-risk",
+      "front": "Cancer risk of hyperplasia without atypia?",
+      "back": "Under 5 in 100 over 20 years.",
+      "sourceBlockId": "b-eca-hyper",
+      "kind": "manual",
+      "sourcePart": "r-risk"
+    },
+    {
+      "id": "c-eca-oral",
+      "front": "Oral dose for hyperplasia without atypia?",
+      "back": "Medroxyprogesterone 10 to 20 mg a day or norethisterone 10 to 15 mg a day, continuous.",
+      "sourceBlockId": "b-eca-hyper",
+      "kind": "manual",
+      "sourcePart": "r-second"
+    },
+    {
+      "id": "c-eca-tam",
+      "front": "Tamoxifen and no symptoms: routine scans?",
+      "back": "No. Investigate any bleeding.",
+      "sourceBlockId": "b-eca-risk",
+      "kind": "manual",
+      "sourcePart": "r-tam"
+    },
+    {
+      "id": "c-eca-smear",
+      "front": "Does a normal cervical smear exclude endometrial cancer?",
+      "back": "No.",
+      "sourceBlockId": "b-eca-present",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eca-insuff",
+      "front": "Postmenopausal bleeding goes on after an insufficient biopsy?",
+      "back": "Hysteroscopy with directed biopsy.",
+      "sourceBlockId": "b-eca-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eca-iic",
+      "front": "Aggressive type with any myometrial invasion: FIGO 2023?",
+      "back": "IIC.",
+      "sourceBlockId": "b-eca-figo",
+      "kind": "manual",
+      "sourcePart": "r-iic"
+    },
+    {
+      "id": "c-eca-iib",
+      "front": "What makes stage IIB in FIGO 2023?",
+      "back": "Substantial LVSI (5 or more vessels) in a non-aggressive type.",
+      "sourceBlockId": "b-eca-figo",
+      "kind": "manual",
+      "sourcePart": "r-iib"
+    },
+    {
+      "id": "c-eca-ia3",
+      "front": "Low-grade endometrioid in uterus and one ovary: when is it IA3?",
+      "back": "Under half the myometrium, no substantial LVSI, one ovary with an intact capsule.",
+      "sourceBlockId": "b-eca-ia3",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eca-order",
+      "front": "Order of the molecular tests?",
+      "back": "POLE, then MMR, then p53; what is left is NSMP.",
+      "sourceBlockId": "b-eca-mol",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eca-pole",
+      "front": "Early POLEmut tumour: adjuvant treatment?",
+      "back": "None, even if grade 3.",
+      "sourceBlockId": "b-eca-mol",
+      "kind": "manual",
+      "sourcePart": "r-pole"
+    },
+    {
+      "id": "c-eca-lap",
+      "front": "Keyhole surgery: endometrial against cervical cancer?",
+      "back": "Safe in endometrial cancer (LAP2, LACE); worse survival in cervical cancer (LACC).",
+      "sourceBlockId": "b-eca-op",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eca-icg",
+      "front": "Where is the green dye injected for sentinel mapping?",
+      "back": "Into the cervix at 3 and 9 o'clock, superficial and deep.",
+      "sourceBlockId": "b-eca-op-steps",
+      "kind": "manual",
+      "sourcePart": "i-inject"
+    },
+    {
+      "id": "c-eca-port",
+      "front": "Which class gains from chemotherapy in PORTEC-3?",
+      "back": "p53abn.",
+      "sourceBlockId": "b-eca-portec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eca-fertwho",
+      "front": "Who can keep her uterus?",
+      "back": "Atypical hyperplasia or grade 1 endometrioid cancer confined to the endometrium.",
+      "sourceBlockId": "b-eca-fert",
+      "kind": "manual",
+      "sourcePart": "r-who"
+    },
+    {
+      "id": "c-eca-fertdone",
+      "front": "When has fertility-sparing treatment worked?",
+      "back": "Two clear biopsies at least 3 months apart.",
+      "sourceBlockId": "b-eca-fert",
+      "kind": "manual",
+      "sourcePart": "r-goal"
+    },
+    {
+      "id": "c-eca-mlh1",
+      "front": "MLH1 lost on staining: next test?",
+      "back": "MLH1 promoter methylation; if absent, germline testing.",
+      "sourceBlockId": "b-eca-lynch",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eca-vault",
+      "front": "Isolated vault relapse, no earlier radiotherapy?",
+      "back": "Radical radiotherapy, with intent to cure.",
+      "sourceBlockId": "b-eca-adv",
+      "kind": "manual",
+      "sourcePart": "r-vault"
+    }
+  ]
+}

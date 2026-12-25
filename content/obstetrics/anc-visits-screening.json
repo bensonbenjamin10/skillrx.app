@@ -1,0 +1,1862 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "anc-visits-screening",
+    "title": "Antenatal care: dating, visits, screening, supplements and vaccines",
+    "book": "williams-obstetrics-26e",
+    "chapter": 10,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 25
+      },
+      {
+        "segment": "practice",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 24
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "ANC",
+      "Antenatal checkup schedule",
+      "PMSMA",
+      "High-risk pregnancy",
+      "NIPT",
+      "Anomaly scan",
+      "Tdap in pregnancy",
+      "PCPNDT Act",
+      "Estimated due date"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "WHO recommendations on antenatal care for a positive pregnancy experience (2016)",
+      "MoHFW: Guidelines for antenatal care and skilled attendance at birth (2010)",
+      "MoHFW: Extended PMSMA guidance note for tracking high-risk pregnancies",
+      "MoHFW: Anemia Mukt Bharat Abhiyaan operational guidelines (2026)",
+      "NICE NG201: Antenatal care (2021)",
+      "ACOG Committee Opinion 700: Methods for Estimating the Due Date (2017)",
+      "ACOG Practice Bulletin 226: Screening for Fetal Chromosomal Abnormalities (2020)",
+      "PCPNDT Act 1994 and MTP (Amendment) Act 2021",
+      "NICE NG126: Ectopic pregnancy and miscarriage (anti-D updated 2026)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T16:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-anc-date",
+    "q-anc-cfdna"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-anc-start",
+      "level": 1,
+      "text": "Dating and the first visit",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-anc-date",
+      "content": [
+        {
+          "text": "Every later decision, from the anomaly scan to induction, rests on the dates. Naegele rule: add "
+        },
+        {
+          "text": "7 days and 9 months",
+          "bold": true
+        },
+        {
+          "text": " to the first day of the last period, for a 28-day cycle; for a longer cycle add the extra days. Then check it by scan. "
+        },
+        {
+          "text": "Crown-rump length before 14 weeks is the most accurate method",
+          "bold": true
+        },
+        {
+          "text": ", to within 5 to 7 days. Use it up to 84 mm; after that use head size with the abdomen and femur."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anc-redate",
+      "caption": "When the scan replaces the period date (ACOG)",
+      "rowHeaders": true,
+      "columns": [
+        "Gestation by period",
+        "Method",
+        "Change the date if they differ by more than"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "Up to 8 weeks 6 days",
+            "Crown-rump length",
+            "5 days"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "9 weeks to 13 weeks 6 days",
+            "Crown-rump length",
+            "7 days"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "14 weeks to 15 weeks 6 days",
+            "Several measurements",
+            "7 days"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "16 weeks to 21 weeks 6 days",
+            "Several measurements",
+            "10 days"
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            "22 weeks to 27 weeks 6 days",
+            "Several measurements",
+            "14 days"
+          ]
+        },
+        {
+          "id": "r-f",
+          "cells": [
+            "28 weeks or later",
+            "Several measurements",
+            "21 days"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-anc-trap-redate",
+      "title": "Where people go wrong: moving the due date with every scan",
+      "content": [
+        {
+          "text": "Fix the date once, by the earliest good scan, and never change it again.",
+          "bold": true
+        },
+        {
+          "text": " A fetus that measures 3 weeks small at 32 weeks, against a first-trimester scan, is a small fetus. Redating it hides growth restriction. After IVF, count from the embryo transfer, never from a scan."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anc-book",
+      "caption": "Booking: what to do and why",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Details"
+      ],
+      "rows": [
+        {
+          "id": "r-hist",
+          "cells": [
+            "History",
+            "Dates, earlier pregnancies and births, previous caesarean, stillbirth, bleeding, clots, chronic disease, drugs, family history, consanguinity, tobacco and alcohol, violence at home (ask alone), mood"
+          ]
+        },
+        {
+          "id": "r-exam",
+          "cells": [
+            "Examination",
+            [
+              {
+                "text": "Height, weight, BMI, BP, pallor, thyroid, "
+              },
+              {
+                "text": "heart",
+                "bold": true
+              },
+              {
+                "text": ", breasts, abdomen"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-blood",
+          "cells": [
+            "Blood",
+            "Haemoglobin with red cell indices, ABO and RhD group, HIV, syphilis, hepatitis B; add an indirect Coombs test if RhD-negative"
+          ]
+        },
+        {
+          "id": "r-urine",
+          "cells": [
+            "Urine",
+            "Protein; culture for bacteria without symptoms. Treat it for 7 days, as it can lead to pyelonephritis"
+          ]
+        },
+        {
+          "id": "r-gluc",
+          "cells": [
+            "Glucose",
+            "75 g glucose test at the first visit in India; repeat at 24 to 28 weeks"
+          ]
+        },
+        {
+          "id": "r-some",
+          "cells": [
+            "For some women",
+            "TSH (many Indian units test everyone), haemoglobin HPLC for thalassaemia and sickle trait, hepatitis C, malaria, TB symptoms, rubella immunity"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anc-risk",
+      "content": [
+        {
+          "text": "End the first visit by naming the risk. Three questions change treatment before 16 weeks: does she need "
+        },
+        {
+          "text": "aspirin",
+          "bold": true
+        },
+        {
+          "text": " (see \"Pre-eclampsia: placenta, risk, screening and prevention\"), "
+        },
+        {
+          "text": "high-dose folic acid",
+          "bold": true
+        },
+        {
+          "text": ", or a "
+        },
+        {
+          "text": "specialist",
+          "bold": true
+        },
+        {
+          "text": " for heart, kidney, diabetes or clots? Stop harmful drugs now: valproate only with a neurologist, and ACE inhibitors, statins, isotretinoin and warfarin by plan."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-anc-q-date",
+      "questionId": "q-anc-date"
+    },
+    {
+      "type": "heading",
+      "id": "h-anc-visits",
+      "level": 1,
+      "text": "The visit schedule and what each visit is for",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-anc-sched",
+      "caption": "How many visits, and when",
+      "rowHeaders": true,
+      "columns": [
+        "Schedule",
+        "Contacts",
+        "Weeks"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "WHO 2016",
+            [
+              {
+                "text": "8",
+                "bold": true
+              }
+            ],
+            "Up to 12; 20, 26; 30, 34, 36, 38, 40. Return at 41 if not delivered"
+          ]
+        },
+        {
+          "id": "r-fanc",
+          "cells": [
+            "WHO before 2016 (focused care)",
+            "4",
+            "8 to 12; 24 to 26; 32; 36 to 38"
+          ]
+        },
+        {
+          "id": "r-goi",
+          "cells": [
+            "Government of India minimum",
+            [
+              {
+                "text": "4",
+                "bold": true
+              },
+              {
+                "text": ", counting registration"
+              }
+            ],
+            "Within 12; 14 to 26; 28 to 34; 36 to term"
+          ]
+        },
+        {
+          "id": "r-nice",
+          "cells": [
+            "NICE 2021",
+            "10 first birth, 7 later births",
+            "Booking by 10 weeks"
+          ]
+        },
+        {
+          "id": "r-old",
+          "cells": [
+            "Traditional obstetric schedule",
+            "About 12 to 14",
+            "Every 4 weeks to 28, every 2 weeks to 36, then weekly"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anc-why8",
+      "content": [
+        {
+          "text": "Why did WHO move from 4 to 8? Trials of the four-visit model showed "
+        },
+        {
+          "text": "slightly more perinatal deaths",
+          "bold": true
+        },
+        {
+          "text": " than standard care, and the long gap in the third trimester is when pre-eclampsia and growth restriction appear. WHO says \"contact\", not visit: something useful must happen each time, whoever gives the care."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-anc-each",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ask",
+          "text": [
+            {
+              "text": "Ask:",
+              "bold": true
+            },
+            {
+              "text": " movements, bleeding, leaking, pain, headache, vision, breathlessness, itching, mood."
+            }
+          ]
+        },
+        {
+          "id": "i-bp",
+          "text": [
+            {
+              "text": "BP and urine protein at every visit.",
+              "bold": true
+            },
+            {
+              "text": " Weight at each visit in the Indian schedule."
+            }
+          ]
+        },
+        {
+          "id": "i-sfh",
+          "text": [
+            {
+              "text": "Fundal height in cm from 24 weeks",
+              "bold": true
+            },
+            {
+              "text": ", plotted on a chart. A lag or a flat line needs a growth scan."
+            }
+          ]
+        },
+        {
+          "id": "i-fhs",
+          "text": [
+            {
+              "text": "Fetal heart",
+              "bold": true
+            },
+            {
+              "text": " by hand Doppler from about 12 weeks. Lie and presentation matter "
+            },
+            {
+              "text": "from 36 weeks",
+              "bold": true
+            },
+            {
+              "text": "; confirm a breech by scan."
+            }
+          ]
+        },
+        {
+          "id": "i-hb",
+          "text": [
+            {
+              "text": "Haemoglobin",
+              "bold": true
+            },
+            {
+              "text": " again at 24 to 28 weeks and near term. In India, at all four visits."
+            }
+          ]
+        },
+        {
+          "id": "i-move",
+          "text": [
+            {
+              "text": "Movements:",
+              "bold": true
+            },
+            {
+              "text": " if they are reduced, she comes the same day. Do not tell her to wait for a count of ten."
+            }
+          ]
+        },
+        {
+          "id": "i-late",
+          "text": [
+            {
+              "text": "Late tests:",
+              "bold": true
+            },
+            {
+              "text": " repeat HIV and syphilis in the third trimester if she is at risk. US units swab the vagina and rectum for group B streptococcus at 36 weeks to 37 weeks 6 days; the UK treats by risk factors instead."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-anc-q-ga",
+      "questionId": "q-anc-ga"
+    },
+    {
+      "type": "list",
+      "id": "b-anc-danger",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-bleed",
+          "text": "Vaginal bleeding or leaking fluid"
+        },
+        {
+          "id": "i-head",
+          "text": "Severe headache, blurred vision, swelling of face and hands"
+        },
+        {
+          "id": "i-fit",
+          "text": "Fits or fainting"
+        },
+        {
+          "id": "i-breath",
+          "text": "Breathlessness at rest, palpitations"
+        },
+        {
+          "id": "i-fever",
+          "text": "Fever, burning urine"
+        },
+        {
+          "id": "i-pain",
+          "text": "Severe abdominal pain"
+        },
+        {
+          "id": "i-less",
+          "text": "Fetal movements reduced or absent"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-anc-birthplan",
+      "content": [
+        {
+          "text": "By 34 weeks each woman should know "
+        },
+        {
+          "text": "where she will give birth, who goes with her, how she gets there at night, who can give blood, and what contraception she wants after",
+          "bold": true
+        },
+        {
+          "text": ". Delay in deciding, in travel and in treatment on arrival are the three delays behind most maternal deaths."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anc-weight",
+      "caption": "Weight gain by BMI (Institute of Medicine 2009, one baby)",
+      "rowHeaders": true,
+      "columns": [
+        "BMI before pregnancy",
+        "Total gain",
+        "Each week after the first trimester"
+      ],
+      "rows": [
+        {
+          "id": "r-u",
+          "cells": [
+            "Below 18.5",
+            "12.5 to 18 kg",
+            "0.5 kg"
+          ]
+        },
+        {
+          "id": "r-n",
+          "cells": [
+            "18.5 to 24.9",
+            "11.5 to 16 kg",
+            "0.4 kg"
+          ]
+        },
+        {
+          "id": "r-o",
+          "cells": [
+            "25 to 29.9",
+            "7 to 11.5 kg",
+            "0.3 kg"
+          ]
+        },
+        {
+          "id": "r-ob",
+          "cells": [
+            "30 or more",
+            "5 to 9 kg",
+            "0.2 kg"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anc-weight-in",
+      "content": [
+        {
+          "text": "These are US ranges built on Western BMI groups. The Indian programme (2010) expects "
+        },
+        {
+          "text": "9 to 11 kg",
+          "bold": true
+        },
+        {
+          "text": " in all, about 2 kg a month after the first trimester. Less than 2 kg a month calls for food supplements and a check of fetal growth. "
+        },
+        {
+          "text": "More than 3 kg in a month is a warning of pre-eclampsia, twins or diabetes",
+          "bold": true
+        },
+        {
+          "text": ", not simply overeating."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-anc-screen",
+      "level": 1,
+      "text": "Screening the baby, within the law",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-anc-offer",
+      "content": [
+        {
+          "text": "Screening gives a chance; a diagnostic test gives an answer. "
+        },
+        {
+          "text": "Offer both to every woman, whatever her age",
+          "bold": true
+        },
+        {
+          "text": ", and accept a no. Tell her beforehand what a high chance would lead to: a needle test, and perhaps a decision about the pregnancy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anc-aneu",
+      "caption": "Tests for trisomy 21, 18 and 13",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "When",
+        "Finds trisomy 21",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-comb",
+          "cells": [
+            "Combined test: nuchal translucency, PAPP-A, free beta-hCG, age",
+            "11 weeks to 13 weeks 6 days",
+            "About 85 to 90%, with 5% false positives",
+            "Also dates, finds twins, shows some major defects"
+          ]
+        },
+        {
+          "id": "r-quad",
+          "cells": [
+            "Quadruple test: AFP, hCG, oestriol, inhibin A",
+            "15 to 20 weeks (some laboratories to 22)",
+            "About 80%, with 5% false positives",
+            "For late bookers. AFP also rises in open neural tube defects"
+          ]
+        },
+        {
+          "id": "r-cf",
+          "cells": [
+            "Cell-free DNA (NIPT)",
+            "From 10 weeks",
+            [
+              {
+                "text": "About 99%, with about 0.1% false positives",
+                "bold": true
+              }
+            ],
+            "Still screening. Low yield in obesity and early samples"
+          ]
+        },
+        {
+          "id": "r-cvs",
+          "cells": [
+            "Chorionic villus sampling",
+            "From 10 to 11 weeks",
+            "Diagnostic",
+            "1% placental mosaicism; about 0.2% extra loss in pooled studies"
+          ]
+        },
+        {
+          "id": "r-amnio",
+          "cells": [
+            "Amniocentesis",
+            "From 15 weeks",
+            "Diagnostic",
+            "About 0.1 to 0.3% extra loss in pooled studies"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-anc-trap-nipt",
+      "title": "Where people go wrong: acting on NIPT alone",
+      "content": [
+        {
+          "text": "Cell-free DNA comes from the placenta",
+          "bold": true
+        },
+        {
+          "text": ", not the fetus. A high-chance result needs amniocentesis or villus sampling before any decision to end a pregnancy. In a woman of 25, many positive results for trisomy 13 are false. A \"no result\" is not a normal result either: it carries a higher chance of trisomy, so scan and offer a diagnostic test."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anc-nt",
+      "content": [
+        {
+          "text": "A nuchal translucency of "
+        },
+        {
+          "text": "3.5 mm or more",
+          "bold": true
+        },
+        {
+          "text": " needs a diagnostic test with microarray and a fetal heart scan, even if cell-free DNA is normal. It also marks heart defects and single-gene disease. So does any structural defect: NIPT is the wrong test for a baby with an abnormal scan."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-anc-q-nipt2",
+      "questionId": "q-anc-nipt2"
+    },
+    {
+      "type": "text",
+      "id": "b-anc-anomaly",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "anomaly scan is at 18 to 20 weeks",
+          "bold": true
+        },
+        {
+          "text": ", and at the latest by 22. It checks head and brain, face, spine, heart with outflow tracts, stomach, abdominal wall, kidneys and bladder, and limbs; also the placenta, cord, liquor and growth. It finds more than half of major defects, and more for lethal ones, so a clear scan lowers the chance and does not remove it. In a woman with a previous caesarean, look hard at "
+        },
+        {
+          "text": "a low anterior placenta",
+          "bold": true
+        },
+        {
+          "text": " for accreta."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-anc-q-cfdna",
+      "questionId": "q-anc-cfdna"
+    },
+    {
+      "type": "table",
+      "id": "b-anc-law",
+      "caption": "Timing and the law in India",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-mtp20",
+          "cells": [
+            "Termination up to 20 weeks",
+            "Opinion of one registered practitioner (MTP Amendment Act 2021)"
+          ]
+        },
+        {
+          "id": "r-mtp24",
+          "cells": [
+            "20 to 24 weeks",
+            "Two practitioners, for categories listed in the rules"
+          ]
+        },
+        {
+          "id": "r-mtpb",
+          "cells": [
+            "Beyond 24 weeks",
+            [
+              {
+                "text": "Only for "
+              },
+              {
+                "text": "substantial fetal abnormality, by the State Medical Board",
+                "bold": true
+              },
+              {
+                "text": ", or to save her life"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            "So why book early?",
+            "A scan at 19 weeks leaves time for amniocentesis and thought. One at 23 weeks does not"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-anc-pcpndt",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "PCPNDT Act 1994",
+          "bold": true
+        },
+        {
+          "text": " (amended 2003) forbids sex selection before and after conception. Every clinic and machine must be registered. "
+        },
+        {
+          "text": "Form F",
+          "bold": true
+        },
+        {
+          "text": " is filled for every pregnancy scan; the woman and the doctor each sign a declaration, and records are kept for 2 years. Prenatal diagnostic procedures need a listed indication and written consent. "
+        },
+        {
+          "text": "Nobody may tell the sex of the fetus, by word, sign or any other way.",
+          "bold": true
+        },
+        {
+          "text": " First offence: up to 3 years in prison and a fine up to 10,000 rupees; repeat: up to 5 years and 50,000 rupees; the medical council is told and registration may be suspended. The woman is presumed to have been pressed into it. An incomplete Form F is itself an offence, so fill it before the scan."
+        }
+      ],
+      "sources": [
+        "Pre-Conception and Pre-Natal Diagnostic Techniques Act 1994, amended 2003",
+        "Medical Termination of Pregnancy (Amendment) Act 2021"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-anc-prevent",
+      "level": 1,
+      "text": "Iron, folic acid, calcium and vaccines",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-anc-supp",
+      "caption": "Supplements",
+      "rowHeaders": true,
+      "columns": [
+        "What",
+        "Dose",
+        "When",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-fa",
+          "cells": [
+            "Folic acid, everyone",
+            "400 micrograms a day",
+            [
+              {
+                "text": "From at least 1 month before conception",
+                "bold": true
+              },
+              {
+                "text": " to 12 weeks"
+              }
+            ],
+            "Most neural tubes close before she books"
+          ]
+        },
+        {
+          "id": "r-fahi",
+          "cells": [
+            "Folic acid, high risk",
+            "4 to 5 mg a day",
+            "Same",
+            "Earlier baby with a neural tube defect (either parent), anti-epileptic drugs, diabetes; UK advice adds BMI 30 or more, sickle disease and thalassaemia"
+          ]
+        },
+        {
+          "id": "r-iron",
+          "cells": [
+            "Iron with folic acid",
+            [
+              {
+                "text": "60 mg elemental iron and 500 micrograms folic acid daily",
+                "bold": true
+              },
+              {
+                "text": " (India); WHO 30 to 60 mg and 400 micrograms"
+              }
+            ],
+            "India: from the 4th month for 180 days, and 180 days after birth",
+            "Take apart from tea, milk and calcium"
+          ]
+        },
+        {
+          "id": "r-ca",
+          "cells": [
+            "Calcium",
+            "500 mg elemental with vitamin D3 250 IU, twice a day (India)",
+            "From 14 weeks until 6 months after birth",
+            "WHO: 1.5 to 2 g a day where intake is low"
+          ]
+        },
+        {
+          "id": "r-alb",
+          "cells": [
+            "Albendazole",
+            "400 mg once",
+            "Second trimester, never the first",
+            "For hookworm areas"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anc-anaemia",
+      "content": [
+        {
+          "text": "India now uses the WHO 2024 limits: anaemia is haemoglobin below 11 g/dL in the first and third trimesters and below 10.5 in the second. For mild or moderate anaemia the programme doubles the tablets: "
+        },
+        {
+          "text": "two IFA tablets a day for a month, then test again",
+          "bold": true
+        },
+        {
+          "text": ". Expect a rise of at least 1 g/dL. If it is less although she takes them, send her for a full count, ferritin and thalassaemia testing. Give "
+        },
+        {
+          "text": "IV iron",
+          "bold": true
+        },
+        {
+          "text": " after 13 weeks if oral iron fails or is not tolerated, or if time is short. Ferric carboxymaltose: 20 mg/kg, at most 1,000 mg in one infusion over 15 minutes. Iron sucrose: 200 mg on alternate days, at most 600 mg a week. "
+        },
+        {
+          "text": "Below 7 g/dL she goes to a First Referral Unit or district hospital",
+          "bold": true
+        },
+        {
+          "text": ": IV iron suits a stable woman with 5 to 6.9 g/dL between 13 and 34 weeks. Below 5, or with heart failure, admit and transfuse packed cells slowly, one unit at a time, because she can go into pulmonary oedema."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-anc-vacc",
+      "caption": "Vaccines in pregnancy",
+      "rowHeaders": true,
+      "columns": [
+        "Vaccine",
+        "When",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-td",
+          "cells": [
+            "Td (replaced TT in India)",
+            "Td-1 at booking, Td-2 four weeks later",
+            [
+              {
+                "text": "One booster only, if she had 2 doses in a pregnancy within the last 3 years",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tdap",
+          "cells": [
+            "Tdap",
+            [
+              {
+                "text": "27 to 36 weeks, in every pregnancy",
+                "bold": true
+              },
+              {
+                "text": ", best early in that window"
+              }
+            ],
+            "For whooping cough in the newborn. FOGSI and IAP advise it. Can take the place of one Td dose. Not in the national programme"
+          ]
+        },
+        {
+          "id": "r-flu",
+          "cells": [
+            "Influenza, inactivated",
+            "Any trimester, in season",
+            "Protects her and the baby. WHO and ACOG advise it"
+          ]
+        },
+        {
+          "id": "r-rsv",
+          "cells": [
+            "RSV (bivalent prefusion F, not adjuvanted)",
+            "US: 32 to 36 weeks 6 days, in season. UK: from 28 weeks. WHO: third trimester",
+            "One dose. Alternative is nirsevimab for the baby. Check local licence and supply"
+          ]
+        },
+        {
+          "id": "r-ok",
+          "cells": [
+            "Give if indicated",
+            "Hepatitis B, rabies, inactivated COVID-19 or mRNA, meningococcal",
+            [
+              {
+                "text": "Never withhold rabies vaccine",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            "Avoid",
+            "MMR, varicella, live nasal influenza; delay HPV until after birth",
+            "An accidental MMR dose is not a reason for termination. Give MMR after birth if not immune"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-anc-q-vacc",
+      "questionId": "q-anc-vacc"
+    },
+    {
+      "type": "pearl",
+      "id": "b-anc-rsv-pearl",
+      "content": [
+        {
+          "text": "Several RSV vaccines exist for older adults. "
+        },
+        {
+          "text": "Only the non-adjuvanted bivalent prefusion F vaccine is for pregnancy.",
+          "bold": true
+        },
+        {
+          "text": " Maternal trials of another maker's prefusion F vaccine were stopped because of more preterm births, so read the name on the box."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-anc-q-td",
+      "questionId": "q-anc-td"
+    },
+    {
+      "type": "text",
+      "id": "b-anc-antid",
+      "content": [
+        {
+          "text": "If she is RhD-negative with no antibodies, India and the US give "
+        },
+        {
+          "text": "anti-D 300 micrograms at 28 weeks",
+          "bold": true
+        },
+        {
+          "text": ", and again within 72 hours of birth if the baby is RhD-positive. Add a dose after trauma, version, amniocentesis or a later bleed. For a loss or ectopic before 12 weeks guidance differs: FOGSI gives 150 micrograms, NICE (2026) gives none, and ACOG (2024) no longer advises it routinely after abortion or pregnancy loss."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-anc-hrp",
+      "level": 1,
+      "text": "High-risk pregnancy and who tracks her",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-anc-list",
+      "caption": "Flags to look for at each visit",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Flags"
+      ],
+      "rows": [
+        {
+          "id": "r-past",
+          "cells": [
+            "Past",
+            "Previous caesarean, stillbirth or newborn death, preterm birth, PPH, pre-eclampsia, 3 or more miscarriages"
+          ]
+        },
+        {
+          "id": "r-body",
+          "cells": [
+            "Mother",
+            "Age under 18 or over 35, height below 145 cm, weight below 45 kg, BMI 30 or more, five or more births"
+          ]
+        },
+        {
+          "id": "r-ill",
+          "cells": [
+            "Illness",
+            "Severe anaemia (below 7 g/dL), hypertension, diabetes, heart, kidney or thyroid disease, epilepsy, TB, HIV, syphilis, hepatitis B"
+          ]
+        },
+        {
+          "id": "r-now",
+          "cells": [
+            "This pregnancy",
+            "Twins, bleeding, placenta praevia, breech after 36 weeks, growth restriction, too much or too little liquor, RhD antibodies"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-anc-algo",
+      "title": "A woman walks into a PMSMA clinic",
+      "nodes": [
+        {
+          "id": "n-danger",
+          "text": "Danger sign now, BP 160/110 or more, haemoglobin below 7 g/dL, or no fetal movements?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat and transfer today to a First Referral Unit, with a phone call, first doses given and a companion."
+            },
+            {
+              "label": "No",
+              "to": "n-flag"
+            }
+          ]
+        },
+        {
+          "id": "n-flag",
+          "text": "Any high-risk flag?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-hrp"
+            },
+            {
+              "label": "No",
+              "outcome": "Routine care: next contact on schedule, birth plan, tablets, vaccine."
+            }
+          ]
+        },
+        {
+          "id": "n-hrp",
+          "text": "Can the condition be treated here (moderate anaemia, controlled BP or diabetes, syphilis)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat, mark the card as high risk, line-list her, 3 extra visits to a doctor, birth booked at an FRU."
+            },
+            {
+              "label": "No",
+              "outcome": "Specialist review within days, line-list her, birth booked at an FRU or medical college, follow until 45 days after birth."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anc-pmsma",
+      "content": [
+        {
+          "text": "PMSMA",
+          "bold": true
+        },
+        {
+          "text": " (2016) gives every pregnant woman in the second and third trimester a free check by a doctor on the "
+        },
+        {
+          "text": "9th of each month",
+          "bold": true
+        },
+        {
+          "text": " at a public facility, private obstetricians volunteering. The "
+        },
+        {
+          "text": "Extended PMSMA",
+          "bold": true
+        },
+        {
+          "text": " (from April 2022) follows each high-risk woman by name: at least "
+        },
+        {
+          "text": "3 more checks by a doctor",
+          "bold": true
+        },
+        {
+          "text": ", birth linked to a First Referral Unit, and follow-up to the 45th day after birth. The ASHA goes with her and is paid for each visit and for a healthy outcome; the woman gets travel money."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-anc-india-track",
+      "content": [
+        {
+          "text": "The government estimates that 20 to 30% of pregnancies are high risk and cause "
+        },
+        {
+          "text": "75% of perinatal illness and death",
+          "bold": true
+        },
+        {
+          "text": ", yet only about 14% were being reported as high risk at PMSMA clinics. The gap is women examined and not labelled. So label her, write the reason on the MCP card with the coloured sticker, tell her and the family why, and give a date and a name for the next visit. Referral slips without a phone call are how women are lost."
+        }
+      ],
+      "sources": [
+        "MoHFW: Guidance note for Extended PMSMA for tracking high-risk pregnancies"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-anc-q-pmsma",
+      "questionId": "q-anc-pmsma"
+    },
+    {
+      "type": "list",
+      "id": "b-anc-minor",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-nvp",
+          "text": [
+            {
+              "text": "Vomiting:",
+              "bold": true
+            },
+            {
+              "text": " small meals, ginger; doxylamine 10 mg with pyridoxine 10 mg, two tablets at night, up to four a day. Ketones or weight loss of 5% means hyperemesis: admit, give fluids and "
+            },
+            {
+              "text": "thiamine before dextrose",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-gord",
+          "text": [
+            {
+              "text": "Heartburn:",
+              "bold": true
+            },
+            {
+              "text": " antacid or alginate, then famotidine or omeprazole."
+            }
+          ]
+        },
+        {
+          "id": "i-cramp",
+          "text": [
+            {
+              "text": "Back pain, cramps:",
+              "bold": true
+            },
+            {
+              "text": " exercise, heat, paracetamol. No NSAIDs from 20 weeks unless a specialist asks."
+            }
+          ]
+        },
+        {
+          "id": "i-life",
+          "text": [
+            {
+              "text": "Life:",
+              "bold": true
+            },
+            {
+              "text": " walk 150 minutes a week, wear a seat belt below the bump, sex is safe unless she bleeds or has a praevia, sleep on the side after 28 weeks, no alcohol or tobacco in any form."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-anc-summary",
+      "points": [
+        {
+          "id": "p-date",
+          "text": "Date by CRL, once. Never redate for a small baby later."
+        },
+        {
+          "id": "p-visits",
+          "text": "WHO 8 contacts: 12, 20, 26, 30, 34, 36, 38, 40. India at least 4, plus PMSMA on the 9th."
+        },
+        {
+          "id": "p-every",
+          "text": "BP, urine protein, fundal height, heart sounds and danger signs each time."
+        },
+        {
+          "id": "p-screen",
+          "text": "Combined test 11 to 13 weeks 6 days; NIPT from 10 weeks; both need a needle test to confirm."
+        },
+        {
+          "id": "p-anomaly",
+          "text": "Anomaly scan 18 to 20 weeks, Form F filled, sex never told."
+        },
+        {
+          "id": "p-supp",
+          "text": "Folic acid before conception; iron and calcium from the 4th month, at different times of day."
+        },
+        {
+          "id": "p-vacc",
+          "text": "Td at booking and 4 weeks later; Tdap 27 to 36 weeks; influenza in season; RSV where available."
+        },
+        {
+          "id": "p-hrp",
+          "text": "Name the risk, write it, link her to an FRU, follow to day 45."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-anc-date",
+      "stem": "A woman is 32 weeks by a CRL done at 9 weeks. Today the fetus measures 28 weeks 5 days. Her periods were regular. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The due date is wrong: change it by 3 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Suspected growth restriction: umbilical Doppler and a full review now"
+        },
+        {
+          "key": "C",
+          "text": "Normal variation at this stage"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the scan in 6 weeks"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A gap of over 21 days is ACOG's late limit for redating. That limit is only for women with no earlier scan.",
+          "C": "Late scans do vary by 2 to 3 weeks. But this is beyond that, and needs proof that it is harmless.",
+          "D": "Growth is judged by repeat scans, usually 2 weeks apart. Six weeks may be too late."
+        },
+        "whyRight": "A first-trimester CRL fixes the due date. A later gap of more than 3 weeks is a problem of growth, not of dates. Assess with umbilical artery Doppler, liquor, BP and urine, and look for a cause.",
+        "memoryCues": [
+          "Early scan dates; late scan weighs.",
+          "Redate a small baby and you hide a sick one."
+        ],
+        "allOptions": {
+          "A": "The early CRL has already fixed the date.",
+          "B": "Correct.",
+          "C": "Too large to ignore.",
+          "D": "Unsafe gap."
+        },
+        "references": [
+          {
+            "source": "ACOG Committee Opinion 700: Methods for Estimating the Due Date (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dating",
+        "growth restriction"
+      ],
+      "teaches": [
+        "b-anc-redate",
+        "b-anc-trap-redate"
+      ]
+    },
+    {
+      "id": "q-anc-ga",
+      "stem": "Compared with the four-visit model, why does WHO now recommend at least eight contacts?",
+      "options": [
+        {
+          "key": "A",
+          "text": "More visits raise the number of births in hospital"
+        },
+        {
+          "key": "B",
+          "text": "It allows a scan at each contact"
+        },
+        {
+          "key": "C",
+          "text": "It replaces the need for a skilled birth attendant"
+        },
+        {
+          "key": "D",
+          "text": "Four visits were linked with more perinatal deaths, and the third trimester was watched too little"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It sounds likely, but that was not the reason for the change.",
+          "B": "WHO asks for one scan before 24 weeks, not eight.",
+          "C": "Good antenatal care never replaces skilled birth care."
+        },
+        "whyRight": "Data from trials of focused antenatal care suggested a small rise in perinatal deaths. Five of the eight contacts now fall in the third trimester, when raised BP and poor growth appear.",
+        "memoryCues": [
+          "One, two, five: contacts in each trimester."
+        ],
+        "allOptions": {
+          "A": "Not the driver.",
+          "B": "WHO does not advise this.",
+          "C": "False.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "WHO recommendations on antenatal care for a positive pregnancy experience (2016)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "WHO",
+        "visits"
+      ],
+      "teaches": [
+        "b-anc-sched",
+        "b-anc-why8"
+      ]
+    },
+    {
+      "id": "q-anc-nipt2",
+      "stem": "A 23-year-old has a high-chance cell-free DNA result for trisomy 13 at 12 weeks. The scan at 12 weeks looks normal. She asks for termination tomorrow. Best response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Arrange it: the test is 99% accurate"
+        },
+        {
+          "key": "B",
+          "text": "Repeat the same blood test"
+        },
+        {
+          "key": "C",
+          "text": "Explain that many such results are false; offer a diagnostic test, best by amniocentesis if the scan stays normal"
+        },
+        {
+          "key": "D",
+          "text": "Ignore it, as the scan is normal"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The 99% is detection of trisomy 21. It is not the chance that she is affected.",
+          "B": "A repeat reads the same placenta and may repeat the same error.",
+          "D": "Most fetuses with trisomy 13 show defects on scan, but not all, and not always at 12 weeks."
+        },
+        "whyRight": "Trisomy 13 is rare at 23, so even with few false positives many positive results are wrong. The DNA comes from the placenta, where mosaicism can mislead; villus sampling reads the same tissue. Amniocentesis reads fetal cells.",
+        "memoryCues": [
+          "Rare disease, young woman: doubt the positive.",
+          "cfDNA is placental DNA."
+        ],
+        "allOptions": {
+          "A": "Confuses detection with predictive value.",
+          "B": "Adds nothing.",
+          "C": "Correct.",
+          "D": "A high-chance result must be resolved."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 226: Screening for Fetal Chromosomal Abnormalities (2020)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "NIPT",
+        "aneuploidy"
+      ],
+      "teaches": [
+        "b-anc-aneu",
+        "b-anc-trap-nipt"
+      ],
+      "stillConfused": [
+        {
+          "kind": "concept",
+          "title": "Two different numbers",
+          "body": "Detection rate: of affected babies, how many test positive. Positive predictive value: of positive tests, how many babies are affected."
+        },
+        {
+          "kind": "case",
+          "title": "Work it out",
+          "body": "Suppose 1 in 8,000 babies has the condition and the test falsely flags 4 in 10,000. In 80,000 women there are 10 true cases and about 32 false alarms. Most positives are wrong."
+        },
+        {
+          "kind": "recap",
+          "title": "So",
+          "body": "Confirm before you act."
+        }
+      ]
+    },
+    {
+      "id": "q-anc-cfdna",
+      "stem": "At the 19-week scan the fetus has a heart defect. Cell-free DNA at 11 weeks was low chance. The parents want to know the cause. Which test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amniocentesis with microarray"
+        },
+        {
+          "key": "B",
+          "text": "Repeat cell-free DNA with a wider panel"
+        },
+        {
+          "key": "C",
+          "text": "Quadruple test"
+        },
+        {
+          "key": "D",
+          "text": "None: low-chance cell-free DNA excludes chromosomal disease"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It avoids a needle. It still misses many changes linked with heart defects.",
+          "C": "She is in the right weeks for it. It adds nothing to the DNA result.",
+          "D": "It makes the three common trisomies unlikely. It does not test the rest."
+        },
+        "whyRight": "A structural defect calls for a diagnostic test whatever the screening said. Microarray finds small losses and gains, such as 22q11 deletion, that standard cell-free DNA can miss. At 19 weeks there is time for the result and for counselling before 24 weeks.",
+        "memoryCues": [
+          "Abnormal scan: needle, not more blood."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Screening is the wrong tool here.",
+          "C": "Lower yield than the test she has had.",
+          "D": "False reassurance."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 226: Screening for Fetal Chromosomal Abnormalities (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "anomaly scan",
+        "amniocentesis"
+      ],
+      "teaches": [
+        "b-anc-nt",
+        "b-anc-trap-nipt"
+      ]
+    },
+    {
+      "id": "q-anc-vacc",
+      "stem": "A woman at 20 weeks has haemoglobin 9.4 g/dL, MCV 70 fL. She takes one IFA tablet daily, with her calcium and tea at breakfast. HPLC is normal. What is the best first step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transfuse one unit of packed cells"
+        },
+        {
+          "key": "B",
+          "text": "Two IFA tablets a day, away from calcium and tea, and recheck in 4 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Continue the same dose: this is physiological"
+        },
+        {
+          "key": "D",
+          "text": "IV iron today"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Her haemoglobin feels low. Transfusion is for severe anaemia or heart failure.",
+          "C": "Haemoglobin does fall now. It does not fall to 9.4, and dilution does not lower the MCV.",
+          "D": "IV iron works well. It comes after oral iron fails, is not tolerated, or time is short."
+        },
+        "whyRight": "Moderate anaemia at 20 weeks leaves time for oral iron at the treatment dose. Calcium and tea block absorption, so separating them may be the whole cure. If the rise is under 1 g/dL in a month, move to IV iron.",
+        "memoryCues": [
+          "Iron and calcium never share a meal.",
+          "Rise of 1 g in 4 weeks, or change the plan."
+        ],
+        "allOptions": {
+          "A": "Unneeded risk.",
+          "B": "Correct.",
+          "C": "This is iron deficiency.",
+          "D": "A reasonable second step."
+        },
+        "references": [
+          {
+            "source": "MoHFW: Anemia Mukt Bharat Abhiyaan operational guidelines (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "anaemia",
+        "iron"
+      ],
+      "teaches": [
+        "b-anc-supp",
+        "b-anc-anaemia"
+      ]
+    },
+    {
+      "id": "q-anc-td",
+      "stem": "A second-time mother registers at 10 weeks. She had two Td doses in her last pregnancy, 20 months ago. She asks about whooping cough. Which plan is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Two Td doses 4 weeks apart, nothing else"
+        },
+        {
+          "key": "B",
+          "text": "No tetanus vaccine is needed"
+        },
+        {
+          "key": "C",
+          "text": "One Td booster now and Tdap at 27 to 36 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Tdap today, and none later"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is the plan for a first pregnancy or a gap over 3 years.",
+          "B": "Two doses do protect for some years. The schedule still gives a booster in each pregnancy.",
+          "D": "Tdap is safe at 10 weeks. But antibody passes to the baby best when given at 27 to 36 weeks."
+        },
+        "whyRight": "Within 3 years of two doses, India gives one Td booster. Tdap is given in every pregnancy at 27 to 36 weeks, because maternal antibody fades fast and must be high when it crosses to the baby. Some doctors let Tdap stand for the booster.",
+        "memoryCues": [
+          "Under 3 years: one dose.",
+          "Tdap is for this baby, so every pregnancy."
+        ],
+        "allOptions": {
+          "A": "She needs only a booster.",
+          "B": "Incomplete.",
+          "C": "Correct.",
+          "D": "Wrong timing for the baby."
+        },
+        "references": [
+          {
+            "source": "National Immunization Schedule, MoHFW"
+          },
+          {
+            "source": "ACOG Committee Opinion 718: Tdap in pregnancy (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vaccines"
+      ],
+      "teaches": [
+        "b-anc-vacc"
+      ]
+    },
+    {
+      "id": "q-anc-pmsma",
+      "stem": "A primary health centre finds BP 146/94 at 30 weeks in a woman seen on PMSMA day. She has no symptoms; urine shows a trace of protein. After first assessment, what must the programme ensure?",
+      "options": [
+        {
+          "key": "A",
+          "text": "At least three further checks by a doctor, birth linked to an FRU, and follow-up to 45 days after birth"
+        },
+        {
+          "key": "B",
+          "text": "A note on the card, with the next visit at 36 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Home BP checks by the ASHA alone"
+        },
+        {
+          "key": "D",
+          "text": "Immediate caesarean section at the health centre"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Four visits is the national minimum. It is not enough for her.",
+          "C": "The ASHA is central to tracking. She does not replace a doctor.",
+          "D": "BP is raised, but not severe, and she is 30 weeks."
+        },
+        "whyRight": "She is high risk. Extended PMSMA asks for name-based tracking, three more visits to a doctor with the ASHA, transport, birth at a First Referral Unit and follow-up to day 45. Clinically she needs tests for pre-eclampsia now.",
+        "memoryCues": [
+          "Nine, three, forty-five: the 9th, 3 more visits, day 45."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Far too long a gap.",
+          "C": "A doctor must review her.",
+          "D": "Not indicated and not safe there."
+        },
+        "references": [
+          {
+            "source": "MoHFW: Guidance note for Extended PMSMA for tracking high-risk pregnancies"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "PMSMA",
+        "high-risk pregnancy"
+      ],
+      "teaches": [
+        "b-anc-pmsma",
+        "b-anc-algo"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-anc-crl",
+      "front": "Most accurate dating method, and up to what size?",
+      "back": "Crown-rump length in the first trimester, up to 84 mm.",
+      "sourceBlockId": "b-anc-date",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-redate",
+      "front": "Period says 10 weeks, CRL says 11 weeks 2 days. Change the date?",
+      "back": "Yes: from 9 weeks to 13 weeks 6 days, redate if they differ by more than 7 days.",
+      "sourceBlockId": "b-anc-redate",
+      "sourcePart": "r-b",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-fix",
+      "front": "How many times should a due date be revised?",
+      "back": "Once, by the earliest good scan. Later size differences are growth problems.",
+      "sourceBlockId": "b-anc-trap-redate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-asb",
+      "front": "Bacteria in urine without symptoms in pregnancy?",
+      "back": "Treat for 7 days, then repeat the culture.",
+      "sourceBlockId": "b-anc-book",
+      "sourcePart": "r-urine",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-who8",
+      "front": "WHO 2016 contacts: the weeks?",
+      "back": "Up to 12, then 20, 26, 30, 34, 36, 38 and 40.",
+      "sourceBlockId": "b-anc-sched",
+      "sourcePart": "r-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-goi",
+      "front": "Government of India: the four antenatal visits?",
+      "back": "Within 12 weeks; 14 to 26; 28 to 34; 36 to term.",
+      "sourceBlockId": "b-anc-sched",
+      "sourcePart": "r-goi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-wt",
+      "front": "Weight gain advised for a normal BMI?",
+      "back": "11.5 to 16 kg (Institute of Medicine). Indian programme: 9 to 11 kg.",
+      "sourceBlockId": "b-anc-weight",
+      "sourcePart": "r-n",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-nt",
+      "front": "Nuchal translucency 3.5 mm or more: what next?",
+      "back": "Diagnostic test with microarray, and a fetal heart scan.",
+      "sourceBlockId": "b-anc-nt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-cf",
+      "front": "Cell-free DNA: detection and false positives for trisomy 21?",
+      "back": "About 99% and about 0.1%. It is still a screening test: confirm by amniocentesis or CVS.",
+      "sourceBlockId": "b-anc-aneu",
+      "sourcePart": "r-cf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-inv",
+      "front": "Earliest safe weeks for CVS and amniocentesis?",
+      "back": "CVS from 10 to 11 weeks; amniocentesis from 15.",
+      "sourceBlockId": "b-anc-aneu",
+      "sourcePart": "r-amnio",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-formf",
+      "front": "What must be filled for every pregnancy scan in India?",
+      "back": "Form F under the PCPNDT Act.",
+      "sourceBlockId": "b-anc-pcpndt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-mtp",
+      "front": "Fetal abnormality found after 24 weeks: who decides on termination?",
+      "back": "The State Medical Board, for substantial fetal abnormality.",
+      "sourceBlockId": "b-anc-law",
+      "sourcePart": "r-mtpb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-fa",
+      "front": "Folic acid dose after a baby with a neural tube defect?",
+      "back": "4 to 5 mg a day, from at least a month before conception to 12 weeks.",
+      "sourceBlockId": "b-anc-supp",
+      "sourcePart": "r-fahi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-ifa",
+      "front": "IFA dose in the Indian programme: prevention and treatment?",
+      "back": "60 mg iron with 500 micrograms folic acid: one a day to prevent, two a day for mild or moderate anaemia (7 g/dL up to the trimester limit).",
+      "sourceBlockId": "b-anc-anaemia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-td",
+      "front": "She had 2 Td doses 2 years ago. What now?",
+      "back": "One booster dose of Td.",
+      "sourceBlockId": "b-anc-vacc",
+      "sourcePart": "r-td",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-tdap",
+      "front": "When is Tdap given?",
+      "back": "27 to 36 weeks, in every pregnancy.",
+      "sourceBlockId": "b-anc-vacc",
+      "sourcePart": "r-tdap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-live",
+      "front": "Which vaccines are avoided in pregnancy?",
+      "back": "Live ones: MMR, varicella, nasal influenza. HPV is delayed.",
+      "sourceBlockId": "b-anc-vacc",
+      "sourcePart": "r-no",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-pmsma",
+      "front": "PMSMA: which day, and for whom?",
+      "back": "The 9th of every month; every woman in the second or third trimester, seen by a doctor.",
+      "sourceBlockId": "b-anc-pmsma",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-epmsma",
+      "front": "Extended PMSMA: what is promised to a high-risk woman?",
+      "back": "Three more checks by a doctor, birth at an FRU, follow-up to 45 days after birth.",
+      "sourceBlockId": "b-anc-pmsma",
+      "kind": "manual"
+    },
+    {
+      "id": "c-anc-nvp",
+      "front": "First-line drug for vomiting in pregnancy?",
+      "back": "Doxylamine 10 mg with pyridoxine 10 mg: two tablets at night, up to four a day.",
+      "sourceBlockId": "b-anc-minor",
+      "sourcePart": "i-nvp",
+      "kind": "manual"
+    }
+  ]
+}

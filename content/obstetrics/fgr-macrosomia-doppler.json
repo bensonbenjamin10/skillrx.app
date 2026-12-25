@@ -1,0 +1,1838 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "fgr-macrosomia-doppler",
+    "title": "Fetal growth restriction, Doppler and the large baby",
+    "book": "williams-obstetrics-26e",
+    "chapter": 47,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 29
+      },
+      {
+        "segment": "practice",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "FGR",
+      "IUGR",
+      "Intrauterine growth restriction",
+      "Small for gestational age",
+      "Umbilical artery Doppler",
+      "Ductus venosus",
+      "Macrosomia",
+      "Shoulder dystocia",
+      "Large for gestational age"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ISUOG Practice Guidelines: SGA and FGR (2020)",
+      "FIGO initiative on fetal growth: FGR (2021)",
+      "SMFM Consult Series 52: fetal growth restriction (2020)",
+      "FOGSI Good Clinical Practice Recommendations: Fetal Growth Restriction",
+      "Delphi consensus definition of FGR (Gordijn et al., 2016)",
+      "ACOG Practice Bulletin 216: Macrosomia (2020)",
+      "Big Baby trial (Lancet 2025)",
+      "RCOG Green-top Guideline 42: Shoulder dystocia"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T17:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-fgr-define",
+    "q-fgr-aedf"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-fgr-name",
+      "level": 1,
+      "text": "Small, or not growing?",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-fgr-def",
+      "content": [
+        {
+          "text": "Small for gestational age (SGA)",
+          "bold": true
+        },
+        {
+          "text": " is a size: estimated fetal weight (EFW) or abdominal circumference (AC) below the 10th centile. "
+        },
+        {
+          "text": "Fetal growth restriction (FGR)",
+          "bold": true
+        },
+        {
+          "text": " is a disease: a baby that has not reached its own growth potential, usually because the placenta is failing. Most babies between the 3rd and 10th centiles are healthy and small like their parents. Some babies above the 10th centile are restricted. The Delphi criteria add Doppler and growth velocity to size to tell them apart."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fgr-delphi",
+      "caption": "Delphi criteria for FGR (no congenital anomaly)",
+      "rowHeaders": true,
+      "columns": [
+        "Rule",
+        "Early: before 32 weeks",
+        "Late: 32 weeks or more"
+      ],
+      "rows": [
+        {
+          "id": "r-solo",
+          "cells": [
+            [
+              {
+                "text": "Any one is enough",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "AC or EFW below the "
+              },
+              {
+                "text": "3rd",
+                "bold": true
+              },
+              {
+                "text": " centile, or "
+              },
+              {
+                "text": "absent end-diastolic flow",
+                "bold": true
+              },
+              {
+                "text": " in the umbilical artery"
+              }
+            ],
+            [
+              {
+                "text": "AC or EFW below the "
+              },
+              {
+                "text": "3rd",
+                "bold": true
+              },
+              {
+                "text": " centile"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-combo",
+          "cells": [
+            [
+              {
+                "text": "Or these together",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "AC or EFW below the 10th centile "
+              },
+              {
+                "text": "plus",
+                "bold": true
+              },
+              {
+                "text": " umbilical artery PI or uterine artery PI above the 95th"
+              }
+            ],
+            [
+              {
+                "text": "Two of three:",
+                "bold": true
+              },
+              {
+                "text": " AC or EFW below the 10th; AC or EFW crossing more than 2 quartiles; cerebroplacental ratio below the 5th centile or umbilical artery PI above the 95th"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fgr-types",
+      "caption": "Two different illnesses",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Early FGR",
+        "Late FGR"
+      ],
+      "rows": [
+        {
+          "id": "r-freq",
+          "cells": [
+            "How common",
+            "About 1 in 100 or fewer",
+            "5 to 10 in 100"
+          ]
+        },
+        {
+          "id": "r-plac",
+          "cells": [
+            "Placenta",
+            "Severe loss of vessels; uterine artery Doppler abnormal",
+            "Mild failure to keep up"
+          ]
+        },
+        {
+          "id": "r-pe",
+          "cells": [
+            "Pre-eclampsia",
+            "Often",
+            "Seldom"
+          ]
+        },
+        {
+          "id": "r-dop",
+          "cells": [
+            "Doppler",
+            "Umbilical artery, then ductus venosus",
+            [
+              {
+                "text": "Umbilical artery often normal",
+                "bold": true
+              },
+              {
+                "text": "; cerebral artery changes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prob",
+          "cells": [
+            "The problem",
+            [
+              {
+                "text": "Management:",
+                "bold": true
+              },
+              {
+                "text": " when to deliver a tiny preterm baby"
+              }
+            ],
+            [
+              {
+                "text": "Diagnosis:",
+                "bold": true
+              },
+              {
+                "text": " stillbirth near term in a baby nobody suspected"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fgr-old",
+      "content": [
+        {
+          "text": "Older terms remain in exams. Symmetrical restriction (head and abdomen both small) suggests an early insult such as aneuploidy, infection or drugs. Asymmetrical restriction (head spared) suggests the placenta. The pattern overlaps too much to decide care, so describe the week of onset and the Doppler instead."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fgr-causes",
+      "caption": "Causes to look for",
+      "rowHeaders": true,
+      "columns": [
+        "Where",
+        "What"
+      ],
+      "rows": [
+        {
+          "id": "r-mat",
+          "cells": [
+            "Mother",
+            "Hypertension, kidney disease, lupus and antiphospholipid syndrome, diabetes with vessel disease, cyanotic heart disease, severe anaemia, undernutrition, tobacco, alcohol, some drugs"
+          ]
+        },
+        {
+          "id": "r-pla",
+          "cells": [
+            "Placenta and cord",
+            "Poor spiral artery change, infarcts, chronic abruption, velamentous cord, confined mosaicism"
+          ]
+        },
+        {
+          "id": "r-fet",
+          "cells": [
+            "Fetus",
+            "Trisomy 18 and 13, triploidy, structural anomaly, cytomegalovirus, malaria, rubella, twins"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fgr-define-ask",
+      "questionId": "q-fgr-define"
+    },
+    {
+      "type": "heading",
+      "id": "h-fgr-doppler",
+      "level": 1,
+      "text": "Finding it and reading the Doppler",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-fgr-find",
+      "content": [
+        {
+          "text": "Date by first-trimester crown-rump length: wrong dates are the commonest false alarm. Measure "
+        },
+        {
+          "text": "symphysis-fundal height",
+          "bold": true
+        },
+        {
+          "text": " in centimetres at each visit from 24 weeks. A gap of 3 cm or more behind the weeks, or a flat curve, needs a scan. Palpation misses most small babies, so scan high-risk women (previous FGR or stillbirth, hypertension, kidney disease, raised uterine artery PI, fibroids, high BMI) serially from 24 to 28 weeks. Scan growth at least 2 weeks apart, since measurement error exceeds growth at shorter gaps."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fgr-work",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-anat",
+          "text": [
+            {
+              "text": "Anatomy scan",
+              "bold": true
+            },
+            {
+              "text": " in detail. An anomaly, or onset before 24 weeks, raises the chance of aneuploidy."
+            }
+          ]
+        },
+        {
+          "id": "i-gen",
+          "text": [
+            {
+              "text": "Offer amniocentesis with microarray",
+              "bold": true
+            },
+            {
+              "text": " when FGR is diagnosed before 32 weeks (SMFM), or at any week with a structural defect or polyhydramnios."
+            }
+          ]
+        },
+        {
+          "id": "i-cmv",
+          "text": [
+            {
+              "text": "Cytomegalovirus",
+              "bold": true
+            },
+            {
+              "text": " testing on the amniotic fluid, and serology in early severe cases. Malaria where it is common. SMFM advises against routine toxoplasma, rubella and herpes screens."
+            }
+          ]
+        },
+        {
+          "id": "i-bp",
+          "text": [
+            {
+              "text": "Mother:",
+              "bold": true
+            },
+            {
+              "text": " BP, urine protein, platelets, creatinine, liver enzymes. Repeat them, because pre-eclampsia often follows."
+            }
+          ]
+        },
+        {
+          "id": "i-ut",
+          "text": [
+            {
+              "text": "Uterine artery Doppler",
+              "bold": true
+            },
+            {
+              "text": " if unsure whether the placenta is the cause."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fgr-vessels",
+      "caption": "What each vessel tells you",
+      "rowHeaders": true,
+      "columns": [
+        "Vessel",
+        "Normal",
+        "Abnormal",
+        "It means"
+      ],
+      "rows": [
+        {
+          "id": "r-ua",
+          "cells": [
+            [
+              {
+                "text": "Umbilical artery",
+                "bold": true
+              }
+            ],
+            "Forward flow all through diastole",
+            [
+              {
+                "text": "PI above the 95th; then "
+              },
+              {
+                "text": "absent",
+                "bold": true
+              },
+              {
+                "text": "; then "
+              },
+              {
+                "text": "reversed",
+                "bold": true
+              },
+              {
+                "text": " end-diastolic flow"
+              }
+            ],
+            "Placental vessels lost. Absent flow carries a stillbirth risk near 7%, reversed near 19%"
+          ]
+        },
+        {
+          "id": "r-mca",
+          "cells": [
+            [
+              {
+                "text": "Middle cerebral artery",
+                "bold": true
+              }
+            ],
+            "High resistance, little diastolic flow",
+            "PI below the 5th: more diastolic flow",
+            "Brain sparing: blood sent to the brain in hypoxia"
+          ]
+        },
+        {
+          "id": "r-cpr",
+          "cells": [
+            [
+              {
+                "text": "Cerebroplacental ratio",
+                "bold": true
+              },
+              {
+                "text": " (MCA PI divided by UA PI)"
+              }
+            ],
+            "Above the 5th centile for the week",
+            "Below the 5th centile",
+            "Catches late FGR when each vessel alone looks normal"
+          ]
+        },
+        {
+          "id": "r-dv",
+          "cells": [
+            [
+              {
+                "text": "Ductus venosus",
+                "bold": true
+              }
+            ],
+            "a-wave forward, during atrial contraction",
+            [
+              {
+                "text": "a-wave "
+              },
+              {
+                "text": "at or below the baseline",
+                "bold": true
+              }
+            ],
+            "The heart is failing. Acidosis and death are days away or less"
+          ]
+        },
+        {
+          "id": "r-uta",
+          "cells": [
+            [
+              {
+                "text": "Uterine artery",
+                "bold": true
+              }
+            ],
+            "Low resistance, no notch after 24 weeks",
+            "PI above the 95th",
+            "The mother’s side: poor spiral artery change"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fgr-seq",
+      "content": [
+        {
+          "text": "In early FGR the order is fairly predictable:",
+          "bold": true
+        },
+        {
+          "text": " umbilical PI rises, the brain vessels open, end-diastolic flow is lost and then reversed, and last the ductus venosus a-wave falls and heart rate variability drops. This can take weeks, or days with pre-eclampsia. "
+        },
+        {
+          "text": "Late FGR does not follow it.",
+          "bold": true
+        },
+        {
+          "text": " The umbilical artery may stay normal until the baby dies. Look at the cerebral artery, growth velocity and movements instead."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fgr-trap",
+      "title": "Where people go wrong: a normal umbilical artery at 37 weeks",
+      "content": [
+        {
+          "text": "“Doppler normal, review in 2 weeks” is a classic way to lose a term baby. After 32 weeks a normal umbilical artery "
+        },
+        {
+          "text": "does not exclude FGR",
+          "bold": true
+        },
+        {
+          "text": ". Add the middle cerebral artery and the ratio, and remember that an EFW below the 3rd centile is reason enough to deliver by 37+6 weeks whatever the Doppler shows."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fgr-dv-ask",
+      "questionId": "q-fgr-dv"
+    },
+    {
+      "type": "heading",
+      "id": "h-fgr-deliver",
+      "level": 1,
+      "text": "When and how to deliver",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-fgr-principle",
+      "content": [
+        {
+          "text": "No treatment improves a failing placenta. Sildenafil, heparin, bed rest, oxygen and extra protein do not work, and sildenafil may harm the newborn. The only treatment is "
+        },
+        {
+          "text": "birth at the right time",
+          "bold": true
+        },
+        {
+          "text": ": every day gained matters before 32 weeks, and almost none matters after 37. Aspirin prevents some FGR in women at high risk of pre-eclampsia when started before 16 weeks; it does not treat it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fgr-timing",
+      "caption": "When to deliver, by finding",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "ISUOG 2020",
+        "FIGO 2021 and FOGSI",
+        "SMFM 2020"
+      ],
+      "rows": [
+        {
+          "id": "r-sga",
+          "cells": [
+            "3rd to 9th centile, Doppler normal",
+            "38+0 to 39+0 weeks",
+            "37 to 39 weeks",
+            "38 to 39 weeks"
+          ]
+        },
+        {
+          "id": "r-3rd",
+          "cells": [
+            [
+              {
+                "text": "Below 3rd centile",
+                "bold": true
+              },
+              {
+                "text": ", Doppler normal"
+              }
+            ],
+            "36+0 to 37+6",
+            "FIGO 36 to 38; FOGSI 37 to 38",
+            "37 weeks"
+          ]
+        },
+        {
+          "id": "r-pi",
+          "cells": [
+            "Umbilical PI above 95th, flow present",
+            "36+0 to 37+6",
+            "34 to 37 weeks",
+            "37 weeks"
+          ]
+        },
+        {
+          "id": "r-cpr",
+          "cells": [
+            "Brain sparing, late",
+            "38+0 to 39+0",
+            "34 to 37 weeks",
+            "Not used for timing"
+          ]
+        },
+        {
+          "id": "r-aedf",
+          "cells": [
+            [
+              {
+                "text": "Absent",
+                "bold": true
+              },
+              {
+                "text": " end-diastolic flow"
+              }
+            ],
+            "By 34 weeks; allowed after 32",
+            "32 to 34 weeks",
+            "33 to 34 weeks"
+          ]
+        },
+        {
+          "id": "r-redf",
+          "cells": [
+            [
+              {
+                "text": "Reversed",
+                "bold": true
+              },
+              {
+                "text": " end-diastolic flow"
+              }
+            ],
+            "By 32 weeks; allowed after 30",
+            "30 to 32 weeks",
+            "30 to 32 weeks"
+          ]
+        },
+        {
+          "id": "r-dv",
+          "cells": [
+            [
+              {
+                "text": "a-wave absent or reversed",
+                "bold": true
+              }
+            ],
+            "Any time from 26 weeks",
+            "26 to 30 weeks",
+            "Not used routinely"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fgr-pearl",
+      "content": [
+        {
+          "text": "34, 32, 30, 26.",
+          "bold": true
+        },
+        {
+          "text": " Absent flow by 34 weeks, reversed by 32 (30 is allowed), a-wave from 26. Repeated unprovoked decelerations, a biophysical score of 4 or less, or a maternal emergency means birth at any viable week."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-fgr-algo",
+      "title": "FGR confirmed: what now?",
+      "nodes": [
+        {
+          "id": "n-now",
+          "text": "Repeated unprovoked decelerations, biophysical score 4 or less, or severe maternal disease?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Deliver now if viable, usually by caesarean. Give steroid and magnesium as the week allows, without delaying an urgent birth."
+            },
+            {
+              "label": "No",
+              "to": "n-ua"
+            }
+          ]
+        },
+        {
+          "id": "n-ua",
+          "text": "Umbilical artery end-diastolic flow?",
+          "branches": [
+            {
+              "label": "Present",
+              "to": "n-size"
+            },
+            {
+              "label": "Absent",
+              "to": "n-aedf"
+            },
+            {
+              "label": "Reversed",
+              "outcome": "Admit. Before 30 weeks: steroids, ductus venosus and CTG daily, deliver on a fallen a-wave, low variability or decelerations. From 30 weeks: deliver, by 32 at the latest."
+            }
+          ]
+        },
+        {
+          "id": "n-aedf",
+          "text": "Gestation with absent flow?",
+          "branches": [
+            {
+              "label": "Under 32 weeks",
+              "outcome": "Admit or see 2 to 3 times a week: umbilical artery and ductus venosus every 2 to 3 days, CTG at least daily if admitted. Steroids when birth looks near. From 26 weeks, deliver for an a-wave at or below baseline, low short-term variation or repeated decelerations."
+            },
+            {
+              "label": "32 to 34 weeks",
+              "outcome": "Plan birth in this window, by 34 weeks at the latest."
+            }
+          ]
+        },
+        {
+          "id": "n-size",
+          "text": "Flow is present. Any of: below 3rd centile, umbilical PI above 95th, brain sparing?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Doppler and CTG once or twice a week, growth every 2 weeks. Birth between 36+0 and 37+6 weeks (38 for brain sparing alone by ISUOG)."
+            },
+            {
+              "label": "No",
+              "outcome": "Doppler every 1 to 2 weeks, growth every 2 weeks. Birth at 37 to 39 weeks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fgr-truffle",
+      "content": [
+        {
+          "text": "Why wait for the ductus?",
+          "bold": true
+        },
+        {
+          "text": " The TRUFFLE trial (26 to 31+6 weeks) compared delivery on short-term variation, on an early ductus change, or on a late change (a-wave at the baseline). Survival without impairment was similar in the three arms (77, 84 and 85%). Among survivors, 95% were free of impairment in the late-change arm against 85% in the variation arm, with slightly more deaths that could be chance. But computerised CTG was a safety net in every arm, and most babies were delivered for the CTG or another reason, not the a-wave. Ductus Doppler is safe only with daily heart rate monitoring. Short-term variation cut-offs are 2.6 ms before 29 weeks, 3.0 to 31+6, 3.5 to 33+6 and 4.5 after. TRUFFLE-2, on cerebral Doppler at 32 to 36+6 weeks, had not reported in 2026."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fgr-how",
+      "content": [
+        {
+          "text": "Mode.",
+          "bold": true
+        },
+        {
+          "text": " Absent or reversed flow before 34 weeks usually means caesarean: these babies seldom tolerate contractions. With forward diastolic flow near term, induce with continuous CTG; more than 8 in 10 gave birth vaginally in the DIGITAT trial. A balloon catheter is preferred to prostaglandins. "
+        },
+        {
+          "text": "Steroids",
+          "bold": true
+        },
+        {
+          "text": " before 34 weeks and "
+        },
+        {
+          "text": "magnesium",
+          "bold": true
+        },
+        {
+          "text": " before 30 to 32 weeks as for any preterm birth. Diastolic flow may improve for a few days after steroids. That is the drug, not the baby, so do not change the plan. Clamp the cord late if the baby is well, keep it warm, and check glucose and haematocrit."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fgr-next",
+      "content": [
+        {
+          "text": "Afterwards:",
+          "bold": true
+        },
+        {
+          "text": " send the placenta for histology. Early FGR carries a raised risk in the next pregnancy, higher with pre-eclampsia, chronic hypertension or antiphospholipid antibodies. Test for those antibodies after a birth before 34 weeks for placental disease. Next time: date early, aspirin 150 mg at night before 16 weeks, uterine artery Doppler, and growth scans. FGR and pre-eclampsia also mark the mother for later heart disease."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fgr-aedf-ask",
+      "questionId": "q-fgr-aedf"
+    },
+    {
+      "type": "question",
+      "id": "b-fgr-37-ask",
+      "questionId": "q-fgr-37"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-fgr-lesson",
+      "title": "One baby, five scans",
+      "minutes": 5,
+      "reason": "Timing birth in early FGR is a repeated decision that changes with the week and the vessel. Walking one baby through it teaches the thresholds better than a table read once.",
+      "intro": "Follow one restricted baby from 27 weeks and choose when to stop.",
+      "case": [
+        {
+          "text": "Ms K, 29, first pregnancy, dates sure. At 27+0 weeks the EFW is below the 1st centile. Umbilical artery PI is above the 95th centile with forward diastolic flow. BP 128/82. Anatomy is normal."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "What belongs in the plan today?",
+          "hint": "What finds a cause, what watches the baby, what does nothing?",
+          "why": [
+            {
+              "text": "Early severe FGR needs a cause, a watch on mother and baby, and an honest talk. Nothing given to the mother repairs the placenta."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bn-do",
+              "label": "Do it"
+            },
+            {
+              "id": "bn-no",
+              "label": "Leave it out"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-amnio",
+              "text": "Offer amniocentesis: microarray and CMV",
+              "bin": "bn-do",
+              "why": "FGR found before 32 weeks can be genetic or viral."
+            },
+            {
+              "id": "it-bp",
+              "text": "BP, urine protein and bloods, repeated",
+              "bin": "bn-do",
+              "why": "Pre-eclampsia often follows early FGR."
+            },
+            {
+              "id": "it-ref",
+              "text": "Refer to a unit with intensive newborn care",
+              "bin": "bn-do",
+              "why": "This baby is likely to be born before 32 weeks."
+            },
+            {
+              "id": "it-hep",
+              "text": "Low molecular weight heparin",
+              "bin": "bn-no",
+              "why": "Trials show no benefit for growth once other reasons for it are excluded."
+            },
+            {
+              "id": "it-sil",
+              "text": "Sildenafil",
+              "bin": "bn-no",
+              "why": "No benefit, and a trial was stopped for lung harm in newborns."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-28",
+          "prompt": "What now?",
+          "adds": [
+            {
+              "text": "28+3 weeks: end-diastolic flow is "
+            },
+            {
+              "text": "absent",
+              "bold": true
+            },
+            {
+              "text": ". Ductus venosus a-wave forward. CTG normal."
+            }
+          ],
+          "hint": "Compare the week with the table: absent flow by 34.",
+          "why": [
+            {
+              "text": "Absent flow at 28 weeks is a reason to watch closely, not to deliver. Each week gained here matters a great deal."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-watch",
+              "text": "Admit, steroids, ductus and umbilical Doppler every 2 to 3 days, daily CTG",
+              "right": true
+            },
+            {
+              "id": "op-cs28",
+              "text": "Caesarean today",
+              "why": "The ductus and CTG are normal. Prematurity at 28 weeks is the larger danger."
+            },
+            {
+              "id": "op-home",
+              "text": "Home, review in 2 weeks",
+              "why": "Absent flow can reverse in a few days."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-29",
+          "prompt": "Her doctor is delighted. What do you say?",
+          "adds": [
+            {
+              "text": "28+6 weeks, after steroids: some diastolic flow has returned."
+            }
+          ],
+          "hint": "What was given 2 days ago?",
+          "why": [
+            {
+              "text": "Steroids open the placental vessels for a few days. The disease is unchanged, so the watch goes on."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-same",
+              "text": "It is a brief steroid effect; keep the same plan",
+              "right": true
+            },
+            {
+              "id": "op-better",
+              "text": "The placenta is recovering; scan weekly",
+              "why": "Lost placental vessels do not grow back."
+            },
+            {
+              "id": "op-more",
+              "text": "Repeat steroids weekly to keep the flow",
+              "why": "Repeated courses slow growth and do not treat the placenta."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-30",
+          "prompt": "Decide.",
+          "adds": [
+            {
+              "text": "30+2 weeks: end-diastolic flow is "
+            },
+            {
+              "text": "reversed",
+              "bold": true
+            },
+            {
+              "text": ", the a-wave is "
+            },
+            {
+              "text": "at the baseline",
+              "bold": true
+            },
+            {
+              "text": ", and variability has fallen."
+            }
+          ],
+          "hint": "Count how many triggers are met.",
+          "why": [
+            {
+              "text": "Reversed flow after 30 weeks permits birth and an a-wave at the baseline requires it. Give magnesium, then operate. The steroid course is 11 days old; do not wait for another."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-32",
+              "text": "Wait for 32 weeks",
+              "why": "The heart is failing. She may lose the baby this week."
+            },
+            {
+              "id": "op-ind",
+              "text": "Induce labour",
+              "why": "A baby with reversed flow has no reserve for contractions."
+            },
+            {
+              "id": "op-cs30",
+              "text": "Magnesium and caesarean today",
+              "right": true
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A baby below the 1st centile at 27 weeks with a raised umbilical PI needs a search for a cause (amniocentesis for microarray and cytomegalovirus), repeated checks for pre-eclampsia, and care in a unit with intensive newborn care. Heparin and sildenafil do not help. When end-diastolic flow is lost at 28 weeks but the ductus venosus and CTG are normal, admit, give steroids and check every 2 to 3 days. Flow that returns after steroids is a brief drug effect. When flow reverses at 30 weeks and the a-wave reaches the baseline, give magnesium and deliver by caesarean that day."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-fgr-macro",
+      "level": 1,
+      "text": "The large baby and shoulder dystocia",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-fgr-big",
+      "content": [
+        {
+          "text": "Macrosomia",
+          "bold": true
+        },
+        {
+          "text": " is birth weight above 4000 g, or 4500 g by ACOG for the point where harm rises sharply. "
+        },
+        {
+          "text": "Large for gestational age",
+          "bold": true
+        },
+        {
+          "text": " is above the 90th centile. The causes are maternal diabetes, obesity, high weight gain, a previous large baby, passing 41 weeks, and tall parents. Diabetes matters most: its babies carry fat on the shoulders and trunk, so shoulder dystocia happens at lower weights. Ultrasound is a poor scale. Errors of 10% are common."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fgr-bigrisk",
+      "caption": "What a large baby risks",
+      "rowHeaders": true,
+      "columns": [
+        "For",
+        "Risk"
+      ],
+      "rows": [
+        {
+          "id": "r-mother",
+          "cells": [
+            "Mother",
+            "Long labour, caesarean, anal sphincter tear, postpartum haemorrhage"
+          ]
+        },
+        {
+          "id": "r-birth",
+          "cells": [
+            "Baby at birth",
+            [
+              {
+                "text": "Shoulder dystocia",
+                "bold": true
+              },
+              {
+                "text": ", brachial plexus injury, clavicle or humerus fracture, asphyxia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-after",
+          "cells": [
+            "Baby after birth",
+            "Low glucose, polycythaemia, jaundice; with diabetes, respiratory distress and thick heart muscle"
+          ]
+        },
+        {
+          "id": "r-later",
+          "cells": [
+            "Later",
+            "Obesity and diabetes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fgr-bigplan",
+      "caption": "Suspected large baby: what to offer",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Advice"
+      ],
+      "rows": [
+        {
+          "id": "r-5000",
+          "cells": [
+            "EFW 5000 g or more, no diabetes",
+            "Discuss planned caesarean (ACOG)"
+          ]
+        },
+        {
+          "id": "r-4500",
+          "cells": [
+            [
+              {
+                "text": "EFW 4500 g or more, diabetes",
+                "bold": true
+              }
+            ],
+            "Discuss planned caesarean (ACOG, RCOG)"
+          ]
+        },
+        {
+          "id": "r-lga",
+          "cells": [
+            "Above the 90th centile, no diabetes",
+            "Discuss waiting or induction. ACOG: no induction for size alone before 39 weeks. Big Baby trial: induction at 38 weeks is a fair option"
+          ]
+        },
+        {
+          "id": "r-prev",
+          "cells": [
+            "Previous shoulder dystocia",
+            "Senior discussion of either mode; look at this baby’s size, diabetes and any earlier nerve injury"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fgr-bigbaby",
+      "content": [
+        {
+          "text": "In the "
+        },
+        {
+          "text": "Big Baby trial",
+          "bold": true
+        },
+        {
+          "text": " (2025; 2893 women, EFW above the 90th customised centile, no diabetes), induction at 38+0 to 38+4 weeks gave shoulder dystocia in 2.3% against 3.1% with usual care. The difference was not significant, partly because many women in the usual-care arm also gave birth early. In those who followed their allotted plan it was 2.3% against 3.7%, which was significant. For caesarean the price is high: a much-quoted 1996 estimate was about 3,700 operations for a baby above 4500 g without diabetes to prevent one lasting nerve injury, and about 440 with diabetes."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fgr-macro-ask",
+      "questionId": "q-fgr-macro"
+    },
+    {
+      "type": "text",
+      "id": "b-fgr-sd",
+      "content": [
+        {
+          "text": "Shoulder dystocia",
+          "bold": true
+        },
+        {
+          "text": " is a vaginal birth of the head after which gentle axial traction fails to deliver the shoulders. The anterior shoulder is stuck behind the symphysis. The sign is the head pulling back against the perineum (turtle sign). About half happen in babies under 4000 g, so every birth team needs the drill. Risk is higher with diabetes, a large baby, a previous case, a slow second stage and instrumental birth."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fgr-drill",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-call",
+          "text": [
+            {
+              "text": "Say it aloud,",
+              "bold": true
+            },
+            {
+              "text": " call for help, note the time. Stop her pushing for a moment and lower the bed head."
+            }
+          ]
+        },
+        {
+          "id": "i-mcr",
+          "text": [
+            {
+              "text": "McRoberts:",
+              "bold": true
+            },
+            {
+              "text": " thighs hard up onto the abdomen. This alone frees many."
+            }
+          ]
+        },
+        {
+          "id": "i-supra",
+          "text": [
+            {
+              "text": "Suprapubic pressure",
+              "bold": true
+            },
+            {
+              "text": " from the side of the baby’s back, downwards and lateral, with gentle axial traction. Cut an episiotomy only to make room for your hand."
+            }
+          ]
+        },
+        {
+          "id": "i-in",
+          "text": [
+            {
+              "text": "Go inside:",
+              "bold": true
+            },
+            {
+              "text": " deliver the posterior arm, or press on the shoulder blade to rotate the shoulders into the oblique."
+            }
+          ]
+        },
+        {
+          "id": "i-four",
+          "text": [
+            {
+              "text": "All fours",
+              "bold": true
+            },
+            {
+              "text": " (Gaskin): try it early in a mobile woman."
+            }
+          ]
+        },
+        {
+          "id": "i-last",
+          "text": [
+            {
+              "text": "Last resorts:",
+              "bold": true
+            },
+            {
+              "text": " fracture the clavicle, push the head back for caesarean (Zavanelli), symphysiotomy."
+            }
+          ]
+        },
+        {
+          "id": "i-after",
+          "text": [
+            {
+              "text": "Afterwards:",
+              "bold": true
+            },
+            {
+              "text": " expect haemorrhage and tears, examine the baby’s arms, take cord gases, write the times and which shoulder was in front, and talk to the parents."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fgr-trap-fundal",
+      "title": "Where people go wrong: pushing on the fundus",
+      "content": [
+        {
+          "text": "Never use fundal pressure",
+          "bold": true
+        },
+        {
+          "text": " in shoulder dystocia. It drives the shoulder harder onto the symphysis and can rupture the uterus. Do not twist or pull down on the neck either: that tears the C5 and C6 roots (Erb palsy: arm adducted and internally rotated, elbow extended, forearm pronated)."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-fgr-india",
+      "content": [
+        {
+          "text": "About "
+        },
+        {
+          "text": "18% of Indian babies weighed at birth are under 2500 g",
+          "bold": true
+        },
+        {
+          "text": " (NFHS-5, 2019 to 2021): most are small at term rather than preterm. Mean term weight is near 2.6 to 2.9 kg. FOGSI therefore asks for local or customised charts. A universal chart such as INTERGROWTH-21st or WHO labels many healthy Indian babies small. FOGSI gives birth at 37 to 39 weeks for the 3rd to 9th centile, 37 to 38 below the 3rd, 32 to 34 for absent and 30 to 32 for reversed flow. Where Doppler is far away: chart the fundal height at every visit, ask about movements, refer a 3 cm lag the same week, and correct anaemia, hypertension and tobacco use. For the same reason 4000 g is a very large baby here, and shoulder dystocia with diabetes can occur well below it. Doppler and growth scans fall under the PCPNDT Act: complete Form F."
+        }
+      ],
+      "sources": [
+        "FOGSI Good Clinical Practice Recommendations: Fetal Growth Restriction",
+        "NFHS-5 (2019 to 2021)",
+        "PCPNDT Act 1994"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fgr-sd-ask",
+      "questionId": "q-fgr-sd"
+    },
+    {
+      "type": "summary",
+      "id": "b-fgr-summary",
+      "points": [
+        {
+          "id": "p-def",
+          "text": [
+            {
+              "text": "SGA is size. FGR is below the 3rd centile, or below the 10th with an abnormal Doppler or falling growth."
+            }
+          ]
+        },
+        {
+          "id": "p-ves",
+          "text": [
+            {
+              "text": "Umbilical artery shows the placenta, cerebral artery the brain, ductus venosus the heart."
+            }
+          ]
+        },
+        {
+          "id": "p-late",
+          "text": [
+            {
+              "text": "After 32 weeks a normal umbilical artery does not exclude FGR."
+            }
+          ]
+        },
+        {
+          "id": "p-time",
+          "text": [
+            {
+              "text": "Deliver: a-wave gone, from 26; reversed flow, 30 to 32; absent, 32 to 34; below the 3rd centile, by 37+6."
+            }
+          ]
+        },
+        {
+          "id": "p-mode",
+          "text": [
+            {
+              "text": "Absent or reversed flow: usually caesarean. Forward flow at term: induce with continuous CTG."
+            }
+          ]
+        },
+        {
+          "id": "p-big",
+          "text": [
+            {
+              "text": "Discuss caesarean at 4500 g with diabetes, 5000 g without."
+            }
+          ]
+        },
+        {
+          "id": "p-sd",
+          "text": [
+            {
+              "text": "Shoulder dystocia: McRoberts, suprapubic pressure, then inside. Never the fundus."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-fgr-define",
+      "stem": "At 34 weeks the EFW is on the 7th centile. It was on the 9th at 28 weeks. The umbilical artery PI is on the 60th centile, the cerebroplacental ratio on the 40th, and liquor is normal. The mother is 148 cm tall and well. What is the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Late FGR, because the EFW is below the 10th centile"
+        },
+        {
+          "key": "B",
+          "text": "Small for gestational age"
+        },
+        {
+          "key": "C",
+          "text": "Early FGR, because she was small at 28 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Normal growth; no further scans"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "That is the old working definition and SMFM still uses it. By Delphi, size between the 3rd and 10th needs a second sign.",
+          "C": "The timing fits early. But at 28 weeks she was on the 9th centile with nothing else abnormal.",
+          "D": "The baby is probably healthy. Small babies still carry more risk near term, so keep watching."
+        },
+        "whyRight": "The baby is below the 10th centile but above the 3rd, holding its centile, with normal Doppler. That is SGA. Repeat growth in 2 weeks and Doppler every 1 to 2 weeks, and plan birth at 37 to 39 weeks.",
+        "memoryCues": [
+          "Below 3rd: enough alone. Between 3rd and 10th: find a partner sign.",
+          "Two quartiles lost is a sign even at the 20th centile."
+        ],
+        "allOptions": {
+          "A": "Only one of the three late criteria is met.",
+          "B": "Correct.",
+          "C": "Early criteria were not met.",
+          "D": "Needs growth and Doppler checks."
+        },
+        "references": [
+          {
+            "source": "Delphi consensus definition of FGR (Gordijn et al., 2016)"
+          },
+          {
+            "source": "ISUOG Practice Guidelines: SGA and FGR (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fetal growth restriction",
+        "definition"
+      ],
+      "teaches": [
+        "b-fgr-def",
+        "b-fgr-delphi"
+      ]
+    },
+    {
+      "id": "q-fgr-dv",
+      "stem": "At 28 weeks a baby on the 1st centile has absent end-diastolic flow in the umbilical artery and an MCA PI below the 5th centile. Which new finding most clearly means birth can no longer wait?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MCA PI falling further"
+        },
+        {
+          "key": "B",
+          "text": "Uterine artery notches on both sides"
+        },
+        {
+          "key": "C",
+          "text": "Ductus venosus a-wave at the baseline"
+        },
+        {
+          "key": "D",
+          "text": "AC on the 1st centile again 2 weeks later"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Brain sparing sounds desperate. It is an early response and can last for weeks.",
+          "B": "They confirm the cause. They tell you nothing about how the baby is today.",
+          "D": "Poor growth is the disease itself. It was already known."
+        },
+        "whyRight": "Between 26 and 31+6 weeks the ISUOG triggers are the ductus venosus a-wave at or below baseline, low short-term variation on computerised CTG, or repeated unprovoked decelerations. The a-wave falls when the fetal heart can no longer cope.",
+        "memoryCues": [
+          "Umbilical: placenta. Cerebral: brain. Ductus: heart.",
+          "The heart fails last, so the ductus decides."
+        ],
+        "allOptions": {
+          "A": "A warning, not a trigger at 28 weeks.",
+          "B": "Shows maternal vessel disease.",
+          "C": "Correct.",
+          "D": "Expected; not a trigger alone."
+        },
+        "references": [
+          {
+            "source": "ISUOG Practice Guidelines: SGA and FGR (2020)"
+          },
+          {
+            "source": "TRUFFLE trial (Lancet 2015)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Doppler",
+        "ductus venosus"
+      ],
+      "teaches": [
+        "b-fgr-vessels",
+        "b-fgr-seq"
+      ]
+    },
+    {
+      "id": "q-fgr-aedf",
+      "stem": "At 33+1 weeks a baby on the 2nd centile has absent end-diastolic flow in the umbilical artery on two scans. The ductus venosus and CTG are normal. Steroids were given 5 days ago. The mother is well. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue twice-weekly Doppler until 36 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Repeat the steroid course and deliver in 2 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Induce with vaginal misoprostol"
+        },
+        {
+          "key": "D",
+          "text": "Deliver this week, by caesarean, with the newborn team ready"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The ductus and CTG are reassuring today. But by 33 to 34 weeks the risk of stillbirth with absent flow exceeds the risk of being born.",
+          "B": "A second course feels thorough. The first was under 7 days ago, and 35 weeks is too late.",
+          "C": "Vaginal birth is attractive. With absent flow, strong contractions cut the last oxygen supply."
+        },
+        "whyRight": "Absent end-diastolic flow means birth by 34 weeks: ISUOG by 34 (allowed from 32), FIGO 32 to 34, SMFM 33 to 34. A steroid course is on board. Caesarean is usual because the baby has little reserve for labour.",
+        "memoryCues": [
+          "Absent: 34. Reversed: 32.",
+          "A normal ductus buys time before 32 weeks, not after 33."
+        ],
+        "allOptions": {
+          "A": "Beyond every guideline limit.",
+          "B": "No indication, and too long.",
+          "C": "Poor choice with absent flow.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "ISUOG Practice Guidelines: SGA and FGR (2020)"
+          },
+          {
+            "source": "SMFM Consult Series 52: fetal growth restriction (2020)"
+          },
+          {
+            "source": "FIGO initiative on fetal growth: FGR (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "timing of delivery",
+        "Doppler"
+      ],
+      "teaches": [
+        "b-fgr-timing",
+        "b-fgr-algo",
+        "b-fgr-how"
+      ]
+    },
+    {
+      "id": "q-fgr-37",
+      "stem": "At 37+2 weeks an EFW is on the 2nd centile. Umbilical, cerebral and ductus venosus Dopplers, liquor and CTG are all normal. The head is engaged and the Bishop score is 6. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Induce labour now with continuous CTG"
+        },
+        {
+          "key": "B",
+          "text": "Repeat Doppler weekly and wait for labour to 40 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Planned caesarean at 39 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Steroids, then caesarean in 48 hours"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Every test is normal, so waiting feels safe. Below the 3rd centile at term the stillbirth risk is highest, about 1 in 100, and Doppler does not predict it.",
+          "C": "Caesarean avoids labour stress. With forward flow most of these babies tolerate labour, and 39 weeks is too late.",
+          "D": "Steroids are for preterm lungs. At 37 weeks they mainly add low glucose."
+        },
+        "whyRight": "An EFW below the 3rd centile is FGR by itself, and birth should not go beyond 37+6 weeks whatever the Doppler. With forward end-diastolic flow and a good cervix, induction with continuous CTG is right.",
+        "memoryCues": [
+          "Below the 3rd at 37: deliver.",
+          "Forward flow: let her labour, but listen all the time."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Should not pass 37+6 weeks.",
+          "C": "Wrong time and no need.",
+          "D": "Not indicated."
+        },
+        "references": [
+          {
+            "source": "ISUOG Practice Guidelines: SGA and FGR (2020)"
+          },
+          {
+            "source": "SMFM Consult Series 52: fetal growth restriction (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "late FGR",
+        "induction"
+      ],
+      "teaches": [
+        "b-fgr-timing",
+        "b-fgr-trap",
+        "b-fgr-how"
+      ]
+    },
+    {
+      "id": "q-fgr-macro",
+      "stem": "A woman with insulin-treated gestational diabetes is 38+3 weeks. Two recent scans put the EFW at 4650 g. She has had one normal vaginal birth of a 3.4 kg baby. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Await labour; ultrasound is inaccurate"
+        },
+        {
+          "key": "B",
+          "text": "Discuss planned caesarean, explaining the uncertainty"
+        },
+        {
+          "key": "C",
+          "text": "Vaginal birth with an elective vacuum to shorten the second stage"
+        },
+        {
+          "key": "D",
+          "text": "Reassure her: a previous vaginal birth excludes shoulder dystocia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is inaccurate, and that is the reason for the high thresholds. At 4650 g with diabetes she is over hers.",
+          "C": "Shortening sounds helpful. Pulling a large head through quickly makes shoulder dystocia more likely.",
+          "D": "A proven pelvis is comforting. It was proven for 3.4 kg."
+        },
+        "whyRight": "With diabetes the threshold for discussing planned caesarean is 4500 g; without it, 5000 g. The conversation should include the scan error, the chance of nerve injury and the risks of surgery for her and later pregnancies.",
+        "memoryCues": [
+          "Diabetes 4500, none 5000.",
+          "A big baby and a vacuum at mid-cavity is a set-up for stuck shoulders."
+        ],
+        "allOptions": {
+          "A": "Ignores the diabetes.",
+          "B": "Correct.",
+          "C": "Raises the risk.",
+          "D": "Not protective at this size."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 216: Macrosomia (2020)"
+          },
+          {
+            "source": "RCOG Green-top Guideline 42: Shoulder dystocia"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "macrosomia",
+        "gestational diabetes"
+      ],
+      "teaches": [
+        "b-fgr-big",
+        "b-fgr-bigplan"
+      ]
+    },
+    {
+      "id": "q-fgr-sd",
+      "stem": "The head has delivered and retracts tightly. McRoberts position with suprapubic pressure for 30 seconds has failed. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fundal pressure by the strongest assistant"
+        },
+        {
+          "key": "B",
+          "text": "Zavanelli manoeuvre and caesarean"
+        },
+        {
+          "key": "C",
+          "text": "Hand into the sacral hollow: deliver the posterior arm or rotate the shoulders"
+        },
+        {
+          "key": "D",
+          "text": "Stronger downward traction on the head"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Pushing from above seems logical when pulling fails. It wedges the shoulder and can rupture the uterus.",
+          "B": "It is dramatic and memorable. It is for when everything else has failed.",
+          "D": "A little more force is tempting. This is how the brachial plexus is torn."
+        },
+        "whyRight": "After McRoberts and suprapubic pressure, go in along the sacral hollow, where there is room. Sweep out the posterior arm or rotate the shoulders to the oblique. All fours is a reasonable alternative. Keep each attempt to about 30 seconds.",
+        "memoryCues": [
+          "Legs, pubis, inside, over.",
+          "Room is at the back, not the front."
+        ],
+        "allOptions": {
+          "A": "Contraindicated.",
+          "B": "A last resort.",
+          "C": "Correct.",
+          "D": "Causes Erb palsy."
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 42: Shoulder dystocia"
+          },
+          {
+            "source": "ACOG Practice Bulletin 178: Shoulder dystocia"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "shoulder dystocia"
+      ],
+      "teaches": [
+        "b-fgr-drill",
+        "b-fgr-trap-fundal"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-fgr-solo",
+      "front": "Which single findings make FGR by Delphi criteria?",
+      "back": "AC or EFW below the 3rd centile at any week; before 32 weeks, also absent umbilical end-diastolic flow.",
+      "sourceBlockId": "b-fgr-delphi",
+      "kind": "manual",
+      "sourcePart": "r-solo"
+    },
+    {
+      "id": "c-fgr-late",
+      "front": "Late FGR (32 weeks or more), size not below the 3rd centile: which two of three?",
+      "back": "Below the 10th centile; crossing more than 2 quartiles; cerebroplacental ratio below the 5th or umbilical PI above the 95th.",
+      "sourceBlockId": "b-fgr-delphi",
+      "kind": "manual",
+      "sourcePart": "r-combo"
+    },
+    {
+      "id": "c-fgr-phen",
+      "front": "Main problem in early and in late FGR?",
+      "back": "Early: when to deliver. Late: making the diagnosis.",
+      "sourceBlockId": "b-fgr-types",
+      "kind": "manual",
+      "sourcePart": "r-prob"
+    },
+    {
+      "id": "c-fgr-mca",
+      "front": "What does a low MCA PI mean?",
+      "back": "Brain sparing: more blood is being sent to the brain in hypoxia.",
+      "sourceBlockId": "b-fgr-vessels",
+      "kind": "manual",
+      "sourcePart": "r-mca"
+    },
+    {
+      "id": "c-fgr-dv",
+      "front": "What does a ductus venosus a-wave at or below baseline mean?",
+      "back": "The fetal heart is failing. Deliver from 26 weeks.",
+      "sourceBlockId": "b-fgr-vessels",
+      "kind": "manual",
+      "sourcePart": "r-dv"
+    },
+    {
+      "id": "c-fgr-sfh",
+      "front": "What symphysis-fundal height gap needs a growth scan?",
+      "back": "3 cm or more behind the weeks, or a flat curve.",
+      "sourceBlockId": "b-fgr-find",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fgr-aedf",
+      "front": "Latest week for birth with absent umbilical end-diastolic flow?",
+      "back": "34 weeks (allowed from 32).",
+      "sourceBlockId": "b-fgr-timing",
+      "kind": "manual",
+      "sourcePart": "r-aedf"
+    },
+    {
+      "id": "c-fgr-redf",
+      "front": "Latest week for birth with reversed end-diastolic flow?",
+      "back": "32 weeks (allowed from 30).",
+      "sourceBlockId": "b-fgr-timing",
+      "kind": "manual",
+      "sourcePart": "r-redf"
+    },
+    {
+      "id": "c-fgr-3rd",
+      "front": "EFW below the 3rd centile with normal Doppler: when to deliver?",
+      "back": "36+0 to 37+6 weeks; never beyond 37+6.",
+      "sourceBlockId": "b-fgr-timing",
+      "kind": "manual",
+      "sourcePart": "r-3rd"
+    },
+    {
+      "id": "c-fgr-ster",
+      "front": "End-diastolic flow returns 2 days after steroids. What does it mean?",
+      "back": "A brief drug effect. Keep the plan.",
+      "sourceBlockId": "b-fgr-how",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fgr-cs",
+      "front": "EFW at which planned caesarean is discussed?",
+      "back": "4500 g with diabetes, 5000 g without (ACOG).",
+      "sourceBlockId": "b-fgr-bigplan",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fgr-turtle",
+      "front": "What is the turtle sign?",
+      "back": "The delivered head pulls back against the perineum: shoulder dystocia.",
+      "sourceBlockId": "b-fgr-sd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fgr-drill",
+      "front": "First two steps in shoulder dystocia after calling for help?",
+      "back": "McRoberts position, then suprapubic pressure.",
+      "sourceBlockId": "b-fgr-drill",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fgr-erb",
+      "front": "Which roots are torn in Erb palsy, and how does the arm lie?",
+      "back": "C5 and C6. Adducted, internally rotated, elbow extended, forearm pronated.",
+      "sourceBlockId": "b-fgr-trap-fundal",
+      "kind": "manual"
+    }
+  ]
+}
