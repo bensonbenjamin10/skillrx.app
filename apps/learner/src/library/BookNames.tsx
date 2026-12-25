@@ -9,6 +9,12 @@ import { bookSpoken, type ShelfBook } from './shelf';
 const SLIDE = 148;
 const LARGE = 1.4;
 
+/** On the web a mouse press focuses too, and a name it is on must not slide from under it. */
+const byKeyboard = (target: unknown): boolean => {
+  const el = target as { matches?: (selector: string) => boolean } | null;
+  return !el?.matches || el.matches(':focus-visible');
+};
+
 /**
  * The names of a subject's books, one of them open (boards "Library: two books in one subject"): `phone` and `pane` share
  * the width between two, and three or more on a phone slide, the open one in view; `wide` sets them from the left. A 3 pt
@@ -20,11 +26,16 @@ export function BookNames({ books, chosen, onBook, kind, gutter }: { books: Shel
   const slides = kind === 'wide' || books.length > 2 || (kind === 'phone' && large);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const width = useRef(0);
+  const from = useRef(0);
   const places = useRef(new Map<string, { x: number; width: number }>());
   // A name's place is counted from the row, which starts a gutter in.
   const bring = useCallback((slug: string | null) => {
     const at = slug === null ? undefined : places.current.get(slug);
-    if (at && width.current) scroll.current?.scrollTo({ x: Math.max(0, at.x + at.width - width.current + 2 * gutter), animated: false });
+    if (!at || !width.current) return;
+    // A name wholly in view stays where it is.
+    const right = at.x + at.width + 2 * gutter - width.current;
+    const x = right > from.current ? right : at.x < from.current ? at.x : null;
+    if (x !== null) scroll.current?.scrollTo({ x: Math.max(0, x), animated: false });
   }, [gutter]);
   const show = useCallback(() => bring(chosen), [bring, chosen]);
   useEffect(show, [show]);
@@ -42,7 +53,7 @@ export function BookNames({ books, chosen, onBook, kind, gutter }: { books: Shel
             accessibilityLabel={bookSpoken(b)}
             onPress={go}
             {...spaceKey(go)}
-            onFocus={slides ? () => bring(b.slug) : undefined}
+            onFocus={slides ? (e) => byKeyboard(e.target) && bring(b.slug) : undefined}
             onLayout={slides ? (e: LayoutChangeEvent) => {
               places.current.set(b.slug, e.nativeEvent.layout);
               if (on) show();
@@ -65,6 +76,10 @@ export function BookNames({ books, chosen, onBook, kind, gutter }: { books: Shel
       keyboardShouldPersistTaps="handled"
       style={[styles.rule, styles.still]}
       contentContainerStyle={{ paddingHorizontal: gutter }}
+      scrollEventThrottle={16}
+      onScroll={(e) => {
+        from.current = e.nativeEvent.contentOffset.x;
+      }}
       onLayout={(e) => {
         width.current = e.nativeEvent.layout.width;
         show();

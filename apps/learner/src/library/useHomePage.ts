@@ -1,5 +1,5 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useOnline } from '../network/useOnline';
 import { OFFLINE_LIBRARY, STALE_LIBRARY } from '../states/copy';
 import { bookFrom, showChange, showFrom } from './book/params';
@@ -37,16 +37,21 @@ export function useHomePage(tab = true, onBook: (slug: string | null) => void = 
   const { load: loaded, ...home } = useLibraryHome(place.at);
   // A book named that has no notes now (withdrawn, or an old link): the page opens as if none was named.
   const gone = loaded.state === 'failed' && loaded.failure.kind === 'notFound' && place.slug !== null;
-  useEffect(() => {
-    if (gone) setBook(null);
-  }, [gone]);
+  // Both only while the page is in front: changing an address changes the front page's.
+  useFocusEffect(
+    useCallback(() => {
+      if (gone) setBook(null);
+    }, [gone]),
+  );
   // The goal changed while this page was behind another: its address still names the old goal's book.
   const left = place.stale;
-  useEffect(() => {
-    if (!left) return;
-    if (params.book !== undefined) onBook(null);
-    place.freshen();
-  }, [left]);
+  useFocusEffect(
+    useCallback(() => {
+      if (!left) return;
+      if (params.book !== undefined) onBook(null);
+      place.freshen();
+    }, [left]),
+  );
   const load = gone ? ({ state: 'loading' } as const) : loaded;
   const online = useOnline();
   const data = load.state === 'ready' ? load.data : null;
@@ -57,11 +62,12 @@ export function useHomePage(tab = true, onBook: (slug: string | null) => void = 
   const shelfBook = books.find((b) => b.slug === chosen);
   /** What the parts and Find are asked of: the open book, or the subject when it has one. */
   const at = shelfBook ? shelfBook.slug : place.at;
-  // Left for a note or another tab, the page comes back to the book it was on, though today's note may have moved.
-  const open = useRef<string | null>(null);
-  open.current = book && shelfBook ? shelfBook.slug : null;
+  // The page keeps the book it opened on, though today's note may move to another.
+  const open = book && shelfBook ? shelfBook.slug : null;
   const { setOpened } = place;
-  useFocusEffect(useCallback(() => () => void (open.current && setOpened(open.current)), [setOpened]));
+  useEffect(() => {
+    if (open) setOpened(open);
+  }, [open, setOpened]);
   // Before Find's own Back handling, which then runs first and closes it.
   useTabBack(tab);
   // "Search all of Harrison's" from a part's Find arrives with its words.

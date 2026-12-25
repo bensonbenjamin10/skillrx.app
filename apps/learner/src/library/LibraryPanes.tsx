@@ -141,6 +141,10 @@ export function LibraryPanes({ number: named }: { number?: number }) {
       <SavedLink onPress={toSaved} />
     </View>
   );
+  const retry = () => {
+    page.retry();
+    own.retry();
+  };
   const refresh = () => {
     page.refresh();
     own.refresh();
@@ -181,7 +185,7 @@ export function LibraryPanes({ number: named }: { number?: number }) {
         finding.searching && (home || bookSlug) ? (
           <FindArea finding={finding} book={page.name ?? home?.subject.textbook ?? ''} slug={bookSlug} books={books} parts={home?.parts} find={find} onOther={toOther} peeked={three ? (note?.slug ?? null) : null} onPeek={choose} onPart={toPart} />
         ) : failed ? (
-          <LibraryStates page={page} gutter={g.notes} />
+          <LibraryStates page={{ ...page, retry }} gutter={g.notes} />
         ) : (
           <>
             {three ? null : limit.banner(g.notes)}
@@ -221,7 +225,7 @@ export function LibraryPanes({ number: named }: { number?: number }) {
       {findRow('Find a chapter, topic or number', g.page)}
       {books.length && !finding.searching ? <BookNames books={books} chosen={bookSlug} onBook={page.setBook} kind="wide" gutter={g.page} /> : null}
       {about}
-      {finding.searching ? null : lead ? l.lead === 'block' ? <ResumeBlock lead={lead} onPress={resume} gutter={g.page} wide level={2} /> : <ResumeBar lead={lead} onPress={resume} gutter={g.page} /> : home || (page.shelfBook && !leadsWithNote(page.shelfBook)) ? null : l.lead === 'block' ? <LibraryBones kind="block" label="Loading the Library" gutter={g.page} /> : null}
+      {finding.searching || failed ? null : lead ? l.lead === 'block' ? <ResumeBlock lead={lead} onPress={resume} gutter={g.page} wide level={2} /> : <ResumeBar lead={lead} onPress={resume} gutter={g.page} /> : home || (page.shelfBook && !leadsWithNote(page.shelfBook)) ? null : l.lead === 'block' ? <LibraryBones kind="block" label="Loading the Library" gutter={g.page} /> : null}
     </View>
   );
   return (
