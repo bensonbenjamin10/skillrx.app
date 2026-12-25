@@ -1,0 +1,1848 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "surgnut-fluids-feeding",
+    "title": "Fluids, electrolytes, malnutrition and feeding in surgery",
+    "book": "bailey-love-28e",
+    "chapter": 25,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 25
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Refeeding syndrome",
+      "TPN",
+      "Parenteral nutrition",
+      "Enteral nutrition",
+      "Maintenance fluids",
+      "MUST score",
+      "High output stoma",
+      "PEG feeding",
+      "Paradoxical aciduria",
+      "Short bowel syndrome"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "NICE CG174: intravenous fluid therapy in adults in hospital",
+      "NICE CG32: nutrition support for adults",
+      "ESPEN guideline: clinical nutrition in surgery, update 2025",
+      "ESPEN practical guideline: clinical nutrition in surgery (2021)",
+      "ASPEN consensus recommendations for refeeding syndrome (2020)",
+      "GLIM criteria for malnutrition (2019)",
+      "European guideline on hyponatraemia (2014)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T16:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-sn-pyloric",
+    "q-sn-refeed"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sn-maint",
+      "level": 1,
+      "text": "Prescribing fluid: maintenance and what goes in the bag",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-sn-rs",
+      "content": [
+        {
+          "text": "Every fluid order answers one of four questions, then gets checked. NICE calls them the 5 Rs: "
+        },
+        {
+          "text": "Resuscitation",
+          "bold": true
+        },
+        {
+          "text": " (is the patient shocked?), "
+        },
+        {
+          "text": "Routine maintenance",
+          "bold": true
+        },
+        {
+          "text": " (can they drink?), "
+        },
+        {
+          "text": "Replacement",
+          "bold": true
+        },
+        {
+          "text": " (what are they losing?), "
+        },
+        {
+          "text": "Redistribution",
+          "bold": true
+        },
+        {
+          "text": " (is fluid in the wrong place, as in sepsis or ileus?) and "
+        },
+        {
+          "text": "Reassessment",
+          "bold": true
+        },
+        {
+          "text": ". If the gut works and the patient can drink, IV fluid is not needed. Stop it as soon as oral intake is enough."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sn-daily",
+      "caption": "Routine maintenance for 24 hours (NICE CG174)",
+      "rowHeaders": true,
+      "columns": [
+        "Need",
+        "Per kg",
+        "For a 60 kg adult"
+      ],
+      "rows": [
+        {
+          "id": "r-water",
+          "cells": [
+            "Water",
+            "25 to 30 mL/kg",
+            "1.5 to 1.8 L"
+          ]
+        },
+        {
+          "id": "r-salt",
+          "cells": [
+            "Sodium, chloride and potassium",
+            "About 1 mmol/kg of each",
+            "About 60 mmol of each"
+          ]
+        },
+        {
+          "id": "r-gluc",
+          "cells": [
+            "Glucose",
+            "50 to 100 g in total, whatever the weight",
+            "1 to 2 L of 5% dextrose. It limits starvation ketosis; it is not feeding"
+          ]
+        },
+        {
+          "id": "r-less",
+          "cells": [
+            "Water, if older, frail, in kidney or heart failure, or at refeeding risk",
+            "20 to 25 mL/kg",
+            "1.2 to 1.5 L"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sn-bags",
+      "caption": "What is in a litre (mmol)",
+      "rowHeaders": true,
+      "columns": [
+        "Fluid",
+        "Sodium",
+        "Chloride",
+        "Other",
+        "Use"
+      ],
+      "rows": [
+        {
+          "id": "r-ns",
+          "cells": [
+            "0.9% saline",
+            "154",
+            "154",
+            "None",
+            "Vomiting and gastric loss; large volumes cause hyperchloraemic acidosis"
+          ]
+        },
+        {
+          "id": "r-rl",
+          "cells": [
+            "Ringer's lactate",
+            "About 131",
+            "About 111",
+            "K 5, Ca 2, lactate 29",
+            "Resuscitation, theatre, burns, gut losses below the pylorus"
+          ]
+        },
+        {
+          "id": "r-dex",
+          "cells": [
+            "5% dextrose",
+            "0",
+            "0",
+            "Glucose 50 g",
+            "Free water. Never for resuscitation"
+          ]
+        },
+        {
+          "id": "r-dns",
+          "cells": [
+            "5% dextrose in 0.9% saline (DNS)",
+            "154",
+            "154",
+            "Glucose 50 g",
+            "Common on Indian wards; as much salt as saline"
+          ]
+        },
+        {
+          "id": "r-hs",
+          "cells": [
+            "0.45% saline in 5% dextrose",
+            "77",
+            "77",
+            "Glucose 50 g",
+            "Closer to maintenance needs; add potassium"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sn-saline-trap",
+      "title": "Where people go wrong: three pints a day of saline",
+      "content": [
+        {
+          "text": "One litre of 0.9% saline holds 154 mmol of sodium, more than two days' need for a 60 kg adult. Three bags a day is over a week's salt. After surgery the kidney holds on to sodium and water, so the result is oedema, ileus, slow wound healing and acidosis. The opposite mistake is worse: "
+        },
+        {
+          "text": "litres of 5% dextrose alone after surgery cause hyponatraemia",
+          "bold": true
+        },
+        {
+          "text": ", because ADH is high and the free water cannot leave. NICE warns that more than 2.5 L a day of maintenance fluid raises this risk."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sn-resus",
+      "content": [
+        {
+          "text": "For resuscitation, NICE gives "
+        },
+        {
+          "text": "500 mL of a crystalloid with 130 to 154 mmol/L of sodium in under 15 minutes",
+          "bold": true
+        },
+        {
+          "text": ", then reassess: pulse, blood pressure, capillary refill, lactate, urine. Use 250 mL in a frail heart. A bleeding patient needs blood and control of the bleeding, not more crystalloid. Balanced crystalloid is the usual choice; saline is better for gastric loss and in a brain injury. Do not use starch: it harms kidneys and raises mortality in sepsis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn-maint",
+      "questionId": "q-sn-maint"
+    },
+    {
+      "type": "pearl",
+      "id": "b-sn-hypona",
+      "content": [
+        {
+          "text": "A drowsy or fitting post-operative patient with a sodium of 118 has "
+        },
+        {
+          "text": "acute hyponatraemia with brain swelling",
+          "bold": true
+        },
+        {
+          "text": ". Give 3% saline 100 to 150 mL IV over 10 to 20 minutes and repeat up to twice more; a rise of about 5 mmol/L stops the fits. Then stop: keep the total rise to 8 to 10 mmol/L in 24 hours, because faster correction can cause osmotic demyelination."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-sn-gi",
+      "level": 1,
+      "text": "Gut losses and the electrolytes they take",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-sn-glands",
+      "content": [
+        {
+          "text": "Think of the gut as glands in series. The stomach secretes "
+        },
+        {
+          "text": "acid, chloride and a little potassium",
+          "bold": true
+        },
+        {
+          "text": ". Bile, pancreatic juice and the small bowel secrete "
+        },
+        {
+          "text": "sodium and bicarbonate",
+          "bold": true
+        },
+        {
+          "text": ". The colon swaps sodium for "
+        },
+        {
+          "text": "potassium",
+          "bold": true
+        },
+        {
+          "text": ". So the level of the loss tells you the acid-base disorder before the blood gas comes back: above the pylorus, alkalosis; below it, acidosis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sn-losses",
+      "caption": "Typical losses (mmol/L, from NICE CG174) and what to replace them with",
+      "rowHeaders": true,
+      "columns": [
+        "Source",
+        "Na",
+        "K",
+        "Cl",
+        "HCO3",
+        "Replace with"
+      ],
+      "rows": [
+        {
+          "id": "r-gastric",
+          "cells": [
+            "Vomit or nasogastric",
+            "20 to 60",
+            "About 14",
+            "About 140",
+            "0 (acid)",
+            "0.9% saline with potassium"
+          ]
+        },
+        {
+          "id": "r-bile",
+          "cells": [
+            "Biliary drain",
+            "About 145",
+            "5",
+            "About 105",
+            "30",
+            "Ringer's lactate"
+          ]
+        },
+        {
+          "id": "r-panc",
+          "cells": [
+            "Pancreatic fistula",
+            "125 to 138",
+            "8",
+            "About 56",
+            "85",
+            "Ringer's lactate; add bicarbonate if acidotic"
+          ]
+        },
+        {
+          "id": "r-jej",
+          "cells": [
+            "Jejunal stoma or fistula",
+            "About 140",
+            "5",
+            "About 135",
+            "8",
+            "0.9% saline or Ringer's lactate with potassium; check magnesium"
+          ]
+        },
+        {
+          "id": "r-ileo",
+          "cells": [
+            "High-output or new ileostomy",
+            "100 to 140",
+            "4 to 5",
+            "75 to 125",
+            "0 to 30",
+            "Ringer's lactate or saline with potassium; check magnesium"
+          ]
+        },
+        {
+          "id": "r-oldileo",
+          "cells": [
+            "Settled ileostomy",
+            "50 to 100",
+            "4 to 5",
+            "25 to 75",
+            "0 to 30",
+            "Drink and salt food; IV only if output rises"
+          ]
+        },
+        {
+          "id": "r-diar",
+          "cells": [
+            "Diarrhoea",
+            "30 to 140",
+            "30 to 70",
+            "Not given",
+            "20 to 80",
+            "Ringer's lactate or oral rehydration solution, with potassium"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sn-pyloric",
+      "content": [
+        {
+          "text": "Gastric outlet obstruction",
+          "bold": true
+        },
+        {
+          "text": " shows all of it at once. Vomiting loses acid, chloride, sodium and water. The kidney first spills sodium bicarbonate. As the volume falls, aldosterone makes it save sodium in exchange for potassium and hydrogen. The patient ends with a "
+        },
+        {
+          "text": "hypochloraemic, hypokalaemic metabolic alkalosis",
+          "bold": true
+        },
+        {
+          "text": ", and, late on, acid urine despite alkaline blood ("
+        },
+        {
+          "text": "paradoxical aciduria",
+          "bold": true
+        },
+        {
+          "text": "). The missing ion is chloride. Rehydrate with 0.9% saline, add potassium once urine flows, and decompress the stomach. Operate when chloride, potassium and bicarbonate are near normal: an alkalotic patient may stop breathing after the anaesthetic."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sn-k",
+      "caption": "Potassium in surgical patients",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Clues",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-low",
+          "cells": [
+            "Low (below 3.5 mmol/L)",
+            "Ileus, weakness, flat T, U waves, arrhythmia, digoxin toxicity",
+            [
+              {
+                "text": "Oral if possible. IV potassium chloride, well mixed, no more than 40 mmol/L in a peripheral line and 10 mmol an hour on a ward; up to 20 mmol an hour with a central line and ECG monitoring. "
+              },
+              {
+                "text": "Correct magnesium too",
+                "bold": true
+              },
+              {
+                "text": ", or potassium will not rise"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            "High (6.0 or more; 6.5 or more, or any ECG change, is an emergency)",
+            "Crush, burns, AKI, reperfusion; tall T, wide QRS",
+            "Calcium gluconate 10%, 30 mL IV over 5 to 10 minutes, for the ECG; insulin 10 units with 25 g of glucose, then hourly glucose checks; salbutamol by nebuliser; then remove it (dialysis if anuric)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn-pyloric",
+      "questionId": "q-sn-pyloric"
+    },
+    {
+      "type": "list",
+      "id": "b-sn-highoutput",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-def",
+          "text": [
+            {
+              "text": "A stoma or fistula losing "
+            },
+            {
+              "text": "more than about 1.5 to 2 L a day",
+              "bold": true
+            },
+            {
+              "text": " drains sodium, water and magnesium faster than a patient can drink."
+            }
+          ]
+        },
+        {
+          "id": "i-cause",
+          "text": "Look for a cause: sepsis, partial obstruction, C. difficile, stopped steroids, a short bowel."
+        },
+        {
+          "id": "i-drink",
+          "text": [
+            {
+              "text": "Restrict plain water, tea and juice to 0.5 to 1 L a day.",
+              "bold": true
+            },
+            {
+              "text": " Low-sodium drinks pull sodium into the gut and raise output. Give a glucose-saline solution with at least 90 mmol/L of sodium to sip."
+            }
+          ]
+        },
+        {
+          "id": "i-drug",
+          "text": "Loperamide before meals, and a proton pump inhibitor to cut gastric secretion."
+        },
+        {
+          "id": "i-check",
+          "text": "Urine sodium below 20 mmol/L means the patient is salt-depleted, even with a normal serum sodium. Check magnesium."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-sn-snap",
+      "mnemonic": "SNAP (intestinal fistula or failure)",
+      "expansion": [
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "epsis: find and drain it first, and protect the skin. "
+        },
+        {
+          "text": "N",
+          "bold": true
+        },
+        {
+          "text": "utrition: correct fluid and salts, then feed, by gut if there is enough. "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "natomy: contrast study or CT once sepsis is controlled. "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "rocedure: a planned operation later, usually after 6 months or so, once the abdomen is soft and the patient well fed, not a rushed one in week two."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sn-short",
+      "content": [
+        {
+          "text": "Short bowel:",
+          "bold": true
+        },
+        {
+          "text": " what is left matters, not what was removed, so "
+        },
+        {
+          "text": "measure and record the remaining length at operation",
+          "bold": true
+        },
+        {
+          "text": ". With an end jejunostomy, under about 100 cm usually means long-term parenteral fluid or nutrition. With the colon joined on, about 50 to 60 cm can be enough, because the colon absorbs water, salt and short-chain fatty acids. Losing the terminal ileum adds vitamin B12 deficiency, bile salt diarrhoea, gallstones and, if the colon is present, oxalate kidney stones. The bowel adapts over 1 to 2 years. Treat early losses as for a high-output stoma, and refer to an intestinal failure team."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn-stoma",
+      "questionId": "q-sn-stoma"
+    },
+    {
+      "type": "heading",
+      "id": "h-sn-screen",
+      "level": 1,
+      "text": "Finding malnutrition before the operation",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-sn-why",
+      "content": "Malnourished patients leak, get infected and stay longer. You will miss them unless you screen, because an overweight patient can lose 12 kg and still look well. Weigh everyone, ask for the usual weight six months ago, and screen on admission and weekly after that."
+    },
+    {
+      "type": "table",
+      "id": "b-sn-tools",
+      "caption": "Screening and diagnosis",
+      "rowHeaders": true,
+      "columns": [
+        "Tool",
+        "What it uses",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-must",
+          "cells": [
+            "MUST",
+            "BMI (18.5 to 20 scores 1, below 18.5 scores 2); weight loss in 3 to 6 months (5 to 10% scores 1, above 10% scores 2); acutely ill with no intake for over 5 days scores 2",
+            [
+              {
+                "text": "0 low, 1 medium, "
+              },
+              {
+                "text": "2 or more high risk",
+                "bold": true
+              },
+              {
+                "text": ": treat"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nrs",
+          "cells": [
+            "NRS-2002",
+            "Nutritional state 0 to 3, severity of disease 0 to 3, plus 1 for age 70 or more",
+            [
+              {
+                "text": "3 or more: at risk",
+                "bold": true
+              },
+              {
+                "text": ". 5 or more: high risk before surgery"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sga",
+          "cells": [
+            "Subjective Global Assessment",
+            "History and examination for loss of fat and muscle, oedema",
+            "A well nourished, B moderate, C severe"
+          ]
+        },
+        {
+          "id": "r-glim",
+          "cells": [
+            "GLIM (diagnosis, after a positive screen)",
+            [
+              {
+                "text": "One body finding (weight loss, low BMI, low muscle mass) "
+              },
+              {
+                "text": "and",
+                "bold": true
+              },
+              {
+                "text": " one cause (poor intake or absorption, inflammation or disease)"
+              }
+            ],
+            "Both needed. Severity comes from the body finding"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sn-alb-trap",
+      "title": "Where people go wrong: treating the albumin",
+      "content": [
+        {
+          "text": "Albumin is not a nutrition test. It falls within days in sepsis and injury because it leaks out of vessels and the liver switches to acute phase proteins. A starving person with no inflammation may have a normal albumin. A low value before surgery does predict complications, so take it as a sign of "
+        },
+        {
+          "text": "illness and risk",
+          "bold": true
+        },
+        {
+          "text": ". Infusing albumin does not feed anyone."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sn-delay",
+      "content": [
+        {
+          "text": "Severe nutritional risk is a reason to postpone a major operation, even for cancer.",
+          "bold": true
+        },
+        {
+          "text": " ESPEN counts any one of: weight loss above 10 to 15% in 6 months, BMI below 18.5, NRS-2002 of 5 or more or SGA grade C, or albumin below 30 g/L without liver or kidney disease. Feed first: the 2025 update says 10 to 14 days (older edition: 7 to 14 days)."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sn-eras",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-fast",
+          "text": [
+            {
+              "text": "Before:",
+              "bold": true
+            },
+            {
+              "text": " solids until 6 hours and clear fluids until 2 hours before anaesthesia, if there is no aspiration risk. A carbohydrate drink is an option, but not in poorly controlled diabetes or gastroparesis."
+            }
+          ]
+        },
+        {
+          "id": "i-ons",
+          "text": "Oral supplements before major abdominal surgery. ESPEN suggests immune-modulating formula (arginine, omega-3 fats, nucleotides) for 5 to 7 days before surgery for gut cancer."
+        },
+        {
+          "id": "i-after",
+          "text": [
+            {
+              "text": "After:",
+              "bold": true
+            },
+            {
+              "text": " drink and eat from the first day in most operations, including colorectal. An anastomosis does not need days of nil by mouth."
+            }
+          ]
+        },
+        {
+          "id": "i-tube",
+          "text": "Start tube feeding within 24 hours if the patient cannot eat, or will take under half of what is needed for the next 7 days."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn-preop",
+      "questionId": "q-sn-preop"
+    },
+    {
+      "type": "heading",
+      "id": "h-sn-feed",
+      "level": 1,
+      "text": "Enteral and parenteral feeding",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-sn-targets",
+      "caption": "Daily targets for a surgical patient",
+      "rowHeaders": true,
+      "columns": [
+        "Need",
+        "Amount",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-energy",
+          "cells": [
+            "Energy",
+            "25 to 30 kcal/kg",
+            "Use ideal or adjusted weight in obesity. Overfeeding raises glucose, carbon dioxide and liver fat"
+          ]
+        },
+        {
+          "id": "r-protein",
+          "cells": [
+            "Protein",
+            "1.2 to 1.5 g/kg; up to 2 g/kg in burns, trauma and sepsis",
+            "6.25 g of protein holds 1 g of nitrogen"
+          ]
+        },
+        {
+          "id": "r-mix",
+          "cells": [
+            "In parenteral feeds",
+            "Glucose about 3 to 5 g/kg, never faster than 5 mg/kg a minute; lipid about 1 g/kg, at most 1.5",
+            "About 100 to 150 non-protein kcal for each gram of nitrogen"
+          ]
+        },
+        {
+          "id": "r-micro",
+          "cells": [
+            "Vitamins and trace elements",
+            "Daily, from day 1 of parenteral nutrition",
+            "Bags do not contain them unless they are added"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sn-route",
+      "title": "Which route?",
+      "nodes": [
+        {
+          "id": "n-gut",
+          "text": "Does the gut work, and can you reach it?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-eat"
+            },
+            {
+              "label": "No: long ileus, obstruction, ischaemia, high fistula, very short bowel",
+              "outcome": "Parenteral nutrition. Start within days if malnourished; correct electrolytes first. Go back to the gut as it recovers."
+            }
+          ]
+        },
+        {
+          "id": "n-eat",
+          "text": "Can the patient swallow safely and take at least half of the need?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Food plus oral supplements. Weigh weekly."
+            },
+            {
+              "label": "No",
+              "to": "n-stomach"
+            }
+          ]
+        },
+        {
+          "id": "n-stomach",
+          "text": "Is the stomach emptying, with a low risk of aspiration?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-long"
+            },
+            {
+              "label": "No: gastric outlet obstruction, gastroparesis, after oesophagectomy",
+              "outcome": "Feed beyond the pylorus: nasojejunal tube or feeding jejunostomy."
+            }
+          ]
+        },
+        {
+          "id": "n-long",
+          "text": "Will tube feeding last more than about 4 weeks?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Fine-bore nasogastric tube, position checked before each feed."
+            },
+            {
+              "label": "Yes",
+              "outcome": "Gastrostomy (PEG) or a jejunal tube. If feeds still fall short of half the need after 3 to 4 days, add parenteral nutrition."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sn-tubes",
+      "caption": "Tubes and what goes wrong",
+      "rowHeaders": true,
+      "columns": [
+        "Route",
+        "Good for",
+        "Problems and their fix"
+      ],
+      "rows": [
+        {
+          "id": "r-ng",
+          "cells": [
+            "Nasogastric",
+            "Under 4 weeks",
+            [
+              {
+                "text": "Feeding into the lung",
+                "bold": true
+              },
+              {
+                "text": ": confirm with aspirate pH of 5.5 or less, or an X-ray if there is no aspirate or the pH is higher (acid blockers raise it), never by blowing air. Sinusitis, displacement, aspiration (head up 30 to 45 degrees)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-peg",
+          "cells": [
+            "PEG",
+            "Stroke, head and neck cancer, long-term need",
+            [
+              {
+                "text": "Site infection, leak, buried bumper. "
+              },
+              {
+                "text": "Tube out in the first 4 weeks: do not push another in blindly",
+                "bold": true
+              },
+              {
+                "text": ", the track is not mature and it may enter the peritoneum. Avoid in ascites or if the stomach cannot be brought to the wall"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-jej",
+          "cells": [
+            "Feeding jejunostomy",
+            "Placed at oesophagectomy, gastrectomy, major pancreatic surgery",
+            [
+              {
+                "text": "Leak, volvulus, blockage, and rarely "
+              },
+              {
+                "text": "bowel necrosis",
+                "bold": true
+              },
+              {
+                "text": ": stop the feed if there is pain, distension or shock. Feed by pump, not bolus"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-all",
+          "cells": [
+            "Any tube",
+            "All of the above",
+            "Diarrhoea: think of antibiotics, sorbitol syrups and C. difficile before blaming the feed. High glucose, low phosphate"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sn-en-hold",
+      "content": [
+        {
+          "text": "Feeding by gut keeps the mucosa alive, costs less and causes fewer infections than parenteral feeding. Bowel sounds are not needed to start. Hold it for "
+        },
+        {
+          "text": "uncontrolled shock, bowel ischaemia, complete obstruction, or a high-output fistula with no access beyond it",
+          "bold": true
+        },
+        {
+          "text": ". A low, stable vasopressor dose is not a bar: start slowly."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn-route",
+      "questionId": "q-sn-route"
+    },
+    {
+      "type": "text",
+      "id": "b-sn-pn",
+      "content": [
+        {
+          "text": "Parenteral nutrition is hypertonic. A full-strength bag needs a "
+        },
+        {
+          "text": "central line",
+          "bold": true
+        },
+        {
+          "text": ", with one lumen kept only for the feed; weaker bags (under about 900 mOsm/L) can go peripherally for a week or less. Ready all-in-one bags are safer than separate bottles. Start at about half the target and build up over 2 to 3 days. Check glucose every 4 to 6 hours at first; sodium, potassium, phosphate, magnesium and creatinine daily until stable; liver tests and triglycerides weekly. Do not stop a full-rate bag suddenly: halve the rate for the last hour or two, or hang 10% dextrose, to avoid a low glucose."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sn-pn-comp",
+      "caption": "Complications of parenteral nutrition",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "Problem",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-insert",
+          "cells": [
+            "At insertion",
+            "Pneumothorax, arterial puncture, air embolism",
+            "Ultrasound guidance, head down, X-ray before use"
+          ]
+        },
+        {
+          "id": "r-line",
+          "cells": [
+            "Any day: fever, rigors when the line is flushed",
+            [
+              {
+                "text": "Line sepsis",
+                "bold": true
+              }
+            ],
+            "Paired cultures from line and vein. Remove a short-term line if the patient is septic or cultures grow S. aureus or Candida; add an antifungal if Candida"
+          ]
+        },
+        {
+          "id": "r-metab",
+          "cells": [
+            "First week",
+            "High glucose, refeeding, low phosphate, fluid overload",
+            "Insulin, slower start, daily tests"
+          ]
+        },
+        {
+          "id": "r-liver",
+          "cells": [
+            "Weeks",
+            "Raised ALP and bilirubin, fatty liver, gallstones and sludge",
+            "Look for sepsis first; avoid overfeeding; cycle the feed; use the gut, even for a trickle"
+          ]
+        },
+        {
+          "id": "r-long",
+          "cells": [
+            "Months",
+            "Bone disease, trace element lack, line thrombosis",
+            "Specialist intestinal failure team"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sn-pn-trap",
+      "title": "Where people go wrong: a central line because it is easier",
+      "content": [
+        {
+          "text": "Parenteral nutrition for a few days in a well nourished patient whose gut will soon work adds infections and high glucose without benefit. The opposite error is a malnourished patient left on dextrose saline for 10 days \"until the ileus settles\". "
+        },
+        {
+          "text": "Ask on day 3 or 4: is this patient getting at least half of what is needed?",
+          "bold": true
+        },
+        {
+          "text": " If not, act that day."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn-line",
+      "questionId": "q-sn-line"
+    },
+    {
+      "type": "heading",
+      "id": "h-sn-refeed",
+      "level": 1,
+      "text": "Refeeding syndrome",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-sn-rf-mech",
+      "content": [
+        {
+          "text": "In starvation the body runs on fat, insulin is low, and the cells quietly lose phosphate, potassium, magnesium and thiamine. Blood levels can look normal. Then glucose arrives, by mouth, tube, vein or a dextrose drip. "
+        },
+        {
+          "text": "Insulin surges and drives phosphate, potassium and magnesium into cells",
+          "bold": true
+        },
+        {
+          "text": ", sodium and water are held, and thiamine is used up. Low phosphate means no ATP: weak diaphragm, failing heart, arrhythmia, haemolysis, fits. Low thiamine brings Wernicke's encephalopathy and lactic acidosis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sn-rf-risk",
+      "caption": "Who is at high risk (NICE CG32)",
+      "columns": [
+        "One of these is enough",
+        "Or two of these"
+      ],
+      "rows": [
+        {
+          "id": "r-bmi",
+          "cells": [
+            "BMI below 16",
+            "BMI below 18.5"
+          ]
+        },
+        {
+          "id": "r-loss",
+          "cells": [
+            "Weight loss above 15% in 3 to 6 months",
+            "Weight loss above 10% in 3 to 6 months"
+          ]
+        },
+        {
+          "id": "r-intake",
+          "cells": [
+            "Little or no intake for more than 10 days",
+            "Little or no intake for more than 5 days"
+          ]
+        },
+        {
+          "id": "r-hist",
+          "cells": [
+            "Low potassium, phosphate or magnesium before feeding",
+            "Alcohol misuse, or insulin, chemotherapy, antacids or diuretics"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sn-rf-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-thi",
+          "text": [
+            {
+              "text": "Thiamine before the first glucose",
+              "bold": true
+            },
+            {
+              "text": ": 200 to 300 mg a day by mouth, or 100 mg or more IV, and continue for 10 days. Add B vitamins and a daily multivitamin."
+            }
+          ]
+        },
+        {
+          "id": "i-slow",
+          "text": [
+            {
+              "text": "Start at no more than 10 kcal/kg a day",
+              "bold": true
+            },
+            {
+              "text": " (5 kcal/kg if BMI is below 14 or there has been almost nothing for over 15 days). Reach full needs over 4 to 7 days. ASPEN allows 10 to 20 kcal/kg on day 1."
+            }
+          ]
+        },
+        {
+          "id": "i-lytes",
+          "text": "Replace alongside feeding: potassium 2 to 4 mmol/kg, phosphate 0.3 to 0.6 mmol/kg and magnesium 0.2 mmol/kg IV a day, less in kidney failure. NICE does not ask you to wait for normal levels; ASPEN delays or slows calories if they are very low."
+        },
+        {
+          "id": "i-watch",
+          "text": "Check phosphate, potassium and magnesium daily, twice daily at very high risk, for the first week. Weigh daily. Put on a cardiac monitor at extreme risk."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sn-rf-def",
+      "content": [
+        {
+          "text": "ASPEN defines it by numbers: "
+        },
+        {
+          "text": "phosphate, potassium or magnesium falls by 10% or more within 5 days",
+          "bold": true
+        },
+        {
+          "text": " of starting or stepping up calories (10 to 20% mild, 20 to 30% moderate, above 30% or organ failure severe). If they fall, do not stop feeding altogether: cut the calories by about half, correct the levels, give thiamine, then climb again."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn-refeed",
+      "questionId": "q-sn-refeed"
+    },
+    {
+      "type": "india",
+      "id": "b-sn-india",
+      "content": [
+        {
+          "text": "Undernutrition is common on Indian surgical wards: people with tuberculosis, corrosive strictures, oesophageal cancer or pyloric stenosis often arrive after weeks of poor intake, so assume refeeding risk. Three local habits need care. "
+        },
+        {
+          "text": "DNS",
+          "bold": true
+        },
+        {
+          "text": " is often written as routine maintenance, though it carries as much salt as saline. A dextrose drip on admission is already refeeding: give thiamine first. "
+        },
+        {
+          "text": "Potassium chloride comes as concentrated 10 mL ampoules",
+          "bold": true
+        },
+        {
+          "text": " (15%, about 20 mmol). NICE warns against adding potassium to bags; where ready-mixed bags are not stocked, dilute, invert the bag several times, label it, and "
+        },
+        {
+          "text": "never inject it neat",
+          "bold": true
+        },
+        {
+          "text": ". WHO-type oral rehydration solution has 75 mmol/L of sodium; for a high-output stoma it is weaker than advised, so it is often made up stronger on a dietitian's advice."
+        }
+      ],
+      "sources": [
+        "NICE CG174: intravenous fluid therapy in adults",
+        "NICE CG32: nutrition support for adults",
+        "WHO reduced-osmolarity oral rehydration solution"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sn-rfdrop",
+      "questionId": "q-sn-rfdrop"
+    },
+    {
+      "type": "summary",
+      "id": "b-sn-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Ask the 5 Rs. Maintenance is 25 to 30 mL/kg of water and 1 mmol/kg each of sodium, potassium and chloride, with 50 to 100 g of glucose."
+        },
+        {
+          "id": "p2",
+          "text": "Above the pylorus the loss is acid: replace with saline and potassium. Below it the loss is bicarbonate and sodium: replace with Ringer's lactate."
+        },
+        {
+          "id": "p3",
+          "text": "High-output stoma: cut plain water, give salty glucose drinks, loperamide and magnesium."
+        },
+        {
+          "id": "p4",
+          "text": "Screen everyone. Severe nutritional risk delays major surgery for 10 to 14 days of feeding. Albumin marks illness, not diet."
+        },
+        {
+          "id": "p5",
+          "text": "If the gut works, use it. Parenteral nutrition is for a gut that cannot be used or falls short."
+        },
+        {
+          "id": "p6",
+          "text": "Before feeding a starved patient: thiamine, slow calories, daily phosphate, potassium and magnesium."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sn-maint",
+      "stem": "A well 70 kg man is nil by mouth for one day before a delayed operation. He is not dehydrated and has no abnormal losses. Which 24-hour plan fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 L of 0.9% saline"
+        },
+        {
+          "key": "B",
+          "text": "3 L of 5% dextrose"
+        },
+        {
+          "key": "C",
+          "text": "About 2 L of water with 70 mmol each of sodium and potassium, and 50 to 100 g of glucose"
+        },
+        {
+          "key": "D",
+          "text": "1 L of Ringer's lactate in the first hour, then 2 L of DNS"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Saline feels safe because it is isotonic. Three litres hold over 460 mmol of sodium, more than six times his need.",
+          "B": "It avoids salt. But free water with high ADH drops the sodium, and it contains no potassium.",
+          "D": "A bolus feels like good care. He is not short of volume, and DNS adds 154 mmol of sodium a litre."
+        },
+        "whyRight": "Maintenance is 25 to 30 mL/kg of water (1.75 to 2.1 L), about 1 mmol/kg each of sodium, potassium and chloride, and 50 to 100 g of glucose.",
+        "memoryCues": [
+          "25 to 30, 1, 1, 1, and a little sugar.",
+          "A bolus is a treatment for shock, not a greeting."
+        ],
+        "allOptions": {
+          "A": "Far too much sodium and chloride.",
+          "B": "No sodium or potassium; risk of hyponatraemia.",
+          "C": "Correct.",
+          "D": "He needs no resuscitation, and this overloads salt."
+        },
+        "references": [
+          {
+            "source": "NICE CG174: intravenous fluid therapy in adults in hospital"
+          },
+          {
+            "source": "Bailey & Love 28e, Nutrition and fluid therapy"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "fluids",
+        "maintenance"
+      ],
+      "teaches": [
+        "b-sn-daily",
+        "b-sn-bags"
+      ]
+    },
+    {
+      "id": "q-sn-pyloric",
+      "stem": "A 52-year-old man with a long history of ulcer pain has vomited old food for 10 days. Pulse 112. Na 130, K 2.6, Cl 78 mmol/L, bicarbonate 40 mmol/L; urine pH is 5. What is the best first treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ringer's lactate, then surgery the same evening"
+        },
+        {
+          "key": "B",
+          "text": "IV sodium bicarbonate"
+        },
+        {
+          "key": "C",
+          "text": "5% dextrose with potassium"
+        },
+        {
+          "key": "D",
+          "text": "0.9% saline, with potassium once he is passing urine, and a nasogastric tube"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Balanced fluid is the default for most surgical patients. This one needs chloride, and his lungs may fail after an anaesthetic while he is alkalotic.",
+          "B": "Acid urine suggests an acidosis. The blood is alkaline; the acid urine is the kidney saving sodium at the cost of hydrogen.",
+          "C": "He does need potassium. But dextrose brings no chloride or volume, and lowers his sodium further."
+        },
+        "whyRight": "This is a hypochloraemic, hypokalaemic metabolic alkalosis from gastric outlet obstruction, with paradoxical aciduria. Chloride and volume let the kidney excrete bicarbonate. Potassium stops it swapping hydrogen for sodium. Correct first, operate later.",
+        "memoryCues": [
+          "The missing ion is chloride.",
+          "Acid urine with alkaline blood: the kidney has run out of potassium and volume."
+        ],
+        "allOptions": {
+          "A": "Less chloride than saline, and the operation is too early.",
+          "B": "Would worsen the alkalosis.",
+          "C": "No chloride, no volume.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Nutrition and fluid therapy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "electrolytes",
+        "gastric outlet obstruction"
+      ],
+      "teaches": [
+        "b-sn-pyloric",
+        "b-sn-losses"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "One loss, four changes",
+          "body": "Vomiting from a blocked stomach loses acid, chloride, sodium and water. Everything else is the kidney's reaction."
+        },
+        {
+          "kind": "concept",
+          "title": "Two jobs, one kidney",
+          "body": "The kidney should dump bicarbonate. But it is also dry, so aldosterone tells it to save sodium. Saving volume wins."
+        },
+        {
+          "kind": "concept",
+          "title": "The price of saving sodium",
+          "body": "Each sodium is swapped for potassium or hydrogen. As potassium runs out, hydrogen goes into the urine: acid urine, alkaline blood."
+        },
+        {
+          "kind": "recap",
+          "title": "Fix the cause of the choice",
+          "body": "Give volume and chloride (saline) and potassium. The kidney then lets go of the bicarbonate by itself."
+        }
+      ]
+    },
+    {
+      "id": "q-sn-stoma",
+      "stem": "Two weeks after a loop ileostomy, a woman passes 2.8 L a day from the stoma. She is thirsty and drinks 4 L of water and juice a day. Urine sodium is 8 mmol/L. After IV rehydration, what should she be told?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Drink more water to keep up with the stoma"
+        },
+        {
+          "key": "B",
+          "text": "Limit plain drinks to 0.5 to 1 L a day, sip a salty glucose solution, and take loperamide"
+        },
+        {
+          "key": "C",
+          "text": "Stop eating and start parenteral nutrition"
+        },
+        {
+          "key": "D",
+          "text": "Eat a low-salt diet"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Thirst and a high output make more water seem right. Low-sodium fluid draws sodium into the jejunum, so the output rises.",
+          "C": "It would lower the output. It is for bowel that is too short or has failed after simpler steps.",
+          "D": "Low salt is standard heart advice. She is short of sodium and needs more."
+        },
+        "whyRight": "She is salt-depleted (urine sodium under 20). Hypotonic drinks make it worse. A glucose-saline solution with at least 90 mmol/L of sodium is absorbed with glucose. Loperamide slows the gut. Check magnesium and look for sepsis or partial obstruction.",
+        "memoryCues": [
+          "Thirsty with a stoma: she needs salt, not water.",
+          "90 to sip, plain drinks to skip."
+        ],
+        "allOptions": {
+          "A": "Raises the output and the sodium loss.",
+          "B": "Correct.",
+          "C": "Too early.",
+          "D": "Makes the depletion worse."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Nutrition and fluid therapy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "stoma",
+        "sodium"
+      ],
+      "teaches": [
+        "b-sn-highoutput"
+      ]
+    },
+    {
+      "id": "q-sn-preop",
+      "stem": "A 60-year-old man with a resectable gastric cancer has lost 14 kg from 72 kg in 5 months. BMI is 17.8. He can swallow supplements. What is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Operate this week, because cancer cannot wait"
+        },
+        {
+          "key": "B",
+          "text": "Infuse albumin until it is above 35 g/L, then operate"
+        },
+        {
+          "key": "C",
+          "text": "Feed him for 10 to 14 days by mouth or tube, then operate"
+        },
+        {
+          "key": "D",
+          "text": "Start parenteral nutrition and operate in 48 hours"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Speed matters in cancer. But two weeks does not change the stage, and operating now raises the risk of leak and infection.",
+          "B": "The albumin is probably low. Infused albumin leaks away and feeds nobody.",
+          "D": "Parenteral nutrition is strong treatment. His gut works, and 48 hours is too short to help."
+        },
+        "whyRight": "He has severe nutritional risk twice over: weight loss of 19% and BMI below 18.5. ESPEN advises 10 to 14 days of nutritional therapy first, even if surgery is postponed, by the gut whenever possible. He is also at refeeding risk, so start slowly with thiamine.",
+        "memoryCues": [
+          "Above 10 to 15% lost, or BMI below 18.5: feed first.",
+          "Two weeks of food beats two weeks of leak."
+        ],
+        "allOptions": {
+          "A": "Ignores severe malnutrition.",
+          "B": "Corrects a number, not the patient.",
+          "C": "Correct.",
+          "D": "Wrong route and too short."
+        },
+        "references": [
+          {
+            "source": "ESPEN guideline: clinical nutrition in surgery, update 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malnutrition",
+        "pre-operative"
+      ],
+      "teaches": [
+        "b-sn-delay",
+        "b-sn-tools"
+      ]
+    },
+    {
+      "id": "q-sn-route",
+      "stem": "Five days after a stroke a 68-year-old man cannot swallow safely. The stomach empties normally. The team expects recovery in about 2 weeks. How should he be fed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fine-bore nasogastric tube"
+        },
+        {
+          "key": "B",
+          "text": "PEG today"
+        },
+        {
+          "key": "C",
+          "text": "Central line and parenteral nutrition"
+        },
+        {
+          "key": "D",
+          "text": "Feeding jejunostomy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A PEG is more comfortable and stays in place. It is an invasive step for a problem that should last under 4 weeks.",
+          "C": "It avoids aspiration. But his gut works, and a central line adds infection.",
+          "D": "It lowers reflux of feed. It needs an operation, and his stomach empties."
+        },
+        "whyRight": "The gut works and can be reached, the stomach empties and the need is short: use a nasogastric tube, with its position proved by aspirate pH of 5.5 or less, or X-ray, before feeding.",
+        "memoryCues": [
+          "Works, reachable, short: nose.",
+          "Over 4 weeks: think PEG."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "For needs beyond about 4 weeks.",
+          "C": "For a gut that cannot be used.",
+          "D": "For a stomach that does not empty or cannot be used."
+        },
+        "references": [
+          {
+            "source": "NICE CG32: nutrition support for adults"
+          },
+          {
+            "source": "ESPEN guideline: clinical nutrition in surgery, update 2025"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "enteral feeding"
+      ],
+      "teaches": [
+        "b-sn-route",
+        "b-sn-tubes"
+      ]
+    },
+    {
+      "id": "q-sn-line",
+      "stem": "On day 9 of parenteral nutrition through a short-term central line, a patient has a rigor within minutes of flushing the line. Temperature 39.2 °C, BP 84/50. The abdomen is soft. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Paracetamol and carry on, as the bag may cause fever"
+        },
+        {
+          "key": "B",
+          "text": "Change the feed to a peripheral cannula at the same rate"
+        },
+        {
+          "key": "C",
+          "text": "Give antibiotics through the line and leave it in"
+        },
+        {
+          "key": "D",
+          "text": "Take paired cultures, remove the line, start broad IV antibiotics and fluids"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Lipid can cause a mild fever. A rigor on flushing with shock is bacteraemia until proved otherwise.",
+          "B": "It gets the feed off the line. Full-strength feed burns peripheral veins, and the infected line stays in.",
+          "C": "Line salvage is done for long-term tunnelled lines in stable patients. He is in septic shock with a line that is easy to replace."
+        },
+        "whyRight": "Rigors when the line is used, plus shock, mean line sepsis. A short-term line in a septic patient comes out. Paired cultures from line and vein prove it. Give 10% dextrose for a while to avoid a low glucose, and look for Candida if he does not improve.",
+        "memoryCues": [
+          "Rigor on the flush: blame the line.",
+          "Short-term line plus shock: pull it."
+        ],
+        "allOptions": {
+          "A": "Misses septic shock.",
+          "B": "Hypertonic feed in a small vein, and the source remains.",
+          "C": "Leaves the source in a shocked patient.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Nutrition and fluid therapy"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "parenteral nutrition",
+        "line sepsis"
+      ],
+      "teaches": [
+        "b-sn-pn",
+        "b-sn-pn-comp"
+      ]
+    },
+    {
+      "id": "q-sn-refeed",
+      "stem": "A 45-year-old woman with a corrosive stricture has eaten almost nothing for 12 days. BMI 15.5. Phosphate, potassium and magnesium are normal. A jejunostomy tube is in place. What is the safest start?",
+      "options": [
+        {
+          "key": "A",
+          "text": "30 kcal/kg a day at once, since her electrolytes are normal"
+        },
+        {
+          "key": "B",
+          "text": "Thiamine first, then up to 10 kcal/kg a day with electrolyte supplements and daily tests"
+        },
+        {
+          "key": "C",
+          "text": "A litre of 10% dextrose while the feed is being ordered"
+        },
+        {
+          "key": "D",
+          "text": "Wait a week for her weight to rise before feeding"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Normal blood levels look reassuring. The stores inside her cells are empty, and the levels fall only once insulin rises.",
+          "C": "It seems gentle and quick. It is glucose without thiamine, the exact trigger.",
+          "D": "Caution is right, but weight cannot rise without food."
+        },
+        "whyRight": "BMI below 16 and more than 10 days without food each make her high risk. Give thiamine before any glucose, start at no more than 10 kcal/kg a day, supplement potassium, phosphate and magnesium, and test daily.",
+        "memoryCues": [
+          "Thiamine, then ten.",
+          "Normal before feeding proves nothing."
+        ],
+        "allOptions": {
+          "A": "Full feeding on day 1 is the classic cause.",
+          "B": "Correct.",
+          "C": "Glucose before thiamine can cause Wernicke's.",
+          "D": "Prolongs starvation."
+        },
+        "references": [
+          {
+            "source": "NICE CG32: nutrition support for adults"
+          },
+          {
+            "source": "ASPEN consensus recommendations for refeeding syndrome (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "refeeding"
+      ],
+      "teaches": [
+        "b-sn-rf-risk",
+        "b-sn-rf-steps"
+      ]
+    },
+    {
+      "id": "q-sn-rfdrop",
+      "stem": "Forty-eight hours after tube feeding starts in a malnourished man, phosphate falls from 3.1 to 1.4 mg/dL and potassium from 4.0 to 2.9 mmol/L. He is breathless with new ankle swelling. What is the best response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Replace phosphate and potassium IV, give thiamine, cut calories by about half and monitor closely"
+        },
+        {
+          "key": "B",
+          "text": "Stop all feeding for a week"
+        },
+        {
+          "key": "C",
+          "text": "Give furosemide alone for heart failure"
+        },
+        {
+          "key": "D",
+          "text": "Raise the calories, as he is clearly catabolic"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Feeding set this off, so stopping seems logical. It returns him to starvation, and he would face the same risk again.",
+          "C": "He is swollen and breathless. The cause is refeeding, and furosemide lowers potassium and magnesium further.",
+          "D": "Weakness looks like hunger. More glucose drives the levels lower."
+        },
+        "whyRight": "Falls of more than 30% within 5 days, with organ signs, are severe refeeding syndrome by ASPEN's definition. Correct the electrolytes, give thiamine, slow the calories and watch the heart. Then build up again.",
+        "memoryCues": [
+          "Falls of 10, 20, 30%: mild, moderate, severe.",
+          "Slow down, do not switch off."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Longer starvation, same risk later.",
+          "C": "Treats a sign and worsens the cause.",
+          "D": "Adds fuel to the problem."
+        },
+        "references": [
+          {
+            "source": "ASPEN consensus recommendations for refeeding syndrome (2020)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "refeeding",
+        "phosphate"
+      ],
+      "teaches": [
+        "b-sn-rf-mech",
+        "b-sn-rf-def"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sn-maint",
+      "front": "Routine maintenance: water, electrolytes, glucose per day?",
+      "back": "Water 25 to 30 mL/kg; sodium, potassium and chloride about 1 mmol/kg each; glucose 50 to 100 g.",
+      "sourceBlockId": "b-sn-daily",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn-ns",
+      "front": "How much sodium is in 1 L of 0.9% saline and of Ringer's lactate?",
+      "back": "154 mmol and about 131 mmol.",
+      "sourceBlockId": "b-sn-bags",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn-hyp",
+      "front": "Fits with a sodium of 118 after surgery: first treatment and daily limit?",
+      "back": "3% saline 100 to 150 mL over 10 to 20 minutes, repeated if needed. Total rise no more than 8 to 10 mmol/L in 24 hours.",
+      "sourceBlockId": "b-sn-hypona",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn-pyl",
+      "front": "Acid-base picture of gastric outlet obstruction?",
+      "back": "Hypochloraemic, hypokalaemic metabolic alkalosis with paradoxical aciduria.",
+      "sourceBlockId": "b-sn-pyloric",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn-gast",
+      "front": "Replace gastric losses with what? Losses below the pylorus?",
+      "back": "Gastric: 0.9% saline with potassium. Below the pylorus: Ringer's lactate.",
+      "sourceBlockId": "b-sn-losses",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn-mg",
+      "front": "Potassium will not come up despite replacement. What is missing?",
+      "back": "Magnesium.",
+      "sourceBlockId": "b-sn-k",
+      "kind": "manual",
+      "sourcePart": "r-low"
+    },
+    {
+      "id": "c-sn-stoma",
+      "front": "High-output stoma: what to drink?",
+      "back": "Sip glucose-saline with at least 90 mmol/L of sodium; plain drinks only 0.5 to 1 L a day.",
+      "sourceBlockId": "b-sn-highoutput",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn-snap",
+      "front": "SNAP for an intestinal fistula?",
+      "back": "Sepsis, Nutrition, Anatomy, Procedure, in that order.",
+      "sourceBlockId": "b-sn-snap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn-must",
+      "front": "MUST: which score means high risk?",
+      "back": "2 or more.",
+      "sourceBlockId": "b-sn-tools",
+      "kind": "manual",
+      "sourcePart": "r-must"
+    },
+    {
+      "id": "c-sn-delay",
+      "front": "ESPEN: severe nutritional risk before major surgery?",
+      "back": "Any one: weight loss above 10 to 15% in 6 months, BMI below 18.5, NRS-2002 of 5 or more or SGA C, albumin below 30 g/L. Feed for 10 to 14 days first.",
+      "sourceBlockId": "b-sn-delay",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn-alb",
+      "front": "Does a low albumin mean malnutrition?",
+      "back": "No. It marks inflammation and illness, and predicts complications.",
+      "sourceBlockId": "b-sn-alb-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn-need",
+      "front": "Energy and protein targets after surgery?",
+      "back": "25 to 30 kcal/kg and 1.2 to 1.5 g/kg of protein a day.",
+      "sourceBlockId": "b-sn-targets",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn-peg",
+      "front": "A PEG falls out at 5 days. What must you not do?",
+      "back": "Push a new tube in blindly: the track is immature and it may enter the peritoneum.",
+      "sourceBlockId": "b-sn-tubes",
+      "kind": "manual",
+      "sourcePart": "r-peg"
+    },
+    {
+      "id": "c-sn-rigor",
+      "front": "Rigor when a feeding line is flushed?",
+      "back": "Line sepsis: paired cultures; remove a short-term line if the patient is septic.",
+      "sourceBlockId": "b-sn-pn-comp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn-rf",
+      "front": "Which electrolyte is the hallmark of refeeding, and why does it fall?",
+      "back": "Phosphate. Insulin drives it into cells to make ATP.",
+      "sourceBlockId": "b-sn-rf-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn-rfrisk",
+      "front": "NICE refeeding risk: which single findings are enough?",
+      "back": "BMI below 16; weight loss above 15%; almost no intake for over 10 days; low K, phosphate or Mg before feeding.",
+      "sourceBlockId": "b-sn-rf-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sn-rfstart",
+      "front": "Starting calories at high refeeding risk?",
+      "back": "10 kcal/kg a day at most, 5 in extreme cases, after thiamine.",
+      "sourceBlockId": "b-sn-rf-steps",
+      "kind": "manual"
+    }
+  ]
+}

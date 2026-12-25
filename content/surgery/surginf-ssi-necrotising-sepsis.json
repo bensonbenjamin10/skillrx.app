@@ -1,0 +1,2331 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "surginf-ssi-necrotising-sepsis",
+    "title": "Surgical infection: SSI, necrotising infection, sepsis, tetanus and sharps",
+    "book": "bailey-love-28e",
+    "chapter": 5,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "SSI",
+      "Necrotising fasciitis",
+      "Fournier gangrene",
+      "Gas gangrene",
+      "LRINEC",
+      "Wound infection",
+      "NSTI",
+      "Abscess",
+      "Antibiotic prophylaxis",
+      "Needlestick injury",
+      "Tetanus",
+      "PEP"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "WHO global guidelines for the prevention of surgical site infection (2018)",
+      "Surviving Sepsis Campaign: adult guidelines (2026)",
+      "IDSA guideline: skin and soft tissue infections (2014)",
+      "ASHP, IDSA, SIS and SHEA guideline: antimicrobial prophylaxis in surgery (2013)",
+      "NACO: National Guidelines for HIV Care and Treatment (2021)",
+      "CDC: surgical site infection definitions; tetanus care; health care staff exposed to hepatitis C (2020)",
+      "STOP-IT (N Engl J Med 2015)",
+      "IDSA and SHEA: Clostridioides difficile, focused update (2021)",
+      "ChEETAh (Lancet 2022); FALCON (Lancet 2021)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T16:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-sin-timing",
+    "q-sin-nf"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sin-ssi",
+      "level": 1,
+      "text": "Wound class and surgical site infection",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-sin-why",
+      "content": [
+        {
+          "text": "A wound becomes infected when the dose and virulence of bacteria beat the patient's defences. Dead tissue, haematoma, a foreign body, poor blood supply and high glucose all tip the balance: a stitch in the wound lowers the number of staphylococci needed to form an abscess many times over. Most organisms come from "
+        },
+        {
+          "text": "the patient's own skin and gut",
+          "bold": true
+        },
+        {
+          "text": ", and they arrive while the wound is open. So prevention happens before and during the operation, not on the ward."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sin-class",
+      "caption": "Wound classes",
+      "rowHeaders": true,
+      "columns": [
+        "Class",
+        "What it is",
+        "Example",
+        "Older infection rates"
+      ],
+      "rows": [
+        {
+          "id": "r-clean",
+          "cells": [
+            "I Clean",
+            "No inflammation; no hollow organ opened",
+            "Hernia, thyroid, breast",
+            "About 1 to 2%"
+          ]
+        },
+        {
+          "id": "r-cc",
+          "cells": [
+            "II Clean-contaminated",
+            [
+              {
+                "text": "Hollow organ opened under "
+              },
+              {
+                "text": "control",
+                "bold": true
+              },
+              {
+                "text": ", no major spill"
+              }
+            ],
+            "Elective cholecystectomy, prepared bowel resection",
+            "Under 10%"
+          ]
+        },
+        {
+          "id": "r-cont",
+          "cells": [
+            "III Contaminated",
+            [
+              {
+                "text": "Fresh open wound, "
+              },
+              {
+                "text": "gross spill",
+                "bold": true
+              },
+              {
+                "text": ", or acute inflammation without pus"
+              }
+            ],
+            "Inflamed appendix, open fracture, bowel spill",
+            "15 to 20%"
+          ]
+        },
+        {
+          "id": "r-dirty",
+          "cells": [
+            "IV Dirty",
+            [
+              {
+                "text": "Pus, perforation",
+                "bold": true
+              },
+              {
+                "text": " or old wound with dead tissue"
+              }
+            ],
+            "Faecal peritonitis, abscess",
+            "Up to 40%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sin-classtrap",
+      "title": "Where people go wrong: class alone does not predict infection",
+      "content": [
+        {
+          "text": "A clean operation on a smoker with uncontrolled diabetes that lasts five hours is not low risk. The older US index gives one point each for "
+        },
+        {
+          "text": "contaminated or dirty wound, ASA grade 3 or more, and an operation longer than the usual time",
+          "bold": true
+        },
+        {
+          "text": " (75th centile) for that procedure. Note also that prophylaxis is for classes I (with an implant) to III; a class IV wound already has an infection, so the antibiotic is "
+        },
+        {
+          "text": "treatment",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sin-class",
+      "questionId": "q-sin-class"
+    },
+    {
+      "type": "table",
+      "id": "b-sin-depth",
+      "caption": "Surgical site infection (SSI) by depth, from the CDC definitions",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Layer",
+        "Within",
+        "Usual sign"
+      ],
+      "rows": [
+        {
+          "id": "r-sup",
+          "cells": [
+            "Superficial incisional",
+            "Skin and subcutaneous fat",
+            "30 days",
+            "Red, tender wound; pus"
+          ]
+        },
+        {
+          "id": "r-deep",
+          "cells": [
+            "Deep incisional",
+            "Fascia and muscle",
+            [
+              {
+                "text": "30 days; "
+              },
+              {
+                "text": "90 days",
+                "bold": true
+              },
+              {
+                "text": " for listed operations such as joint replacement"
+              }
+            ],
+            "Fever, deep pain, wound gapes"
+          ]
+        },
+        {
+          "id": "r-org",
+          "cells": [
+            "Organ or space",
+            "Anything opened or handled below",
+            "30 or 90 days, as above",
+            "Ileus, sepsis, collection on CT"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sin-treat",
+      "content": [
+        {
+          "text": "Treating an SSI:",
+          "bold": true
+        },
+        {
+          "text": " open the wound where it is red and boggy, let the pus out, send pus (not a dry swab), check that the fascia is intact, and dress it daily. Superficial infection that drains well needs no antibiotic. Add one when redness spreads more than 5 cm from the wound, temperature is above 38.5 °C, pulse is above 110, or there is an implant or weak immunity. For audit, grade wounds with the Southampton or ASEPSIS score. Most SSIs appear between days 5 and 10. "
+        },
+        {
+          "text": "Severe infection in the first 48 hours is streptococcal or clostridial until shown otherwise",
+          "bold": true
+        },
+        {
+          "text": ": look at the wound that night. Pink, watery fluid pouring out on days 5 to 8 means the fascia is giving way."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-sin-prev",
+      "level": 1,
+      "text": "Preventing it: the bundle and the clock",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-sin-bundle",
+      "caption": "The bundle",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "Do",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-before",
+          "cells": [
+            "Before",
+            "Bath or shower; stop smoking 4 weeks before; glucose control; screen and treat nasal S. aureus before cardiac and joint surgery",
+            "Mupirocin 2% ointment with or without chlorhexidine wash"
+          ]
+        },
+        {
+          "id": "r-hair",
+          "cells": [
+            "Hair",
+            [
+              {
+                "text": "Do not shave.",
+                "bold": true
+              },
+              {
+                "text": " Clip only if hair is in the way"
+              }
+            ],
+            "A razor leaves cuts that fill with bacteria"
+          ]
+        },
+        {
+          "id": "r-skin",
+          "cells": [
+            "Skin",
+            [
+              {
+                "text": "Alcohol-based chlorhexidine",
+                "bold": true
+              },
+              {
+                "text": ", left to dry"
+              }
+            ],
+            "Pooled alcohol burns under diathermy. No alcohol on mucosa"
+          ]
+        },
+        {
+          "id": "r-warm",
+          "cells": [
+            "Theatre",
+            [
+              {
+                "text": "Core temperature "
+              },
+              {
+                "text": "36 °C or more",
+                "bold": true
+              },
+              {
+                "text": "; glucose below about 180 to 200 mg/dL; good volume"
+              }
+            ],
+            "Cold skin has little oxygen"
+          ]
+        },
+        {
+          "id": "r-wound",
+          "cells": [
+            "Wound",
+            "Gentle tissue handling, no dead space, wound protector in bowel surgery",
+            [
+              {
+                "text": "New gloves and instruments before closing the abdominal wall",
+                "bold": true
+              },
+              {
+                "text": ": in ChEETAh, run in seven low- and middle-income countries including India, infection fell from 18.9% to about 16%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-after",
+          "cells": [
+            "After",
+            "Dressing left alone for 48 hours; clean hands; drains and catheters out early",
+            "A drain is not a reason to continue antibiotics"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sin-abx",
+      "caption": "Antibiotic prophylaxis: the clock",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "Who",
+            "Clean-contaminated and contaminated operations; clean operations with an implant, or where infection would be a disaster"
+          ]
+        },
+        {
+          "id": "r-when",
+          "cells": [
+            "When",
+            [
+              {
+                "text": "Within 60 minutes before incision",
+                "bold": true
+              },
+              {
+                "text": " (cefazolin). Vancomycin and fluoroquinolones: start within 120 minutes, as they run in slowly. WHO words it as within 120 minutes, guided by the half-life"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-what",
+          "cells": [
+            "What",
+            [
+              {
+                "text": "Cefazolin "
+              },
+              {
+                "text": "2 g IV; 3 g at 120 kg or more",
+                "bold": true
+              },
+              {
+                "text": ". Add metronidazole 500 mg for colorectal surgery and appendicectomy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-again",
+          "cells": [
+            "Again",
+            [
+              {
+                "text": "Repeat cefazolin after "
+              },
+              {
+                "text": "4 hours",
+                "bold": true
+              },
+              {
+                "text": ", or after blood loss above "
+              },
+              {
+                "text": "1500 mL",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-stop",
+          "cells": [
+            "Stop",
+            [
+              {
+                "text": "At the end of the operation.",
+                "bold": true
+              },
+              {
+                "text": " Never beyond 24 hours for most operations"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cdiff",
+          "cells": [
+            "Diarrhoea later",
+            [
+              {
+                "text": "Test for "
+              },
+              {
+                "text": "C. difficile",
+                "bold": true
+              },
+              {
+                "text": ". Stop the antibiotic if you can. Fidaxomicin 200 mg twice a day, or oral vancomycin 125 mg four times a day, for 10 days. Shock, ileus or megacolon: vancomycin 500 mg four times a day by mouth or tube, IV metronidazole 500 mg every 8 hours, and an early surgical opinion"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sin-extend",
+      "title": "Where people go wrong: five days to be safe",
+      "content": [
+        {
+          "text": "Antibiotics continued after closure do not lower infection. They cause resistance, Clostridioides difficile, kidney injury and cost. The dose that matters is the one in the tissue "
+        },
+        {
+          "text": "when the knife goes in",
+          "bold": true
+        },
+        {
+          "text": ". A dose given after the incision is a late dose. If a tourniquet is used, finish the infusion before it goes up."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sin-timing",
+      "questionId": "q-sin-timing"
+    },
+    {
+      "type": "text",
+      "id": "b-sin-differ",
+      "content": [
+        {
+          "text": "Where guidelines differ.",
+          "bold": true
+        },
+        {
+          "text": " WHO recommends alcohol-based chlorhexidine and suggests triclosan-coated sutures, but FALCON, run in seven low- and middle-income countries including India, found neither better than povidone-iodine or plain sutures. WHO suggests 80% inspired oxygen during and for 2 to 6 hours after intubated surgery; many anaesthetists doubt the evidence. Penicillin allergy is over-reported: cefazolin has its own side chain and is safe in most such patients, and swapping it for clindamycin raises the infection rate. For elective colorectal surgery, oral antibiotics are added whenever mechanical bowel preparation is used."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sin-stop",
+      "questionId": "q-sin-stop"
+    },
+    {
+      "type": "heading",
+      "id": "h-sin-local",
+      "level": 1,
+      "text": "Abscess and cellulitis",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-sin-abscess",
+      "content": [
+        {
+          "text": "Abscess:",
+          "bold": true
+        },
+        {
+          "text": " pus has no blood supply, so antibiotics cannot reach it. Hot, tender and fluctuant means drain it; if in doubt, use ultrasound or a needle. Cut over the softest point along the skin lines, away from vessels and nerves. Take pus for culture, break the loculi with a finger or forceps, wash out, and leave the opening wide enough to drain. A light wick is enough; tight packing hurts and does not help. "
+        },
+        {
+          "text": "Add an antibiotic",
+          "bold": true
+        },
+        {
+          "text": " for spreading cellulitis, fever, diabetes or weak immunity, for the face or hand, and when drainage is incomplete. Cover MRSA where it is common (co-trimoxazole, doxycycline or clindamycin, by local sensitivity)."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sin-notabscess",
+      "title": "Where people go wrong: cutting what should not be cut",
+      "content": [
+        {
+          "text": "A pulsating groin lump in someone who injects drugs is a "
+        },
+        {
+          "text": "false aneurysm",
+          "bold": true
+        },
+        {
+          "text": " until ultrasound says otherwise. A painless, cool swelling in the neck or beside the spine is a "
+        },
+        {
+          "text": "tuberculous cold abscess",
+          "bold": true
+        },
+        {
+          "text": ": aspirate through healthy skin and treat tuberculosis, because an open cut leaves a sinus. In the breast, repeated ultrasound-guided aspiration comes before the knife. Perianal pus needs drainage under anaesthesia even without fluctuation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sin-cell",
+      "caption": "Cellulitis and its mimics",
+      "rowHeaders": true,
+      "columns": [
+        "Condition",
+        "Clue",
+        "Action"
+      ],
+      "rows": [
+        {
+          "id": "r-cell",
+          "cells": [
+            "Cellulitis",
+            [
+              {
+                "text": "Spreading redness, "
+              },
+              {
+                "text": "ill-defined edge",
+                "bold": true
+              },
+              {
+                "text": ", one leg. Mostly beta-haemolytic streptococci; S. aureus if there is pus"
+              }
+            ],
+            [
+              {
+                "text": "Mark the edge. Cefalexin 500 mg four times a day or flucloxacillin for "
+              },
+              {
+                "text": "5 days",
+                "bold": true
+              },
+              {
+                "text": ", longer if slow; IV cefazolin if febrile. Raise the limb and treat cracks between the toes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ery",
+          "cells": [
+            "Erysipelas",
+            [
+              {
+                "text": "Raised, "
+              },
+              {
+                "text": "sharp edge",
+                "bold": true
+              },
+              {
+                "text": ", face or leg"
+              }
+            ],
+            "Penicillin or amoxicillin"
+          ]
+        },
+        {
+          "id": "r-dvt",
+          "cells": [
+            "Deep vein thrombosis",
+            "Swelling more than redness, no fever",
+            "Duplex"
+          ]
+        },
+        {
+          "id": "r-ven",
+          "cells": [
+            "Venous eczema",
+            [
+              {
+                "text": "Both",
+                "bold": true
+              },
+              {
+                "text": " legs, itch, scale, no fever"
+              }
+            ],
+            "Compression and emollient, no antibiotic"
+          ]
+        },
+        {
+          "id": "r-nf",
+          "cells": [
+            "Necrotising infection",
+            [
+              {
+                "text": "Pain out of proportion",
+                "bold": true
+              },
+              {
+                "text": ", toxic, tense beyond the red area"
+              }
+            ],
+            "Theatre"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sin-abscess",
+      "questionId": "q-sin-abscess"
+    },
+    {
+      "type": "heading",
+      "id": "h-sin-nsti",
+      "level": 1,
+      "text": "Necrotising infection and gas gangrene",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sin-nf",
+      "content": [
+        {
+          "text": "Necrotising infection spreads along the fascia, clots the small vessels, and kills skin from below. So "
+        },
+        {
+          "text": "the skin looks better than the patient is",
+          "bold": true
+        },
+        {
+          "text": ". Type I is mixed gut and skin organisms (diabetes, perineum, after bowel surgery; in the perineum it is called Fournier gangrene). Type II is group A streptococcus, sometimes with S. aureus, in healthy people after a trivial injury. Water and shellfish bring Vibrio and Aeromonas. SGLT2 inhibitors carry a warning for Fournier gangrene."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sin-signs",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-early",
+          "text": [
+            {
+              "text": "Early:",
+              "bold": true
+            },
+            {
+              "text": " severe pain with little to see, swelling beyond the redness, fever, fast pulse."
+            }
+          ]
+        },
+        {
+          "id": "i-mid",
+          "text": [
+            {
+              "text": "Then:",
+              "bold": true
+            },
+            {
+              "text": " woody hard tissue, dusky patches, blisters, skin losing feeling."
+            }
+          ]
+        },
+        {
+          "id": "i-late",
+          "text": [
+            {
+              "text": "Late:",
+              "bold": true
+            },
+            {
+              "text": " black skin, crepitus, blood-filled blisters, shock. Gas is absent in many streptococcal cases."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sin-nf-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "851c1cd25191a4378c0e988683abe4f41bbff76bfb912bafc26a07969b3ba341",
+        "width": 1599,
+        "height": 828
+      },
+      "alt": "Thigh lying on a white sheet with a large irregular purple and dusky red area; a big fluid-filled dark blister bulges from its lower edge, marked by a red arrow.",
+      "caption": "Dusky purple skin with a large blister on the thigh: late signs. By this stage the fascia underneath is dead well beyond the visible edge.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Thigh with violaceous rash and bullae in necrotising fasciitis (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13501019/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Am J Trop Med Hyg 2026:tpmd250747, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "trap",
+      "id": "b-sin-lrinec",
+      "title": "Where people go wrong: using LRINEC to rule it out",
+      "content": [
+        {
+          "text": "The LRINEC score adds points for CRP, white cells, haemoglobin, sodium, creatinine and glucose; 6 or more raises suspicion. But it "
+        },
+        {
+          "text": "misses a third or more",
+          "bold": true
+        },
+        {
+          "text": " of cases. CT showing gas or fluid along the fascia helps, and a normal CT makes the diagnosis less likely. "
+        },
+        {
+          "text": "No score, scan or blood test should delay theatre",
+          "bold": true
+        },
+        {
+          "text": " when the bedside picture fits."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sin-gas-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "8c7b1b1a80a808b60093b1f55644d28c7f7ad1ce07cabf6e27853cb6182121a0",
+        "width": 1600,
+        "height": 1221
+      },
+      "alt": "Sagittal CT of a foot and ankle: many small black gas bubbles in the swollen soft tissue over the top of the foot, extending up in front of the ankle.",
+      "caption": "Gas in the soft tissues over the foot, tracking above the ankle. The infection has passed what the skin shows, so the incision must go further.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Sagittal CT: soft-tissue gas over the foot and ankle in necrotising infection (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13622963/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Cureus 2026;18(8):e115444, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-sin-nf",
+      "questionId": "q-sin-nf"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sin-nf-algo",
+      "title": "Pain and sepsis out of proportion to the skin",
+      "nodes": [
+        {
+          "id": "n-sus",
+          "text": "Is necrotising infection likely at the bedside, or the patient in shock?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Resuscitate, antibiotics now, and theatre. No scan."
+            },
+            {
+              "label": "Not sure",
+              "to": "n-ct"
+            }
+          ]
+        },
+        {
+          "id": "n-ct",
+          "text": "Patient stable: urgent CT with contrast. What does it show?",
+          "branches": [
+            {
+              "label": "Gas, or fluid along the fascia",
+              "outcome": "Theatre now."
+            },
+            {
+              "label": "Nothing clear, but still worried",
+              "to": "n-finger"
+            }
+          ]
+        },
+        {
+          "id": "n-finger",
+          "text": "Small cut to the fascia under local anaesthetic: finger test",
+          "branches": [
+            {
+              "label": "Grey fascia, thin dishwater fluid, no bleeding, tissue parts easily",
+              "outcome": "Positive. Extend and debride."
+            },
+            {
+              "label": "Healthy, bleeding, firm fascia",
+              "outcome": "Send tissue and Gram stain. Treat as cellulitis and review within hours."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sin-op",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-inc",
+          "text": "Generous incision along the limb, over the worst area; plan it so that it can be extended."
+        },
+        {
+          "id": "i-exc",
+          "text": [
+            {
+              "text": "Cut away "
+            },
+            {
+              "text": "all",
+              "bold": true
+            },
+            {
+              "text": " dead skin, fat and fascia until the edge bleeds and the finger no longer strips the plane."
+            }
+          ]
+        },
+        {
+          "id": "i-mus",
+          "text": "Look at the muscle: pink, bleeding and twitching is alive. Open tight compartments."
+        },
+        {
+          "id": "i-tis",
+          "text": "Send tissue for Gram stain, culture and histology."
+        },
+        {
+          "id": "i-open",
+          "text": [
+            {
+              "text": "Leave it open. "
+            },
+            {
+              "text": "Look again within 24 hours",
+              "bold": true
+            },
+            {
+              "text": ", and daily until no dead tissue is found."
+            }
+          ]
+        },
+        {
+          "id": "i-later",
+          "text": "Perineum: the testes usually survive, as their supply is separate. Consider a colostomy for heavy soiling. Amputate if the limb cannot be made safe. Negative pressure dressing and skin graft later."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sin-nf-abx",
+      "caption": "Antibiotics for necrotising infection (normal kidney function)",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Regimen"
+      ],
+      "rows": [
+        {
+          "id": "r-emp",
+          "cells": [
+            "Unknown organism",
+            [
+              {
+                "text": "Piperacillin-tazobactam 4.5 g IV every 6 hours, or meropenem 1 g every 8 hours; plus vancomycin or linezolid; plus clindamycin",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-clin",
+          "cells": [
+            "Why clindamycin",
+            [
+              {
+                "text": "600 to 900 mg IV every 8 hours. It stops "
+              },
+              {
+                "text": "toxin",
+                "bold": true
+              },
+              {
+                "text": " production, which cell wall drugs do not"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gas",
+          "cells": [
+            "Group A streptococcus or Clostridium",
+            "Benzylpenicillin 2 to 4 million units every 4 to 6 hours, plus clindamycin"
+          ]
+        },
+        {
+          "id": "r-vib",
+          "cells": [
+            "Sea or fresh water exposure",
+            "Add doxycycline 100 mg every 12 hours; take specialist advice"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sin-gg",
+      "content": [
+        {
+          "text": "Gas gangrene",
+          "bold": true
+        },
+        {
+          "text": " is death of "
+        },
+        {
+          "text": "muscle",
+          "bold": true
+        },
+        {
+          "text": " by Clostridium perfringens, usually within 1 to 3 days of a crushed, soiled or badly perfused wound. Alpha toxin, a lecithinase, destroys cell membranes, clots vessels, breaks red cells and depresses the heart. Pain is sudden and severe; the limb is tense, bronze then purple, with thin foul fluid and crepitus; the pulse is faster than the fever explains. Gram stain shows "
+        },
+        {
+          "text": "fat gram-positive rods with few pus cells",
+          "bold": true
+        },
+        {
+          "text": ". Excise all dead muscle or amputate, and give penicillin with clindamycin. Hyperbaric oxygen is an extra where it is at hand, never a reason to wait. Spontaneous cases from C. septicum should lead to a colonoscopy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sin-nfabx",
+      "questionId": "q-sin-nfabx"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-sin-lesson",
+      "title": "A painful calf at 2 am",
+      "minutes": 5,
+      "reason": "The mistake in necrotising infection is one of sequence: tests before theatre. Deciding step by step on an unfolding case teaches the order better than another list.",
+      "intro": "Take one patient from casualty to the second look.",
+      "case": "A 48-year-old farmer with diabetes scratched his calf on wire two days ago. He begs for pain relief. The skin is pink over a palm-sized area but swollen to the knee. Temperature 38.9 °C, pulse 128, BP 96/58, glucose 340 mg/dL.",
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-signs",
+          "prompt": "Which findings point to necrotising infection, and which fit any cellulitis?",
+          "hint": "Ask whether the skin explains the patient.",
+          "why": "Pain and swelling that go beyond the redness, with shock, say that the disease is deep.",
+          "bins": [
+            {
+              "id": "bn-nec",
+              "label": "Suggests necrotising"
+            },
+            {
+              "id": "bn-any",
+              "label": "Fits either"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-pain",
+              "text": "Pain far worse than the skin looks",
+              "bin": "bn-nec",
+              "why": "The most reliable early sign: the fascia is dying under near-normal skin."
+            },
+            {
+              "id": "it-swell",
+              "text": "Swelling well beyond the red area",
+              "bin": "bn-nec",
+              "why": "Infection is running along the fascia ahead of the skin."
+            },
+            {
+              "id": "it-bp",
+              "text": "Low pressure with a palm-sized patch",
+              "bin": "bn-nec",
+              "why": "A small cellulitis does not cause shock."
+            },
+            {
+              "id": "it-red",
+              "text": "Pink, warm skin",
+              "bin": "bn-any",
+              "why": "Seen in both."
+            },
+            {
+              "id": "it-fever",
+              "text": "Fever",
+              "bin": "bn-any",
+              "why": "Seen in both, and may be missing in either."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-next",
+          "prompt": "LRINEC is 5. What now?",
+          "hint": "What can a score not do?",
+          "why": "A score below 6 does not exclude it. He is hypotensive, so scanning wastes the hours that decide survival.",
+          "options": [
+            {
+              "id": "op-theatre",
+              "text": "Fluid, cultures, antibiotics, and theatre now",
+              "right": true
+            },
+            {
+              "id": "op-wait",
+              "text": "Treat as cellulitis and review in the morning",
+              "why": "The score misses a third or more. By morning he may lose the leg or his life."
+            },
+            {
+              "id": "op-mri",
+              "text": "MRI of the leg",
+              "why": "Slow, and unsafe in shock."
+            },
+            {
+              "id": "op-swab",
+              "text": "Wait for a wound swab",
+              "why": "A surface swab shows skin flora and takes days."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-op",
+          "prompt": "Put the operation in order.",
+          "adds": "In theatre the fascia is grey, and thin brown fluid runs out. Your finger strips the plane with no bleeding.",
+          "hint": "See, remove, prove, return.",
+          "why": "Expose fully, excise to bleeding tissue, sample, leave open, and come back within 24 hours.",
+          "items": [
+            {
+              "id": "it-long",
+              "text": "Long incision over the worst area"
+            },
+            {
+              "id": "it-cut",
+              "text": "Excise dead skin, fat and fascia to a bleeding edge"
+            },
+            {
+              "id": "it-send",
+              "text": "Send tissue for Gram stain and culture"
+            },
+            {
+              "id": "it-open",
+              "text": "Leave the wound open and dress it"
+            },
+            {
+              "id": "it-look",
+              "text": "Return for a second look within 24 hours"
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-fam",
+          "prompt": "What do you tell his family before theatre? Say it, then compare.",
+          "why": "Consent must cover repeated operations and amputation, because the plan changes under the lights.",
+          "answer": [
+            {
+              "text": "This is a fast infection under the skin. "
+            },
+            {
+              "text": "Only an operation can stop it.",
+              "bold": true
+            },
+            {
+              "text": " We will remove all the dead tissue, so the wound will be large, and he will need more operations in the coming days. He may need intensive care. There is a risk to the leg, and to his life. Skin grafting comes later."
+            }
+          ]
+        }
+      ],
+      "fallback": "A man with diabetes, severe calf pain, swelling beyond a small red patch and low pressure has a necrotising infection, whatever LRINEC says. Give fluid, take cultures, start broad antibiotics with clindamycin, and operate at once: long incision, excision to bleeding tissue, tissue to the laboratory, wound left open, and a second look within 24 hours. Warn the family about repeated surgery and amputation."
+    },
+    {
+      "type": "heading",
+      "id": "h-sin-sys",
+      "level": 1,
+      "text": "Sepsis, tetanus and sharps injury",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-sin-sepsis",
+      "content": [
+        {
+          "text": "Sepsis",
+          "bold": true
+        },
+        {
+          "text": " is organ dysfunction caused by infection, shown by a rise of 2 or more in the SOFA score. "
+        },
+        {
+          "text": "Septic shock",
+          "bold": true
+        },
+        {
+          "text": " is sepsis that needs a vasopressor to keep the mean pressure at 65 mmHg and has a lactate above 2 mmol/L after adequate fluid. Screen with an early warning score such as NEWS2; the 2026 Surviving Sepsis Campaign (SSC) guideline advises against qSOFA as the only screen, because it is late. In surgical patients ask first: "
+        },
+        {
+          "text": "what can I drain, remove or repair?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sin-bundle6",
+      "caption": "The septic surgical patient: what SSC 2026 asks for",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Target"
+      ],
+      "rows": [
+        {
+          "id": "r-lac",
+          "cells": [
+            "Lactate and cultures",
+            "At once; cultures before antibiotics if this causes no real delay. Repeat a raised lactate"
+          ]
+        },
+        {
+          "id": "r-ab",
+          "cells": [
+            "Antibiotics",
+            [
+              {
+                "text": "Within 1 hour",
+                "bold": true
+              },
+              {
+                "text": " for shock, or for probable or definite sepsis. Possible sepsis without shock: investigate quickly, treat within "
+              },
+              {
+                "text": "3 hours",
+                "bold": true
+              },
+              {
+                "text": " if concern remains"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fl",
+          "cells": [
+            "Fluid",
+            "At least 30 mL/kg of crystalloid, balanced for preference, in the first 3 hours for low perfusion; reassess often"
+          ]
+        },
+        {
+          "id": "r-pr",
+          "cells": [
+            "Pressure",
+            [
+              {
+                "text": "Noradrenaline, through a peripheral vein if need be. Mean pressure 65 mmHg; "
+              },
+              {
+                "text": "60 to 65 at age 65 or more",
+                "bold": true
+              },
+              {
+                "text": ". Then vasopressin, then adrenaline"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-st",
+          "cells": [
+            "Steroid",
+            "Hydrocortisone 200 mg a day in septic shock"
+          ]
+        },
+        {
+          "id": "r-src",
+          "cells": [
+            [
+              {
+                "text": "Source control",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "As soon as possible, ideally "
+              },
+              {
+                "text": "within 6 hours",
+                "bold": true
+              },
+              {
+                "text": " of the diagnosis. A stronger antibiotic does not replace a drain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dur",
+          "cells": [
+            "Stop date",
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "4 days",
+                "bold": true
+              },
+              {
+                "text": " after good source control in the abdomen (STOP-IT). Not settling: scan again"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sin-tet",
+      "content": [
+        {
+          "text": "Tetanus.",
+          "bold": true
+        },
+        {
+          "text": " Clostridium tetani spores in a deep or soiled wound make tetanospasmin, which travels up motor nerves and blocks the release of GABA and glycine. Muscles lose their brake. Incubation is usually 3 to 21 days; the shorter, the worse. It starts with "
+        },
+        {
+          "text": "trismus",
+          "bold": true
+        },
+        {
+          "text": ", then a fixed grin, stiff neck and abdomen, arching and painful spasms with a "
+        },
+        {
+          "text": "clear mind",
+          "bold": true
+        },
+        {
+          "text": ". In the second week swings of pulse and pressure can kill. The diagnosis is clinical. Touching the throat with a spatula makes the patient bite it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sin-sepsis",
+      "questionId": "q-sin-sepsis"
+    },
+    {
+      "type": "list",
+      "id": "b-sin-tetrx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-tig",
+          "text": [
+            {
+              "text": "Human tetanus immunoglobulin",
+              "bold": true
+            },
+            {
+              "text": " 500 units IM once (CDC). Many units still give 3000 to 6000 units, which has not been shown to work better. It binds only free toxin, so give it early."
+            }
+          ]
+        },
+        {
+          "id": "i-deb",
+          "text": [
+            {
+              "text": "Clean and debride the wound. "
+            },
+            {
+              "text": "Metronidazole 500 mg IV every 6 to 8 hours",
+              "bold": true
+            },
+            {
+              "text": " for 7 to 10 days."
+            }
+          ]
+        },
+        {
+          "id": "i-spasm",
+          "text": "Quiet, dark room. Diazepam or midazolam; magnesium infusion; paralysis and ventilation if spasms threaten breathing. Early tracheostomy in severe disease."
+        },
+        {
+          "id": "i-vac",
+          "text": [
+            {
+              "text": "Vaccinate",
+              "bold": true
+            },
+            {
+              "text": ", at another site: the disease gives no immunity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sin-tetpro",
+      "caption": "Tetanus prevention after a wound",
+      "rowHeaders": true,
+      "columns": [
+        "Vaccine history",
+        "Clean, minor wound",
+        "Any other wound"
+      ],
+      "rows": [
+        {
+          "id": "r-unk",
+          "cells": [
+            "Unknown, or fewer than 3 doses",
+            "Vaccine, and complete the course",
+            [
+              {
+                "text": "Vaccine "
+              },
+              {
+                "text": "and immunoglobulin 250 units IM",
+                "bold": true
+              },
+              {
+                "text": ", at different sites"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ok",
+          "cells": [
+            "3 or more doses",
+            "Vaccine if the last was 10 or more years ago",
+            [
+              {
+                "text": "Vaccine if the last was "
+              },
+              {
+                "text": "5 or more years",
+                "bold": true
+              },
+              {
+                "text": " ago. No immunoglobulin, unless the patient has HIV or severe immunodeficiency"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sin-sharp",
+      "caption": "Sharps injury: risk from one needle, and what to do",
+      "rowHeaders": true,
+      "columns": [
+        "Virus",
+        "Risk if the source is positive",
+        "Action"
+      ],
+      "rows": [
+        {
+          "id": "r-hbv",
+          "cells": [
+            "Hepatitis B",
+            "6 to 30% if you are not immune",
+            [
+              {
+                "text": "Anti-HBs 10 mIU/mL or more: nothing. Not immune, source positive or unknown: "
+              },
+              {
+                "text": "immunoglobulin 0.06 mL/kg IM and vaccine",
+                "bold": true
+              },
+              {
+                "text": " at another site, best within 24 hours (CDC). NACO 2021 lists only the vaccine or a booster"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hcv",
+          "cells": [
+            "Hepatitis C",
+            "Classically 1.8%; 0.2% in a recent series of 885 injuries",
+            "No prophylaxis. Test RNA at 3 to 6 weeks and antibody at 4 to 6 months; treat if positive"
+          ]
+        },
+        {
+          "id": "r-hiv",
+          "cells": [
+            "HIV",
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "0.3%",
+                "bold": true
+              },
+              {
+                "text": "; 0.09% for a splash on mucosa"
+              }
+            ],
+            [
+              {
+                "text": "First dose "
+              },
+              {
+                "text": "within 2 hours",
+                "bold": true
+              },
+              {
+                "text": " if possible and within "
+              },
+              {
+                "text": "72 hours",
+                "bold": true
+              },
+              {
+                "text": ", for "
+              },
+              {
+                "text": "28 days",
+                "bold": true
+              },
+              {
+                "text": ". Later than 72 hours the benefit is small: NACO allows it after counselling and expert advice"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sin-tet",
+      "questionId": "q-sin-tet"
+    },
+    {
+      "type": "list",
+      "id": "b-sin-sharpsteps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-wash",
+          "text": [
+            {
+              "text": "Stop, and hand over. Wash with "
+            },
+            {
+              "text": "soap and water",
+              "bold": true
+            },
+            {
+              "text": ". Do not squeeze, suck or scrub, and do not use bleach. Rinse eyes with water."
+            }
+          ]
+        },
+        {
+          "id": "i-rep",
+          "text": "Report at once. Test the source with consent, and yourself at baseline. NACO repeats your HIV test at 6 weeks, 3 months and 6 months."
+        },
+        {
+          "id": "i-dose",
+          "text": "Do not wait for the result if the risk is real: take the first dose, stop later if the source is negative. If the source is unknown, decide by the injury and local HIV prevalence. If the source is on treatment, start, then ask an expert about resistance."
+        },
+        {
+          "id": "i-prev",
+          "text": "Prevent the next one: neutral zone for passing sharps, no recapping, double gloves, blunt needles for fascia, hepatitis B vaccine with a checked titre."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-sin-india",
+      "content": [
+        {
+          "text": "HIV prophylaxis:",
+          "bold": true
+        },
+        {
+          "text": " the National AIDS Control Organisation uses tenofovir 300 mg, lamivudine 300 mg and dolutegravir 50 mg once a day for 28 days. The drugs should be kept in casualty, the labour room, intensive care and theatre; the ART centre then takes over follow-up. "
+        },
+        {
+          "text": "Sharps",
+          "bold": true
+        },
+        {
+          "text": " go into a white, puncture-proof container under the Bio-Medical Waste Management Rules, 2016. "
+        },
+        {
+          "text": "Tetanus:",
+          "bold": true
+        },
+        {
+          "text": " India moved from TT to Td vaccine, so the booster also covers diphtheria. "
+        },
+        {
+          "text": "SSI:",
+          "bold": true
+        },
+        {
+          "text": " in the GlobalSurg study of gastrointestinal surgery infection was 9.4% in high-, 14.0% in middle- and 23.2% in low-development countries. The commonest error here remains antibiotics for days after closure."
+        }
+      ],
+      "sources": [
+        "NACO: National Guidelines for HIV Care and Treatment, 2021",
+        "Bio-Medical Waste Management Rules, 2016",
+        "GlobalSurg Collaborative (Lancet Infect Dis 2018)",
+        "MoHFW: Td vaccine operational guidelines"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sin-sharp",
+      "questionId": "q-sin-sharp"
+    },
+    {
+      "type": "summary",
+      "id": "b-sin-sum",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Clean, clean-contaminated, contaminated, dirty. Antibiotics in a dirty wound are treatment, not prophylaxis."
+        },
+        {
+          "id": "p2",
+          "text": "Cefazolin 2 g within 60 minutes before incision; repeat at 4 hours or 1500 mL loss; stop at closure."
+        },
+        {
+          "id": "p3",
+          "text": "Clip, do not shave. Alcohol chlorhexidine, warmth, glucose, and new gloves and instruments before closure."
+        },
+        {
+          "id": "p4",
+          "text": "Pus needs a cut. Cellulitis needs 5 days. Worsening pain needs a surgeon."
+        },
+        {
+          "id": "p5",
+          "text": "Necrotising infection: a clinical diagnosis. Theatre first, clindamycin for toxin, second look within 24 hours."
+        },
+        {
+          "id": "p6",
+          "text": "Sepsis: antibiotics within 1 hour when probable or in shock, noradrenaline, source control ideally within 6 hours."
+        },
+        {
+          "id": "p7",
+          "text": "Tetanus: immunoglobulin, metronidazole, airway, and vaccine too. Sharps: wash, report, first dose within 2 hours."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sin-class",
+      "stem": "During an elective right hemicolectomy the stapler misfires and liquid stool floods the wound edge. It is washed out. What wound class is this now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Clean"
+        },
+        {
+          "key": "B",
+          "text": "Clean-contaminated"
+        },
+        {
+          "key": "C",
+          "text": "Contaminated"
+        },
+        {
+          "key": "D",
+          "text": "Dirty"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It was a planned operation.",
+          "B": "Elective bowel surgery is the usual example.",
+          "D": "Stool feels as dirty as anything can be."
+        },
+        "whyRight": "The class is fixed at the end of the operation by what happened. A major spill makes a clean-contaminated case contaminated, and the infection risk roughly doubles.",
+        "memoryCues": [
+          "Spill moves you one step up.",
+          "Pus already there: dirty."
+        ],
+        "allOptions": {
+          "A": "The bowel was opened, so it was never clean.",
+          "B": "Only while the opening is controlled. A gross spill moves it up.",
+          "C": "Correct. Gross spill from the gut.",
+          "D": "Dirty means established infection, pus or perforation before surgery."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Surgical infection (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "wound-class"
+      ],
+      "teaches": [
+        "b-sin-class"
+      ]
+    },
+    {
+      "id": "q-sin-timing",
+      "stem": "A 128 kg man is having an elective sigmoid colectomy. Which plan is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cefazolin 2 g at skin closure"
+        },
+        {
+          "key": "B",
+          "text": "Cefazolin 3 g with metronidazole 500 mg, 30 minutes before incision; repeat cefazolin at 4 hours"
+        },
+        {
+          "key": "C",
+          "text": "Ceftriaxone for 5 days from the evening before"
+        },
+        {
+          "key": "D",
+          "text": "Vancomycin started 10 minutes before incision"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Two grams is the standard dose.",
+          "C": "A strong drug for longer sounds safer.",
+          "D": "It covers MRSA."
+        },
+        "whyRight": "The tissue level must be high at incision and stay high until closure. Weight of 120 kg or more needs 3 g, the colon needs anaerobic cover, and cefazolin is repeated at 4 hours.",
+        "memoryCues": [
+          "60 minutes before, 4 hours again, stop at the end.",
+          "120 kg: 3 g."
+        ],
+        "allOptions": {
+          "A": "The bacteria land while the wound is open. This is too late and too little.",
+          "B": "Correct.",
+          "C": "It gives resistance and no added protection.",
+          "D": "It takes an hour or more to run in, and covers no gut gram-negatives."
+        },
+        "references": [
+          {
+            "source": "ASHP, IDSA, SIS and SHEA guideline: antimicrobial prophylaxis in surgery (2013)"
+          },
+          {
+            "source": "WHO global guidelines for the prevention of surgical site infection (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "prophylaxis"
+      ],
+      "teaches": [
+        "b-sin-abx"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Not the course, the moment",
+          "body": "Prophylaxis is about one time point."
+        },
+        {
+          "kind": "concept",
+          "title": "The window",
+          "body": "Bacteria enter from incision to closure. The drug must already be in the fat."
+        },
+        {
+          "kind": "compare",
+          "title": "Too early, too late",
+          "body": "Two hours early: levels fall. After incision: the bacteria are already in."
+        },
+        {
+          "kind": "recap",
+          "title": "Rule",
+          "body": "Within 60 minutes before, repeat in long surgery, stop at closure."
+        }
+      ]
+    },
+    {
+      "id": "q-sin-stop",
+      "stem": "After an uncomplicated laparoscopic hernia repair with mesh, the chart reads: cefuroxime for 5 days. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue, because there is a mesh"
+        },
+        {
+          "key": "B",
+          "text": "Switch to an oral drug for 5 days"
+        },
+        {
+          "key": "C",
+          "text": "Continue only while a drain is in"
+        },
+        {
+          "key": "D",
+          "text": "Stop it; the dose before incision was enough"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "An implant is a reason for prophylaxis.",
+          "B": "It lets him go home.",
+          "C": "A drain feels like an open door."
+        },
+        "whyRight": "WHO advises against continuing prophylaxis after the operation. Longer courses do not reduce infection, with or without mesh or a drain, and they add resistance and side effects.",
+        "memoryCues": [
+          "When the wound closes, the course closes."
+        ],
+        "allOptions": {
+          "A": "For a dose before incision, not for a course.",
+          "B": "The route changes nothing. There is no infection to treat.",
+          "C": "A drain does not justify it either.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "WHO global guidelines for the prevention of surgical site infection (2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "stewardship"
+      ],
+      "teaches": [
+        "b-sin-abx",
+        "b-sin-extend"
+      ]
+    },
+    {
+      "id": "q-sin-abscess",
+      "stem": "A 26-year-old who injects drugs has a tender, warm 4 cm lump in the groin with red skin. It seems fluctuant and moves with the pulse. What is next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Duplex ultrasound"
+        },
+        {
+          "key": "B",
+          "text": "Incision and drainage in casualty"
+        },
+        {
+          "key": "C",
+          "text": "Oral cefalexin and review in a week"
+        },
+        {
+          "key": "D",
+          "text": "Blind needle aspiration"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Hot, tender and fluctuant is an abscess in the textbook.",
+          "C": "There is redness of the skin.",
+          "D": "A needle seems safer than a knife."
+        },
+        "whyRight": "A lump over a major artery in someone who injects may be an infected false aneurysm. It can look exactly like an abscess, and may lie under one. Ultrasound takes minutes.",
+        "memoryCues": [
+          "Groin and pulse: scan before scalpel."
+        ],
+        "allOptions": {
+          "A": "Correct. Exclude a false aneurysm first.",
+          "B": "If it is a false aneurysm he may bleed to death.",
+          "C": "It treats neither pus nor an infected artery.",
+          "D": "Image first. A needle in an infected false aneurysm can start a bleed."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Surgical infection (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "abscess",
+        "false-aneurysm"
+      ],
+      "teaches": [
+        "b-sin-notabscess",
+        "b-sin-abscess"
+      ]
+    },
+    {
+      "id": "q-sin-nf",
+      "stem": "A healthy 34-year-old has a grazed forearm and pain that morphine does not control. The skin is mildly red, swelling reaches the elbow, pulse 132, BP 88/50. LRINEC is 4 and a film shows no gas. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IV cefazolin and mark the edge"
+        },
+        {
+          "key": "B",
+          "text": "MRI tonight"
+        },
+        {
+          "key": "C",
+          "text": "Resuscitate, broad antibiotics with clindamycin, and explore in theatre now"
+        },
+        {
+          "key": "D",
+          "text": "Exclude it, as the score is low and there is no gas"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It looks like cellulitis.",
+          "B": "MRI shows fascia well.",
+          "D": "Both tests point the same way."
+        },
+        "whyRight": "Pain out of proportion, swelling beyond the redness and shock are enough. This is probably group A streptococcus. Early, complete debridement is the treatment that most changes survival.",
+        "memoryCues": [
+          "Skin better than patient: go to theatre.",
+          "No gas does not mean no gangrene."
+        ],
+        "allOptions": {
+          "A": "Cellulitis does not cause shock and uncontrolled pain in a fit adult.",
+          "B": "She is in shock. MRI is slow and does not change the plan.",
+          "C": "Correct.",
+          "D": "LRINEC misses many, and streptococcal disease often makes no gas."
+        },
+        "references": [
+          {
+            "source": "IDSA guideline: skin and soft tissue infections (2014)"
+          },
+          {
+            "source": "Bailey & Love 28e, Surgical infection (background reading)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "necrotising-fasciitis"
+      ],
+      "teaches": [
+        "b-sin-nf",
+        "b-sin-signs",
+        "b-sin-lrinec"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Two pictures that do not match",
+          "body": "A small red patch. A patient in shock."
+        },
+        {
+          "kind": "concept",
+          "title": "Why the skin lies",
+          "body": "The infection runs along the fascia. Skin dies last, when its vessels have clotted."
+        },
+        {
+          "kind": "compare",
+          "title": "Cellulitis",
+          "body": "Pain fits the redness, pressure is normal, better in two days."
+        },
+        {
+          "kind": "compare",
+          "title": "Necrotising",
+          "body": "Pain beats the redness, shock, worse by the hour."
+        },
+        {
+          "kind": "recap",
+          "title": "Decision",
+          "body": "Bedside suspicion is enough for theatre."
+        }
+      ]
+    },
+    {
+      "id": "q-sin-nfabx",
+      "stem": "Tissue from a leg debridement grows group A streptococcus. Penicillin is running. Why add clindamycin?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To cover gram-negative rods"
+        },
+        {
+          "key": "B",
+          "text": "It stops toxin production by blocking protein synthesis"
+        },
+        {
+          "key": "C",
+          "text": "Because the streptococcus resists penicillin"
+        },
+        {
+          "key": "D",
+          "text": "To shorten the course to one day"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A second drug usually widens cover.",
+          "C": "Resistance is a common worry.",
+          "D": "Two drugs might act faster."
+        },
+        "whyRight": "Dense streptococci divide slowly, so cell wall drugs work less well. Clindamycin acts on the ribosome, which cuts toxin output whatever the growth rate. It is not used alone, because some strains resist it.",
+        "memoryCues": [
+          "Penicillin breaks the wall; clindamycin stops the factory."
+        ],
+        "allOptions": {
+          "A": "Clindamycin has no useful gram-negative activity.",
+          "B": "Correct.",
+          "C": "Group A streptococcus remains sensitive to penicillin.",
+          "D": "Treatment goes on until no more debridement is needed and the patient is well."
+        },
+        "references": [
+          {
+            "source": "IDSA guideline: skin and soft tissue infections (2014)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "clindamycin",
+        "toxin"
+      ],
+      "teaches": [
+        "b-sin-nf-abx"
+      ]
+    },
+    {
+      "id": "q-sin-sepsis",
+      "stem": "Day 6 after an anterior resection: confusion, pulse 124, BP 82/44, lactate 4.6 mmol/L. CT shows gas and fluid around the join. Antibiotics, fluid and noradrenaline have started. What decides her outcome now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adding an antifungal drug"
+        },
+        {
+          "key": "B",
+          "text": "Observation in intensive care for 24 hours"
+        },
+        {
+          "key": "C",
+          "text": "Raising mean pressure to 85 mmHg"
+        },
+        {
+          "key": "D",
+          "text": "Early source control, ideally within 6 hours"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She is very ill after bowel surgery.",
+          "B": "She is unstable for an operation.",
+          "C": "A higher pressure might help the kidneys."
+        },
+        "whyRight": "She has septic shock from a leak. Resuscitation buys time to reach theatre, and does not replace it. SSC 2026 suggests source control ideally within 6 hours of the diagnosis.",
+        "memoryCues": [
+          "Drugs hold the line; the drain wins."
+        ],
+        "allOptions": {
+          "A": "SSC 2026 suggests against routine empirical antifungals. Consider them case by case.",
+          "B": "Waiting to stabilise without source control rarely works.",
+          "C": "65 mmHg is enough; higher targets mean more vasopressor and arrhythmia.",
+          "D": "Correct. Washout with a stoma, or drainage, by her condition."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign: adult guidelines (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sepsis",
+        "source-control"
+      ],
+      "teaches": [
+        "b-sin-bundle6",
+        "b-sin-sepsis"
+      ]
+    },
+    {
+      "id": "q-sin-tet",
+      "stem": "A gardener has a deep, soiled puncture wound from a rusty fork. She thinks she had one tetanus injection as a child. After cleaning the wound, what does she need?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Td vaccine and tetanus immunoglobulin 250 units IM at another site"
+        },
+        {
+          "key": "B",
+          "text": "Td vaccine alone"
+        },
+        {
+          "key": "C",
+          "text": "Immunoglobulin alone"
+        },
+        {
+          "key": "D",
+          "text": "A course of metronidazole alone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A booster is what most wounded patients get.",
+          "C": "It protects at once.",
+          "D": "It kills the organism."
+        },
+        "whyRight": "An unknown or incomplete course with a soiled wound needs both passive and active protection. She then completes the vaccine course.",
+        "memoryCues": [
+          "Dirty plus doubtful: give both."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Enough after three documented doses. She has no reliable protection for the next two weeks.",
+          "C": "It fades in weeks. She needs the vaccine course too.",
+          "D": "It treats disease and does not replace immunisation."
+        },
+        "references": [
+          {
+            "source": "CDC: tetanus wound management guidance"
+          },
+          {
+            "source": "Bailey & Love 28e, Surgical infection (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tetanus"
+      ],
+      "teaches": [
+        "b-sin-tetpro"
+      ]
+    },
+    {
+      "id": "q-sin-sharp",
+      "stem": "At 11 pm you are stuck by a hollow needle from a patient known to have HIV who is not on treatment. You have washed the wound. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait for the morning clinic"
+        },
+        {
+          "key": "B",
+          "text": "Squeeze the finger and soak it in bleach"
+        },
+        {
+          "key": "C",
+          "text": "Take the first dose of tenofovir, lamivudine and dolutegravir now, and continue for 28 days"
+        },
+        {
+          "key": "D",
+          "text": "Test yourself in 6 weeks and treat if positive"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Working hours bring expert advice.",
+          "B": "It feels like getting the virus out.",
+          "D": "The risk is only 0.3%."
+        },
+        "whyRight": "Prophylaxis works best within 2 hours, and the benefit is small after 72 hours. The baseline blood test proves your status on the day, but it does not hold up the first dose. NACO repeats the HIV test at 6 weeks, 3 months and 6 months.",
+        "memoryCues": [
+          "Wash, tell, take: within 2 hours.",
+          "3 drugs, 28 days."
+        ],
+        "allOptions": {
+          "A": "Every hour counts. Take the first dose tonight.",
+          "B": "It damages tissue and does not help.",
+          "C": "Correct.",
+          "D": "Prophylaxis prevents infection only if it starts early."
+        },
+        "references": [
+          {
+            "source": "NACO: National Guidelines for HIV Care and Treatment (2021)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "sharps",
+        "hiv"
+      ],
+      "teaches": [
+        "b-sin-sharp",
+        "b-sin-sharpsteps"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sin-cc",
+      "front": "Clean-contaminated wound?",
+      "back": "A hollow organ opened under control without a major spill.",
+      "sourceBlockId": "b-sin-class",
+      "kind": "manual",
+      "sourcePart": "r-cc"
+    },
+    {
+      "id": "c-sin-depth",
+      "front": "Time limits in the SSI definition?",
+      "back": "30 days; 90 days for deep and organ infection after listed operations such as joint replacement.",
+      "sourceBlockId": "b-sin-depth",
+      "kind": "manual",
+      "sourcePart": "r-deep"
+    },
+    {
+      "id": "c-sin-48",
+      "front": "Severe wound infection within 48 hours of surgery: which organisms?",
+      "back": "Group A streptococcus or Clostridium.",
+      "sourceBlockId": "b-sin-treat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sin-hair",
+      "front": "Hair removal before surgery?",
+      "back": "None, or clip. Never shave.",
+      "sourceBlockId": "b-sin-bundle",
+      "kind": "manual",
+      "sourcePart": "r-hair"
+    },
+    {
+      "id": "c-sin-time",
+      "front": "Prophylactic cefazolin: dose and time?",
+      "back": "2 g (3 g at 120 kg or more) IV within 60 minutes before incision.",
+      "sourceBlockId": "b-sin-abx",
+      "kind": "manual",
+      "sourcePart": "r-what"
+    },
+    {
+      "id": "c-sin-redose",
+      "front": "When is cefazolin repeated in theatre?",
+      "back": "After 4 hours, or blood loss above 1500 mL.",
+      "sourceBlockId": "b-sin-abx",
+      "kind": "manual",
+      "sourcePart": "r-again"
+    },
+    {
+      "id": "c-sin-glove",
+      "front": "The cheap step proved by ChEETAh?",
+      "back": "New gloves and instruments before closing the abdominal wall.",
+      "sourceBlockId": "b-sin-bundle",
+      "kind": "manual",
+      "sourcePart": "r-wound"
+    },
+    {
+      "id": "c-sin-cold",
+      "front": "Why not incise a tuberculous cold abscess?",
+      "back": "It leaves a sinus. Aspirate through healthy skin and treat tuberculosis.",
+      "sourceBlockId": "b-sin-notabscess",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sin-celldur",
+      "front": "Antibiotic course for simple cellulitis?",
+      "back": "5 days, longer if slow to settle.",
+      "sourceBlockId": "b-sin-cell",
+      "kind": "manual",
+      "sourcePart": "r-cell"
+    },
+    {
+      "id": "c-sin-eryc",
+      "front": "Erysipelas against cellulitis?",
+      "back": "Erysipelas has a raised, sharp edge.",
+      "sourceBlockId": "b-sin-cell",
+      "kind": "manual",
+      "sourcePart": "r-ery"
+    },
+    {
+      "id": "c-sin-nfsign",
+      "front": "Best early sign of necrotising fasciitis?",
+      "back": "Pain out of proportion to the skin.",
+      "sourceBlockId": "b-sin-signs",
+      "kind": "manual",
+      "sourcePart": "i-early"
+    },
+    {
+      "id": "c-sin-lrc",
+      "front": "Can a low LRINEC exclude necrotising infection?",
+      "back": "No. It misses a third or more.",
+      "sourceBlockId": "b-sin-lrinec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sin-clinda",
+      "front": "Why clindamycin in necrotising infection?",
+      "back": "It blocks toxin production. 600 to 900 mg IV every 8 hours.",
+      "sourceBlockId": "b-sin-nf-abx",
+      "kind": "manual",
+      "sourcePart": "r-clin"
+    },
+    {
+      "id": "c-sin-gg",
+      "front": "Gram stain in gas gangrene?",
+      "back": "Fat gram-positive rods with few pus cells.",
+      "sourceBlockId": "b-sin-gg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sin-sept",
+      "front": "C. septicum infection without a wound: what next?",
+      "back": "Colonoscopy, for a colonic cancer.",
+      "sourceBlockId": "b-sin-gg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sin-src",
+      "front": "Source control target in sepsis (SSC 2026)?",
+      "back": "As soon as possible, ideally within 6 hours of diagnosis.",
+      "sourceBlockId": "b-sin-bundle6",
+      "kind": "manual",
+      "sourcePart": "r-src"
+    },
+    {
+      "id": "c-sin-tetm",
+      "front": "How does tetanospasmin act?",
+      "back": "Blocks release of GABA and glycine, so motor neurons lose inhibition.",
+      "sourceBlockId": "b-sin-tet",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sin-tetv",
+      "front": "Does tetanus give immunity?",
+      "back": "No. Vaccinate during recovery.",
+      "sourceBlockId": "b-sin-tetrx",
+      "kind": "manual",
+      "sourcePart": "i-vac"
+    },
+    {
+      "id": "c-sin-risk",
+      "front": "Risk after one needle: HBV, HCV, HIV?",
+      "back": "6 to 30% (not immune), about 1.8% or less, 0.3%.",
+      "sourceBlockId": "b-sin-sharp",
+      "kind": "manual",
+      "sourcePart": "r-hiv"
+    },
+    {
+      "id": "c-sin-pep",
+      "front": "HIV prophylaxis after a sharps injury?",
+      "back": "Tenofovir, lamivudine, dolutegravir for 28 days; best within 2 hours, and within 72.",
+      "sourceBlockId": "b-sin-india",
+      "kind": "manual"
+    }
+  ]
+}
