@@ -55,7 +55,7 @@ export const SEGMENTS: readonly SegmentDef[] = [
 
 /**
  * The pilot specialties (ADR-0001 §2; Radiation Oncology added by ADR-0031; Anaesthesiology, Paediatrics and
- * Orthopaedics, the largest departments not yet covered, by ADR-0045). Textbooks are reasonable
+ * Orthopaedics, the largest departments not yet covered, by ADR-0046). Textbooks are reasonable
  * defaults, set by Rx, until licensing confirms editions.
  */
 export const SPECIALTIES: readonly SpecialtyDef[] = [

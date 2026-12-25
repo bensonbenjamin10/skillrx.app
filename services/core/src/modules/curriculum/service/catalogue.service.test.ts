@@ -24,7 +24,7 @@ describe('CatalogueService for Radiation Oncology (ADR-0031)', () => {
   });
 });
 
-describe('CatalogueService for the three largest departments added by ADR-0045', () => {
+describe('CatalogueService for the three largest departments added by ADR-0046', () => {
   const c = new CatalogueService();
   it.each([
     ['anaesthesiology', 'Anaesthesiology', 'MD', 'Morgan & Mikhail 7e'],
