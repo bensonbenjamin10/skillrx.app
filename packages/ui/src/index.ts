@@ -40,5 +40,7 @@ export * from './updatesLayout';
 export { useUpdatesLayout } from './useLayout';
 export * from './openLayout';
 export { useOpenLayout } from './useLayout';
+export * from './meLayout';
+export { useMeLayout } from './useLayout';
 export { BarScreen, type BarScreenProps } from './BarScreen';
 export { SideBySide, type SideBySideProps } from './SideBySide';

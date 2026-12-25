@@ -343,7 +343,7 @@ plan or a grant sees "Yearly · paid until 11 Dec 2027" in place of the store's 
 and its plan would start at once over the year already paid; review H1 of R1-160). With no store keys, no store product, or
 `storeAvailable: false`, the plans show at the server's prices with no buy button, only a line saying plans can't be
 bought in the app yet ("Buying a plan in the app opens soon." at the limit; "Checkout opens soon" is never a button,
-R1-179, D-89). **Me, "Your plan"** (first row, board MePlan): "Free · 15 minutes a day · see plans"
+R1-179, D-89). **Me, "Your plan"** (first of Me's settings, `/me`): "Free · 15 minutes a day · see plans"
 (opens the plans), "Yearly · renews 11 Dec 2027 · App Store" or "open until …" once cancelled (opens the store's
 subscriptions page on that store's own device; on the web or the other platform it names the store and opens nothing),
 "Yearly · paid until 11 Dec 2027" for a web plan (on the web opens the plans to pay early; in the apps, like a grant's

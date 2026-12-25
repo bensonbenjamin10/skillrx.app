@@ -53,7 +53,7 @@ export function PartPhone() {
   const [opener, setOpener] = useState<typeof tools>(tools);
   // The daily limit (R1-179): until the limit is known the part holds its loading shapes (review H2), and a part opened
   // again draws its kept page at once only while the shared last meter still holds (RCA build 4 fixes, HIGH-1).
-  const { nav, sheets, banner, limit } = useLimitChrome(null, () => router.replace('/library'), reload);
+  const { nav, sheets, banner, limit } = useLimitChrome(() => router.replace('/library'), reload);
   const shown = holdsForLimit(load.state === 'ready', limit.known) ? ({ state: 'loading' } as const) : load;
   const part = shown.state === 'ready' ? shown.data : null;
   // An address with no book opens the server's choice; its links name the book it turned out to be.

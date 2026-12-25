@@ -190,6 +190,17 @@ function probe() {
   await step('goal-open', () => p.getByRole('button', { name: /^Switch stage or goal/ }).filter({ visible: true }).first().click());
   await step('goal-close', () => p.getByRole('button', { name: 'Back', exact: true }).filter({ visible: true }).first().click());
   at('/today', 'goal-close');
+  // Me is a page (ADR-0042 point 6): its tab opens it, a full list opens over it, and Back closes the list, then leaves.
+  await step('me', () => tab('Me').click());
+  at('/me', 'me');
+  const all = p.getByRole('button', { name: /^See all/ }).filter({ visible: true });
+  if (await all.count()) {
+    await step('me-list', () => all.first().click());
+    await step('me-list-back', () => p.goBack());
+    at('/me', 'me-list-back');
+  } else console.log('me-list'.padEnd(12), '(a short book: skipped)');
+  await step('me-back', () => p.goBack());
+  at('/today', 'me-back');
   // The Path tab's old address still opens, on Today.
   await p.goto(WEB + '/path');
   await p.waitForTimeout(1500);

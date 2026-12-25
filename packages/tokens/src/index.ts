@@ -250,6 +250,10 @@ export const openNotes = {
   late: '#7A3606', // Rx's words when the finish falls after the exam: 8:1 on lateTint
   lateTint: '#FFF3D6',
   sun: '#FFE08A', // the finish on the plan's track
+  road: 'rgba(255,255,255,0.28)', // the road to the exam on Me's teal card
+  roadLate: '#E9CF9A',
+  lateFill: '#B45309',
+  badge: '#FFC94D', // today's ring and a day's count on Me
 } as const;
 
 /** Digits of one width (premium pass SH1): every count, time and date, so a number never shifts its line as it changes. */
@@ -263,7 +267,6 @@ export const touchTarget = 44;
  * screen). Section headings use `title` on every layout class; a big number uses `display`.
  */
 export const type = {
-  /** The one big number of her plan before sign-up ("512 days", board OP4). */
   /** The days to her exam on the opening's plan (ADR-0042). */
   count: { size: 68, line: 70 },
   display: { size: 30, line: 36 },

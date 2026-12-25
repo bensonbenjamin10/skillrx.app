@@ -1,8 +1,9 @@
-import { color, font, radius, space, touchTarget, type } from '@skillrx/tokens';
+import { color, font, radius, space, type } from '@skillrx/tokens';
 import { Switch } from '@skillrx/ui';
 import { useState } from 'react';
 import { Platform, Pressable, type PressableProps, StyleSheet, Text, View, type ViewStyle } from 'react-native';
-import { setShortcutsOn, useShortcutsOn } from '../nav/shortcutPref';
+import { setShortcutsOn, useShortcutsOn } from '../../nav/shortcutPref';
+import { MeIcon } from './MeIcon';
 
 const DETAIL_ID = 'shortcuts-row-detail';
 // The row's own outline is the ring: the browser's is not drawn over it.
@@ -39,9 +40,10 @@ export function ShortcutsRow() {
       onBlur={() => setRing(false)}
       style={({ pressed }) => [styles.row, NO_WEB_OUTLINE, ring && styles.ring, pressed && styles.pressed]}
     >
+      <MeIcon name="keys" tint={color.muted} />
       <View style={styles.words}>
         <Text style={styles.label}>Keyboard shortcuts</Text>
-        <Text nativeID={DETAIL_ID} style={styles.detail}>G then T, P, L or M opens a tab</Text>
+        <Text nativeID={DETAIL_ID} style={styles.detail}>G then T, L, M or S opens a page</Text>
       </View>
       <Switch value={on} />
     </Pressable>
@@ -49,12 +51,11 @@ export function ShortcutsRow() {
 }
 
 const styles = StyleSheet.create({
-  // The row reaches a little past its words on both sides so that the ring, drawn inside it, clears them and the rules
-  // above and below.
-  row: { minHeight: touchTarget + 12, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm, paddingHorizontal: space.sm, marginHorizontal: -space.sm, borderRadius: radius.md },
-  ring: { outlineStyle: 'solid', outlineWidth: 2, outlineColor: color.teal, outlineOffset: -2 },
+  // As SettingRow; its ring is drawn inside it.
+  row: { minHeight: 54, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm, paddingHorizontal: 14, borderTopWidth: 1, borderTopColor: color.line },
+  ring: { outlineStyle: 'solid', outlineWidth: 2, outlineColor: color.teal, outlineOffset: -2, borderRadius: radius.sm },
   pressed: { opacity: 0.7 },
-  words: { flex: 1, gap: 2 },
+  words: { flex: 1 },
   label: { fontFamily: font.uiMedium, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
   detail: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
 });

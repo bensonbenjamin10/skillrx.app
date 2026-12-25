@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 import { appLayoutFor, buttonRowStacksAt, cardedFor, chipsPerRowFor, formTopFor, layoutFor, recallLayoutFor, sheetLayoutFor, type AppLayout, type ContentKind, type Layout, type RecallLayout, type SheetLayout } from './layout';
+import { meLayoutFor, type MeLayout } from './meLayout';
 import { openLayoutFor, type OpenLayout } from './openLayout';
 import { libraryLayoutFor, type LibraryLayout } from './libraryLayout';
 import { readerLayoutFor, type ReaderLayout } from './readerLayout';
@@ -138,6 +139,12 @@ export function useBesidePanel(): BesidePanel {
 export function useOpenLayout(): OpenLayout & { width: number; height: number } {
   const { width, height } = useWindowDimensions();
   return { ...openLayoutFor(width, height), width, height };
+}
+
+/** Me's page for the current window ({@link meLayoutFor}). */
+export function useMeLayout(): MeLayout & { width: number } {
+  const { width, height } = useWindowDimensions();
+  return { ...meLayoutFor(width, height), width };
 }
 /** The measures of daily updates in this window ({@link updatesLayoutFor}). */
 export function useUpdatesLayout(): UpdatesLayout {

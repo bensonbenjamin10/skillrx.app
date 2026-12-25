@@ -10,14 +10,16 @@ interface Props {
   value: string;
   onChange: (v: string) => void;
   onSubmit: () => void;
+  /** Asked by itself (Me): it is the answer, not one she may leave out. */
+  required?: boolean;
 }
 
 /** "What should Rx call you?" (board OP5): optional; left empty, Rx greets her without a name. */
-export function NameField({ value, onChange, onSubmit }: Props) {
+export function NameField({ value, onChange, onSubmit, required = false }: Props) {
   const [focused, setFocused] = useState(false);
   return (
     <TextInput
-      accessibilityLabel="What should Rx call you? Optional."
+      accessibilityLabel={required ? 'What should Rx call you?' : 'What should Rx call you? Optional.'}
       placeholder="e.g. Dr Priya"
       placeholderTextColor={color.muted}
       value={value}
@@ -26,7 +28,7 @@ export function NameField({ value, onChange, onSubmit }: Props) {
       autoComplete="name"
       textContentType="name"
       autoCapitalize="words"
-      returnKeyType="next"
+      returnKeyType={required ? 'done' : 'next'}
       blurOnSubmit={false}
       onSubmitEditing={onSubmit}
       onFocus={() => setFocused(true)}

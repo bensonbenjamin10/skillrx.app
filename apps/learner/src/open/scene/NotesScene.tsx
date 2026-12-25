@@ -1,4 +1,4 @@
-import { NOTE_PAGE, useOpenLayout, useReducedMotion } from '@skillrx/ui';
+import { NOTE_PAGE, useOpenLayout, useReducedMotion, type OpenLayout } from '@skillrx/ui';
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,13 +17,21 @@ function Pages({ width }: { width: number }) {
   return <>{PAGES.map((p, i) => <NotePage key={p.title} page={i} width={width} top={order(i)} />)}</>;
 }
 
+interface Props {
+  /** False while another page covers it. */
+  running?: boolean;
+  /** A band at the head of a page (Me), under its safe area, in place of the whole window. */
+  band?: { width: number; height: number; stage: Pick<OpenLayout['stage'], 'centre' | 'page' | 'top' | 'sky'> };
+}
+
 /**
  * The one moving picture behind the opening (ADR-0042, Open notes): SkillRx's own notes pass by and the one in front is
  * read. It stands under every step from the splash to the code. A picture only: no touch reaches it and a screen reader
  * is not told of it.
  */
-export function NotesScene({ running = true }: { /** False while another page covers it. */ running?: boolean }) {
-  const { width, height, stage } = useOpenLayout();
+export function NotesScene({ running = true, band }: Props) {
+  const open = useOpenLayout();
+  const { width, height, stage } = band ?? open;
   const insets = useSafeAreaInsets();
   const { dawn, pace, arrived } = useMood();
   const still = useReducedMotion();
@@ -34,7 +42,7 @@ export function NotesScene({ running = true }: { /** False while another page co
     run.start();
     return () => run.stop();
   }, [arrived, still, rise]);
-  const top = insets.top + stage.top;
+  const top = (band ? 0 : insets.top) + stage.top;
   const tall = (stage.page * NOTE_PAGE.height) / NOTE_PAGE.width;
   return (
     <View style={styles.scene} pointerEvents="none" aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants">

@@ -16,15 +16,17 @@ interface Props {
   /** Chips that narrow the list, held under the search. */
   chips?: ReactNode;
   children: ReactNode;
+  /** What this list stands in closes on the browser's Back by itself. */
+  backHeld?: boolean;
 }
 
 /**
  * A choice's full list, in place of the step that asked for it (ADR-0042 point 5): ← and its name, the search and its
  * chips held at the top, the list scrolling under them. Back and Escape return without a change.
  */
-export function PickerPanel({ title, onClose, find, chips, children }: Props) {
+export function PickerPanel({ title, onClose, find, chips, children, backHeld = false }: Props) {
   useBackCloses(true, onClose);
-  useHistoryCloses(true, onClose);
+  useHistoryCloses(!backHeld, onClose);
   const heading = useListFocus(!!find);
   const close = useRef(onClose);
   close.current = onClose;

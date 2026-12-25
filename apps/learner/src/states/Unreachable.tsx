@@ -36,7 +36,6 @@ export function Unreachable({ shell = { kind: 'plain' } }: { shell?: Unreachable
 }
 
 function framed(shell: Exclude<UnreachableShell, { kind: 'welcome' }>, panel: ReactNode) {
-  // Me needs the account, which is not known yet: the tab is there, and off.
   if (shell.kind === 'app') return <AppScreen nav={(kind) => <AppNav kind={kind} current={shell.tab ?? 'today'} />}>{panel}</AppScreen>;
   if (shell.kind === 'setup') return <OnboardingFrame step={shell.step}>{panel}</OnboardingFrame>;
   return <Screen kind="form">{panel}</Screen>;

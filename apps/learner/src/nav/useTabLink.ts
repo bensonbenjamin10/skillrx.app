@@ -14,7 +14,7 @@ interface LinkClick {
 }
 
 /** The tabs that are pages. */
-export type TabHref = '/today' | '/library' | '/search';
+export type TabHref = '/today' | '/library' | '/search' | '/me';
 
 /**
  * How a tab's link moves on the web. The tabs are pages of the root stack, so a plain link would either replace the

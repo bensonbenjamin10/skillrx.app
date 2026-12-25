@@ -498,7 +498,7 @@ Undo puts back what stood before. Rx only proposes (`POST /v1/path/weeks/say`); 
     "Change this ›" opens it, a preview goes straight to the preview (its `occasion` sent with later previews), a
     missing "how long" to question 2, "which days" offers Rx's chips and "Other days", her goal opens Your goal on
     Today (`?goal=1`); a line Rx did not read (busy, unavailable) is kept in the box and not sent as a turn.
-- **In the app (R1-142):** Me → Your weeks (`/your-weeks`, a row in Me's menu until Me is a page, and the
+- **In the app (R1-142):** Me → Your weeks (`/your-weeks`, a row of Me, and the
   "Your weeks ›" link on Today's day-off card) shows the card the boards draw (PlanMe*Phone): "Read first" above the
   day rows, each with its Clear (a `PUT` of the settings without that row; Read first is `first: null`), a cut row's
   `note` as a third line, and the card's foot (`yourWeeks.note`) with "See plans ›" while any row is cut. Today's week
@@ -1196,7 +1196,7 @@ and when they finish.
   tip (after half a second under a mouse, at once from the keyboard; board WebIslandKeys) and a screen reader hears
   them as the tab's description; from 600 wide the island, held at the foot of the page's scroller, and in a window under
   520 tall ending the page instead; from 1200 wide one shell 1200 wide (ADR-0017). Loading, offline, error and retry states; it reloads quietly
-  each time it comes back into focus. Me holds "Change my goal", "Reminder", on the web the "Keyboard shortcuts" switch, and sign out.
+  each time it comes back into focus. Me is a tab and a page of its own (`/me`, "Me", below).
   From tablet width the tabs share one head (`src/nav/TabHead.tsx`): the title block starts at the page's top,
   the stage chip sits at the same height on Today and the Library, and the first card starts at the same height on
   Today and the Library, with the offline strip too, so nothing moves when the doctor changes tab. Two limits:
@@ -1255,7 +1255,21 @@ and when they finish.
   A new stage keeps the daily time and a specialty already named; a specialty or a year not yet given is asked for,
   never chosen. "Re-plan my path" ("Save my daily time" for a time change alone) is enabled only for a change the server
   accepted; it saves the change and the page behind reloads. ← saves nothing. The newest switch shows as "Earlier: …".
-  Escape and Android's Back close an open list first. From Me, it opens after Me's dismissal on iOS.
+  Escape and Android's Back close an open list first. On the web a page change that
+  follows a save waits until the screen's own history entry is gone (`useHistoryCloses`).
+- **Me** (`/me`, R1-280, ADR-0042 point 6; `src/me/page`): one white panel over a band of the opening's moving notes, in
+  one column on a phone, two on a tablet, three from 1100 wide (`meLayoutFor` in `packages/ui`). Who she is (initials,
+  her name with a pencil, `PATCH /v1/me`; stage, year and specialty). Where the plan stands: "On track", "A little
+  behind" (`onPace` false, the finish still before the exam), "Behind" in amber (the finish after it), "Starting soon"
+  (no notes out yet), "All read"; under it the server's `line` from `GET /v1/path/plan`, and the road from today to the
+  exam with the finish on it. This week: Today's seven days ticked, with how many notes were read on a day of more than
+  one (`readOn` on the plan's notes; a note read before the last change of goal is in no week of this plan, so its day
+  is ticked and not counted). What she kept: saved, marks, cards due today, got wrong; the last two of
+  `GET /v1/learning/kept` open a list of the notes that hold them. By part: the plan's `parts`, the furthest first, and
+  "See all" with a search past eight and three orders; a row opens the part in the Library (its number from the
+  Library's Home, by name; a part of a subject's second book opens the Library itself). Settings with what each is set
+  to; Updates to check only for an admin. The plan, the profile and the account must load; the rest may fail alone, and
+  when the page cannot load the settings still stand, so she can always sign out.
 - `/first-win` follows the finish the server marks `firstFinish`. It is read only: it shows the reader's answer, or
   after a reload `GET /v1/learning/topics/:slug/summary` (a topic not finished goes to Today). Blocks in the topic and
   checks, then "When should Rx remind you?" (9 pm to start). Choosing app notifications asks for permission first;

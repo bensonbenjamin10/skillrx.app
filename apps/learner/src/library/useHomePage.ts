@@ -76,7 +76,7 @@ export function useHomePage(tab = true, onBook: (slug: string | null) => void = 
   // A chapter's card belongs to the book it was found in.
   const { setChapter } = finding;
   useEffect(() => setChapter(null), [shelfBook?.slug, setChapter]);
-  const chrome = useLimitChrome(data?.name ?? null, () => {
+  const chrome = useLimitChrome(() => {
     setSubject(null);
     home.retry();
   }, home.reload);

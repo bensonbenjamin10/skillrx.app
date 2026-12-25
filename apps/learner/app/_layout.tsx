@@ -53,6 +53,7 @@ export default function RootLayout() {
           <Stack.Screen name="today" options={{ animation: 'none' }} />
           <Stack.Screen name="path" options={{ animation: 'none' }} />
           <Stack.Screen name="search" options={{ animation: searchTab ? 'none' : 'default' }} />
+          <Stack.Screen name="me" options={{ animation: 'none' }} />
           <Stack.Screen name="library" options={{ animation: 'none' }} />
         </Stack>
       </SessionProvider>

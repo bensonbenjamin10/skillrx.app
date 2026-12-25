@@ -1,7 +1,7 @@
 import { color, space } from '@skillrx/tokens';
 import { useCallback, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
 import { Platform, RefreshControl, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { AppNav } from './layout';
 import { PageFocus } from './pageFocus';
 import { SkipLink } from './SkipLink';
@@ -44,6 +44,8 @@ export interface AppScreenProps {
    * own. The page's rows bring their own gutter, so a rule or a tinted block runs the window's width.
    */
   edge?: boolean;
+  /** The colour under the status bar, where the page starts with a band of its own (Me's moving notes). */
+  sky?: string;
   /** That scroller's scrolling, every frame or so (a head that turns compact past a line, never sized from it). */
   onScroll?: (e: NativeSyntheticEvent<NativeScrollEvent>) => void;
 }
@@ -89,12 +91,14 @@ const fade = (ground: string): object => ({ position: 'absolute', left: 0, right
  * is not held: it ends the page and scrolls with it (`navPinned`). Focus sent to the page ("Skip to content", a tab
  * opened) lands inside the scroller, so the keys that scroll keep working.
  */
-export function AppScreen({ children, header, aside, asideFills, nav, refreshing, onRefresh, overlay, panel, scrollRef, onScroll, edge }: AppScreenProps) {
+export function AppScreen({ children, header, aside, asideFills, nav, refreshing, onRefresh, overlay, panel, scrollRef, onScroll, edge, sky }: AppScreenProps) {
   const l = useAppLayout(panel ? APP_PANEL_WIDTH : 0);
   // The web page beside an open panel keeps its left edge and its island where they were (board PlanWebIsland).
   const beside = useBesidePanel();
   const placed = web && !!panel;
   const keyboard = useKeyboardUp();
+  const { top: bar } = useSafeAreaInsets();
+  const behindBar = sky && bar ? <View pointerEvents="none" style={[styles.behindBar, { height: bar, backgroundColor: sky }]} /> : null;
   const top = edge ? 0 : placed ? beside.top : l.top;
   const pad = edge ? null : { paddingHorizontal: l.gutter, paddingTop: top };
   const ground = edge ? color.surface : color.frame;
@@ -209,11 +213,13 @@ export function AppScreen({ children, header, aside, asideFills, nav, refreshing
         // Drawn from the foot up, so the navigation is first in the source and still under the page.
         <SafeAreaView style={[styles.root, styles.footUp, { backgroundColor: ground }]} edges={['top', 'left', 'right']}>
           <SkipLink onPress={focusPage} />
+          {behindBar}
           {foot}
           {main}
         </SafeAreaView>
       ) : (
         <SafeAreaView style={[styles.root, { backgroundColor: ground }]} edges={['top', 'left', 'right']}>
+          {behindBar}
           {main}
           {foot}
         </SafeAreaView>
@@ -238,6 +244,7 @@ export function AppScreen({ children, header, aside, asideFills, nav, refreshing
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: color.frame },
   row: { flexDirection: 'row' },
+  behindBar: { position: 'absolute', top: 0, left: 0, right: 0 },
   panel: { width: APP_PANEL_WIDTH, backgroundColor: color.surface, borderLeftWidth: 1, borderLeftColor: color.border },
   // A column laid from its foot: the first child in the source is drawn last. Its content still starts at the top.
   footUp: { flexDirection: 'column-reverse', justifyContent: 'flex-end' },
