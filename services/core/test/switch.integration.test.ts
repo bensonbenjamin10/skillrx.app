@@ -193,6 +193,22 @@ describe('a resident who finished the taster switches to PG aspirant; the path r
     expect(back.session.reason).toMatch(/behind/);
   });
 
+  it('her dates on the Plans page are the ones her plan would hold at each time; a plan takes them away (R1-301)', async () => {
+    const f = (await call('GET', '/v1/path/finishes')).json.finishes as Json;
+    expect(f).toMatchObject({ dailyMinutes: 45, exam: { name: 'NEET PG' }, kind: 'enough', suggested: 45, free: { minutes: 15 } });
+    for (const at of [f.free, ...f.withPlan] as Json[]) {
+      const p = (await preview({ dailyMinutes: at.minutes })).json.today as Json;
+      expect({ minutes: at.minutes, by: at.by }).toEqual({ minutes: at.minutes, by: p.finishBy });
+    }
+    expect((await profile()).dailyMinutes).toBe(45);
+    expect((await call('GET', '/v1/path/finishes', undefined, '')).status).toBe(401);
+    // Not set up yet: nothing to show, and no error on the Plans page.
+    expect((await call('GET', '/v1/path/finishes', undefined, admin)).json).toEqual({ finishes: null });
+    const [grant] = await sql`insert into billing.entitlements (doctor_id, plan, status, period_start, period_end, source) values (${doctorId}, 'yearly', 'active', now() - interval '1 day', now() + interval '30 days', 'grant') returning id`;
+    expect((await call('GET', '/v1/path/finishes')).json).toEqual({ finishes: null });
+    await sql`delete from billing.entitlements where id = ${grant!.id}`;
+  });
+
   it('two switches at once both land, one after the other, and the history chains', async () => {
     const date = addDays(readingDate(new Date(), 'Asia/Kolkata'), 300);
     const [a, b] = await Promise.all([

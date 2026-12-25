@@ -343,7 +343,16 @@ plan or a grant sees "Yearly · paid until 11 Dec 2027" in place of the store's 
 and its plan would start at once over the year already paid; review H1 of R1-160). With no store keys, no store product, or
 `storeAvailable: false`, the plans show at the server's prices with no buy button, only a line saying plans can't be
 bought in the app yet ("Buying a plan in the app opens soon." at the limit; "Checkout opens soon" is never a button,
-R1-179, D-89). **Me, "Your plan"** (first of Me's settings, `/me`): "Free · 15 minutes a day · see plans"
+R1-179, D-89). **Her own dates lead the plans** when they are opened to browse (R1-301; path.md, `GET /v1/path/finishes`): on warm
+paper, what free reading comes to for her, the road from today with her exam's flag, the day free reading ends her notes
+and the day more time a day would (30, 45 or 60 minutes; only that page moves). Under it the two plans as rows, one line
+of what a plan opens, and the button. Where free reading ends before the exam the page says it is enough, "Stay on free
+reading" leads and the plan button is outlined. A plan started here saves the time she chose as her daily time once the
+plan is open, never before, and the page says so by the button; a restore changes nothing. While
+a payment is on its way the page holds the time sent with it. Her daily time stays as it was when the page she bought
+from is gone before a pending payment opens the plan (the app closed, or Your weeks or Plan with Rx left), when web
+checking stops after 15 minutes, or when the save fails; she can set it in Change my goal. When her dates cannot be read within 4 s, or
+there are none, the plans stand alone as before; the limit sheet never shows them. **Me, "Your plan"** (first of Me's settings, `/me`): "Free · 15 minutes a day · see plans"
 (opens the plans), "Yearly · renews 11 Dec 2027 · App Store" or "open until …" once cancelled (opens the store's
 subscriptions page on that store's own device; on the web or the other platform it names the store and opens nothing),
 "Yearly · paid until 11 Dec 2027" for a web plan (on the web opens the plans to pay early; in the apps, like a grant's
