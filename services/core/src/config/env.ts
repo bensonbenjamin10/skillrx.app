@@ -46,6 +46,11 @@ const Env = z.object({
   GEMINI_API_KEY: z.string().optional(),
   /** The Gemini model (https://ai.google.dev/gemini-api/docs/models). Change it here when Google retires one. */
   GEMINI_MODEL: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, 'GEMINI_MODEL is a model code, like gemini-3.8-flash').default('gemini-3.8-flash'),
+  /**
+   * A stronger Gemini model for the few calls where a wrong word costs most (`careful`: writing a daily update and checking
+   * it). Unset: GEMINI_MODEL does those too. The Gemini 4 models need a key on a paid plan.
+   */
+  GEMINI_CAREFUL_MODEL: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, 'GEMINI_CAREFUL_MODEL is a model code, like gemini-4-neon').optional()),
   /** The embedding model for search (Gemini embeddings, 768 numbers per vector). Changing it re-embeds the index. */
   GEMINI_EMBED_MODEL: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, 'GEMINI_EMBED_MODEL is a model code, like gemini-embedding-001').default('gemini-embedding-001'),
   /**
