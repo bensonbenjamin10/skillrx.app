@@ -1,0 +1,1679 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "paedsurg-neonatal-obstruction",
+    "title": "Neonatal bowel obstruction, NEC and pyloric stenosis",
+    "book": "bailey-love-28e",
+    "chapter": 18,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 35
+      },
+      {
+        "segment": "practice",
+        "minutes": 28
+      },
+      {
+        "segment": "pg",
+        "minutes": 30
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "Bilious vomiting",
+      "Green vomiting newborn",
+      "Duodenal atresia",
+      "Malrotation",
+      "Midgut volvulus",
+      "Ladd procedure",
+      "Hirschsprung disease",
+      "Meconium ileus",
+      "Anorectal malformation",
+      "Imperforate anus",
+      "NEC",
+      "Pyloric stenosis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ERNICA guidelines: Hirschsprung's disease (2020)",
+      "American Pediatric Surgical Association: Hirschsprung-associated enterocolitis",
+      "Krickenbeck classification of anorectal malformations (2005)",
+      "Modified Bell staging of NEC",
+      "NEST trial (Ann Surg 2021)",
+      "Janani Shishu Suraksha Karyakram, MoHFW"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T19:04:33+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-pno-malro",
+    "q-pno-ps"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pno-approach",
+      "level": 1,
+      "text": "Green vomit in a newborn: the first hour",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-pno-green",
+      "content": [
+        {
+          "text": "Green vomit in a baby is a surgical emergency until proved otherwise.",
+          "bold": true
+        },
+        {
+          "text": " Green means bile, so the block is beyond the ampulla. The worst cause, malrotation with volvulus, can kill the whole midgut within hours, and early on the abdomen may be soft and flat. Clear or milky vomit means a block above the ampulla, or no block at all. The other clues are too much amniotic fluid before birth, a swollen abdomen, and no meconium. Almost every healthy term baby passes meconium by 48 hours, most in the first 24."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pno-level",
+      "caption": "High block or low block",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "High (duodenum, upper jejunum)",
+        "Low (ileum, colon, anus)"
+      ],
+      "rows": [
+        {
+          "id": "r-vomit",
+          "cells": [
+            "Vomiting",
+            "Early, within hours of birth",
+            "Later, on day 1 to 3"
+          ]
+        },
+        {
+          "id": "r-dist",
+          "cells": [
+            "Distension",
+            "Little, or only the upper abdomen",
+            "Marked"
+          ]
+        },
+        {
+          "id": "r-mec",
+          "cells": [
+            "Meconium",
+            "May be passed",
+            "Often delayed or absent"
+          ]
+        },
+        {
+          "id": "r-film",
+          "cells": [
+            "Plain film",
+            "One, two or three bubbles",
+            "Many wide loops. Small and large bowel look alike in a newborn"
+          ]
+        },
+        {
+          "id": "r-cause",
+          "cells": [
+            "Think of",
+            [
+              {
+                "text": "Duodenal atresia, "
+              },
+              {
+                "text": "malrotation",
+                "bold": true
+              },
+              {
+                "text": ", jejunal atresia"
+              }
+            ],
+            "Ileal atresia, meconium ileus, Hirschsprung's disease, anorectal malformation"
+          ]
+        },
+        {
+          "id": "r-test",
+          "cells": [
+            "Next test",
+            "Upper gastrointestinal contrast study",
+            "Look at the anus, then contrast enema"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pno-first",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-tube",
+          "text": "Nil by mouth. Pass an 8 to 10 Fr nasogastric tube, leave it open and aspirate it often. Aspiration of vomit kills babies on the road."
+        },
+        {
+          "id": "i-fluid",
+          "text": "Shocked: 10 mL/kg of 0.9% saline, look again, repeat if needed. Then maintenance fluid with dextrose. Replace what the tube brings out, mL for mL, with 0.9% saline and potassium."
+        },
+        {
+          "id": "i-warm",
+          "text": "Keep the baby warm and check the glucose. Small babies lose both fast."
+        },
+        {
+          "id": "i-vitk",
+          "text": "Make sure vitamin K 1 mg IM has been given (0.5 mg if under 1 kg). Take blood for group, count, electrolytes and gas."
+        },
+        {
+          "id": "i-abx",
+          "text": "Broad-spectrum antibiotics if there is sepsis, tenderness or a planned operation."
+        },
+        {
+          "id": "i-look",
+          "text": "Look for other defects: heart, spine, limbs, kidneys, and the anus itself."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pno-trap",
+      "title": "Where people go wrong: \"the abdomen is soft, so watch\"",
+      "content": [
+        {
+          "text": "A soft abdomen does not exclude volvulus. By the time the baby is distended, tender, passing blood or acidotic, bowel is dying. Do not wait for these signs. A green vomit needs a surgeon and a contrast study "
+        },
+        {
+          "text": "today",
+          "bold": true
+        },
+        {
+          "text": ", not a trial of small feeds."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pno-algo",
+      "title": "Newborn with green vomit",
+      "nodes": [
+        {
+          "id": "n-sick",
+          "text": "Tube down, line in. Is the baby shocked, tender, or passing blood?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Resuscitate for minutes, not hours, and go to theatre. Treat as midgut volvulus."
+            },
+            {
+              "label": "No",
+              "to": "n-anus"
+            }
+          ]
+        },
+        {
+          "id": "n-anus",
+          "text": "Is there a normal anus?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Anorectal malformation: wait for the fistula to declare itself, up to 24 hours, then decide on anoplasty or colostomy."
+            },
+            {
+              "label": "Yes",
+              "to": "n-film"
+            }
+          ]
+        },
+        {
+          "id": "n-film",
+          "text": "Plain abdominal film. What does the gas show?",
+          "branches": [
+            {
+              "label": "Two bubbles and no gas beyond",
+              "outcome": "Complete duodenal block, usually atresia. Stabilise, scan the heart, operate in the next day or two. If there is any doubt about volvulus, explore now."
+            },
+            {
+              "label": "A high block with some gas beyond, or a normal film",
+              "outcome": "Urgent upper gastrointestinal contrast study to find the duodenojejunal flexure."
+            },
+            {
+              "label": "Many wide loops",
+              "outcome": "Contrast enema: atresia, meconium ileus or Hirschsprung's disease."
+            },
+            {
+              "label": "Free gas",
+              "outcome": "Perforation: operate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pno-green",
+      "questionId": "q-pno-green"
+    },
+    {
+      "type": "heading",
+      "id": "h-pno-high",
+      "level": 1,
+      "text": "High block: duodenal atresia, malrotation, jejunal atresia",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-pno-duo",
+      "content": [
+        {
+          "text": "Duodenal atresia.",
+          "bold": true
+        },
+        {
+          "text": " The duodenum fails to hollow out again in early fetal life. The block may be a membrane, a gap or a ring of pancreas, most often just beyond the ampulla, so the vomit is usually green. About one baby in three has Down's syndrome, and heart defects are common: get an echocardiogram before surgery. The mother often had too much amniotic fluid. The film shows a double bubble: the stomach and the wide first part of the duodenum. "
+        },
+        {
+          "text": "Gas beyond the bubbles means a partial block, and then malrotation must be ruled out at once.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pno-bubble",
+      "kind": "scan",
+      "asset": {
+        "sha256": "bf32ee6eff2ce08a6e82becd37246b550047ef9e3451bee747eb94a26dc13a9e",
+        "width": 750,
+        "height": 1278
+      },
+      "alt": "Radiograph of a newborn's chest and abdomen. Two large gas-filled spaces with fluid levels lie in the upper abdomen: the stomach on the baby's left, marked by a yellow arrow, and the duodenum on the right, marked by a red arrow. There is no gas in the rest of the abdomen.",
+      "caption": "Double bubble of duodenal atresia: stomach (yellow arrow) and wide duodenum (red arrow), with no gas beyond.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Abdominal radiograph showing the double bubble sign of duodenal atresia (Figure 5)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456410/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2024;16(9):e68759, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "list",
+      "id": "b-pno-duoop",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-open",
+          "text": "Open through a transverse cut above and to the right of the umbilicus, or by laparoscopy in a centre that does it often."
+        },
+        {
+          "id": "i-mob",
+          "text": "Free the right colon and duodenum. Check that the gut is normally rotated."
+        },
+        {
+          "id": "i-join",
+          "text": [
+            {
+              "text": "Join the two ends side to side in a "
+            },
+            {
+              "text": "diamond shape",
+              "bold": true
+            },
+            {
+              "text": " (duodenoduodenostomy): a transverse cut in the wide upper part, a lengthwise cut in the narrow lower part."
+            }
+          ]
+        },
+        {
+          "id": "i-web",
+          "text": "A membrane may bulge downstream like a windsock, so its base is higher than it looks. When excising it, find and protect the ampulla, which often opens on it."
+        },
+        {
+          "id": "i-ring",
+          "text": "Never divide a ring pancreas: bypass it. Cutting it causes a pancreatic fistula and leaves the narrow duodenum behind."
+        },
+        {
+          "id": "i-second",
+          "text": "Run saline down the bowel to look for a second block. Expect slow stomach emptying for one to two weeks."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pno-malro",
+      "content": [
+        {
+          "text": "Malrotation.",
+          "bold": true
+        },
+        {
+          "text": " The midgut normally turns 270 degrees anticlockwise around the superior mesenteric artery. The mesentery is then fixed along a wide line from the duodenojejunal flexure, left of the spine, to the caecum in the right iliac fossa. If the turn stops early, the two ends lie close together and the whole midgut hangs on a narrow stalk that can twist "
+        },
+        {
+          "text": "clockwise",
+          "bold": true
+        },
+        {
+          "text": ". Ladd's bands from the misplaced caecum also press on the duodenum. Most babies present in the first month, but it can strike at any age."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pno-duo",
+      "questionId": "q-pno-duo"
+    },
+    {
+      "type": "table",
+      "id": "b-pno-malrotests",
+      "caption": "Proving malrotation",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "What you look for"
+      ],
+      "rows": [
+        {
+          "id": "r-ugi",
+          "cells": [
+            "Upper gastrointestinal contrast study (standard test)",
+            [
+              {
+                "text": "The duodenojejunal flexure should lie left of the spine at the height of the pylorus. In malrotation it lies low or to the right. A "
+              },
+              {
+                "text": "corkscrew",
+                "bold": true
+              },
+              {
+                "text": " means volvulus"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-us",
+          "cells": [
+            "Ultrasound with Doppler",
+            [
+              {
+                "text": "Whirlpool",
+                "bold": true
+              },
+              {
+                "text": " of mesentery and vein round the artery. The vein lying in front or to the left of the artery is suspicious. A normal scan does not always exclude it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-film",
+          "cells": [
+            "Plain film",
+            "May be normal, gasless, or show a partial double bubble"
+          ]
+        },
+        {
+          "id": "r-none",
+          "cells": [
+            "No test",
+            "The shocked or bleeding baby goes straight to theatre"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pno-ladd",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-turn",
+          "text": [
+            {
+              "text": "Deliver the whole bowel and untwist it "
+            },
+            {
+              "text": "anticlockwise",
+              "bold": true
+            },
+            {
+              "text": ", as many turns as it needs."
+            }
+          ]
+        },
+        {
+          "id": "i-warm",
+          "text": "Wrap it in warm packs and wait. Resect only bowel that is clearly dead."
+        },
+        {
+          "id": "i-bands",
+          "text": "Divide Ladd's bands across the duodenum and straighten it."
+        },
+        {
+          "id": "i-mes",
+          "text": "Widen the root of the mesentery by dividing the peritoneum between duodenum and caecum. The artery and vein lie just beneath: this is where they are injured."
+        },
+        {
+          "id": "i-app",
+          "text": "Remove the appendix, since it will lie in an odd place later (some surgeons leave it)."
+        },
+        {
+          "id": "i-place",
+          "text": "Put the small bowel on the right and the colon on the left. If much of the bowel is doubtful, close and look again at 24 to 48 hours."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pno-jej",
+      "content": [
+        {
+          "text": "Jejunal and ileal atresia",
+          "bold": true
+        },
+        {
+          "text": " follow loss of blood supply to a piece of bowel after it has formed. So Down's syndrome is uncommon, but cystic fibrosis should be tested for. Types: I, a membrane; II, ends joined by a cord; IIIa, a gap in the mesentery; IIIb, \"apple peel\", where the lower bowel coils round one vessel; IV, several blocks like a string of sausages. The colon beyond an ileal block is unused and tiny (microcolon). At surgery check for more blocks, remove or taper the huge upper end, and join end to back. Save length: types IIIb and IV may leave short bowel, and the child then needs long parenteral nutrition."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pno-malro",
+      "questionId": "q-pno-malro"
+    },
+    {
+      "type": "heading",
+      "id": "h-pno-low",
+      "level": 1,
+      "text": "Low block: meconium ileus, Hirschsprung's disease, anorectal malformation",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-pno-mi",
+      "content": [
+        {
+          "text": "Meconium ileus",
+          "bold": true
+        },
+        {
+          "text": " is thick, sticky meconium stuck in the last ileum. It is the first sign of cystic fibrosis in about 15 to 20% of affected newborns. The film shows wide loops of uneven size, few fluid levels, and a soap-bubble look in the right lower abdomen. The enema shows a microcolon. "
+        },
+        {
+          "text": "Simple",
+          "bold": true
+        },
+        {
+          "text": " cases: a water-soluble contrast enema under fluoroscopy can loosen the plug. The contrast is hypertonic and pulls water into the gut, so run extra IV fluid. If it fails, open the ileum, wash the meconium out, and close it or bring out a stoma. "
+        },
+        {
+          "text": "Complicated",
+          "bold": true
+        },
+        {
+          "text": " cases (volvulus, atresia, perforation with calcified meconium) need an operation. Test every one for cystic fibrosis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pno-hd",
+      "content": [
+        {
+          "text": "Hirschsprung's disease",
+          "bold": true
+        },
+        {
+          "text": " is a bowel with no ganglion cells, starting at the anus and running up for a variable length. In about three quarters it stops in the rectosigmoid; in a few it takes the whole colon. It affects about 1 in 5,000 babies, four boys to each girl, and is linked with Down's syndrome and RET gene variants. The baby passes meconium late, distends and vomits green. A finger in the rectum may be followed by a rush of gas and stool. An older child has constipation from birth, a big belly and an empty rectum."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pno-hdtest",
+      "caption": "Proving Hirschsprung's disease",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "id": "r-enema",
+          "cells": [
+            "Contrast enema",
+            "Narrow rectum, a cone, then wide bowel. Normally the rectum is wider than the sigmoid; here that is reversed. It can look normal in the first weeks"
+          ]
+        },
+        {
+          "id": "r-biopsy",
+          "cells": [
+            [
+              {
+                "text": "Suction rectal biopsy",
+                "bold": true
+              },
+              {
+                "text": " (the proof)"
+              }
+            ],
+            "No ganglion cells, thick nerve trunks, and no calretinin staining. Take it at least 1 to 2 cm above the dentate line, with submucosa: the zone just above the line normally has few ganglion cells"
+          ]
+        },
+        {
+          "id": "r-mano",
+          "cells": [
+            "Anorectal manometry",
+            "The internal sphincter fails to relax when the rectum is stretched. Useful in older children"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pno-hdimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "57fcec7ccc11f99775389239cc3affdc175e015d9103197be6a9baf693bf8069",
+        "width": 600,
+        "height": 796
+      },
+      "alt": "Lateral contrast enema. The rectum at the bottom of the picture is narrow. Above it the bowel widens into a much broader sigmoid colon. A white arrow points to the change in width.",
+      "caption": "Contrast enema in Hirschsprung's disease: the narrow rectum below has no ganglion cells; the wide bowel above is the healthy part working against the block.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Contrast enema showing a rectosigmoid transition zone in Hirschsprung disease (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13809849/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Case Rep Pediatr 2026;2026:7974874, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-pno-hdop",
+      "content": [
+        {
+          "text": "Treatment.",
+          "bold": true
+        },
+        {
+          "text": " Start with rectal washouts using warm saline. When these empty the bowel, a one-stage pull-through is done in the first weeks or months. Frozen sections find where ganglion cells begin, and the cut is made above the mixed zone. The healthy bowel is then joined just above the anus. The Swenson operation removes the whole rectum; the Duhamel brings good bowel down behind the old rectum; the Soave (now often done through the anus) pulls it through a muscle sleeve. A stoma comes first if the bowel is perforated, hugely wide, or cannot be emptied, or if the whole colon is involved. Later problems are leak, narrowing, constipation, soiling and enterocolitis."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pno-haec",
+      "title": "Where people go wrong: \"just gastroenteritis\"",
+      "content": [
+        {
+          "text": "A child with Hirschsprung's disease, before or after surgery, who has foul or explosive stools, distension and fever has "
+        },
+        {
+          "text": "enterocolitis",
+          "bold": true
+        },
+        {
+          "text": ", the main cause of death in this disease. It does not wait for tests. Give IV fluid and broad-spectrum antibiotics with metronidazole, and wash out the rectum with warm saline, 10 to 20 mL/kg, several times a day. Never use plain water, which causes water intoxication. If the child does not improve, make a stoma."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pno-arm",
+      "caption": "Anorectal malformation: read the perineum",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Type",
+        "First operation"
+      ],
+      "rows": [
+        {
+          "id": "r-perineal",
+          "cells": [
+            "Opening or a string of meconium in the skin in front of the normal site, or a bucket-handle of skin",
+            "Perineal fistula (either sex)",
+            "Anoplasty in the newborn period, no stoma"
+          ]
+        },
+        {
+          "id": "r-urethral",
+          "cells": [
+            "Boy with a flat bottom, meconium in the urine",
+            "Recto-urethral or bladder-neck fistula",
+            "Divided sigmoid colostomy, repair later"
+          ]
+        },
+        {
+          "id": "r-vestibular",
+          "cells": [
+            "Girl with stool from an opening just behind the vagina",
+            "Vestibular fistula, commonest in girls",
+            "Colostomy or a one-stage repair, by expertise"
+          ]
+        },
+        {
+          "id": "r-cloaca",
+          "cells": [
+            [
+              {
+                "text": "Girl with a "
+              },
+              {
+                "text": "single opening",
+                "bold": true
+              },
+              {
+                "text": " in the perineum"
+              }
+            ],
+            "Cloaca: urethra, vagina and rectum join",
+            "Drain the bladder and vagina if blocked; colostomy; expert repair"
+          ]
+        },
+        {
+          "id": "r-none",
+          "cells": [
+            "No fistula at all, often with Down's syndrome",
+            "Blind rectum",
+            "Lateral film to measure the distance"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pno-haec",
+      "questionId": "q-pno-haec"
+    },
+    {
+      "type": "text",
+      "id": "b-pno-armplan",
+      "content": [
+        {
+          "text": "The plan.",
+          "bold": true
+        },
+        {
+          "text": " Wait up to 24 hours: pressure must build before meconium shows itself at the skin or in the urine. Use that time to look for the VACTERL group (vertebra, anus, cardiac, trachea and oesophagus, renal, limb) with an echocardiogram, kidney and spinal ultrasound, and a sacral film. If nothing shows by 18 to 24 hours, take a "
+        },
+        {
+          "text": "cross-table lateral film with the baby prone and the hips raised",
+          "bold": true
+        },
+        {
+          "text": ". Bowel gas within 1 cm of the skin allows a repair from below; more than that means a colostomy. Before the main repair, inject contrast down the lower stoma (distal colostogram) to find the fistula. Repair is by a midline cut from behind (posterior sagittal anorectoplasty, PSARP), placing the rectum inside the sphincter muscle. Then come anal dilatations and closure of the stoma. A short sacrum, a flat bottom and a high fistula predict soiling. Bowel management with daily enemas can keep these children clean."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pno-arm",
+      "questionId": "q-pno-arm"
+    },
+    {
+      "type": "heading",
+      "id": "h-pno-later",
+      "level": 1,
+      "text": "After the first days: NEC, pyloric stenosis, intussusception",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-pno-nec",
+      "content": [
+        {
+          "text": "Necrotising enterocolitis (NEC)",
+          "bold": true
+        },
+        {
+          "text": " is patchy death of the bowel wall in a preterm baby, usually after milk feeds have begun. The terminal ileum and colon suffer most. The baby becomes listless, has pauses in breathing, distends, leaves milk or bile in the stomach, and passes blood. The film sign is "
+        },
+        {
+          "text": "gas in the bowel wall",
+          "bold": true
+        },
+        {
+          "text": " (pneumatosis); gas in the portal vein is worse. Mother's own milk, or donor milk if there is none, lowers the risk."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pno-bell",
+      "caption": "Modified Bell stages and what to do",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Findings",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-i",
+          "cells": [
+            "I, suspected",
+            "Vague illness, distension, normal film or mild ileus",
+            "Stop feeds, tube, cultures, antibiotics for a short course"
+          ]
+        },
+        {
+          "id": "r-ii",
+          "cells": [
+            "II, definite",
+            "Pneumatosis, with or without portal vein gas",
+            "Stop feeds, broad-spectrum antibiotics for 7 to 14 days (often ampicillin, gentamicin and metronidazole, by unit policy), parenteral nutrition, repeat examination and films"
+          ]
+        },
+        {
+          "id": "r-iiia",
+          "cells": [
+            "III, advanced, no perforation",
+            "Shock, peritonitis, low platelets, acidosis",
+            "Intensive care. Operate if the baby fails to improve"
+          ]
+        },
+        {
+          "id": "r-iiib",
+          "cells": [
+            "III, perforated",
+            "Free gas",
+            "Surgery"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pno-necop",
+      "content": [
+        {
+          "text": "When to operate.",
+          "bold": true
+        },
+        {
+          "text": " Free gas is the only absolute reason. Others are a fixed loop that does not move on several films, a red or hard abdominal wall, a mass, and a baby who gets worse despite full treatment. At laparotomy remove only dead bowel, bring out a stoma or join healthy ends, and keep every centimetre you can. In very small sick babies a drain through the right lower abdomen is an alternative. In the NEST trial the two gave the same rate of death or impaired development overall, with a hint that laparotomy is better when NEC, and not a single spontaneous hole, is the likely diagnosis. Weeks later, distension or bleeding suggests a "
+        },
+        {
+          "text": "stricture",
+          "bold": true
+        },
+        {
+          "text": ", most often in the colon: do a contrast enema, also before closing a stoma."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pno-ps",
+      "content": [
+        {
+          "text": "Infantile pyloric stenosis",
+          "bold": true
+        },
+        {
+          "text": " starts at about 2 to 8 weeks of age. The pyloric muscle thickens and blocks the stomach. The vomit is forceful and "
+        },
+        {
+          "text": "never green",
+          "bold": true
+        },
+        {
+          "text": ", and the baby is hungry again at once. It is about four times commoner in boys and often affects the first-born; erythromycin in the first weeks of life raises the risk. You may see waves crossing the stomach and feel a lump like an olive right of the midline during a feed. Ultrasound confirms it: muscle at least 3 mm thick and a canal at least 15 mm long (some units use 4 and 16 mm)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pno-nec",
+      "questionId": "q-pno-nec"
+    },
+    {
+      "type": "table",
+      "id": "b-pno-psmet",
+      "caption": "Pyloric stenosis: fix the blood before the pylorus",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-what",
+          "cells": [
+            "What is lost",
+            [
+              {
+                "text": "Hydrogen, chloride, and then potassium: "
+              },
+              {
+                "text": "low-chloride, low-potassium metabolic alkalosis",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-para",
+          "cells": [
+            "Paradoxical acid urine",
+            "A dry kidney saves sodium and gives up hydrogen and potassium instead, so the urine turns acid while the blood is alkaline"
+          ]
+        },
+        {
+          "id": "r-fluid",
+          "cells": [
+            "Fluid",
+            "0.9% saline 10 to 20 mL/kg boluses if dry, then 5% dextrose in saline with potassium once urine flows. Tube losses replaced with 0.9% saline"
+          ]
+        },
+        {
+          "id": "r-ready",
+          "cells": [
+            "Ready for theatre",
+            "Chloride about 100 mmol/L or more, bicarbonate below 30 mmol/L, potassium normal, passing urine"
+          ]
+        },
+        {
+          "id": "r-why",
+          "cells": [
+            "Why wait",
+            "Alkalosis blunts breathing: uncorrected babies stop breathing after the anaesthetic"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pno-ramstedt",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-empty",
+          "text": "Empty the stomach by tube just before induction."
+        },
+        {
+          "id": "i-cut",
+          "text": "Through a small cut round the umbilicus, or by laparoscopy, bring up the pylorus. Cut the serosa and outer muscle lengthwise along its bloodless front, from just short of the duodenum on to the stomach."
+        },
+        {
+          "id": "i-split",
+          "text": "Spread the muscle until the inner lining bulges and the two halves move freely. A short cut on the stomach side is the usual cause of an incomplete operation."
+        },
+        {
+          "id": "i-leak",
+          "text": "Fill the stomach with air and look for bubbles. The duodenal end is where the lining tears. If it does, close it, cover with omentum, or close the muscle and split the pylorus again on another side."
+        },
+        {
+          "id": "i-feed",
+          "text": "Feed within a few hours. Small vomits for a day or two are normal. Vomiting beyond about a week suggests an incomplete split."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pno-intus",
+      "content": [
+        {
+          "text": "Intussusception",
+          "bold": true
+        },
+        {
+          "text": " is a disease of older babies, with a peak at 5 to 9 months. Bouts of screaming with pallor and drawn-up legs, a sausage-shaped mass and a target on ultrasound make the diagnosis; redcurrant jelly stool is late. After fluids, an air or saline enema (up to 120 mmHg for air, usually three attempts) works in about 8 in 10. Peritonitis, perforation or shock that does not respond means surgery. The full plan is in \"Bowel obstruction: strangulation, adhesions, volvulus, intussusception and Ogilvie's syndrome\"."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pno-india",
+      "content": [
+        {
+          "text": "Where a baby is born decides much of the outcome. In a study of 264 hospitals in 74 countries, deaths from seven gut birth defects were about 1 in 20 in high-income countries, 1 in 5 in middle-income countries and 2 in 5 in low-income ones. Two habits help most in India. "
+        },
+        {
+          "text": "Look at the anus of every newborn before the first feed",
+          "bold": true
+        },
+        {
+          "text": ": anorectal malformation is still found days late, with a perforated bowel. And send the baby warm, with a tube and a drip. Under Janani Shishu Suraksha Karyakram, a sick infant up to one year has free transport and free treatment in public hospitals."
+        }
+      ],
+      "sources": [
+        "Global PaedSurg Research Collaboration, Lancet 2021",
+        "Janani Shishu Suraksha Karyakram, MoHFW"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pno-ps",
+      "questionId": "q-pno-ps"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-pno-lesson",
+      "title": "Green vomit on day 5",
+      "minutes": 5,
+      "reason": "The skill is acting on one sign before others appear, then doing the steps in the right order. Making the choices fixes this better than reading the list.",
+      "intro": "Take one baby from the first green vomit to a safe abdomen.",
+      "case": "Day 5, term boy, 3.1 kg, well until today. Two green vomits. Pulse 150, pink, abdomen soft. He is 60 km from a paediatric surgeon.",
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Before transfer. Sort each action.",
+          "hint": "What keeps him safe on the road, and what only wastes time?",
+          "why": "A tube, a line, warmth and a phone call take minutes. Anything that keeps him in the ward for hours risks his midgut.",
+          "bins": [
+            {
+              "id": "bn-now",
+              "label": "Do now"
+            },
+            {
+              "id": "bn-not",
+              "label": "Do not do"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-tube",
+              "text": "Open nasogastric tube, aspirated often",
+              "bin": "bn-now",
+              "why": "It prevents aspiration on the journey and eases the distension."
+            },
+            {
+              "id": "it-iv",
+              "text": "IV line, fluids and glucose check",
+              "bin": "bn-now",
+              "why": "He is losing fluid and cannot feed."
+            },
+            {
+              "id": "it-call",
+              "text": "Phone the surgical centre and send him today",
+              "bin": "bn-now",
+              "why": "Volvulus kills bowel in hours."
+            },
+            {
+              "id": "it-warm",
+              "text": "Wrap him and warm the ambulance",
+              "bin": "bn-now",
+              "why": "A cold baby becomes acidotic and bleeds."
+            },
+            {
+              "id": "it-feed",
+              "text": "Try 10 mL feeds and see",
+              "bin": "bn-not",
+              "why": "Feeding a blocked gut risks aspiration and delays the answer."
+            },
+            {
+              "id": "it-film",
+              "text": "Wait for a second film in the morning",
+              "bin": "bn-not",
+              "why": "A plain film can be normal in volvulus. It would not change the plan."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-test",
+          "prompt": "He arrives in 2 hours, still pink with a soft abdomen. Which test?",
+          "hint": "Which one shows where the duodenum ends?",
+          "why": "The upper gastrointestinal contrast study shows the duodenojejunal flexure. An ultrasound that shows a whirlpool is also enough to operate.",
+          "options": [
+            {
+              "id": "op-ugi",
+              "text": "Upper gastrointestinal contrast study now",
+              "right": true
+            },
+            {
+              "id": "op-en",
+              "text": "Contrast enema",
+              "why": "It shows only where the caecum is, and that can be normal in malrotation."
+            },
+            {
+              "id": "op-ct",
+              "text": "CT in the morning",
+              "why": "Too late, with radiation he does not need."
+            },
+            {
+              "id": "op-lap",
+              "text": "No test: laparotomy at once",
+              "why": "Right if he were shocked, tender or bleeding. He is stable, and the test takes minutes."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-ladd",
+          "prompt": "The study shows a corkscrew. Put the operation in order.",
+          "hint": "First give the bowel its blood back.",
+          "why": "Untwisting comes first because every minute counts. Widening the mesentery is what prevents another twist.",
+          "adds": "Contrast stops in a corkscrew right of the spine. In theatre the midgut is dusky and twisted twice.",
+          "items": [
+            {
+              "id": "or-1",
+              "text": "Untwist the midgut anticlockwise"
+            },
+            {
+              "id": "or-2",
+              "text": "Warm packs, wait, judge the bowel"
+            },
+            {
+              "id": "or-3",
+              "text": "Divide the bands over the duodenum"
+            },
+            {
+              "id": "or-4",
+              "text": "Widen the root of the mesentery"
+            },
+            {
+              "id": "or-5",
+              "text": "Appendix out, small bowel right, colon left"
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-doubt",
+          "prompt": "Most of the bowel is pink, but 40 cm stays purple. What do you do?",
+          "why": "Bowel that looks doubtful can recover. Losing it may mean years of parenteral nutrition.",
+          "answer": [
+            {
+              "text": "Leave it, close, and look again at 24 to 48 hours.",
+              "bold": true
+            },
+            {
+              "text": " Resect only what is clearly dead."
+            }
+          ]
+        }
+      ],
+      "fallback": "In a baby with green vomit, pass a tube, give fluid, keep him warm and send him at once. If he is stable, do an upper gastrointestinal contrast study. If it shows a corkscrew, or if he is shocked or bleeding, operate: untwist anticlockwise, warm and wait, divide the bands, widen the mesentery, remove the appendix, and lay small bowel right and colon left. Leave doubtful bowel and look again at 24 to 48 hours."
+    },
+    {
+      "type": "summary",
+      "id": "b-pno-summary",
+      "points": [
+        {
+          "id": "p-green",
+          "text": "Green vomit in a newborn is malrotation with volvulus until a contrast study says otherwise. Shocked or bleeding: straight to theatre."
+        },
+        {
+          "id": "p-before",
+          "text": "Before transfer: open tube, IV fluid, warmth, glucose, vitamin K."
+        },
+        {
+          "id": "p-duo",
+          "text": "Double bubble with no gas beyond: duodenal atresia. Scan the heart, then diamond duodenoduodenostomy."
+        },
+        {
+          "id": "p-ladd",
+          "text": "Ladd: untwist anticlockwise, divide bands, widen the mesentery, appendix out, small bowel right."
+        },
+        {
+          "id": "p-mi",
+          "text": "Meconium ileus: test for cystic fibrosis; contrast enema with extra fluid if simple."
+        },
+        {
+          "id": "p-hd",
+          "text": "Hirschsprung's: suction biopsy proves it. Fever with distension is enterocolitis: saline washouts and metronidazole."
+        },
+        {
+          "id": "p-arm",
+          "text": "No anus: perineal fistula gets an anoplasty; meconium in the urine gets a divided sigmoid colostomy."
+        },
+        {
+          "id": "p-nec",
+          "text": "NEC: rest and antibiotics for 7 to 14 days; free gas means surgery; look for strictures later."
+        },
+        {
+          "id": "p-ps",
+          "text": "Pyloric stenosis: correct chloride, potassium and bicarbonate first, then Ramstedt pyloromyotomy."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pno-green",
+      "stem": "A 2-day-old term girl has fed well but now vomits green fluid twice. She is pink, the abdomen is soft and flat, and she has passed meconium. A plain film shows a rather gasless abdomen. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give small frequent feeds and watch for 24 hours"
+        },
+        {
+          "key": "B",
+          "text": "Contrast enema first"
+        },
+        {
+          "key": "C",
+          "text": "Urgent upper gastrointestinal contrast study after passing a tube and calling the surgeon"
+        },
+        {
+          "key": "D",
+          "text": "Septic screen and antibiotics, imaging only if she worsens"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She looks well and has passed meconium, which feels like a normal gut.",
+          "B": "A low block is common in newborns, and the enema can show a high caecum.",
+          "D": "Sepsis does cause vomiting in newborns."
+        },
+        "whyRight": "Bile-stained vomit in a baby who looks well is the window in which malrotation can be treated before the bowel dies. A plain film can be normal. An upper gastrointestinal contrast study, or an ultrasound in skilled hands that shows a twist, decides.",
+        "memoryCues": [
+          "Green vomit: tube, line, surgeon, contrast.",
+          "Soft abdomen does not mean safe bowel."
+        ],
+        "allOptions": {
+          "A": "Bile means a block until excluded. A day of waiting can cost the midgut.",
+          "B": "Not first: a caecum in the normal place does not exclude malrotation. The upper study is the key test.",
+          "C": "Correct. It shows whether the duodenojejunal flexure is in its place.",
+          "D": "Send cultures if you like, but do not let them delay the study."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Neonatal surgery (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "neonatal obstruction",
+        "malrotation"
+      ],
+      "teaches": [
+        "b-pno-green",
+        "b-pno-trap"
+      ]
+    },
+    {
+      "id": "q-pno-malro",
+      "stem": "At laparotomy for midgut volvulus in a 9-day-old, the bowel is dusky. After untwisting and warm packs it turns pink. Which step does most to prevent another volvulus?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Widening the base of the mesentery"
+        },
+        {
+          "key": "B",
+          "text": "Stitching the caecum in the right iliac fossa"
+        },
+        {
+          "key": "C",
+          "text": "Removing the appendix"
+        },
+        {
+          "key": "D",
+          "text": "Dividing Ladd's bands alone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It seems logical to restore normal anatomy.",
+          "C": "It is a well-known step of Ladd's procedure.",
+          "D": "The bands are named after the operation."
+        },
+        "whyRight": "The cause of volvulus is the narrow stalk between duodenum and caecum. Dividing the peritoneum there spreads the mesentery out. The bowel is then laid with small bowel on the right and colon on the left, not in its normal place.",
+        "memoryCues": [
+          "Untwist anticlockwise, bands, broaden, appendix, place.",
+          "Twists clockwise: turn back the clock."
+        ],
+        "allOptions": {
+          "A": "Correct. A broad base cannot twist easily.",
+          "B": "Normal position cannot be restored safely and fixation is not part of the standard operation.",
+          "C": "It avoids later confusion about appendicitis. It does nothing for volvulus.",
+          "D": "This frees the duodenum but leaves the narrow stalk."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Neonatal surgery (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "malrotation",
+        "Ladd procedure"
+      ],
+      "teaches": [
+        "b-pno-malro",
+        "b-pno-ladd"
+      ]
+    },
+    {
+      "id": "q-pno-duo",
+      "stem": "A baby with Down's syndrome has green vomit from birth. The film shows a double bubble with no gas beyond. She is stable. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immediate laparotomy within the hour"
+        },
+        {
+          "key": "B",
+          "text": "Contrast enema and wait for meconium"
+        },
+        {
+          "key": "C",
+          "text": "Ladd's procedure"
+        },
+        {
+          "key": "D",
+          "text": "Tube, fluids, echocardiogram, then duodenoduodenostomy in the next day or two"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Green vomit is taught as an emergency.",
+          "B": "It is the test for a low block.",
+          "C": "Malrotation is the fear in every green vomit."
+        },
+        "whyRight": "A clear double bubble with no distal gas in a stable baby is complete duodenal obstruction, nearly always atresia. Nothing is dying, so there is time to correct fluids and look at the heart. If the baby is unwell or there is gas beyond, treat it as volvulus.",
+        "memoryCues": [
+          "Double bubble, no gas beyond: hours to prepare. Gas beyond: volvulus until excluded."
+        ],
+        "allOptions": {
+          "A": "Immediate surgery is for suspected volvulus. A stable baby with a complete block gains from preparation.",
+          "B": "The film already shows a high, complete block.",
+          "C": "Without distal gas and with this film, atresia is likely. Rotation is still checked at operation.",
+          "D": "Correct. Treat the baby first, know the heart, then operate."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Neonatal surgery (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "duodenal atresia",
+        "Down syndrome"
+      ],
+      "teaches": [
+        "b-pno-duo",
+        "b-pno-duoop"
+      ]
+    },
+    {
+      "id": "q-pno-haec",
+      "stem": "A 4-month-old boy had a pull-through for Hirschsprung's disease 6 weeks ago. He now has fever, a tense abdomen and foul watery stools that shoot out on rectal examination. What is the best first treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral rehydration and zinc at home"
+        },
+        {
+          "key": "B",
+          "text": "IV fluids, metronidazole with broad-spectrum cover, and saline rectal washouts"
+        },
+        {
+          "key": "C",
+          "text": "Urgent redo pull-through"
+        },
+        {
+          "key": "D",
+          "text": "Loperamide and lactose-free feeds"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Watery stool with fever in an infant is usually gastroenteritis.",
+          "C": "Something seems wrong with the operation.",
+          "D": "Both are used for loose stools."
+        },
+        "whyRight": "Enterocolitis can follow a good operation. Stasis and bacterial overgrowth inflame the bowel wall. The treatment is decompression with saline washouts, IV antibiotics including metronidazole, and fluids, with a stoma if these fail.",
+        "memoryCues": [
+          "Hirschsprung's plus distension plus fever: wash out, do not wait.",
+          "Saline, never water."
+        ],
+        "allOptions": {
+          "A": "Distension and explosive foul stool in this child mean enterocolitis. He can die at home.",
+          "B": "Correct. Empty the bowel, treat the infection, restore volume.",
+          "C": "Never in an acutely ill child. Look for a narrowing or left-behind segment after recovery.",
+          "D": "Loperamide traps the infected stool and makes this worse."
+        },
+        "references": [
+          {
+            "source": "American Pediatric Surgical Association guidance on Hirschsprung-associated enterocolitis"
+          },
+          {
+            "source": "ERNICA guidelines for Hirschsprung's disease (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Hirschsprung",
+        "enterocolitis"
+      ],
+      "teaches": [
+        "b-pno-haec"
+      ]
+    },
+    {
+      "id": "q-pno-arm",
+      "stem": "A newborn boy has no anus and a flat bottom. At 20 hours there is green staining of the urine. What is the right first operation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Divided sigmoid colostomy"
+        },
+        {
+          "key": "B",
+          "text": "Immediate anoplasty"
+        },
+        {
+          "key": "C",
+          "text": "Dilatation of the anal dimple"
+        },
+        {
+          "key": "D",
+          "text": "Loop ileostomy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The film may show gas quite near the skin and anoplasty avoids a stoma.",
+          "C": "It avoids surgery.",
+          "D": "It also diverts stool."
+        },
+        "whyRight": "Meconium in the urine means a recto-urethral or bladder-neck fistula, so the repair is a planned PSARP later. A divided colostomy in the upper sigmoid empties the bowel, keeps stool out of the urinary tract, and lets you study the lower loop.",
+        "memoryCues": [
+          "Meconium at the skin: anoplasty. Meconium in urine: colostomy.",
+          "One hole in a girl: cloaca."
+        ],
+        "allOptions": {
+          "A": "Correct. Meconium in the urine proves a fistula to the urinary tract.",
+          "B": "That is for a perineal fistula. Here the rectum opens into the urethra.",
+          "C": "There is no channel to dilate.",
+          "D": "It leaves the colon full, does not stop stool reaching the urethra fully, and prevents a good distal contrast study."
+        },
+        "references": [
+          {
+            "source": "Krickenbeck classification of anorectal malformations (2005)"
+          },
+          {
+            "source": "Bailey & Love 28e, Neonatal surgery (background reading)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "anorectal malformation"
+      ],
+      "teaches": [
+        "b-pno-arm"
+      ]
+    },
+    {
+      "id": "q-pno-nec",
+      "stem": "A 28-week baby, 16 days old, is on day 2 of treatment for NEC with pneumatosis. Which finding is an absolute indication for surgery?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Portal venous gas"
+        },
+        {
+          "key": "B",
+          "text": "Platelet count of 70,000/mm3"
+        },
+        {
+          "key": "C",
+          "text": "Free gas under the abdominal wall on a lateral film"
+        },
+        {
+          "key": "D",
+          "text": "Blood in the stool"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It marks severe disease and looks alarming.",
+          "B": "A falling count goes with dead bowel.",
+          "D": "Bleeding suggests dying mucosa."
+        },
+        "whyRight": "Pneumoperitoneum means perforation and needs surgery: laparotomy, or a peritoneal drain in a very small unstable baby. The other findings mark severity and call for close repeat examination.",
+        "memoryCues": [
+          "Gas in the wall: treat. Gas outside the bowel: operate."
+        ],
+        "allOptions": {
+          "A": "It is a bad sign, but some of these babies recover without surgery.",
+          "B": "It adds to the case for surgery but does not decide alone.",
+          "C": "Correct. The bowel has perforated.",
+          "D": "Common in stage II and treated medically."
+        },
+        "references": [
+          {
+            "source": "NEST trial (laparotomy or drainage in NEC and isolated perforation)"
+          },
+          {
+            "source": "Modified Bell staging"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "NEC",
+        "prematurity"
+      ],
+      "teaches": [
+        "b-pno-nec",
+        "b-pno-necop"
+      ]
+    },
+    {
+      "id": "q-pno-ps",
+      "stem": "A 5-week-old boy with forceful milky vomiting has an ultrasound showing a pyloric muscle of 5 mm. Sodium 132, potassium 2.9, chloride 84, bicarbonate 38 mmol/L. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pyloromyotomy on the next list today"
+        },
+        {
+          "key": "B",
+          "text": "Sodium bicarbonate infusion"
+        },
+        {
+          "key": "C",
+          "text": "Ringer's lactate at maintenance rate and surgery in the morning"
+        },
+        {
+          "key": "D",
+          "text": "0.9% saline boluses, then dextrose saline with potassium, and surgery when chloride and bicarbonate are corrected"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The diagnosis is certain and surgery cures it.",
+          "B": "He is dehydrated and dry babies are often acidotic.",
+          "C": "It is the usual resuscitation fluid."
+        },
+        "whyRight": "The loss is hydrochloric acid. The kidney cannot excrete bicarbonate until it is given chloride, volume and potassium. Operate when chloride is about 100 or more, bicarbonate is below 30 and potassium is normal, usually after a day or two.",
+        "memoryCues": [
+          "Milky vomit, hungry baby, low chloride.",
+          "Saline and potassium first, Ramstedt second."
+        ],
+        "allOptions": {
+          "A": "He is alkalotic. Anaesthesia now risks apnoea. This is a medical emergency, not a surgical one.",
+          "B": "He already has too much bicarbonate.",
+          "C": "Lactate turns into bicarbonate and there is too little chloride in it. Recheck the blood before booking.",
+          "D": "Correct. Chloride is what the kidney needs to let bicarbonate go."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, Neonatal surgery (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pyloric stenosis",
+        "metabolic alkalosis"
+      ],
+      "teaches": [
+        "b-pno-ps",
+        "b-pno-psmet"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pno-green",
+      "front": "What does green vomit in a newborn mean until proved otherwise?",
+      "back": "Malrotation with midgut volvulus. It is an emergency even when the abdomen is soft.",
+      "sourceBlockId": "b-pno-green",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pno-mec",
+      "front": "By when should a term baby pass meconium?",
+      "back": "Most within 24 hours, almost all by 48 hours.",
+      "sourceBlockId": "b-pno-green",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pno-first",
+      "front": "First steps before moving a baby with a blocked gut?",
+      "back": "Nil by mouth, open 8 to 10 Fr nasogastric tube, IV fluid (10 mL/kg boluses if shocked), warmth, glucose, vitamin K.",
+      "sourceBlockId": "b-pno-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pno-duo",
+      "front": "Film sign and two associations of duodenal atresia?",
+      "back": "Double bubble. Down's syndrome (about 1 in 3) and heart defects.",
+      "sourceBlockId": "b-pno-duo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pno-annular",
+      "front": "Ring pancreas blocking the duodenum: what must you not do?",
+      "back": "Divide the ring. Bypass it with a duodenoduodenostomy.",
+      "sourceBlockId": "b-pno-duoop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pno-ladd",
+      "front": "Steps of Ladd's procedure?",
+      "back": "Untwist anticlockwise, divide the bands, widen the mesentery, remove the appendix, small bowel right and colon left.",
+      "sourceBlockId": "b-pno-ladd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pno-djf",
+      "front": "Where should the duodenojejunal flexure lie on a contrast study?",
+      "back": "Left of the spine, at the height of the pylorus.",
+      "sourceBlockId": "b-pno-malrotests",
+      "kind": "manual",
+      "sourcePart": "r-ugi"
+    },
+    {
+      "id": "c-pno-jej",
+      "front": "Cause of jejunal atresia, against duodenal atresia?",
+      "back": "Jejunal: loss of blood supply after the bowel formed. Duodenal: failure to hollow out again.",
+      "sourceBlockId": "b-pno-jej",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pno-mi",
+      "front": "Meconium ileus: cause, film and first treatment?",
+      "back": "Cystic fibrosis. Soap-bubble film with microcolon. Water-soluble contrast enema with extra IV fluid if uncomplicated.",
+      "sourceBlockId": "b-pno-mi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pno-hdbx",
+      "front": "What proves Hirschsprung's disease?",
+      "back": "Suction rectal biopsy with submucosa: no ganglion cells, thick nerves, no calretinin staining.",
+      "sourceBlockId": "b-pno-hdtest",
+      "kind": "manual",
+      "sourcePart": "r-biopsy"
+    },
+    {
+      "id": "c-pno-haec",
+      "front": "Treatment of Hirschsprung enterocolitis?",
+      "back": "IV fluids, broad-spectrum antibiotics with metronidazole, warm saline washouts 10 to 20 mL/kg several times a day. Stoma if it fails.",
+      "sourceBlockId": "b-pno-haec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pno-armfilm",
+      "front": "No anus and no visible fistula at 24 hours: what film, and what does it decide?",
+      "back": "Cross-table lateral, prone, hips raised. Gas within 1 cm of skin: repair from below. Further away: colostomy.",
+      "sourceBlockId": "b-pno-armplan",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pno-cloaca",
+      "front": "A girl with one perineal opening has what?",
+      "back": "A cloaca. Check for a blocked bladder and vagina.",
+      "sourceBlockId": "b-pno-arm",
+      "kind": "manual",
+      "sourcePart": "r-cloaca"
+    },
+    {
+      "id": "c-pno-necabs",
+      "front": "The one absolute indication for surgery in NEC?",
+      "back": "Free gas (perforation).",
+      "sourceBlockId": "b-pno-necop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pno-necstr",
+      "front": "Distension weeks after NEC has healed suggests what?",
+      "back": "A stricture, most often in the colon. Do a contrast enema.",
+      "sourceBlockId": "b-pno-necop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pno-psmet",
+      "front": "Blood picture in pyloric stenosis, and when is it safe to operate?",
+      "back": "Low-chloride, low-potassium metabolic alkalosis. Operate when chloride is about 100 or more, bicarbonate below 30, potassium normal.",
+      "sourceBlockId": "b-pno-psmet",
+      "kind": "manual",
+      "sourcePart": "r-ready"
+    },
+    {
+      "id": "c-pno-psus",
+      "front": "Ultrasound cut-offs for pyloric stenosis?",
+      "back": "Muscle at least 3 mm thick, canal at least 15 mm long (some units 4 and 16).",
+      "sourceBlockId": "b-pno-ps",
+      "kind": "manual"
+    }
+  ]
+}

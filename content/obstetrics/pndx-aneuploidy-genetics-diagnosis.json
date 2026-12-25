@@ -1,0 +1,2029 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "pndx-aneuploidy-genetics-diagnosis",
+    "title": "Aneuploidy screening, genetic risk and prenatal diagnosis",
+    "book": "williams-obstetrics-26e",
+    "chapter": 17,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 33
+      },
+      {
+        "segment": "practice",
+        "minutes": 29
+      },
+      {
+        "segment": "pg",
+        "minutes": 33
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 26
+      }
+    ],
+    "aliases": [
+      "NIPT",
+      "Cell-free DNA",
+      "Combined first trimester screening",
+      "Quadruple test",
+      "Double marker test",
+      "Amniocentesis",
+      "Chorionic villus sampling",
+      "Down syndrome screening",
+      "Chromosomal microarray in pregnancy",
+      "Thalassaemia prenatal testing",
+      "MTP for fetal anomaly",
+      "Trisomy 18 and 13"
+    ],
+    "alsoCovers": [
+      16
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "SMFM Consult Series 74: cell-free DNA screening for aneuploidies (2025)",
+      "ACOG Practice Bulletin 226: Screening for Fetal Chromosomal Abnormalities (2020)",
+      "RCOG Green-top Guideline 8: Amniocentesis and Chorionic Villus Sampling (2021)",
+      "ISUOG: invasive procedures for prenatal diagnosis (2016)",
+      "EHA recommendations: screening and prenatal diagnosis for haemoglobinopathies (2026)",
+      "PCPNDT Act 1994, amended 2003",
+      "MTP (Amendment) Act 2021 and MTP (Amendment) Rules 2021",
+      "National Health Mission: haemoglobinopathies guidelines (2016)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "reviewModel": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:00:00+05:30"
+  },
+  "warmup": [
+    "q-pd-ppv",
+    "q-pd-couple"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pd-genes",
+      "level": 1,
+      "text": "Chromosomes, genes and who is at risk",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-pd-tri",
+      "caption": "The chromosome disorders you screen for",
+      "rowHeaders": true,
+      "columns": [
+        "Condition",
+        "Scan clues",
+        "Outlook"
+      ],
+      "rows": [
+        {
+          "id": "r-t21",
+          "cells": [
+            "Trisomy 21",
+            [
+              {
+                "text": "Thick nuchal translucency, absent nasal bone, atrioventricular septal defect, double bubble. "
+              },
+              {
+                "text": "Many look normal",
+                "bold": true
+              }
+            ],
+            "Median survival now near 60 years in rich countries; learning disability, heart, gut, thyroid, blood disease"
+          ]
+        },
+        {
+          "id": "r-t18",
+          "cells": [
+            "Trisomy 18",
+            "Early growth restriction, clenched hands, rocker-bottom feet, omphalocele, heart defect, strawberry-shaped skull",
+            "Most die before birth or in weeks; about 1 in 10 of those born alive reach a year"
+          ]
+        },
+        {
+          "id": "r-t13",
+          "cells": [
+            "Trisomy 13",
+            "Holoprosencephaly, midline cleft, extra fingers, bright large kidneys, heart defect",
+            "As trisomy 18: about 1 in 10 to 1 in 5 of those born alive reach a year"
+          ]
+        },
+        {
+          "id": "r-x",
+          "cells": [
+            "45,X (Turner)",
+            "Cystic hygroma, hydrops, coarctation",
+            "Most miscarry. Those born live well; normal intelligence, short, few eggs"
+          ]
+        },
+        {
+          "id": "r-trip",
+          "cells": [
+            "Triploidy",
+            "Severe early growth restriction; large cystic placenta if the extra set is from the father",
+            "Lethal; partial mole if paternal"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-mech",
+      "content": [
+        {
+          "text": "About 95% of trisomy 21 is free trisomy: a "
+        },
+        {
+          "text": "failure of chromosomes to separate, nearly always in the egg",
+          "bold": true
+        },
+        {
+          "text": ", and the chance climbs with her age. At term it is about 1 in 1,500 at 20, 1 in 350 at 35, 1 in 85 at 40 and 1 in 30 at 45. Yet younger women have most of the babies, so testing only those over 35 misses most cases. About 3 to 4% are "
+        },
+        {
+          "text": "Robertsonian translocations",
+          "bold": true
+        },
+        {
+          "text": ", which age does not affect, and 1 to 2% are mosaic. Sex chromosome disorders and 45,X do not follow her age in the same way; 45,X does not rise at all."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pd-recur",
+      "caption": "Chance in the next pregnancy",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Chance"
+      ],
+      "rows": [
+        {
+          "id": "r-free",
+          "cells": [
+            "Free trisomy 21 before",
+            "About 1%, or her age risk if that is higher"
+          ]
+        },
+        {
+          "id": "r-mot",
+          "cells": [
+            [
+              {
+                "text": "Mother",
+                "bold": true
+              },
+              {
+                "text": " carries a balanced translocation with 21"
+              }
+            ],
+            "10 to 15%"
+          ]
+        },
+        {
+          "id": "r-fat",
+          "cells": [
+            "Father carries it",
+            "1 to 3%"
+          ]
+        },
+        {
+          "id": "r-2121",
+          "cells": [
+            "Either parent carries 21;21",
+            "100% of live births"
+          ]
+        },
+        {
+          "id": "r-ntd",
+          "cells": [
+            "One child with a neural tube defect",
+            "3 to 4%"
+          ]
+        },
+        {
+          "id": "r-dn",
+          "cells": [
+            "New dominant mutation in a child",
+            "About 1%, because the sperm or egg line may be mosaic"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pd-karyo",
+      "content": [
+        {
+          "text": "A child or fetus with trisomy 21 needs a "
+        },
+        {
+          "text": "karyotype, not only a positive screen or a FISH report",
+          "bold": true
+        },
+        {
+          "text": ". FISH counts three copies but cannot show a translocation. If there is one, karyotype both parents. That single step separates a 1% risk from a 15% or a 100% risk."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pd-inherit",
+      "caption": "Reading a pedigree",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "Risk to each child",
+        "Clue and examples"
+      ],
+      "rows": [
+        {
+          "id": "r-ad",
+          "cells": [
+            "Autosomal dominant",
+            "50% if a parent has it",
+            "Every generation, father to son possible. Marfan, neurofibromatosis, achondroplasia"
+          ]
+        },
+        {
+          "id": "r-ar",
+          "cells": [
+            "Autosomal recessive",
+            [
+              {
+                "text": "25%",
+                "bold": true
+              },
+              {
+                "text": " if both carry; two thirds of healthy children are carriers"
+              }
+            ],
+            "Brothers and sisters, not parents; cousins who marry. Thalassaemia, sickle, spinal muscular atrophy"
+          ]
+        },
+        {
+          "id": "r-xr",
+          "cells": [
+            "X-linked recessive",
+            "Carrier mother: half the sons affected, half the daughters carriers",
+            "Never father to son. Haemophilia, Duchenne, G6PD lack"
+          ]
+        },
+        {
+          "id": "r-xd",
+          "cells": [
+            "X-linked dominant",
+            "Affected father: all daughters, no sons",
+            "Rett syndrome, fragile X (with expansion)"
+          ]
+        },
+        {
+          "id": "r-mt",
+          "cells": [
+            "Mitochondrial",
+            "All children of an affected mother may have it, in varying degree",
+            "MELAS, Leber optic neuropathy"
+          ]
+        },
+        {
+          "id": "r-imp",
+          "cells": [
+            "Imprinting",
+            "Depends on which parent’s copy is lost",
+            "Prader-Willi (father’s copy), Angelman (mother’s), Beckwith-Wiedemann"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-trans",
+      "questionId": "q-pd-trans"
+    },
+    {
+      "type": "text",
+      "id": "b-pd-history",
+      "content": [
+        {
+          "text": "Take the history that finds single-gene risk at the first visit. Draw three generations. Ask about babies who died, stillbirths, disability, transfusions, and "
+        },
+        {
+          "text": "marriage between relatives",
+          "bold": true
+        },
+        {
+          "text": ". First cousins have about 2 to 3 percentage points of extra risk of a serious disorder above the usual 3%. Offer them blood tests for haemoglobin disorders, and a carrier panel if they can afford one. If a disease is known in the family, find the exact mutation in the affected person "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " the next pregnancy."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-pd-screen",
+      "level": 1,
+      "text": "Screening for aneuploidy",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-pd-offer",
+      "content": [
+        {
+          "text": "Screening sorts women into higher and lower chance. It is a choice, and no is a good answer. Offer it to "
+        },
+        {
+          "text": "every woman, at any age",
+          "bold": true
+        },
+        {
+          "text": ", with the needle test as an alternative from the start. ACOG and SMFM say so (Indian law sets conditions for the needle test, given below); the UK offers the combined test first and cell-free DNA when the chance is 1 in 150 or higher. Do one test well. Several at once, or in a row without a plan, raise false alarms."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pd-compare",
+      "caption": "The tests side by side",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Weeks",
+        "Finds trisomy 21",
+        "False positives"
+      ],
+      "rows": [
+        {
+          "id": "r-ct",
+          "cells": [
+            "Combined: nuchal translucency, free beta-hCG, PAPP-A, age",
+            "11 to 13+6",
+            "85 to 90%",
+            "5%"
+          ]
+        },
+        {
+          "id": "r-dbl",
+          "cells": [
+            "“Double marker” without nuchal translucency",
+            "11 to 13+6",
+            "About 65%",
+            "5%"
+          ]
+        },
+        {
+          "id": "r-quad",
+          "cells": [
+            "Quadruple: AFP, hCG, oestriol, inhibin A",
+            "15 to 20 (to 22 in some laboratories)",
+            "About 80%",
+            "5%"
+          ]
+        },
+        {
+          "id": "r-integ",
+          "cells": [
+            "Integrated or stepwise: both trimesters",
+            "11 to 13+6, then 15 to 22",
+            "About 95%",
+            "5%"
+          ]
+        },
+        {
+          "id": "r-cf",
+          "cells": [
+            [
+              {
+                "text": "Cell-free DNA",
+                "bold": true
+              }
+            ],
+            "From 10",
+            "About 99%",
+            "About 0.1%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pd-pattern",
+      "caption": "Which way the markers go",
+      "rowHeaders": true,
+      "columns": [
+        "Marker",
+        "Trisomy 21",
+        "Trisomy 18",
+        "Open neural tube defect"
+      ],
+      "rows": [
+        {
+          "id": "r-papp",
+          "cells": [
+            "PAPP-A (first trimester)",
+            "Low",
+            "Very low",
+            "No use"
+          ]
+        },
+        {
+          "id": "r-bhcg",
+          "cells": [
+            "hCG",
+            [
+              {
+                "text": "High",
+                "bold": true
+              }
+            ],
+            "Low",
+            "Normal"
+          ]
+        },
+        {
+          "id": "r-afp2",
+          "cells": [
+            "AFP",
+            "Low",
+            "Low",
+            [
+              {
+                "text": "High",
+                "bold": true
+              },
+              {
+                "text": " (2.5 MoM or more)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ue3",
+          "cells": [
+            "Oestriol",
+            "Low",
+            "Low",
+            "Normal"
+          ]
+        },
+        {
+          "id": "r-inh",
+          "cells": [
+            "Inhibin A",
+            [
+              {
+                "text": "High",
+                "bold": true
+              }
+            ],
+            "Normal or low",
+            "Normal"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-nt",
+      "content": [
+        {
+          "text": "Nuchal translucency",
+          "bold": true
+        },
+        {
+          "text": " is the fluid behind the neck, measured at CRL 45 to 84 mm in a true mid-line view, with calipers on the inner edges. At 3.5 mm or more it is above the 99th centile (some US guidance acts from 3.0 mm). Offer CVS or amniocentesis with microarray, a detailed scan, and a fetal echocardiogram. If the chromosomes are normal, heart defects and single-gene disease such as Noonan syndrome remain. If all tests and the 20-week scan are normal, most of these babies do well."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pd-hi",
+      "content": [
+        {
+          "text": "In trisomy 21 the two that are "
+        },
+        {
+          "text": "HIgh are HCG and Inhibin",
+          "bold": true
+        },
+        {
+          "text": ". Everything else is low. In trisomy 18 everything is low. A raised AFP has harmless causes too: wrong dates, twins, bleeding. Check the dates by scan first."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-cf",
+      "content": [
+        {
+          "text": "Cell-free DNA is short DNA from the "
+        },
+        {
+          "text": "placenta",
+          "bold": true
+        },
+        {
+          "text": ", shed into her blood. It reaches a usable share (about 4%) by 10 weeks and is gone within hours to days of birth. The laboratory counts fragments: too many from chromosome 21 means trisomy. It finds about 99% of trisomy 21, somewhat fewer of 18 and 13. False positives come from a placenta that differs from the baby (confined mosaicism), a vanished twin, or the mother’s own cells: a sex chromosome mosaic, a transplant, or, rarely, "
+        },
+        {
+          "text": "a cancer",
+          "bold": true
+        },
+        {
+          "text": ", which shows as several odd chromosomes at once. It does not replace the anomaly scan or AFP for spina bifida."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-quad",
+      "questionId": "q-pd-quad"
+    },
+    {
+      "type": "table",
+      "id": "b-pd-ppv",
+      "caption": "A positive cell-free DNA result: chance that it is true (SMFM 2025)",
+      "rowHeaders": true,
+      "columns": [
+        "Condition",
+        "Age 20",
+        "Age 25",
+        "Age 35",
+        "Age 40"
+      ],
+      "rows": [
+        {
+          "id": "r-p21",
+          "cells": [
+            "Trisomy 21",
+            "48%",
+            "51%",
+            "79%",
+            "93%"
+          ]
+        },
+        {
+          "id": "r-p18",
+          "cells": [
+            "Trisomy 18",
+            "14%",
+            "15%",
+            "39%",
+            "69%"
+          ]
+        },
+        {
+          "id": "r-p13",
+          "cells": [
+            "Trisomy 13",
+            "6%",
+            [
+              {
+                "text": "7%",
+                "bold": true
+              }
+            ],
+            "21%",
+            "50%"
+          ]
+        },
+        {
+          "id": "r-px",
+          "cells": [
+            "45,X",
+            "32%",
+            "32%",
+            "32%",
+            "32%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pd-trap-ppv",
+      "title": "Where people go wrong: “99% accurate, so 99% sure”",
+      "content": [
+        {
+          "text": "99% is the share of affected babies the test finds. The parents ask another question: my test is positive, is my baby affected? That is the "
+        },
+        {
+          "text": "positive predictive value, and it depends on how common the condition is",
+          "bold": true
+        },
+        {
+          "text": ". In 100,000 women of 25, a handful carry trisomy 13. A false positive rate of only 1 in 800 still makes more than 100 false alarms. So the same report means 7% at 25 and 50% at 40. Never end a pregnancy on it. A negative result is far safer: beyond 99.9% true."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-nocall",
+      "content": [
+        {
+          "text": "No result",
+          "bold": true
+        },
+        {
+          "text": " comes back in up to a few per cent: early sampling, obesity, heparin, IVF, or a small placenta. It carries a higher chance of trisomy 18, 13 and triploidy. Do not treat it as normal. Scan her, offer a diagnostic test, or repeat once: a second sample gives a result in 75 to 80%. In twins the test works well for trisomy 21. SMFM does not advise routine testing for microdeletions or for large copy changes across the genome. Sex chromosome testing is by choice in the US; in India nothing in the report may show the sex."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-ppv",
+      "questionId": "q-pd-ppv"
+    },
+    {
+      "type": "heading",
+      "id": "h-pd-diag",
+      "level": 1,
+      "text": "Diagnostic tests",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-pd-inv",
+      "caption": "The three needles",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "CVS",
+        "Amniocentesis",
+        "Cordocentesis"
+      ],
+      "rows": [
+        {
+          "id": "r-wk",
+          "cells": [
+            "When",
+            [
+              {
+                "text": "From 10 to 11 weeks to 13+6",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "From 15 weeks",
+                "bold": true
+              }
+            ],
+            "From about 18 to 20 weeks"
+          ]
+        },
+        {
+          "id": "r-get",
+          "cells": [
+            "Takes",
+            "Villi, through abdomen or cervix",
+            "15 to 20 mL of liquor with fetal skin and bladder cells",
+            "Blood from the umbilical vein"
+          ]
+        },
+        {
+          "id": "r-loss",
+          "cells": [
+            "Extra loss (pooled studies)",
+            "About 0.2%",
+            "About 0.1 to 0.3%",
+            "About 1 to 2%"
+          ]
+        },
+        {
+          "id": "r-why",
+          "cells": [
+            "Best for",
+            "Early answer; DNA tests such as thalassaemia",
+            "Most questions; infection; after a mosaic CVS",
+            "Fetal anaemia, with blood ready to give"
+          ]
+        },
+        {
+          "id": "r-bad",
+          "cells": [
+            "Weak point",
+            "Placental mosaicism 1 to 2%. Before 10 weeks: limb defects",
+            "Later answer; leak in about 1%, most seal. Before 15 weeks: club foot, more loss",
+            "Bleeding, slow heart"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-loss",
+      "content": [
+        {
+          "text": "Older books quote a loss of 1% for CVS and 0.5% for amniocentesis. Pooled controlled studies now put the extra loss "
+        },
+        {
+          "text": "well below 0.5% for both",
+          "bold": true
+        },
+        {
+          "text": " (RCOG 2021), because background loss was once counted in. Skill matters: a unit that does few should refer. A single needle under continuous ultrasound is standard. Avoid passing through the placenta if you can, above all when she is RhD-negative."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pd-before",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-b1",
+          "text": "Counsel, and get written consent on the form the PCPNDT rules set, in her language; give her a copy."
+        },
+        {
+          "id": "i-b2",
+          "text": [
+            {
+              "text": "Blood group. "
+            },
+            {
+              "text": "RhD-negative and not sensitised: anti-D within 72 hours",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-b3",
+          "text": "HIV, hepatitis B, hepatitis C status. Test and treat first; with a high viral load, delay until it is suppressed, or choose non-invasive tests."
+        },
+        {
+          "id": "i-b4",
+          "text": "Scan: number, dates, placenta, heartbeat. In twins, map and sample each sac."
+        },
+        {
+          "id": "i-b5",
+          "text": "After: heartbeat check, rest that day, return for fever, bleeding, leak or strong pain."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pd-lab",
+      "caption": "What to ask the laboratory for",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Time",
+        "Finds",
+        "Misses"
+      ],
+      "rows": [
+        {
+          "id": "r-qf",
+          "cells": [
+            "QF-PCR or FISH",
+            "2 to 3 days",
+            "Trisomy 21, 18, 13, abnormal number of sex chromosomes. In India the report never states the sex",
+            "Everything else; translocation"
+          ]
+        },
+        {
+          "id": "r-kar",
+          "cells": [
+            "Karyotype",
+            "1 to 2 weeks",
+            [
+              {
+                "text": "Any trisomy, large changes, "
+              },
+              {
+                "text": "balanced translocations",
+                "bold": true
+              }
+            ],
+            "Changes below 5 to 10 Mb"
+          ]
+        },
+        {
+          "id": "r-cma",
+          "cells": [
+            [
+              {
+                "text": "Microarray",
+                "bold": true
+              }
+            ],
+            "1 to 2 weeks",
+            "All that, and small gains and losses such as 22q11",
+            "Balanced changes, single-gene disease, low mosaicism; triploidy with some platforms"
+          ]
+        },
+        {
+          "id": "r-dna",
+          "cells": [
+            "Mutation test",
+            "Days to 2 weeks",
+            "A known family mutation",
+            "What you did not ask for"
+          ]
+        },
+        {
+          "id": "r-exo",
+          "cells": [
+            "Exome",
+            "2 to 4 weeks",
+            "Single-gene disease after a normal array",
+            "Uncertain variants are common"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pd-img",
+      "kind": "photo",
+      "asset": {
+        "sha256": "80091fa7d92b6730136dcb5c8accedbad93f405931d1db048df6622d18883b06",
+        "width": 1600,
+        "height": 1507
+      },
+      "alt": "Banded chromosomes laid out in numbered pairs from 1 to 22, then X and Y. Every numbered position holds two chromosomes except 21, which holds three small ones in a row.",
+      "caption": "Karyotype of a newborn with trisomy 21. Position 21 holds three separate chromosomes: free trisomy, so the parents need no karyotype. In the translocation form the third copy sits on another chromosome, often 14.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Postnatal karyotype showing trisomy 21 (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13681269/",
+        "licence": "cc-by-4.0",
+        "credit": "Karyotype: F S Rep 2026;7(5):425-429, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-pd-array",
+      "content": [
+        {
+          "text": "A structural defect on the scan means microarray",
+          "bold": true
+        },
+        {
+          "text": ", not cell-free DNA and not karyotype alone. With a normal karyotype it still finds a cause in about 6% of fetuses with a defect, and in about 1.7% tested for age or a positive screen. Exome sequencing adds about 1 in 10 more. Test both parents when a result is uncertain."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pd-alg",
+      "title": "From screening to an answer",
+      "nodes": [
+        {
+          "id": "n-scan",
+          "text": "First scan with nuchal translucency. Is there a defect, or a translucency of 3.5 mm or more?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Skip screening. Offer CVS now or amniocentesis from 15 weeks, with microarray and a detailed scan."
+            },
+            {
+              "label": "No",
+              "to": "n-fam"
+            }
+          ]
+        },
+        {
+          "id": "n-fam",
+          "text": "Is there a known single-gene risk (both carry thalassaemia, haemophilia in the family)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "CVS with a test for the family mutation. Add aneuploidy testing to the same sample."
+            },
+            {
+              "label": "No",
+              "to": "n-want"
+            }
+          ]
+        },
+        {
+          "id": "n-want",
+          "text": "Does she want screening for aneuploidy?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Respect it. Offer the anomaly scan."
+            },
+            {
+              "label": "Yes",
+              "to": "n-res"
+            }
+          ]
+        },
+        {
+          "id": "n-res",
+          "text": "Cell-free DNA from 10 weeks, or the combined test at 11 to 13+6 weeks. Result?",
+          "branches": [
+            {
+              "label": "Low chance",
+              "outcome": "Anomaly scan at 18 to 20 weeks."
+            },
+            {
+              "label": "High chance",
+              "outcome": "Counsel with the predictive value. Offer CVS or amniocentesis. After a high combined test, cell-free DNA is a fair second step."
+            },
+            {
+              "label": "No result",
+              "outcome": "Scan; offer a diagnostic test or one repeat sample."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-array",
+      "questionId": "q-pd-array"
+    },
+    {
+      "type": "heading",
+      "id": "h-pd-thal",
+      "level": 1,
+      "text": "Thalassaemia: testing the couple",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pd-thal",
+      "content": [
+        {
+          "text": "About 3 to 4% of Indians carry beta-thalassaemia, and far more in some communities (Sindhi, Punjabi, Gujarati, Bengali, and several tribal groups); HbE is common in the east and north-east. Test "
+        },
+        {
+          "text": "every pregnant woman once, at the first visit",
+          "bold": true
+        },
+        {
+          "text": ": red cell indices and HPLC. MCV below 80 fL or MCH below 27 pg raises suspicion. HbA2 of 4% or more is trait in the Indian programme, and many laboratories use 3.5%. A value of 3.5 to 3.9% needs iron correction and repeat, or a gene test. In pregnancy do not wait for the iron: test the partner now."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pd-cross",
+      "caption": "What two carriers can have",
+      "rowHeaders": true,
+      "columns": [
+        "She and he carry",
+        "One in four babies will have",
+        "Offer prenatal diagnosis"
+      ],
+      "rows": [
+        {
+          "id": "r-bb",
+          "cells": [
+            "Beta-thalassaemia + beta-thalassaemia",
+            "Thalassaemia major or intermedia",
+            "Yes"
+          ]
+        },
+        {
+          "id": "r-be",
+          "cells": [
+            "Beta-thalassaemia + HbE",
+            "HbE beta-thalassaemia, mild to severe",
+            "Yes"
+          ]
+        },
+        {
+          "id": "r-bs",
+          "cells": [
+            "Beta-thalassaemia + HbS",
+            "Sickle beta-thalassaemia",
+            "Yes"
+          ]
+        },
+        {
+          "id": "r-ss",
+          "cells": [
+            "HbS + HbS, or HbS + HbD-Punjab",
+            "Sickle cell disease",
+            "Yes"
+          ]
+        },
+        {
+          "id": "r-ee",
+          "cells": [
+            "HbE + HbE",
+            "HbE disease, mild",
+            "No"
+          ]
+        },
+        {
+          "id": "r-aa",
+          "cells": [
+            "Alpha-zero + alpha-zero (both genes lost on one chromosome)",
+            "Hb Bart’s hydrops: fetus dies; mother at risk of pre-eclampsia",
+            "Yes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pd-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-s1",
+          "text": [
+            {
+              "text": "She is a carrier: HPLC for the partner "
+            },
+            {
+              "text": "within the week",
+              "bold": true
+            },
+            {
+              "text": ", not at the next visit."
+            }
+          ]
+        },
+        {
+          "id": "i-s2",
+          "text": "He is a carrier too: counsel. Each baby has a 1 in 4 chance of the disease, 1 in 2 of being a carrier, 1 in 4 of neither."
+        },
+        {
+          "id": "i-s3",
+          "text": "Find both mutations in the parents’ blood first. In India a few mutations, led by IVS-I-5 (G to C), cover most families."
+        },
+        {
+          "id": "i-s4",
+          "text": [
+            {
+              "text": "CVS at 11 to 13+6 weeks with a DNA test; amniocentesis from 15 weeks if late. The laboratory must exclude "
+            },
+            {
+              "text": "maternal cells",
+              "bold": true
+            },
+            {
+              "text": " in the sample."
+            }
+          ]
+        },
+        {
+          "id": "i-s5",
+          "text": "Give the result with time to decide before 20 weeks. If the baby is affected: continue with care planned, or end the pregnancy."
+        },
+        {
+          "id": "i-s6",
+          "text": "Before the next pregnancy: early booking, or IVF with testing of embryos. Test her brothers and sisters."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pd-trap-onechild",
+      "title": "Where people go wrong: “we already have one affected child, so the next will be safe”",
+      "content": [
+        {
+          "text": "The chance is "
+        },
+        {
+          "text": "1 in 4 at every pregnancy",
+          "bold": true
+        },
+        {
+          "text": ", whatever came before. Say it with a coin or with cards. The opposite worry also needs words: 3 in 4 babies will be free of the disease, and a baby who is only a carrier is healthy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-couple",
+      "questionId": "q-pd-couple"
+    },
+    {
+      "type": "heading",
+      "id": "h-pd-law",
+      "level": 1,
+      "text": "Consent, the law and the decision",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-pd-act",
+      "caption": "Two laws, two questions",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "PCPNDT Act 1994 (amended 2003)",
+        "MTP Act (amended 2021)"
+      ],
+      "rows": [
+        {
+          "id": "r-l1",
+          "cells": [
+            "Asks",
+            "May this test be done, and how?",
+            "May this pregnancy be ended, and by whom?"
+          ]
+        },
+        {
+          "id": "r-l2",
+          "cells": [
+            "Allows",
+            "Tests only to look for: chromosome disorders, metabolic disease, haemoglobin disorders, sex-linked disease, congenital anomalies",
+            [
+              {
+                "text": "Up to 20 weeks: one registered practitioner. 20 to 24 weeks: two, for listed groups, "
+              },
+              {
+                "text": "fetal malformation among them",
+                "bold": true
+              },
+              {
+                "text": ". Beyond 24: State Medical Board, for substantial fetal abnormality"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-l3",
+          "cells": [
+            "Conditions",
+            "Any one, with the reason written down: age above 35; two or more abortions or fetal losses; exposure to drugs, radiation, infection or chemicals; family history of disability or genetic disease; others the Central Board names",
+            "Continuing risks her life or grave harm to her health, or a substantial risk of serious abnormality in the child"
+          ]
+        },
+        {
+          "id": "r-l4",
+          "cells": [
+            "Paper",
+            [
+              {
+                "text": "Registered centre, "
+              },
+              {
+                "text": "written consent with a copy to her",
+                "bold": true
+              },
+              {
+                "text": ", Form F. Never tell the sex, even when the test is for a sex-linked disease"
+              }
+            ],
+            "Her consent alone if adult; Form D for the Board. Her name stays secret"
+          ]
+        },
+        {
+          "id": "r-l5",
+          "cells": [
+            "Time",
+            "Before the test",
+            "Board: opinion within 3 days of the request, procedure within 5 days"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pd-india",
+      "content": [
+        {
+          "text": "There is no national programme for trisomy screening. The PCPNDT list does not name a high-chance screen in a woman under 35: write the reason for the needle test on Form F, and ask the district Appropriate Authority if in doubt. In November 2025 the Supreme Court sent the age rule to the Central Supervisory Board to reconsider; until that changes, it stands. Many women are sold a “double marker” with no nuchal translucency, or cell-free DNA with no explanation. Choose one good test and explain it. The "
+        },
+        {
+          "text": "State Medical Board has a gynaecologist, a paediatrician, a radiologist or sonologist",
+          "bold": true
+        },
+        {
+          "text": " and others the State names. If its opinion goes against her, she can go to the High Court, and time is lost: refer the day the defect is confirmed. No limit applies when ending the pregnancy is at once necessary to save her life. For thalassaemia ask the district about free HPLC and the nearest prenatal diagnosis centre."
+        }
+      ],
+      "sources": [
+        "PCPNDT Act 1994, amended 2003",
+        "MTP (Amendment) Act 2021 and MTP (Amendment) Rules 2021",
+        "National Health Mission: haemoglobinopathies guidelines (2016)"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pd-counsel",
+      "content": [
+        {
+          "text": "Counselling does not steer. Say the chance in two ways: “1 in 100 has it, 99 in 100 do not.” Ask what they know of the condition and what life they fear. Offer a meeting with a paediatrician or a family. Set out all the roads: raise the child, comfort care, end the pregnancy, and what each means in weeks. "
+        },
+        {
+          "text": "The decision is hers",
+          "bold": true
+        },
+        {
+          "text": ". For termination after 21+6 weeks RCOG advises stopping the fetal heart first. Send fetal tissue for the tests not yet done, and book a visit to go through the results and the next pregnancy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pd-q-law",
+      "questionId": "q-pd-law"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-pd-lesson",
+      "title": "One worrying report, three visits",
+      "minutes": 4,
+      "reason": "Predictive value is misread because it is taught as a formula. Doing the count on one woman’s report, then choosing the next test, turns it into something the doctor can say to a couple.",
+      "intro": "Take a positive cell-free DNA report from the first phone call to a true answer.",
+      "case": [
+        {
+          "text": "A 25-year-old, 12 weeks, first baby. The report says: “High risk, trisomy 18. Detection rate 96%.” Her husband asks whether they should end the pregnancy this week."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-chance",
+          "prompt": "What is the chance that the baby really has trisomy 18?",
+          "hint": "Detection rate is not the chance that a positive is true.",
+          "why": [
+            {
+              "text": "At 25 trisomy 18 is rare, so most positives are false. The true share is about 15%."
+            }
+          ],
+          "options": [
+            {
+              "id": "o-96",
+              "text": "About 96%",
+              "why": "That is how many affected babies the test finds."
+            },
+            {
+              "id": "o-15",
+              "text": "About 15%",
+              "right": true
+            },
+            {
+              "id": "o-01",
+              "text": "About 0.1%",
+              "why": "That is the false positive rate among healthy babies."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-say",
+          "prompt": "Which of these do you say at the first visit?",
+          "hint": "Say what is known; leave out what is not.",
+          "why": [
+            {
+              "text": "Explain that it is a screen, that the DNA is from the placenta, and that a sure answer exists. Do not promise either way."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bn-say",
+              "label": "Say it"
+            },
+            {
+              "id": "bn-not",
+              "label": "Do not say it"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-pl",
+              "text": "This DNA comes from the placenta",
+              "bin": "bn-say",
+              "why": "It explains how a healthy baby can have a positive test."
+            },
+            {
+              "id": "it-sure",
+              "text": "A needle test can give a sure answer",
+              "bin": "bn-say",
+              "why": "It gives them a next step."
+            },
+            {
+              "id": "it-end",
+              "text": "Book the termination and test later",
+              "bin": "bn-not",
+              "why": "Most such pregnancies are healthy."
+            },
+            {
+              "id": "it-fine",
+              "text": "Do not worry, it is always false",
+              "bin": "bn-not",
+              "why": "About 1 in 7 is true."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-test",
+          "prompt": "The 12-week scan is entirely normal. Which test fits best?",
+          "adds": [
+            {
+              "text": "13 weeks. Nuchal translucency 1.6 mm, hands open, abdominal wall complete."
+            }
+          ],
+          "hint": "Which tissue might carry the error?",
+          "why": [
+            {
+              "text": "With a normal scan, a mosaic placenta is a likely cause. Amniocentesis tests the baby’s own cells. CVS is a fair choice when the scan is abnormal."
+            }
+          ],
+          "options": [
+            {
+              "id": "o-amn",
+              "text": "Amniocentesis from 15 weeks",
+              "right": true
+            },
+            {
+              "id": "o-rep",
+              "text": "Repeat cell-free DNA",
+              "why": "Same placenta, same error."
+            },
+            {
+              "id": "o-quad",
+              "text": "Quadruple test",
+              "why": "A weaker screen cannot overrule a stronger one."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-end",
+          "prompt": "Rapid testing on liquor shows two copies of 18. What is left to do?",
+          "adds": [
+            {
+              "text": "16 weeks. The couple are relieved."
+            }
+          ],
+          "why": [
+            {
+              "text": "A mosaic placenta may not feed the baby well, so the story is not quite over."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Tell them the baby does not have trisomy 18. Wait for the microarray. The likely cause is a placenta that differs from the baby, which can go with growth restriction, so plan the anomaly scan at 18 to 20 weeks and growth scans in the third trimester."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A positive cell-free DNA result for trisomy 18 at age 25 is true in only about 15%, because the condition is rare. The DNA comes from the placenta. Explain this, offer a diagnostic test, and make no decision before it. With a normal scan, amniocentesis from 15 weeks avoids sampling the same placenta. If the baby is normal, watch growth, because the placenta may be mosaic."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-pd-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Offer screening and diagnosis to every woman, whatever her age. No is an answer."
+        },
+        {
+          "id": "p2",
+          "text": "Trisomy 21: hCG and inhibin high, the rest low. Trisomy 18: all low. AFP high: open defect, after checking dates."
+        },
+        {
+          "id": "p3",
+          "text": "Cell-free DNA finds 99% of trisomy 21, but a positive for trisomy 13 at 25 is true in only 7%. Confirm on fetal cells."
+        },
+        {
+          "id": "p4",
+          "text": "No result is not normal."
+        },
+        {
+          "id": "p5",
+          "text": "CVS from 10 to 11 weeks, amniocentesis from 15. Extra loss below 0.5%. Anti-D if RhD-negative."
+        },
+        {
+          "id": "p6",
+          "text": "Defect on the scan, or translucency of 3.5 mm or more: microarray."
+        },
+        {
+          "id": "p7",
+          "text": "Translocation in a child: karyotype both parents. Mother carrier 10 to 15%, father 1 to 3%."
+        },
+        {
+          "id": "p8",
+          "text": "Thalassaemia trait in her: test him the same week; both carriers: mutations, then CVS."
+        },
+        {
+          "id": "p9",
+          "text": "MTP: one doctor to 20 weeks, two to 24, State Medical Board after that. Never tell the sex."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pd-trans",
+      "stem": "A 26-year-old has a son with Down syndrome whose karyotype is 46,XY,der(14;21),+21. She plans another baby. What is the most useful next test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Karyotype of both parents"
+        },
+        {
+          "key": "B",
+          "text": "Nothing: her risk is 1%"
+        },
+        {
+          "key": "C",
+          "text": "Folic acid 5 mg"
+        },
+        {
+          "key": "D",
+          "text": "Thyroid function of the child"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "1% is the number everyone learns.",
+          "C": "High-dose folic acid is right for some previous defects.",
+          "D": "It is a true part of follow-up in Down syndrome."
+        },
+        "whyRight": [
+          {
+            "text": "This is a translocation form. "
+          },
+          {
+            "text": "If she is the carrier the risk is 10 to 15%, if he is, 1 to 3%",
+            "bold": true
+          },
+          {
+            "text": "; if neither, it is low. Offer prenatal diagnosis to carriers."
+          }
+        ],
+        "memoryCues": [
+          "Translocation in the child: test the parents."
+        ],
+        "allOptions": {
+          "A": "Correct: the risk depends on who, if anyone, carries it.",
+          "B": "That is for free trisomy 21.",
+          "C": "For neural tube defects.",
+          "D": "Good care for him, no help with recurrence."
+        },
+        "references": [
+          {
+            "source": "Williams Obstetrics 26e, Genetics"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trisomy 21",
+        "genetics"
+      ],
+      "teaches": [
+        "b-pd-recur",
+        "b-pd-karyo"
+      ]
+    },
+    {
+      "id": "q-pd-quad",
+      "stem": "Quadruple test at 17 weeks by scan: AFP 0.6 MoM, oestriol 0.5 MoM, hCG 0.3 MoM, inhibin A 0.8 MoM. Which condition fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Trisomy 21"
+        },
+        {
+          "key": "B",
+          "text": "Open spina bifida"
+        },
+        {
+          "key": "C",
+          "text": "Trisomy 18"
+        },
+        {
+          "key": "D",
+          "text": "Twins"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Low AFP and oestriol are seen in it as well.",
+          "B": "AFP is part of this test for that reason.",
+          "D": "Twins often upset these tests."
+        },
+        "whyRight": [
+          {
+            "text": "All low is trisomy 18",
+            "bold": true
+          },
+          {
+            "text": ". The scan usually shows early growth restriction, clenched hands or a heart defect. Offer amniocentesis."
+          }
+        ],
+        "memoryCues": [
+          "18: all down."
+        ],
+        "allOptions": {
+          "A": "hCG and inhibin would be high.",
+          "B": "AFP would be high.",
+          "C": "Correct: everything low, hCG above all.",
+          "D": "All the markers would be high."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 226: Screening for Fetal Chromosomal Abnormalities (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "quad test"
+      ],
+      "teaches": [
+        "b-pd-pattern",
+        "b-pd-hi"
+      ]
+    },
+    {
+      "id": "q-pd-ppv",
+      "stem": "A 25-year-old has a “high risk for trisomy 13” cell-free DNA report at 11 weeks. The scan is normal. What is the best advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The baby has trisomy 13; offer termination now"
+        },
+        {
+          "key": "B",
+          "text": "Repeat the same test in 2 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Ignore it, as the scan is normal"
+        },
+        {
+          "key": "D",
+          "text": "About 7% chance it is true: offer a diagnostic test, and a detailed scan"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The report quotes over 90% detection, which sounds final.",
+          "B": "Repeating a doubtful test is a good habit elsewhere.",
+          "C": "A normal scan is comforting, and lowers the chance."
+        },
+        "whyRight": [
+          {
+            "text": "At 25 only about "
+          },
+          {
+            "text": "7 in 100 positive trisomy 13 results are true",
+            "bold": true
+          },
+          {
+            "text": ". Confirm on fetal cells. With a normal scan many centres prefer amniocentesis from 15 weeks to CVS, since CVS samples the same placenta that may be the source of the error."
+          }
+        ],
+        "memoryCues": [
+          "Rare disease, positive test: doubt first."
+        ],
+        "allOptions": {
+          "A": "More than 9 in 10 such results at this age are false.",
+          "B": "The placenta has not changed, so the error would repeat.",
+          "C": "A 1 in 14 chance is real, and early scans can miss it.",
+          "D": "Correct: the predictive value is low because the condition is rare."
+        },
+        "references": [
+          {
+            "source": "SMFM Consult Series 74: cell-free DNA screening for aneuploidies (2025)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "NIPT",
+        "predictive value"
+      ],
+      "teaches": [
+        "b-pd-ppv",
+        "b-pd-trap-ppv"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Two different questions",
+          "body": [
+            {
+              "text": "“How many affected babies does it find?” is sensitivity. “Is this positive true?” is "
+            },
+            {
+              "text": "predictive value",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "kind": "concept",
+          "title": "Count heads",
+          "body": [
+            {
+              "text": "Take 100,000 women aged 25. Say 10 carry a baby with trisomy 13. The test finds 9."
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "title": "Now the healthy ones",
+          "body": [
+            {
+              "text": "Of 99,990 healthy, 0.13% test positive: 130. True positives 9, false 130. So 9 in 139, about "
+            },
+            {
+              "text": "7%",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "kind": "case",
+          "title": "Same test at 40",
+          "body": [
+            {
+              "text": "The condition is far commoner, so true positives rise and false ones do not. It becomes 50%."
+            }
+          ]
+        },
+        {
+          "kind": "recap",
+          "title": "Rule",
+          "body": [
+            {
+              "text": "Any positive screen: "
+            },
+            {
+              "text": "confirm on fetal cells",
+              "bold": true
+            },
+            {
+              "text": " before any decision."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-pd-array",
+      "stem": "At 20 weeks a fetus has tetralogy of Fallot. Cell-free DNA at 11 weeks was low chance. She accepts amniocentesis. Which test should be ordered first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat cell-free DNA with a larger panel"
+        },
+        {
+          "key": "B",
+          "text": "Microarray, with rapid aneuploidy testing"
+        },
+        {
+          "key": "C",
+          "text": "Karyotype only"
+        },
+        {
+          "key": "D",
+          "text": "No test, as cell-free DNA was normal"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "No needle, and panels now claim 22q11.",
+          "C": "Karyotype was the standard for decades.",
+          "D": "A 99% test feels like enough."
+        },
+        "whyRight": [
+          {
+            "text": "A defect raises the chance of small losses and gains that "
+          },
+          {
+            "text": "only microarray sees",
+            "bold": true
+          },
+          {
+            "text": ". 22q11.2 deletion is found in roughly 1 in 10 or more with tetralogy, and it changes newborn care (calcium, immunity, blood products)."
+          }
+        ],
+        "memoryCues": [
+          "Defect seen, array sent."
+        ],
+        "allOptions": {
+          "A": "It is still a screen, and the wrong tool with a defect.",
+          "B": "Correct: 22q11 deletion is the main finding to look for.",
+          "C": "It misses 22q11 deletion, which is about 3 Mb.",
+          "D": "That covered three trisomies only."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 226: Screening for Fetal Chromosomal Abnormalities (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "microarray",
+        "22q11"
+      ],
+      "teaches": [
+        "b-pd-array",
+        "b-pd-lab"
+      ]
+    },
+    {
+      "id": "q-pd-couple",
+      "stem": "At 9 weeks a woman has haemoglobin 9.8 g/dL, MCV 64 fL and HbA2 5.4%. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HPLC of her husband now"
+        },
+        {
+          "key": "B",
+          "text": "Iron for 6 weeks, then repeat HPLC"
+        },
+        {
+          "key": "C",
+          "text": "CVS at 11 weeks for her baby"
+        },
+        {
+          "key": "D",
+          "text": "Reassure: trait is harmless"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Low MCV in an Indian woman is most often iron lack.",
+          "C": "CVS is where this may lead.",
+          "D": "Carriers are well and need no treatment."
+        },
+        "whyRight": [
+          {
+            "text": "HbA2 of 5.4% is beta-thalassaemia trait. "
+          },
+          {
+            "text": "Everything now depends on the father",
+            "bold": true
+          },
+          {
+            "text": ". If he is not a carrier she is reassured. If he is, there are about 2 to 4 weeks to find the mutations before CVS."
+          }
+        ],
+        "memoryCues": [
+          "Trait in her: test him this week."
+        ],
+        "allOptions": {
+          "A": "Correct: time decides what can be offered.",
+          "B": "HbA2 is already diagnostic; ferritin can be checked alongside.",
+          "C": "Only if he carries too, and once both mutations are known.",
+          "D": "For her, yes. For the baby, only if he is not a carrier."
+        },
+        "references": [
+          {
+            "source": "National Health Mission: haemoglobinopathies guidelines (2016)"
+          },
+          {
+            "source": "EHA recommendations: screening and prenatal diagnosis for haemoglobinopathies (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "thalassaemia",
+        "prenatal diagnosis"
+      ],
+      "teaches": [
+        "b-pd-thal",
+        "b-pd-steps"
+      ]
+    },
+    {
+      "id": "q-pd-law",
+      "stem": "At 25 weeks a scan confirms alobar holoprosencephaly. She is 24, unmarried, and asks to end the pregnancy. What is correct in India?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Refuse: the limit is 24 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Two gynaecologists may do it"
+        },
+        {
+          "key": "C",
+          "text": "Apply to the State Medical Board, on her consent alone"
+        },
+        {
+          "key": "D",
+          "text": "Ask her parents to sign"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "24 weeks is the limit most people remember.",
+          "B": "Two opinions are enough up to 24 weeks.",
+          "D": "Families are often asked, by habit."
+        },
+        "whyRight": [
+          {
+            "text": "Beyond 24 weeks the law allows termination for "
+          },
+          {
+            "text": "substantial fetal abnormality diagnosed by a State Medical Board",
+            "bold": true
+          },
+          {
+            "text": ". The 2021 amendment speaks of a woman and her partner, so marriage does not matter."
+          }
+        ],
+        "memoryCues": [
+          "20: one. 24: two. After: the Board."
+        ],
+        "allOptions": {
+          "A": "There is an exception for substantial fetal abnormality.",
+          "B": "That covers 20 to 24 weeks.",
+          "C": "Correct: the Board gives its opinion within 3 days.",
+          "D": "An adult’s own consent is enough, married or not."
+        },
+        "references": [
+          {
+            "source": "MTP (Amendment) Act 2021 and MTP (Amendment) Rules 2021"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "MTP Act",
+        "law"
+      ],
+      "teaches": [
+        "b-pd-act"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pd-1",
+      "front": "Trisomy 18 on the scan",
+      "back": "Growth restriction, clenched hands, rocker-bottom feet, omphalocele, heart defect",
+      "sourceBlockId": "b-pd-tri",
+      "kind": "manual",
+      "sourcePart": "r-t18"
+    },
+    {
+      "id": "c-pd-2",
+      "front": "Trisomy 13 on the scan",
+      "back": "Holoprosencephaly, midline cleft, extra fingers, bright kidneys",
+      "sourceBlockId": "b-pd-tri",
+      "kind": "manual",
+      "sourcePart": "r-t13"
+    },
+    {
+      "id": "c-pd-3",
+      "front": "Recurrence of Down syndrome if the mother carries a 14;21 translocation? The father?",
+      "back": "10 to 15%; 1 to 3%",
+      "sourceBlockId": "b-pd-recur",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-4",
+      "front": "Why does trisomy 21 need a karyotype and not only FISH?",
+      "back": "To find a translocation, which changes the parents’ risk",
+      "sourceBlockId": "b-pd-karyo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-5",
+      "front": "Two healthy carriers have a healthy child. What is the chance that the child is a carrier?",
+      "back": "Two in three",
+      "sourceBlockId": "b-pd-inherit",
+      "kind": "manual",
+      "sourcePart": "r-ar"
+    },
+    {
+      "id": "c-pd-6",
+      "front": "Quad test pattern in trisomy 21",
+      "back": "AFP low, oestriol low, hCG high, inhibin A high",
+      "sourceBlockId": "b-pd-hi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-7",
+      "front": "Where does fetal cell-free DNA come from?",
+      "back": "The placenta (trophoblast)",
+      "sourceBlockId": "b-pd-cf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-8",
+      "front": "Positive cell-free DNA for trisomy 13 at age 25: chance it is true?",
+      "back": "About 7%",
+      "sourceBlockId": "b-pd-ppv",
+      "kind": "manual",
+      "sourcePart": "r-p13"
+    },
+    {
+      "id": "c-pd-9",
+      "front": "Several abnormal chromosomes at once on cell-free DNA: what must you think of?",
+      "back": "A cancer in the mother",
+      "sourceBlockId": "b-pd-cf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-10",
+      "front": "Nuchal translucency of 3.5 mm or more: what do you offer?",
+      "back": "CVS or amniocentesis with microarray, detailed scan, fetal echocardiogram",
+      "sourceBlockId": "b-pd-nt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-11",
+      "front": "Earliest weeks for CVS and amniocentesis, and why",
+      "back": "CVS 10 (limb defects before); amniocentesis 15 (club foot, loss before)",
+      "sourceBlockId": "b-pd-inv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-12",
+      "front": "What does microarray miss?",
+      "back": "Balanced translocations, single-gene disease, low mosaicism",
+      "sourceBlockId": "b-pd-lab",
+      "kind": "manual",
+      "sourcePart": "r-cma"
+    },
+    {
+      "id": "c-pd-13",
+      "front": "Extra finding by microarray after a normal karyotype, with a scan defect",
+      "back": "About 6% (about 1.7% without a defect)",
+      "sourceBlockId": "b-pd-array",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-14",
+      "front": "HbA2 cut-off for beta-thalassaemia trait",
+      "back": "4% or more in the Indian programme; 3.5% in many laboratories",
+      "sourceBlockId": "b-pd-thal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pd-15",
+      "front": "Both parents carry beta-thalassaemia: what must be known before CVS?",
+      "back": "Both parents’ mutations",
+      "sourceBlockId": "b-pd-steps",
+      "kind": "manual",
+      "sourcePart": "i-s3"
+    },
+    {
+      "id": "c-pd-16",
+      "front": "HbE trait in both parents: prenatal diagnosis?",
+      "back": "No. HbE disease is mild",
+      "sourceBlockId": "b-pd-cross",
+      "kind": "manual",
+      "sourcePart": "r-ee"
+    },
+    {
+      "id": "c-pd-17",
+      "front": "Who can end a pregnancy for a fetal defect at 18, 22 and 26 weeks?",
+      "back": "One practitioner; two practitioners; after State Medical Board approval",
+      "sourceBlockId": "b-pd-act",
+      "kind": "manual",
+      "sourcePart": "r-l2"
+    },
+    {
+      "id": "c-pd-18",
+      "front": "How fast must the State Medical Board act?",
+      "back": "Opinion in 3 days, procedure within 5 days of the request",
+      "sourceBlockId": "b-pd-act",
+      "kind": "manual",
+      "sourcePart": "r-l5"
+    }
+  ]
+}

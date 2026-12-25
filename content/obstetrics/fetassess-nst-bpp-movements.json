@@ -1,0 +1,2681 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "fetassess-nst-bpp-movements",
+    "title": "Tests of fetal wellbeing: movements, NST, biophysical profile and Doppler",
+    "book": "williams-obstetrics-26e",
+    "chapter": 20,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 27
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Non-stress test",
+      "NST",
+      "BPP",
+      "Modified biophysical profile",
+      "Contraction stress test",
+      "CST",
+      "Reduced fetal movements",
+      "Kick count",
+      "DFMC",
+      "Antepartum fetal surveillance",
+      "Vibroacoustic stimulation"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ACOG Practice Bulletin 229: Antepartum fetal surveillance (2021)",
+      "ACOG Committee Opinion 828: Indications for outpatient antenatal fetal surveillance (2021)",
+      "RCOG Green-top Guideline 57: Reduced fetal movements (2nd edition, 2026)",
+      "NHS England: Saving Babies’ Lives Care Bundle, version 3 (2023)",
+      "AFFIRM trial (Lancet, 2018)",
+      "Cochrane review: Doppler in high-risk pregnancies (2017)",
+      "FIGO initiative on fetal growth (2021)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-fa-order",
+    "q-fa-bpp"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-fa-why",
+      "level": 1,
+      "text": "What a baby short of oxygen stops doing",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-fa-aim",
+      "content": [
+        {
+          "text": "Tests of the fetus before labour ask one question: "
+        },
+        {
+          "text": "is this baby safer inside for another week, or outside today?",
+          "bold": true
+        },
+        {
+          "text": " They detect slow loss of oxygen from a poor placenta. They cannot foresee an abruption, a cord accident or a sudden change in the mother. A normal test therefore means “safe for now if nothing changes”, and an abnormal one means “look harder” more often than “deliver”."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fa-order",
+      "content": [
+        {
+          "text": "The brain centres that need the most oxygen fail first. They matured last. So signs disappear in reverse order of development: "
+        },
+        {
+          "text": "heart rate accelerations, then breathing, then body movement, and tone last",
+          "bold": true
+        },
+        {
+          "text": ". A baby who has lost tone is usually acidotic. Liquor is different: it is a slow sign. In long-lasting hypoxia blood is sent to the brain and heart, the kidneys get less, urine falls, and the pool shrinks over days to weeks."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fa-types",
+      "caption": "Fast signs and slow signs",
+      "rowHeaders": true,
+      "columns": [
+        "Sign",
+        "Changes over",
+        "What it tells"
+      ],
+      "rows": [
+        {
+          "id": "r-fast",
+          "cells": [
+            [
+              {
+                "text": "Fast:",
+                "bold": true
+              },
+              {
+                "text": " accelerations, breathing, movement, tone"
+              }
+            ],
+            [
+              {
+                "text": "Minutes to hours"
+              }
+            ],
+            [
+              {
+                "text": "Oxygen now"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-slow",
+          "cells": [
+            [
+              {
+                "text": "Slow:",
+                "bold": true
+              },
+              {
+                "text": " liquor, growth"
+              }
+            ],
+            [
+              {
+                "text": "Days to weeks"
+              }
+            ],
+            [
+              {
+                "text": "Placental function lately"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dopp",
+          "cells": [
+            [
+              {
+                "text": "Umbilical artery Doppler",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Days to weeks"
+              }
+            ],
+            [
+              {
+                "text": "Resistance in the placenta"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            [
+              {
+                "text": "Ductus venosus, short-term variation"
+              }
+            ],
+            [
+              {
+                "text": "Hours to days"
+              }
+            ],
+            [
+              {
+                "text": "The heart is failing (early growth restriction)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fa-trap-false",
+      "title": "Where people go wrong: a sleepy baby read as a sick one",
+      "content": [
+        {
+          "text": "A term baby sleeps for 20 to 40 minutes at a time, sometimes over an hour, and shows no accelerations then. Opioids, sedatives, magnesium and prematurity do the same. "
+        },
+        {
+          "text": "Betamethasone and dexamethasone quieten movement, breathing and variability for about 2 to 4 days.",
+          "bold": true
+        },
+        {
+          "text": " Do not deliver a preterm baby for a flat trace on day 2 after steroids if Doppler and liquor are normal. Repeat it."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fa-order-pearl",
+      "content": [
+        {
+          "text": "First to develop, last to go: tone. Last to develop, first to go: accelerations."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fa-order-ask",
+      "questionId": "q-fa-order"
+    },
+    {
+      "type": "heading",
+      "id": "h-fa-move",
+      "level": 1,
+      "text": "Fetal movements",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-fa-norm",
+      "content": [
+        {
+          "text": "Mothers feel movement from about 18 to 20 weeks, earlier in a second pregnancy. Strength and pattern change to rolls and stretches as space tightens. Frequency rises to about 32 weeks and then stays level. "
+        },
+        {
+          "text": "It does not fall before labour",
+          "bold": true
+        },
+        {
+          "text": "; “less room, so less movement” is a myth that has cost babies. Reduced movement doubles or more the risk of stillbirth, and in many stillbirths the mother had noticed a change in the days before. Even so, about 7 in 10 women with one episode go on to a normal birth."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-fa-rfmalgo",
+      "title": "“My baby is moving less”: same day",
+      "nodes": [
+        {
+          "id": "n-heart",
+          "text": "Fetal heart heard? (hand Doppler; count the mother’s pulse as well)",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Real-time scan at once by someone trained to confirm the heartbeat."
+            },
+            {
+              "label": "Yes",
+              "to": "n-week"
+            }
+          ]
+        },
+        {
+          "id": "n-week",
+          "text": "Gestation?",
+          "branches": [
+            {
+              "label": "Under 28 weeks",
+              "outcome": "Heart rate by hand Doppler, BP, urine, fundal height. Never felt movement by 24 weeks: refer to look for a neuromuscular problem."
+            },
+            {
+              "label": "28 weeks or more",
+              "to": "n-ctg"
+            }
+          ]
+        },
+        {
+          "id": "n-ctg",
+          "text": "CTG for at least 20 minutes, BP, urine, fundal height, risk factors. Trace normal?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Extend it, look for a cause, and call a senior. Deliver if it is pathological."
+            },
+            {
+              "label": "Yes",
+              "to": "n-risk"
+            }
+          ]
+        },
+        {
+          "id": "n-risk",
+          "text": "Still reduced, a repeat episode, or a risk factor for stillbirth?",
+          "branches": [
+            {
+              "label": "No, movements back",
+              "outcome": "Home with advice to return the same day if it happens again."
+            },
+            {
+              "label": "Yes",
+              "outcome": "Scan the same or next working day: growth, liquor, umbilical Doppler. From 39 weeks discuss induction, and offer it if episodes recur. Before 39 weeks, birth needs signs that the baby is unwell."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fa-trap-doppler",
+      "title": "Where people go wrong: reassured by a heartbeat on a hand Doppler",
+      "content": [
+        {
+          "text": "A heartbeat says the baby is alive. "
+        },
+        {
+          "text": "It says nothing about oxygen.",
+          "bold": true
+        },
+        {
+          "text": " After 28 weeks reduced movement needs a CTG. Do not send her for sweets or cold water and a recount at home. And check her pulse beside the sound: a mother’s heart at 120 has been taken for a living baby’s."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fa-count",
+      "content": [
+        {
+          "text": "Counting or awareness?",
+          "bold": true
+        },
+        {
+          "text": " No count has been proved to prevent stillbirth. Common methods are 10 movements within 2 hours lying on her side, or the older 10 in 12 hours. The RCOG and most groups prefer that she learns her baby’s own pattern and comes the same day if it changes. The AFFIRM trial, in more than 400,000 pregnancies, taught awareness with a care package: stillbirths did not fall significantly, while inductions and caesareans rose. So teach her to report a change, and answer it with a proper check and not a reflex delivery."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fa-rfm-ask",
+      "questionId": "q-fa-rfm"
+    },
+    {
+      "type": "heading",
+      "id": "h-fa-nst",
+      "level": 1,
+      "text": "Heart rate tests: NST and contraction test",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-fa-nst",
+      "content": [
+        {
+          "text": "The non-stress test (NST)",
+          "bold": true
+        },
+        {
+          "text": " is a CTG without contractions. She lies tilted or half-sitting, never flat. It is "
+        },
+        {
+          "text": "reactive",
+          "bold": true
+        },
+        {
+          "text": " when there are "
+        },
+        {
+          "text": "2 or more accelerations in 20 minutes, each up by 15 beats for 15 seconds",
+          "bold": true
+        },
+        {
+          "text": ". Before 32 weeks 10 beats for 10 seconds is enough. If there are none, run to 40 minutes to outlast a sleep cycle. A buzzer on the abdomen for 1 to 2 seconds (vibroacoustic stimulation) wakes the baby and cuts non-reactive tests by about 40%. Baseline and variability are read as in labour."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fa-nst-table",
+      "caption": "What to do with the NST",
+      "rowHeaders": true,
+      "columns": [
+        "Result",
+        "Means",
+        "Next"
+      ],
+      "rows": [
+        {
+          "id": "r-react",
+          "cells": [
+            [
+              {
+                "text": "Reactive",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Well now. Death within a week in about 2 per 1000 high-risk pregnancies"
+              }
+            ],
+            [
+              {
+                "text": "Repeat weekly or twice weekly by risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-non",
+          "cells": [
+            [
+              {
+                "text": "Non-reactive at 40 minutes",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Sleep, drugs, prematurity, or hypoxia. More than half are false alarms"
+              }
+            ],
+            [
+              {
+                "text": "Biophysical profile or contraction test the same day"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prem",
+          "cells": [
+            [
+              {
+                "text": "Non-reactive, healthy, early"
+              }
+            ],
+            [
+              {
+                "text": "Normal in up to half at 24 to 28 weeks and in 15% at 28 to 32"
+              }
+            ],
+            [
+              {
+                "text": "Judge by variability, liquor and Doppler"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-var",
+          "cells": [
+            [
+              {
+                "text": "Brief variable dips (under 30 seconds)"
+              }
+            ],
+            [
+              {
+                "text": "Common; harmless if not repeated"
+              }
+            ],
+            [
+              {
+                "text": "No action. If 3 or more in 20 minutes, check liquor"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dec",
+          "cells": [
+            [
+              {
+                "text": "A fall lasting 1 minute or more"
+              }
+            ],
+            [
+              {
+                "text": "Raised risk of fetal death and of caesarean"
+              }
+            ],
+            [
+              {
+                "text": "Admit, monitor, and plan birth if term"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sin",
+          "cells": [
+            [
+              {
+                "text": "Sinusoidal wave"
+              }
+            ],
+            [
+              {
+                "text": "Severe anaemia"
+              }
+            ],
+            [
+              {
+                "text": "Middle cerebral Doppler, Kleihauer; deliver or transfuse"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fa-cst",
+      "content": [
+        {
+          "text": "The contraction stress test (CST)",
+          "bold": true
+        },
+        {
+          "text": " asks whether the placenta can cope with contractions. Aim for 3 contractions of at least 40 seconds in 10 minutes. If they are not there, she rubs one nipple through her clothes for 2 minutes at a time, or oxytocin is run from 0.5 mU a minute and doubled every 20 minutes. Each contraction briefly cuts off flow; a baby with no reserve shows "
+        },
+        {
+          "text": "late decelerations",
+          "bold": true
+        },
+        {
+          "text": ". Do not do it where labour is unsafe: placenta praevia, a classical scar, ruptured membranes or high preterm risk. It takes an hour or more, so biophysical profile and Doppler have mostly replaced it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fa-cst-table",
+      "caption": "Reading the contraction test",
+      "rowHeaders": true,
+      "columns": [
+        "Result",
+        "Trace"
+      ],
+      "rows": [
+        {
+          "id": "r-neg",
+          "cells": [
+            [
+              {
+                "text": "Negative",
+                "bold": true
+              },
+              {
+                "text": " (normal)"
+              }
+            ],
+            [
+              {
+                "text": "No late or significant variable decelerations"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pos",
+          "cells": [
+            [
+              {
+                "text": "Positive",
+                "bold": true
+              },
+              {
+                "text": " (abnormal)"
+              }
+            ],
+            [
+              {
+                "text": "Late decelerations with half or more of contractions, even if there are fewer than 3 in 10 minutes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eq",
+          "cells": [
+            [
+              {
+                "text": "Equivocal, suspicious"
+              }
+            ],
+            [
+              {
+                "text": "Occasional late, or significant variable, decelerations"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hyper",
+          "cells": [
+            [
+              {
+                "text": "Equivocal, too many contractions"
+              }
+            ],
+            [
+              {
+                "text": "Decelerations with contractions closer than every 2 minutes or longer than 90 seconds"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-uns",
+          "cells": [
+            [
+              {
+                "text": "Unsatisfactory"
+              }
+            ],
+            [
+              {
+                "text": "Fewer than 3 contractions, or a trace you cannot read"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fa-cst-read",
+      "content": [
+        {
+          "text": "Positive is the worrying one.",
+          "bold": true
+        },
+        {
+          "text": " A positive test with no accelerations is an argument for birth. A positive test with a reactive baseline is often false, so add a biophysical profile, mainly before 37 weeks. An equivocal test is repeated within 24 hours. A negative test has the lowest false-negative rate of all: about 0.3 deaths per 1000 in the next week."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fa-nst-ask",
+      "questionId": "q-fa-nst"
+    },
+    {
+      "type": "question",
+      "id": "b-fa-cst-ask",
+      "questionId": "q-fa-cst"
+    },
+    {
+      "type": "heading",
+      "id": "h-fa-bpp",
+      "level": 1,
+      "text": "Biophysical profile, liquor and Doppler",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-fa-bpp",
+      "caption": "The biophysical profile (BPP): 2 points or 0 for each, over 30 minutes",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "2 points"
+      ],
+      "rows": [
+        {
+          "id": "r-nst",
+          "cells": [
+            [
+              {
+                "text": "Heart rate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Reactive NST. May be left out if the other four are normal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-breath",
+          "cells": [
+            [
+              {
+                "text": "Breathing",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "One episode of 30 seconds or more; hiccups count"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-move",
+          "cells": [
+            [
+              {
+                "text": "Movement",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "3 or more separate body or limb movements"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tone",
+          "cells": [
+            [
+              {
+                "text": "Tone",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "One extension of a limb with return to flexion, or a hand opening and closing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-liq",
+          "cells": [
+            [
+              {
+                "text": "Liquor",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "One pocket deeper than 2 cm"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fa-bpp-act",
+      "caption": "What the score means",
+      "rowHeaders": true,
+      "columns": [
+        "Score",
+        "Action"
+      ],
+      "rows": [
+        {
+          "id": "r-8",
+          "cells": [
+            [
+              {
+                "text": "10, or 8 with normal liquor",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Well. Repeat weekly or twice weekly by risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-8o",
+          "cells": [
+            [
+              {
+                "text": "8 with low liquor",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Check membranes, kidneys and growth. Birth at 36 to 37 weeks or more; before that, watch closely"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-6",
+          "cells": [
+            [
+              {
+                "text": "6: equivocal",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "At 37 weeks or more, deliver. Earlier, repeat within 24 hours; low liquor or a second 6 moves you towards birth"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-4",
+          "cells": [
+            [
+              {
+                "text": "4: abnormal",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "From 32 weeks, deliver. Before 32 weeks a senior decides: extend the test, look for drugs and steroids, and deliver if it stays at 4"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            [
+              {
+                "text": "0 or 2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Deliver at any week at which the baby could live"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fa-mod",
+      "content": [
+        {
+          "text": "The modified BPP is an NST plus the deepest liquor pocket.",
+          "bold": true
+        },
+        {
+          "text": " One fast sign, one slow sign, 20 minutes. If either is abnormal, do the full profile. After a normal full or modified profile about 0.8 babies per 1000 die within a week, against about 1.9 after an NST alone. Use the "
+        },
+        {
+          "text": "deepest vertical pocket, 2 cm or less being low",
+          "bold": true
+        },
+        {
+          "text": ", and not the amniotic fluid index: the index labels more women as low (5 cm or less) and causes more inductions with no fewer sick babies."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fa-trap-bpp",
+      "title": "Where people go wrong: a score of 8 with no liquor",
+      "content": [
+        {
+          "text": "“8 out of 10, fine” is true only when the missing 2 points are not the liquor. "
+        },
+        {
+          "text": "Low liquor with intact membranes is the slow sign of a failing placenta.",
+          "bold": true
+        },
+        {
+          "text": " The same total means different things. Always write the score with its parts: “8/10, liquor 1.4 cm”."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fa-ua",
+      "content": [
+        {
+          "text": "Umbilical artery Doppler is the test for a placenta that is failing,",
+          "bold": true
+        },
+        {
+          "text": " so it belongs to the small baby, pre-eclampsia and other placental disease. In high-risk pregnancies its use lowers perinatal deaths by about 29% (Cochrane review). In healthy women with a normal-sized baby it does not help. It also does not predict trouble in diabetes with a big baby or after 41 weeks. How to read it, and when absent or reversed flow means birth, is in “Fetal growth restriction, Doppler and the large baby”."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fa-bpp-ask",
+      "questionId": "q-fa-bpp"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-fa-lesson",
+      "title": "Score this baby",
+      "minutes": 5,
+      "reason": "A biophysical profile is scored and acted on in minutes at the bedside. Scoring one, then deciding on it at two different weeks, teaches more than reading the table.",
+      "intro": "Score a 30-minute scan, then decide what to do with the number.",
+      "case": [
+        {
+          "text": "Mrs D, 33, has type 2 diabetes on insulin. At 38+1 weeks she feels fewer movements since yesterday. Dates are sure. The NST shows a baseline of 145, variability 7 and no accelerations in 40 minutes. You scan for 30 minutes."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-score",
+          "prompt": "Give each finding its points.",
+          "hint": "Compare each with the minimum for 2 points.",
+          "why": [
+            {
+              "text": "Movement, tone and liquor earn 2 points each. The NST and the breathing earn nothing."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bn-2",
+              "label": "2 points"
+            },
+            {
+              "id": "bn-0",
+              "label": "0 points"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-nst",
+              "text": "No accelerations in 40 minutes",
+              "bin": "bn-0",
+              "why": "Two accelerations were needed. Forty minutes should outlast a sleep."
+            },
+            {
+              "id": "it-br",
+              "text": "Breathing for 12 seconds, once",
+              "bin": "bn-0",
+              "why": "Breathing must last at least 30 seconds."
+            },
+            {
+              "id": "it-mv",
+              "text": "Four separate trunk and limb movements",
+              "bin": "bn-2",
+              "why": "Three are enough."
+            },
+            {
+              "id": "it-tn",
+              "text": "A hand opens and closes",
+              "bin": "bn-2",
+              "why": "This counts as a full tone episode."
+            },
+            {
+              "id": "it-lq",
+              "text": "Deepest pocket 4.1 cm",
+              "bin": "bn-2",
+              "why": "Anything deeper than 2 cm scores."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-act",
+          "prompt": "The score is 6. What do you do today?",
+          "hint": "What does she gain by staying pregnant at 38+1?",
+          "why": [
+            {
+              "text": "Six is equivocal, and at 37 weeks or more an equivocal score is a reason for birth. Diabetes and reduced movement point the same way."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-rep",
+              "text": "Repeat the profile in a week",
+              "why": "No plan leaves an equivocal score for a week. Earlier in pregnancy it would be repeated within 24 hours."
+            },
+            {
+              "id": "op-del",
+              "text": "Plan birth now: induction with continuous CTG",
+              "right": true
+            },
+            {
+              "id": "op-ua",
+              "text": "Umbilical Doppler; home if normal",
+              "why": "This baby is not small. Normal placental resistance does not explain away the lost signs."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-30",
+          "prompt": "Now suppose she were 30+2 weeks, had betamethasone 2 days ago, and the same scan showed 6. What then?",
+          "hint": "What can a steroid do to breathing and accelerations?",
+          "why": [
+            {
+              "text": "Steroids quieten accelerations and breathing for about 2 to 4 days, and at 30 weeks prematurity costs a lot. Movement, tone and liquor are present, so there is time."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-cs",
+              "text": "Caesarean today",
+              "why": "Lost breathing and accelerations may be the drug. Tone and movement are still there."
+            },
+            {
+              "id": "op-24",
+              "text": "Stay in hospital, repeat within 24 hours, add Doppler",
+              "right": true
+            },
+            {
+              "id": "op-2w",
+              "text": "Home, review in 2 weeks",
+              "why": "It may be the steroid, but you have not shown that yet."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "A diabetic woman at 38 weeks with fewer movements has a non-reactive NST at 40 minutes (0), breathing for only 12 seconds (0), four movements (2), a hand opening and closing (2) and a 4.1 cm pocket (2): a score of 6. At 37 weeks or more that means birth, by induction with continuous CTG. The same score at 30 weeks, 2 days after betamethasone, is repeated within 24 hours in hospital with Doppler, because the steroid itself quietens accelerations and breathing."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fa-steroid-ask",
+      "questionId": "q-fa-steroid"
+    },
+    {
+      "type": "heading",
+      "id": "h-fa-when",
+      "level": 1,
+      "text": "Whom to test, from when, how often",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-fa-start",
+      "content": [
+        {
+          "text": "Test when the risk of stillbirth is raised, "
+        },
+        {
+          "text": "and only from a week at which you would act on a bad result",
+          "bold": true
+        },
+        {
+          "text": ". Low-risk women gain nothing: in trials, routine CTG before labour did not lower deaths, and false alarms bring early births. "
+        },
+        {
+          "text": "For most conditions start at 32 weeks.",
+          "bold": true
+        },
+        {
+          "text": " Start at diagnosis for growth restriction, pre-eclampsia, cholestasis and reduced movement."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fa-when",
+      "caption": "When to start (ACOG and SMFM suggestions, 2021)",
+      "rowHeaders": true,
+      "columns": [
+        "Condition",
+        "Start",
+        "How often"
+      ],
+      "rows": [
+        {
+          "id": "r-move",
+          "cells": [
+            [
+              {
+                "text": "Reduced movements"
+              }
+            ],
+            [
+              {
+                "text": "At once"
+              }
+            ],
+            [
+              {
+                "text": "Once; again if it recurs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fgr",
+          "cells": [
+            [
+              {
+                "text": "Growth restriction,",
+                "bold": true
+              },
+              {
+                "text": " flow present"
+              }
+            ],
+            [
+              {
+                "text": "Diagnosis"
+              }
+            ],
+            [
+              {
+                "text": "Once or twice a week, with Doppler"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pe",
+          "cells": [
+            [
+              {
+                "text": "Pre-eclampsia,",
+                "bold": true
+              },
+              {
+                "text": " gestational hypertension"
+              }
+            ],
+            [
+              {
+                "text": "Diagnosis"
+              }
+            ],
+            [
+              {
+                "text": "Twice a week; daily if severe"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cht",
+          "cells": [
+            [
+              {
+                "text": "Chronic hypertension on drugs"
+              }
+            ],
+            [
+              {
+                "text": "32 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Weekly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dm",
+          "cells": [
+            [
+              {
+                "text": "Diabetes before pregnancy,",
+                "bold": true
+              },
+              {
+                "text": " or gestational and poorly controlled"
+              }
+            ],
+            [
+              {
+                "text": "32 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Twice a week"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gdm",
+          "cells": [
+            [
+              {
+                "text": "Gestational diabetes on drugs, controlled"
+              }
+            ],
+            [
+              {
+                "text": "32 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Once or twice a week"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sb",
+          "cells": [
+            [
+              {
+                "text": "Previous stillbirth",
+                "bold": true
+              },
+              {
+                "text": " at 32 weeks or later"
+              }
+            ],
+            [
+              {
+                "text": "32 weeks, or 1 to 2 weeks before the week of that loss"
+              }
+            ],
+            [
+              {
+                "text": "Once or twice a week"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aps",
+          "cells": [
+            [
+              {
+                "text": "Antiphospholipid syndrome"
+              }
+            ],
+            [
+              {
+                "text": "By 32 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Twice a week"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lup",
+          "cells": [
+            [
+              {
+                "text": "Lupus or sickle cell disease without complications"
+              }
+            ],
+            [
+              {
+                "text": "32 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Weekly (sickle cell: once or twice)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-icp",
+          "cells": [
+            [
+              {
+                "text": "Cholestasis"
+              }
+            ],
+            [
+              {
+                "text": "Diagnosis"
+              }
+            ],
+            [
+              {
+                "text": "Once or twice a week"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tw",
+          "cells": [
+            [
+              {
+                "text": "Twins: one placenta / two placentas"
+              }
+            ],
+            [
+              {
+                "text": "32 weeks / 36 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Weekly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bmi",
+          "cells": [
+            [
+              {
+                "text": "BMI 40 or more / 35 to 39.9"
+              }
+            ],
+            [
+              {
+                "text": "34 weeks / 37 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Weekly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            [
+              {
+                "text": "Past 41 weeks"
+              }
+            ],
+            [
+              {
+                "text": "41 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Once or twice a week, or induce"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fa-diff",
+      "content": [
+        {
+          "text": "Guidelines differ.",
+          "bold": true
+        },
+        {
+          "text": " The US uses NST and biophysical profile on a schedule. The UK and ISUOG rely on growth scans with Doppler and computerised CTG, and do not use the biophysical profile to time birth in preterm growth restriction. Gestational diabetes on diet alone needs no routine testing by most guidelines before term. Whatever you choose, a change in the mother (pain, bleeding, high BP, fewer movements) cancels the last normal result."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-fa-india",
+      "content": [
+        {
+          "text": "Most of this list cannot be done at a primary centre, and most Indian stillbirths happen before labour. In seven government hospitals in Delhi (2016 to 2020), about three in four did. So the cheapest tests carry the load: "
+        },
+        {
+          "text": "ask about movements at every visit, plot the fundal height, take the BP, test the urine and the sugar.",
+          "bold": true
+        },
+        {
+          "text": " A woman with fewer movements goes to a hospital with CTG the same day, not to the next PMSMA clinic. Where there is CTG but no scan, use a reactive trace and the fundal height, and refer if either is wrong. Biophysical profile and Doppler are ultrasound tests under the PCPNDT Act: registered machine, Form F, no disclosure of sex."
+        }
+      ],
+      "sources": [
+        "Mittal et al., stillbirth sentinel surveillance, Delhi 2016 to 2020 (BMC Pregnancy Childbirth 2025)",
+        "PMSMA, MoHFW",
+        "PCPNDT Act 1994"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-fa-start-ask",
+      "questionId": "q-fa-start"
+    },
+    {
+      "type": "question",
+      "id": "b-fa-ua-ask",
+      "questionId": "q-fa-ua"
+    },
+    {
+      "type": "summary",
+      "id": "b-fa-sum",
+      "points": [
+        {
+          "id": "p-order",
+          "text": [
+            {
+              "text": "Lost first: accelerations, then breathing, movement, tone. Liquor falls slowly."
+            }
+          ]
+        },
+        {
+          "id": "p-rfm",
+          "text": [
+            {
+              "text": "Fewer movements after 28 weeks: CTG the same day. Repeat episodes or risk factors: scan."
+            }
+          ]
+        },
+        {
+          "id": "p-nst",
+          "text": [
+            {
+              "text": "Reactive: 2 accelerations of 15 by 15 in 20 minutes (10 by 10 before 32 weeks). Wait 40 minutes."
+            }
+          ]
+        },
+        {
+          "id": "p-cst",
+          "text": [
+            {
+              "text": "Positive contraction test: late decelerations with half or more of contractions."
+            }
+          ]
+        },
+        {
+          "id": "p-bpp",
+          "text": [
+            {
+              "text": "BPP 8 to 10 with liquor: well. 6: deliver at 37 weeks, repeat in 24 hours before. 4 or less: usually deliver."
+            }
+          ]
+        },
+        {
+          "id": "p-ua",
+          "text": [
+            {
+              "text": "Umbilical Doppler: for the small baby and placental disease only."
+            }
+          ]
+        },
+        {
+          "id": "p-when",
+          "text": [
+            {
+              "text": "Start at 32 weeks for most; at diagnosis for growth restriction and pre-eclampsia."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-fa-order",
+      "stem": [
+        {
+          "text": "A growth-restricted baby is becoming hypoxic over several days. Which sign is usually the last to disappear?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Fetal tone"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Heart rate accelerations"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Fetal breathing"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Body movements"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The heart rate is what we watch hardest, so it feels most basic. Its centre is the last to mature and the first to fail."
+            }
+          ],
+          "C": [
+            {
+              "text": "It seems vital, but breathing in the uterus is practice, not gas exchange. It stops early."
+            }
+          ],
+          "D": [
+            {
+              "text": "Mothers notice their loss late. Tone still outlasts them."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Signs go in the reverse order of their development. Tone appears first, at about 7 to 9 weeks, and is lost last. A baby without tone is often acidotic."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Last in, first out."
+            }
+          ],
+          [
+            {
+              "text": "No tone: no time."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Lost first."
+            }
+          ],
+          "C": [
+            {
+              "text": "Lost second."
+            }
+          ],
+          "D": [
+            {
+              "text": "Lost third."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 229: Antepartum fetal surveillance (2021)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "fetal physiology"
+      ],
+      "teaches": [
+        "b-fa-order"
+      ]
+    },
+    {
+      "id": "q-fa-rfm",
+      "stem": [
+        {
+          "text": "At 34 weeks a woman with no risk factors says the baby has moved much less since last night. The midwife hears 142 on the hand Doppler. What next?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Ask her to count kicks at home and return if under 10 in 12 hours"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Reassure: babies move less near term"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "CTG now, with BP, urine and fundal height"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Admit for induction"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It is a familiar rule. It delays the check, and no count has been shown to be safe."
+            }
+          ],
+          "B": [
+            {
+              "text": "Many books said so. Frequency levels off at about 32 weeks and does not fall."
+            }
+          ],
+          "D": [
+            {
+              "text": "The worry is real. At 34 weeks one episode with no other sign does not justify birth."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "After 28 weeks reduced movement needs a CTG on the same day. If the trace is normal, movements return and there are no risk factors, she can go home with advice to come back if it recurs. Otherwise scan for growth, liquor and Doppler."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Heartbeat means alive. CTG means well."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Unsafe delay."
+            }
+          ],
+          "B": [
+            {
+              "text": "A myth."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Prematurity without a reason."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 57: Reduced fetal movements (2nd edition, 2026)"
+          },
+          {
+            "source": "AFFIRM trial (Lancet, 2018)"
+          },
+          {
+            "source": "NHS England: Saving Babies’ Lives Care Bundle, version 3 (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "reduced fetal movements"
+      ],
+      "teaches": [
+        "b-fa-rfmalgo",
+        "b-fa-trap-doppler",
+        "b-fa-norm"
+      ]
+    },
+    {
+      "id": "q-fa-nst",
+      "stem": [
+        {
+          "text": "At 36 weeks, a woman with gestational diabetes on insulin has an NST. After 20 minutes: baseline 135, variability 12, no accelerations, no decelerations. What is the best next step?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Caesarean for a non-reactive test"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Continue to 40 minutes, with a brief sound stimulus if needed"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Record it as normal and repeat in a week"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Oxytocin contraction test now"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "“Non-reactive” sounds like a verdict. Over half of such tests are false alarms, and variability is good."
+            }
+          ],
+          "C": [
+            {
+              "text": "The moderate variability is comforting. But the test has not met its criteria yet."
+            }
+          ],
+          "D": [
+            {
+              "text": "It is a valid back-up test, but only after 40 minutes, and a biophysical profile is quicker."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A baby sleeps for 20 to 40 minutes. Extending the test or waking the baby turns most of these reactive. If it stays flat at 40 minutes, do a biophysical profile the same day."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "20 minutes, then 40, then a profile."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Far too soon."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not finished."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too early."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 229: Antepartum fetal surveillance (2021)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "non-stress test"
+      ],
+      "teaches": [
+        "b-fa-nst",
+        "b-fa-nst-table"
+      ]
+    },
+    {
+      "id": "q-fa-cst",
+      "stem": [
+        {
+          "text": "In a contraction test at 38 weeks there are 3 contractions in 10 minutes, each about 50 seconds. A smooth dip starts at the peak of 2 of the 3 and recovers after each ends. There are no accelerations. How do you read it?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Negative: contractions were adequate"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Equivocal: not every contraction had a dip"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Unsatisfactory: repeat tomorrow"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Positive: plan birth"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "The technique was adequate, which is not the same as the result."
+            }
+          ],
+          "B": [
+            {
+              "text": "Occasional late decelerations are equivocal. Here it is two of three."
+            }
+          ],
+          "C": [
+            {
+              "text": "Three contractions of 40 seconds or more is a complete test."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Late decelerations with half or more of the contractions make the test positive. With no accelerations and at 38 weeks, birth is the plan. Induction with continuous CTG may be tried; many end in caesarean."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Positive is bad news here."
+            }
+          ],
+          [
+            {
+              "text": "Half or more late: positive."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "The dips make it abnormal."
+            }
+          ],
+          "B": [
+            {
+              "text": "Half or more is positive."
+            }
+          ],
+          "C": [
+            {
+              "text": "The test is valid."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 229: Antepartum fetal surveillance (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "contraction stress test"
+      ],
+      "teaches": [
+        "b-fa-cst",
+        "b-fa-cst-table"
+      ]
+    },
+    {
+      "id": "q-fa-bpp",
+      "stem": [
+        {
+          "text": "A healthy woman at 37+4 weeks, tested because her last baby was stillborn at 39 weeks, scores 8/10. The NST is reactive, and breathing, movement and tone are present. The deepest pocket is 1.3 cm. Membranes are intact. What do you advise?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Repeat in a week: 8 is normal"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Drink 2 litres and repeat in 3 days"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Birth now"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Amnioinfusion through the abdomen"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Eight is normal when the liquor is normal. Here the liquor is what is missing."
+            }
+          ],
+          "B": [
+            {
+              "text": "Fluids can raise the pocket a little. They do not mend a placenta, and she is term."
+            }
+          ],
+          "D": [
+            {
+              "text": "It adds water to the pool. It has no place here."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "The four fast signs say the baby has oxygen today. The slow sign says the placenta is failing. At 37 weeks there is nothing to gain by waiting, and she has lost a baby near this week. Induce with continuous CTG."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Never quote a score without the liquor."
+            }
+          ],
+          [
+            {
+              "text": "8 with low liquor at term: deliver."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Reads the total, not the parts."
+            }
+          ],
+          "B": [
+            {
+              "text": "Delays without gain."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Treats the sign, not the cause."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 229: Antepartum fetal surveillance (2021)"
+          },
+          {
+            "source": "ACOG Committee Opinion 828: Indications for outpatient antenatal fetal surveillance (2021)"
+          }
+        ]
+      },
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Same number, two babies",
+          "body": [
+            {
+              "text": "One 8 lost its points for breathing. The other lost them for liquor. Only the second worries you."
+            }
+          ]
+        },
+        {
+          "kind": "concept",
+          "title": "Fast and slow",
+          "body": [
+            {
+              "text": "Breathing comes and goes in an hour. Liquor takes days or weeks to fall."
+            }
+          ]
+        },
+        {
+          "kind": "case",
+          "title": "At 37+4 weeks",
+          "body": [
+            {
+              "text": "A pocket of 1.3 cm, intact membranes: the placenta has been short for some time."
+            }
+          ]
+        },
+        {
+          "kind": "recap",
+          "title": "Rule",
+          "body": [
+            {
+              "text": "Term and low liquor: deliver, whatever the total."
+            }
+          ]
+        }
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "biophysical profile",
+        "oligohydramnios"
+      ],
+      "teaches": [
+        "b-fa-bpp-act",
+        "b-fa-trap-bpp"
+      ]
+    },
+    {
+      "id": "q-fa-steroid",
+      "stem": [
+        {
+          "text": "At 30 weeks a woman with well-controlled hypertension had betamethasone 2 days ago for threatened preterm labour, now settled. The baby is on the 40th centile. Today variability is 5, there are no accelerations and few movements. Liquor and umbilical Doppler are normal. What is the best plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Repeat the assessment over the next 24 to 48 hours"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Caesarean today"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A second steroid course, then deliver"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "No more monitoring: it is only the steroid"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "The trace looks poor and she is high risk. But the timing fits the drug and the slow signs are normal."
+            }
+          ],
+          "C": [
+            {
+              "text": "Preterm birth feels near. There is no reason to deliver, and more steroid would flatten the trace further."
+            }
+          ],
+          "D": [
+            {
+              "text": "That is probably right, but you prove it by watching it recover."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Betamethasone lowers variability, movement and breathing for about 2 to 4 days. Normal growth, liquor and Doppler support that. Keep testing until the trace recovers."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Flat on day 2? Ask about the injection."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Harm from prematurity."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not indicated."
+            }
+          ],
+          "D": [
+            {
+              "text": "Unsafe assumption."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 229: Antepartum fetal surveillance (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "corticosteroids",
+        "non-stress test"
+      ],
+      "teaches": [
+        "b-fa-trap-false",
+        "b-fa-types"
+      ]
+    },
+    {
+      "id": "q-fa-start",
+      "stem": [
+        {
+          "text": "A woman’s last baby was stillborn at 35 weeks, with no cause found. She is now 12 weeks. When should regular tests of the baby begin, on ACOG’s suggestion?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "24 weeks"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "32 weeks"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "36 weeks"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Only if movements are reduced"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Starting at viability feels safest. The false alarms at that week lead to very early births."
+            }
+          ],
+          "C": [
+            {
+              "text": "This is the start for uncomplicated twins with two placentas. It is after the week she lost her baby."
+            }
+          ],
+          "D": [
+            {
+              "text": "That is right for low-risk women. A previous stillbirth raises her risk."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "After a stillbirth at 32 weeks or later, start at 32 weeks, or 1 to 2 weeks before the week of the loss. Here both rules give 32 to 34, so begin at 32. Add growth scans from 26 to 28 weeks."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Most conditions: 32 weeks."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Too early for the risk."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too late."
+            }
+          ],
+          "D": [
+            {
+              "text": "Misses the indication."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "ACOG Committee Opinion 828: Indications for outpatient antenatal fetal surveillance (2021)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "antenatal surveillance",
+        "previous stillbirth"
+      ],
+      "teaches": [
+        "b-fa-when",
+        "b-fa-start"
+      ]
+    },
+    {
+      "id": "q-fa-ua",
+      "stem": [
+        {
+          "text": "A healthy woman at 38 weeks, with a normal fundal height and good movements, asks for “the Doppler test” her cousin had. What do you tell her?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Do it: it lowers stillbirth in everyone"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Do it weekly from now on"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Do an NST instead every week"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "It helps when the baby is small or the placenta is diseased; she should come at once if movements change"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It does lower deaths, by about 29%, in high-risk pregnancies. That gain has not been shown in low-risk women."
+            }
+          ],
+          "B": [
+            {
+              "text": "More testing seems like more safety. False alarms bring needless births."
+            }
+          ],
+          "C": [
+            {
+              "text": "The same problem applies: routine CTG in low-risk women has not saved babies."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Umbilical Doppler measures placental resistance. It helps in growth restriction and pre-eclampsia. In a healthy woman with a well-grown baby the useful tests are fundal height, BP and her own sense of movement."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Small baby or sick placenta: Doppler."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Wrong group."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not supported."
+            }
+          ],
+          "C": [
+            {
+              "text": "Not supported."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Cochrane review: fetal and umbilical Doppler in high-risk pregnancies (2017)"
+          },
+          {
+            "source": "ACOG Practice Bulletin 229: Antepartum fetal surveillance (2021)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "umbilical artery Doppler"
+      ],
+      "teaches": [
+        "b-fa-ua",
+        "b-fa-start"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-fa-ord",
+      "front": [
+        {
+          "text": "Order in which signs are lost in hypoxia?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Accelerations, breathing, movement, tone."
+        }
+      ],
+      "sourceBlockId": "b-fa-order",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-slow",
+      "front": [
+        {
+          "text": "Which part of the profile is the slow sign?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Liquor volume."
+        }
+      ],
+      "sourceBlockId": "b-fa-types",
+      "kind": "manual",
+      "sourcePart": "r-slow"
+    },
+    {
+      "id": "c-fa-ster",
+      "front": [
+        {
+          "text": "How long do antenatal steroids flatten the trace?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 2 to 4 days."
+        }
+      ],
+      "sourceBlockId": "b-fa-trap-false",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-near",
+      "front": [
+        {
+          "text": "Do movements fall near term?"
+        }
+      ],
+      "back": [
+        {
+          "text": "No. Frequency levels off at about 32 weeks and does not fall."
+        }
+      ],
+      "sourceBlockId": "b-fa-norm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-28",
+      "front": [
+        {
+          "text": "Reduced movements at 28 weeks or more: minimum check?"
+        }
+      ],
+      "back": [
+        {
+          "text": "CTG the same day, with BP, urine and fundal height."
+        }
+      ],
+      "sourceBlockId": "b-fa-rfmalgo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-aff",
+      "front": [
+        {
+          "text": "What did AFFIRM show?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Movement awareness with a care package: no significant fall in stillbirth, more inductions and caesareans."
+        }
+      ],
+      "sourceBlockId": "b-fa-count",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-react",
+      "front": [
+        {
+          "text": "Reactive NST after 32 weeks?"
+        }
+      ],
+      "back": [
+        {
+          "text": "2 accelerations of 15 beats for 15 seconds in 20 minutes."
+        }
+      ],
+      "sourceBlockId": "b-fa-nst",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-10",
+      "front": [
+        {
+          "text": "Reactive NST before 32 weeks?"
+        }
+      ],
+      "back": [
+        {
+          "text": "10 beats for 10 seconds."
+        }
+      ],
+      "sourceBlockId": "b-fa-nst",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-cst",
+      "front": [
+        {
+          "text": "Positive contraction stress test?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Late decelerations with half or more of the contractions."
+        }
+      ],
+      "sourceBlockId": "b-fa-cst-table",
+      "kind": "manual",
+      "sourcePart": "r-pos"
+    },
+    {
+      "id": "c-fa-cstno",
+      "front": [
+        {
+          "text": "Who must not have a contraction test?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Placenta praevia, classical scar, ruptured membranes, high preterm risk."
+        }
+      ],
+      "sourceBlockId": "b-fa-cst",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-bppb",
+      "front": [
+        {
+          "text": "BPP: breathing for 2 points?"
+        }
+      ],
+      "back": [
+        {
+          "text": "One episode of 30 seconds or more in 30 minutes."
+        }
+      ],
+      "sourceBlockId": "b-fa-bpp",
+      "kind": "manual",
+      "sourcePart": "r-breath"
+    },
+    {
+      "id": "c-fa-bppm",
+      "front": [
+        {
+          "text": "BPP: movement and tone for 2 points?"
+        }
+      ],
+      "back": [
+        {
+          "text": "3 movements; 1 extension with return to flexion."
+        }
+      ],
+      "sourceBlockId": "b-fa-bpp",
+      "kind": "manual",
+      "sourcePart": "r-move"
+    },
+    {
+      "id": "c-fa-6",
+      "front": [
+        {
+          "text": "BPP of 6 at 38 weeks? At 32 weeks?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Deliver. Repeat within 24 hours."
+        }
+      ],
+      "sourceBlockId": "b-fa-bpp-act",
+      "kind": "manual",
+      "sourcePart": "r-6"
+    },
+    {
+      "id": "c-fa-mod",
+      "front": [
+        {
+          "text": "What is the modified BPP?"
+        }
+      ],
+      "back": [
+        {
+          "text": "NST plus deepest liquor pocket."
+        }
+      ],
+      "sourceBlockId": "b-fa-mod",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-fn",
+      "front": [
+        {
+          "text": "Fetal deaths within a week per 1000: normal NST, BPP, contraction test?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 1.9, 0.8 and 0.3."
+        }
+      ],
+      "sourceBlockId": "b-fa-mod",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-32",
+      "front": [
+        {
+          "text": "From which week are most high-risk women tested?"
+        }
+      ],
+      "back": [
+        {
+          "text": "32 weeks."
+        }
+      ],
+      "sourceBlockId": "b-fa-start",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fa-dx",
+      "front": [
+        {
+          "text": "Which conditions are tested from diagnosis?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Growth restriction, pre-eclampsia, cholestasis, reduced movements."
+        }
+      ],
+      "sourceBlockId": "b-fa-when",
+      "kind": "manual"
+    }
+  ]
+}

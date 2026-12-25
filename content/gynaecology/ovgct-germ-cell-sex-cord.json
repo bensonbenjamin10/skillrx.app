@@ -1,0 +1,1868 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ovgct-germ-cell-sex-cord",
+    "title": "Germ cell and sex cord-stromal tumours of the ovary: markers, fertility-sparing surgery and BEP",
+    "book": "williams-gynecology-4e",
+    "chapter": 36,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 40
+      },
+      {
+        "segment": "practice",
+        "minutes": 34
+      },
+      {
+        "segment": "pg",
+        "minutes": 36
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 26
+      }
+    ],
+    "aliases": [
+      "Dysgerminoma",
+      "Yolk sac tumour",
+      "Endodermal sinus tumour",
+      "Immature teratoma",
+      "Granulosa cell tumour",
+      "Sertoli-Leydig cell tumour",
+      "Meigs syndrome",
+      "Schiller-Duval body",
+      "Growing teratoma syndrome",
+      "MOGCT",
+      "SCST",
+      "BEP chemotherapy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "FIGO cancer report 2025: ovary, fallopian tube and peritoneum",
+      "ESMO guideline: non-epithelial ovarian cancer (2018)",
+      "ESGO-SIOPE: ovarian cancer in adolescents and young women (2020)",
+      "GOG 264: carboplatin and paclitaxel vs BEP in sex cord-stromal tumours",
+      "Sertoli-Leydig and DICER1 registry report (2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "reviewModel": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T17:30:00+05:30"
+  },
+  "warmup": [
+    "q-ogc-marker",
+    "q-ogc-gct"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ogc-suspect",
+      "level": 1,
+      "text": "When to suspect one, and what to send",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ogc-intro",
+      "content": [
+        {
+          "text": "Two families of ovarian tumour do not come from epithelium. "
+        },
+        {
+          "text": "Germ cell tumours",
+          "bold": true
+        },
+        {
+          "text": " come from the egg cell line. Most are benign dermoids; the malignant ones strike girls and women in their teens and twenties, grow in weeks, and are nearly always curable. "
+        },
+        {
+          "text": "Sex cord-stromal tumours",
+          "bold": true
+        },
+        {
+          "text": " come from the cells that surround the egg and make hormones. They occur at any age, grow slowly, and can come back decades later. In both, one ovary is usually affected, so most young women can keep their fertility."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ogc-present",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pain",
+          "text": [
+            {
+              "text": "Germ cell:",
+              "bold": true
+            },
+            {
+              "text": " a fast-growing mass with pain. Some present as an emergency from torsion, bleeding or rupture, and can be taken for appendicitis."
+            }
+          ]
+        },
+        {
+          "id": "i-preg",
+          "text": [
+            {
+              "text": "A positive pregnancy test",
+              "bold": true
+            },
+            {
+              "text": " without a pregnancy: hCG from a choriocarcinoma or mixed tumour. A dysgerminoma can raise it a little."
+            }
+          ]
+        },
+        {
+          "id": "i-oest",
+          "text": [
+            {
+              "text": "Too much oestrogen:",
+              "bold": true
+            },
+            {
+              "text": " breast growth or bleeding before the age of 8, heavy or irregular periods, bleeding after the menopause. Think of a granulosa cell tumour."
+            }
+          ]
+        },
+        {
+          "id": "i-andro",
+          "text": [
+            {
+              "text": "Too much androgen:",
+              "bold": true
+            },
+            {
+              "text": " periods stop, then hair growth, a deep voice and a large clitoris within months. Think of a Sertoli-Leydig tumour."
+            }
+          ]
+        },
+        {
+          "id": "i-gonad",
+          "text": [
+            {
+              "text": "Absent periods or delayed puberty with a mass:",
+              "bold": true
+            },
+            {
+              "text": " a dysgerminoma in a gonad that carries a Y chromosome."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ogc-markers",
+      "caption": "Which marker belongs to which tumour",
+      "rowHeaders": true,
+      "columns": [
+        "Tumour",
+        "AFP",
+        "hCG",
+        "LDH",
+        "Other"
+      ],
+      "rows": [
+        {
+          "id": "r-dys",
+          "cells": [
+            "Dysgerminoma",
+            [
+              {
+                "text": "Normal",
+                "bold": true
+              }
+            ],
+            "Normal or slightly raised",
+            [
+              {
+                "text": "Raised",
+                "bold": true
+              }
+            ],
+            "High calcium, rarely"
+          ]
+        },
+        {
+          "id": "r-yst",
+          "cells": [
+            "Yolk sac tumour",
+            [
+              {
+                "text": "Very high",
+                "bold": true
+              }
+            ],
+            "Normal",
+            "May rise",
+            "Schiller-Duval bodies"
+          ]
+        },
+        {
+          "id": "r-chor",
+          "cells": [
+            "Choriocarcinoma (not from a pregnancy)",
+            "Normal",
+            [
+              {
+                "text": "Very high",
+                "bold": true
+              }
+            ],
+            "May rise",
+            "Early puberty, thyroid overactivity"
+          ]
+        },
+        {
+          "id": "r-emb",
+          "cells": [
+            "Embryonal carcinoma",
+            "May rise",
+            "Raised",
+            "May rise",
+            "Rare; young girls"
+          ]
+        },
+        {
+          "id": "r-imm",
+          "cells": [
+            "Immature teratoma",
+            "Normal or mildly raised",
+            "Normal",
+            "May rise",
+            "CA-125 may rise"
+          ]
+        },
+        {
+          "id": "r-gct",
+          "cells": [
+            "Granulosa cell tumour",
+            "Normal",
+            "Normal",
+            "Normal",
+            [
+              {
+                "text": "Inhibin B, AMH, estradiol",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-slct",
+          "cells": [
+            "Sertoli-Leydig tumour",
+            "Raised in some",
+            "Normal",
+            "Normal",
+            [
+              {
+                "text": "Testosterone",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ogc-work",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-blood",
+          "text": [
+            {
+              "text": "Under 40 with a solid or fast-growing mass: AFP, hCG, LDH and CA-125 before surgery.",
+              "bold": true
+            },
+            {
+              "text": " Add inhibin B, AMH, estradiol and testosterone if the history suggests hormones. After removal it is too late for a baseline."
+            }
+          ]
+        },
+        {
+          "id": "i-scan",
+          "text": "Ultrasound first, then MRI of the pelvis. CT of the chest, abdomen and pelvis for spread; use MRI in place of CT for a child where you can."
+        },
+        {
+          "id": "i-karyo",
+          "text": [
+            {
+              "text": "Karyotype",
+              "bold": true
+            },
+            {
+              "text": " if she has never had periods, has delayed puberty or unusual genitalia, or if a dysgerminoma came from a streak gonad."
+            }
+          ]
+        },
+        {
+          "id": "i-base",
+          "text": "Before chemotherapy: lung function with gas transfer, creatinine clearance, a hearing test, and a talk about fertility."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ogc-marker",
+      "questionId": "q-ogc-marker"
+    },
+    {
+      "type": "trap",
+      "id": "b-ogc-trap-hcg",
+      "title": "Where people go wrong: reading a high AFP or hCG without thinking of age and pregnancy",
+      "content": [
+        {
+          "text": "AFP is naturally very high at birth and reaches adult levels only at about 8 to 12 months, so use an age chart in infants. It also rises in pregnancy and in liver disease. A raised hCG is a pregnancy until a scan says otherwise; do not give methotrexate for a \"pregnancy of unknown location\" that is really a solid ovarian mass. "
+        },
+        {
+          "text": "Never call a tumour a pure dysgerminoma if AFP is raised",
+          "bold": true
+        },
+        {
+          "text": ": there is a yolk sac part, and it is treated as such."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ogc-types",
+      "level": 1,
+      "text": "The germ cell tumours one by one",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-ogc-table",
+      "caption": "What makes each one different",
+      "rowHeaders": true,
+      "columns": [
+        "Tumour",
+        "Pathology",
+        "What to remember"
+      ],
+      "rows": [
+        {
+          "id": "r-dermoid",
+          "cells": [
+            "Mature cystic teratoma (dermoid)",
+            "Skin, hair, fat, teeth. 46,XX",
+            "The commonest germ cell tumour, and benign. Both ovaries in about 1 in 10. Cancer, usually squamous, in about 1 in 100"
+          ]
+        },
+        {
+          "id": "r-dys",
+          "cells": [
+            [
+              {
+                "text": "Dysgerminoma",
+                "bold": true
+              }
+            ],
+            "Sheets of large clear cells with lymphocytes between them; the twin of seminoma",
+            [
+              {
+                "text": "The commonest malignant one in most series. "
+              },
+              {
+                "text": "Both ovaries in 10 to 15%.",
+                "bold": true
+              },
+              {
+                "text": " Spreads by lymph. Exquisitely sensitive to chemotherapy and radiation"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-yst",
+          "cells": [
+            [
+              {
+                "text": "Yolk sac tumour",
+                "bold": true
+              }
+            ],
+            "Schiller-Duval bodies; soft, bleeding, dead areas",
+            "Fast. Spreads across the peritoneum. Nearly all need chemotherapy"
+          ]
+        },
+        {
+          "id": "r-imm",
+          "cells": [
+            [
+              {
+                "text": "Immature teratoma",
+                "bold": true
+              }
+            ],
+            "Immature nerve tissue, graded 1 to 3 by its amount",
+            [
+              {
+                "text": "Grade decides treatment. Peritoneal "
+              },
+              {
+                "text": "gliomatosis",
+                "bold": true
+              },
+              {
+                "text": " made only of mature glia does not raise the stage"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-chor",
+          "cells": [
+            "Choriocarcinoma, embryonal",
+            "Syncytiotrophoblast; bleeding",
+            "Early spread in blood to lung, liver and brain"
+          ]
+        },
+        {
+          "id": "r-mixed",
+          "cells": [
+            "Mixed",
+            "Two or more types",
+            [
+              {
+                "text": "Treat by the "
+              },
+              {
+                "text": "worst",
+                "bold": true
+              },
+              {
+                "text": " part. Sample a big tumour widely"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ogc-odd",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-struma",
+          "text": [
+            {
+              "text": "Struma ovarii:",
+              "bold": true
+            },
+            {
+              "text": " a teratoma made mostly of thyroid tissue. It can cause thyroid overactivity; a few are malignant."
+            }
+          ]
+        },
+        {
+          "id": "i-carc",
+          "text": [
+            {
+              "text": "Carcinoid:",
+              "bold": true
+            },
+            {
+              "text": " may cause flushing without liver spread, because ovarian veins drain past the liver."
+            }
+          ]
+        },
+        {
+          "id": "i-nmda",
+          "text": [
+            {
+              "text": "Anti-NMDA receptor encephalitis:",
+              "bold": true
+            },
+            {
+              "text": " a young woman with new psychosis, fits and odd movements. Scan the ovaries: removing a teratoma is part of the cure."
+            }
+          ]
+        },
+        {
+          "id": "i-gonado",
+          "text": [
+            {
+              "text": "Gonadoblastoma:",
+              "bold": true
+            },
+            {
+              "text": " a mixed germ cell and stromal lesion in a dysgenetic gonad with Y material. It turns into dysgerminoma. "
+            },
+            {
+              "text": "Both gonads come out",
+              "bold": true
+            },
+            {
+              "text": "; the uterus stays for a donor-egg pregnancy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ogc-schiller",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "f77cc8a5996db316a7dffd60f83e15cde36e501bab1c577e0d5dbac16335cc39",
+        "width": 709,
+        "height": 537
+      },
+      "alt": "Four microscope pictures of a yolk sac tumour. A, pink and purple stain: thin strands of tumour cells in a loose network, with a rounded papilla that has a blood vessel in its centre and tumour cells around it. B, brown stain for alpha-fetoprotein, patchy and strong in places. C, brown nuclei with SALL4. D, brown staining of strands of cells with glypican-3.",
+      "caption": [
+        {
+          "text": "Yolk sac tumour. A shows a "
+        },
+        {
+          "text": "Schiller-Duval body",
+          "bold": true
+        },
+        {
+          "text": ": a central vessel wrapped in tumour cells, like a primitive glomerulus. B stains for AFP, the marker you also measure in blood. This patient was past the menopause, which is rare for this tumour."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ovarian yolk sac tumour: Schiller-Duval body, AFP, SALL4 and glypican-3 stains (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13402332/",
+        "licence": "cc-by-4.0",
+        "credit": "Micrograph: J Obstet Gynaecol Res 2026;52(8):e70422, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-ogc-swyer",
+      "questionId": "q-ogc-swyer"
+    },
+    {
+      "type": "heading",
+      "id": "h-ogc-surgery",
+      "level": 1,
+      "text": "Surgery that cures and keeps fertility",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ogc-op",
+      "content": [
+        {
+          "text": "For a girl or young woman the operation is "
+        },
+        {
+          "text": "removal of the affected ovary and tube, whole and unbroken",
+          "bold": true
+        },
+        {
+          "text": ", with the other ovary and the uterus left alone. This holds even in advanced disease, because chemotherapy cures what is left behind. Do not do a cystectomy for a suspected malignant germ cell tumour, and do not cut the mass up to get it out: spill turns stage IA into IC1. If the mass is large, make an incision big enough for it."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ogc-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-s1",
+          "text": [
+            {
+              "text": "Take fluid or washings for cytology "
+            },
+            {
+              "text": "before",
+              "bold": true
+            },
+            {
+              "text": " touching the mass."
+            }
+          ]
+        },
+        {
+          "id": "i-s2",
+          "text": "Inspect and feel the peritoneum, omentum, liver, diaphragm, bowel and nodes."
+        },
+        {
+          "id": "i-s3",
+          "text": "Find the ureter at the pelvic brim, then divide the infundibulopelvic ligament and remove the ovary and tube intact."
+        },
+        {
+          "id": "i-s4",
+          "text": [
+            {
+              "text": "Look at the other ovary. "
+            },
+            {
+              "text": "If it looks normal, do not biopsy it",
+              "bold": true
+            },
+            {
+              "text": ": adhesions harm fertility. Biopsy or cystectomy only for something you can see."
+            }
+          ]
+        },
+        {
+          "id": "i-s5",
+          "text": "Biopsy anything abnormal; take omentum and any enlarged nodes. Routine removal of normal nodes has not improved survival."
+        },
+        {
+          "id": "i-s6",
+          "text": "If frozen section is uncertain, stop there. A second operation is possible; a lost ovary is not replaced."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ogc-stage",
+      "content": [
+        {
+          "text": "Stage with "
+        },
+        {
+          "text": "FIGO 2014",
+          "bold": true
+        },
+        {
+          "text": ", the same system as epithelial cancer: IA one ovary; IC1 spill, IC2 rupture before surgery or tumour on the surface, IC3 cells in the fluid; II pelvis; III peritoneum above the pelvis or nodes; IV distant. If she was operated on elsewhere without staging, do not hurry to reoperate. Repeat the markers, get a CT, and review the slides; if chemotherapy is due anyway, a second staging operation adds little."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ogc-neo",
+      "content": [
+        {
+          "text": "Too much disease to clear safely, or too ill for surgery?",
+          "bold": true
+        },
+        {
+          "text": " Take a core biopsy, or rely on clear markers if she is failing fast, and give 3 to 4 cycles of BEP first. Then remove the affected ovary and what remains, and keep the other ovary."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ogc-surgery",
+      "questionId": "q-ogc-surgery"
+    },
+    {
+      "type": "india",
+      "id": "b-ogc-india",
+      "content": [
+        {
+          "text": "Indian results show what prompt care can do. In a 2026 series of 170 women with malignant germ cell tumours, over a third came with stage III or IV disease, yet about "
+        },
+        {
+          "text": "8 in 10",
+          "bold": true
+        },
+        {
+          "text": " kept their fertility. Survival at 5 years was 99% for early and 88% for advanced stages, and 87% of those who had fertility-sparing surgery had periods again after chemotherapy. The usual harm is upstream: a cystectomy or a morcellated \"cyst\" in a teenager with no markers sent. Send AFP, hCG and LDH first, and refer. PM-JAY covers cancer surgery and chemotherapy packages for eligible families."
+        }
+      ],
+      "sources": [
+        "Malignant Ovarian Germ Cell Tumor: survival, reproductive outcomes and patterns of relapse, 2026 (PMC13240294)",
+        "Ayushman Bharat PM-JAY"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ogc-bep",
+      "level": 1,
+      "text": "After surgery: watch or BEP",
+      "minutes": 11
+    },
+    {
+      "type": "table",
+      "id": "b-ogc-who",
+      "caption": "Who can be watched?",
+      "rowHeaders": true,
+      "columns": [
+        "Tumour and stage",
+        "After complete surgery"
+      ],
+      "rows": [
+        {
+          "id": "r-w1",
+          "cells": [
+            "Dysgerminoma IA",
+            [
+              {
+                "text": "Watch.",
+                "bold": true
+              },
+              {
+                "text": " Some relapse, and nearly all of those are cured"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-w2",
+          "cells": [
+            "Immature teratoma IA, grade 1",
+            [
+              {
+                "text": "Watch",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-w3",
+          "cells": [
+            "Immature teratoma IA, grade 2",
+            "FIGO 2025: watch. Other guidelines offer BEP or close watching"
+          ]
+        },
+        {
+          "id": "r-w4",
+          "cells": [
+            "Dysgerminoma IB or IC",
+            "ESMO: BEP, or close watching if fully staged and resected"
+          ]
+        },
+        {
+          "id": "r-w5",
+          "cells": [
+            "Yolk sac tumour IA with markers that fall to normal",
+            "BEP is the long-standing standard. Watching is accepted in children and is gaining ground in adults, in expert centres"
+          ]
+        },
+        {
+          "id": "r-w6",
+          "cells": [
+            "Grade 3 or higher-stage immature teratoma, yolk sac IC or more, choriocarcinoma, embryonal, any stage II to IV",
+            [
+              {
+                "text": "BEP",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ogc-bepdose",
+      "caption": "BEP: one cycle every 21 days",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-b",
+          "cells": [
+            [
+              {
+                "text": "B",
+                "bold": true
+              },
+              {
+                "text": "leomycin"
+              }
+            ],
+            "30 units IV or IM on days 1, 8 and 15",
+            [
+              {
+                "text": "Lung fibrosis",
+                "bold": true
+              },
+              {
+                "text": ": cough, breathlessness, fine crackles, falling gas transfer. Stop it. Risk climbs with dose, age over 40 and poor kidneys"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            [
+              {
+                "text": "E",
+                "bold": true
+              },
+              {
+                "text": "toposide"
+              }
+            ],
+            "100 mg/m2 IV on days 1 to 5",
+            "Low white count, hair loss, a small later risk of leukaemia"
+          ]
+        },
+        {
+          "id": "r-p",
+          "cells": [
+            [
+              {
+                "text": "Cis"
+              },
+              {
+                "text": "p",
+                "bold": true
+              },
+              {
+                "text": "latin"
+              }
+            ],
+            "20 mg/m2 IV on days 1 to 5",
+            "Kidney damage, vomiting, deafness, numb feet, low magnesium. Give fluids"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ogc-bepuse",
+      "content": [
+        {
+          "text": "Give "
+        },
+        {
+          "text": "3 cycles",
+          "bold": true
+        },
+        {
+          "text": " when all visible disease has been removed or the risk is good, and "
+        },
+        {
+          "text": "4 cycles",
+          "bold": true
+        },
+        {
+          "text": " for bulky, intermediate-risk or poor-risk disease. EP for 4 cycles avoids bleomycin in dysgerminoma. Keep to the 21 days: do not cut doses or delay for a low neutrophil count alone, because dose intensity is what cures. Add growth factor instead. Fever, platelets under 100,000/microlitre or failing kidneys are different: call the germ cell team before you start. Some units also hold treatment if neutrophils are under 500. Three cycles hold 270 units of bleomycin and four hold 360; harm rises steeply above 400. Tell every anaesthetist for life that she has had bleomycin, so that "
+        },
+        {
+          "text": "high oxygen is avoided",
+          "bold": true
+        },
+        {
+          "text": " unless she needs it. Carboplatin is not an equal swap, except perhaps in dysgerminoma."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ogc-follow",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-fall",
+          "text": [
+            {
+              "text": "Markers must fall at their own pace:",
+              "bold": true
+            },
+            {
+              "text": " AFP halves in 5 to 7 days, hCG in 1 to 3 days. A slow fall or a plateau means living tumour."
+            }
+          ]
+        },
+        {
+          "id": "i-relapse",
+          "text": [
+            {
+              "text": "Most relapses come "
+            },
+            {
+              "text": "within 2 years",
+              "bold": true
+            },
+            {
+              "text": ". A woman on watching alone has markers every 2 weeks for the first 6 months, then every 4 weeks to 1 year and every 8 weeks in year 2, with examination and scans at set times (FIGO 2025)."
+            }
+          ]
+        },
+        {
+          "id": "i-gts",
+          "text": [
+            {
+              "text": "Growing teratoma syndrome:",
+              "bold": true
+            },
+            {
+              "text": " a mass grows during or after chemotherapy while the markers are normal. It is mature teratoma. Chemotherapy does nothing; "
+            },
+            {
+              "text": "remove it",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-resid",
+          "text": [
+            {
+              "text": "A mass that stays after BEP with normal markers:",
+              "bold": true
+            },
+            {
+              "text": " remove it if the first tumour contained teratoma and surgery is safe. After a pure dysgerminoma it is usually dead tissue or scar, so follow it with scans. Routine second-look surgery has no proven benefit."
+            }
+          ]
+        },
+        {
+          "id": "i-fert",
+          "text": "Periods return in most women. Advise contraception during treatment and while relapse is likeliest, often for the first 2 years. Pregnancy after that is safe, with no excess of birth defects."
+        },
+        {
+          "id": "i-salvage",
+          "text": "Relapse after BEP: TIP (paclitaxel, ifosfamide, cisplatin) or high-dose treatment with stem cells, in a germ cell centre."
+        },
+        {
+          "id": "i-out",
+          "text": "Survival at 5 years is about 97% for dysgerminoma and 92% for the others."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ogc-bep",
+      "questionId": "q-ogc-bep"
+    },
+    {
+      "type": "trap",
+      "id": "b-ogc-trap-treat",
+      "title": "Where people go wrong: treating a 19-year-old like a 60-year-old",
+      "content": [
+        {
+          "text": "The epithelial habit is to clear the pelvis, strip the nodes and give carboplatin with paclitaxel. For a malignant germ cell tumour all three are wrong. Removing both ovaries and the uterus adds no survival, node dissection adds harm, and "
+        },
+        {
+          "text": "carboplatin with paclitaxel is not the curative regimen",
+          "bold": true
+        },
+        {
+          "text": ". Call a germ cell team before the operation, not after it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ogc-gts",
+      "questionId": "q-ogc-gts"
+    },
+    {
+      "type": "heading",
+      "id": "h-ogc-scst",
+      "level": 1,
+      "text": "Sex cord-stromal tumours",
+      "minutes": 10
+    },
+    {
+      "type": "table",
+      "id": "b-ogc-scst",
+      "caption": "The tumours and their clues",
+      "rowHeaders": true,
+      "columns": [
+        "Tumour",
+        "Clue",
+        "Behaviour"
+      ],
+      "rows": [
+        {
+          "id": "r-agct",
+          "cells": [
+            [
+              {
+                "text": "Adult granulosa cell",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Bleeding around or after the menopause. Call-Exner bodies, grooved \"coffee bean\" nuclei. "
+              },
+              {
+                "text": "FOXL2 mutation in about 95%",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Low grade, with "
+              },
+              {
+                "text": "late relapse",
+                "bold": true
+              },
+              {
+                "text": ", even after 20 years"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-jgct",
+          "cells": [
+            "Juvenile granulosa cell",
+            "Early puberty in a girl; nuclei without grooves. Linked with Ollier disease and Maffucci syndrome",
+            "About 8 in 10 are stage I and do well. Higher stage relapses early"
+          ]
+        },
+        {
+          "id": "r-slct",
+          "cells": [
+            [
+              {
+                "text": "Sertoli-Leydig",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Young woman with virilisation; some make no hormone. "
+              },
+              {
+                "text": "DICER1",
+                "bold": true
+              },
+              {
+                "text": " mutation in most that are not well differentiated"
+              }
+            ],
+            "Grade, stage and retiform or mesenchymal parts decide"
+          ]
+        },
+        {
+          "id": "r-fib",
+          "cells": [
+            "Fibroma, thecoma",
+            [
+              {
+                "text": "Solid, firm. "
+              },
+              {
+                "text": "Meigs syndrome:",
+                "bold": true
+              },
+              {
+                "text": " fibroma, ascites and pleural effusion, all gone after removal. Thecoma makes oestrogen"
+              }
+            ],
+            "Benign. Many or calcified fibromas in the young: Gorlin syndrome"
+          ]
+        },
+        {
+          "id": "r-sctat",
+          "cells": [
+            "Sex cord tumour with annular tubules",
+            "A third have Peutz-Jeghers syndrome: small, both sides, benign",
+            "Check the cervix for adenocarcinoma in Peutz-Jeghers"
+          ]
+        },
+        {
+          "id": "r-steroid",
+          "cells": [
+            "Steroid cell tumour",
+            "Fast virilisation, high testosterone; sometimes Cushing syndrome",
+            "Some are malignant, above all if large"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ogc-endo",
+      "content": [
+        {
+          "text": "A granulosa cell tumour feeds the endometrium.",
+          "bold": true
+        },
+        {
+          "text": " Hyperplasia is found in 25 to 50% and cancer in about 5 to 10%. Sample the endometrium before you keep the uterus, and look at both ovaries in any woman with unexplained hyperplasia or bleeding after the menopause."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ogc-scstop",
+      "content": [
+        {
+          "text": "Surgery is the main treatment. A woman whose family is complete has the uterus and both ovaries and tubes removed, with washings, omental and peritoneal biopsies. A young woman with stage IA disease keeps the uterus and the other ovary. "
+        },
+        {
+          "text": "Nodes are rarely involved, so leave normal ones.",
+          "bold": true
+        },
+        {
+          "text": " Stage IA needs nothing more. For stage IC, a large ruptured or high-grade tumour, platinum chemotherapy is often offered, but no trial proves that it helps. Stage II to IV or relapse: remove all that can be removed, then "
+        },
+        {
+          "text": "BEP or carboplatin with paclitaxel",
+          "bold": true
+        },
+        {
+          "text": ". In GOG 264 the second was not shown to be as good, but it was less toxic, and it suits women over 40, in whom bleomycin is dangerous. Letrozole can hold a relapse for a long time."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ogc-slct",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "Sertoli-Leydig tumour",
+          "bold": true
+        },
+        {
+          "text": " is treated by grade. Remove the ovary and tube. Stage IA, well differentiated: nothing more. Poorly differentiated, ruptured, or with mesenchymal tissue: platinum chemotherapy. In a large registry 94% with stage IA were free of relapse at 3 years, against 67% with stage IC, and relapses come early, mostly within 2 to 3 years. "
+        },
+        {
+          "text": "Offer germline DICER1 testing to every one",
+          "bold": true
+        },
+        {
+          "text": ": over half of those tested in that registry carried a variant. It brings a risk of thyroid nodules, kidney cysts and tumours, and lung tumours in small children of the family. Periods return after surgery; the deep voice does not fully recover."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ogc-gct",
+      "questionId": "q-ogc-gct"
+    },
+    {
+      "type": "list",
+      "id": "b-ogc-scstfu",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-mark",
+          "text": [
+            {
+              "text": "Inhibin B or AMH",
+              "bold": true
+            },
+            {
+              "text": ", whichever was raised at the start. AMH is steadier before the menopause."
+            }
+          ]
+        },
+        {
+          "id": "i-time",
+          "text": [
+            {
+              "text": "Granulosa: every 4 months for 2 years, every 6 months to year 5, then yearly for "
+            },
+            {
+              "text": "10 to 15 years or for life",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-fsurg",
+          "text": "A late, single relapse: operate again. Repeated surgery with long gaps is normal in this disease."
+        },
+        {
+          "id": "i-hrt",
+          "text": "Avoid oestrogen therapy after a granulosa cell tumour. Keep up breast screening: breast cancer is a little more common."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ogc-slct",
+      "questionId": "q-ogc-slct"
+    },
+    {
+      "type": "summary",
+      "id": "b-ogc-summary",
+      "points": [
+        {
+          "id": "p-1",
+          "text": "Teenager with a fast, solid mass: AFP, hCG, LDH and CA-125 before surgery."
+        },
+        {
+          "id": "p-2",
+          "text": "Yolk sac: AFP. Choriocarcinoma: hCG. Dysgerminoma: LDH. Granulosa: inhibin B, AMH. Sertoli-Leydig: testosterone."
+        },
+        {
+          "id": "p-3",
+          "text": "Raised AFP is never a pure dysgerminoma. A Y chromosome means both gonads come out."
+        },
+        {
+          "id": "p-4",
+          "text": "Remove one ovary and tube, unbroken. Keep the uterus and the normal ovary, even in advanced germ cell disease."
+        },
+        {
+          "id": "p-5",
+          "text": "Watch stage IA dysgerminoma and grade 1 immature teratoma. Most others get BEP, 3 or 4 cycles, on time."
+        },
+        {
+          "id": "p-6",
+          "text": "Mass grows but markers are normal: growing teratoma. Operate."
+        },
+        {
+          "id": "p-7",
+          "text": "Granulosa: sample the endometrium, expect late relapse, follow for 10 to 15 years or more."
+        },
+        {
+          "id": "p-8",
+          "text": "Sertoli-Leydig: treat by stage and grade, and test for DICER1."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ogc-marker",
+      "stem": "A 16-year-old has three weeks of pain and a 14 cm solid and cystic ovarian mass. hCG is negative, LDH is mildly raised, and AFP is 9,800 ng/mL. What is the most likely tumour?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dysgerminoma"
+        },
+        {
+          "key": "B",
+          "text": "Yolk sac tumour"
+        },
+        {
+          "key": "C",
+          "text": "Choriocarcinoma"
+        },
+        {
+          "key": "D",
+          "text": "Juvenile granulosa cell tumour"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the commonest malignant germ cell tumour, and LDH is up.",
+          "C": "It is fast and bleeds, and it affects this age.",
+          "D": "It also occurs in girls."
+        },
+        "whyRight": [
+          {
+            "text": "A very high "
+          },
+          {
+            "text": "AFP",
+            "bold": true
+          },
+          {
+            "text": " in a teenager with a fast-growing mass is a "
+          },
+          {
+            "text": "yolk sac tumour",
+            "bold": true
+          },
+          {
+            "text": ", pure or as part of a mixed tumour. LDH is not specific."
+          }
+        ],
+        "memoryCues": [
+          "Yolk sac makes AFP, as the fetal yolk sac does."
+        ],
+        "allOptions": {
+          "A": "A pure dysgerminoma never raises AFP.",
+          "B": "Correct: AFP is its marker.",
+          "C": "hCG would be very high.",
+          "D": "It raises inhibin and estradiol, with early puberty."
+        },
+        "references": [
+          {
+            "source": "FIGO cancer report 2025: cancer of the ovary, fallopian tube and peritoneum (PMC12411830)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "markers"
+      ],
+      "teaches": [
+        "b-ogc-markers"
+      ]
+    },
+    {
+      "id": "q-ogc-swyer",
+      "stem": "A 17-year-old who has never had a period has a 9 cm solid mass in one gonad and a streak on the other side. She has a small uterus. Histology of the mass is dysgerminoma, IA. Karyotype is 46,XY. What about the other gonad?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Biopsy it and keep it if normal"
+        },
+        {
+          "key": "B",
+          "text": "Leave it, because the uterus and ovary should be kept in young women"
+        },
+        {
+          "key": "C",
+          "text": "Give one cycle of BEP to protect it"
+        },
+        {
+          "key": "D",
+          "text": "Remove it, and keep the uterus"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A biopsy feels like a careful middle way.",
+          "B": "Fertility-sparing surgery is the rule in dysgerminoma.",
+          "C": "Dysgerminoma is very sensitive to chemotherapy."
+        },
+        "whyRight": [
+          {
+            "text": "A streak gonad with Y material has no eggs and a high risk of gonadoblastoma and a second dysgerminoma. "
+          },
+          {
+            "text": "Remove both gonads, keep the uterus",
+            "bold": true
+          },
+          {
+            "text": ", and give hormone therapy. She can carry a donor-egg pregnancy."
+          }
+        ],
+        "memoryCues": [
+          "Y in a streak: out. Uterus: stays."
+        ],
+        "allOptions": {
+          "A": "A biopsy can miss a small gonadoblastoma, and the gonad has no function.",
+          "B": "The rule protects a working ovary. This is not one.",
+          "C": "Chemotherapy does not remove the risk.",
+          "D": "Correct: no fertility is lost, and a cancer is prevented."
+        },
+        "references": [
+          {
+            "source": "FIGO cancer report 2025: cancer of the ovary, fallopian tube and peritoneum (PMC12411830)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "gonadal dysgenesis"
+      ],
+      "teaches": [
+        "b-ogc-odd",
+        "b-ogc-work"
+      ]
+    },
+    {
+      "id": "q-ogc-surgery",
+      "stem": "A 20-year-old has a 15 cm solid left ovarian mass. AFP and hCG are normal and LDH is high. At laparotomy the disease is confined to the left ovary, and the right looks normal. What should the surgeon do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Left salpingo-oophorectomy intact, washings, inspect, and leave the right ovary alone"
+        },
+        {
+          "key": "B",
+          "text": "Left cystectomy to save ovarian tissue"
+        },
+        {
+          "key": "C",
+          "text": "Left salpingo-oophorectomy with a wedge biopsy of the right ovary"
+        },
+        {
+          "key": "D",
+          "text": "Hysterectomy with removal of both ovaries, omentum and nodes"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Saving tissue is the usual aim at 20.",
+          "C": "Dysgerminoma can be in both ovaries.",
+          "D": "It is the staging operation for ovarian cancer."
+        },
+        "whyRight": [
+          {
+            "text": "The markers suggest a dysgerminoma. "
+          },
+          {
+            "text": "Remove the whole ovary and tube without rupture",
+            "bold": true
+          },
+          {
+            "text": ", stage by washings and biopsies of anything abnormal, and leave a normal-looking ovary untouched."
+          }
+        ],
+        "memoryCues": [
+          "One side, whole, no spill.",
+          "Normal ovary: look, do not cut."
+        ],
+        "allOptions": {
+          "A": "Correct: this cures and keeps fertility.",
+          "B": "Cystectomy risks spill and leaves tumour.",
+          "C": "Biopsy of a normal ovary risks adhesions and infertility for little gain.",
+          "D": "It gives no extra survival, even in advanced disease."
+        },
+        "references": [
+          {
+            "source": "FIGO cancer report 2025: cancer of the ovary, fallopian tube and peritoneum (PMC12411830)"
+          },
+          {
+            "source": "ESMO guideline: non-epithelial ovarian cancer (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "surgery"
+      ],
+      "teaches": [
+        "b-ogc-op",
+        "b-ogc-steps"
+      ]
+    },
+    {
+      "id": "q-ogc-bep",
+      "stem": "On day 21 of the second BEP cycle a 22-year-old with a stage II yolk sac tumour is well. She has no fever, the neutrophil count is 700/microlitre, platelets are 160,000/microlitre, creatinine is normal, and AFP is falling as expected. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Delay by two weeks until the count is normal"
+        },
+        {
+          "key": "B",
+          "text": "Cut all doses by half"
+        },
+        {
+          "key": "C",
+          "text": "Start cycle 3 on time with growth factor support"
+        },
+        {
+          "key": "D",
+          "text": "Change to carboplatin and paclitaxel"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Most regimens are held for a low count.",
+          "B": "A lower dose seems a safe compromise.",
+          "D": "It is the familiar ovarian regimen and is easier on the marrow."
+        },
+        "whyRight": [
+          {
+            "text": "This is a curative regimen that depends on "
+          },
+          {
+            "text": "dose and timing",
+            "bold": true
+          },
+          {
+            "text": ". A low neutrophil count alone, without fever and with normal platelets, is not a reason to delay. Start the cycle and add growth factor after the chemotherapy days. Fever or low platelets would change the answer."
+          }
+        ],
+        "memoryCues": [
+          "Curable cancer: keep the clock."
+        ],
+        "allOptions": {
+          "A": "Delay gives a fast tumour time to grow.",
+          "B": "Under-dosing lowers the chance of cure.",
+          "C": "Correct: on time and at full dose.",
+          "D": "It is not the curative regimen for a yolk sac tumour."
+        },
+        "references": [
+          {
+            "source": "BC Cancer protocol GOBEP: ovarian germ cell cancer, bleomycin, etoposide and cisplatin (revised 2026)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "chemotherapy"
+      ],
+      "teaches": [
+        "b-ogc-bepdose",
+        "b-ogc-bepuse"
+      ]
+    },
+    {
+      "id": "q-ogc-gts",
+      "stem": "After 3 cycles of BEP for a stage III immature teratoma with raised AFP, the AFP is normal. A pelvic nodule has grown from 3 to 7 cm. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "TIP chemotherapy"
+        },
+        {
+          "key": "B",
+          "text": "Pelvic radiotherapy"
+        },
+        {
+          "key": "C",
+          "text": "A fourth cycle of BEP"
+        },
+        {
+          "key": "D",
+          "text": "Surgical removal of the mass"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Growth on treatment looks like resistance.",
+          "B": "Germ cell tumours are often sensitive to radiation.",
+          "C": "Three cycles may not have been enough."
+        },
+        "whyRight": [
+          {
+            "text": "A growing mass with "
+          },
+          {
+            "text": "normal markers",
+            "bold": true
+          },
+          {
+            "text": " after chemotherapy for teratoma is "
+          },
+          {
+            "text": "growing teratoma syndrome",
+            "bold": true
+          },
+          {
+            "text": ". It is mature tissue that ignores drugs and radiation. Complete removal treats it."
+          }
+        ],
+        "memoryCues": [
+          "Markers down, mass up: cut it out."
+        ],
+        "allOptions": {
+          "A": "There is no living malignant tumour by the markers, and mature teratoma does not respond.",
+          "B": "Mature teratoma does not respond to radiation.",
+          "C": "More of the same will not shrink mature tissue.",
+          "D": "Correct: remove it, keeping the uterus and other ovary if possible."
+        },
+        "references": [
+          {
+            "source": "FIGO cancer report 2025: cancer of the ovary, fallopian tube and peritoneum (PMC12411830)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "follow-up"
+      ],
+      "teaches": [
+        "b-ogc-follow"
+      ]
+    },
+    {
+      "id": "q-ogc-gct",
+      "stem": "A 34-year-old who wants children had one ovary and tube removed intact. Histology: adult granulosa cell tumour, stage IA. What else does she need now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Three cycles of BEP"
+        },
+        {
+          "key": "B",
+          "text": "Endometrial sampling and long follow-up with inhibin B or AMH"
+        },
+        {
+          "key": "C",
+          "text": "Hysterectomy and removal of the other ovary"
+        },
+        {
+          "key": "D",
+          "text": "Pelvic and para-aortic node dissection"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "BEP is the regimen for non-epithelial tumours.",
+          "C": "Late relapse makes complete surgery tempting.",
+          "D": "Ovarian cancer staging usually includes nodes."
+        },
+        "whyRight": [
+          {
+            "text": "Stage IA needs no further tumour treatment. The tumour makes oestrogen, so "
+          },
+          {
+            "text": "check the endometrium",
+            "bold": true
+          },
+          {
+            "text": ". It can return after many years, so follow her for 10 to 15 years or more."
+          }
+        ],
+        "memoryCues": [
+          "Granulosa: endometrium now, inhibin for years."
+        ],
+        "allOptions": {
+          "A": "No evidence of benefit in stage IA.",
+          "B": "Correct: both follow from what the tumour does.",
+          "C": "She wants children, and one-sided surgery is accepted at stage IA.",
+          "D": "Nodes are rarely involved in this tumour."
+        },
+        "references": [
+          {
+            "source": "FIGO cancer report 2025: cancer of the ovary, fallopian tube and peritoneum (PMC12411830)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "granulosa cell tumour"
+      ],
+      "teaches": [
+        "b-ogc-endo",
+        "b-ogc-scstop"
+      ]
+    },
+    {
+      "id": "q-ogc-slct",
+      "stem": "A 19-year-old has had no periods for 5 months, with a deepening voice and rapid hair growth. Testosterone is 420 ng/dL, DHEAS is normal, and there is a 6 cm solid ovarian mass. After removal, which test matters for her and her family?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Germline DICER1"
+        },
+        {
+          "key": "B",
+          "text": "Germline BRCA1 and BRCA2"
+        },
+        {
+          "key": "C",
+          "text": "FOXL2 in blood"
+        },
+        {
+          "key": "D",
+          "text": "MLH1 and MSH2"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is the usual gene test in ovarian cancer.",
+          "C": "It is the known mutation in a sex cord tumour.",
+          "D": "Lynch syndrome includes ovarian cancer."
+        },
+        "whyRight": [
+          {
+            "text": "Rapid virilisation with a high testosterone and normal DHEAS points to the ovary: a "
+          },
+          {
+            "text": "Sertoli-Leydig tumour",
+            "bold": true
+          },
+          {
+            "text": ". Many carry a germline "
+          },
+          {
+            "text": "DICER1",
+            "bold": true
+          },
+          {
+            "text": " variant, with risks of thyroid, kidney and childhood lung tumours in the family."
+          }
+        ],
+        "memoryCues": [
+          "Sertoli-Leydig: think DICER1, thyroid, lung."
+        ],
+        "allOptions": {
+          "A": "Correct: it changes care for her and her relatives.",
+          "B": "These belong to epithelial cancers.",
+          "C": "FOXL2 is a change in the granulosa tumour itself and is not inherited.",
+          "D": "These belong to endometrioid and clear cell cancers."
+        },
+        "references": [
+          {
+            "source": "Outcomes in ovarian Sertoli-Leydig cell tumor: registry report, 2024 (PMC11216876)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Sertoli-Leydig"
+      ],
+      "teaches": [
+        "b-ogc-scst",
+        "b-ogc-slct"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ogc-send",
+      "front": "Solid ovarian mass at 17: which markers before surgery?",
+      "back": "AFP, hCG, LDH and CA-125.",
+      "sourceBlockId": "b-ogc-work",
+      "kind": "manual",
+      "sourcePart": "i-blood"
+    },
+    {
+      "id": "c-ogc-ldh",
+      "front": "Marker of dysgerminoma?",
+      "back": "LDH. A little hCG is possible; AFP is always normal.",
+      "sourceBlockId": "b-ogc-markers",
+      "kind": "manual",
+      "sourcePart": "r-dys"
+    },
+    {
+      "id": "c-ogc-gctm",
+      "front": "Markers of a granulosa cell tumour?",
+      "back": "Inhibin B and AMH, with estradiol.",
+      "sourceBlockId": "b-ogc-markers",
+      "kind": "manual",
+      "sourcePart": "r-gct"
+    },
+    {
+      "id": "c-ogc-afp",
+      "front": "\"Dysgerminoma\" with a raised AFP?",
+      "back": "Not pure. There is a yolk sac part: treat it as such.",
+      "sourceBlockId": "b-ogc-trap-hcg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ogc-bilat",
+      "front": "Which malignant germ cell tumour is most often in both ovaries?",
+      "back": "Dysgerminoma, 10 to 15%.",
+      "sourceBlockId": "b-ogc-table",
+      "kind": "manual",
+      "sourcePart": "r-dys"
+    },
+    {
+      "id": "c-ogc-sd",
+      "front": "Schiller-Duval body: what is it, and where?",
+      "back": "A central vessel wrapped in tumour cells, in a yolk sac tumour.",
+      "sourceBlockId": "b-ogc-schiller",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ogc-grade",
+      "front": "Immature teratoma is graded by what?",
+      "back": "The amount of immature nerve tissue, 1 to 3.",
+      "sourceBlockId": "b-ogc-table",
+      "kind": "manual",
+      "sourcePart": "r-imm"
+    },
+    {
+      "id": "c-ogc-nmda",
+      "front": "Young woman with new psychosis, fits and odd movements: scan what?",
+      "back": "The ovaries, for a teratoma (anti-NMDA receptor encephalitis).",
+      "sourceBlockId": "b-ogc-odd",
+      "kind": "manual",
+      "sourcePart": "i-nmda"
+    },
+    {
+      "id": "c-ogc-fss",
+      "front": "Standard surgery for a malignant germ cell tumour in a young woman?",
+      "back": "One ovary and tube removed intact. Uterus and normal ovary stay, at any stage.",
+      "sourceBlockId": "b-ogc-op",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ogc-other",
+      "front": "The other ovary looks normal: biopsy it?",
+      "back": "No. Adhesions harm fertility.",
+      "sourceBlockId": "b-ogc-steps",
+      "kind": "manual",
+      "sourcePart": "i-s4"
+    },
+    {
+      "id": "c-ogc-watch",
+      "front": "Which malignant germ cell tumours can clearly be watched after surgery?",
+      "back": "Dysgerminoma IA and immature teratoma IA grade 1.",
+      "sourceBlockId": "b-ogc-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ogc-bep",
+      "front": "BEP doses?",
+      "back": "Bleomycin 30 units days 1, 8, 15; etoposide 100 mg/m2 and cisplatin 20 mg/m2 days 1 to 5; every 21 days.",
+      "sourceBlockId": "b-ogc-bepdose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ogc-lung",
+      "front": "Which BEP drug harms the lung, and what must the anaesthetist avoid?",
+      "back": "Bleomycin. Avoid needless high oxygen.",
+      "sourceBlockId": "b-ogc-bepuse",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ogc-half",
+      "front": "Half-life of AFP and of hCG?",
+      "back": "AFP 5 to 7 days. hCG 1 to 3 days.",
+      "sourceBlockId": "b-ogc-follow",
+      "kind": "manual",
+      "sourcePart": "i-fall"
+    },
+    {
+      "id": "c-ogc-gts",
+      "front": "Mass grows, markers normal, after BEP for teratoma?",
+      "back": "Growing teratoma syndrome. Remove it.",
+      "sourceBlockId": "b-ogc-follow",
+      "kind": "manual",
+      "sourcePart": "i-gts"
+    },
+    {
+      "id": "c-ogc-foxl",
+      "front": "Mutation of the adult granulosa cell tumour, and its histology?",
+      "back": "FOXL2. Call-Exner bodies and coffee bean nuclei.",
+      "sourceBlockId": "b-ogc-scst",
+      "kind": "manual",
+      "sourcePart": "r-agct"
+    },
+    {
+      "id": "c-ogc-meigs",
+      "front": "Meigs syndrome?",
+      "back": "Ovarian fibroma, ascites and pleural effusion, cured by removal.",
+      "sourceBlockId": "b-ogc-scst",
+      "kind": "manual",
+      "sourcePart": "r-fib"
+    },
+    {
+      "id": "c-ogc-endo",
+      "front": "Granulosa cell tumour: what must you sample before keeping the uterus?",
+      "back": "The endometrium: hyperplasia in 25 to 50%, cancer in about 5 to 10%.",
+      "sourceBlockId": "b-ogc-endo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ogc-long",
+      "front": "How long do you follow a granulosa cell tumour?",
+      "back": "10 to 15 years or for life. Relapse is late.",
+      "sourceBlockId": "b-ogc-scstfu",
+      "kind": "manual",
+      "sourcePart": "i-time"
+    },
+    {
+      "id": "c-ogc-dicer",
+      "front": "Gene to test in every Sertoli-Leydig tumour?",
+      "back": "Germline DICER1.",
+      "sourceBlockId": "b-ogc-slct",
+      "kind": "manual"
+    }
+  ]
+}

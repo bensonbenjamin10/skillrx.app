@@ -29,7 +29,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AuthoringTuning, BookContentsFile, canonicalContents, contentsChapters, contentsIssues, MEDIA_BLOCK_TYPES, mediaSlots, pagesNamed, REVIEWED_CONTENTS, TopicDocument, tuningAdvice, UpsertBookBody, UpsertChapterBody, UpdateDocument } from '@skillrx/contracts';
+import { AuthoringTuning, BookContentsFile, canonicalContents, contentsChapters, contentsIssues, MEDIA_BLOCK_TYPES, mediaSlots, pagesNamed, REVIEWED_CONTENTS, TopicDocument, tuningAdvice, UpsertBookBody, UpsertChapterBody, UpdateCorrection, UpdateDocument } from '@skillrx/contracts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 let failed = 0;
@@ -152,11 +152,19 @@ function checkSubject(dir: string, subject: string, tuning: AuthoringTuning | un
   return files.length;
 }
 
-/** Daily updates (ADR-0038): `<slug>.json`, each a whole update. They are not topics and have no book. */
+/** Daily updates (ADR-0038): `<slug>.json`, each a whole update, or `<slug>.correction.json`, what changes in a live one. They are not topics and have no book. */
 const UPDATES = 'updates';
 function checkUpdates(dir: string): void {
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
-    const r = UpdateDocument.safeParse(JSON.parse(readFileSync(join(dir, f), 'utf8')));
+    const json: unknown = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    if (f.endsWith('.correction.json')) {
+      const c = UpdateCorrection.safeParse(json);
+      if (!c.success) for (const i of c.error.issues.slice(0, 50)) fail(`${UPDATES}/${f}`, `${i.path.join('.')}: ${i.message}`);
+      else if (`${c.data.slug}.correction.json` !== f) fail(`${UPDATES}/${f}`, `its slug is ${c.data.slug}; the file is named after it`);
+      else process.stdout.write(`✓ ${UPDATES}/${f}\n`);
+      continue;
+    }
+    const r = UpdateDocument.safeParse(json);
     if (!r.success) for (const i of r.error.issues.slice(0, 50)) fail(`${UPDATES}/${f}`, `${i.path.join('.')}: ${i.message}`);
     else if (`${r.data.slug}.json` !== f) fail(`${UPDATES}/${f}`, `its slug is ${r.data.slug}; the file is named after it`);
     else process.stdout.write(`✓ ${UPDATES}/${f}: ${r.data.claims.length} claims\n`);

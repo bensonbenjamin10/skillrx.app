@@ -1,4 +1,4 @@
-import type { Film, FilmVoice } from '@skillrx/contracts';
+import type { Film } from '@skillrx/contracts';
 import { color, font, radius, readerTheme, type } from '@skillrx/tokens';
 import type { UpdatesLayout } from '@skillrx/ui';
 import type { ReactNode } from 'react';
@@ -13,15 +13,10 @@ const t = readerTheme.paper;
  * The film an update opens with, its buttons, and "What changes for you" (`children`): one under the other on a phone,
  * beside the film on tablet and web.
  */
-export function FilmHero({ film, layout, children }: { film: Film & { voice: FilmVoice | null }; layout: UpdatesLayout['article']; children: ReactNode }) {
+export function FilmHero({ film, layout, children }: { film: Film; layout: UpdatesLayout['article']; children: ReactNode }) {
   const play = useFilm(film);
   const width = layout.wide ? layout.upright : layout.width;
   const secs = Math.round(play.seconds.reduce((a, b) => a + b, 0));
-  const { music, voice } = play.switches;
-  const toggles = [
-    { name: 'Music', on: music, press: () => play.change({ music: !music }) },
-    ...(play.spoken ? [{ name: 'Voice', on: voice, press: () => play.change({ voice: !voice }) }] : []),
-  ];
   return (
     <View style={[styles.box, layout.wide && styles.wide]}>
       <FilmPlayer film={film} width={width} play={play} />
@@ -30,11 +25,9 @@ export function FilmHero({ film, layout, children }: { film: Film & { voice: Fil
           <Pressable accessibilityRole="button" onPress={play.toggle} style={({ pressed }) => [styles.button, styles.play, pressed && styles.pressed]}>
             <Text style={[styles.text, styles.onTeal]}>{play.playing ? 'Pause' : play.ended ? 'Play again' : `Play, ${lengthWords(secs)}`}</Text>
           </Pressable>
-          {toggles.map((b) => (
-            <Pressable key={b.name} accessibilityRole="switch" accessibilityLabel={b.name} accessibilityState={{ checked: b.on }} aria-checked={b.on} onPress={b.press} style={({ pressed }) => [styles.button, b.on && styles.on, pressed && styles.pressed]}>
-              <Text style={[styles.text, !b.on && styles.off]}>{b.name === 'Voice' && b.on && !play.heard ? 'No voice now' : b.on ? `${b.name} on` : `${b.name} off`}</Text>
-            </Pressable>
-          ))}
+          <Pressable accessibilityRole="switch" accessibilityLabel="Music" accessibilityState={{ checked: play.music }} aria-checked={play.music} onPress={play.toggleMusic} style={({ pressed }) => [styles.button, play.music && styles.on, pressed && styles.pressed]}>
+            <Text style={[styles.text, !play.music && styles.off]}>{play.music ? 'Music on' : 'Music off'}</Text>
+          </Pressable>
         </View>
         {children}
       </View>

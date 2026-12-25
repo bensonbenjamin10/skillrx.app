@@ -1,0 +1,2680 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "stillbirth-evaluation-care",
+    "title": "Stillbirth: diagnosis, birth, finding the cause and caring for the family",
+    "book": "williams-obstetrics-26e",
+    "chapter": 35,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 33
+      },
+      {
+        "segment": "practice",
+        "minutes": 30
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "IUFD",
+      "IUD of the fetus",
+      "Intrauterine fetal death",
+      "Fetal demise",
+      "Late fetal death",
+      "Macerated stillbirth",
+      "Spalding sign",
+      "Kleihauer test",
+      "Perinatal bereavement",
+      "Pregnancy after stillbirth"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "RCOG Green-top Guideline 55: Late intrauterine fetal death and stillbirth (2nd edition, 2024)",
+      "ACOG and SMFM Obstetric Care Consensus 10: Management of stillbirth (2020)",
+      "FIGO: Mifepristone and misoprostol dosing chart (2023)",
+      "MoHFW: Sentinel Stillbirth Surveillance System (2016)",
+      "India Newborn Action Plan (2014)",
+      "UN IGME stillbirth estimates (2023 data)",
+      "ACOG Committee Opinion 828 (2021)",
+      "Registration of Births and Deaths Act 1969 and State Rules"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-sb-scar",
+    "q-sb-test"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sb-what",
+      "level": 1,
+      "text": "What counts, how many and why",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sb-def",
+      "content": [
+        {
+          "text": "A stillbirth is a baby born with no sign of life: no breathing, heartbeat, cord pulsation or movement. What differs is the week from which it is counted. "
+        },
+        {
+          "text": "For comparing countries, WHO uses 28 weeks or more, or 1000 g or more if the week is unknown.",
+          "bold": true
+        },
+        {
+          "text": " Death before labour is antepartum; death after labour starts is intrapartum, and points straight at the care given in labour."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sb-cut",
+      "caption": "Where the line is drawn",
+      "rowHeaders": true,
+      "columns": [
+        "Who",
+        "Stillbirth means"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            [
+              {
+                "text": "WHO, international",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "28 weeks or more; or 1000 g, or 35 cm crown to heel"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-india",
+          "cells": [
+            [
+              {
+                "text": "India",
+                "bold": true
+              },
+              {
+                "text": " (sentinel surveillance, 2016)"
+              }
+            ],
+            [
+              {
+                "text": "Late fetal death as above is a stillbirth. "
+              },
+              {
+                "text": "Early fetal death",
+                "bold": true
+              },
+              {
+                "text": " (20 weeks, 500 g or 25 cm) is recorded too"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-us",
+          "cells": [
+            [
+              {
+                "text": "United States"
+              }
+            ],
+            [
+              {
+                "text": "20 weeks or more, or 350 g if the week is unknown; states vary"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-uk",
+          "cells": [
+            [
+              {
+                "text": "United Kingdom"
+              }
+            ],
+            [
+              {
+                "text": "24 completed weeks or more"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-fresh",
+      "content": [
+        {
+          "text": "Fresh or macerated?",
+          "bold": true
+        },
+        {
+          "text": " A fresh stillbirth has intact skin and usually died within 12 hours of birth, so it is taken as intrapartum. Maceration starts with skin slip after about 6 hours and goes on to peeling, dark red skin, loose joints and overlapping skull bones over days. It is a rough guide: a baby who died a day before labour can still look fresh."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sb-causes",
+      "caption": "Causes, and what suggests each",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Look for"
+      ],
+      "rows": [
+        {
+          "id": "r-plac",
+          "cells": [
+            [
+              {
+                "text": "Placenta",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Growth restriction, abruption, infarcts, pre-eclampsia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-obs",
+          "cells": [
+            [
+              {
+                "text": "Labour and obstetric events",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Obstruction, uterine rupture, cord prolapse, twins, very preterm labour, breech"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mat",
+          "cells": [
+            [
+              {
+                "text": "Mother",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Hypertension, diabetes, cholestasis, antiphospholipid syndrome, severe anaemia, lupus, high BMI"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            [
+              {
+                "text": "Infection",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Syphilis, malaria, ascending infection, cytomegalovirus, parvovirus, listeria"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gen",
+          "cells": [
+            [
+              {
+                "text": "Baby",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Aneuploidy, structural defects, single-gene disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bleed",
+          "cells": [
+            [
+              {
+                "text": "Blood",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Fetomaternal bleed, red cell antibodies, bleeding vasa praevia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cord",
+          "cells": [
+            [
+              {
+                "text": "Cord"
+              }
+            ],
+            [
+              {
+                "text": "True tight knot, strangulation, thrombosis; a loop round the neck alone is not proof"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-unk",
+          "cells": [
+            [
+              {
+                "text": "Unexplained",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "About 1 in 4 after a full search, far more without one"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sb-trap-cord",
+      "title": "Where people go wrong: blaming the cord",
+      "content": [
+        {
+          "text": "A loop round the neck is found in about 1 in 4 healthy births. Telling parents “the cord killed the baby” closes the search and may be untrue. "
+        },
+        {
+          "text": "Accept the cord as the cause only with signs of blocked flow",
+          "bold": true
+        },
+        {
+          "text": " (a clot, narrowing or grooving, or a congested end) and no other cause after the placenta and baby have been examined."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-sb-india",
+      "content": [
+        {
+          "text": "UN estimates put India’s rate at about "
+        },
+        {
+          "text": "12 per 1000 births in 2023",
+          "bold": true
+        },
+        {
+          "text": ", down 60% since 2000 but still among the largest numbers in the world. An ICMR analysis of 227,821 pregnancies (2019 to 2022) found 14.8 per 1000, with "
+        },
+        {
+          "text": "antepartum haemorrhage and hypertension",
+          "bold": true
+        },
+        {
+          "text": " the strongest medical risks. The India Newborn Action Plan aims for "
+        },
+        {
+          "text": "under 10 per 1000 by 2030",
+          "bold": true
+        },
+        {
+          "text": ", in every state. HMIS counts every stillbirth. Since 2016, sentinel medical colleges fill a review form for each one: history, labour record, baby, placenta, and a cause (infection, labour, fetal, cord, placenta, maternal or unknown). In Delhi’s seven sentinel hospitals about 3 in 4 deaths were before labour. A stillbirth sent out as “miscarriage” or “IUD, cause unknown” teaches nobody anything."
+        }
+      ],
+      "sources": [
+        "UN IGME stillbirth estimates (2023 data)",
+        "ICMR Stillbirth Pooled India Cohort (2026)",
+        "MoHFW Operational Guidelines: Sentinel Stillbirth Surveillance System (2016)",
+        "India Newborn Action Plan (2014)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sb-def-ask",
+      "questionId": "q-sb-def"
+    },
+    {
+      "type": "heading",
+      "id": "h-sb-first",
+      "level": 1,
+      "text": "Confirm, tell, and keep the mother safe",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sb-dx",
+      "content": [
+        {
+          "text": "She comes with no movement, or pain, or bleeding, or for a routine visit. "
+        },
+        {
+          "text": "Not hearing the heart on a hand Doppler or CTG proves nothing.",
+          "bold": true
+        },
+        {
+          "text": " The diagnosis is made by real-time ultrasound: a clear view of the chest with no heartbeat, watched for a few minutes, confirmed by a second trained person where there is one. Colour Doppler helps in obesity or with little liquor. Older X-ray signs still appear in exams: gas in the heart and great vessels (Robert sign, within about 12 hours) and overlapping skull bones (Spalding sign, after several days to a week). She may still feel the baby “move”; offer to repeat the scan."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sb-tell",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-sit",
+          "text": [
+            {
+              "text": "Sit down, in private, with someone she trusts.",
+              "bold": true
+            },
+            {
+              "text": " If she is alone, offer to call them before you go on."
+            }
+          ]
+        },
+        {
+          "id": "i-say",
+          "text": [
+            {
+              "text": "Say it plainly:",
+              "bold": true
+            },
+            {
+              "text": " “I am very sorry. Your baby has died.” Avoid “no cardiac activity”, “IUD” or “it”. Then stay silent."
+            }
+          ]
+        },
+        {
+          "id": "i-name",
+          "text": [
+            {
+              "text": "Use the baby’s name if there is one. Do not say “you are young, you will have another”."
+            }
+          ]
+        },
+        {
+          "id": "i-not",
+          "text": [
+            {
+              "text": "Tell her it was not her fault,",
+              "bold": true
+            },
+            {
+              "text": " and say what you do not yet know."
+            }
+          ]
+        },
+        {
+          "id": "i-next",
+          "text": [
+            {
+              "text": "Give the next step in small pieces, on paper, with one name and number to call."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-safe",
+      "content": [
+        {
+          "text": "Then look after her body, because the cause may be killing her too.",
+          "bold": true
+        },
+        {
+          "text": " Pulse, BP, temperature, bleeding, uterine tone. The three to rule out at once are "
+        },
+        {
+          "text": "abruption, pre-eclampsia and sepsis",
+          "bold": true
+        },
+        {
+          "text": ". Send blood count, group and cross-match, clotting with fibrinogen, creatinine, liver enzymes, glucose, CRP if febrile, and a Kleihauer test."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-dic",
+      "content": [
+        {
+          "text": "Clotting failure (DIC).",
+          "bold": true
+        },
+        {
+          "text": " It comes mainly from what caused the death: abruption, sepsis, severe pre-eclampsia. A retained dead baby can also cause it slowly. The RCOG quotes about 1 in 10 within 4 weeks of death, and more after that. Fibrinogen falls first, and 2 to 3 g/L is already low in late pregnancy. Check clotting before any epidural, and twice a week if she waits. If it fails, replace fibrinogen to above 2 g/L and empty the uterus by the vagina."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-kb",
+      "content": [
+        {
+          "text": "Kleihauer for every woman, before birth.",
+          "bold": true
+        },
+        {
+          "text": " A silent bleed from baby to mother explains about 1 in 20 stillbirths, and it happens in RhD-positive women too. Take it at diagnosis, since the cells clear and labour adds its own. An RhD-negative woman with no antibodies gets "
+        },
+        {
+          "text": "anti-D 300 micrograms straight away",
+          "bold": true
+        },
+        {
+          "text": ", without waiting for the birth: the bleed may be days old. Add more if the count is large, and repeat the test at 48 hours."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sb-img",
+      "kind": "micrograph",
+      "asset": {
+        "sha256": "675c129738f93e56b0707ddf179b8347e3d1bd6ea8e451b5efa07879df5d6357",
+        "width": 733,
+        "height": 728
+      },
+      "alt": "Round microscope field of a blood film. Most cells are pale outlines, close together like tiles. About a dozen cells scattered among them are filled and dark blue.",
+      "caption": "Kleihauer (acid elution) film of a mother’s blood. Acid washes out her haemoglobin and leaves ghosts; fetal haemoglobin resists it, so the dark cells are the baby’s. This many means a large bleed.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Acid elution film showing fetal red cells in maternal blood (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318023/",
+        "licence": "cc-by-4.0",
+        "credit": "Micrograph: Diagnostics 2022;12(7):1646, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-sb-kb-ask",
+      "questionId": "q-sb-kb"
+    },
+    {
+      "type": "heading",
+      "id": "h-sb-birth",
+      "level": 1,
+      "text": "Birth: by week and by scar",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-sb-when",
+      "content": [
+        {
+          "text": "There is no rush if she is well, and no reason to make her wait.",
+          "bold": true
+        },
+        {
+          "text": " Start at once for abruption, sepsis, severe pre-eclampsia, ruptured membranes or bleeding. Otherwise she may go home for a day or two and come back; some women need that. A Swedish study found more lasting anxiety when labour began over 24 hours after the diagnosis. Waiting for natural labour works for about 9 in 10 within 3 weeks, at the price of DIC risk and a baby whose appearance and autopsy both suffer."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-mode",
+      "content": [
+        {
+          "text": "Vaginal birth is right for most.",
+          "bold": true
+        },
+        {
+          "text": " With induction about 9 in 10 give birth vaginally within 24 hours. Caesarean brings no gain to the baby and puts a scar in her next pregnancy. Keep it for major praevia, a scar that makes labour unsafe, obstructed labour, or a mother who is bleeding and cannot wait. If she asks for one, listen to why; explain the cost, then decide together. Do not refuse in one word."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sb-dose",
+      "caption": "Inducing after fetal death, unscarred uterus",
+      "rowHeaders": true,
+      "columns": [
+        "Week",
+        "FIGO (2023)",
+        "RCOG (2024)",
+        "ACOG and SMFM (2020)"
+      ],
+      "rows": [
+        {
+          "id": "r-mife",
+          "cells": [
+            [
+              {
+                "text": "First"
+              }
+            ],
+            [
+              {
+                "text": "Mifepristone 200 mg by mouth,",
+                "bold": true
+              },
+              {
+                "text": " misoprostol 1 to 2 days later"
+              }
+            ],
+            [
+              {
+                "text": "The same"
+              }
+            ],
+            [
+              {
+                "text": "Mifepristone may be added"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-26",
+          "cells": [
+            [
+              {
+                "text": "Up to 24 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Misoprostol "
+              },
+              {
+                "text": "400 micrograms",
+                "bold": true
+              },
+              {
+                "text": " vaginal, sublingual or buccal every 3 hours"
+              }
+            ],
+            [
+              {
+                "text": "200 micrograms every 4 to 6 hours, up to 26 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Before 28 weeks: 400 to 600 micrograms vaginally every 3 to 6 hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-27",
+          "cells": [
+            [
+              {
+                "text": "25 to 27 weeks"
+              }
+            ],
+            [
+              {
+                "text": "200 micrograms",
+                "bold": true
+              },
+              {
+                "text": " every 4 hours"
+              }
+            ],
+            [
+              {
+                "text": "200 to 26 weeks; then 100 every 4 hours at 27 to 28"
+              }
+            ],
+            [
+              {
+                "text": "As above"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-28",
+          "cells": [
+            [
+              {
+                "text": "28 weeks or more"
+              }
+            ],
+            [
+              {
+                "text": "25 to 50 micrograms",
+                "bold": true
+              },
+              {
+                "text": " vaginally every 4 hours, or 50 to 100 by mouth every 2 hours"
+              }
+            ],
+            [
+              {
+                "text": "25 micrograms vaginally every 6 hours, or 25 by mouth every 2 hours"
+              }
+            ],
+            [
+              {
+                "text": "As for a living baby: misoprostol 25, balloon, oxytocin"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sb-dose-pearl",
+      "content": [
+        {
+          "text": "The bigger the uterus, the smaller the dose.",
+          "bold": true
+        },
+        {
+          "text": " FIGO: 400, then 200 from 25 weeks, then 25 to 50 from 28. The RCOG starts lower (200, 100, 25) and WHO gives 400 every 4 to 6 hours in the second trimester, so use one chart and do not mix them. Mifepristone first shortens the labour. If an emergency will not let you wait for it, start misoprostol without it."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sb-algo",
+      "title": "Fetal death confirmed: planning birth",
+      "nodes": [
+        {
+          "id": "n-sick",
+          "text": "Abruption, sepsis, severe pre-eclampsia, bleeding or clotting failure?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Resuscitate, correct clotting, and start birth now. Vaginal is safest unless she is bleeding faster than you can replace."
+            },
+            {
+              "label": "No",
+              "to": "n-block"
+            }
+          ]
+        },
+        {
+          "id": "n-block",
+          "text": "Major praevia, classical or T-shaped scar, or previous rupture?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Senior decision; usually planned caesarean, except in early weeks when smaller procedures may do."
+            },
+            {
+              "label": "No",
+              "to": "n-scar"
+            }
+          ]
+        },
+        {
+          "id": "n-scar",
+          "text": "A low transverse caesarean scar?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Mifepristone, then misoprostol at the dose for the week."
+            },
+            {
+              "label": "One",
+              "to": "n-scarweek"
+            },
+            {
+              "label": "Two or more",
+              "outcome": "Safety of induction is not known. Senior talk: balloon and careful oxytocin, or caesarean."
+            }
+          ]
+        },
+        {
+          "id": "n-scarweek",
+          "text": "Weeks?",
+          "branches": [
+            {
+              "label": "Under 28",
+              "outcome": "Mifepristone, then misoprostol at the dose for the week, in hospital (FIGO 2023). The RCOG backs this only to 26 weeks."
+            },
+            {
+              "label": "28 or more",
+              "outcome": "Mifepristone, then balloon, amniotomy and low-dose oxytocin. No misoprostol (FIGO 2023)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sb-trap-scar",
+      "title": "Where people go wrong: “the baby is dead, so give more misoprostol”",
+      "content": [
+        {
+          "text": "The baby can no longer be harmed. "
+        },
+        {
+          "text": "The mother can.",
+          "bold": true
+        },
+        {
+          "text": " Second-trimester doses can rupture a uterus at 34 weeks, and from 28 weeks a scar should have no misoprostol at all. With no fetal heart to warn you, watch the mother: a pulse that climbs, pain between contractions, bleeding, blood in the urine, contractions that stop, a head that rises. Keep one-to-one care and a pulse chart through the whole labour."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sb-labour",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-place",
+          "text": [
+            {
+              "text": "A room away from crying babies,",
+              "bold": true
+            },
+            {
+              "text": " with her companion, and staff who know."
+            }
+          ]
+        },
+        {
+          "id": "i-pain",
+          "text": [
+            {
+              "text": "Any pain relief she wants:",
+              "bold": true
+            },
+            {
+              "text": " opioid by injection or pump, or an epidural once clotting is known to be normal. There is no baby to protect from the drugs."
+            }
+          ]
+        },
+        {
+          "id": "i-abx",
+          "text": [
+            {
+              "text": "Antibiotics only for infection",
+              "bold": true
+            },
+            {
+              "text": " (fever, offensive liquor), and broad ones. None for group B streptococcus alone."
+            }
+          ]
+        },
+        {
+          "id": "i-mem",
+          "text": [
+            {
+              "text": "Leave the membranes until labour is established, to limit infection."
+            }
+          ]
+        },
+        {
+          "id": "i-size",
+          "text": [
+            {
+              "text": "A macerated baby can have dystocia from ascites; pull gently. Expect a retained placenta before 28 weeks."
+            }
+          ]
+        },
+        {
+          "id": "i-pph",
+          "text": [
+            {
+              "text": "Active third stage and full readiness for PPH, which is commoner after abruption and long labour."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sb-scar-ask",
+      "questionId": "q-sb-scar"
+    },
+    {
+      "type": "question",
+      "id": "b-sb-dose-ask",
+      "questionId": "q-sb-dose"
+    },
+    {
+      "type": "heading",
+      "id": "h-sb-why",
+      "level": 1,
+      "text": "Finding out why",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sb-value",
+      "content": [
+        {
+          "text": "Most parents want to know why, and the answer changes the next pregnancy. In a US network that studied 512 stillbirths, a probable cause was found in about 6 in 10, and a probable or possible one in about 3 in 4. "
+        },
+        {
+          "text": "The placenta gave the most.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sb-yield",
+      "caption": "How often each test helped (US network, 512 stillbirths)",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Useful in",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-plac",
+          "cells": [
+            [
+              {
+                "text": "Placenta, cord and membranes: histology",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "65%",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Every time, even if autopsy is declined. Send it fresh or in formalin as your laboratory asks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pm",
+          "cells": [
+            [
+              {
+                "text": "Autopsy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "42%"
+              }
+            ],
+            [
+              {
+                "text": "Offer to all. If declined: outside examination, photographs, X-ray, MRI, or needle samples"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gen",
+          "cells": [
+            [
+              {
+                "text": "Genetic test",
+                "bold": true
+              },
+              {
+                "text": " (microarray)"
+              }
+            ],
+            [
+              {
+                "text": "12%"
+              }
+            ],
+            [
+              {
+                "text": "Amniotic fluid before birth grows best; or a piece of cord or placenta in saline. "
+              },
+              {
+                "text": "Never formalin",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-apl",
+          "cells": [
+            [
+              {
+                "text": "Antiphospholipid antibodies"
+              }
+            ],
+            [
+              {
+                "text": "11%"
+              }
+            ],
+            [
+              {
+                "text": "Repeat after 12 weeks if positive"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-kb",
+          "cells": [
+            [
+              {
+                "text": "Kleihauer"
+              }
+            ],
+            [
+              {
+                "text": "6%"
+              }
+            ],
+            [
+              {
+                "text": "Before birth"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-glu",
+          "cells": [
+            [
+              {
+                "text": "Glucose, HbA1c"
+              }
+            ],
+            [
+              {
+                "text": "2%"
+              }
+            ],
+            [
+              {
+                "text": "More where diabetes is common, as in India"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            [
+              {
+                "text": "Syphilis, parvovirus"
+              }
+            ],
+            [
+              {
+                "text": "Under 1%"
+              }
+            ],
+            [
+              {
+                "text": "US figure. "
+              },
+              {
+                "text": "Test syphilis in every case in India,",
+                "bold": true
+              },
+              {
+                "text": " even if negative at booking"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sb-clue",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-hyd",
+          "text": [
+            {
+              "text": "Hydrops:",
+              "bold": true
+            },
+            {
+              "text": " red cell antibodies, parvovirus, thalassaemia, anti-Ro."
+            }
+          ]
+        },
+        {
+          "id": "i-fgr",
+          "text": [
+            {
+              "text": "Small baby or placental infarcts:",
+              "bold": true
+            },
+            {
+              "text": " antiphospholipid antibodies, BP, kidney tests."
+            }
+          ]
+        },
+        {
+          "id": "i-fev",
+          "text": [
+            {
+              "text": "Fever or bad-smelling liquor:",
+              "bold": true
+            },
+            {
+              "text": " blood, urine and vaginal cultures; swabs of baby and placenta."
+            }
+          ]
+        },
+        {
+          "id": "i-itch",
+          "text": [
+            {
+              "text": "Itching:",
+              "bold": true
+            },
+            {
+              "text": " bile acids and liver enzymes."
+            }
+          ]
+        },
+        {
+          "id": "i-trav",
+          "text": [
+            {
+              "text": "Fever in a malaria area:",
+              "bold": true
+            },
+            {
+              "text": " film and rapid test."
+            }
+          ]
+        },
+        {
+          "id": "i-bleedhead",
+          "text": [
+            {
+              "text": "Bleed in the baby’s brain:",
+              "bold": true
+            },
+            {
+              "text": " platelet antibodies."
+            }
+          ]
+        },
+        {
+          "id": "i-no",
+          "text": [
+            {
+              "text": "Do not send:",
+              "bold": true
+            },
+            {
+              "text": " inherited thrombophilia or a blind TORCH panel. Weak links, false alarms, no change in care."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-exam",
+      "content": [
+        {
+          "text": "Examine the baby yourself, within the hour,",
+          "bold": true
+        },
+        {
+          "text": " with the parents’ agreement. Weigh, measure length and head, and plot them. Look at the face, palate, ears, spine, hands, genitalia and anus, skin and degree of maceration. Look at the cord: length, insertion, vessels, knots, clots. Weigh the placenta and look for clot and infarcts. Write what you see and not what you conclude. This costs nothing, and in most Indian hospitals it is the only autopsy the baby will have."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-consent",
+      "content": [
+        {
+          "text": "Asking for an autopsy.",
+          "bold": true
+        },
+        {
+          "text": " A senior person who knows the procedure asks, unhurried, after the first shock. Say what it may answer, that the baby is treated with respect, that the face is not touched, how long it takes, and that the answer may still be “not found”. Families who refuse at first may agree to a limited one. Never press."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sb-test-ask",
+      "questionId": "q-sb-test"
+    },
+    {
+      "type": "heading",
+      "id": "h-sb-after",
+      "level": 1,
+      "text": "Grief, milk, the law and the next pregnancy",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-sb-grief",
+      "content": [
+        {
+          "text": "Offer; do not decide for her.",
+          "bold": true
+        },
+        {
+          "text": " Offer to see, hold, wash and dress the baby, more than once, and tell her first what he or she will look like. Most who do are glad; those who choose not to must not be pushed. Offer a photograph, hand and foot prints, a lock of hair, a name, and prayers. In many families others hide the baby “to protect her”, so ask her directly and alone. Include the father. Do not put her in the postnatal ward beside newborns. Bereaved parents have more depression, anxiety and post-traumatic stress; screen at 2 and 6 weeks."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-milk",
+      "content": [
+        {
+          "text": "Milk comes in on day 2 to 4 and nobody warned her.",
+          "bold": true
+        },
+        {
+          "text": " Tell her before she goes home. A firm bra, ice and ibuprofen are enough for most, though about a third have severe pain. If she wants a drug: "
+        },
+        {
+          "text": "cabergoline 1 mg by mouth once,",
+          "bold": true
+        },
+        {
+          "text": " on the first day. "
+        },
+        {
+          "text": "Not with pre-eclampsia, any high BP, or past puerperal psychosis.",
+          "bold": true
+        },
+        {
+          "text": " Some women want to donate milk; ask."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sb-home",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-vte",
+          "text": [
+            {
+              "text": "Clot risk is up to six times higher",
+              "bold": true
+            },
+            {
+              "text": " than after a live birth: score her and give heparin if she qualifies, once bleeding and clotting are safe."
+            }
+          ]
+        },
+        {
+          "id": "i-antid",
+          "text": [
+            {
+              "text": "Anti-D given and recorded."
+            }
+          ]
+        },
+        {
+          "id": "i-contra",
+          "text": [
+            {
+              "text": "Contraception:",
+              "bold": true
+            },
+            {
+              "text": " she needs it from 3 weeks, because ovulation can return in the fourth week when she does not breastfeed."
+            }
+          ]
+        },
+        {
+          "id": "i-tell",
+          "text": [
+            {
+              "text": "Cancel the scans, vaccine calls and reminders that will otherwise reach her."
+            }
+          ]
+        },
+        {
+          "id": "i-paper",
+          "text": [
+            {
+              "text": "Papers:",
+              "bold": true
+            },
+            {
+              "text": " in India a stillbirth is reported to the registrar on Form 3 within 21 days. The hospital does this for births in hospital. Tell the family what paper they will get, and from whom."
+            }
+          ]
+        },
+        {
+          "id": "i-leave",
+          "text": [
+            {
+              "text": "Leave:",
+              "bold": true
+            },
+            {
+              "text": " under the Code on Social Security 2020 (in force since November 2025, replacing the 1961 Act) “child” includes a stillborn child, so an eligible worker keeps her maternity leave. Loss up to 26 weeks counts as miscarriage: 6 weeks of paid leave. Central government staff get 60 days of special leave after a stillbirth at 28 weeks or more (DoPT, 2022)."
+            }
+          ]
+        },
+        {
+          "id": "i-date",
+          "text": [
+            {
+              "text": "A visit at 6 to 12 weeks with the results, with the person who was there, not in the antenatal clinic."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sb-trap-milk",
+      "title": "Where people go wrong: cabergoline for the woman who had pre-eclampsia",
+      "content": [
+        {
+          "text": "Pre-eclampsia is a common cause of stillbirth, so the woman most likely to be offered cabergoline is the one who should not have it. Dopamine agonists can raise BP and have been linked to stroke after birth. "
+        },
+        {
+          "text": "Check the BP chart before you write it.",
+          "bold": true
+        },
+        {
+          "text": " For her use a firm bra, ice and pain relief, choosing the drugs by her BP, kidneys and platelets."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sb-risk",
+      "content": [
+        {
+          "text": "“Will it happen again?”",
+          "bold": true
+        },
+        {
+          "text": " After one stillbirth the odds are about five times higher than in other women, but the absolute risk stays low: most have a living baby. The figure for her depends on the cause. Placental disease, abruption, diabetes and preterm loss recur most. Cord accidents and most aneuploidies seldom do."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sb-milk-ask",
+      "questionId": "q-sb-milk"
+    },
+    {
+      "type": "table",
+      "id": "b-sb-next",
+      "caption": "The next pregnancy",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "What"
+      ],
+      "rows": [
+        {
+          "id": "r-pre",
+          "cells": [
+            [
+              {
+                "text": "Before",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Review the results. Control BP and sugar, treat syphilis and anaemia, stop tobacco, lower BMI, folic acid. Conceiving at 6 to 12 months did not worsen outcomes in a large cohort; the right time is when she is ready"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-early",
+          "cells": [
+            [
+              {
+                "text": "First trimester",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Dating scan, BP, glucose, antiphospholipid antibodies if not done. "
+              },
+              {
+                "text": "Aspirin 150 mg at night before 16 weeks",
+                "bold": true
+              },
+              {
+                "text": " if the loss was placental or unexplained"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mid",
+          "cells": [
+            [
+              {
+                "text": "Middle"
+              }
+            ],
+            [
+              {
+                "text": "Anomaly scan, uterine artery Doppler, glucose test at 24 to 28 weeks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            [
+              {
+                "text": "From 26 to 28 weeks",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Growth, liquor and umbilical Doppler every 3 to 4 weeks. Heart rate tests or biophysical profile from 32 weeks, or 1 to 2 weeks before the week of the loss"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-birth",
+          "cells": [
+            [
+              {
+                "text": "Birth",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Offer birth by 39 weeks.",
+                "bold": true
+              },
+              {
+                "text": " At 37 to 38 weeks for a medical reason, or for severe anxiety after a talk about the baby’s lungs and learning. Not before 37 for the history alone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            [
+              {
+                "text": "Not helpful"
+              }
+            ],
+            [
+              {
+                "text": "Heparin without antiphospholipid syndrome or a clot; bed rest"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sb-next-pearl",
+      "content": [
+        {
+          "text": "Give her one named doctor, a number to call at night, and a visit in the week she lost the last baby. "
+        },
+        {
+          "text": "Anxiety is a clinical finding in this pregnancy, and extra visits are treatment.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-sb-next-ask",
+      "questionId": "q-sb-next"
+    },
+    {
+      "type": "summary",
+      "id": "b-sb-sum",
+      "points": [
+        {
+          "id": "p-def",
+          "text": [
+            {
+              "text": "Stillbirth for comparison: 28 weeks or 1000 g. India: about 12 per 1000; the aim is under 10 by 2030."
+            }
+          ]
+        },
+        {
+          "id": "p-dx",
+          "text": [
+            {
+              "text": "Diagnose by real-time scan. Rule out abruption, pre-eclampsia and sepsis. Check fibrinogen."
+            }
+          ]
+        },
+        {
+          "id": "p-kb",
+          "text": [
+            {
+              "text": "Kleihauer for everyone before birth; anti-D at once if RhD-negative."
+            }
+          ]
+        },
+        {
+          "id": "p-birth",
+          "text": [
+            {
+              "text": "Vaginal birth for most: mifepristone, then misoprostol 400, 200, 25 to 50 as weeks rise (FIGO 2023)."
+            }
+          ]
+        },
+        {
+          "id": "p-scar",
+          "text": [
+            {
+              "text": "Scar at 28 weeks or more: balloon and careful oxytocin, no misoprostol."
+            }
+          ]
+        },
+        {
+          "id": "p-why",
+          "text": [
+            {
+              "text": "Placenta always; then autopsy, microarray, antiphospholipid antibodies, syphilis and HbA1c."
+            }
+          ]
+        },
+        {
+          "id": "p-milk",
+          "text": [
+            {
+              "text": "Cabergoline 1 mg once, never with high BP."
+            }
+          ]
+        },
+        {
+          "id": "p-next",
+          "text": [
+            {
+              "text": "Next time: aspirin, growth scans, tests from 32 weeks, birth by 39."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sb-def",
+      "stem": [
+        {
+          "text": "A baby is born with no sign of life. The mother has no scan and no sure dates. Birth weight is 1150 g, length 37 cm, and the skin is peeling. How is this recorded under India’s surveillance definitions?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Miscarriage"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Early fetal death"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Late fetal death (stillbirth), antepartum"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Intrapartum stillbirth"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Small dead babies are often written up this way. By weight and length this baby is well past the line."
+            }
+          ],
+          "B": [
+            {
+              "text": "That is 500 g, 20 weeks or 25 cm up to the stillbirth line. This baby is over 1000 g."
+            }
+          ],
+          "D": [
+            {
+              "text": "Many deaths in district hospitals are. The peeling skin says death came well before labour."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "With no dates, 1000 g or 35 cm stands in for 28 weeks. Peeling skin is maceration, so the baby died before labour. Record it in HMIS and complete the review form."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "28 weeks, 1000 g, 35 cm."
+            }
+          ],
+          [
+            {
+              "text": "Peeling: before labour. Intact: look at the labour record."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Hides a stillbirth."
+            }
+          ],
+          "B": [
+            {
+              "text": "Wrong group."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "That needs fresh skin."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "MoHFW Operational Guidelines: Sentinel Stillbirth Surveillance System (2016)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "definition",
+        "stillbirth"
+      ],
+      "teaches": [
+        "b-sb-cut",
+        "b-sb-fresh"
+      ]
+    },
+    {
+      "id": "q-sb-kb",
+      "stem": [
+        {
+          "text": "A healthy O RhD-positive woman comes at 35 weeks with no movements for 2 days. Scan confirms fetal death. The baby is normally grown, with no bleeding or abruption. When should a Kleihauer test be done?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Not needed: she is RhD-positive"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Now, before labour starts"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "After birth, on cord blood"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "At the 6-week visit"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "We link the test with anti-D dosing. It is also a test for the cause of death."
+            }
+          ],
+          "C": [
+            {
+              "text": "Cord blood is the baby’s. The question is how much of it reached the mother."
+            }
+          ],
+          "D": [
+            {
+              "text": "The other results are discussed then. By then the fetal cells have gone."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "A large silent fetomaternal bleed kills some normally grown babies whatever the mother’s RhD type. Labour adds fetal cells and time clears them, so take the sample at diagnosis."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Two jobs: find the cause, dose the anti-D."
+            }
+          ],
+          [
+            {
+              "text": "Before birth, for everyone."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Misses a silent bleed."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Wrong sample."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too late."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 55: Late intrauterine fetal death and stillbirth (2nd edition, 2024)"
+          },
+          {
+            "source": "ACOG and SMFM Obstetric Care Consensus 10: Management of stillbirth (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Kleihauer",
+        "fetomaternal haemorrhage"
+      ],
+      "teaches": [
+        "b-sb-kb"
+      ]
+    },
+    {
+      "id": "q-sb-scar",
+      "stem": [
+        {
+          "text": "A woman with one low transverse caesarean has a fetal death at 34 weeks. She is well, BP and clotting are normal, and the cervix is closed. She wants to avoid another operation. Which plan is best?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Misoprostol 200 micrograms every 4 hours"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Repeat caesarean tomorrow"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Wait for natural labour for up to 6 weeks"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Mifepristone, then balloon, amniotomy and low-dose oxytocin"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It is a second-trimester dose. At 34 weeks, with a scar, it risks rupture."
+            }
+          ],
+          "B": [
+            {
+              "text": "Quick, and it ends the ordeal. It gives her a second scar for no gain to the baby."
+            }
+          ],
+          "C": [
+            {
+              "text": "Many do labour within 3 weeks. The risk of clotting failure climbs, and so does the distress."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "From 28 weeks FIGO advises no misoprostol on a scar, and the RCOG finds no safe dose after 26. Mifepristone and a balloon ripen the cervix with less overactivity. In one series 41 of 45 women with a scar gave birth vaginally after induction, but 2 uteri ruptured, so tell her the risk. Watch the mother’s pulse and pain, as there is no fetal heart to warn of rupture."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Scar and 28 weeks or more: balloon."
+            }
+          ],
+          [
+            {
+              "text": "The mother is now the monitor."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Dangerous."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not needed if she is well."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too long."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 55: Late intrauterine fetal death and stillbirth (2nd edition, 2024)"
+          },
+          {
+            "source": "FIGO: Mifepristone and misoprostol dosing chart (2023)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "induction",
+        "previous caesarean"
+      ],
+      "teaches": [
+        "b-sb-algo",
+        "b-sb-trap-scar"
+      ]
+    },
+    {
+      "id": "q-sb-dose",
+      "stem": [
+        {
+          "text": "Fetal death at 24 weeks, no scar, mother well. She took mifepristone 200 mg yesterday. By the FIGO chart of 2023, what misoprostol dose follows?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "400 micrograms every 3 hours"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "25 micrograms every 6 hours"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "800 micrograms every 3 hours"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "100 micrograms every 4 hours"
+            }
+          ]
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": [
+            {
+              "text": "This is a dose for 28 weeks or more. At 24 weeks the uterus is less sensitive and labour would drag."
+            }
+          ],
+          "C": [
+            {
+              "text": "800 micrograms belongs to the first trimester."
+            }
+          ],
+          "D": [
+            {
+              "text": "The RCOG uses this at 27 to 28 weeks. At 24 weeks it is too little on any chart."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "FIGO (2023) gives 400 micrograms every 3 hours by vagina, cheek or tongue to 24 weeks, 200 every 4 hours at 25 to 27, and 25 to 50 vaginally every 4 hours from 28. The RCOG (2024) still uses 200 every 4 to 6 hours to 26 weeks. ACOG and SMFM accept 400 to 600 every 3 to 6 hours before 28. Know which chart your unit uses."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "FIGO: 400, 200, 25 to 50."
+            }
+          ],
+          [
+            {
+              "text": "Bigger uterus, smaller dose."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "B": [
+            {
+              "text": "Too small."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too much."
+            }
+          ],
+          "D": [
+            {
+              "text": "Too small at 24 weeks."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "FIGO: Mifepristone and misoprostol dosing chart (2023)"
+          },
+          {
+            "source": "RCOG Green-top Guideline 55: Late intrauterine fetal death and stillbirth (2nd edition, 2024)"
+          },
+          {
+            "source": "ACOG and SMFM Obstetric Care Consensus 10: Management of stillbirth (2020)"
+          }
+        ]
+      },
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Three numbers",
+          "body": [
+            {
+              "text": "400, 200, then 25 to 50. The dose falls as the weeks rise."
+            }
+          ]
+        },
+        {
+          "kind": "concept",
+          "title": "Why",
+          "body": [
+            {
+              "text": "The uterus grows more sensitive to prostaglandin as pregnancy goes on."
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "title": "The two borders",
+          "body": [
+            {
+              "text": "25 weeks and 28 weeks. In between, 200."
+            }
+          ]
+        },
+        {
+          "kind": "recap",
+          "title": "Scar?",
+          "body": [
+            {
+              "text": "Under 28 weeks the same doses can be used in hospital. From 28, a balloon and no misoprostol."
+            }
+          ]
+        }
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "misoprostol",
+        "induction"
+      ],
+      "teaches": [
+        "b-sb-dose",
+        "b-sb-dose-pearl"
+      ]
+    },
+    {
+      "id": "q-sb-test",
+      "stem": [
+        {
+          "text": "Parents of a stillborn baby at 33 weeks refuse autopsy and want to go home. Which one examination is most likely to show the cause?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Chromosome test on a skin sample"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Inherited thrombophilia screen"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Histology of the placenta, cord and membranes"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "A TORCH antibody panel"
+            }
+          ]
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Genetics seems the modern answer. It helped in about 12%, and skin often fails to grow."
+            }
+          ],
+          "B": [
+            {
+              "text": "It was once routine. The link is weak and the result would not change care."
+            }
+          ],
+          "D": [
+            {
+              "text": "A familiar request form. Old IgG is common and rarely explains the death."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "In the US network study the placenta helped in about 65%, against 42% for autopsy. It needs no incision on the baby and most families agree. Add microarray from the cord, antiphospholipid antibodies, syphilis, HbA1c and Kleihauer."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Never let the placenta go in the bin."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Useful, lower yield."
+            }
+          ],
+          "B": [
+            {
+              "text": "Not advised."
+            }
+          ],
+          "C": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "D": [
+            {
+              "text": "Poor test without clues."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Stillbirth Collaborative Research Network: usefulness of tests (2017)"
+          },
+          {
+            "source": "RCOG Green-top Guideline 55: Late intrauterine fetal death and stillbirth (2nd edition, 2024)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "stillbirth evaluation",
+        "placenta"
+      ],
+      "teaches": [
+        "b-sb-yield",
+        "b-sb-value"
+      ]
+    },
+    {
+      "id": "q-sb-milk",
+      "stem": [
+        {
+          "text": "Two days after a stillbirth at 32 weeks from abruption with severe pre-eclampsia, a woman’s breasts are full and painful. BP is 148/94 on nifedipine. She asks for a tablet to stop the milk. What do you advise?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Cabergoline 1 mg once"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Firm bra, ice, simple pain relief, and no emptying beyond comfort"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Bromocriptine 2.5 mg twice daily"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Oestrogen tablets"
+            }
+          ]
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "It works and is the usual choice. Raised BP is the reason not to use it."
+            }
+          ],
+          "C": [
+            {
+              "text": "It is the same class with more strokes and fits reported."
+            }
+          ],
+          "D": [
+            {
+              "text": "They were used in the past. They cause clots, and her clot risk is already high."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Dopamine agonists can raise BP and should be avoided with pre-eclampsia or postpartum hypertension. Simple measures settle it in days. Choose a pain drug that suits her kidneys and platelets."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Look at the BP before the prolactin."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Risk of hypertension and stroke."
+            }
+          ],
+          "B": [
+            {
+              "text": "Correct."
+            }
+          ],
+          "C": [
+            {
+              "text": "Worse choice."
+            }
+          ],
+          "D": [
+            {
+              "text": "Never."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 55: Late intrauterine fetal death and stillbirth (2nd edition, 2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "lactation suppression",
+        "pre-eclampsia"
+      ],
+      "teaches": [
+        "b-sb-milk",
+        "b-sb-trap-milk"
+      ]
+    },
+    {
+      "id": "q-sb-next",
+      "stem": [
+        {
+          "text": "A woman whose baby died at 37 weeks, with small size and placental infarcts, is 8 weeks pregnant. BP, glucose and antiphospholipid antibodies are normal. Which plan is best?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "Heparin injections to term"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Routine care, as the tests were normal"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Caesarean at 35 weeks"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Aspirin at night before 16 weeks, growth scans from 26 to 28 weeks, tests from 32 weeks, birth by 39"
+            }
+          ]
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": [
+            {
+              "text": "Infarcts look like clots, so it seems logical. Trials show no benefit without antiphospholipid syndrome."
+            }
+          ],
+          "B": [
+            {
+              "text": "Normal blood tests are good news. The placenta was not normal, and that recurs."
+            }
+          ],
+          "C": [
+            {
+              "text": "She will want this baby out early. Prematurity would then be the main danger."
+            }
+          ]
+        },
+        "whyRight": [
+          {
+            "text": "Placental disease recurs. Aspirin lowers the risk, growth and Doppler scans find a failing placenta, and birth by 39 weeks removes the last weeks of risk. Move earlier if growth or Doppler is abnormal."
+          }
+        ],
+        "memoryCues": [
+          [
+            {
+              "text": "Aspirin, scans, tests, 39."
+            }
+          ]
+        ],
+        "allOptions": {
+          "A": [
+            {
+              "text": "Not helpful."
+            }
+          ],
+          "B": [
+            {
+              "text": "Misses the risk."
+            }
+          ],
+          "C": [
+            {
+              "text": "Too early without another reason."
+            }
+          ],
+          "D": [
+            {
+              "text": "Correct."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 55: Late intrauterine fetal death and stillbirth (2nd edition, 2024)"
+          },
+          {
+            "source": "ACOG and SMFM Obstetric Care Consensus 10: Management of stillbirth (2020)"
+          },
+          {
+            "source": "ACOG Committee Opinion 828 (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "previous stillbirth",
+        "prevention"
+      ],
+      "teaches": [
+        "b-sb-next",
+        "b-sb-risk"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sb-who",
+      "front": [
+        {
+          "text": "WHO line for stillbirth in international comparison?"
+        }
+      ],
+      "back": [
+        {
+          "text": "28 weeks or more, or 1000 g."
+        }
+      ],
+      "sourceBlockId": "b-sb-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-early",
+      "front": [
+        {
+          "text": "India: early fetal death?"
+        }
+      ],
+      "back": [
+        {
+          "text": "20 weeks, 500 g or 25 cm, up to the stillbirth line."
+        }
+      ],
+      "sourceBlockId": "b-sb-cut",
+      "kind": "manual",
+      "sourcePart": "r-india"
+    },
+    {
+      "id": "c-sb-inap",
+      "front": [
+        {
+          "text": "India Newborn Action Plan target for stillbirth?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Under 10 per 1000 births by 2030."
+        }
+      ],
+      "sourceBlockId": "b-sb-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-mac",
+      "front": [
+        {
+          "text": "When does skin slip begin after fetal death?"
+        }
+      ],
+      "back": [
+        {
+          "text": "After about 6 hours."
+        }
+      ],
+      "sourceBlockId": "b-sb-fresh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-spald",
+      "front": [
+        {
+          "text": "Spalding sign?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Overlapping skull bones, days after fetal death."
+        }
+      ],
+      "sourceBlockId": "b-sb-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-three",
+      "front": [
+        {
+          "text": "Fetal death: three maternal emergencies to exclude?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Abruption, pre-eclampsia, sepsis."
+        }
+      ],
+      "sourceBlockId": "b-sb-safe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-dic",
+      "front": [
+        {
+          "text": "Clotting failure with a retained dead baby?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About 1 in 10 within 4 weeks, more after that."
+        }
+      ],
+      "sourceBlockId": "b-sb-dic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-kb",
+      "front": [
+        {
+          "text": "Kleihauer after fetal death: who and when?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Every woman, before birth."
+        }
+      ],
+      "sourceBlockId": "b-sb-kb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-200",
+      "front": [
+        {
+          "text": "Misoprostol after fetal death: doses by week (FIGO 2023)?"
+        }
+      ],
+      "back": [
+        {
+          "text": "400 micrograms every 3 hours to 24 weeks, 200 every 4 hours at 25 to 27, 25 to 50 vaginally every 4 hours from 28."
+        }
+      ],
+      "sourceBlockId": "b-sb-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-scar",
+      "front": [
+        {
+          "text": "One low scar, fetal death at 34 weeks?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Mifepristone, balloon, low-dose oxytocin. No misoprostol from 28 weeks."
+        }
+      ],
+      "sourceBlockId": "b-sb-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-rup",
+      "front": [
+        {
+          "text": "No fetal heart to watch: signs of rupture?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Rising pulse, pain between contractions, bleeding, blood in urine, high head."
+        }
+      ],
+      "sourceBlockId": "b-sb-trap-scar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-plac",
+      "front": [
+        {
+          "text": "Most useful test after stillbirth?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Placental histology (about 65%)."
+        }
+      ],
+      "sourceBlockId": "b-sb-yield",
+      "kind": "manual",
+      "sourcePart": "r-plac"
+    },
+    {
+      "id": "c-sb-form",
+      "front": [
+        {
+          "text": "What must a genetic sample never go into?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Formalin."
+        }
+      ],
+      "sourceBlockId": "b-sb-yield",
+      "kind": "manual",
+      "sourcePart": "r-gen"
+    },
+    {
+      "id": "c-sb-not",
+      "front": [
+        {
+          "text": "Two tests not to send routinely?"
+        }
+      ],
+      "back": [
+        {
+          "text": "Inherited thrombophilia and a TORCH panel."
+        }
+      ],
+      "sourceBlockId": "b-sb-clue",
+      "kind": "manual",
+      "sourcePart": "i-no"
+    },
+    {
+      "id": "c-sb-cab",
+      "front": [
+        {
+          "text": "Cabergoline after stillbirth: dose and main bar?"
+        }
+      ],
+      "back": [
+        {
+          "text": "1 mg once; not with raised BP."
+        }
+      ],
+      "sourceBlockId": "b-sb-milk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-rec",
+      "front": [
+        {
+          "text": "How much are the odds of stillbirth raised after one?"
+        }
+      ],
+      "back": [
+        {
+          "text": "About five times; absolute risk stays low."
+        }
+      ],
+      "sourceBlockId": "b-sb-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sb-39",
+      "front": [
+        {
+          "text": "Next pregnancy after stillbirth: birth by when?"
+        }
+      ],
+      "back": [
+        {
+          "text": "39 weeks; not before 37 for the history alone."
+        }
+      ],
+      "sourceBlockId": "b-sb-next",
+      "kind": "manual",
+      "sourcePart": "r-birth"
+    }
+  ]
+}

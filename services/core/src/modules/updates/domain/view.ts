@@ -1,4 +1,4 @@
-import { type AdminUpdateSummary, type FilmVoice, type UpdateArticle, type UpdateCard, type UpdateDocument, updateMedia, updateMinutes, type UpdateQuestion } from '@skillrx/contracts';
+import { type AdminUpdateSummary, type UpdateArticle, type UpdateCard, type UpdateDocument, updateMedia, updateMinutes, type UpdateQuestion } from '@skillrx/contracts';
 import { waiting } from './claims';
 import { standingOf } from './reading';
 import type { ReadableUpdate, StoredQuestion, StoredUpdate } from './model';
@@ -29,8 +29,6 @@ export interface ArticleParts {
   titles: ReadonlyMap<string, string>;
   questions: UpdateQuestion[];
   next: ReadableUpdate | null;
-  /** Rx's recording of its film, once there is one. */
-  voice: FilmVoice | null;
 }
 
 export const toArticle = (p: ArticleParts): UpdateArticle => ({
@@ -41,7 +39,7 @@ export const toArticle = (p: ArticleParts): UpdateArticle => ({
   checkedBy: p.checkedBy,
   checkedAt: p.checkedAt.toISOString(),
   corrected: p.version > 1,
-  film: p.document.film ? { ...p.document.film, voice: p.voice } : null,
+  film: p.document.film ? { ...p.document.film, voice: null } : null,
   blocks: p.document.blocks,
   notes: p.document.notes.flatMap((n) => (p.titles.has(n.slug) ? [{ ...n, title: p.titles.get(n.slug)! }] : [])),
   questions: p.questions,
@@ -60,7 +58,7 @@ export const toQuestion = (q: StoredQuestion, doctorId: string): UpdateQuestion 
 /** What the review page must list beside the update, because the page does not show it. */
 export const unseenOf = (d: UpdateDocument, titles: ReadonlyMap<string, string>): Array<{ where: string; words: string }> => [
   ...[d.hero, ...d.blocks.flatMap((b) => (b.type === 'drawing' || b.type === 'animation' || b.type === 'film' ? [b.scene] : []))].map((s) => ({ where: 'Said for a drawing', words: s.alt })),
-  ...(d.film ? [{ where: 'Said for the film', words: d.film.alt }, ...d.film.scenes.map((s, i) => ({ where: `Rx says over scene ${i + 1} of the film`, words: s.say }))] : []),
+  ...(d.film ? [{ where: 'Said for the film', words: d.film.alt }, ...d.film.scenes.map((s, i) => ({ where: `The sentence on scene ${i + 1} of the film`, words: s.say }))] : []),
   ...d.blocks.flatMap((b) => (b.type === 'picture' ? [{ where: 'Said for a picture', words: b.alt }] : [])),
   ...d.notes.flatMap((n) => (titles.has(n.slug) ? [] : [{ where: `Under the note ${n.slug}, once it is live`, words: n.line }])),
 ];

@@ -1,5 +1,5 @@
 import { Inject, Injectable, type OnApplicationShutdown } from '@nestjs/common';
-import type { AdminUpdateDetail, AdminUpdateList, PublishUpdateBody, UpdateDocument } from '@skillrx/contracts';
+import { type AdminUpdateDetail, type AdminUpdateList, correctUpdate, type PublishUpdateBody, type UpdateDocument } from '@skillrx/contracts';
 import { ENV, type Env } from '../../../config/env';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
@@ -65,7 +65,8 @@ export class UpdatesReviewService implements OnApplicationShutdown {
    * The updates that came with this build and were never here before wait as drafts for a doctor. One that was here,
    * whatever became of it (discarded, sent back, edited, withdrawn), is left alone, but for two: one that still waits as an
    * earlier build brought it, untouched, gives way to this build's; and one signed off just as a build brought it gets
-   * this build's as a correction that waits for its own sign-off, the live one standing meanwhile. Returns how many came.
+   * this build's as a correction that waits for its own sign-off, the live one standing meanwhile. So does a correction
+   * written for the very version that is live, whoever wrote that. Returns how many came.
    */
   async loadShipped(now = new Date()): Promise<number> {
     let came = 0;
@@ -76,23 +77,40 @@ export class UpdatesReviewService implements OnApplicationShutdown {
         if ((was.draft ?? was.live)?.hash !== hash) log.info('UPDATE_SHIPPED_LEFT', `update ${was.slug}: a doctor has acted on it, or this version was here before`, { origin: was.origin });
         continue;
       }
-      try {
-        await this.refuse(document);
-      } catch (e) {
-        if (!(e instanceof AppError)) throw e;
-        // One this server cannot hold (a picture it lacks) must not keep the others, or the engine, waiting.
-        log.error('UPDATE_SHIPPED_REFUSED', e.message, { slug: document.slug });
+      if (await this.bring(document, hash, was, now)) came++;
+    }
+    for (const c of await this.shipped.corrections()) {
+      const was = await this.articles.bySlug(c.slug);
+      // Over the very version it was written for. A draft that waits stands, unless a build brought that too (sent back or not).
+      if (!was?.live || was.live.hash !== c.corrects || was.withdrawn) continue;
+      if (was.draft && !(await this.articles.cameShipped(was.id, was.draft.hash))) {
+        log.info('UPDATE_SHIPPED_LEFT', `update ${c.slug}: a draft waits, so its correction does not come`, { origin: was.origin });
         continue;
       }
-      const originals = await this.checking.open(document);
-      const draft = { document, hash, claims: this.checking.first(document, originals), reading: 'running' as const, origin: 'hand' as const, findId: null, actorId: null };
-      const u = await this.articles.saveDraft(draft, now, was ? { hash: was.draft?.hash ?? null, sentBackFor: null, shipped: { liveHash: was.live?.hash ?? null } } : null);
-      if (!u) continue; // another server was first, or a doctor acted meanwhile
-      came++;
-      log.info('UPDATE_DRAFTED', `update ${u.slug}`, { origin: 'hand', shipped: true, opened: originals.size });
-      this.readAgain(u.id, draft.hash, document, originals);
+      const document = correctUpdate(was.live.document, c);
+      if (!document) log.error('UPDATE_SHIPPED_REFUSED', 'the correction does not fit the live update', { slug: c.slug });
+      else if (!(await this.articles.wasDraft(was.id, hashUpdate(document))) && (await this.bring(document, hashUpdate(document), was, now))) came++;
     }
     return came;
+  }
+
+  /** Keeps what a build brought as a draft, unless a doctor acted meanwhile. */
+  private async bring(document: UpdateDocument, hash: string, was: StoredUpdate | null, now: Date): Promise<boolean> {
+    try {
+      await this.refuse(document);
+    } catch (e) {
+      if (!(e instanceof AppError)) throw e;
+      // One this server cannot hold (a picture it lacks) must not keep the others, or the engine, waiting.
+      log.error('UPDATE_SHIPPED_REFUSED', e.message, { slug: document.slug });
+      return false;
+    }
+    const originals = await this.checking.open(document);
+    const draft = { document, hash, claims: this.checking.first(document, originals), reading: 'running' as const, origin: 'hand' as const, findId: null, actorId: null };
+    const u = await this.articles.saveDraft(draft, now, was ? { hash: was.draft?.hash ?? null, sentBackFor: was.draft?.sentBackFor ?? null, shipped: { liveHash: was.live?.hash ?? null } } : null);
+    if (!u) return false; // another server was first
+    log.info('UPDATE_DRAFTED', `update ${u.slug}`, { origin: 'hand', shipped: true, opened: originals.size });
+    this.readAgain(u.id, draft.hash, document, originals);
+    return true;
   }
 
   /** Its newest version, waiting or live, is one a build brought and no doctor changed, and this one was never here (not even to be discarded). */
@@ -143,7 +161,6 @@ export class UpdatesReviewService implements OnApplicationShutdown {
   }
 
   private readAgain(id: string, hash: string, document: UpdateDocument, originals: ReadonlyMap<string, string>): void {
-    void this.reading.voiceOf(document); // recorded meanwhile, for the doctor who opens it
     const run: Promise<void> = this.checking
       .second(document, originals)
       .then(async (claims) => {
@@ -179,9 +196,9 @@ export class UpdatesReviewService implements OnApplicationShutdown {
     const now = new Date();
     if (!u.draft) return { ...toSummary(u, now), review: null };
     const d = u.draft.document;
-    const [titles, voice] = await Promise.all([this.reading.titles(d.notes.map((n) => n.slug)), this.reading.voiceOf(d)]);
+    const titles = await this.reading.titles(d.notes.map((n) => n.slug));
     // As doctors will see it, but for the one line only a sign-off can fill.
-    const article = toArticle({ document: d, version: (u.live?.version ?? 0) + 1, publishedAt: u.live?.publishedAt ?? u.draft.at, checkedAt: u.draft.at, checkedBy: '', saved: false, titles, questions: [], next: null, voice });
+    const article = toArticle({ document: d, version: (u.live?.version ?? 0) + 1, publishedAt: u.live?.publishedAt ?? u.draft.at, checkedAt: u.draft.at, checkedBy: '', saved: false, titles, questions: [], next: null });
     const { reading, claims } = standingOf(u.draft, now);
     return { ...toSummary(u, now), review: { hash: u.draft.hash, article, claims, secondReading: reading, unseen: unseenOf(d, titles) } };
   }

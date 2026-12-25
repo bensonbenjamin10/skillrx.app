@@ -33,6 +33,8 @@ export const FILM_DRAW_SYSTEM = [
   'Something always moves. Everything comes in within the first 2.5 seconds, one thing after another, and at least one thing goes on moving to the end. Move what moves in life:',
   'a drip drips, a heart beats, cells stream, a needle turns to its mark and stays, a level falls behind a clip, a bar is raised to its value. Two to five things that move are',
   'enough; what is still stays still.',
+  'A scene whose idea is a flow is 2 to 4 rounded boxes, each a colour of its own with its words inside, joined by arrows: each box and the arrow to it come in one after another,',
+  'about 0.6 seconds apart, down the box or from left to right, and something small goes on streaming along the arrows. The film has no voice: the picture must explain by itself.',
   'shapes: every shape has a layer name (one lowercase word, a number after a dash if needed); the shapes of one thing share a layer; at most 14 layers and 50 shapes, drawn in',
   'order, the first at the back. path: d with commands and numbers only, starting with M. rect: x, y, w, h, r. ellipse: x and y its centre, w and h its HALF width and HALF height.',
   'text: x the middle, y the baseline; size 18 to 30 for a label on the thing it names, 60 to 150 for one great number; at most 4 texts of 1 to 3 words, never over each other',

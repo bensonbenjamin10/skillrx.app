@@ -23,15 +23,15 @@ export function FilmPlayer({ film, width, play }: { film: Film; width: number; p
   const shown = begun ? [scene - 1, scene].filter((i) => i >= 0) : [0];
   const bar = (width - 28 - 5 * (film.scenes.length - 1)) / film.scenes.length;
   const now = film.scenes[scene]!;
-  // The words on the picture, for a screen reader when Rx's voice does not say them.
-  const said = begun && !(play.heard && play.switches.voice) ? `${now.title}${/[.?!]$/.test(now.title) ? '' : '.'} ${now.line}` : null;
+  // The words on the picture, for a screen reader.
+  const said = begun ? `${now.title}${/[.?!]$/.test(now.title) ? '' : '.'} ${now.line} ${now.say}` : null;
   useSpoken(said);
   return (
     <View>
       <Pressable accessibilityRole="button" accessibilityLabel={`${does}, ${total} seconds. ${film.alt}`} onPress={play.toggle} style={[styles.box, { width, height }]}>
         <View aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill}>
           {shown.map((i) => (
-            <SceneStage key={begun ? `${round}-${i}` : 'first'} scene={film.scenes[i]!} secs={seconds[i]!} scale={scale} playing={playing} still={calm || !begun} />
+            <SceneStage key={begun ? `${round}-${i}` : 'first'} scene={film.scenes[i]!} secs={seconds[i]!} scale={scale} playing={playing} calm={calm} begun={begun} />
           ))}
           <View style={styles.bars}>
             {film.scenes.map((_, i) => (
@@ -45,8 +45,9 @@ export function FilmPlayer({ film, width, play }: { film: Film; width: number; p
               </View>
             ))}
           </View>
+          {/* Once words stand on it, over the picture: a doctor stops it to read. */}
           {playing ? null : (
-            <View style={[styles.circle, { top: height * 0.54, left: width / 2 - 36 }]}>
+            <View style={[styles.circle, { top: height * (begun ? 0.26 : 0.54), left: width / 2 - 36 }]}>
               <Icon name="play" size={34} tint={readerTheme.paper.ink} filled />
             </View>
           )}
