@@ -4,7 +4,7 @@ import { ReaderService } from './reader.service';
 
 /**
  * The live topic maps of a specialty's textbooks, for the path planner (R1-06): every book with that specialty and a
- * live topic (ADR-0039), in the order the books were added, each with its chapters and live topics in order. Only
+ * live topic (ADR-0040), in the order the books were added, each with its chapters and live topics in order. Only
  * signed-off, live versions; empty when nothing is published for the specialty yet. Other contexts read the maps here,
  * never content's tables.
  */

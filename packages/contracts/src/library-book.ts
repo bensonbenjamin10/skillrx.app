@@ -18,7 +18,7 @@ import { route } from './route';
  * parts are listed (Home, a part's switcher) it comes last, and only when some chapter sits in no part.
  * Names are the book's own, as printed; a note's title is ours.
  *
- * A subject may have several books with live notes (ADR-0039): `books` on Home lists them, `:subject` as a book's slug
+ * A subject may have several books with live notes (ADR-0040): `books` on Home lists them, `:subject` as a book's slug
  * asks for that one, and a specialty id or `own` for the first. A subject whose book has its contents but no note
  * published yet answers `book: null` on Home, and its other three routes are NOT_FOUND.
  */
@@ -118,7 +118,7 @@ export const LibraryHome = z.object({
   own: z.boolean(),
   book: BookRef.nullable(),
   /**
-   * Every book of the subject with live notes, `book` among them, in the order the plan reads them (ADR-0039): its
+   * Every book of the subject with live notes, `book` among them, in the order the plan reads them (ADR-0040): its
    * counts, and whether it holds today's topic. Empty when `book` is null, and from a server older than this field.
    */
   books: z.array(BookRef.extend({ notes: Count, read: Count, today: z.boolean() })).default([]),

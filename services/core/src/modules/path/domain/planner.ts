@@ -8,7 +8,7 @@ import { inOrder } from './plan-map';
  * (docs/domains/path.md):
  *
  * 1. Order: the taster first, then the high-yield topics in book order, then the rest in book order (a subject's
- *    second book follows its first in each: ADR-0039).
+ *    second book follows its first in each: ADR-0040).
  * 2. Minutes: each note's minutes at the doctor's depth (the nearest depth the note has when it lacks theirs), times
  *    the doctor's reading pace once they have finished a note at a believable speed.
  * 3. Days: what is unread is laid end to end from today, a day holding the daily time (or the minutes the doctor set

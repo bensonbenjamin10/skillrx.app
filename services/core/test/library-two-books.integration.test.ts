@@ -83,7 +83,7 @@ afterAll(async () => {
 
 const home = async (at: string) => LibraryHome.parse((await call('GET', `${L}/${at}/home`)).json.home);
 
-describe('a subject with two books, their pages not verified (ADR-0039)', () => {
+describe('a subject with two books, their pages not verified (ADR-0040)', () => {
   it('Home opens the book added first and lists both; the other opens by its slug, still the doctor’s own subject', async () => {
     const first = await home('own');
     expect(first).toMatchObject({ own: true, book: { slug: OBS }, counts: { notes: 1, chapters: 2 } });

@@ -91,10 +91,11 @@ export const DiscardUpdateBody = z.object({ hash: z.string().regex(/^[0-9a-f]{64
 export const SendBackUpdateBody = z.object({ hash: z.string().regex(/^[0-9a-f]{64}$/), reason: Reason }).strict();
 export const WithdrawUpdateBody = z.object({ reason: Reason }).strict();
 
-export const AdminUpdateQuestion = z.object({ id: z.uuid(), slug: Slug, title: z.string(), words: z.string(), askedAt: z.iso.datetime() });
+export const AdminUpdateQuestion = z.object({ id: z.uuid(), slug: Slug, title: z.string(), words: z.string(), askedAt: z.iso.datetime(), /** Rx had no answer and passed it on; false: the doctor sent it. */ byRx: z.boolean().default(false) });
 export const AdminUpdateQuestions = z.object({ questions: z.array(AdminUpdateQuestion) });
 export type AdminUpdateQuestions = z.infer<typeof AdminUpdateQuestions>;
 export const AnswerUpdateQuestionBody = z.object({ words: z.string().trim().min(5).max(1200) }).strict();
+export const ClosedUpdateQuestion = z.object({ id: z.uuid() });
 export const AnsweredUpdateQuestion = z.object({ id: z.uuid(), by: z.string() });
 
 export const RunEngineBody = z.object({ specialtyId: Slug }).strict();
@@ -117,5 +118,7 @@ export const updateAdminRoutes = {
   withdraw: route({ method: 'POST', path: `${at}/withdraw`, params: AdminUpdateParams, body: WithdrawUpdateBody, response: AdminUpdateDetail, admin: true }),
   questions: route({ method: 'GET', path: '/v1/admin/update-questions', response: AdminUpdateQuestions, admin: true }),
   answer: route({ method: 'POST', path: '/v1/admin/update-questions/:id/answer', params: AdminUpdateParams, body: AnswerUpdateQuestionBody, response: AnsweredUpdateQuestion, admin: true }),
+  /** Leaves a question without an answer (it is not about the update, or cannot be answered here). An answer may still follow. */
+  close: route({ method: 'POST', path: '/v1/admin/update-questions/:id/close', params: AdminUpdateParams, response: ClosedUpdateQuestion, admin: true }),
   run: route({ method: 'POST', path: '/v1/admin/update-engine/run', body: RunEngineBody, response: RunEngineResponse, admin: true }),
 } as const;

@@ -1,5 +1,5 @@
 {
-  "id": "994ba6f1-90ea-40eb-ad00-4259a8f0aa88",
+  "id": "184fd13b-24fc-4932-8043-f26ec5c4a0f1",
   "prevId": "11a82de8-c329-4533-b433-9b2039f02e0b",
   "version": "7",
   "dialect": "postgresql",
@@ -1262,13 +1262,6 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
-        },
-        "pages_verified": {
-          "name": "pages_verified",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": true
         },
         "created_at": {
           "name": "created_at",
@@ -9562,6 +9555,31 @@
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
+        },
+        "by_rx": {
+          "name": "by_rx",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "told_at": {
+          "name": "told_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "closed_at": {
+          "name": "closed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "closer_id": {
+          "name": "closer_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {
@@ -9614,6 +9632,10 @@
         "questions_answer_ck": {
           "name": "questions_answer_ck",
           "value": "(\"updates\".\"questions\".\"answer\" is null) = (\"updates\".\"questions\".\"answered_at\" is null) and (\"updates\".\"questions\".\"answer\" is null) = (\"updates\".\"questions\".\"answered_by\" is null)"
+        },
+        "questions_closed_ck": {
+          "name": "questions_closed_ck",
+          "value": "\"updates\".\"questions\".\"closed_at\" is null or \"updates\".\"questions\".\"answer\" is null"
         }
       },
       "isRLSEnabled": false

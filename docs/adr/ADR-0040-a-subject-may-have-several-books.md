@@ -1,4 +1,4 @@
-# ADR-0039 — A subject may have several books, and a book's pages may be unverified
+# ADR-0040 — A subject may have several books, and a book's pages may be unverified
 
 - **Status:** Accepted for the server (the notes for Obstetrics & Gynaecology need both Williams books). How the
   Library lets a doctor change book waits for Benson's approval of its boards.
@@ -6,7 +6,7 @@
 - **Deciders:** Benson (product owner: Surgery and OBGYN notes from Williams, "dont wait for the page number
   verification", 25 Dec 2026); claude (architecture)
 - **Related:** ADR-0035 (the Library), ADR-0031 (radiation oncology, whose physics and radiobiology pilots come from two
-  more books), LEDGER R1-273
+  more books), LEDGER R1-275
 
 ## Context
 

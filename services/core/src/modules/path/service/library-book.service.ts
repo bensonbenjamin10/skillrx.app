@@ -77,7 +77,7 @@ export class LibraryBookService {
 
   /**
    * The doctor's goal and what was asked for: `own`, a specialty id, or the slug of one book with live notes (its
-   * subject is then the book's, ADR-0039). Null: no plan yet.
+   * subject is then the book's, ADR-0040). Null: no plan yet.
    */
   private async place(doctorId: string, asked: string, now: Date): Promise<Place | null> {
     const mine = await this.plans.saved(doctorId, now);

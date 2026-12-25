@@ -13,7 +13,7 @@ export interface BookInput {
   /** True when this is the subject the doctor's goal learns on: only then is a note `today` or in a plan week. */
   own: boolean;
   book: BookMap;
-  /** Every book of the subject with live notes, `book` among them, in the plan's order: the plan is laid over them all (ADR-0039). */
+  /** Every book of the subject with live notes, `book` among them, in the plan's order: the plan is laid over them all (ADR-0040). */
   books: readonly BookMap[];
   plan: Plan;
   shelf: readonly ShelfEntry[];

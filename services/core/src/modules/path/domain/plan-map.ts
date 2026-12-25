@@ -1,7 +1,7 @@
 import type { BookToc } from '@skillrx/contracts';
 
 /**
- * What a plan is laid over (ADR-0039): the live notes of every book of the doctor's subject, as one map. `book` is the
+ * What a plan is laid over (ADR-0040): the live notes of every book of the doctor's subject, as one map. `book` is the
  * first of them. Each chapter carries `bookAt`, its book's place among them (absent: the first), because two books
  * both have a Chapter 1: order chapters with {@link inOrder}, never by their number alone.
  */

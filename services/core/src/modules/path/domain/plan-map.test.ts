@@ -16,7 +16,7 @@ const book = (slug: string, chapters: Array<{ number: number; part: string; note
 const obs = book('obstetrics', [{ number: 1, part: 'Overview', notes: [['ob-1', false]] }, { number: 40, part: 'Complications', notes: [['ob-40', true]] }]);
 const gyn = book('gynecology', [{ number: 1, part: 'Benign', notes: [['gy-1', true]] }, { number: 30, part: 'Oncology', notes: [['gy-30', false]] }]);
 
-describe('a subject with two books (ADR-0039)', () => {
+describe('a subject with two books (ADR-0040)', () => {
   const map = joinBooks([obs, gyn])!;
   const laid = plan({ topics: topicsOf(map), tasterSlug: null, segment: 'resident', dailyMinutes: 30, start: '2026-12-25', today: '2026-12-25', finished: [{ slug: 'gy-1', date: '2026-12-25', readingSeconds: null }] });
 

@@ -924,7 +924,7 @@ adding a block type, is not additive: it needs a new `CONTENT_SCHEMA_VERSION`.
   arrive with `correct` and the explanation so the reader works offline; attempts, Sure/Guess, results and the meter
   are recorded and decided by the server (`learning`, R1-04; the meter, R1-08).
 - The planner (path, R1-06) reads the live topic map through `TopicMapService.liveMaps(specialtyId)` (content's index):
-  the TOC of each of that specialty's books with live topics, in the order the books were added (ADR-0039); empty when
+  the TOC of each of that specialty's books with live topics, in the order the books were added (ADR-0040); empty when
   none is live.
 - The Library at full-book scale (path, R1-95) reads the same books WHOLE through `TopicMapService.liveBooks(specialtyId)`:
   a `BookMap` each (`packages/contracts/src/book-map.ts`), the book's numbered parts and their sections, EVERY chapter with

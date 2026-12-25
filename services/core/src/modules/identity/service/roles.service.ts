@@ -25,4 +25,10 @@ export class RolesService {
     const d = await this.accounts.findById(doctorId);
     return d ? this.roleOfPhone(d.phoneE164) : null;
   }
+
+  /** The accounts of the admins who have one: whom to tell when something waits for an admin. */
+  async adminIds(): Promise<string[]> {
+    const found = await Promise.all(this.admins.map((phone) => this.accounts.findByPhone(phone)));
+    return found.flatMap((d) => (d ? [d.id] : []));
+  }
 }

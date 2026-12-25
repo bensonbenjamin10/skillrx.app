@@ -18,7 +18,7 @@ const run = String(Date.now()).slice(-8);
 const adminPhone = `+91985${run.slice(1)}`;
 const doctorPhone = `+91984${run.slice(1)}`;
 const otherPhone = `+91983${run.slice(1)}`;
-// Every medicine pack goes into this run's book. A plan takes every live medicine book (ADR-0039), so what other suites
+// Every medicine pack goes into this run's book. A plan takes every live medicine book (ADR-0040), so what other suites
 // left live in the same database is withdrawn first.
 const book = `switch-book-${run}`;
 const PACKS = ['fever-of-unknown-origin', 'community-acquired-pneumonia', 'infective-endocarditis', 'acute-kidney-injury', 'diabetic-ketoacidosis'];
