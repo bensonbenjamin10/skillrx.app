@@ -41,6 +41,8 @@ Review, 25 Dec 2026:
 
 - Fact check 25 Dec 2026: confirmed ACC/AHA 2022 intervals (PMC9860464); could not confirm iliacs before the neck: a bench study and one book chapter clamp the neck first. Left unchanged for a vascular surgeon to settle.
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 61, pp 997-1024, and ch 59, pp 969-971, for dissection): confirmed 5.5 cm, popliteal 2.0 cm, NICE and ESVS (2019) positions on EVAR, endoleak types, prepare and drape awake, type A and B plans; corrected the clamp step (the chapter gives no order for planned repair and puts the upper clamp on first in rupture; iliacs first in planned repair to prevent emboli is in ACS Surgery: Principles and Practice, section 6 ch 11, https://www.slideshare.net/slideshow/acs0611-repair-of-infrarenal-abdominal-aortic-aneurysms/4839481); added heparin dose, yearly rupture risk, popliteal figures, groin false aneurysm, sexual dysfunction, infected graft, type A death rate; book differs on systolic ceiling in rupture (100 mmHg), colonic ischaemia (10%, mostly mild) and carotid surgery from 50%. Review: distal clamps first read in ACS Surgery (link above); a dog study advises the aortic clamp first (https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/61910895), so units differ. Limit of 3 cm for thrombin softened (PMC8958405 injects regardless of size).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

@@ -46,6 +46,7 @@ These lines replace the UNCHECKED lines above where they differ. A PMCID is the 
 - UNCHECKED: BI-RADS 3 follow-up schedule and category bands in v2025.
 
 - Fact check 25 Dec 2026: confirmed benign phyllodes with an involved margin is watched, no routine re-excision (NCCN 2026 conference slides, citing 1,908 Dutch patients); seen again: tamoxifen 10 mg for breast pain (PMC10643197) and 20 mg for gynaecomastia (PMC13627163), 2HRZE/4HRE (PMC13602463), methotrexate after steroids (PMC13706980).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 58, pp 914-930, 943): confirmed BI-RADS bands and 6-month recall for category 3; ADH about 4 times; tamoxifen 10 mg for breast pain; steroids with or without methotrexate in granulomatous mastitis; needle first for an abscess; 5 cm of duct at microdochectomy; Indian screening ages 30 to 65; corrected complex fibroadenoma risk (only slightly -> about 2 to 3 times; the book gives 3 to 4, the Mayo Clinic cohort gives 2.27, quoted in PMC6754844); added abscess drain size, ormeloxifene, nipple inversion and retraction, discharge under 40 and in pregnancy, Corynebacterium, accessory breast; book differs on phyllodes margin (2 cm), fibroadenoma excision size and age, breast pain duration, emptying the breast in mastitis, breast TB duration. Still open: BI-RADS v2025 wording; 2-year follow-up for category 3; tamoxifen in gynaecomastia (not in the book). Review: ormeloxifene dose seen in the book and PMC10643197, delayed periods in PMC12592015.
 
 ## Pictures to import
 

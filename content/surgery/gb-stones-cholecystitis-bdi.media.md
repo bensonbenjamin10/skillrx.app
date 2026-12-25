@@ -55,6 +55,8 @@ This section gives the current state of every item marked "open at that review" 
 
 - Fact check 25 Dec 2026: corrected newer SAGES guideline on bile duct injury: delayed repair "after at least 3 weeks (WSES 2020); many wait 6 weeks or more" -> "SAGES-AHPBA 2025 suggests after more than 6 weeks; WSES 2020 set at least 3"; same in the follow-up text, the timing question and the guideline list. Its advice is conditional, very low certainty. It leaves room for early repair when the injury is found at operation or within a week and an expert is there (https://www.sages.org/publications/guidelines/guideline-for-the-management-of-bdi-following-cholecystectomy/).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 71, pp 1232-1254): confirmed anatomy, TG18 tables, silent stones 1 to 2% a year, critical view, Strasberg A to E5, Roux-en-Y repair; corrected diclofenac caution (pregnancy added); added stone extraction technique in gallstone ileus, polyp mimics, 15% with symptoms after surgery, 30 W diathermy, T-tube care, biliary ascariasis, open technique; book differs on ultrasound wall limit, injury rate (0.5%), share seen at operation (15%), polyp age, third-trimester surgery, fundus-first as a bailout, antibiotic choice, prophylaxis for every case (reviewer added: none in low-risk planned surgery, one dose if risk is raised, from ASHP, Surgical Infection Society and Australian guidelines as summarised in PMC12916073) (kept the note's guidelines).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

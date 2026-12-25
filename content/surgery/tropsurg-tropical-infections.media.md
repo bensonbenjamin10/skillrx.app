@@ -27,6 +27,7 @@
 - UNCHECKED: 1 cm sac rim; Buruli "very rare in India"; choice of diloxanide or paromomycin (standard teaching).
 
 - Fact check 25 Dec 2026: confirmed Diloxanide or paromomycin after metronidazole (PMC12969968, PMC13720626, PMC8548179).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 6, pp 66-93): confirmed typhoid, tuberculous, amoebic and worm operations, diloxanide after metronidazole (10 days, p 68), foot drop transfer, mycetoma drugs and dot-in-circle sign; added strictureplasty, free gas film, colonoscopy after amoeboma treatment, ileostomy after worm perforation, no local anaesthetic and recurrence in mycetoma, liver fluke; book differs on amoebic abscess drainage (no response at 48 to 72 h, p 68), hypertonic saline enemas (p 70) and ketoconazole (p 84). Still unchecked: 1 cm sac rim (not in book), Buruli rare in India (disease not in book).
 
 ## Pictures to import
 

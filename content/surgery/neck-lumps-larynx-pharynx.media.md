@@ -32,6 +32,7 @@
 - Picture: downloaded, sha256 and CC BY 4.0 match; caption agrees with the paper. No names or maker marks.
 
 - Fact check 25 Dec 2026: confirmed first tracheostomy tube change at about day 7 (PMC8411191, PMC10966685; AAO-HNS 5 to 7 days in PMC11226274); accessory nerve about 1 cm above Erb's point (PMC3250340).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 52, pp 774-812, and ch 51, pp 750-773): confirmed Sistrunk extent, branchial tract course, no needle in carotid body tumour, neck levels and dissection types, chyle leak under 500 mL a day, tracheostomy at rings 2 to 4, T1 to T2 single modality, pouch surgery, epistaxis ladder; corrected Shamblin I and II to the 180 degree rule; added crash tracheostomy cut, cricothyroidotomy kit, nasal fracture timing, CSF leak test, HHT packing, necrotising otitis externa, adult middle ear effusion, sudden deafness, pinna haematoma; book differs on first tube change, familial share of carotid body tumour, cystic hygroma, foreign body in infants, antibiotics in sinusitis, age for suspecting a cystic node (note kept). Not in the book: accessory nerve 1 cm above Erb's point, NTEP regimen.
 
 ## Pictures to import
 

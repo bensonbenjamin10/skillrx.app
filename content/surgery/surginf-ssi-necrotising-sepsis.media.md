@@ -26,6 +26,7 @@ Reviewed by a second agent, 25 Dec 2026.
 - Added: FALCON (PMC12333842), which found no gain from alcoholic chlorhexidine or triclosan sutures; Southampton and ASEPSIS scores (PMC13838597); C. difficile treatment (PMC13888342, PMC13700855); unknown source and source on treatment (NACO).
 - UNCHECKED: rates for clean-contaminated and contaminated wounds.
 - Pictures: both downloaded, sha256 match, captions match the papers, CC BY 4.0, margins clean.
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 5, pp 50-65): confirmed wound class rates (Table 5.2, p 61), finger test, 4-hourly repeat dose, no doses after surgery, clostridial and streptococcal features; corrected clean-contaminated (6 to 9%) and contaminated (13 to 20%) rates and gave the rates with antibiotics; added decisive period of 4 hours, infections after discharge, delayed closure of dirty wounds, spores and alcohol gel, biofilm, Meleney gangrene, hollow needles; book differs on tetanus antibiotic (benzylpenicillin, p 57), C. difficile (metronidazole or vancomycin, p 53), sepsis definition (p 59), wound guards (p 61), oxygen (p 61) and closing a perianal abscess (p 56).
 
 ## Pictures to import
 

@@ -38,6 +38,8 @@ From memory, please check:
 
 - Fact check 25 Dec 2026: confirmed Vitamin K 0.5 mg under 1 kg (Government of India guideline as reported at https://speciality.medicaldialogues.in/vitamin-k-deficiency-hemorrhagic-disease-government-of-india-guidelines); Ampicillin, gentamicin and metronidazole for NEC (PMC9304938 (quoting IDSA), PMC13414674, PMC12376101); Bolus 10 mL/kg in the newborn; 10 to 20 mL/kg in pyloric stenosis (PMC13100290 (10, may repeat); PMC13130513 (20, pyloric stenosis)).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 18, pp 263-272, and ch 17, p 259): confirmed three quarters of Hirschsprung's disease ending in the sigmoid, pyloric stenosis 4 to 1 in boys, 8 to 10 Fr tube, Ladd steps, colostomy plan; added gasless film with acidosis, missed vestibular fistula, clip and drop with 40 cm of bowel, 5 to 1 join, acetylcysteine, abdominal approach for bladder-neck fistula, 24 to 48 hours of correction; book differs on incidence of Hirschsprung's disease and pyloric fluid (note kept).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |
