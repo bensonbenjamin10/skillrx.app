@@ -26,6 +26,7 @@ describe('this week on Today (ADR-0036)', () => {
     expect(w.next?.on).toBe('2026-12-25');
     expect(slugs(w.next)).toEqual(['t6', 't7']);
     expect(w.rest.map((d) => [d.on, slugs(d)])).toEqual([['2026-12-26', ['t8', 't9']], ['2026-12-27', ['t10', 't11']]]);
+    expect(w.done?.map((d) => [d.on, slugs(d)])).toEqual([['2026-12-21', ['t1', 't2']], ['2026-12-22', ['t3']]]);
     // Three read since Monday, of those and the eight laid Thursday to Sunday; the session's own note counts.
     expect([w.read, w.total]).toEqual([3, 11]);
   });

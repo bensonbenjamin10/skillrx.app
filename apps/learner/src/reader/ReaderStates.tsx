@@ -11,7 +11,8 @@ import type { LoadFailure } from './useTopicData';
  */
 export function ReaderStates({ failure, onRetry, onClose }: { failure: LoadFailure | null; onRetry: () => void; onClose: () => void }) {
   const t = useReaderTheme();
-  const phone = useReaderLayout().layoutClass === 'phone';
+  const { layoutClass, sectionsWidth, contentWidth } = useReaderLayout();
+  const phone = layoutClass === 'phone';
   const bar = (
     <View style={[styles.bar, phone ? null : styles.wide]}>
       <BackChevron onPress={onClose} label="Back" tint={t.ink} />
@@ -20,7 +21,8 @@ export function ReaderStates({ failure, onRetry, onClose }: { failure: LoadFailu
   const c = failure ? readerFailureCopy(failure) : null;
   return (
     <ReaderScreen background={t.page} bar={bar} keepBar>
-      <View style={c ? styles.box : styles.bones}>
+      {/* The shapes stand where the note's column will: past the section list that comes in with it. */}
+      <View style={c ? styles.box : [styles.bones, { marginLeft: sectionsWidth, width: contentWidth }]}>
         {c ? (
           <StatePanel
             title={c.title}

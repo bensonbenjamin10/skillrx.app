@@ -78,11 +78,11 @@ export function useNoteEnd({ slug, ids, state, opening, pos, minutes, answers }:
     leaving.here();
     return leaving.gone;
   }, [leaving]);
-  const out = useCallback((otherwise: () => void) => {
+  const out = useCallback((otherwise: (sent: boolean) => void) => {
     const late = () => new Promise<null>((r) => setTimeout(() => r(null), LEAVE_WAIT_MS));
-    return leaving.go(now === 'sending' ? Promise.race([record(), late()]) : null, (sent) => (first || sent?.firstFinish ? leaveNote(slug, true) : otherwise()));
+    return leaving.go(now === 'sending' ? Promise.race([record(), late()]) : null, (sent) => (first || sent?.firstFinish ? leaveNote(slug, true) : otherwise(!!sent)));
   }, [slug, first, now, record, leaving]);
-  const leave = useCallback(() => void out(() => leaveNote(slug, false)), [out, slug]);
+  const leave = useCallback(() => void out((sent) => leaveNote(slug, false, !before && (now === 'done' || sent))), [out, slug, before, now]);
   const checked = useMemo(() => countedAnswers(answers, state.attempts), [answers, state.attempts]);
   // A check answered after the finish (or one that was waiting for a connection): the server counts again.
   const graded = checked.filter((a) => a.status === 'done').length;

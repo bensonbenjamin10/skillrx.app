@@ -1,4 +1,4 @@
-import { formatMonthYear, type Today, type TodayTopic } from '@skillrx/contracts';
+import { formatMonthYear, type Today } from '@skillrx/contracts';
 
 /** "Good morning", "Good afternoon" or "Good evening" by the device's clock, with the doctor's name when we have it. */
 export function greeting(hour: number, name: string | null): string {
@@ -13,12 +13,6 @@ export const countdown = (days: number): string => (days === 0 ? 'Exam day' : `$
 export function examPhrase(exam: Today['exam']): string {
   const name = /^[A-Z][a-z]/.test(exam.name) ? exam.name[0]!.toLowerCase() + exam.name.slice(1) : exam.name;
   return `your ${name}, ${formatMonthYear(exam.date)}`;
-}
-
-/** "Note · about 15 min · 3 checks inside", the same words on every size. */
-export function topicLine(t: TodayTopic): string {
-  const checks = t.checks ? ` · ${t.checks} ${t.checks === 1 ? 'check' : 'checks'} inside` : '';
-  return `Note · about ${t.minutes} min${checks}`;
 }
 
 /** "Mon"… "Sun" on every size: seven of them fit a phone's week, and a lone "T" or "S" is ambiguous. */
