@@ -1,0 +1,1684 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "vbac-scar-trial",
+    "title": "Birth after a previous caesarean: VBAC, induction with a scar and uterine rupture",
+    "book": "williams-obstetrics-26e",
+    "chapter": 31,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 25
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "VBAC",
+      "TOLAC",
+      "TOLAC vs ERCD",
+      "Trial of scar",
+      "Scar rupture",
+      "Scar dehiscence",
+      "Elective repeat caesarean",
+      "Bandl ring"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "FIGO good practice recommendations: vaginal birth after caesarean (2025)",
+      "RCOG Green-top Guideline 45: birth after previous caesarean birth (2015)",
+      "ACOG Practice Bulletin 205: vaginal birth after cesarean delivery (2019)",
+      "NICE NG192: caesarean birth (2021, updated 2025)",
+      "ACOG Committee Opinion 831: timing of delivery (2021)",
+      "PMSMA and Extended PMSMA, MoHFW (2022)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-vb-chance",
+    "q-vb-sign"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-vb-choose",
+      "level": 1,
+      "text": "Who may labour with a scar",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-vb-terms",
+      "content": [
+        {
+          "text": "A woman with a previous caesarean has two plans to compare: "
+        },
+        {
+          "text": "planned vaginal birth after caesarean (VBAC)",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "planned repeat caesarean",
+          "bold": true
+        },
+        {
+          "text": ". American books call the attempt a trial of labour after caesarean (TOLAC) and only its success a VBAC. Most women with one low transverse scar can safely choose either. Your work is to find the few who must not labour, tell the rest the numbers, and record the choice by 36 weeks."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vb-who",
+      "caption": "Sorting by scar and history",
+      "columns": [
+        "Plan",
+        "Who"
+      ],
+      "rows": [
+        {
+          "id": "r-ok",
+          "cells": [
+            "Offer VBAC",
+            "One previous low transverse caesarean, single baby, head down, no other reason against vaginal birth, birth in a hospital with theatre and blood"
+          ]
+        },
+        {
+          "id": "r-care",
+          "cells": [
+            "Senior decision",
+            "Two previous low transverse caesareans; low vertical scar; unknown scar type; twins; interval under 18 to 19 months; big baby; breech for version"
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            "Do not labour",
+            "Classical, inverted T or J scar; any cut into the upper segment; previous uterine rupture; three or more caesareans (FIGO); placenta praevia or accreta; a deep fundal scar from myomectomy or cornual surgery; or no way to operate at once"
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "text",
+      "id": "b-vb-scar",
+      "content": [
+        {
+          "text": "Read the old operation note.",
+          "bold": true
+        },
+        {
+          "text": " You want the type of uterine cut, extensions, closure, infection and the reason for the operation. The skin scar tells you nothing about the uterine cut. If there is no note, ask why and when: a caesarean at term for slow labour was almost surely low transverse, while one at 27 weeks or for a transverse lie may be classical. An unknown scar with a low-risk story is not a bar to labour (about 0.5% ruptured in the large American study)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vb-predict",
+      "caption": "What moves the chance of a vaginal birth",
+      "columns": [
+        "Raises it",
+        "Lowers it"
+      ],
+      "rows": [
+        {
+          "id": "r-p1",
+          "cells": [
+            [
+              {
+                "text": "Previous vaginal birth",
+                "bold": true
+              },
+              {
+                "text": ", best of all a previous VBAC (about 85 to 90% succeed)"
+              }
+            ],
+            "No vaginal birth before"
+          ]
+        },
+        {
+          "id": "r-p2",
+          "cells": [
+            "First caesarean for breech or fetal distress",
+            "First caesarean for slow labour or failed descent"
+          ]
+        },
+        {
+          "id": "r-p3",
+          "cells": [
+            "Labour starts by itself; cervix favourable at admission",
+            "Induced labour, unripe cervix"
+          ]
+        },
+        {
+          "id": "r-p4",
+          "cells": [
+            "BMI under 30, average baby, younger woman",
+            "BMI 30 or more, baby of 4 kg or more, beyond 40 weeks"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vb-q-scar",
+      "questionId": "q-vb-scar"
+    },
+    {
+      "type": "pearl",
+      "id": "b-vb-7275",
+      "content": [
+        {
+          "text": "About "
+        },
+        {
+          "text": "three in four",
+          "bold": true
+        },
+        {
+          "text": " planned labours after one caesarean end in vaginal birth (RCOG 72 to 75%; FIGO gives 60 to 80%). With a previous vaginal birth it is nearer "
+        },
+        {
+          "text": "nine in ten",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vb-tools",
+      "content": [
+        {
+          "text": "Calculators give a percentage; the American one dropped race and ethnicity in 2021 because they held back Black and Hispanic women without a biological reason. FIGO advises against routine use of calculators, and against measuring the thickness of the lower segment to predict rupture: a thinner wall does mean more risk, but "
+        },
+        {
+          "text": "no cut-off is agreed",
+          "bold": true
+        },
+        {
+          "text": ". Use a score to open the talk, never to refuse labour."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-vb-numbers",
+      "level": 1,
+      "text": "The numbers to share",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-vb-compare",
+      "caption": "Planned VBAC against planned repeat caesarean at 39 weeks (RCOG figures unless named)",
+      "columns": [
+        "Outcome",
+        "Planned VBAC",
+        "Planned repeat caesarean"
+      ],
+      "rows": [
+        {
+          "id": "r-rupt",
+          "cells": [
+            "Uterine rupture",
+            "About 1 in 200 (0.5%)",
+            "Under 2 in 10,000"
+          ]
+        },
+        {
+          "id": "r-peri",
+          "cells": [
+            "Baby dies because of labour",
+            "About 4 in 10,000, as in a first labour",
+            "About 1 in 10,000 or less"
+          ]
+        },
+        {
+          "id": "r-sb",
+          "cells": [
+            "Stillbirth while waiting after 39 weeks",
+            "About 10 in 10,000",
+            "Avoided"
+          ]
+        },
+        {
+          "id": "r-hie",
+          "cells": [
+            "Brain injury from lack of oxygen",
+            "About 8 in 10,000",
+            "Under 1 in 10,000"
+          ]
+        },
+        {
+          "id": "r-resp",
+          "cells": [
+            "Baby’s breathing trouble",
+            "2 to 3%",
+            "4 to 5%; higher at 38 weeks"
+          ]
+        },
+        {
+          "id": "r-mat",
+          "cells": [
+            "Death of the mother",
+            "About 4 in 100,000",
+            "About 13 in 100,000"
+          ]
+        },
+        {
+          "id": "r-rec",
+          "cells": [
+            "Recovery",
+            "Shorter if it succeeds; tears of the anal sphincter about 5%",
+            "Longer; clot and wound risks"
+          ]
+        },
+        {
+          "id": "r-next",
+          "cells": [
+            "Next pregnancy",
+            "Next birth likely to be vaginal",
+            "Each caesarean adds adhesions, praevia and accreta"
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "trap",
+      "id": "b-vb-trap-fail",
+      "title": "Where people go wrong: comparing the best VBAC with the best caesarean",
+      "content": [
+        {
+          "text": "The highest risk belongs to neither plan. It belongs to "
+        },
+        {
+          "text": "a labour that fails and ends in an emergency caesarean",
+          "bold": true
+        },
+        {
+          "text": ". So a woman with a good chance of success gains most from labour, and one with a poor chance and a repeat of the old problem gains least. Give her the odds for herself, not for the average woman."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vb-family",
+      "caption": "Ask how many children she wants: accreta by number of caesareans (US cohort, all placental sites)",
+      "columns": [
+        "This caesarean is her",
+        "Placenta accreta",
+        "Hysterectomy"
+      ],
+      "rows": [
+        {
+          "id": "r-f2",
+          "cells": [
+            "2nd",
+            "0.3%",
+            "0.4%"
+          ]
+        },
+        {
+          "id": "r-f3",
+          "cells": [
+            "3rd",
+            "0.6%",
+            "0.9%"
+          ]
+        },
+        {
+          "id": "r-f4",
+          "cells": [
+            "4th",
+            "2.1%",
+            "2.4%"
+          ]
+        },
+        {
+          "id": "r-f5",
+          "cells": [
+            "5th",
+            "2.3%",
+            "3.5%"
+          ]
+        },
+        {
+          "id": "r-f6",
+          "cells": [
+            "6th or more",
+            "6.7%",
+            "9.0%"
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "question",
+      "id": "b-vb-q-chance",
+      "questionId": "q-vb-chance"
+    },
+    {
+      "type": "table",
+      "id": "b-vb-bodies",
+      "caption": "Where the guidelines differ",
+      "columns": [
+        "Question",
+        "ACOG (2019)",
+        "RCOG (2015)",
+        "FIGO (2025)"
+      ],
+      "rows": [
+        {
+          "id": "r-two",
+          "cells": [
+            "Two previous low transverse caesareans",
+            "Reasonable to consider; weigh the chance of success",
+            "May be offered after senior counselling",
+            "Generally not advised, but possible after senior counselling for a woman who strongly wants it, best with a previous vaginal birth and hysterectomy skills on site"
+          ]
+        },
+        {
+          "id": "r-pg",
+          "cells": [
+            "Prostaglandin at term",
+            "No misoprostol",
+            "Lower rupture risk with balloon or amniotomy than with prostaglandin",
+            "Balloon or amniotomy; no misoprostol"
+          ]
+        },
+        {
+          "id": "r-ind",
+          "cells": [
+            "When to induce",
+            "For a reason; not contraindicated",
+            "Senior decision",
+            "39 to 41 weeks, only for a reason"
+          ]
+        },
+        {
+          "id": "r-ctg",
+          "cells": [
+            "Monitoring",
+            "Continuous",
+            "Continuous once contractions are regular",
+            "Continuous"
+          ]
+        }
+      ],
+      "rowHeaders": true,
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vb-two",
+      "content": [
+        {
+          "text": "After two caesareans, pooled studies found rupture in "
+        },
+        {
+          "text": "1.36%",
+          "bold": true
+        },
+        {
+          "text": " and vaginal birth in 71%. That is about twice the risk of one scar, still low in absolute terms, and it needs an experienced team. Evidence from three or more is too thin to advise labour."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-vb-labour",
+      "level": 1,
+      "text": "Labour with a scar",
+      "minutes": 7
+    },
+    {
+      "type": "list",
+      "id": "b-vb-rules",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-place",
+          "text": "Hospital only, with a surgeon, anaesthetist, theatre, blood and newborn care ready round the clock."
+        },
+        {
+          "id": "i-early",
+          "text": "Come early in labour, or at once with bleeding, constant pain or broken waters."
+        },
+        {
+          "id": "i-iv",
+          "text": "Cannula, haemoglobin, group and save. Clear fluids; no heavy meals."
+        },
+        {
+          "id": "i-ctg",
+          "text": "Continuous fetal monitoring from regular contractions, with one attendant to one woman."
+        },
+        {
+          "id": "i-epi",
+          "text": [
+            {
+              "text": "Epidural is allowed.",
+              "bold": true
+            },
+            {
+              "text": " It does not hide rupture: the trace changes first. A sudden need for more top-ups is itself a warning."
+            }
+          ]
+        },
+        {
+          "id": "i-prog",
+          "text": "Judge progress as in any labour, but do not let it drift. No change over 4 hours in active labour despite good contractions calls for a senior, not for more oxytocin by telephone."
+        },
+        {
+          "id": "i-second",
+          "text": "Second stage: shorten with forceps or vacuum for the usual reasons, by a skilled person near theatre."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vb-induce",
+      "content": [
+        {
+          "text": "Induction raises the risk two to three times",
+          "bold": true
+        },
+        {
+          "text": " and lowers success, so do it for a reason and not for convenience. Say both facts to her. Ripen with a "
+        },
+        {
+          "text": "transcervical balloon",
+          "bold": true
+        },
+        {
+          "text": ", then amniotomy and oxytocin. A senior signs the decision to start, and again if the plan fails. A failed balloon is a reason to talk about caesarean, not to reach for tablets."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vb-landon",
+      "caption": "Rupture by how labour goes (17,898 American women)",
+      "columns": [
+        "Labour",
+        "Rupture"
+      ],
+      "rows": [
+        {
+          "id": "r-spon",
+          "cells": [
+            "Starts by itself",
+            "0.4%"
+          ]
+        },
+        {
+          "id": "r-aug",
+          "cells": [
+            "Augmented with oxytocin",
+            "0.9%"
+          ]
+        },
+        {
+          "id": "r-oxy",
+          "cells": [
+            "Induced with oxytocin alone",
+            "1.1%"
+          ]
+        },
+        {
+          "id": "r-pgx",
+          "cells": [
+            "Induced with a prostaglandin, with or without oxytocin",
+            "1.4%"
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "trap",
+      "id": "b-vb-trap-miso",
+      "title": "Where people go wrong: misoprostol with a scar",
+      "content": [
+        {
+          "text": "Misoprostol must not be used to induce a woman with a caesarean scar in the third trimester.",
+          "bold": true
+        },
+        {
+          "text": " A small early trial was stopped when uteri ruptured. In the second trimester, for a dead fetus or a legal termination, it may be used with one low transverse scar, in a hospital, at the lower doses set by gestation. Remember that small unmarked tablets are often given before referral: ask what she took and when."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vb-oxy",
+      "content": [
+        {
+          "text": "Oxytocin may be used to speed a slow labour, by a senior who has first examined her and excluded obstruction. Raise it slowly and stop at "
+        },
+        {
+          "text": "no more than 4 contractions in 10 minutes",
+          "bold": true
+        },
+        {
+          "text": ". Risk climbs with the dose. If the cervix does not change after a few hours of good contractions, the scar is being tested and not the cervix: do the caesarean."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vb-q-induce",
+      "questionId": "q-vb-induce"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-vb-alg",
+      "title": "One previous caesarean, 36 weeks: what is the plan?",
+      "nodes": [
+        {
+          "id": "n-scar",
+          "text": "Is the scar low transverse, or unknown with a low-risk story?",
+          "branches": [
+            {
+              "label": "No: classical, T, J or old rupture",
+              "outcome": "Planned caesarean, no labour. Classical: 36+0 to 37+0 weeks. Old rupture: 36+0 to 37+0 weeks."
+            },
+            {
+              "label": "Yes",
+              "to": "n-plac"
+            }
+          ]
+        },
+        {
+          "id": "n-plac",
+          "text": "Placenta clear of the scar, one baby, head down?",
+          "branches": [
+            {
+              "label": "Low placenta over the scar",
+              "outcome": "Expert scan for accreta; plan birth in a centre that does this surgery."
+            },
+            {
+              "label": "Breech",
+              "outcome": "Offer version, then replan."
+            },
+            {
+              "label": "Yes",
+              "to": "n-want"
+            }
+          ]
+        },
+        {
+          "id": "n-want",
+          "text": "What does she want after hearing her own numbers?",
+          "branches": [
+            {
+              "label": "Repeat caesarean",
+              "outcome": "Book at 39+0 weeks. Agree what happens if labour starts first."
+            },
+            {
+              "label": "VBAC",
+              "to": "n-start"
+            }
+          ]
+        },
+        {
+          "id": "n-start",
+          "text": "Has labour started by 40 to 41 weeks?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Hospital, continuous monitoring, alert to the signs of rupture."
+            },
+            {
+              "label": "No, and birth is needed",
+              "outcome": "Examine. Favourable cervix: balloon or amniotomy with senior agreement. Unfavourable: discuss caesarean again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-vb-lesson",
+      "title": "Counselling at 36 weeks",
+      "minutes": 5,
+      "reason": "Sorting facts from one history and then changing the plan as they change trains the judgement; a list of contraindications does not.",
+      "intro": "Decide for one woman, then for the labour she has.",
+      "case": "A 28-year-old at 36 weeks had a caesarean three years ago at term for breech. She then had a normal birth 20 months ago. BMI 24, single baby, head down, placenta high at the back.",
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Sort each fact: for or against labour.",
+          "hint": "Think of the scar, the past birth and the way labour begins.",
+          "why": "Nearly everything favours her. A past vaginal birth and a cause that will not repeat put her near nine in ten.",
+          "bins": [
+            {
+              "id": "bn-for",
+              "label": "Favours labour"
+            },
+            {
+              "id": "bn-against",
+              "label": "Raises risk or lowers success"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-breech",
+              "text": "First caesarean was for breech",
+              "bin": "bn-for",
+              "why": "The cause is not there this time."
+            },
+            {
+              "id": "it-vb",
+              "text": "Vaginal birth after the caesarean",
+              "bin": "bn-for",
+              "why": "A previous VBAC is the best single predictor."
+            },
+            {
+              "id": "it-plac",
+              "text": "Placenta high at the back",
+              "bin": "bn-for",
+              "why": "It rules out praevia over the scar."
+            },
+            {
+              "id": "it-spont",
+              "text": "Labour begins by itself",
+              "bin": "bn-for",
+              "why": "Rupture is lowest and success highest."
+            },
+            {
+              "id": "it-induce",
+              "text": "Induction at 41 weeks",
+              "bin": "bn-against",
+              "why": "It raises rupture two to three times and lowers success."
+            },
+            {
+              "id": "it-syn",
+              "text": "High doses of oxytocin",
+              "bin": "bn-against",
+              "why": "Risk climbs with the dose."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-41",
+          "prompt": "What do you offer?",
+          "hint": "She needs birth; the cervix needs help; the scar must be spared.",
+          "why": "A balloon opens the cervix without driving contractions. Misoprostol is the one thing to refuse.",
+          "options": [
+            {
+              "id": "op-miso",
+              "text": "Misoprostol 25 micrograms vaginally",
+              "why": "It is effective in an unscarred uterus, but rupture is too frequent with a scar at term."
+            },
+            {
+              "id": "op-foley",
+              "text": "Balloon catheter, then amniotomy",
+              "right": true
+            },
+            {
+              "id": "op-wait",
+              "text": "Wait until 43 weeks",
+              "why": "Stillbirth and a big baby both become more likely after 41 weeks."
+            }
+          ],
+          "adds": "At 41 weeks she has not laboured. The cervix is 1 cm and long. Mother and baby are well."
+        },
+        {
+          "kind": "pick",
+          "id": "st-brady",
+          "prompt": "What is happening, and what do you do?",
+          "hint": "Pain between contractions, station and heart rate have changed together.",
+          "why": "Loss of station with bradycardia and constant pain is rupture until the abdomen is open.",
+          "options": [
+            {
+              "id": "op-epi",
+              "text": "Top up the epidural and turn her",
+              "why": "Pain that breaks through a working epidural is a sign, not a pump fault."
+            },
+            {
+              "id": "op-forc",
+              "text": "Forceps: she is nearly fully dilated",
+              "why": "The head has gone up out of reach. Pulling loses minutes and extends the tear."
+            },
+            {
+              "id": "op-cat1",
+              "text": "Category 1 caesarean, blood called",
+              "right": true
+            }
+          ],
+          "adds": "At 8 cm on low-dose oxytocin she has pain that does not go between contractions, through a working epidural. The fetal heart falls to 70. The head was at the spines and is now high."
+        }
+      ],
+      "fallback": "A woman with a caesarean for breech and a later vaginal birth has about a nine in ten chance of another. Her labour is best if it starts by itself. If birth is needed at 41 weeks, ripen with a balloon and break the waters; never use misoprostol. If constant pain, fetal bradycardia and a head that rises appear together, the scar has ruptured. Stop oxytocin, call a category 1 caesarean and blood, and resuscitate on the way."
+    },
+    {
+      "type": "heading",
+      "id": "h-vb-rupture",
+      "level": 1,
+      "text": "Uterine rupture",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-vb-rdef",
+      "content": [
+        {
+          "text": "Rupture",
+          "bold": true
+        },
+        {
+          "text": " is a full-thickness tear through muscle and serosa, with bleeding, or baby or placenta passing into the abdomen. "
+        },
+        {
+          "text": "Dehiscence",
+          "bold": true
+        },
+        {
+          "text": " is a silent window in the scar with the serosa whole, usually found by chance at caesarean. Most scar ruptures happen in labour. A classical scar can go before labour starts, without warning."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-vb-signs",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ctg1",
+          "text": [
+            {
+              "text": "Abnormal fetal heart: the first and commonest sign",
+              "bold": true
+            },
+            {
+              "text": ", in up to 70%. Repeated or deep decelerations, then lasting bradycardia."
+            }
+          ]
+        },
+        {
+          "id": "i-pain",
+          "text": "Severe pain that stays between contractions, tenderness over the scar, or shoulder-tip pain."
+        },
+        {
+          "id": "i-stop",
+          "text": "Contractions weaken or stop. A pressure catheter may read normal, so do not lean on it."
+        },
+        {
+          "id": "i-station",
+          "text": [
+            {
+              "text": "The head goes up: "
+            },
+            {
+              "text": "loss of station",
+              "bold": true
+            },
+            {
+              "text": ". Fetal parts felt easily through the abdomen."
+            }
+          ]
+        },
+        {
+          "id": "i-bleed",
+          "text": "Vaginal bleeding or blood in the urine; often little blood is seen."
+        },
+        {
+          "id": "i-shock",
+          "text": "Fast pulse, faintness, shock out of proportion to visible loss."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-vb-trap-pain",
+      "title": "Where people go wrong: waiting for the textbook picture",
+      "content": [
+        {
+          "text": "Tearing pain with a sudden stop in contractions is the exception. "
+        },
+        {
+          "text": "Act on the trace.",
+          "bold": true
+        },
+        {
+          "text": " In one series no baby delivered within 18 minutes of the first sign had severe acidosis, and those harmed waited longer. After birth, unexplained shock or steady bleeding with a firm uterus in a woman with a scar is rupture until you have looked."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vb-rx",
+      "content": [
+        {
+          "text": "Stop oxytocin. Call theatre, anaesthetist, blood bank and newborn team; two wide cannulas; start blood early. Open the abdomen quickly: a midline cut if she is unstable or the diagnosis is unsure. Deliver baby and placenta, lift the uterus out and compress the edges. Look at the "
+        },
+        {
+          "text": "bladder",
+          "bold": true
+        },
+        {
+          "text": ", the cervix and vagina, the broad ligament and the back wall. General anaesthesia is usual when she is shocked."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vb-q-sign",
+      "questionId": "q-vb-sign"
+    },
+    {
+      "type": "image",
+      "id": "b-vb-rupture-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "1cd91332d4c6871fea7374212881c6cdaf5f50ced451ad95e6cb0ba724bae9ec",
+        "width": 750,
+        "height": 1000
+      },
+      "alt": "Operative photograph through an open abdomen. Gloved fingers and white swabs hold back the uterus; black lines label the pale, smooth uterine fundus on the left and the site of rupture on the right, a dark red ragged area low on the uterus with yellow fat over it.",
+      "caption": "A caesarean scar found ruptured at laparotomy, days after a vaginal birth. The hole is low and partly covered by fat (omentum), so it can bleed slowly and present late.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Ruptured caesarean scar at laparotomy after vaginal birth (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12917422/",
+        "licence": "cc-by-4.0",
+        "credit": "Operative photo: Cureus 2026;18(1):e101906, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      },
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vb-repair",
+      "caption": "Repair or remove?",
+      "columns": [
+        "Repair",
+        "Hysterectomy"
+      ],
+      "rows": [
+        {
+          "id": "r-re1",
+          "cells": [
+            "Clean, low, transverse tear",
+            "Ragged, multiple or into the cervix, vagina or vessels"
+          ]
+        },
+        {
+          "id": "r-re2",
+          "cells": [
+            "Stable after blood; bleeding stops with stitches",
+            "Shock that goes on, or clotting failure"
+          ]
+        },
+        {
+          "id": "r-re3",
+          "cells": [
+            "She wants more children and can reach care early next time",
+            "Infected uterus, accreta, or family complete and she agrees"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vb-after",
+      "content": [
+        {
+          "text": "After repair, tell her in writing: "
+        },
+        {
+          "text": "no labour ever again",
+          "bold": true
+        },
+        {
+          "text": ". If she labours, rupture recurs in about 6% when the tear was in the lower segment and in up to a third when it reached the upper (ACOG). Plan a caesarean at 36+0 to 37+0 weeks, before labour. Offer tubal ligation only if she decided before, or calmly later; never as a condition of repair. About 1 baby in 20 dies when a scar ruptures at term in a well-equipped hospital. Many more die when help is far away."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vb-unscarred",
+      "content": [
+        {
+          "text": "A uterus without a scar can rupture too",
+          "bold": true
+        },
+        {
+          "text": ", and does worse, because nobody expects it. The usual story is a woman with many births, obstructed labour, and oxytocin or misoprostol given at home or by an untrained attendant. A tonic uterus with a "
+        },
+        {
+          "text": "ridge rising between the segments (Bandl’s ring)",
+          "bold": true
+        },
+        {
+          "text": " warns of it. Other causes are instrumental turning of the baby, trauma, and scars from myomectomy, perforation or cornual surgery."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vb-q-rupture",
+      "questionId": "q-vb-rupture"
+    },
+    {
+      "type": "heading",
+      "id": "h-vb-repeat",
+      "level": 1,
+      "text": "The planned repeat caesarean, and care in India",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-vb-erc",
+      "content": [
+        {
+          "text": "Book it at "
+        },
+        {
+          "text": "39+0 weeks",
+          "bold": true
+        },
+        {
+          "text": ": earlier brings breathing trouble, later risks labour starting first (about 1 in 10 do so before 39 weeks). Agree in advance what she wants if labour comes early and is going well. Give antibiotics before the cut. Expect adhesions: open high, free the bladder with scissors, and go through a scarred lower segment slowly, since it may be paper thin over the baby’s face. Look at the last scan again for the placenta."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vb-q-unscarred",
+      "questionId": "q-vb-unscarred"
+    },
+    {
+      "type": "pearl",
+      "id": "b-vb-mum",
+      "content": [
+        {
+          "text": "The first caesarean sets up the next pregnancy, so talk before she goes home: why it was done, which cut, whether she may labour, and a gap of "
+        },
+        {
+          "text": "18 months or more from this birth to the next",
+          "bold": true
+        },
+        {
+          "text": ". Start contraception that day."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-vb-india",
+      "content": [
+        {
+          "text": "In India nearly every woman with a scar has another caesarean: in one Pune teaching hospital audit (2023), 99.6% of Robson group 5 women did. The gap is often structural: no anaesthetist at night, no operation note, no monitoring. So before you offer labour, be honest about your unit. "
+        },
+        {
+          "text": "If you cannot open an abdomen within 30 minutes, with blood, she should labour elsewhere.",
+          "bold": true
+        },
+        {
+          "text": " Under PMSMA a previous caesarean is a high-risk flag: she is line-listed and her birth is linked to a First Referral Unit. Refer by 36 weeks, not in labour. In sub-Saharan studies rupture in labour after caesarean was about 2%, against 0.3 to 0.7% in rich countries; the scar is the same, the watching is not."
+        }
+      ],
+      "sources": [
+        "PMSMA and Extended PMSMA, MoHFW (2022)",
+        "FIGO good practice recommendations: vaginal birth after caesarean (2025)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-vb-q-timing",
+      "questionId": "q-vb-timing"
+    },
+    {
+      "type": "summary",
+      "id": "b-vb-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": "One low transverse scar: offer both plans. Classical, T, J, old rupture: never labour."
+        },
+        {
+          "id": "p2",
+          "text": "Success about 3 in 4; about 9 in 10 with a previous vaginal birth."
+        },
+        {
+          "id": "p3",
+          "text": "Rupture about 1 in 200. Induction raises it two to three times."
+        },
+        {
+          "id": "p4",
+          "text": "Balloon and amniotomy, senior decision. No misoprostol at term."
+        },
+        {
+          "id": "p5",
+          "text": "Continuous monitoring: a bad trace is the first sign of rupture."
+        },
+        {
+          "id": "p6",
+          "text": "Constant pain, bradycardia, head going up: category 1 now."
+        },
+        {
+          "id": "p7",
+          "text": "Repeat caesarean at 39 weeks; classical scar or old rupture 36+0 to 37+0."
+        },
+        {
+          "id": "p8",
+          "text": "Labour only where the abdomen can be opened within 30 minutes, with blood."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-vb-scar",
+      "stem": "Which woman must not be offered labour?",
+      "options": [
+        {
+          "key": "A",
+          "text": "One caesarean at term for fetal distress; no operation note found"
+        },
+        {
+          "key": "B",
+          "text": "Two low transverse caesareans and one vaginal birth between them"
+        },
+        {
+          "key": "C",
+          "text": "One caesarean at 27 weeks with an inverted T extension"
+        },
+        {
+          "key": "D",
+          "text": "One caesarean 3 years ago for breech; BMI 33"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "No note feels unsafe.",
+          "B": "Two scars sound like too many.",
+          "D": "A high BMI lowers success."
+        },
+        "whyRight": [
+          {
+            "text": "A "
+          },
+          {
+            "text": "T, J or classical cut",
+            "bold": true
+          },
+          {
+            "text": " reaches contracting muscle and may tear before or during labour."
+          }
+        ],
+        "memoryCues": [
+          "Upper segment scar, no labour."
+        ],
+        "allOptions": {
+          "A": "A term caesarean for distress is almost surely low transverse. Labour is acceptable.",
+          "B": "A senior may agree; risk is about 1 to 2%.",
+          "C": "Correct: the cut runs into the upper segment.",
+          "D": "It lowers the chance but does not forbid labour."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 205: vaginal birth after cesarean delivery (2019)"
+          },
+          {
+            "source": "FIGO good practice recommendations: vaginal birth after caesarean (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "vbac"
+      ],
+      "teaches": [
+        "b-vb-who",
+        "b-vb-scar"
+      ]
+    },
+    {
+      "id": "q-vb-chance",
+      "stem": "Which single fact best predicts that planned labour after caesarean will end in vaginal birth?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Previous vaginal birth"
+        },
+        {
+          "key": "B",
+          "text": "Lower segment thicker than 3 mm at 36 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Double-layer closure last time"
+        },
+        {
+          "key": "D",
+          "text": "Interval of more than 5 years"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It looks like a direct test of the scar.",
+          "C": "Strong closure feels protective.",
+          "D": "Longer healing sounds better."
+        },
+        "whyRight": [
+          {
+            "text": "A pelvis and cervix that have "
+          },
+          {
+            "text": "already let a baby through",
+            "bold": true
+          },
+          {
+            "text": " raise success from about three in four to nearly nine in ten."
+          }
+        ],
+        "memoryCues": [
+          "The proven pelvis wins."
+        ],
+        "allOptions": {
+          "A": "Correct, and best of all a previous VBAC.",
+          "B": "No cut-off is agreed, and it does not predict success.",
+          "C": "Studies disagree, and it concerns rupture, not success.",
+          "D": "Beyond about 18 months, waiting adds little."
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 45: birth after previous caesarean birth (2015)"
+          },
+          {
+            "source": "FIGO good practice recommendations: vaginal birth after caesarean (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "vbac",
+        "counselling"
+      ],
+      "teaches": [
+        "b-vb-predict",
+        "b-vb-7275"
+      ]
+    },
+    {
+      "id": "q-vb-induce",
+      "stem": "A woman at 40+5 weeks with one low transverse scar needs induction for blood pressure. The cervix is long and closed to a fingertip. Best first step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Misoprostol 25 micrograms orally"
+        },
+        {
+          "key": "B",
+          "text": "High-dose oxytocin at once"
+        },
+        {
+          "key": "C",
+          "text": "Dinoprostone every 6 hours until she labours"
+        },
+        {
+          "key": "D",
+          "text": "Transcervical balloon after a senior discussion, with caesarean as the alternative"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the usual first choice without a scar.",
+          "B": "It avoids prostaglandin.",
+          "C": "It is milder than misoprostol."
+        },
+        "whyRight": [
+          {
+            "text": "Mechanical ripening carries the "
+          },
+          {
+            "text": "lowest rupture risk",
+            "bold": true
+          },
+          {
+            "text": " of the ways to induce. She must know that induction doubles or trebles the risk, and that caesarean is an option."
+          }
+        ],
+        "memoryCues": [
+          "Scar: stretch it, do not squeeze it."
+        ],
+        "allOptions": {
+          "A": "Not with a scar at term: rupture risk.",
+          "B": "It works poorly on an unripe cervix, and risk rises with dose.",
+          "C": "Prostaglandins carry more rupture than a balloon; repeated doses more so.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "FIGO good practice recommendations: vaginal birth after caesarean (2025)"
+          },
+          {
+            "source": "RCOG Green-top Guideline 45: birth after previous caesarean birth (2015)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "induction"
+      ],
+      "teaches": [
+        "b-vb-induce",
+        "b-vb-landon",
+        "b-vb-trap-miso"
+      ]
+    },
+    {
+      "id": "q-vb-sign",
+      "stem": "In labour after caesarean, what is the commonest first sign of uterine rupture?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tearing pain over the scar"
+        },
+        {
+          "key": "B",
+          "text": "Abnormal fetal heart trace"
+        },
+        {
+          "key": "C",
+          "text": "Contractions stop"
+        },
+        {
+          "key": "D",
+          "text": "Heavy vaginal bleeding"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the sign everyone remembers.",
+          "C": "The torn muscle should fall silent.",
+          "D": "Rupture bleeds."
+        },
+        "whyRight": [
+          {
+            "text": "The placenta and cord feel the tear first. "
+          },
+          {
+            "text": "Watch the trace continuously and act on it.",
+            "bold": true
+          }
+        ],
+        "memoryCues": [
+          "The baby speaks before the scar does."
+        ],
+        "allOptions": {
+          "A": "Often absent or late, and dulled by labour pain.",
+          "B": "Correct: in up to 70%.",
+          "C": "It happens in a minority.",
+          "D": "Most of the blood goes into the abdomen."
+        },
+        "references": [
+          {
+            "source": "FIGO good practice recommendations: vaginal birth after caesarean (2025)"
+          },
+          {
+            "source": "ACOG Practice Bulletin 205: vaginal birth after cesarean delivery (2019)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "uterine rupture"
+      ],
+      "teaches": [
+        "b-vb-signs",
+        "b-vb-trap-pain"
+      ]
+    },
+    {
+      "id": "q-vb-rupture",
+      "stem": "At laparotomy for rupture there is a clean 5 cm tear along the old low transverse scar. Bleeding stops with two layers. She is stable, has one living child and wants another. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hysterectomy, because it may rupture again"
+        },
+        {
+          "key": "B",
+          "text": "Repair and tubal ligation without asking"
+        },
+        {
+          "key": "C",
+          "text": "Repair; written advice never to labour; caesarean at 36 to 37 weeks next time"
+        },
+        {
+          "key": "D",
+          "text": "Repair; VBAC allowed after 3 years"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Recurrence is real.",
+          "B": "It would prevent a dangerous pregnancy.",
+          "D": "Time heals scars."
+        },
+        "whyRight": [
+          {
+            "text": "A clean low tear in a stable woman can be "
+          },
+          {
+            "text": "repaired",
+            "bold": true
+          },
+          {
+            "text": ". The next baby comes by caesarean before labour, at 36+0 to 37+0 weeks."
+          }
+        ],
+        "memoryCues": [
+          "Repair the uterus; retire it from labour."
+        ],
+        "allOptions": {
+          "A": "About 6% after a lower segment tear, and avoidable by early caesarean.",
+          "B": "No sterilisation without her own free consent.",
+          "C": "Correct.",
+          "D": "A ruptured uterus must not labour again."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 205: vaginal birth after cesarean delivery (2019)"
+          },
+          {
+            "source": "ACOG Committee Opinion 831 (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "uterine rupture"
+      ],
+      "teaches": [
+        "b-vb-repair",
+        "b-vb-after"
+      ]
+    },
+    {
+      "id": "q-vb-unscarred",
+      "stem": "A mother of six, no scar, laboured for 20 hours at home with injections from a local attendant. She arrives with pulse 140, BP 80/50, no contractions, no fetal heart and fetal parts under the skin. Diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Uterine rupture"
+        },
+        {
+          "key": "B",
+          "text": "Concealed abruption"
+        },
+        {
+          "key": "C",
+          "text": "Amniotic fluid embolism"
+        },
+        {
+          "key": "D",
+          "text": "Obstructed labour with exhaustion"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Shock with a dead fetus fits.",
+          "C": "Sudden collapse in labour.",
+          "D": "It came first."
+        },
+        "whyRight": [
+          {
+            "text": "Many births, obstruction and unmonitored oxytocin are the classic setting for "
+          },
+          {
+            "text": "rupture of an unscarred uterus",
+            "bold": true
+          },
+          {
+            "text": ". Resuscitate and open the abdomen."
+          }
+        ],
+        "memoryCues": [
+          "Many births, drugs at home, parts under the skin."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "The uterus would be tense and woody, not empty of tone with parts easily felt.",
+          "C": "It brings breathlessness and bleeding from clotting failure, not easily felt fetal parts.",
+          "D": "It explains the start, not the shock and the change in shape."
+        },
+        "references": [
+          {
+            "source": "WHO: managing complications in pregnancy and childbirth (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "uterine rupture"
+      ],
+      "teaches": [
+        "b-vb-unscarred",
+        "b-vb-signs"
+      ]
+    },
+    {
+      "id": "q-vb-timing",
+      "stem": "A woman with one low transverse scar chooses a repeat caesarean. No other risk. When do you book it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "37+0 weeks, to be sure she does not labour"
+        },
+        {
+          "key": "B",
+          "text": "38+0 weeks"
+        },
+        {
+          "key": "C",
+          "text": "41+0 weeks"
+        },
+        {
+          "key": "D",
+          "text": "39+0 weeks"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Labour before the date worries everyone.",
+          "B": "It looks like a fair middle.",
+          "C": "More time to mature."
+        },
+        "whyRight": [
+          {
+            "text": "39 weeks",
+            "bold": true
+          },
+          {
+            "text": " balances the baby’s lungs against labour starting. Only a classical scar or old rupture is done earlier."
+          }
+        ],
+        "memoryCues": [
+          "39 for a low scar; 36 to 37 for a dangerous one."
+        ],
+        "allOptions": {
+          "A": "Breathing trouble in the baby is clearly more frequent.",
+          "B": "Still more admissions to the newborn unit than at 39.",
+          "C": "Many will labour first, and stillbirth rises.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "NICE NG192: caesarean birth (2021, updated 2025)"
+          },
+          {
+            "source": "RCOG Green-top Guideline 45: birth after previous caesarean birth (2015)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "timing"
+      ],
+      "teaches": [
+        "b-vb-erc"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-vb-succ",
+      "front": "Success of planned VBAC after one caesarean?",
+      "back": "72 to 75% (RCOG); about 85 to 90% with a previous vaginal birth.",
+      "sourceBlockId": "b-vb-7275",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vb-rupt",
+      "front": "Rupture risk: planned VBAC and planned repeat caesarean?",
+      "back": "About 1 in 200 and under 2 in 10,000.",
+      "sourceBlockId": "b-vb-compare",
+      "sourcePart": "r-rupt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vb-no",
+      "front": "Scars that must never labour?",
+      "back": "Classical, inverted T, J, upper segment cuts, old rupture.",
+      "sourceBlockId": "b-vb-who",
+      "sourcePart": "r-no",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vb-lus",
+      "front": "Measure lower segment thickness to predict rupture?",
+      "back": "Not routinely (FIGO 2025): no agreed cut-off.",
+      "sourceBlockId": "b-vb-tools",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vb-two",
+      "front": "Rupture risk after two caesareans?",
+      "back": "About 1.4%, with vaginal birth in 71%.",
+      "sourceBlockId": "b-vb-two",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vb-worst",
+      "front": "Which outcome carries the most harm: VBAC, repeat caesarean, or failed labour?",
+      "back": "Failed labour ending in emergency caesarean.",
+      "sourceBlockId": "b-vb-trap-fail",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vb-fourth",
+      "front": "Accreta risk at a fourth caesarean?",
+      "back": "About 2.1% (0.3% at the second), all placental sites.",
+      "sourceBlockId": "b-vb-family",
+      "sourcePart": "r-f4",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vb-ind",
+      "front": "What does induction do to rupture risk with a scar?",
+      "back": "Raises it two to three times.",
+      "sourceBlockId": "b-vb-induce",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vb-miso",
+      "front": "Misoprostol with a scar at term?",
+      "back": "Never. Balloon, amniotomy, careful oxytocin.",
+      "sourceBlockId": "b-vb-trap-miso",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vb-epi",
+      "front": "May she have an epidural in VBAC?",
+      "back": "Yes. It does not hide rupture; the trace changes first.",
+      "sourceBlockId": "b-vb-rules",
+      "sourcePart": "i-epi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vb-first",
+      "front": "First sign of scar rupture?",
+      "back": "Abnormal fetal heart trace, in up to 70%.",
+      "sourceBlockId": "b-vb-signs",
+      "sourcePart": "i-ctg1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vb-dehis",
+      "front": "Rupture or dehiscence?",
+      "back": "Rupture is full thickness, with serosa torn. Dehiscence is a silent window with serosa whole.",
+      "sourceBlockId": "b-vb-rdef",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vb-next",
+      "front": "Birth after a repaired rupture?",
+      "back": "Caesarean at 36+0 to 37+0 weeks, no labour.",
+      "sourceBlockId": "b-vb-after",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vb-bandl",
+      "front": "What does Bandl’s ring warn of?",
+      "back": "Obstructed labour about to rupture the uterus.",
+      "sourceBlockId": "b-vb-unscarred",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vb-erc",
+      "front": "Repeat caesarean, low transverse scar: when?",
+      "back": "39+0 weeks.",
+      "sourceBlockId": "b-vb-erc",
+      "kind": "manual"
+    }
+  ]
+}

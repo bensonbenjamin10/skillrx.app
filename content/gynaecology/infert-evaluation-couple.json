@@ -1,0 +1,2166 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "infert-evaluation-couple",
+    "title": "Infertility: evaluating both partners",
+    "book": "williams-gynecology-4e",
+    "chapter": 19,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 40
+      },
+      {
+        "segment": "practice",
+        "minutes": 36
+      },
+      {
+        "segment": "pg",
+        "minutes": 34
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 26
+      }
+    ],
+    "aliases": [
+      "Subfertility",
+      "Semen analysis",
+      "Hysterosalpingography",
+      "HSG",
+      "Male infertility",
+      "Azoospermia",
+      "Tubal factor infertility",
+      "Ovarian reserve",
+      "AMH",
+      "Unexplained infertility",
+      "Hydrosalpinx"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "WHO guideline for the prevention, diagnosis and treatment of infertility (2025)",
+      "ESHRE guideline: unexplained infertility (2023)",
+      "WHO laboratory manual for human semen, 6th edition (2021)",
+      "ASRM: fertility evaluation of infertile women (2026)",
+      "AUA and ASRM: male infertility (amended 2024)",
+      "INDEX-TB Guidelines 2016"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "reviewModel": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:30:00+05:30"
+  },
+  "warmup": [
+    "q-infert-amh",
+    "q-infert-semen"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-infert-start",
+      "level": 1,
+      "text": "When to start, and the first visit",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-infert-def",
+      "content": [
+        {
+          "text": "Infertility is failure to conceive after "
+        },
+        {
+          "text": "12 months",
+          "bold": true
+        },
+        {
+          "text": " of regular unprotected sex (WHO). It is "
+        },
+        {
+          "text": "primary",
+          "bold": true
+        },
+        {
+          "text": " if she has never been pregnant and "
+        },
+        {
+          "text": "secondary",
+          "bold": true
+        },
+        {
+          "text": " if she has, whatever the outcome. WHO estimates that "
+        },
+        {
+          "text": "about 1 in 6 people",
+          "bold": true
+        },
+        {
+          "text": " meet it in their lifetime. ASRM widened its definition in 2023 to include anyone who needs medical help, donor gametes or embryos to have a child. Most couples are not sterile, only slower: over 80% conceive within a year, and about half of the rest in the second year."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-infert-when",
+      "caption": "When to investigate",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Start tests"
+      ],
+      "rows": [
+        {
+          "id": "r-u35",
+          "cells": [
+            "Woman under 35",
+            [
+              {
+                "text": "After "
+              },
+              {
+                "text": "12 months",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-35",
+          "cells": [
+            "Woman 35 or over",
+            [
+              {
+                "text": "After "
+              },
+              {
+                "text": "6 months",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-40",
+          "cells": [
+            "Woman over 40",
+            [
+              {
+                "text": "At once",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-known",
+          "cells": [
+            "Any age with a clue",
+            [
+              {
+                "text": "At once:",
+                "bold": true
+              },
+              {
+                "text": " absent or irregular periods, known tubal disease, endometriosis or tuberculosis, chemotherapy, undescended testes or testicular surgery, sexual difficulty"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-infert-couple",
+      "content": [
+        {
+          "text": "See both partners, and test both at the same time.",
+          "bold": true
+        },
+        {
+          "text": " A male factor is present in up to half of couples. Order the semen analysis at the first visit. No woman should have a hysterosalpingogram, still less a laparoscopy, before a semen report is in the file."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-infert-history",
+      "caption": "What to ask and look for",
+      "rowHeaders": true,
+      "columns": [
+        "Her",
+        "Him"
+      ],
+      "rows": [
+        {
+          "id": "r-h1",
+          "cells": [
+            "Age, months of trying, past pregnancies and how they ended",
+            "Children with any partner"
+          ]
+        },
+        {
+          "id": "r-h2",
+          "cells": [
+            "Cycle length and regularity",
+            "Undescended testes, mumps after puberty, torsion, hernia surgery"
+          ]
+        },
+        {
+          "id": "r-h3",
+          "cells": [
+            "Period pain, pain with sex",
+            "Erection, ejaculation, lubricants that harm sperm"
+          ]
+        },
+        {
+          "id": "r-h4",
+          "cells": [
+            "Pelvic infection, tuberculosis, surgery, curettage",
+            [
+              {
+                "text": "Testosterone or anabolic steroids",
+                "bold": true
+              },
+              {
+                "text": ", chemotherapy, sulfasalazine, finasteride"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h5",
+          "cells": [
+            "Smoking, alcohol, weight, drugs",
+            "Smoking, alcohol, heat, weight"
+          ]
+        },
+        {
+          "id": "r-h6",
+          "cells": [
+            "Examine: BMI, hair, goitre, milk, pelvis",
+            "Examine: testis size, both vasa, varicocele standing"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-infert-advice",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-window",
+          "text": [
+            {
+              "text": "Fertile window:",
+              "bold": true
+            },
+            {
+              "text": " the 6 days that end on the day of ovulation. Sex every 1 to 2 days then, or every 2 to 3 days all month. No position or bed rest helps"
+            }
+          ]
+        },
+        {
+          "id": "i-folic",
+          "text": [
+            {
+              "text": "Folic acid",
+              "bold": true
+            },
+            {
+              "text": " 400 micrograms a day; 5 mg if she has diabetes, epilepsy drugs, or a past neural tube defect"
+            }
+          ]
+        },
+        {
+          "id": "i-stop",
+          "text": [
+            {
+              "text": "Stop",
+              "bold": true
+            },
+            {
+              "text": " smoking and alcohol, both partners. Aim for a healthy weight, but do not make her wait for it if she is older"
+            }
+          ]
+        },
+        {
+          "id": "i-blood",
+          "text": [
+            {
+              "text": "Check",
+              "bold": true
+            },
+            {
+              "text": " haemoglobin, glucose, blood group, rubella immunity, HIV, hepatitis B and C, syphilis and cervical screening. In India screen for "
+            },
+            {
+              "text": "thalassaemia trait",
+              "bold": true
+            },
+            {
+              "text": " and test the partner if positive. Add TSH for irregular cycles or thyroid symptoms; ASRM (2026) does not advise it for all"
+            }
+          ]
+        },
+        {
+          "id": "i-drugs",
+          "text": [
+            {
+              "text": "Review her drugs:",
+              "bold": true
+            },
+            {
+              "text": " stop valproate only with the neurologist; change ACE inhibitors, statins, methotrexate, isotretinoin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-infert-first",
+      "questionId": "q-infert-first"
+    },
+    {
+      "type": "heading",
+      "id": "h-infert-ovul",
+      "level": 1,
+      "text": "Is she ovulating? How many eggs are left?",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-infert-confirm",
+      "content": [
+        {
+          "text": "A woman with regular cycles is almost certainly ovulating. "
+        },
+        {
+          "text": "ESHRE (2023)",
+          "bold": true
+        },
+        {
+          "text": " calls a cycle regular at 24 to 38 days, lasting up to 8 days, and advises no routine proof of ovulation then. ASRM (2026) agrees for cycles of 25 to 35 days, but not in a woman with excess hair: up to 4 in 10 of them do not ovulate, so test. "
+        },
+        {
+          "text": "WHO (2025)",
+          "bold": true
+        },
+        {
+          "text": " suggests confirming it with one "
+        },
+        {
+          "text": "mid-luteal progesterone",
+          "bold": true
+        },
+        {
+          "text": ", about 7 days before the next period is due, rather than by scan. A level over 3 ng/mL (about 10 nmol/L) means that ovulation occurred. If it is low, first check the timing, then repeat it. Do not use basal temperature charts or endometrial biopsy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-infert-anov",
+      "caption": "Anovulation by group",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Pattern",
+        "Typical cause"
+      ],
+      "rows": [
+        {
+          "id": "r-g1",
+          "cells": [
+            "WHO group I (about 10%)",
+            [
+              {
+                "text": "FSH and LH low or normal, "
+              },
+              {
+                "text": "estradiol low",
+                "bold": true
+              }
+            ],
+            "Low weight, exercise, stress, Kallmann syndrome"
+          ]
+        },
+        {
+          "id": "r-g2",
+          "cells": [
+            "WHO group II (about 85%)",
+            [
+              {
+                "text": "FSH normal, "
+              },
+              {
+                "text": "estradiol normal",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Polycystic ovary syndrome (PCOS)",
+                "bold": true
+              },
+              {
+                "text": "; renamed polyendocrine metabolic ovarian syndrome (PMOS) in 2026"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-g3",
+          "cells": [
+            "WHO group III (about 5%)",
+            [
+              {
+                "text": "FSH high",
+                "bold": true
+              },
+              {
+                "text": ", estradiol low"
+              }
+            ],
+            "Premature ovarian insufficiency, Turner syndrome"
+          ]
+        },
+        {
+          "id": "r-g4",
+          "cells": [
+            "Raised prolactin, thyroid disease",
+            "Prolactin or TSH abnormal",
+            "Prolactinoma, drugs, hypothyroidism"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-infert-anovtest",
+      "content": [
+        {
+          "text": "So in irregular or absent cycles measure "
+        },
+        {
+          "text": "FSH, LH, estradiol, prolactin and TSH",
+          "bold": true
+        },
+        {
+          "text": ", with testosterone and 17-hydroxyprogesterone if she has hair growth or acne. FSH and estradiol belong on day 2 to 5, or on any day if she has no periods. With regular cycles these tests add little, and ESHRE advises against prolactin there."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-infert-reserve",
+      "caption": "Ovarian reserve tests",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "What it means",
+        "Limits"
+      ],
+      "rows": [
+        {
+          "id": "r-age",
+          "cells": [
+            [
+              {
+                "text": "Age",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "The best guide to egg "
+              },
+              {
+                "text": "quality",
+                "bold": true
+              },
+              {
+                "text": " and the chance of a baby; falls faster from about 35 to 37"
+              }
+            ],
+            "WHO (2025) suggests age, not blood tests, to label low reserve"
+          ]
+        },
+        {
+          "id": "r-amh",
+          "cells": [
+            [
+              {
+                "text": "AMH",
+                "bold": true
+              }
+            ],
+            "Any day. Predicts how many eggs stimulation will yield. Low below about 1 (ACOG) to 1.2 ng/mL (POSEIDON)",
+            "Lower on the pill, with obesity and after ovarian surgery; assays differ"
+          ]
+        },
+        {
+          "id": "r-afc",
+          "cells": [
+            [
+              {
+                "text": "Antral follicle count",
+                "bold": true
+              }
+            ],
+            "Follicles of 2 to 10 mm in both ovaries, early in the cycle. Low below 5 to 7",
+            "Depends on the operator"
+          ]
+        },
+        {
+          "id": "r-fsh",
+          "cells": [
+            "Day 2 to 3 FSH",
+            "Persistently over about 10 IU/L suggests low reserve",
+            "Late to rise and varies; estradiol must be measured with it"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-infert-amh",
+      "title": "Where people go wrong: telling a woman with a low AMH that she cannot conceive",
+      "content": [
+        {
+          "text": "AMH counts eggs; it does not judge them. In women with regular cycles it predicts natural conception poorly: studies disagree, and pooled results are little better than chance (ASRM, 2026). A low AMH predicts a "
+        },
+        {
+          "text": "small harvest at IVF",
+          "bold": true
+        },
+        {
+          "text": " and advises her not to wait years. It is not a test of fertility, and should not be sold as one. Use it to plan the dose, not the prognosis."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-infert-whoamh",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-w1",
+          "text": [
+            {
+              "text": "Worth testing:",
+              "bold": true
+            },
+            {
+              "text": " before IVF, before chemotherapy or ovarian surgery, when egg freezing is being discussed, with a family history of early menopause"
+            }
+          ]
+        },
+        {
+          "id": "i-w2",
+          "text": [
+            {
+              "text": "Not worth testing:",
+              "bold": true
+            },
+            {
+              "text": " as a check-up in a woman who has not tried to conceive, or to explain infertility when cycles are regular (ESHRE, 2023)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-infert-amh",
+      "questionId": "q-infert-amh"
+    },
+    {
+      "type": "heading",
+      "id": "h-infert-tubes",
+      "level": 1,
+      "text": "Tubes and uterus",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-infert-tubetests",
+      "caption": "Choosing the test",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Shows",
+        "Use it when"
+      ],
+      "rows": [
+        {
+          "id": "r-hsg",
+          "cells": [
+            "Hysterosalpingography (HSG)",
+            "Tubal patency and the outline of the cavity",
+            "First-line, low risk of tubal disease. X-ray and iodine"
+          ]
+        },
+        {
+          "id": "r-hycosy",
+          "cells": [
+            "Hysterosalpingo-contrast sonography (HyCoSy, HyFoSy)",
+            "Patency, uterus and ovaries together, no X-ray",
+            [
+              {
+                "text": "Equal first choice",
+                "bold": true
+              },
+              {
+                "text": " (WHO, 2025). Needs a trained operator"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sis",
+          "cells": [
+            "Saline sonography (SIS)",
+            "Polyps, submucous fibroids, adhesions",
+            "Suspected cavity problem; better than HSG (WHO, 2025)"
+          ]
+        },
+        {
+          "id": "r-3d",
+          "cells": [
+            "3D ultrasound",
+            "Septate or bicornuate shape",
+            "Suspected anomaly, or in place of 2D when available"
+          ]
+        },
+        {
+          "id": "r-hys",
+          "cells": [
+            "Hysteroscopy",
+            "The cavity itself, and treats it",
+            "After an abnormal scan. Not for everyone"
+          ]
+        },
+        {
+          "id": "r-lap",
+          "cells": [
+            "Laparoscopy with dye",
+            "Tubes, adhesions, endometriosis, and treats them",
+            [
+              {
+                "text": "Pain, a mass, past pelvic infection or an abnormal HSG. "
+              },
+              {
+                "text": "Not routine",
+                "bold": true
+              },
+              {
+                "text": " in unexplained infertility"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-infert-hsgsafe",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-day",
+          "text": [
+            {
+              "text": "Day 6 to 10",
+              "bold": true
+            },
+            {
+              "text": ", after bleeding stops and before ovulation. Exclude pregnancy"
+            }
+          ]
+        },
+        {
+          "id": "i-infect",
+          "text": [
+            {
+              "text": "Never with active pelvic infection.",
+              "bold": true
+            },
+            {
+              "text": " If there was past infection or the tubes look dilated, give doxycycline 100 mg twice a day for 5 days"
+            }
+          ]
+        },
+        {
+          "id": "i-spasm",
+          "text": [
+            {
+              "text": "Both cornua blocked with a normal history",
+              "bold": true
+            },
+            {
+              "text": " may only be spasm: repeat it, or do selective catheterisation, before you call the tubes closed"
+            }
+          ]
+        },
+        {
+          "id": "i-oil",
+          "text": [
+            {
+              "text": "Oil contrast:",
+              "bold": true
+            },
+            {
+              "text": " in the H2Oil trial ongoing pregnancy in 6 months was 39.7% against 29.1% with water contrast. It carries small risks of oil embolism and thyroid upset, so check thyroid function if she is at risk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-infert-hsg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "158e24c8870f7ea3beffc4b917c35f8b4dc9d4ba855f479880273f093b2c5d31",
+        "width": 777,
+        "height": 306
+      },
+      "alt": "Two hysterosalpingogram images. Left: contrast fills a normal triangular uterine cavity and thin, straight, stiff tubes; the tube on the left of the image stops abruptly. Right: a delayed oblique view shows the other tube irregular and beaded, with a trace of spilled contrast. Arrows mark these points.",
+      "caption": "Read a hysterosalpingogram in order: cavity, tubes, spill. Here the cavity is normal, one tube ends suddenly with no spill (yellow arrows) and the other is beaded with only a trace of spill (blue arrow): tuberculosis.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Hysterosalpingogram in female genital tuberculosis (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9697622/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Open Forum Infect Dis 2022;9(11):ofac543, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-infert-tubal",
+      "caption": "What to do with damaged tubes",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Under 35, good semen",
+        "35 or over, or other factors"
+      ],
+      "rows": [
+        {
+          "id": "r-mild",
+          "cells": [
+            "Mild to moderate disease (WHO, 2025)",
+            "Surgery is an option; allow about a year to conceive",
+            "IVF"
+          ]
+        },
+        {
+          "id": "r-severe",
+          "cells": [
+            "Severe disease",
+            [
+              {
+                "text": "IVF",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "IVF",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prox",
+          "cells": [
+            "Proximal block only",
+            "Hysteroscopic or fluoroscopic catheterisation",
+            "IVF"
+          ]
+        },
+        {
+          "id": "r-hydro",
+          "cells": [
+            [
+              {
+                "text": "Hydrosalpinx",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Remove or clip the tube before IVF.",
+                "bold": true
+              },
+              {
+                "text": " Its fluid lowers implantation and raises miscarriage"
+              }
+            ],
+            "The same"
+          ]
+        },
+        {
+          "id": "r-tl",
+          "cells": [
+            "Past sterilisation",
+            "Reversal if the tubes are long and she is young",
+            "IVF, by age and semen"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-infert-uterus",
+      "caption": "Does the uterine finding matter?",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Effect and action"
+      ],
+      "rows": [
+        {
+          "id": "r-submuc",
+          "cells": [
+            "Submucous fibroid",
+            [
+              {
+                "text": "Lowers pregnancy rates: "
+              },
+              {
+                "text": "remove by hysteroscopy",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-intra",
+          "cells": [
+            "Intramural fibroid",
+            "Uncertain. Consider surgery if it bends the cavity or is large (often over 4 to 5 cm)"
+          ]
+        },
+        {
+          "id": "r-subser",
+          "cells": [
+            "Subserous fibroid",
+            "No effect on fertility. Leave it"
+          ]
+        },
+        {
+          "id": "r-polyp",
+          "cells": [
+            "Endometrial polyp",
+            "Removal is reasonable before treatment"
+          ]
+        },
+        {
+          "id": "r-septum",
+          "cells": [
+            "Septum, no miscarriages",
+            [
+              {
+                "text": "WHO (2025) suggests "
+              },
+              {
+                "text": "not",
+                "bold": true
+              },
+              {
+                "text": " resecting it for infertility alone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-adh",
+          "cells": [
+            "Adhesions",
+            "Hysteroscopic division; look for tuberculosis"
+          ]
+        },
+        {
+          "id": "r-endo",
+          "cells": [
+            "Endometriosis",
+            "Surgery for minimal or mild disease can help natural conception; no hormones while trying. Do not strip an endometrioma just before IVF"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-infert-hydro",
+      "questionId": "q-infert-hydro"
+    },
+    {
+      "type": "india",
+      "id": "b-infert-tb",
+      "content": [
+        {
+          "text": "Genital tuberculosis is reported in roughly 3 to 26% of women at Indian infertility clinics, depending on the test and the clinic. Suspect it with beaded or pipe-stem tubes, hydrosalpinx on both sides, a shrunken cavity or past tuberculosis. Send premenstrual endometrial tissue for histology, CBNAAT and culture. "
+        },
+        {
+          "text": "Do not start treatment for a positive PCR alone",
+          "bold": true
+        },
+        {
+          "text": " in a well woman with normal tubes and cavity. When proven, give the 6-month NTEP regimen first, then plan IVF if the endometrium is healthy."
+        }
+      ],
+      "sources": [
+        "INDEX-TB Guidelines 2016",
+        "NTEP guidelines (MoHFW)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-infert-hsg",
+      "questionId": "q-infert-hsg"
+    },
+    {
+      "type": "heading",
+      "id": "h-infert-male",
+      "level": 1,
+      "text": "The male partner",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-infert-collect",
+      "content": [
+        {
+          "text": "Ask for a sample after "
+        },
+        {
+          "text": "2 to 7 days",
+          "bold": true
+        },
+        {
+          "text": " without ejaculation, collected whole, kept warm and examined within an hour. If it is normal, do not repeat it. If it is abnormal, repeat after about "
+        },
+        {
+          "text": "11 weeks or more",
+          "bold": true
+        },
+        {
+          "text": " (WHO, 2025), one full cycle of sperm production. Repeat at once only for a spoilt sample or no sperm at all. If there are no sperm, the laboratory must spin the sample and look at the pellet before anyone says azoospermia."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-infert-semen",
+      "caption": "Lower reference limits: the 5th centile of men whose partners conceived within 12 months",
+      "rowHeaders": true,
+      "columns": [
+        "Measure",
+        "WHO 2021 (6th edition)",
+        "WHO 2010 (5th edition)"
+      ],
+      "rows": [
+        {
+          "id": "r-vol",
+          "cells": [
+            "Volume",
+            [
+              {
+                "text": "1.4 mL",
+                "bold": true
+              }
+            ],
+            "1.5 mL"
+          ]
+        },
+        {
+          "id": "r-conc",
+          "cells": [
+            "Concentration",
+            [
+              {
+                "text": "16 million/mL",
+                "bold": true
+              }
+            ],
+            "15 million/mL"
+          ]
+        },
+        {
+          "id": "r-total",
+          "cells": [
+            "Total number",
+            [
+              {
+                "text": "39 million",
+                "bold": true
+              }
+            ],
+            "39 million"
+          ]
+        },
+        {
+          "id": "r-mot",
+          "cells": [
+            "Total motility",
+            [
+              {
+                "text": "42%",
+                "bold": true
+              }
+            ],
+            "40%"
+          ]
+        },
+        {
+          "id": "r-prog",
+          "cells": [
+            "Progressive motility",
+            [
+              {
+                "text": "30%",
+                "bold": true
+              }
+            ],
+            "32%"
+          ]
+        },
+        {
+          "id": "r-vit",
+          "cells": [
+            "Vitality",
+            [
+              {
+                "text": "54%",
+                "bold": true
+              }
+            ],
+            "58%"
+          ]
+        },
+        {
+          "id": "r-morph",
+          "cells": [
+            "Normal forms",
+            [
+              {
+                "text": "4%",
+                "bold": true
+              }
+            ],
+            "4%"
+          ]
+        },
+        {
+          "id": "r-ph",
+          "cells": [
+            "pH",
+            "7.2 or more",
+            "7.2 or more"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-infert-limits",
+      "title": "Where people go wrong: reading the limits as pass or fail",
+      "content": [
+        {
+          "text": "One man in 20 with proven fertility falls below them, and many infertile men fall above. They mark probability. Total number and progressive motility matter most. "
+        },
+        {
+          "text": "Low morphology alone",
+          "bold": true
+        },
+        {
+          "text": " is not a diagnosis and does not by itself call for ICSI. Treat the couple, not the report."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-infert-azoo",
+      "caption": "Azoospermia: where is the fault?",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Findings",
+        "Causes",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-pre",
+          "cells": [
+            "Pre-testicular",
+            [
+              {
+                "text": "FSH, LH and testosterone low",
+                "bold": true
+              },
+              {
+                "text": "; small testes"
+              }
+            ],
+            [
+              {
+                "text": "Kallmann syndrome, pituitary tumour, "
+              },
+              {
+                "text": "anabolic steroids",
+                "bold": true
+              }
+            ],
+            "hCG then FSH injections; stop steroids. Sperm often return"
+          ]
+        },
+        {
+          "id": "r-test",
+          "cells": [
+            "Testicular (non-obstructive)",
+            [
+              {
+                "text": "FSH high, testes small and soft",
+                "bold": true
+              }
+            ],
+            "Klinefelter syndrome, Y deletion, cryptorchidism, chemotherapy, mumps",
+            "Microdissection sperm retrieval with ICSI finds sperm in about half; donor sperm"
+          ]
+        },
+        {
+          "id": "r-obs",
+          "cells": [
+            "Obstructive",
+            [
+              {
+                "text": "FSH normal, testes normal size",
+                "bold": true
+              }
+            ],
+            "Vasectomy, infection, absent vasa",
+            "Reconstruction, or needle retrieval with ICSI"
+          ]
+        },
+        {
+          "id": "r-obs2",
+          "cells": [
+            "Clue: low semen volume",
+            "Acid semen: absent vasa or ejaculatory duct block. Normal pH with sperm in the urine: retrograde ejaculation",
+            "CFTR variants, infection, cysts; for retrograde, diabetes or prostate surgery",
+            "Rectal ultrasound; urine test after ejaculation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-infert-semen",
+      "questionId": "q-infert-semen"
+    },
+    {
+      "type": "text",
+      "id": "b-infert-genes",
+      "content": [
+        {
+          "text": "With no sperm, or under "
+        },
+        {
+          "text": "5 million/mL",
+          "bold": true
+        },
+        {
+          "text": ", do a "
+        },
+        {
+          "text": "karyotype",
+          "bold": true
+        },
+        {
+          "text": " and hormones. Look for "
+        },
+        {
+          "text": "Y microdeletions",
+          "bold": true
+        },
+        {
+          "text": " with azoospermia or very low counts: EAU advises it below 1 million/mL and considers it below 5. An "
+        },
+        {
+          "text": "AZFc",
+          "bold": true
+        },
+        {
+          "text": " deletion may still yield sperm, and passes to every son. A complete "
+        },
+        {
+          "text": "AZFa or AZFb",
+          "bold": true
+        },
+        {
+          "text": " deletion means that retrieval is not worth trying. If the vasa cannot be felt, test "
+        },
+        {
+          "text": "CFTR in both partners",
+          "bold": true
+        },
+        {
+          "text": " before ICSI, and scan his kidneys."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-infert-varico",
+      "content": [
+        {
+          "text": "Treat a varicocele that you can "
+        },
+        {
+          "text": "feel",
+          "bold": true
+        },
+        {
+          "text": ", in a man with abnormal semen, when she is young enough to wait several months. Microsurgery has the fewest recurrences and hydroceles (WHO, 2025, suggests it). A varicocele seen only on ultrasound needs nothing. "
+        },
+        {
+          "text": "Never give testosterone to a man who wants a child:",
+          "bold": true
+        },
+        {
+          "text": " it switches off his own FSH, LH and sperm."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-infert-azoo",
+      "questionId": "q-infert-azoo"
+    },
+    {
+      "type": "heading",
+      "id": "h-infert-plan",
+      "level": 1,
+      "text": "Unexplained infertility, and the plan",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-infert-unexpl",
+      "content": [
+        {
+          "text": "Infertility is "
+        },
+        {
+          "text": "unexplained",
+          "bold": true
+        },
+        {
+          "text": " when both histories and examinations are normal, she ovulates, the tubes are open, the cavity looks normal and the semen is normal. That is true of up to about 3 in 10 couples. It is a statement about our tests, not about them. Many conceive while waiting, above all if she is under 35 and has tried for less than 2 years."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-infert-donot",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-n1",
+          "text": [
+            {
+              "text": "Do not order",
+              "bold": true
+            },
+            {
+              "text": " (ESHRE, 2023) when the basics are normal: laparoscopy for all, post-coital test, thrombophilia screen, antisperm antibodies, sperm DNA fragmentation, natural killer cells, prolactin"
+            }
+          ]
+        },
+        {
+          "id": "i-n2",
+          "text": [
+            {
+              "text": "Do not offer",
+              "bold": true
+            },
+            {
+              "text": " routine endometrial scratch, immunotherapy or antioxidants"
+            }
+          ]
+        },
+        {
+          "id": "i-n3",
+          "text": [
+            {
+              "text": "ICSI is no better than IVF",
+              "bold": true
+            },
+            {
+              "text": " in unexplained infertility"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-infert-twoguides",
+      "caption": "First step in unexplained infertility: two guidelines, two answers",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "ESHRE 2023",
+        "WHO 2025"
+      ],
+      "rows": [
+        {
+          "id": "r-t1",
+          "cells": [
+            "First",
+            [
+              {
+                "text": "IUI with ovarian stimulation",
+                "bold": true
+              },
+              {
+                "text": "; waiting is for couples with a good outlook"
+              }
+            ],
+            [
+              {
+                "text": "Wait and support",
+                "bold": true
+              },
+              {
+                "text": " first"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t2",
+          "cells": [
+            "Next",
+            "IVF, by age, duration and past treatment",
+            [
+              {
+                "text": "Stimulated IUI",
+                "bold": true
+              },
+              {
+                "text": " with letrozole or clomiphene, not gonadotrophins"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t3",
+          "cells": [
+            "Then",
+            "IVF rather than ICSI",
+            [
+              {
+                "text": "IVF without ICSI",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t4",
+          "cells": [
+            "Not advised",
+            "ICSI, endometrial scratch, laparoscopy for all",
+            "ICSI, unstimulated IUI, tablets with timed intercourse"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-infert-algo",
+      "title": "One plan for the couple",
+      "nodes": [
+        {
+          "id": "n1",
+          "text": "Semen analysis: are there sperm?",
+          "branches": [
+            {
+              "label": "None, confirmed twice",
+              "outcome": "FSH, testosterone, testis size, karyotype. Refer: retrieval with ICSI, or donor sperm."
+            },
+            {
+              "label": "Yes, but severely low",
+              "outcome": "Genetic tests, treat a felt varicocele or drugs, then ICSI."
+            },
+            {
+              "label": "Normal or mildly low",
+              "to": "n2"
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "text": "Is she ovulating?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Treat the cause. PCOS: letrozole first. Low weight: restore it. Insufficiency: discuss donor eggs."
+            },
+            {
+              "label": "Yes",
+              "to": "n3"
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "text": "Are the tubes open and the cavity normal?",
+          "branches": [
+            {
+              "label": "Both tubes badly damaged",
+              "outcome": "IVF. Remove or clip a hydrosalpinx first."
+            },
+            {
+              "label": "Cavity problem",
+              "outcome": "Hysteroscopic treatment, then try again."
+            },
+            {
+              "label": "Normal",
+              "to": "n4"
+            }
+          ]
+        },
+        {
+          "id": "n4",
+          "text": "Unexplained. Is she under 35 with less than 2 years of trying?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Wait about 6 months with advice, or start stimulated IUI after discussion."
+            },
+            {
+              "label": "No",
+              "outcome": "Stimulated IUI for about 3 cycles, or IVF. Go to IVF early from about 38 to 40."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-infert-unexpl",
+      "questionId": "q-infert-unexpl"
+    },
+    {
+      "type": "text",
+      "id": "b-infert-talk",
+      "content": [
+        {
+          "text": "Infertility strains the couple and often draws blame on to the woman. See them together "
+        },
+        {
+          "text": "and each alone once",
+          "bold": true
+        },
+        {
+          "text": ". Ask about pressure, violence and low mood. Give one written plan with dates, so that nobody drifts for years on repeat tests. Say early what will be done if it fails, including donor gametes, adoption and stopping."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-infert-summary",
+      "points": [
+        {
+          "id": "p-when",
+          "text": "Test after 12 months under 35, after 6 months from 35, at once over 40 or with any clue."
+        },
+        {
+          "id": "p-both",
+          "text": "Semen analysis at the first visit, before invasive tests on her."
+        },
+        {
+          "id": "p-ov",
+          "text": "Regular cycles mean ovulation. If proof is wanted: progesterone 7 days before the next period."
+        },
+        {
+          "id": "p-res",
+          "text": "AMH predicts egg number at IVF, not natural fertility. Age predicts success."
+        },
+        {
+          "id": "p-tube",
+          "text": "HSG or contrast sonography first. Hydrosalpinx: salpingectomy or occlusion before IVF."
+        },
+        {
+          "id": "p-sem",
+          "text": "WHO 2021: 1.4 mL, 16 million/mL, 39 million, 42% motile, 30% progressive, 4% normal."
+        },
+        {
+          "id": "p-azoo",
+          "text": "High FSH and small testes: failure. Normal FSH and testes: obstruction. All low: treat with gonadotrophins."
+        },
+        {
+          "id": "p-testo",
+          "text": "Testosterone is a contraceptive for men."
+        },
+        {
+          "id": "p-unex",
+          "text": "Unexplained: wait or stimulated IUI, then IVF, not ICSI. No extra tests."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-infert-first",
+      "stem": "A 36-year-old with regular 28-day cycles has tried to conceive for 7 months. She and her partner are well. What is the best advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Come back after 12 months of trying"
+        },
+        {
+          "key": "B",
+          "text": "Diagnostic laparoscopy for her"
+        },
+        {
+          "key": "C",
+          "text": "Hysterosalpingogram for her; semen analysis if it is normal"
+        },
+        {
+          "key": "D",
+          "text": "Start tests now, with semen analysis among the first"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Twelve months is the definition of infertility.",
+          "B": "It looks directly at the pelvis.",
+          "C": "It seems to go one step at a time."
+        },
+        "whyRight": [
+          {
+            "text": "Eggs decline with age, so the threshold falls from 12 to "
+          },
+          {
+            "text": "6 months at 35",
+            "bold": true
+          },
+          {
+            "text": ". Half of couples have a male factor, and the semen test is cheap and harmless."
+          }
+        ],
+        "memoryCues": [
+          "Under 35: 12. From 35: 6. Over 40: now.",
+          "His test comes first."
+        ],
+        "allOptions": {
+          "A": "That applies under 35. From 35 the wait is 6 months.",
+          "B": "Never a first test, and not before semen analysis.",
+          "C": "It subjects her to an invasive test before a simple one for him.",
+          "D": "Correct: at 35 or over, test after 6 months, both partners together."
+        },
+        "references": [
+          {
+            "source": "ASRM committee opinion on fertility evaluation of infertile women (2026)"
+          },
+          {
+            "source": "WHO guideline for the prevention, diagnosis and treatment of infertility (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "timing"
+      ],
+      "teaches": [
+        "b-infert-when",
+        "b-infert-couple"
+      ]
+    },
+    {
+      "id": "q-infert-amh",
+      "stem": "A 29-year-old with regular cycles has had a private \"fertility test\". Her AMH is 0.8 ng/mL. She has not yet tried to conceive. What should she be told?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She has premature ovarian insufficiency"
+        },
+        {
+          "key": "B",
+          "text": "Her chance of natural conception now is close to that of others her age"
+        },
+        {
+          "key": "C",
+          "text": "She should have IVF straight away"
+        },
+        {
+          "key": "D",
+          "text": "Her eggs are of poor quality"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The number is low and the name fits.",
+          "C": "Fewer eggs suggests urgency.",
+          "D": "Low reserve sounds like poor eggs."
+        },
+        "whyRight": [
+          {
+            "text": "AMH predicts how the ovary will answer stimulation. In regular cycles it "
+          },
+          {
+            "text": "predicts natural conception poorly",
+            "bold": true
+          },
+          {
+            "text": ". It is fair to advise her not to delay for many years, and to offer a talk about egg freezing."
+          }
+        ],
+        "memoryCues": [
+          "AMH counts, age judges.",
+          "Regular cycles mean she is ovulating."
+        ],
+        "allOptions": {
+          "A": "That needs disturbed cycles and a high FSH. Her cycles are regular.",
+          "B": "Correct: AMH reflects number, not the monthly chance.",
+          "C": "She has not tried yet; there is no infertility to treat.",
+          "D": "Quality follows age, not AMH."
+        },
+        "references": [
+          {
+            "source": "ESHRE guideline: unexplained infertility (2023)"
+          },
+          {
+            "source": "WHO guideline for the prevention, diagnosis and treatment of infertility (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ovarian reserve"
+      ],
+      "teaches": [
+        "b-infert-reserve",
+        "b-infert-amh"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Two questions, two tests",
+          "body": "How many eggs? How good are they? They are not the same question."
+        },
+        {
+          "kind": "concept",
+          "title": "Number",
+          "body": "AMH and follicle count estimate the pool. They tell the clinic what dose to use."
+        },
+        {
+          "kind": "concept",
+          "title": "Quality",
+          "body": [
+            {
+              "text": "The share of chromosomally normal eggs falls with "
+            },
+            {
+              "text": "age",
+              "bold": true
+            },
+            {
+              "text": ". No blood test measures it."
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "title": "28 with low AMH, 41 with high AMH",
+          "body": "The first has few, good eggs. The second has many, mostly abnormal eggs. The first is more likely to have a baby per egg."
+        },
+        {
+          "kind": "recap",
+          "title": "In clinic",
+          "body": "Use AMH to plan IVF. Use age to counsel."
+        }
+      ]
+    },
+    {
+      "id": "q-infert-hydro",
+      "stem": "A 33-year-old is booked for IVF. Transvaginal ultrasound shows a fluid-filled, sausage-shaped tube on the right, confirmed on hysterosalpingography. What should be done before embryo transfer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Salpingectomy or proximal occlusion of that tube"
+        },
+        {
+          "key": "B",
+          "text": "Doxycycline for 14 days"
+        },
+        {
+          "key": "C",
+          "text": "Salpingostomy, then wait a year"
+        },
+        {
+          "key": "D",
+          "text": "Nothing, because IVF bypasses the tubes"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Hydrosalpinx follows infection.",
+          "C": "It keeps the tube.",
+          "D": "The embryo is placed directly in the uterus."
+        },
+        "whyRight": [
+          {
+            "text": "WHO (2025) suggests "
+          },
+          {
+            "text": "salpingectomy or tubal occlusion",
+            "bold": true
+          },
+          {
+            "text": " before IVF. Aspiration is second best, because the fluid returns."
+          }
+        ],
+        "memoryCues": [
+          "IVF bypasses the tube, not its fluid.",
+          "Out or clipped before transfer."
+        ],
+        "allOptions": {
+          "A": "Correct: it removes the harmful fluid.",
+          "B": "The infection is long past; antibiotics do not drain it.",
+          "C": "A damaged tube refills, and the wait costs time and risks ectopic pregnancy.",
+          "D": "The fluid leaks back into the cavity and lowers implantation."
+        },
+        "references": [
+          {
+            "source": "WHO guideline for the prevention, diagnosis and treatment of infertility (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tubal factor"
+      ],
+      "teaches": [
+        "b-infert-tubal"
+      ]
+    },
+    {
+      "id": "q-infert-hsg",
+      "stem": "A hysterosalpingogram in a 25-year-old with no past infection or surgery shows a normal cavity, and both tubes fail to fill from the cornua. She had cramps during the test. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Refer for IVF for bilateral tubal block"
+        },
+        {
+          "key": "B",
+          "text": "Start antituberculous treatment"
+        },
+        {
+          "key": "C",
+          "text": "Confirm by a repeat test, selective catheterisation or laparoscopy with dye"
+        },
+        {
+          "key": "D",
+          "text": "Bilateral salpingectomy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The film says that both tubes are closed.",
+          "B": "Tuberculosis is a common cause of tubal block in India.",
+          "D": "Diseased tubes are removed before IVF."
+        },
+        "whyRight": [
+          {
+            "text": "Pain makes the muscle at the cornua contract. A "
+          },
+          {
+            "text": "proximal block on both sides with a clean history",
+            "bold": true
+          },
+          {
+            "text": " is often false. Prove it before you change her life with it."
+          }
+        ],
+        "memoryCues": [
+          "Cornual block, no history: think spasm.",
+          "Distal block with a swollen tube is real."
+        ],
+        "allOptions": {
+          "A": "Spasm looks exactly the same.",
+          "B": "The film alone, with a normal cavity, does not prove it. Tissue is needed.",
+          "C": "Correct: exclude spasm first.",
+          "D": "That is for hydrosalpinx, not a cornual block."
+        },
+        "references": [
+          {
+            "source": "Williams Gynecology 4e, Evaluation of the Infertile Couple (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "HSG"
+      ],
+      "teaches": [
+        "b-infert-hsgsafe"
+      ]
+    },
+    {
+      "id": "q-infert-azoo",
+      "stem": "A man has no sperm in two centrifuged samples. Semen volume is 0.8 mL and acidic. His testes are normal in size, FSH is normal, and neither vas can be felt. What must be done before ICSI?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give testosterone for 3 months"
+        },
+        {
+          "key": "B",
+          "text": "Test both partners for CFTR variants"
+        },
+        {
+          "key": "C",
+          "text": "Test for Y chromosome microdeletion only"
+        },
+        {
+          "key": "D",
+          "text": "Testicular biopsy to look for failure"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It sounds like a treatment for male infertility.",
+          "C": "It is the well-known test in azoospermia.",
+          "D": "No sperm suggests no production."
+        },
+        "whyRight": [
+          {
+            "text": "Low volume, acid semen and missing vasa mean "
+          },
+          {
+            "text": "congenital bilateral absence of the vas deferens",
+            "bold": true
+          },
+          {
+            "text": ". If she also carries a CFTR variant, their child may have cystic fibrosis. Sperm can then be taken by needle for ICSI."
+          }
+        ],
+        "memoryCues": [
+          "Feel for the vas: it costs nothing.",
+          "No vas: CFTR for two."
+        ],
+        "allOptions": {
+          "A": "It would switch off his normal sperm production.",
+          "B": "Correct: absent vasa usually mean CFTR variants.",
+          "C": "It belongs to failure of the testis, with small testes and high FSH.",
+          "D": "Normal size and FSH already show production. This is a blockage."
+        },
+        "references": [
+          {
+            "source": "AUA and ASRM guideline on male infertility (amended 2024)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "azoospermia",
+        "genetics"
+      ],
+      "teaches": [
+        "b-infert-azoo",
+        "b-infert-genes"
+      ]
+    },
+    {
+      "id": "q-infert-semen",
+      "stem": "Semen analysis: volume 2.5 mL, 22 million/mL, progressive motility 38%, normal forms 3%. Her tests are normal. They are 28 and 30 and have tried for 14 months. How should the report be read?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Severe male factor: refer for ICSI"
+        },
+        {
+          "key": "B",
+          "text": "Teratozoospermia: give him antioxidants"
+        },
+        {
+          "key": "C",
+          "text": "Test sperm DNA fragmentation"
+        },
+        {
+          "key": "D",
+          "text": "A near-normal report: manage as unexplained infertility"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "One value is below the limit.",
+          "B": "They are widely sold for this.",
+          "C": "It seems to add detail."
+        },
+        "whyRight": [
+          {
+            "text": "WHO limits are the "
+          },
+          {
+            "text": "5th centile of fertile men",
+            "bold": true
+          },
+          {
+            "text": ", so many fathers fall below one of them. Number and progressive motility carry most weight."
+          }
+        ],
+        "memoryCues": [
+          "Multiply volume by concentration first.",
+          "4% is a low bar, not a cliff."
+        ],
+        "allOptions": {
+          "A": "Total number is 55 million with good motility. Low morphology alone does not call for ICSI.",
+          "B": "ESHRE advises against routine use, and WHO (2025) found the evidence too thin for any recommendation.",
+          "C": "Not advised when the basic analysis is essentially normal.",
+          "D": "Correct: count and motility are fine, and the limits are not pass marks."
+        },
+        "references": [
+          {
+            "source": "WHO laboratory manual for human semen, 6th edition (2021)"
+          },
+          {
+            "source": "ESHRE guideline: unexplained infertility (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "semen"
+      ],
+      "teaches": [
+        "b-infert-semen",
+        "b-infert-limits"
+      ]
+    },
+    {
+      "id": "q-infert-unexpl",
+      "stem": "A couple, 31 and 33, have unexplained infertility of 3 years. Two years of advice and waiting have not worked. What is the best next treatment by both ESHRE and WHO?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intrauterine insemination in a natural cycle"
+        },
+        {
+          "key": "B",
+          "text": "IVF with ICSI"
+        },
+        {
+          "key": "C",
+          "text": "Intrauterine insemination with ovarian stimulation"
+        },
+        {
+          "key": "D",
+          "text": "Letrozole with timed intercourse"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is gentle and cheap.",
+          "B": "ICSI sounds stronger than IVF.",
+          "D": "Letrozole works in PCOS."
+        },
+        "whyRight": [
+          {
+            "text": "ESHRE puts "
+          },
+          {
+            "text": "stimulated IUI",
+            "bold": true
+          },
+          {
+            "text": " first; WHO puts it after a failed period of waiting. For this couple the answer is the same. IVF without ICSI follows."
+          }
+        ],
+        "memoryCues": [
+          "Stimulate and inseminate, not one alone.",
+          "Then IVF, not ICSI."
+        ],
+        "allOptions": {
+          "A": "WHO suggests simple waiting rather than unstimulated insemination.",
+          "B": "It adds nothing when semen is normal, and IVF usually comes after IUI here.",
+          "C": "Correct: both guidelines place it here.",
+          "D": "She already ovulates, and WHO (2025) suggests waiting rather than this."
+        },
+        "references": [
+          {
+            "source": "ESHRE guideline: unexplained infertility (2023)"
+          },
+          {
+            "source": "WHO guideline for the prevention, diagnosis and treatment of infertility (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "unexplained"
+      ],
+      "teaches": [
+        "b-infert-twoguides",
+        "b-infert-donot"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-infert-6",
+      "front": "From what age is infertility investigated after 6 months?",
+      "back": "35. Over 40, or with a known cause: at once.",
+      "sourceBlockId": "b-infert-when",
+      "kind": "manual",
+      "sourcePart": "r-35"
+    },
+    {
+      "id": "c-infert-window",
+      "front": "How long is the fertile window?",
+      "back": "6 days, ending on the day of ovulation.",
+      "sourceBlockId": "b-infert-advice",
+      "kind": "manual",
+      "sourcePart": "i-window"
+    },
+    {
+      "id": "c-infert-male",
+      "front": "How often is a male factor present?",
+      "back": "In up to half of couples. Test him first.",
+      "sourceBlockId": "b-infert-couple",
+      "kind": "manual"
+    },
+    {
+      "id": "c-infert-prog",
+      "front": "When is mid-luteal progesterone taken?",
+      "back": "About 7 days before the next period is due, not always on day 21. Over 3 ng/mL shows ovulation.",
+      "sourceBlockId": "b-infert-confirm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-infert-who2",
+      "front": "WHO group II anovulation?",
+      "back": "Normal FSH and estradiol: mostly PCOS. About 85% of anovulation.",
+      "sourceBlockId": "b-infert-anov",
+      "kind": "manual",
+      "sourcePart": "r-g2"
+    },
+    {
+      "id": "c-infert-amh",
+      "front": "What does AMH predict, and what does it not?",
+      "back": "The number of eggs at IVF. Not natural conception, not egg quality.",
+      "sourceBlockId": "b-infert-amh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-infert-hsgday",
+      "front": "When in the cycle is a hysterosalpingogram done?",
+      "back": "Day 6 to 10, pregnancy and infection excluded.",
+      "sourceBlockId": "b-infert-hsgsafe",
+      "kind": "manual",
+      "sourcePart": "i-day"
+    },
+    {
+      "id": "c-infert-hydro",
+      "front": "Hydrosalpinx before IVF?",
+      "back": "Salpingectomy or tubal occlusion.",
+      "sourceBlockId": "b-infert-tubal",
+      "kind": "manual",
+      "sourcePart": "r-hydro"
+    },
+    {
+      "id": "c-infert-fib",
+      "front": "Which fibroid lowers fertility most and is removed?",
+      "back": "Submucous.",
+      "sourceBlockId": "b-infert-uterus",
+      "kind": "manual",
+      "sourcePart": "r-submuc"
+    },
+    {
+      "id": "c-infert-sept",
+      "front": "Septum in an infertile woman with no miscarriages?",
+      "back": "WHO (2025) suggests not resecting it.",
+      "sourceBlockId": "b-infert-uterus",
+      "kind": "manual",
+      "sourcePart": "r-septum"
+    },
+    {
+      "id": "c-infert-conc",
+      "front": "WHO 2021 limit: sperm concentration and total number?",
+      "back": "16 million/mL and 39 million.",
+      "sourceBlockId": "b-infert-semen",
+      "kind": "manual",
+      "sourcePart": "r-conc"
+    },
+    {
+      "id": "c-infert-motile",
+      "front": "WHO 2021 limit: progressive and total motility?",
+      "back": "30% and 42%.",
+      "sourceBlockId": "b-infert-semen",
+      "kind": "manual",
+      "sourcePart": "r-prog"
+    },
+    {
+      "id": "c-infert-fsh",
+      "front": "Azoospermia with high FSH and small testes?",
+      "back": "Testicular failure. Microdissection retrieval finds sperm in about half.",
+      "sourceBlockId": "b-infert-azoo",
+      "kind": "manual",
+      "sourcePart": "r-test"
+    },
+    {
+      "id": "c-infert-azf",
+      "front": "Which Y deletions make sperm retrieval pointless?",
+      "back": "Complete AZFa or AZFb. AZFc may yield sperm.",
+      "sourceBlockId": "b-infert-genes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-infert-testo",
+      "front": "Why never testosterone for a man who wants a child?",
+      "back": "It suppresses FSH and LH, and so stops sperm production.",
+      "sourceBlockId": "b-infert-varico",
+      "kind": "manual"
+    },
+    {
+      "id": "c-infert-iui",
+      "front": "Unexplained infertility: IVF or ICSI?",
+      "back": "IVF. ICSI adds nothing when semen is normal.",
+      "sourceBlockId": "b-infert-donot",
+      "kind": "manual",
+      "sourcePart": "i-n3"
+    },
+    {
+      "id": "c-infert-unexpl",
+      "front": "What makes infertility unexplained?",
+      "back": "Normal histories and examinations, ovulation, open tubes, normal cavity and normal semen.",
+      "sourceBlockId": "b-infert-unexpl",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,1801 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "iol-cervical-ripening",
+    "title": "Induction of labour: Bishop score, ripening, oxytocin and failure",
+    "book": "williams-obstetrics-26e",
+    "chapter": 26,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "IOL",
+      "Bishop score",
+      "ARRIVE trial",
+      "Misoprostol for induction",
+      "Dinoprostone",
+      "Foley induction",
+      "Amniotomy",
+      "ARM",
+      "Hyperstimulation",
+      "Failed induction",
+      "Post-dates pregnancy",
+      "Membrane sweeping"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ACOG Clinical Practice Guideline 9: Cervical ripening in pregnancy (2025)",
+      "ACOG Clinical Practice Guideline 8: First and second stage labor management (2024)",
+      "ACOG and SMFM Committee Opinion 831: medically indicated deliveries (2021)",
+      "NICE NG207: Inducing labour (2021)",
+      "WHO recommendations on induction of labour (2011, 2018 and 2022)",
+      "FOGSI-ICOG Good Clinical Practice Recommendations: Induction of labour (2018)",
+      "FIGO good practice recommendations: vaginal birth after caesarean (2025)",
+      "FIGO: Mifepristone and misoprostol dosing chart (2023)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-il-bishop",
+    "q-il-scar"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-il-when",
+      "level": 1,
+      "text": "Who to induce, and when",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-il-def",
+      "content": [
+        {
+          "text": "Induction",
+          "bold": true
+        },
+        {
+          "text": " starts labour before it starts itself. "
+        },
+        {
+          "text": "Augmentation",
+          "bold": true
+        },
+        {
+          "text": " strengthens a labour that has begun. "
+        },
+        {
+          "text": "Ripening",
+          "bold": true
+        },
+        {
+          "text": " softens and opens an unready cervix first. Induce when birth now is safer than waiting, for her or the baby, and she agrees. The question to answer in the notes is always the same: what is the gain of these days, and what is their cost?"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-il-ind",
+      "caption": "Common reasons and timing",
+      "rowHeaders": true,
+      "columns": [
+        "Reason",
+        "When"
+      ],
+      "rows": [
+        {
+          "id": "r-post",
+          "cells": [
+            "Low risk, going past dates",
+            [
+              {
+                "text": "41 weeks: WHO recommends it, NICE offers it.",
+                "bold": true
+              },
+              {
+                "text": " ACOG allows from 41 weeks and advises by 42 weeks to 42 weeks 6 days"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prom",
+          "cells": [
+            "Membranes ruptured, 37 weeks or more",
+            [
+              {
+                "text": "Soon: ACOG at diagnosis. NICE: a choice of now or up to 24 hours. "
+              },
+              {
+                "text": "At once",
+                "bold": true
+              },
+              {
+                "text": " with group B streptococcus, fever or meconium"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pe",
+          "cells": [
+            "Pre-eclampsia, gestational hypertension",
+            "37 weeks. From 34 weeks with severe features. FOGSI allows uncomplicated gestational hypertension to 38"
+          ]
+        },
+        {
+          "id": "r-dm",
+          "cells": [
+            "Diabetes",
+            "Diet-controlled GDM 39 weeks to 40 weeks 6 days; on drugs 39 weeks (ACOG). Earlier if control is poor or vessels are diseased"
+          ]
+        },
+        {
+          "id": "r-fgr",
+          "cells": [
+            "Growth restriction",
+            "37 to 39 weeks at the 3rd to 9th centile with normal Doppler; 37 below the 3rd; earlier by Doppler"
+          ]
+        },
+        {
+          "id": "r-tw",
+          "cells": [
+            "Twins",
+            "DCDA 37 weeks; MCDA 36 (NICE)"
+          ]
+        },
+        {
+          "id": "r-chol",
+          "cells": [
+            "Cholestasis",
+            "Bile acids 100 micromol/L or more: 36 weeks. Below 100: 36 to 39 weeks, by level (ACOG)"
+          ]
+        },
+        {
+          "id": "r-oli",
+          "cells": [
+            "Low liquor alone (deepest pool under 2 cm)",
+            "36 weeks to 37 weeks 6 days (ACOG)"
+          ]
+        },
+        {
+          "id": "r-iufd",
+          "cells": [
+            "Fetal death",
+            "Her choice of time, unless membranes have ruptured, or there is infection, bleeding or pre-eclampsia"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-il-41",
+      "content": [
+        {
+          "text": "Why 41 weeks?",
+          "bold": true
+        },
+        {
+          "text": " Stillbirth is rare but climbs week by week after 40. In the Swedish SWEPIS trial, induction at 41 weeks was compared with waiting to 42. There were no perinatal deaths with induction and six with waiting, and caesareans did not rise. The trial was stopped early. Dates must come from an early scan: half of \"post-dates\" pregnancies without one are not."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-il-arrive",
+      "content": [
+        {
+          "text": "39 weeks for no medical reason?",
+          "bold": true
+        },
+        {
+          "text": " In the ARRIVE trial (about 6,100 low-risk women in their first pregnancy), induction at 39 weeks to 39 weeks 4 days gave fewer caesareans, "
+        },
+        {
+          "text": "18.6% against 22.2%",
+          "bold": true
+        },
+        {
+          "text": ", and less hypertension, 9.1% against 14.1%. The main outcome, harm to the baby, was 4.3% against 5.4%, "
+        },
+        {
+          "text": "not a significant difference",
+          "bold": true
+        },
+        {
+          "text": ". ACOG calls it a reasonable offer; WHO (2022) advises against routine induction before 41 weeks. If you offer it, do so with sure dates, a ward that waits long enough before calling failure, and beds for a median stay of 20 hours instead of 14. "
+        },
+        {
+          "text": "Never before 39 weeks without a medical reason.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-il-contra",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pl",
+          "text": [
+            {
+              "text": "Do not induce:",
+              "bold": true
+            },
+            {
+              "text": " placenta or vasa praevia, transverse lie, cord presentation, a baby already in trouble, active genital herpes, earlier uterine rupture, a "
+            },
+            {
+              "text": "classical or T-shaped scar",
+              "bold": true
+            },
+            {
+              "text": ", a deep myomectomy scar, invasive cervical cancer, obstructed pelvis."
+            }
+          ]
+        },
+        {
+          "id": "i-care",
+          "text": [
+            {
+              "text": "Senior decision:",
+              "bold": true
+            },
+            {
+              "text": " one low transverse scar, five or more births, high head, breech, twins, polyhydramnios."
+            }
+          ]
+        },
+        {
+          "id": "i-not",
+          "text": [
+            {
+              "text": "Not reasons by themselves:",
+              "bold": true
+            },
+            {
+              "text": " a large baby on scan before 39 weeks without diabetes, a cord round the neck, reduced movements with normal tests before 39 weeks, a festival or a doctor’s leave."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-il-arrive",
+      "questionId": "q-il-arrive"
+    },
+    {
+      "type": "heading",
+      "id": "h-il-bishop",
+      "level": 1,
+      "text": "Read the cervix first",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-il-score",
+      "caption": "Bishop score: 0 to 13",
+      "rowHeaders": true,
+      "columns": [
+        "Factor",
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "rows": [
+        {
+          "id": "r-dil",
+          "cells": [
+            "Dilatation (cm)",
+            "Closed",
+            "1 to 2",
+            "3 to 4",
+            "5 or more"
+          ]
+        },
+        {
+          "id": "r-eff",
+          "cells": [
+            "Effacement (%)",
+            "0 to 30",
+            "40 to 50",
+            "60 to 70",
+            "80 or more"
+          ]
+        },
+        {
+          "id": "r-len",
+          "cells": [
+            "Or length (cm)",
+            "More than 4",
+            "2 to 4",
+            "1 to 2",
+            "Under 1"
+          ]
+        },
+        {
+          "id": "r-sta",
+          "cells": [
+            "Station",
+            "-3",
+            "-2",
+            "-1, 0",
+            "+1, +2"
+          ]
+        },
+        {
+          "id": "r-con",
+          "cells": [
+            "Consistency",
+            "Firm",
+            "Medium",
+            "Soft",
+            "No score"
+          ]
+        },
+        {
+          "id": "r-pos",
+          "cells": [
+            "Position",
+            "Posterior",
+            "Mid",
+            "Anterior",
+            "No score"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-il-read",
+      "content": [
+        {
+          "text": "8 or more:",
+          "bold": true
+        },
+        {
+          "text": " as good as natural labour. "
+        },
+        {
+          "text": "6 or less:",
+          "bold": true
+        },
+        {
+          "text": " ripen first (NICE, ACOG). FOGSI calls 6 or more favourable, and adds a point for pre-eclampsia and each earlier vaginal birth, and takes one off for a first birth, post-dates and PPROM. An earlier vaginal birth predicts success better than any other fact. Cervical length on scan adds little."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-il-mnem",
+      "mnemonic": "Call PEDS First",
+      "expansion": [
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "osition, "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "ffacement, "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "ilatation, "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "oftness, and "
+        },
+        {
+          "text": "F",
+          "bold": true
+        },
+        {
+          "text": "etal station. Position and softness stop at 2 points; the others go to 3."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-il-check",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-dates",
+          "text": "Dates checked against an early scan. Reason and Bishop score written down."
+        },
+        {
+          "id": "i-lie",
+          "text": "Lie, presentation and head: cephalic, and not floating. Placenta clear of the os on scan."
+        },
+        {
+          "id": "i-ctg",
+          "text": "A normal CTG before the first dose of anything."
+        },
+        {
+          "id": "i-scar",
+          "text": "Ask about every operation on the uterus, asthma and glaucoma (care with dinoprostone), and latex allergy."
+        },
+        {
+          "id": "i-tell",
+          "text": [
+            {
+              "text": "Tell her it may take "
+            },
+            {
+              "text": "1 to 2 days",
+              "bold": true
+            },
+            {
+              "text": ", hurts more than natural labour, needs more examinations, and may not work. She may say no."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-il-bishop",
+      "questionId": "q-il-bishop"
+    },
+    {
+      "type": "heading",
+      "id": "h-il-ripen",
+      "level": 1,
+      "text": "Ripening: balloon, prostaglandins, sweep",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-il-sweep",
+      "content": [
+        {
+          "text": "Membrane sweep:",
+          "bold": true
+        },
+        {
+          "text": " pass a finger through the os and circle it against the lower segment. Offer it from 39 weeks. It makes labour more likely to start by itself and causes a little bleeding and pain. Get consent and check the placenta is not low. It is not a method to use when birth is urgent."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-il-methods",
+      "caption": "Ripening methods and doses (unscarred uterus, living baby)",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "Dose",
+        "Oxytocin after",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-foley",
+          "cells": [
+            [
+              {
+                "text": "Foley or double balloon",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Through the os, above it, filled with "
+              },
+              {
+                "text": "30 to 80 mL",
+                "bold": true
+              },
+              {
+                "text": " saline. Out by itself or at 12 to 24 hours"
+              }
+            ],
+            "At once, or alongside",
+            [
+              {
+                "text": "Fewest overactive contractions.",
+                "bold": true
+              },
+              {
+                "text": " Safe with a scar. Not with a low placenta. Traction does not help"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mv",
+          "cells": [
+            "Misoprostol, vaginal",
+            [
+              {
+                "text": "25 micrograms",
+                "bold": true
+              },
+              {
+                "text": " every 3 to 6 hours (ACOG); every 6 hours (WHO)"
+              }
+            ],
+            "4 hours after the last dose",
+            "50 micrograms works faster but overstimulates more"
+          ]
+        },
+        {
+          "id": "r-mo",
+          "cells": [
+            "Misoprostol, oral",
+            [
+              {
+                "text": "25 micrograms every 2 hours",
+                "bold": true
+              },
+              {
+                "text": " (WHO); ACOG also accepts 50 to 100 every 4 hours"
+              }
+            ],
+            "4 hours after the last dose",
+            "Less overactivity than vaginal at low dose"
+          ]
+        },
+        {
+          "id": "r-gel",
+          "cells": [
+            "Dinoprostone gel, in the cervix",
+            [
+              {
+                "text": "0.5 mg",
+                "bold": true
+              },
+              {
+                "text": ", again after 6 hours; at most "
+              },
+              {
+                "text": "3 doses (1.5 mg) in 24 hours",
+                "bold": true
+              }
+            ],
+            "6 hours after the last dose",
+            "Keep at 2 to 8 degrees"
+          ]
+        },
+        {
+          "id": "r-ins",
+          "cells": [
+            "Dinoprostone insert, vaginal",
+            "10 mg, up to 12 hours (ACOG) or 24 (FOGSI)",
+            [
+              {
+                "text": "30 minutes",
+                "bold": true
+              },
+              {
+                "text": " after removal"
+              }
+            ],
+            [
+              {
+                "text": "Can be pulled out.",
+                "bold": true
+              },
+              {
+                "text": " Keep frozen"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-il-compare",
+      "content": [
+        {
+          "text": "Which one?",
+          "bold": true
+        },
+        {
+          "text": " All give the same caesarean rate. Misoprostol is a little quicker; a balloon is a little slower and safer for the baby. "
+        },
+        {
+          "text": "Balloon with misoprostol or oxytocin together is the fastest",
+          "bold": true
+        },
+        {
+          "text": ", and ACOG (2025) accepts any of the three plans. Choose a balloon when overactivity would hurt: growth restriction, low liquor, a scar, high parity. After ruptured membranes, oxytocin or misoprostol is usual. A low-risk woman may go home with a balloon if she lives near and can return at any hour."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-il-trap-miso",
+      "title": "Where people go wrong: cutting a 200 microgram tablet",
+      "content": [
+        {
+          "text": "A 25 microgram dose is "
+        },
+        {
+          "text": "one-eighth",
+          "bold": true
+        },
+        {
+          "text": " of a 200 microgram tablet, and nobody can cut that evenly. Ruptured uteri and dead babies have followed \"a quarter tablet\". Use 25 microgram tablets. If only 200 is available, dissolve one in 200 mL of water, shake, and give "
+        },
+        {
+          "text": "25 mL (25 micrograms)",
+          "bold": true
+        },
+        {
+          "text": " by mouth; throw the rest away after 24 hours. Never give the next dose if she already has 3 contractions in 10 minutes, and never leave misoprostol with the patient."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-il-india",
+      "content": [
+        {
+          "text": "FOGSI (2018) prefers dinoprostone, with a "
+        },
+        {
+          "text": "Foley catheter as the cheap and safe alternative",
+          "bold": true
+        },
+        {
+          "text": ", and first choice with a scar. It noted that misoprostol was not approved by the Indian regulator for induction, so check the present label and write down consent and your reason. "
+        },
+        {
+          "text": "Never use it in a unit that cannot do a caesarean.",
+          "bold": true
+        },
+        {
+          "text": " Dinoprostone fails quietly when the cold chain breaks, so check the refrigerator before blaming the cervix. Intramuscular oxytocin and unmeasured drips to \"bring on pains\" before referral still kill mothers and babies."
+        }
+      ],
+      "sources": [
+        "FOGSI-ICOG Good Clinical Practice Recommendations: Induction of labour (2018)",
+        "WHO recommendations on induction of labour"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-il-dose",
+      "questionId": "q-il-dose"
+    },
+    {
+      "type": "heading",
+      "id": "h-il-oxy",
+      "level": 1,
+      "text": "Rupture, drip and when it goes wrong",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-il-arm",
+      "content": [
+        {
+          "text": "Amniotomy",
+          "bold": true
+        },
+        {
+          "text": " is the next step once the os is 2 to 3 cm and the head is down. Feel for a cord or pulsing vessels first. Let the liquor out slowly, keep the hand in until the head settles, note its colour, and "
+        },
+        {
+          "text": "listen to the heart at once",
+          "bold": true
+        },
+        {
+          "text": ". If the head is high, wait, or do it in theatre with an assistant steadying the head. In HIV or active hepatitis B or C, delay it. Start oxytocin soon after: early rupture with a drip shortens labour."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-il-oxytocin",
+      "caption": "Oxytocin for induction (the same mix as for slow labour)",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-mix",
+          "cells": [
+            "Mix",
+            [
+              {
+                "text": "5 IU in 500 mL",
+                "bold": true
+              },
+              {
+                "text": " saline or Ringer lactate: 10 mU in each mL. By pump; with a 20-drop set, 10 drops a minute is 5 mU a minute"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-low",
+          "cells": [
+            "Low-dose plan",
+            "Start 0.5 to 2 mU a minute, raise by 1 to 2"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            "High-dose plan",
+            "Start 4 mU a minute or more, raise by 3 to 6. ACOG accepts either"
+          ]
+        },
+        {
+          "id": "r-step",
+          "cells": [
+            "Step",
+            "Every 30 minutes or more (NICE); ACOG accepts 15 to 40 minutes"
+          ]
+        },
+        {
+          "id": "r-aim",
+          "cells": [
+            "Aim",
+            [
+              {
+                "text": "3 to 4 contractions in 10 minutes",
+                "bold": true
+              },
+              {
+                "text": ", then hold. In active labour you may lower or stop it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-max",
+          "cells": [
+            "Ceiling",
+            [
+              {
+                "text": "Senior review at 20 mU a minute. FOGSI’s upper limit is "
+              },
+              {
+                "text": "40",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-watch",
+          "cells": [
+            "Watch",
+            "Continuous CTG if you have it, or the heart every 15 minutes; pulse, BP and contractions every 30 minutes; fluids in and out"
+          ]
+        },
+        {
+          "id": "r-water",
+          "cells": [
+            "Avoid",
+            "Dextrose and litres of fluid: water intoxication and fits"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-il-hyper",
+      "content": [
+        {
+          "text": "Tachysystole",
+          "bold": true
+        },
+        {
+          "text": " is more than 5 contractions in 10 minutes, averaged over 30 minutes. "
+        },
+        {
+          "text": "Hyperstimulation",
+          "bold": true
+        },
+        {
+          "text": " is that, or a contraction over 2 minutes, with a change in the fetal heart. The baby gets oxygen only between contractions."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-il-hyperrx",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-stop",
+          "text": [
+            {
+              "text": "Stop the cause:",
+              "bold": true
+            },
+            {
+              "text": " oxytocin off, insert out. Wipe out remains of a vaginal tablet; washing does not help."
+            }
+          ]
+        },
+        {
+          "id": "i-side",
+          "text": "Turn her on her side. Check BP; a fluid bolus if it is low. Examine for cord, full dilatation, abruption and rupture."
+        },
+        {
+          "id": "i-terb",
+          "text": [
+            {
+              "text": "Still too frequent, or the heart is abnormal: "
+            },
+            {
+              "text": "terbutaline 0.25 mg SC",
+              "bold": true
+            },
+            {
+              "text": ". Avoid it in heart disease or heavy bleeding."
+            }
+          ]
+        },
+        {
+          "id": "i-out",
+          "text": "Not recovering, or a bradycardia still there at 9 minutes: birth by the fastest route."
+        },
+        {
+          "id": "i-again",
+          "text": "Recovered: wait at least 30 minutes, then restart oxytocin at half the last dose or less. No more prostaglandin."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-il-other",
+      "content": [
+        {
+          "text": "Other risks:",
+          "bold": true
+        },
+        {
+          "text": " cord prolapse at amniotomy with a high head; infection when membranes stay ruptured for long; atonic haemorrhage after many hours of oxytocin, so give the third-stage dose promptly and keep a drip ready; uterine rupture, mostly with a scar or high parity. Induction near term, done well, does "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " raise the caesarean rate."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-il-hyper",
+      "questionId": "q-il-hyper"
+    },
+    {
+      "type": "text",
+      "id": "b-il-fail",
+      "content": [
+        {
+          "text": "Failed induction",
+          "bold": true
+        },
+        {
+          "text": " is about not getting into active labour. ACOG advises oxytocin for "
+        },
+        {
+          "text": "at least 12 to 18 hours after membranes are ruptured",
+          "bold": true
+        },
+        {
+          "text": " before saying so, if mother and baby are well. NICE and FOGSI call one full cycle of a ripening agent without labour \"unsuccessful\": "
+        },
+        {
+          "text": "reassess, then rest and repeat, change method, or do a caesarean",
+          "bold": true
+        },
+        {
+          "text": ", by urgency and her wish. A cervix stuck at 4 cm on day one is latent labour, not arrest; arrest is judged from 6 cm. See \"Abnormal labour: dystocia, malposition, obstruction and rupture\"."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-il-algo",
+      "title": "Induction, step by step",
+      "nodes": [
+        {
+          "id": "n-ok",
+          "text": "Good reason, sure dates, cephalic, placenta clear, normal CTG?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Do not induce. Correct what is wrong, wait, or plan a caesarean."
+            },
+            {
+              "label": "Yes",
+              "to": "n-scar"
+            }
+          ]
+        },
+        {
+          "id": "n-scar",
+          "text": "Scar on the uterus?",
+          "branches": [
+            {
+              "label": "Classical, T-shaped, or earlier rupture",
+              "outcome": "Planned caesarean at 36 to 37 weeks."
+            },
+            {
+              "label": "One low transverse scar",
+              "outcome": "Senior talk. Balloon if unripe, then amniotomy and careful oxytocin. No misoprostol."
+            },
+            {
+              "label": "None",
+              "to": "n-bishop"
+            }
+          ]
+        },
+        {
+          "id": "n-bishop",
+          "text": "Bishop score?",
+          "branches": [
+            {
+              "label": "More than 6",
+              "to": "n-arm"
+            },
+            {
+              "label": "6 or less",
+              "outcome": "Ripen: balloon, misoprostol 25 micrograms, dinoprostone, or balloon plus a drug. Reassess, then amniotomy and oxytocin."
+            }
+          ]
+        },
+        {
+          "id": "n-arm",
+          "text": "Amniotomy and oxytocin. Regular contractions, but not yet 6 cm?",
+          "branches": [
+            {
+              "label": "Under 12 to 18 hours since rupture, both well",
+              "outcome": "Keep going. Food, rest, pain relief."
+            },
+            {
+              "label": "Beyond that, no active labour",
+              "outcome": "Failed induction: talk and decide on caesarean."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-il-failed",
+      "questionId": "q-il-failed"
+    },
+    {
+      "type": "heading",
+      "id": "h-il-special",
+      "level": 1,
+      "text": "The scarred uterus and the dead baby",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-il-scar",
+      "caption": "Risk of rupture in labour after one low transverse caesarean",
+      "rowHeaders": true,
+      "columns": [
+        "Labour",
+        "Rupture"
+      ],
+      "rows": [
+        {
+          "id": "r-sp",
+          "cells": [
+            "Starts by itself",
+            "0.4 to 0.5%"
+          ]
+        },
+        {
+          "id": "r-aug",
+          "cells": [
+            "Strengthened with oxytocin",
+            "0.9%"
+          ]
+        },
+        {
+          "id": "r-ox",
+          "cells": [
+            "Induced with oxytocin alone",
+            "1.1%"
+          ]
+        },
+        {
+          "id": "r-pg",
+          "cells": [
+            "Induced with prostaglandin, with or without oxytocin",
+            [
+              {
+                "text": "1.4%",
+                "bold": true
+              },
+              {
+                "text": "; higher in some reports"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-miso",
+          "cells": [
+            "Misoprostol",
+            [
+              {
+                "text": "Contraindicated in the third trimester",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-il-scarrx",
+      "content": [
+        {
+          "text": "Induction after a caesarean roughly doubles the risk of rupture and lowers the chance of vaginal birth to about 6 in 10, more if she has had one before. If she wants it and the scar is a single low transverse one: "
+        },
+        {
+          "text": "balloon, amniotomy, then low-dose oxytocin",
+          "bold": true
+        },
+        {
+          "text": ", continuous CTG, IV access, blood grouped, and theatre ready at once. Waiting for natural labour to 40 or 41 weeks is often the better plan. FOGSI and ACOG advise against all prostaglandins; FIGO (2025) allows dinoprostone in selected women. A sudden fetal bradycardia is rupture until proved otherwise."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-il-trap-scar",
+      "title": "Where people go wrong: one tablet for a scarred uterus",
+      "content": [
+        {
+          "text": "\"She had a caesarean for breech, so her pelvis is fine.\" The pelvis is, the scar is not. "
+        },
+        {
+          "text": "Before any prostaglandin at term, ask every woman about caesarean, myomectomy, septum surgery and perforation, and read the old notes.",
+          "bold": true
+        },
+        {
+          "text": " The baby dies within minutes of a rupture; a balloon costs less than the tablet."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-il-scar",
+      "questionId": "q-il-scar"
+    },
+    {
+      "type": "text",
+      "id": "b-il-iufd",
+      "content": [
+        {
+          "text": "A dead baby",
+          "bold": true
+        },
+        {
+          "text": " is not an emergency unless membranes have ruptured, or there is infection, bleeding or pre-eclampsia. About 9 in 10 labour within 3 weeks. Clotting can fail after about 4 weeks, so check it twice a week if she waits. Induce with "
+        },
+        {
+          "text": "mifepristone 200 mg, then misoprostol after 24 to 48 hours",
+          "bold": true
+        },
+        {
+          "text": ". The dose falls as the uterus grows. FIGO (2023) gives 400 micrograms every 3 hours to 24 weeks (WHO: every 4 to 6 hours), 200 every 4 hours at 25 to 27 weeks, and from 28 weeks 25 to 50 vaginally every 4 hours. With a scar, use a balloon and no misoprostol from 28 weeks, and avoid caesarean if you can. Give good pain relief, time with the baby, and drugs to stop milk."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-il-foley",
+      "questionId": "q-il-foley"
+    },
+    {
+      "type": "summary",
+      "id": "b-il-summary",
+      "points": [
+        {
+          "id": "p-39",
+          "text": "No induction before 39 weeks without a medical reason. Offer it at 41 weeks to all."
+        },
+        {
+          "id": "p-arr",
+          "text": "ARRIVE: 39 weeks in a first pregnancy cut caesareans from 22.2 to 18.6%."
+        },
+        {
+          "id": "p-bis",
+          "text": "Bishop 6 or less: ripen. More: rupture membranes and start oxytocin."
+        },
+        {
+          "id": "p-miso",
+          "text": "Misoprostol 25 micrograms: orally every 2 hours or vaginally every 3 to 6. Oxytocin 4 hours later."
+        },
+        {
+          "id": "p-gel",
+          "text": "Dinoprostone gel 0.5 mg, at most 3 in 24 hours, oxytocin after 6 hours. Insert: 30 minutes after removal."
+        },
+        {
+          "id": "p-oxy",
+          "text": "Oxytocin to 3 to 4 contractions in 10 minutes, never by feel."
+        },
+        {
+          "id": "p-hyp",
+          "text": "Too many contractions: stop, turn, terbutaline 0.25 mg SC."
+        },
+        {
+          "id": "p-fail",
+          "text": "Failure is called only after 12 to 18 hours of oxytocin with ruptured membranes."
+        },
+        {
+          "id": "p-scar",
+          "text": "Scar: balloon, not misoprostol."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-il-arrive",
+      "stem": "A healthy woman, 39 weeks in her first pregnancy with sure dates, asks if induction now will make a caesarean more likely. What does the ARRIVE trial say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, it doubled caesareans"
+        },
+        {
+          "key": "B",
+          "text": "No change in caesareans, but fewer stillbirths"
+        },
+        {
+          "key": "C",
+          "text": "Fewer caesareans, 18.6% against 22.2%"
+        },
+        {
+          "key": "D",
+          "text": "Fewer caesareans at any gestation from 37 weeks"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Older studies compared induced women with those already in natural labour. The true choice is induction or waiting.",
+          "B": "It sounds likely. The trial was too small for stillbirth, and caesareans did change.",
+          "D": "The trial began at 39 weeks. Babies born at 37 breathe less well."
+        },
+        "whyRight": [
+          {
+            "text": "Against "
+          },
+          {
+            "text": "waiting",
+            "bold": true
+          },
+          {
+            "text": ", induction at 39 weeks lowered caesareans to 18.6% from 22.2% and hypertension to 9.1% from 14.1%. Harm to babies was not significantly different. It is an option for her to weigh, not a rule."
+          }
+        ],
+        "memoryCues": [
+          "Compare induction with waiting, not with labour.",
+          "39, first baby, 18.6."
+        ],
+        "allOptions": {
+          "A": "The wrong comparison.",
+          "B": "Not what it found.",
+          "C": "Correct.",
+          "D": "Never tested, and harmful."
+        },
+        "references": [
+          {
+            "source": "ARRIVE trial (N Engl J Med 2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ARRIVE",
+        "elective induction"
+      ],
+      "teaches": [
+        "b-il-arrive"
+      ]
+    },
+    {
+      "id": "q-il-bishop",
+      "stem": "At 41 weeks: cervix 1 cm, 50% effaced, firm, posterior, station -2. What is the Bishop score, and what next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3: ripen the cervix"
+        },
+        {
+          "key": "B",
+          "text": "3: amniotomy and oxytocin"
+        },
+        {
+          "key": "C",
+          "text": "6: amniotomy and oxytocin"
+        },
+        {
+          "key": "D",
+          "text": "8: wait, she will labour tonight"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The score is right. But a firm, closed cervix answers a drip badly, and the membranes are hard to reach.",
+          "C": "It counts points for firmness and position that she does not have.",
+          "D": "A score of 8 would promise that. She is far from it."
+        },
+        "whyRight": [
+          {
+            "text": "Dilatation 1, effacement 1, station 1, firm 0, posterior 0: "
+          },
+          {
+            "text": "3",
+            "bold": true
+          },
+          {
+            "text": ". With 6 or less, ripen first with a balloon or a prostaglandin. At 41 weeks waiting longer adds risk to the baby."
+          }
+        ],
+        "memoryCues": [
+          "Six or less, soften first."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Right score, wrong step.",
+          "C": "Too high.",
+          "D": "Far too high."
+        },
+        "references": [
+          {
+            "source": "NICE NG207: Inducing labour (2021)"
+          },
+          {
+            "source": "ACOG Clinical Practice Guideline 9: Cervical ripening in pregnancy (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "Bishop score"
+      ],
+      "teaches": [
+        "b-il-score",
+        "b-il-read"
+      ]
+    },
+    {
+      "id": "q-il-dose",
+      "stem": "She had vaginal misoprostol 25 micrograms at 10 am. At 12 noon the cervix is 3 cm with 2 mild contractions in 10 minutes. The resident wants to start oxytocin now. Your advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start now, the cervix is ripe"
+        },
+        {
+          "key": "B",
+          "text": "Give a second misoprostol and oxytocin together"
+        },
+        {
+          "key": "C",
+          "text": "Wait 30 minutes from the dose, then start"
+        },
+        {
+          "key": "D",
+          "text": "Wait until 2 pm: 4 hours after the dose"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is ripe enough. But misoprostol is still working, and the two add up.",
+          "B": "Two uterotonics act faster, until the uterus stops relaxing.",
+          "C": "Thirty minutes is the rule after removing a dinoprostone insert. A misoprostol tablet cannot be removed."
+        },
+        "whyRight": [
+          {
+            "text": "Oxytocin starts "
+          },
+          {
+            "text": "at least 4 hours after the last misoprostol",
+            "bold": true
+          },
+          {
+            "text": ". Amniotomy meanwhile is reasonable if the head is down. After dinoprostone gel the gap is 6 hours, and after the insert comes out, 30 minutes."
+          }
+        ],
+        "memoryCues": [
+          "Tablet 4, gel 6, insert out: half an hour."
+        ],
+        "allOptions": {
+          "A": "Too soon.",
+          "B": "Dangerous.",
+          "C": "The rule for the insert.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "ACOG Clinical Practice Guideline 9: Cervical ripening in pregnancy (2025)"
+          },
+          {
+            "source": "FOGSI-ICOG Good Clinical Practice Recommendations: Induction of labour (2018)"
+          }
+        ]
+      },
+      "stillConfused": [
+        {
+          "kind": "concept",
+          "title": "Why gaps matter",
+          "body": "Prostaglandin raises the number of oxytocin receptors. Oxytocin on top hits a uterus that is already primed."
+        },
+        {
+          "kind": "compare",
+          "title": "Three gaps",
+          "body": "Misoprostol 4 hours. Dinoprostone gel 6 hours. Dinoprostone insert 30 minutes after it is out. Balloon: none."
+        },
+        {
+          "kind": "recap",
+          "title": "Before starting",
+          "body": "Count contractions and look at the trace. If she has 3 or more in 10 minutes, she may not need it."
+        }
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "misoprostol",
+        "oxytocin"
+      ],
+      "teaches": [
+        "b-il-methods"
+      ]
+    },
+    {
+      "id": "q-il-hyper",
+      "stem": "With a dinoprostone insert in place she has 7 contractions in 10 minutes. The fetal heart has fallen to 90 for 3 minutes. What is the right first action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Terbutaline 0.25 mg SC, leaving the insert in"
+        },
+        {
+          "key": "B",
+          "text": "Remove the insert and turn her on her side"
+        },
+        {
+          "key": "C",
+          "text": "Category 1 caesarean before anything else"
+        },
+        {
+          "key": "D",
+          "text": "Oxygen by mask and observe"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Terbutaline helps. With the insert still releasing drug, the effect will not last.",
+          "C": "It may come to that. Most hearts recover once the cause is out.",
+          "D": "It feels helpful. Extra oxygen to a well mother does not help the baby."
+        },
+        "whyRight": [
+          {
+            "text": "The drug can be pulled out in seconds, and that is the insert’s great merit. Remove it, turn her, examine for cord and rupture, call for help, and give "
+          },
+          {
+            "text": "terbutaline 0.25 mg SC",
+            "bold": true
+          },
+          {
+            "text": " if it goes on. If the heart has not recovered by about 9 minutes, she should be on the way to birth."
+          }
+        ],
+        "memoryCues": [
+          "Pull it, turn her, then the needle."
+        ],
+        "allOptions": {
+          "A": "Second, not first.",
+          "B": "Correct.",
+          "C": "Prepare, but treat first.",
+          "D": "Does nothing about the cause."
+        },
+        "references": [
+          {
+            "source": "NICE NG207: Inducing labour (2021)"
+          },
+          {
+            "source": "ACOG Clinical Practice Guideline 9: Cervical ripening in pregnancy (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tachysystole",
+        "hyperstimulation"
+      ],
+      "teaches": [
+        "b-il-hyper",
+        "b-il-hyperrx"
+      ]
+    },
+    {
+      "id": "q-il-failed",
+      "stem": "First pregnancy, induced for pre-eclampsia without severe features at 37 weeks. Balloon, then amniotomy and oxytocin for 9 hours. She is 4 cm, contracting 4 in 10, BP controlled, trace normal. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Caesarean for failed induction"
+        },
+        {
+          "key": "B",
+          "text": "Caesarean for active-phase arrest"
+        },
+        {
+          "key": "C",
+          "text": "Continue oxytocin and review after 12 to 18 hours of ruptured membranes"
+        },
+        {
+          "key": "D",
+          "text": "Stop, let her rest, repeat the balloon tomorrow"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Nine hours on a drip feels like enough. Most such women still give birth vaginally.",
+          "B": "Arrest is judged from 6 cm. She has not entered the active phase.",
+          "D": "Rest is fine while membranes are intact. Hers are ruptured, so infection risk grows."
+        },
+        "whyRight": [
+          {
+            "text": "She is in the latent phase of an induced labour, which is long. ACOG advises oxytocin for "
+          },
+          {
+            "text": "at least 12 to 18 hours after rupture",
+            "bold": true
+          },
+          {
+            "text": " before calling failure, as long as mother and baby are well."
+          }
+        ],
+        "memoryCues": [
+          "Not failed before 12, not arrested before 6 cm."
+        ],
+        "allOptions": {
+          "A": "Too early.",
+          "B": "Wrong stage.",
+          "C": "Correct.",
+          "D": "Not after rupture."
+        },
+        "references": [
+          {
+            "source": "ACOG Clinical Practice Guideline 8: First and second stage labor management (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "failed induction",
+        "latent phase"
+      ],
+      "teaches": [
+        "b-il-fail"
+      ]
+    },
+    {
+      "id": "q-il-scar",
+      "stem": "At 41 weeks, with one earlier low transverse caesarean for breech, she wants a vaginal birth. Bishop score 4, trace normal, theatre next door. How do you induce?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Misoprostol 25 micrograms every 6 hours"
+        },
+        {
+          "key": "B",
+          "text": "Transcervical balloon, then amniotomy and careful oxytocin"
+        },
+        {
+          "key": "C",
+          "text": "High-dose oxytocin at once"
+        },
+        {
+          "key": "D",
+          "text": "She cannot be induced; caesarean is the only choice"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the low, safe dose for an unscarred uterus. With a scar it is contraindicated.",
+          "C": "Oxytocin is allowed. A high dose on an unripe cervix strains the scar and seldom works.",
+          "D": "A repeat caesarean is a fair choice for her. It is not the only one."
+        },
+        "whyRight": [
+          {
+            "text": "One low transverse scar allows induction after proper counselling. A "
+          },
+          {
+            "text": "balloon",
+            "bold": true
+          },
+          {
+            "text": " ripens without drugs. Rupture is about 1.1% with oxytocin against 0.4 to 0.5% in natural labour. FOGSI and ACOG advise against prostaglandins."
+          }
+        ],
+        "memoryCues": [
+          "Scar? Balloon."
+        ],
+        "allOptions": {
+          "A": "Risk of rupture.",
+          "B": "Correct.",
+          "C": "Wrong dose, wrong time.",
+          "D": "She has a choice."
+        },
+        "references": [
+          {
+            "source": "FIGO good practice recommendations: vaginal birth after caesarean (2025)"
+          },
+          {
+            "source": "FOGSI-ICOG Good Clinical Practice Recommendations: Induction of labour (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "VBAC",
+        "scarred uterus"
+      ],
+      "teaches": [
+        "b-il-scar",
+        "b-il-scarrx"
+      ]
+    },
+    {
+      "id": "q-il-foley",
+      "stem": "A growth-restricted baby at 37 weeks with normal umbilical Doppler, Bishop score 3, no scar. Which ripening method suits best, and why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Balloon catheter: fewest overactive contractions"
+        },
+        {
+          "key": "B",
+          "text": "Misoprostol 50 micrograms: fastest"
+        },
+        {
+          "key": "C",
+          "text": "Balloon: it halves the caesarean rate"
+        },
+        {
+          "key": "D",
+          "text": "No ripening: caesarean for every growth-restricted baby"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Speed looks kind to a small baby. Overactive contractions are what it cannot bear.",
+          "C": "The right device for the wrong reason. Caesarean rates are the same.",
+          "D": "With absent or reversed flow, caesarean is usual. Hers is normal."
+        },
+        "whyRight": [
+          {
+            "text": "A baby with little reserve suffers most from contractions without gaps. A balloon ripens as well as prostaglandins with the "
+          },
+          {
+            "text": "least tachysystole",
+            "bold": true
+          },
+          {
+            "text": ". The price is a slightly slower labour. Monitor continuously."
+          }
+        ],
+        "memoryCues": [
+          "Fragile baby, mechanical method."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Most tachysystole.",
+          "C": "No such effect.",
+          "D": "Not needed here."
+        },
+        "references": [
+          {
+            "source": "ACOG Clinical Practice Guideline 9: Cervical ripening in pregnancy (2025)"
+          },
+          {
+            "source": "WHO recommendations on induction of labour (2011, 2018 and 2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "balloon",
+        "growth restriction"
+      ],
+      "teaches": [
+        "b-il-methods",
+        "b-il-compare"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-il-41",
+      "front": "Low-risk pregnancy: at what gestation is induction offered to all?",
+      "back": "41 weeks (WHO, NICE).",
+      "sourceBlockId": "b-il-ind",
+      "sourcePart": "r-post",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-arr",
+      "front": "ARRIVE: caesarean rates?",
+      "back": "18.6% with induction at 39 weeks, 22.2% with waiting.",
+      "sourceBlockId": "b-il-arrive",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-prom",
+      "front": "Term membranes ruptured: when to induce at once?",
+      "back": "Group B streptococcus, fever or meconium. Otherwise soon, by choice up to 24 hours (NICE).",
+      "sourceBlockId": "b-il-ind",
+      "sourcePart": "r-prom",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-contra",
+      "front": "Which uterine scars rule out induction?",
+      "back": "Classical, T-shaped, earlier rupture, deep myomectomy.",
+      "sourceBlockId": "b-il-contra",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-spec",
+      "front": "Five parts of the Bishop score?",
+      "back": "Position, effacement, dilatation, softness, fetal station. Maximum 13.",
+      "sourceBlockId": "b-il-mnem",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-six",
+      "front": "Bishop score at which you ripen first?",
+      "back": "6 or less.",
+      "sourceBlockId": "b-il-read",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-mis",
+      "front": "Misoprostol dose for ripening with a living baby?",
+      "back": "25 micrograms: orally every 2 hours, or vaginally every 3 to 6 hours.",
+      "sourceBlockId": "b-il-methods",
+      "sourcePart": "r-mv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-gel",
+      "front": "Dinoprostone gel: dose and limit?",
+      "back": "0.5 mg in the cervix, repeat after 6 hours, at most 3 doses in 24 hours.",
+      "sourceBlockId": "b-il-methods",
+      "sourcePart": "r-gel",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-gap",
+      "front": "Gap before oxytocin: misoprostol, gel, insert?",
+      "back": "4 hours; 6 hours; 30 minutes after removal.",
+      "sourceBlockId": "b-il-methods",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-solution",
+      "front": "Only 200 microgram tablets: how do you give 25 micrograms?",
+      "back": "Dissolve one in 200 mL of water, shake, give 25 mL by mouth.",
+      "sourceBlockId": "b-il-trap-miso",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-mix",
+      "front": "Oxytocin 5 IU in 500 mL: strength?",
+      "back": "10 mU in each mL.",
+      "sourceBlockId": "b-il-oxytocin",
+      "sourcePart": "r-mix",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-aim",
+      "front": "Oxytocin: contraction target?",
+      "back": "3 to 4 in 10 minutes.",
+      "sourceBlockId": "b-il-oxytocin",
+      "sourcePart": "r-aim",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-tachy",
+      "front": "Definition of tachysystole?",
+      "back": "More than 5 contractions in 10 minutes, averaged over 30 minutes.",
+      "sourceBlockId": "b-il-hyper",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-terb",
+      "front": "Drug for contractions that stay too frequent?",
+      "back": "Terbutaline 0.25 mg SC.",
+      "sourceBlockId": "b-il-hyperrx",
+      "sourcePart": "i-terb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-fail",
+      "front": "Earliest point to call an induction failed?",
+      "back": "12 to 18 hours of oxytocin after membranes rupture, both well.",
+      "sourceBlockId": "b-il-fail",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-rup",
+      "front": "Rupture after one caesarean: natural labour, oxytocin, prostaglandin?",
+      "back": "0.4 to 0.5%, 1.1%, 1.4%.",
+      "sourceBlockId": "b-il-scar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-il-iufd",
+      "front": "Fetal death, 20 weeks: drugs by FIGO (2023)?",
+      "back": "Mifepristone 200 mg, then after 1 to 2 days misoprostol 400 micrograms every 3 hours.",
+      "sourceBlockId": "b-il-iufd",
+      "kind": "manual"
+    }
+  ]
+}

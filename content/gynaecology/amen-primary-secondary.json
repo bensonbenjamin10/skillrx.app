@@ -1,0 +1,2277 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "amen-primary-secondary",
+    "title": "Amenorrhoea: finding the level that failed",
+    "book": "williams-gynecology-4e",
+    "chapter": 16,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 37
+      },
+      {
+        "segment": "practice",
+        "minutes": 34
+      },
+      {
+        "segment": "pg",
+        "minutes": 32
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 24
+      }
+    ],
+    "aliases": [
+      "Primary amenorrhoea",
+      "Secondary amenorrhoea",
+      "Turner syndrome",
+      "MRKH syndrome",
+      "Androgen insensitivity syndrome",
+      "Premature ovarian insufficiency",
+      "Premature ovarian failure",
+      "Hyperprolactinaemia",
+      "Asherman syndrome",
+      "Hypothalamic amenorrhoea",
+      "Sheehan syndrome"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ESHRE, ASRM, CREWHIRL and IMS: premature ovarian insufficiency (2024)",
+      "Clinical practice guidelines for Turner syndrome (2024)",
+      "Pituitary Society consensus on prolactinoma (2023)",
+      "ASRM: current evaluation of amenorrhea (2024)",
+      "Endocrine Society: functional hypothalamic amenorrhoea (2017)",
+      "ACOG: Mullerian agenesis",
+      "INDEX-TB Guidelines 2016"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "reviewModel": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:30:00+05:30"
+  },
+  "warmup": [
+    "q-amen-cais",
+    "q-amen-poi"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-amen-when",
+      "level": 1,
+      "text": "When to investigate, and where to look",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-amen-def",
+      "content": [
+        {
+          "text": "Primary",
+          "bold": true
+        },
+        {
+          "text": " amenorrhoea means menstruation has never started. "
+        },
+        {
+          "text": "Secondary",
+          "bold": true
+        },
+        {
+          "text": " means it started and then stopped. Neither is a diagnosis. A period needs four things in a line: a hypothalamus that pulses, a pituitary that answers, an ovary that makes oestrogen, and a uterus with an open way out. Find the level that failed and the cause follows."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-amen-triggers",
+      "caption": "When to start tests",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Investigate when"
+      ],
+      "rows": [
+        {
+          "id": "r-prim",
+          "cells": [
+            "Primary, breasts developing",
+            [
+              {
+                "text": "No period by "
+              },
+              {
+                "text": "15 years",
+                "bold": true
+              },
+              {
+                "text": ", or more than "
+              },
+              {
+                "text": "3 years",
+                "bold": true
+              },
+              {
+                "text": " after breast development began"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nobreast",
+          "cells": [
+            "No breast development",
+            [
+              {
+                "text": "By "
+              },
+              {
+                "text": "13 years",
+                "bold": true
+              },
+              {
+                "text": ". Do not wait until 15"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pain",
+          "cells": [
+            "Cyclical pain, pelvic mass or a blind vagina",
+            "At any age, now"
+          ]
+        },
+        {
+          "id": "r-sec",
+          "cells": [
+            "Secondary, cycles were regular",
+            [
+              {
+                "text": "After "
+              },
+              {
+                "text": "3 months",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sec-irr",
+          "cells": [
+            "Secondary, cycles were always irregular",
+            [
+              {
+                "text": "After "
+              },
+              {
+                "text": "6 months",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-amen-comp",
+      "caption": "The four compartments",
+      "rowHeaders": true,
+      "columns": [
+        "Compartment",
+        "Common causes",
+        "FSH and estradiol"
+      ],
+      "rows": [
+        {
+          "id": "r-c1",
+          "cells": [
+            "1. Uterus and outflow",
+            "Imperforate hymen, transverse septum, Mullerian agenesis, intrauterine adhesions",
+            [
+              {
+                "text": "Both normal",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c2",
+          "cells": [
+            "2. Ovary",
+            "Turner syndrome and other gonadal dysgenesis, premature ovarian insufficiency",
+            [
+              {
+                "text": "FSH high",
+                "bold": true
+              },
+              {
+                "text": ", estradiol low"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c3",
+          "cells": [
+            "3. Pituitary",
+            "Prolactinoma, other tumours, Sheehan syndrome",
+            "FSH low or normal, estradiol low"
+          ]
+        },
+        {
+          "id": "r-c4",
+          "cells": [
+            "4. Hypothalamus",
+            "Low energy intake, exercise, stress, Kallmann syndrome",
+            "FSH low or normal, estradiol low"
+          ]
+        },
+        {
+          "id": "r-c5",
+          "cells": [
+            "Ovulation disordered, oestrogen present",
+            "Polycystic ovary syndrome (PCOS; renamed PMOS in 2026), thyroid disease",
+            "FSH normal, estradiol normal"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-amen-preg",
+      "content": [
+        {
+          "text": "Pregnancy first.",
+          "bold": true
+        },
+        {
+          "text": " Do an hCG test in every woman with amenorrhoea, including a girl who has never had a period and a woman who says it is impossible. Ovulation comes before the first bleed. Lactation, menopause and hormonal contraception are the other normal causes."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-amen-clues",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-weight",
+          "text": [
+            {
+              "text": "Weight change, hard training, dieting, exams, grief:",
+              "bold": true
+            },
+            {
+              "text": " hypothalamus"
+            }
+          ]
+        },
+        {
+          "id": "i-milk",
+          "text": [
+            {
+              "text": "Milky discharge, headache, loss of side vision; antipsychotics, metoclopramide:",
+              "bold": true
+            },
+            {
+              "text": " prolactin"
+            }
+          ]
+        },
+        {
+          "id": "i-flush",
+          "text": [
+            {
+              "text": "Hot flushes, dry vagina, chemotherapy, pelvic radiation, ovarian surgery, family history:",
+              "bold": true
+            },
+            {
+              "text": " ovary"
+            }
+          ]
+        },
+        {
+          "id": "i-curette",
+          "text": [
+            {
+              "text": "Curettage or infection, then no bleeding; past tuberculosis:",
+              "bold": true
+            },
+            {
+              "text": " uterus"
+            }
+          ]
+        },
+        {
+          "id": "i-pph",
+          "text": [
+            {
+              "text": "Heavy bleeding at birth, then no milk and no periods:",
+              "bold": true
+            },
+            {
+              "text": " Sheehan syndrome"
+            }
+          ]
+        },
+        {
+          "id": "i-hair",
+          "text": [
+            {
+              "text": "Hair growth, acne:",
+              "bold": true
+            },
+            {
+              "text": " PCOS if slow; adrenal or ovarian tumour if fast"
+            }
+          ]
+        },
+        {
+          "id": "i-exam",
+          "text": [
+            {
+              "text": "Examine:",
+              "bold": true
+            },
+            {
+              "text": " height, weight, blood pressure, breast stage, pubic hair, neck webbing, goitre, groins for a lump, and the hymen and vagina by looking. A speculum or finger is not needed in a girl who has never had sex"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-amen-challenge",
+      "title": "Where people go wrong: relying on the progestogen challenge",
+      "content": [
+        {
+          "text": "The old test gave medroxyprogesterone 10 mg a day for 5 to 10 days: a bleed meant oestrogen was present and the tract open. It misleads. Women with low oestrogen may bleed, and some women with PCOS and high androgens do not. "
+        },
+        {
+          "text": "Measure FSH and estradiol instead",
+          "bold": true
+        },
+        {
+          "text": ", and look at the endometrium. Never let a withdrawal bleed end the search."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-amen-algo",
+      "title": "Amenorrhoea with a negative pregnancy test",
+      "nodes": [
+        {
+          "id": "n1",
+          "text": "Is there a uterus and an open vagina (inspection and ultrasound)?",
+          "branches": [
+            {
+              "label": "No uterus",
+              "outcome": "Karyotype and testosterone. 46,XX: Mullerian agenesis. 46,XY with male-range testosterone: androgen insensitivity."
+            },
+            {
+              "label": "Uterus, but blood is trapped",
+              "outcome": "Outflow obstruction. Image, then operate. Do not put a needle in it."
+            },
+            {
+              "label": "Yes",
+              "to": "n2"
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "text": "TSH and prolactin. Are they normal?",
+          "branches": [
+            {
+              "label": "TSH abnormal",
+              "outcome": "Treat the thyroid; periods usually return."
+            },
+            {
+              "label": "Prolactin raised",
+              "outcome": "Repeat it, review drugs, kidney function and TSH, test for macroprolactin, then pituitary MRI."
+            },
+            {
+              "label": "Both normal",
+              "to": "n3"
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "text": "What is the FSH?",
+          "branches": [
+            {
+              "label": "Above 25 IU/L",
+              "outcome": "Ovarian insufficiency if under 40. Karyotype, FMR1 and adrenal antibodies."
+            },
+            {
+              "label": "Low or normal",
+              "to": "n4"
+            }
+          ]
+        },
+        {
+          "id": "n4",
+          "text": "Is there oestrogen (estradiol, endometrial thickness)?",
+          "branches": [
+            {
+              "label": "Low",
+              "outcome": "Hypothalamus or pituitary. Look for energy deficit. MRI if there is headache, visual change, other hormone loss or no clear cause."
+            },
+            {
+              "label": "Present, with androgen excess",
+              "outcome": "Probably PCOS. Check 17-hydroxyprogesterone."
+            },
+            {
+              "label": "Present, and she had curettage or infection",
+              "to": "n5"
+            }
+          ]
+        },
+        {
+          "id": "n5",
+          "text": "Hysteroscopy or saline sonography?",
+          "branches": [
+            {
+              "label": "Adhesions",
+              "outcome": "Intrauterine adhesions: hysteroscopic division. Send tissue for tuberculosis when suspected."
+            },
+            {
+              "label": "Normal cavity",
+              "outcome": "Go back to the history; repeat FSH and estradiol."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-amen-first",
+      "questionId": "q-amen-first"
+    },
+    {
+      "type": "heading",
+      "id": "h-amen-primary",
+      "level": 1,
+      "text": "Primary amenorrhoea: breasts and uterus",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-amen-grid",
+      "caption": "Two questions sort most girls",
+      "rowHeaders": true,
+      "columns": [
+        "Breasts",
+        "Uterus present",
+        "Uterus absent"
+      ],
+      "rows": [
+        {
+          "id": "r-byes",
+          "cells": [
+            "Yes (oestrogen has acted)",
+            "Outflow obstruction, or any cause of secondary amenorrhoea",
+            "Mullerian agenesis or complete androgen insensitivity"
+          ]
+        },
+        {
+          "id": "r-bno",
+          "cells": [
+            "No (no oestrogen)",
+            "FSH high: gonadal dysgenesis. FSH low: constitutional delay, Kallmann syndrome, illness, tumour",
+            "Rare: 46,XY enzyme defects such as 17 alpha-hydroxylase deficiency"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-amen-mrkhais",
+      "caption": "No uterus: tell these two apart",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Mullerian agenesis (MRKH)",
+        "Complete androgen insensitivity (CAIS)"
+      ],
+      "rows": [
+        {
+          "id": "r-kary",
+          "cells": [
+            "Karyotype",
+            [
+              {
+                "text": "46,XX",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "46,XY",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gonad",
+          "cells": [
+            "Gonads",
+            "Normal ovaries, normal ovulation",
+            "Testes, in the abdomen, groin or labia"
+          ]
+        },
+        {
+          "id": "r-hair",
+          "cells": [
+            "Pubic and axillary hair",
+            [
+              {
+                "text": "Normal",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Sparse or absent",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-testo",
+          "cells": [
+            "Testosterone",
+            "Female range",
+            [
+              {
+                "text": "Male range or above",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-assoc",
+          "cells": [
+            "Look also for",
+            [
+              {
+                "text": "Kidney defects in about 1 in 3",
+                "bold": true
+              },
+              {
+                "text": "; spine and hearing"
+              }
+            ],
+            "Inguinal hernia in a girl; affected maternal relatives (X-linked)"
+          ]
+        },
+        {
+          "id": "r-treat",
+          "cells": [
+            "Treatment",
+            "Vaginal dilators first; surgery if they fail",
+            "Dilators if needed; discuss removing the testes after puberty, then estradiol alone"
+          ]
+        },
+        {
+          "id": "r-baby",
+          "cells": [
+            "Genetic children",
+            "Yes: her own eggs with a surrogate, or uterine transplant in trials",
+            "Not with current methods"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-amen-turner",
+      "content": [
+        {
+          "text": "Turner syndrome",
+          "bold": true
+        },
+        {
+          "text": " is complete or partial loss of the second X chromosome, about 1 in 2,000 to 2,500 girls. Half are 45,X; the rest are mosaic or have a changed X. Suspect it in any girl who is short, with or without a webbed neck, wide chest, wide carrying angle or swollen feet at birth. The follicles are lost early, so the gonads are streaks: FSH is high, and breasts and periods usually do not come. Some mosaics menstruate for a while, and a few conceive."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-amen-cais",
+      "questionId": "q-amen-cais"
+    },
+    {
+      "type": "table",
+      "id": "b-amen-turnercare",
+      "caption": "Turner syndrome: what each part of care aims at (international guideline, 2024)",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Do this"
+      ],
+      "rows": [
+        {
+          "id": "r-dx",
+          "cells": [
+            "Diagnosis",
+            "Karyotype of 30 cells. Test for hidden Y material when a 45,X girl shows virilisation"
+          ]
+        },
+        {
+          "id": "r-growth",
+          "cells": [
+            "Height",
+            "Growth hormone, started early: 45 to 50 micrograms/kg a day"
+          ]
+        },
+        {
+          "id": "r-pub",
+          "cells": [
+            "Puberty",
+            [
+              {
+                "text": "Low-dose "
+              },
+              {
+                "text": "estradiol from 11 to 12 years",
+                "bold": true
+              },
+              {
+                "text": ", patch preferred (about 7 micrograms a day in the first year), raised over 2 to 4 years. Add micronised progesterone 200 mg for 10 to 12 days a month at the first breakthrough bleed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-heart",
+          "cells": [
+            "Heart and aorta",
+            [
+              {
+                "text": "Echo and cardiac MRI at diagnosis: bicuspid valve, coarctation, dilated aorta. Blood pressure at every visit. "
+              },
+              {
+                "text": "Aortic dissection is what kills",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            "Lifelong checks",
+            "TSH every 1 to 2 years, HbA1c or glucose, liver enzymes, coeliac serology, hearing, bone density"
+          ]
+        },
+        {
+          "id": "r-fert",
+          "cells": [
+            "Fertility",
+            [
+              {
+                "text": "Refer early. Egg freezing may suit a mature girl who has periods. "
+              },
+              {
+                "text": "Image the aorta within 2 years before any pregnancy",
+                "bold": true
+              },
+              {
+                "text": ", natural or donor egg"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-amen-ygonad",
+      "title": "Where people go wrong: leaving a gonad that carries a Y",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "46,XY gonadal dysgenesis (Swyer syndrome)",
+          "bold": true
+        },
+        {
+          "text": " the streak gonads make no hormones and can form a gonadoblastoma and dysgerminoma, even in childhood. "
+        },
+        {
+          "text": "Remove both soon after diagnosis.",
+          "bold": true
+        },
+        {
+          "text": " She has a uterus and can carry a donor-egg pregnancy. In "
+        },
+        {
+          "text": "Turner syndrome with Y material",
+          "bold": true
+        },
+        {
+          "text": " the tumour risk is also raised, and removal has been the rule. The 2024 guideline now asks for an individual decision with her and her family, timing included, because a few of these ovaries still work. In "
+        },
+        {
+          "text": "complete androgen insensitivity",
+          "bold": true
+        },
+        {
+          "text": " tumour is rare before puberty, so the testis can stay to bring natural breast growth. Removal is discussed in adult life, and some women choose to keep it with surveillance."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-amen-outflow",
+      "content": [
+        {
+          "text": "Imperforate hymen",
+          "bold": true
+        },
+        {
+          "text": " gives monthly pain, a lower abdominal mass, urinary retention and a tense bluish bulge. Incise and excise the hymen in theatre, and let the old blood drain. Needle drainage only seeds infection. A "
+        },
+        {
+          "text": "transverse vaginal septum",
+          "bold": true
+        },
+        {
+          "text": " may be high and thick, and there is no bulge at the opening: get an MRI, and refer. A hurried repair narrows again."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-amen-mrkhcare",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-tell",
+          "text": [
+            {
+              "text": "Tell her kindly and in private:",
+              "bold": true
+            },
+            {
+              "text": " she is a woman with normal ovaries. Repeat the talk, offer counselling and peer support"
+            }
+          ]
+        },
+        {
+          "id": "i-dilate",
+          "text": [
+            {
+              "text": "Dilators first",
+              "bold": true
+            },
+            {
+              "text": " (ACOG): 10 to 30 minutes, once or twice a day, when she is ready and wants it. About 90 to 96% succeed with support"
+            }
+          ]
+        },
+        {
+          "id": "i-op",
+          "text": [
+            {
+              "text": "Surgery only if dilators fail or she chooses it:",
+              "bold": true
+            },
+            {
+              "text": " traction (Vecchietti), peritoneal pull-through (Davydov) or skin graft (McIndoe). Nearly all need dilators afterwards. At risk: bladder, urethra and rectum"
+            }
+          ]
+        },
+        {
+          "id": "i-scan",
+          "text": [
+            {
+              "text": "Scan the kidneys",
+              "bold": true
+            },
+            {
+              "text": ", and look for painful uterine remnants"
+            }
+          ]
+        },
+        {
+          "id": "i-screen",
+          "text": [
+            {
+              "text": "Still needs",
+              "bold": true
+            },
+            {
+              "text": " HPV vaccination and protection from sexually transmitted infection"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-amen-swyer",
+      "questionId": "q-amen-swyer"
+    },
+    {
+      "type": "heading",
+      "id": "h-amen-ovary",
+      "level": 1,
+      "text": "Premature ovarian insufficiency",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-amen-poidx",
+      "content": [
+        {
+          "text": "Premature ovarian insufficiency (POI) is loss of ovarian activity "
+        },
+        {
+          "text": "before 40",
+          "bold": true
+        },
+        {
+          "text": ". It is commoner than once taught: about "
+        },
+        {
+          "text": "3.5%",
+          "bold": true
+        },
+        {
+          "text": " of women. "
+        },
+        {
+          "text": "Old:",
+          "bold": true
+        },
+        {
+          "text": " two FSH results over 25 IU/L, 4 weeks apart. "
+        },
+        {
+          "text": "New (ESHRE, ASRM and IMS guideline, 2024):",
+          "bold": true
+        },
+        {
+          "text": " irregular or absent periods for at least "
+        },
+        {
+          "text": "4 months",
+          "bold": true
+        },
+        {
+          "text": " plus "
+        },
+        {
+          "text": "one FSH above 25 IU/L",
+          "bold": true
+        },
+        {
+          "text": ". Repeat after 4 to 6 weeks only if in doubt. AMH helps when FSH is unclear, but is not the first test. The pill hides both the bleeding pattern and the FSH, so ask about it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-amen-poicause",
+      "caption": "Look for a cause",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-karyo",
+          "cells": [
+            [
+              {
+                "text": "Karyotype",
+                "bold": true
+              }
+            ],
+            "Turner mosaic, or Y material, which raises tumour risk"
+          ]
+        },
+        {
+          "id": "r-fmr",
+          "cells": [
+            [
+              {
+                "text": "FMR1 premutation",
+                "bold": true
+              }
+            ],
+            "Fragile X: her sons may be affected, her sisters may lose their eggs early. Counsel before testing"
+          ]
+        },
+        {
+          "id": "r-21oh",
+          "cells": [
+            [
+              {
+                "text": "21-hydroxylase antibodies",
+                "bold": true
+              }
+            ],
+            "If positive, screen for Addison disease: this one can kill"
+          ]
+        },
+        {
+          "id": "r-tsh",
+          "cells": [
+            "TSH",
+            "Thyroid disease is common. Routine thyroid antibodies are not advised"
+          ]
+        },
+        {
+          "id": "r-hx",
+          "cells": [
+            "History",
+            [
+              {
+                "text": "Chemotherapy, radiation, ovarian surgery, mumps, family history. "
+              },
+              {
+                "text": "In most women no cause is found",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-amen-poihrt",
+      "content": [
+        {
+          "text": "Hormone therapy in POI "
+        },
+        {
+          "text": "replaces what is missing",
+          "bold": true
+        },
+        {
+          "text": ". It is not the same decision as treatment at 51. Advise it for every woman without a contraindication, symptoms or not, "
+        },
+        {
+          "text": "until the usual age of menopause",
+          "bold": true
+        },
+        {
+          "text": ": it protects bone and probably the heart. Give at least "
+        },
+        {
+          "text": "2 mg oral estradiol or a 100 microgram patch",
+          "bold": true
+        },
+        {
+          "text": " a day."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-amen-poiplan",
+      "caption": "The plan after diagnosis",
+      "rowHeaders": true,
+      "columns": [
+        "Need",
+        "Action"
+      ],
+      "rows": [
+        {
+          "id": "r-prog",
+          "cells": [
+            "Uterus present",
+            "Add a progestogen: micronised progesterone 200 mg for 12 days a month, or continuous daily, or an LNG-IUS"
+          ]
+        },
+        {
+          "id": "r-contra",
+          "cells": [
+            "Contraception",
+            [
+              {
+                "text": "Hormone therapy does not prevent pregnancy. About "
+              },
+              {
+                "text": "5 to 10% conceive",
+                "bold": true
+              },
+              {
+                "text": " naturally. Use an LNG-IUS with estradiol, or a combined pill, second best for bone and taken without long pill-free breaks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-baby2",
+          "cells": [
+            "Wants a child",
+            [
+              {
+                "text": "No treatment reliably makes ovulation return. "
+              },
+              {
+                "text": "Donor-egg IVF",
+                "bold": true
+              },
+              {
+                "text": " works best. Do heart and blood pressure checks first; after Turner syndrome or chest radiation see a cardiologist"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bone",
+          "cells": [
+            "Bone",
+            "DXA at diagnosis. Repeat every 1 to 3 years only if it is low. Exercise, calcium, vitamin D"
+          ]
+        },
+        {
+          "id": "r-dry",
+          "cells": [
+            "Dryness or low desire",
+            "Vaginal oestrogen in addition. Transdermal testosterone can be considered for low desire"
+          ]
+        },
+        {
+          "id": "r-cancer",
+          "cells": [
+            "Breast cancer",
+            "Oestrogen is usually contraindicated: decide with the oncologist"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-amen-poi",
+      "questionId": "q-amen-poi"
+    },
+    {
+      "type": "trap",
+      "id": "b-amen-poisay",
+      "title": "Where people go wrong: breaking the news with a laboratory result",
+      "content": "\"You have gone into menopause\" is both cruel and wrong: the ovary may work now and then for years. Say that her ovaries are working only from time to time, that this is not her fault, and that treatment protects her health. Book a second visit within weeks, and offer psychological support."
+    },
+    {
+      "type": "heading",
+      "id": "h-amen-central",
+      "level": 1,
+      "text": "Hypothalamus and pituitary",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-amen-fha",
+      "content": [
+        {
+          "text": "Functional hypothalamic amenorrhoea",
+          "bold": true
+        },
+        {
+          "text": " is the brain saving energy. Too little food for the work done, weight loss, heavy training or stress slows GnRH pulses. LH and FSH are low or normal and estradiol is low. BMI may be normal: ask about food, exercise and mood, not only weight. It is a "
+        },
+        {
+          "text": "diagnosis of exclusion",
+          "bold": true
+        },
+        {
+          "text": ". The harm is to bone at the very age it should be built, and to fertility."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-amen-fhacare",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-eat",
+          "text": [
+            {
+              "text": "Treat the cause:",
+              "bold": true
+            },
+            {
+              "text": " more food, less training, and help with stress. Cognitive behaviour therapy restores periods in many women. Refer an eating disorder; admit if the pulse, blood pressure or potassium is unsafe"
+            }
+          ]
+        },
+        {
+          "id": "i-dxa",
+          "text": [
+            {
+              "text": "Bone density",
+              "bold": true
+            },
+            {
+              "text": " when amenorrhoea has lasted 6 months or more, or after a stress fracture"
+            }
+          ]
+        },
+        {
+          "id": "i-e2",
+          "text": [
+            {
+              "text": "If periods do not return after 6 to 12 months:",
+              "bold": true
+            },
+            {
+              "text": " short-term "
+            },
+            {
+              "text": "transdermal estradiol",
+              "bold": true
+            },
+            {
+              "text": " with cyclical progestogen (Endocrine Society, 2017)"
+            }
+          ]
+        },
+        {
+          "id": "i-nopill",
+          "text": [
+            {
+              "text": "Not the combined pill for bone:",
+              "bold": true
+            },
+            {
+              "text": " it does not protect bone here, and its bleeds hide recovery"
+            }
+          ]
+        },
+        {
+          "id": "i-nobis",
+          "text": [
+            {
+              "text": "No bisphosphonate or denosumab",
+              "bold": true
+            },
+            {
+              "text": " for low bone density alone in a woman who may conceive"
+            }
+          ]
+        },
+        {
+          "id": "i-ovul",
+          "text": [
+            {
+              "text": "Wants pregnancy:",
+              "bold": true
+            },
+            {
+              "text": " restore energy first, to a BMI of at least 18.5. Then pulsatile GnRH, or gonadotrophins that contain LH activity. Clomiphene and letrozole work poorly when oestrogen is low"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-amen-prlcause",
+      "caption": "Raised prolactin: work through the common causes before the scanner",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Clue",
+        "Next step"
+      ],
+      "rows": [
+        {
+          "id": "r-phys",
+          "cells": [
+            "Pregnancy, breastfeeding, stress of the needle",
+            "Mild rise",
+            "Repeat, rested. hCG"
+          ]
+        },
+        {
+          "id": "r-drug",
+          "cells": [
+            "Drugs",
+            "Risperidone and other antipsychotics, metoclopramide, domperidone, some antidepressants, opioids",
+            [
+              {
+                "text": "Ask the psychiatrist about a change such as aripiprazole. "
+              },
+              {
+                "text": "Never stop an antipsychotic yourself",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-thy",
+          "cells": [
+            "Primary hypothyroidism, kidney failure",
+            "High TSH, high creatinine",
+            "Treat it; the pituitary may even look enlarged"
+          ]
+        },
+        {
+          "id": "r-macro",
+          "cells": [
+            "Macroprolactin",
+            "No symptoms, regular periods",
+            "Ask for PEG precipitation. No treatment"
+          ]
+        },
+        {
+          "id": "r-stalk",
+          "cells": [
+            "Pressure on the pituitary stalk",
+            "Large mass with prolactin only modestly raised, mostly under 100 to 150 ng/mL",
+            [
+              {
+                "text": "Dilute the sample; if still low it is "
+              },
+              {
+                "text": "not a prolactinoma",
+                "bold": true
+              },
+              {
+                "text": " and needs a surgeon"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prlom",
+          "cells": [
+            "Prolactinoma",
+            "Level tracks size: over 200 to 250 ng/mL suggests 10 mm or more",
+            "MRI; visual fields if it nears the chiasm"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-amen-hook",
+      "title": "Where people go wrong: a huge tumour with a small prolactin",
+      "content": [
+        {
+          "text": "A very high prolactin can swamp the assay and read falsely low: the "
+        },
+        {
+          "text": "hook effect",
+          "bold": true
+        },
+        {
+          "text": ". Ask the laboratory to repeat it at 1 in 100 dilution whenever the mass is large. The answer decides between a tablet and an operation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-amen-da",
+      "caption": "Treating a prolactinoma",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "Who needs treatment?",
+            "Macroprolactinoma, infertility, low oestrogen, troublesome milk. A microadenoma with regular periods can be watched"
+          ]
+        },
+        {
+          "id": "r-cab",
+          "cells": [
+            "First-line drug",
+            [
+              {
+                "text": "Cabergoline",
+                "bold": true
+              },
+              {
+                "text": " 0.25 mg twice a week, or 0.5 mg once a week; increase about monthly by prolactin. Usual dose 0.5 to 2 mg a "
+              },
+              {
+                "text": "week",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bro",
+          "cells": [
+            "Alternative",
+            "Bromocriptine 1.25 mg at night with food, up to 2.5 mg two or three times a day. More nausea and dizziness"
+          ]
+        },
+        {
+          "id": "r-harm",
+          "cells": [
+            "Warn about",
+            "Low blood pressure, and new gambling, spending or sexual urges. Do an echocardiogram when the dose stays above 2 mg a week"
+          ]
+        },
+        {
+          "id": "r-surg",
+          "cells": [
+            "Surgery",
+            "Transsphenoidal, by an expert team: drugs fail or are not tolerated, apoplexy, or as her choice for a small enclosed tumour"
+          ]
+        },
+        {
+          "id": "r-stop",
+          "cells": [
+            "Stopping",
+            "Try after at least 2 years of normal prolactin with little or no tumour left. Many relapse, so recheck"
+          ]
+        },
+        {
+          "id": "r-pregn",
+          "cells": [
+            "Pregnancy",
+            [
+              {
+                "text": "Microadenoma: "
+              },
+              {
+                "text": "stop when the test is positive",
+                "bold": true
+              },
+              {
+                "text": ". Macroadenoma: specialist plan, often continue. Follow headache and visual fields, "
+              },
+              {
+                "text": "not prolactin",
+                "bold": true
+              },
+              {
+                "text": ". She may breastfeed"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-amen-prolactin",
+      "questionId": "q-amen-prolactin"
+    },
+    {
+      "type": "text",
+      "id": "b-amen-othercentral",
+      "content": [
+        {
+          "text": "Kallmann syndrome",
+          "bold": true
+        },
+        {
+          "text": " is GnRH deficiency with a lost sense of smell: ask her to smell coffee. Induce puberty slowly with estradiol; she can conceive later with gonadotrophins or pulsatile GnRH. "
+        },
+        {
+          "text": "Sheehan syndrome",
+          "bold": true
+        },
+        {
+          "text": " is pituitary death after a massive postpartum haemorrhage: no milk, no periods, tiredness, low sodium, low blood pressure. Give "
+        },
+        {
+          "text": "hydrocortisone before thyroxine",
+          "bold": true
+        },
+        {
+          "text": ", because thyroxine first can bring on an adrenal crisis. Order an MRI in any woman with low gonadotrophins and headache, visual loss, other hormone loss or no clear cause."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-amen-fha",
+      "questionId": "q-amen-fha"
+    },
+    {
+      "type": "heading",
+      "id": "h-amen-uterus",
+      "level": 1,
+      "text": "The scarred uterus, and long-term care",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-amen-asher",
+      "content": [
+        {
+          "text": "Intrauterine adhesions (Asherman syndrome)",
+          "bold": true
+        },
+        {
+          "text": " follow injury to the basal endometrium. The usual story is curettage within weeks of a birth or miscarriage. Myomectomy and septum surgery can do it too. She has light or absent periods, or infertility, miscarriage or cyclical pain, with "
+        },
+        {
+          "text": "normal hormones",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Hysteroscopy",
+          "bold": true
+        },
+        {
+          "text": " makes the diagnosis and treats it. Hysterosalpingography and saline sonography can show filling defects first."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-amen-asherop",
+      "caption": "Hysteroscopic adhesiolysis",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-prep",
+          "cells": [
+            "Before",
+            "Exclude pregnancy, infection and tuberculosis. Plan ultrasound or laparoscopic guidance for a closed cavity"
+          ]
+        },
+        {
+          "id": "r-cut",
+          "cells": [
+            "Divide",
+            [
+              {
+                "text": "Start at the internal os and work up in the midline, then the sides, with "
+              },
+              {
+                "text": "scissors rather than energy",
+                "bold": true
+              },
+              {
+                "text": ", to spare endometrium"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-risk",
+          "cells": [
+            "At risk",
+            [
+              {
+                "text": "Perforation",
+                "bold": true
+              },
+              {
+                "text": ", then bowel or bladder injury; false passage; fluid overload"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prevent",
+          "cells": [
+            "Stop it re-forming",
+            "Hyaluronic acid gel, a balloon or an intrauterine device for a short time. Estradiol after surgery is widely used, on limited evidence"
+          ]
+        },
+        {
+          "id": "r-look",
+          "cells": [
+            "Check",
+            "A second hysteroscopy within 2 to 8 weeks; repeat division if needed"
+          ]
+        },
+        {
+          "id": "r-later",
+          "cells": [
+            "Later pregnancy",
+            [
+              {
+                "text": "Higher risk of miscarriage, preterm birth and "
+              },
+              {
+                "text": "placenta accreta spectrum",
+                "bold": true
+              },
+              {
+                "text": ": scan the placenta early"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-amen-tb",
+      "content": [
+        {
+          "text": "In India a scarred cavity without a history of curettage is "
+        },
+        {
+          "text": "genital tuberculosis until proved otherwise",
+          "bold": true
+        },
+        {
+          "text": ". The tubes are nearly always involved too. Send endometrial tissue taken just before a period for histology, CBNAAT and culture. A positive PCR alone, with no clinical or visible disease, is weak evidence. Treat under NTEP with 2 months of isoniazid, rifampicin, pyrazinamide and ethambutol, then 4 months of isoniazid, rifampicin and ethambutol, and notify on Ni-kshay. Treat before any adhesiolysis. The drugs cure infection, not scars: periods often do not return. A destroyed endometrium is a recognised indication for surrogacy in the Surrogacy Rules, 2022."
+        }
+      ],
+      "sources": [
+        "NTEP guidelines (MoHFW)",
+        "INDEX-TB Guidelines 2016",
+        "Surrogacy (Regulation) Rules, 2022"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-amen-long",
+      "content": [
+        {
+          "text": "Ask three things at every visit, whatever the cause. "
+        },
+        {
+          "text": "Is she short of oestrogen?",
+          "bold": true
+        },
+        {
+          "text": " Protect bone. "
+        },
+        {
+          "text": "Does she have oestrogen but no ovulation?",
+          "bold": true
+        },
+        {
+          "text": " Protect the endometrium, with a progestogen course at least every 3 months, a pill or an LNG-IUS. "
+        },
+        {
+          "text": "What does she want: periods, pregnancy or contraception?",
+          "bold": true
+        },
+        {
+          "text": " Amenorrhoea is not contraception."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-amen-asherman",
+      "questionId": "q-amen-asherman"
+    },
+    {
+      "type": "summary",
+      "id": "b-amen-summary",
+      "points": [
+        {
+          "id": "p-when",
+          "text": "Investigate at 15, or 3 years after breast budding; at 13 with no breasts; after 3 months if cycles were regular, 6 if not."
+        },
+        {
+          "id": "p-first",
+          "text": "hCG, then TSH, prolactin, FSH and estradiol, and ultrasound for the uterus. Do not rely on a progestogen challenge."
+        },
+        {
+          "id": "p-grid",
+          "text": "Breasts and no uterus: hair and karyotype separate Mullerian agenesis from androgen insensitivity."
+        },
+        {
+          "id": "p-y",
+          "text": "Swyer streaks: remove both early. Turner with Y material: decide together. CAIS testes: usually after puberty."
+        },
+        {
+          "id": "p-turner",
+          "text": "Turner: estradiol from 11 to 12 years, and image the aorta for life and before pregnancy."
+        },
+        {
+          "id": "p-poi",
+          "text": "POI: 4 months of disturbed cycles plus one FSH above 25. Hormones until the usual age of menopause."
+        },
+        {
+          "id": "p-fha",
+          "text": "Hypothalamic: food, rest and therapy first; estradiol patches, not the pill, if bone needs help."
+        },
+        {
+          "id": "p-prl",
+          "text": "High prolactin: drugs, TSH, macroprolactin, then MRI. Cabergoline is weekly, not daily."
+        },
+        {
+          "id": "p-ash",
+          "text": "Normal hormones after curettage: hysteroscopy. In India, think of tuberculosis."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-amen-first",
+      "stem": "A 24-year-old has had no period for 5 months. Her cycles used to be regular. Pregnancy test is negative and examination is normal. Which tests come next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Medroxyprogesterone 10 mg for 10 days, then review"
+        },
+        {
+          "key": "B",
+          "text": "TSH, prolactin, FSH and estradiol"
+        },
+        {
+          "key": "C",
+          "text": "Pituitary MRI"
+        },
+        {
+          "key": "D",
+          "text": "Karyotype"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It was the classic first step, and is cheap.",
+          "C": "A tumour is the diagnosis nobody wants to miss.",
+          "D": "It is basic in primary amenorrhoea."
+        },
+        "whyRight": [
+          {
+            "text": "Three months without a period after regular cycles needs tests. Once pregnancy is excluded, "
+          },
+          {
+            "text": "TSH, prolactin, FSH and estradiol",
+            "bold": true
+          },
+          {
+            "text": " place most women in a compartment in one visit."
+          }
+        ],
+        "memoryCues": [
+          "hCG, then thyroid, prolactin, FSH, estradiol.",
+          "A challenge bleed is not a diagnosis."
+        ],
+        "allOptions": {
+          "A": "A bleed does not prove normal oestrogen, and no bleed does not find the cause.",
+          "B": "Correct: together they point to the thyroid, pituitary, ovary or hypothalamus.",
+          "C": "Needed only for raised prolactin or low gonadotrophins with warning signs.",
+          "D": "In secondary amenorrhoea it follows a high FSH, not before it."
+        },
+        "references": [
+          {
+            "source": "Endocrine Society guideline on functional hypothalamic amenorrhoea (2017)"
+          },
+          {
+            "source": "Williams Gynecology 4e, Amenorrhea (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-amen-triggers",
+        "b-amen-challenge"
+      ]
+    },
+    {
+      "id": "q-amen-cais",
+      "stem": "A 17-year-old has never menstruated. She has well-developed breasts, almost no pubic hair and a short blind vagina. No uterus is seen on ultrasound. As a baby she had a groin hernia repaired. What is the most likely finding?",
+      "options": [
+        {
+          "key": "A",
+          "text": "46,XY karyotype with male-range testosterone"
+        },
+        {
+          "key": "B",
+          "text": "46,XX karyotype with a missing kidney"
+        },
+        {
+          "key": "C",
+          "text": "45,X karyotype with high FSH"
+        },
+        {
+          "key": "D",
+          "text": "46,XX karyotype with high 17-hydroxyprogesterone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Breasts without a uterus also fits Mullerian agenesis.",
+          "C": "Turner syndrome is the famous cause of primary amenorrhoea.",
+          "D": "It is a disorder of sex hormones that starts early."
+        },
+        "whyRight": [
+          {
+            "text": "Breasts grow because testosterone is turned into oestrogen. Hair needs a working androgen receptor, so it is "
+          },
+          {
+            "text": "sparse",
+            "bold": true
+          },
+          {
+            "text": ". Testes make anti-Mullerian hormone, so there is no uterus. A "
+          },
+          {
+            "text": "hernia in a girl",
+            "bold": true
+          },
+          {
+            "text": " may contain a testis."
+          }
+        ],
+        "memoryCues": [
+          "No receptor: no hair.",
+          "Normal hair, no uterus: Mullerian agenesis."
+        ],
+        "allOptions": {
+          "A": "Correct: complete androgen insensitivity.",
+          "B": "Mullerian agenesis has normal pubic hair.",
+          "C": "Turner syndrome has a uterus and usually no breasts.",
+          "D": "Adrenal hyperplasia brings more hair, not less, and a uterus is present."
+        },
+        "references": [
+          {
+            "source": "Williams Gynecology 4e, Amenorrhea (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "primary amenorrhoea",
+        "DSD"
+      ],
+      "teaches": [
+        "b-amen-mrkhais",
+        "b-amen-grid"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Two girls, no uterus",
+          "body": "Both have breasts and no periods. One look at the hair separates them."
+        },
+        {
+          "kind": "compare",
+          "title": "Hair",
+          "body": [
+            {
+              "text": "Hair needs androgen to work. "
+            },
+            {
+              "text": "Normal hair: MRKH. Sparse hair: CAIS.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "kind": "concept",
+          "title": "Why breasts in CAIS?",
+          "body": "The testes make plenty of testosterone. It cannot act as an androgen, but aromatase turns it into oestrogen."
+        },
+        {
+          "kind": "recap",
+          "title": "Then prove it",
+          "body": "Karyotype and testosterone. Scan the kidneys in one, find the gonads in the other."
+        }
+      ]
+    },
+    {
+      "id": "q-amen-swyer",
+      "stem": "A 16-year-old with no breast development and no periods has a small uterus on ultrasound, FSH 70 IU/L and a 46,XY karyotype. What should be advised about her gonads?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yearly ultrasound only"
+        },
+        {
+          "key": "B",
+          "text": "Remove them after puberty has finished"
+        },
+        {
+          "key": "C",
+          "text": "Biopsy both, and remove only if abnormal"
+        },
+        {
+          "key": "D",
+          "text": "Remove both now, and start estradiol"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She is young, and surgery feels harsh.",
+          "B": "This is right for complete androgen insensitivity.",
+          "C": "It seems to spare an organ."
+        },
+        "whyRight": [
+          {
+            "text": "A uterus and high FSH with 46,XY means "
+          },
+          {
+            "text": "complete gonadal dysgenesis (Swyer syndrome)",
+            "bold": true
+          },
+          {
+            "text": ". Streak gonads with Y material risk gonadoblastoma and give nothing back. Remove both, bring on puberty with estradiol, and tell her that she can carry a donor-egg pregnancy."
+          }
+        ],
+        "memoryCues": [
+          "Swyer streaks: out now.",
+          "CAIS testis: usually waits until after puberty."
+        ],
+        "allOptions": {
+          "A": "Dysgenetic gonads can form tumours that scans miss.",
+          "B": "These streaks make no hormones, so there is no natural puberty to wait for.",
+          "C": "Biopsy can miss a small gonadoblastoma, and the gonad has no function to save.",
+          "D": "Correct: Swyer syndrome; the uterus stays."
+        },
+        "references": [
+          {
+            "source": "Williams Gynecology 4e, Amenorrhea (background reading)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "DSD",
+        "surgery"
+      ],
+      "teaches": [
+        "b-amen-ygonad"
+      ]
+    },
+    {
+      "id": "q-amen-poi",
+      "stem": "A 32-year-old off all hormones has had no period for 5 months, with hot flushes. FSH is 62 IU/L and estradiol is very low. According to the 2024 international guideline, what is the right next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat FSH after 4 weeks before telling her anything"
+        },
+        {
+          "key": "B",
+          "text": "Diagnose POI only if AMH is undetectable"
+        },
+        {
+          "key": "C",
+          "text": "Diagnose POI; send karyotype, FMR1 and 21-hydroxylase antibodies; offer hormone therapy"
+        },
+        {
+          "key": "D",
+          "text": "Offer hormones only if she wants relief from flushes"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The older rule needed two high results.",
+          "B": "AMH reflects the ovarian reserve.",
+          "D": "That is how treatment is decided at 51."
+        },
+        "whyRight": [
+          {
+            "text": "Disturbed periods for 4 months or more plus "
+          },
+          {
+            "text": "one FSH above 25 IU/L",
+            "bold": true
+          },
+          {
+            "text": " makes the diagnosis before 40. The tests look for Turner mosaicism, fragile X premutation and adrenal autoimmunity."
+          }
+        ],
+        "memoryCues": [
+          "4 months, 1 FSH, over 25.",
+          "Hormones until about 50, not just for symptoms."
+        ],
+        "allOptions": {
+          "A": "One FSH above 25 IU/L is now enough when the picture fits.",
+          "B": "AMH is a helper when FSH is unclear, not the diagnostic test.",
+          "C": "Correct: diagnosis, cause and protection together.",
+          "D": "At 32 the aim is also bone and heart protection until the usual age of menopause."
+        },
+        "references": [
+          {
+            "source": "ESHRE, ASRM, CREWHIRL and IMS guideline on premature ovarian insufficiency (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "POI"
+      ],
+      "teaches": [
+        "b-amen-poidx",
+        "b-amen-poicause",
+        "b-amen-poihrt"
+      ]
+    },
+    {
+      "id": "q-amen-prolactin",
+      "stem": "A 29-year-old has amenorrhoea, headache and a 35 mm pituitary mass touching the optic chiasm. Prolactin is 90 ng/mL. What should be done first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start cabergoline and repeat the MRI in 6 months"
+        },
+        {
+          "key": "B",
+          "text": "Repeat prolactin on a diluted sample, with visual fields and other pituitary hormones"
+        },
+        {
+          "key": "C",
+          "text": "Test for macroprolactin and reassure her"
+        },
+        {
+          "key": "D",
+          "text": "Refer straight for surgery"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Prolactin is raised, and prolactinomas shrink with tablets.",
+          "C": "Macroprolactin is a common false alarm.",
+          "D": "The mass is large and near the chiasm."
+        },
+        "whyRight": [
+          {
+            "text": "The level does not match the size. Either the assay is swamped ("
+          },
+          {
+            "text": "hook effect",
+            "bold": true
+          },
+          {
+            "text": "), which means a giant prolactinoma and tablets, or the mass is squeezing the stalk, which means surgery. "
+          },
+          {
+            "text": "Dilution",
+            "bold": true
+          },
+          {
+            "text": " tells you which."
+          }
+        ],
+        "memoryCues": [
+          "Big mass, small prolactin: dilute.",
+          "Do not treat a tumour before you name it."
+        ],
+        "allOptions": {
+          "A": "If this is stalk pressure, the mass will not shrink and vision may be lost.",
+          "B": "Correct: the result separates a prolactinoma from another tumour.",
+          "C": "It does not explain a 35 mm mass or lost periods.",
+          "D": "If the diluted prolactin is in the thousands, cabergoline is first-line even here."
+        },
+        "references": [
+          {
+            "source": "Pituitary Society consensus on prolactinoma (2023)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "prolactin",
+        "pituitary"
+      ],
+      "teaches": [
+        "b-amen-hook",
+        "b-amen-prlcause"
+      ]
+    },
+    {
+      "id": "q-amen-fha",
+      "stem": "A 20-year-old runner has had no period for 14 months. BMI is 18, LH and estradiol are low, prolactin and MRI are normal. She has eaten more and trained less for a year with support, but periods have not returned, and hip bone density is low. What is the best hormone choice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transdermal estradiol with cyclical progestogen"
+        },
+        {
+          "key": "B",
+          "text": "Combined oral contraceptive"
+        },
+        {
+          "key": "C",
+          "text": "Alendronate"
+        },
+        {
+          "key": "D",
+          "text": "Letrozole for ovulation"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It gives regular bleeds and contains oestrogen.",
+          "C": "Her bone density is low.",
+          "D": "It is the first drug for women who do not ovulate."
+        },
+        "whyRight": [
+          {
+            "text": "Energy comes first. When 6 to 12 months of that has failed, the Endocrine Society suggests "
+          },
+          {
+            "text": "short-term transdermal estradiol with a cyclical progestogen",
+            "bold": true
+          },
+          {
+            "text": ", not the pill."
+          }
+        ],
+        "memoryCues": [
+          "Feed, rest, talk, then patch.",
+          "A pill bleed is not recovery."
+        ],
+        "allOptions": {
+          "A": "Correct: physiological oestrogen helps bone while recovery continues.",
+          "B": "It does not protect bone in this condition, and hides the return of her own cycles.",
+          "C": "Not advised for low density alone in a woman who may become pregnant.",
+          "D": "It needs an active hypothalamus and pituitary, and she has not asked for pregnancy."
+        },
+        "references": [
+          {
+            "source": "Endocrine Society guideline on functional hypothalamic amenorrhoea (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypothalamic"
+      ],
+      "teaches": [
+        "b-amen-fhacare",
+        "b-amen-fha"
+      ]
+    },
+    {
+      "id": "q-amen-asherman",
+      "stem": "A 30-year-old had curettage for retained tissue 3 weeks after birth. She has had no period since, with monthly cramps. FSH, prolactin, TSH and estradiol are normal. Which test gives the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pituitary MRI"
+        },
+        {
+          "key": "B",
+          "text": "AMH"
+        },
+        {
+          "key": "C",
+          "text": "Hysteroscopy"
+        },
+        {
+          "key": "D",
+          "text": "Karyotype"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Loss of periods after birth suggests Sheehan syndrome.",
+          "B": "It checks the ovary.",
+          "D": "It is part of many amenorrhoea work-ups."
+        },
+        "whyRight": [
+          {
+            "text": "Normal hormones and cyclical cramps mean that the ovary cycles but the uterus cannot bleed. "
+          },
+          {
+            "text": "Curettage soon after birth",
+            "bold": true
+          },
+          {
+            "text": " is the classic cause of intrauterine adhesions. Hysteroscopy both proves and treats it."
+          }
+        ],
+        "memoryCues": [
+          "Hormones normal, uterus silent: look inside.",
+          "Postpartum curettage scars most."
+        ],
+        "allOptions": {
+          "A": "Her hormones are normal, and Sheehan follows heavy bleeding with failed lactation.",
+          "B": "Her FSH and estradiol already show a working ovary.",
+          "C": "Correct: it shows adhesions and allows division.",
+          "D": "She has had a pregnancy and normal FSH."
+        },
+        "references": [
+          {
+            "source": "Williams Gynecology 4e, Amenorrhea (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "uterus"
+      ],
+      "teaches": [
+        "b-amen-asher",
+        "b-amen-comp"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-amen-15",
+      "front": "When is primary amenorrhoea investigated?",
+      "back": "At 15, or more than 3 years after breast development began; at 13 if there are no breasts.",
+      "sourceBlockId": "b-amen-triggers",
+      "kind": "manual",
+      "sourcePart": "r-prim"
+    },
+    {
+      "id": "c-amen-3",
+      "front": "When is secondary amenorrhoea investigated?",
+      "back": "After 3 months if cycles were regular, 6 months if irregular.",
+      "sourceBlockId": "b-amen-triggers",
+      "kind": "manual",
+      "sourcePart": "r-sec"
+    },
+    {
+      "id": "c-amen-c1",
+      "front": "FSH and estradiol in outflow or uterine amenorrhoea?",
+      "back": "Both normal.",
+      "sourceBlockId": "b-amen-comp",
+      "kind": "manual",
+      "sourcePart": "r-c1"
+    },
+    {
+      "id": "c-amen-hair",
+      "front": "No uterus, breasts present: which sign separates MRKH from CAIS?",
+      "back": "Pubic hair: normal in MRKH, sparse in CAIS. Then karyotype: 46,XX or 46,XY.",
+      "sourceBlockId": "b-amen-mrkhais",
+      "kind": "manual",
+      "sourcePart": "r-hair"
+    },
+    {
+      "id": "c-amen-kidney",
+      "front": "What must be scanned in Mullerian agenesis?",
+      "back": "The kidneys: about 1 in 3 has a defect.",
+      "sourceBlockId": "b-amen-mrkhais",
+      "kind": "manual",
+      "sourcePart": "r-assoc"
+    },
+    {
+      "id": "c-amen-turnerpub",
+      "front": "When does estradiol start in Turner syndrome?",
+      "back": "At 11 to 12 years, low dose, patch preferred, raised over 2 to 4 years.",
+      "sourceBlockId": "b-amen-turnercare",
+      "kind": "manual",
+      "sourcePart": "r-pub"
+    },
+    {
+      "id": "c-amen-aorta",
+      "front": "What must be checked before pregnancy in Turner syndrome?",
+      "back": "The aorta, by cardiac MRI or CT, within 2 years before pregnancy.",
+      "sourceBlockId": "b-amen-turnercare",
+      "kind": "manual",
+      "sourcePart": "r-fert"
+    },
+    {
+      "id": "c-amen-y",
+      "front": "Swyer, Turner with Y material, CAIS: when are gonads removed?",
+      "back": "Swyer: both, soon after diagnosis. Turner with Y: individual decision (2024 guideline). CAIS: usually after puberty, by discussion.",
+      "sourceBlockId": "b-amen-ygonad",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amen-poi",
+      "front": "POI criteria (2024)?",
+      "back": "Before 40: disturbed cycles for 4 months or more, plus one FSH above 25 IU/L.",
+      "sourceBlockId": "b-amen-poidx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amen-poitests",
+      "front": "Three cause tests in POI?",
+      "back": "Karyotype, FMR1 premutation, 21-hydroxylase antibodies.",
+      "sourceBlockId": "b-amen-poicause",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amen-poidose",
+      "front": "Lowest estradiol dose for bone in POI?",
+      "back": "2 mg oral or 100 micrograms by patch daily, until the usual age of menopause.",
+      "sourceBlockId": "b-amen-poihrt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amen-fhapill",
+      "front": "Why not the pill for bone in hypothalamic amenorrhoea?",
+      "back": "It does not protect bone, and its bleeds hide recovery. Use transdermal estradiol if needed.",
+      "sourceBlockId": "b-amen-fhacare",
+      "kind": "manual",
+      "sourcePart": "i-nopill"
+    },
+    {
+      "id": "c-amen-cab",
+      "front": "Starting dose of cabergoline?",
+      "back": "0.25 mg twice a week or 0.5 mg once a week. Usual 0.5 to 2 mg a week.",
+      "sourceBlockId": "b-amen-da",
+      "kind": "manual",
+      "sourcePart": "r-cab"
+    },
+    {
+      "id": "c-amen-dilute",
+      "front": "Large pituitary mass, modest prolactin: next step?",
+      "back": "Repeat on a diluted sample to exclude the hook effect.",
+      "sourceBlockId": "b-amen-hook",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amen-sheehan",
+      "front": "Sheehan syndrome: which hormone first?",
+      "back": "Hydrocortisone before thyroxine.",
+      "sourceBlockId": "b-amen-othercentral",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amen-asher",
+      "front": "Commonest setting for intrauterine adhesions?",
+      "back": "Curettage soon after birth or miscarriage. Hormones are normal.",
+      "sourceBlockId": "b-amen-asher",
+      "kind": "manual"
+    },
+    {
+      "id": "c-amen-tb",
+      "front": "Scarred uterine cavity with no curettage, in India?",
+      "back": "Genital tuberculosis until proved otherwise: tissue for histology, CBNAAT and culture.",
+      "sourceBlockId": "b-amen-tb",
+      "kind": "manual"
+    }
+  ]
+}
