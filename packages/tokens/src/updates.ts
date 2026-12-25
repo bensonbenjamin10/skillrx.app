@@ -52,7 +52,7 @@ export const filmLook = {
 } as const;
 
 /** The words under a film's picture, and the shade that holds them. */
-export const filmWords = { title: { size: 26, line: 31 }, line: { size: 16, line: 22 }, shade: '#04101E', ink: '#FFFFFF', soft: '#E6F4F3', track: 'rgba(255,255,255,0.3)' } as const;
+export const filmWords = { title: { size: 26, line: 31 }, line: { size: 16, line: 22 }, flow: { size: 19, line: 26 }, figure: '#FFD36B', shade: '#04101E', ink: '#FFFFFF', soft: '#E6F4F3', track: 'rgba(255,255,255,0.3)' } as const;
 
 /** The sizes only an update's boards use; everything else on them is `type`'s. */
 export const updateType = {

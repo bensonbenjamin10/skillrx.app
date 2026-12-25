@@ -4,7 +4,6 @@ export { AnswerKeyService, type LiveAnswerKey, type NoteFacts } from './service/
 export { type ListenOutline, ListenOutlineService } from './service/listen-outline.service';
 export { TopicMapService } from './service/topic-map.service';
 // The updates context pins library pictures too (ADR-0038): it asks here whether they are held.
-export { type Spoken, SpokenService } from './service/spoken.service'; // Rx's voice for an update's film (ADR-0041)
 export { MediaService } from './service/media.service';
 export { CardMaterialService, type CardMaterial } from './service/card-material.service';
 export { MEANING_FLOOR, type QueryVector, type SavedWithin, SearchReadService, type SearchScope, type SectionResult } from './service/search-read.service';

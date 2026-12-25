@@ -1,4 +1,4 @@
-import { FILM_ART_H, FILM_H, FILM_W, type FilmLayer, type FilmScene } from '@skillrx/contracts';
+import { FILM_H, FILM_W, type FilmLayer, type FilmScene } from '@skillrx/contracts';
 import { filmLook, filmWords, font } from '@skillrx/tokens';
 import { memo, useId, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -6,24 +6,44 @@ import Svg, { Defs, Ellipse, LinearGradient, Rect, Stop } from 'react-native-svg
 import { LayerDrawing } from './LayerDrawing';
 import { Mover } from './Mover';
 import { pivotOf } from './box';
-import { groupsOf, stillTrack, trackOf } from './track';
+import { ART_BACK, figuresIn, flowLines, wordWays } from './flow';
+import { groupsOf, stillTrack, type Track, trackOf } from './track';
 
 const round = (cx: number, cy: number, r: number, every: number): FilmLayer => ({ id: `round-${cx}`, shapes: [{ kind: 'ellipse', cx, cy, rx: r, ry: r }], loop: 'float', every });
-/** Two soft rounds that drift behind every picture, and its words coming up from under it. */
+/** Two soft rounds that drift behind every picture. */
 const ROUNDS = [round(60, 80, 130, 7), round(350, 300, 150, 8)];
-const WORDS: FilmLayer = { id: 'words', shapes: [{ kind: 'rect', x: 0, y: FILM_ART_H, w: FILM_W, h: FILM_H - FILM_ART_H }], enter: 'up', after: 0.1 };
-const FRONT: FilmLayer = { id: 'front', shapes: WORDS.shapes, enter: 'fade' };
+const FRONT: FilmLayer = { id: 'front', shapes: [{ kind: 'rect', x: 0, y: 0, w: FILM_W, h: FILM_H }], enter: 'fade' };
+/** Letters of a line that surely fit in one row. */
+const LINE_ROW = 38;
+const held = (show: number, grow = 1): Track => ({ at: [0, 1], poses: [0, 1].map(() => ({ x: 0, y: 0, sx: grow, sy: grow, turn: 0, show })) });
 
-/** One scene of a film at its size: the ground, the layers on their ways, and its two lines. `still`: everything in its place, nothing moving. */
-export const SceneStage = memo(function SceneStage({ scene, secs, scale, playing, still }: { scene: FilmScene; secs: number; scale: number; playing: boolean; still: boolean }) {
+/**
+ * One scene of a film at its size: the ground, the layers on their ways, and its words. Not `begun`: its first picture.
+ * `calm` (less motion): everything in its place, and the words change by fading.
+ */
+export const SceneStage = memo(function SceneStage({ scene, secs, scale, playing, calm, begun }: { scene: FilmScene; secs: number; scale: number; playing: boolean; calm: boolean; begun: boolean }) {
   const id = `g${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const [width, height] = [FILM_W * scale, FILM_H * scale];
   const look = filmLook[scene.look];
+  const still = calm || !begun;
+  const lines = useMemo(() => flowLines(scene.say), [scene.say]);
   const way = useMemo(() => {
     const of = (l: FilmLayer) => (still ? stillTrack(l, secs) : trackOf(l, secs));
-    return { groups: groupsOf(scene.layers).map((g) => ({ layers: g, track: of(g[0]!), at: pivotOf(g[0]!) })), rounds: ROUNDS.map(of), words: of(WORDS), front: of(FRONT) };
+    return { groups: groupsOf(scene.layers).map((g) => ({ layers: g, track: of(g[0]!), at: pivotOf(g[0]!) })), rounds: ROUNDS.map(of), front: of(FRONT) };
   }, [scene, secs, still]);
+  // Under the title: first its line (one row or two), then the sentence, for which it rises.
+  const tall = (scene.line.length > LINE_ROW ? 2 : 1) * filmWords.line.line;
+  const rise = Math.max(0, lines.length * filmWords.flow.line - tall);
+  const said = useMemo(() => {
+    const w = wordWays(scene, calm, rise);
+    if (!begun) return { art: held(1), title: held(1), line: held(1), flow: w.flow.map(() => held(0)) };
+    return { art: calm ? held(1, ART_BACK) : trackOf(w.art, secs), title: trackOf(w.title, secs), line: trackOf(w.line, secs), flow: w.flow.map((l) => trackOf(l, secs)) };
+  }, [scene, secs, calm, begun, rise]);
   const mover = { secs, scale, playing: playing && !still, width, height };
+  const wordMover = { ...mover, playing, pivot: { x: 0, y: 0 } };
+  const foot = { left: 20 * scale, right: 16 * scale, bottom: 24 * scale };
+  // With less motion the title is where the sentence needs it from the start.
+  const under = begun && calm ? tall + rise : tall;
   return (
     <Mover {...mover} track={way.front} pivot={{ x: 0, y: 0 }}>
       <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
@@ -45,6 +65,7 @@ export const SceneStage = memo(function SceneStage({ scene, secs, scale, playing
           </Mover>
         ) : null;
       })}
+      <Mover {...mover} track={said.art} pivot={{ x: width / 2, y: 0 }}>
       {way.groups.map(({ layers, track, at }) => {
         const c = layers[0]!.clip;
         const moving = (
@@ -60,6 +81,7 @@ export const SceneStage = memo(function SceneStage({ scene, secs, scale, playing
           </View>
         );
       })}
+      </Mover>
       <Svg width={width} height={height} style={StyleSheet.absoluteFill} pointerEvents="none">
         <Defs>
           <LinearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
@@ -69,18 +91,30 @@ export const SceneStage = memo(function SceneStage({ scene, secs, scale, playing
         </Defs>
         <Rect width={width} height={height} fill={`url(#${id}s)`} />
       </Svg>
-      <Mover {...mover} track={way.words} pivot={{ x: 0, y: 0 }}>
-        <View style={[styles.words, { left: 20 * scale, right: 16 * scale, bottom: 26 * scale }]}>
-          <Text style={[styles.title, { fontSize: filmWords.title.size * scale, lineHeight: filmWords.title.line * scale }]} allowFontScaling={false}>{scene.title}</Text>
-          <Text style={[styles.line, { fontSize: filmWords.line.size * scale, lineHeight: filmWords.line.line * scale }]} allowFontScaling={false}>{scene.line}</Text>
+      <Mover {...wordMover} track={said.title}>
+        <View style={[styles.words, foot, { bottom: foot.bottom + (under + 4) * scale }]}>
+          <Text style={[styles.title, sized(filmWords.title, scale)]} allowFontScaling={false}>{scene.title}</Text>
         </View>
       </Mover>
+      <Mover {...wordMover} track={said.line}>
+        <Text style={[styles.words, styles.line, sized(filmWords.line, scale), { left: foot.left, right: foot.right, top: height - foot.bottom - under * scale }]} allowFontScaling={false}>{scene.line}</Text>
+      </Mover>
+      {lines.map((l, i) => (
+        <Mover key={i} {...wordMover} track={said.flow[i]!}>
+          <Text style={[styles.words, styles.line, sized(filmWords.flow, scale), { left: foot.left, right: foot.right, top: height - foot.bottom - (tall + rise - i * filmWords.flow.line) * scale }]} numberOfLines={1} allowFontScaling={false}>
+            {figuresIn(l).map((r, k) => (r.figure ? <Text key={k} style={styles.figure}>{r.text}</Text> : r.text))}
+          </Text>
+        </Mover>
+      ))}
     </Mover>
   );
 });
 
+const sized = (t: { size: number; line: number }, scale: number) => ({ fontSize: t.size * scale, lineHeight: t.line * scale });
+
 const styles = StyleSheet.create({
-  words: { position: 'absolute', gap: 4 },
+  words: { position: 'absolute' },
   title: { fontFamily: font.headingBold, color: filmWords.ink },
   line: { fontFamily: font.uiMedium, color: filmWords.soft },
+  figure: { fontFamily: font.uiSemibold, color: filmWords.figure },
 });

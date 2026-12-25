@@ -1,0 +1,153 @@
+{
+  "slug": "dose-escalation-above-60-gy-improves-control-in-grade-2026-12-13",
+  "corrects": "74557de94eb03cb72f7fa43cb47cf9af349d558cfe6af52548efb78f83798b48",
+  "why": "The third scene drew control over time as curves, which the paper’s abstract does not give: now two bars, true to 49% and 78%. The first and fourth scenes said more than it does.",
+  "scenes": [
+    {
+      "scene": 1,
+      "line": "Three-year local control was 49% at standard dose.",
+      "say": "After standard-dose radiotherapy, outcomes remain suboptimal for selected patients with grade 2 or 3 meningioma."
+    },
+    {
+      "scene": 3,
+      "say": "In the pooled studies, three-year local control was 49% with standard doses and 78% with dose escalation.",
+      "layers": [
+        {
+          "id": "board",
+          "shapes": [
+            {
+              "kind": "rect",
+              "x": 42,
+              "y": 24,
+              "w": 316,
+              "h": 300,
+              "r": 24,
+              "fill": "navy"
+            }
+          ],
+          "enter": "fade"
+        },
+        {
+          "id": "floor",
+          "shapes": [
+            {
+              "kind": "path",
+              "d": "M74 270H326",
+              "stroke": "blueTint",
+              "width": 4
+            }
+          ],
+          "after": 0.2,
+          "enter": "stretch"
+        },
+        {
+          "id": "bar1",
+          "shapes": [
+            {
+              "kind": "rect",
+              "x": 94,
+              "y": 172,
+              "w": 90,
+              "h": 98,
+              "r": 8,
+              "fill": "coral"
+            }
+          ],
+          "after": 0.4,
+          "enter": "raise"
+        },
+        {
+          "id": "name1",
+          "shapes": [
+            {
+              "kind": "text",
+              "x": 139,
+              "y": 300,
+              "say": "Standard",
+              "size": 18,
+              "bold": true,
+              "fill": "paper",
+              "anchor": "middle"
+            }
+          ],
+          "after": 0.4,
+          "enter": "fade"
+        },
+        {
+          "id": "value1",
+          "shapes": [
+            {
+              "kind": "text",
+              "x": 139,
+              "y": 158,
+              "say": "49%",
+              "size": 28,
+              "bold": true,
+              "fill": "coral",
+              "anchor": "middle"
+            }
+          ],
+          "after": 0.9,
+          "enter": "pop"
+        },
+        {
+          "id": "bar2",
+          "shapes": [
+            {
+              "kind": "rect",
+              "x": 216,
+              "y": 114,
+              "w": 90,
+              "h": 156,
+              "r": 8,
+              "fill": "mint"
+            }
+          ],
+          "after": 1.0,
+          "enter": "raise"
+        },
+        {
+          "id": "name2",
+          "shapes": [
+            {
+              "kind": "text",
+              "x": 261,
+              "y": 300,
+              "say": ">60 Gy",
+              "size": 18,
+              "bold": true,
+              "fill": "paper",
+              "anchor": "middle"
+            }
+          ],
+          "after": 1.0,
+          "enter": "fade"
+        },
+        {
+          "id": "value2",
+          "shapes": [
+            {
+              "kind": "text",
+              "x": 261,
+              "y": 100,
+              "say": "78%",
+              "size": 28,
+              "bold": true,
+              "fill": "mint",
+              "anchor": "middle"
+            }
+          ],
+          "after": 1.5,
+          "enter": "pop",
+          "loop": "beat",
+          "every": 1.8
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "line": "Late grade 3 adverse event rates were 0 to 16%.",
+      "say": "With escalated doses, late grade 3 adverse event rates ranged from 0 to 16%."
+    }
+  ]
+}

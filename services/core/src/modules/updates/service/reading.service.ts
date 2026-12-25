@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { UPDATES_LIST_MAX, UPDATES_WINDOW_DAYS, type FilmVoice, type UpdateArticle, type UpdateDocument, type UpdateFeed } from '@skillrx/contracts';
+import { UPDATES_LIST_MAX, UPDATES_WINDOW_DAYS, type UpdateArticle, type UpdateFeed } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { DOCTOR_STUDY, type DoctorStudy } from '../../../platform/study';
-import { SavedReadService, SpokenService } from '../../content';
+import { SavedReadService } from '../../content';
 import { CatalogueService } from '../../curriculum';
 import type { ReadableUpdate } from '../domain/model';
 import { toArticle, toCard, toQuestion } from '../domain/view';
@@ -23,7 +23,6 @@ export class UpdatesReadingService {
     @Inject(CatalogueService) private readonly catalogue: CatalogueService,
     @Inject(SavedReadService) private readonly notes: SavedReadService,
     @Inject(UpdatesOriginalService) private readonly originals: UpdatesOriginalService,
-    @Inject(SpokenService) private readonly spoken: SpokenService,
   ) {}
 
   async feed(doctorId: string, now = new Date()): Promise<UpdateFeed> {
@@ -35,7 +34,7 @@ export class UpdatesReadingService {
     const update = await this.readable(slug);
     const { live } = update;
     this.originals.warm(live);
-    const [list, questions, titles, voice] = await Promise.all([this.list(doctorId, now), this.doctors.questions(update.id, doctorId, QUESTIONS_SHOWN), this.titles(live.document.notes.map((n) => n.slug)), this.voiceOf(live.document)]);
+    const [list, questions, titles] = await Promise.all([this.list(doctorId, now), this.doctors.questions(update.id, doctorId, QUESTIONS_SHOWN), this.titles(live.document.notes.map((n) => n.slug))]);
     const at = list.rows.findIndex((u) => u.id === update.id);
     // The one after it in her list; from an update outside it (another specialty's link), the newest of her own.
     const next = list.rows[at + 1] ?? null;
@@ -49,7 +48,6 @@ export class UpdatesReadingService {
       titles,
       questions: questions.map((q) => toQuestion(q, doctorId)),
       next,
-      voice,
     });
   }
 
@@ -59,11 +57,6 @@ export class UpdatesReadingService {
     if (!update?.live || (saved && update.withdrawn)) throw gone();
     await this.doctors.setSaved(doctorId, update.id, saved, now);
     return { saved };
-  }
-
-  /** Rx's recording of its film; null while there is none, and it is made meanwhile. */
-  async voiceOf(d: UpdateDocument): Promise<FilmVoice | null> {
-    return d.film ? this.spoken.of(d.film.scenes.map((s) => s.say)) : null;
   }
 
   async readable(slug: string): Promise<ReadableUpdate> {

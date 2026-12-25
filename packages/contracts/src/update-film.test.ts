@@ -14,10 +14,8 @@ describe('a film', () => {
   it('gives the checker every word: said, written, and on the picture', () => {
     expect(filmLines(film).map((l) => l.words)).toEqual(expect.arrayContaining(['Film: fluid', 'Give a bolus. Then look again.', 'Give a small bolus, then look again.', '250 mL']));
   });
-  it('runs on the voice when there is one of its length, and at a reading pace when not', () => {
-    const voice = { key: 'a'.repeat(64), startsMs: [200, 5200, 9200], totalMs: 13_200 };
-    expect(sceneSeconds(film, voice)).toEqual([5.2, 4, 5.6]);
-    expect(sceneSeconds(film, { ...voice, startsMs: [0] })).toEqual([4, 4, 4]);
+  it('runs long enough to read all of it', () => {
+    expect(sceneSeconds(film).map((x) => Math.round(x * 10) / 10)).toEqual([5.9, 5.9, 5.9]);
   });
 });
 
