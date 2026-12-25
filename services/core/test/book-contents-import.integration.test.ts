@@ -19,7 +19,7 @@ type Method = 'GET' | 'POST' | 'PUT';
 
 const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const run = String(Date.now()).slice(-8);
-const adminPhone = `+9185${run}`;
+const adminPhone = `+91965${run.slice(1)}`;
 const book = `import-book-${run}`;
 const other = `import-other-${run}`;
 const live = `import-live-${run}`;

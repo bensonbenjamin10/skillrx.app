@@ -5,6 +5,7 @@ import { meLayoutFor, type MeLayout } from './meLayout';
 import { openLayoutFor, type OpenLayout } from './openLayout';
 import { libraryLayoutFor, type LibraryLayout } from './libraryLayout';
 import { readerLayoutFor, type ReaderLayout } from './readerLayout';
+import { todayLayoutFor, type TodayLayout } from './todayLayout';
 import { updatesLayoutFor, type UpdatesLayout } from './updatesLayout';
 import { besidePanelFor, panelFitsFor, panelPlaceFor, type BesidePanel, type PanelPlace } from './panel';
 
@@ -149,4 +150,9 @@ export function useMeLayout(): MeLayout & { width: number } {
 /** The measures of daily updates in this window ({@link updatesLayoutFor}). */
 export function useUpdatesLayout(): UpdatesLayout {
   return updatesLayoutFor(useWindowDimensions().width);
+}
+
+/** Today's open page in the current window ({@link todayLayoutFor}), for the frame Today is drawn in. */
+export function useTodayLayout(frame: Pick<AppLayout, 'layoutClass' | 'contentWidth'>, two: boolean): TodayLayout {
+  return todayLayoutFor(frame, two, useWindowDimensions().height);
 }

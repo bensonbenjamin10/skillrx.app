@@ -55,6 +55,8 @@ export default function RootLayout() {
           <Stack.Screen name="search" options={{ animation: searchTab ? 'none' : 'default' }} />
           <Stack.Screen name="me" options={{ animation: 'none' }} />
           <Stack.Screen name="library" options={{ animation: 'none' }} />
+          {/* A note opened from Today's page has already grown to the window's size (ADR-0045): it does not slide in too. */}
+          <Stack.Screen name="topic/[slug]" options={({ route }) => ({ animation: (route.params as { grown?: string } | undefined)?.grown ? 'fade' : 'default' })} />
         </Stack>
       </SessionProvider>
     </SafeAreaProvider>

@@ -14,6 +14,7 @@ if (!url) throw new Error('TEST_DATABASE_URL must point at a disposable Postgres
 
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any -- assertions read whatever came back
 const run = String(Date.now()).slice(-8);
+// Phones are 96…, a mobile range: `+918x` and eight digits of the clock is a landline or nobody’s number for hours at a time.
 const slug = `bolus-${run}`;
 const A = '/v1/admin/updates';
 let doubts: Array<{ line: number; why: string }> = [];
@@ -50,13 +51,13 @@ beforeAll(async () => {
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   await sql`delete from updates.articles`;
-  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [`+9180${run}`] }, [
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [`+91960${run.slice(1)}`] }, [
     { token: AI, value: ai },
     { token: ORIGINALS, value: { read: async (u: string) => (u === ORIGINAL_URL ? ORIGINAL : null) } },
   ]);
-  admin = await signIn(`+9180${run}`);
-  asha = await signIn(`+9181${run}`);
-  ravi = await signIn(`+9184${run}`);
+  admin = await signIn(`+91960${run.slice(1)}`);
+  asha = await signIn(`+91961${run.slice(1)}`);
+  ravi = await signIn(`+91964${run.slice(1)}`);
   await call('PATCH', '/v1/me', { displayName: 'Meera Nair' });
 });
 afterAll(async () => {

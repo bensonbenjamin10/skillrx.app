@@ -7,7 +7,7 @@ import { prefetchRecall } from './sync';
 const WAIT_MS = 2500;
 
 /**
- * Start with recall (Today, the limit sheet): the button says "Starting…" while today's session loads, then the recall
+ * Start recall (Today, the limit sheet): the button says "Starting…" while today's session loads, then the recall
  * screen opens with its first card already there (canon 05 item 6). A slow or failed load still opens the screen
  * after a moment, which shows its own shapes, offline state or error with Try again. If the doctor left meanwhile (the
  * screen Start is on closed, or another screen opened over it), recall does not open over wherever they went.

@@ -46,6 +46,7 @@ import { VideoService } from './service/video.service';
 import { PublishingService } from './service/publishing.service';
 import { ReaderService } from './service/reader.service';
 import { TopicMapService } from './service/topic-map.service';
+import { LeadReadService } from './service/lead-read.service';
 import { VersionSummaryFill } from './service/version-summary-fill.service';
 import { SearchIndexer } from './service/search-indexer.service';
 import { SearchIndexService } from './service/search-index.service';
@@ -74,6 +75,7 @@ import { DrizzleConcepts } from './repository/concepts.repository';
     AnswerKeyService,
     CardMaterialService,
     TopicMapService,
+    LeadReadService,
     VersionSummaryFill,
     DraftsService,
     PackService,
@@ -110,6 +112,6 @@ import { DrizzleConcepts } from './repository/concepts.repository';
     { provide: MEDIA, useClass: DrizzleMedia },
     { provide: DOCUMENT_SCHEMA, useFactory: () => documentSchemaFor() },
   ],
-  exports: [MediaService, ListenOutlineService, ConceptReadService, AnswerKeyService, CardMaterialService, TopicMapService, SearchReadService, GroundingReadService, SavedReadService, PlaceReadService, WatchMediaReadService],
+  exports: [MediaService, ListenOutlineService, ConceptReadService, AnswerKeyService, CardMaterialService, TopicMapService, LeadReadService, SearchReadService, GroundingReadService, SavedReadService, PlaceReadService, WatchMediaReadService],
 })
 export class ContentModule {}

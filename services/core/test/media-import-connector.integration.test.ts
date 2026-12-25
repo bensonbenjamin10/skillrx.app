@@ -21,7 +21,7 @@ type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-ex
  */
 const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const run = String(Date.now()).slice(-8);
-const adminPhone = `+9185${run}`;
+const adminPhone = `+91965${run.slice(1)}`;
 const CLAUDE = 'https://claude.ai/api/mcp/auth_callback';
 
 let app: NestFastifyApplication;

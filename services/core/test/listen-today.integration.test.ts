@@ -24,7 +24,7 @@ afterAll(async () => {
 
 const B = `${slug}-b`;
 const C = `${slug}-c`;
-const phone = `+9189${run}`;
+const phone = `+91969${run.slice(1)}`;
 let token = '';
 let id = '';
 const iso = (ms = 0) => new Date(Date.now() + ms).toISOString();
@@ -197,7 +197,7 @@ describe('the line through GET /v1/today when the note is the topic Today offers
     );
     expect(r.status, JSON.stringify(r.json)).toBe(200);
     await settle();
-    other = await signIn(`+9188${run}`);
+    other = await signIn(`+91968${run.slice(1)}`);
     otherId = (await call('GET', '/v1/me', undefined, other)).json.id as string;
     await call('PUT', '/v1/path/profile', { segment: 'resident', residencyYear: 1, specialtyId: 'general-medicine' }, other);
     const done = await call('PUT', '/v1/path/profile', { dailyMinutes: 30, complete: true, timezone: 'Asia/Kolkata' }, other);
