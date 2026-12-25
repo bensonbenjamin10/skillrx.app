@@ -1,0 +1,1556 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "men-encephalitis-acute",
+    "title": "Meningitis, encephalitis and brain abscess in children: the first hour and after",
+    "chapter": 643,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "Pyogenic meningitis",
+      "Bacterial meningitis in children",
+      "Meningococcaemia",
+      "Purpura fulminans",
+      "Hib meningitis",
+      "Pneumococcal meningitis",
+      "Viral encephalitis",
+      "HSV encephalitis child",
+      "AES",
+      "Acute encephalitis syndrome",
+      "Brain-eating amoeba",
+      "Naegleria"
+    ],
+    "alsoCovers": [
+      237,
+      240,
+      228,
+      644,
+      326
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "IAP Standard Treatment Guidelines 2022: acute bacterial meningitis",
+      "IAP Standard Treatment Guidelines 2022: encephalitis in children",
+      "NICE NG240: bacterial meningitis and meningococcal disease (2024)",
+      "ESCMID guideline on brain abscess in children and adults (2024)",
+      "UKHSA: public health management of meningococcal disease (2026)",
+      "ICMR: antimicrobial guidelines for common syndromes (2019)",
+      "CDC: clinical care of Naegleria fowleri infection"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-men-first",
+    "q-men-contact"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-men-see",
+      "level": 1,
+      "text": "Fever with a brain that is not right",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-men-what",
+      "content": [
+        {
+          "text": "Meningitis",
+          "bold": true
+        },
+        {
+          "text": " inflames the coverings: fever, headache, vomiting, stiff neck. "
+        },
+        {
+          "text": "Encephalitis",
+          "bold": true
+        },
+        {
+          "text": " inflames the brain itself: confusion, drowsiness, odd behaviour, seizures or weakness, for 24 hours or more, usually with fever. Many children have both. At the bedside you need not separate them. A febrile child who is not alert gets treatment for "
+        },
+        {
+          "text": "both",
+          "bold": true
+        },
+        {
+          "text": " until tests say otherwise."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-men-age",
+      "caption": "Signs change with age",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "What you see",
+        "What misleads you"
+      ],
+      "rows": [
+        {
+          "id": "r-neo",
+          "cells": [
+            "Newborn",
+            [
+              {
+                "text": "Poor feeding, lethargy, high cry, apnoea, seizures, "
+              },
+              {
+                "text": "low",
+                "bold": true
+              },
+              {
+                "text": " or high temperature"
+              }
+            ],
+            "Neck is soft. The fontanelle bulges late"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "1 to 18 months",
+            "Fever, irritable when picked up, vomiting, bulging fontanelle, staring, seizures",
+            "Kernig and Brudzinski signs are often absent"
+          ]
+        },
+        {
+          "id": "r-old",
+          "cells": [
+            "Over 18 months",
+            "Headache, vomiting, photophobia, stiff neck, drowsiness",
+            "Upper-lobe pneumonia, tonsillar or retropharyngeal disease also stiffen the neck"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-men-soft",
+      "content": [
+        {
+          "text": "The neck may stay soft in an "
+        },
+        {
+          "text": "infant, a wasted child, a child in deep coma, or one already given antibiotics",
+          "bold": true
+        },
+        {
+          "text": ". A soft neck never rules out meningitis in these four."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-men-bugs",
+      "caption": "Likely bacteria",
+      "rowHeaders": true,
+      "columns": [
+        "Child",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-n",
+          "cells": [
+            "Under 1 month",
+            "E. coli, Klebsiella, Acinetobacter, group B streptococcus, Listeria (rare in India)"
+          ]
+        },
+        {
+          "id": "r-i",
+          "cells": [
+            "1 to 3 months",
+            "The newborn list plus the older list"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "3 months to 5 years",
+            [
+              {
+                "text": "Pneumococcus, Hib",
+                "bold": true
+              },
+              {
+                "text": " (if unvaccinated), meningococcus"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o",
+          "cells": [
+            "Over 5 years",
+            "Pneumococcus, meningococcus"
+          ]
+        },
+        {
+          "id": "r-leak",
+          "cells": [
+            "Skull fracture, CSF leak, cochlear implant",
+            "Pneumococcus"
+          ]
+        },
+        {
+          "id": "r-sp",
+          "cells": [
+            "No spleen, sickle cell disease, nephrotic syndrome",
+            "Pneumococcus, Hib, meningococcus"
+          ]
+        },
+        {
+          "id": "r-comp",
+          "cells": [
+            "Complement defect",
+            "Meningococcus, often again and again"
+          ]
+        },
+        {
+          "id": "r-sh",
+          "cells": [
+            "Shunt, surgery, open head injury",
+            "Staphylococci, gram-negative rods with Pseudomonas"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-men-three",
+      "content": [
+        {
+          "text": "Three bacteria worth knowing. "
+        },
+        {
+          "text": "Pneumococcus",
+          "bold": true
+        },
+        {
+          "text": " gives the most deafness and brain damage; it reaches the brain from blood, ear or sinus, and also causes pneumonia and sepsis. "
+        },
+        {
+          "text": "Hib",
+          "bold": true
+        },
+        {
+          "text": " (a small gram-negative rod) hits children under 5, and causes epiglottitis, joint infection and cellulitis as well. "
+        },
+        {
+          "text": "Meningococcus",
+          "bold": true
+        },
+        {
+          "text": " (gram-negative pairs) can kill in hours by "
+        },
+        {
+          "text": "septic shock with purpura",
+          "bold": true
+        },
+        {
+          "text": ", often with no meningitis at all."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-men-rash",
+      "title": "Where people go wrong: a rash that does not blanch",
+      "content": [
+        {
+          "text": "Fever with spots that stay when pressed with a glass is "
+        },
+        {
+          "text": "meningococcal sepsis until proved otherwise",
+          "bold": true
+        },
+        {
+          "text": ". Early spots may be few, pink, and hidden under socks or a nappy. Undress the child. Do not wait for a second spot or a lumbar puncture. In shock, give fluid and ceftriaxone at once. In India also think of dengue and rickettsial fever."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-men-look",
+      "questionId": "q-men-look"
+    },
+    {
+      "type": "heading",
+      "id": "h-men-hour",
+      "level": 1,
+      "text": "The first hour",
+      "minutes": 9
+    },
+    {
+      "type": "algorithm",
+      "id": "b-men-steps",
+      "title": "Fever and altered sensorium: the first hour",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Airway, oxygen, vein. Glucose now. Is the child in shock, fitting, or low in glucose?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat it first: shock and seizure plans, or 10% dextrose 2 mL/kg. Then go on at once with cultures and antibiotics"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Take blood culture, count, CRP, sodium and a malaria test. Is there a reason not to do a lumbar puncture now?",
+          "branches": [
+            {
+              "label": "None",
+              "to": "n-n3"
+            },
+            {
+              "label": "Yes, or it will take time",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Lumbar puncture. Then ceftriaxone and vancomycin, with aciclovir if behaviour, seizures or a focal sign suggests encephalitis",
+          "branches": [
+            {
+              "label": "Next",
+              "outcome": "Adjust on the CSF result and PCR"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "**Treat now**: ceftriaxone and vancomycin, with aciclovir if encephalitis is possible. Then CT or MRI if needed",
+          "branches": [
+            {
+              "label": "Safe later",
+              "outcome": "Do the lumbar puncture when stable. Cells, protein and PCR still help after antibiotics"
+            },
+            {
+              "label": "Not safe",
+              "outcome": "Finish treatment on blood culture, blood PCR and the scan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-men-lpno",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "There are signs of raised pressure: posturing, unequal or slow pupils, slow pulse with high blood pressure, papilloedema."
+        },
+        {
+          "id": "i-b",
+          "text": "The child is in shock, or breathing badly. Stabilise first."
+        },
+        {
+          "id": "i-c",
+          "text": "Platelets are under 50,000, or clotting is abnormal."
+        },
+        {
+          "id": "i-d",
+          "text": "The skin over the spine is infected."
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "IAP asks for a "
+            },
+            {
+              "text": "scan first",
+              "bold": true
+            },
+            {
+              "text": " if GCS is under 12, there is a focal sign, or status epilepticus. A normal CT does not prove that pressure is normal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-men-csf",
+      "caption": "Reading the CSF",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Normal child",
+        "Bacterial",
+        "Viral",
+        "TB"
+      ],
+      "rows": [
+        {
+          "id": "r-cell",
+          "cells": [
+            "White cells per µL",
+            "Under 5",
+            [
+              {
+                "text": "Over 1,000, "
+              },
+              {
+                "text": "neutrophils",
+                "bold": true
+              }
+            ],
+            "5 to 1,000, lymphocytes; neutrophils on day 1",
+            "Under 500, lymphocytes"
+          ]
+        },
+        {
+          "id": "r-glu",
+          "cells": [
+            "Glucose, CSF to blood",
+            "Over half",
+            [
+              {
+                "text": "Under 0.4",
+                "bold": true
+              }
+            ],
+            "Normal",
+            "Low to very low"
+          ]
+        },
+        {
+          "id": "r-pro",
+          "cells": [
+            "Protein",
+            "20 to 40 mg/dL",
+            "Over 100",
+            "50 to 100",
+            "100 to 500"
+          ]
+        },
+        {
+          "id": "r-more",
+          "cells": [
+            "Add",
+            "Paired blood glucose",
+            "Gram stain, culture, PCR",
+            "HSV and enterovirus PCR, JE IgM",
+            "NAAT, HIV test"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-men-newcsf",
+      "content": "In the newborn up to about 15 to 20 white cells per µL and protein up to 100 to 150 mg/dL can be normal. Use newborn cut-offs, not the child's."
+    },
+    {
+      "type": "table",
+      "id": "b-men-drug",
+      "caption": "First doses, IV",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Most"
+      ],
+      "rows": [
+        {
+          "id": "r-cef",
+          "cells": [
+            [
+              {
+                "text": "Ceftriaxone",
+                "bold": true
+              },
+              {
+                "text": ", from 1 month"
+              }
+            ],
+            "100 mg/kg/day in 1 or 2 doses",
+            "4 g a day"
+          ]
+        },
+        {
+          "id": "r-van",
+          "cells": [
+            [
+              {
+                "text": "Vancomycin",
+                "bold": true
+              },
+              {
+                "text": ", added by IAP and ICMR"
+              }
+            ],
+            "15 mg/kg every 6 hours, over 1 hour; then by level",
+            "Start with 60 mg/kg/day at most"
+          ]
+        },
+        {
+          "id": "r-acv",
+          "cells": [
+            [
+              {
+                "text": "Aciclovir",
+                "bold": true
+              },
+              {
+                "text": ", if encephalitis is possible"
+              }
+            ],
+            "IAP: 20 mg/kg every 8 hours, each over 1 hour. Many protocols use 10 to 15 mg/kg from 3 months to 11 years, and 10 mg/kg from 12 years, to spare the kidney. Follow your unit",
+            "Some units stop at 750 mg a dose. Good hydration; check creatinine. Less often in kidney failure"
+          ]
+        },
+        {
+          "id": "r-neo",
+          "cells": [
+            "Under 1 month",
+            "Ampicillin with cefotaxime or an aminoglycoside, by the unit's own culture pattern",
+            "See your newborn protocol"
+          ]
+        },
+        {
+          "id": "r-azi",
+          "cells": [
+            "Scrub typhus season or area",
+            "Azithromycin 10 mg/kg once a day, or doxycycline 2.2 mg/kg twice a day",
+            "500 mg; 100 mg a dose"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-men-dexa",
+      "content": [
+        {
+          "text": "Dexamethasone 0.15 mg/kg every 6 hours, at most 10 mg a dose, for 4 days",
+          "bold": true
+        },
+        {
+          "text": " lowers hearing loss, mainly in Hib and pneumococcal meningitis. Start it from 3 months of age, before or with the first antibiotic. IAP calls its value debated, and does not use it later than 4 hours after the antibiotic. NICE allows up to 12 hours. Stop it if the germ is neither Hib nor pneumococcus. It is not a treatment for meningococcal shock."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-men-first",
+      "questionId": "q-men-first"
+    },
+    {
+      "type": "text",
+      "id": "b-men-icp",
+      "content": [
+        {
+          "text": "Support decides as much as the drug.",
+          "bold": true
+        },
+        {
+          "text": " Head up 15 to 30 degrees, midline. Keep oxygen, glucose, sodium and blood pressure normal. For coning signs give 3% saline 3 mL/kg over 5 to 10 minutes, or mannitol 0.25 to 0.5 g/kg over 10 to 20 minutes, and call intensive care. Intubate if GCS is under 8. Give full maintenance with isotonic fluid. Restrict to 50 to 80% only if the sodium falls from too much ADH. A fit gets the usual seizure plan at 5 minutes."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-men-csfq",
+      "questionId": "q-men-csfq"
+    },
+    {
+      "type": "heading",
+      "id": "h-men-brain",
+      "level": 1,
+      "text": "Encephalitis, abscess and the amoeba",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-men-enc",
+      "caption": "Clues to the cause of encephalitis",
+      "rowHeaders": true,
+      "columns": [
+        "Clue",
+        "Think of",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-hsv",
+          "cells": [
+            [
+              {
+                "text": "Fever, focal seizures, odd behaviour, "
+              },
+              {
+                "text": "temporal lobe",
+                "bold": true
+              },
+              {
+                "text": " change"
+              }
+            ],
+            [
+              {
+                "text": "Herpes simplex",
+                "bold": true
+              }
+            ],
+            "Aciclovir 14 to 21 days. PCR may be negative in the first 3 days: repeat it and do not stop"
+          ]
+        },
+        {
+          "id": "r-je",
+          "cells": [
+            [
+              {
+                "text": "Rural, monsoon, rice fields; stiffness, tremor, "
+              },
+              {
+                "text": "thalamus",
+                "bold": true
+              },
+              {
+                "text": " on MRI"
+              }
+            ],
+            "Japanese encephalitis",
+            "IgM in CSF and serum. Support only. Vaccine prevents"
+          ]
+        },
+        {
+          "id": "r-scrub",
+          "cells": [
+            "More than 5 days of fever, black scab, big liver, low platelets",
+            [
+              {
+                "text": "Scrub typhus",
+                "bold": true
+              }
+            ],
+            "Azithromycin or doxycycline today"
+          ]
+        },
+        {
+          "id": "r-lit",
+          "cells": [
+            "Early morning fit, no fever at first, May to June, Bihar",
+            [
+              {
+                "text": "Low glucose",
+                "bold": true
+              },
+              {
+                "text": " linked to litchi and a missed meal"
+              }
+            ],
+            "10% dextrose at once"
+          ]
+        },
+        {
+          "id": "r-auto",
+          "cells": [
+            "Weeks of behaviour change, mouth and limb movements, sleepless",
+            "NMDA receptor antibodies, sometimes after HSV",
+            "CSF antibodies, steroids and IVIG"
+          ]
+        },
+        {
+          "id": "r-dog",
+          "cells": [
+            "Bite in the past, fear of water or air",
+            "Rabies",
+            "No cure. Vaccine and immunoglobulin after every bite"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-men-abs",
+      "content": [
+        {
+          "text": "Brain abscess",
+          "bold": true
+        },
+        {
+          "text": " gives headache, vomiting, a focal sign and fits. Fever is present in only about half. Look for the source: "
+        },
+        {
+          "text": "cyanotic heart disease",
+          "bold": true
+        },
+        {
+          "text": ", chronic ear or sinus infection, dental sepsis, injury. MRI with diffusion is best; contrast CT shows a ring. "
+        },
+        {
+          "text": "Do not do a lumbar puncture.",
+          "bold": true
+        },
+        {
+          "text": " Give ceftriaxone 100 mg/kg/day (at most 4 g) with metronidazole 10 mg/kg every 8 hours (at most 500 mg). Add vancomycin after injury or surgery. Drain most that are 2.5 cm or more. Treat 6 to 8 weeks, about 4 if it is cut out."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-men-hsv",
+      "questionId": "q-men-hsv"
+    },
+    {
+      "type": "trap",
+      "id": "b-men-tof",
+      "title": "Where people go wrong: the blue child with a headache",
+      "content": [
+        {
+          "text": "A child over 2 years with tetralogy of Fallot who has headache and vomiting is often given an antiemetic and sent home. The lung no longer filters blood that crosses from right to left. "
+        },
+        {
+          "text": "New headache, fit or focal sign in a cyanotic child means a brain scan today.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-men-pam",
+      "content": [
+        {
+          "text": "Primary amoebic meningoencephalitis",
+          "bold": true
+        },
+        {
+          "text": " comes from Naegleria fowleri in warm fresh water. It enters through the "
+        },
+        {
+          "text": "nose",
+          "bold": true
+        },
+        {
+          "text": " and reaches the brain in days. It looks like bacterial meningitis: neutrophils, low glucose, no bacteria on Gram stain. Ask about ponds, tanks, wells and nasal rinsing in the last 2 weeks. Ask the laboratory for a "
+        },
+        {
+          "text": "fresh, warm wet mount",
+          "bold": true
+        },
+        {
+          "text": " at once, looking for moving amoebae, then PCR. Do not chill the sample."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-men-pamrx",
+      "caption": "Naegleria: start on suspicion (CDC regimen)",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Days"
+      ],
+      "rows": [
+        {
+          "id": "r-amb",
+          "cells": [
+            [
+              {
+                "text": "Amphotericin B deoxycholate",
+                "bold": true
+              },
+              {
+                "text": " IV"
+              }
+            ],
+            "1.5 mg/kg/day in 2 doses for 3 days, then 1 mg/kg once a day. Specialist team adds it into the CSF: 1.5 mg once a day for 2 days, then 1 mg on alternate days for 8 days",
+            "14"
+          ]
+        },
+        {
+          "id": "r-mil",
+          "cells": [
+            [
+              {
+                "text": "Miltefosine",
+                "bold": true
+              },
+              {
+                "text": " by mouth"
+              }
+            ],
+            "50 mg twice a day under 45 kg, three times from 45 kg; at most 2.5 mg/kg/day",
+            "28"
+          ]
+        },
+        {
+          "id": "r-azi",
+          "cells": [
+            "Azithromycin",
+            "10 mg/kg/day, at most 500 mg",
+            "28"
+          ]
+        },
+        {
+          "id": "r-rif",
+          "cells": [
+            "Rifampicin",
+            "10 mg/kg/day, at most 600 mg",
+            "28"
+          ]
+        },
+        {
+          "id": "r-azo",
+          "cells": [
+            "Posaconazole",
+            "6 to 10 mg/kg (at most 300 mg), twice on day 1, then once a day, by level",
+            "28"
+          ]
+        },
+        {
+          "id": "r-dex",
+          "cells": [
+            "Dexamethasone",
+            "0.6 mg/kg/day in 4 doses",
+            "4"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-men-amoeba",
+      "questionId": "q-men-amoeba"
+    },
+    {
+      "type": "heading",
+      "id": "h-men-later",
+      "level": 1,
+      "text": "Course, contacts and prevention",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-men-long",
+      "caption": "How long, and how to prevent the next case",
+      "rowHeaders": true,
+      "columns": [
+        "Germ",
+        "IV treatment, if recovering",
+        "Close contacts"
+      ],
+      "rows": [
+        {
+          "id": "r-mc",
+          "cells": [
+            [
+              {
+                "text": "Meningococcus",
+                "bold": true
+              }
+            ],
+            "5 to 7 days",
+            [
+              {
+                "text": "One dose of ciprofloxacin, at once: under 5 years 30 mg/kg up to "
+              },
+              {
+                "text": "125 mg",
+                "bold": true
+              },
+              {
+                "text": "; 5 to 11 years "
+              },
+              {
+                "text": "250 mg",
+                "bold": true
+              },
+              {
+                "text": "; from 12 years "
+              },
+              {
+                "text": "500 mg",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hib",
+          "cells": [
+            [
+              {
+                "text": "Hib",
+                "bold": true
+              }
+            ],
+            "7 to 10 days",
+            "Rifampicin 20 mg/kg once a day (10 mg/kg under 1 month; at most 600 mg) for 4 days, for the whole home if it has a child who is too young, not fully vaccinated or has weak immunity"
+          ]
+        },
+        {
+          "id": "r-pn",
+          "cells": [
+            [
+              {
+                "text": "Pneumococcus",
+                "bold": true
+              }
+            ],
+            "10 to 14 days",
+            "None"
+          ]
+        },
+        {
+          "id": "r-gn",
+          "cells": [
+            "Gram-negative rods",
+            "21 days or more",
+            "None"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-men-alt",
+      "content": [
+        {
+          "text": "No ciprofloxacin for a meningococcal contact?",
+          "bold": true
+        },
+        {
+          "text": " Rifampicin 10 mg/kg (at most 600 mg) twice a day for 2 days, 5 mg/kg under 1 month. Or one IM dose of ceftriaxone: 125 mg under 12 years, 250 mg from 12 years and in pregnancy. A patient not treated with ceftriaxone or cefotaxime also needs a clearing drug before going home."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-men-watch",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Look first for a drip-site infection, pneumonia, a hospital infection or drug fever."
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Measure the head. Scan for "
+            },
+            {
+              "text": "subdural empyema, ventriculitis, abscess or hydrocephalus",
+              "bold": true
+            },
+            {
+              "text": " if there is a new sign, a fit, or a growing head. A thin clear subdural collection is common and usually needs nothing."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": "Repeat the CSF for a gram-negative germ, a resistant pneumococcus, or no response at 48 hours."
+        },
+        {
+          "id": "i-d",
+          "text": "Early hydrocephalus with a slow start: think of TB."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-men-comp",
+      "content": [
+        {
+          "text": "Know the complications.",
+          "bold": true
+        },
+        {
+          "text": " Early: shock, raised pressure, seizures, low sodium from too much ADH, strokes, clotting failure. In meningococcal sepsis both adrenals may bleed (Waterhouse-Friderichsen syndrome): if shock resists fluid and adrenaline, give hydrocortisone. Later: deafness, hydrocephalus, epilepsy, weakness and learning difficulty."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-men-ear",
+      "content": [
+        {
+          "text": "Test hearing before discharge, or within 4 weeks of recovery",
+          "bold": true
+        },
+        {
+          "text": ", in every child after bacterial meningitis. After pneumococcus the cochlea can turn to bone within weeks, so a deaf child needs an implant team urgently. Follow development, vision and fits for at least a year."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-men-contact",
+      "questionId": "q-men-contact"
+    },
+    {
+      "type": "text",
+      "id": "b-men-vacc",
+      "content": [
+        {
+          "text": "Vaccines",
+          "bold": true
+        },
+        {
+          "text": ": Hib is in pentavalent and PCV is in the national schedule. Meningococcal conjugate vaccine is for children with no spleen, a complement defect or HIV, for outbreaks, and for Hajj. A child with sickle cell disease or no spleen also takes penicillin V twice a day: "
+        },
+        {
+          "text": "125 mg under 3 years, 250 mg from 3 years",
+          "bold": true
+        },
+        {
+          "text": ", at least to age 5. Any fever in that child is an emergency."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-men-india",
+      "content": [
+        {
+          "text": "Report every child with fever and altered sensorium or new seizures as "
+        },
+        {
+          "text": "acute encephalitis syndrome (AES)",
+          "bold": true
+        },
+        {
+          "text": " to the district surveillance unit, and send serum and CSF for JE IgM. In Uttar Pradesh scrub typhus was found in about half of the AES cases studied, so ICMR advises doxycycline or azithromycin early. JE vaccine is given in endemic districts at 9 to 12 and 16 to 24 months. Kerala reported a sharp rise in amoebic meningoencephalitis in 2025: tell families to keep pond water out of the nose and to chlorinate wells."
+        }
+      ],
+      "sources": [
+        "ICMR: antimicrobial guidelines for common syndromes (2019)",
+        "IAP Standard Treatment Guidelines 2022: encephalitis in children",
+        "National Immunization Schedule, MoHFW",
+        "ICMR-NIE: amoebic meningoencephalitis in Kerala, Emerg Infect Dis 2026"
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-men-case",
+      "title": "Purple spots at midnight",
+      "presentation": "A 3-year-old has had fever for 10 hours. He is sleepy. His hands are cold, pulse 170, BP 74/40. There are purple spots on both legs that do not blanch. The neck is soft.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What is this?",
+          "reveal": "Meningococcal septic shock. He may have no meningitis. A soft neck changes nothing."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you give in the first minutes?",
+          "reveal": "Oxygen, a vein or bone needle, blood culture, ceftriaxone 100 mg/kg, and balanced fluid in 10 to 20 mL/kg boluses with a check after each (up to 40 mL/kg where there is no intensive care). Start adrenaline early if he stays in shock."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "Lumbar puncture?",
+          "reveal": "No. He is in shock and may be bleeding. Use blood culture and blood PCR."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "Who else needs care?",
+          "reveal": "The household gets ciprofloxacin today. Notify. Nurse him with droplet precautions for the first 24 hours of antibiotic."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-men-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Fever with an altered child: glucose, blood culture, then ceftriaxone, vancomycin and aciclovir. Scan and CSF must not delay them."
+        },
+        {
+          "id": "p-b",
+          "text": "A soft neck means nothing in an infant, in malnutrition, in coma or after antibiotics."
+        },
+        {
+          "id": "p-c",
+          "text": "Bacterial CSF: neutrophils in the thousands, glucose ratio under 0.4, protein over 100 mg/dL."
+        },
+        {
+          "id": "p-d",
+          "text": "One early negative HSV PCR does not stop aciclovir."
+        },
+        {
+          "id": "p-e",
+          "text": "Blue child with a headache: scan for an abscess. Pond water and pus without bacteria: wet mount for amoebae."
+        },
+        {
+          "id": "p-f",
+          "text": "Contacts: ciprofloxacin for meningococcus, rifampicin for Hib. Hearing test for every survivor."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-men-look",
+      "stem": "A 7-month-old has had fever for 2 days and one day of oral amoxicillin. He cries when lifted and will not feed. The neck is soft and Kernig sign is negative. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Finish the amoxicillin, as the neck is soft"
+        },
+        {
+          "key": "B",
+          "text": "Skull film and discharge"
+        },
+        {
+          "key": "C",
+          "text": "Admit, take blood culture and CSF, and start IV ceftriaxone with vancomycin"
+        },
+        {
+          "key": "D",
+          "text": "Wait 24 hours for the neck sign to appear"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A soft neck is reassuring in an adult",
+          "B": "It looks like a brain test",
+          "D": "Signs often become clearer with time"
+        },
+        "whyRight": "Under 18 months the neck signs are unreliable. Pain on being lifted, poor feeding and earlier antibiotics are enough to test and treat.",
+        "memoryCues": [
+          "Cries more in the mother's arms than out of them: think meningitis."
+        ],
+        "allOptions": {
+          "A": "At this age it is often soft in true meningitis, and oral drugs hide the signs",
+          "B": "It shows nothing useful in meningitis",
+          "C": "Age, irritability and part treatment make meningitis likely",
+          "D": "So does brain damage. Delay raises death and deafness"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute bacterial meningitis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "meningitis",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-men-soft",
+        "b-men-age"
+      ]
+    },
+    {
+      "id": "q-men-first",
+      "stem": "A 4-year-old has fever, vomiting and GCS 9, with a sluggish right pupil. The CT is 40 minutes away. What is the best order?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Blood culture, ceftriaxone, vancomycin and aciclovir now, treat raised pressure, then CT"
+        },
+        {
+          "key": "B",
+          "text": "Lumbar puncture, then antibiotics, then CT"
+        },
+        {
+          "key": "C",
+          "text": "CT, then lumbar puncture, then antibiotics"
+        },
+        {
+          "key": "D",
+          "text": "CT and MRI before any drug, to avoid a wrong label"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "CSF before antibiotics gives the best culture",
+          "C": "It looks like the tidy order",
+          "D": "Images feel like proof"
+        },
+        "whyRight": "Blood culture takes one minute. After that nothing should hold up the antibiotic. CSF cells and PCR remain useful for a day or more.",
+        "memoryCues": [
+          "Culture, cover, then CT."
+        ],
+        "allOptions": {
+          "A": "Treatment does not wait for a scan or CSF",
+          "B": "A slow pupil means raised pressure. The tap may cause coning",
+          "C": "It loses an hour or more. Delay costs brain",
+          "D": "An early scan is often normal in both diseases"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute bacterial meningitis"
+          },
+          {
+            "source": "NICE NG240: bacterial meningitis and meningococcal disease (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "meningitis",
+        "lumbar puncture"
+      ],
+      "teaches": [
+        "b-men-steps",
+        "b-men-lpno"
+      ]
+    },
+    {
+      "id": "q-men-csfq",
+      "stem": "CSF in a 6-year-old with 1 day of fever and headache: 180 cells, 70% neutrophils, protein 60 mg/dL, glucose 62 with blood glucose 98 mg/dL. He is alert. Gram stain is negative. Which reading is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bacterial meningitis is proved by the neutrophils"
+        },
+        {
+          "key": "B",
+          "text": "Tuberculous meningitis"
+        },
+        {
+          "key": "C",
+          "text": "Normal for age"
+        },
+        {
+          "key": "D",
+          "text": "Early viral meningitis is likely; cover bacteria until culture and PCR are back"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Neutrophils usually point to bacteria",
+          "B": "TB gives a few hundred cells",
+          "C": "Children have more cells than adults"
+        },
+        "whyRight": "The CSF glucose is 63% of the blood glucose. That argues against bacteria. Early neutrophils change to lymphocytes in a day or two.",
+        "memoryCues": [
+          "Trust the glucose ratio before the cell type."
+        ],
+        "allOptions": {
+          "A": "On day 1 viral meningitis also shows them. Glucose and protein do not fit bacteria",
+          "B": "One day is too short, and the glucose is not low",
+          "C": "Over 5 cells is abnormal after the newborn period",
+          "D": "Normal glucose ratio, small rise in protein, well child"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute bacterial meningitis"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "CSF"
+      ],
+      "teaches": [
+        "b-men-csf",
+        "b-men-newcsf"
+      ]
+    },
+    {
+      "id": "q-men-hsv",
+      "stem": "A 5-year-old with fever and right-sided seizures has 60 lymphocytes in the CSF. HSV PCR, sent on day 2 of illness, is negative. MRI shows a bright left temporal lobe. What do you do about aciclovir?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop it: the PCR is highly accurate"
+        },
+        {
+          "key": "B",
+          "text": "Continue, and repeat CSF PCR in 3 to 7 days"
+        },
+        {
+          "key": "C",
+          "text": "Change to oral aciclovir for 5 days"
+        },
+        {
+          "key": "D",
+          "text": "Replace it with steroids for autoimmune disease"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Accuracy is about 95% later on",
+          "C": "He may go home sooner",
+          "D": "Temporal change also occurs there"
+        },
+        "whyRight": "Untreated HSV encephalitis kills most children, and survivors are damaged. Clinical picture and MRI outweigh one early test.",
+        "memoryCues": [
+          "Early negative is not negative."
+        ],
+        "allOptions": {
+          "A": "In the first 3 days a false negative is well known",
+          "B": "The picture is typical, so one early negative does not end treatment",
+          "C": "Oral drug does not reach enough level in the brain",
+          "D": "The onset is over days with fever. Treat the treatable virus first"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: encephalitis in children"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "encephalitis",
+        "HSV"
+      ],
+      "teaches": [
+        "b-men-enc",
+        "b-men-drug"
+      ]
+    },
+    {
+      "id": "q-men-amoeba",
+      "stem": "A 12-year-old in Kerala swam in a pond 6 days ago. He has fever, severe headache and vomiting. CSF: 2,400 neutrophils, low glucose, no organism on Gram stain. What must you ask for now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "India ink for cryptococcus"
+        },
+        {
+          "key": "B",
+          "text": "A repeat CSF after 48 hours of ceftriaxone"
+        },
+        {
+          "key": "C",
+          "text": "An immediate wet mount for moving amoebae, with PCR, and amphotericin B ready"
+        },
+        {
+          "key": "D",
+          "text": "Stool examination for amoebae"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is a well known extra CSF test",
+          "B": "Part-treated bacteria are common",
+          "D": "The word amoeba suggests the gut"
+        },
+        "whyRight": "Bacterial cover continues too. The wet mount takes minutes and needs only a microscope and someone told to look.",
+        "memoryCues": [
+          "Pond, pus, no bacteria: look for something that moves."
+        ],
+        "allOptions": {
+          "A": "It suits a slow illness in weak immunity",
+          "B": "Naegleria can kill within a week. Waiting loses the chance",
+          "C": "Water, speed and pus without bacteria point to Naegleria",
+          "D": "That is a different parasite"
+        },
+        "references": [
+          {
+            "source": "CDC: clinical care of Naegleria fowleri infection"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "amoeba"
+      ],
+      "teaches": [
+        "b-men-pam"
+      ]
+    },
+    {
+      "id": "q-men-contact",
+      "stem": "A 6-year-old has proven meningococcal meningitis. Who needs an antibiotic to prevent it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "His parents and siblings at home, with one dose of ciprofloxacin now"
+        },
+        {
+          "key": "B",
+          "text": "Every child in his school"
+        },
+        {
+          "key": "C",
+          "text": "The nurse who recorded his temperature"
+        },
+        {
+          "key": "D",
+          "text": "Nobody, if all have had pentavalent vaccine"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fear in the school is real",
+          "C": "She touched him while he was infectious",
+          "D": "That vaccine is against meningitis"
+        },
+        "whyRight": "Close contacts are those who shared the home or had mouth contact in the 7 days before illness. Give it within 24 hours if you can.",
+        "memoryCues": [
+          "Same roof or same spoon, not same school."
+        ],
+        "allOptions": {
+          "A": "Household contacts carry the highest risk, most of it in the first week",
+          "B": "Ordinary classroom contact does not need it, unless there is a cluster",
+          "C": "Only mouth or nose exposure to secretions counts, such as intubation without a mask",
+          "D": "It covers Hib, not meningococcus"
+        },
+        "references": [
+          {
+            "source": "UKHSA: public health management of meningococcal disease (2026)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "prophylaxis"
+      ],
+      "teaches": [
+        "b-men-long"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-men-1",
+      "front": "Four children whose neck may stay soft in meningitis?",
+      "back": "The infant, the wasted child, the child in deep coma, and the one already given antibiotics.",
+      "sourceBlockId": "b-men-soft",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-2",
+      "front": "Fever with spots that do not blanch?",
+      "back": "Meningococcal sepsis until proved otherwise: ceftriaxone now.",
+      "sourceBlockId": "b-men-rash",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-3",
+      "front": "Platelet level below which you put off a lumbar puncture?",
+      "back": "50,000.",
+      "sourceBlockId": "b-men-lpno",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-4",
+      "front": "CSF to blood glucose ratio in bacterial meningitis?",
+      "back": "Under 0.4.",
+      "sourceBlockId": "b-men-csf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-5",
+      "front": "Ceftriaxone dose in meningitis?",
+      "back": "100 mg/kg/day in 1 or 2 doses, at most 4 g a day.",
+      "sourceBlockId": "b-men-drug",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-6",
+      "front": "Aciclovir in encephalitis, IAP dose?",
+      "back": "20 mg/kg every 8 hours, each over 1 hour, for 14 to 21 days.",
+      "sourceBlockId": "b-men-drug",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-7",
+      "front": "Dexamethasone in bacterial meningitis?",
+      "back": "0.15 mg/kg every 6 hours for 4 days, before or with the first antibiotic; at most 10 mg a dose.",
+      "sourceBlockId": "b-men-dexa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-8",
+      "front": "AES with a black scab and a big liver?",
+      "back": "Scrub typhus: azithromycin or doxycycline.",
+      "sourceBlockId": "b-men-enc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-9",
+      "front": "Two drugs for a brain abscess from ear, sinus or heart?",
+      "back": "Ceftriaxone and metronidazole.",
+      "sourceBlockId": "b-men-abs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-10",
+      "front": "New headache in a child with tetralogy of Fallot?",
+      "back": "Brain abscess until scanned.",
+      "sourceBlockId": "b-men-tof",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-11",
+      "front": "How does Naegleria reach the brain?",
+      "back": "Through the nose, from warm fresh water.",
+      "sourceBlockId": "b-men-pam",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-12",
+      "front": "Ciprofloxacin for a meningococcal contact aged 5 to 11 years?",
+      "back": "250 mg once.",
+      "sourceBlockId": "b-men-long",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-13",
+      "front": "Hib contacts: which drug?",
+      "back": "Rifampicin 20 mg/kg once a day for 4 days, at most 600 mg.",
+      "sourceBlockId": "b-men-long",
+      "kind": "manual"
+    },
+    {
+      "id": "c-men-14",
+      "front": "Test that every child needs after bacterial meningitis?",
+      "back": "Hearing, before discharge or within 4 weeks.",
+      "sourceBlockId": "b-men-ear",
+      "kind": "manual"
+    }
+  ]
+}

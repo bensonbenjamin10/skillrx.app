@@ -1,0 +1,1844 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "nlbw-preterm-feeding-kmc",
+    "title": "The small baby: feeding, kangaroo care and safe transfer",
+    "chapter": 119,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "Low birth weight",
+      "LBW",
+      "VLBW",
+      "ELBW",
+      "Premature baby",
+      "Preterm feeding",
+      "KMC",
+      "Kangaroo mother care",
+      "SGA",
+      "Apnoea of prematurity",
+      "ROP screening",
+      "Neonatal transport"
+    ],
+    "alsoCovers": [
+      114,
+      116,
+      120
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ICMR standard treatment workflow: feeds and fluids in neonates (2020)",
+      "ICMR standard treatment workflow: neonatal transport (2020)",
+      "ICMR standard treatment workflow: thermal care of newborn (2020)",
+      "WHO recommendations for care of the preterm or low-birth-weight infant (2022)",
+      "IAP Standard Treatment Guidelines 2022: feeding in preterm and feed intolerance",
+      "IAP Standard Treatment Guidelines 2022: retinopathy of prematurity",
+      "MoHFW: Facility Based Newborn Care operational guidelines (2025)",
+      "MoHFW: kangaroo mother care and optimal feeding of low birth weight infants (2014)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-nlbw-kmcq",
+    "q-nlbw-ropq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-nlbw-who",
+      "level": 1,
+      "text": "Which baby is small, and why it matters",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-nlbw-defs",
+      "caption": "Two questions: how light, and how early?",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Weight at birth",
+        "Group by weeks",
+        "Completed weeks"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            [
+              {
+                "text": "Low birth weight (LBW)",
+                "bold": true
+              }
+            ],
+            "Under 2,500 g",
+            "Late preterm",
+            "34 to 36"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            [
+              {
+                "text": "Very low (VLBW)",
+                "bold": true
+              }
+            ],
+            "Under 1,500 g",
+            "Moderate preterm",
+            "32 to 33"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            [
+              {
+                "text": "Extremely low (ELBW)",
+                "bold": true
+              }
+            ],
+            "Under 1,000 g",
+            "Very preterm",
+            "28 to 31"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            [
+              {
+                "text": "Small for gestation (SGA)",
+                "bold": true
+              }
+            ],
+            "Under the 10th centile",
+            "Extremely preterm",
+            "Under 28"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nlbw-pre",
+      "content": [
+        {
+          "text": "In India many small babies are "
+        },
+        {
+          "text": "term but undergrown",
+          "bold": true
+        },
+        {
+          "text": ", and others are preterm. They get into trouble in different ways. The "
+        },
+        {
+          "text": "preterm",
+          "bold": true
+        },
+        {
+          "text": " baby has unripe organs: lungs, brain, gut, eyes. The "
+        },
+        {
+          "text": "undergrown",
+          "bold": true
+        },
+        {
+          "text": " baby has low reserves and thick blood: low glucose, cold, polycythaemia. Some are both. Date the baby from an early scan first, then from the examination (New Ballard score)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nlbw-risk",
+      "caption": "What goes wrong, by time",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "Preterm",
+        "What you do"
+      ],
+      "rows": [
+        {
+          "id": "r-h1",
+          "cells": [
+            "First hour",
+            "Cold, breathing failure, low glucose",
+            "Warm chain, CPAP early, first feed or drip"
+          ]
+        },
+        {
+          "id": "r-d3",
+          "cells": [
+            "First 3 days",
+            "Brain bleed, open duct, jaundice, infection",
+            "Gentle handling, scan, early light"
+          ]
+        },
+        {
+          "id": "r-w",
+          "cells": [
+            "Weeks",
+            [
+              {
+                "text": "Apnoea, NEC, late sepsis",
+                "bold": true
+              },
+              {
+                "text": ", slow growth"
+              }
+            ],
+            "Caffeine, breast milk, clean hands"
+          ]
+        },
+        {
+          "id": "r-m",
+          "cells": [
+            "1 to 3 months",
+            [
+              {
+                "text": "Retinopathy",
+                "bold": true
+              },
+              {
+                "text": ", chronic lung disease, anaemia, thin bones"
+              }
+            ],
+            "Eye checks, iron, minerals"
+          ]
+        },
+        {
+          "id": "r-y",
+          "cells": [
+            "Years",
+            "Cerebral palsy, hearing, sight, learning",
+            "Follow-up from birth, not from the first problem"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nlbw-deaths",
+      "content": [
+        {
+          "text": "India's newborn death rate is "
+        },
+        {
+          "text": "18 per 1,000 live births",
+          "bold": true
+        },
+        {
+          "text": " (SRS 2024). The Sustainable Development Goal is 12 or below by 2030. "
+        },
+        {
+          "text": "Prematurity and low birth weight, birth asphyxia with trauma, and infection",
+          "bold": true
+        },
+        {
+          "text": " cause most of these deaths. About three quarters fall in the first week, so the first days of care count most."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nlbw-mother",
+      "caption": "The mother's illness tells you what to expect",
+      "rowHeaders": true,
+      "columns": [
+        "In the mother",
+        "In the baby"
+      ],
+      "rows": [
+        {
+          "id": "r-bp",
+          "cells": [
+            "High blood pressure, pre-eclampsia",
+            "Undergrown, preterm, low platelets, low glucose. Absent or reversed cord flow: feed with care"
+          ]
+        },
+        {
+          "id": "r-dm",
+          "cells": [
+            "Diabetes",
+            "Large, low glucose, low calcium, heart defects"
+          ]
+        },
+        {
+          "id": "r-mult",
+          "cells": [
+            "Twins sharing a placenta",
+            "One pale and small, one red and overfull"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "Waters broken over 18 hours, fever",
+            "Sepsis, pneumonia"
+          ]
+        },
+        {
+          "id": "r-thy",
+          "cells": [
+            "Graves disease",
+            "Fast heart, poor growth, even if she has been treated"
+          ]
+        },
+        {
+          "id": "r-lup",
+          "cells": [
+            "Lupus with anti-Ro antibodies",
+            "Heart block, rash"
+          ]
+        },
+        {
+          "id": "r-liq",
+          "cells": [
+            "Too much liquor; too little",
+            "Blocked gut, weak swallow; kidney disease, small lungs"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nlbw-type",
+      "questionId": "q-nlbw-type"
+    },
+    {
+      "type": "pearl",
+      "id": "b-nlbw-antenatal",
+      "content": [
+        {
+          "text": "The best incubator is the womb. Birth expected at "
+        },
+        {
+          "text": "24 to 34 weeks",
+          "bold": true
+        },
+        {
+          "text": ": give the mother "
+        },
+        {
+          "text": "dexamethasone 6 mg IM every 12 hours for 4 doses",
+          "bold": true
+        },
+        {
+          "text": ", unless she has a serious infection, and move her before birth to a hospital that can care for the baby."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nlbw-warm",
+      "level": 1,
+      "text": "Kangaroo mother care, warmth and breathing",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-nlbw-kmc",
+      "content": [
+        {
+          "text": "Kangaroo mother care (KMC)",
+          "bold": true
+        },
+        {
+          "text": " is long skin-to-skin contact with breast milk feeding, for "
+        },
+        {
+          "text": "every preterm or LBW baby",
+          "bold": true
+        },
+        {
+          "text": ". WHO 2022 says start "
+        },
+        {
+          "text": "as soon as possible after birth",
+          "bold": true
+        },
+        {
+          "text": ", before the baby is fully stable, for "
+        },
+        {
+          "text": "8 to 24 hours a day",
+          "bold": true
+        },
+        {
+          "text": ". In the immediate KMC trial (India took part) babies of 1.0 to under 1.8 kg had "
+        },
+        {
+          "text": "12.0% deaths against 15.7%",
+          "bold": true
+        },
+        {
+          "text": " when KMC began at once. The exceptions are babies who cannot breathe without a ventilator, are in shock, or need resuscitation."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nlbw-how",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Mother sits back in a front-open dress. Father or grandmother can take turns."
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Baby wears a cap, socks and nappy. "
+            },
+            {
+              "text": "Upright between the breasts.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": "Head to one side and slightly back, so that the airway stays open. Hips bent like a frog."
+        },
+        {
+          "id": "i-d",
+          "text": "Bind with a cloth that supports the bottom, and cover both."
+        },
+        {
+          "id": "i-e",
+          "text": "Watch breathing, colour and warmth. Drip, oxygen and CPAP can go on in KMC."
+        },
+        {
+          "id": "i-f",
+          "text": "Continue at home until about 40 weeks or 2,500 g, when the baby wriggles out."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-nlbw-kmcwait",
+      "title": "Where people go wrong: \"she is too small for KMC today\"",
+      "content": [
+        {
+          "text": "Waiting until the baby is off the drip or reaches a weight "
+        },
+        {
+          "text": "loses the days when KMC saves lives",
+          "bold": true
+        },
+        {
+          "text": ". A short cuddle once a day is not KMC either. Below one hour each time the handling costs more than it gives. Give the mother a bed beside her baby, in a "
+        },
+        {
+          "text": "Mother Newborn Care Unit",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nlbw-kmcq",
+      "questionId": "q-nlbw-kmcq"
+    },
+    {
+      "type": "table",
+      "id": "b-nlbw-apnoea",
+      "caption": "Apnoea of prematurity",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-what",
+          "cells": [
+            "What",
+            [
+              {
+                "text": "No breath for "
+              },
+              {
+                "text": "20 seconds",
+                "bold": true
+              },
+              {
+                "text": ", or less with a slow heart or blue spell"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-not",
+          "cells": [
+            "Do not assume",
+            [
+              {
+                "text": "Apnoea on day 1, or new apnoea in a baby who was well, is "
+              },
+              {
+                "text": "sepsis, low glucose, a bleed, a fit or cold",
+                "bold": true
+              },
+              {
+                "text": " until ruled out"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-caf",
+          "cells": [
+            [
+              {
+                "text": "Caffeine citrate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "20 mg/kg",
+                "bold": true
+              },
+              {
+                "text": " IV over 30 minutes or by mouth, then "
+              },
+              {
+                "text": "5 to 10 mg/kg once a day",
+                "bold": true
+              },
+              {
+                "text": " from the next day"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-stop",
+          "cells": [
+            "Stop",
+            "After 34 weeks, with at least 5 days free of apnoea. Watch for a week after"
+          ]
+        },
+        {
+          "id": "r-more",
+          "cells": [
+            "If it goes on",
+            "Neck slightly extended, CPAP, treat anaemia, then a ventilator"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nlbw-cold",
+      "caption": "Temperature in the armpit",
+      "rowHeaders": true,
+      "columns": [
+        "Reading",
+        "Name",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-ok",
+          "cells": [
+            "36.5 to 37.5 C",
+            "Normal",
+            "Keep the warm chain"
+          ]
+        },
+        {
+          "id": "r-mi",
+          "cells": [
+            "36.0 to 36.4 C",
+            "Mild",
+            "Skin to skin, warm room, breastfeed"
+          ]
+        },
+        {
+          "id": "r-mo",
+          "cells": [
+            "32.0 to 35.9 C",
+            "Moderate",
+            "Radiant warmer; skin to skin until it is ready. Check glucose"
+          ]
+        },
+        {
+          "id": "r-se",
+          "cells": [
+            "Under 32.0 C",
+            "Severe",
+            [
+              {
+                "text": "Warmer, no feeds, IV fluid, vitamin K. "
+              },
+              {
+                "text": "Think of sepsis",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nlbw-apq",
+      "questionId": "q-nlbw-apq"
+    },
+    {
+      "type": "heading",
+      "id": "h-nlbw-feed",
+      "level": 1,
+      "text": "Feeding: early, breast milk, by a plan",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-nlbw-start",
+      "caption": "First feeds in a stable baby (ICMR)",
+      "rowHeaders": true,
+      "columns": [
+        "Baby",
+        "Start",
+        "Increase each day"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "Under 26 weeks or under 750 g",
+            "10 mL/kg a day for 48 hours, after the first 24 hours",
+            "10 to 15 mL/kg"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "26 to 27 weeks, 750 to 999 g",
+            "20 mL/kg a day, after the first 24 hours",
+            "15 to 20 mL/kg"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "28 to 30 weeks, 1,000 to 1,250 g",
+            [
+              {
+                "text": "30 mL/kg a day from day 1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "30 mL/kg",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "Over 30 weeks, over 1,250 g",
+            [
+              {
+                "text": "All fluid as milk from day 1",
+                "bold": true
+              }
+            ],
+            "By the fluid table"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nlbw-startwhy",
+      "content": [
+        {
+          "text": "IAP starts small feeds within 24 hours even in the tiniest stable baby, and WHO 2022 says feed from the first day. "
+        },
+        {
+          "text": "Baby under 35 weeks who is under the 3rd centile or had absent cord flow, or any baby with long resuscitation, encephalopathy or a 5-minute Apgar score below 7",
+          "bold": true
+        },
+        {
+          "text": ": wait 6 hours, look again, then use the table. Under 35 weeks with "
+        },
+        {
+          "text": "reversed cord flow",
+          "bold": true
+        },
+        {
+          "text": ", wait 24 hours, start at 10 to 20 mL/kg and go up at half speed. Drops of colostrum in the cheek are safe for all."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nlbw-fluid",
+      "caption": "Total fluid: milk plus drip, mL/kg a day (ICMR)",
+      "rowHeaders": true,
+      "columns": [
+        "Day",
+        "1,000 to 1,250 g",
+        "Over 1,250 g"
+      ],
+      "rows": [
+        {
+          "id": "r-d1",
+          "cells": [
+            "1",
+            "80",
+            "60"
+          ]
+        },
+        {
+          "id": "r-d2",
+          "cells": [
+            "2",
+            "100",
+            "80"
+          ]
+        },
+        {
+          "id": "r-d3",
+          "cells": [
+            "3",
+            "120",
+            "100"
+          ]
+        },
+        {
+          "id": "r-d4",
+          "cells": [
+            "4",
+            "140",
+            "120"
+          ]
+        },
+        {
+          "id": "r-d5",
+          "cells": [
+            "5",
+            "150",
+            "140"
+          ]
+        },
+        {
+          "id": "r-d6",
+          "cells": [
+            "6",
+            "150 to 160",
+            "150"
+          ]
+        },
+        {
+          "id": "r-d7",
+          "cells": [
+            "7",
+            "150 to 160",
+            "150 to 160"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nlbw-route",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-milk",
+          "text": [
+            {
+              "text": "Mother's milk, then donor milk, then formula.",
+              "bold": true
+            },
+            {
+              "text": " Never diluted animal milk."
+            }
+          ]
+        },
+        {
+          "id": "i-tube",
+          "text": [
+            {
+              "text": "Under 32 weeks: "
+            },
+            {
+              "text": "stomach tube through the mouth",
+              "bold": true
+            },
+            {
+              "text": ", every 2 hours."
+            }
+          ]
+        },
+        {
+          "id": "i-spoon",
+          "text": [
+            {
+              "text": "32 to 34 weeks: "
+            },
+            {
+              "text": "spoon or paladai",
+              "bold": true
+            },
+            {
+              "text": ", every 2 to 3 hours. No bottles."
+            }
+          ]
+        },
+        {
+          "id": "i-breast",
+          "text": "35 weeks and more: the breast. Let smaller babies lick and practise during KMC."
+        },
+        {
+          "id": "i-iv",
+          "text": [
+            {
+              "text": "Under 1,000 g start at 80 to 100 mL/kg a day in all, by weight and sodium, with IV nutrition. Stop the drip when milk reaches "
+            },
+            {
+              "text": "120 mL/kg a day",
+              "bold": true
+            },
+            {
+              "text": " and glucose holds."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nlbw-growth",
+      "content": [
+        {
+          "text": "Growth.",
+          "bold": true
+        },
+        {
+          "text": " A preterm baby loses up to 10 to 15% of weight, regains it by about "
+        },
+        {
+          "text": "2 weeks",
+          "bold": true
+        },
+        {
+          "text": ", then should gain "
+        },
+        {
+          "text": "10 to 20 g/kg a day",
+          "bold": true
+        },
+        {
+          "text": ". Plot weight and head on the INTERGROWTH-21st preterm chart."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nlbw-calc",
+      "questionId": "q-nlbw-calc"
+    },
+    {
+      "type": "table",
+      "id": "b-nlbw-supp",
+      "caption": "Supplements for under 1,800 g or under 35 weeks (ICMR)",
+      "rowHeaders": true,
+      "columns": [
+        "What",
+        "Dose",
+        "From and until"
+      ],
+      "rows": [
+        {
+          "id": "r-hmf",
+          "cells": [
+            [
+              {
+                "text": "Milk fortifier",
+                "bold": true
+              }
+            ],
+            "As on the packet, in tube or spoon milk",
+            "From 100 mL/kg a day of feeds. WHO: consider under 32 weeks or 1.5 kg"
+          ]
+        },
+        {
+          "id": "r-iron",
+          "cells": [
+            [
+              {
+                "text": "Iron",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "2 mg/kg a day",
+                "bold": true
+              },
+              {
+                "text": " (IAP and WHO: 2 to 4)"
+              }
+            ],
+            [
+              {
+                "text": "From 2 weeks to 1 year",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vitd",
+          "cells": [
+            [
+              {
+                "text": "Vitamin D",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "400 to 800 IU a day",
+                "bold": true
+              }
+            ],
+            "From full feeds to 1 year"
+          ]
+        },
+        {
+          "id": "r-ca",
+          "cells": [
+            "Calcium and phosphorus",
+            "120 and 60 mg/kg a day",
+            "Until term date, if fed at the breast without fortifier"
+          ]
+        },
+        {
+          "id": "r-mv",
+          "cells": [
+            "Multivitamin",
+            "As on the label",
+            "Until 6 months, if fed at the breast without fortifier"
+          ]
+        },
+        {
+          "id": "r-zn",
+          "cells": [
+            "Zinc (WHO, optional)",
+            "1 to 3 mg/kg a day",
+            "From full feeds until food supplies it"
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            "Baby of 35 to 36 weeks and 1,800 g or more",
+            "Iron and vitamin D only, same doses",
+            "To 1 year"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-nlbw-algo",
+      "title": "The belly is bigger, or milk comes back (IAP)",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Belly grown by more than 2 cm, or vomiting. Pull back the tube gently. What comes?",
+          "branches": [
+            {
+              "label": "Bile or blood",
+              "outcome": "Hold feeds 24 to 48 hours, film of the belly, blood culture. Think of NEC or a blocked bowel. Call the surgeon"
+            },
+            {
+              "label": "Clear or milk",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "How much, compared with the last feed?",
+          "branches": [
+            {
+              "label": "Under a quarter",
+              "outcome": "Feed on. Check the tube and position"
+            },
+            {
+              "label": "A quarter to a half",
+              "outcome": "Make the next feed smaller by that amount"
+            },
+            {
+              "label": "Over a half",
+              "outcome": "Miss one or two feeds, then look again"
+            },
+            {
+              "label": "It keeps happening",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Is the baby ill: apnoea, cold, floppy, poor perfusion?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Hold feeds 24 to 48 hours and look for sepsis and NEC"
+            },
+            {
+              "label": "No",
+              "outcome": "Check the tube, turn prone or right side down, hold 12 to 24 hours, then restart"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nlbw-resid",
+      "content": [
+        {
+          "text": "Do "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " check stomach residue or belly girth before each feed in a well baby. A little green or milky residue alone is an unripe gut. Air from CPAP swells the belly too: open the tube before feeds."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nlbw-grow",
+      "questionId": "q-nlbw-grow"
+    },
+    {
+      "type": "heading",
+      "id": "h-nlbw-home",
+      "level": 1,
+      "text": "Transfer, eyes, and home",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-nlbw-send",
+      "caption": "Who moves up? (ICMR)",
+      "rowHeaders": true,
+      "columns": [
+        "From health centre or NBSU to SNCU",
+        "From SNCU to NICU"
+      ],
+      "rows": [
+        {
+          "id": "r-wt",
+          "cells": [
+            "Under 1,800 g or under 34 weeks",
+            "Under 1,000 g or under 28 weeks"
+          ]
+        },
+        {
+          "id": "r-br",
+          "cells": [
+            "Apnoea, or distress not holding saturation on oxygen",
+            "Needs a ventilator"
+          ]
+        },
+        {
+          "id": "r-ci",
+          "cells": [
+            "Shock, bleeding",
+            "Shock that does not respond"
+          ]
+        },
+        {
+          "id": "r-ot",
+          "cells": [
+            "Bag-mask for over 60 seconds, cold that persists, not feeding, no stool or urine by 24 hours",
+            "Fits or low glucose that resist treatment, surgery, dialysis, cooling"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nlbw-stable",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-call",
+          "text": [
+            {
+              "text": "Call",
+              "bold": true
+            },
+            {
+              "text": " the receiving doctor. Confirm the bed."
+            }
+          ]
+        },
+        {
+          "id": "i-temp",
+          "text": [
+            {
+              "text": "Temperature",
+              "bold": true
+            },
+            {
+              "text": " normal. Move her in KMC if no incubator."
+            }
+          ]
+        },
+        {
+          "id": "i-air",
+          "text": [
+            {
+              "text": "Airway",
+              "bold": true
+            },
+            {
+              "text": " clear, breathing supported. Put in a tube now rather than in the ambulance."
+            }
+          ]
+        },
+        {
+          "id": "i-circ",
+          "text": [
+            {
+              "text": "Circulation",
+              "bold": true
+            },
+            {
+              "text": ": treat shock first. Secure the vein."
+            }
+          ]
+        },
+        {
+          "id": "i-sug",
+          "text": [
+            {
+              "text": "Sugar",
+              "bold": true
+            },
+            {
+              "text": " checked and corrected."
+            }
+          ]
+        },
+        {
+          "id": "i-doc",
+          "text": [
+            {
+              "text": "Papers",
+              "bold": true
+            },
+            {
+              "text": ": summary, drug times, tests, mother's blood sample, consent. Mother travels too."
+            }
+          ]
+        },
+        {
+          "id": "i-way",
+          "text": [
+            {
+              "text": "On the road check temperature, pulse, breathing and saturation "
+            },
+            {
+              "text": "every 30 minutes",
+              "bold": true
+            },
+            {
+              "text": ". Stop the vehicle for any procedure."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-nlbw-road",
+      "title": "1,400 g, 50 km from the SNCU",
+      "presentation": "A 31-week girl is born at a primary health centre. At 30 minutes: 35.4 C, breathing 64 with mild indrawing, saturation 93% in room air, glucose 38 mg/dL. The ambulance is waiting.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "Do you leave now?",
+          "reveal": "No. She is cold and her sugar is low. Fix both first: it takes minutes and may save her life."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you do?",
+          "reveal": "Skin to skin on the mother under a blanket and cap. Expressed colostrum by tube if she is awake, and recheck glucose in 1 hour. If she is drowsy, fits, or stays below 45: 10% dextrose 2 mL/kg IV, then a drip."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "How does she travel?",
+          "reveal": "In KMC on her mother, head visible, with oxygen and bag ready, in a closed vehicle. Check every 30 minutes. Phone ahead."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nlbw-rop",
+      "caption": "Eye screening for retinopathy (IAP, NNF, RBSK)",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "Who",
+            [
+              {
+                "text": "Under 2,000 g or under 34 weeks.",
+                "bold": true
+              },
+              {
+                "text": " Also 34 to 36 weeks if there was oxygen, sepsis, transfusion or another risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-when",
+          "cells": [
+            "First check",
+            [
+              {
+                "text": "By 4 weeks",
+                "bold": true
+              },
+              {
+                "text": " of age. "
+              },
+              {
+                "text": "At 2 to 3 weeks if under 28 weeks or under 1,200 g",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-next",
+          "cells": [
+            "After that",
+            "Every 1 to 3 weeks until the retina has all its vessels. A week or less for stage 3, or any stage in zone I"
+          ]
+        },
+        {
+          "id": "r-treat",
+          "cells": [
+            "Treat",
+            [
+              {
+                "text": "Type 1 disease: "
+              },
+              {
+                "text": "laser",
+                "bold": true
+              },
+              {
+                "text": ", or an anti-VEGF injection for zone I. Within 48 hours (RBSK). Aggressive disease in any zone: as soon as possible"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prev",
+          "cells": [
+            "Prevent",
+            "Saturation 91 to 95% on oxygen, never above. Breast milk, steady growth, few transfusions"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nlbw-disch",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Keeps normal temperature in the mother's bed for "
+            },
+            {
+              "text": "3 days",
+              "bold": true
+            },
+            {
+              "text": ", at room temperature."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "All feeds by breast, spoon or paladai, and gaining 15 to 20 g a day for 3 days."
+        },
+        {
+          "id": "i-c",
+          "text": "No apnoea for 5 to 7 days, off caffeine or with a clear plan."
+        },
+        {
+          "id": "i-d",
+          "text": "Mother can do KMC, feed, and name the danger signs."
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "Dates on paper",
+              "bold": true
+            },
+            {
+              "text": ": eye check, hearing test, brain scan, first visit within a week. Vaccines go by age since birth, not by corrected age."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nlbw-ropq",
+      "questionId": "q-nlbw-ropq"
+    },
+    {
+      "type": "india",
+      "id": "b-nlbw-india",
+      "content": [
+        {
+          "text": "After discharge the ASHA visits a small or SNCU baby at home "
+        },
+        {
+          "text": "9 times in 42 days",
+          "bold": true
+        },
+        {
+          "text": ": days 1, 3, 5, 7, 10, 14, 21, 28 and 42. An ANM or CHO joins on days 3 and 7. Visits then go on to 3 years under the Samagra Shishu Bal Swasthya Karyakram, which joins HBNC and HBYC. Care, drugs and transport for sick newborns are free in public hospitals under JSSK. Eye screening runs under RBSK."
+        }
+      ],
+      "sources": [
+        "MoHFW: SSBSK operational guidelines (2026)",
+        "MoHFW: Janani Shishu Suraksha Karyakram",
+        "MoHFW: Rashtriya Bal Swasthya Karyakram"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-nlbw-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Ask how early and how thin. The dangers differ."
+        },
+        {
+          "id": "p-b",
+          "text": "KMC from birth, 8 to 24 hours a day, even on CPAP."
+        },
+        {
+          "id": "p-c",
+          "text": "Breast milk from day 1. Over 1,250 g and 30 weeks: all fluid as milk."
+        },
+        {
+          "id": "p-d",
+          "text": "Iron 2 mg/kg from 2 weeks, vitamin D 400 to 800 IU, fortifier at 100 mL/kg."
+        },
+        {
+          "id": "p-e",
+          "text": "Bile or blood in the stomach fluid: stop feeds and look for NEC."
+        },
+        {
+          "id": "p-f",
+          "text": "Warm, breathing, perfused, sugar normal: then transfer."
+        },
+        {
+          "id": "p-g",
+          "text": "Eyes by 4 weeks, or 2 to 3 weeks if under 28 weeks or 1,200 g."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-nlbw-type",
+      "stem": "A baby is born at 39 weeks at 1,900 g to a mother with severe pre-eclampsia. She is alert and hungry. Which problem should you look for first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Respiratory distress syndrome"
+        },
+        {
+          "key": "B",
+          "text": "Apnoea of prematurity"
+        },
+        {
+          "key": "C",
+          "text": "Germinal matrix bleed"
+        },
+        {
+          "key": "D",
+          "text": "Low blood glucose"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She weighs what a 32-week baby does",
+          "B": "Small babies stop breathing",
+          "C": "Low weight suggests a fragile brain"
+        },
+        "whyRight": "Weight says how much reserve, and weeks say how ripe. She is ripe with no reserve, so feed her within the hour and check glucose.",
+        "memoryCues": [
+          "Early means unripe. Thin means empty."
+        ],
+        "allOptions": {
+          "A": "Her lungs are mature. It is a disease of early birth",
+          "B": "At 39 weeks apnoea needs another cause",
+          "C": "The germinal matrix has gone by term",
+          "D": "Undergrown babies have little stored sugar and high needs"
+        },
+        "references": [
+          {
+            "source": "ICMR standard treatment workflow: feeds and fluids in neonates (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SGA"
+      ],
+      "teaches": [
+        "b-nlbw-pre",
+        "b-nlbw-defs"
+      ]
+    },
+    {
+      "id": "q-nlbw-kmcq",
+      "stem": "A baby of 1,500 g, 6 hours old, is on CPAP with 30% oxygen and a drip. The mother is well. When should KMC start?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When the baby is off CPAP"
+        },
+        {
+          "key": "B",
+          "text": "Today, for as many hours as possible"
+        },
+        {
+          "key": "C",
+          "text": "When she weighs 1,800 g"
+        },
+        {
+          "key": "D",
+          "text": "Only if there is no free warmer"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Tubes and skin contact seem hard to combine",
+          "C": "It was a common ward rule",
+          "D": "KMC is often called the poor man's incubator"
+        },
+        "whyRight": "Early KMC lowers deaths, cold and infection, and brings in more breast milk.",
+        "memoryCues": [
+          "Now, not when stable."
+        ],
+        "allOptions": {
+          "A": "WHO no longer asks for a stable baby. Babies on CPAP can have KMC with a trained nurse near",
+          "B": "Early and long contact lowers deaths",
+          "C": "Smaller babies gain the most",
+          "D": "It does better than a warmer alone"
+        },
+        "references": [
+          {
+            "source": "WHO recommendations for care of the preterm or low-birth-weight infant (2022)"
+          },
+          {
+            "source": "MoHFW: Facility Based Newborn Care operational guidelines (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "KMC"
+      ],
+      "teaches": [
+        "b-nlbw-kmc",
+        "b-nlbw-how"
+      ]
+    },
+    {
+      "id": "q-nlbw-apq",
+      "stem": "A 30-week baby, off all oxygen, was well on full feeds. On day 12 she has four long apnoeas in 6 hours, a temperature of 35.6 C and is pale. What is the best first plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Caffeine citrate 20 mg/kg and review tomorrow"
+        },
+        {
+          "key": "B",
+          "text": "Warm her and carry on with feeds"
+        },
+        {
+          "key": "C",
+          "text": "Shake her awake each time and chart it"
+        },
+        {
+          "key": "D",
+          "text": "Glucose, blood culture, antibiotics and breathing support now, and examine the belly"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Caffeine is the drug for apnoea of prematurity",
+          "B": "Cold does cause apnoea",
+          "C": "Touch ends most spells"
+        },
+        "whyRight": "Apnoea of prematurity starts in the first week and fades. A sudden change after days of calm means look for infection, NEC, low glucose, anaemia or a fit.",
+        "memoryCues": [
+          "New apnoea is sepsis until the culture says no."
+        ],
+        "allOptions": {
+          "A": "New apnoea in a baby who was well is a sign of illness first",
+          "B": "Cold with pallor on day 12 may itself be sepsis",
+          "C": "It treats the spell, not the cause",
+          "D": "Late sepsis and NEC both begin this way"
+        },
+        "references": [
+          {
+            "source": "ICMR standard treatment workflow: neonatal transport (2020)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: feeding in preterm and feed intolerance"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "apnoea",
+        "sepsis"
+      ],
+      "teaches": [
+        "b-nlbw-apnoea"
+      ]
+    },
+    {
+      "id": "q-nlbw-calc",
+      "stem": "A stable baby of 29 weeks weighs 1,200 g. Cord flow was normal. What is the day 1 order?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Breast milk 3 mL every 2 hours by tube, and 10% dextrose 2.5 mL an hour"
+        },
+        {
+          "key": "B",
+          "text": "10% dextrose 4 mL an hour and no milk until day 3"
+        },
+        {
+          "key": "C",
+          "text": "Breast milk 8 mL every 2 hours and no drip"
+        },
+        {
+          "key": "D",
+          "text": "Breast milk 3 mL every 2 hours, and 10% dextrose 4 mL an hour"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It gives the right total",
+          "C": "It gives the same total volume",
+          "D": "Each part looks right"
+        },
+        "whyRight": "Drip volume is the total minus the milk. On day 2 the milk goes up by 30 mL/kg, and the drip shrinks.",
+        "memoryCues": [
+          "Total minus milk makes the drip."
+        ],
+        "allOptions": {
+          "A": "Milk 30 mL/kg is 36 mL in 12 feeds. The total is 80 mL/kg, 96 mL, so the drip gives 60 mL",
+          "B": "Delay does not prevent NEC, and leaves the gut unused",
+          "C": "All milk from day 1 is for babies over 30 weeks and 1,250 g",
+          "D": "Together they make 110 mL/kg. Take milk off the total"
+        },
+        "references": [
+          {
+            "source": "ICMR standard treatment workflow: feeds and fluids in neonates (2020)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "preterm feeding",
+        "calculation"
+      ],
+      "teaches": [
+        "b-nlbw-start",
+        "b-nlbw-fluid",
+        "b-nlbw-route"
+      ]
+    },
+    {
+      "id": "q-nlbw-grow",
+      "stem": "A 30-week baby is 3 weeks old and takes 160 mL/kg a day of her mother's milk by tube. She gains 7 g/kg a day. She is well. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Change to term formula"
+        },
+        {
+          "key": "B",
+          "text": "Nothing, as she is gaining"
+        },
+        {
+          "key": "C",
+          "text": "Check temperature and haemoglobin, add fortifier, and raise the volume in steps if tolerated"
+        },
+        {
+          "key": "D",
+          "text": "Add sugar and oil to the milk"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It looks richer",
+          "B": "Any gain feels safe",
+          "D": "Extra calories are cheap"
+        },
+        "whyRight": "Look first for cold, anaemia, infection and short feeds. ICMR allows up to 200 to 250 mL/kg a day after 2 weeks.",
+        "memoryCues": [
+          "Fortify, do not replace."
+        ],
+        "allOptions": {
+          "A": "It has too little protein for her, and she loses the protection of breast milk",
+          "B": "She needs 10 to 20 g/kg a day",
+          "C": "Breast milk alone is short of protein and minerals for her",
+          "D": "It adds no protein, and can cause diarrhoea and infection"
+        },
+        "references": [
+          {
+            "source": "ICMR standard treatment workflow: feeds and fluids in neonates (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "growth"
+      ],
+      "teaches": [
+        "b-nlbw-growth",
+        "b-nlbw-supp"
+      ]
+    },
+    {
+      "id": "q-nlbw-ropq",
+      "stem": "A 27-week baby of 950 g goes home on day 40 with no eye check. Her discharge note says \"eye check-up at 3 months\". What was the right date for the first check?",
+      "options": [
+        {
+          "key": "A",
+          "text": "At 2 to 3 weeks of age"
+        },
+        {
+          "key": "B",
+          "text": "At 6 weeks, with the vaccines"
+        },
+        {
+          "key": "C",
+          "text": "At 3 months, once she can fix and follow"
+        },
+        {
+          "key": "D",
+          "text": "Only if she had more than 60% oxygen"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "One visit for both is easy to plan",
+          "C": "Vision is easier to test",
+          "D": "Oxygen is the known cause"
+        },
+        "whyRight": "Untreated disease can detach the retina within weeks. She needs an eye doctor today.",
+        "memoryCues": [
+          "Tiny: two to three weeks. The rest: four."
+        ],
+        "allOptions": {
+          "A": "Under 28 weeks or under 1,200 g needs the earlier date",
+          "B": "Severe disease can cause loss of sight by then",
+          "C": "Treatment only works in a short window",
+          "D": "Early birth alone puts her at risk"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: retinopathy of prematurity"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ROP"
+      ],
+      "teaches": [
+        "b-nlbw-rop"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-nlbw-1",
+      "front": "LBW, VLBW and ELBW?",
+      "back": "Under 2,500 g, 1,500 g and 1,000 g.",
+      "sourceBlockId": "b-nlbw-defs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nlbw-2",
+      "front": "Antenatal steroid in India?",
+      "back": "Dexamethasone 6 mg IM every 12 hours, 4 doses, 24 to 34 weeks.",
+      "sourceBlockId": "b-nlbw-antenatal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nlbw-3",
+      "front": "KMC: when and how long?",
+      "back": "At once after birth, 8 to 24 hours a day.",
+      "sourceBlockId": "b-nlbw-kmc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nlbw-4",
+      "front": "Deaths in the immediate KMC trial?",
+      "back": "12.0% against 15.7%.",
+      "sourceBlockId": "b-nlbw-kmc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nlbw-5",
+      "front": "Caffeine citrate dose?",
+      "back": "20 mg/kg, then 5 to 10 mg/kg once a day.",
+      "sourceBlockId": "b-nlbw-apnoea",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nlbw-6",
+      "front": "First feeds at 28 to 30 weeks?",
+      "back": "30 mL/kg a day, up by 30 mL/kg a day.",
+      "sourceBlockId": "b-nlbw-start",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nlbw-7",
+      "front": "Way of feeding by weeks?",
+      "back": "Under 32 tube, 32 to 34 spoon or paladai, 35 and more breast.",
+      "sourceBlockId": "b-nlbw-route",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nlbw-8",
+      "front": "Day 1 total fluid over 1,250 g?",
+      "back": "60 mL/kg.",
+      "sourceBlockId": "b-nlbw-fluid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nlbw-9",
+      "front": "Iron for a preterm baby?",
+      "back": "2 mg/kg a day from 2 weeks to 1 year.",
+      "sourceBlockId": "b-nlbw-supp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nlbw-10",
+      "front": "Target weight gain on full feeds?",
+      "back": "10 to 20 g/kg a day.",
+      "sourceBlockId": "b-nlbw-growth",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nlbw-11",
+      "front": "Who goes from health centre to SNCU by size?",
+      "back": "Under 1,800 g or under 34 weeks.",
+      "sourceBlockId": "b-nlbw-send",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nlbw-12",
+      "front": "Who needs ROP screening in India?",
+      "back": "Under 2,000 g or under 34 weeks, and 34 to 36 weeks with risks.",
+      "sourceBlockId": "b-nlbw-rop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nlbw-13",
+      "front": "First eye check under 28 weeks?",
+      "back": "2 to 3 weeks of age.",
+      "sourceBlockId": "b-nlbw-rop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nlbw-14",
+      "front": "Cold baby who does not warm up?",
+      "back": "Think of sepsis.",
+      "sourceBlockId": "b-nlbw-cold",
+      "kind": "manual"
+    }
+  ]
+}

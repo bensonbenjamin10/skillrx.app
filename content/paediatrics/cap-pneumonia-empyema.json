@@ -1,0 +1,1728 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "cap-pneumonia-empyema",
+    "title": "Pneumonia in children: grade it, treat it, and find the pus",
+    "chapter": 449,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "CAP",
+      "Chest infection in children",
+      "Fast breathing",
+      "Chest indrawing",
+      "Parapneumonic effusion",
+      "Pus in the chest",
+      "Atypical pneumonia",
+      "Walking pneumonia",
+      "Pneumatocele",
+      "Lung abscess in children",
+      "Chylothorax",
+      "ICD in children"
+    ],
+    "alsoCovers": [
+      451,
+      453,
+      269,
+      271,
+      463,
+      464
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "WHO guideline on management of pneumonia and diarrhoea in children up to 10 years (2024)",
+      "IAP Standard Treatment Guidelines 2022: community-acquired pneumonia",
+      "IAP Standard Treatment Guidelines 2022: empyema",
+      "IAP Standard Treatment Guidelines 2022: atypical bacterial pneumonia",
+      "ICMR Standard Treatment Workflow: severe pneumonia in children (2019)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-cap-grade",
+    "q-cap-slow"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cap-look",
+      "level": 1,
+      "text": "Count, look, and grade",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cap-what",
+      "content": [
+        {
+          "text": "Pneumonia is a "
+        },
+        {
+          "text": "clinical diagnosis",
+          "bold": true
+        },
+        {
+          "text": ": cough or difficult breathing, with fast breathing or chest indrawing. Crackles are often missing. So lift the shirt, calm the child, and "
+        },
+        {
+          "text": "count for a full minute",
+          "bold": true
+        },
+        {
+          "text": ". Fever, crying and a blocked nose all raise the rate, so count again when settled."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cap-rates",
+      "caption": "Fast breathing, by age",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Breaths a minute"
+      ],
+      "rows": [
+        {
+          "id": "r-yi",
+          "cells": [
+            "Under 2 months",
+            [
+              {
+                "text": "60 or more",
+                "bold": true
+              },
+              {
+                "text": " on a second count. Treat as possible serious infection, not simple pneumonia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "2 to 11 months",
+            [
+              {
+                "text": "50 or more",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tod",
+          "cells": [
+            "1 to 5 years",
+            [
+              {
+                "text": "40 or more",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-old",
+          "cells": [
+            "Over 5 years",
+            [
+              {
+                "text": "30 or more",
+                "bold": true
+              },
+              {
+                "text": " (IAP). The ICMR workflow uses a lower line, above 20"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cap-grade",
+      "caption": "Grade it: 2 to 59 months (WHO, IAP)",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "What you see",
+        "Where to treat"
+      ],
+      "rows": [
+        {
+          "id": "r-none",
+          "cells": [
+            [
+              {
+                "text": "No pneumonia",
+                "bold": true
+              }
+            ],
+            "Cough and cold, normal rate, no indrawing",
+            "Home, no antibiotic"
+          ]
+        },
+        {
+          "id": "r-pn",
+          "cells": [
+            [
+              {
+                "text": "Pneumonia",
+                "bold": true
+              }
+            ],
+            "Fast breathing, or chest indrawing, or both. No danger sign",
+            "Home, oral amoxicillin"
+          ]
+        },
+        {
+          "id": "r-sev",
+          "cells": [
+            [
+              {
+                "text": "Severe pneumonia",
+                "bold": true
+              }
+            ],
+            "Any danger sign: cannot drink, vomits everything, fits, drowsy, stridor when calm, severe malnutrition. Low oxygen counts too",
+            "Hospital, injections, oxygen"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cap-admit",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-age",
+          "text": "Age under 3 months."
+        },
+        {
+          "id": "i-spo",
+          "text": [
+            {
+              "text": "SpO2 below 92%",
+              "bold": true
+            },
+            {
+              "text": " in room air."
+            }
+          ]
+        },
+        {
+          "id": "i-work",
+          "text": "Grunting, pauses in breathing, or a rate 20 above the cut-off for age."
+        },
+        {
+          "id": "i-feed",
+          "text": "Not feeding, dehydrated, or severely malnourished."
+        },
+        {
+          "id": "i-fail",
+          "text": "Oral treatment has failed, or the family cannot watch the child or return."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cap-noox",
+      "content": [
+        {
+          "text": "No pulse oximeter? WHO 2024 suggests four signs of low oxygen: "
+        },
+        {
+          "text": "head nodding, nasal flaring, grunting, or a rate 20 or more above the cut-off",
+          "bold": true
+        },
+        {
+          "text": ". Any one of them means refer. The oximeter is still better."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cap-grade",
+      "questionId": "q-cap-grade"
+    },
+    {
+      "type": "table",
+      "id": "b-cap-bugs",
+      "caption": "Which germ? Age and picture help more than tests",
+      "rowHeaders": true,
+      "columns": [
+        "Germ",
+        "Clues"
+      ],
+      "rows": [
+        {
+          "id": "r-vir",
+          "cells": [
+            [
+              {
+                "text": "Viruses",
+                "bold": true
+              },
+              {
+                "text": " (RSV, influenza, metapneumovirus)"
+              }
+            ],
+            "Under 2 years, cold first, wheeze, both sides"
+          ]
+        },
+        {
+          "id": "r-pneu",
+          "cells": [
+            [
+              {
+                "text": "Pneumococcus",
+                "bold": true
+              }
+            ],
+            "Sudden high fever, one lobe. Lower lobe disease can present as belly pain"
+          ]
+        },
+        {
+          "id": "r-staph",
+          "cells": [
+            [
+              {
+                "text": "Staphylococcus aureus",
+                "bold": true
+              }
+            ],
+            "Very ill, worse within hours. Skin boils or recent measles. Air cysts (pneumatoceles), pus, air leak"
+          ]
+        },
+        {
+          "id": "r-atyp",
+          "cells": [
+            [
+              {
+                "text": "Mycoplasma, Chlamydia pneumoniae",
+                "bold": true
+              }
+            ],
+            "School age, slow start, long cough, film worse than the child"
+          ]
+        },
+        {
+          "id": "r-chl",
+          "cells": [
+            [
+              {
+                "text": "Chlamydia trachomatis",
+                "bold": true
+              }
+            ],
+            "1 to 6 months, no fever, staccato cough, sticky eyes"
+          ]
+        },
+        {
+          "id": "r-tb",
+          "cells": [
+            [
+              {
+                "text": "Tuberculosis",
+                "bold": true
+              }
+            ],
+            "Over 2 weeks of cough or fever, weight loss, contact at home"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cap-tests",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-home",
+          "text": [
+            {
+              "text": "Treated at home: "
+            },
+            {
+              "text": "none",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-ward",
+          "text": "In hospital: blood count, CRP, blood culture, chest X-ray. Sodium and glucose if very ill."
+        },
+        {
+          "id": "i-tb",
+          "text": "Test for tuberculosis if cough or fever passes 2 weeks, or a contact is known."
+        },
+        {
+          "id": "i-us",
+          "text": [
+            {
+              "text": "Chest ultrasound",
+              "bold": true
+            },
+            {
+              "text": " if one side is dull or fever lasts beyond 48 hours."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cap-treat",
+      "level": 1,
+      "text": "The right antibiotic, for the right days",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-cap-oral",
+      "caption": "At home",
+      "rowHeaders": true,
+      "columns": [
+        "Child",
+        "First choice",
+        "Days"
+      ],
+      "rows": [
+        {
+          "id": "r-fast",
+          "cells": [
+            "2 to 59 months, fast breathing only",
+            [
+              {
+                "text": "Amoxicillin by mouth, twice a day",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "5",
+                "bold": true
+              },
+              {
+                "text": " (IAP, MoHFW). WHO 2024 accepts 3 days where HIV is uncommon"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ind",
+          "cells": [
+            "2 to 59 months, chest indrawing",
+            "Amoxicillin",
+            [
+              {
+                "text": "5",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-old",
+          "cells": [
+            "Over 5 years",
+            "Amoxicillin. Azithromycin if it looks atypical",
+            "5 (IAP). WHO 2024 names no drug for 5 to 9 years"
+          ]
+        },
+        {
+          "id": "r-alt",
+          "cells": [
+            "No response, or suspected staph and well enough for home",
+            "Co-amoxiclav",
+            "5, then review"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cap-dose",
+      "caption": "How much amoxicillin?",
+      "rowHeaders": true,
+      "columns": [
+        "Source",
+        "Dose"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "WHO 2024",
+            [
+              {
+                "text": "At least "
+              },
+              {
+                "text": "40 mg/kg a dose, twice a day",
+                "bold": true
+              },
+              {
+                "text": " (80 mg/kg/day). Keep to 1 g a dose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-iap",
+          "cells": [
+            "IAP 2022",
+            [
+              {
+                "text": "80 mg/kg/day in two doses is listed. It adds that "
+              },
+              {
+                "text": "40 to 50 mg/kg/day is enough in India",
+                "bold": true
+              },
+              {
+                "text": ", as under 10% of pneumococci resist penicillin. The MoHFW 2017 guideline also gives 25 mg/kg twice a day"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-use",
+          "cells": [
+            "In practice",
+            "The WHO dose is safe, and suits a child under 2 years, or one with recent antibiotics"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cap-iv",
+      "caption": "In hospital",
+      "rowHeaders": true,
+      "columns": [
+        "Child",
+        "First choice",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-inf",
+          "cells": [
+            "Under 3 months",
+            "Cefotaxime 50 mg/kg IV 8-hourly, with or without gentamicin 5 to 7 mg/kg once a day (IAP)",
+            "Treat as possible sepsis. The first 4 weeks have their own doses"
+          ]
+        },
+        {
+          "id": "r-main",
+          "cells": [
+            "3 months and over, severe",
+            [
+              {
+                "text": "Ampicillin 50 mg/kg IV 6-hourly (at most 2 g a dose) with gentamicin 7.5 mg/kg once a day",
+                "bold": true
+              }
+            ],
+            "Ceftriaxone 75 to 100 mg/kg/day instead (at most 4 g a day) if very ill or no better"
+          ]
+        },
+        {
+          "id": "r-staph",
+          "cells": [
+            "Suspected staph",
+            [
+              {
+                "text": "Add "
+              },
+              {
+                "text": "cloxacillin 50 mg/kg IV 6-hourly",
+                "bold": true
+              },
+              {
+                "text": " (WHO), at most 2 g a dose"
+              }
+            ],
+            "IAP prints a lower range, 50 to 100 mg/kg/day"
+          ]
+        },
+        {
+          "id": "r-mrsa",
+          "cells": [
+            "MRSA, or shock",
+            "Vancomycin 15 mg/kg IV 6-hourly (at most 1 g a dose), with blood levels",
+            "Linezolid 10 mg/kg 8-hourly (at most 600 mg) is kept back, as it is a TB reserve drug"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cap-care",
+      "content": [
+        {
+          "text": "Oxygen",
+          "bold": true
+        },
+        {
+          "text": " if SpO2 is below 92%, aiming above 94% (IAP). Paracetamol for fever. Feed by mouth, or by tube if breathing is too fast to swallow. Give IV fluid only if the child cannot feed, and cut it to about two thirds of maintenance, since ADH is high and sodium falls. Chest physiotherapy, cough syrups and routine steroids do not help."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cap-switch",
+      "content": [
+        {
+          "text": "Change to oral",
+          "bold": true
+        },
+        {
+          "text": " when fever has gone, breathing is slower, indrawing has stopped, and the child is eating. The total is 5 to 7 days in the ICMR workflow and 7 to 10 days for hospital cases in the IAP guideline. Staph needs longer: at least 2 to 3 weeks, and 4 to 6 weeks if complicated."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cap-steps",
+      "title": "Cough or difficult breathing, 2 to 59 months",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Any danger sign, or SpO2 below 92%?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Admit. Oxygen, ampicillin with gentamicin, chest X-ray"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Fast breathing or chest indrawing?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Cough and cold. Home care, no antibiotic"
+            },
+            {
+              "label": "Yes",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Mainly wheeze?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Give salbutamol by spacer and count again. If the rate settles and there is no indrawing, no antibiotic"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Oral amoxicillin. See again in 48 hours. Better?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Finish the course"
+            },
+            {
+              "label": "No",
+              "outcome": "Refer. Look for fluid, staph, tuberculosis, a foreign body or asthma"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cap-extra",
+      "caption": "Children who need something extra",
+      "rowHeaders": true,
+      "columns": [
+        "Child",
+        "What to add"
+      ],
+      "rows": [
+        {
+          "id": "r-sam",
+          "cells": [
+            [
+              {
+                "text": "Severe malnutrition",
+                "bold": true
+              }
+            ],
+            "Always admit. Signs may be few. Ampicillin with gentamicin, and look for tuberculosis"
+          ]
+        },
+        {
+          "id": "r-hiv",
+          "cells": [
+            [
+              {
+                "text": "HIV infected or exposed",
+                "bold": true
+              },
+              {
+                "text": ", severe pneumonia"
+              }
+            ],
+            [
+              {
+                "text": "Same antibiotics, and treat "
+              },
+              {
+                "text": "Pneumocystis",
+                "bold": true
+              },
+              {
+                "text": " as well: suspect it in an infant with very low oxygen and a nearly clear chest"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-flu",
+          "cells": [
+            [
+              {
+                "text": "Influenza",
+                "bold": true
+              },
+              {
+                "text": " season, severe or high risk"
+              }
+            ],
+            "Oseltamivir twice a day for 5 days, best within 48 hours: 3 mg/kg under 1 year; then 30 mg up to 15 kg, 45 mg up to 23 kg, 60 mg up to 40 kg, 75 mg above"
+          ]
+        },
+        {
+          "id": "r-meas",
+          "cells": [
+            [
+              {
+                "text": "Measles",
+                "bold": true
+              },
+              {
+                "text": " now or recently"
+              }
+            ],
+            "Vitamin A, and a low threshold to add cloxacillin"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cap-atypical",
+      "caption": "Atypical pneumonia (IAP)",
+      "rowHeaders": true,
+      "columns": [
+        "Child",
+        "Drug"
+      ],
+      "rows": [
+        {
+          "id": "r-tra",
+          "cells": [
+            "1 to 6 months, Chlamydia trachomatis",
+            "Azithromycin 20 mg/kg once a day for 3 days"
+          ]
+        },
+        {
+          "id": "r-myc",
+          "cells": [
+            "6 months and over, Mycoplasma or Chlamydia pneumoniae",
+            [
+              {
+                "text": "Azithromycin 10 mg/kg on day 1 (at most 500 mg), then 5 mg/kg on days 2 to 5 (at most 250 mg)",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-res",
+          "cells": [
+            "No better after 72 hours of a macrolide in proven Mycoplasma",
+            "Doxycycline 2.2 mg/kg 12-hourly (at most 100 mg a dose), or levofloxacin under specialist advice"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cap-myco",
+      "content": [
+        {
+          "text": "Mycoplasma",
+          "bold": true
+        },
+        {
+          "text": " has no cell wall, so penicillins and cephalosporins fail. A single raised IgM is weak proof, as it can stay up for a year. PCR with IgM is better. Watch outside the lungs: rash and sore mouth, haemolytic anaemia, encephalitis, joint pain. Do not give azithromycin to every cough: India needs it for typhoid."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cap-atyp",
+      "questionId": "q-cap-atyp"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cap-iv",
+      "questionId": "q-cap-iv"
+    },
+    {
+      "type": "trap",
+      "id": "b-cap-xray",
+      "title": "Where people go wrong: the clean-up film",
+      "content": [
+        {
+          "text": "A child who is well after simple pneumonia needs "
+        },
+        {
+          "text": "no repeat X-ray",
+          "bold": true
+        },
+        {
+          "text": ". Shadows can last 4 to 6 weeks. Repeat it for a collapsed lobe, a round shadow, pneumonia twice in the same place, or symptoms that go on."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cap-pus",
+      "level": 1,
+      "text": "Still febrile at 48 hours: find the pus",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-cap-slow",
+      "content": [
+        {
+          "text": "Fever should ease within "
+        },
+        {
+          "text": "48 hours",
+          "bold": true
+        },
+        {
+          "text": " of the right antibiotic. If not, ask five things: Is there fluid? Is it staph or a resistant germ? Is it tuberculosis? Is something blocking a bronchus? Is the child immune deficient or malnourished?"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cap-signs",
+      "content": [
+        {
+          "text": "Signs of fluid:",
+          "bold": true
+        },
+        {
+          "text": " one side moves less, is stony dull, and has quiet breath sounds. The child leans or curves to that side. The film may show a rounded angle or a white side with the heart pushed away. A white side with the heart pulled "
+        },
+        {
+          "text": "towards",
+          "bold": true
+        },
+        {
+          "text": " it is collapse, not fluid."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cap-stage",
+      "caption": "Three stages of a parapneumonic effusion (IAP)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Fluid and ultrasound",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-ex",
+          "cells": [
+            [
+              {
+                "text": "1. Exudate",
+                "bold": true
+              },
+              {
+                "text": ", days 1 to 3"
+              }
+            ],
+            "Thin, clear, free. pH above 7.3, glucose above 60 mg/dL, LDH under 1,000",
+            "Antibiotics, and watch. Drain only if it grows or the child worsens"
+          ]
+        },
+        {
+          "id": "r-fib",
+          "cells": [
+            [
+              {
+                "text": "2. Fibrin and pus",
+                "bold": true
+              },
+              {
+                "text": ", days 4 to 14"
+              }
+            ],
+            [
+              {
+                "text": "Strands and pockets. "
+              },
+              {
+                "text": "pH below 7.2, glucose below 40, LDH above 1,000",
+                "bold": true
+              },
+              {
+                "text": ", germs seen"
+              }
+            ],
+            "Antibiotics, chest drain, and a fibrinolytic or VATS"
+          ]
+        },
+        {
+          "id": "r-org",
+          "cells": [
+            [
+              {
+                "text": "3. Organised",
+                "bold": true
+              },
+              {
+                "text": ", after 14 days"
+              }
+            ],
+            "Thick peel that traps the lung",
+            "VATS or small thoracotomy to free the lung"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cap-empyema",
+      "caption": "Treating empyema (IAP)",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-abx",
+          "cells": [
+            [
+              {
+                "text": "Antibiotic",
+                "bold": true
+              }
+            ],
+            "Ceftriaxone with cloxacillin IV. Change by culture. 2 to 4 weeks in all, by mouth once well"
+          ]
+        },
+        {
+          "id": "r-drain",
+          "cells": [
+            [
+              {
+                "text": "Drain",
+                "bold": true
+              }
+            ],
+            "Small tube or pigtail, guided by ultrasound, mid-axillary line, 5th or 6th space, under water. No suction is needed"
+          ]
+        },
+        {
+          "id": "r-uro",
+          "cells": [
+            [
+              {
+                "text": "Urokinase",
+                "bold": true
+              }
+            ],
+            "Under 1 year 10,000 units in 10 mL saline. Over 1 year 40,000 units in 40 mL. Hold 4 hours. Twice a day for 3 days"
+          ]
+        },
+        {
+          "id": "r-strep",
+          "cells": [
+            "Streptokinase, if used",
+            "Under 1 year 10,000 units/kg, over 1 year 20,000 units/kg, in 50 mL saline, hold 4 hours, once a day for 3 days or more"
+          ]
+        },
+        {
+          "id": "r-never",
+          "cells": [
+            [
+              {
+                "text": "No fibrinolytic",
+                "bold": true
+              }
+            ],
+            "Air leak from lung to pleura, or a bleeding tendency"
+          ]
+        },
+        {
+          "id": "r-out",
+          "cells": [
+            [
+              {
+                "text": "Tube out",
+                "bold": true
+              }
+            ],
+            "Under 1 to 2 mL/kg/day for 2 to 3 days, and the child and film are better"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cap-slow",
+      "questionId": "q-cap-slow"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cap-lytic",
+      "questionId": "q-cap-lytic"
+    },
+    {
+      "type": "table",
+      "id": "b-cap-fluids",
+      "caption": "Not all fluid is pus",
+      "rowHeaders": true,
+      "columns": [
+        "Fluid",
+        "Clue",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-hydro",
+          "cells": [
+            [
+              {
+                "text": "Hydrothorax",
+                "bold": true
+              },
+              {
+                "text": " (transudate)"
+              }
+            ],
+            "Often both sides, clear, low protein: heart failure, nephrotic state, liver disease",
+            "Treat the cause. Tap only for distress or doubt"
+          ]
+        },
+        {
+          "id": "r-haemo",
+          "cells": [
+            [
+              {
+                "text": "Haemothorax",
+                "bold": true
+              }
+            ],
+            "Injury, bleeding disorder, tumour or procedure. Fluid haematocrit over half that of blood",
+            "Replace blood, drain, call surgery if bleeding goes on above 1 to 2 mL/kg an hour"
+          ]
+        },
+        {
+          "id": "r-chyle",
+          "cells": [
+            [
+              {
+                "text": "Chylothorax",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Milky once fed, "
+              },
+              {
+                "text": "triglyceride above 110 mg/dL",
+                "bold": true
+              },
+              {
+                "text": ", mostly lymphocytes. After heart surgery or at birth"
+              }
+            ],
+            "Drain, fat-free feeds with medium-chain fats, then octreotide or surgery"
+          ]
+        },
+        {
+          "id": "r-tb",
+          "cells": [
+            [
+              {
+                "text": "Tuberculous",
+                "bold": true
+              }
+            ],
+            "Weeks of illness, child not toxic, lymphocytes",
+            "CBNAAT on fluid is often negative, so test sputum or gastric aspirate as well"
+          ]
+        },
+        {
+          "id": "r-dry",
+          "cells": [
+            [
+              {
+                "text": "Dry pleurisy",
+                "bold": true
+              }
+            ],
+            "Pain on breathing, a rub, no fluid",
+            "Pain relief, treat the cause"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cap-abscess",
+      "content": [
+        {
+          "text": "Lung abscess",
+          "bold": true
+        },
+        {
+          "text": " is a thick-walled cavity with an air-fluid level. Think of aspiration (weak swallow, fits, bad teeth), staph, or something behind a blockage. Most heal without surgery. Cover staph, streptococci and mouth anaerobes, for example ceftriaxone with clindamycin, or co-amoxiclav. Give "
+        },
+        {
+          "text": "4 to 6 weeks in all",
+          "bold": true
+        },
+        {
+          "text": " (ICMR). Drain under imaging if fever goes on after about a week."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-cap-case",
+      "title": "Better, then suddenly worse",
+      "presentation": "A 10-month-old had measles 2 weeks ago. He is on day 2 of ampicillin for pneumonia. He has boils on his scalp. Now he is suddenly blue, and the left chest is silent and drum-like.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What has happened?",
+          "reveal": "Tension pneumothorax from a burst staph pneumatocele."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you do now, before a film?",
+          "reveal": "Oxygen, needle decompression (second space, mid-clavicular line), then a chest drain."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "How do you change the antibiotic?",
+          "reveal": "Add cloxacillin 50 mg/kg 6-hourly, or vancomycin if he is in shock or MRSA is common. Plan for at least 3 weeks, by response. Give vitamin A for measles if it was missed."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cap-home",
+      "level": 1,
+      "text": "Home, follow-up and prevention",
+      "minutes": 4
+    },
+    {
+      "type": "list",
+      "id": "b-cap-return",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Faster breathing, or indrawing."
+        },
+        {
+          "id": "i-b",
+          "text": "Cannot drink or breastfeed, or vomits everything."
+        },
+        {
+          "id": "i-c",
+          "text": "Drowsy, blue, or a fit."
+        },
+        {
+          "id": "i-d",
+          "text": "Fever that lasts beyond 48 hours of medicine."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cap-recur",
+      "content": [
+        {
+          "text": "Two pneumonias in a year, or three ever, need a reason.",
+          "bold": true
+        },
+        {
+          "text": " Same place each time: foreign body, narrow bronchus, lung malformation, node from tuberculosis. Different places: asthma taken for pneumonia (the most common), aspiration, a heart shunt, immune deficiency, cystic fibrosis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cap-prevent",
+      "content": [
+        {
+          "text": "Prevention:",
+          "bold": true
+        },
+        {
+          "text": " only breast milk for 6 months, pneumococcal, Hib, measles and pertussis vaccines on time, yearly influenza vaccine if the family can (IAP), clean cooking fuel, no smoke at home, and good food."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cap-recur",
+      "questionId": "q-cap-recur"
+    },
+    {
+      "type": "india",
+      "id": "b-cap-india",
+      "content": [
+        {
+          "text": "SAANS",
+          "bold": true
+        },
+        {
+          "text": ", the national pneumonia campaign, runs from 12 November to 28 February. It brings oral amoxicillin and gentamicin injection to health centres. Give the first dose before you refer. Pneumococcal vaccine is free at "
+        },
+        {
+          "text": "6 weeks, 14 weeks and 9 months",
+          "bold": true
+        },
+        {
+          "text": ". Keep linezolid and levofloxacin back, since India needs them for resistant tuberculosis."
+        }
+      ],
+      "sources": [
+        "MoHFW: SAANS campaign and childhood pneumonia management guidelines (2019)",
+        "National Immunization Schedule, MoHFW",
+        "IAP Standard Treatment Guidelines 2022: community-acquired pneumonia"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-cap-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Count for a full minute: 60 under 2 months, 50 up to 1 year, 40 from 1 to 5 years, 30 after that."
+        },
+        {
+          "id": "p-b",
+          "text": "Indrawing alone: oral amoxicillin at home for 5 days. Danger sign or low oxygen: admit."
+        },
+        {
+          "id": "p-c",
+          "text": "Hospital start: ampicillin with gentamicin. Add cloxacillin if you suspect staph."
+        },
+        {
+          "id": "p-d",
+          "text": "Fever at 48 hours with a dull side: ultrasound."
+        },
+        {
+          "id": "p-e",
+          "text": "Pus or pockets: drain, then a fibrinolytic or VATS. Never a fibrinolytic with an air leak."
+        },
+        {
+          "id": "p-f",
+          "text": "Same lobe twice: look for a blockage."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cap-grade",
+      "stem": "A 14-month-old has cough for 3 days. She breathes 46 times a minute and has chest indrawing. She is alert, drinks well, and SpO2 is 96%. What is the right plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Admit for IV ampicillin and gentamicin"
+        },
+        {
+          "key": "B",
+          "text": "Oral amoxicillin at home for 5 days, with a check in 2 days"
+        },
+        {
+          "key": "C",
+          "text": "No antibiotic, as this is a viral cold"
+        },
+        {
+          "key": "D",
+          "text": "Chest X-ray first, and treat only if it is abnormal"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Indrawing was called severe in the older WHO charts",
+          "C": "Most coughs are viral",
+          "D": "A film seems to settle it"
+        },
+        "whyRight": "Trials found oral amoxicillin as safe as injections in this group. WHO 2024 makes it a strong recommendation.",
+        "memoryCues": [
+          "Indrawing goes home. Danger signs go in."
+        ],
+        "allOptions": {
+          "A": "Since 2014, indrawing without a danger sign or low oxygen is treated by mouth",
+          "B": "Indrawing with no danger sign is pneumonia, not severe pneumonia",
+          "C": "A cold does not cause fast breathing with indrawing",
+          "D": "A film is not needed in the clinic, and a normal early film does not rule it out"
+        },
+        "references": [
+          {
+            "source": "WHO guideline on management of pneumonia and diarrhoea in children up to 10 years (2024)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pneumonia",
+        "grading"
+      ],
+      "teaches": [
+        "b-cap-rates",
+        "b-cap-grade"
+      ]
+    },
+    {
+      "id": "q-cap-atyp",
+      "stem": "A 9-year-old has 10 days of dry cough, low fever and headache. She walks in, SpO2 97%. Four days of amoxicillin have not helped. The film shows streaky shadows on both sides near the hila. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IV ceftriaxone"
+        },
+        {
+          "key": "B",
+          "text": "Double the amoxicillin"
+        },
+        {
+          "key": "C",
+          "text": "Start tuberculosis treatment"
+        },
+        {
+          "key": "D",
+          "text": "Azithromycin 10 mg/kg on day 1, then 5 mg/kg on days 2 to 5"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is stronger, and amoxicillin has failed",
+          "B": "Low dose is a common reason for failure",
+          "C": "Long cough in India raises it"
+        },
+        "whyRight": "The mismatch between a child who is well enough to walk and a film with wide shadows is the clue.",
+        "memoryCues": [
+          "Bad film, walking child: Mycoplasma."
+        ],
+        "allOptions": {
+          "A": "No beta-lactam works on a germ with no cell wall",
+          "B": "Dose is not the problem when the target is missing",
+          "C": "Ten days is short, and there is no weight loss or contact. Test if it passes 2 weeks",
+          "D": "School age, slow start and a film worse than the child point to Mycoplasma"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: atypical bacterial pneumonia"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mycoplasma"
+      ],
+      "teaches": [
+        "b-cap-bugs",
+        "b-cap-atypical"
+      ]
+    },
+    {
+      "id": "q-cap-iv",
+      "stem": "A 2-year-old has infected scabies and 2 days of fever. He is toxic, breathing 64 a minute, with SpO2 88%. The film shows patches on both sides and two thin-walled air cysts. BP is normal. Which start is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral amoxicillin 40 mg/kg twice a day"
+        },
+        {
+          "key": "B",
+          "text": "IV ampicillin with gentamicin alone"
+        },
+        {
+          "key": "C",
+          "text": "Oxygen, ceftriaxone, and cloxacillin 50 mg/kg IV 6-hourly"
+        },
+        {
+          "key": "D",
+          "text": "Azithromycin with oxygen"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the WHO drug for pneumonia",
+          "B": "It is the usual hospital start",
+          "D": "Both lungs are involved, as in atypical disease"
+        },
+        "whyRight": "Cover staph from the first dose. If he goes into shock, or MRSA is common in your unit, use vancomycin in place of cloxacillin.",
+        "memoryCues": [
+          "Boils, cysts, crashing: think staph."
+        ],
+        "allOptions": {
+          "A": "That is for a child with no danger sign and normal oxygen",
+          "B": "Most staph make an enzyme that destroys ampicillin",
+          "C": "Skin infection, fast decline and air cysts point to staph, and pneumococcus stays covered",
+          "D": "An atypical germ seldom makes a toddler this ill, or leaves air cysts"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: community-acquired pneumonia"
+          },
+          {
+            "source": "ICMR Standard Treatment Workflow: severe pneumonia in children (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "staphylococcus",
+        "antibiotics"
+      ],
+      "teaches": [
+        "b-cap-iv",
+        "b-cap-bugs"
+      ]
+    },
+    {
+      "id": "q-cap-slow",
+      "stem": "A 4-year-old has had 3 days of IV ampicillin for right lower pneumonia. She still has fever of 39 C. The right base is stony dull with quiet breath sounds. What is the most useful next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Change to meropenem and wait 48 hours"
+        },
+        {
+          "key": "B",
+          "text": "CT of the chest"
+        },
+        {
+          "key": "C",
+          "text": "Ultrasound of the chest, then sample and drain if there are strands or pus"
+        },
+        {
+          "key": "D",
+          "text": "Add azithromycin"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fever on treatment suggests resistance",
+          "B": "It shows everything",
+          "D": "Atypical germs do fail ampicillin"
+        },
+        "whyRight": "Ultrasound tells free from pocketed fluid and marks the spot. That finding decides drain, fibrinolytic or surgery.",
+        "memoryCues": [
+          "Forty-eight hours, one dull side: scan it."
+        ],
+        "allOptions": {
+          "A": "Pus does not clear with a stronger drug. Look for it first",
+          "B": "Ultrasound is quicker, needs no sedation or radiation, and shows strands better",
+          "C": "Dullness with fever after 48 hours is empyema until shown otherwise",
+          "D": "They seldom give one dull base in a toxic preschool child"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: empyema"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "empyema"
+      ],
+      "teaches": [
+        "b-cap-signs",
+        "b-cap-stage"
+      ]
+    },
+    {
+      "id": "q-cap-lytic",
+      "stem": "A 6-year-old has a pigtail drain for empyema on day 8 of illness. Drainage has stopped, but ultrasound shows many strands. He is febrile. There is no bubbling in the bottle. There is no VATS in your hospital. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urokinase 40,000 units in 40 mL saline through the drain, hold 4 hours, twice a day for 3 days"
+        },
+        {
+          "key": "B",
+          "text": "Remove the drain, as it has stopped working"
+        },
+        {
+          "key": "C",
+          "text": "Add suction to the drain"
+        },
+        {
+          "key": "D",
+          "text": "Large tube in place of the pigtail"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A dry drain can mean the pus is gone",
+          "C": "Suction seems to pull pus out",
+          "D": "Thick pus blocks thin tubes"
+        },
+        "whyRight": "Trials found VATS and fibrinolytics equal in outcome. Pick by the skill you have. An air leak would have ruled it out.",
+        "memoryCues": [
+          "Strands need a solvent or a scope."
+        ],
+        "allOptions": {
+          "A": "Stage 2 with pockets, no air leak, no VATS: a fibrinolytic works about as well",
+          "B": "Fever and strands say it is trapped, not gone",
+          "C": "It does not break strands, and IAP does not advise it",
+          "D": "Small and large tubes gave the same result in trials"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: empyema"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "empyema",
+        "fibrinolytic"
+      ],
+      "teaches": [
+        "b-cap-empyema",
+        "b-cap-stage"
+      ]
+    },
+    {
+      "id": "q-cap-recur",
+      "stem": "A 3-year-old has had three \"right lower pneumonias\" in 8 months. She is well in between, though the film never cleared. What should you look for first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immune deficiency"
+        },
+        {
+          "key": "B",
+          "text": "Something in or pressing on that bronchus: CT of the chest and bronchoscopy"
+        },
+        {
+          "key": "C",
+          "text": "Asthma"
+        },
+        {
+          "key": "D",
+          "text": "Nothing, but give a long course of antibiotic"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Repeated infection raises it",
+          "C": "It is the most common cause of repeated \"pneumonia\"",
+          "D": "Undertreatment is possible"
+        },
+        "whyRight": "Same place means anatomy or blockage. Different places mean the child: airway, swallow, heart or immunity.",
+        "memoryCues": [
+          "Same spot, look in the pipe."
+        ],
+        "allOptions": {
+          "A": "It gives infections in different places and organs",
+          "B": "The same lobe each time means a local cause, and an inhaled peanut leads at this age",
+          "C": "Its shadows move from place to place, and clear",
+          "D": "Each delay raises the risk of bronchiectasis"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: community-acquired pneumonia"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "recurrent pneumonia"
+      ],
+      "teaches": [
+        "b-cap-recur"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cap-1",
+      "front": "Fast breathing cut-offs at 2 to 11 months and 1 to 5 years?",
+      "back": "50 and 40 a minute.",
+      "sourceBlockId": "b-cap-rates",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-2",
+      "front": "Chest indrawing, alert, SpO2 96%: which grade?",
+      "back": "Pneumonia, not severe. Oral amoxicillin at home.",
+      "sourceBlockId": "b-cap-grade",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-3",
+      "front": "Four signs of low oxygen without an oximeter (WHO 2024)?",
+      "back": "Head nodding, nasal flaring, grunting, or a rate 20 or more above the cut-off.",
+      "sourceBlockId": "b-cap-noox",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-4",
+      "front": "WHO dose of amoxicillin for pneumonia?",
+      "back": "At least 40 mg/kg a dose, twice a day.",
+      "sourceBlockId": "b-cap-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-5",
+      "front": "First IV drugs for severe pneumonia?",
+      "back": "Ampicillin 50 mg/kg 6-hourly with gentamicin 7.5 mg/kg once a day.",
+      "sourceBlockId": "b-cap-iv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-6",
+      "front": "Azithromycin for Mycoplasma?",
+      "back": "10 mg/kg on day 1, then 5 mg/kg on days 2 to 5.",
+      "sourceBlockId": "b-cap-atypical",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-7",
+      "front": "Why do penicillins fail in Mycoplasma?",
+      "back": "It has no cell wall.",
+      "sourceBlockId": "b-cap-myco",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-8",
+      "front": "Pleural fluid numbers that mean drain?",
+      "back": "pH below 7.2, glucose below 40 mg/dL, LDH above 1,000.",
+      "sourceBlockId": "b-cap-stage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-9",
+      "front": "When is a fibrinolytic never given?",
+      "back": "Air leak from lung to pleura, or a bleeding tendency.",
+      "sourceBlockId": "b-cap-empyema",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-10",
+      "front": "When does the chest drain come out?",
+      "back": "Under 1 to 2 mL/kg/day for 2 to 3 days, with the child and film better.",
+      "sourceBlockId": "b-cap-empyema",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-11",
+      "front": "Pleural triglyceride that suggests chylothorax?",
+      "back": "Above 110 mg/dL.",
+      "sourceBlockId": "b-cap-fluids",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-12",
+      "front": "How long to treat a lung abscess?",
+      "back": "4 to 6 weeks in all.",
+      "sourceBlockId": "b-cap-abscess",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-13",
+      "front": "Pneumonia again in the same lobe: think of?",
+      "back": "Foreign body, narrow bronchus, malformation, or a tuberculous node.",
+      "sourceBlockId": "b-cap-recur",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cap-14",
+      "front": "Pneumococcal vaccine in the national schedule?",
+      "back": "6 weeks, 14 weeks and a booster at 9 months.",
+      "sourceBlockId": "b-cap-india",
+      "kind": "manual"
+    }
+  ]
+}
