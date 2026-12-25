@@ -22,7 +22,7 @@ const FADED_MS = 450;
  * into today's place in the week. `finished` are the notes the server says were read today. With reduced motion the
  * note simply opens, and the day is simply ticked. `answer` is Today's load, a new object for each
  * answer, and `shown` whether it is on screen: when one asked after the finish does not hold the note (it is outside her plan, the day turned, the load
- * failed), there is nowhere to land and the page goes at once.
+ * failed), there is nowhere to land and the page goes. It never waits longer than {@link WAIT_MS}.
  */
 export function usePageMoves(finished: readonly string[] | null, answer: { state: string }, shown: boolean) {
   const still = useReducedMotion();
@@ -51,6 +51,9 @@ export function usePageMoves(finished: readonly string[] | null, answer: { state
       setLands(still ? null : landingNote());
       setTarget(null);
       return () => {
+        // Left during the landing: it is over, and never waits here for her to come back.
+        setLands(null);
+        setTarget(null);
         fades.current = setTimeout(() => setGrows(null), FADED_MS);
       };
     }, [still]),
@@ -76,10 +79,10 @@ export function usePageMoves(finished: readonly string[] | null, answer: { state
     if (nowhere) end();
   }, [nowhere, end]);
   useEffect(() => {
-    if (!lands || ready) return;
+    if (!lands || target) return;
     const t = setTimeout(end, WAIT_MS);
     return () => clearTimeout(t);
-  }, [lands, ready, end]);
+  }, [lands, ready, target, end]);
   const back = useRef<{ from: number; to: number } | null>(null);
   useEffect(() => {
     if (!ready) return;
@@ -95,8 +98,10 @@ export function usePageMoves(finished: readonly string[] | null, answer: { state
         at = await boxIn(day.current, over.current);
       }
       if (!live) return;
-      if (at) setTarget(at);
-      else end();
+      if (!at) return end();
+      // In flight: coming back to Today does not play it again.
+      landed();
+      setTarget(at);
     })();
     return () => {
       live = false;

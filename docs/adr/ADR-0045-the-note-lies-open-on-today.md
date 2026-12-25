@@ -24,8 +24,8 @@ cards that named a note without showing it.
    row "the rest of the week".
 5. **Two movements join Today and the reader:** the page grows into the note, and a finished note shrinks into today's
    place in the week. Neither runs with reduced motion. A tap
-   reaches Today as soon as the page flies; it waits over Today at most a second for the new day, and goes at once when
-   the note has no place in the week (outside her plan, the day turned, the load failed).
+   reaches Today as soon as the page flies; it waits over Today at most a second for the new day, and goes sooner when
+   it learns the note has no place in the week (outside her plan, the day turned, the load failed).
 6. **Only the FUO note has a drawing** (its fever chart, already drawn in the opening). Others show their next section's
    name. A drawing for more notes is content work and needs its own decision.
 
