@@ -46,6 +46,27 @@ describe('app.config.js', () => {
     vi.stubEnv('GOOGLE_SERVICES_JSON', 'C:/keys/skillrx-google-services.json');
     expect(withEnv({ config: base })).toEqual({ name: 'SkillRx', android: { package: 'app.skillrx', googleServicesFile: 'C:/keys/skillrx-google-services.json' } });
   });
+
+  function onEas(profile: string, platform: string, keys: Record<string, string> = {}) {
+    const unset = { GOOGLE_SERVICES_JSON: '', EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: '', EXPO_PUBLIC_REVENUECAT_IOS_KEY: '' };
+    for (const [key, value] of Object.entries({ ...unset, EAS_BUILD_PROFILE: profile, EAS_BUILD_PLATFORM: platform, ...keys })) vi.stubEnv(key, value);
+    return () => withEnv({ config: base });
+  }
+
+  it('stops a production store build that would sell no plan or get no push, naming what is missing', () => {
+    expect(onEas('production', 'android')).toThrow('GOOGLE_SERVICES_JSON and EXPO_PUBLIC_REVENUECAT_ANDROID_KEY');
+    expect(onEas('production', 'android', { GOOGLE_SERVICES_JSON: '/f.json' })).toThrow('set EXPO_PUBLIC_REVENUECAT_ANDROID_KEY in');
+    expect(onEas('production', 'android', { GOOGLE_SERVICES_JSON: '/f.json', EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: ' ' })).toThrow('set EXPO_PUBLIC_REVENUECAT_ANDROID_KEY in');
+    expect(onEas('production', 'ios')).toThrow('set EXPO_PUBLIC_REVENUECAT_IOS_KEY in');
+  });
+
+  it('lets a complete production build through, and never stops a preview or local build', () => {
+    expect(onEas('production', 'android', { GOOGLE_SERVICES_JSON: '/f.json', EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: 'k' })).not.toThrow();
+    expect(onEas('production', 'ios', { EXPO_PUBLIC_REVENUECAT_IOS_KEY: 'k' })).not.toThrow();
+    expect(onEas('preview', 'android')).not.toThrow();
+    expect(onEas('production', '')).not.toThrow();
+    expect(onEas('', '')).not.toThrow();
+  });
 });
 
 // Android draws a notification's small icon from its alpha only: a full-colour icon shows as a white square.
