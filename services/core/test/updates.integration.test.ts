@@ -205,6 +205,29 @@ describe('the updates that came with the build', () => {
       const list = (await call('GET', A, undefined, admin)).json.updates as Json[];
       expect(list.find((u) => u.slug.startsWith('peitho-3'))).toMatchObject({ title: expect.stringContaining('now with more'), draft: { state: 'ready' } });
       expect(list.find((u) => u.id === teclistamab.id)).toMatchObject({ draft: { state: 'sentBack' } });
+      // One signed off just as it came gets a later build's version as a correction: the live one stands until it is signed off too.
+      const peitho = list.find((u) => u.slug.startsWith('peitho-3'))!;
+      const signed = (await call('GET', `${A}/${peitho.id}`, undefined, admin)).json;
+      const looks = signed.review.claims.filter((c: Json) => c.state === 'look').map((c: Json) => c.id as string);
+      expect(await sql`update updates.articles set live = draft, live_hash = draft_hash, live_version = 1, published_at = now(), checked_at = now(), checked_by = 'Test', specialties = '{general-medicine}', draft = null, draft_hash = null, draft_claims = null, draft_reading = null, draft_at = null where id = ${peitho.id} returning id`).toHaveLength(1);
+      expect(looks.length).toBeGreaterThan(0); // its originals cannot be opened in a test, so it is signed off by hand above
+      expect(await review.loadShipped()).toBe(0);
+      shipped.all = async () => mended.map((x) => ({ ...x, title: `${x.title}, twice` }));
+      // Withdrawn while the build's originals are being opened: nothing is put on it.
+      const originals = app.get<{ read: (u: string) => Promise<string | null> }>(ORIGINALS);
+      const read = originals.read;
+      originals.read = async (u) => (await sql`update updates.articles set withdrawn_at = now(), withdrawn_for = 'Wrong dose' where id = ${peitho.id}`, read(u));
+      expect(await review.loadShipped()).toBe(0);
+      originals.read = read;
+      expect(await review.loadShipped()).toBe(0);
+      await sql`update updates.articles set withdrawn_at = null, withdrawn_for = null where id = ${peitho.id}`;
+      expect(await review.loadShipped()).toBe(1);
+      await review.idle();
+      const again = (await call('GET', `${A}/${peitho.id}`, undefined, admin)).json;
+      expect(again).toMatchObject({ live: { version: 1 }, draft: { state: 'ready' } });
+      expect((await call('POST', `${A}/${peitho.id}/discard`, { hash: again.review.hash }, admin)).status).toBe(200);
+      expect(await review.loadShipped()).toBe(0); // discarded once, it does not come back
+      shipped.all = async () => mended;
       // One an admin saved by hand is theirs, whatever the build carries.
       const third = mended.find((x) => x.slug.startsWith('peitho-3'))!;
       await draft({ ...third, title: 'As the doctor wants it said, in their own words' });

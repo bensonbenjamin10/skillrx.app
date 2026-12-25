@@ -64,7 +64,7 @@ export const WRITE_SYSTEM = [
   'scene makes ONE point: title at most 5 words, line at most 9 words, say what Rx speaks over it in 10 to 24 words, as a colleague would say it, not reading the',
   'title out; idea the one strong picture that shows that point and what in it moves (a drip falling, a vessel narrowing, a needle coming to rest between two',
   'marks, two groups parting); look one of ocean, deep, ember, dusk, sunrise, azure, a different one each time. The title, the line and say keep to the same facts and',
-  'strength as the original. alt: one sentence starting "Film:". parts: 8 to 14, in this order: a para on what the document is and who it is for; headings with',
+  'strength as the original: no reason, warning or advice it does not give, no "fails" for a lower number, no "high risk" it does not state. alt: one sentence starting "Film:". parts: 8 to 14, in this order: a para on what the document is and who it is for; headings with',
   'short paras (at most 60 words each); one number part, the ONE number to keep (value such as 60 to 65, at most 14 letters; unit; text one line on when it applies);',
   'for a trial one chart part of 2 to 6 bars (text its title; unit what the bars count; bars: group the outcome, label the arm, value the number, shown the same',
   'number as written with its unit, tone new, old or harm), only of numbers that may be compared on one scale, never drawn from a ratio alone; at most one animation',

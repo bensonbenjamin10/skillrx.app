@@ -27,7 +27,8 @@ words could not be read by the checker, by a screen reader, or corrected.
 6. **The engine writes all of it.** One call writes the words, one call a scene draws it, and what cannot be drawn falls
    back to a plain, neutral scene of ours with its words whole. If only the film's words are refused, the update goes without a film. No clinical photograph is ever made by a model.
 7. **A file that ships with the build may replace its own earlier version** while that still waits exactly as it came.
-   One a doctor edited, sent back, discarded, published or withdrew is never replaced.
+   One signed off just as it came gets the newer version as a draft correction: the live one stands until a doctor signs the new one off.
+   One a doctor edited, sent back, discarded or withdrew is left alone.
 
 ## Consequences
 
@@ -35,5 +36,5 @@ words could not be read by the checker, by a screen reader, or corrected.
   about 5,000 letters, out of the day's Listen budget; when that is spent, the voice waits for the next day.
 - The app grows by the two sounds (about 400 KB) and needs `expo-asset` in the next store build.
 - An app older than this change cannot open an update with a film. None was published before it, and no store build had updates.
-- After a rollback, an older build may put its own version back over a waiting shipped draft that nobody touched.
+- A shipped version comes to a server once. Going back to an earlier one on purpose needs a changed file.
 - There is no camera video. If one is wanted, it is a new part with its own decision.

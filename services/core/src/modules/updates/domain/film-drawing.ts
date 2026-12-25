@@ -41,7 +41,9 @@ export const FILM_DRAW_SYSTEM = [
   `loop: ${LOOPS.join(', ')}; drip, bubble and stream pass by again and again over far units, seen in the middle of the way; every is one round in seconds. then: one later`,
   'change, starting at after and taking secs: moved by dx, dy, turned by turn degrees, grown to grow (1 is as it was), shown at show (1 is fully). clip: a window the layer is',
   'seen through, for a level that falls or rises in a vessel or a bag; the window stays while the layer moves. Use null for what a layer does not do. Turning and growing are',
-  'about the middle of the layer. Numbers on the picture are only those given to you.',
+  'about the middle of the layer. Numbers on the picture are only those given to you. Never draw a curve, a',
+  'survival plot or any graph whose points you were not given: two results stand as two bars or two great numbers. A beam, a glow or a badge stands beside or behind',
+  'the subject, never over it. What a doctor would not know at a glance (a nerve, a node, a small organ) has its name beside it.',
 ].join(' ');
 
 /** A scene that was liked, given as the example. */

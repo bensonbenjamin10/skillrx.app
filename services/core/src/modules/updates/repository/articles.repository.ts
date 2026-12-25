@@ -7,7 +7,7 @@ import { DB } from '../../../platform/database.module';
 import { currentTraceId } from '../../../platform/trace';
 import type { LiveVersion, ReadableUpdate, StoredUpdate } from '../domain/model';
 import type { Verdict } from '../domain/lifecycle';
-import type { Articles, NewDraft, Outcome, SignOff } from './articles';
+import type { Articles, Over, NewDraft, Outcome, SignOff } from './articles';
 
 type Row = typeof articles.$inferSelect;
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
@@ -66,10 +66,12 @@ export class DrizzleArticles implements Articles {
     return rows.map(toUpdate);
   }
 
-  saveDraft(d: NewDraft, now: Date, over?: { hash: string; sentBackFor: string | null } | null): Promise<StoredUpdate | null> {
+  saveDraft(d: NewDraft, now: Date, over?: Over | null): Promise<StoredUpdate | null> {
     return this.handle.db.transaction(async (tx) => {
-      const [was] = await tx.select({ hash: articles.draftHash, sentBackFor: articles.sentBackFor }).from(articles).where(eq(articles.slug, d.document.slug)).limit(1).for('update');
+      const [was] = await tx.select({ id: articles.id, hash: articles.draftHash, sentBackFor: articles.sentBackFor, liveHash: articles.liveHash, withdrawnAt: articles.withdrawnAt }).from(articles).where(eq(articles.slug, d.document.slug)).limit(1).for('update');
       if (over !== undefined && (over ? was?.hash !== over.hash || was.sentBackFor !== over.sentBackFor : !!was)) return null;
+      // A doctor may have acted since the build's file was compared with it (its originals are opened in between).
+      if (over?.shipped && (was!.liveHash !== over.shipped.liveHash || was!.withdrawnAt || (await this.drafted(tx, was!.id, d.hash)))) return null;
       const set = { origin: d.origin, findId: d.findId, draft: d.document, draftHash: d.hash, draftClaims: d.claims, draftReading: d.reading, draftAt: now, sentBackFor: null };
       const [r] = await tx
         .insert(articles)
@@ -83,14 +85,24 @@ export class DrizzleArticles implements Articles {
     });
   }
 
-  async keptBy(id: string, hash: string): Promise<string | null> {
-    const [r] = await this.handle.db
-      .select({ actorId: events.actorId })
+  async cameShipped(id: string, hash: string): Promise<boolean> {
+    const e = await this.drafted(this.handle.db, id, hash);
+    return !!e && e.actorId === null && e.origin === 'hand';
+  }
+
+  async wasDraft(id: string, hash: string): Promise<boolean> {
+    return !!(await this.drafted(this.handle.db, id, hash));
+  }
+
+  /** The last time this version was kept as a draft. */
+  private async drafted(db: Pick<DbHandle['db'], 'select'>, id: string, hash: string): Promise<{ actorId: string | null; origin: string } | undefined> {
+    const [r] = await db
+      .select({ actorId: events.actorId, origin: sql<string>`${events.detail}->>'origin'` })
       .from(events)
       .where(and(eq(events.articleId, id), eq(events.what, 'drafted'), sql`${events.detail}->>'hash' = ${hash}`))
       .orderBy(desc(events.at))
       .limit(1);
-    return r?.actorId ?? null;
+    return r;
   }
 
   async recheck(id: string, hash: string, reading: SecondReading, claims: ClaimCheck[]): Promise<boolean> {
