@@ -803,6 +803,12 @@ nothing about any doctor: only what the catalogue and the published notes show a
     exit exam.", `after: true`, and `fits` names the least daily time on offer that finishes before it ("finishes
     before it"), or null when none does. Null while nothing is published. The app shows it before sign-up; the website
     keeps its `facts` (its own card, its own owner) and may take it later.
+  - `finishes` (ADR-0042, `finishesOf`): the same finish at each daily time on offer, `{ minutes, by, after }`, for the
+    app's time step. The one at the chosen time is always `finish.by`. Empty while nothing is published.
+  - For the pickers (ADR-0042) each specialty also carries its shelf (`group`: medical, surgical, diagnostic), the other
+    `names` doctors type for it, and `notes`, how many of its notes are live (0: on the way; one query over the books,
+    held for the same minute); each exam carries its `country`. All four are in the curriculum catalogue but `notes`,
+    which is content's (`TopicMapService.liveCounts`).
   - For the app's opening (ADR-0034) the options also carry each stage's `subtitle`, each specialty's `degree` and each
     exam's `calendar`, `announcedDate` and `when` ("usually held in May", "booked any time", "announced for Aug
     2027"); still no textbook. `?date=YYYY-MM-DD` on a choice is the exam date she set: onboarding's rules refuse the

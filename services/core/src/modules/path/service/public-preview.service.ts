@@ -5,7 +5,7 @@ import { CatalogueService } from '../../curriculum';
 import { plan, type MapTopic, type Plan } from '../domain/planner';
 import { previewFor } from '../domain/preview';
 import { applyUpdate } from '../domain/profile';
-import { finishOf } from '../domain/public-finish';
+import { finishesOf, finishOf } from '../domain/public-finish';
 import { choiceOf, examWhen, wordsOf } from '../domain/public-preview';
 import { passOf, PlanSources } from './plan-sources.service';
 import { ProfileService } from './profile.service';
@@ -38,6 +38,8 @@ interface Held {
 @Injectable()
 export class PublicPreviewService {
   private readonly held = new Map<string, Held>();
+  /** Every specialty's count of live notes (the picker's "545 notes"), read once in the same hold. */
+  private counts: { until: number; read: Promise<Map<string, number>> } | null = null;
 
   constructor(
     @Inject(PlanSources) private readonly sources: PlanSources,
@@ -69,7 +71,7 @@ export class PublicPreviewService {
     const made = date ? undefined : held.plans.get(key);
     if (made) return made;
 
-    const topics = await held.topics;
+    const [topics, counts] = await Promise.all([held.topics, this.liveCounts(now.getTime())]);
     const pass = passOf(topics, segment, this.catalogue.plannedPassMinutes(specialtyId));
     const preview = previewFor(today, targetDate, dailyMinutes, pass.minutes, pass.provisional);
     const layAt = (minutes: number): Plan => {
@@ -83,16 +85,16 @@ export class PublicPreviewService {
     const laid = layAt(dailyMinutes);
     const exam = this.catalogue.exam(examId)!;
     const unread = laid.queue.filter((t) => !t.done);
-    const finish = finishOf({
+    const ends = {
       today,
       exam: { name: exam.name, date: targetDate },
       dailyMinutes,
       notes: unread.length,
-      finishDayAt: (m) => (m === dailyMinutes ? laid.finishDay : layAt(m).finishDay),
+      finishDayAt: (m: number) => layAt(m).finishDay,
       offered: this.catalogue.options().dailyMinutes,
-    });
+    };
     const answer: PublicPathPreview = {
-      options: this.options(),
+      options: this.options(counts),
       chosen: { segment, specialtyId, residencyYear, examId, dailyMinutes, targetDate },
       ...wordsOf({
         today,
@@ -105,7 +107,8 @@ export class PublicPreviewService {
         preview,
         queue: unread,
       }),
-      finish,
+      finish: finishOf(ends),
+      finishes: finishesOf(ends),
       preview,
     };
     if (!date) held.plans.set(key, answer);
@@ -121,14 +124,26 @@ export class PublicPreviewService {
   }
 
   /** What a visitor can choose. No textbook: the public words never name a book. */
-  private options(): PublicPreviewOptions {
+  private options(counts: ReadonlyMap<string, number>): PublicPreviewOptions {
     const o = this.catalogue.options();
+    const p = this.catalogue.pickers();
     return {
       segments: o.segments.map(({ id, title, subtitle, hasSpecialty, hasResidencyYear, examIds }) => ({ id, title, subtitle, hasSpecialty, hasResidencyYear, examIds })),
-      specialties: o.specialties.map(({ id, name, degree }) => ({ id, name, short: this.catalogue.subject(id), degree })),
-      exams: o.exams.map(({ id, name, calendar, announcedDate }) => ({ id, name, calendar, announcedDate, when: examWhen(calendar, announcedDate) })),
+      specialties: o.specialties.map(({ id, name, degree }) => ({ id, name, short: this.catalogue.subject(id), degree, group: p.specialties.get(id)!.group, names: [...p.specialties.get(id)!.names], notes: counts.get(id) ?? 0 })),
+      exams: o.exams.map(({ id, name, calendar, announcedDate }) => ({ id, name, calendar, announcedDate, when: examWhen(calendar, announcedDate), country: p.countries.get(id) ?? '' })),
       dailyMinutes: o.dailyMinutes,
     };
+  }
+
+  /** Every specialty's live count, read at most once in PUBLIC_PREVIEW_HOLD_MS. A read that fails is not held. */
+  private liveCounts(at: number): Promise<Map<string, number>> {
+    if (this.counts && this.counts.until > at) return this.counts.read;
+    const fresh = { until: at + PUBLIC_PREVIEW_HOLD_MS, read: this.sources.liveCounts() };
+    this.counts = fresh;
+    fresh.read.catch(() => {
+      if (this.counts === fresh) this.counts = null;
+    });
+    return fresh.read;
   }
 
   /** The live map of the subject a goal learns on, read at most once in PUBLIC_PREVIEW_HOLD_MS. A read that fails is not held. */

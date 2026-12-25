@@ -16,6 +16,8 @@ export interface Attempts {
   counted(doctorId: string, topicSlug: string): Promise<StoredAttempt[]>;
   /** The doctor's counted answers to in-note questions in every topic (one query; only what a reading state needs). */
   countedChecks(doctorId: string): Promise<CountedCheck[]>;
+  /** The topics where the doctor has a counted wrong answer, in the warm-up or the note. */
+  missedTopics(doctorId: string): Promise<string[]>;
   /** The doctor's counted answers in these topics, warm-up and in-note, with when each was given and its key (a saved question's standing, a concept's record). */
   countedIn(doctorId: string, topicSlugs: readonly string[]): Promise<CountedAnswer[]>;
   /** True when the doctor already has the counted answer to this question in this phase (any version). */

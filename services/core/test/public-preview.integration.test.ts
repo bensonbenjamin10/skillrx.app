@@ -121,6 +121,7 @@ describe('a visitor shapes a plan on the public website: no sign-in, nothing sav
       upNext: [],
       live: { count: 0, line: 'Obstetrics & Gynaecology notes are being written. Your plan uses the full course.' },
       finish: null,
+      finishes: [],
       preview: { provisional: true },
     });
     expect(r.json.facts.map((f: Json) => f.label)).toEqual(['Once through Obstetrics & Gynaecology', 'First mock']);
@@ -132,10 +133,10 @@ describe('a visitor shapes a plan on the public website: no sign-in, nothing sav
     expect(options.segments.map((s: Json) => s.id)).toEqual(['mbbs', 'pg', 'resident', 'practice']);
     expect(options.segments[2]).toEqual({ id: 'resident', title: 'Resident', subtitle: 'Learn your specialty, exit exam, NEET SS', hasSpecialty: true, hasResidencyYear: true, examIds: ['exit-exam', 'neet-ss'] });
     expect(options.specialties).toEqual([
-      { id: 'general-medicine', name: 'General Medicine', short: 'Medicine', degree: 'MD' },
-      { id: 'general-surgery', name: 'General Surgery', short: 'Surgery', degree: 'MS' },
-      { id: 'obgyn', name: 'Obstetrics & Gynaecology', short: 'Obstetrics & Gynaecology', degree: 'MS' },
-      { id: 'radiation-oncology', name: 'Radiation Oncology', short: 'Radiation Oncology', degree: 'MD' },
+      { id: 'general-medicine', name: 'General Medicine', short: 'Medicine', degree: 'MD', group: 'medical', names: ['Internal medicine', 'Gen Med'], notes: expect.any(Number) },
+      { id: 'general-surgery', name: 'General Surgery', short: 'Surgery', degree: 'MS', group: 'surgical', names: ['Gen Surg'], notes: expect.any(Number) },
+      { id: 'obgyn', name: 'Obstetrics & Gynaecology', short: 'Obstetrics & Gynaecology', degree: 'MS', group: 'surgical', names: ['OBG', 'OBGYN', 'Gynecology', 'Gynae'], notes: 0 },
+      { id: 'radiation-oncology', name: 'Radiation Oncology', short: 'Radiation Oncology', degree: 'MD', group: 'medical', names: ['Radiotherapy', 'RT', 'Cancer'], notes: expect.any(Number) },
     ]);
     expect(options.exams).toContainEqual(expect.objectContaining({ id: 'neet-pg', name: 'NEET PG', announcedDate: null }));
     expect(options.exams.find((e: Json) => e.id === 'exit-exam')).toMatchObject({ calendar: { kind: 'months', months: [5] }, when: 'usually held in May' });
@@ -227,6 +228,8 @@ describe('a visitor shapes a plan on the public website: no sign-in, nothing sav
     expect([p.tonight!.title, ...p.upNext.map((t) => t.title)]).toEqual((plan.weeks as Json[]).flatMap((w) => w.notes as Json[]).map((n) => n.title).slice(0, 4));
     // One finish date everywhere (ADR-0034): the plan she saw before sign-up ends on the day her Path ends.
     expect(p.finish?.by).toBe(plan.finishBy);
+    expect(p.finishes.map((f) => f.minutes)).toEqual([15, 30, 45, 60]);
+    expect(p.finishes[0]).toEqual({ minutes: 15, by: plan.finishBy, after: false });
     expect(p.finish?.line).toMatch(new RegExp(`^At 15 min a day you finish (all \\d+ notes|your one note) by [A-Z][a-z]{2} \\d{1,2} [A-Z][a-z]{2} \\d{4}, `));
     expect(p.finish?.after).toBe(false);
   });

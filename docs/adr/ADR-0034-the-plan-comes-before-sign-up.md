@@ -7,6 +7,7 @@
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Amends:** canon 03 steps 1 to 7 (the order was sign-up, then name, then segment and goal). The Drive *SPEC Spine*
   still shows the old order and is updated to match (follow-up on R1-257).
+- **Amended by:** ADR-0042 (the steps' look; time is its own step; the specialty is never pre-chosen)
 - **Related:** ADR-0020 (the public plan preview), canon 03 and 07, LEDGER R1-257..262, canvas
   https://claude.ai/artifact/MhCNxGBJHz6fZ911ddKBmh (private until Benson sets its sharing)
 

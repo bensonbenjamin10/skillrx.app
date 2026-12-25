@@ -1,4 +1,4 @@
-import { addDays, daysBetween, formatDayMonth, weekday, type DailyMinutes, type PublicFinish } from '@skillrx/contracts';
+import { addDays, daysBetween, formatDayMonth, weekday, type DailyMinutes, type PublicFinish, type PublicFinishAt } from '@skillrx/contracts';
 import { span } from './path-plan';
 import { examPhrase } from './public-preview';
 
@@ -23,6 +23,17 @@ const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 /** "Sun 16 May 2027": the year always, since the finish can be more than a year away. */
 export const finishDate = (iso: string): string => `${WEEKDAYS[weekday(iso)]} ${formatDayMonth(iso, true)}`;
+
+/** Where each daily time on offer finishes (ADR-0042), by the same planner days as {@link finishOf}. Empty with nothing to read. */
+export function finishesOf(i: Pick<FinishInput, 'today' | 'exam' | 'notes' | 'finishDayAt' | 'offered'>): PublicFinishAt[] {
+  if (i.notes === 0) return [];
+  return i.offered.flatMap((minutes) => {
+    const day = i.finishDayAt(minutes);
+    if (day === null) return [];
+    const by = addDays(i.today, day);
+    return [{ minutes, by, after: by > i.exam.date }];
+  });
+}
 
 export function finishOf(i: FinishInput): PublicFinish | null {
   const day = i.finishDayAt(i.dailyMinutes);
