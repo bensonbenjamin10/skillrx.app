@@ -7,7 +7,7 @@ export interface NewsFeeds {
 }
 export const NEWS_FEEDS = Symbol('NEWS_FEEDS');
 
-/** An original as plain text: a web page, a PDF, or PubMed's record. Null when it could not be opened or holds no words. */
+/** An original as plain text: a web page, a PDF, or a paper by its PubMed address (in full where it is free, else its abstract). Null when it could not be opened or holds no words. */
 export interface Originals {
   read(url: string): Promise<string | null>;
 }

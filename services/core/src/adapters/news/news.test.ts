@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PublicFeeds } from './feeds.adapter';
 import { htmlText, inside } from './html-text';
-import { WebOriginals } from './originals.adapter';
+import { paperText, WebOriginals } from './originals.adapter';
 
 const PUBMED = `<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID Version="1">42</PMID><Article><Journal><Title>The New England journal of medicine</Title><ISOAbbreviation>N Engl J Med</ISOAbbreviation></Journal><ArticleTitle>Drug A in <i>severe</i> asthma.</ArticleTitle><Abstract><AbstractText Label="METHODS">We randomly assigned 300 adults to drug A or placebo for a year.</AbstractText><AbstractText Label="RESULTS">Exacerbations fell by 40% &#xb1; 3 with drug A as compared with placebo over the whole of the year of follow-up that was planned at the start.</AbstractText></Abstract></Article></MedlineCitation><PubmedData><History><PubMedPubDate PubStatus="entrez"><Year>2026</Year><Month>12</Month><Day>5</Day></PubMedPubDate></History></PubmedData></PubmedArticle></PubmedArticleSet>`;
 const pages: Array<[RegExp, string | Error]> = [
@@ -47,11 +47,45 @@ describe('an original as words', () => {
     expect(Date.now() - began).toBeLessThan(5_000);
   });
   it('reads PubMed by its record, a page without its scripts, and nothing from a wall or a dead address', async () => {
-    const o = new WebOriginals(get());
+    const o = new WebOriginals(get(), 1);
     expect(await o.read('https://pubmed.ncbi.nlm.nih.gov/42/')).toContain('RESULTS: Exacerbations fell by 40% ± 3 with drug A');
     expect(await o.read('https://nowhere.example/x')).toBeNull();
     expect(await new WebOriginals(async () => new TextEncoder().encode('<p>Turn on JavaScript</p>')).read('https://a.example/x')).toBeNull();
     expect(htmlText('<p>MAP < 60 mmHg, p <0.05</p><header>Kept</header><!-- gone --><nav>Menu</nav>End')).toBe('MAP < 60 mmHg, p <0.05\nKept End');
     expect(htmlText('<style>p{}</style><h1>A &amp; B</h1><script>x()</script><p>One<br>two</p>')).toBe('A & B\nOne\ntwo');
+  });
+  it('reads the full paper where PubMed Central has it, by the paper’s own number and not a cited one’s, and the abstract where it does not', async () => {
+    const record = (own: string) => PUBMED.replace('</PubmedData>', `<ArticleIdList><ArticleId IdType="doi">10.1/x</ArticleId>${own}</ArticleIdList><ReferenceList><Reference><ArticleIdList><ArticleId IdType="pmc">PMC999</ArticleId></ArticleIdList></Reference></ReferenceList></PubmedData>`);
+    const asked: string[] = [];
+    const reading = (own: string, paper: string | Error) =>
+      new WebOriginals(async (url) => {
+        asked.push(url);
+        if (!url.includes('db=pmc')) return new TextEncoder().encode(record(own));
+        if (paper instanceof Error) throw paper;
+        return new TextEncoder().encode(paper);
+      }, 1).read('https://pubmed.ncbi.nlm.nih.gov/42/');
+    const own = '<ArticleId IdType="pmc">PMC7</ArticleId>';
+    const full = await reading(own, '<article><front><abstract>Short</abstract></front><body><sec><title>Safety</title><p>Two patients died.</p></sec></body></article>');
+    expect(full).toMatch(/RESULTS: Exacerbations fell[\s\S]*\n\nSafety\nTwo patients died\.$/);
+    expect(asked[1]).toMatch(/db=pmc.*id=7$/);
+    asked.length = 0;
+    const abstract = await reading('', '');
+    expect([asked.length, abstract]).toEqual([1, expect.not.stringContaining('Safety')]);
+    expect(await reading(own, '<article><front/></article>')).toBe(abstract);
+    expect(await reading(own, new Error('down'))).toBe(abstract);
+  });
+  it('leaves a paper’s reference numbers out and keeps its tables', () => {
+    const ref = (n: number) => `<xref rid="r${n}" ref-type="bibr"><sup>${n}</sup></xref>`;
+    expect(paperText(`<body><p>Mortality is high.${ref(1)}<sup>,</sup>${ref(3)}<sup>–</sup>${ref(5)} It fell (<xref ref-type="table" rid="t1">Table 1</xref>).</p></body><floats-group><table-wrap><label>Table 1</label><table><tr><td>Deaths</td><td>2</td></tr></table></table-wrap></floats-group>`)).toMatch(/^Mortality is high\. It fell \( ?Table 1 ?\)\.\n\nTable 1\nDeaths \| 2 \|$/);
+  });
+  it('keeps a study named by its authors, a power of ten, and a formula that is only in TeX, and never reads a review as the paper', () => {
+    const body = (inner: string) => paperText(`<article><body><p>${inner}</p></body></article>`);
+    expect(body('A trial by <xref ref-type="bibr" rid="r1">Smith (2020)</xref> [<xref ref-type="bibr" rid="r2">2</xref>] gave 3 × 10<sup>9</sup>/L')).toMatch(/^A trial by Smith \(2020\) +gave 3 × 10⁹\/L$/);
+    expect(body('Odds <tex-math>2.4</tex-math> higher')).toBe('Odds 2.4 higher');
+    expect(body('Odds <mml:math>2.4</mml:math><tex-math>$$2.4$$</tex-math> higher')).toBe('Odds 2.4 higher');
+    expect(paperText('<article><front/><sub-article><body><p>Reviewer 1</p></body></sub-article></article>')).toBe('');
+    const began = Date.now();
+    paperText(`<body>${'<xref ref-type="bibr" '.repeat(60_000)}</body>`);
+    expect(Date.now() - began).toBeLessThan(2_000);
   });
 });

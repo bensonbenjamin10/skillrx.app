@@ -55,7 +55,8 @@ discard, publish, send back, withdraw, run the engine; questions, answer one, le
   (`updates.mend`). The finished draft is then read again, and what is still doubted is for the doctor.
 - **No voice.** A film has music and words: after its title and line, a scene's sentence (`say`) flows onto the picture a few words at a
   time (`apps/learner/src/updates/film/flow.ts`), and the scene lasts as long as it takes to read (`sceneSeconds`).
-- **Sources** (`adapters/news`): WHO, ICMR, the FDA (news and cancer approvals) and named journals through PubMed. A new
+- **Sources** (`adapters/news`): WHO, ICMR, the FDA (news and cancer approvals) and named journals through PubMed. A
+  paper is read in full where PubMed Central gives it to machines (about one new trial in ten on its first day), and by its abstract otherwise. A new
   source is code. An original a person cites may be at any public https address: private addresses are refused, a page is
   at most 8 MB and a PDF 30 MB. A PDF is parsed in the server's own process, which can hold other requests for a second or two; that is
   why only admins, the named sources, and the first doctor to open or ask about a signed-off update (its quoted addresses only, once a version) can start one.
