@@ -1,5 +1,6 @@
 import { DISPLAY_NAME_MAX } from '@skillrx/contracts';
 import { color, font, radius, space, type } from '@skillrx/tokens';
+import { hasFinePointer } from '@skillrx/ui';
 import { useState } from 'react';
 import { Platform, StyleSheet, TextInput, type TextStyle } from 'react-native';
 
@@ -22,6 +23,8 @@ export function NameField({ value, onChange, onSubmit, required = false }: Props
       accessibilityLabel={required ? 'What should Rx call you?' : 'What should Rx call you? Optional.'}
       placeholder="e.g. Dr Priya"
       placeholderTextColor={color.muted}
+      // Asked by itself, the field is what the sheet is for; a touch screen's keyboard waits for a tap.
+      autoFocus={required && hasFinePointer()}
       value={value}
       onChangeText={onChange}
       maxLength={DISPLAY_NAME_MAX}

@@ -1,4 +1,6 @@
 import { LIBRARY_OWN_SUBJECT, type KeptResponse, type NotificationSettings, type PathPlan, type Today } from '@skillrx/contracts';
+import { useEffect } from 'react';
+import { AppState, Platform } from 'react-native';
 import { useSession } from '../../session/context';
 import { useTabLoad } from '../../states/useTabLoad';
 import { keepAdMeasurement } from '../ad/lastRead';
@@ -29,7 +31,7 @@ const orNull = <T>(p: Promise<T>): Promise<T | null> => p.catch(() => null);
  */
 export function useMe() {
   const { doctor } = useSession();
-  return useTabLoad<MeData>('me', async (client) => {
+  const page = useTabLoad<MeData>('me', async (client) => {
     const [me, { profile }, { plan }, { today }, options, kept, cards, notices, home] = await Promise.all([
       client.identity.me(),
       client.path.getProfile(),
@@ -55,4 +57,19 @@ export function useMe() {
       partAt: new Map((home?.home?.parts ?? []).flatMap((p) => (p.title ? [[p.title, p.number] as const] : []))),
     };
   });
+  // Back from the store's own page (a plan cancelled there) or from the phone's settings: things may have moved.
+  const { reload } = page;
+  useEffect(() => {
+    if (Platform.OS === 'web') return;
+    let away = false;
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s === 'background') away = true;
+      else if (s === 'active' && away) {
+        away = false;
+        reload();
+      }
+    });
+    return () => sub.remove();
+  }, [reload]);
+  return page;
 }

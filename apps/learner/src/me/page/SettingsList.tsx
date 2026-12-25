@@ -21,7 +21,7 @@ import type { MeData } from './useMe';
  */
 export function SettingsList({ data, onPlans }: { data: MeData | null; onPlans: () => void }) {
   const { signOut, doctor } = useSession();
-  const plan = useYourPlan(true);
+  const plan = useYourPlan(data);
   const ads = useLastAdMeasurement(doctor?.id ?? null);
   const openPlan = plan.opens === 'none' ? undefined : () => (plan.opens === 'store' ? openManageSubscription(plan.store) : onPlans());
   return (

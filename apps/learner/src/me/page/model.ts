@@ -1,4 +1,4 @@
-import { formatMonthYear, type GoalSnapshot, type NotificationSettings, type PathPlan, type PublicPreviewOptions, type Today } from '@skillrx/contracts';
+import { formatDayMonth, formatMonthYear, type GoalSnapshot, type NotificationSettings, type PathPlan, type PublicPreviewOptions, type Today } from '@skillrx/contracts';
 import { timeLabel } from '../../first-win/reminder';
 import { matches, type Group } from '../../pickers/shelves';
 
@@ -47,6 +47,8 @@ export function trackOf(p: PathPlan): Track {
     { label: p.exam.name, value: formatMonthYear(p.exam.date) },
     { label: 'Left', value: p.exam.daysLeft ? days(p.exam.daysLeft) : 'Today' },
   ];
+  // A date she set herself is never moved for her: once it has gone by, only she can say what is next.
+  if (p.exam.date < p.date) return { title: 'Exam date passed', late: true, line: `Your ${p.exam.name} was on ${formatDayMonth(p.exam.date)}. Choose what comes next and Rx re-plans your path. Your reading and cards stay.`, at: 1, ends: [ends[0]!, ends[1]!] };
   if (p.status === 'noTopics') return { title: 'Starting soon', late: false, line: 'Your notes are on the way. Your plan starts the day they open.', at: null, ends };
   if (!p.finishBy) return { title: 'All read', late: false, line: 'You have read every note on your path. Your cards keep it fresh.', at: 1, ends };
   const late = p.finishBy > p.exam.date;

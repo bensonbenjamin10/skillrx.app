@@ -26,8 +26,8 @@ export function TrackCard({ track, onGoal }: { track: Track; onGoal: () => void 
         {at === null || late || at === 1 ? null : <View style={[styles.finish, { left: `${at * 100}%` }]} />}
       </View>
       <View style={styles.ends}>
-        {track.ends.map((e, i) => (
-          <View key={e.label} accessible accessibilityLabel={`${e.label}: ${e.value}`} style={[styles.end, i === track.ends.length - 1 && styles.last]}>
+        {track.ends.map((e) => (
+          <View key={e.label} accessible accessibilityLabel={`${e.label}: ${e.value}`} style={styles.end}>
             <Text style={[styles.label, ink]}>{e.label}</Text>
             <Text style={[styles.value, ink]}>{e.value}</Text>
           </View>
@@ -41,7 +41,8 @@ const FINISH = 22;
 const styles = StyleSheet.create({
   card: { backgroundColor: color.teal, borderRadius: radius.xxl, paddingVertical: space.lg, paddingHorizontal: 18 },
   late: { backgroundColor: openNotes.lateTint },
-  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
+  // With large text the button drops under the title, and the three facts take a line each.
+  head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: space.md, rowGap: space.sm },
   title: { flexShrink: 1, fontFamily: font.headingBold, fontSize: type.pageTitle.size, lineHeight: type.pageTitle.line },
   line: { marginTop: space.sm, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line },
   road: { height: 10, marginTop: 18, marginBottom: 14, borderRadius: 5, backgroundColor: openNotes.road },
@@ -49,9 +50,8 @@ const styles = StyleSheet.create({
   fill: { height: 10, borderRadius: 5, backgroundColor: openNotes.sun },
   fillLate: { backgroundColor: openNotes.lateFill },
   finish: { position: 'absolute', top: (10 - FINISH) / 2, width: FINISH, height: FINISH, marginLeft: -FINISH / 2, borderRadius: FINISH / 2, borderWidth: 4, borderColor: color.teal, backgroundColor: openNotes.sun },
-  ends: { flexDirection: 'row', justifyContent: 'space-between', gap: space.md },
-  end: { flexShrink: 1 },
-  last: { alignItems: 'flex-end' },
+  ends: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: space.md, rowGap: space.xs },
+  end: { maxWidth: '100%' },
   label: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line },
   value: { fontFamily: font.uiSemibold, fontSize: type.body.size, lineHeight: type.body.line, ...numerals },
 });

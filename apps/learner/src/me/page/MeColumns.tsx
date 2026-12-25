@@ -18,12 +18,14 @@ interface Props {
   onPlans: () => void;
   onList: (list: 'marks' | 'wrong' | 'parts') => void;
   onPart: (p: Part) => void;
+  /** Asks again for what could not be read. */
+  onRetry: () => void;
 }
 
 const GOAL_GONE = { title: 'Choose a goal', late: true, line: 'Part of your goal is no longer offered. Choose again and Rx re-plans your path; your reading and cards stay.', at: null, ends: [] } as const;
 
 /** Me's blocks in the columns the window has: how the plan stands and what she did, her book, her settings. */
-export function MeColumns({ data, parts, onGoal, onPlans, onList, onPart }: Props) {
+export function MeColumns({ data, parts, onGoal, onPlans, onList, onPart, onRetry }: Props) {
   const { columns, gapX, gapY, parts: shown } = useMeLayout();
   const { plan, today } = data;
   const first = orderParts(parts, 'furthest').slice(0, shown);
@@ -31,7 +33,7 @@ export function MeColumns({ data, parts, onGoal, onPlans, onList, onPart }: Prop
     <>
       <TrackCard track={plan ? trackOf(plan) : GOAL_GONE} onGoal={onGoal} />
       {today ? <MeWeek tiles={weekTiles(today, plan)} /> : null}
-      <KeptTiles kept={data.kept} cardsDue={data.cardsDue} onList={onList} />
+      <KeptTiles kept={data.kept} cardsDue={data.cardsDue} onList={onList} onRetry={onRetry} />
     </>
   );
   const book = !plan ? null : parts.length ? (

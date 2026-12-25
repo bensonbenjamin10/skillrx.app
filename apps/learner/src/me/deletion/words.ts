@@ -24,15 +24,6 @@ export function askLede(windowDays: number, dueOn: string): string {
   return `When you tap Delete, you are signed out on all your devices and your reminders stop. In ${windowDays} days, on ${spellDay(dueOn)}, your account is deleted for good.`;
 }
 
-/**
- * The server's wait (`ACCOUNT_DELETION_WINDOW_DAYS`, ADR-0019), for Me's row only, which is drawn before anything is
- * read. The screen that asks says the server's own number and date.
- */
-export const DELETION_WINDOW_DAYS = 30;
-
-/** The row in Me. */
-export const meRowDetail = (windowDays: number): string => `Deleted ${windowDays} days after you ask`;
-
 export const DELETED_LINES = [
   'Your name, WhatsApp number and reminders',
   'Your goal, your path and your progress',

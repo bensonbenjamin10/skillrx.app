@@ -28,10 +28,12 @@ export function SettingRow({ icon, label, value, detail, pending, danger, first,
     <>
       <MeIcon name={icon} tint={danger ? color.danger : color.muted} />
       <View style={styles.words}>
-        <Text style={[styles.label, danger && styles.danger]}>{label}</Text>
+        <View style={styles.line}>
+          <Text style={[styles.label, danger && styles.danger]}>{label}</Text>
+          {value ? <Text style={styles.value}>{value}</Text> : null}
+        </View>
         {detail || pending ? <Text style={styles.detail}>{detail ?? '\u00a0'}</Text> : null}
       </View>
-      {value ? <Text style={styles.value}>{value}</Text> : null}
       {end ?? (onPress && !danger ? <RowChevron /> : null)}
     </>
   );
@@ -47,9 +49,11 @@ const styles = StyleSheet.create({
   row: { minHeight: 54, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm, paddingHorizontal: 14, borderTopWidth: 1, borderTopColor: color.line },
   first: { borderTopWidth: 0 },
   pressed: { backgroundColor: color.frame },
-  words: { flex: 1 },
-  label: { fontFamily: font.uiMedium, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
+  words: { flex: 1, minWidth: 0 },
+  // A value with no room beside the name drops under it.
+  line: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: space.md },
+  label: { flexGrow: 1, fontFamily: font.uiMedium, fontSize: type.body.size, lineHeight: type.body.line, color: color.ink },
   danger: { color: color.danger },
   detail: { fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
-  value: { maxWidth: '45%', textAlign: 'right', fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
+  value: { maxWidth: '100%', fontFamily: font.ui, fontSize: type.caption.size, lineHeight: type.caption.line, color: color.muted },
 });

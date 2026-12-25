@@ -14,7 +14,7 @@ forgetOnSignOut(() => known.clear());
 
 /**
  * The signed-in doctor's role and number: undefined until known (or while `on` is false and nothing asked yet). Read
- * again each time a page or the Me menu opens, so a doctor made an admin meanwhile is not refused on an old answer.
+ * again each time a page opens, so a doctor made an admin meanwhile is not refused on an old answer.
  */
 export function useStanding(on = true): Standing | undefined {
   const { client, doctor } = useSession();
@@ -36,10 +36,4 @@ export function useStanding(on = true): Standing | undefined {
     };
   }, [client, id, on]);
   return standing;
-}
-
-/** Whether the signed-in doctor is an admin: undefined until known. */
-export function useIsAdmin(on = true): boolean | undefined {
-  const standing = useStanding(on);
-  return standing && standing.role === 'admin';
 }

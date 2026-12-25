@@ -1,7 +1,7 @@
 import type { AppNav } from '@skillrx/ui';
 import { useAppLayout, useKeyboardUp } from '@skillrx/ui';
 import { router } from 'expo-router';
-import { type ReactNode, useState } from 'react';
+import type { ReactNode } from 'react';
 import { useTabBack } from '../library/useTabBack';
 import { useAppChrome } from '../today/useAppChrome';
 
@@ -15,8 +15,7 @@ export function useSearchTab(onSwitched: () => void, onSubscribed: () => void): 
   const tab = useAppLayout().nav === 'bar';
   const keyboard = useKeyboardUp();
   const chrome = useAppChrome('search', onSwitched, onSubscribed);
-  const [over] = useState(() => router.canGoBack());
-  useTabBack(tab && !over);
+  useTabBack(tab);
   return {
     tab,
     nav: (kind) => (tab && !keyboard ? chrome.nav(kind) : null),

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AD_NOTICE_VERSION, AD_NOTICES } from '@skillrx/contracts';
-import { AD_SWITCH, AD_TITLE, footText, meLede, meRowLine, NEVER_TEXT, NEVER_TITLE, NOTICE_LEDE, OFF_LINE, SHARED_TITLE, sharedItems, switchLine, termsText } from './copy';
+import { AD_SWITCH, AD_TITLE, footText, meLede, NEVER_TEXT, NEVER_TITLE, NOTICE_LEDE, OFF_LINE, SHARED_TITLE, sharedItems, switchLine, termsText } from './copy';
 
 describe('ad measurement words (spec "The words")', () => {
   it('says what each switch line shows, and what a screen reader hears without the state word', () => {
@@ -27,11 +27,6 @@ describe('ad measurement words (spec "The words")', () => {
   it("names the ad's code only in the notice, where a sign-up can still carry it", () => {
     expect(sharedItems('notice')[1]).toContain('ad’s own code');
     expect(sharedItems('me')[1]).toBe('A code for your account.');
-  });
-
-  it("keeps Me's row to the account's value", () => {
-    expect(meRowLine(true)).toBe('On. Meta and Google are told when you pay.');
-    expect(meRowLine(false)).toBe(OFF_LINE);
   });
 });
 

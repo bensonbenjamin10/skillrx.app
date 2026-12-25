@@ -19,8 +19,8 @@ export function PartsList({ parts, onPart, onClose }: { parts: readonly Part[]; 
       onClose={onClose}
       find={parts.length > FIND_FROM ? { hint: 'Search the parts', value: query, onChange: setQuery } : undefined}
       chips={
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={styles.rail} contentContainerStyle={styles.chips}>
-          {PART_ORDERS.map((o) => <Button key={o.id} variant="chip" selected={order === o.id} label={o.label} onPress={() => setOrder(o.id)} />)}
+        <ScrollView accessibilityRole="radiogroup" accessibilityLabel="Order" horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={styles.rail} contentContainerStyle={styles.chips}>
+          {PART_ORDERS.map((o) => <Button key={o.id} variant="chip" accessibilityRole="radio" selected={order === o.id} label={o.label} onPress={() => setOrder(o.id)} />)}
         </ScrollView>
       }
     >

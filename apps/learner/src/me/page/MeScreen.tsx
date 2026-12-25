@@ -41,7 +41,7 @@ export function MeScreen() {
   usePageTitle('Me');
   useTabBack();
   const ready = load.state === 'ready' ? load.data : null;
-  const { nav, sheets, banner, openSwitch, openPlans, covered } = useAppChrome('me', retry, reload);
+  const { nav, sheets, banner, openSwitch, openPlans, covered } = useAppChrome('me', ready ? refresh : retry, reload);
   const close = () => setOpen(null);
 
   if (ready && !ready.finished) return <Redirect href="/start" />;
@@ -56,7 +56,7 @@ export function MeScreen() {
   const none = failure ? noAnswerCopy(failure) : null;
   return (
     <>
-      {front && !covered && !open ? <StatusBar style="light" /> : null}
+      {front ? <StatusBar style="light" /> : null}
       <AppScreen edge sky={openNotes.night[0]} nav={nav} overlay={banner} refreshing={refreshing} onRefresh={refresh}>
         <MeBand front={front && !covered && !open} />
         <View style={[styles.panel, { marginTop: -l.overlap, borderTopLeftRadius: l.overlap, borderTopRightRadius: l.overlap, paddingTop: l.panel.padTop }]}>
@@ -78,7 +78,7 @@ export function MeScreen() {
               <View style={{ gap: l.columns === 1 ? space.lg : space.xxl }}>
                 {stale || !online ? <StatusStrip text={online ? 'This may not be up to date.' : 'You’re offline. This is from your last visit.'} action={{ label: 'Try again', onPress: refresh }} /> : null}
                 <MeHead name={ready.name} role={ready.role} onName={() => setOpen('name')} />
-                <MeColumns data={ready} parts={parts} onGoal={openSwitch} onPlans={openPlans} onList={setOpen} onPart={toPart} />
+                <MeColumns data={ready} parts={parts} onGoal={openSwitch} onPlans={openPlans} onList={setOpen} onRetry={refresh} onPart={toPart} />
               </View>
             )}
           </View>

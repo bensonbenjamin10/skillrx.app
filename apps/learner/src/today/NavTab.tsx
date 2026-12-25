@@ -12,7 +12,7 @@ interface Props extends Omit<PressableProps, 'style' | 'children'> {
   kind: NavKind;
   icon: 'today' | 'library' | 'me' | 'search';
   label: string;
-  /** The tab the doctor is on (or Me, while its menu is open). */
+  /** The tab the doctor is on. */
   active: boolean;
 }
 

@@ -47,6 +47,12 @@ describe('where the plan stands', () => {
   it('holds on the day of the exam', () => {
     expect(trackOf(plan({ date: '2028-05-15', finishBy: '2028-05-15', exam: { id: 'exit', name: 'Exit exam', date: '2028-05-15', daysLeft: 0 } }))).toMatchObject({ late: false, at: 1 });
   });
+  it('says a date gone by is past, never that the exam is today', () => {
+    const t = trackOf(plan({ date: '2028-05-18', finishBy: '2028-06-01', exam: { id: 'exit', name: 'Exit exam', date: '2028-05-15', daysLeft: 0 } }));
+    expect(t.title).toBe('Exam date passed');
+    expect(t.line).toContain('15 May');
+    expect(t.ends.map((e) => e.label)).toEqual(['Read', 'Exit exam']);
+  });
 });
 
 describe('this week', () => {
