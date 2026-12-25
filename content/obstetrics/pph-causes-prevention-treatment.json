@@ -1,0 +1,2021 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "pph-causes-prevention-treatment",
+    "title": "Postpartum haemorrhage: causes, prevention and treatment",
+    "book": "williams-obstetrics-26e",
+    "chapter": 42,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 23
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "PPH",
+      "Atonic uterus",
+      "E-MOTIVE bundle",
+      "AMTSL",
+      "Uterine inversion",
+      "Retained placenta",
+      "B-Lynch suture",
+      "Secondary PPH"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "WHO/FIGO/ICM consolidated guidelines on postpartum haemorrhage (2025)",
+      "RCOG Green-top Guideline 52: postpartum haemorrhage (2016)",
+      "ACOG Practice Bulletin 183: postpartum hemorrhage (2017)",
+      "ICMR Standard Treatment Workflow: postpartum haemorrhage (updated)",
+      "E-MOTIVE trial, N Engl J Med 2023",
+      "WOMAN trial, Lancet 2017",
+      "NICE NG235: intrapartum care (2023)",
+      "MoHFW guidance note on prevention and management of PPH"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T14:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-pph-trigger",
+    "q-pph-asthma"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pph-define",
+      "level": 1,
+      "text": "Recognising it: definition, causes and risk",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pph-def",
+      "content": [
+        {
+          "text": "Primary postpartum haemorrhage (PPH) is heavy bleeding in the first 24 hours after birth; secondary PPH runs from 24 hours to 12 weeks. The trigger to act has moved earlier. For vaginal birth, the 2025 WHO, FIGO and ICM guideline treats as soon as "
+        },
+        {
+          "text": "measured loss reaches 300 mL with any abnormal vital sign, or 500 mL whatever the signs",
+          "bold": true
+        },
+        {
+          "text": ", whichever comes first. Abnormal means a pulse above 100, a shock index (pulse divided by systolic pressure) above 1, a systolic below 100 or a diastolic below 60 mmHg. The old rule waited for 500 mL, usually guessed by eye."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pph-defs",
+      "caption": "The same bleed under different definitions",
+      "rowHeaders": true,
+      "columns": [
+        "Source",
+        "PPH is",
+        "Use it for"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "WHO, FIGO, ICM 2025",
+            "300 mL with an abnormal vital sign, or 500 mL, after vaginal birth",
+            "Starting treatment"
+          ]
+        },
+        {
+          "id": "r-rcog",
+          "cells": [
+            "RCOG 2016",
+            "500 mL or more; minor 500 to 1000 mL, major above 1000 mL (severe above 2000 mL)",
+            "Grading the response"
+          ]
+        },
+        {
+          "id": "r-acog",
+          "cells": [
+            "ACOG 2017",
+            "1000 mL or more, or any loss with signs of hypovolaemia, by either route; above 500 mL after vaginal birth is already abnormal and needs a look",
+            "Reporting and audit"
+          ]
+        },
+        {
+          "id": "r-cs",
+          "cells": [
+            "Caesarean birth, traditional teaching",
+            "1000 mL or more",
+            "Theatre, where suction and swabs are measured"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pph-measure",
+      "content": [
+        {
+          "text": "The eye underestimates blood loss, and the error grows as the loss grows. Put a "
+        },
+        {
+          "text": "calibrated drape",
+          "bold": true
+        },
+        {
+          "text": " under the buttocks straight after the baby is born, after the liquor has drained, and read it with the pulse, blood pressure, tone and flow every 15 minutes for the first hour. In theatre, weigh the swabs (1 g is about 1 mL) and subtract liquor from the suction bottle. Remember the blood you cannot see: a broad ligament haematoma or a rupture bleeds inwards."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pph-q-trigger",
+      "questionId": "q-pph-trigger"
+    },
+    {
+      "type": "table",
+      "id": "b-pph-fourt",
+      "caption": "The four Ts: what is bleeding",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Share of PPH, roughly",
+        "What you find"
+      ],
+      "rows": [
+        {
+          "id": "r-tone",
+          "cells": [
+            "Tone: atony",
+            "70%",
+            "Soft, boggy, high uterus; blood wells up with clots"
+          ]
+        },
+        {
+          "id": "r-trauma",
+          "cells": [
+            "Trauma: tears, haematoma, rupture, inversion",
+            "20%",
+            "Firm uterus and bright, steady bleeding; or shock with little to see"
+          ]
+        },
+        {
+          "id": "r-tissue",
+          "cells": [
+            "Tissue: retained placenta, lobe, membranes or clot; accreta",
+            "10%",
+            "Placenta undelivered or incomplete; uterus will not stay contracted"
+          ]
+        },
+        {
+          "id": "r-thrombin",
+          "cells": [
+            "Thrombin: abruption, HELLP, amniotic fluid embolism, sepsis, von Willebrand disease",
+            "1%",
+            "Blood does not clot; oozing from drips and wounds"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pph-trap-firm",
+      "title": "Where people go wrong: treating every bleed as atony",
+      "content": [
+        {
+          "text": "A woman who keeps bleeding with a "
+        },
+        {
+          "text": "firm, central uterus",
+          "bold": true
+        },
+        {
+          "text": " has a tear, retained tissue or a clotting problem until shown otherwise. More oxytocin will not help her. Look at the placenta, then the vagina and cervix in good light with an assistant, then ask whether the blood on the floor is clotting. The causes also travel together: a torn cervix and an atonic uterus can share one patient."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pph-risk",
+      "content": [
+        {
+          "text": "Look for risk in the antenatal clinic and again on admission in labour: previous PPH, "
+        },
+        {
+          "text": "anaemia",
+          "bold": true
+        },
+        {
+          "text": ", placenta praevia or a scar under an anterior placenta, twins, polyhydramnios, a baby above 4 kg, fibroids, pre-eclampsia, chorioamnionitis, long or augmented labour, instrumental or emergency caesarean birth, clotting disorders. Grand multiparity is taught as a cause, but its effect is weak once other factors are counted. Plan the birth place, a cannula, a group and save, and iron for those women. But "
+        },
+        {
+          "text": "many bleeds come with no risk factor",
+          "bold": true
+        },
+        {
+          "text": ", so every birth needs the same readiness."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pph-q-firm",
+      "questionId": "q-pph-firm"
+    },
+    {
+      "type": "heading",
+      "id": "h-pph-prevent",
+      "level": 1,
+      "text": "Preventing it: the third stage",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-pph-amtsl",
+      "content": [
+        {
+          "text": "Give every woman a "
+        },
+        {
+          "text": "prophylactic uterotonic within a minute of birth",
+          "bold": true
+        },
+        {
+          "text": ", after checking there is no second baby. This is the one part of active management of the third stage that clearly prevents PPH. Clamp the cord at 1 to 3 minutes unless the baby needs resuscitation. Controlled cord traction, with a hand guarding the uterus above the pubis, is optional and only for a trained attendant once the uterus has contracted; it shortens the third stage slightly. Sustained massage is not recommended for prevention after oxytocin. What is recommended is feeling the fundus often for tone."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pph-prophylaxis",
+      "caption": "Uterotonics for prevention",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "When to choose it"
+      ],
+      "rows": [
+        {
+          "id": "r-oxy",
+          "cells": [
+            "Oxytocin",
+            "10 IU IM; if a cannula is already in, 10 IU IV diluted and given over 1 to 2 minutes",
+            "First choice where quality and the cold chain are sound (2 to 8 degrees C)"
+          ]
+        },
+        {
+          "id": "r-carb",
+          "cells": [
+            "Heat-stable carbetocin",
+            "100 micrograms IM or slow IV, once only",
+            "First choice if the cold chain cannot be trusted; long-acting, for prevention and not for treatment"
+          ]
+        },
+        {
+          "id": "r-miso",
+          "cells": [
+            "Misoprostol",
+            "400 to 600 micrograms by mouth (600 in the Indian programme)",
+            "No injection possible, as in a home birth"
+          ]
+        },
+        {
+          "id": "r-ergo",
+          "cells": [
+            "Ergometrine or methylergometrine, alone or with oxytocin",
+            "0.2 mg IM (or oxytocin 5 IU with ergometrine 0.5 mg)",
+            "Not for routine prevention in the 2025 WHO guideline, though some units still use it; never with hypertension or heart disease"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pph-txa-prev",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "content": [
+        {
+          "text": "Tranexamic acid treats PPH; it is "
+        },
+        {
+          "text": "not a routine preventive",
+          "bold": true
+        },
+        {
+          "text": ". In women with moderate or severe anaemia it did not lower the rate of PPH after vaginal birth (WOMAN-2), and at caesarean it trimmed measured loss without clear benefit in the outcomes that matter to the woman. Correct anaemia before birth instead: an anaemic woman comes to harm at a smaller loss."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pph-q-prophylaxis",
+      "questionId": "q-pph-prophylaxis"
+    },
+    {
+      "type": "pearl",
+      "id": "b-pph-oxytocin-bolus",
+      "content": [
+        {
+          "text": "Oxytocin relaxes vessels as well as squeezing the uterus. A fast undiluted IV push of a large dose can drop the pressure and bring on ischaemia. At caesarean give a "
+        },
+        {
+          "text": "small slow dose (for example 3 to 5 IU over about a minute) and then an infusion",
+          "bold": true
+        },
+        {
+          "text": ". The ICMR workflow says no IV bolus at all."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pph-retained-def",
+      "content": [
+        {
+          "text": "The placenta is retained when it has not delivered "
+        },
+        {
+          "text": "within 30 minutes of an actively managed third stage, or 60 minutes of a physiological one",
+          "bold": true
+        },
+        {
+          "text": " (NICE). It may be trapped behind a closing cervix, attached because the uterus is not contracting, or abnormally adherent. Empty the bladder, repeat oxytocin 10 IU with controlled cord traction, and wait only if she is not bleeding. WHO advises against ergometrine here, because a clamped cervix traps the placenta. If she is bleeding, do not wait: remove it."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-pph-treat",
+      "level": 1,
+      "text": "Treating it: the first-response bundle and the drugs",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-pph-bundle",
+      "content": [
+        {
+          "text": "Call for help and start "
+        },
+        {
+          "text": "everything together within 15 minutes",
+          "bold": true
+        },
+        {
+          "text": ", not one step at a time. The E-MOTIVE trial put a calibrated drape at the bedside and gave midwives one bundle. Severe outcomes (loss of 1000 mL or more, laparotomy for bleeding, or death from bleeding) fell from 4.3% to 1.6%, a "
+        },
+        {
+          "text": "60% relative reduction",
+          "bold": true
+        },
+        {
+          "text": ", with most of the gain coming from finding the bleed and treating it early. The 2025 guideline adopts the bundle."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-pph-motive",
+      "mnemonic": "E-MOTIVE",
+      "expansion": [
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "arly detection with a drape, then "
+        },
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": "assage the uterus, "
+        },
+        {
+          "text": "O",
+          "bold": true
+        },
+        {
+          "text": "xytocic drugs, "
+        },
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "ranexamic acid, "
+        },
+        {
+          "text": "IV",
+          "bold": true
+        },
+        {
+          "text": " fluids, "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "xamination of the genital tract and "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "scalation if the bleeding goes on."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pph-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-help",
+          "text": [
+            {
+              "text": "Call",
+              "bold": true
+            },
+            {
+              "text": ": senior obstetrician, anaesthetist, midwife, blood bank, a runner. One person keeps time and writes."
+            }
+          ]
+        },
+        {
+          "id": "i-massage",
+          "text": [
+            {
+              "text": "Massage",
+              "bold": true
+            },
+            {
+              "text": " the uterus until firm, empty the bladder and expel clots."
+            }
+          ]
+        },
+        {
+          "id": "i-oxy",
+          "text": [
+            {
+              "text": "Oxytocin",
+              "bold": true
+            },
+            {
+              "text": " 10 IU IM or slow IV if not yet given, plus an infusion of 20 IU in 500 mL to 1 L of crystalloid."
+            }
+          ]
+        },
+        {
+          "id": "i-txa",
+          "text": [
+            {
+              "text": "Tranexamic acid",
+              "bold": true
+            },
+            {
+              "text": " 1 g IV over 10 minutes, whatever the cause."
+            }
+          ]
+        },
+        {
+          "id": "i-iv",
+          "text": [
+            {
+              "text": "Two wide-bore cannulas",
+              "bold": true
+            },
+            {
+              "text": " (16 or 14 gauge); blood for count, cross-match, clotting and fibrinogen; warm crystalloid; oxygen; keep her warm."
+            }
+          ]
+        },
+        {
+          "id": "i-exam",
+          "text": [
+            {
+              "text": "Examine",
+              "bold": true
+            },
+            {
+              "text": " placenta, uterus, cervix, vagina and perineum, and repair or remove what you find."
+            }
+          ]
+        },
+        {
+          "id": "i-esc",
+          "text": [
+            {
+              "text": "Escalate",
+              "bold": true
+            },
+            {
+              "text": " if she is still bleeding: second uterotonic at once, theatre alerted, blood ordered."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pph-drugs",
+      "caption": "Uterotonics for treatment",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose and maximum",
+        "Do not give in",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-oxy",
+          "cells": [
+            "Oxytocin",
+            "10 IU IM or slow IV; infusion 5 to 10 IU an hour. ICMR ceiling 100 IU in 24 hours",
+            "Undiluted fast push",
+            "Hypotension; water retention and low sodium with long infusions in dextrose"
+          ]
+        },
+        {
+          "id": "r-ergo",
+          "cells": [
+            "Methylergometrine",
+            "0.2 mg IM or slow IV. ICMR: may repeat after 15 minutes, at most 5 doses (1 mg). ACOG spaces doses 2 to 4 hours apart",
+            "Hypertension, pre-eclampsia, heart or vascular disease",
+            "Vomiting, severe hypertension, coronary spasm"
+          ]
+        },
+        {
+          "id": "r-carbo",
+          "cells": [
+            "Carboprost (15-methyl PGF2 alpha)",
+            "250 micrograms IM (or into the myometrium), every 15 to 90 minutes, at most 8 doses (2 mg)",
+            "Asthma; never IV",
+            "Bronchospasm, diarrhoea, fever, desaturation"
+          ]
+        },
+        {
+          "id": "r-miso",
+          "cells": [
+            "Misoprostol",
+            "800 micrograms sublingual, once (rectal is slower)",
+            "Nothing absolute in an emergency",
+            "Shivering and fever, which can mimic sepsis"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pph-trap-drug",
+      "title": "Where people go wrong: reaching for the drug on the tray",
+      "content": [
+        {
+          "text": "Before the second uterotonic ask two questions: "
+        },
+        {
+          "text": "is she hypertensive, and does she wheeze?",
+          "bold": true
+        },
+        {
+          "text": " High pressure rules out methylergometrine; asthma rules out carboprost. A woman with both gets oxytocin and misoprostol, tranexamic acid, and early mechanical treatment. Do not wait for a drug to fail for an hour: if two uterotonics have not worked in about 15 to 30 minutes, the next step is a hand, a balloon or a theatre."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pph-txa",
+      "content": [
+        {
+          "text": "Tranexamic acid blocks the breakdown of fibrin. In the WOMAN trial it lowered death from bleeding, and all of the gain was in women treated "
+        },
+        {
+          "text": "within 3 hours of birth",
+          "bold": true
+        },
+        {
+          "text": " (1.2% against 1.7%). Give "
+        },
+        {
+          "text": "1 g IV over 10 minutes",
+          "bold": true
+        },
+        {
+          "text": "; give a second 1 g if bleeding goes on after 30 minutes or restarts within 24 hours. Benefit falls by about a tenth for each 15 minutes of delay, and after 3 hours there is none. Give it for tears as well as atony. Avoid it with an active clot or a known seizure disorder unless the bleeding threatens life."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pph-q-asthma",
+      "questionId": "q-pph-asthma"
+    },
+    {
+      "type": "pearl",
+      "id": "b-pph-txa-label",
+      "content": [
+        {
+          "text": "Keep tranexamic acid "
+        },
+        {
+          "text": "away from the spinal tray",
+          "bold": true
+        },
+        {
+          "text": ". Ampoules that look like bupivacaine have been injected into the spinal space by mistake, causing seizures, arrhythmia and death. Store it separately and read the label aloud."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pph-alg",
+      "title": "PPH: from diagnosis to theatre",
+      "nodes": [
+        {
+          "id": "n-start",
+          "text": "Bleeding meets the trigger. Bundle started: massage, oxytocic, tranexamic acid, IV fluids, examination. Is the uterus firm?",
+          "branches": [
+            {
+              "label": "No, soft",
+              "to": "n-atony"
+            },
+            {
+              "label": "Yes, firm",
+              "to": "n-firm"
+            },
+            {
+              "label": "Cannot be felt, or a mass in the vagina",
+              "outcome": "Uterine inversion. Push it back at once; hold uterotonics until it is replaced."
+            }
+          ]
+        },
+        {
+          "id": "n-atony",
+          "text": "Placenta out and complete?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Manual removal in theatre with anaesthesia and a single antibiotic dose. If there is no plane, stop: accreta."
+            },
+            {
+              "label": "Yes",
+              "to": "n-second"
+            }
+          ]
+        },
+        {
+          "id": "n-second",
+          "text": "Second uterotonic chosen by blood pressure and asthma; bimanual compression. Bleeding controlled?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Oxytocin infusion, vitals every 15 minutes, high-dependency care."
+            },
+            {
+              "label": "No, and she can be managed here",
+              "to": "n-balloon"
+            },
+            {
+              "label": "No, and there is no blood or surgeon",
+              "outcome": "Compress the uterus or aorta, fit an anti-shock garment, refer with an escort."
+            }
+          ]
+        },
+        {
+          "id": "n-balloon",
+          "text": "Balloon tamponade as a test. Does the bleeding stop?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Keep it up to 24 hours with the oxytocin infusion; remove by day with staff ready."
+            },
+            {
+              "label": "No",
+              "outcome": "Laparotomy: compression suture, stepwise devascularisation, then hysterectomy without delay. Embolisation only if stable."
+            }
+          ]
+        },
+        {
+          "id": "n-firm",
+          "text": "Is the blood clotting?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Examine under anaesthesia: repair cervical and vaginal tears, look for a haematoma, explore the uterus for retained tissue or rupture."
+            },
+            {
+              "label": "No",
+              "outcome": "Treat coagulopathy: fibrinogen first, then plasma and platelets, while the cause is dealt with."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pph-q-txa",
+      "questionId": "q-pph-txa"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-pph-lesson",
+      "title": "One bleed, the first 30 minutes",
+      "minutes": 5,
+      "reason": "Choosing each action under time pressure, with one contraindication in play, teaches running the bundle together and moving on when it fails; a list does not.",
+      "intro": "Run one postpartum bleed from the drape to the balloon.",
+      "case": [
+        {
+          "text": "A 27-year-old with asthma gives birth vaginally in a district hospital and has 10 IU of oxytocin IM. At 12 minutes the drape reads 350 mL. Pulse 112, BP 104/66. The placenta is out and complete."
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-dx",
+          "prompt": "What do you do at 350 mL?",
+          "hint": "Read the drape and the pulse together.",
+          "why": "At 300 mL or more, one abnormal vital sign makes it PPH. Her pulse is above 100 and her shock index is 1.08.",
+          "options": [
+            {
+              "id": "op-treat",
+              "text": "Diagnose PPH and start the bundle",
+              "right": true
+            },
+            {
+              "id": "op-500",
+              "text": "Watch closely until 500 mL",
+              "why": "That is the old trigger. With an abnormal pulse, waiting costs the minutes in which treatment works best."
+            },
+            {
+              "id": "op-bp",
+              "text": "Reassure: the blood pressure is normal",
+              "why": "Blood pressure falls late in a healthy young woman after birth. The pulse has already moved."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-bundle",
+          "prompt": "Sort each action: now, or not for her.",
+          "hint": "She has asthma and a normal blood pressure.",
+          "why": "The bundle goes in together. Carboprost can close her airways; a balloon and theatre come after first-line treatment, not instead of it.",
+          "bins": [
+            {
+              "id": "bn-now",
+              "label": "Now, together"
+            },
+            {
+              "id": "bn-not",
+              "label": "Not now, or not for her"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-mass",
+              "text": "Massage the uterus and empty the bladder",
+              "bin": "bn-now",
+              "why": "It takes seconds and tells you whether she is atonic."
+            },
+            {
+              "id": "it-txa",
+              "text": "Tranexamic acid 1 g IV over 10 minutes",
+              "bin": "bn-now",
+              "why": "It belongs in the first response, for any cause, within 3 hours of birth."
+            },
+            {
+              "id": "it-oxy",
+              "text": "Oxytocin infusion",
+              "bin": "bn-now",
+              "why": "The treatment dose is still needed after the preventive one."
+            },
+            {
+              "id": "it-ex",
+              "text": "Look for a cervical or vaginal tear",
+              "bin": "bn-now",
+              "why": "Examination is part of the bundle, even when the uterus is soft."
+            },
+            {
+              "id": "it-carbo",
+              "text": "Carboprost 250 micrograms IM",
+              "bin": "bn-not",
+              "why": "She has asthma; carboprost can cause severe bronchospasm."
+            },
+            {
+              "id": "it-hyst",
+              "text": "Straight to hysterectomy",
+              "bin": "bn-not",
+              "why": "First-line treatment controls most atonic bleeds. Hysterectomy is for failure of the steps before it."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-second",
+          "prompt": "Which second uterotonic?",
+          "adds": [
+            {
+              "text": "At 10 minutes: uterus still soft, no tear seen, drape 700 mL, BP 100/62, pulse 120."
+            }
+          ],
+          "hint": "One drug is ruled out by her lungs. Is anything ruled out by her pressure?",
+          "why": "She is not hypertensive and has no heart disease, so methylergometrine is safe and quick.",
+          "options": [
+            {
+              "id": "op-carb2",
+              "text": "Heat-stable carbetocin 100 micrograms",
+              "why": "Carbetocin is for prevention. It works on the same receptor as the oxytocin that is failing."
+            },
+            {
+              "id": "op-ergo",
+              "text": "Methylergometrine 0.2 mg IM",
+              "right": true
+            },
+            {
+              "id": "op-wait",
+              "text": "None: give oxytocin another 30 minutes",
+              "why": "She has lost 350 mL in 10 minutes. Waiting on one drug is how a treatable bleed becomes a hysterectomy."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-next",
+          "prompt": "What next?",
+          "adds": [
+            {
+              "text": "At 25 minutes: misoprostol has been given too. The uterus softens whenever massage stops. Drape 1100 mL. Theatre and blood are available."
+            }
+          ],
+          "hint": "What stops an atonic bleed without opening the abdomen, and shows whether you must?",
+          "why": "All conditions for a balloon are met: atony, other causes looked for, blood and surgery on site. If it does not stop the bleeding within minutes, she needs a laparotomy.",
+          "options": [
+            {
+              "id": "op-ball",
+              "text": "Balloon tamponade in theatre, ready for laparotomy",
+              "right": true
+            },
+            {
+              "id": "op-pack",
+              "text": "Pack the vagina and transfer to the ward",
+              "why": "A vaginal pack alone hides the bleeding; it does not press on the uterine bed."
+            },
+            {
+              "id": "op-embo",
+              "text": "Refer 60 km away for embolisation",
+              "why": "Embolisation is for a stable woman near an interventional suite. She is bleeding and has a theatre here."
+            }
+          ]
+        }
+      ],
+      "fallback": "A woman with asthma has lost 350 mL twelve minutes after birth with a pulse of 112. That is PPH: 300 mL plus an abnormal vital sign. Start the bundle together: massage, oxytocin infusion, tranexamic acid 1 g, IV fluids and an examination for tears. Avoid carboprost because of her asthma. When the uterus stays soft, methylergometrine is safe because she is not hypertensive. After two or three uterotonics fail, put in a uterine balloon in theatre with blood ready. If it does not control the bleeding within minutes, open the abdomen."
+    },
+    {
+      "type": "heading",
+      "id": "h-pph-surgery",
+      "level": 1,
+      "text": "When drugs fail: tamponade, theatre and special causes",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-pph-temporise",
+      "content": [
+        {
+          "text": "Buy time with your hands. "
+        },
+        {
+          "text": "Bimanual compression",
+          "bold": true
+        },
+        {
+          "text": ": a fist in the anterior fornix against a hand on the fundus. "
+        },
+        {
+          "text": "Aortic compression",
+          "bold": true
+        },
+        {
+          "text": ": a fist just above and to the left of the umbilicus, correct when the femoral pulse disappears. A "
+        },
+        {
+          "text": "non-pneumatic anti-shock garment",
+          "bold": true
+        },
+        {
+          "text": ", fitted from the ankles upwards, returns blood to the heart during transfer; take it off from the ankles up too, slowly, only when she is stable and with fluids running."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pph-balloon",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "balloon",
+          "bold": true
+        },
+        {
+          "text": " (a purpose-made one, or a condom tied on a catheter) is filled with warm saline until the bleeding stops, commonly 250 to 500 mL, and stays for up to 24 hours. If the bleeding stops it was the treatment; if it goes on, it was the test that sends her to laparotomy. The 2025 guideline limits it to atony, after the bundle, with other causes looked for, and only where trained staff, monitoring, blood and surgery are at hand. In a trial that introduced condom balloons into district hospitals, outcomes did not improve. A vacuum device, which makes the uterus clamp down instead of stretching it, is an alternative where available."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pph-ops",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "caption": "Surgical steps, in the usual order",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "What it does",
+        "Know before you do it"
+      ],
+      "rows": [
+        {
+          "id": "r-blynch",
+          "cells": [
+            "Compression suture (B-Lynch, or Hayman without opening the uterus)",
+            "Braces the uterus so the walls press together",
+            [
+              {
+                "text": "Works for atony that "
+              },
+              {
+                "text": "stops when you compress the uterus by hand",
+                "bold": true
+              },
+              {
+                "text": ". Risks: necrosis, adhesions in the cavity"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cho",
+          "cells": [
+            "Square (Cho) sutures",
+            "Close down a bleeding placental bed",
+            "More cavity adhesions; blood can be trapped"
+          ]
+        },
+        {
+          "id": "r-uterine",
+          "cells": [
+            "Uterine artery ligation (O’Leary), then the utero-ovarian vessels",
+            "Cuts most of the uterine flow",
+            "Take 2 cm of myometrium, below the usual incision level; push the bladder down. The ureter is lateral and below"
+          ]
+        },
+        {
+          "id": "r-iliac",
+          "cells": [
+            "Internal iliac artery ligation",
+            "Drops the pulse pressure in the pelvis so clot can form",
+            [
+              {
+                "text": "Tie the "
+              },
+              {
+                "text": "anterior division",
+                "bold": true
+              },
+              {
+                "text": ", beyond the posterior branch. Protect the ureter and the iliac veins. Works in roughly half"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-embo",
+          "cells": [
+            "Uterine artery embolisation",
+            "Blocks the bleeding vessel and keeps the uterus",
+            "Stable patient, suite on site"
+          ]
+        },
+        {
+          "id": "r-hyst",
+          "cells": [
+            "Peripartum hysterectomy",
+            "Ends uterine bleeding",
+            [
+              {
+                "text": "Subtotal is quicker; "
+              },
+              {
+                "text": "total if the cervix or lower segment is bleeding",
+                "bold": true
+              },
+              {
+                "text": " (praevia, accreta)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pph-blynch-image",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "kind": "photo",
+      "asset": {
+        "sha256": "c9c6b94f460bbffdd475b1efc44591406f689b7156b76e195980d0570268a9c4",
+        "width": 750,
+        "height": 350
+      },
+      "alt": "Laparotomy view of a uterus held up by gloved hands: suture lines run over the surface and dent the pink, mottled uterine wall into separate bulges.",
+      "caption": "A B-Lynch suture in place. The threads dent the uterus because they hold the front and back walls pressed together. In this patient the uterus stayed soft and artery ligation followed: watch for bleeding before you close.",
+      "source": {
+        "origin": "open-licence",
+        "title": "B-Lynch compression suture on an atonic uterus (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11534795/",
+        "licence": "cc-by-4.0",
+        "credit": "Operative photo: Cureus 2024;16(10):e70908, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-pph-q-balloon",
+      "questionId": "q-pph-balloon"
+    },
+    {
+      "type": "text",
+      "id": "b-pph-hyst",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "content": [
+        {
+          "text": "Decide on hysterectomy "
+        },
+        {
+          "text": "early, with a second consultant if one is near",
+          "bold": true
+        },
+        {
+          "text": ", while she still has clotting factors. The common error is doing it late. At operation: clamp, cut and drop the pedicles fast, tie them twice because they are swollen, stay on the uterus to spare the ureter, take the bladder down sharply if there is a scar, and keep the ovaries. Check both ureters and the bladder before closing. Leave a drain if she is oozing."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pph-trauma",
+      "content": [
+        {
+          "text": "Suture a "
+        },
+        {
+          "text": "cervical tear",
+          "bold": true
+        },
+        {
+          "text": " that bleeds or runs beyond about 2 cm, with the first stitch above its top end, because the vessel pulls back. A "
+        },
+        {
+          "text": "vulval or vaginal haematoma",
+          "bold": true
+        },
+        {
+          "text": " shows as severe perineal or rectal pain, a tense swelling, or shock without visible bleeding. Watch a small stable one; open, drain and pack one that is large or growing. A haematoma above the levator muscle can track up behind the peritoneum: think of it, or of "
+        },
+        {
+          "text": "uterine rupture",
+          "bold": true
+        },
+        {
+          "text": ", when the collapse is worse than the loss."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pph-manual",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "content": [
+        {
+          "text": "Manual removal of the placenta",
+          "bold": true
+        },
+        {
+          "text": ": anaesthesia, two cannulas and cross-matched blood, one prophylactic antibiotic dose. Follow the cord into the uterus with one hand and steady the fundus with the other. Find the edge and separate with the side of the fingers in a sawing movement, then remove it in one piece. Re-explore the cavity, start an oxytocin infusion and check the placenta. "
+        },
+        {
+          "text": "If no plane can be found, stop",
+          "bold": true
+        },
+        {
+          "text": ": this is accreta, and tearing at it starts a torrent."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pph-inversion",
+      "content": [
+        {
+          "text": "Uterine inversion",
+          "bold": true
+        },
+        {
+          "text": ": the fundus turns inside out, often when the cord is pulled on a relaxed uterus with a fundal placenta. Look for sudden pain, a mass in the vagina and no fundus above the pubis. Shock may be out of proportion and the pulse slow, from traction on the peritoneum, though real blood loss is usual. Leave an attached placenta alone, stop oxytocics and "
+        },
+        {
+          "text": "push the fundus back at once",
+          "bold": true
+        },
+        {
+          "text": " with the palm, along the axis of the vagina."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pph-inversion-steps",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "style": "number",
+      "items": [
+        {
+          "id": "i-relax",
+          "text": "Ring too tight? Relax the uterus: terbutaline 0.25 mg SC, glyceryl trinitrate 50 to 100 micrograms IV, or magnesium sulphate; or general anaesthesia with a volatile agent. Nitrate drops the pressure."
+        },
+        {
+          "id": "i-hydro",
+          "text": "Hydrostatic replacement (O’Sullivan): exclude rupture, seal the vagina and run in 2 L or more of warm saline."
+        },
+        {
+          "id": "i-lap",
+          "text": "Laparotomy: pull the fundus up through the ring with clamps on the round ligaments (Huntington), or cut the ring at the back (Haultain)."
+        },
+        {
+          "id": "i-after",
+          "text": "Once it is back: keep the hand in, give the uterotonic, then remove the placenta. A balloon can prevent recurrence."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pph-q-inversion",
+      "questionId": "q-pph-inversion"
+    },
+    {
+      "type": "text",
+      "id": "b-pph-secondary",
+      "content": [
+        {
+          "text": "Secondary PPH",
+          "bold": true
+        },
+        {
+          "text": " is mostly infection, retained tissue or a placental bed that has not shrunk back. Rarer causes are a pseudoaneurysm after caesarean, von Willebrand disease and trophoblastic disease. Give antibiotics that cover anaerobes, and a uterotonic; do an ultrasound, remembering that clot in the cavity is common in normal women. Evacuate only for heavy bleeding or clear retained tissue, by a senior, with suction and ultrasound: a soft infected uterus perforates easily."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pph-india",
+      "content": [
+        {
+          "text": "Practice points in India. "
+        },
+        {
+          "text": "The numbers",
+          "bold": true
+        },
+        {
+          "text": ": the ICMR workflow still defines PPH as above 500 mL or any loss that disturbs the vital signs, which leads to the same early action. "
+        },
+        {
+          "text": "Oxytocin",
+          "bold": true
+        },
+        {
+          "text": " 10 IU IM is the programme drug and misoprostol 600 micrograms by mouth covers births without a skilled attendant. "
+        },
+        {
+          "text": "Refer",
+          "bold": true
+        },
+        {
+          "text": " when the pulse passes 120, systolic falls below 100, SpO2 is below 95%, the shock index exceeds 1 or consciousness is failing, and always if blood or surgery is not available. Send her with oxytocin running, the balloon or manual compression kept on, an anti-shock garment if there is one, a trained escort and a phone call ahead. Free transport and blood are entitlements under JSSK."
+        }
+      ],
+      "sources": [
+        "ICMR Standard Treatment Workflow: postpartum haemorrhage (updated)",
+        "MoHFW guidance note on prevention and management of PPH",
+        "Janani Shishu Suraksha Karyakram (JSSK)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-pph-q-surgery",
+      "questionId": "q-pph-surgery"
+    },
+    {
+      "type": "summary",
+      "id": "b-pph-summary",
+      "points": [
+        {
+          "id": "p-trigger",
+          "text": "Treat at 300 mL with an abnormal vital sign, or at 500 mL. Measure with a drape."
+        },
+        {
+          "id": "p-prevent",
+          "text": "Oxytocin 10 IU within a minute of every birth; heat-stable carbetocin 100 micrograms where the cold chain fails."
+        },
+        {
+          "id": "p-bundle",
+          "text": "Massage, oxytocic, tranexamic acid, IV fluids, examination: all within 15 minutes, then escalate."
+        },
+        {
+          "id": "p-txa",
+          "text": "Tranexamic acid 1 g IV within 3 hours of birth; repeat once."
+        },
+        {
+          "id": "p-contra",
+          "text": "No methylergometrine in hypertension. No carboprost in asthma."
+        },
+        {
+          "id": "p-firm",
+          "text": "Firm uterus and still bleeding: tear, tissue or clotting."
+        },
+        {
+          "id": "p-surg",
+          "text": "Balloon as treatment and test; then compression suture, devascularisation, hysterectomy. Do not leave it late."
+        },
+        {
+          "id": "p-inv",
+          "text": "Inversion: replace first, uterotonic and placenta after."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pph-trigger",
+      "stem": "Thirty minutes after a vaginal birth the calibrated drape holds 340 mL. Pulse 108, BP 106/70, uterus moderately firm. What is the right step under the 2025 WHO, FIGO and ICM guideline?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Record it as normal loss and recheck in an hour"
+        },
+        {
+          "key": "B",
+          "text": "Start the treatment bundle when the drape reaches 500 mL"
+        },
+        {
+          "key": "C",
+          "text": "Diagnose PPH and start the treatment bundle now"
+        },
+        {
+          "key": "D",
+          "text": "Send clotting tests and treat if they are abnormal"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Under 500 mL was normal for decades, and her pressure is fine.",
+          "B": "500 mL is the number everyone learned, and it is still one of the two triggers.",
+          "D": "Tests feel careful, but they take longer than she can afford and do not define PPH."
+        },
+        "whyRight": [
+          {
+            "text": "At "
+          },
+          {
+            "text": "300 mL or more with any abnormal vital sign",
+            "bold": true
+          },
+          {
+            "text": " treatment starts. Her pulse is above 100. The lower trigger finds women on the way to a severe bleed while simple treatment still works."
+          }
+        ],
+        "memoryCues": [
+          "300 with a sign, 500 without."
+        ],
+        "allOptions": {
+          "A": "Loss under 500 mL is not normal when a vital sign is abnormal.",
+          "B": "500 mL applies when all vital signs are normal.",
+          "C": "Correct: 300 mL or more with a pulse above 100.",
+          "D": "Send blood as part of the bundle, not before it."
+        },
+        "references": [
+          {
+            "source": "WHO/FIGO/ICM consolidated guidelines on postpartum haemorrhage (2025)"
+          },
+          {
+            "source": "E-MOTIVE trial, N Engl J Med 2023"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pph",
+        "definition"
+      ],
+      "teaches": [
+        "b-pph-def"
+      ]
+    },
+    {
+      "id": "q-pph-firm",
+      "stem": "After a forceps birth a woman bleeds steadily, bright red. The placenta is complete, the uterus is firm at the umbilicus and the blood on the sheet is clotting. What comes next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Examine the cervix and vagina in good light and repair"
+        },
+        {
+          "key": "B",
+          "text": "Carboprost 250 micrograms IM"
+        },
+        {
+          "key": "C",
+          "text": "Uterine balloon tamponade"
+        },
+        {
+          "key": "D",
+          "text": "Fresh frozen plasma 4 units"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Atony causes most PPH, so another uterotonic is the reflex.",
+          "C": "The balloon is the step everyone remembers after drugs, but it presses on the uterine cavity, not a torn cervix.",
+          "D": "Ongoing loss makes you think of clotting, but her blood is clotting."
+        },
+        "whyRight": [
+          {
+            "text": "The four Ts are worked through at the bedside. "
+          },
+          {
+            "text": "Tone",
+            "bold": true
+          },
+          {
+            "text": " is good, "
+          },
+          {
+            "text": "tissue",
+            "bold": true
+          },
+          {
+            "text": " is out, "
+          },
+          {
+            "text": "thrombin",
+            "bold": true
+          },
+          {
+            "text": " is working: that leaves "
+          },
+          {
+            "text": "trauma",
+            "bold": true
+          },
+          {
+            "text": ", and an instrumental birth makes it likely."
+          }
+        ],
+        "memoryCues": [
+          "Firm and bleeding: go looking for a tear."
+        ],
+        "allOptions": {
+          "A": "Correct: firm uterus, complete placenta, clotting blood means trauma.",
+          "B": "A firm uterus does not need another uterotonic.",
+          "C": "For atony, after other causes are excluded.",
+          "D": "No evidence of coagulopathy yet."
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 52: postpartum haemorrhage (2016)"
+          },
+          {
+            "source": "Williams Obstetrics 26e, Postpartum Hemorrhage (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pph",
+        "trauma"
+      ],
+      "teaches": [
+        "b-pph-fourt",
+        "b-pph-trap-firm"
+      ]
+    },
+    {
+      "id": "q-pph-prophylaxis",
+      "stem": "A health centre loses power for hours each day and its oxytocin is stored at room temperature. Staff can give injections. What is the best drug to prevent PPH there?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Double the oxytocin dose to 20 IU IM"
+        },
+        {
+          "key": "B",
+          "text": "Misoprostol 600 micrograms by mouth"
+        },
+        {
+          "key": "C",
+          "text": "Tranexamic acid 1 g IV"
+        },
+        {
+          "key": "D",
+          "text": "Heat-stable carbetocin 100 micrograms IM"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It seems to make up for lost potency, but nobody knows how much potency is left.",
+          "B": "It is heat stable and easy, and right when nobody can inject. Here somebody can.",
+          "C": "It is a lifesaving PPH drug, but for treatment."
+        },
+        "whyRight": [
+          {
+            "text": "Oxytocin loses strength in the heat. "
+          },
+          {
+            "text": "Heat-stable carbetocin",
+            "bold": true
+          },
+          {
+            "text": " works as well for prevention and needs no refrigeration, so it is preferred where the cold chain cannot be trusted. Misoprostol is for places where no injection can be given."
+          }
+        ],
+        "memoryCues": [
+          "Fridge: oxytocin. No fridge: carbetocin. No needle: misoprostol."
+        ],
+        "allOptions": {
+          "A": "A guess at an unknown dose.",
+          "B": "For settings with no injectable option.",
+          "C": "Not a preventive uterotonic.",
+          "D": "Correct: injectable, single dose, needs no fridge."
+        },
+        "references": [
+          {
+            "source": "WHO/FIGO/ICM consolidated guidelines on postpartum haemorrhage (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pph",
+        "prevention"
+      ],
+      "teaches": [
+        "b-pph-prophylaxis"
+      ]
+    },
+    {
+      "id": "q-pph-asthma",
+      "stem": "A woman with pre-eclampsia and asthma has atonic PPH. Oxytocin infusion and tranexamic acid are running and the uterus is still soft. BP 158/100. Which drug is safest to add?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Methylergometrine 0.2 mg IM"
+        },
+        {
+          "key": "B",
+          "text": "Misoprostol 800 micrograms sublingual"
+        },
+        {
+          "key": "C",
+          "text": "Carboprost 250 micrograms IM"
+        },
+        {
+          "key": "D",
+          "text": "Carbetocin 100 micrograms IV"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is fast and strong, and right for many women, but not with this pressure.",
+          "C": "You correctly avoided methylergometrine and moved to the next drug. Her asthma blocks it.",
+          "D": "It sounds stronger than oxytocin but acts at the same receptor and is for prevention."
+        },
+        "whyRight": [
+          {
+            "text": "Hypertension rules out "
+          },
+          {
+            "text": "methylergometrine",
+            "bold": true
+          },
+          {
+            "text": " and asthma rules out "
+          },
+          {
+            "text": "carboprost",
+            "bold": true
+          },
+          {
+            "text": ". Misoprostol is left. It works slowly, so prepare a balloon at the same time."
+          }
+        ],
+        "memoryCues": [
+          "Ergot: pressure. Carboprost: lungs. Misoprostol: shivers."
+        ],
+        "allOptions": {
+          "A": "Can cause a hypertensive crisis or stroke.",
+          "B": "Correct: neither hypertension nor asthma rules it out.",
+          "C": "Can cause severe bronchospasm.",
+          "D": "Adds little to failing oxytocin."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 183: postpartum hemorrhage (2017)"
+          },
+          {
+            "source": "ICMR Standard Treatment Workflow: postpartum haemorrhage (updated)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pph",
+        "uterotonics"
+      ],
+      "teaches": [
+        "b-pph-drugs",
+        "b-pph-trap-drug"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Two questions first",
+          "body": [
+            {
+              "text": "Ask about "
+            },
+            {
+              "text": "blood pressure",
+              "bold": true
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "asthma",
+              "bold": true
+            },
+            {
+              "text": " before the second drug."
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "title": "Which drug is blocked",
+          "body": "Hypertension or heart disease blocks methylergometrine. Asthma blocks carboprost. Neither blocks misoprostol."
+        },
+        {
+          "kind": "recap",
+          "title": "If both apply",
+          "body": "Oxytocin, misoprostol, tranexamic acid, and an early balloon."
+        }
+      ]
+    },
+    {
+      "id": "q-pph-txa",
+      "stem": "A woman is referred bleeding 5 hours after a home birth. The uterus is atonic. The resident asks whether to give tranexamic acid. What does the evidence support?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give 2 g because she is late"
+        },
+        {
+          "key": "B",
+          "text": "Give 1 g now; timing does not matter"
+        },
+        {
+          "key": "C",
+          "text": "It is too late for benefit; put the effort into atony, blood and theatre"
+        },
+        {
+          "key": "D",
+          "text": "Withhold it because it works only for tears"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More drug for more delay seems logical, but the dose is fixed and the window has closed.",
+          "B": "The drug is famous for saving lives, but the gain came only from early treatment.",
+          "D": "Trauma trials made it known, but it lowers bleeding death in atony too."
+        },
+        "whyRight": [
+          {
+            "text": "In the WOMAN trial tranexamic acid reduced death from bleeding only when given "
+          },
+          {
+            "text": "within 3 hours of birth",
+            "bold": true
+          },
+          {
+            "text": ". After that there was no benefit."
+          }
+        ],
+        "memoryCues": [
+          "One gram, ten minutes, three hours."
+        ],
+        "allOptions": {
+          "A": "No trial supports a larger late dose.",
+          "B": "The WOMAN trial showed no benefit after 3 hours.",
+          "C": "Correct: the window is 3 hours from birth.",
+          "D": "It works whatever the cause, if early."
+        },
+        "references": [
+          {
+            "source": "WOMAN trial, Lancet 2017"
+          },
+          {
+            "source": "WHO/FIGO/ICM consolidated guidelines on postpartum haemorrhage (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pph",
+        "tranexamic acid"
+      ],
+      "teaches": [
+        "b-pph-txa"
+      ]
+    },
+    {
+      "id": "q-pph-balloon",
+      "stem": "A balloon is filled with 400 mL for atonic PPH in a hospital with a theatre and blood. After 10 minutes blood is still running freely past it. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Leave it for 24 hours and give a second gram of tranexamic acid"
+        },
+        {
+          "key": "B",
+          "text": "Laparotomy without delay"
+        },
+        {
+          "key": "C",
+          "text": "Double the volume and wait another hour"
+        },
+        {
+          "key": "D",
+          "text": "Remove it and restart uterine massage"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A placed balloon feels like a completed treatment, and 24 hours is the usual stay when it works.",
+          "C": "Underfilling is a real cause of failure, but this one has reached a usual volume and time matters more.",
+          "D": "Massage is first aid that has already failed."
+        },
+        "whyRight": [
+          {
+            "text": "The balloon is a "
+          },
+          {
+            "text": "test as well as a treatment",
+            "bold": true
+          },
+          {
+            "text": ". If it does not control the bleeding in minutes, go to laparotomy: compression suture, devascularisation, or hysterectomy."
+          }
+        ],
+        "memoryCues": [
+          "Balloon stops it: keep it. Balloon does not: open."
+        ],
+        "allOptions": {
+          "A": "It has failed: this only hides the delay.",
+          "B": "Correct: a failed tamponade test means surgery.",
+          "C": "A brief position check is fair; an hour is not.",
+          "D": "A step backwards."
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 52: postpartum haemorrhage (2016)"
+          },
+          {
+            "source": "WHO/FIGO/ICM consolidated guidelines on postpartum haemorrhage (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pph",
+        "tamponade"
+      ],
+      "teaches": [
+        "b-pph-balloon"
+      ]
+    },
+    {
+      "id": "q-pph-inversion",
+      "stem": "Straight after cord traction a woman screams and collapses: BP 70/40, pulse 54. A red mass fills the vagina with the placenta attached, and no fundus is felt. What is the first manoeuvre?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Peel off the placenta, then replace the uterus"
+        },
+        {
+          "key": "B",
+          "text": "Oxytocin 10 IU IV to make the uterus contract"
+        },
+        {
+          "key": "C",
+          "text": "Atropine and wait for the pressure to recover"
+        },
+        {
+          "key": "D",
+          "text": "Push the fundus back through the cervix by hand now"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A smaller mass seems easier to push, but the opened placental bed then bleeds hard.",
+          "B": "Collapse after birth triggers the PPH reflex. Here it tightens the ring and traps the fundus.",
+          "C": "The slow pulse looks like a vagal faint, and it is partly that, but the traction goes on until the uterus is back."
+        },
+        "whyRight": [
+          {
+            "text": "Call for help, resuscitate, and "
+          },
+          {
+            "text": "replace the uterus at once",
+            "bold": true
+          },
+          {
+            "text": " before the cervical ring tightens. Then uterotonic, then placenta. If the ring is tight, relax it with terbutaline, glyceryl trinitrate or an anaesthetic."
+          }
+        ],
+        "memoryCues": [
+          "Uterus back, then drug, then placenta."
+        ],
+        "allOptions": {
+          "A": "Leave it attached until the uterus is back.",
+          "B": "Only after replacement.",
+          "C": "Resuscitate while replacing, not instead.",
+          "D": "Correct: immediate replacement treats both shock and bleeding."
+        },
+        "references": [
+          {
+            "source": "Williams Obstetrics 26e, Postpartum Hemorrhage (background reading)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "pph",
+        "inversion"
+      ],
+      "teaches": [
+        "b-pph-inversion"
+      ]
+    },
+    {
+      "id": "q-pph-surgery",
+      "stem": "At caesarean for a long labour the uterus stays atonic after all uterotonics. Squeezing it between two hands stops the bleeding, and it restarts on release. She is stable and hopes for more children. What is the most suitable step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "B-Lynch compression suture"
+        },
+        {
+          "key": "B",
+          "text": "Total hysterectomy at once"
+        },
+        {
+          "key": "C",
+          "text": "Close the abdomen and use a balloon on the ward"
+        },
+        {
+          "key": "D",
+          "text": "Internal iliac artery ligation first"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is definitive, and right if she is unstable, but a quick step that saves the uterus is likely to work.",
+          "C": "A balloon can work, but closing over active atonic bleeding is unsafe.",
+          "D": "It keeps the uterus, but it takes time and skill and works in about half."
+        },
+        "whyRight": [
+          {
+            "text": "If "
+          },
+          {
+            "text": "manual compression controls the bleeding, a compression suture should too",
+            "bold": true
+          },
+          {
+            "text": ". It takes minutes with the abdomen already open."
+          }
+        ],
+        "memoryCues": [
+          "Squeeze test positive: brace it."
+        ],
+        "allOptions": {
+          "A": "Correct: the hand test predicts that it will work.",
+          "B": "Next if the suture fails.",
+          "C": "Control bleeding before closing.",
+          "D": "Kept for later, by a trained surgeon."
+        },
+        "references": [
+          {
+            "source": "RCOG Green-top Guideline 52: postpartum haemorrhage (2016)"
+          },
+          {
+            "source": "Williams Obstetrics 26e, Postpartum Hemorrhage (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pph",
+        "surgery"
+      ],
+      "teaches": [
+        "b-pph-ops"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pph-trigger",
+      "front": "When does the 2025 WHO, FIGO, ICM guideline start PPH treatment after vaginal birth?",
+      "back": "300 mL with any abnormal vital sign, or 500 mL without one.",
+      "sourceBlockId": "b-pph-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pph-rcog",
+      "front": "RCOG: minor and major PPH?",
+      "back": "Minor 500 to 1000 mL; major above 1000 mL, severe above 2000 mL.",
+      "sourceBlockId": "b-pph-defs",
+      "kind": "manual",
+      "sourcePart": "r-rcog"
+    },
+    {
+      "id": "c-pph-fourt",
+      "front": "The four Ts and their rough shares?",
+      "back": "Tone 70%, trauma 20%, tissue 10%, thrombin 1%.",
+      "sourceBlockId": "b-pph-fourt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pph-oxy",
+      "front": "Oxytocin dose to prevent PPH?",
+      "back": "10 IU IM or slow IV within a minute of birth.",
+      "sourceBlockId": "b-pph-prophylaxis",
+      "kind": "manual",
+      "sourcePart": "r-oxy"
+    },
+    {
+      "id": "c-pph-carbeto",
+      "front": "Heat-stable carbetocin: dose and place?",
+      "back": "100 micrograms IM or slow IV, once. Prevention where the cold chain is unreliable.",
+      "sourceBlockId": "b-pph-prophylaxis",
+      "kind": "manual",
+      "sourcePart": "r-carb"
+    },
+    {
+      "id": "c-pph-retained",
+      "front": "When is a placenta retained?",
+      "back": "30 minutes after active management; 60 minutes after a physiological third stage. Bleeding: do not wait.",
+      "sourceBlockId": "b-pph-retained-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pph-emotive",
+      "front": "What did the E-MOTIVE bundle achieve?",
+      "back": "Severe PPH outcomes down 60% (4.3% to 1.6%).",
+      "sourceBlockId": "b-pph-bundle",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pph-ergo",
+      "front": "Methylergometrine: dose and who must not have it?",
+      "back": "0.2 mg IM. Not in hypertension, pre-eclampsia or heart disease.",
+      "sourceBlockId": "b-pph-drugs",
+      "kind": "manual",
+      "sourcePart": "r-ergo"
+    },
+    {
+      "id": "c-pph-carbo",
+      "front": "Carboprost: dose, maximum, contraindication?",
+      "back": "250 micrograms IM every 15 to 90 minutes, at most 2 mg. Not in asthma; never IV.",
+      "sourceBlockId": "b-pph-drugs",
+      "kind": "manual",
+      "sourcePart": "r-carbo"
+    },
+    {
+      "id": "c-pph-miso",
+      "front": "Misoprostol to treat PPH?",
+      "back": "800 micrograms sublingual, once.",
+      "sourceBlockId": "b-pph-drugs",
+      "kind": "manual",
+      "sourcePart": "r-miso"
+    },
+    {
+      "id": "c-pph-txa",
+      "front": "Tranexamic acid in PPH?",
+      "back": "1 g IV over 10 minutes within 3 hours of birth; second 1 g if still bleeding at 30 minutes or it restarts within 24 hours.",
+      "sourceBlockId": "b-pph-txa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pph-balloon",
+      "front": "What does a failed balloon tell you?",
+      "back": "Go to laparotomy. It is a test as well as a treatment.",
+      "sourceBlockId": "b-pph-balloon",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pph-blynch",
+      "front": "When will a B-Lynch suture work?",
+      "back": "When squeezing the uterus by hand stops the bleeding.",
+      "sourceBlockId": "b-pph-ops",
+      "kind": "manual",
+      "sourcePart": "r-blynch"
+    },
+    {
+      "id": "c-pph-iliac",
+      "front": "Internal iliac ligation: which part?",
+      "back": "The anterior division, beyond the posterior branch.",
+      "sourceBlockId": "b-pph-ops",
+      "kind": "manual",
+      "sourcePart": "r-iliac"
+    },
+    {
+      "id": "c-pph-inversion",
+      "front": "Uterine inversion: order of actions?",
+      "back": "Replace the uterus, then uterotonic, then remove the placenta.",
+      "sourceBlockId": "b-pph-inversion",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pph-refer",
+      "front": "ICMR signs to refer in PPH?",
+      "back": "Pulse above 120, systolic below 100, SpO2 below 95%, shock index above 1, failing consciousness, or no blood or surgery.",
+      "sourceBlockId": "b-pph-india",
+      "kind": "manual"
+    }
+  ]
+}

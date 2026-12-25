@@ -1,0 +1,1875 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "gb-stones-cholecystitis-bdi",
+    "title": "Gallstone disease, safe cholecystectomy and bile duct injury",
+    "book": "bailey-love-28e",
+    "chapter": 71,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Cholelithiasis",
+      "Lap chole",
+      "Critical view of safety",
+      "CVS cholecystectomy",
+      "Strasberg classification",
+      "BDI",
+      "Choledocholithiasis",
+      "Acute cholangitis",
+      "Subtotal cholecystectomy",
+      "Mirizzi syndrome",
+      "Hepaticojejunostomy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Tokyo Guidelines 2018 (TG18): acute cholecystitis and cholangitis",
+      "WSES guidelines on acute calculous cholecystitis (2020)",
+      "WSES guidelines on bile duct injury during cholecystectomy (2020)",
+      "SAGES Safe Cholecystectomy Program and multi-society consensus on prevention of bile duct injury (2020)",
+      "ASGE guideline on choledocholithiasis (2019)",
+      "ESGE guidelines: common bile duct stones (2019) and ERCP-related adverse events (2020)",
+      "CHOCOLATE trial (BMJ 2018)",
+      "ESGAR/EAES/EFISDS/ESGE joint guideline: gall bladder polyps (2022)",
+      "ICMR Standard Treatment Workflow: Gall stone disease",
+      "ICMR consensus document on gall bladder cancer"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T14:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-gb-grade",
+    "q-gb-cvs"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-gb-stones",
+      "level": 1,
+      "text": "Anatomy, stones and who needs surgery",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-gb-anatomy",
+      "content": [
+        {
+          "text": "The operation lives in one small space. The "
+        },
+        {
+          "text": "hepatocystic triangle",
+          "bold": true
+        },
+        {
+          "text": " is bounded by the cystic duct and gall bladder neck, the common hepatic duct and the under-surface of the liver. (Calot described a smaller triangle whose upper side was the cystic artery itself.) The cystic artery usually arises from the right hepatic artery and crosses this space, with the cystic lymph node lying close to it. Three variants cause trouble: a right hepatic artery that loops up against the gall bladder neck ("
+        },
+        {
+          "text": "Moynihan's hump",
+          "bold": true
+        },
+        {
+          "text": "), a cystic duct that runs parallel to the common hepatic duct before joining it low, and a low-lying "
+        },
+        {
+          "text": "right sectoral duct",
+          "bold": true
+        },
+        {
+          "text": " that enters near or into the cystic duct. "
+        },
+        {
+          "text": "Rouviere's sulcus",
+          "bold": true
+        },
+        {
+          "text": ", a cleft in the liver to the right of the hilum, marks the plane of the right portal pedicle: stay above it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gb-types",
+      "content": [
+        {
+          "text": "Cholesterol stones",
+          "bold": true
+        },
+        {
+          "text": " form when bile holds more cholesterol than it can dissolve and the gall bladder empties poorly: obesity, rapid weight loss, pregnancy, oestrogen, ileal disease or long parenteral nutrition. "
+        },
+        {
+          "text": "Black pigment stones",
+          "bold": true
+        },
+        {
+          "text": " come from haemolysis and cirrhosis. "
+        },
+        {
+          "text": "Brown pigment stones",
+          "bold": true
+        },
+        {
+          "text": " form in infected, stagnant bile, so they are often made in the duct itself."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gb-presentations",
+      "caption": "Where the stone sits decides what the patient has",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "What is happening",
+        "How it shows"
+      ],
+      "rows": [
+        {
+          "id": "r-colic",
+          "cells": [
+            "Biliary colic",
+            "A stone blocks the cystic duct for a while, then falls back",
+            "Steady epigastric or right upper quadrant pain for 30 minutes to a few hours, often after food, then full relief. No fever, normal white count"
+          ]
+        },
+        {
+          "id": "r-acute",
+          "cells": [
+            "Acute cholecystitis",
+            "The stone stays impacted; chemical inflammation, then infection",
+            "Pain beyond about 6 hours, fever, local tenderness, Murphy's sign"
+          ]
+        },
+        {
+          "id": "r-mucocele",
+          "cells": [
+            "Mucocele and empyema",
+            "A blocked gall bladder fills with mucus, or with pus",
+            "A smooth palpable mass, not very tender in mucocele; toxic and tender in empyema"
+          ]
+        },
+        {
+          "id": "r-mirizzi",
+          "cells": [
+            "Mirizzi syndrome",
+            "A stone in Hartmann's pouch or the cystic duct presses on, or erodes into, the common hepatic duct",
+            "Jaundice with a dilated duct above and a normal duct below. High risk of duct injury at surgery"
+          ]
+        },
+        {
+          "id": "r-cbd",
+          "cells": [
+            "Common bile duct stone",
+            "A stone passes into the duct",
+            "Jaundice, cholangitis or acute pancreatitis; may be silent"
+          ]
+        },
+        {
+          "id": "r-ileus",
+          "cells": [
+            "Gallstone ileus",
+            "A large stone erodes into the duodenum and lodges, usually in the terminal ileum",
+            "Small bowel obstruction in an older patient; air in the biliary tree and an ectopic stone on CT (Rigler's triad). Remove the stone through an enterotomy; the fistula is usually left alone at that operation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gb-workup",
+      "content": [
+        {
+          "text": "Transabdominal ultrasound",
+          "bold": true
+        },
+        {
+          "text": " is the first test: a mobile echo with an acoustic shadow. Ask for the wall thickness, pericholecystic fluid, the common bile duct diameter and the liver. Send liver function tests, a full blood count and amylase or lipase with every attack. Most cholesterol stones do not show on a plain film, and CT misses many of them. A HIDA scan that never fills the gall bladder confirms cystic duct obstruction when ultrasound is equivocal. Before an elective operation, a dilated duct, raised bilirubin or raised alkaline phosphatase means the duct needs imaging first."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gb-silent",
+      "content": [
+        {
+          "text": "Silent stones are usually left alone",
+          "bold": true
+        },
+        {
+          "text": ": only about 1 to 2% a year start to cause trouble. Offer cholecystectomy without symptoms for a polyp of 10 mm or more, a polyp of 6 to 9 mm with a risk factor (age over 60, primary sclerosing cholangitis, Asian ethnicity, or a sessile shape; European joint guideline 2022), a gall bladder wall suspicious for cancer or a porcelain gall bladder, and consider it for a stone over 3 cm, chronic haemolysis such as sickle cell disease, or an anomalous pancreaticobiliary junction. Diabetes alone is not a reason in most guidelines."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gb-q-mirizzi",
+      "questionId": "q-gb-mirizzi"
+    },
+    {
+      "type": "text",
+      "id": "b-gb-colic-rx",
+      "content": [
+        {
+          "text": "For an attack of colic, give diclofenac 75 mg IM (maximum 150 mg a day, not in kidney disease or active ulcer) or an opioid, and book "
+        },
+        {
+          "text": "elective laparoscopic cholecystectomy",
+          "bold": true
+        },
+        {
+          "text": ". Say honestly what it does: it prevents further biliary attacks, but bloating and vague dyspepsia often persist. The C-GALL trial (BMJ 2023) randomised adults with uncomplicated symptomatic stones to surgery or conservative care and found similar pain and quality of life at 18 months, so a patient with one mild attack may reasonably wait if she knows when to return. A patient with cholecystitis, duct stones or pancreatitis should not wait."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-gb-india-stones",
+      "content": [
+        {
+          "text": "Gallstones are far commoner in north India than in the south, and gall bladder cancer follows the same belt along the Gangetic plain. So "
+        },
+        {
+          "text": "look at the wall, not just the stone",
+          "bold": true
+        },
+        {
+          "text": ". The ICMR workflow lists a polyp over 1 cm, porcelain gall bladder, stones over 3 cm, chronic haemolytic anaemia and stones in children among its absolute indications; it is wider than most Western guidance, listing diabetes as a relative one. Open the specimen in theatre and send every gall bladder for histology."
+        }
+      ],
+      "sources": [
+        "ICMR Standard Treatment Workflow: Gall stone disease",
+        "ICMR consensus document on gall bladder cancer"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-gb-acute",
+      "level": 1,
+      "text": "Acute cholecystitis: diagnose, grade, operate early",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-gb-tg18-dx",
+      "caption": "TG18 diagnosis of acute cholecystitis",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Findings",
+        "Counts as"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "A. Local signs",
+            "Murphy's sign; right upper quadrant mass, pain or tenderness",
+            "Suspected: one from A and one from B"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "B. Systemic signs",
+            "Fever; CRP 3 mg/dL or more; abnormal white count",
+            "Suspected: one from A and one from B"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "C. Imaging",
+            "Ultrasound: wall 4 mm or thicker, enlarged gall bladder, impacted stone, pericholecystic fluid, sonographic Murphy's sign",
+            [
+              {
+                "text": "Definite: A and B plus C",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gb-tg18-grade",
+      "caption": "TG18 severity grade",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "What defines it"
+      ],
+      "rows": [
+        {
+          "id": "r-g3",
+          "cells": [
+            "III (severe)",
+            "Any organ dysfunction: hypotension needing dopamine 5 µg/kg/min or more or any noradrenaline; reduced consciousness; PaO2/FiO2 below 300; oliguria or creatinine above 2 mg/dL; INR above 1.5; platelets below 100,000/mm3"
+          ]
+        },
+        {
+          "id": "r-g2",
+          "cells": [
+            "II (moderate)",
+            "Any one: white count above 18,000/mm3; palpable tender mass; symptoms for more than 72 hours; marked local inflammation (gangrene, abscess, peritonitis, emphysematous change)"
+          ]
+        },
+        {
+          "id": "r-g1",
+          "cells": [
+            "I (mild)",
+            "Neither of the above, in an otherwise healthy patient"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gb-acute-first",
+      "content": [
+        {
+          "text": "Start the same way in every grade: nil by mouth at first, IV fluids, analgesia, blood cultures if febrile or unstable, and an antibiotic. Usual choices are ceftriaxone 1 to 2 g IV once a day with metronidazole 500 mg IV every 8 hours for mild disease, and piperacillin-tazobactam 4.5 g IV every 6 to 8 hours or a carbapenem when the patient is septic, has a stent, or resistant Gram-negatives are likely. Follow the local antibiogram. Then decide on the operation the same day. In grades I and II, antibiotics "
+        },
+        {
+          "text": "stop within 24 hours of the cholecystectomy",
+          "bold": true
+        },
+        {
+          "text": "; grade III gets 4 to 7 days after source control (TG18)."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-gb-acute-algo",
+      "title": "Acute calculous cholecystitis: what next?",
+      "nodes": [
+        {
+          "id": "n-organ",
+          "text": "Is there organ dysfunction (TG18 grade III)?",
+          "branches": [
+            {
+              "label": "No",
+              "to": "n-fit"
+            },
+            {
+              "label": "Yes",
+              "to": "n-support"
+            }
+          ]
+        },
+        {
+          "id": "n-fit",
+          "text": "Grade I or II: is the patient fit enough (Charlson index 5 or less and ASA 2 or less)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Early laparoscopic cholecystectomy this admission. Grade II needs an experienced team ready to bail out."
+            },
+            {
+              "label": "No, high risk",
+              "to": "n-high"
+            }
+          ]
+        },
+        {
+          "id": "n-high",
+          "text": "High risk: does optimisation make surgery reasonable?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Laparoscopic cholecystectomy once optimised, by a senior surgeon."
+            },
+            {
+              "label": "No, and sepsis is not settling",
+              "outcome": "Drain the gall bladder (percutaneous, or endoscopic in expert centres), then reconsider surgery."
+            }
+          ]
+        },
+        {
+          "id": "n-support",
+          "text": "Resuscitate, antibiotics, organ support. Do the heart and kidneys recover quickly, with no jaundice, coma or respiratory failure?",
+          "branches": [
+            {
+              "label": "Yes, Charlson 3 or less and ASA 2 or less, advanced centre",
+              "outcome": "Early laparoscopic cholecystectomy by an expert."
+            },
+            {
+              "label": "No",
+              "outcome": "Urgent gall bladder drainage. Interval cholecystectomy if the patient recovers and is fit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gb-early",
+      "content": [
+        {
+          "text": "Early surgery beats waiting six weeks.",
+          "bold": true
+        },
+        {
+          "text": " It shortens the total hospital stay and does not raise bile duct injury in trials; many patients sent home come back first. WSES advises operating as soon as possible, within 7 days of admission and 10 days of the first symptom. The first 72 hours are easiest, before oedema turns to fibrosis, but 72 hours is not a cliff. Pregnancy is not a reason to wait either: for cholecystitis, SAGES (2024) prefers laparoscopic cholecystectomy to waiting. For biliary colic alone in the third trimester, either course is reasonable."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gb-drain",
+      "content": [
+        {
+          "text": "Percutaneous cholecystostomy is a rescue, not an easier equal. In the CHOCOLATE trial (BMJ 2018) of high-risk patients with acute cholecystitis, major complications occurred in "
+        },
+        {
+          "text": "12% after laparoscopic cholecystectomy and 65% after catheter drainage",
+          "bold": true
+        },
+        {
+          "text": ", with many more reinterventions in the drainage group. The most critically ill were not in that trial, and they are the people who still need a drain. Go through the liver if you can: the track seals better and the tube holds. Leave it until the track matures, about 3 to 6 weeks, and do a cholangiogram through it before removal."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gb-q-grade",
+      "questionId": "q-gb-grade"
+    },
+    {
+      "type": "trap",
+      "id": "b-gb-acute-trap",
+      "title": "Where people go wrong: the quiet, dangerous gall bladder",
+      "content": [
+        {
+          "text": "Pain that suddenly eases may be "
+        },
+        {
+          "text": "gangrene or perforation",
+          "bold": true
+        },
+        {
+          "text": ", not recovery. Gas in the wall is emphysematous cholecystitis, typically an older diabetic man, and needs urgent surgery. Acalculous cholecystitis strikes the ventilated, burned or post-operative patient, has no stone on the scan and perforates early. Free perforation gives biliary peritonitis; contained perforation gives an abscess; chronic perforation gives a cholecystoenteric fistula."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-gb-safe",
+      "level": 1,
+      "text": "Safe laparoscopic cholecystectomy",
+      "minutes": 7
+    },
+    {
+      "type": "list",
+      "id": "b-gb-cvs",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-clear",
+          "text": [
+            {
+              "text": "The hepatocystic triangle is cleared",
+              "bold": true
+            },
+            {
+              "text": " of fat and fibrous tissue. The common bile duct and common hepatic duct do not have to be exposed."
+            }
+          ]
+        },
+        {
+          "id": "i-plate",
+          "text": [
+            {
+              "text": "The lower third of the gall bladder is taken off the liver",
+              "bold": true
+            },
+            {
+              "text": ", so the cystic plate is seen."
+            }
+          ]
+        },
+        {
+          "id": "i-two",
+          "text": [
+            {
+              "text": "Two structures, and only two, enter the gall bladder",
+              "bold": true
+            },
+            {
+              "text": ": the cystic duct and the cystic artery."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gb-cvs-why",
+      "content": [
+        {
+          "text": "These three together are the "
+        },
+        {
+          "text": "critical view of safety",
+          "bold": true
+        },
+        {
+          "text": ". Check it from the front and the back, call it aloud, photograph it, and clip only then. It works because the usual major injury is a mistake of seeing, not of cutting: the common bile duct is taken for the cystic duct, especially when the neck is pulled up in line with it. The older habit of identifying a funnel where the gall bladder narrows (the infundibular view) can be fooled by inflammation that hides the hepatic duct."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-gb-cvs-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "f46562803f14c88228ee4117169d75bc15e9d5c7307932b4ebb0c533aaa1741e",
+        "width": 750,
+        "height": 749
+      },
+      "alt": "Four laparoscopic views of the gall bladder neck under the liver. In each, arrows mark two separate strands running to the gall bladder: the cystic duct (CD) and the cystic artery (CA), with a window dissected between them. In the last, metal clips are on both.",
+      "caption": "Cystic duct (CD) and cystic artery (CA) dissected apart in four patients, with a window between them. GB: gall bladder. For the full critical view, the lower third of the gall bladder must also be off the liver.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Laparoscopic views of the cystic artery lying posteromedial to the cystic duct (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12162114/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2025;17(5):e85159, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "list",
+      "id": "b-gb-steps",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "style": "number",
+      "items": [
+        {
+          "id": "i-setup",
+          "text": "Supine, head up and tilted left. Open or closed access at the umbilicus, 12 to 14 mmHg, three further ports: epigastric and two right-sided."
+        },
+        {
+          "id": "i-traction",
+          "text": [
+            {
+              "text": "Push the fundus over the liver towards the right shoulder; pull Hartmann's pouch "
+            },
+            {
+              "text": "down and to the right",
+              "bold": true
+            },
+            {
+              "text": ". This opens the angle between cystic duct and hepatic duct."
+            }
+          ]
+        },
+        {
+          "id": "i-line",
+          "text": "Find Rouviere's sulcus and the base of segment IV. Work above the line joining them. Decompress a tense gall bladder with a needle first."
+        },
+        {
+          "id": "i-dissect",
+          "text": "Open the peritoneum high on the gall bladder, front and back. Low-power diathermy, small bites, no blind clips. Control bleeding with pressure."
+        },
+        {
+          "id": "i-pause",
+          "text": "Achieve the critical view. Pause. Take a cholangiogram, or use indocyanine green fluorescence, if the anatomy is in doubt or a duct stone is suspected."
+        },
+        {
+          "id": "i-clip",
+          "text": "Clip and divide the artery and duct separately, two clips on the patient side. A wide duct needs a loop or suture. Never clip a duct that is wider than the clip."
+        },
+        {
+          "id": "i-bed",
+          "text": "Take the gall bladder off in the plane on the cystic plate, not in the liver. Check for bile and blood, retrieve it in a bag, pick up spilled stones. No routine drain."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gb-q-cvs",
+      "questionId": "q-gb-cvs"
+    },
+    {
+      "type": "text",
+      "id": "b-gb-bailout",
+      "content": [
+        {
+          "text": "If the critical view cannot be reached, the plan changes; persistence is what injures ducts. The choices are: stop and get a "
+        },
+        {
+          "text": "second surgeon's opinion",
+          "bold": true
+        },
+        {
+          "text": ", take a cholangiogram, or bail out. "
+        },
+        {
+          "text": "Subtotal cholecystectomy",
+          "bold": true
+        },
+        {
+          "text": " is the main bailout: open the gall bladder, remove the stones, leave the back wall and the part near the hilum, and either leave the stump open with a drain (fenestrating: more bile leaks, most settle or need a stent) or close it (reconstituting: a new small pouch that can form stones again). In Mirizzi syndrome open the gall bladder, take the stone out and do a subtotal operation; a fistula into the hepatic duct may need a hepaticojejunostomy. A cholecystostomy tube, or simply closing and referring, is also a good operation on a bad day. Converting to open does not make the anatomy clearer by itself, so do not convert just to persist with the same dissection."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gb-fundus-trap",
+      "title": "Where people go wrong: fundus-first in a frozen triangle",
+      "content": [
+        {
+          "text": "Taking the gall bladder down from the fundus feels safe because it starts far from the duct. In severe contracting inflammation the plane leads straight into the "
+        },
+        {
+          "text": "right portal pedicle",
+          "bold": true
+        },
+        {
+          "text": ", and the result is a combined injury of bile duct and artery. If you start fundus-first, stop well short of the hilum and finish as a subtotal cholecystectomy."
+        }
+      ]
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-gb-lesson",
+      "title": "The difficult triangle: finish, or bail out?",
+      "minutes": 4,
+      "reason": "The safe choice depends on judging an incomplete view under pressure and then acting on a bile leak in order. Making those decisions teaches more than reading the three criteria.",
+      "intro": "Judge the view, choose the next move, then deal with an unexpected bile leak.",
+      "case": "A 52-year-old woman has early laparoscopic cholecystectomy on day 4 of acute cholecystitis. The gall bladder is thick and the triangle is woody.",
+      "steps": [
+        {
+          "kind": "sort",
+          "id": "st-view",
+          "prompt": "Before anyone clips, sort each finding: does it count towards the critical view or not?",
+          "hint": "Only three things count: a cleared triangle, a bared cystic plate and two structures.",
+          "why": "A funnel shape and pulsation do not prove which duct you hold. The three criteria do.",
+          "bins": [
+            {
+              "id": "bn-yes",
+              "label": "Counts towards the view"
+            },
+            {
+              "id": "bn-no",
+              "label": "Does not count"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-plate",
+              "text": "Lower third of the gall bladder is off the liver bed",
+              "bin": "bn-yes",
+              "why": "This is one of the three criteria: the cystic plate is seen."
+            },
+            {
+              "id": "it-two",
+              "text": "Only two structures are seen entering the gall bladder",
+              "bin": "bn-yes",
+              "why": "This is one of the three criteria."
+            },
+            {
+              "id": "it-fat",
+              "text": "The triangle is cleared of fat and fibrous tissue",
+              "bin": "bn-yes",
+              "why": "This is one of the three criteria."
+            },
+            {
+              "id": "it-funnel",
+              "text": "The neck narrows like a funnel into a duct",
+              "bin": "bn-no",
+              "why": "This is the infundibular view. Inflammation can make the common duct look like this."
+            },
+            {
+              "id": "it-cbd",
+              "text": "The common bile duct has been dissected out",
+              "bin": "bn-no",
+              "why": "Exposing the common duct is not required and adds risk."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-move",
+          "prompt": "What is the best next move?",
+          "adds": "Forty minutes later the triangle is still solid scar. You see one wide tubular structure and no plane behind it.",
+          "hint": "What removes the danger without dissecting the scar?",
+          "why": "The view is not achieved and more dissection is the risk. Subtotal cholecystectomy removes the infected, stone-bearing part and stays away from the hilum.",
+          "options": [
+            {
+              "id": "op-sub",
+              "text": "Subtotal cholecystectomy, after a second opinion",
+              "right": true
+            },
+            {
+              "id": "op-clip",
+              "text": "Clip the wide structure: it must be the cystic duct",
+              "why": "A wide duct in a scarred triangle is the common bile duct until proved otherwise."
+            },
+            {
+              "id": "op-fundus",
+              "text": "Take the gall bladder down from the fundus to the hilum",
+              "why": "In a frozen triangle this plane leads into the right portal pedicle."
+            },
+            {
+              "id": "op-open",
+              "text": "Convert and carry on the same dissection through a wound",
+              "why": "Opening does not clear the scar. Convert if it helps you do a safer operation, not to persist."
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "id": "st-leak",
+          "prompt": "In another case a surgeon without hepatobiliary experience sees bile from a divided common duct. Put the actions in order.",
+          "hint": "Stop, define, drain, hand over.",
+          "why": "WSES advises on-table repair only when the expertise is present. Otherwise drain and transfer; the first repair is the best chance.",
+          "items": [
+            {
+              "id": "or-stop",
+              "text": "Stop dissecting and recognise the injury"
+            },
+            {
+              "id": "or-call",
+              "text": "Call a senior or hepatobiliary surgeon"
+            },
+            {
+              "id": "or-drain",
+              "text": "Place a subhepatic drain and add no more clips"
+            },
+            {
+              "id": "or-tell",
+              "text": "Record the findings and tell the patient and family"
+            },
+            {
+              "id": "or-transfer",
+              "text": "Transfer to a hepatobiliary centre"
+            }
+          ]
+        }
+      ],
+      "fallback": "The critical view needs three things together: a cleared hepatocystic triangle, the lower third of the gall bladder off the cystic plate, and only two structures entering the gall bladder. A funnel shape does not count, and the common duct need not be exposed. If a scarred triangle will not give the view, get a second opinion and do a subtotal cholecystectomy. Do not clip a wide structure on a guess or follow the fundus down into the hilum. If a major duct is cut and no hepatobiliary surgeon is present: stop, call, drain, add no more clips, record and disclose, and transfer."
+    },
+    {
+      "type": "question",
+      "id": "b-gb-q-bailout",
+      "questionId": "q-gb-bailout"
+    },
+    {
+      "type": "heading",
+      "id": "h-gb-cbd",
+      "level": 1,
+      "text": "Bile duct stones and cholangitis",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-gb-asge",
+      "caption": "How likely is a duct stone? (ASGE 2019)",
+      "rowHeaders": true,
+      "columns": [
+        "Risk",
+        "Findings",
+        "Next step"
+      ],
+      "rows": [
+        {
+          "id": "r-high",
+          "cells": [
+            "High",
+            [
+              {
+                "text": "Stone seen on imaging; "
+              },
+              {
+                "text": "or",
+                "bold": true
+              },
+              {
+                "text": " ascending cholangitis; "
+              },
+              {
+                "text": "or",
+                "bold": true
+              },
+              {
+                "text": " bilirubin above 4 mg/dL with a dilated duct"
+              }
+            ],
+            "ERCP, or duct clearance at the operation"
+          ]
+        },
+        {
+          "id": "r-int",
+          "cells": [
+            "Intermediate",
+            "Abnormal liver tests, age over 55, or a dilated duct on ultrasound (over 6 mm with the gall bladder in place)",
+            "MRCP or endoscopic ultrasound first; or cholangiogram or laparoscopic ultrasound at surgery"
+          ]
+        },
+        {
+          "id": "r-low",
+          "cells": [
+            "Low",
+            "None of these",
+            "Cholecystectomy; no duct imaging"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gb-cbd-rx",
+      "content": [
+        {
+          "text": "Duct stones should be cleared even when silent, because cholangitis and pancreatitis follow. Two routes are equally sound. "
+        },
+        {
+          "text": "Two-stage:",
+          "bold": true
+        },
+        {
+          "text": " ERCP with sphincterotomy and stone extraction, then laparoscopic cholecystectomy in the same admission or within 2 weeks (ESGE 2019). "
+        },
+        {
+          "text": "One-stage:",
+          "bold": true
+        },
+        {
+          "text": " clear the duct at cholecystectomy. Small, few stones below the cystic duct can go through the cystic duct; large or many stones need a choledochotomy, which is safe only in a dilated duct (about 8 to 10 mm or more), as a narrow one will stricture. After choledochotomy, primary closure is preferred to a T-tube when the duct is clear. If stones are too big, a large balloon, lithotripsy or a temporary plastic stent buys time."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gb-ercp-risk",
+      "content": [
+        {
+          "text": "ERCP is a treatment, not a test: MRCP or endoscopic ultrasound finds the stone without the risk. Post-ERCP "
+        },
+        {
+          "text": "pancreatitis",
+          "bold": true
+        },
+        {
+          "text": " is the commonest complication (roughly 3 to 10%); others are bleeding, perforation and cholangitis. Give rectal diclofenac or indomethacin 100 mg around the procedure unless contraindicated (ESGE 2020)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gb-tg18-chol",
+      "caption": "TG18 acute cholangitis",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "Criteria"
+      ],
+      "rows": [
+        {
+          "id": "r-ca",
+          "cells": [
+            "A. Inflammation",
+            "Fever above 38 °C or rigors; white count below 4,000 or above 10,000/mm3, or CRP 1 mg/dL or more"
+          ]
+        },
+        {
+          "id": "r-cb",
+          "cells": [
+            "B. Cholestasis",
+            "Bilirubin 2 mg/dL or more; ALP, GGT, AST or ALT above 1.5 times normal"
+          ]
+        },
+        {
+          "id": "r-cc",
+          "cells": [
+            "C. Imaging",
+            "Dilated ducts; a cause seen (stone, stricture, stent)"
+          ]
+        },
+        {
+          "id": "r-cd",
+          "cells": [
+            "Diagnosis",
+            [
+              {
+                "text": "Suspected: A plus B or C. "
+              },
+              {
+                "text": "Definite: A, B and C",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c2",
+          "cells": [
+            "Grade II",
+            "Any two: white count above 12,000 or below 4,000; fever 39 °C or more; age 75 or more; bilirubin 5 mg/dL or more; low albumin (below 0.7 of the lower limit)"
+          ]
+        },
+        {
+          "id": "r-c3",
+          "cells": [
+            "Grade III",
+            "Any organ dysfunction, as for cholecystitis"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gb-chol-rx",
+      "content": [
+        {
+          "text": "Charcot's triad (fever with rigors, jaundice, right upper quadrant pain) is specific but often incomplete; adding shock and confusion makes Reynolds' pentad. Give fluids and antibiotics at once, then "
+        },
+        {
+          "text": "drain the duct",
+          "bold": true
+        },
+        {
+          "text": ". Antibiotics alone fail because they hardly enter an obstructed duct. ERCP with a sphincterotomy or a stent is first choice. ESGE 2019 sets the clock: as soon as possible and "
+        },
+        {
+          "text": "within 12 hours in septic shock",
+          "bold": true
+        },
+        {
+          "text": ", within 48 to 72 hours for moderate disease, and electively if mild and settling. In an unstable patient a short ERCP that only places a stent is enough; stones can wait. If ERCP fails, use percutaneous or endoscopic-ultrasound-guided drainage. Open surgery with a T-tube is the last resort."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gb-q-cbd",
+      "questionId": "q-gb-cbd"
+    },
+    {
+      "type": "question",
+      "id": "b-gb-q-chol",
+      "questionId": "q-gb-chol"
+    },
+    {
+      "type": "heading",
+      "id": "h-gb-bdi",
+      "level": 1,
+      "text": "Bile duct injury: recognise, classify, repair",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-gb-bdi-recog",
+      "content": [
+        {
+          "text": "Injury to a major duct happens in about 0.1 to 0.3% of cholecystectomies (WSES), more often in acute cholecystitis; minor leaks are commoner. Fewer than half are seen at the operation. Afterwards the rule is simple: "
+        },
+        {
+          "text": "a patient who is not well enough to go home the next day has a bile leak until shown otherwise",
+          "bold": true
+        },
+        {
+          "text": ". Pain, bloating, vomiting, ileus, fever or bile in a drain suggests a leak; jaundice suggests a clipped duct; itching, cholangitis or a rising alkaline phosphatase months later suggests a stricture. Start with contrast CT, which shows collections and the hepatic arteries, then contrast MRCP to map the ducts. ERCP shows and treats leaks when the duct is in continuity; if it is divided, only MRCP or a percutaneous cholangiogram shows the ducts above."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gb-strasberg",
+      "caption": "Strasberg classification and usual treatment",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Injury",
+        "Usual treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-sa",
+          "cells": [
+            "A",
+            "Leak from the cystic duct stump or a small duct in the liver bed",
+            "Drain the collection; ERCP with sphincterotomy or stent"
+          ]
+        },
+        {
+          "id": "r-sb",
+          "cells": [
+            "B",
+            "A right sectoral duct is clipped (blocked)",
+            "Often silent; watch, or reconstruct if cholangitis recurs"
+          ]
+        },
+        {
+          "id": "r-sc",
+          "cells": [
+            "C",
+            "A right sectoral duct is cut and leaks, cut off from the main duct",
+            "Drain; ERCP cannot reach it. Hepaticojejunostomy if it persists"
+          ]
+        },
+        {
+          "id": "r-sd",
+          "cells": [
+            "D",
+            "Side hole in a main bile duct",
+            "Direct fine suture if small and healthy, or a stent; if tissue is lost, hepaticojejunostomy"
+          ]
+        },
+        {
+          "id": "r-se",
+          "cells": [
+            "E1 to E5",
+            "Main duct divided or strictured. E1: stump over 2 cm below the confluence. E2: under 2 cm. E3: at the confluence, which is intact. E4: right and left ducts separated. E5: main duct plus a right sectoral duct",
+            [
+              {
+                "text": "Roux-en-Y hepaticojejunostomy",
+                "bold": true
+              },
+              {
+                "text": " in a hepatobiliary centre"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-gb-bdi-algo",
+      "title": "A major duct injury (Strasberg E): when to repair?",
+      "nodes": [
+        {
+          "id": "n-when",
+          "text": "When is the injury recognised?",
+          "branches": [
+            {
+              "label": "On the table",
+              "to": "n-expert"
+            },
+            {
+              "label": "After the operation, within 72 hours",
+              "to": "n-clean"
+            },
+            {
+              "label": "Between 72 hours and 3 weeks",
+              "outcome": "Drain bile, treat sepsis, feed, map the ducts and arteries, relieve jaundice (stent or percutaneous drain). Hepaticojejunostomy after at least 3 weeks (WSES 2020); many wait 6 weeks or more."
+            },
+            {
+              "label": "Late, as a stricture",
+              "outcome": "Treat cholangitis, map the ducts, then elective hepaticojejunostomy; balloon dilatation and stents in selected patients."
+            }
+          ]
+        },
+        {
+          "id": "n-expert",
+          "text": "Is a hepatobiliary surgeon available, and is there no major arterial or complex injury?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Repair now, usually Roux-en-Y hepaticojejunostomy."
+            },
+            {
+              "label": "No",
+              "outcome": "Drain, add no more clips, photograph, disclose and transfer."
+            }
+          ]
+        },
+        {
+          "id": "n-clean",
+          "text": "Is the patient stable, with no sepsis, bile peritonitis or arterial injury, in an expert centre?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Early hepaticojejunostomy is reasonable."
+            },
+            {
+              "label": "No",
+              "outcome": "Control sepsis and drain first. Delay the repair."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-gb-hj-steps",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "style": "number",
+      "items": [
+        {
+          "id": "i-map",
+          "text": "Know the full anatomy of ducts and arteries before the first cut. A missed sectoral duct means a failed repair."
+        },
+        {
+          "id": "i-plate",
+          "text": [
+            {
+              "text": "Lower the hilar plate and open the "
+            },
+            {
+              "text": "left hepatic duct",
+              "bold": true
+            },
+            {
+              "text": " along its length (Hepp-Couinaud approach). Its long extrahepatic course gives a wide, well-perfused opening."
+            }
+          ]
+        },
+        {
+          "id": "i-bile",
+          "text": "Use only healthy, bleeding duct. Do not strip it bare: the arteries run along its sides at 3 and 9 o'clock."
+        },
+        {
+          "id": "i-roux",
+          "text": "Bring up a Roux limb of jejunum, about 40 to 60 cm, without tension."
+        },
+        {
+          "id": "i-anast",
+          "text": "Single-layer, mucosa-to-mucosa anastomosis with fine absorbable monofilament. End-to-end repair of a divided duct has a high stricture rate and is rarely chosen."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gb-q-strasberg",
+      "questionId": "q-gb-strasberg"
+    },
+    {
+      "type": "text",
+      "id": "b-gb-bdi-follow",
+      "content": [
+        {
+          "text": "The first repair has the best chance, and repairs by hepatobiliary surgeons do better than those by the surgeon who caused the injury. Timing is still debated: WSES sets a minimum of 3 weeks once 72 hours have passed, but a 2024 meta-analysis found more complications and strictures with repair at 2 to 6 weeks than after 6 weeks. The main late problem is an "
+        },
+        {
+          "text": "anastomotic stricture",
+          "bold": true
+        },
+        {
+          "text": ", seen in roughly 1 in 10 to 1 in 5 and often years later. Follow with symptoms and liver tests for at least 5 to 10 years; a rising alkaline phosphatase earns an MRCP. Untreated obstruction leads to secondary biliary cirrhosis, and a combined injury of duct and right hepatic artery may cost the right lobe. Tell the patient and family what happened, early and plainly, and record it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-gb-q-timing",
+      "questionId": "q-gb-timing"
+    },
+    {
+      "type": "summary",
+      "id": "b-gb-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Ultrasound and liver tests first. Silent stones are usually left; look at the wall for cancer."
+        },
+        {
+          "id": "p2",
+          "text": "TG18: local signs, systemic signs and imaging make cholecystitis definite. Organ dysfunction is grade III."
+        },
+        {
+          "id": "p3",
+          "text": "Fit patients get early laparoscopic cholecystectomy in the same admission. Drainage is for those who cannot have surgery."
+        },
+        {
+          "id": "p4",
+          "text": "Critical view of safety: cleared triangle, lower third off the cystic plate, two structures only. No view, no clip."
+        },
+        {
+          "id": "p5",
+          "text": "Subtotal cholecystectomy is the main bailout. Beware fundus-first in a frozen triangle."
+        },
+        {
+          "id": "p6",
+          "text": "High-risk duct stones go to ERCP or one-stage clearance; intermediate risk gets MRCP or endoscopic ultrasound."
+        },
+        {
+          "id": "p7",
+          "text": "Cholangitis is drained: within 12 hours in septic shock."
+        },
+        {
+          "id": "p8",
+          "text": "Unwell the day after cholecystectomy means a bile leak until shown otherwise. Strasberg A gets a stent; E gets a hepaticojejunostomy in an expert centre."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-gb-mirizzi",
+      "stem": "A 58-year-old woman with known gallstones has jaundice and right upper quadrant pain. Ultrasound shows a contracted gall bladder, a 2 cm stone at its neck, dilated intrahepatic and common hepatic ducts, and a common bile duct of 4 mm. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stone in the lower common bile duct"
+        },
+        {
+          "key": "B",
+          "text": "Mirizzi syndrome"
+        },
+        {
+          "key": "C",
+          "text": "Gallstone ileus"
+        },
+        {
+          "key": "D",
+          "text": "Periampullary carcinoma"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Gallstones with jaundice usually mean a duct stone, so this is the reflex answer. The duct below would then be dilated too.",
+          "C": "It is also caused by a large stone eroding through the wall, but it blocks the bowel, not the hepatic duct.",
+          "D": "Painless jaundice at this age raises cancer. A periampullary lesion dilates the whole duct and often gives a palpable gall bladder."
+        },
+        "whyRight": "The dilatation stops at the level of the stone in the gall bladder neck and the duct below is normal. A stone in Hartmann's pouch is pressing on the common hepatic duct: Mirizzi syndrome. Map it with MRCP before surgery, because the triangle is destroyed and duct injury is likely.",
+        "memoryCues": [
+          "Find the level where wide becomes narrow. The disease is there.",
+          "Neck stone plus jaundice: think Mirizzi before you clip."
+        ],
+        "allOptions": {
+          "A": "Would dilate the common bile duct down to the stone.",
+          "B": "Correct: dilated above, normal below, stone at the neck.",
+          "C": "Presents as small bowel obstruction with air in the bile ducts.",
+          "D": "Dilates the common bile duct and often the pancreatic duct."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, The gall bladder and bile ducts"
+          },
+          {
+            "source": "SAGES Safe Cholecystectomy Program"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "gallstones",
+        "jaundice"
+      ],
+      "teaches": [
+        "b-gb-presentations"
+      ]
+    },
+    {
+      "id": "q-gb-grade",
+      "stem": "A 60-year-old man has had right upper quadrant pain for 4 days. Temperature 38.4 °C, BP 128/76, tender mass in the right upper quadrant, white count 19,200/mm3, creatinine 1.0 mg/dL. Ultrasound confirms acute calculous cholecystitis. He is ASA 2. What is the TG18 grade and best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Grade II; laparoscopic cholecystectomy this admission by an experienced team"
+        },
+        {
+          "key": "B",
+          "text": "Grade III; percutaneous cholecystostomy"
+        },
+        {
+          "key": "C",
+          "text": "Grade II; antibiotics and surgery after 6 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Grade I; discharge on oral antibiotics"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "He looks quite ill, with a mass and a very high count. But no organ has failed, so this is not grade III.",
+          "C": "The 72-hour rule was long taught as a deadline. Current guidance still favours surgery in this admission.",
+          "D": "His blood pressure and kidneys are normal, which feels mild. The mass, the count and the duration each make it grade II."
+        },
+        "whyRight": "A white count above 18,000, a tender mass and more than 72 hours of symptoms are each enough for grade II. There is no organ dysfunction. He is fit, so he should have early laparoscopic cholecystectomy in an experienced unit that can do a subtotal operation if the triangle is hostile.",
+        "memoryCues": [
+          "Grade II: count 18, mass, 72 hours, bad local disease.",
+          "Grade III needs a failing organ, not a big number."
+        ],
+        "allOptions": {
+          "A": "Correct: moderate disease in a fit patient.",
+          "B": "No organ dysfunction; drainage is for patients who cannot have surgery.",
+          "C": "Delay adds readmissions without making surgery safer.",
+          "D": "He has three grade II features."
+        },
+        "references": [
+          {
+            "source": "Tokyo Guidelines 2018 (TG18)"
+          },
+          {
+            "source": "WSES guidelines on acute calculous cholecystitis (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cholecystitis",
+        "TG18"
+      ],
+      "teaches": [
+        "b-gb-tg18-grade",
+        "b-gb-acute-algo",
+        "b-gb-early"
+      ]
+    },
+    {
+      "id": "q-gb-cvs",
+      "stem": [
+        {
+          "text": "During laparoscopic cholecystectomy, which finding is "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " needed for the critical view of safety?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Hepatocystic triangle cleared of fat and fibrous tissue"
+        },
+        {
+          "key": "B",
+          "text": "Lower third of the gall bladder separated from the cystic plate"
+        },
+        {
+          "key": "C",
+          "text": "Common bile duct exposed where the cystic duct joins it"
+        },
+        {
+          "key": "D",
+          "text": "Only two structures entering the gall bladder"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "You may think only a small window is needed. The whole triangle must be cleared.",
+          "B": "This is the criterion most often skipped, so it can look optional. It is not.",
+          "D": "It sounds too simple to be a formal criterion, but it is the final check."
+        },
+        "whyRight": "The critical view has three parts: cleared triangle, bared lower cystic plate, two structures only. Exposing the junction with the common bile duct is not required, and dissecting towards it risks injury to the duct and its blood supply.",
+        "memoryCues": [
+          "Clear, bare, two.",
+          "Stay high on the gall bladder. Do not go looking for the common duct."
+        ],
+        "allOptions": {
+          "A": "Criterion one.",
+          "B": "Criterion two.",
+          "C": "Correct answer: not needed, and risky.",
+          "D": "Criterion three."
+        },
+        "references": [
+          {
+            "source": "SAGES Safe Cholecystectomy Program"
+          },
+          {
+            "source": "WSES guidelines on bile duct injury during cholecystectomy (2020)"
+          }
+        ]
+      },
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Why three criteria?",
+          "body": "Most major injuries are errors of seeing. The common duct is taken for the cystic duct and divided with confidence."
+        },
+        {
+          "kind": "concept",
+          "title": "Clear, bare, two",
+          "body": "Clear the triangle. Bare the lower third of the cystic plate. See two structures and no more."
+        },
+        {
+          "kind": "compare",
+          "title": "Infundibular view against critical view",
+          "body": "A funnel shape can be made by inflammation. Seeing liver through the space behind two structures cannot."
+        },
+        {
+          "kind": "recap",
+          "title": "No view, no clip",
+          "body": "If you cannot reach the view, get help, take a cholangiogram or do a subtotal operation."
+        }
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "cholecystectomy",
+        "critical view"
+      ],
+      "teaches": [
+        "b-gb-cvs",
+        "b-gb-cvs-why"
+      ]
+    },
+    {
+      "id": "q-gb-bailout",
+      "stem": "At laparoscopic cholecystectomy for severe cholecystitis, the triangle is densely scarred. After a second surgeon attends, the critical view still cannot be reached. What is the most appropriate step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fundus-first dissection down to the hilum"
+        },
+        {
+          "key": "B",
+          "text": "Subtotal cholecystectomy with stone removal and a drain"
+        },
+        {
+          "key": "C",
+          "text": "Clip and divide the widest tubular structure"
+        },
+        {
+          "key": "D",
+          "text": "Hepaticojejunostomy"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Starting away from the danger seems safe. In a contracted gall bladder the plane ends in the right portal pedicle.",
+          "C": "After a long operation, any tube starts to look like the cystic duct. A wide tube is the common duct until proved otherwise.",
+          "D": "It is the right operation for a divided bile duct. No duct has been injured here."
+        },
+        "whyRight": "WSES and SAGES advise a bailout when the critical view cannot be reached. Subtotal cholecystectomy removes stones and infected wall while staying off the hilum. A bile leak from the stump may follow, but it can be drained and stented; a divided hepatic duct cannot be undone.",
+        "memoryCues": [
+          "A bile leak is a nuisance. A cut duct can trouble a patient for life.",
+          "Bailout is a decision, not a defeat."
+        ],
+        "allOptions": {
+          "A": "Risks a combined duct and artery injury.",
+          "B": "Correct: the standard bailout.",
+          "C": "The classic mechanism of major injury.",
+          "D": "Treats a major duct injury, which is what you are avoiding."
+        },
+        "references": [
+          {
+            "source": "WSES guidelines on bile duct injury during cholecystectomy (2020)"
+          },
+          {
+            "source": "SAGES Safe Cholecystectomy Program"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cholecystectomy",
+        "bailout"
+      ],
+      "teaches": [
+        "b-gb-bailout",
+        "b-gb-fundus-trap"
+      ]
+    },
+    {
+      "id": "q-gb-cbd",
+      "stem": "A 59-year-old woman with symptomatic gallstones has bilirubin 1.6 mg/dL, raised alkaline phosphatase and a common bile duct of 8 mm on ultrasound. No duct stone is seen. She has no fever. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MRCP or endoscopic ultrasound"
+        },
+        {
+          "key": "B",
+          "text": "ERCP with sphincterotomy straight away"
+        },
+        {
+          "key": "C",
+          "text": "Laparoscopic cholecystectomy with no duct imaging"
+        },
+        {
+          "key": "D",
+          "text": "HIDA scan"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Raised tests and a wide duct suggest a stone, so going straight to treatment is tempting. But the risk is only intermediate and ERCP can cause pancreatitis.",
+          "C": "The gall bladder does need to come out. Doing it blind to the duct may leave a stone behind.",
+          "D": "It is a biliary scan, but it answers a different question: is the cystic duct blocked?"
+        },
+        "whyRight": "By ASGE 2019 she is at intermediate risk: abnormal liver tests, age over 55 and a dilated duct, but no visible stone, no cholangitis and bilirubin below 4 mg/dL. Look with a safe test first. A cholangiogram at surgery is the other acceptable route.",
+        "memoryCues": [
+          "Sure: ERCP. Unsure: MRCP. Unlikely: just operate.",
+          "ERCP treats. MRCP tells."
+        ],
+        "allOptions": {
+          "A": "Correct: a safe test for intermediate risk.",
+          "B": "For high risk only.",
+          "C": "For low risk only.",
+          "D": "Tests cystic duct patency."
+        },
+        "references": [
+          {
+            "source": "ASGE guideline on choledocholithiasis (2019)"
+          },
+          {
+            "source": "ESGE guideline: endoscopic management of common bile duct stones (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "CBD stones"
+      ],
+      "teaches": [
+        "b-gb-asge",
+        "b-gb-ercp-risk"
+      ]
+    },
+    {
+      "id": "q-gb-chol",
+      "stem": "A 70-year-old man has rigors, jaundice and confusion. BP is 82/50 on noradrenaline after fluids. Ultrasound shows a 14 mm bile duct with a stone. Antibiotics have been given. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue antibiotics and do ERCP after 5 days"
+        },
+        {
+          "key": "B",
+          "text": "Emergency open cholecystectomy"
+        },
+        {
+          "key": "C",
+          "text": "MRCP tomorrow to plan treatment"
+        },
+        {
+          "key": "D",
+          "text": "ERCP with a stent as soon as possible, within 12 hours"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Unstable patients feel too ill for a procedure. He is ill because the duct is not drained.",
+          "B": "The gall bladder made the stone, but it is not the source of this sepsis.",
+          "C": "A map is comforting, but the stone is already seen and the delay may kill him."
+        },
+        "whyRight": "This is grade III cholangitis with septic shock. ESGE 2019 asks for drainage as soon as possible and within 12 hours. A quick stent is enough in an unstable patient. Clear the stones later, then remove the gall bladder.",
+        "memoryCues": [
+          "Pus under pressure: let it out.",
+          "Shock 12 hours, moderate 48 to 72."
+        ],
+        "allOptions": {
+          "A": "Antibiotics enter an obstructed duct poorly.",
+          "B": "Does not decompress the bile duct and adds a major operation.",
+          "C": "Adds nothing; the diagnosis is made.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "ESGE guideline: endoscopic management of common bile duct stones (2019)"
+          },
+          {
+            "source": "Tokyo Guidelines 2018 (TG18)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cholangitis",
+        "ERCP"
+      ],
+      "teaches": [
+        "b-gb-chol-rx",
+        "b-gb-tg18-chol"
+      ]
+    },
+    {
+      "id": "q-gb-strasberg",
+      "stem": "Two days after laparoscopic cholecystectomy a woman has pain, distension and fever. CT shows a subhepatic collection, which drains bile. ERCP shows contrast leaking from the cystic duct stump and a normal main duct. Which type is this, and what is the treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Strasberg E2; Roux-en-Y hepaticojejunostomy"
+        },
+        {
+          "key": "B",
+          "text": "Strasberg C; wait for the leak to close"
+        },
+        {
+          "key": "C",
+          "text": "Strasberg A; sphincterotomy or stent, with the drain left in"
+        },
+        {
+          "key": "D",
+          "text": "Strasberg D; immediate laparotomy and suture"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Bile after cholecystectomy makes everyone fear a divided main duct. Here the main duct is normal.",
+          "B": "Type C is also a leak, but from a right sectoral duct that is cut off from the main duct, so ERCP would not show it.",
+          "D": "A hole in the main duct also leaks. Here the leak is at the stump."
+        },
+        "whyRight": "A leak from the cystic duct stump or a small liver-bed duct is type A. Bile leaves by the easiest path, so lowering the pressure at the sphincter with a stent or sphincterotomy lets the stump seal. Drain the collection as well.",
+        "memoryCues": [
+          "A is for a leak in Any small duct, with the main duct whole.",
+          "Lower the pressure and the leak loses interest."
+        ],
+        "allOptions": {
+          "A": "E means a divided or strictured main duct.",
+          "B": "ERCP shows no leak in type C, and waiting alone ignores the sepsis.",
+          "C": "Correct.",
+          "D": "D is a side hole in a main duct."
+        },
+        "references": [
+          {
+            "source": "WSES guidelines on bile duct injury during cholecystectomy (2020)"
+          },
+          {
+            "source": "Bailey & Love 28e, The gall bladder and bile ducts"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bile duct injury",
+        "Strasberg"
+      ],
+      "teaches": [
+        "b-gb-strasberg"
+      ]
+    },
+    {
+      "id": "q-gb-timing",
+      "stem": "A man is referred 10 days after cholecystectomy with jaundice, a fever of 39 °C and an infected bile collection. MRCP shows a divided common hepatic duct 1 cm below the confluence. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immediate hepaticojejunostomy tonight"
+        },
+        {
+          "key": "B",
+          "text": "Drainage, antibiotics and nutrition now; hepaticojejunostomy weeks later, once sepsis has gone"
+        },
+        {
+          "key": "C",
+          "text": "Endoscopic stent across the injury as definitive treatment"
+        },
+        {
+          "key": "D",
+          "text": "End-to-end duct repair over a T-tube this week"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A cut duct begs to be fixed. Sewing inflamed, infected tissue gives leaks and strictures.",
+          "C": "Stents work well for leaks. Here the duct is divided and there is no continuity to cross.",
+          "D": "Rejoining the ends looks natural. Tension, lost length and poor blood supply make it stricture."
+        },
+        "whyRight": "This is Strasberg E2, found between 72 hours and 3 weeks, with sepsis. WSES advises draining, treating infection, feeding and relieving obstruction first, with Roux-en-Y hepaticojejunostomy after at least 3 weeks. Pooled series since then favour 6 weeks or more once the early chance has passed. CT of the arteries is part of the plan.",
+        "memoryCues": [
+          "Early and clean: repair. Late or dirty: drain, feed, wait.",
+          "The first repair is the best repair, so do it in good tissue."
+        ],
+        "allOptions": {
+          "A": "Sepsis and inflamed tissue make it fail.",
+          "B": "Correct.",
+          "C": "No lumen to bridge in a full division.",
+          "D": "High stricture rate."
+        },
+        "references": [
+          {
+            "source": "WSES guidelines on bile duct injury during cholecystectomy (2020)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "bile duct injury",
+        "repair"
+      ],
+      "teaches": [
+        "b-gb-bdi-algo",
+        "b-gb-strasberg"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-gb-triangle",
+      "front": "Borders of the hepatocystic triangle?",
+      "back": "Cystic duct and gall bladder neck, common hepatic duct, under-surface of the liver. The cystic artery crosses it.",
+      "sourceBlockId": "b-gb-anatomy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gb-types",
+      "front": "Black against brown pigment stones: the cause of each?",
+      "back": "Black: haemolysis and cirrhosis. Brown: infected, stagnant bile, often formed in the duct.",
+      "sourceBlockId": "b-gb-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gb-mirizzi",
+      "front": "Jaundice, neck stone, wide duct above and normal duct below?",
+      "back": "Mirizzi syndrome. MRCP before surgery; high risk of duct injury.",
+      "sourceBlockId": "b-gb-presentations",
+      "kind": "manual",
+      "sourcePart": "r-mirizzi"
+    },
+    {
+      "id": "c-gb-ileus",
+      "front": "Rigler's triad in gallstone ileus?",
+      "back": "Small bowel obstruction, air in the biliary tree, ectopic gallstone (usually terminal ileum).",
+      "sourceBlockId": "b-gb-presentations",
+      "kind": "manual",
+      "sourcePart": "r-ileus"
+    },
+    {
+      "id": "c-gb-silent",
+      "front": "Which silent gallstones deserve surgery?",
+      "back": "Suspicious or porcelain wall; polyp 10 mm or more, or 6 to 9 mm with a risk factor. Consider for stone over 3 cm, haemolysis, anomalous pancreaticobiliary junction.",
+      "sourceBlockId": "b-gb-silent",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gb-grade2",
+      "front": "TG18 grade II cholecystitis: the four markers?",
+      "back": "White count above 18,000; palpable tender mass; over 72 hours; marked local inflammation.",
+      "sourceBlockId": "b-gb-tg18-grade",
+      "kind": "manual",
+      "sourcePart": "r-g2"
+    },
+    {
+      "id": "c-gb-grade3",
+      "front": "What makes cholecystitis grade III?",
+      "back": "Any organ dysfunction: circulation, brain, lungs, kidneys, liver (INR above 1.5) or platelets below 100,000.",
+      "sourceBlockId": "b-gb-tg18-grade",
+      "kind": "manual",
+      "sourcePart": "r-g3"
+    },
+    {
+      "id": "c-gb-abx",
+      "front": "Antibiotics after cholecystectomy for grade I or II cholecystitis?",
+      "back": "Stop within 24 hours (TG18).",
+      "sourceBlockId": "b-gb-acute-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gb-choc",
+      "front": "CHOCOLATE trial in one line?",
+      "back": "High-risk cholecystitis: major complications 12% with laparoscopic cholecystectomy, 65% with a drain.",
+      "sourceBlockId": "b-gb-drain",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gb-cvs",
+      "front": "Critical view of safety: three criteria?",
+      "back": "Triangle cleared; lower third of gall bladder off the cystic plate; only two structures entering the gall bladder.",
+      "sourceBlockId": "b-gb-cvs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gb-traction",
+      "front": "Which way to pull Hartmann's pouch, and why?",
+      "back": "Down and to the right (laterally). It opens the angle between the cystic duct and the common hepatic duct.",
+      "sourceBlockId": "b-gb-steps",
+      "kind": "manual",
+      "sourcePart": "i-traction"
+    },
+    {
+      "id": "c-gb-stc",
+      "front": "Fenestrating against reconstituting subtotal cholecystectomy?",
+      "back": "Fenestrating: stump left open, more bile leaks. Reconstituting: stump closed, new stones can form.",
+      "sourceBlockId": "b-gb-bailout",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gb-fundus",
+      "front": "Danger of fundus-first dissection in a scarred triangle?",
+      "back": "It leads into the right portal pedicle: a combined duct and artery injury.",
+      "sourceBlockId": "b-gb-fundus-trap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gb-high",
+      "front": "ASGE 2019: high risk of a duct stone?",
+      "back": "Stone on imaging, or cholangitis, or bilirubin above 4 mg/dL with a dilated duct.",
+      "sourceBlockId": "b-gb-asge",
+      "kind": "manual",
+      "sourcePart": "r-high"
+    },
+    {
+      "id": "c-gb-chol",
+      "front": "How soon to drain acute cholangitis (ESGE 2019)?",
+      "back": "Septic shock: within 12 hours. Moderate: 48 to 72 hours. Mild: elective.",
+      "sourceBlockId": "b-gb-chol-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gb-pep",
+      "front": "Drug that lowers post-ERCP pancreatitis?",
+      "back": "Rectal diclofenac or indomethacin 100 mg around the procedure.",
+      "sourceBlockId": "b-gb-ercp-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gb-stra",
+      "front": "Strasberg A: what and how treated?",
+      "back": "Leak from the cystic duct stump or a small liver-bed duct. Drain, and ERCP with sphincterotomy or stent.",
+      "sourceBlockId": "b-gb-strasberg",
+      "kind": "manual",
+      "sourcePart": "r-sa"
+    },
+    {
+      "id": "c-gb-stre",
+      "front": "Strasberg E1 to E4 in one line each?",
+      "back": "E1: over 2 cm below the confluence. E2: under 2 cm. E3: at the confluence, intact. E4: right and left separated.",
+      "sourceBlockId": "b-gb-strasberg",
+      "kind": "manual",
+      "sourcePart": "r-se"
+    },
+    {
+      "id": "c-gb-day1",
+      "front": "Unwell the day after cholecystectomy: assume what?",
+      "back": "A bile leak or duct injury. Liver tests and contrast CT, then MRCP.",
+      "sourceBlockId": "b-gb-bdi-recog",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gb-hepp",
+      "front": "Why use the left hepatic duct for the repair?",
+      "back": "It has a long extrahepatic course and good blood supply, so it gives a wide opening (Hepp-Couinaud).",
+      "sourceBlockId": "b-gb-hj-steps",
+      "kind": "manual",
+      "sourcePart": "i-plate"
+    }
+  ]
+}
