@@ -6,12 +6,14 @@ import { StyleSheet, Text, View } from 'react-native';
 import { usePageTitle } from '../nav/usePageTitle';
 import { HeldTwin } from './book/HeldTwin';
 import { filterEmpty } from './book/empty';
-import { FindArea, submitFind } from './book/FindArea';
+import { FindArea } from './book/FindArea';
+import { partOpener, submitFind } from './book/findOpen';
 import { HomeParts } from './book/HomeParts';
-import { showParams } from './book/params';
+import { bookParam, showParams } from './book/params';
 import { SavedLink } from './book/SavedLink';
 import { countOf, filtered, homeLine } from './book/show';
 import { ShowTabs } from './book/ShowTabs';
+import { BookNames } from './BookNames';
 import { FindBox } from './FindBox';
 import { LibraryBones } from './LibraryBones';
 import { LibraryMessage } from './LibraryMessage';
@@ -21,23 +23,28 @@ import { LimitContext } from './limit/LimitContext';
 import { MeanwhileLine } from './MeanwhileLine';
 import { RESUME_BAR, ResumeBar } from './ResumeBar';
 import { ResumeBlock } from './ResumeBlock';
+import { leadsWithNote } from './shelf';
 import { useHeldHead } from './useHeldHead';
 import type { HomePage } from './useHomePage';
 
 /**
- * The Library in one pane (boards Main, LibraryPhoneScrolled, LibraryPhoneShort, StateLibrary*): Find and Saved, the note
+ * The Library in one pane (boards Main, LibraryPhoneScrolled, LibraryPhoneShort, StateLibrary*): Find and Saved, the names of
+ * the subject's books when it has several, the note
  * she left open, then the book's parts edge to edge under All, To read, Read, High yield and Up to 15 min. As the parts
  * scroll the note folds to a Resume bar, held with the filter. Every number is the server's.
  */
 export function LibraryPhone({ page }: { page: HomePage }) {
-  const { book, lead, finding, find, show, setShow, limit } = page;
+  const { book, books, slug, lead, finding, find, show, setShow, limit } = page;
   usePageTitle('Library');
   const twin = useRef<ComponentRef<typeof View>>(null);
   const head = useHeldHead(lead ? RESUME_BAR : 0);
   const searching = finding.searching;
-  const toPart = (n: number) => router.push({ pathname: '/library/part/[number]', params: { number: String(n), ...showParams(show) } });
+  const toPart = (n: number) => router.push({ pathname: '/library/part/[number]', params: { number: String(n), ...bookParam(slug), ...showParams(show) } });
   const resume = () => lead && page.open(lead.slug);
   const empty = book ? filterEmpty(book.counts, show, null, !!book.today) : null;
+  const loading = page.load.state === 'loading';
+  // With several books the head stands before the open one has loaded, and when it does not load.
+  const canFind = !!book || slug !== null;
   const held = head.held && !!book && !searching;
   return (
     <LimitContext.Provider value={limit.rows}>
@@ -63,21 +70,25 @@ export function LibraryPhone({ page }: { page: HomePage }) {
       >
         <View onLayout={head.onHead}>
           <View style={styles.find}>
-            {book || page.load.state === 'loading' ? <FindBox find={finding} onSubmit={() => submitFind(find, finding.query, finding.setChapter, undefined, undefined, limit.gate)} placeholder="Find a chapter or topic" /> : <Text accessibilityRole="header" aria-level={1} style={styles.name}>Library</Text>}
+            {canFind || loading ? <FindBox find={finding} onSubmit={() => submitFind(finding, find, { gate: limit.gate, onPart: partOpener(slug) }, books)} placeholder="Find a chapter or topic" /> : <Text accessibilityRole="header" aria-level={1} style={styles.name}>Library</Text>}
             {finding.finding || searching ? null : <SavedLink onPress={() => router.setParams({ view: 'saved', show: undefined, hy: undefined, short: undefined, q: undefined })} />}
           </View>
+          {books.length && !searching ? <BookNames books={books} chosen={slug} onBook={page.setBook} kind="phone" gutter={20} /> : null}
           <LibraryStrip strip={page.strip} onPress={page.refresh} />
-          {page.subject ? <MeanwhileLine name={book?.subject.name ?? page.subject.name} onBack={() => page.setSubject(null)} /> : null}
-          {searching ? null : lead ? <ResumeBlock lead={lead} onPress={resume} /> : page.load.state === 'loading' ? <LibraryBones kind="block" label="Loading the Library" /> : null}
+          {page.away ? <MeanwhileLine name={book?.subject.name ?? page.away.name} onBack={() => page.setSubject(null)} /> : null}
+          {searching ? null : lead ? <ResumeBlock lead={lead} onPress={resume} /> : loading && (!page.shelfBook || leadsWithNote(page.shelfBook)) ? <LibraryBones kind="block" label="Loading the Library" /> : books.length && (book || loading) ? <View style={styles.gap} /> : null}
         </View>
-        {!book ? (
-          page.load.state === 'loading' ? (
-            <LibraryBones kind="parts" label="Loading the parts" />
+        {searching && canFind ? (
+          <FindArea finding={finding} book={page.name ?? book?.subject.textbook ?? ''} slug={slug} books={books} parts={book?.parts} find={find} />
+        ) : !book ? (
+          loading ? (
+            <>
+              {slug ? <ShowTabs show={show} onShow={setShow} /> : null}
+              <LibraryBones kind="parts" label="Loading the parts" />
+            </>
           ) : (
             <LibraryStates page={page} />
           )
-        ) : searching ? (
-          <FindArea query={finding.query} book={book.subject.textbook} parts={book.parts} find={find} chapter={finding.chapter} onChapter={finding.setChapter} />
         ) : (
           <>
             {/* Under its held twin it is out of the way of a screen reader and the keyboard, and keeps its place. */}
@@ -109,6 +120,7 @@ export function LibraryPhone({ page }: { page: HomePage }) {
 const styles = StyleSheet.create({
   find: { minHeight: 62, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md, paddingTop: space.sm, paddingBottom: 10, paddingLeft: 20, paddingRight: 16 },
   name: { fontFamily: font.heading, fontSize: type.headline.size, lineHeight: type.headline.line, color: color.ink },
+  gap: { height: space.sm },
   held: { position: 'absolute', left: 0, right: 0, top: 0, backgroundColor: color.surface },
   under: { visibility: 'hidden' } as object,
   count: { paddingHorizontal: 20, paddingTop: space.md, fontFamily: font.ui, fontSize: type.label.size, lineHeight: type.label.line, color: color.muted },

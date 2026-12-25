@@ -1,3 +1,4 @@
+import { Slug } from '@skillrx/contracts';
 import { SHOW_ALL, type Show } from './show';
 
 /**
@@ -17,6 +18,15 @@ export function showParams(s: Show): { show?: string; hy?: string; short?: strin
 
 /** The three, for a URL being changed: what a choice does not name is taken off it. */
 export const showChange = (s: Show): { show?: string; hy?: string; short?: string } => ({ show: undefined, hy: undefined, short: undefined, ...showParams(s) });
+
+/** The book an address names (/library/part/5?book=williams-gynecology-4e), in a subject with several; null for none. */
+export function bookFrom(v: string | string[] | undefined): string | null {
+  const s = Array.isArray(v) ? v[0] : v;
+  return s !== undefined && Slug.safeParse(s).success ? s : null;
+}
+
+/** The query that names a book; nothing in a subject with one. */
+export const bookParam = (slug: string | null): { book?: string } => (slug === null ? {} : { book: slug });
 
 /** A part's number from its URL; null for anything that is not one (the page then says the part was not found). */
 export function partFrom(v: string | string[] | undefined): number | null {

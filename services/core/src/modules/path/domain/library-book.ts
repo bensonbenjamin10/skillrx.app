@@ -109,13 +109,20 @@ export function emptyHome(subject: LibraryHome['subject'], own: boolean, elsewhe
   return { subject, own, book: null, books: [], elsewhere, contentsHash: null, counts, continue: null, today: null, parts: [], stand: { slugs: [], first: [] } };
 }
 
-/** The subject's books, each with how much of it is read and whether it holds today's topic. */
-function booksOf(i: BookInput): LibraryHome['books'] {
+/** The unfinished note the doctor read in most recently, in one book; none when no note of it is part-read. */
+function begunIn(i: BookInput, laid: Laid): LibraryNoteRow | undefined {
+  const placedAt = new Map(i.shelf.map((s) => [s.slug, s.placedAt?.getTime() ?? 0] as const));
+  return laid.rows.filter((n) => n.minutesLeft !== null).sort((a, b) => (placedAt.get(b.slug) ?? 0) - (placedAt.get(a.slug) ?? 0) || a.slug.localeCompare(b.slug))[0];
+}
+
+/** The subject's books, each with how much of it is read, whether it holds today's topic, and what is left of the note last left open in it. */
+function booksOf(i: BookInput, here: Laid): LibraryHome['books'] {
   const read = new Set(i.shelf.filter((s) => s.finishedAt).map((s) => s.slug));
   const todaySlug = todaySlugOf(i.plan, i.own);
   return i.books.map((b) => {
     const slugs = b.chapters.flatMap((c) => c.topics.map((t) => t.slug));
-    return { ...bookRef(b.book), notes: slugs.length, read: slugs.filter((s) => read.has(s)).length, today: todaySlug !== null && slugs.includes(todaySlug) };
+    const begun = begunIn(i, b === i.book ? here : lay({ ...i, book: b }));
+    return { ...bookRef(b.book), notes: slugs.length, read: slugs.filter((s) => read.has(s)).length, today: todaySlug !== null && slugs.includes(todaySlug), left: begun?.minutesLeft ?? null };
   });
 }
 
@@ -135,8 +142,7 @@ function progressOf(n: LibraryNoteRow, shelf: readonly ShelfEntry[]): NonNullabl
 export function homeFrom(i: BookInput, contentsHash: string): LibraryHome {
   const laid = lay(i);
   const covered = coversOf(i.book);
-  const placedAt = new Map(i.shelf.map((s) => [s.slug, s.placedAt?.getTime() ?? 0] as const));
-  const partRead = laid.rows.filter((n) => n.minutesLeft !== null).sort((a, b) => (placedAt.get(b.slug) ?? 0) - (placedAt.get(a.slug) ?? 0) || a.slug.localeCompare(b.slug));
+  const begun = begunIn(i, laid);
   const today = laid.todaySlug ? laid.bySlug.get(laid.todaySlug) : undefined;
   const reached = new Map(i.own ? i.plan.queue.map((t, at) => [t.slug, at] as const) : []);
   const inBook = new Map(laid.rows.map((r, at) => [r.slug, at] as const));
@@ -147,11 +153,11 @@ export function homeFrom(i: BookInput, contentsHash: string): LibraryHome {
     subject: i.subject,
     own: i.own,
     book: bookRef(i.book.book),
-    books: booksOf(i),
+    books: booksOf(i, laid),
     elsewhere: null,
     contentsHash,
     counts: countsOf(i.book.chapters, laid, covered),
-    continue: partRead[0] ? { ...partRead[0], progress: progressOf(partRead[0], i.shelf) } : null,
+    continue: begun ? { ...begun, progress: progressOf(begun, i.shelf) } : null,
     today: today ? { slug: today.slug, title: today.title, part: today.part } : null,
     parts: partsOf(i.book).map((p) => ({ number: p.number, title: p.title, counts: countsOf(p.chapters, laid, covered), today: today?.part === p.number })),
     stand: { slugs: stand.map((n) => n.slug), first: stand.slice(0, 3) },
