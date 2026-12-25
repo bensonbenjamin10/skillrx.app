@@ -1,0 +1,1456 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "njaun-jaundice-exchange",
+    "title": "The yellow newborn: when to worry, phototherapy and exchange",
+    "chapter": 137,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Neonatal jaundice",
+      "Hyperbilirubinaemia",
+      "NNJ",
+      "Kernicterus",
+      "Phototherapy",
+      "Exchange transfusion",
+      "Rh isoimmunisation",
+      "ABO incompatibility",
+      "Breast milk jaundice",
+      "Kramer zones",
+      "Acute bilirubin encephalopathy"
+    ],
+    "alsoCovers": [
+      140
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "AAP: hyperbilirubinemia in the newborn 35 or more weeks (2022)",
+      "NICE CG98: jaundice in newborn babies under 28 days",
+      "IAP Standard Treatment Guidelines 2022: neonatal jaundice",
+      "ICMR standard treatment workflow: neonatal jaundice"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "reviewModel": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30"
+  },
+  "warmup": [
+    "q-nj-first",
+    "q-nj-photo"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-nj-tell",
+      "level": 1,
+      "text": "Normal or not?",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-nj-why",
+      "content": [
+        {
+          "text": "A newborn makes about twice as much bilirubin for each kilogram as an adult: more red cells, and they live shorter. The liver enzyme that joins it to sugar (UGT1A1) is slow for the first week, and the gut sends some back. So more than half of term babies turn yellow. The danger is the "
+        },
+        {
+          "text": "unjoined, fat-soluble bilirubin",
+          "bold": true
+        },
+        {
+          "text": " that is not held by albumin: it enters the brain."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nj-phys",
+      "caption": "Ordinary jaundice against the kind that needs a cause",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Physiological",
+        "Look for a cause"
+      ],
+      "rows": [
+        {
+          "id": "r-start",
+          "cells": [
+            "Starts",
+            "After 24 hours",
+            [
+              {
+                "text": "In the first 24 hours",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-peak",
+          "cells": [
+            "Peaks",
+            "Days 3 to 5 (later in preterm babies)",
+            "Still rising fast"
+          ]
+        },
+        {
+          "id": "r-rate",
+          "cells": [
+            "Rises",
+            "Slowly",
+            [
+              {
+                "text": "0.3 mg/dL an hour or more in the first 24 hours; 0.2 or more later",
+                "bold": true
+              },
+              {
+                "text": " (haemolysis)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gone",
+          "cells": [
+            "Gone by",
+            "2 weeks at term, 3 weeks if preterm",
+            "Later than that"
+          ]
+        },
+        {
+          "id": "r-direct",
+          "cells": [
+            "Direct part",
+            "Low",
+            [
+              {
+                "text": "Above 1 mg/dL, or dark urine and "
+              },
+              {
+                "text": "pale stools",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-baby",
+          "cells": [
+            "Baby",
+            "Well, feeding",
+            "Sleepy, not feeding, pale, large liver or spleen"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nj-cause",
+      "caption": "Think by the clock",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Causes"
+      ],
+      "rows": [
+        {
+          "id": "r-d1",
+          "cells": [
+            [
+              {
+                "text": "First 24 hours",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Rh, ABO",
+                "bold": true
+              },
+              {
+                "text": " and minor group haemolysis, G6PD deficiency, infection"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d2",
+          "cells": [
+            "Days 2 to 3",
+            "Physiological, poor feeding, bruising or cephalhaematoma, polycythaemia, G6PD deficiency"
+          ]
+        },
+        {
+          "id": "r-d4",
+          "cells": [
+            "Days 4 to 14",
+            "Sepsis, urine infection, breast milk jaundice, galactosaemia"
+          ]
+        },
+        {
+          "id": "r-d15",
+          "cells": [
+            "Over 2 weeks",
+            [
+              {
+                "text": "Breast milk, hypothyroidism; "
+              },
+              {
+                "text": "biliary atresia",
+                "bold": true
+              },
+              {
+                "text": " if direct"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nj-breast",
+      "caption": "Two breastfeeding jaundices",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Too little milk",
+        "Breast milk jaundice"
+      ],
+      "rows": [
+        {
+          "id": "r-when",
+          "cells": [
+            "When",
+            "Days 2 to 5",
+            "After the first week, up to 3 months"
+          ]
+        },
+        {
+          "id": "r-why",
+          "cells": [
+            "Why",
+            "Low intake, more bilirubin taken back from the gut",
+            "A substance in the milk; often a UGT1A1 variant"
+          ]
+        },
+        {
+          "id": "r-look",
+          "cells": [
+            "Baby",
+            "Weight loss over 10%, few wet nappies",
+            "Thriving"
+          ]
+        },
+        {
+          "id": "r-do",
+          "cells": [
+            "Do",
+            "Feed 8 to 12 times a day, fix the latch",
+            "Carry on. Check the direct part once"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-nj-eye",
+      "title": "Where people go wrong: judging by eye",
+      "content": [
+        {
+          "text": "Yellow spreads from head to foot as bilirubin rises (Kramer zones: face about 5, soles over 15 mg/dL). But the eye can be wrong by a wide margin, and more so in "
+        },
+        {
+          "text": "darker skin",
+          "bold": true
+        },
+        {
+          "text": ", under yellow light, and during phototherapy. Use the zones only to pick babies for a test. "
+        },
+        {
+          "text": "Palms or soles yellow, or yellow on day 1: measure now and start light while you wait.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nj-first",
+      "questionId": "q-nj-first"
+    },
+    {
+      "type": "heading",
+      "id": "h-nj-check",
+      "level": 1,
+      "text": "Tests, and the baby at more risk",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-nj-tests",
+      "caption": "What to send",
+      "rowHeaders": true,
+      "columns": [
+        "Who",
+        "Tests"
+      ],
+      "rows": [
+        {
+          "id": "r-all",
+          "cells": [
+            "Every yellow baby",
+            "Total bilirubin by blood or skin meter. Confirm by blood if the meter is within 3 mg/dL of the treatment line, or is 15 or more"
+          ]
+        },
+        {
+          "id": "r-tx",
+          "cells": [
+            "Needs treatment",
+            [
+              {
+                "text": "Add direct bilirubin, blood groups of mother and baby, "
+              },
+              {
+                "text": "direct antiglobulin test",
+                "bold": true
+              },
+              {
+                "text": ", haemoglobin, smear, reticulocytes, "
+              },
+              {
+                "text": "G6PD",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ill",
+          "cells": [
+            "Unwell",
+            "Add cultures, glucose, urine"
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            "Over 2 weeks at term, 3 weeks preterm",
+            [
+              {
+                "text": "Total and direct bilirubin",
+                "bold": true
+              },
+              {
+                "text": ", thyroid tests, urine; look at the stool colour yourself"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nj-risk",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Under 38 weeks. The risk rises as gestation falls"
+        },
+        {
+          "id": "i-b",
+          "text": "Albumin below 3 g/dL"
+        },
+        {
+          "id": "i-c",
+          "text": "Immune haemolysis, G6PD deficiency, or other haemolysis"
+        },
+        {
+          "id": "i-d",
+          "text": "Sepsis"
+        },
+        {
+          "id": "i-e",
+          "text": "Unstable in the last 24 hours"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nj-rh",
+      "caption": "Haemolytic disease: Rh against ABO",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Rh (anti-D)",
+        "ABO"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "Mother and baby",
+            "Mother D negative, baby D positive",
+            [
+              {
+                "text": "Mother "
+              },
+              {
+                "text": "O",
+                "bold": true
+              },
+              {
+                "text": ", baby A or B"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-first",
+          "cells": [
+            "First pregnancy",
+            "Usually spared: she has not met the antigen",
+            [
+              {
+                "text": "Can be affected",
+                "bold": true
+              },
+              {
+                "text": ": her antibodies are natural"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sev",
+          "cells": [
+            "Severity",
+            "Can be severe: hydrops, anaemia, early jaundice; worse each time",
+            "Mostly jaundice on day 1; anaemia is mild"
+          ]
+        },
+        {
+          "id": "r-dat",
+          "cells": [
+            "Direct antiglobulin test",
+            "Strongly positive",
+            "Weak or negative"
+          ]
+        },
+        {
+          "id": "r-smear",
+          "cells": [
+            "Smear",
+            "Nucleated red cells",
+            [
+              {
+                "text": "Spherocytes",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-prev",
+          "cells": [
+            "Prevention",
+            [
+              {
+                "text": "Anti-D 300 microgram IM",
+                "bold": true
+              },
+              {
+                "text": " at 28 weeks and within "
+              },
+              {
+                "text": "72 hours",
+                "bold": true
+              },
+              {
+                "text": " of birth, if she is not already sensitised"
+              }
+            ],
+            "None"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nj-g6pd",
+      "content": [
+        {
+          "text": "In G6PD deficiency the bilirubin can jump within hours, after an infection, naphthalene balls in the baby's clothes, or for no clear reason. The baby may not look pale. A G6PD test during haemolysis can read "
+        },
+        {
+          "text": "falsely normal",
+          "bold": true
+        },
+        {
+          "text": ", because the old cells have gone: repeat it after 3 months if you still suspect it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nj-rhq",
+      "questionId": "q-nj-rhq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-nj-late",
+      "questionId": "q-nj-late"
+    },
+    {
+      "type": "heading",
+      "id": "h-nj-treat",
+      "level": 1,
+      "text": "Light, then blood",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-nj-line",
+      "content": [
+        {
+          "text": "Treatment starts at a "
+        },
+        {
+          "text": "line on a chart",
+          "bold": true
+        },
+        {
+          "text": ", read by gestation, "
+        },
+        {
+          "text": "age in hours",
+          "bold": true
+        },
+        {
+          "text": " and risk factors. No single number fits all. AAP 2022 (35 weeks and over) raised its lines a little above the 2004 ones. NICE has a chart for each week of gestation. Under 35 weeks, use a preterm chart: the lines are lower. Choose one chart for your unit and use it every time."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nj-nice",
+      "caption": "A feel for the numbers: NICE, 38 weeks and over, total bilirubin",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Phototherapy above",
+        "Exchange above"
+      ],
+      "rows": [
+        {
+          "id": "r-h24",
+          "cells": [
+            "24 hours",
+            "11.7 mg/dL (200 micromol/L)",
+            "17.5 mg/dL (300)"
+          ]
+        },
+        {
+          "id": "r-h48",
+          "cells": [
+            "48 hours",
+            "14.6 mg/dL (250)",
+            "26.3 mg/dL (450)"
+          ]
+        },
+        {
+          "id": "r-h72",
+          "cells": [
+            "72 hours",
+            "17.5 mg/dL (300)",
+            "26.3 mg/dL (450)"
+          ]
+        },
+        {
+          "id": "r-h96",
+          "cells": [
+            "96 hours or more",
+            "20.5 mg/dL (350)",
+            "26.3 mg/dL (450)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nj-how",
+      "caption": "Phototherapy done well",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-what",
+          "cells": [
+            "How it works",
+            "Blue-green light (460 to 490 nm) turns bilirubin into forms that pass in bile and urine without the liver"
+          ]
+        },
+        {
+          "id": "r-dose",
+          "cells": [
+            "Dose",
+            [
+              {
+                "text": "30 microwatt/cm2/nm or more",
+                "bold": true
+              },
+              {
+                "text": ". Measure it. LED lamps at the distance the maker states"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-skin",
+          "cells": [
+            "Skin",
+            [
+              {
+                "text": "Bare except a small nappy and "
+              },
+              {
+                "text": "eye shield",
+                "bold": true
+              },
+              {
+                "text": ". Sides covered with white cloth. Second light below if close to exchange"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-feed",
+          "cells": [
+            "Feeding",
+            "Go on breastfeeding, with breaks of up to 30 minutes. No breaks for feeds when the level is near the exchange line: give expressed milk under the light. No routine drip, no water"
+          ]
+        },
+        {
+          "id": "r-check",
+          "cells": [
+            "Check",
+            "Level at 4 to 6 hours if high or haemolysing, otherwise within 12 hours. Watch temperature, weight and urine"
+          ]
+        },
+        {
+          "id": "r-stop",
+          "cells": [
+            "Stop",
+            [
+              {
+                "text": "2 mg/dL or more below the line at which it was started.",
+                "bold": true
+              },
+              {
+                "text": " Check for rebound the next day; after 6 to 12 hours if haemolysis or if started within 48 hours of birth"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-not",
+          "cells": [
+            "Do not use it for",
+            "Direct jaundice with liver disease; congenital porphyria"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-nj-algo",
+      "title": "Bilirubin against the exchange line",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Yellow baby: any sign of brain harm? (Sleepy, floppy, poor suck; then arching, high cry, fever)",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Prepare for exchange now, even below the line, with intensive light until the blood comes. Look for sepsis and low glucose too"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "How far below the exchange line?",
+          "branches": [
+            {
+              "label": "At or above",
+              "outcome": "Prepare for exchange, with intensive light until the blood comes"
+            },
+            {
+              "label": "Within 2 mg/dL",
+              "outcome": "Emergency: newborn ICU, intensive light, drip, blood cross-matched, level every 2 hours. IVIG if immune haemolysis"
+            },
+            {
+              "label": "More than 2 mg/dL below",
+              "outcome": "Phototherapy if above the light line; recheck by the plan above"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nj-photo",
+      "questionId": "q-nj-photo"
+    },
+    {
+      "type": "table",
+      "id": "b-nj-ebt",
+      "caption": "Exchange transfusion",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-vol",
+          "cells": [
+            "Volume",
+            [
+              {
+                "text": "Twice the blood volume: about 160 mL/kg at term, 180 mL/kg preterm.",
+                "bold": true
+              },
+              {
+                "text": " Replaces about 85% of the cells and halves the bilirubin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rh",
+          "cells": [
+            "Blood for Rh disease",
+            [
+              {
+                "text": "O negative",
+                "bold": true
+              },
+              {
+                "text": " cells, or the baby's ABO group and Rh negative, cross-matched with the mother"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-abo",
+          "cells": [
+            "Blood for ABO disease",
+            [
+              {
+                "text": "O cells, of the baby's Rh type",
+                "bold": true
+              },
+              {
+                "text": ", in AB plasma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-age",
+          "cells": [
+            "Quality",
+            "Under 5 days old, irradiated if possible, warmed, haematocrit 50 to 60%"
+          ]
+        },
+        {
+          "id": "r-how",
+          "cells": [
+            "How",
+            "Umbilical vein, 5 mL/kg at a time in and out, over 1 to 2 hours, fully monitored"
+          ]
+        },
+        {
+          "id": "r-risk",
+          "cells": [
+            "Risks",
+            "Low calcium, low glucose, high potassium, low platelets, infection, clot in the portal vein, gut necrosis, death"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nj-ivig",
+      "caption": "Immune haemolysis: extra steps",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-ivig",
+          "cells": [
+            [
+              {
+                "text": "IVIG",
+                "bold": true
+              }
+            ],
+            "0.5 to 1 g/kg over 2 hours, may repeat after 12 hours. For immune haemolysis within 2 mg/dL of exchange despite full light. The benefit is uncertain, and it is linked with necrotising enterocolitis"
+          ]
+        },
+        {
+          "id": "r-cord",
+          "cells": [
+            "Severe Rh disease at birth",
+            "Pale or swollen baby, low cord haemoglobin: early exchange corrects anaemia as well as bilirubin"
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            "Weeks later",
+            [
+              {
+                "text": "Late anaemia",
+                "bold": true
+              },
+              {
+                "text": ": check haemoglobin every 1 to 2 weeks for 2 to 3 months; give folic acid"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nj-ebtq",
+      "questionId": "q-nj-ebtq"
+    },
+    {
+      "type": "heading",
+      "id": "h-nj-brain",
+      "level": 1,
+      "text": "The harm we are preventing",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-nj-abe",
+      "caption": "Acute bilirubin encephalopathy",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Signs",
+        "Can it reverse?"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "Early",
+            "Sleepy, floppy, poor suck",
+            "Often, with exchange"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "Middle",
+            [
+              {
+                "text": "Irritable, high cry, "
+              },
+              {
+                "text": "arching of neck and back",
+                "bold": true
+              },
+              {
+                "text": ", fever"
+              }
+            ],
+            "Sometimes"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "Late",
+            "Cannot feed, stops breathing, fits, coma",
+            "Rarely"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nj-kern",
+      "content": [
+        {
+          "text": "Kernicterus",
+          "bold": true
+        },
+        {
+          "text": " is the lasting damage, in the globus pallidus, subthalamic nucleus and hearing pathway. The child has "
+        },
+        {
+          "text": "writhing movements, deafness, no upward gaze, and stained teeth",
+          "bold": true
+        },
+        {
+          "text": ". Intelligence is often spared. Deafness, or auditory neuropathy, can come alone. Every baby who needed exchange, or reached the exchange line, needs a "
+        },
+        {
+          "text": "BERA",
+          "bold": true
+        },
+        {
+          "text": " hearing test and follow-up of development."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-nj-home",
+      "title": "Back on day 5",
+      "presentation": "A 37-week baby went home at 30 hours. Now, on day 5, he is yellow to the soles, sleepy, and arches when lifted. Weight is down 13%.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "How urgent is this?",
+          "reveal": "An emergency. Arching is the middle stage. He needs exchange without waiting for a chart."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you do before the blood arrives?",
+          "reveal": "Intensive light from above and below, bilirubin, groups, antiglobulin test, glucose, sodium. Fluids for the weight loss. Cultures and antibiotics if sepsis is possible."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "Where was it missed?",
+          "reveal": "Early discharge under 38 weeks with poor feeding, and no visit within 24 hours of going home."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-nj-india",
+      "content": [
+        {
+          "text": "Home discharge within 48 hours is common in India, and G6PD deficiency is not rare, above all in some tribal and north-western communities. Give the mother one instruction in her own words: "
+        },
+        {
+          "text": "yellow palms or soles, poor feeding or sleepiness means come today.",
+          "bold": true
+        },
+        {
+          "text": " ASHA home visits on days 3 and 7 are a chance to look for jaundice in daylight. Turmeric, sunlight, water and glucose feeds do not treat jaundice."
+        }
+      ],
+      "sources": [
+        "ICMR standard treatment workflow: neonatal jaundice",
+        "MoHFW: home based newborn care guidelines"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nj-kernq",
+      "questionId": "q-nj-kernq"
+    },
+    {
+      "type": "summary",
+      "id": "b-nj-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Yellow in the first 24 hours, or palms and soles: measure now, light now."
+        },
+        {
+          "id": "p-b",
+          "text": "Read the line by gestation, hours and risk. Lower it for haemolysis, sepsis or low albumin."
+        },
+        {
+          "id": "p-c",
+          "text": "Light: 30 microwatt/cm2/nm, bare skin, keep feeding. Stop 2 mg/dL below the starting line."
+        },
+        {
+          "id": "p-d",
+          "text": "Within 2 mg/dL of exchange, or arching: emergency."
+        },
+        {
+          "id": "p-e",
+          "text": "Exchange 160 mL/kg. Cells to suit the mother, plasma to suit the baby."
+        },
+        {
+          "id": "p-f",
+          "text": "Over 2 weeks: check the direct part and the stool colour."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-nj-first",
+      "stem": "A term baby is yellow to the abdomen at 16 hours of age. He feeds well. The mother is O positive. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure the mother, as most babies turn yellow"
+        },
+        {
+          "key": "B",
+          "text": "Ask her to return on day 3"
+        },
+        {
+          "key": "C",
+          "text": "Measure bilirubin now, begin phototherapy, and send blood group, direct antiglobulin test, blood count and smear"
+        },
+        {
+          "key": "D",
+          "text": "Place him in the morning sun"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "That is true from the second day",
+          "B": "Bilirubin peaks then",
+          "D": "It is common advice at home"
+        },
+        "whyRight": "Yellow within 24 hours means bilirubin is being made fast, usually by haemolysis. Repeat the level in 4 to 6 hours to see the rate.",
+        "memoryCues": [
+          "Day one yellow is a lab day."
+        ],
+        "allOptions": {
+          "A": "Jaundice in the first 24 hours is never physiological",
+          "B": "With haemolysis he may reach a harmful level by then",
+          "C": "ABO haemolysis is likely with an O mother",
+          "D": "Sun is not a treatment: the dose is unknown, and he can burn or chill"
+        },
+        "references": [
+          {
+            "source": "ICMR standard treatment workflow: neonatal jaundice"
+          },
+          {
+            "source": "AAP: hyperbilirubinemia in the newborn 35 or more weeks (2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "jaundice",
+        "haemolysis"
+      ],
+      "teaches": [
+        "b-nj-phys",
+        "b-nj-cause"
+      ]
+    },
+    {
+      "id": "q-nj-rhq",
+      "stem": "A first baby is yellow at 14 hours. Mother is O positive, baby is B positive. The antiglobulin test is weakly positive and the smear shows spherocytes. What is the cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rh haemolytic disease"
+        },
+        {
+          "key": "B",
+          "text": "ABO haemolytic disease"
+        },
+        {
+          "key": "C",
+          "text": "Hereditary spherocytosis"
+        },
+        {
+          "key": "D",
+          "text": "Physiological jaundice"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the best-known cause of jaundice on day 1",
+          "C": "Spherocytes suggest it",
+          "D": "Most newborn jaundice is"
+        },
+        "whyRight": "Group O mothers carry natural IgG against A and B that crosses the placenta. It can strike the first baby, and is rarely severe.",
+        "memoryCues": [
+          "O mother, first baby, small round cells."
+        ],
+        "allOptions": {
+          "A": "The mother is D positive, so she cannot make anti-D",
+          "B": "O mother, B baby, spherocytes, first pregnancy",
+          "C": "It is possible later, but the antiglobulin test would be negative",
+          "D": "It never shows before 24 hours"
+        },
+        "references": [
+          {
+            "source": "AAP: hyperbilirubinemia in the newborn 35 or more weeks (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Rh disease",
+        "ABO"
+      ],
+      "teaches": [
+        "b-nj-rh"
+      ]
+    },
+    {
+      "id": "q-nj-late",
+      "stem": "A baby of 24 days is breastfed, growing well and still yellow. The mother says the stools are \"like clay\". What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure her: breast milk jaundice can last 3 months"
+        },
+        {
+          "key": "B",
+          "text": "Stop breastfeeding for 48 hours to see"
+        },
+        {
+          "key": "C",
+          "text": "Phototherapy"
+        },
+        {
+          "key": "D",
+          "text": "Direct bilirubin today, and urgent referral if it is raised"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He is thriving, which fits",
+          "B": "A fall would prove breast milk jaundice",
+          "C": "He is yellow"
+        },
+        "whyRight": "In biliary atresia the surgery (Kasai) works best before 60 days, and the baby often looks well until then.",
+        "memoryCues": [
+          "Pale stool, yellow baby: measure the direct part today."
+        ],
+        "allOptions": {
+          "A": "Breast milk jaundice never makes stools pale",
+          "B": "It proves little and may end breastfeeding",
+          "C": "It does not treat direct jaundice and can turn the skin bronze",
+          "D": "Pale stools suggest biliary atresia"
+        },
+        "references": [
+          {
+            "source": "NICE CG98: jaundice in newborn babies under 28 days"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: neonatal jaundice"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "prolonged jaundice"
+      ],
+      "teaches": [
+        "b-nj-tests",
+        "b-nj-breast"
+      ]
+    },
+    {
+      "id": "q-nj-photo",
+      "stem": "A 38-week baby aged 74 hours has a bilirubin of 18.4 mg/dL. He is well, with no haemolysis. Your unit uses the NICE chart. He starts phototherapy. What else?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop breastfeeding and start a drip"
+        },
+        {
+          "key": "B",
+          "text": "Carry on breastfeeding, cover the eyes, check the lamp's strength, and repeat the level in 4 to 6 hours"
+        },
+        {
+          "key": "C",
+          "text": "Give phenobarbitone"
+        },
+        {
+          "key": "D",
+          "text": "Judge progress by skin colour"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Extra water might flush out bilirubin",
+          "C": "It speeds up the liver enzyme",
+          "D": "The skin clears quickly"
+        },
+        "whyRight": "The NICE line at 72 hours is 17.5 mg/dL, so he needs treatment. Light strength and bare skin decide how well it works.",
+        "memoryCues": [
+          "Bare skin, bright light, breast milk, blood test."
+        ],
+        "allOptions": {
+          "A": "Milk moves it out in the stool. A drip helps only a dry baby",
+          "B": "Good technique lowers the level fast",
+          "C": "It takes days, makes him sleepy, and is not advised",
+          "D": "Light bleaches the skin first. Only blood shows the level"
+        },
+        "references": [
+          {
+            "source": "NICE CG98: jaundice in newborn babies under 28 days"
+          },
+          {
+            "source": "ICMR standard treatment workflow: neonatal jaundice"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "phototherapy"
+      ],
+      "teaches": [
+        "b-nj-line",
+        "b-nj-how"
+      ]
+    },
+    {
+      "id": "q-nj-ebtq",
+      "stem": "A 3 kg term baby, A positive, with Rh disease needs an exchange. The mother is B negative. Which order is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O negative cells in AB plasma, 480 mL, matched with the mother's blood"
+        },
+        {
+          "key": "B",
+          "text": "A positive blood, 480 mL, matched to the baby"
+        },
+        {
+          "key": "C",
+          "text": "O positive cells, 240 mL"
+        },
+        {
+          "key": "D",
+          "text": "B negative whole blood from the mother's group"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Giving the baby's own group is the usual rule",
+          "C": "Group O is the universal donor",
+          "D": "It is safe against her antibodies"
+        },
+        "whyRight": "The donor cells must lack every antigen that the mother's antibody can bind. The plasma must lack anti-A and anti-B that would attack the baby's cells.",
+        "memoryCues": [
+          "Cells to suit the mother. Plasma to suit the baby."
+        ],
+        "allOptions": {
+          "A": "160 mL/kg, and no A, B or D antigen for her antibodies to attack",
+          "B": "Her anti-D and anti-A would destroy these cells too",
+          "C": "D positive cells would be destroyed, and the volume is one exchange, not two",
+          "D": "The plasma of group B blood carries anti-A, which would attack his A cells"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: neonatal jaundice"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "exchange transfusion"
+      ],
+      "teaches": [
+        "b-nj-ebt"
+      ]
+    },
+    {
+      "id": "q-nj-kernq",
+      "stem": "A child of 3 had an exchange transfusion as a newborn. He has writhing movements of the arms, does not look up, and speaks few words. Which test matters most today?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum bilirubin"
+        },
+        {
+          "key": "B",
+          "text": "Muscle biopsy"
+        },
+        {
+          "key": "C",
+          "text": "Hearing test by BERA"
+        },
+        {
+          "key": "D",
+          "text": "Liver biopsy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It was the cause",
+          "B": "He has abnormal movements",
+          "D": "The liver seemed at fault"
+        },
+        "whyRight": "Hearing aids or an implant, with speech therapy, change his future. His understanding may be normal behind the movements and deafness.",
+        "memoryCues": [
+          "Kernicterus: moves too much, looks up too little, hears too little."
+        ],
+        "allOptions": {
+          "A": "It has been normal for years",
+          "B": "The problem lies in the basal ganglia",
+          "C": "Deafness is part of kernicterus, and it can be helped",
+          "D": "The liver was immature, not diseased"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: neonatal jaundice"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "kernicterus"
+      ],
+      "teaches": [
+        "b-nj-kern",
+        "b-nj-abe"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-nj-1",
+      "front": "Jaundice in the first 24 hours?",
+      "back": "Never physiological. Think haemolysis.",
+      "sourceBlockId": "b-nj-phys",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nj-2",
+      "front": "Rate of rise that suggests haemolysis?",
+      "back": "0.3 mg/dL an hour in the first 24 hours; 0.2 later.",
+      "sourceBlockId": "b-nj-phys",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nj-3",
+      "front": "Too little milk or breast milk jaundice: which comes first?",
+      "back": "Too little milk, days 2 to 5. Breast milk jaundice comes after the first week in a thriving baby.",
+      "sourceBlockId": "b-nj-breast",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nj-4",
+      "front": "First test in jaundice beyond 2 weeks?",
+      "back": "Total and direct bilirubin.",
+      "sourceBlockId": "b-nj-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nj-5",
+      "front": "Albumin level that raises the risk to the brain?",
+      "back": "Below 3 g/dL.",
+      "sourceBlockId": "b-nj-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nj-6",
+      "front": "Why may G6PD be normal in an attack?",
+      "back": "The deficient old cells have already broken. Repeat after 3 months.",
+      "sourceBlockId": "b-nj-g6pd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nj-7",
+      "front": "Strength of intensive phototherapy?",
+      "back": "30 microwatt/cm2/nm or more, at 460 to 490 nm.",
+      "sourceBlockId": "b-nj-how",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nj-8",
+      "front": "When do you stop phototherapy?",
+      "back": "At 2 mg/dL or more below the line at which it was started.",
+      "sourceBlockId": "b-nj-how",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nj-9",
+      "front": "Bilirubin 1 mg/dL below the exchange line?",
+      "back": "Emergency care: intensive light, fluids, blood ready, level every 2 hours.",
+      "sourceBlockId": "b-nj-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nj-10",
+      "front": "Volume of an exchange in a term baby?",
+      "back": "About 160 mL/kg, twice the blood volume.",
+      "sourceBlockId": "b-nj-ebt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nj-11",
+      "front": "Blood for exchange in Rh disease?",
+      "back": "O negative cells, matched with the mother.",
+      "sourceBlockId": "b-nj-ebt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nj-12",
+      "front": "Arching of neck and back in a yellow baby?",
+      "back": "Middle stage of bilirubin encephalopathy. Exchange now.",
+      "sourceBlockId": "b-nj-abe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nj-13",
+      "front": "Four signs of kernicterus?",
+      "back": "Writhing movements, deafness, no upward gaze, stained teeth.",
+      "sourceBlockId": "b-nj-kern",
+      "kind": "manual"
+    }
+  ]
+}

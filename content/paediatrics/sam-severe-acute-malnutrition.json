@@ -1,0 +1,1538 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "sam-severe-acute-malnutrition",
+    "title": "Severe acute malnutrition: finding it, the first week, and the way back",
+    "chapter": 62,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "SAM",
+      "Kwashiorkor",
+      "Marasmus",
+      "MUAC",
+      "Wasting",
+      "F-75 and F-100",
+      "ReSoMal",
+      "Refeeding syndrome",
+      "Nutrition rehabilitation centre",
+      "NRC",
+      "RUTF",
+      "Protein energy malnutrition"
+    ],
+    "alsoCovers": [
+      63,
+      64
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "WHO guideline on prevention and management of wasting and nutritional oedema (2023)",
+      "WHO: updates on the management of severe acute malnutrition (2013)",
+      "ICMR standard treatment workflow: severe acute malnutrition",
+      "IAP Standard Treatment Guidelines 2022: severe acute malnutrition",
+      "MoHFW: facility-based management of children with SAM",
+      "MoHFW: F-IMNCI Chart Booklet 2023"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-sam-dx",
+    "q-sam-fluid"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sam-find",
+      "level": 1,
+      "text": "Who has it, and who needs a bed",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sam-body",
+      "content": [
+        {
+          "text": "A starving child survives by turning everything down. The heart pumps less, the kidneys cannot get rid of sodium, the gut thins, and the immune response fades. Total body "
+        },
+        {
+          "text": "sodium is high",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "potassium is low",
+          "bold": true
+        },
+        {
+          "text": ", whatever the blood report says. So the usual treatment for a sick child, a lot of fluid and food quickly, can kill this one."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sam-def",
+      "caption": "Definitions, 6 to 59 months",
+      "rowHeaders": true,
+      "columns": [
+        "Term",
+        "Any one of these"
+      ],
+      "rows": [
+        {
+          "id": "r-sam",
+          "cells": [
+            [
+              {
+                "text": "Severe acute malnutrition",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Weight for height below "
+              },
+              {
+                "text": "-3 Z",
+                "bold": true
+              },
+              {
+                "text": "; arm circumference (MUAC) below "
+              },
+              {
+                "text": "11.5 cm",
+                "bold": true
+              },
+              {
+                "text": "; or "
+              },
+              {
+                "text": "pitting oedema of both feet",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mam",
+          "cells": [
+            "Moderate",
+            "Weight for height -2 to -3 Z; or MUAC 11.5 to 12.4 cm; no oedema"
+          ]
+        },
+        {
+          "id": "r-stunt",
+          "cells": [
+            "Stunting",
+            "Height for age below -2 Z: long-term shortage"
+          ]
+        },
+        {
+          "id": "r-under",
+          "cells": [
+            "Underweight",
+            "Weight for age below -2 Z: does not tell wasting from stunting"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sam-kinds",
+      "caption": "Two faces of the same illness",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Marasmus",
+        "Kwashiorkor"
+      ],
+      "rows": [
+        {
+          "id": "r-look",
+          "cells": [
+            "Look",
+            "Skin and bone, old-man face, loose skin over the buttocks",
+            "Oedema, round face, fat under the skin kept"
+          ]
+        },
+        {
+          "id": "r-mood",
+          "cells": [
+            "Mood",
+            "Alert, hungry",
+            "Miserable, will not eat"
+          ]
+        },
+        {
+          "id": "r-skin",
+          "cells": [
+            "Skin and hair",
+            "Dry, thin",
+            "Flaky-paint patches, pale sparse hair, flag sign"
+          ]
+        },
+        {
+          "id": "r-liver",
+          "cells": [
+            "Liver",
+            "Not enlarged",
+            [
+              {
+                "text": "Large and fatty",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-alb",
+          "cells": [
+            "Albumin",
+            "Near normal",
+            "Low"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sam-under6",
+      "content": [
+        {
+          "text": "Under 6 months, look at weight for length, oedema, and feeding. The ICMR workflow also uses MUAC "
+        },
+        {
+          "text": "below 11.0 cm",
+          "bold": true
+        },
+        {
+          "text": " (WHO: from 6 weeks of age). Poor feeding, or failure to gain despite help with feeding, needs admission or close care. Treat the mother and baby together, and rebuild breastfeeding."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sam-appetite",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "appetite test",
+          "bold": true
+        },
+        {
+          "text": " decides the place of care. Offer ready-to-use therapeutic food, quietly, from the mother's hand. A child who eats well, is alert and has no complication can be treated at home. A child who refuses is sick until proved otherwise."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sam-place",
+      "title": "Home or hospital",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Child of 6 to 59 months meets a SAM criterion. Any danger sign or complication? (Lethargy, convulsion, repeated vomiting, fever or low temperature, pneumonia, dehydration, severe pallor, severe oedema, eye signs of vitamin A lack)",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Admit: stabilise with F-75"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Appetite test",
+          "branches": [
+            {
+              "label": "Passes",
+              "outcome": "Care at home or community programme: therapeutic food, oral amoxicillin, weekly review"
+            },
+            {
+              "label": "Fails",
+              "outcome": "Admit: stabilise with F-75"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sam-dx",
+      "questionId": "q-sam-dx"
+    },
+    {
+      "type": "heading",
+      "id": "h-sam-stab",
+      "level": 1,
+      "text": "The first week: stop the deaths",
+      "minutes": 10
+    },
+    {
+      "type": "list",
+      "id": "b-sam-ten",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Hypoglycaemia"
+        },
+        {
+          "id": "i-b",
+          "text": "Hypothermia"
+        },
+        {
+          "id": "i-c",
+          "text": "Dehydration"
+        },
+        {
+          "id": "i-d",
+          "text": "Electrolytes"
+        },
+        {
+          "id": "i-e",
+          "text": "Infection"
+        },
+        {
+          "id": "i-f",
+          "text": [
+            {
+              "text": "Micronutrients, "
+            },
+            {
+              "text": "without iron",
+              "bold": true
+            },
+            {
+              "text": " at first"
+            }
+          ]
+        },
+        {
+          "id": "i-g",
+          "text": "Cautious feeding"
+        },
+        {
+          "id": "i-h",
+          "text": "Catch-up growth"
+        },
+        {
+          "id": "i-i",
+          "text": "Play and affection"
+        },
+        {
+          "id": "i-j",
+          "text": "Prepare for follow-up"
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-sam-mn",
+      "mnemonic": "SHIELDED",
+      "expansion": [
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "ugar low, "
+        },
+        {
+          "text": "H",
+          "bold": true
+        },
+        {
+          "text": "ypothermia, "
+        },
+        {
+          "text": "I",
+          "bold": true
+        },
+        {
+          "text": "nfection, "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "lectrolytes, "
+        },
+        {
+          "text": "L",
+          "bold": true
+        },
+        {
+          "text": "ost water (dehydration), "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "eficient vitamins, "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "ating begins slowly, "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "evelopment and discharge"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sam-first",
+      "caption": "Steps 1 to 5: what to give",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Threshold",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-glu",
+          "cells": [
+            [
+              {
+                "text": "Low glucose",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Below "
+              },
+              {
+                "text": "54 mg/dL",
+                "bold": true
+              },
+              {
+                "text": ", or cannot test"
+              }
+            ],
+            [
+              {
+                "text": "Awake: 50 mL of 10% glucose by mouth or tube. Drowsy or fitting: 10% dextrose "
+              },
+              {
+                "text": "5 mL/kg IV",
+                "bold": true
+              },
+              {
+                "text": ", then 50 mL by tube. Recheck at 30 minutes. Feed every 2 hours, day and night"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-temp",
+          "cells": [
+            [
+              {
+                "text": "Low temperature",
+                "bold": true
+              }
+            ],
+            "Armpit below 35 C, rectal below 35.5 C",
+            "Skin to skin, cap, blanket, warm room. Feed at once. Treat for infection"
+          ]
+        },
+        {
+          "id": "r-water",
+          "cells": [
+            [
+              {
+                "text": "Dehydration, no shock",
+                "bold": true
+              }
+            ],
+            "Watery stools and recent sunken eyes",
+            [
+              {
+                "text": "ReSoMal, or low-osmolarity ORS with added potassium, by mouth or tube: "
+              },
+              {
+                "text": "5 mL/kg every 30 minutes for 2 hours",
+                "bold": true
+              },
+              {
+                "text": ", then 5 to 10 mL/kg in alternate hours with F-75, up to 10 hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-k",
+          "cells": [
+            [
+              {
+                "text": "Electrolytes",
+                "bold": true
+              }
+            ],
+            "Every child",
+            [
+              {
+                "text": "Potassium "
+              },
+              {
+                "text": "3 to 4 mmol/kg/day",
+                "bold": true
+              },
+              {
+                "text": " and magnesium 0.4 to 0.6 mmol/kg/day for 2 weeks. No extra salt"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            [
+              {
+                "text": "Infection",
+                "bold": true
+              }
+            ],
+            "Every child, even with no fever",
+            "See the next table"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sam-abx",
+      "caption": "Antibiotics",
+      "rowHeaders": true,
+      "columns": [
+        "Child",
+        "Drug and dose"
+      ],
+      "rows": [
+        {
+          "id": "r-unc",
+          "cells": [
+            "No complication",
+            [
+              {
+                "text": "Amoxicillin by mouth, "
+              },
+              {
+                "text": "40 to 45 mg/kg twice a day",
+                "bold": true
+              },
+              {
+                "text": ", for 7 days"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-comp",
+          "cells": [
+            "Any complication",
+            [
+              {
+                "text": "Ampicillin 50 mg/kg IV every 6 hours",
+                "bold": true
+              },
+              {
+                "text": ", with "
+              },
+              {
+                "text": "gentamicin 7.5 mg/kg once a day",
+                "bold": true
+              },
+              {
+                "text": ", for 7 days. Change to oral amoxicillin after 2 days if better"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fail",
+          "cells": [
+            "No better at 48 hours, or critically ill",
+            "Ceftriaxone 50 mg/kg IV every 12 hours with gentamicin (F-IMNCI 2023). In shock, no second gentamicin dose until urine is passed. Look for meningitis, TB, HIV, malaria"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sam-hidden",
+      "content": [
+        {
+          "text": "A severely malnourished child may be septic with "
+        },
+        {
+          "text": "no fever, no raised count and no pain",
+          "bold": true
+        },
+        {
+          "text": ". Low temperature and low glucose together mean infection until proved otherwise."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sam-drip",
+      "title": "Where people go wrong: the reflex drip",
+      "content": [
+        {
+          "text": "Sunken eyes and slack skin are part of wasting, so dehydration is easy to overcall. The weak heart and leaky vessels then flood. Give IV fluid "
+        },
+        {
+          "text": "only for shock",
+          "bold": true
+        },
+        {
+          "text": ". Rehydrate by mouth or tube, and stop if the breathing rate rises by 5, the pulse rises by 15 (the India limit; WHO used 25), or the liver grows."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sam-shock",
+      "caption": "Shock in SAM: lethargic or unconscious, cold hands, with refill over 3 seconds or a weak fast pulse",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "First",
+            "Oxygen, 10% dextrose 5 mL/kg IV, antibiotics, warmth"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "Fluid",
+            [
+              {
+                "text": "15 mL/kg over 1 hour",
+                "bold": true
+              },
+              {
+                "text": ": Ringer lactate with 5% dextrose, or half-normal saline with 5% dextrose. Check pulse and breathing every 10 minutes. Stop if breathing rises by 5 or pulse by 15"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "Better at 1 hour",
+            "Repeat 15 mL/kg over 1 hour (F-IMNCI 2023: only if diarrhoea is profuse), then ReSoMal or ORS by tube"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "Not better",
+            [
+              {
+                "text": "Call it "
+              },
+              {
+                "text": "septic shock",
+                "bold": true
+              },
+              {
+                "text": ". No more boluses. Change to ceftriaxone with gentamicin, and start an adrenaline infusion at 0.1 mcg/kg/min where you can monitor it. Maintenance 4 mL/kg an hour. WHO also gives whole blood 10 mL/kg over 3 hours, with furosemide 1 mg/kg at the start"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sam-fluid",
+      "questionId": "q-sam-fluid"
+    },
+    {
+      "type": "table",
+      "id": "b-sam-micro",
+      "caption": "Step 6: micronutrients",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Dose",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "Vitamin A",
+            "50,000 IU under 6 months; 100,000 IU at 6 to 12 months; 200,000 IU over 12 months. Any child under 8 kg from 6 months: 100,000 IU",
+            "Eye signs or measles: day 1, day 2 and day 14. Others: one dose, unless given in the last month or the feeds are fortified"
+          ]
+        },
+        {
+          "id": "r-zn",
+          "cells": [
+            "Zinc",
+            "2 mg/kg/day",
+            "Skip if therapeutic feeds are fortified"
+          ]
+        },
+        {
+          "id": "r-cu",
+          "cells": [
+            "Copper",
+            "0.3 mg/kg/day",
+            "Skip if fortified"
+          ]
+        },
+        {
+          "id": "r-fol",
+          "cells": [
+            "Folic acid",
+            "5 mg on day 1, then 1 mg/day",
+            "Skip if fortified"
+          ]
+        },
+        {
+          "id": "r-fe",
+          "cells": [
+            [
+              {
+                "text": "Iron",
+                "bold": true
+              }
+            ],
+            "3 mg/kg/day",
+            [
+              {
+                "text": "Only once the child is gaining weight.",
+                "bold": true
+              },
+              {
+                "text": " Not at all while on ready-to-use food, which already has it"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sam-ors",
+      "content": [
+        {
+          "text": "No ReSoMal in the ward? WHO 2023 prefers it, and accepts "
+        },
+        {
+          "text": "low-osmolarity ORS",
+          "bold": true
+        },
+        {
+          "text": " when it is not there. India's guidelines use this ORS with 20 mmol of extra potassium in each litre (15 mL of potassium chloride syrup). One exception holds for both: in "
+        },
+        {
+          "text": "cholera",
+          "bold": true
+        },
+        {
+          "text": ", or profuse watery stools, use low-osmolarity ORS and never ReSoMal, which has too little sodium."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sam-iron",
+      "questionId": "q-sam-iron"
+    },
+    {
+      "type": "heading",
+      "id": "h-sam-feed",
+      "level": 1,
+      "text": "Feeding: slow, then fast",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-sam-feeds",
+      "caption": "The therapeutic feeds",
+      "rowHeaders": true,
+      "columns": [
+        "Feed",
+        "Energy and protein in 100 mL",
+        "Use",
+        "Amount"
+      ],
+      "rows": [
+        {
+          "id": "r-f75",
+          "cells": [
+            [
+              {
+                "text": "F-75",
+                "bold": true
+              }
+            ],
+            "75 kcal, 0.9 g",
+            "Stabilise",
+            [
+              {
+                "text": "130 mL/kg/day",
+                "bold": true
+              },
+              {
+                "text": " (100 if oedema is severe), in 12 feeds, then 8, then 6"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f100",
+          "cells": [
+            [
+              {
+                "text": "F-100",
+                "bold": true
+              }
+            ],
+            "100 kcal, 2.9 g",
+            "Catch up",
+            "150 to 220 kcal/kg/day. Not under 6 months undiluted"
+          ]
+        },
+        {
+          "id": "r-rutf",
+          "cells": [
+            [
+              {
+                "text": "Ready-to-use food",
+                "bold": true
+              }
+            ],
+            "5.2 to 5.5 kcal per gram",
+            "Catch up at home or ward; needs no water",
+            "150 to 185 kcal/kg/day (WHO 2023)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sam-refeed",
+      "content": [
+        {
+          "text": "Refeeding syndrome",
+          "bold": true
+        },
+        {
+          "text": " explains the slow start. Food brings insulin, which drives phosphate, potassium and magnesium into cells. Blood levels crash, usually in the first 5 days. The child develops weakness, heart failure, arrhythmia or fits. Keep to F-75, replace potassium and magnesium, and check phosphate where you can. If it happens, cut the feed by half and correct the salts."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sam-trans",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Wait for two signs: "
+            },
+            {
+              "text": "appetite is back",
+              "bold": true
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "oedema is going down",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Replace F-75 with the same volume of F-100, or offer ready-to-use food, for 2 days."
+        },
+        {
+          "id": "i-c",
+          "text": "Then raise each feed by 10 mL until some is left."
+        },
+        {
+          "id": "i-d",
+          "text": "Count pulse and breathing before each feed. A pulse up by 25 with breathing up by 5, on two checks, means go back."
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "Aim for a gain above "
+            },
+            {
+              "text": "10 g/kg/day",
+              "bold": true
+            },
+            {
+              "text": ". Below 5 is poor: look for missed feeds, infection, TB or HIV."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-sam-night",
+      "title": "The first night",
+      "presentation": "A 16-month-old weighs 6 kg, with MUAC 10.8 cm. He is drowsy, with cold feet, an armpit temperature of 34.4 C and glucose of 38 mg/dL. There is no diarrhoea. Refill is 2 seconds.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "Which three things in the first ten minutes?",
+          "reveal": "10% dextrose 30 mL IV (5 mL/kg). Skin to skin with a cap and blanket. Ampicillin 300 mg and gentamicin 45 mg."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "Does he need a drip?",
+          "reveal": "No. He is not in shock: refill is normal. Pass a feeding tube."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "How much F-75?",
+          "reveal": "130 x 6 = 780 mL a day, which is 65 mL every 2 hours, through the night."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "Glucose is 60 at 30 minutes. What next?",
+          "reveal": "Feed now. The danger is at 4 am: the missed night feed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sam-overload",
+      "questionId": "q-sam-overload"
+    },
+    {
+      "type": "question",
+      "id": "b-q-sam-night",
+      "questionId": "q-sam-night"
+    },
+    {
+      "type": "heading",
+      "id": "h-sam-home",
+      "level": 1,
+      "text": "Going home, and staying well",
+      "minutes": 4
+    },
+    {
+      "type": "list",
+      "id": "b-sam-exit",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Weight for height "
+            },
+            {
+              "text": "-2 Z or above",
+              "bold": true
+            },
+            {
+              "text": " and MUAC "
+            },
+            {
+              "text": "12.5 cm or above",
+              "bold": true
+            },
+            {
+              "text": " on "
+            },
+            {
+              "text": "two visits in a row",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "No oedema on two visits in a row."
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Percentage weight gain is not a criterion",
+              "bold": true
+            },
+            {
+              "text": ": the most wasted child reaches it while still wasted."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-sam-nrc",
+      "content": [
+        {
+          "text": "India treats complicated SAM in a "
+        },
+        {
+          "text": "Nutrition Rehabilitation Centre",
+          "bold": true
+        },
+        {
+          "text": ", where the mother is paid for lost wages. The centre's guideline still lists 15% weight gain as a target; WHO has dropped it. After discharge the child is weighed at follow-up visits until weight for height is -1 Z, and the ASHA and anganwadi worker visit at home. Ready-to-use food is not part of the national programme everywhere: many states use energy-dense home food or milk-based feeds made on site. NFHS-5 (2019 to 2021) found 7.7% of children under 5 severely wasted."
+        }
+      ],
+      "sources": [
+        "MoHFW: facility-based management of children with SAM",
+        "NFHS-5"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sam-mother",
+      "content": [
+        {
+          "text": "Teach the mother before the day she leaves: feed "
+        },
+        {
+          "text": "5 to 6 times a day",
+          "bold": true
+        },
+        {
+          "text": ", add a spoon of oil or ghee and a mashed egg or dal to each meal, and keep breastfeeding. Give vaccines that are due, measles first. Test for TB and HIV where the gain is poor. Play matters as much as food: a malnourished brain grows with talk, touch and toys."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sam-exitq",
+      "questionId": "q-sam-exitq"
+    },
+    {
+      "type": "summary",
+      "id": "b-sam-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "SAM: below -3 Z, or MUAC below 11.5 cm, or oedema of both feet."
+        },
+        {
+          "id": "p-b",
+          "text": "Complication or failed appetite test: admit. Otherwise treat at home."
+        },
+        {
+          "id": "p-c",
+          "text": "First hours: glucose, warmth, antibiotics. Drip only for shock, 15 mL/kg over 1 hour."
+        },
+        {
+          "id": "p-d",
+          "text": "F-75 at 130 mL/kg/day, day and night. Change when appetite is back and oedema is falling."
+        },
+        {
+          "id": "p-e",
+          "text": "No iron until the child gains weight."
+        },
+        {
+          "id": "p-f",
+          "text": "Out when weight for height is -2 Z or above and MUAC 12.5 cm or above, twice, with no oedema."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sam-dx",
+      "stem": "A 2-year-old has swelling of both feet that pits on pressure. MUAC is 12.8 cm and weight for height is -1.5 Z. Urine has no protein. What is the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Moderate acute malnutrition"
+        },
+        {
+          "key": "B",
+          "text": "Severe acute malnutrition"
+        },
+        {
+          "key": "C",
+          "text": "No malnutrition, since both measurements are normal"
+        },
+        {
+          "key": "D",
+          "text": "Nephrotic syndrome"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The numbers look mild",
+          "C": "Measurements feel more objective than a thumb",
+          "D": "It is a common cause of swelling at this age"
+        },
+        "whyRight": "Oedema of both feet, with no renal, cardiac or liver cause, defines SAM at any weight. It marks a higher risk of death.",
+        "memoryCues": [
+          "Press the feet before you trust the scale."
+        ],
+        "allOptions": {
+          "A": "Oedema overrides them: the water adds weight",
+          "B": "Pitting oedema of both feet is enough by itself",
+          "C": "Oedema hides wasting by adding weight",
+          "D": "There is no protein in the urine"
+        },
+        "references": [
+          {
+            "source": "WHO guideline on prevention and management of wasting and nutritional oedema (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "SAM",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-sam-def",
+        "b-sam-kinds"
+      ]
+    },
+    {
+      "id": "q-sam-fluid",
+      "stem": "A 14-month-old with SAM has had watery stools for a day. She is awake, thirsty, with warm hands and capillary refill of 2 seconds. What is the right fluid?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ringer lactate 100 mL/kg IV over 6 hours"
+        },
+        {
+          "key": "B",
+          "text": "ORS 75 mL/kg over 4 hours"
+        },
+        {
+          "key": "C",
+          "text": "Normal saline 20 mL/kg as a bolus"
+        },
+        {
+          "key": "D",
+          "text": "ReSoMal 5 mL/kg by mouth every 30 minutes for 2 hours, then slower"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This is plan C, right for a well-fed infant with severe dehydration",
+          "B": "This is plan B for other children",
+          "C": "A bolus feels safe with any fluid loss"
+        },
+        "whyRight": "In SAM the heart and kidneys cannot handle a fast load of salt and water. ReSoMal has less sodium and more potassium than standard ORS.",
+        "memoryCues": [
+          "SAM and still awake: spoon or tube, not a drip."
+        ],
+        "allOptions": {
+          "A": "She is not in shock, and this volume can cause heart failure",
+          "B": "It is too fast here. SAM needs a slower plan, over up to 10 hours",
+          "C": "She has no shock, and her body already holds too much sodium",
+          "D": "The slow oral route is right for dehydration without shock"
+        },
+        "references": [
+          {
+            "source": "WHO: updates on the management of severe acute malnutrition (2013)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: severe acute malnutrition"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SAM",
+        "dehydration"
+      ],
+      "teaches": [
+        "b-sam-first",
+        "b-sam-drip"
+      ]
+    },
+    {
+      "id": "q-sam-iron",
+      "stem": "On day 2 a child with SAM has haemoglobin 7.5 g/dL and no breathlessness. What about iron?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start it only in the second week, when she is eating well and gaining"
+        },
+        {
+          "key": "B",
+          "text": "Start 6 mg/kg today"
+        },
+        {
+          "key": "C",
+          "text": "Give iron by vein, as the gut is thin"
+        },
+        {
+          "key": "D",
+          "text": "Transfuse today"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Anaemia this clear invites prompt treatment",
+          "C": "Poor absorption is a fair worry",
+          "D": "The level looks low"
+        },
+        "whyRight": "The body carries iron it cannot bind, since transferrin is low. Infection comes first. Growth later uses the iron well.",
+        "memoryCues": [
+          "No iron until the weight climbs."
+        ],
+        "allOptions": {
+          "A": "Free iron feeds bacteria and adds oxidative harm in the first days",
+          "B": "Early iron has been linked with more deaths in SAM",
+          "C": "It raises free iron sharply during infection",
+          "D": "Transfuse below 4 g/dL, or at 4 to 6 g/dL with breathing distress"
+        },
+        "references": [
+          {
+            "source": "MoHFW: facility-based management of children with SAM"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: severe acute malnutrition"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "SAM",
+        "iron"
+      ],
+      "teaches": [
+        "b-sam-micro",
+        "b-sam-hidden"
+      ]
+    },
+    {
+      "id": "q-sam-overload",
+      "stem": "On day 5 a boy with SAM is changed from F-75 to F-100 and takes all he is offered. That night his pulse rises from 110 to 140 and his breathing from 34 to 46, with a larger liver. There is no fever. What should you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give a 10 mL/kg bolus for early shock"
+        },
+        {
+          "key": "B",
+          "text": "Start antibiotics for pneumonia and go on with F-100"
+        },
+        {
+          "key": "C",
+          "text": "Stop the feed, give furosemide 1 mg/kg, and return to F-75 at a smaller volume"
+        },
+        {
+          "key": "D",
+          "text": "Transfuse for anaemia"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A fast pulse suggests low volume",
+          "B": "Fast breathing often means pneumonia",
+          "D": "Anaemia can cause heart failure"
+        },
+        "whyRight": "The heart is still small and stiff. A sudden rise in food, sodium and fluid overloads it in the change-over days, which is why pulse and breathing are counted before feeds.",
+        "memoryCues": [
+          "25 and 5: step back."
+        ],
+        "allOptions": {
+          "A": "The large liver and fast breathing point to overload, which fluid worsens",
+          "B": "Consider it, but the timing and liver fit heart failure from the feed",
+          "C": "He has heart failure from too fast a change",
+          "D": "Blood adds volume at the worst moment"
+        },
+        "references": [
+          {
+            "source": "MoHFW: facility-based management of children with SAM"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "SAM",
+        "heart failure"
+      ],
+      "teaches": [
+        "b-sam-trans",
+        "b-sam-refeed"
+      ]
+    },
+    {
+      "id": "q-sam-night",
+      "stem": "A 7 kg child with SAM and mild oedema has been stabilised and starts F-75. What is the first day's plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 75 mL every 2 hours, day and night"
+        },
+        {
+          "key": "B",
+          "text": "About 150 mL every 4 hours, with a rest at night"
+        },
+        {
+          "key": "C",
+          "text": "F-100, as much as she will take"
+        },
+        {
+          "key": "D",
+          "text": "Nothing by mouth for 24 hours, with a dextrose drip"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Sleep matters, and the daily total is close",
+          "C": "The aim is to regain weight",
+          "D": "Resting a thin gut sounds sensible"
+        },
+        "whyRight": "Small frequent feeds hold the glucose and temperature steady while the salts are corrected. Only severe oedema lowers the volume, to 100 mL/kg/day.",
+        "memoryCues": [
+          "130 a day, 12 feeds, no night off."
+        ],
+        "allOptions": {
+          "A": "130 x 7 = 910 mL a day, in 12 feeds",
+          "B": "Long gaps bring low glucose and low temperature before dawn",
+          "C": "That comes later. In the first days it risks refeeding syndrome and heart failure",
+          "D": "The gut heals by being fed, and the drip overloads her"
+        },
+        "references": [
+          {
+            "source": "MoHFW: facility-based management of children with SAM"
+          },
+          {
+            "source": "WHO: updates on the management of severe acute malnutrition (2013)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SAM",
+        "feeding"
+      ],
+      "teaches": [
+        "b-sam-feeds",
+        "b-sam-first"
+      ]
+    },
+    {
+      "id": "q-sam-exitq",
+      "stem": "After 8 weeks of home treatment a girl has gained 18% of her first weight. MUAC is 11.9 cm and there is no oedema. The worker asks whether to discharge her. What do you say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, as she has gained more than 15%"
+        },
+        {
+          "key": "B",
+          "text": "No, continue until MUAC is 12.5 cm or more on two visits"
+        },
+        {
+          "key": "C",
+          "text": "Yes, as MUAC is above 11.5 cm"
+        },
+        {
+          "key": "D",
+          "text": "No, she must reach a normal weight for age"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fifteen per cent was once the rule",
+          "C": "That is the entry line",
+          "D": "More weight seems safer"
+        },
+        "whyRight": "Exit needs weight for height at -2 Z or above, MUAC at 12.5 cm or above and no oedema, held on two visits in a row.",
+        "memoryCues": [
+          "In at 11.5, out at 12.5."
+        ],
+        "allOptions": {
+          "A": "WHO dropped it. Children who began most wasted met it too early",
+          "B": "She is still in the moderate range",
+          "C": "Leaving at the entry line means early relapse",
+          "D": "Weight for age also reflects stunting, which this treatment does not mend"
+        },
+        "references": [
+          {
+            "source": "WHO guideline on prevention and management of wasting and nutritional oedema (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SAM",
+        "discharge"
+      ],
+      "teaches": [
+        "b-sam-exit"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sam-1",
+      "front": "Three ways to call SAM at 6 to 59 months?",
+      "back": "Weight for height below -3 Z, MUAC below 11.5 cm, or pitting oedema of both feet. Any one.",
+      "sourceBlockId": "b-sam-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sam-2",
+      "front": "Body sodium and potassium in SAM?",
+      "back": "Sodium high, potassium low, whatever the blood level.",
+      "sourceBlockId": "b-sam-body",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sam-3",
+      "front": "Glucose level that needs treatment in SAM?",
+      "back": "Below 54 mg/dL.",
+      "sourceBlockId": "b-sam-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sam-4",
+      "front": "IV dextrose in a drowsy child with SAM and low glucose?",
+      "back": "10% dextrose 5 mL/kg, then 50 mL by tube.",
+      "sourceBlockId": "b-sam-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sam-5",
+      "front": "Antibiotics for complicated SAM?",
+      "back": "Ampicillin 50 mg/kg 6-hourly IV with gentamicin 7.5 mg/kg once a day, 7 days.",
+      "sourceBlockId": "b-sam-abx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sam-6",
+      "front": "Fluid for shock in SAM?",
+      "back": "15 mL/kg over 1 hour; repeat once if better.",
+      "sourceBlockId": "b-sam-shock",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sam-7",
+      "front": "When is ReSoMal wrong?",
+      "back": "In cholera or profuse watery diarrhoea. Use low-osmolarity ORS.",
+      "sourceBlockId": "b-sam-ors",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sam-8",
+      "front": "F-75: amount per day?",
+      "back": "130 mL/kg, or 100 mL/kg if oedema is severe.",
+      "sourceBlockId": "b-sam-feeds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sam-9",
+      "front": "Two signs that the child is ready for F-100?",
+      "back": "Appetite has returned, and oedema is going down.",
+      "sourceBlockId": "b-sam-trans",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sam-10",
+      "front": "Main blood change in refeeding syndrome?",
+      "back": "Phosphate falls, with potassium and magnesium.",
+      "sourceBlockId": "b-sam-refeed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sam-11",
+      "front": "When does iron start?",
+      "back": "When the child is gaining weight, usually in the second week. 3 mg/kg/day.",
+      "sourceBlockId": "b-sam-micro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sam-12",
+      "front": "Good weight gain in rehabilitation?",
+      "back": "More than 10 g/kg/day. Below 5 is poor.",
+      "sourceBlockId": "b-sam-trans",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sam-13",
+      "front": "Discharge line for MUAC?",
+      "back": "12.5 cm or more on two visits in a row.",
+      "sourceBlockId": "b-sam-exit",
+      "kind": "manual"
+    }
+  ]
+}

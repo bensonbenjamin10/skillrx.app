@@ -1,0 +1,27 @@
+# Media plan: Acute diarrhoea and dehydration: ORS, zinc and the drip
+
+- `h-age-assess`: none. Signs, plans and rates are tables; no picture needed.
+- `h-age-fluid`: none. Signs, plans and rates are tables; no picture needed.
+- `h-age-more`: none. Signs, plans and rates are tables; no picture needed.
+- `h-age-after`: none. Signs, plans and rates are tables; no picture needed.
+
+## Coverage map
+
+- Types, grading, pitfalls, tests: `b-age-kinds`, `b-age-signs`, `b-age-mislead`, `b-age-tests`
+- ORS, plans A to C, nasogastric route, sodium disorders: `b-age-ors` to `b-age-sodium`
+- Zinc, feeding, antibiotics, HUS, drugs to avoid: `b-age-zinc` to `b-age-hus`
+- Home advice, mixing, prevention, programme: `b-age-return` to `b-age-india`
+- Rotavirus, norovirus and astrovirus (chapter 312): named in `b-age-kinds`; vaccine in `b-age-prevent`
+- Left out: persistent diarrhoea and each bacterial cause (their own notes in PLAN.md)
+
+## Verify
+
+Confirmed while building:
+- WHO 2024 (zinc 5 mg conditional, no routine antibiotics or probiotics); IAP STG 2022 watery diarrhoea and dysentery read (plans A to C, zinc 20 and 10 mg, ondansetron, antibiotic doses). High sodium rate: RCH Melbourne page read. 3% saline 2 mL/kg: PMC11363364.
+
+Reviewer (25 Dec 2026):
+- Confirmed: plans A to C, zinc 20 and 10 mg for 14 days, ondansetron (IAP watery diarrhoea STG). ORS by tube 20 mL/kg an hour for 6 hours (WHO manual text on rehydrate.org). First 30 mL/kg repeated if the pulse stays weak (MSF copy of the WHO plan). Cholera doxycycline 2 to 4 mg/kg once (IAP; PMC10480713), 300 mg adult dose (PMC13528176). Tinidazole 50 mg/kg, at most 2 g, and metronidazole 5 mg/kg 8-hourly for 5 to 7 days (PMC4169043). Home mix (PMC12377562; other recipes use 8 teaspoons). High sodium limits (RCH Melbourne page).
+- Corrected: cefixime 5 days to 3 days, once a day; ceftriaxone 2 to 5 days to 3 days; azithromycin 10 mg/kg/day to 12 mg/kg then 6 mg/kg for 3 days (all IAP dysentery STG; the 5 days in the watery diarrhoea STG is for enterotoxigenic E. coli). Amoebic metronidazole now 5 days (IAP) or 7 to 10 (PMC13286190 for the longer course). 3% saline is for a fit or drowsiness, not for any sodium below 125 (NICE NG29). Zinc shortens illness only after 6 months of age (Cochrane, PubMed 22696352).
+- Added: ciprofloxacin 15 mg/kg twice a day for 3 days, at most 500 mg (WHO; PMC6021764); when to consider an antibiotic in watery stools (IAP); "still severe" branch in the algorithm; maximum doses.
+- Removed: the claim that 14 days of zinc is what prevents the next illness, as a proven effect at 4 months.
+- UNCHECKED (standard teaching): maximum doses of cefixime 400 mg, ceftriaxone 2 g, azithromycin 500 then 250 mg, metronidazole for Giardia 250 mg. Lactose-free trial after 7 to 10 days.
