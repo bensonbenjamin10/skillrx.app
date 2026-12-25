@@ -76,3 +76,21 @@ universal-TSH wording, and FOGSI 2019's aspirin dose, could not be read online; 
 16 not checked. Consistency: `htn-secondary-emergencies` (labetalol, nifedipine, hydralazine; magnesium) and
 `htn-treatment` (CHAP 140/90, aspirin from 12 weeks) agree; VTE and PPCM points agree with `vte-*` and `cmp-dcm-arvc`.
 No pictures to check.
+
+## Update (25 Dec 2026): anaemia limits and treatment
+
+The 2018 Anaemia Mukt Bharat rules are replaced by the Anemia Mukt Bharat Abhiyaan operational guidelines, MoHFW,
+June 2026 (released 29 June 2026, PIB PRID 2279050). This supersedes Verify point 12. Read in the full PDF, printed
+pages:
+
+- p. 34: WHO 2024 limits. First and third trimesters: 11.0; mild 10.0 to 10.9; moderate 7.0 to 9.9. Second: 10.5;
+  mild 9.5 to 10.4; moderate 7.0 to 9.4. Severe below 7.0 throughout.
+- p. 28: one red IFA tablet (60 mg iron, 500 micrograms folic acid) daily for 180 days from the second trimester, and
+  180 days from delivery. p. 55: albendazole 400 mg once after the first trimester, preferably in the second.
+- pp. 40 and 41 (table and flowchart): two tablets a day and retest at 1 month; referral; IV iron; transfusion below 5.
+
+The PDF read was a copy on a legal-updates site, not the ministry's own host. Changed: the physiology table, the India block (now
+two), one key point, two cards and the guideline list.
+
+Reviewed by a separate agent against the PDF, 25 Dec 2026: no wrong number; four wording fixes applied (moderate defined,
+IV iron on specialist advice, step-down to one tablet, card sources).
