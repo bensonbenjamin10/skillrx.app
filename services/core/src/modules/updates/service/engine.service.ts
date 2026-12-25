@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { indiaToday, type RunEngineResponse, type UpdateDocument } from '@skillrx/contracts';
+import { type ClaimCheck, indiaToday, type RunEngineResponse } from '@skillrx/contracts';
 import { ENV, type Env } from '../../../config/env';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
@@ -13,7 +13,7 @@ import { UpdatesCheckingService } from './checking.service';
 import { hashUpdate } from './hash';
 import { NEWS_FEEDS, type NewsFeeds, ORIGINALS, type Originals } from './ports';
 import { UpdatesReadingService } from './reading.service';
-import { UpdatesWriterService } from './writer.service';
+import { type Reader, UpdatesWriterService } from './writer.service';
 
 const DAY_MS = 86_400_000;
 /** How far back a source is read; a document older than this is no longer an update. */
@@ -145,8 +145,12 @@ export class UpdatesEngineService {
       return 'left';
     }
     const known = new Map([[at, original]]);
-    const doubts = async (d: UpdateDocument) => (await this.checking.second(d, known))?.flatMap((c) => (c.state === 'supported' ? [] : [`"${c.text}": ${c.why}`])) ?? null;
-    const res = await this.writer.write({ find, subject: this.catalogue.subject(find.specialtyId), notes, original, sentBack: again?.draft ? { reason: again.draft.sentBackFor!, draft: again.draft.document } : null }, again?.slug ?? null, doubts);
+    const unsure = (claims: ClaimCheck[]) => claims.filter((c) => c.state !== 'supported');
+    const reader: Reader = {
+      doubts: async (d) => unsure((await this.checking.second(d, known)) ?? this.checking.first(d, known)).map((c) => `"${c.text}": ${c.why}`),
+      unproven: (d) => unsure(this.checking.first(d, known)).length,
+    };
+    const res = await this.writer.write({ find, subject: this.catalogue.subject(find.specialtyId), notes, original, sentBack: again?.draft ? { reason: again.draft.sentBackFor!, draft: again.draft.document } : null }, again?.slug ?? null, reader);
     if (res.kind !== 'written') {
       log.warn('UPDATE_NOT_WRITTEN', res.why.slice(0, 300), { kind: res.kind, source: find.sourceName, findId: find.id });
       await this.finds.settle(find.id, { state: again ? 'written' : res.kind === 'failed' ? 'failed' : 'skipped', why: res.why, text: original });

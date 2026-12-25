@@ -119,7 +119,7 @@ export const mendPrompt = (w: WriteFrom, doubts: readonly string[], last: FlatUp
   [
     ...about(w),
     `Your last answer (JSON): ${JSON.stringify(last)}`,
-    `A second reader compared it with the original and would not sign these lines (JSON): ${JSON.stringify(doubts)}. Give the whole of it again with each of them, wherever it is said, brought back to exactly what the original says, or left out. Where a number had no source, quote the original's words that hold it in claims, or leave the number out. A number of the made-up patient in the check is left out unless a quote holds it. Change nothing else, and add nothing new.`,
+    `A second reader compared it with the original and would not sign these lines (JSON): ${JSON.stringify(doubts)}. Give the whole of it again with each of them, wherever it is said, brought back to exactly what the original says, or left out. Where a number had no source, quote the original's words that hold it in claims, or leave the number out. A number of the made-up patient in the check is left out unless a quote holds it. A wrong option of the check is listed only because the original supports it: put in its place one the original clearly does not. Change nothing else, and add nothing new.`,
     originalOf(w),
   ].join('\n\n');
 

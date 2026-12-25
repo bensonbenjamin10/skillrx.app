@@ -319,12 +319,19 @@ describe('the content engine', () => {
     const full = (await call('GET', `${A}/${d!.id}`, undefined, admin)).json;
     expect((await call('POST', `${A}/${d!.id}/send-back`, { hash: full.review.hash, reason: 'Say who it is not for' }, admin)).json.draft.state).toBe('sentBack');
     expect((await publish(full)).status).toBe(409);
-    replies['updates.write'] = (p) => (p.includes('Say who it is not for') ? { ...written('Give fluid slowly, but not in children'), change: 'Give about 250 mL in adults. It does not cover children.' } : undefined);
+    // The second reader doubts one line of the words, the writer mends it, and the finished draft is read again.
+    const doubted = 'Give about 250 mL in adults. It never covers children.';
+    replies['updates.check'] = (p) => ({ doubts: p.includes(doubted) ? [{ line: JSON.parse(p.split('Lines (JSON):\n')[1]!).find((l: Json) => l.words === doubted).line, why: 'The original does not say never' }] : [] });
+    replies['updates.mend'] = (p) => (p.includes('The original does not say never') ? { ...written('Give fluid slowly, but not in children'), change: 'Give about 250 mL in adults. It does not cover children.' } : undefined);
+    asked.length = 0;
+    replies['updates.write'] = (p) => (p.includes('Say who it is not for') ? { ...written('Give fluid slowly, but not in children'), change: doubted } : undefined);
     replies['updates.draw'] = () => undefined; // drawings fail: ours stands on top, and the words still go
     await start();
     const again = (await call('GET', `${A}/${d!.id}`, undefined, admin)).json;
     expect(again).toMatchObject({ slug: d!.slug, draft: { state: 'ready' }, title: 'Give fluid slowly, but not in children' });
     expect(again.review.article.hero.alt).toBe('Drawing: a guideline page with a tick');
+    expect(again.review.article.change).toBe('Give about 250 mL in adults. It does not cover children.');
+    expect(asked.filter((a) => a === 'updates.check')).toHaveLength(2);
     expect(asked).not.toContain('updates.choose');
     expect((await publish(again)).status).toBe(200);
     expect(await feedSlugs()).toContain(d!.slug);
