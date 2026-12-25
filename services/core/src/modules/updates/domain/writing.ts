@@ -75,7 +75,7 @@ export const WRITE_SYSTEM = [
   'The wrong options are plausible habits that the original clearly does not support. Leave out what does not help a doctor act. Leave what a part does not use null.',
   'heroIdea: one simple object or scene for the top picture. claims: EVERY fact a doctor could act on or quote (each number, dose, threshold, group, date,',
   'recommendation), 5 to 20 of them: `text` in a few plain words, `quote` copied character for character from the original, one unbroken run of 6 to 60 words',
-  'that holds that fact and every number in `text`. Every number anywhere in the update must be in some quote. notes: from the list of our notes, at most 3 that',
+  'that holds that fact and every number in `text`. Every number anywhere in the update must be in some quote, and is written in digits. notes: from the list of our notes, at most 3 that',
   'this update truly touches, by slug, with one line (at most 14 words) on what to look at there; none if none fits.',
   'Hard limits, in letters with spaces; a longer one is refused: title 110, summary 240, change 360, heading 80, para 700, list item 220 (2 to 8 items), table',
   'column name 40, row label 40, cell 120 (none empty), step title 60, step line 150, film alt 200, film title 34, film line 64, film say 180, number line 140, chart title 80, unit 18 (a chart\'s 60), bar group 40, bar label 28, bar shown 18, question 240, option 90, why 240, claim text 240, quote 600, note line 120. Shorten; never cut a fact short.',
@@ -95,17 +95,32 @@ export interface WriteFrom {
 /** How much of an original the writer is given: its start (summary and recommendations) matters most. */
 const ORIGINAL_MAX_CHARS = 400_000;
 
+/** The document, and what a doctor asked of the last draft. */
+const about = (w: WriteFrom): string[] => [
+  `Specialty: ${w.subject}. Source: ${w.find.sourceName}, ${w.find.publishedOn}. Title of the document: ${JSON.stringify(w.find.title)}.`,
+  `Our notes (JSON): ${JSON.stringify(w.notes.slice(0, 400).map((n) => ({ slug: n.slug, title: n.title })))}`,
+  ...(w.sentBack
+    ? [`A doctor read your last draft and sent it back. What they asked (JSON string): ${JSON.stringify(w.sentBack.reason)}. Do that; keep the rest. The draft's words (JSON): ${JSON.stringify(wordsOnly(w.sentBack.draft))}`]
+    : []),
+];
+const originalOf = (w: WriteFrom): string => `<original>\n${w.original.slice(0, ORIGINAL_MAX_CHARS).replace(/<\/?original>/gi, ' ')}\n</original>`;
+
 /** `last`: the answer that could not be used, so that only what was wrong in it changes. */
 export const writePrompt = (w: WriteFrom, issues: readonly string[], last: FlatUpdate | null = null): string =>
   [
-    `Specialty: ${w.subject}. Source: ${w.find.sourceName}, ${w.find.publishedOn}. Title of the document: ${JSON.stringify(w.find.title)}.`,
-    `Our notes (JSON): ${JSON.stringify(w.notes.slice(0, 400).map((n) => ({ slug: n.slug, title: n.title })))}`,
-    ...(w.sentBack
-      ? [`A doctor read your last draft and sent it back. What they asked (JSON string): ${JSON.stringify(w.sentBack.reason)}. Do that; keep the rest. The draft's words (JSON): ${JSON.stringify(wordsOnly(w.sentBack.draft))}`]
-      : []),
+    ...about(w),
     ...(issues.length ? [`Your last answer could not be used. Fix these and give the whole of it again, the rest unchanged: ${issues.join('; ')}`] : []),
     ...(last ? [`Your last answer (JSON): ${JSON.stringify(last)}`] : []),
-    `<original>\n${w.original.slice(0, ORIGINAL_MAX_CHARS).replace(/<\/?original>/gi, ' ')}\n</original>`,
+    originalOf(w),
+  ].join('\n\n');
+
+/** `doubts`: the lines a second reader would not sign, each with why. */
+export const mendPrompt = (w: WriteFrom, doubts: readonly string[], last: FlatUpdate): string =>
+  [
+    ...about(w),
+    `Your last answer (JSON): ${JSON.stringify(last)}`,
+    `A second reader compared it with the original and would not sign these lines (JSON): ${JSON.stringify(doubts)}. Give the whole of it again with each of them, wherever it is said, brought back to exactly what the original says, or left out. Where a number had no source, quote the original's words that hold it in claims, or leave the number out. A number of the made-up patient in the check is left out unless a quote holds it. Change nothing else, and add nothing new.`,
+    originalOf(w),
   ].join('\n\n');
 
 const wordsOnly = (d: UpdateDocument) => ({

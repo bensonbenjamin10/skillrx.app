@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { indiaToday, type RunEngineResponse } from '@skillrx/contracts';
+import { indiaToday, type RunEngineResponse, type UpdateDocument } from '@skillrx/contracts';
 import { ENV, type Env } from '../../../config/env';
 import { AppError } from '../../../platform/errors';
 import { log } from '../../../platform/log';
@@ -144,14 +144,15 @@ export class UpdatesEngineService {
       await this.finds.settle(find.id, { state: 'failed', why: 'The original could not be opened' });
       return 'left';
     }
-    const res = await this.writer.write({ find, subject: this.catalogue.subject(find.specialtyId), notes, original, sentBack: again?.draft ? { reason: again.draft.sentBackFor!, draft: again.draft.document } : null }, again?.slug ?? null);
+    const known = new Map([[at, original]]);
+    const doubts = async (d: UpdateDocument) => (await this.checking.second(d, known))?.flatMap((c) => (c.state === 'supported' ? [] : [`"${c.text}": ${c.why}`])) ?? null;
+    const res = await this.writer.write({ find, subject: this.catalogue.subject(find.specialtyId), notes, original, sentBack: again?.draft ? { reason: again.draft.sentBackFor!, draft: again.draft.document } : null }, again?.slug ?? null, doubts);
     if (res.kind !== 'written') {
       log.warn('UPDATE_NOT_WRITTEN', res.why.slice(0, 300), { kind: res.kind, source: find.sourceName, findId: find.id });
       await this.finds.settle(find.id, { state: again ? 'written' : res.kind === 'failed' ? 'failed' : 'skipped', why: res.why, text: original });
       return 'left';
     }
     const { document } = res;
-    const known = new Map([[at, original]]);
     const second = await this.checking.second(document, known);
     const claims = second ?? this.checking.first(document, known);
     // A doctor may have acted while it was being written (discarded it, sent it back for something else, or saved one by

@@ -26,13 +26,16 @@ words could not be read by the checker, by a screen reader, or corrected.
    quick check that is answered on the page and kept nowhere. The checker reads the wrong options as wrong options.
 6. **The engine writes all of it.** One call writes the words, one call a scene draws it, and what cannot be drawn falls
    back to a plain, neutral scene of ours with its words whole. If only the film's words are refused, the update goes without a film. No clinical photograph is ever made by a model.
-7. **A file that ships with the build may replace its own earlier version** while that still waits exactly as it came.
+7. **The engine mends its own words once.** The first real drafts left a doctor three to ten doubted lines each, nearly all of them the writer
+   saying a little more than the paper. The second reader now reads the words before anything is drawn, the writer brings back what it would
+   not sign, and the finished draft is read again. It is still a doctor who signs.
+8. **A file that ships with the build may replace its own earlier version** while that still waits exactly as it came.
    One signed off just as it came gets the newer version as a draft correction: the live one stands until a doctor signs the new one off.
    One a doctor edited, sent back, discarded or withdrew is left alone.
 
 ## Consequences
 
-- An update costs up to twelve more model calls (six scenes, two tries each) and about 600 letters of voice. Two updates a day in four specialties is
+- An update costs up to twelve more model calls (six scenes, two tries each), one more reading and one mend and about 600 letters of voice. Two updates a day in four specialties is
   about 5,000 letters, out of the day's Listen budget; when that is spent, the voice waits for the next day.
 - The app grows by the two sounds (about 400 KB) and needs `expo-asset` in the next store build.
 - An app older than this change cannot open an update with a film. None was published before it, and no store build had updates.

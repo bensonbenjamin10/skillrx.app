@@ -6,7 +6,7 @@ import { DRAW_EXAMPLE, DRAW_SYSTEM, type Drawn, drawingOf, type FlatDrawing } fr
 import { FILM_DRAW_EXAMPLE, FILM_DRAW_SYSTEM, filmSceneOf, type FlatFilmDrawing, type SceneWords, stockScene } from '../domain/film-drawing';
 import type { StoredFind } from '../domain/model';
 import { STOCK_HEROES } from '../domain/stock';
-import { CHOOSE_SYSTEM, documentOf, type FlatUpdate, type Pictures, plain, sceneWordsOf, stepsOf, WRITE_SYSTEM, type WriteFrom, writePrompt } from '../domain/writing';
+import { CHOOSE_SYSTEM, documentOf, type FlatUpdate, mendPrompt, type Pictures, plain, sceneWordsOf, stepsOf, WRITE_SYSTEM, type WriteFrom, writePrompt } from '../domain/writing';
 
 const TIMEOUT_MS = 120_000;
 const nullable = <T extends z.ZodType>(t: T) => t.nullable();
@@ -77,8 +77,12 @@ export class UpdatesWriterService {
     return reply.value.chosen.flatMap((c) => (finds[c.number - 1] && !seen.has(c.number) && seen.add(c.number) ? [{ find: finds[c.number - 1]!, why: c.why }] : [])).slice(0, 2);
   }
 
-  /** One update from its original, drawings and all; asked once more with what was wrong. */
-  async write(w: WriteFrom, slug: string | null): Promise<Written> {
+  /**
+   * One update from its original, drawings and all; asked once more with what was wrong. `doubts`: what a second reader
+   * with the original would not sign (null: it could not be asked). It reads the words before anything is drawn, and the
+   * writer mends them once, so that a doctor's check starts from fewer of them and the drawings follow the mended words.
+   */
+  async write(w: WriteFrom, slug: string | null, doubts: (d: UpdateDocument) => Promise<string[] | null>): Promise<Written> {
     let issues: string[] = [];
     let last: FlatUpdate | null = null;
     /** An update is not lost for its film: right in all but that, it goes without one. */
@@ -102,10 +106,21 @@ export class UpdatesWriterService {
         last = u;
         continue;
       }
-      return { kind: 'written', document: this.whole(u, w, await this.pictures(u, undrawn.film), slug, words.document) };
+      const best = (await this.mended(u, w, slug, (await doubts(words.document)) ?? [])) ?? { u, film: undrawn.film, document: words.document };
+      return { kind: 'written', document: this.whole(best.u, w, await this.pictures(best.u, best.film), slug, best.document) };
     }
     if (bare) return { kind: 'written', document: this.whole(bare.u, w, await this.pictures(bare.u, null), slug, bare.document) };
     return { kind: 'failed', why: issues.join('; ') };
+  }
+
+  /** The words again without what was doubted; null when there was nothing to mend, or the mended ones cannot be used. */
+  private async mended(last: FlatUpdate, w: WriteFrom, slug: string | null, doubts: string[]): Promise<{ u: FlatUpdate; film: Film; document: UpdateDocument } | null> {
+    if (!doubts.length) return null;
+    const reply = await this.ai.structured({ purpose: 'updates.mend', system: WRITE_SYSTEM, prompt: mendPrompt(w, doubts, last), schema: FlatUpdateSchema, maxOutputTokens: 32_000, timeoutMs: TIMEOUT_MS });
+    if (!reply.ok || !reply.value.worth) return null;
+    const undrawn = this.undrawn(reply.value);
+    const words = documentOf(reply.value, w, undrawn, slug);
+    return words.ok ? { u: reply.value, film: undrawn.film, document: words.document } : null;
   }
 
   /** With its drawings; one that spoils it leaves the update as it was without them. */
