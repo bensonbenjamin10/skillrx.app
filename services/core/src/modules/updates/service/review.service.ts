@@ -63,12 +63,15 @@ export class UpdatesReviewService implements OnApplicationShutdown {
 
   /**
    * The updates that came with this build and were never here before wait as drafts for a doctor. One that was here,
-   * whatever became of it (discarded, sent back, live, withdrawn), is left alone. Returns how many came.
+   * whatever became of it (discarded, sent back, live, withdrawn), is left alone; only one that still waits as an earlier
+   * build brought it, which no doctor has touched, gives way to this build's. Returns how many came.
    */
   async loadShipped(now = new Date()): Promise<number> {
     let came = 0;
     for (const document of await this.shipped.all()) {
-      if (await this.articles.bySlug(document.slug)) continue;
+      const hash = hashUpdate(document);
+      const was = await this.articles.bySlug(document.slug);
+      if (was && !(await this.waitsAsShipped(was, hash))) continue;
       try {
         await this.refuse(document);
       } catch (e) {
@@ -78,14 +81,20 @@ export class UpdatesReviewService implements OnApplicationShutdown {
         continue;
       }
       const originals = await this.checking.open(document);
-      const draft = { document, hash: hashUpdate(document), claims: this.checking.first(document, originals), reading: 'running' as const, origin: 'hand' as const, findId: null, actorId: null };
-      const u = await this.articles.saveDraft(draft, now, null);
-      if (!u) continue; // another server was first
+      const draft = { document, hash, claims: this.checking.first(document, originals), reading: 'running' as const, origin: 'hand' as const, findId: null, actorId: null };
+      const u = await this.articles.saveDraft(draft, now, was?.draft ? { hash: was.draft.hash, sentBackFor: null } : null);
+      if (!u) continue; // another server was first, or a doctor acted meanwhile
       came++;
       log.info('UPDATE_DRAFTED', `update ${u.slug}`, { origin: 'hand', shipped: true, opened: originals.size });
       this.readAgain(u.id, draft.hash, document, originals);
     }
     return came;
+  }
+
+  /** Never signed off, sent back or edited, and not this very file. */
+  private async waitsAsShipped(u: StoredUpdate, hash: string): Promise<boolean> {
+    if (!u.draft || u.draft.hash === hash || u.draft.sentBackFor || u.live || u.withdrawn || u.origin !== 'hand') return false;
+    return (await this.articles.keptBy(u.id, u.draft.hash)) === null;
   }
 
   async discard(id: string, hash: string, actorId: string, now = new Date()): Promise<{ id: string }> {
@@ -129,6 +138,7 @@ export class UpdatesReviewService implements OnApplicationShutdown {
   }
 
   private readAgain(id: string, hash: string, document: UpdateDocument, originals: ReadonlyMap<string, string>): void {
+    void this.reading.voiceOf(document); // recorded meanwhile, for the doctor who opens it
     const run: Promise<void> = this.checking
       .second(document, originals)
       .then(async (claims) => {
@@ -164,9 +174,9 @@ export class UpdatesReviewService implements OnApplicationShutdown {
     const now = new Date();
     if (!u.draft) return { ...toSummary(u, now), review: null };
     const d = u.draft.document;
-    const titles = await this.reading.titles(d.notes.map((n) => n.slug));
+    const [titles, voice] = await Promise.all([this.reading.titles(d.notes.map((n) => n.slug)), this.reading.voiceOf(d)]);
     // As doctors will see it, but for the one line only a sign-off can fill.
-    const article = toArticle({ document: d, version: (u.live?.version ?? 0) + 1, publishedAt: u.live?.publishedAt ?? u.draft.at, checkedAt: u.draft.at, checkedBy: '', saved: false, titles, questions: [], next: null });
+    const article = toArticle({ document: d, version: (u.live?.version ?? 0) + 1, publishedAt: u.live?.publishedAt ?? u.draft.at, checkedAt: u.draft.at, checkedBy: '', saved: false, titles, questions: [], next: null, voice });
     const { reading, claims } = standingOf(u.draft, now);
     return { ...toSummary(u, now), review: { hash: u.draft.hash, article, claims, secondReading: reading, unseen: unseenOf(d, titles) } };
   }

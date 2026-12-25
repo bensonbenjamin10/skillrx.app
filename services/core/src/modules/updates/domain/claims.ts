@@ -1,4 +1,4 @@
-import { type ClaimCheck, type UpdateClaim, type UpdateDocument, updateLines } from '@skillrx/contracts';
+import { type ClaimCheck, type UpdateClaim, type UpdateDocument, updateLines, WRONG_OPTION } from '@skillrx/contracts';
 
 /**
  * The check no model does (ADR-0038 §4): a claim's quote must be in the original, letter for letter once spaces and
@@ -84,7 +84,8 @@ export function checkClaims(d: UpdateDocument, originals: ReadonlyMap<string, st
   const claims = d.claims.map((c) => oneClaim(c, originals, doubts.find((x) => x.claimId === c.id)));
   const have = numbersIn([...d.claims.flatMap((c) => (c.quote ? [c.quote] : [])), d.source.title, d.source.name, d.source.publishedOn]);
   const loose = new Map<string, string>();
-  for (const { words: line } of updateLines(d)) for (const n of [...numbersOf(line), ...wordNumbers(line, 3)]) if (!have.has(n) && !loose.has(n)) loose.set(n, line);
+  // A wrong option is meant to be wrong: the doctor who signs off reads it, and no quote is asked for its numbers.
+  for (const { words: line } of updateLines(d).filter((l) => l.where !== WRONG_OPTION)) for (const n of [...numbersOf(line), ...wordNumbers(line, 3)]) if (!have.has(n) && !loose.has(n)) loose.set(n, line);
   const extra = (id: string, text: string, why: string): ClaimCheck => ({ id, text, state: 'look', why, quote: null, url: d.source.url, sourceName: d.source.name });
   return [
     ...claims,

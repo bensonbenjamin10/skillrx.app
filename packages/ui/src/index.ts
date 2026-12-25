@@ -2,7 +2,7 @@ export * from './layout';
 export * from './readerLayout';
 export * from './readerBar';
 export * from './libraryLayout';
-export { useAppLayout, useButtonRowStacks, useCarded, useChipsPerRow, useFontScale, useFormTop, hasFinePointer, useLayout, useLibraryLayout, ReaderListHidden, ReaderPanelOpen, useReaderLayout, useRecallLayout, useSheetLayout, useWindowShape } from './useLayout';
+export { useAppLayout, useButtonRowStacks, useCarded, useChipsPerRow, useFontScale, useFormTop, hasFinePointer, useLayout, useLibraryLayout, ReaderListHidden, ReaderPanelOpen, useReaderLayout, useRecallLayout, useSheetLayout, useWindowFoot, useWindowShape } from './useLayout';
 export { Screen, type ScreenProps } from './Screen';
 export { ReaderScreen, type ReaderScreenProps, type ReaderScroll, type Scroller } from './ReaderScreen';
 export type { CloseContents } from './useContents';

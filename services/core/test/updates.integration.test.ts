@@ -1,11 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { TERMS_VERSION } from '@skillrx/contracts';
+import { MEDIA_PASS_PARAM, TERMS_VERSION } from '@skillrx/contracts';
 import { runMigrations } from '@skillrx/db';
 import postgres from 'postgres';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { AI, type AiPort } from '../src/modules/ai';
 import { type FoundItem, NEWS_FEEDS, ORIGINALS, UpdatesEngineService, UpdatesReviewService } from '../src/modules/updates';
+import { SHIPPED, type ShippedUpdates } from '../src/modules/updates/repository/shipped';
+import { TokenService } from '../src/modules/identity';
 import { buildTestApp } from '../src/test-app';
 import { ORIGINAL, ORIGINAL_URL, updateDoc } from './fixtures/update';
 
@@ -61,7 +63,7 @@ beforeAll(async () => {
   await sql`delete from updates.articles`;
   await sql`delete from updates.finds`;
   await sql`delete from updates.engine_days`;
-  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [`+9190${run}`], UPDATES_ENGINE_ENABLED: true }, [
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [`+9190${run}`], UPDATES_ENGINE_ENABLED: true, DEV_VOICE: true }, [
     { token: AI, value: ai },
     { token: ORIGINALS, value: { read: async (u: string) => (u === ORIGINAL_URL ? ORIGINAL : null) } },
     { token: NEWS_FEEDS, value: { latest: async () => ({ items: news, silent: ['ICMR'] }) } },
@@ -188,6 +190,28 @@ describe('the updates that came with the build', () => {
     const full = (await call('GET', `${A}/${who.id}`, undefined, admin)).json;
     expect((await call('POST', `${A}/${who.id}/discard`, { hash: full.review.hash }, admin)).status).toBe(200);
     expect(await review.loadShipped()).toBe(0);
+    // A later build's own version takes the place of one still waiting as it came, and never of one a doctor touched.
+    const shipped = app.get<ShippedUpdates>(SHIPPED);
+    const mended = (await shipped.all()).map((x) => ({ ...x, title: `${x.title.slice(0, 90)}, now with more` }));
+    const was = shipped.all;
+    shipped.all = async () => mended;
+    try {
+      const teclistamab = ((await call('GET', A, undefined, admin)).json.updates as Json[]).find((u) => u.slug === 'fda-teclistamab-myeloma-2026')!;
+      const before = (await call('GET', `${A}/${teclistamab.id}`, undefined, admin)).json;
+      await call('POST', `${A}/${teclistamab.id}/send-back`, { hash: before.review.hash, reason: 'Say more on cost' }, admin);
+      expect(await review.loadShipped()).toBe(1);
+      expect(await review.loadShipped()).toBe(0);
+      await review.idle();
+      const list = (await call('GET', A, undefined, admin)).json.updates as Json[];
+      expect(list.find((u) => u.slug.startsWith('peitho-3'))).toMatchObject({ title: expect.stringContaining('now with more'), draft: { state: 'ready' } });
+      expect(list.find((u) => u.id === teclistamab.id)).toMatchObject({ draft: { state: 'sentBack' } });
+      // One an admin saved by hand is theirs, whatever the build carries.
+      const third = mended.find((x) => x.slug.startsWith('peitho-3'))!;
+      await draft({ ...third, title: 'As the doctor wants it said, in their own words' });
+      expect(await review.loadShipped()).toBe(0);
+    } finally {
+      shipped.all = was;
+    }
     await sql`delete from updates.articles where slug in ('who-sepsis-guideline-2026', 'fda-teclistamab-myeloma-2026', 'peitho-3-reduced-dose-alteplase-2026')`;
   });
 });
@@ -213,9 +237,10 @@ describe('a doctor’s own list', () => {
 
 describe('the content engine', () => {
   const found = (n: number, title: string): FoundItem => ({ sourceName: 'WHO', url: `https://example.org/doc-${n}`, textUrl: ORIGINAL_URL, title, snippet: 'About fluids', publishedOn: '2026-12-20', india: false });
-  const part = (p: object) => ({ type: 'para', text: null, items: null, columns: null, fresh: null, rows: null, idea: null, caption: null, steps: null, ...p });
+  const part = (p: object) => ({ type: 'para', text: null, items: null, columns: null, fresh: null, rows: null, idea: null, caption: null, steps: null, value: null, unit: null, bars: null, options: null, right: null, ...p });
   const written = (title: string) => ({
     worth: true, why: '', kind: 'guideline', india: false, title, summary: 'Small, repeated amounts of fluid in adults with suspected sepsis — looked at after each.', change: 'Give about 250 mL, then look at the patient again.', heroIdea: 'A drip',
+    film: { alt: 'Film: fluid in small amounts', scenes: (['ocean', 'ember', 'dusk']).map((look, i) => ({ look, title: `Point ${['one', 'two', 'last'][i]}.`, line: 'Small amounts — slowly', say: 'Give fluid in small amounts and look at the patient after each one.', idea: 'A drip' })) },
     parts: [part({ text: 'This is for adults with suspected sepsis.' }), part({ type: 'heading', text: 'How much' }), part({ type: 'animation', idea: 'A drip', steps: [{ title: 'Give', line: 'About 250 mL.' }, { title: 'Look', line: 'At the patient.' }] })],
     claims: [{ text: '250 mL at a time', quote: 'volumes of fluid (e.g. 250 mL) are\nappropriate' }],
     notes: [{ slug: 'not-a-note', line: 'Nothing' }],
@@ -234,6 +259,9 @@ describe('the content engine', () => {
     replies['updates.choose'] = () => ({ chosen: [{ number: 1, why: 'Changes care' }] });
     replies['updates.write'] = () => written('Give fluid slowly in sepsis');
     replies['updates.draw'] = () => drawing;
+    const f = (o: object) => ({ ...s({ fade: null, count: null, w: 200, h: 200 }), ...o });
+    // The second scene cannot be drawn: it keeps its words over a plain picture of ours.
+    replies['updates.film'] = (p) => (p.includes('Point two') ? undefined : { shapes: [f({}), f({ layer: 'level', fill: 'sky' }), f({ layer: 'port' })], motions: [{ layer: 'level', enter: 'up', after: 0.5, loop: 'float', every: 2, far: null, clip: null, then: null }] });
     replies['updates.check'] = () => ({ doubts: [] });
     expect((await start()).started).toBe(true);
     const list = (await call('GET', A, undefined, admin)).json;
@@ -244,6 +272,23 @@ describe('the content engine', () => {
     expect(full.review.article.blocks.map((b: Json) => b.type)).toEqual(['para', 'heading', 'animation']);
     expect(full.review.article.summary).toBe('Small, repeated amounts of fluid in adults with suspected sepsis, looked at after each.');
     expect(await feedSlugs()).not.toContain(d!.slug);
+    const { film } = full.review.article;
+    expect(film.scenes.map((x: Json) => [x.title, x.layers[0].id])).toEqual([['Point one', 'bag'], ['Point two', 'card'], ['Point last', 'bag']]);
+
+    // Rx's voice is recorded meanwhile, and only a signed-in doctor's app may fetch it.
+    await expect.poll(async () => (await call('GET', `${A}/${d!.id}`, undefined, admin)).json.review.article.film.voice?.startsMs.length, { timeout: 8000 }).toBe(3);
+    const { voice } = (await call('GET', `${A}/${d!.id}`, undefined, admin)).json.review.article.film;
+    const get = (path: string) => app.getHttpAdapter().getInstance().inject({ method: 'GET', url: path });
+    expect((await get(`/media/spoken/${voice.key}.mp3`)).statusCode).toBe(401);
+    const { pass } = app.get(TokenService).signMediaPass(randomUUID(), new Date());
+    const q = `?${MEDIA_PASS_PARAM}=${encodeURIComponent(pass)}`;
+    const to = await get(`/media/spoken/${voice.key}.mp3${q}`);
+    expect(to.statusCode).toBe(302);
+    expect((await get(to.headers.location as string)).headers['content-type']).toBe('audio/mpeg');
+    expect((await get(`/media/spoken-local/${'0'.repeat(64)}.mp3${q}`)).statusCode).toBe(404);
+    expect((await get(`/media/spoken/no-such-name.mp3${q}`)).statusCode).toBe(404);
+    // The page plays what Rx says; the doctor who checks it reads it too.
+    expect(full.review.unseen.map((x: Json) => x.where)).toEqual(expect.arrayContaining(['Rx says over scene 1 of the film', 'Rx says over scene 3 of the film']));
   });
 
   it('sent back with a reason, it is written again on the next run and nothing is offered twice', async () => {

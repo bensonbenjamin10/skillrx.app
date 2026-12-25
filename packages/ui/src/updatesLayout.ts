@@ -15,7 +15,7 @@ export interface UpdatesLayout {
   /** See all's column and the room each side of it. */
   feed: { width: number; gutter: number };
   /** The open update's column: its measure, the room above and under it, and the height of its picture and film. */
-  article: { width: number; top: number; foot: number; hero: number; film: number; wide: boolean };
+  article: { width: number; top: number; foot: number; hero: number; film: number; /** The width of the upright film it opens with, beside words on tablet and web. */ upright: number; wide: boolean };
   /** The admin's check: the update beside its claims, and the claims' width. */
   check: { split: boolean; side: number; article: UpdatesLayout['article'] };
 }
@@ -30,7 +30,8 @@ const PANE_GUTTER = 44;
 
 const article = (room: number, layoutClass: LayoutClass, measure: number, gutter: number, split: boolean): UpdatesLayout['article'] => {
   const wide = layoutClass !== 'phone';
-  return { width: Math.min(measure, Math.max(0, room - gutter * 2)), top: wide ? (split ? 44 : 28) : 20, foot: wide ? 60 : 32, hero: wide ? 260 : 184, film: wide ? 300 : 196, wide };
+  const width = Math.min(measure, Math.max(0, room - gutter * 2));
+  return { width, upright: wide ? Math.min(340, Math.round(width * 0.52)) : width, top: wide ? (split ? 44 : 28) : 20, foot: wide ? 60 : 32, hero: wide ? 260 : 184, film: wide ? 300 : 196, wide };
 };
 
 export function updatesLayoutFor(width: number): UpdatesLayout {

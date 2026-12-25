@@ -1,11 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { PAINTS, type Scene, UPDATE_KINDS, type UpdateDocument } from '@skillrx/contracts';
+import { CHART_TONES, type Film, FILM_LOOKS, type FilmScene, PAINTS, type Scene, UPDATE_KINDS, type UpdateDocument } from '@skillrx/contracts';
 import { z } from 'zod';
 import { AiService, type Structured } from '../../ai';
 import { DRAW_EXAMPLE, DRAW_SYSTEM, type Drawn, drawingOf, type FlatDrawing } from '../domain/drawing';
+import { FILM_DRAW_EXAMPLE, FILM_DRAW_SYSTEM, filmSceneOf, type FlatFilmDrawing, type SceneWords, stockScene } from '../domain/film-drawing';
 import type { StoredFind } from '../domain/model';
 import { STOCK_HEROES } from '../domain/stock';
-import { CHOOSE_SYSTEM, documentOf, type Figures, type FlatUpdate, stepsOf, WRITE_SYSTEM, type WriteFrom, writePrompt } from '../domain/writing';
+import { CHOOSE_SYSTEM, documentOf, type FlatUpdate, type Pictures, plain, sceneWordsOf, stepsOf, WRITE_SYSTEM, type WriteFrom, writePrompt } from '../domain/writing';
 
 const TIMEOUT_MS = 120_000;
 const nullable = <T extends z.ZodType>(t: T) => t.nullable();
@@ -18,9 +19,10 @@ const FlatUpdateSchema: z.ZodType<FlatUpdate> = z.object({
   summary: z.string(),
   change: z.string(),
   heroIdea: z.string(),
+  film: z.object({ alt: z.string(), scenes: z.array(z.object({ look: z.enum(FILM_LOOKS), title: z.string(), line: z.string(), say: z.string(), idea: z.string() })) }),
   parts: z.array(
     z.object({
-      type: z.enum(['heading', 'para', 'list', 'table', 'animation', 'film', 'drawing']),
+      type: z.enum(['heading', 'para', 'list', 'table', 'animation', 'drawing', 'number', 'chart', 'check']),
       text: nullable(z.string()),
       items: nullable(z.array(z.string())),
       columns: nullable(z.array(z.string())),
@@ -29,17 +31,28 @@ const FlatUpdateSchema: z.ZodType<FlatUpdate> = z.object({
       idea: nullable(z.string()),
       caption: nullable(z.string()),
       steps: nullable(z.array(z.object({ title: z.string(), line: z.string() }))),
+      value: nullable(z.string()),
+      unit: nullable(z.string()),
+      bars: nullable(z.array(z.object({ group: nullable(z.string()), label: z.string(), value: z.number(), shown: z.string(), tone: z.enum(CHART_TONES) }))),
+      options: nullable(z.array(z.string())),
+      right: nullable(z.number().int()),
     }),
   ),
   claims: z.array(z.object({ text: z.string(), quote: z.string() })),
   notes: z.array(z.object({ slug: z.string(), line: z.string() })),
 });
 const num = nullable(z.number());
+const shapeFields = { layer: z.string(), kind: z.enum(['path', 'rect', 'ellipse', 'text']), d: nullable(z.string()), x: num, y: num, w: num, h: num, r: num, say: nullable(z.string()), size: num, bold: nullable(z.boolean()), fill: nullable(z.string()), stroke: nullable(z.string()), width: num };
+const n = z.number();
+const FlatFilmDrawingSchema: z.ZodType<FlatFilmDrawing> = z.object({
+  shapes: z.array(z.object({ ...shapeFields, fade: nullable(z.string()), count: nullable(z.boolean()) })),
+  motions: z.array(z.object({ layer: z.string(), enter: nullable(z.string()), after: num, loop: nullable(z.string()), every: num, far: num, clip: nullable(z.object({ x: n, y: n, w: n, h: n, r: n })), then: nullable(z.object({ after: n, secs: n, dx: n, dy: n, turn: n, grow: n, show: n })) })),
+});
 const FlatDrawingSchema: z.ZodType<FlatDrawing> = z.object({
   alt: z.string(),
   ground: z.string(),
   hidden: z.array(z.string()),
-  shapes: z.array(z.object({ layer: z.string(), kind: z.enum(['path', 'rect', 'ellipse', 'text']), d: nullable(z.string()), x: num, y: num, w: num, h: num, r: num, say: nullable(z.string()), size: num, bold: nullable(z.boolean()), fill: nullable(z.string()), stroke: nullable(z.string()), width: num })),
+  shapes: z.array(z.object(shapeFields)),
   moves: z.array(z.object({ step: z.number().int(), layer: z.string(), dx: z.number(), dy: z.number(), show: z.number() })),
 });
 const ChoiceSchema = z.object({ chosen: z.array(z.object({ number: z.number().int(), why: z.string() })) });
@@ -68,6 +81,8 @@ export class UpdatesWriterService {
   async write(w: WriteFrom, slug: string | null): Promise<Written> {
     let issues: string[] = [];
     let last: FlatUpdate | null = null;
+    /** An update is not lost for its film: right in all but that, it goes without one. */
+    let bare: { u: FlatUpdate; document: UpdateDocument } | null = null;
     for (let go = 0; go < 2; go++) {
       const reply: Structured<FlatUpdate> = await this.ai.structured({ purpose: 'updates.write', system: WRITE_SYSTEM, prompt: writePrompt(w, issues, last), schema: FlatUpdateSchema, maxOutputTokens: 32_000, timeoutMs: TIMEOUT_MS });
       if (!reply.ok) {
@@ -78,30 +93,64 @@ export class UpdatesWriterService {
       // A draft a doctor sent back is written again whatever the model thinks of the subject.
       if (!u.worth && !w.sentBack) return { kind: 'notWorth', why: u.why };
       // The words are checked before anything is drawn: a drawing is the slow part.
-      const words = documentOf(u, w, new Map(), STOCK_HEROES[u.kind], slug);
+      const undrawn = this.undrawn(u);
+      const words = documentOf(u, w, undrawn, slug);
       if (!words.ok) {
+        const without = documentOf(u, w, { ...undrawn, film: null }, slug);
+        if (without.ok) bare = { u, document: without.document };
         issues = words.issues;
         last = u;
         continue;
       }
-      const { hero, figures } = await this.figures(u);
-      const whole = documentOf(u, w, figures, hero, slug);
-      return { kind: 'written', document: whole.ok ? whole.document : words.document };
+      return { kind: 'written', document: this.whole(u, w, await this.pictures(u, undrawn.film), slug, words.document) };
     }
+    if (bare) return { kind: 'written', document: this.whole(bare.u, w, await this.pictures(bare.u, null), slug, bare.document) };
     return { kind: 'failed', why: issues.join('; ') };
   }
 
-  private async figures(u: FlatUpdate): Promise<{ hero: Scene; figures: Figures }> {
+  /** With its drawings; one that spoils it leaves the update as it was without them. */
+  private whole(u: FlatUpdate, w: WriteFrom, pictures: Pictures, slug: string | null, undrawn: UpdateDocument): UpdateDocument {
+    const whole = documentOf(u, w, pictures, slug);
+    return whole.ok ? whole.document : undrawn;
+  }
+
+  /** The update with our plain pictures: what its words are checked with, and what stands where a drawing fails. */
+  private undrawn(u: FlatUpdate): Pictures & { film: Film } {
+    return { hero: STOCK_HEROES[u.kind], figures: new Map(), film: { alt: plain(u.film.alt), scenes: u.film.scenes.map((s) => stockScene(sceneWordsOf(s))) } };
+  }
+
+  private async pictures(u: FlatUpdate, film: Film | null): Promise<Pictures> {
     const figures = new Map<number, { scene: Scene; steps: Extract<Drawn, { ok: true }>['steps'] }>();
-    const asked = u.parts.flatMap((p, i) => ((p.type === 'animation' || p.type === 'film' || p.type === 'drawing') && p.idea?.trim() ? [{ p, i }] : [])).slice(0, 3);
-    const [hero] = await Promise.all([
+    const asked = u.parts.flatMap((p, i) => ((p.type === 'animation' || p.type === 'drawing') && p.idea?.trim() ? [{ p, i }] : [])).slice(0, 3);
+    const [hero, scenes] = await Promise.all([
       this.draw(u.heroIdea, u.title, []),
+      film ? Promise.all(u.film.scenes.map(async (s, i) => (await this.scene(s.idea, u.title, sceneWordsOf(s))) ?? film.scenes[i]!)) : [],
       ...asked.map(async ({ p, i }) => {
         const drawn = await this.draw(p.idea!, u.title, p.type === 'drawing' ? [] : stepsOf(p));
         if (drawn) figures.set(i, drawn);
       }),
     ]);
-    return { hero: hero?.scene ?? STOCK_HEROES[u.kind], figures };
+    return { hero: hero?.scene ?? STOCK_HEROES[u.kind], figures, film: film && { ...film, scenes } };
+  }
+
+  /** One scene of the film, drawn for its words; asked once more with what was wrong. */
+  private async scene(idea: string, about: string, words: SceneWords): Promise<FilmScene | null> {
+    let issues: string[] = [];
+    for (let go = 0; go < 2; go++) {
+      const reply = await this.ai.structured({
+        purpose: 'updates.film',
+        system: `${FILM_DRAW_SYSTEM} The colours: ${PAINTS.join(', ')}. An example (JSON; what is left out is null): ${JSON.stringify(FILM_DRAW_EXAMPLE)}`,
+        prompt: [`The update: ${JSON.stringify(about)}`, `The scene (JSON): ${JSON.stringify(words)}`, `Draw: ${JSON.stringify(idea)}`, ...(issues.length ? [`Your last drawing could not be used: ${issues.slice(0, 12).join('; ')}`] : [])].join('\n'),
+        schema: FlatFilmDrawingSchema,
+        maxOutputTokens: 20_000,
+        timeoutMs: TIMEOUT_MS,
+      });
+      if (!reply.ok) continue;
+      const drawn = filmSceneOf(words, reply.value);
+      if (drawn.ok) return drawn.scene;
+      issues = drawn.issues;
+    }
+    return null;
   }
 
   private async draw(idea: string, about: string, steps: Array<{ title: string; line: string }>): Promise<Extract<Drawn, { ok: true }> | null> {

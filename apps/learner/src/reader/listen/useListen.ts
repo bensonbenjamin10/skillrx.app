@@ -8,6 +8,7 @@ import { createListenEngine, type ListenEngine } from './engine';
 import { listenLine } from './line';
 import type { TimedSentence } from './plan';
 import { createAudioPlayer } from './player/audioPlayer';
+import { yieldsFloor } from './player/floor';
 import { createSayer, type Sayer } from './sayer';
 import { loadSpeedPref, saveSpeedPref } from '../prefs';
 
@@ -77,8 +78,12 @@ export function useListen(slug: string, version: number, cb: ListenCallbacks) {
   useEffect(() => {
     let live = true;
     void loadSpeedPref().then((r) => live && engine.setRate(r));
+    const off = yieldsFloor(() => {
+      if (engine.get().phase === 'playing') engine.pause();
+    });
     return () => {
       live = false;
+      off();
       engine.dispose();
       sayer.release();
       listenLine.set(null);

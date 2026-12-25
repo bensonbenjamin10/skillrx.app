@@ -35,6 +35,9 @@ export function useWindowShape(): string {
   return `${width}x${height}`;
 }
 
+/** The foot of the window, for telling whether a part of a page has come into view. It is no measure to lay out by. */
+export const useWindowFoot = (): number => useWindowDimensions().height;
+
 /** Whether the reader's side panel is open: set by `ReaderScreen` for everything inside it. */
 export const ReaderPanelOpen = createContext(false);
 

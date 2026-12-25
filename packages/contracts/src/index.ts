@@ -58,6 +58,8 @@ export * from './public-site';
 export * from './public-waitlist';
 export * from './update-scene';
 export * from './update-doc';
+export * from './update-extras';
+export * from './update-film';
 export * from './updates';
 export * from './updates-admin';
 

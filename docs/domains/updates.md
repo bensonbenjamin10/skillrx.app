@@ -4,6 +4,8 @@ Owns the `updates` Postgres schema (migrations 0065 and 0066): daily updates for
 doctor's phone (R1-272). Decisions: [ADR-0038](../adr/ADR-0038-daily-updates-and-their-content-engine.md), and for
 questions [ADR-0039](../adr/ADR-0039-rx-answers-questions-on-updates-and-passes-on-the-rest.md) (R1-273). Boards:
 https://claude.ai/artifact/H9EnyGoUbJen4rcce2kkJ7, approved by Benson 25 Dec 2026 (private until Benson sets its sharing).
+The film, the number, the chart and the quick check: [ADR-0041](../adr/ADR-0041-an-update-opens-with-a-film.md) (R1-276), from the mock-up
+https://claude.ai/artifact/ErowUkdWWZM4g5Xx5ZTZU3, approved the same day (private until Benson sets its sharing).
 
 ## Tables
 
@@ -17,8 +19,9 @@ https://claude.ai/artifact/H9EnyGoUbJen4rcce2kkJ7, approved by Benson 25 Dec 202
 | `updates.finds`, `updates.engine_days` | What the engine found and chose, and each specialty's day |
 
 The format is `packages/contracts/src/update-doc.ts` (parts, source, claims, notes touched) and `update-scene.ts`
-(drawings and steps). Reviewed drafts from people are kept in `content/updates/<slug>.json`. A minute after a
-deploy the server puts each one it has never had before a doctor as a draft (`loadShipped`); one that was discarded or changed is left alone. Off with
+(drawings and steps), `update-film.ts` (the film) and `update-extras.ts` (number, chart, check). Reviewed drafts from people are kept in `content/updates/<slug>.json`. A minute after a
+deploy the server puts each one it has never had before a doctor as a draft (`loadShipped`); one that was discarded, sent back, edited or published is left alone, and one still waiting as an earlier build brought it
+gives way to this build's version. Off with
 `UPDATES_LOAD_SHIPPED=false`. A merge that touches only `content/` does not redeploy the server (ADR-0037), so its files come with the next deploy.
 
 ## Routes
@@ -35,7 +38,7 @@ discard, publish, send back, withdraw, run the engine; questions, answer one, le
   draft, one sent back, one whose second reading is still under way, any `unsourced` claim, a `look` claim not ticked,
   and an admin with no public name. A second reading that could not be made (or was cut off for ten minutes) adds a check of its own, `second-reading`:
   the doctor ticks that they read every line. The review lists the words the page does not show: what a screen reader
-  says for each drawing, and lines on notes that are not live. A live update can be withdrawn while a new draft waits.
+  says for each drawing, what Rx says over each scene of a film, and lines on notes that are not live. A live update can be withdrawn while a new draft waits.
 - **The check.** `domain/claims.ts`: each quote is looked for in the original (spaces, dashes and quote marks evened
   out, a minus sign kept); each number the update states, in digits or as a word from three up, is looked for in its
   claims; then the second reader's doubts turn a claim to `look`. Both read `updateLines` (contracts): every line, the drawings' words too. No list is cut short.
@@ -44,6 +47,12 @@ discard, publish, send back, withdraw, run the engine; questions, answer one, le
   two servers never both run it: the run holds the day by an id, says it is still at work before each slow step, and stops if another took over.
   A document that failed is offered again, three times at most. A draft is saved only over the very draft the run read. At most two drafts a day, none while six wait. A draft sent back is written again with
   the reason. It has no path to `publish`. Env: `UPDATES_ENGINE_ENABLED` (off), `UPDATES_SPECIALTIES`.
+- **The film.** The words' writer gives each scene its title, line, spoken words and an idea; one call a scene then draws it
+  (`domain/film-drawing.ts`), asked once more with what was wrong. A scene that cannot be drawn keeps its words over a
+  plain picture of ours (`stockScene`), and an update where only the film's words are refused goes without a film.
+- **The voice.** `content`'s `SpokenService` records the scenes' spoken lines in Listen's voice, as one file in the
+  bucket (`spoken/<words>.json` names `spoken/<its own bytes>.mp3`), under Listen's daily budget. It is made when a draft is kept; an open waits 0.3 s at most to look it up,
+  and a film without it is silent but for the music. The app fetches it at `/media/spoken/:key.mp3` with the doctor's media pass.
 - **Sources** (`adapters/news`): WHO, ICMR, the FDA (news and cancer approvals) and named journals through PubMed. A new
   source is code. An original a person cites may be at any public https address: private addresses are refused, a page is
   at most 8 MB and a PDF 30 MB. A PDF is parsed in the server's own process, which can hold other requests for a second or two; that is
@@ -65,7 +74,8 @@ discard, publish, send back, withdraw, run the engine; questions, answer one, le
 `apps/learner/src/updates`: Today's row (`feed/UpdatesRow`, under the session), `/updates`, `/updates/:slug`, and for
 admins Me → Updates to check (`/updates/review`). From 1120 wide the list stands beside the open update
 (`packages/ui/src/updatesLayout.ts`). Today waits at most 1.5 s for the row once the plan is there; a row that comes
-later appears the next time Today opens, so nothing moves under a finger. Colours of drawings and the article's own type
+later appears the next time Today opens, so nothing moves under a finger. The film (`film/`) starts only by a tap, runs on the voice's clock when
+there is one, and pauses a note that Rx reads aloud. It stands still scene by scene with reduced motion. Its music and movement sound are ours, made by `tools/updates/film-sound.py`. Colours of drawings and the article's own type
 sizes are `packages/tokens/src/updates.ts`, taken from the approved boards.
 
 Admin connector: `docs/domains/ops.md`, the update tools.
