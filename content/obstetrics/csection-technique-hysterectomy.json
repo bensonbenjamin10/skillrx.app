@@ -1,0 +1,1865 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "csection-technique-hysterectomy",
+    "title": "Caesarean section: urgency, technique, complications and peripartum hysterectomy",
+    "book": "williams-obstetrics-26e",
+    "chapter": 30,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 27
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 19
+      }
+    ],
+    "aliases": [
+      "LSCS",
+      "C-section",
+      "Robson classification",
+      "Joel-Cohen incision",
+      "Pfannenstiel incision",
+      "Classical caesarean",
+      "Patwardhan technique",
+      "Obstetric hysterectomy",
+      "Caesarean hysterectomy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "NICE NG192: caesarean birth (2021, updated 2025)",
+      "WHO statement on caesarean section rates (2015) and Robson manual (2017)",
+      "ACOG Practice Bulletin 199: antibiotics in labour and delivery (2018)",
+      "RCOG Green-top Guideline 37a: venous thromboembolism (2015, interim statement)",
+      "ACOG Committee Opinion 831: timing of delivery (2021)",
+      "ACOG/SMFM Obstetric Care Consensus 7: accreta (2018)",
+      "WHO: maternal peripartum infections (2015)",
+      "NFHS-6 fact sheet (2023-24)",
+      "LaQshya, MoHFW (2017)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T18:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-cs-robson",
+    "q-cs-ureter"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cs-why",
+      "level": 1,
+      "text": "How urgent, which group, and how many",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cs-def",
+      "content": [
+        {
+          "text": "Caesarean is birth of the baby through cuts in the abdominal wall and the uterus. Four reasons account for most: "
+        },
+        {
+          "text": "a previous caesarean, labour that does not progress, a worrying fetal heart trace, and breech or other malpresentation",
+          "bold": true
+        },
+        {
+          "text": ". Absolute reasons are few: placenta praevia over the os, a transverse lie that cannot be turned, true obstruction, vasa praevia, a previous classical scar or uterine rupture. Everything else is a judgement to write down."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cs-cat",
+      "caption": "Urgency (NICE and RCOG categories)",
+      "columns": [
+        "Category",
+        "Meaning",
+        "Examples",
+        "Aim for birth within"
+      ],
+      "rows": [
+        {
+          "id": "r-c1",
+          "cells": [
+            "1",
+            "Immediate threat to the life of mother or baby",
+            "Cord prolapse, suspected uterine rupture, major abruption, persistent fetal bradycardia",
+            "30 minutes of the decision"
+          ]
+        },
+        {
+          "id": "r-c2",
+          "cells": [
+            "2",
+            "Compromise, not immediately life-threatening",
+            "Abnormal trace without bradycardia, failed progress with a tiring baby",
+            "75 minutes"
+          ]
+        },
+        {
+          "id": "r-c3",
+          "cells": [
+            "3",
+            "No compromise, but early birth is needed",
+            "Pre-labour rupture of membranes with a booked caesarean",
+            "No fixed limit; plan the same day"
+          ]
+        },
+        {
+          "id": "r-c4",
+          "cells": [
+            "4",
+            "Timed to suit the woman and the team",
+            "Repeat caesarean, stable breech",
+            "Not before 39 weeks without a reason"
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "trap",
+      "id": "b-cs-trap-30",
+      "title": "Where people go wrong: treating 30 minutes as a target for everyone",
+      "content": [
+        {
+          "text": "The 30 minutes measures a unit; it does not prove that the baby at 31 minutes is harmed. "
+        },
+        {
+          "text": "Rushing harms too",
+          "bold": true
+        },
+        {
+          "text": ": a missed low platelet count, a failed airway, a cut bladder. State the category aloud, call the anaesthetist first, and keep resuscitating the baby in the uterus: left tilt, stop oxytocin, fluids, correct a low pressure, terbutaline 0.25 mg SC if the uterus will not relax."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cs-robson",
+      "caption": "The Robson ten groups: every woman at birth fits one",
+      "columns": [
+        "Group",
+        "Who she is"
+      ],
+      "rows": [
+        {
+          "id": "r-g1",
+          "cells": [
+            "1",
+            [
+              {
+                "text": "First birth, single, head down, 37 weeks or more, "
+              },
+              {
+                "text": "spontaneous",
+                "bold": true
+              },
+              {
+                "text": " labour"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-g2",
+          "cells": [
+            "2",
+            [
+              {
+                "text": "As group 1, but "
+              },
+              {
+                "text": "induced",
+                "bold": true
+              },
+              {
+                "text": " (2a) or caesarean before labour (2b)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-g3",
+          "cells": [
+            "3",
+            [
+              {
+                "text": "Has given birth before, "
+              },
+              {
+                "text": "no scar",
+                "bold": true
+              },
+              {
+                "text": ", single, head down, term, spontaneous labour"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-g4",
+          "cells": [
+            "4",
+            "As group 3, but induced (4a) or caesarean before labour (4b)"
+          ]
+        },
+        {
+          "id": "r-g5",
+          "cells": [
+            "5",
+            [
+              {
+                "text": "Previous caesarean",
+                "bold": true
+              },
+              {
+                "text": ", single, head down, term"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-g6",
+          "cells": [
+            "6",
+            "First birth, breech"
+          ]
+        },
+        {
+          "id": "r-g7",
+          "cells": [
+            "7",
+            "Later birth, breech (with or without a scar)"
+          ]
+        },
+        {
+          "id": "r-g8",
+          "cells": [
+            "8",
+            "Twins or more (with or without a scar)"
+          ]
+        },
+        {
+          "id": "r-g9",
+          "cells": [
+            "9",
+            "Transverse or oblique lie (with or without a scar)"
+          ]
+        },
+        {
+          "id": "r-g10",
+          "cells": [
+            "10",
+            [
+              {
+                "text": "Single, head down, "
+              },
+              {
+                "text": "before 37 weeks",
+                "bold": true
+              },
+              {
+                "text": " (with or without a scar)"
+              }
+            ]
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "text",
+      "id": "b-cs-robson-use",
+      "content": [
+        {
+          "text": "The groups need only six facts: parity, previous caesarean, number of babies, lie, weeks and how labour began. For each group, record its size, its caesarean rate and its share of all caesareans. Group 5 is usually the largest share, and groups 1 and 2 feed it: "
+        },
+        {
+          "text": "the first caesarean makes the next one",
+          "bold": true
+        },
+        {
+          "text": ". So the places to act are careful induction, a fair trial of labour in first births, version for breech, and vaginal birth after caesarean."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cs-q-category",
+      "questionId": "q-cs-category"
+    },
+    {
+      "type": "india",
+      "id": "b-cs-india",
+      "content": [
+        {
+          "text": "NFHS-6 (2023-24) found "
+        },
+        {
+          "text": "27.2%",
+          "bold": true
+        },
+        {
+          "text": " of Indian births by caesarean, up from 21.5% in NFHS-5 (2019-21): "
+        },
+        {
+          "text": "54.1% in private facilities and 16.9% in public ones",
+          "bold": true
+        },
+        {
+          "text": ". State averages hide both problems at once: operations without a reason in some hospitals, and women who cannot reach one in others. WHO states that at population level mortality does not fall further once the rate passes about 10%, sets no target rate for a single hospital, and advises Robson audit instead. LaQshya certifies the maternity operating theatre as well as the labour room, and a caesarean in a public hospital is free under JSSK."
+        }
+      ],
+      "sources": [
+        "NFHS-6 fact sheet (2023-24)",
+        "WHO statement on caesarean section rates (2015)",
+        "LaQshya guidelines, MoHFW (2017)"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cs-prep",
+      "level": 1,
+      "text": "Before the knife",
+      "minutes": 4
+    },
+    {
+      "type": "list",
+      "id": "b-cs-consent",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-why",
+          "text": "Consent in her language: why, the alternatives, bleeding and transfusion, infection, clots, bladder injury, a small cut on the baby (about 2 in 100), and what a scar means for later pregnancies."
+        },
+        {
+          "id": "i-plac",
+          "text": "Find the placenta on the last scan. A low anterior placenta over a scar is accreta until shown otherwise, and needs another plan and another hospital."
+        },
+        {
+          "id": "i-hb",
+          "text": "Haemoglobin, group and save. Cross-match for praevia, abruption, severe anaemia, coagulopathy or a third or later caesarean."
+        },
+        {
+          "id": "i-ant",
+          "text": "Nil by mouth: 6 hours for food, 2 hours for clear fluids. Give an antacid such as sodium citrate, with an H2 blocker or proton-pump inhibitor."
+        },
+        {
+          "id": "i-fhr",
+          "text": "Listen to the fetal heart in theatre before you cut, and pass a urinary catheter."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-anaes",
+      "content": [
+        {
+          "text": "Spinal anaesthesia is the default: she is awake, the airway is safe and the baby gets little drug. Keep her tilted 15 degrees to the left, and prevent a fall in pressure with a phenylephrine infusion. General anaesthesia is for a clotting failure, a refusal, or no time. Then expect a difficult airway, preoxygenate fully, use rapid sequence induction, and drape before induction. "
+        },
+        {
+          "text": "Spinal morphine 100 to 150 micrograms",
+          "bold": true
+        },
+        {
+          "text": " gives pain relief for much of the first day."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-abx",
+      "content": [
+        {
+          "text": "Give one dose of "
+        },
+        {
+          "text": "cefazolin 2 g IV within the 60 minutes before the skin cut",
+          "bold": true
+        },
+        {
+          "text": ", not after the cord is clamped (many units give 3 g from 120 kg, though ACOG finds no proven gain in obstetrics). Add "
+        },
+        {
+          "text": "azithromycin 500 mg IV",
+          "bold": true
+        },
+        {
+          "text": " if she is in labour or her membranes have ruptured: in the C/SOAP trial it halved infection, from about 12% to 6%. With a severe penicillin allergy, use clindamycin 900 mg with gentamicin 5 mg/kg. Repeat cefazolin if blood loss passes 1500 mL or surgery goes beyond 4 hours. A course of tablets afterwards adds nothing."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cs-q-robson",
+      "questionId": "q-cs-robson"
+    },
+    {
+      "type": "text",
+      "id": "b-cs-skin",
+      "content": "Clean the skin with alcohol-based chlorhexidine and let it dry. If the membranes have ruptured, clean the vagina with aqueous povidone-iodine, which lowers endometritis (NICE); WHO advises it before every caesarean. Clip hair only if it is in the way; never shave."
+    },
+    {
+      "type": "text",
+      "id": "b-cs-vte",
+      "content": [
+        {
+          "text": "Clots: everyone walks early, drinks and wears compression if at risk. RCOG scoring gives "
+        },
+        {
+          "text": "low molecular weight heparin for 10 days after any caesarean in labour",
+          "bold": true
+        },
+        {
+          "text": ", and after a planned one if she has another risk factor; high-risk women have 6 weeks. ACOG advises pneumatic compression for all and heparin for added risk. Enoxaparin is 40 mg once daily under 100 kg (RCOG interim statement). Wait at least 4 hours after the spinal or after removing an epidural catheter."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cs-q-antibiotic",
+      "questionId": "q-cs-antibiotic"
+    },
+    {
+      "type": "heading",
+      "id": "h-cs-op",
+      "level": 1,
+      "text": "The operation, step by step",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-cs-incisions",
+      "caption": "Skin: two transverse cuts (keep a midline cut for accreta, heavy bleeding or clotting failure)",
+      "columns": [
+        "Feature",
+        "Joel-Cohen",
+        "Pfannenstiel"
+      ],
+      "rows": [
+        {
+          "id": "r-line",
+          "cells": [
+            "Line",
+            "Straight, about 3 cm below the line joining the anterior superior iliac spines",
+            "Gently curved, about 2 finger breadths above the pubis"
+          ]
+        },
+        {
+          "id": "r-open",
+          "cells": [
+            "Opening the layers",
+            "Small central cut, then stretched with fingers",
+            "Sharp dissection across the sheath"
+          ]
+        },
+        {
+          "id": "r-gain",
+          "cells": [
+            "What it gives",
+            "Faster, less blood loss, less fever and pain; the NICE choice",
+            "Good scar, familiar"
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "list",
+      "id": "b-cs-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-s1",
+          "text": [
+            {
+              "text": "Open.",
+              "bold": true
+            },
+            {
+              "text": " Skin, then fat in the midline only. Nick the sheath and stretch it sideways. Part the recti, and enter the peritoneum high up with a finger, away from the bladder."
+            }
+          ]
+        },
+        {
+          "id": "i-s2",
+          "text": [
+            {
+              "text": "Look at the uterus.",
+              "bold": true
+            },
+            {
+              "text": " It is usually turned to the right. Centre the cut on the uterus, not on the skin, or it runs into the left uterine vessels. A bladder flap is not needed as a routine; if the bladder is stuck to a scar, free it with scissors, not a swab."
+            }
+          ]
+        },
+        {
+          "id": "i-s3",
+          "text": [
+            {
+              "text": "Cut.",
+              "bold": true
+            },
+            {
+              "text": " Make a 2 to 3 cm transverse cut in the lower segment, in thin layers, until membranes bulge. At full dilatation go higher than you think, or you will open the cervix or vagina."
+            }
+          ]
+        },
+        {
+          "id": "i-s4",
+          "text": [
+            {
+              "text": "Extend with two fingers pulling up and down",
+              "bold": true
+            },
+            {
+              "text": " (towards her head and feet), not sideways: fewer tears into the angles and less blood."
+            }
+          ]
+        },
+        {
+          "id": "i-s5",
+          "text": [
+            {
+              "text": "Deliver.",
+              "bold": true
+            },
+            {
+              "text": " Slip a hand below the head, flex and lift it to the wound, then fundal pressure. Clamp the cord after at least 60 seconds if the baby is well. Take paired cord gases if you operated for fetal compromise."
+            }
+          ]
+        },
+        {
+          "id": "i-s6",
+          "text": [
+            {
+              "text": "Oxytocin",
+              "bold": true
+            },
+            {
+              "text": " 3 to 5 IU IV slowly over about a minute, then an infusion. "
+            },
+            {
+              "text": "Placenta",
+              "bold": true
+            },
+            {
+              "text": " by controlled cord traction, not by hand: less endometritis."
+            }
+          ]
+        },
+        {
+          "id": "i-s7",
+          "text": [
+            {
+              "text": "Wipe the cavity, find both angles, and close",
+              "bold": true
+            },
+            {
+              "text": " with a delayed absorbable suture: one or two layers, continuous and unlocked. Start just beyond each angle."
+            }
+          ]
+        },
+        {
+          "id": "i-s8",
+          "text": [
+            {
+              "text": "Check",
+              "bold": true
+            },
+            {
+              "text": " the angles, the bladder edge, the broad ligaments, tubes and ovaries. Swab and needle count aloud."
+            }
+          ]
+        },
+        {
+          "id": "i-s9",
+          "text": [
+            {
+              "text": "Close.",
+              "bold": true
+            },
+            {
+              "text": " Leave both layers of peritoneum. Continuous suture to the sheath; close fat only if deeper than 2 cm; subcuticular suture for skin. No routine drain."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cs-angle",
+      "content": [
+        {
+          "text": "Bleeding from an angle is the trap of the lower segment cut.",
+          "bold": true
+        },
+        {
+          "text": " The uterine artery climbs there and the ureter lies just behind and to the side. Lift the uterus out, compress the vessels between finger and thumb, see the angle, then stitch. Never throw a deep blind stitch."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cs-uterine",
+      "caption": "Which uterine cut, and what it costs later",
+      "columns": [
+        "Cut",
+        "When",
+        "Next pregnancy"
+      ],
+      "rows": [
+        {
+          "id": "r-lt",
+          "cells": [
+            "Low transverse",
+            "Nearly always",
+            "Labour may be offered"
+          ]
+        },
+        {
+          "id": "r-lv",
+          "cells": [
+            "Low vertical",
+            "Narrow, undeveloped lower segment; often runs up into the upper segment",
+            "Labour only if it surely stayed low"
+          ]
+        },
+        {
+          "id": "r-cl",
+          "cells": [
+            "Classical (upper segment, vertical)",
+            "Very preterm with no lower segment, back-down transverse lie, large lower fibroid or dense adhesions, accreta, cancer of the cervix",
+            [
+              {
+                "text": "Never labour.",
+                "bold": true
+              },
+              {
+                "text": " Repeat at 36 to 37 weeks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tj",
+          "cells": [
+            "Inverted T or J",
+            "Extension when the baby will not come",
+            "Never labour"
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "question",
+      "id": "b-cs-q-extend",
+      "questionId": "q-cs-extend"
+    },
+    {
+      "type": "text",
+      "id": "b-cs-head",
+      "content": [
+        {
+          "text": "The head stuck deep in the pelvis",
+          "bold": true
+        },
+        {
+          "text": " is a second-stage emergency. Have a senior there before you start. Ask an assistant to push the head up from below with a cupped hand, flat and steady, not with two fingers. Relax the uterus (terbutaline 0.25 mg SC, or nitroglycerin 50 to 100 micrograms IV). If that fails, pull instead of push: reach up for a foot and bring the baby out as a breech. In the "
+        },
+        {
+          "text": "Patwardhan",
+          "bold": true
+        },
+        {
+          "text": " method, much used in India, the shoulders come out first, then trunk and legs, and the head last. Pulling methods tear the uterus less than pushing. Do not lever with the wrist against the lower edge."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cs-q-classical",
+      "questionId": "q-cs-classical"
+    },
+    {
+      "type": "heading",
+      "id": "h-cs-after",
+      "level": 1,
+      "text": "Complications and recovery",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-cs-comp",
+      "caption": "What goes wrong, and what to do",
+      "columns": [
+        "Problem",
+        "Clue",
+        "Action"
+      ],
+      "rows": [
+        {
+          "id": "r-pph",
+          "cells": [
+            "Haemorrhage",
+            "Soft uterus, or a firm one with a bleeding angle",
+            "Uterotonics and tranexamic acid; suture the angle; compression suture; artery ligation; hysterectomy"
+          ]
+        },
+        {
+          "id": "r-bl",
+          "cells": [
+            "Bladder injury (well under 1 in 100; more with scars)",
+            "Urine in the wound, blood in the bag",
+            "Test with dye; close in two layers with absorbable suture; check the ureteric openings if near the base; catheter 7 to 14 days"
+          ]
+        },
+        {
+          "id": "r-ur",
+          "cells": [
+            "Ureter injury (rare)",
+            "Flank pain, fever, ileus, rising creatinine, watery leak",
+            "CT urogram; stent or reimplant with a urologist"
+          ]
+        },
+        {
+          "id": "r-endo",
+          "cells": [
+            "Endometritis",
+            "Fever after the first day, tender uterus, foul lochia",
+            [
+              {
+                "text": "Clindamycin 900 mg IV every 8 hours with gentamicin 5 mg/kg IV once daily",
+                "bold": true
+              },
+              {
+                "text": " until 24 hours without fever; no tablets after"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-wound",
+          "cells": [
+            "Wound infection",
+            "Red, tender, discharging, days 4 to 7",
+            "Open, drain and culture; check the sheath is intact"
+          ]
+        },
+        {
+          "id": "r-ileus",
+          "cells": [
+            "Ileus; Ogilvie syndrome",
+            "Large distended abdomen with little pain",
+            "Film or CT: a caecum of 10 to 12 cm or more can burst. Drip and suck, neostigmine with monitoring, decompress"
+          ]
+        },
+        {
+          "id": "r-clot",
+          "cells": [
+            "Clot",
+            "Leg pain, breathlessness, unexplained tachycardia",
+            "Start treatment dose heparin while you image"
+          ]
+        }
+      ],
+      "rowHeaders": true
+    },
+    {
+      "type": "trap",
+      "id": "b-cs-trap-fever",
+      "title": "Where people go wrong: fever that does not settle on antibiotics",
+      "content": [
+        {
+          "text": "A woman still feverish after 48 to 72 hours of clindamycin and gentamicin needs a search, not a third antibiotic by reflex. Look for a "
+        },
+        {
+          "text": "wound or pelvic abscess, an infected haematoma, retained tissue, a ureter or bowel injury, breast or chest infection",
+          "bold": true
+        },
+        {
+          "text": ", and enterococcus (add ampicillin). If the scan is clean and she looks well between spikes, think of "
+        },
+        {
+          "text": "septic pelvic thrombophlebitis",
+          "bold": true
+        },
+        {
+          "text": " and discuss heparin."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cs-ward",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-w1",
+          "text": "First hours: pulse, pressure, breathing, wound, lochia and fundus every half hour, then hourly. A rising pulse means bleeding inside until you have shown otherwise."
+        },
+        {
+          "id": "i-w2",
+          "text": [
+            {
+              "text": "Pain: regular paracetamol 1 g every 6 hours and ibuprofen 400 mg every 8 hours, unless she has kidney injury or low platelets. Keep morphine for what breaks through. "
+            },
+            {
+              "text": "No codeine if she breastfeeds.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-w3",
+          "text": "Food and drink as soon as she wants. Skin contact and breastfeeding in theatre or recovery."
+        },
+        {
+          "id": "i-w4",
+          "text": "Catheter out once she walks, and not before 12 hours after the last epidural top-up. Dressing off after 6 to 24 hours."
+        },
+        {
+          "id": "i-w5",
+          "text": [
+            {
+              "text": "Before she leaves: haemoglobin if loss was heavy, contraception, and a card stating "
+            },
+            {
+              "text": "why, which uterine cut, and whether she may labour next time",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cs-q-fever",
+      "questionId": "q-cs-fever"
+    },
+    {
+      "type": "pearl",
+      "id": "b-cs-future",
+      "content": [
+        {
+          "text": "A caesarean is not over at discharge. Later risks are "
+        },
+        {
+          "text": "placenta praevia and accreta, scar rupture, scar pregnancy, adhesions, a niche in the scar",
+          "bold": true
+        },
+        {
+          "text": " (spotting after periods, trouble conceiving). They grow with each operation, so ask how many children she wants before the first one."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cs-hyst",
+      "level": 1,
+      "text": "Peripartum hysterectomy",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cs-hdef",
+      "content": [
+        {
+          "text": "This is removal of the uterus at birth or in the days after, nearly always for bleeding. A worldwide review found about 0.7 per 1000 births in richer countries and about 3 per 1000 in poorer ones, with deaths in roughly 3 of every 100 operations and more where resources are few. "
+        },
+        {
+          "text": "Accreta",
+          "bold": true
+        },
+        {
+          "text": " leads the list where caesareans are common; "
+        },
+        {
+          "text": "atony and rupture",
+          "bold": true
+        },
+        {
+          "text": " lead elsewhere. A previous caesarean, and a caesarean now, are the strongest risks. The commonest mistake is operating late, when she can no longer clot."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cs-halg",
+      "title": "Uterus still bleeding at laparotomy: which operation?",
+      "nodes": [
+        {
+          "id": "n-stable",
+          "text": "Uterotonics, tranexamic acid and blood are running. Is the placenta morbidly stuck?",
+          "branches": [
+            {
+              "label": "Yes, large area",
+              "outcome": "Leave the placenta in place. Close the uterus and do a total hysterectomy."
+            },
+            {
+              "label": "No",
+              "to": "n-source"
+            }
+          ]
+        },
+        {
+          "id": "n-source",
+          "text": "Where is the blood coming from?",
+          "branches": [
+            {
+              "label": "Upper segment, soft",
+              "to": "n-squeeze"
+            },
+            {
+              "label": "Lower segment or cervix",
+              "to": "n-lower"
+            },
+            {
+              "label": "A tear or rupture",
+              "outcome": "Repair if the edges are clean, she is stable and bleeding stops. If not, hysterectomy."
+            }
+          ]
+        },
+        {
+          "id": "n-squeeze",
+          "text": "Does pressing the uterus with your hands stop it?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Compression suture, then uterine artery ligation if needed."
+            },
+            {
+              "label": "No, or she is collapsing",
+              "outcome": "Subtotal hysterectomy: quick, and it removes the source."
+            }
+          ]
+        },
+        {
+          "id": "n-lower",
+          "text": "Do bed sutures, a balloon and uterine artery ligation stop it?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Close, with high-dependency care."
+            },
+            {
+              "label": "No",
+              "outcome": "Total hysterectomy. A cervical stump would go on bleeding."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cs-hsteps",
+      "caption": "The operation in order",
+      "columns": [
+        "Step",
+        "Do",
+        "Protect"
+      ],
+      "rows": [
+        {
+          "id": "r-h1",
+          "cells": [
+            "1. Get control",
+            "Close or clamp the uterine cut, pull the uterus up out of the pelvis, warm packs behind. Ask the anaesthetist to catch up",
+            "Traction upwards also lifts the uterine arteries away from the ureters"
+          ]
+        },
+        {
+          "id": "r-h2",
+          "cells": [
+            "2. Round ligaments",
+            "Divide both, open the broad ligament, and carry the front leaf across to the bladder",
+            "Look for the ureter on the inner leaf"
+          ]
+        },
+        {
+          "id": "r-h3",
+          "cells": [
+            "3. Tube and utero-ovarian ligament",
+            "Clamp close to the uterus, cut and tie twice",
+            [
+              {
+                "text": "Keep the ovaries.",
+                "bold": true
+              },
+              {
+                "text": " Staying near the uterus keeps you off the ureter at the pelvic brim"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h4",
+          "cells": [
+            "4. Bladder",
+            "Push it down with sharp dissection in the midline, below the cervix if total",
+            "Bladder: fill it to see its edge"
+          ]
+        },
+        {
+          "id": "r-h5",
+          "cells": [
+            "5. Uterine arteries",
+            "Clean the vessels, clamp at a right angle to the uterus at the level of the isthmus, do both sides, then cut and tie twice",
+            [
+              {
+                "text": "Ureter, 1.5 to 2 cm to the side and passing under the artery",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-h6",
+          "cells": [
+            "6. Subtotal ends here",
+            "Cut across the upper cervix and oversew the stump",
+            "Oversew bleeding edges, not deep tissue"
+          ]
+        },
+        {
+          "id": "r-h7",
+          "cells": [
+            "7. Total goes on",
+            "Take the cardinal and uterosacral ligaments in small bites inside the last pedicle; feel for the end of the cervix with a finger through the uterine cut; open the vagina and close the vault",
+            "Ureter where it enters the bladder, beside the vaginal angle"
+          ]
+        },
+        {
+          "id": "r-h8",
+          "cells": [
+            "8. Check",
+            "Pedicles, both ureters seen to move, dye in the bladder, cystoscopy if in doubt",
+            "A drain if she oozes; pack and come back if she will not clot"
+          ]
+        }
+      ],
+      "rowHeaders": true,
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-cs-water",
+      "mnemonic": "Water under the bridge",
+      "expansion": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "ureter (water)",
+          "bold": true
+        },
+        {
+          "text": " runs under the "
+        },
+        {
+          "text": "uterine artery (bridge)",
+          "bold": true
+        },
+        {
+          "text": ". Three danger points: the "
+        },
+        {
+          "text": "pelvic brim",
+          "bold": true
+        },
+        {
+          "text": " by the ovarian vessels, the "
+        },
+        {
+          "text": "crossing",
+          "bold": true
+        },
+        {
+          "text": " beside the isthmus, and the "
+        },
+        {
+          "text": "bladder entrance",
+          "bold": true
+        },
+        {
+          "text": " beside the vaginal angle."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cs-q-subtotal",
+      "questionId": "q-cs-subtotal"
+    },
+    {
+      "type": "trap",
+      "id": "b-cs-trap-pedicle",
+      "title": "Where people go wrong: hunting for the cervix",
+      "content": [
+        {
+          "text": "At full dilatation the cervix has thinned into the vagina and there is no lump to feel. Surgeons then go too low, shorten the vagina and catch the ureter or bladder. "
+        },
+        {
+          "text": "Put a finger through the uterine cut and hook the rim.",
+          "bold": true
+        },
+        {
+          "text": " Swollen pedicles also slip: take small bites, cut, drop, and tie twice. Bladder injury is reported in about 6 to 29 of 100 of these operations and ureter injury in 2 to 7, most of them in accreta."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-cs-q-ureter",
+      "questionId": "q-cs-ureter"
+    },
+    {
+      "type": "text",
+      "id": "b-cs-hafter",
+      "content": [
+        {
+          "text": "Afterwards: high-dependency care, repeat counts and fibrinogen, heparin once bleeding has stopped for 6 to 12 hours, and send the uterus for histology. Tell her plainly, more than once, that her womb was removed to save her life. She will not have periods or carry a pregnancy, but "
+        },
+        {
+          "text": "her ovaries work, so this is not menopause",
+          "bold": true
+        },
+        {
+          "text": ". After a subtotal operation she still needs cervical screening. Ask about low mood and flashbacks at each visit."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-cs-summary",
+      "points": [
+        {
+          "id": "p1",
+          "text": "Category 1 within 30 minutes, category 2 within 75. Planned caesarean at 39 weeks."
+        },
+        {
+          "id": "p2",
+          "text": "Robson group 5 is the largest share; groups 1 and 2 create it."
+        },
+        {
+          "id": "p3",
+          "text": "Cefazolin 2 g before the cut; add azithromycin 500 mg in labour or with ruptured membranes."
+        },
+        {
+          "id": "p4",
+          "text": "Centre the cut on the uterus, extend with fingers up and down, close unlocked."
+        },
+        {
+          "id": "p5",
+          "text": "Classical, T or J cut: no labour ever. Write it on the card."
+        },
+        {
+          "id": "p6",
+          "text": "Endometritis: clindamycin with gentamicin. No better in 72 hours: look for a collection."
+        },
+        {
+          "id": "p7",
+          "text": "Hysterectomy: decide early; subtotal for atony, total for praevia and accreta."
+        },
+        {
+          "id": "p8",
+          "text": "The ureter passes under the uterine artery, 1.5 to 2 cm from the cervix."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cs-category",
+      "stem": "A woman of 24 is 5 cm dilated. Her membranes rupture, and a loop of cord is felt in the vagina with a fetal heart of 80. Which category of caesarean is this, and what is the aim?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Category 2: birth within 75 minutes"
+        },
+        {
+          "key": "B",
+          "text": "Category 1: birth within 30 minutes"
+        },
+        {
+          "key": "C",
+          "text": "Category 1: general anaesthesia is compulsory"
+        },
+        {
+          "key": "D",
+          "text": "Category 3: birth on the same day"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The mother herself is stable, so it feels less than the top level.",
+          "C": "Speed seems to demand it.",
+          "D": "Early labour with time in hand is tempting."
+        },
+        "whyRight": [
+          {
+            "text": "Cord prolapse with bradycardia is an "
+          },
+          {
+            "text": "immediate threat to life: category 1",
+            "bold": true
+          },
+          {
+            "text": ". Lift the head off the cord, tilt or knee-chest, fill the bladder if theatre is delayed, and go."
+          }
+        ],
+        "memoryCues": [
+          "1 is life, 2 is compromise, 3 is early, 4 is elective."
+        ],
+        "allOptions": {
+          "A": "Category 2 is compromise that is not immediately life-threatening.",
+          "B": "Correct: immediate threat to the baby’s life.",
+          "C": "A spinal done in minutes, with the cord kept off the head, is often possible.",
+          "D": "Category 3 has no compromise at all."
+        },
+        "references": [
+          {
+            "source": "NICE NG192: caesarean birth (2021, updated 2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "caesarean",
+        "urgency"
+      ],
+      "teaches": [
+        "b-cs-cat",
+        "b-cs-trap-30"
+      ]
+    },
+    {
+      "id": "q-cs-robson",
+      "stem": "At 39 weeks, a woman whose only previous birth was by caesarean comes in spontaneous labour with one baby, head down. Which Robson group?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Group 1"
+        },
+        {
+          "key": "B",
+          "text": "Group 3"
+        },
+        {
+          "key": "C",
+          "text": "Group 10"
+        },
+        {
+          "key": "D",
+          "text": "Group 5"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Spontaneous labour at term with the head down is the group 1 picture.",
+          "B": "She has given birth before and labour is spontaneous.",
+          "C": "The scar makes her feel high risk."
+        },
+        "whyRight": [
+          {
+            "text": "Any previous caesarean with a single, head-down baby at term is "
+          },
+          {
+            "text": "group 5",
+            "bold": true
+          },
+          {
+            "text": ", however labour starts."
+          }
+        ],
+        "memoryCues": [
+          "Five is the scar group.",
+          "Odd presentations (6 to 9) ignore the scar."
+        ],
+        "allOptions": {
+          "A": "Group 1 is only for a first birth.",
+          "B": "Group 3 needs a uterus without a scar.",
+          "C": "Group 10 is before 37 weeks.",
+          "D": "Correct: scar, single, head down, term."
+        },
+        "references": [
+          {
+            "source": "WHO: Robson classification implementation manual (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "caesarean",
+        "robson"
+      ],
+      "teaches": [
+        "b-cs-robson",
+        "b-cs-robson-use"
+      ]
+    },
+    {
+      "id": "q-cs-antibiotic",
+      "stem": "A 70 kg woman, 8 cm dilated with membranes ruptured for 9 hours, needs a caesarean for no progress. Best antibiotic cover?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cefazolin 2 g with azithromycin 500 mg IV, before the skin cut"
+        },
+        {
+          "key": "B",
+          "text": "Cefazolin 2 g after the cord is clamped"
+        },
+        {
+          "key": "C",
+          "text": "Ceftriaxone 1 g twice daily for 5 days"
+        },
+        {
+          "key": "D",
+          "text": "Metronidazole alone by mouth"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Older teaching wanted to spare the baby.",
+          "C": "More days feels safer after a long labour.",
+          "D": "Anaerobes do cause endometritis."
+        },
+        "whyRight": [
+          {
+            "text": "Skin and vaginal organisms both reach this uterus. "
+          },
+          {
+            "text": "One dose of each before the cut",
+            "bold": true
+          },
+          {
+            "text": " covers them."
+          }
+        ],
+        "memoryCues": [
+          "Before the blade, not after the baby."
+        ],
+        "allOptions": {
+          "A": "Correct: labour and ruptured membranes add azithromycin.",
+          "B": "Dosing before the cut lowers infection in the mother by about 40% and does not harm the baby.",
+          "C": "A course is no better than a single dose and breeds resistance.",
+          "D": "It misses the skin and Gram-negative organisms and is too slow."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 199: antibiotic prophylaxis in labour and delivery (2018)"
+          },
+          {
+            "source": "C/SOAP trial (2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "antibiotics"
+      ],
+      "teaches": [
+        "b-cs-abx"
+      ]
+    },
+    {
+      "id": "q-cs-extend",
+      "stem": "The lower segment has been opened with a 2 cm cut. How should it be widened to lose least blood?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Scissors, curving upwards at each end"
+        },
+        {
+          "key": "B",
+          "text": "Fingers pulling sideways"
+        },
+        {
+          "key": "C",
+          "text": "Fingers pulling up and down, towards head and feet"
+        },
+        {
+          "key": "D",
+          "text": "Turn the cut into a vertical one"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It gives control over the direction.",
+          "B": "It is the traditional way and follows the cut.",
+          "D": "More room for the baby."
+        },
+        "whyRight": [
+          {
+            "text": "Blunt extension loses less blood than scissors, and "
+          },
+          {
+            "text": "pulling head-to-foot",
+            "bold": true
+          },
+          {
+            "text": " opens the cut sideways along the fibres with fewer tears into the angles."
+          }
+        ],
+        "memoryCues": [
+          "Pull north and south; the wound opens east and west."
+        ],
+        "allOptions": {
+          "A": "Sharp extension bleeds more when the lower segment is formed.",
+          "B": "Sideways pull runs into the angles and uterine vessels more often.",
+          "C": "Correct: the fibres part across the segment with fewer extensions.",
+          "D": "That spoils the next pregnancy for no reason."
+        },
+        "references": [
+          {
+            "source": "NICE NG192: caesarean birth (2021, updated 2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "technique"
+      ],
+      "teaches": [
+        "b-cs-steps"
+      ]
+    },
+    {
+      "id": "q-cs-classical",
+      "stem": "A caesarean at 26 weeks used a vertical cut in the upper segment. What do you write on her card for next time?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vaginal birth may be tried if the interval exceeds 2 years"
+        },
+        {
+          "key": "B",
+          "text": "Planned caesarean at 36 to 37 weeks; she must not labour"
+        },
+        {
+          "key": "C",
+          "text": "Planned caesarean at 39 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Induction at 38 weeks with a balloon"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Interval does matter after a lower segment cut.",
+          "C": "This is right for a low transverse scar.",
+          "D": "A balloon is the gentler way to induce a scarred uterus."
+        },
+        "whyRight": [
+          {
+            "text": "A classical scar lies in contracting muscle and may rupture "
+          },
+          {
+            "text": "before labour begins",
+            "bold": true
+          },
+          {
+            "text": ". ACOG times repeat caesarean at 36+0 to 37+0 weeks."
+          }
+        ],
+        "memoryCues": [
+          "Upper scar, upper hand: operate early."
+        ],
+        "allOptions": {
+          "A": "No interval makes a classical scar safe in labour.",
+          "B": "Correct.",
+          "C": "A classical scar can give way before labour, so waiting to 39 is too long.",
+          "D": "She should not labour at all."
+        },
+        "references": [
+          {
+            "source": "ACOG Committee Opinion 831 (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "uterine incision"
+      ],
+      "teaches": [
+        "b-cs-uterine"
+      ]
+    },
+    {
+      "id": "q-cs-fever",
+      "stem": "Day 2 after caesarean for prolonged labour: temperature 38.9, pulse 110, uterus very tender, lochia foul. Wound clean. First treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amoxicillin by mouth and home"
+        },
+        {
+          "key": "B",
+          "text": "Heparin for pelvic vein thrombophlebitis"
+        },
+        {
+          "key": "C",
+          "text": "Curettage at once"
+        },
+        {
+          "key": "D",
+          "text": "Clindamycin 900 mg every 8 hours with gentamicin 5 mg/kg daily, IV"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Mild cases after vaginal birth may do well on tablets.",
+          "B": "It is a real cause of fever after caesarean.",
+          "C": "Retained tissue can be the source."
+        },
+        "whyRight": [
+          {
+            "text": "This is "
+          },
+          {
+            "text": "endometritis",
+            "bold": true
+          },
+          {
+            "text": ". IV clindamycin with gentamicin cures about nine in ten; stop after 24 hours without fever."
+          }
+        ],
+        "memoryCues": [
+          "Clinda and genta for the fevered uterus."
+        ],
+        "allOptions": {
+          "A": "After caesarean this needs IV treatment.",
+          "B": "Think of it when fever persists on antibiotics.",
+          "C": "Scan first; a soft infected uterus perforates easily.",
+          "D": "Correct: covers anaerobes and Gram-negatives."
+        },
+        "references": [
+          {
+            "source": "WHO recommendations for prevention and treatment of maternal peripartum infections (2015)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "infection"
+      ],
+      "teaches": [
+        "b-cs-comp",
+        "b-cs-trap-fever"
+      ]
+    },
+    {
+      "id": "q-cs-subtotal",
+      "stem": "Bleeding from the placental bed of a major praevia continues after sutures, a balloon and uterine artery ligation. She is transfused and still losing. Which operation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Total hysterectomy"
+        },
+        {
+          "key": "B",
+          "text": "Subtotal hysterectomy"
+        },
+        {
+          "key": "C",
+          "text": "B-Lynch suture"
+        },
+        {
+          "key": "D",
+          "text": "Pack the vagina and close"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is faster, and she is unstable.",
+          "C": "It works well for atony.",
+          "D": "It buys time."
+        },
+        "whyRight": [
+          {
+            "text": "The source lies "
+          },
+          {
+            "text": "below",
+            "bold": true
+          },
+          {
+            "text": " the level of a subtotal cut. Subtotal is right for upper segment atony."
+          }
+        ],
+        "memoryCues": [
+          "Low bleeding, low amputation."
+        ],
+        "allOptions": {
+          "A": "Correct: the bleeding is in the lower segment and cervix.",
+          "B": "It leaves the bleeding lower segment and cervix behind.",
+          "C": "It presses the upper segment, not the lower.",
+          "D": "Blood will collect above the pack and out of sight."
+        },
+        "references": [
+          {
+            "source": "ACOG/SMFM Obstetric Care Consensus 7: placenta accreta spectrum (2018)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "hysterectomy"
+      ],
+      "teaches": [
+        "b-cs-halg",
+        "b-cs-hsteps"
+      ]
+    },
+    {
+      "id": "q-cs-ureter",
+      "stem": "During peripartum hysterectomy, which step puts the ureter at most risk where it is crossed by a vessel?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dividing the round ligament"
+        },
+        {
+          "key": "B",
+          "text": "Clamping the utero-ovarian ligament close to the uterus"
+        },
+        {
+          "key": "C",
+          "text": "Clamping the uterine artery beside the isthmus"
+        },
+        {
+          "key": "D",
+          "text": "Closing the uterine cut"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It opens the broad ligament, where the ureter lies.",
+          "B": "Pelvic brim injuries happen near the ovary.",
+          "D": "The angle stitch can catch it."
+        },
+        "whyRight": [
+          {
+            "text": "Water under the bridge.",
+            "bold": true
+          },
+          {
+            "text": " Pull the uterus up, clean the vessels, and place the clamp at a right angle against the uterus."
+          }
+        ],
+        "memoryCues": [
+          "Brim, bridge, bladder: the three Bs."
+        ],
+        "allOptions": {
+          "A": "The round ligament is well in front of the ureter.",
+          "B": "That is with the ovarian vessels at the brim. Staying by the uterus avoids it.",
+          "C": "Correct: the ureter passes under it, 1.5 to 2 cm to the side.",
+          "D": "It is a risk in caesarean, but it is not where the artery crosses."
+        },
+        "references": [
+          {
+            "source": "Williams Obstetrics 26e, Cesarean Delivery and Peripartum Hysterectomy (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "anatomy",
+        "hysterectomy"
+      ],
+      "teaches": [
+        "b-cs-hsteps",
+        "b-cs-water"
+      ],
+      "stillConfused": [
+        {
+          "kind": "opener",
+          "title": "Where is the ureter?",
+          "body": "It enters the pelvis over the end of the common iliac artery, runs down the side wall on the inner leaf of the broad ligament, then turns in towards the bladder."
+        },
+        {
+          "kind": "concept",
+          "title": "The crossing",
+          "body": [
+            {
+              "text": "Beside the isthmus the uterine artery comes in from the side "
+            },
+            {
+              "text": "above",
+              "bold": true
+            },
+            {
+              "text": " the ureter. The gap from the cervix is 1.5 to 2 cm, and less if a tear or haematoma has pulled things over."
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "title": "Pull up or not",
+          "body": "Upward traction on the uterus raises the artery and leaves the ureter lower. Without it, the clamp goes nearer the ureter."
+        },
+        {
+          "kind": "recap",
+          "title": "Three points",
+          "body": "Pelvic brim, uterine artery crossing, bladder entrance."
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cs-cat",
+      "front": "Decision-to-birth aims (NICE)?",
+      "back": "Category 1: 30 minutes. Category 2: 75 minutes.",
+      "sourceBlockId": "b-cs-cat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-rob5",
+      "front": "Robson group 5?",
+      "back": "Previous caesarean, single baby, head down, 37 weeks or more.",
+      "sourceBlockId": "b-cs-robson",
+      "sourcePart": "r-g5",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-rob2",
+      "front": "Robson group 2?",
+      "back": "First birth, single, head down, term, induced (2a) or caesarean before labour (2b).",
+      "sourceBlockId": "b-cs-robson",
+      "sourcePart": "r-g2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-nfhs",
+      "front": "Caesarean share of births in India, NFHS-6?",
+      "back": "27.2% overall: 54.1% private, 16.9% public.",
+      "sourceBlockId": "b-cs-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-abx",
+      "front": "Antibiotic before caesarean?",
+      "back": "Cefazolin 2 g IV within 60 minutes before the cut. Add azithromycin 500 mg IV in labour or after membrane rupture.",
+      "sourceBlockId": "b-cs-abx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-lmwh",
+      "front": "LMWH after caesarean in labour (RCOG)?",
+      "back": "10 days; 6 weeks if high risk.",
+      "sourceBlockId": "b-cs-vte",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-ext",
+      "front": "How do you extend the uterine cut?",
+      "back": "Bluntly, two fingers pulling towards head and feet.",
+      "sourceBlockId": "b-cs-steps",
+      "sourcePart": "i-s4",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-rot",
+      "front": "Why check uterine rotation before cutting?",
+      "back": "It turns to the right; an off-centre cut runs into the left uterine vessels.",
+      "sourceBlockId": "b-cs-steps",
+      "sourcePart": "i-s2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-class",
+      "front": "Previous classical caesarean: labour?",
+      "back": "Never. Repeat caesarean at 36 to 37 weeks.",
+      "sourceBlockId": "b-cs-uterine",
+      "sourcePart": "r-cl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-patw",
+      "front": "What is the Patwardhan method?",
+      "back": "For a head stuck deep in the pelvis: shoulders first, then trunk and legs, head last.",
+      "sourceBlockId": "b-cs-head",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-endo",
+      "front": "Endometritis after caesarean: drugs?",
+      "back": "Clindamycin 900 mg IV 8-hourly with gentamicin 5 mg/kg daily until 24 hours fever-free.",
+      "sourceBlockId": "b-cs-comp",
+      "sourcePart": "r-endo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-ogil",
+      "front": "When does the caecum threaten to burst in Ogilvie syndrome?",
+      "back": "At 10 to 12 cm or more.",
+      "sourceBlockId": "b-cs-comp",
+      "sourcePart": "r-ileus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-total",
+      "front": "When must peripartum hysterectomy be total?",
+      "back": "When the lower segment or cervix bleeds: praevia and accreta.",
+      "sourceBlockId": "b-cs-halg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-ureter",
+      "front": "Where does the ureter cross the uterine artery?",
+      "back": "Under it, 1.5 to 2 cm to the side of the cervix at the isthmus.",
+      "sourceBlockId": "b-cs-water",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cs-cervix",
+      "front": "How do you find the cervix at hysterectomy after full dilatation?",
+      "back": "A finger through the uterine cut hooks its rim.",
+      "sourceBlockId": "b-cs-trap-pedicle",
+      "kind": "manual"
+    }
+  ]
+}
