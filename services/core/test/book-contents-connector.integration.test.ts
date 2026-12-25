@@ -15,7 +15,7 @@ type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-ex
 
 const CODE = '000000'; // the local dev sender's code (APP_ENV=local)
 const run = String(Date.now()).slice(-8);
-const adminPhone = `+9184${run}`;
+const adminPhone = `+91964${run.slice(1)}`;
 const shelf = `mcp-shelf-${run}`;
 const CLAUDE = 'https://claude.ai/api/mcp/auth_callback';
 const section = { number: 1, title: 'Basics', chapters: [{ number: 1, title: 'One', startPage: 1 }, { number: 2, title: 'Two', startPage: 11 }] };

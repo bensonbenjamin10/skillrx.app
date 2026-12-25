@@ -259,7 +259,7 @@ describe('a doctor answers aloud, stops, resumes from the same sentence and fini
 describe('the meter counts only real time at a session start (R1-181, the bug found in the app build’s UX walk)', () => {
   it('a fresh day: a listen-place save counts nothing, then 60 s of listening and a save 3 s later count 63 s', async () => {
     // Before R1-181 the save counted a full minute, and on a 2-minute free day listening stopped after about 63 s.
-    const token = await signIn(`+9187${run}`);
+    const token = await signIn(`+91967${run.slice(1)}`);
     const id = await idOf(token);
     const used = async () => (await call('GET', '/v1/meter', undefined, token)).json.meter.usedSeconds as number;
     /** The doctor's counting cursor `s` seconds back: as if that much time had passed since the last charge. */
