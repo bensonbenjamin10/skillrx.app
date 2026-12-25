@@ -11,7 +11,7 @@
 
 ## State
 
-- R1-281 merged (PR 278); R1-278 and R1-279 merged (PR 282); R1-280 (Me) built and reviewed; R1-293 (the first note
-  finished, and the reminder) is next.
+- R1-281 merged (PR 278); R1-278 and R1-279 merged (PR 282); R1-280 (Me) and R1-296 (the first note finished, and
+  the reminder) built and reviewed, in PR 287.
 - Not yet run on a device. The native splash changes with the next store build. A reload in the opening loses the
   answers (R1-282). The app keeps its own tab bar and island: the dark floating bar in the mock-up is not built.
