@@ -15,7 +15,7 @@
 - Left out: accreta surgery (chapter 43 note), haemorrhage drugs and compression sutures (chapter 42 note), birth after caesarean (chapter 31 note).
 
 ## Verify
-- Fact check 25 Dec 2026: confirmed ureter 1 to 2 cm from the cervix, about 1.5 cm where the artery crosses (PMC7162667, PMC9782160); catheter after bladder repair within 7 to 14 days (about 7 days, OBG Management; 10 to 14 days, Hywel Dda guideline 1150).
+- Fact check 25 Dec 2026: confirmed ureter 1 to 2 cm from the cervix, about 1.5 cm where the artery crosses (PMC7162667, PMC9782160); catheter after bladder repair within 7 to 14 days (about 7 days, OBG Management; 10 to 14 days, Hywel Dda guideline 1150). Corrected by the second reviewer: heparin after a hysterectomy for bleeding starts as soon as bleeding is controlled and clotting corrected (NATA consensus, PMC6476742), to match the transfusion note; was "stopped for 6 to 12 hours".
 
 Checked by the builder, 25 Dec 2026. Reviews and news reports are secondary sources.
 

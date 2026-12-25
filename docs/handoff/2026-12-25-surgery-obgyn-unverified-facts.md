@@ -2,6 +2,8 @@
 
 25 December 2026. For Dr Benson Benjamin, to read before publishing the 183 drafts.
 
+**Update, same day:** Part 1 has since been checked. See `2026-12-25-surgery-obgyn-fact-check.md`. The lignocaine choice is settled at 3 mg/kg.
+
 These are the facts that a separate reviewer could not confirm from an open source. Most are standard teaching that both the writer and the reviewer believe is right, but nobody has seen it in a source. The drafts do not show this.
 
 - **Part 1** has the doses, limits and other facts that could affect patient care: 140 notes. This selection is Claude's judgement, not a clinical review.
