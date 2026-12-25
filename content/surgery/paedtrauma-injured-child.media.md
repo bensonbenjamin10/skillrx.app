@@ -1,0 +1,40 @@
+# Media plan: the injured child
+
+- `h-pti-diff`: none. The differences and size formulas compare best in tables.
+- `h-pti-first`: none. Doses and steps; no open picture of intraosseous access without a maker's name was looked for beyond the time limit.
+- `h-pti-region`: none. The PECARN rule is an algorithm.
+- `h-pti-nai`: none on purpose. Pictures of injured children are not used.
+
+## Coverage map
+
+- Anatomy and physiology, weight and equipment: `b-pti-why` to `b-pti-sbp`
+- Primary survey, access, blood and doses: `b-pti-abc`, `b-pti-blood`, `b-pti-trap`
+- Head injury: `b-pti-headalgo`, `b-pti-head` (operations in "trauma-head-injury")
+- Cervical spine, SCIWORA: `b-pti-neck`, `b-pti-scis`
+- Abdomen, solid organ injury, handlebar and lap belt: `b-pti-abdo`, `b-pti-solid`, `b-pti-handle`
+- Burns: pointer `b-pti-burn`. Abuse and reporting: `b-pti-nai`, `b-pti-naido`, `b-pti-india`
+- Transfer, family, late effects: `b-pti-after`
+- Left out: fractures in children (chapter 44 and 32 notes), chest injury in detail (chapter 29 note)
+
+## Verify
+
+Confirmed while building, 25 Dec 2026:
+- PECARN cervical spine rule: criteria (PMC12717614), sensitivity 94.3% (PMC13745187), CT use cut by more than half (UC Davis summary).
+- Solid organ injury: counts every 6 hours until vital signs are normal, no embolisation for a blush alone, bed rest until vital signs are normal (PMC11202015); haemoglobin 7 g/dL, 40 mL/kg as failure, grade plus 2 weeks (Children's Minnesota 2024 pathway after APSA). WSES 2022 accepts a flat 4 weeks (PMC9560023).
+- Tranexamic acid 15 mg/kg (maximum 1 g), 2 mg/kg an hour for 8 hours, adult dose from 12 years (PMC13877160, Scottish trauma guideline). European and ATLS texts set no child dose (PMC13844526).
+- 40 mL/kg threshold, 1:1 red cells and plasma, platelets 10 mL/kg, 10% calcium chloride 0.1 mL/kg (Cardiff paediatric protocol 2023; its aliquots are 5 to 10 mL/kg).
+- PECARN abdominal items: seven factors, GCS below 14 (PMC13669033).
+- POCSO section 19 duty and the 6-month penalty (Indian Journal of Medical Ethics 2024).
+
+Reviewer (25 Dec 2026), note read whole:
+- Confirmed: PECARN head risks 4.4%, 4.3%, 0.9%, below 0.02% and 0.05% (PMC11899545); severe mechanism heights 0.9 m and 1.5 m added (PMC4973103).
+- Confirmed: weight formulas (PMC13536096, PMC8027529), which misjudge many children; uncuffed tube and depth formulas (PMC12793997, which gives age / 4 + 3 for a cuffed tube; the note keeps + 3.5).
+- Calcium gluconate 10%: UK protocols give 0.2 mL/kg (Birmingham) to 0.5 mL/kg, maximum 20 mL (NHS Lanarkshire). 0.3 mL/kg equals the calcium in 0.1 mL/kg of chloride. Range and maximum added.
+- Cricothyroidotomy: over 12 years only (Royal Children's Hospital Melbourne); the Difficult Airway Society counts over 8 years as adult, and some authors prefer tracheostomy to a needle under 8 (PMC13042194). Caveat added.
+- Corrected: section 75 of the Juvenile Justice Act covers a person in charge of the child. No requisition needed before emergency care, and free treatment: confirmed (secondary source on the POCSO Rules). 1098 continues, linked with 112 (Press Information Bureau, June 2023).
+- Added: TEN-4-FACESp named, with its age limit.
+
+UNCHECKED, standard teaching:
+- ATLS 11th edition text on children not seen (a 2026 lecture says it keeps needle cricothyroidotomy for younger children and infants).
+- Cuffed tube + 3.5; blood volume; systolic formula; 10% dextrose 2 mL/kg; TEN-4-FACESp wording.
+- Skeletal survey repeated at about 2 weeks; CT head under 1 year. Pillion child rules of 2022.

@@ -1,0 +1,1520 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "gynperiop-perioperative-care",
+    "title": "Care before, during and after gynaecological surgery",
+    "book": "williams-gynecology-4e",
+    "chapter": 39,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 30
+      },
+      {
+        "segment": "practice",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "ERAS gynaecology",
+      "Enhanced recovery",
+      "Thromboprophylaxis",
+      "Surgical prophylaxis",
+      "Vault haematoma",
+      "Vaginal cuff dehiscence",
+      "Ureteric injury",
+      "Bladder injury",
+      "Postoperative fever",
+      "Postoperative ileus",
+      "Lithotomy nerve injury",
+      "Voiding trial"
+    ],
+    "alsoCovers": [
+      40,
+      42
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ACOG Practice Bulletin 195: prevention of infection after gynecologic procedures (2018)",
+      "ACOG Practice Bulletin 232: prevention of venous thromboembolism in gynecologic surgery (2021)",
+      "ERAS Society guidelines: gynecologic oncology (2023 update)",
+      "NICE NG89: venous thromboembolism",
+      "ASA: preoperative fasting (2017; update 2023)",
+      "WHO: prevention of surgical site infection (2018)",
+      "WHO Surgical Safety Checklist",
+      "ICMR: antimicrobial treatment guidelines (2019)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T21:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-gp-abx",
+    "q-gp-ureter"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-gp-before",
+      "level": 1,
+      "text": "Before the operation",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-gp-first",
+      "content": [
+        {
+          "text": "Ask first: "
+        },
+        {
+          "text": "does she need it, is she pregnant, and has cancer been excluded?",
+          "bold": true
+        },
+        {
+          "text": " Then find what can be improved in the weeks you have. Treat anaemia with iron, IV if the operation is within about 6 weeks. Aim for an HbA1c below about 8 to 8.5%. Stop smoking 4 weeks or more ahead. Treat "
+        },
+        {
+          "text": "bacterial vaginosis",
+          "bold": true
+        },
+        {
+          "text": " before a hysterectomy, because it raises the risk of vault infection. Consent covers organs that may be removed, blood, conversion to open surgery, and the ovaries and tubes by name."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gp-drugs",
+      "caption": "Drugs, food and bowel",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-fast",
+          "cells": [
+            "Food and drink",
+            [
+              {
+                "text": "Solids until "
+              },
+              {
+                "text": "6 hours",
+                "bold": true
+              },
+              {
+                "text": ", clear fluids until "
+              },
+              {
+                "text": "2 hours",
+                "bold": true
+              },
+              {
+                "text": ". A carbohydrate drink is optional; not in poorly controlled diabetes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bowel",
+          "cells": [
+            [
+              {
+                "text": "Bowel preparation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Not routine",
+                "bold": true
+              },
+              {
+                "text": ", even for laparoscopic or cancer surgery. If bowel resection is likely: oral antibiotics with the mechanical preparation, never the mechanical part alone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pill",
+          "cells": [
+            "Combined pill, oestrogen HRT",
+            "Discuss stopping 4 weeks before major surgery, with other contraception. Do not trade a clot for a pregnancy"
+          ]
+        },
+        {
+          "id": "r-anti",
+          "cells": [
+            "Blood thinners",
+            "Warfarin: stop 5 days. Apixaban or rivaroxaban: skip 2 days. Clopidogrel: 5 days, after asking the cardiologist"
+          ]
+        },
+        {
+          "id": "r-dm",
+          "cells": [
+            "Diabetes",
+            "Metformin: omit on the day. SGLT2 inhibitors: stop 3 days before (4 for ertugliflozin). GLP-1 injections: most continue; clear fluids only for 24 hours before if the dose is rising or she has nausea or bloating"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gp-vte",
+      "caption": "Clot prevention by Caprini score",
+      "rowHeaders": true,
+      "columns": [
+        "Score",
+        "Give"
+      ],
+      "rows": [
+        {
+          "id": "r-v0",
+          "cells": [
+            "0",
+            "Early walking"
+          ]
+        },
+        {
+          "id": "r-v1",
+          "cells": [
+            "1 to 2",
+            "Pneumatic compression"
+          ]
+        },
+        {
+          "id": "r-v3",
+          "cells": [
+            "3 to 4",
+            [
+              {
+                "text": "Low molecular weight heparin "
+              },
+              {
+                "text": "or",
+                "bold": true
+              },
+              {
+                "text": " compression"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-v5",
+          "cells": [
+            [
+              {
+                "text": "5 or more",
+                "bold": true
+              },
+              {
+                "text": " (most cancer surgery)"
+              }
+            ],
+            [
+              {
+                "text": "Heparin "
+              },
+              {
+                "text": "plus",
+                "bold": true
+              },
+              {
+                "text": " compression"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vca",
+          "cells": [
+            "Open surgery for cancer",
+            [
+              {
+                "text": "Go on for "
+              },
+              {
+                "text": "4 weeks",
+                "bold": true
+              },
+              {
+                "text": " after discharge"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gp-lmwh",
+      "content": [
+        {
+          "text": "Enoxaparin 40 mg SC once a day.",
+          "bold": true
+        },
+        {
+          "text": " Give a dose no later than 12 hours before surgery, or start 6 to 12 hours after it once she is dry. With a spinal or epidural, leave 12 hours from a dose to the needle, from the needle to the first dose after surgery, and from a dose to catheter removal; then at least 4 hours before the next dose. After cancer surgery, "
+        },
+        {
+          "text": "apixaban 2.5 mg twice a day",
+          "bold": true
+        },
+        {
+          "text": " by mouth had similar clots and major bleeding to enoxaparin in a randomised trial. Cut the enoxaparin dose if creatinine clearance is under 30 mL/min."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-gp-theatre",
+      "level": 1,
+      "text": "In theatre: infection, position, injury and bleeding",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-gp-abx",
+      "caption": "Antibiotic before the cut: who needs it?",
+      "rowHeaders": true,
+      "columns": [
+        "Operation",
+        "Prophylaxis"
+      ],
+      "rows": [
+        {
+          "id": "r-hyst",
+          "cells": [
+            [
+              {
+                "text": "Hysterectomy",
+                "bold": true
+              },
+              {
+                "text": ", any route; prolapse repair, sling, vulvectomy"
+              }
+            ],
+            [
+              {
+                "text": "Cefazolin 2 g IV",
+                "bold": true
+              },
+              {
+                "text": " within 60 minutes before the cut; "
+              },
+              {
+                "text": "3 g at 120 kg or more",
+                "bold": true
+              },
+              {
+                "text": ". Some guidelines add metronidazole 500 mg"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-allergy",
+          "cells": [
+            "The same, with past anaphylaxis to penicillin",
+            [
+              {
+                "text": "Clindamycin 900 mg "
+              },
+              {
+                "text": "or",
+                "bold": true
+              },
+              {
+                "text": " metronidazole 500 mg, plus gentamicin 5 mg/kg"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-evac",
+          "cells": [
+            "Surgical abortion or uterine evacuation",
+            "Doxycycline 200 mg by mouth, 1 hour before"
+          ]
+        },
+        {
+          "id": "r-none",
+          "cells": [
+            "Laparoscopy that enters neither vagina nor bowel, hysteroscopy, endometrial biopsy, IUD, LLETZ, cystoscopy with clean urine",
+            [
+              {
+                "text": "None",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hsg",
+          "cells": [
+            "Hysterosalpingogram",
+            "None if she has had no pelvic infection. Dilated tubes seen: doxycycline 100 mg twice a day for 5 days. Past pelvic infection: start it before the test, and go on if the tubes are dilated"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gp-redose",
+      "content": [
+        {
+          "text": "One dose is enough.",
+          "bold": true
+        },
+        {
+          "text": " Repeat cefazolin in theatre after 4 hours or "
+        },
+        {
+          "text": "1,500 mL",
+          "bold": true
+        },
+        {
+          "text": " of blood loss. Doses on the ward add resistance and diarrhoea, not safety. A vague penicillin allergy is not a reason to avoid cefazolin; the substitutes prevent less infection."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-gp-position",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-stir",
+          "text": [
+            {
+              "text": "Stirrups: hips bent no more than about 90 degrees and not splayed, knees bent, nothing pressing on the outer knee. This protects the "
+            },
+            {
+              "text": "femoral, sciatic and common peroneal",
+              "bold": true
+            },
+            {
+              "text": " nerves."
+            }
+          ]
+        },
+        {
+          "id": "i-arms",
+          "text": "Arms tucked with padded elbows, or out at less than 90 degrees. No shoulder braces in steep head-down tilt: they stretch the brachial plexus."
+        },
+        {
+          "id": "i-retr",
+          "text": [
+            {
+              "text": "Self-retaining retractor: the shortest blades that work, lifted off the "
+            },
+            {
+              "text": "psoas",
+              "bold": true
+            },
+            {
+              "text": ". Thin women are at most risk of a femoral palsy."
+            }
+          ]
+        },
+        {
+          "id": "i-time",
+          "text": "Over 4 hours in stirrups: lower the legs for a while. Painful tense calves afterwards mean compartment syndrome."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gp-abx",
+      "questionId": "q-gp-abx"
+    },
+    {
+      "type": "table",
+      "id": "b-gp-injury",
+      "caption": "Injuries: find them before you close",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "Clue",
+        "Repair"
+      ],
+      "rows": [
+        {
+          "id": "r-blad",
+          "cells": [
+            [
+              {
+                "text": "Bladder",
+                "bold": true
+              },
+              {
+                "text": " (dome)"
+              }
+            ],
+            "Urine in the field, gas or blood in the bag, dye leak",
+            [
+              {
+                "text": "Two layers of absorbable suture, dye test, catheter "
+              },
+              {
+                "text": "7 to 14 days",
+                "bold": true
+              },
+              {
+                "text": ". Near the trigone: check both ureters first, call a urologist"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-uret",
+          "cells": [
+            [
+              {
+                "text": "Ureter",
+                "bold": true
+              }
+            ],
+            "No jet at cystoscopy, dilated above a tie",
+            [
+              {
+                "text": "Tied or kinked: remove the stitch, stent. "
+              },
+              {
+                "text": "Cut low: reimplant",
+                "bold": true
+              },
+              {
+                "text": " into the bladder. Cut high: join over a stent"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bow",
+          "cells": [
+            "Bowel",
+            "Bile, stool smell, a burn on the wall",
+            "Small clean tear: two layers across the long axis. Burn or large tear: resect, with a surgeon"
+          ]
+        },
+        {
+          "id": "r-vess",
+          "cells": [
+            "Large vessel",
+            "Sudden collapse, often from the entry needle or trocar",
+            "Press, open in the midline, call the vascular surgeon and blood"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gp-cysto",
+      "content": [
+        {
+          "text": "Cystoscopy",
+          "bold": true
+        },
+        {
+          "text": " at the end of a hysterectomy finds many injuries while they are easy to fix. Watch for a strong jet from each ureter. But a jet does not clear a "
+        },
+        {
+          "text": "partial tie or a burn",
+          "bold": true
+        },
+        {
+          "text": ": in one series of 3,170 laparoscopic hysterectomies, 17 of 25 ureter injuries were found later despite normal jets."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-gp-bleed",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-b1",
+          "text": [
+            {
+              "text": "Press",
+              "bold": true
+            },
+            {
+              "text": " with a finger or pack for 5 minutes. Tell the anaesthetist, ask for blood, light, suction and a senior."
+            }
+          ]
+        },
+        {
+          "id": "i-b2",
+          "text": "See the vessel and the ureter, then clamp, tie or seal that vessel alone."
+        },
+        {
+          "id": "i-b3",
+          "text": [
+            {
+              "text": "Tranexamic acid "
+            },
+            {
+              "text": "1 g IV",
+              "bold": true
+            },
+            {
+              "text": ". Keep her warm, correct calcium, and give red cells, plasma and platelets early in balance."
+            }
+          ]
+        },
+        {
+          "id": "i-b4",
+          "text": "Oozing raw surface: a topical haemostatic with pressure. Presacral veins: press, then a pack or a sterile tack."
+        },
+        {
+          "id": "i-b5",
+          "text": "Still bleeding: tie the internal iliac arteries, or embolise if she is stable enough to move."
+        },
+        {
+          "id": "i-b6",
+          "text": [
+            {
+              "text": "Cold, acidotic and not clotting: "
+            },
+            {
+              "text": "pack, close temporarily, warm her in intensive care",
+              "bold": true
+            },
+            {
+              "text": ", and come back in 24 to 48 hours."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gp-intra",
+      "questionId": "q-gp-intra"
+    },
+    {
+      "type": "heading",
+      "id": "h-gp-after",
+      "level": 1,
+      "text": "Recovery and the first days",
+      "minutes": 7
+    },
+    {
+      "type": "list",
+      "id": "b-gp-eras",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-e1",
+          "text": [
+            {
+              "text": "Pain:",
+              "bold": true
+            },
+            {
+              "text": " paracetamol and an NSAID by the clock, wound or plane block, opioid only for breakthrough."
+            }
+          ]
+        },
+        {
+          "id": "i-e2",
+          "text": [
+            {
+              "text": "Vomiting:",
+              "bold": true
+            },
+            {
+              "text": " dexamethasone and ondansetron for almost every woman, as female sex is already a risk."
+            }
+          ]
+        },
+        {
+          "id": "i-e3",
+          "text": [
+            {
+              "text": "Fluid:",
+              "bold": true
+            },
+            {
+              "text": " neither flooded nor dry. Stop the drip when she drinks."
+            }
+          ]
+        },
+        {
+          "id": "i-e4",
+          "text": [
+            {
+              "text": "Eat",
+              "bold": true
+            },
+            {
+              "text": " the same day. Chewing gum is harmless and may help the bowel."
+            }
+          ]
+        },
+        {
+          "id": "i-e5",
+          "text": [
+            {
+              "text": "No",
+              "bold": true
+            },
+            {
+              "text": " routine drain, vaginal pack or nasogastric tube."
+            }
+          ]
+        },
+        {
+          "id": "i-e6",
+          "text": [
+            {
+              "text": "Catheter",
+              "bold": true
+            },
+            {
+              "text": " out within 24 hours after a simple hysterectomy, about a week after a radical one."
+            }
+          ]
+        },
+        {
+          "id": "i-e7",
+          "text": [
+            {
+              "text": "Walk",
+              "bold": true
+            },
+            {
+              "text": " on the day of surgery."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gp-void",
+      "content": [
+        {
+          "text": "Voiding trial.",
+          "bold": true
+        },
+        {
+          "text": " Fill the bladder with 300 mL through the catheter, take the catheter out, and let her pass urine. She passes the test if she voids "
+        },
+        {
+          "text": "at least 200 mL",
+          "bold": true
+        },
+        {
+          "text": ", with "
+        },
+        {
+          "text": "a third or less",
+          "bold": true
+        },
+        {
+          "text": " left behind. If she fails, teach self-catheterisation or leave a catheter for a few days and repeat. One silent night with 1,000 mL in the bladder can weaken it for weeks."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gp-fever",
+      "caption": "Fever after gynaecological surgery",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-f1",
+          "cells": [
+            "Day 0 to 2, looks well",
+            [
+              {
+                "text": "Response to surgery. Examine; no routine cultures. But a wound infection this early, with severe pain, is "
+              },
+              {
+                "text": "streptococcal or clostridial",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f2",
+          "cells": [
+            "Day 3 to 5",
+            "Urine, chest, cannula, vault cellulitis"
+          ]
+        },
+        {
+          "id": "r-f3",
+          "cells": [
+            "Day 5 to 10",
+            [
+              {
+                "text": "Wound infection, infected vault haematoma, pelvic abscess",
+                "bold": true
+              },
+              {
+                "text": ", bowel or ureter leak, clot"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f4",
+          "cells": [
+            "Swinging fever on correct antibiotics",
+            [
+              {
+                "text": "Undrained pus; if CT shows none, "
+              },
+              {
+                "text": "septic pelvic vein thrombosis",
+                "bold": true
+              },
+              {
+                "text": ": add heparin"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gp-ileus",
+      "content": [
+        {
+          "text": "Ileus",
+          "bold": true
+        },
+        {
+          "text": " is a swollen, quiet, fairly painless abdomen in the first 3 days. Correct potassium and magnesium, cut opioids, let her walk. A nasogastric tube only for vomiting. "
+        },
+        {
+          "text": "Obstruction",
+          "bold": true
+        },
+        {
+          "text": " cramps and vomits. "
+        },
+        {
+          "text": "Bowel injury",
+          "bold": true
+        },
+        {
+          "text": " is a woman who gets worse when she should get better: after laparoscopy it may show on day 2 to 4 with only pain near one port, distension, a fast pulse and a low white count. CT early; do not wait for rigidity."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-gp-india",
+      "content": [
+        {
+          "text": "57% of Indian women aged 15 to 49 are anaemic",
+          "bold": true
+        },
+        {
+          "text": " (NFHS-5), and heavy periods are often why she needs the operation. Check haemoglobin at the first visit, not the night before, and use IV iron when time is short: it spares scarce blood. "
+        },
+        {
+          "text": "Antibiotics for 5 to 7 days after a clean hysterectomy are still common here.",
+          "bold": true
+        },
+        {
+          "text": " ICMR guidance (2019) says one dose within an hour before the cut is as good as many, and never go beyond 24 hours. If bowel is not opened, there is no need to starve or purge her."
+        }
+      ],
+      "sources": [
+        "NFHS-5 (2019 to 2021)",
+        "ICMR: antimicrobial treatment guidelines (2019)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gp-fever",
+      "questionId": "q-gp-fever"
+    },
+    {
+      "type": "heading",
+      "id": "h-gp-late",
+      "level": 1,
+      "text": "The complications that send her back",
+      "minutes": 7
+    },
+    {
+      "type": "algorithm",
+      "id": "b-gp-algo",
+      "title": "Unwell in the weeks after a hysterectomy",
+      "nodes": [
+        {
+          "id": "n1",
+          "text": "Is bowel or a lump showing in the vagina, or did fluid gush after sex?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Vault dehiscence. Cover bowel with warm wet gauze, nil by mouth, IV antibiotics, theatre now."
+            },
+            {
+              "label": "No",
+              "to": "n2"
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "text": "Is watery fluid leaking all day?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Test its creatinine. Dye test, CT urogram: bladder or ureter fistula."
+            },
+            {
+              "label": "No",
+              "to": "n3"
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "text": "Flank pain, fever, ileus or rising creatinine?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Ureter injury: ultrasound or CT urogram today. Stent or nephrostomy, then repair."
+            },
+            {
+              "label": "No",
+              "to": "n4"
+            }
+          ]
+        },
+        {
+          "id": "n4",
+          "text": "Fever, pelvic pain, foul or old-blood discharge, falling haemoglobin?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Ultrasound for a vault haematoma or abscess."
+            },
+            {
+              "label": "No",
+              "outcome": "Look at wound, calves, chest and urine; think of clot."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gp-vault",
+      "content": [
+        {
+          "text": "Vault haematoma.",
+          "bold": true
+        },
+        {
+          "text": " Blood collects above the closed vault, most often after vaginal hysterectomy. Small ones are common on scans and need nothing. It matters when it is "
+        },
+        {
+          "text": "infected or growing",
+          "bold": true
+        },
+        {
+          "text": ": fever from about day 3 to 10, low pain, pressure on the rectum, a brown foul discharge, and a drop in haemoglobin. Give broad IV antibiotics that cover anaerobes. If it is large, or no better in 48 hours, "
+        },
+        {
+          "text": "drain it through the vault",
+          "bold": true
+        },
+        {
+          "text": " under anaesthesia, by parting the stitch line with a finger or forceps. If she is shocked, it is a bleeding pedicle: go back to theatre or embolise."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gp-dehis",
+      "content": [
+        {
+          "text": "Vault dehiscence",
+          "bold": true
+        },
+        {
+          "text": " is the vault coming apart, in about 1% after total laparoscopic hysterectomy and less often by other routes. It comes weeks to months later, often with the first sex. Prevent it: good bites of healthy vagina at least 1 cm deep, little burning of the edge, and "
+        },
+        {
+          "text": "no sex for at least 6 weeks",
+          "bold": true
+        },
+        {
+          "text": ", and only once you have seen a healed vault."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-gp-trap",
+      "title": "Where people go wrong: calling a tied ureter “wind pain”",
+      "content": [
+        {
+          "text": "Day 3: flank ache, a low fever, a swollen belly, creatinine up from 0.7 to 1.1. Each has an easy excuse. Together they are a "
+        },
+        {
+          "text": "ureter injury",
+          "bold": true
+        },
+        {
+          "text": " until a scan is normal. One blocked ureter raises creatinine only a little, because the other kidney works. Clear fluid from a drain or the vagina with creatinine far above the blood level is "
+        },
+        {
+          "text": "urine",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gp-other",
+      "content": [
+        {
+          "text": "Pulmonary embolism",
+          "bold": true
+        },
+        {
+          "text": " is a leading cause of death after gynaecological cancer surgery, and it often comes after she goes home. Breathless, fast pulse, low oxygen: give heparin while you arrange the CT, unless she is bleeding. "
+        },
+        {
+          "text": "Wound:",
+          "bold": true
+        },
+        {
+          "text": " open and drain pus. Pink fluid pouring out on day 5 to 10 means the fascia has given way. "
+        },
+        {
+          "text": "Discharge advice",
+          "bold": true
+        },
+        {
+          "text": " in writing: fever, heavy bleeding, watery leak, calf or chest pain, a swollen belly, and a phone number that is answered."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gp-ureter",
+      "questionId": "q-gp-ureter"
+    },
+    {
+      "type": "question",
+      "id": "b-q-gp-vault",
+      "questionId": "q-gp-vault"
+    },
+    {
+      "type": "summary",
+      "id": "b-gp-sum",
+      "points": [
+        {
+          "id": "p-1",
+          "text": "Fix anaemia, sugar, smoking and vaginosis. No routine bowel preparation."
+        },
+        {
+          "id": "p-2",
+          "text": "Caprini 5 or more: heparin plus compression. Open cancer surgery: 4 weeks."
+        },
+        {
+          "id": "p-3",
+          "text": "Cefazolin 2 g within 60 minutes before the cut, 3 g at 120 kg. Repeat at 4 hours or 1,500 mL."
+        },
+        {
+          "id": "p-4",
+          "text": "Bladder tear: two layers, catheter 7 to 14 days. Ureter cut low: reimplant."
+        },
+        {
+          "id": "p-5",
+          "text": "Bleeding: press, see, clamp. Cold and not clotting: pack and leave."
+        },
+        {
+          "id": "p-6",
+          "text": "Voids 200 mL or more with a third or less left: passed."
+        },
+        {
+          "id": "p-7",
+          "text": "Flank pain with a small creatinine rise: scan the ureters."
+        },
+        {
+          "id": "p-8",
+          "text": "Bowel in the vagina: wet gauze, antibiotics, theatre."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-gp-abx",
+      "stem": "A 125 kg woman has a total abdominal hysterectomy. After 2 hours she has lost 1,800 mL. How should cefazolin be given?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 g before the cut, and nothing more"
+        },
+        {
+          "key": "B",
+          "text": "3 g before the cut, then every 8 hours for 24 hours"
+        },
+        {
+          "key": "C",
+          "text": "3 g before the cut, and again now"
+        },
+        {
+          "key": "D",
+          "text": "2 g before the cut, and again at 4 hours"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the standard dose.",
+          "B": "More seems safer in a big woman with a big bleed.",
+          "D": "Four hours is the usual interval."
+        },
+        "whyRight": [
+          {
+            "text": "At "
+          },
+          {
+            "text": "120 kg or more",
+            "bold": true
+          },
+          {
+            "text": " give 3 g. Repeat after "
+          },
+          {
+            "text": "4 hours or 1,500 mL",
+            "bold": true
+          },
+          {
+            "text": " of loss, whichever comes first. Then stop."
+          }
+        ],
+        "memoryCues": [
+          "120 kilos: 3 grams. 1,500 mL: again."
+        ],
+        "allOptions": {
+          "A": "Too little at 125 kg, and it has been bled away.",
+          "B": "Ward doses add nothing. She needs one in theatre now.",
+          "C": "Correct: 120 kg or more, and over 1,500 mL lost.",
+          "D": "Blood loss brings the repeat forward, and the dose is too low."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 195: prevention of infection after gynecologic procedures (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "infection"
+      ],
+      "teaches": [
+        "b-gp-abx",
+        "b-gp-redose"
+      ]
+    },
+    {
+      "id": "q-gp-intra",
+      "stem": "At hysterectomy the left ureter is cut across 3 cm above the bladder. What is the best repair?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reimplantation into the bladder"
+        },
+        {
+          "key": "B",
+          "text": "Join the two ends over a stent"
+        },
+        {
+          "key": "C",
+          "text": "Tie the ureter and rely on the other kidney"
+        },
+        {
+          "key": "D",
+          "text": "Stent alone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It keeps the normal course.",
+          "C": "It is quick in an unstable woman.",
+          "D": "Stents cure many small ureter injuries."
+        },
+        "whyRight": [
+          {
+            "text": "Within a few centimetres of the bladder the answer is "
+          },
+          {
+            "text": "ureteroneocystostomy",
+            "bold": true
+          },
+          {
+            "text": ", with a psoas hitch if it will not reach without tension."
+          }
+        ],
+        "memoryCues": [
+          "Low: into the bladder. High: end to end."
+        ],
+        "allOptions": {
+          "A": "Correct: the lower third has a poor blood supply, and the bladder is close.",
+          "B": "For cuts higher up. Low joins narrow and leak more often.",
+          "C": "It costs her a kidney. If she is unstable, drain it and repair later.",
+          "D": "Right for a kink or partial injury, not for a complete cut."
+        },
+        "references": [
+          {
+            "source": "EAU guidelines: urological trauma"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "injury"
+      ],
+      "teaches": [
+        "b-gp-injury"
+      ]
+    },
+    {
+      "id": "q-gp-fever",
+      "stem": "The evening after a straightforward hysterectomy a woman has 38.1 °C. She looks well and is walking; wound, chest and calves are normal. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start ceftriaxone and metronidazole"
+        },
+        {
+          "key": "B",
+          "text": "CT of the abdomen and pelvis"
+        },
+        {
+          "key": "C",
+          "text": "Blood, urine and sputum cultures"
+        },
+        {
+          "key": "D",
+          "text": "Examine, watch, and look again if it lasts or she worsens"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fever after surgery suggests infection.",
+          "B": "It would find a collection.",
+          "C": "A full screen seems careful."
+        },
+        "whyRight": [
+          {
+            "text": "Fever in the first 48 hours is usually the "
+          },
+          {
+            "text": "cytokine response",
+            "bold": true
+          },
+          {
+            "text": ". The exception is severe wound pain or toxicity, which means streptococcal or clostridial infection."
+          }
+        ],
+        "memoryCues": [
+          "Early and well: watch. Late or ill: hunt."
+        ],
+        "allOptions": {
+          "A": "No sign of infection, and it muddies later cultures.",
+          "B": "A collection is not there yet on day 0.",
+          "C": "Very low yield in a well woman at this stage.",
+          "D": "Correct: early fever in a well woman is the response to surgery."
+        },
+        "references": [
+          {
+            "source": "Williams Gynecology 4e, Postoperative Considerations (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "fever"
+      ],
+      "teaches": [
+        "b-gp-fever"
+      ]
+    },
+    {
+      "id": "q-gp-ureter",
+      "stem": "Three days after laparoscopic hysterectomy a woman has left flank pain, 38 °C and a slow bowel. Creatinine is 1.1 mg/dL; it was 0.7. Both ureters had jets at cystoscopy. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure her: both jets were seen"
+        },
+        {
+          "key": "B",
+          "text": "CT urogram"
+        },
+        {
+          "key": "C",
+          "text": "Oral ciprofloxacin for pyelonephritis"
+        },
+        {
+          "key": "D",
+          "text": "Laxatives and more walking"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cystoscopy looks like proof.",
+          "C": "Flank pain and fever fit it.",
+          "D": "Slow bowel is common on day 3."
+        },
+        "whyRight": [
+          {
+            "text": "Flank pain, fever, ileus and a "
+          },
+          {
+            "text": "small creatinine rise",
+            "bold": true
+          },
+          {
+            "text": " after hysterectomy mean ureter injury until imaging is normal. Drain an infected blocked kidney the same day."
+          }
+        ],
+        "memoryCues": [
+          "One tied ureter: creatinine up a little, not a lot."
+        ],
+        "allOptions": {
+          "A": "It misses partial ties and burns.",
+          "B": "Correct: find the level, then stent or repair.",
+          "C": "It may be infected, but above a blocked ureter. Scan first.",
+          "D": "It does not explain the flank pain or the creatinine."
+        },
+        "references": [
+          {
+            "source": "EAU guidelines: urological trauma"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "injury"
+      ],
+      "teaches": [
+        "b-gp-trap",
+        "b-gp-cysto"
+      ]
+    },
+    {
+      "id": "q-gp-vault",
+      "stem": "Six days after vaginal hysterectomy a woman has 38.6 °C, a foul brown discharge and a tender 8 cm collection above the vault. Two days of IV antibiotics have not helped. She is stable. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Change the antibiotic and wait three more days"
+        },
+        {
+          "key": "B",
+          "text": "Laparotomy"
+        },
+        {
+          "key": "C",
+          "text": "Drain it through the vault under anaesthesia"
+        },
+        {
+          "key": "D",
+          "text": "Therapeutic heparin"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Resistance is a fair worry.",
+          "B": "Pus in the pelvis sounds like open surgery.",
+          "D": "Fever on antibiotics can be septic pelvic thrombosis."
+        },
+        "whyRight": [
+          {
+            "text": "An "
+          },
+          {
+            "text": "infected vault haematoma",
+            "bold": true
+          },
+          {
+            "text": " that does not settle in 48 hours needs a way out. Parting the vault with a finger drains it at once."
+          }
+        ],
+        "memoryCues": [
+          "Pus above the vault leaves by the vault."
+        ],
+        "allOptions": {
+          "A": "Drugs do not reach the middle of a large clot.",
+          "B": "More harm than needed; keep it for bleeding or failed drainage.",
+          "C": "Correct: it lies just above the stitch line.",
+          "D": "Think of that when no collection is found. Here it could cause bleeding."
+        },
+        "references": [
+          {
+            "source": "Lachiewicz et al., Infect Dis Obstet Gynecol 2015"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vault"
+      ],
+      "teaches": [
+        "b-gp-vault"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-gp-bowel",
+      "front": "Routine bowel preparation for hysterectomy?",
+      "back": "No. If bowel resection is likely: mechanical with oral antibiotics.",
+      "sourceBlockId": "b-gp-drugs",
+      "kind": "manual",
+      "sourcePart": "r-bowel"
+    },
+    {
+      "id": "c-gp-bv",
+      "front": "Why treat bacterial vaginosis before hysterectomy?",
+      "back": "It raises the risk of vault infection.",
+      "sourceBlockId": "b-gp-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-cap",
+      "front": "Caprini 5 or more: what do you give?",
+      "back": "Heparin plus pneumatic compression. Open cancer surgery: 4 weeks.",
+      "sourceBlockId": "b-gp-vte",
+      "kind": "manual",
+      "sourcePart": "r-v5"
+    },
+    {
+      "id": "c-gp-cef",
+      "front": "Cefazolin for hysterectomy: dose, time, repeat?",
+      "back": "2 g IV (3 g at 120 kg) within 60 minutes before the cut. Repeat at 4 hours or 1,500 mL.",
+      "sourceBlockId": "b-gp-abx",
+      "kind": "manual",
+      "sourcePart": "r-hyst"
+    },
+    {
+      "id": "c-gp-none",
+      "front": "Four procedures that need no antibiotic?",
+      "back": "Diagnostic laparoscopy, hysteroscopy, endometrial biopsy, IUD insertion.",
+      "sourceBlockId": "b-gp-abx",
+      "kind": "manual",
+      "sourcePart": "r-none"
+    },
+    {
+      "id": "c-gp-arms",
+      "front": "Why no shoulder braces in steep head-down tilt?",
+      "back": "They stretch the brachial plexus.",
+      "sourceBlockId": "b-gp-position",
+      "kind": "manual",
+      "sourcePart": "i-arms"
+    },
+    {
+      "id": "c-gp-blad",
+      "front": "Bladder dome tear at hysterectomy: repair?",
+      "back": "Two absorbable layers, dye test, catheter 7 to 14 days.",
+      "sourceBlockId": "b-gp-injury",
+      "kind": "manual",
+      "sourcePart": "r-blad"
+    },
+    {
+      "id": "c-gp-jet",
+      "front": "A ureteric jet at cystoscopy: what can it miss?",
+      "back": "A partial tie or a burn.",
+      "sourceBlockId": "b-gp-cysto",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-void",
+      "front": "Voiding trial: fill, and pass mark?",
+      "back": "300 mL in. At least 200 mL out, a third or less left.",
+      "sourceBlockId": "b-gp-void",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-early",
+      "front": "Severe wound pain with fever on day 1?",
+      "back": "Streptococcal or clostridial infection.",
+      "sourceBlockId": "b-gp-fever",
+      "kind": "manual",
+      "sourcePart": "r-f1"
+    },
+    {
+      "id": "c-gp-sept",
+      "front": "Fever on correct antibiotics, CT shows no pus?",
+      "back": "Septic pelvic vein thrombosis: add heparin.",
+      "sourceBlockId": "b-gp-fever",
+      "kind": "manual",
+      "sourcePart": "r-f4"
+    },
+    {
+      "id": "c-gp-evis",
+      "front": "Bowel in the vagina after hysterectomy?",
+      "back": "Warm wet gauze, nil by mouth, IV antibiotics, theatre.",
+      "sourceBlockId": "b-gp-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-sex",
+      "front": "How long without sex after hysterectomy?",
+      "back": "At least 6 weeks, and only once the vault is seen to be healed.",
+      "sourceBlockId": "b-gp-dehis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gp-uret",
+      "front": "Flank pain, ileus and creatinine up by 0.4 after hysterectomy?",
+      "back": "Ureter injury until a CT urogram is normal.",
+      "sourceBlockId": "b-gp-trap",
+      "kind": "manual"
+    }
+  ]
+}
