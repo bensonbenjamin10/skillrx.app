@@ -1,0 +1,139 @@
+import { Inject, Injectable } from '@nestjs/common';
+import type { ClaimCheck, UpdateDocument } from '@skillrx/contracts';
+import type { DbHandle } from '@skillrx/db';
+import { articles, events } from '@skillrx/db/schema/updates';
+import { and, arrayContains, desc, eq, gte, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
+import { DB } from '../../../platform/database.module';
+import { currentTraceId } from '../../../platform/trace';
+import type { LiveVersion, ReadableUpdate, StoredUpdate } from '../domain/model';
+import type { Verdict } from '../domain/lifecycle';
+import type { Articles, NewDraft, Outcome, SignOff } from './articles';
+
+type Row = typeof articles.$inferSelect;
+type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
+
+const liveOf = (r: Row): LiveVersion | null =>
+  r.live ? { document: r.live as UpdateDocument, hash: r.liveHash!, version: r.liveVersion, publishedAt: r.publishedAt!, checkedAt: r.checkedAt!, checkedBy: r.checkedBy! } : null;
+const toUpdate = (r: Row): StoredUpdate => ({
+  id: r.id,
+  slug: r.slug,
+  origin: r.origin as StoredUpdate['origin'],
+  findId: r.findId,
+  draft: r.draft ? { document: r.draft as UpdateDocument, hash: r.draftHash!, claims: r.draftClaims as ClaimCheck[], at: r.draftAt ?? r.createdAt, sentBackFor: r.sentBackFor } : null,
+  live: liveOf(r),
+  withdrawn: r.withdrawnAt ? { reason: r.withdrawnFor ?? '', at: r.withdrawnAt } : null,
+});
+const readable = and(isNotNull(articles.live), isNull(articles.withdrawnAt));
+const NO_DRAFT = { draft: null, draftHash: null, draftClaims: null, draftAt: null, sentBackFor: null } as const;
+
+@Injectable()
+export class DrizzleArticles implements Articles {
+  constructor(@Inject(DB) private readonly handle: DbHandle) {}
+
+  async feed(specialtyId: string, since: Date, savedIds: readonly string[], max: number): Promise<ReadableUpdate[]> {
+    const inWindow = and(arrayContains(articles.specialties, [specialtyId]), gte(articles.publishedAt, since));
+    const rows = await this.handle.db
+      .select()
+      .from(articles)
+      .where(and(readable, savedIds.length ? or(inWindow, inArray(articles.id, [...savedIds])) : inWindow))
+      .orderBy(desc(articles.publishedAt), desc(articles.id))
+      .limit(max);
+    return rows.map((r) => ({ id: r.id, live: liveOf(r)! }));
+  }
+
+  async readable(slug: string): Promise<ReadableUpdate | null> {
+    const [r] = await this.handle.db.select().from(articles).where(and(readable, eq(articles.slug, slug))).limit(1);
+    return r ? { id: r.id, live: liveOf(r)! } : null;
+  }
+
+  async byId(id: string): Promise<StoredUpdate | null> {
+    const [r] = await this.handle.db.select().from(articles).where(eq(articles.id, id)).limit(1);
+    return r ? toUpdate(r) : null;
+  }
+
+  async bySlug(slug: string): Promise<StoredUpdate | null> {
+    const [r] = await this.handle.db.select().from(articles).where(eq(articles.slug, slug)).limit(1);
+    return r ? toUpdate(r) : null;
+  }
+
+  async list(max: number): Promise<StoredUpdate[]> {
+    const rows = await this.handle.db
+      .select()
+      .from(articles)
+      .where(or(isNotNull(articles.draft), isNotNull(articles.live)))
+      .orderBy(desc(sql`coalesce(${articles.draftAt}, ${articles.checkedAt}, ${articles.createdAt})`))
+      .limit(max);
+    return rows.map(toUpdate);
+  }
+
+  saveDraft(d: NewDraft, now: Date): Promise<StoredUpdate> {
+    return this.handle.db.transaction(async (tx) => {
+      const set = { origin: d.origin, findId: d.findId, draft: d.document, draftHash: d.hash, draftClaims: d.claims, draftAt: now, sentBackFor: null };
+      const [r] = await tx
+        .insert(articles)
+        .values({ slug: d.document.slug, ...set, createdAt: now })
+        .onConflictDoUpdate({ target: articles.slug, set })
+        .returning();
+      await this.note(tx, r!.id, 'drafted', d.actorId, { hash: d.hash, origin: d.origin }, now);
+      return toUpdate(r!);
+    });
+  }
+
+  async recheck(id: string, hash: string, claims: ClaimCheck[]): Promise<boolean> {
+    const rows = await this.handle.db
+      .update(articles)
+      .set({ draftClaims: claims })
+      .where(and(eq(articles.id, id), eq(articles.draftHash, hash)))
+      .returning({ id: articles.id });
+    return rows.length > 0;
+  }
+
+  discard(id: string, actorId: string, now: Date): Promise<boolean> {
+    return this.handle.db.transaction(async (tx) => {
+      const [r] = await tx.update(articles).set(NO_DRAFT).where(and(eq(articles.id, id), isNotNull(articles.draft))).returning({ id: articles.id });
+      if (r) await this.note(tx, id, 'discarded', actorId, {}, now);
+      return !!r;
+    });
+  }
+
+  publish(id: string, decide: (u: StoredUpdate | null) => Verdict, by: SignOff, now: Date): Promise<Outcome> {
+    return this.change(id, decide, 'published', by.actorId, { checkedBy: by.checkedBy, seen: by.seen }, now, (u) => ({
+      ...NO_DRAFT,
+      live: u.draft!.document,
+      liveHash: u.draft!.hash,
+      liveVersion: (u.live?.version ?? 0) + 1,
+      specialties: u.draft!.document.specialties,
+      publishedAt: u.live?.publishedAt ?? now,
+      checkedAt: now,
+      checkedBy: by.checkedBy,
+      reviewerId: by.actorId,
+      withdrawnAt: null,
+      withdrawnFor: null,
+    }));
+  }
+
+  sendBack(id: string, decide: (u: StoredUpdate | null) => Verdict, reason: string, actorId: string, now: Date): Promise<Outcome> {
+    return this.change(id, decide, 'sentBack', actorId, { reason }, now, () => ({ sentBackFor: reason }));
+  }
+
+  withdraw(id: string, decide: (u: StoredUpdate | null) => Verdict, reason: string, actorId: string, now: Date): Promise<Outcome> {
+    return this.change(id, decide, 'withdrawn', actorId, { reason }, now, () => ({ withdrawnAt: now, withdrawnFor: reason }));
+  }
+
+  private change(id: string, decide: (u: StoredUpdate | null) => Verdict, what: string, actorId: string, detail: Record<string, unknown>, now: Date, set: (u: StoredUpdate) => Partial<Row>): Promise<Outcome> {
+    return this.handle.db.transaction(async (tx): Promise<Outcome> => {
+      const [row] = await tx.select().from(articles).where(eq(articles.id, id)).limit(1).for('update');
+      const was = row ? toUpdate(row) : null;
+      const verdict = decide(was);
+      if (verdict.kind === 'no') return verdict;
+      if (verdict.kind === 'same') return { kind: 'same', update: was! };
+      const [r] = await tx.update(articles).set(set(was!)).where(eq(articles.id, id)).returning();
+      await this.note(tx, id, what, actorId, { ...detail, hash: r!.draftHash ?? r!.liveHash }, now);
+      return { kind: 'done', update: toUpdate(r!) };
+    });
+  }
+
+  private async note(tx: Tx, articleId: string, what: string, actorId: string | null, detail: Record<string, unknown>, at: Date): Promise<void> {
+    await tx.insert(events).values({ articleId, what, actorId, detail, traceId: currentTraceId(), at });
+  }
+}

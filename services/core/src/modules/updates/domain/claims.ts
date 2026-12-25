@@ -1,0 +1,83 @@
+import { type ClaimCheck, type UpdateClaim, type UpdateDocument, updateWords } from '@skillrx/contracts';
+
+/**
+ * The check no model does (ADR-0038 §4): a claim's quote must be in the original, letter for letter once spaces and
+ * marks are set aside (a PDF breaks lines and words where it likes), every number a claim writes must be in its quote,
+ * and every number the update writes must be in a quote. What the machine cannot be sure of is `look`: the doctor who
+ * signs off reads it in the original.
+ */
+
+/** Letters, digits and the signs that change a number's meaning. */
+const squash = (s: string): string =>
+  s
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/(\d),(?=\d{3}\b)/g, '$1')
+    .replace(/(\d)\s*[·]\s*(\d)/g, '$1.$2')
+    .replace(/[^\p{L}\p{N}.%<>≥≤]/gu, '')
+    .replace(/\.(?!\d)/g, '');
+
+/** A shorter quote than this proves nothing: it may be anywhere. */
+const QUOTE_LEAST = 12;
+
+export const quoteFound = (quote: string, original: string): boolean => {
+  const q = squash(quote);
+  return q.length >= QUOTE_LEAST && squash(original).includes(q);
+};
+
+const WORDS: Record<string, string> = { zero: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10', eleven: '11', twelve: '12' };
+
+/** The numbers written in digits: "3,000" and "3000" are one; "1.0" and "1" are one. */
+export function numbersOf(text: string): string[] {
+  const found = text.normalize('NFKC').replace(/(\d)[,\s\u00a0](?=\d{3}\b)/g, '$1').replace(/(\d)·(\d)/g, '$1.$2').match(/\d+(?:\.\d+)?/g) ?? [];
+  return found.map((n) => (n.includes('.') ? String(Number(n)) : n.replace(/^0+(?=\d)/, '')));
+}
+const numbersIn = (sources: readonly string[]): Set<string> => {
+  const have = new Set<string>();
+  for (const s of sources) {
+    for (const n of numbersOf(s)) have.add(n);
+    for (const w of s.toLowerCase().match(/[a-z]+/g) ?? []) if (WORDS[w]) have.add(WORDS[w]);
+  }
+  return have;
+};
+
+/** What the second reader (ai) doubted: a claim by its id, or a line of the update by its words. */
+export interface Doubt {
+  claimId: string | null;
+  words: string;
+  why: string;
+}
+
+const checkOf = (c: UpdateClaim, state: ClaimCheck['state'], why: string): ClaimCheck => ({ id: c.id, text: c.text, state, why, quote: c.quote, url: c.url, sourceName: c.sourceName });
+
+function oneClaim(c: UpdateClaim, originals: ReadonlyMap<string, string>, doubt: Doubt | undefined): ClaimCheck {
+  if (!c.quote || !c.url) return checkOf(c, 'unsourced', 'No original is attached');
+  const original = originals.get(c.url);
+  if (original === undefined) return checkOf(c, 'look', 'The original could not be opened by the checker');
+  if (!quoteFound(c.quote, original)) return checkOf(c, 'look', 'These words were not found in the original');
+  const have = numbersIn([c.quote]);
+  const stray = numbersOf(c.text).find((n) => !have.has(n));
+  if (stray) return checkOf(c, 'look', `${stray} is not in the words quoted`);
+  if (doubt) return checkOf(c, 'look', doubt.why);
+  return checkOf(c, 'supported', `In ${c.sourceName}’s own words`);
+}
+
+/**
+ * Every claim checked, then what the update says beyond its claims: a number no quote holds (`number-…`), and a line
+ * the second reader doubted (`line-…`).
+ */
+export function checkClaims(d: UpdateDocument, originals: ReadonlyMap<string, string>, doubts: readonly Doubt[] = []): ClaimCheck[] {
+  const claims = d.claims.map((c) => oneClaim(c, originals, doubts.find((x) => x.claimId === c.id)));
+  const have = numbersIn([...d.claims.flatMap((c) => (c.quote ? [c.quote] : [])), d.source.title, d.source.name, d.source.publishedOn]);
+  const loose = new Map<string, string>();
+  for (const line of updateWords(d)) for (const n of numbersOf(line)) if (!have.has(n) && !loose.has(n)) loose.set(n, line);
+  const extra = (id: string, text: string, why: string): ClaimCheck => ({ id, text, state: 'look', why, quote: null, url: d.source.url, sourceName: d.source.name });
+  return [
+    ...claims,
+    ...[...loose].slice(0, 20).map(([n, line]) => extra(`number-${n.replace('.', '-')}`, short(line), `No claim gives a source for ${n}`)),
+    ...doubts.filter((x) => x.claimId === null).slice(0, 15).map((x, i) => extra(`line-${i + 1}`, short(x.words), x.why)),
+  ];
+}
+const short = (s: string): string => (s.length > 200 ? `${s.slice(0, 199).trimEnd()}…` : s);
+
+export const waiting = (claims: readonly ClaimCheck[]) => ({ look: claims.filter((c) => c.state === 'look').length, unsourced: claims.filter((c) => c.state === 'unsourced').length });

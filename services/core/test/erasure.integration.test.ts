@@ -8,6 +8,7 @@ import { REPORT_LOCK } from '../src/modules/learning/repository/card-reports.rep
 import { ASK_LOCK } from '../src/modules/learning/repository/rx-asks.repository';
 import { SAVED_LOCK } from '../src/modules/learning/repository/saved.repository';
 import { DOCTOR_ERASERS, type DoctorEraser } from '../src/platform/erasure';
+import { LOCKS } from '../src/platform/locks';
 import { buildTestApp } from '../src/test-app';
 
 // Real disposable Postgres (CLAUDE.md §5). No URL is a red run, never a skip.
@@ -162,6 +163,14 @@ const TABLES: Record<string, Entry> = {
     'key kind voice voice_key input input_chars status priority attempts next_try_at claimed_until lease_token last_error last_error_item object_key bytes duration_ms timings chars_billed recorded_at created_at',
   ),
   'content.listen_spend': stays('none', "Listen's record of characters billed by a voice, one row per vendor call (R1-25 P2a): the daily budget; nothing about a doctor", 'id voice key chunk_key chars at'),
+
+  'updates.saves': erased('the updates they saved', (d) => ({ doctor_id: d.id, article_id: randomUUID() })),
+  'updates.asks': erased("how many answers of Rx about updates they had in a day; the question's words are not kept", (d) => ({ id: randomUUID(), doctor_id: d.id, article_id: randomUUID(), day: '2026-12-13' })),
+  'updates.questions': erased('what they asked a reviewing doctor about an update, with its answer', (d) => ({ id: randomUUID(), doctor_id: d.id, article_id: randomUUID(), words: 'Does this hold in dengue? Dr Asha' })),
+  'updates.articles': stays('staff', "daily updates (ADR-0038): who signed one off (`reviewer_id`), and the signer's public name as learners saw it (`checked_by`)", 'id slug origin find_id draft draft_hash draft_claims draft_at sent_back_for live live_hash live_version specialties published_at checked_at checked_by reviewer_id withdrawn_at withdrawn_for created_at'),
+  'updates.events': stays('staff', "an admin's acts on an update (`actor_id`)", 'id article_id what actor_id detail trace_id at'),
+  'updates.finds': stays('none', 'what the content engine found at public sources', 'id specialty_id source_name url text_url title snippet published_on india state why tries text found_at'),
+  'updates.engine_days': stays('none', "the content engine's days", 'specialty_id day state claimed_at found written note'),
 };
 
 let app: NestFastifyApplication;
@@ -250,7 +259,7 @@ describe('every table has a decision about a doctor who deletes their account', 
   it('there is one eraser for each context that has something to erase, and none for a context that has not', () => {
     const contexts = [...new Set(named('erased').map((t) => t.split('.')[0]!))].sort();
     expect(erasers.map((e) => e.context).sort()).toEqual(contexts);
-    expect(contexts).toEqual(['billing', 'engagement', 'learning', 'messaging', 'ops', 'path']);
+    expect(contexts).toEqual(['billing', 'engagement', 'learning', 'messaging', 'ops', 'path', 'updates']);
   });
 });
 
@@ -313,7 +322,7 @@ describe('the erasers remove one doctor and leave the next', () => {
 
   it("an eraser waits for the doctor's own writes: a reading beat that lands meanwhile cannot stop it (review M1, L3)", async () => {
     const writer = postgres(url, { max: 1, onnotice: () => undefined });
-    const locks: Array<[string, number]> = [['billing', METER_LOCK], ['learning', REPORT_LOCK], ['learning', ASK_LOCK], ['learning', SAVED_LOCK]];
+    const locks: Array<[string, number]> = [['billing', METER_LOCK], ['learning', REPORT_LOCK], ['learning', ASK_LOCK], ['learning', SAVED_LOCK], ['updates', LOCKS.updatesDoctor]];
     try {
       for (const [context, lock] of locks) {
         const d = doc(4 + locks.findIndex((l) => l[1] === lock));

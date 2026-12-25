@@ -1,0 +1,84 @@
+import { type AdminUpdateSummary, type UpdateArticle, type UpdateCard, type UpdateDocument, updateMedia, updateMinutes, type UpdateQuestion } from '@skillrx/contracts';
+import { waiting } from './claims';
+import type { ReadableUpdate, StoredQuestion, StoredUpdate } from './model';
+
+/** Stored updates as the wire shows them. A learner's copy never carries the claims or who wrote it. */
+export const toCard = (d: UpdateDocument, publishedAt: Date, saved: boolean): UpdateCard => ({
+  slug: d.slug,
+  kind: d.kind,
+  india: d.india,
+  title: d.title,
+  summary: d.summary,
+  source: { name: d.source.name, publishedOn: d.source.publishedOn },
+  minutes: updateMinutes(d),
+  hero: d.hero,
+  media: updateMedia(d),
+  publishedAt: publishedAt.toISOString(),
+  saved,
+});
+
+export interface ArticleParts {
+  document: UpdateDocument;
+  version: number;
+  publishedAt: Date;
+  checkedAt: Date;
+  checkedBy: string;
+  saved: boolean;
+  /** Live notes' titles, by slug. */
+  titles: ReadonlyMap<string, string>;
+  questions: UpdateQuestion[];
+  next: ReadableUpdate | null;
+}
+
+export const toArticle = (p: ArticleParts): UpdateArticle => ({
+  ...toCard(p.document, p.publishedAt, p.saved),
+  version: p.version,
+  change: p.document.change,
+  source: p.document.source,
+  checkedBy: p.checkedBy,
+  checkedAt: p.checkedAt.toISOString(),
+  corrected: p.version > 1,
+  blocks: p.document.blocks,
+  notes: p.document.notes.flatMap((n) => (p.titles.has(n.slug) ? [{ ...n, title: p.titles.get(n.slug)! }] : [])),
+  questions: p.questions,
+  next: p.next ? { slug: p.next.live.document.slug, title: p.next.live.document.title, sourceName: p.next.live.document.source.name, publishedOn: p.next.live.document.source.publishedOn, minutes: updateMinutes(p.next.live.document) } : null,
+});
+
+export const toQuestion = (q: StoredQuestion, doctorId: string): UpdateQuestion => ({
+  id: q.id,
+  words: q.words,
+  askedAt: q.askedAt.toISOString(),
+  mine: q.doctorId === doctorId,
+  answer: q.answer ? { words: q.answer.words, by: q.answer.by, at: q.answer.at.toISOString() } : null,
+});
+
+export function toSummary(u: StoredUpdate): AdminUpdateSummary {
+  const d = (u.draft ?? u.live)!.document;
+  return {
+    id: u.id,
+    slug: u.slug,
+    title: d.title,
+    specialties: d.specialties,
+    sourceName: d.source.name,
+    publishedOn: d.source.publishedOn,
+    origin: u.origin,
+    draft: u.draft ? { state: u.draft.sentBackFor ? 'sentBack' : 'ready', sentBackFor: u.draft.sentBackFor, ...waiting(u.draft.claims), updatedAt: u.draft.at.toISOString() } : null,
+    live: u.live ? { version: u.live.version, checkedBy: u.live.checkedBy, checkedAt: u.live.checkedAt.toISOString() } : null,
+    withdrawn: u.withdrawn ? { reason: u.withdrawn.reason, at: u.withdrawn.at.toISOString() } : null,
+  };
+}
+
+/** The update as passages Rx may answer from: its head, then each part under its heading. */
+export function passagesOf(d: UpdateDocument): Array<{ key: string; section: string | null; text: string }> {
+  const out: Array<{ section: string | null; text: string }> = [{ section: null, text: `${d.title}. ${d.summary} What changes: ${d.change}` }];
+  let section: string | null = null;
+  for (const b of d.blocks) {
+    if (b.type === 'heading') section = b.text;
+    else if (b.type === 'para') out.push({ section, text: b.text });
+    else if (b.type === 'list') out.push({ section, text: b.items.join('. ') });
+    else if (b.type === 'table') out.push({ section, text: b.rows.map((r) => `${r.label}: ${b.columns[0]}: ${r.cells[0]}. ${b.columns[1]}: ${r.cells[1]}.`).join('\n') });
+    else if (b.type === 'animation' || b.type === 'film') out.push({ section, text: b.steps.map((s) => `${s.title}. ${s.line}`).join('\n') });
+    else if (b.caption) out.push({ section, text: b.caption });
+  }
+  return out.map((p, i) => ({ key: `p${i + 1}`, ...p }));
+}

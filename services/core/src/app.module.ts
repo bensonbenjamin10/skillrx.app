@@ -2,6 +2,7 @@ import { type DynamicModule, Module } from '@nestjs/common';
 import { aiProvider } from './adapters/ai.provider';
 import { mcpEndpointProvider } from './adapters/mcp-endpoint.provider';
 import { bucketSetupProvider, imageToolsProvider, objectStoreProvider, remoteFilesProvider, videoHostsProvider } from './adapters/media.provider';
+import { newsFeedsProvider, originalsProvider } from './adapters/news.provider';
 import { voicesProvider } from './adapters/voice.provider';
 import { pushProvider, whatsappProvider } from './adapters/messaging.provider';
 import { phoneSealerProvider } from './adapters/phone-sealer.provider';
@@ -18,6 +19,7 @@ import { LearningEraser, LearningModule, ProgressService, ReadingPlaceService } 
 import { MessagingEraser, MessagingModule, PushDevicesService } from './modules/messaging';
 import { OpsEraser, OpsModule } from './modules/ops';
 import { DoctorStudyService, DoctorZoneService, PathEraser, PathModule } from './modules/path';
+import { UpdatesEraser, UpdatesModule } from './modules/updates';
 import { ACCOUNT_PLAN } from './platform/account-plan';
 import { DatabaseModule } from './platform/database.module';
 import { DEVICE_SIGN_OUT } from './platform/devices';
@@ -29,7 +31,7 @@ import { DOCTOR_STUDY } from './platform/study';
 import { DOCTOR_ZONES } from './platform/zones';
 
 /** The contexts' erasers, in the order an erasure runs them. */
-const ERASERS = [PathEraser, LearningEraser, BillingEraser, EngagementEraser, MessagingEraser, OpsEraser] as const;
+const ERASERS = [PathEraser, LearningEraser, BillingEraser, EngagementEraser, MessagingEraser, OpsEraser, UpdatesEraser] as const;
 
 /** The composition root: every context module, and the env every provider reads. */
 @Module({})
@@ -38,7 +40,7 @@ export class AppModule {
     return {
       module: AppModule,
       global: true,
-      imports: [DatabaseModule, OpsModule, IdentityModule, CurriculumModule, PathModule, ContentModule, LearningModule, MessagingModule, BillingModule, EngagementModule, AiModule],
+      imports: [DatabaseModule, OpsModule, IdentityModule, CurriculumModule, PathModule, ContentModule, LearningModule, MessagingModule, BillingModule, EngagementModule, AiModule, UpdatesModule],
       providers: [
         { provide: ENV, useValue: env },
         verificationProvider,
@@ -60,6 +62,9 @@ export class AppModule {
         videoHostsProvider,
         voicesProvider,
         remoteFilesProvider,
+        // What the updates' engine reads: WHO, ICMR, the FDA, PubMed, and their originals (updates, ADR-0038).
+        newsFeedsProvider,
+        originalsProvider,
         // Ports across contexts bind here: learning asks billing's meter before it records progress; the meter asks
         // learning how far a doctor reached (platform/reading.ts owns both, so neither context imports the other).
         { provide: READING_GATE, useExisting: ReadingAccessService },
@@ -84,7 +89,7 @@ export class AppModule {
         // Me (identity) says whether the doctor has finished a note yet, which learning keeps (platform/first-note.ts).
         { provide: FIRST_NOTE, useExisting: ProgressService },
       ],
-      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, READING_ALLOWANCE, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, phoneSealerProvider, aiProvider, objectStoreProvider, bucketSetupProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, voicesProvider, DEVICE_SIGN_OUT, WHATSAPP_REPLIES, DOCTOR_ERASERS, PHONE_ERASERS, ACCOUNT_PLAN, FIRST_NOTE],
+      exports: [ENV, verificationProvider, mcpEndpointProvider, paymentsProvider, storeEntitlementsProvider, READING_GATE, READING_PLACES, READING_ALLOWANCE, DOCTOR_ZONES, DOCTOR_STUDY, pushProvider, whatsappProvider, phoneSealerProvider, aiProvider, objectStoreProvider, bucketSetupProvider, imageToolsProvider, remoteFilesProvider, videoHostsProvider, voicesProvider, newsFeedsProvider, originalsProvider, DEVICE_SIGN_OUT, WHATSAPP_REPLIES, DOCTOR_ERASERS, PHONE_ERASERS, ACCOUNT_PLAN, FIRST_NOTE],
     };
   }
 }

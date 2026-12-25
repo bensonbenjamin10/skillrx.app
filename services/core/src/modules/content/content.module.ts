@@ -110,6 +110,6 @@ import { DrizzleConcepts } from './repository/concepts.repository';
     { provide: MEDIA, useClass: DrizzleMedia },
     { provide: DOCUMENT_SCHEMA, useFactory: () => documentSchemaFor() },
   ],
-  exports: [ListenOutlineService, ConceptReadService, AnswerKeyService, CardMaterialService, TopicMapService, SearchReadService, GroundingReadService, SavedReadService, PlaceReadService, WatchMediaReadService],
+  exports: [MediaService, ListenOutlineService, ConceptReadService, AnswerKeyService, CardMaterialService, TopicMapService, SearchReadService, GroundingReadService, SavedReadService, PlaceReadService, WatchMediaReadService],
 })
 export class ContentModule {}

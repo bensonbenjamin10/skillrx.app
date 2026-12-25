@@ -1,0 +1,156 @@
+import { Inject, Injectable, type OnApplicationShutdown } from '@nestjs/common';
+import type { AdminUpdateDetail, AdminUpdateList, AdminUpdateQuestions, PublishUpdateBody, UpdateDocument } from '@skillrx/contracts';
+import { ENV, type Env } from '../../../config/env';
+import { AppError } from '../../../platform/errors';
+import { log } from '../../../platform/log';
+import { MediaService } from '../../content';
+import { CatalogueService } from '../../curriculum';
+import { DirectoryService } from '../../identity';
+import { mayPublish, maySendBack, mayWithdraw } from '../domain/lifecycle';
+import type { StoredUpdate } from '../domain/model';
+import { toArticle, toSummary } from '../domain/view';
+import { ARTICLES, type Articles, type Outcome } from '../repository/articles';
+import { UPDATE_DOCTORS, type UpdateDoctors } from '../repository/doctors';
+import { FINDS, type Finds } from '../repository/finds';
+import { UpdatesCheckingService } from './checking.service';
+import { hashUpdate } from './hash';
+import { UpdatesReadingService } from './reading.service';
+
+const LISTED = 100;
+const DAYS_LISTED = 12;
+const NAME_FIRST = 'An update names the doctor who checked it: set your name first (Me, or PATCH /v1/me).';
+
+/** Admin: the sign-off that lets an update out, and everything around it (ADR-0038 §4). Nothing here publishes by itself. */
+@Injectable()
+export class UpdatesReviewService implements OnApplicationShutdown {
+  private readonly reading2 = new Set<Promise<void>>();
+
+  constructor(
+    @Inject(ARTICLES) private readonly articles: Articles,
+    @Inject(FINDS) private readonly finds: Finds,
+    @Inject(UPDATE_DOCTORS) private readonly doctors: UpdateDoctors,
+    @Inject(UpdatesCheckingService) private readonly checking: UpdatesCheckingService,
+    @Inject(UpdatesReadingService) private readonly reading: UpdatesReadingService,
+    @Inject(DirectoryService) private readonly directory: DirectoryService,
+    @Inject(CatalogueService) private readonly catalogue: CatalogueService,
+    @Inject(MediaService) private readonly media: MediaService,
+    @Inject(ENV) private readonly env: Env,
+  ) {}
+
+  async list(): Promise<AdminUpdateList> {
+    const [updates, waiting, days] = await Promise.all([this.articles.list(LISTED), this.doctors.waiting(LISTED), this.finds.days(DAYS_LISTED)]);
+    return { updates: updates.map(toSummary), questionsWaiting: waiting.length, engine: { on: this.env.UPDATES_ENGINE_ENABLED, days } };
+  }
+
+  async detail(id: string): Promise<AdminUpdateDetail> {
+    const u = await this.articles.byId(id);
+    if (!u || (!u.draft && !u.live)) throw new AppError('NOT_FOUND', 'That update was not found.');
+    return this.view(u);
+  }
+
+  /** Keeps an update a person wrote as the draft, checks its quotes now, and has the second reader read it after the answer. */
+  async draft(document: UpdateDocument, actorId: string, now = new Date()): Promise<AdminUpdateDetail> {
+    await this.refuse(document);
+    const originals = await this.checking.open(document);
+    const u = await this.articles.saveDraft({ document, hash: hashUpdate(document), claims: this.checking.first(document, originals), origin: 'hand', findId: null, actorId }, now);
+    log.info('UPDATE_DRAFTED', `update ${u.slug}`, { origin: 'hand', opened: originals.size });
+    this.readAgain(u.id, u.draft!.hash, document, originals);
+    return this.view(u);
+  }
+
+  async discard(id: string, actorId: string, now = new Date()): Promise<{ id: string }> {
+    if (await this.articles.discard(id, actorId, now)) log.info('UPDATE_DISCARDED', 'a draft was discarded', { id });
+    return { id };
+  }
+
+  async publish(id: string, body: PublishUpdateBody, actorId: string, now = new Date()): Promise<AdminUpdateDetail> {
+    const checkedBy = await this.directory.publicName(actorId);
+    if (!checkedBy) throw new AppError('VALIDATION_FAILED', NAME_FIRST, [{ path: 'reviewer', message: NAME_FIRST }]);
+    const was = await this.articles.byId(id);
+    // A picture or a specialty may have gone since the draft was kept.
+    if (was?.draft) await this.refuse(was.draft.document);
+    const res = await this.articles.publish(id, (u) => mayPublish(u, body.hash, body.seen), { actorId, checkedBy, seen: body.seen }, now);
+    const u = this.settled(res);
+    if (res.kind === 'done') log.info('UPDATE_PUBLISHED', `update ${u.slug}`, { version: u.live!.version, checkedBy, signerId: actorId, seen: body.seen.length });
+    return this.view(u);
+  }
+
+  async sendBack(id: string, hash: string, reason: string, actorId: string, now = new Date()): Promise<AdminUpdateDetail> {
+    const u = this.settled(await this.articles.sendBack(id, (x) => maySendBack(x, hash, reason), reason, actorId, now));
+    log.info('UPDATE_SENT_BACK', `update ${u.slug}`, { origin: u.origin });
+    return this.view(u);
+  }
+
+  async withdraw(id: string, reason: string, actorId: string, now = new Date()): Promise<AdminUpdateDetail> {
+    const u = this.settled(await this.articles.withdraw(id, mayWithdraw, reason, actorId, now));
+    log.warn('UPDATE_WITHDRAWN', `update ${u.slug}`, { reason });
+    return this.view(u);
+  }
+
+  async questions(): Promise<AdminUpdateQuestions> {
+    const rows = await this.doctors.waiting(LISTED);
+    const about = new Map(await Promise.all([...new Set(rows.map((q) => q.articleId))].map(async (id) => [id, await this.articles.byId(id)] as const)));
+    return {
+      questions: rows.flatMap((q) => {
+        const u = about.get(q.articleId);
+        return u?.live ? [{ id: q.id, slug: u.slug, title: u.live.document.title, words: q.words, askedAt: q.askedAt.toISOString() }] : [];
+      }),
+    };
+  }
+
+  async answer(id: string, words: string, adminId: string, now = new Date()): Promise<{ id: string; by: string }> {
+    const by = await this.directory.publicName(adminId);
+    if (!by) throw new AppError('VALIDATION_FAILED', NAME_FIRST, [{ path: 'reviewer', message: NAME_FIRST }]);
+    if (!(await this.doctors.answer(id, { words, by, adminId }, now))) throw new AppError('NOT_FOUND', 'That question was not found. The doctor may have taken it back.');
+    log.info('UPDATE_QUESTION_ANSWERED', 'a reviewing doctor answered', { questionId: id });
+    return { id, by };
+  }
+
+  /** Waits for the second readings under way (tests, and a shutdown). */
+  async idle(): Promise<void> {
+    await Promise.all([...this.reading2]);
+  }
+
+  async onApplicationShutdown(): Promise<void> {
+    await this.idle();
+  }
+
+  private readAgain(id: string, hash: string, document: UpdateDocument, originals: ReadonlyMap<string, string>): void {
+    const run: Promise<void> = this.checking
+      .second(document, originals)
+      .then(async (claims) => {
+        if (claims) await this.articles.recheck(id, hash, claims);
+      })
+      .catch((e: unknown) => log.error('UPDATE_CHECK_FAILED', e instanceof Error ? e.name : 'unknown', { id }))
+      .finally(() => this.reading2.delete(run));
+    this.reading2.add(run);
+  }
+
+  private settled(o: Outcome): StoredUpdate {
+    if (o.kind === 'no') throw new AppError(o.refusal.code, o.refusal.message);
+    return o.update;
+  }
+
+  /** Every specialty is one we have, and every picture is held in the library at its size. */
+  private async refuse(d: UpdateDocument): Promise<void> {
+    const issues = d.specialties.flatMap((s, i) => (this.catalogue.specialty(s) ? [] : [{ path: `specialties.${i}`, message: `there is no specialty "${s}"` }]));
+    const pictures = d.blocks.flatMap((b, i) => (b.type === 'picture' ? [{ b, i }] : []));
+    if (pictures.length) {
+      const held = new Map((await this.media.heldPictures(pictures.map((p) => p.b.asset.sha256))).map((h) => [h.sha256, h]));
+      for (const { b, i } of pictures) {
+        const h = held.get(b.asset.sha256);
+        if (!h || h.width !== b.asset.width || h.height !== b.asset.height) issues.push({ path: `blocks.${i}.asset`, message: 'this picture is not in the media library at this size' });
+      }
+    }
+    if (issues.length) throw new AppError('VALIDATION_FAILED', issues.map((x) => `${x.path}: ${x.message}`).join('; '), issues);
+  }
+
+  private async view(u: StoredUpdate): Promise<AdminUpdateDetail> {
+    if (!u.draft) return { ...toSummary(u), review: null };
+    const d = u.draft.document;
+    const titles = await this.reading.titles(d.notes.map((n) => n.slug));
+    // As doctors will see it, but for the one line only a sign-off can fill.
+    const article = toArticle({ document: d, version: (u.live?.version ?? 0) + 1, publishedAt: u.live?.publishedAt ?? u.draft.at, checkedAt: u.draft.at, checkedBy: '', saved: false, titles, questions: [], next: null });
+    return { ...toSummary(u), review: { hash: u.draft.hash, article, claims: u.draft.claims } };
+  }
+}

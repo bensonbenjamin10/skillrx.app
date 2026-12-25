@@ -1,0 +1,154 @@
+import { Inject, Injectable } from '@nestjs/common';
+import { indiaToday, type RunEngineResponse } from '@skillrx/contracts';
+import { ENV, type Env } from '../../../config/env';
+import { AppError } from '../../../platform/errors';
+import { log } from '../../../platform/log';
+import { currentTraceId, runWithTrace } from '../../../platform/trace';
+import { TopicMapService } from '../../content';
+import { CatalogueService } from '../../curriculum';
+import type { StoredFind, StoredUpdate } from '../domain/model';
+import { ARTICLES, type Articles } from '../repository/articles';
+import { FINDS, type Finds } from '../repository/finds';
+import { UpdatesCheckingService } from './checking.service';
+import { hashUpdate } from './hash';
+import { NEWS_FEEDS, type NewsFeeds, ORIGINALS, type Originals } from './ports';
+import { UpdatesWriterService } from './writer.service';
+
+const DAY_MS = 86_400_000;
+/** How far back a source is read; a document older than this is no longer an update. */
+const LOOK_BACK_DAYS = 21;
+/** A run cut off by a restart is taken over after this long. */
+const STALE_MS = 30 * 60_000;
+/** Drafts waiting for a doctor: past this many the engine writes no new ones until some are read. */
+const WAITING_MAX = 6;
+/** The India hour a day's run starts from, so drafts wait when the reviewing doctor starts the day. */
+const FROM_HOUR = 5;
+const LISTED = 200;
+
+/**
+ * The content engine (ADR-0038 §3): once an India day for each specialty it reads the sources, chooses at most two
+ * things worth a doctor's time, writes each from its original with drawings, checks every claim, and leaves a draft.
+ * It can never publish: only a doctor's sign-off does (review.service).
+ */
+@Injectable()
+export class UpdatesEngineService {
+  private readonly running = new Set<Promise<void>>();
+
+  constructor(
+    @Inject(FINDS) private readonly finds: Finds,
+    @Inject(ARTICLES) private readonly articles: Articles,
+    @Inject(NEWS_FEEDS) private readonly feeds: NewsFeeds,
+    @Inject(ORIGINALS) private readonly originals: Originals,
+    @Inject(UpdatesWriterService) private readonly writer: UpdatesWriterService,
+    @Inject(UpdatesCheckingService) private readonly checking: UpdatesCheckingService,
+    @Inject(CatalogueService) private readonly catalogue: CatalogueService,
+    @Inject(TopicMapService) private readonly topics: TopicMapService,
+    @Inject(ENV) private readonly env: Env,
+  ) {}
+
+  /** The clock's tick: the day's run for each specialty it is switched on for, one after another. */
+  async tick(now = new Date()): Promise<void> {
+    if (!this.env.UPDATES_ENGINE_ENABLED || !this.writer.available || indiaHour(now) < FROM_HOUR) return;
+    for (const id of this.env.UPDATES_SPECIALTIES) if (this.catalogue.specialty(id)) await this.day(id, false, now);
+  }
+
+  /** An admin's own run, today's again if it is over. It goes on after the answer. */
+  async start(specialtyId: string, now = new Date()): Promise<RunEngineResponse> {
+    if (!this.catalogue.specialty(specialtyId)) throw new AppError('NOT_FOUND', 'There is no such specialty.');
+    if (!this.env.UPDATES_ENGINE_ENABLED) return { started: false, why: 'The engine is switched off (UPDATES_ENGINE_ENABLED).' };
+    if (!this.writer.available) return { started: false, why: 'Rx’s model is not set up here.' };
+    if (!(await this.claim(specialtyId, true, now))) return { started: false, why: 'Today’s run is under way.' };
+    const run: Promise<void> = runWithTrace(currentTraceId(), () => this.work(specialtyId, now)).finally(() => this.running.delete(run));
+    this.running.add(run);
+    return { started: true, why: 'Reading the sources now. Drafts appear in a few minutes.' };
+  }
+
+  async idle(): Promise<void> {
+    await Promise.all([...this.running]);
+  }
+
+  private async day(specialtyId: string, again: boolean, now: Date): Promise<void> {
+    if (await this.claim(specialtyId, again, now)) await this.work(specialtyId, now);
+  }
+
+  private claim(specialtyId: string, again: boolean, now: Date): Promise<boolean> {
+    return this.finds.claimDay(specialtyId, indiaToday(now), again, new Date(now.getTime() - STALE_MS), now);
+  }
+
+  /** Never throws: a failed day is written down as one, and tomorrow's still runs. */
+  private async work(specialtyId: string, now: Date): Promise<void> {
+    const day = indiaToday(now);
+    try {
+      const done = await this.run(specialtyId, now);
+      await this.finds.endDay(specialtyId, day, { state: 'done', ...done });
+      log.info('UPDATES_ENGINE_DAY', done.note, { specialtyId, found: done.found, written: done.written });
+    } catch (e) {
+      const why = e instanceof Error ? e.name : 'unknown';
+      log.error('UPDATES_ENGINE_FAILED', why, { specialtyId });
+      await this.finds.endDay(specialtyId, day, { state: 'failed', found: 0, written: 0, note: `It stopped: ${why}` }).catch(() => undefined);
+    }
+  }
+
+  private async run(specialtyId: string, now: Date): Promise<{ found: number; written: number; note: string }> {
+    const since = new Date(now.getTime() - LOOK_BACK_DAYS * DAY_MS);
+    const { items, silent } = await this.feeds.latest(specialtyId, since);
+    const found = await this.finds.keep(specialtyId, items, now);
+    const notes = ((await this.topics.liveMap(specialtyId))?.chapters ?? []).flatMap((c) => c.topics.map((t) => ({ slug: t.slug, title: t.title })));
+    const have = await this.articles.list(LISTED);
+    const mine = have.filter((u) => (u.draft ?? u.live)!.document.specialties.includes(specialtyId));
+    const quiet = silent.length ? ` ${silent.join(', ')} did not answer.` : '';
+
+    let written = 0;
+    const said: string[] = [];
+    for (const u of mine.filter((x) => x.origin === 'engine' && x.draft?.sentBackFor && x.findId)) {
+      const find = await this.finds.byId(u.findId!);
+      if (find && (await this.writeOne(find, notes, u, now)) === 'written') written++;
+    }
+    if (written) said.push(`Wrote ${written} again as asked.`);
+
+    const waiting = mine.filter((u) => u.draft && !u.draft.sentBackFor).length;
+    if (waiting >= WAITING_MAX) return { found, written, note: `${said.join(' ')} ${waiting} drafts wait for a doctor, so nothing new was written.${quiet}`.trim() };
+    const undecided = await this.finds.undecided(specialtyId, since.toISOString().slice(0, 10), 80);
+    if (!undecided.length) return { found, written, note: `${said.join(' ')} Nothing new.${quiet}`.trim() };
+    const chosen = await this.writer.choose(this.catalogue.subject(specialtyId), undecided, mine.map((u) => (u.draft ?? u.live)!.document.title));
+    if (!chosen) throw new Error('ChoiceUnavailable');
+    const picked = new Set(chosen.map((c) => c.find.id));
+    for (const c of chosen) {
+      await this.finds.settle(c.find.id, { state: 'chosen', why: c.why });
+      if ((await this.writeOne(c.find, notes, null, now)) === 'written') written++;
+    }
+    // Read once and passed over: not offered again, so tomorrow's choice is among what is new tomorrow.
+    for (const f of undecided) if (!picked.has(f.id)) await this.finds.settle(f.id, { state: 'skipped', why: 'Not chosen that day' });
+    said.push(chosen.length ? `Chose ${chosen.length} of ${undecided.length}.` : `Read ${undecided.length}; none worth an update.`);
+    return { found, written, note: `${said.join(' ')}${quiet}` };
+  }
+
+  private async writeOne(find: StoredFind, notes: ReadonlyArray<{ slug: string; title: string }>, again: StoredUpdate | null, now: Date): Promise<'written' | 'left'> {
+    const at = find.textUrl ?? find.url;
+    const original = find.text ?? (await this.originals.read(at));
+    if (!original) {
+      await this.finds.settle(find.id, { state: 'failed', why: 'The original could not be opened' });
+      return 'left';
+    }
+    const res = await this.writer.write({ find, subject: this.catalogue.subject(find.specialtyId), notes, original, sentBack: again?.draft ? { reason: again.draft.sentBackFor!, draft: again.draft.document } : null }, again?.slug ?? null);
+    if (res.kind !== 'written') {
+      await this.finds.settle(find.id, { state: again ? 'written' : res.kind === 'failed' ? 'failed' : 'skipped', why: res.why, text: original });
+      return 'left';
+    }
+    const { document } = res;
+    // A doctor may have acted while it was being written (discarded it, or sent it back for something else): theirs stands.
+    const now2 = await this.articles.bySlug(document.slug);
+    if (again ? now2?.draft?.hash !== again.draft!.hash || now2.draft.sentBackFor !== again.draft!.sentBackFor : !!now2) {
+      await this.finds.settle(find.id, { state: 'written', why: 'An update by this name was there already', text: original });
+      return 'left';
+    }
+    const known = new Map([[at, original]]);
+    const claims = (await this.checking.second(document, known)) ?? this.checking.first(document, known);
+    const u = await this.articles.saveDraft({ document, hash: hashUpdate(document), claims, origin: 'engine', findId: find.id, actorId: null }, now);
+    await this.finds.settle(find.id, { state: 'written', why: 'Written', text: original });
+    log.info('UPDATE_DRAFTED', `update ${u.slug}`, { origin: 'engine', claims: claims.length, look: claims.filter((c) => c.state === 'look').length });
+    return 'written';
+  }
+}
+
+const indiaHour = (now: Date): number => Math.floor(((now.getTime() + 5.5 * 3_600_000) % DAY_MS) / 3_600_000);

@@ -1,0 +1,105 @@
+import { z } from 'zod';
+import { Slug } from './content-blocks';
+import { route } from './route';
+import { UpdateBlock, UpdateKind, UpdateSource } from './update-doc';
+import { Scene } from './update-scene';
+
+/**
+ * Daily updates for a specialty, as doctors read them (ADR-0038): the row on Today, See all, one update, and questions
+ * about it. Free to read: the meter is never asked. Everything here was signed off by a doctor.
+ */
+
+/** The row on Today and See all read one list: published in this many days, newest first, at most this many. */
+export const UPDATES_WINDOW_DAYS = 90;
+export const UPDATES_LIST_MAX = 60;
+/** Answers of Rx about updates in an India day, a doctor. */
+export const UPDATE_ASKS_PER_DAY = 15;
+export const UPDATE_QUESTION_MAX = 300;
+/** Questions waiting for a reviewing doctor, a doctor. */
+export const UPDATE_QUESTIONS_OPEN_MAX = 5;
+
+const UpdateQuestionWords = z.string().trim().min(5).max(UPDATE_QUESTION_MAX);
+
+export const UpdateCard = z.object({
+  slug: Slug,
+  kind: UpdateKind,
+  india: z.boolean(),
+  title: z.string(),
+  summary: z.string(),
+  source: z.object({ name: z.string(), publishedOn: z.iso.date() }),
+  minutes: z.number().int().min(1),
+  hero: Scene,
+  media: z.enum(['film', 'animation']).nullable(),
+  /** When SkillRx published it. */
+  publishedAt: z.iso.datetime(),
+  saved: z.boolean(),
+});
+export type UpdateCard = z.infer<typeof UpdateCard>;
+
+export const UpdateFeed = z.object({
+  /** The subject as a heading says it ("Medicine"). */
+  subject: z.string(),
+  updates: z.array(UpdateCard),
+});
+export type UpdateFeed = z.infer<typeof UpdateFeed>;
+
+/** A question a doctor asked about an update. The asker is never named: `mine` is only for them. */
+export const UpdateQuestion = z.object({
+  id: z.uuid(),
+  words: z.string(),
+  askedAt: z.iso.datetime(),
+  mine: z.boolean(),
+  answer: z.object({ words: z.string(), by: z.string(), at: z.iso.datetime() }).nullable(),
+});
+export type UpdateQuestion = z.infer<typeof UpdateQuestion>;
+
+export const UpdateArticle = UpdateCard.extend({
+  version: z.number().int().min(1),
+  change: z.string(),
+  source: UpdateSource,
+  /** The doctor who signed it off, as Rx names them, and when. */
+  checkedBy: z.string(),
+  checkedAt: z.iso.datetime(),
+  /** It was corrected after it was first published. */
+  corrected: z.boolean(),
+  blocks: z.array(UpdateBlock),
+  /** Live notes only. */
+  notes: z.array(z.object({ slug: Slug, title: z.string(), line: z.string() })),
+  /** Answered ones, and the doctor's own still waiting; oldest first. */
+  questions: z.array(UpdateQuestion),
+  next: z.object({ slug: Slug, title: z.string(), sourceName: z.string(), publishedOn: z.iso.date(), minutes: z.number().int() }).nullable(),
+});
+export type UpdateArticle = z.infer<typeof UpdateArticle>;
+
+export const UpdateParams = z.object({ slug: Slug }).strict();
+export const SaveUpdateBody = z.object({ saved: z.boolean() }).strict();
+export const SaveUpdateResponse = z.object({ saved: z.boolean() });
+export type SaveUpdateResponse = z.infer<typeof SaveUpdateResponse>;
+
+/** `id` is the app's: an ask sent again after a lost reply is counted once. */
+export const AskUpdateBody = z.object({ id: z.uuid(), question: UpdateQuestionWords }).strict();
+export type AskUpdateBody = z.infer<typeof AskUpdateBody>;
+export const AskUpdateResponse = z.object({
+  /** `notInUpdate`: the update does not say; the app offers a reviewing doctor. */
+  state: z.enum(['answer', 'notInUpdate']),
+  lead: z.string(),
+  points: z.array(z.string()),
+  left: z.number().int().nonnegative(),
+});
+export type AskUpdateResponse = z.infer<typeof AskUpdateResponse>;
+
+/** Sent to a reviewing doctor. Sent again with the same id, it is the same question. */
+export const PostUpdateQuestionBody = z.object({ id: z.uuid(), words: UpdateQuestionWords }).strict();
+export type PostUpdateQuestionBody = z.infer<typeof PostUpdateQuestionBody>;
+export const UpdateQuestionParams = z.object({ id: z.uuid() }).strict();
+export const UpdateQuestionGone = z.object({ id: z.uuid() });
+
+export const updateRoutes = {
+  feed: route({ method: 'GET', path: '/v1/updates', response: UpdateFeed, auth: true }),
+  open: route({ method: 'GET', path: '/v1/updates/:slug', params: UpdateParams, response: UpdateArticle, auth: true }),
+  save: route({ method: 'PUT', path: '/v1/updates/:slug/saved', params: UpdateParams, body: SaveUpdateBody, response: SaveUpdateResponse, auth: true }),
+  ask: route({ method: 'POST', path: '/v1/updates/:slug/ask', params: UpdateParams, body: AskUpdateBody, response: AskUpdateResponse, auth: true }),
+  question: route({ method: 'POST', path: '/v1/updates/:slug/questions', params: UpdateParams, body: PostUpdateQuestionBody, response: UpdateQuestion, auth: true }),
+  /** Taken back by the doctor who asked, answered or not. */
+  takeBack: route({ method: 'DELETE', path: '/v1/update-questions/:id', params: UpdateQuestionParams, response: UpdateQuestionGone, auth: true }),
+} as const;
