@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest';
+import type { StoredFind } from '../domain/model';
+import { UpdatesEngineService } from './engine.service';
+
+const find = (n: number): StoredFind => ({ id: `f${n}`, specialtyId: 'paediatrics', sourceName: 'WHO', url: `https://example.org/${n}`, textUrl: null, title: `Document ${n}`, snippet: '', publishedOn: '2026-12-20', india: false, state: 'new', text: null });
+
+/** An engine over five new documents, whose chooser takes the first two it is shown; `shut` are the ones no server gives us. */
+const day = async (shut: string[], answers = 9) => {
+  const offered: string[][] = [];
+  const told: string[][] = [];
+  const settled: Array<[string, string]> = [];
+  let end: { state: string; written: number; note: string } | null = null;
+  const finds = {
+    claimDay: async () => 'run', renewDay: async () => true, keep: async () => 5, undecided: async () => [1, 2, 3, 4, 5].map(find),
+    settle: async (id: string, to: { state: string }) => void settled.push([id, to.state]),
+    endDay: async (_: string, e: typeof end) => void (end = e),
+  };
+  const writer = {
+    available: true,
+    choose: async (_: string, rest: StoredFind[], titles: string[]) => (offered.push(rest.map((f) => f.id)), told.push([...titles]), offered.length > answers ? null : rest.slice(0, 2).map((f) => ({ find: f, why: 'Changes care' }))),
+    write: async (w: { find: StoredFind }) => ({ kind: 'written', document: { slug: w.find.id } }),
+  };
+  const engine = new UpdatesEngineService(
+    finds as never, { list: async () => [], saveDraft: async () => ({ slug: 's' }) } as never, { latest: async () => ({ items: [], silent: [] }) } as never,
+    { read: async (u: string) => (shut.some((id) => u.endsWith(`/${id.slice(1)}`)) ? null : 'Words') } as never, writer as never, { second: async () => [], first: () => [] } as never,
+    { specialty: () => ({}), subject: () => 'Paediatrics' } as never, { liveMaps: async () => [] } as never, { UPDATES_ENGINE_ENABLED: true } as never,
+  );
+  await engine.start('paediatrics');
+  await engine.idle();
+  const as = (state: string) => settled.filter(([, s]) => s === state).map(([id]) => id);
+  return { offered, told, written: as('written'), skipped: as('skipped'), end: end! };
+};
+
+describe('the engine’s day', () => {
+  it('writes the two chosen, and asks once', async () => {
+    const d = await day([]);
+    expect(d.offered).toHaveLength(1);
+    expect(d.written).toEqual(['f1', 'f2']);
+    expect(d.end).toMatchObject({ state: 'done', written: 2, note: 'Chose 2 of 5.' });
+  });
+  it('gives the place of a document it cannot open to the next best one, and never writes more than two', async () => {
+    const d = await day(['f1']);
+    expect(d.offered).toEqual([['f1', 'f2', 'f3', 'f4', 'f5'], ['f3', 'f4', 'f5']]);
+    expect(d.written).toEqual(['f2', 'f3']);
+    expect(d.skipped).toEqual(['f4', 'f5']);
+    expect(d.told[1]).toEqual(['Document 2']); // not the one it could not open
+    expect(d.end.note).toBe('Chose 3 of 5. 1 could not be opened.');
+  });
+  it('does so once a day, and keeps what it wrote when the model does not answer the second time', async () => {
+    expect(await day(['f1', 'f2', 'f3', 'f4'])).toMatchObject({ offered: { length: 2 }, written: [], end: { state: 'done' } });
+    expect((await day(['f1', 'f2'])).written).toEqual(['f3', 'f4']);
+    // Nobody passed the others over, so they are offered again tomorrow.
+    expect(await day(['f1'], 1)).toMatchObject({ written: ['f2'], skipped: [], end: { state: 'done', written: 1, note: expect.stringContaining('did not answer when asked for others') } });
+  });
+});

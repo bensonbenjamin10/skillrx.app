@@ -24,6 +24,8 @@ const WAITING_MAX = 6;
 /** The India hour a day's run starts from, so drafts wait when the reviewing doctor starts the day. */
 const FROM_HOUR = 5;
 const LISTED = 200;
+/** New updates a day, at most, for one specialty. */
+const PICKS = 2;
 
 /**
  * The content engine (ADR-0038 §3): once an India day for each specialty it reads the sources, chooses at most two
@@ -121,26 +123,42 @@ export class UpdatesEngineService {
     const undecided = await this.finds.undecided(specialtyId, since.toISOString().slice(0, 10), 80);
     await this.hold(runId, now);
     if (!undecided.length) return { found, written, note: `${said.join(' ')} Nothing new.${quiet}`.trim() };
-    const chosen = await this.writer.choose(this.catalogue.subject(specialtyId), undecided, mine.map((u) => (u.draft ?? u.live)!.document.title));
-    if (!chosen) throw new Stopped('Rx’s model did not answer, so nothing was chosen.');
-    const picked = new Set(chosen.map((c) => c.find.id));
-    for (const c of chosen) {
-      await this.hold(runId, now);
-      await this.finds.settle(c.find.id, { state: 'chosen', why: c.why });
-      if ((await this.writeOne(runId, c.find, notes, null, now)) === 'written') written++;
+    const titles = mine.map((u) => (u.draft ?? u.live)!.document.title);
+    const picked = new Set<string>();
+    let unread = 0;
+    let silentModel = false;
+    // A document whose publisher turns us away gives its place to the next best one, once.
+    for (let room = PICKS, go = 0; room > 0 && go < 2; go++) {
+      const rest = undecided.filter((f) => !picked.has(f.id));
+      const chosen = rest.length ? await this.writer.choose(this.catalogue.subject(specialtyId), rest, titles) : [];
+      if (!chosen && go === 0) throw new Stopped('Rx’s model did not answer, so nothing was chosen.');
+      silentModel = !chosen;
+      const before = unread;
+      for (const c of (chosen ?? []).slice(0, room)) {
+        await this.hold(runId, now);
+        picked.add(c.find.id);
+        await this.finds.settle(c.find.id, { state: 'chosen', why: c.why });
+        const res = await this.writeOne(runId, c.find, notes, null, now);
+        if (res === 'written') written++;
+        if (res === 'unread') unread++;
+        // One that could not be opened is not written: a paper that tells of it may still be chosen.
+        else titles.push(c.find.title);
+      }
+      room = unread - before;
     }
-    // Read once and passed over: not offered again, so tomorrow's choice is among what is new tomorrow.
-    for (const f of undecided) if (!picked.has(f.id)) await this.finds.settle(f.id, { state: 'skipped', why: 'Not chosen that day' });
-    said.push(chosen.length ? `Chose ${chosen.length} of ${undecided.length}.` : `Read ${undecided.length}; none worth an update.`);
+    // Read once and passed over: not offered again, so tomorrow's choice is among what is new tomorrow. Not where the
+    // model fell silent before a second choice: nobody passed those over.
+    if (!silentModel) for (const f of undecided) if (!picked.has(f.id)) await this.finds.settle(f.id, { state: 'skipped', why: 'Not chosen that day' });
+    said.push(picked.size ? `Chose ${picked.size} of ${undecided.length}.${unread ? ` ${unread} could not be opened${silentModel ? ', and Rx’s model did not answer when asked for others' : ''}.` : ''}` : `Read ${undecided.length}; none worth an update.`);
     return { found, written, note: `${said.join(' ')}${quiet}` };
   }
 
-  private async writeOne(runId: string, find: StoredFind, notes: ReadonlyArray<{ slug: string; title: string }>, again: StoredUpdate | null, now: Date): Promise<'written' | 'left'> {
+  private async writeOne(runId: string, find: StoredFind, notes: ReadonlyArray<{ slug: string; title: string }>, again: StoredUpdate | null, now: Date): Promise<'written' | 'left' | 'unread'> {
     const at = find.textUrl ?? find.url;
     const original = find.text ?? (await this.originals.read(at));
     if (!original) {
       await this.finds.settle(find.id, { state: 'failed', why: 'The original could not be opened' });
-      return 'left';
+      return 'unread';
     }
     const known = new Map([[at, original]]);
     const unsure = (claims: ClaimCheck[]) => claims.filter((c) => c.state !== 'supported');
