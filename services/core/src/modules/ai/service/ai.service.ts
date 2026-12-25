@@ -12,6 +12,7 @@ export interface StructuredAsk<T> {
   temperature?: number;
   timeoutMs?: number;
   effort?: 'low';
+  careful?: boolean;
 }
 
 export type Structured<T> = { ok: true; value: T; usage: AiUsage; model: string; latencyMs: number } | { ok: false; code: AiFailureCode };
@@ -54,6 +55,7 @@ export class AiService {
       ...(ask.temperature !== undefined ? { temperature: ask.temperature } : {}),
       ...(ask.timeoutMs !== undefined ? { timeoutMs: ask.timeoutMs } : {}),
       ...(ask.effort ? { effort: ask.effort } : {}),
+      ...(ask.careful ? { careful: true } : {}),
     });
     const latencyMs = Math.round(performance.now() - started);
     if (!reply.ok) return this.fail(ask.purpose, reply.code, latencyMs);

@@ -20,6 +20,9 @@ boards are checked.
   `GEMINI_UNKNOWN_FINISH`. A call may set `effort: low` (Gemini 3: `thinkingConfig.thinkingLevel: low`; a 2.5 model: `thinkingBudget: 512`) and its own
   `timeoutMs`. Chosen at the composition root (`adapters/ai.provider.ts`): Gemini when
   `GEMINI_API_KEY` is set, else none. Model from `GEMINI_MODEL` (default `gemini-3.8-flash`; a model code only).
+  A call marked `careful` (today only a daily update's words, their mending and their check) goes to `GEMINI_CAREFUL_MODEL` where that
+  is set. If that model gives nothing to use (plan, quota, name, a timeout, cut off) the usual one is asked, with the same time again, and
+  `GEMINI_CAREFUL_UNAVAILABLE` is logged; only a reply withheld for safety is not asked again; `AI_CALL` names the model that answered.
 
 - `AiPort.embed({purpose, texts, task: document | query})` → `{ok, vectors, model}` (ADR-0014): the Gemini adapter posts
   `batchEmbedContents` (`adapters/gemini/gemini-embed.ts`) with `gemini-embedding-001` (env `GEMINI_EMBED_MODEL`),

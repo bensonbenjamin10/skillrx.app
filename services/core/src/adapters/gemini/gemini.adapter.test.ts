@@ -41,6 +41,30 @@ describe('GeminiAdapter', () => {
     const timeout = Object.assign(new Error('timed out'), { name: 'TimeoutError' });
     expect(await adapter(timeout).a.generate(req)).toEqual({ ok: false, code: 'AI_TIMEOUT' });
   });
+  it('asks the careful model only for a careful call, and the usual one where that is not open to us', async () => {
+    const asked: string[] = [];
+    const run = async (status: number, careful?: boolean, carefulModel = 'gemini-4-neon') => {
+      asked.length = 0;
+      const f = (async (url: string) => {
+        asked.push(/models\/([^:]+):/.exec(url)![1]!);
+        return asked.at(-1) === 'gemini-4-neon' && status !== 200 ? reply(status, {}) : reply(200, answer([{ text: '{}' }]));
+      }) as unknown as typeof fetch;
+      const res = await new GeminiAdapter({ apiKey: 'k', model: 'gemini-3.8-flash', carefulModel, embedModel: 'e' }, f).generate({ ...req, ...(careful ? { careful } : {}) });
+      return [res.ok, ...asked];
+    };
+    expect(await run(200)).toEqual([true, 'gemini-3.8-flash']);
+    expect(await run(200, true)).toEqual([true, 'gemini-4-neon']);
+    expect(await run(429, true)).toEqual([true, 'gemini-4-neon', 'gemini-3.8-flash']);
+    expect(await run(404, true)).toEqual([true, 'gemini-4-neon', 'gemini-3.8-flash']);
+    expect(await run(503, true)).toEqual([true, 'gemini-4-neon', 'gemini-3.8-flash']);
+    expect(await run(200, true, 'gemini-3.8-flash')).toEqual([true, 'gemini-3.8-flash']);
+    // Cut off by its own thinking: the usual one is asked. Withheld: nobody is asked again.
+    for (const [finish, calls] of [['MAX_TOKENS', 2], ['SAFETY', 1]] as const) {
+      const f = vi.fn(async () => reply(200, answer([{ text: '{}' }], f.mock.calls.length === 1 ? finish : 'STOP')));
+      await new GeminiAdapter({ apiKey: 'k', model: 'gemini-3.8-flash', carefulModel: 'gemini-4-neon', embedModel: 'e' }, f as unknown as typeof fetch).generate({ ...req, careful: true });
+      expect(f).toHaveBeenCalledTimes(calls);
+    }
+  });
   it('times out for real on a fetch that never answers', async () => {
     const never = ((_u: string, init: RequestInit) =>
       new Promise((_r, reject) => init.signal?.addEventListener('abort', () => reject(init.signal?.reason)))) as unknown as typeof fetch;

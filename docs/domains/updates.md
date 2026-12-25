@@ -52,11 +52,13 @@ discard, publish, send back, withdraw, run the engine; questions, answer one, le
 - **The film.** The words' writer gives each scene its title, line, a sentence and an idea; one call a scene then draws it
   (`domain/film-drawing.ts`), asked once more with what was wrong. A scene that cannot be drawn keeps its words over a
   plain picture of ours (`stockScene`), and an update where only the film's words are refused goes without a film.
+- **Models.** The words, their mending and their check are `careful` calls (`ai.md`), under five minutes each, and as long again if the usual model must step in; choosing and drawing use the usual model.
 - **Mending.** The second reader reads the words before anything is drawn, and the writer mends once what it would not sign
   (`updates.mend`). The finished draft is then read again, and what is still doubted is for the doctor.
 - **No voice.** A film has music and words: after its title and line, a scene's sentence (`say`) flows onto the picture a few words at a
   time (`apps/learner/src/updates/film/flow.ts`), and the scene lasts as long as it takes to read (`sceneSeconds`).
-- **Sources** (`adapters/news`): WHO, ICMR, the FDA (news and cancer approvals) and named journals through PubMed. A
+- **Sources** (`adapters/news`): WHO, ICMR, the FDA (news and cancer approvals) and named journals through PubMed (each of the seven specialties
+  has its own list, `PUBMED` in `sources.ts`). A
   paper is read in full where PubMed Central gives it to machines (about one new trial in ten on its first day), and by its abstract otherwise. A new
   source is code. An original a person cites may be at any public https address: private addresses are refused, a page is
   at most 8 MB and a PDF 30 MB. A PDF is parsed in the server's own process, which can hold other requests for a second or two; that is
