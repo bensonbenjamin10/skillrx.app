@@ -39,6 +39,8 @@ Reviewed by a second agent on 25 Dec 2026 (EAU 2026 pages fetched again and read
 - UNCHECKED: the rest of `b-ubl-other` is standard teaching, not checked against a source.
 - Picture: downloaded, sha256 and CC BY match, no identifiers.
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 83, pp 1486-1521, and ch 81, pp 1447-1465): confirmed flow limits of 10 and 15 mL/s, 3 cells per field, second resection at 2 to 6 weeks, BCG for 6 weeks then up to 3 years, 10 to 14 days of catheter for extraperitoneal rupture, diuresis over 200 mL an hour, dysreflexia, and in `b-ubl-other` diverticulum, exstrophy, Hunner lesions and hyperbaric oxygen; corrected nothing; added cancer rates for visible and microscopic blood, chyluria, no T2 stage in a diverticulum, more suprapubic contraindications, drug treatment of dysreflexia, ketamine cystitis, urachal remnant; book differs on catheter size in men (16 Fr), who is investigated for microscopic haematuria, low-risk instillation and second resection for all high-grade tumours. Still not in the book: mesna, clear film over an exstrophy.
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

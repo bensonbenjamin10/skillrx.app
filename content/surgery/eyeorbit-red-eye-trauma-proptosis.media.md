@@ -37,6 +37,7 @@ From memory, please check:
 - UNCHECKED: blowout repair at 1 to 2 weeks; amphotericin 5 to 10 mg/kg in the ECMM and ICMR texts themselves; sebaceous carcinoma frequency in India.
 
 - Fact check 25 Dec 2026: confirmed liposomal amphotericin B 5 to 10 mg/kg a day, 10 if the brain is involved (PMC12987872, PMC12664602); blowout repair within 2 weeks, after swelling settles (PMC7783186).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 49, pp 724-737): confirmed normal pressure 10 to 21 mmHg, both-eye iridotomy, wash to neutral pH, urgent trapdoor repair, thyroid eye disease as commonest proptosis, biopsy of recurrent chalazion, no MRI with a metal foreign body; corrected a double comma; added herpetic ulcer, scleritis, ultraviolet burn, external angular dermoid, tear sac swelling, chalazion and enucleation steps; book differs on first drug in angle closure (pilocarpine with oral acetazolamide), padding abrasions, antifibrinolytic in hyphaema (note kept). Not in the book: amphotericin dose, blowout timing in weeks, frequency of sebaceous carcinoma in India.
 
 ## Pictures to import
 

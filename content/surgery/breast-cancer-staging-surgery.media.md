@@ -50,6 +50,7 @@ These lines replace the UNCHECKED lines above where they differ. A PMCID is the 
 - Confirmed again from the primary source: AJCC Version 9 breast applies to diagnoses on or after 1 January 2027 (facs.org Version 9 page, current staging system table and breast summary PDF). The note already said this in `b-bs-prognostic` and the summary, so no second line was added. One wording fix: stages IVA to IVD are for disease that is metastatic at first diagnosis.
 
 - Fact check 25 Dec 2026: confirmed MRI from 25 and mammography from 30 (PMC13723018); tubes and ovaries out at 35 to 40 and 40 to 45 (PMC13838372).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 58, pp 930-939, 941-943): confirmed T, clinical N and M rules, dimpling not T4, LCIS not cancer, no ink and 2 mm margins, 1 cm of normal tissue at wide excision, scans for stage III only, false-negative rate over 10% after drugs and its safeguards; corrected the Patey wording (Patey removes, Scanlon divides, Auchincloss retracts pectoralis minor; the last is from the book's box); added grade totals, routes of spread, Nottingham prognostic index, specimen sutures, 10% rule and limits of sentinel biopsy, tumour distances for skin- and nipple-sparing surgery; book differs on gene risks, testing age, ovary removal for BRCA2, axillary levels in modified radical mastectomy, flap limits, axilla with 1 or 2 positive nodes after mastectomy. Still open: CDH1 about 40%; lesson patient's exact prognostic stage; NCG wording; POSNOC and NEONOD2 papers.
 
 ## Pictures to import
 

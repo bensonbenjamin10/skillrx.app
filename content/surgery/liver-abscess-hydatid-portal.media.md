@@ -34,6 +34,7 @@ Reviewed 25 Dec 2026 (a different agent):
 - UNCHECKED: arterial variants 1 in 10; portal vein share of flow and oxygen; 4 to 6 weeks of antibiotics.
 
 - Fact check 25 Dec 2026: confirmed 4 to 6 weeks of antibiotics; 3 to 4 may do once drained (PMC13854464).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 69, pp 1191-1210): confirmed segments, Cantlie's line, arterial variants by course, caudate drainage, biliary source commonest, omentoplasty, TIPS over shunts, shunts for non-cirrhotic portal vein obstruction; corrected nothing; added causes by level, balloon tube steps, Sugiura transection, Budd-Chiari features, ascites, operative risk by Child-Pugh class; book differs on portal flow (80%), arterial variants (25% each), abscess with no source (10%), praziquantel before hydatid surgery and saline put in before the cyst is opened, correction of clotting in variceal bleeding.
 
 ## Pictures to import
 

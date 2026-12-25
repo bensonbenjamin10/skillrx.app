@@ -35,6 +35,8 @@ Review (different agent, 25 Dec 2026):
 
 - Fact check 25 Dec 2026: confirmed Kingella has reduced susceptibility to oxacillin, the same class as cloxacillin, and to clindamycin, and is resistant to vancomycin (PMC8778174).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 43, pp 595-608): confirmed sequestrum and involucrum, MRI first, at least 5 deep samples, antibiotics stopped 2 weeks before, swabs unreliable, OVIVA, joint count over 50,000 with over 90% neutrophils, EBJIS 3,000 or 80%, DAIR only if fixed, spine in about half of tuberculosis; corrected commonest joint by age, Gram stain misses at least half; added infected fracture fixation, spine in adults, fixator if over a third of the cortex is removed, no antiseptic in a joint, months for delayed infection, tests before tuberculosis drugs; book differs on length of treatment (child bone 2 to 3 weeks, adult joint 3 to 6 weeks, DAIR 6 weeks IV then 6 months or more by mouth, tuberculosis 6 months), on how soon the X-ray changes (5 to 7 days) and on gentamicin under 1 year, note kept.
+
 ## Pictures to import
 
 None.

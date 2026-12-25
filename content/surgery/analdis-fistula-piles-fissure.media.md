@@ -41,6 +41,8 @@ These lines replace the builder lines above where they differ. A PMCID is an ope
 
 - Fact check 25 Dec 2026: confirmed mitomycin at most 20 mg (PMC8026912), capecitabine 825 mg/m2 with radiotherapy (PMC8026912; PMC7473616), phenol volume, 3 to 5 mL a pile: median 3 mL, middle range 3 to 4.5 (PMC10806988).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 80, pp 1417-1446): confirmed phenol 3 to 5 mL a pile, 3, 7 and 11 o'clock, haemorrhoid grades, diltiazem 2% and nitrate 0.2%, loose seton, LIFT, off-midline pilonidal closure, chemoradiotherapy first for anal cancer; corrected share of suprasphincteric fistulas (about 10%, not "rare"); added Parks percentages, the 30% limit for fistulotomy, what makes a fistula complex, nut allergy with phenol in oil, early bleeding and stenosis after haemorrhoidectomy, sphincter repair results over time, proctalgia fugax; book differs on the time limit for a thrombosed external pile (48 hours), toxin dose and healing, sphincterotomy healing (about 85%), cutting setons and podophyllin (note kept, current guidelines). Not in the book: T-category detail and N1a list of Version 9, 1 in 3 abscesses leaving a fistula, PPAC2.
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

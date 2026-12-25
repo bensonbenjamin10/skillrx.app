@@ -21,6 +21,7 @@
 - Added: dabigatran in kidney disease, ERCP perforation rate, when not to do laparoscopy, other label reasons to hold metformin.
 - Pictures: both sha256 values, figures, captions and CC BY 4.0 confirmed; no names or numbers on the films.
 - UNCHECKED: saline timing; fatal cancer risk 1 in 2,000 for 10 mSv; bowel injury timing; REAL result (taken from the rectal cancer note).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 8, pp 117-142; ch 9, pp 143-161; ch 10, pp 162-176; entry technique in ch 7, pp 99-103): confirmed CT abdomen about 500 chest films and lifetime cancer risk of 1 in 4,000 to 1 in 2,000 for 5 to 10 mSv, antiplatelet and anticoagulant timings, single antibiotic dose for a feeding tube, bleeding to 14 days, post-polypectomy syndrome, diathermy injuries often missed, Palmer's point, open or closed entry equal; corrected steroid before contrast (needs hours, not for urgent need), shoulder pain to day 3; added sitting time before an erect film, test capsule, heparin bridging and restart times, opioid first, retroperitoneal hole after ERCP, burn prevention, port-site bleeding, conversion and clotting fault; book differs on metformin and arterial contrast, Veress pressure (under 10), fascia closure (over 5 mm), ERCP perforation (1.3%), INR printed as under 5. Still open: saline timing, bowel injury days, REAL result (not in these chapters).
 
 ## Pictures to import
 

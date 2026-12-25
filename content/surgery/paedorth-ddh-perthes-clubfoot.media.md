@@ -37,6 +37,8 @@ Review (different agent, 25 Dec 2026):
 - Removed: the one week limit on late manipulation of a growth plate (no source found).
 - UNCHECKED: knee alignment ages; whether clubfoot wording in the RBSK list has changed.
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 44, pp 609-638): confirmed knee alignment ages, harness up to 4 to 6 months, Kocher signs, in situ screw for a stable slip, Ponseti order; corrected nothing; added postural against true clubfoot and scoring, the 15 degree dorsiflexion test for tenotomy, upper age for late DDH surgery, 24 hours for an unstable slip, fracture patterns of inflicted injury, osteomyelitis beside a sterile joint; book differs on Kocher percentages (validation series, lower), brace to 4 years (note 4 to 5), Blount disease (surgery only). Growth plate and supracondylar sections are not in this chapter. Still open: RBSK wording.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

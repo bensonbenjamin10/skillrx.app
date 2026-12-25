@@ -40,6 +40,8 @@ Checked by the reviewer (Claude, 25 Dec 2026):
 
 - Fact check 25 Dec 2026: confirmed 2025 national advice on ciprofloxacin: "Empirical use of fluoroquinolones should be avoided" in enteric fever (NCDC guideline 2025 https://ncdc.mohfw.gov.in/wp-content/uploads/2025/08/NTG-Version-31st-July-final.pdf); softened wall death in 6 to 12 hours: "the full wall in about 6 to 12" -> "the full wall can follow from about 6". Necrosis can start at 6 hours; no source seen for 12 (MSD Manual https://www.msdmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/acute-mesenteric-ischemia; PMC12233094).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 74, pp 1306-1317; ch 73, pp 1288-1305): confirmed full-thickness death from about 6 hours, high output over 500 mL, SNAP, no early repair, Meckel's rule, typhoid and tuberculous ulcer direction, Rome IV wording, mesenteric angina; corrected the ileocaecal valve in short bowel (kept ileum and right colon matter, not the valve); added when not to join a fistula, do not bury a Meckel's, 5 cm margins in adenocarcinoma, neuroendocrine tumours multiple in up to a third, late CT gas, transanal irrigation; book differs on typhoid drugs (chloramphenicol), short bowel lengths and overgrowth antibiotics, note kept. Still open: operative advice in radiation enteritis, death in about half, PDGFRA D842V (not in these chapters).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

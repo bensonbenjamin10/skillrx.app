@@ -30,6 +30,8 @@ No active lesson: the chapter's decisions are covered by the algorithm and quest
 - Corrected: the 800 figure now carries its source; calcium check interval.
 - Added: ratio 0.01 to 0.02 and its pitfalls, normocalcaemic disease, consent risks.
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 56, pp 873-887): confirmed PTH half-life 3 to 5 minutes, single adenoma about 85%, 0.25 mmol/L criterion, PTH above 500 pg/mL, tertiary disease after 12 months, transcervical thymectomy; corrected nothing; clarified supernumerary glands (5% true); added consent rates, inferior remnant with stitch, lithium rule, jaw tumour syndrome, gland over 1 cm, thoracoscopy; book differs on Miami rule, persistent disease (6 weeks), urine calcium (400 mg), age for gene testing (35), crisis fluid rate (200 to 500 mL an hour), resection when scans are negative, en bloc surgery for cancer (note kept).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

@@ -28,3 +28,5 @@
 - UNCHECKED: Caprini bands (0 to 2, 3 to 4, 5 or more are the ACCP 2012 bands from memory; PMC12842806 cites an older grouping); HbA1c 8 to 8.5%; prothrombin complex dose; New Delhi as a checklist site.
 
 - Fact check 25 Dec 2026: confirmed Prothrombin complex 25 to 50 units/kg by INR (PMC13110298, PMC12283145); HbA1c limit 8 to 8.5% (PMC13074134 and PMC13803906 (UK 8.5%), PMC13607630; the 8% end was not seen in a guideline); Caprini 0 to 2, 3 to 4, 5 or more (PMC12553562, PMC13607630).
+
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 21, pp 285-298): confirmed HbA1c limit 8.5% (69 mmol/mol), warfarin 5 days and INR 1.5, anaerobic threshold 11, haemoglobin 13, fasting times, predicted death of 5% as high risk; added blood pressure limit, heart attack without a stent, ASA mortality, peak oxygen uptake and shuttle walk, rheumatoid neck, severe COPD, CPAP before surgery, lithium and MAOI, no DOAC with mechanical valves; book differs on stroke wait, RCRI risks, bridging, DOAC antidotes and steroid threshold (note kept). Not from the book, from memory: 60 days after a heart attack (ACC/AHA 2014) and 180/110 on the day (Association of Anaesthetists 2016).

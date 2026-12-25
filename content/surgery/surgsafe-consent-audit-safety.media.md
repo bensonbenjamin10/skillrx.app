@@ -17,6 +17,8 @@ No active lesson.
 
 ## Verify
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 14, pp 227-235; ch 13, pp 218-226; ch 15, pp 236-249; ch 16, pp 250-253): confirmed parts of valid consent, emergency treatment, Montgomery, tube feeding as medical treatment, double effect, audit cycle, error types, Swiss cheese model, never events, candour, bellwethers and the 2030 targets; corrected nothing of fact; added how to take consent, wishes of a patient without capacity, patterns of technical error, near-miss reporting, structure, process and outcome measures, choice of statistical test, CONSORT and PRISMA, 33 million impoverished; book differs on law (English: Gillick, best interests, no court for agreed withdrawal, police disclosure) and power (90%; note now says 80% or 90%).
+
 Checked while building (web, 25 Dec 2026):
 - BNS sections 26, 27, 28, 30, 125 and 200: full text read on advocatekhoj.com. Section 106(1): PMC13137386.
 - Supriya Kumari M.C. v. State of Kerala, 2026 INSC 537: verdictum.in and medicaldialogues.in. Reported as 26 May 2026; the court's file is dated 25 May, so the note says May 2026.

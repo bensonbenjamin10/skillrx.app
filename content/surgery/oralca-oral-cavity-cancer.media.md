@@ -32,6 +32,8 @@
 - UNCHECKED: rim of 1 cm; fibula 6 to 8 cm; flap checks hourly for 1 to 2 days; follow-up intervals.
 - Picture: downloaded, sha256 matches; no identifiable face or maker mark.
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 53, pp 813-830; flap checks in ch 47, pp 699-700): confirmed depth of invasion, N stage and groups, elective neck dissection, levels I to III, margin classes, rim and segmental resection, first 48 hours as the key time for flap checks, venous block commoner, immediate re-exploration; corrected question references (flap question to the plastic surgery chapter; ameloblastoma question no longer cites the book, which does not cover it here); added risk features of leukoplakia, sentinel node miss rate (14%), maxillary access and closure, bulk flap for tongue, MRI over-call of marrow, airway indications; book differs on cut margin (1 cm), ulcer duration (2 weeks), T3 to T4a wording, criteria for radiotherapy (note kept). Not in the book: submucous fibrosis bands, rim of 1 cm, fibula 6 to 8 cm, hourly checks, follow-up intervals, jaw cysts and tumours.
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

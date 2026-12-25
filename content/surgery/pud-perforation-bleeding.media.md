@@ -34,6 +34,7 @@ Independent review, 25 Dec 2026 (nothing the builder marked UNCHECKED remains ex
 Picture: downloaded from the S3 URL, sha256 and "CC BY" licence confirmed, looked at; alt text and caption match, no name, maker or hospital in the margins.
 
 - Fact check 25 Dec 2026: confirmed 40 mg IV twice a day after an 80 mg bolus (PMC13666069, PMC11099229).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 67, pp 1148-1169, gastrinoma 1179): confirmed omental patch, washout, under-running through a longitudinal duodenotomy closed crossways, adrenaline plus clip or heat, saline with potassium, paradoxical aciduria, stenting for cancer; corrected nothing; added analgesia, excision of a perforated gastric ulcer where possible, transfusion trigger, Rockall, stress ulcers, gastrinoma triangle, tetany, 1% recurrence after vagotomy with antrectomy, post-vagotomy diarrhoea, gastrojejunocolic fistula; book differs on tranexamic acid (may help), clarithromycin regimens, immediate endoscopy in severe bleeding, free gas on film (over 50%), vagotomy recurrence (2 to 7%, 2 to 10%), remnant cancer lag (10 years or more). Johnson types are not in the chapter.
 
 ## Pictures to import
 

@@ -35,6 +35,8 @@ Review, 25 Dec 2026:
 - Confirmed: catheter tip 2 cm from the junction (PMC13555047, PMC13482808); Klippel-Trenaunay deep vein check (PMC13694763); Dreyer stage 7 exists (PMC11448493).
 - UNCHECKED: wording of Dreyer stage 7; ISL stages; biopsy at about 3 months.
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 62, pp 1025-1050; filariasis in ch 6, pp 72-73): confirmed CEAP classes, reflux times, ablation first, strip to the knee, 35 to 40 mmHg, biopsy of a raised edge, 3 months of anticoagulation, filter indications; corrected nothing; added anterior accessory vein, foam limit, nerve injury rates, pentoxifylline, ulcer recurrence and stockings, cancer behind phlegmasia; book differs on ABI floor for compression (0.5), mechanical plus drug prophylaxis (no added benefit), catheter tip position (debated) and the saphenous opening (2.5 cm). Not in ch 62: lymphoedema staging and surgery, Dreyer and ISL stages, EHIT, Caprini, drug doses, biopsy at 3 months.
+
 ## Pictures to import
 
 None new. Both pictures are already listed for medicine notes (venous-cvd-lymphoedema, sha256 9e4b64aa...; filaria-lymphatic-tpe, sha256 4cb89904...), with the same title and credit; do not import them twice.

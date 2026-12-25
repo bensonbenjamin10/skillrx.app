@@ -29,6 +29,7 @@ Review, 25 Dec 2026 (separate agent):
 6. UNCHECKED: BMI 40 as the exact switch point for twice-daily enoxaparin (units also use weight); death rate of 1 in 1000; zinc to copper ratio; bougie, limb and pouch sizes; SGLT2 inhibitor stop of 3 days; six weeks without tobacco.
 
 - Fact check 25 Dec 2026: confirmed enoxaparin 40 mg twice a day from BMI 40 (ERAS, PMC8885505); SGLT2 stop of 3 and 4 days (PMC13719080); 36 to 40 Fr (PMC12334196), 4 to 6 cm (PMC12934094); pouch 15 to 30 mL (PMC12809238); limbs (PMC13249716, PMC13562318).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 68, pp 1182-1190): confirmed death rate of 0.1% (was UNCHECKED), sleeve leak 1 to 2% at the angle of His, Roux limb 100 to 150 cm, 2-week liver diet, CT misses internal hernia, closure of mesenteric gaps, non-coring needle; corrected nothing; added OS-MRS risk score, switch and SADI-S channel lengths, marginal ulcer and leak after OAGB, survival benefit, band infection and erosion, yearly trace elements, suicide risk; book differs on bougie (32 to 36 Fr), BMI thresholds (NICE), length of clot prophylaxis (at least a week). Zinc to copper ratio and 6 weeks without tobacco are not in the chapter.
 
 ## Pictures to import
 

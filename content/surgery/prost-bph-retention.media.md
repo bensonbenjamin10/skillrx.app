@@ -30,6 +30,7 @@ Checked by the builder on 25 Dec 2026. "Confirmed" means the cited source states
 8. Added: acute prostatitis and abscess (no massage, abscess under 1 cm: EAU urological infections page). UNCHECKED: 2 to 4 weeks of treatment; review for abscess at about 2 days.
 
 - Fact check 25 Dec 2026: confirmed 2 to 4 weeks of antibiotics for acute prostatitis: the 2025 national guideline says 14 days, longer with an abscess (PMC11193146; https://ncdc.mohfw.gov.in/wp-content/uploads/2025/08/NTG-Version-31st-July-final.pdf), look for an abscess at about 2 days: most are free of fever by 36 to 48 hours; if not, look (PMC11193146).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 84, pp 1522-1531 and 1536-1537): confirmed flow bands 10 and 15 mL/s, 150 mL voided volume, urodynamics under 50 and over 80 years, tamsulosin 0.4 mg, alfuzosin 10 mg and silodosin 8 mg, 1 hour limit for monopolar resection, incontinence about 1%, sling or sphincter after 6 to 12 months, no trial without catheter once the kidneys are affected, abscess drained by needle or unroofing; corrected nothing; added post-void dribble, tight bladder neck in a younger man, perforation, water jet ablation, catheter for at least 6 weeks before surgery in high-pressure retention, no routine catheter in low-pressure retention, suprapubic catheter with an abscess; book differs on glycine strength (1%), fluid restriction alone for TUR syndrome, 5-ARI from 35 to 40 mL, retrograde ejaculation 65 to 85%, erectile dysfunction 5 to 10%.
 
 ## Pictures to import
 

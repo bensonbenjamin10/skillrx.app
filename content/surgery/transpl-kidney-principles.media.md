@@ -47,6 +47,8 @@ From memory, please check:
 
 - Fact check 25 Dec 2026: confirmed belatacept and Epstein-Barr status (PMC11755230; PMC4888760), azithromycin interacts far less (PMC13807403; PMC11231487), donor mean pressure 65 mmHg or more (Indian Society of Critical Care Medicine PMC11369920), one-year wait before pregnancy (KDIGO and AST, in PMC13882803 and PMC4442883).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 88, pp 1595-1607): confirmed hyperacute, T cell and antibody rejection, methylprednisolone range, drugs, operation, leak, lymphocele, machine perfusion, 24-hour kidney limit; corrected nothing; added controlled and uncontrolled donation, donor exclusions, 12-hour limit after circulatory death, donor's later risks, lower polar artery, infected aneurysm, delayed function rates, alemtuzumab, BP target, the 10% creatinine rise; book differs on donor death (1 in 3,000), thrombosis rates and when to refer or list. Not in this chapter: donor pressure target, visit spacing, rifabutin, azithromycin.
+
 ## Pictures to import
 
 None.

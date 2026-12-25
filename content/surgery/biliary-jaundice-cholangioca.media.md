@@ -34,6 +34,8 @@ Reviewed 25 Dec 2026 (a different agent):
 
 - Fact check 25 Dec 2026: could not confirm vitamin K 10 mg IV for up to 3 days: no guideline or paper seen with the whole regimen; a teaching sheet gives 10 mg IM or IV, and 5 to 10 mg daily for 2 to 3 days under the skin; standard and safe, left (https://medicine.uodiyala.edu.iq/uploads/AMA%20Files/Lectures/Miscellaneous/Surgery/Preparation%20of%20jaundiced%20patien.pdf).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 71, pp 1254-1259; choledochal cyst and Caroli pp 1241-1242): confirmed Bismuth-Corlette, Todani types, segment I resection, 2 cm wedge or IVb and V, no routine port-site excision, typhoid carriage; corrected nothing; added Memorial Sloan Kettering T stage, papillary neoplasm of the duct, Caroli syndrome, biopsy in choledochocele, no needle biopsy of a resectable gall bladder mass; book differs on drainage before major liver resection, adjuvant chemotherapy for bile duct cancer, share of PSC with bowel disease (kept the note's guidelines). Vitamin K: the book advises correcting clotting with vitamin K or plasma (ch 72, p 1283) but gives no dose, so 10 mg stays open.
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |
