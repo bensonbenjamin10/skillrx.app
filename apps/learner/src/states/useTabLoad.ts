@@ -5,7 +5,7 @@ import { network } from '../network/status';
 import { useWhenBackOnline } from '../network/useOnline';
 import { useSession } from '../session/context';
 import { type LoadFailure, loadFailureOf } from './failure';
-import { landLoad, lastLoad } from './lastLoad';
+import { forgetLoad, landLoad, lastLoad } from './lastLoad';
 
 /** `stale`: the last reload failed with this page on screen, so it is the one from before. */
 export type TabLoad<T> = { state: 'loading' } | { state: 'failed'; failure: LoadFailure } | { state: 'ready'; data: T; stale?: boolean };
@@ -16,7 +16,8 @@ export type TabLoad<T> = { state: 'loading' } | { state: 'failed'; failure: Load
  * and when the network returns, keeping what it shows until the new answer arrives. Opened again in this run of the
  * app, it starts from what it last showed under `key` (`lastLoad`), not the loading shapes. A reload that fails with a
  * page on screen keeps the page and marks it `stale` (offline has its own strip, so only a failure with a network
- * marks it); with none on screen, the failure is the page. A new `key` (the Library's other subject) is its own page.
+ * marks it); with none on screen, the failure is the page. One the server says is no longer there (a withdrawn update)
+ * is taken off the screen and forgotten at once: the old copy may be the very thing that was wrong. A new `key` (the Library's other subject) is its own page.
  * `onData` keeps what else the page needs from an answer (the Library's `metered`), before it draws, and only from a
  * load that is still wanted (`landLoad`).
  */
@@ -48,7 +49,13 @@ export function useTabLoad<T>(key: string, read: (client: SkillRxClient) => Prom
       .then((data) => {
         if (landLoad(live, key, who, data, landed.current)) setLoad({ state: 'ready', data });
       })
-      .catch((e: unknown) => live && setLoad((l) => (l.state === 'ready' ? { ...l, stale: network.online() } : { state: 'failed', failure: loadFailureOf(e, network.online()) })))
+      .catch((e: unknown) => {
+        if (!live) return;
+        const failure = loadFailureOf(e, network.online());
+        const gone = failure.kind === 'notFound';
+        if (gone) forgetLoad(key);
+        setLoad((l) => (l.state === 'ready' && !gone ? { ...l, stale: network.online() } : { state: 'failed', failure }));
+      })
       .finally(() => live && setRefreshing(false));
     return () => {
       live = false;

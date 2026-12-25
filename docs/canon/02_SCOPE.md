@@ -7,6 +7,8 @@
   (ADR-0031) residency;
   NEET SS, USMLE, AMC, PLAB paths.
 - Notes-driven learning: reader, cards (spaced recall), questions, mocks, live and recorded sessions.
+- Daily updates for the doctor's specialty, each checked by a doctor against its original (ADR-0038). Free, and second to
+  the day's reading.
 - Metered freemium with store subscriptions.
 
 ## Non-goals (Project Y's drift, named so it does not return)

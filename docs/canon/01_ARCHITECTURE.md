@@ -31,6 +31,7 @@ schema. Database rows never reach the wire.
 | path | stage (segment), goal, target exam and date, daily time and the reminder time chosen with it, the plan, Today, re-planning |
 | learning | reading sessions and positions, highlights, question attempts, progress, cards and daily recall (sessions, ratings, the schedule) |
 | engagement | buddy, streaks, reminder sending and nudges, (later) discussions |
+| updates | daily updates for a specialty: articles, claims and sign-off, saves, questions, the engine that drafts them (ADR-0038) |
 | live | live and recorded sessions (after the spine) |
 | billing | plans, meters, limits, usage, store subscriptions, entitlements |
 | ai | the AI port's use cases: drafting, review, explanation |

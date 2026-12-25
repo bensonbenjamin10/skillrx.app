@@ -32,6 +32,9 @@ export function landLoad<T>(
   return true;
 }
 
+/** Forgets one page: the server says it is gone, so it is never painted from memory again. */
+export const forgetLoad = (key: string): boolean => kept.delete(key);
+
 /**
  * Forgets everything kept: at sign-out, and when a goal switch is saved (the subject, the plan and the book may all
  * have changed, so no tab may paint the old ones first).
