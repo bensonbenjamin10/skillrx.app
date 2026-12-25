@@ -1,0 +1,1480 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "seiz-febrile-status-epilepticus",
+    "title": "Seizures with fever, fits that will not stop, and events that are not seizures",
+    "chapter": 633,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Febrile convulsion",
+      "Status epilepticus",
+      "Fits in a child",
+      "Breath-holding spell",
+      "Convulsion with fever",
+      "Buccal midazolam",
+      "Intranasal midazolam",
+      "Rectal diazepam",
+      "Clobazam prophylaxis",
+      "Seizure mimics",
+      "ESETT"
+    ],
+    "alsoCovers": [
+      634
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "IAP Standard Treatment Guidelines 2022: status epilepticus",
+      "IAP Standard Treatment Guidelines 2022: febrile seizures",
+      "AAP: febrile seizures (2011)",
+      "ESETT trial (NEJM 2019)",
+      "International League Against Epilepsy: definition of status epilepticus (2015)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-fs-lp",
+    "q-fs-second"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-fs-now",
+      "level": 1,
+      "text": "The child who is fitting now",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-fs-time",
+      "content": [
+        {
+          "text": "Most seizures stop by themselves within 2 to 3 minutes. One that has lasted "
+        },
+        {
+          "text": "5 minutes",
+          "bold": true
+        },
+        {
+          "text": " probably will not. That is the first time point (t1) in the 2015 definition of status epilepticus: treat now. The second (t2) is "
+        },
+        {
+          "text": "30 minutes",
+          "bold": true
+        },
+        {
+          "text": ": beyond it, brain injury becomes likely. The longer a fit runs, the fewer GABA receptors stay on the cell surface, so benzodiazepines work less with every minute."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-fs-algo",
+      "title": "By the clock",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "**0 to 5 minutes.** Turn on the side, clear the mouth, oxygen. Note the time. Glucose. Vein, and blood for sodium and calcium. Glucose below 60 mg/dL?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "10% dextrose 2 mL/kg IV"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "**At 5 minutes.** One full dose of a benzodiazepine by the fastest route. Stopped in 5 minutes?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Look for the cause. Watch breathing"
+            },
+            {
+              "label": "No: repeat once, drawing up the second drug",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "**By 20 minutes.** Levetiracetam, fosphenytoin (or phenytoin) or valproate, full dose. Stopped?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Keep on that drug; look for the cause"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "**40 minutes: refractory.** Intensive care, intubate, EEG",
+          "branches": [
+            {
+              "label": "Next",
+              "outcome": "Midazolam 0.2 mg/kg, then 1 to 30 microgram/kg/min, raised until the seizures stop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fs-benzo",
+      "caption": "First drug: benzodiazepine",
+      "rowHeaders": true,
+      "columns": [
+        "Drug and route",
+        "Dose",
+        "Most"
+      ],
+      "rows": [
+        {
+          "id": "r-lor",
+          "cells": [
+            "Lorazepam IV",
+            "0.1 mg/kg",
+            "4 mg"
+          ]
+        },
+        {
+          "id": "r-mbuc",
+          "cells": [
+            [
+              {
+                "text": "Midazolam in the nose or cheek",
+                "bold": true
+              }
+            ],
+            "0.2 mg/kg in the nose, half in each nostril; 0.3 mg/kg in the cheek",
+            "10 mg"
+          ]
+        },
+        {
+          "id": "r-mim",
+          "cells": [
+            "Midazolam IM",
+            "0.2 mg/kg",
+            "10 mg"
+          ]
+        },
+        {
+          "id": "r-dia",
+          "cells": [
+            "Diazepam IV",
+            "0.2 to 0.3 mg/kg",
+            "10 mg"
+          ]
+        },
+        {
+          "id": "r-diar",
+          "cells": [
+            "Diazepam rectal",
+            "0.5 mg/kg",
+            "20 mg"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fs-dose",
+      "content": [
+        {
+          "text": "The two usual errors are "
+        },
+        {
+          "text": "half a dose",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "a third dose",
+          "bold": true
+        },
+        {
+          "text": ". Half doses given in turn use up the time and stop the breathing just the same. After two full doses, change the drug."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fs-secondt",
+      "caption": "Second drug",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Watch",
+        "Avoid in"
+      ],
+      "rows": [
+        {
+          "id": "r-lev",
+          "cells": [
+            [
+              {
+                "text": "Levetiracetam",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "40 to "
+              },
+              {
+                "text": "60 mg/kg",
+                "bold": true
+              },
+              {
+                "text": " over 5 to 15 minutes, at most 4,500 mg"
+              }
+            ],
+            "Mood later",
+            "Lower in kidney failure"
+          ]
+        },
+        {
+          "id": "r-fos",
+          "cells": [
+            [
+              {
+                "text": "Fosphenytoin",
+                "bold": true
+              }
+            ],
+            "20 mg PE/kg at up to 3 mg PE/kg/min, at most 1,500 mg PE",
+            "BP, ECG",
+            "Heart block; Dravet syndrome"
+          ]
+        },
+        {
+          "id": "r-phe",
+          "cells": [
+            "Phenytoin",
+            [
+              {
+                "text": "20 mg/kg at "
+              },
+              {
+                "text": "1 mg/kg/min",
+                "bold": true
+              },
+              {
+                "text": ", at most 50 mg/min, in "
+              },
+              {
+                "text": "saline",
+                "bold": true
+              },
+              {
+                "text": ", never dextrose. At most 1,500 mg (some guides say 1,000)"
+              }
+            ],
+            "BP, ECG, leak into skin",
+            "As above"
+          ]
+        },
+        {
+          "id": "r-val",
+          "cells": [
+            [
+              {
+                "text": "Valproate",
+                "bold": true
+              }
+            ],
+            "20 to 40 mg/kg over 10 minutes, at most 3,000 mg",
+            "Platelets, ammonia",
+            [
+              {
+                "text": "Liver or metabolic disease, under 2 years with no diagnosis",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pb",
+          "cells": [
+            "Phenobarbitone",
+            "20 mg/kg over 20 minutes, at most 1,000 mg",
+            "Breathing, BP",
+            "Where you cannot ventilate. (First choice in newborns)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fs-esett",
+      "content": [
+        {
+          "text": "Which second drug? In "
+        },
+        {
+          "text": "ESETT",
+          "bold": true
+        },
+        {
+          "text": " the three main drugs each stopped about "
+        },
+        {
+          "text": "half",
+          "bold": true
+        },
+        {
+          "text": " of the seizures (45 to 47% in the first report; 49 to 52% in children). So choose by safety and by what is in the cupboard. Levetiracetam needs no ECG and has few interactions."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fs-why",
+      "caption": "Find the cause while you treat",
+      "rowHeaders": true,
+      "columns": [
+        "Think of",
+        "Clue and action"
+      ],
+      "rows": [
+        {
+          "id": "r-inf",
+          "cells": [
+            "Meningitis, encephalitis, cerebral malaria",
+            [
+              {
+                "text": "Fever, drowsy between fits: ceftriaxone (IAP adds vancomycin for meningitis), "
+              },
+              {
+                "text": "aciclovir",
+                "bold": true
+              },
+              {
+                "text": ", artesunate if the test is positive. Lumbar puncture once stable"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-met",
+          "cells": [
+            "Low glucose, calcium or sodium",
+            "Infant, diarrhoea, wrong formula: correct it. The fit will not stop until you do"
+          ]
+        },
+        {
+          "id": "r-ncc",
+          "cells": [
+            "Neurocysticercosis, tuberculoma",
+            "Focal, well child: CT or MRI"
+          ]
+        },
+        {
+          "id": "r-drug",
+          "cells": [
+            "Missed or changed medicine",
+            "Known epilepsy"
+          ]
+        },
+        {
+          "id": "r-inj",
+          "cells": [
+            "Head injury, abuse, poisoning",
+            "Bruises, big head, odd story: CT"
+          ]
+        },
+        {
+          "id": "r-b6",
+          "cells": [
+            "Pyridoxine dependence",
+            "Under 2 years, no cause, not responding: pyridoxine 100 mg IV, with the airway ready"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fs-second",
+      "questionId": "q-fs-second"
+    },
+    {
+      "type": "question",
+      "id": "b-q-fs-first5",
+      "questionId": "q-fs-first5"
+    },
+    {
+      "type": "trap",
+      "id": "b-fs-silent",
+      "title": "Where people go wrong: he stopped, so he is fine",
+      "content": [
+        {
+          "text": "After a long fit the shaking may stop while the brain goes on. If a child is not "
+        },
+        {
+          "text": "clearly waking within 30 to 60 minutes",
+          "bold": true
+        },
+        {
+          "text": ", suspect silent status. Look for flickering eyelids, turning eyes or a fast pulse, and ask for an EEG."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-fs-feb",
+      "level": 1,
+      "text": "Seizures with fever",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-fs-def",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "febrile seizure",
+          "bold": true
+        },
+        {
+          "text": " happens between "
+        },
+        {
+          "text": "6 months and 5 years",
+          "bold": true
+        },
+        {
+          "text": ", with fever of 38 C or more, and with no brain infection, no metabolic cause and no earlier seizure without fever. It affects 2 to 5 in 100 children. It runs in families, and may come before the parents have noticed the fever. IAP stretches the upper limit to 6 years."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fs-types",
+      "caption": "Simple or complex",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Simple",
+        "Complex (any one)"
+      ],
+      "rows": [
+        {
+          "id": "r-len",
+          "cells": [
+            "Length",
+            "Under 15 minutes",
+            "15 minutes or more"
+          ]
+        },
+        {
+          "id": "r-form",
+          "cells": [
+            "Form",
+            "Whole body",
+            "One side, or one part"
+          ]
+        },
+        {
+          "id": "r-rep",
+          "cells": [
+            "In 24 hours",
+            "Once",
+            "More than once"
+          ]
+        },
+        {
+          "id": "r-after",
+          "cells": [
+            "Afterwards",
+            "Awake within an hour",
+            "Weakness of a limb, or slow to wake"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fs-lplead",
+      "content": [
+        {
+          "text": "Who needs a lumbar puncture?",
+          "bold": true
+        },
+        {
+          "text": " Do it for signs of meningitis. Consider it strongly for the rest of this list."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fs-lpwho",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "There are "
+            },
+            {
+              "text": "signs of meningitis",
+              "bold": true
+            },
+            {
+              "text": ": stiff neck, bulging fontanelle, drowsy beyond an hour, a rash of purple spots."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Age 6 to 12 months and "
+            },
+            {
+              "text": "not vaccinated",
+              "bold": true
+            },
+            {
+              "text": " against Hib and pneumococcus, or you cannot tell. The baby's neck may stay soft."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Antibiotics already given",
+              "bold": true
+            },
+            {
+              "text": ", which can hide the signs."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "Febrile status, still drowsy an hour after a complex seizure, or severe malnutrition."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fs-risk",
+      "caption": "What the parents want to know",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-rec",
+          "cells": [
+            "Will it come back?",
+            [
+              {
+                "text": "In about "
+              },
+              {
+                "text": "1 in 3",
+                "bold": true
+              },
+              {
+                "text": ". More likely if under 18 months, a family history, low fever, or a short time from fever to fit"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-epi",
+          "cells": [
+            "Is it epilepsy?",
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "1 in 100",
+                "bold": true
+              },
+              {
+                "text": " after simple seizures, close to other children. Higher with complex seizures, slow development or epilepsy in the family"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-brain",
+          "cells": [
+            "Has it hurt the brain?",
+            "No. School results and behaviour are the same"
+          ]
+        },
+        {
+          "id": "r-para",
+          "cells": [
+            "Will paracetamol prevent it?",
+            [
+              {
+                "text": "No.",
+                "bold": true
+              },
+              {
+                "text": " Give it for comfort"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vac",
+          "cells": [
+            "Can vaccines go on?",
+            "Yes, on time"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fs-lp",
+      "questionId": "q-fs-lp"
+    },
+    {
+      "type": "text",
+      "id": "b-fs-proph",
+      "content": [
+        {
+          "text": "Prevention is optional, and seldom needed.",
+          "bold": true
+        },
+        {
+          "text": " After simple febrile seizures daily anticonvulsants do more harm than good; IAP keeps them for febrile status, delayed development or frequent complex seizures. For a child with frequent or long febrile seizures, or a very frightened family far from help, IAP allows "
+        },
+        {
+          "text": "clobazam 0.5 to 1 mg/kg/day in 2 doses for 3 days",
+          "bold": true
+        },
+        {
+          "text": " at the start of fever, at most 20 mg a day. Warn them that it causes sleepiness and unsteadiness, which can hide a serious illness."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fs-home",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Lay him on his side on the floor. Move hard things away. Loosen the collar."
+        },
+        {
+          "id": "i-b",
+          "text": "Look at the clock."
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Nothing in the mouth.",
+              "bold": true
+            },
+            {
+              "text": " No spoon, no water, no onion or shoe to smell. Do not hold him down."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "At 5 minutes give the rescue midazolam in the nose, 0.2 mg/kg, at most 5 mg: half in each nostril."
+        },
+        {
+          "id": "i-e",
+          "text": "Go to hospital if it lasts beyond 5 minutes, comes back, or he does not wake up well."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fs-advice",
+      "questionId": "q-fs-advice"
+    },
+    {
+      "type": "heading",
+      "id": "h-fs-mimic",
+      "level": 1,
+      "text": "Not everything that shakes is a seizure",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-fs-mimics",
+      "caption": "Events mistaken for epilepsy",
+      "rowHeaders": true,
+      "columns": [
+        "Event",
+        "Age",
+        "What gives it away"
+      ],
+      "rows": [
+        {
+          "id": "r-bhs",
+          "cells": [
+            [
+              {
+                "text": "Breath-holding spell",
+                "bold": true
+              }
+            ],
+            "6 months to 5 years",
+            [
+              {
+                "text": "Always a trigger",
+                "bold": true
+              },
+              {
+                "text": ": crying, anger, a knock. Blue or pale, limp, then a few jerks. Wakes at once"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-syn",
+          "cells": [
+            [
+              {
+                "text": "Faint",
+                "bold": true
+              }
+            ],
+            "School age, teenagers",
+            "Standing, heat, blood. Grey vision, slow slide, brief jerks, wakes clear in seconds"
+          ]
+        },
+        {
+          "id": "r-card",
+          "cells": [
+            [
+              {
+                "text": "Heart rhythm",
+                "bold": true
+              }
+            ],
+            "Any",
+            [
+              {
+                "text": "During exercise, a fright or swimming",
+                "bold": true
+              },
+              {
+                "text": "; no warning; family sudden death. Needs an ECG today"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rig",
+          "cells": [
+            "Rigors",
+            "Any",
+            [
+              {
+                "text": "High fever, shivering, "
+              },
+              {
+                "text": "stays awake",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-night",
+          "cells": [
+            "Night terrors",
+            "3 to 8 years",
+            "First third of the night, screams, cannot be consoled, no memory"
+          ]
+        },
+        {
+          "id": "r-myo",
+          "cells": [
+            "Sleep jerks",
+            "Newborn",
+            "Only in sleep; stop on waking. Jitteriness stops when you hold the limb"
+          ]
+        },
+        {
+          "id": "r-gerd",
+          "cells": [
+            "Arching after feeds (Sandifer)",
+            "Infant",
+            "After feeds, no loss of awareness"
+          ]
+        },
+        {
+          "id": "r-tic",
+          "cells": [
+            "Tics, daydreaming",
+            "School age",
+            "Can be held back; stops when you touch or call"
+          ]
+        },
+        {
+          "id": "r-func",
+          "cells": [
+            "Functional seizures",
+            "Teenagers",
+            "Eyes shut tight, side-to-side head, long, stop and start. Real distress, not pretence"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fs-video",
+      "content": [
+        {
+          "text": "Ask four things: what was he doing "
+        },
+        {
+          "text": "just before",
+          "bold": true
+        },
+        {
+          "text": ", what did you see "
+        },
+        {
+          "text": "first",
+          "bold": true
+        },
+        {
+          "text": ", how long, and how was he "
+        },
+        {
+          "text": "straight after",
+          "bold": true
+        },
+        {
+          "text": ". Then ask for a "
+        },
+        {
+          "text": "phone video",
+          "bold": true
+        },
+        {
+          "text": " of the next one. It gives more than a routine EEG."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fs-ecg",
+      "title": "Where people go wrong: the epilepsy that was a long QT",
+      "content": [
+        {
+          "text": "A child who drops during sport and twitches may have a heart rhythm problem. Anticonvulsants will not help, and the next event may be the last. "
+        },
+        {
+          "text": "Every first seizure without fever deserves a 12-lead ECG",
+          "bold": true
+        },
+        {
+          "text": ", with the QT measured by hand."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fs-bhs",
+      "questionId": "q-fs-bhs"
+    },
+    {
+      "type": "question",
+      "id": "b-q-fs-ecgq",
+      "questionId": "q-fs-ecgq"
+    },
+    {
+      "type": "heading",
+      "id": "h-fs-after",
+      "level": 1,
+      "text": "After a first seizure without fever",
+      "minutes": 3
+    },
+    {
+      "type": "list",
+      "id": "b-fs-first",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Decide first if it was a seizure. Then ask what kind, and look for earlier small ones: staring, morning jerks."
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "ECG for all. EEG for most. "
+            },
+            {
+              "text": "MRI",
+              "bold": true
+            },
+            {
+              "text": " (or contrast CT where MRI is far) if it was focal, the examination is abnormal, or development is slow."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": "One unprovoked seizure returns in about 4 in 10 within 4 years; an abnormal EEG raises the risk. Treatment usually waits for a second, unless the EEG or scan shows high risk."
+        },
+        {
+          "id": "i-d",
+          "text": "Safety: no swimming alone, showers rather than tubs, care near cooking fires and on rooftops, no cycling in traffic."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-fs-india",
+      "content": [
+        {
+          "text": "In India a "
+        },
+        {
+          "text": "focal seizure in a well child",
+          "bold": true
+        },
+        {
+          "text": " of school age is neurocysticercosis or a small tuberculoma until a scan says otherwise. Ask about both. Epilepsy is no reason to keep a child out of school. Families may delay care for faith healing. Ask kindly, and explain with the video."
+        }
+      ],
+      "sources": [
+        "IAP Standard Treatment Guidelines 2022: neurocysticercosis"
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-fs-case",
+      "title": "Fever, and now she is confused",
+      "presentation": "A 4-year-old has had 3 days of fever. Today she had a right-sided seizure lasting 10 minutes. An hour later she does not know her mother.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "Is this a febrile seizure?",
+          "reveal": "Treat it as encephalitis or meningitis. It was focal, and she has not woken."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you give now?",
+          "reveal": "Ceftriaxone 100 mg/kg/day in 1 or 2 doses (at most 4 g a day), with vancomycin if meningitis is likely. Aciclovir every 8 hours, each dose over 1 hour with good hydration: IAP gives 20 mg/kg a dose, many other protocols 10 to 15 mg/kg at this age, as the higher dose can harm the kidney. Give both before the scan. Malaria test, glucose, sodium."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "When is the lumbar puncture?",
+          "reveal": "After the scan, if there is no swelling or shift, and she is stable. Ask for cells, protein, glucose, culture and HSV PCR."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-fs-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "At 5 minutes treat. Two full benzodiazepine doses at most, then a second drug by 20 minutes."
+        },
+        {
+          "id": "p-b",
+          "text": "Levetiracetam 60 mg/kg, fosphenytoin 20 mg PE/kg or valproate 40 mg/kg work equally. No valproate in an undiagnosed infant."
+        },
+        {
+          "id": "p-c",
+          "text": "Simple febrile seizure: under 15 minutes, whole body, once in 24 hours. No EEG, scan or daily drug."
+        },
+        {
+          "id": "p-d",
+          "text": "Lumbar puncture for signs, for 6 to 12 months not vaccinated, or for antibiotics already given."
+        },
+        {
+          "id": "p-e",
+          "text": "A trigger every time means breath-holding. Collapse in exercise means ECG."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-fs-second",
+      "stem": "A 14-month-old with slow development and a brother who died in infancy has fitted for 20 minutes. He has had two full doses of midazolam. Glucose is normal. Which drug now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A third dose of midazolam"
+        },
+        {
+          "key": "B",
+          "text": "Valproate 40 mg/kg"
+        },
+        {
+          "key": "C",
+          "text": "Levetiracetam 60 mg/kg over 5 to 15 minutes"
+        },
+        {
+          "key": "D",
+          "text": "Phenytoin 20 mg/kg as a push"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is quick and already drawn up",
+          "B": "It equals the others in trials",
+          "D": "It is the drug many wards know best"
+        },
+        "whyRight": "The three drugs stop about the same share of seizures. His history points to a metabolic disease, which rules valproate out. Send ammonia, lactate and a gas as well.",
+        "memoryCues": [
+          "Two benzos, then change. Unknown baby: no valproate."
+        ],
+        "allOptions": {
+          "A": "It is unlikely to work after two doses, and may stop his breathing",
+          "B": "He may have a metabolic or mitochondrial disease. Valproate can cause liver failure",
+          "C": "Works as well as the rest and is safe here",
+          "D": "Pushed fast it causes low BP and arrhythmia"
+        },
+        "references": [
+          {
+            "source": "ESETT trial (NEJM 2019)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: status epilepticus"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "status epilepticus"
+      ],
+      "teaches": [
+        "b-fs-secondt",
+        "b-fs-esett",
+        "b-fs-dose"
+      ]
+    },
+    {
+      "id": "q-fs-first5",
+      "stem": "A 5-year-old, 18 kg, has been fitting for 7 minutes in the emergency room. Glucose is normal and two tries at a vein have failed. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Keep trying for a vein, then lorazepam"
+        },
+        {
+          "key": "B",
+          "text": "Midazolam 3.6 mg in the nose or IM"
+        },
+        {
+          "key": "C",
+          "text": "Midazolam 1 mg in the nose, repeated if needed"
+        },
+        {
+          "key": "D",
+          "text": "Phenytoin 360 mg IM"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Lorazepam IV is the textbook first drug",
+          "C": "Small steps feel safer for the breathing",
+          "D": "It avoids the vein"
+        },
+        "whyRight": "Midazolam by nose, cheek or muscle works as fast as lorazepam once the time to find a vein is counted.",
+        "memoryCues": [
+          "No vein? Nose or thigh."
+        ],
+        "allOptions": {
+          "A": "Each minute makes it work less well",
+          "B": "0.2 mg/kg, fast, and no vein needed",
+          "C": "Half doses fail and add up to the same risk",
+          "D": "Phenytoin is not absorbed well from muscle and damages it"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: status epilepticus"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "status epilepticus",
+        "benzodiazepine"
+      ],
+      "teaches": [
+        "b-fs-benzo",
+        "b-fs-time"
+      ]
+    },
+    {
+      "id": "q-fs-lp",
+      "stem": "A 2-year-old, fully vaccinated, had a 3-minute whole-body seizure with fever of 39.4 C. An hour later she is playing, with a red throat and a soft neck. What does she need?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No tests for the seizure; treat the throat and teach the parents"
+        },
+        {
+          "key": "B",
+          "text": "EEG in a week"
+        },
+        {
+          "key": "C",
+          "text": "CT of the brain"
+        },
+        {
+          "key": "D",
+          "text": "Lumbar puncture"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A seizure seems to call for an EEG",
+          "C": "Parents often ask for a scan",
+          "D": "Meningitis can begin this way"
+        },
+        "whyRight": "AAP and IAP advise against routine blood tests, EEG or scans after a simple febrile seizure. The search is for the cause of the fever.",
+        "memoryCues": [
+          "Playing in an hour: treat the fever's cause, not the fit."
+        ],
+        "allOptions": {
+          "A": "A simple febrile seizure in a well child needs no more",
+          "B": "It does not predict epilepsy after a simple febrile seizure",
+          "C": "It finds nothing in these children and gives radiation",
+          "D": "She is alert, vaccinated, over 12 months and has no signs"
+        },
+        "references": [
+          {
+            "source": "AAP: febrile seizures (2011)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: febrile seizures"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "febrile seizure",
+        "lumbar puncture"
+      ],
+      "teaches": [
+        "b-fs-types",
+        "b-fs-def",
+        "b-fs-lpwho"
+      ]
+    },
+    {
+      "id": "q-fs-advice",
+      "stem": "After a second simple febrile seizure at 20 months, the parents ask how to prevent a third. What is the best advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Daily valproate until he is 5"
+        },
+        {
+          "key": "B",
+          "text": "Paracetamol every 6 hours in any illness"
+        },
+        {
+          "key": "C",
+          "text": "Daily phenobarbitone"
+        },
+        {
+          "key": "D",
+          "text": "What to do in a fit, and a rescue dose of midazolam for one that lasts 5 minutes"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It does lower recurrence",
+          "B": "Fever triggers the fit, so stopping fever should help",
+          "C": "It was used for decades"
+        },
+        "whyRight": "The danger is a long seizure, not another short one. Give a written plan. For home rescue, IAP uses midazolam in the nose 0.2 mg/kg, at most 5 mg.",
+        "memoryCues": [
+          "Do not prevent the fever fit. Prepare for it."
+        ],
+        "allOptions": {
+          "A": "Its harms outweigh a harmless condition",
+          "B": "Trials show it does not prevent seizures",
+          "C": "It slows learning and changes behaviour",
+          "D": "It is safe, and it covers the only real danger"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: febrile seizures"
+          },
+          {
+            "source": "AAP: febrile seizures (2011)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "counselling"
+      ],
+      "teaches": [
+        "b-fs-risk",
+        "b-fs-proph"
+      ]
+    },
+    {
+      "id": "q-fs-bhs",
+      "stem": "A 14-month-old cries when a toy is taken, stops breathing, turns blue, goes limp and jerks twice. He is awake within a minute. It has happened three times. Examination is normal but he is pale. What is most useful?",
+      "options": [
+        {
+          "key": "A",
+          "text": "EEG and an anticonvulsant"
+        },
+        {
+          "key": "B",
+          "text": "Haemoglobin and ferritin, iron if low, and reassurance"
+        },
+        {
+          "key": "C",
+          "text": "MRI of the brain"
+        },
+        {
+          "key": "D",
+          "text": "Tell the parents to give in, so that he never cries"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Limp and jerking looks like epilepsy",
+          "C": "A blue spell alarms everyone",
+          "D": "It would remove the trigger"
+        },
+        "whyRight": "Breath-holding spells are a reflex. Treating iron lack lowers their number. They end by school age. Pale spells with a small trigger, or a family history of sudden death, need an ECG.",
+        "memoryCues": [
+          "Cry, blue, limp, awake: check the iron."
+        ],
+        "allOptions": {
+          "A": "The trigger comes first every time. The jerks come from brief lack of oxygen",
+          "B": "Iron lack makes breath-holding spells more frequent",
+          "C": "Normal examination and a typical story need no scan",
+          "D": "He is not harmed. Keep normal limits"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: breath holding spell"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "breath-holding",
+        "mimics"
+      ],
+      "teaches": [
+        "b-fs-mimics",
+        "b-fs-video"
+      ]
+    },
+    {
+      "id": "q-fs-ecgq",
+      "stem": "A 9-year-old collapsed while swimming, jerked for 20 seconds in the water and woke quickly. EEG is normal. An aunt died suddenly at 22. What is the key step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start levetiracetam"
+        },
+        {
+          "key": "B",
+          "text": "MRI of the brain"
+        },
+        {
+          "key": "C",
+          "text": "A 12-lead ECG now, with no sport until it is read"
+        },
+        {
+          "key": "D",
+          "text": "Reassure: a faint in cold water"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Jerks and collapse suggest epilepsy",
+          "B": "A first fit is often scanned",
+          "D": "Faints with brief jerks are common"
+        },
+        "whyRight": "The heart rhythm fails, the brain loses blood, and the child jerks. If long QT is confirmed, beta-blockers make the next event much less likely.",
+        "memoryCues": [
+          "Collapse in motion: ECG before EEG."
+        ],
+        "allOptions": {
+          "A": "Nothing here proves a seizure, and the story points to the heart",
+          "B": "It delays the test that matters",
+          "C": "Swimming and a sudden death in the family suggest long QT type 1",
+          "D": "A faint during exercise is the heart until proved otherwise"
+        },
+        "references": [
+          {
+            "source": "AHA, ACC and HRS: ventricular arrhythmias and prevention of sudden cardiac death (2017)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "long QT",
+        "mimics"
+      ],
+      "teaches": [
+        "b-fs-ecg"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-fs-1",
+      "front": "t1 and t2 in convulsive status?",
+      "back": "5 minutes: treat. 30 minutes: injury likely.",
+      "sourceBlockId": "b-fs-time",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fs-2",
+      "front": "Lorazepam dose in a fit?",
+      "back": "0.1 mg/kg IV, at most 4 mg.",
+      "sourceBlockId": "b-fs-benzo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fs-3",
+      "front": "No vein: which drug?",
+      "back": "Midazolam 0.2 mg/kg in the nose or IM, at most 10 mg.",
+      "sourceBlockId": "b-fs-benzo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fs-4",
+      "front": "How many benzodiazepine doses before the second drug?",
+      "back": "Two full doses.",
+      "sourceBlockId": "b-fs-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fs-5",
+      "front": "Top doses of the three second drugs?",
+      "back": "Levetiracetam 60 mg/kg (4,500 mg), fosphenytoin 20 mg PE/kg (1,500), valproate 40 mg/kg (3,000).",
+      "sourceBlockId": "b-fs-secondt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fs-6",
+      "front": "Phenytoin: rate and fluid?",
+      "back": "1 mg/kg/min, at most 50 mg/min, in saline, with ECG.",
+      "sourceBlockId": "b-fs-secondt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fs-7",
+      "front": "Three marks of a complex febrile seizure?",
+      "back": "15 minutes or more, focal, or more than one in 24 hours.",
+      "sourceBlockId": "b-fs-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fs-8",
+      "front": "Which well-looking infant with a febrile seizure may need a lumbar puncture?",
+      "back": "One of 6 to 12 months not vaccinated for Hib and pneumococcus, or one already on antibiotics.",
+      "sourceBlockId": "b-fs-lpwho",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fs-9",
+      "front": "Chance that a febrile seizure comes back?",
+      "back": "About 1 in 3.",
+      "sourceBlockId": "b-fs-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fs-10",
+      "front": "Does paracetamol prevent febrile seizures?",
+      "back": "No.",
+      "sourceBlockId": "b-fs-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fs-11",
+      "front": "Blue, limp toddler after crying: which test?",
+      "back": "Haemoglobin and ferritin.",
+      "sourceBlockId": "b-fs-mimics",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fs-12",
+      "front": "Collapse during swimming or running?",
+      "back": "ECG for long QT before you call it epilepsy.",
+      "sourceBlockId": "b-fs-ecg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fs-13",
+      "front": "When is a scan needed after a first seizure?",
+      "back": "Focal seizure, abnormal examination, or slow development.",
+      "sourceBlockId": "b-fs-first",
+      "kind": "manual"
+    }
+  ]
+}

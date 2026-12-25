@@ -1,0 +1,1474 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "age-dehydration-ors-zinc",
+    "title": "Acute diarrhoea and dehydration: ORS, zinc and the drip",
+    "chapter": 387,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 25
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 25
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Loose motions",
+      "Acute gastroenteritis",
+      "AGE",
+      "Plan A B C",
+      "ORS",
+      "Oral rehydration solution",
+      "Dysentery in children",
+      "Rotavirus diarrhoea",
+      "Rice water stools",
+      "Zinc in diarrhoea",
+      "Hypernatraemic dehydration"
+    ],
+    "alsoCovers": [
+      312
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "WHO guideline on management of pneumonia and diarrhoea in children up to 10 years (2024)",
+      "IAP Standard Treatment Guidelines 2022: acute watery diarrhoea",
+      "IAP Standard Treatment Guidelines 2022: acute dysentery",
+      "WHO: the treatment of diarrhoea, 4th revision (2005)",
+      "MoHFW: STOP Diarrhoea campaign",
+      "AAP: maintenance intravenous fluids in children (2018)",
+      "NICE NG29: intravenous fluid therapy in children",
+      "Royal Children's Hospital Melbourne: hypernatraemia guideline"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-age-planc",
+    "q-age-abx"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-age-assess",
+      "level": 1,
+      "text": "How dry is this child?",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-age-what",
+      "content": [
+        {
+          "text": "Acute diarrhoea is "
+        },
+        {
+          "text": "three or more loose stools in 24 hours",
+          "bold": true
+        },
+        {
+          "text": ", or looser than normal for that child, for less than 14 days. A breastfed baby who passes many soft stools and gains weight is well. Children die from lost water and salt, not from the germ, so the first question is never \"which bug?\" but \"how dry?\"."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-age-kinds",
+      "caption": "Name the type, since it sets the plan",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Clue",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-w",
+          "cells": [
+            [
+              {
+                "text": "Acute watery",
+                "bold": true
+              }
+            ],
+            "Large, no blood",
+            "Rotavirus, norovirus, E. coli; cholera"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            [
+              {
+                "text": "Dysentery",
+                "bold": true
+              }
+            ],
+            "Visible blood, fever, cramps",
+            "Shigella first"
+          ]
+        },
+        {
+          "id": "r-p",
+          "cells": [
+            [
+              {
+                "text": "Persistent",
+                "bold": true
+              }
+            ],
+            "14 days or more",
+            "Gut damage, malnutrition, HIV"
+          ]
+        },
+        {
+          "id": "r-n",
+          "cells": [
+            [
+              {
+                "text": "Not gastroenteritis",
+                "bold": true
+              }
+            ],
+            "Bile-stained or lone vomiting, a swollen tender belly, fast deep breathing, drowsiness out of proportion",
+            "Obstruction, appendicitis, meningitis, ketoacidosis, urine infection"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-age-signs",
+      "caption": "Grade by two signs or more (WHO)",
+      "rowHeaders": true,
+      "columns": [
+        "Sign",
+        "None",
+        "Some",
+        "Severe"
+      ],
+      "rows": [
+        {
+          "id": "r-state",
+          "cells": [
+            "Behaviour",
+            "Well, alert",
+            [
+              {
+                "text": "Restless, irritable",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Lethargic or unconscious",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eyes",
+          "cells": [
+            "Eyes",
+            "Normal",
+            "Sunken",
+            "Sunken"
+          ]
+        },
+        {
+          "id": "r-thirst",
+          "cells": [
+            "Drinking",
+            "Normal",
+            [
+              {
+                "text": "Thirsty, drinks eagerly",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Drinks poorly or cannot",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pinch",
+          "cells": [
+            "Skin pinch",
+            "Back at once",
+            "Slow, under 2 seconds",
+            [
+              {
+                "text": "Very slow, 2 seconds or more",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-loss",
+          "cells": [
+            "Water lost",
+            "Under 5%",
+            "5 to 10%",
+            "Over 10%"
+          ]
+        },
+        {
+          "id": "r-plan",
+          "cells": [
+            "Plan",
+            [
+              {
+                "text": "A",
+                "bold": true
+              },
+              {
+                "text": ", home"
+              }
+            ],
+            [
+              {
+                "text": "B",
+                "bold": true
+              },
+              {
+                "text": ", 4 hours under watch"
+              }
+            ],
+            [
+              {
+                "text": "C",
+                "bold": true
+              },
+              {
+                "text": ", IV now"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-age-mislead",
+      "content": [
+        {
+          "text": "Two children mislead you. In the "
+        },
+        {
+          "text": "wasted",
+          "bold": true
+        },
+        {
+          "text": " child the skin pinch is slow and the eyes sunken with no dehydration. In the "
+        },
+        {
+          "text": "fat or high-sodium",
+          "bold": true
+        },
+        {
+          "text": " child the pinch is normal, or doughy, though much water is lost. Use thirst, tears, pulse, urine and recent weight."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-age-tests",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-none",
+          "text": [
+            {
+              "text": "Most children need "
+            },
+            {
+              "text": "none",
+              "bold": true
+            },
+            {
+              "text": ". Not stool culture, not a count."
+            }
+          ]
+        },
+        {
+          "id": "i-elec",
+          "text": "Sodium, potassium, glucose and creatinine: severe dehydration, fits, drowsiness, doughy skin, age under 3 months, or any child on a drip."
+        },
+        {
+          "id": "i-stool",
+          "text": "Stool culture: blood in stool, suspected cholera, an outbreak, weak immunity."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-age-grade",
+      "questionId": "q-age-grade"
+    },
+    {
+      "type": "heading",
+      "id": "h-age-fluid",
+      "level": 1,
+      "text": "Three plans",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-age-ors",
+      "content": [
+        {
+          "text": "ORS works because the gut absorbs "
+        },
+        {
+          "text": "sodium and glucose together",
+          "bold": true
+        },
+        {
+          "text": " even when toxin has turned its secretion on, and water follows. Low-osmolarity ORS holds "
+        },
+        {
+          "text": "75 mmol/L of sodium and 75 mmol/L of glucose",
+          "bold": true
+        },
+        {
+          "text": ", with a total of "
+        },
+        {
+          "text": "245 mOsm/L",
+          "bold": true
+        },
+        {
+          "text": ". Compared with the older 311 solution it lowers stool, vomiting and the need for a drip."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-age-plans",
+      "caption": "Plans A, B and C",
+      "rowHeaders": true,
+      "columns": [
+        "Plan",
+        "Fluid",
+        "How"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            [
+              {
+                "text": "A",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "ORS after each loose stool, about 10 mL/kg: 50 to 100 mL up to 2 years, "
+              },
+              {
+                "text": "100 to 200 mL",
+                "bold": true
+              },
+              {
+                "text": " at 2 to 10 years"
+              }
+            ],
+            "Home. Add rice water, dal water, lassi or plain water. Not fizzy drinks, juice or sweet tea"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            [
+              {
+                "text": "B",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "ORS "
+              },
+              {
+                "text": "75 mL/kg over 4 hours",
+                "bold": true
+              }
+            ],
+            "Clinic. A spoon every 1 to 2 minutes. Vomits? Wait 10 minutes, then go slower. Grade again at 4 hours"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            [
+              {
+                "text": "C",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Ringer lactate "
+              },
+              {
+                "text": "100 mL/kg IV",
+                "bold": true
+              }
+            ],
+            "Start at once. See the next table"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-age-planc",
+      "caption": "Plan C: Ringer lactate, or normal saline if there is none",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "First 30 mL/kg",
+        "Then 70 mL/kg",
+        "Total time"
+      ],
+      "rows": [
+        {
+          "id": "r-inf",
+          "cells": [
+            "Under 1 year",
+            [
+              {
+                "text": "Over "
+              },
+              {
+                "text": "1 hour",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Over "
+              },
+              {
+                "text": "5 hours",
+                "bold": true
+              }
+            ],
+            "6 hours"
+          ]
+        },
+        {
+          "id": "r-child",
+          "cells": [
+            "1 year and over",
+            [
+              {
+                "text": "Over "
+              },
+              {
+                "text": "30 minutes",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Over "
+              },
+              {
+                "text": "2 and a half hours",
+                "bold": true
+              }
+            ],
+            "3 hours"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-age-steps",
+      "title": "Severe dehydration: the first hours",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Lethargic, cannot drink, very slow pinch. Is the child severely malnourished?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Do not use plan C. Follow the SAM plan"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Can you get a vein or a bone needle now?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-n3"
+            },
+            {
+              "label": "No",
+              "outcome": "ORS by stomach tube, 20 mL/kg an hour for 6 hours, while you send the child to a place that can"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Give the first 30 mL/kg. Is the wrist pulse strong now?",
+          "branches": [
+            {
+              "label": "Still very weak",
+              "outcome": "Repeat the first 30 mL/kg once, and look for sepsis or another cause of shock"
+            },
+            {
+              "label": "Strong",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Give 70 mL/kg, checking every 15 to 30 minutes. Start ORS 5 mL/kg an hour as soon as the child can drink. Grade again at 6 hours (infant) or 3 hours (child)",
+          "branches": [
+            {
+              "label": "No signs",
+              "outcome": "Plan A, and watch for 6 hours more"
+            },
+            {
+              "label": "Some signs",
+              "outcome": "Plan B"
+            },
+            {
+              "label": "Still severe",
+              "outcome": "Repeat plan C, and look for another cause"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-age-sodium",
+      "caption": "When the sodium is abnormal",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Do",
+        "Rate"
+      ],
+      "rows": [
+        {
+          "id": "r-hyper",
+          "cells": [
+            [
+              {
+                "text": "Above 150 mmol/L",
+                "bold": true
+              },
+              {
+                "text": ": doughy skin, jittery, high cry"
+              }
+            ],
+            [
+              {
+                "text": "Restore the pulse first with isotonic fluid. ORS if awake. If IV, normal saline with 5% dextrose, deficit spread over "
+              },
+              {
+                "text": "48 hours",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Fall no faster than "
+              },
+              {
+                "text": "0.5 mmol/L an hour",
+                "bold": true
+              },
+              {
+                "text": ", 10 to 12 a day. A fit during treatment means too fast"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hypo",
+          "cells": [
+            [
+              {
+                "text": "Low, with a fit or drowsiness",
+                "bold": true
+              },
+              {
+                "text": ", often below 125"
+              }
+            ],
+            [
+              {
+                "text": "3% saline 2 mL/kg",
+                "bold": true
+              },
+              {
+                "text": " (at most 100 mL) over 10 minutes; repeat up to twice if still fitting"
+              }
+            ],
+            "Then rise no faster than 8 to 10 mmol/L a day. Low but well: isotonic fluid or ORS, no 3% saline"
+          ]
+        },
+        {
+          "id": "r-k",
+          "cells": [
+            "Potassium low: floppy, swollen belly, no bowel sounds",
+            [
+              {
+                "text": "Potassium chloride 20 mmol/L in the drip "
+              },
+              {
+                "text": "once urine passes",
+                "bold": true
+              },
+              {
+                "text": "; 40 at most in a small vein"
+              }
+            ],
+            "Weak or ECG change: see \"Fluids and electrolytes\". Check again at 6 hours"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-age-planc",
+      "questionId": "q-age-planc"
+    },
+    {
+      "type": "trap",
+      "id": "b-age-drip",
+      "title": "Where people go wrong: a drip because he vomits",
+      "content": [
+        {
+          "text": "Vomiting does not rule out ORS. Small sips every minute stay down better than a cupful. If vomiting blocks it, one dose of "
+        },
+        {
+          "text": "ondansetron 0.15 mg/kg by mouth, at most 8 mg",
+          "bold": true
+        },
+        {
+          "text": ", lowers the need for a drip. A stomach tube comes next, and a vein after that."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-age-high",
+      "questionId": "q-age-high"
+    },
+    {
+      "type": "heading",
+      "id": "h-age-more",
+      "level": 1,
+      "text": "Zinc, food, and the few who need an antibiotic",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-age-zinc",
+      "caption": "Zinc: which dose?",
+      "rowHeaders": true,
+      "columns": [
+        "Source",
+        "Dose",
+        "For how long"
+      ],
+      "rows": [
+        {
+          "id": "r-ind",
+          "cells": [
+            [
+              {
+                "text": "India (MoHFW, IAP)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "20 mg a day",
+                "bold": true
+              },
+              {
+                "text": "; 10 mg a day at 2 to 6 months"
+              }
+            ],
+            "14 days, even after the stool settles"
+          ]
+        },
+        {
+          "id": "r-who",
+          "cells": [
+            "WHO 2024",
+            "5 mg a day is suggested, since it works as well with less vomiting",
+            "Up to 14 days"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-age-zincwhy",
+      "content": "After 6 months of age zinc shortens the illness by about half a day. It also lowers the risk of another in the next 2 to 3 months. Under 6 months trials show no shorter illness, but the Indian programme still gives it. Use the national dose, since the tablets are 20 mg and the programme supplies them. If a child vomits it each time, a smaller dose is reasonable and has WHO support."
+    },
+    {
+      "type": "list",
+      "id": "b-age-eat",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Keep "
+            },
+            {
+              "text": "breastfeeding",
+              "bold": true
+            },
+            {
+              "text": " throughout."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Give the normal diet as soon as the child is no longer dry, within 4 hours. Khichdi, curd, banana, egg."
+        },
+        {
+          "id": "i-c",
+          "text": "No diluted milk, and no lactose-free formula as a routine. Try it if watery, sour stools with a red bottom last beyond 7 to 10 days."
+        },
+        {
+          "id": "i-d",
+          "text": "One extra meal a day for 2 weeks."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-age-zincq",
+      "questionId": "q-age-zincq"
+    },
+    {
+      "type": "table",
+      "id": "b-age-abx",
+      "caption": "Antibiotics: who, and which",
+      "rowHeaders": true,
+      "columns": [
+        "Illness",
+        "First choice",
+        "Other"
+      ],
+      "rows": [
+        {
+          "id": "r-none",
+          "cells": [
+            [
+              {
+                "text": "Watery diarrhoea",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "None",
+                "bold": true
+              }
+            ],
+            "WHO 2024: no routine antibiotic, no probiotic. Consider one in severe malnutrition, weak immunity or a sick baby under 3 months"
+          ]
+        },
+        {
+          "id": "r-dys",
+          "cells": [
+            [
+              {
+                "text": "Dysentery",
+                "bold": true
+              }
+            ],
+            "Cefixime 8 mg/kg once a day (at most 400 mg) for 3 days; if ill or in hospital, ceftriaxone 50 to 100 mg/kg/day IV (at most 2 g) for 3 days",
+            "Azithromycin 12 mg/kg on day 1 (at most 500 mg), then 6 mg/kg/day (at most 250 mg) for 3 days. WHO first choice, only where Shigella is still sensitive: ciprofloxacin 15 mg/kg (at most 500 mg) twice a day for 3 days"
+          ]
+        },
+        {
+          "id": "r-chol",
+          "cells": [
+            [
+              {
+                "text": "Cholera",
+                "bold": true
+              },
+              {
+                "text": " with severe dehydration"
+              }
+            ],
+            [
+              {
+                "text": "Azithromycin "
+              },
+              {
+                "text": "20 mg/kg once",
+                "bold": true
+              },
+              {
+                "text": ", at most 1 g"
+              }
+            ],
+            "Doxycycline 2 to 4 mg/kg once, at most 300 mg"
+          ]
+        },
+        {
+          "id": "r-amo",
+          "cells": [
+            "Amoebic dysentery: trophozoites with red cells inside",
+            "Metronidazole 10 mg/kg/dose (at most 750 mg) three times a day: 5 days (IAP), 7 to 10 in many guides. Then a drug for the cysts",
+            "Rare in young children"
+          ]
+        },
+        {
+          "id": "r-gia",
+          "cells": [
+            "Giardia, with lasting symptoms",
+            "Tinidazole 50 mg/kg once, at most 2 g; from 3 years",
+            "Metronidazole 5 mg/kg/dose (at most 250 mg) three times a day, 5 to 7 days"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-age-stop",
+      "title": "Where people go wrong: anti-diarrhoeal medicines",
+      "content": [
+        {
+          "text": "Loperamide and diphenoxylate are not for children.",
+          "bold": true
+        },
+        {
+          "text": " They can cause ileus, drowsiness and stopped breathing. Combination syrups of an antibiotic with metronidazole have no place. The stool may stay loose for 5 to 7 days: tell the parents so on day 1."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-age-abx",
+      "questionId": "q-age-abx"
+    },
+    {
+      "type": "case",
+      "id": "b-age-hus",
+      "title": "Better, then pale",
+      "presentation": "A 2-year-old's bloody diarrhoea is settling on day 6. Now she is pale and puffy, and has passed little urine since morning.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What do you fear?",
+          "reveal": "Haemolytic uraemic syndrome: anaemia with broken red cells, low platelets and kidney injury. It follows Shigella dysenteriae or Shiga toxin E. coli."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "Which tests now?",
+          "reveal": "Blood count and smear, creatinine, potassium, urine."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What must you avoid?",
+          "reveal": "More boluses to \"bring the urine\", and platelets unless she is bleeding. Send her where dialysis is possible."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-age-after",
+      "level": 1,
+      "text": "Send home safely, and prevent the next one",
+      "minutes": 4
+    },
+    {
+      "type": "list",
+      "id": "b-age-return",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Blood in the stool"
+        },
+        {
+          "id": "i-b",
+          "text": "Drinking poorly, or repeated vomiting"
+        },
+        {
+          "id": "i-c",
+          "text": "Drowsiness, a fit, or fast breathing"
+        },
+        {
+          "id": "i-d",
+          "text": "No urine for 6 hours"
+        },
+        {
+          "id": "i-e",
+          "text": "Fever that starts or stays; no better in 3 days"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-age-mix",
+      "content": [
+        {
+          "text": "Show the mixing, then watch it done.",
+          "bold": true
+        },
+        {
+          "text": " One WHO packet goes in "
+        },
+        {
+          "text": "1 litre",
+          "bold": true
+        },
+        {
+          "text": " of clean water, stirred, used within 24 hours. Small packets need 200 mL: read the packet. No packet? 6 level teaspoons of sugar and half a level teaspoon of salt in 1 litre. Too little water gives high sodium, and too much does not work."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-age-prevent",
+      "content": [
+        {
+          "text": "Prevention has a short list with strong effect: "
+        },
+        {
+          "text": "only breast milk for 6 months, rotavirus vaccine, measles vaccine, hand washing with soap before food and after the toilet, safe stored water, and a toilet",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-age-home",
+      "questionId": "q-age-home"
+    },
+    {
+      "type": "india",
+      "id": "b-age-india",
+      "content": [
+        {
+          "text": "The yearly national STOP Diarrhoea campaign, run around the monsoon, puts "
+        },
+        {
+          "text": "ORS and zinc",
+          "bold": true
+        },
+        {
+          "text": " in every home with a child under 5 through the ASHA, and sets up ORS corners in health centres. Rotavirus vaccine is free at 6, 10 and 14 weeks. Report suspected cholera to the district surveillance unit the same day."
+        }
+      ],
+      "sources": [
+        "MoHFW: STOP Diarrhoea campaign",
+        "National Immunization Schedule, MoHFW"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-age-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Grade by behaviour and thirst: well, irritable and eager, or lethargic and unable."
+        },
+        {
+          "id": "p-b",
+          "text": "Plan A 10 mL/kg a stool. Plan B 75 mL/kg over 4 hours. Plan C 100 mL/kg: 6 hours under 1 year, 3 hours from 1 year."
+        },
+        {
+          "id": "p-c",
+          "text": "Zinc 20 mg a day for 14 days in India, 10 mg at 2 to 6 months."
+        },
+        {
+          "id": "p-d",
+          "text": "No antibiotic for watery stools. Treat visible blood as Shigella."
+        },
+        {
+          "id": "p-e",
+          "text": "High sodium: correct over 48 hours. Never plan C in severe malnutrition."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-age-grade",
+      "stem": "A 10-month-old has had 9 watery stools. He is irritable, drinks the ORS fast and cries for more. His skin pinch takes about 1 second to go back. Which plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Plan A: ORS at home after each stool"
+        },
+        {
+          "key": "B",
+          "text": "Plan B: ORS 75 mL/kg over 4 hours in the clinic"
+        },
+        {
+          "key": "C",
+          "text": "Plan C: Ringer lactate 100 mL/kg"
+        },
+        {
+          "key": "D",
+          "text": "Nothing by mouth for 4 hours, then feeds"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He drinks well, so home looks safe",
+          "C": "Nine stools sounds like a lot of loss",
+          "D": "Resting the gut was old advice"
+        },
+        "whyRight": "Behaviour and thirst separate the grades best. He has a deficit of roughly 5 to 10%, which the gut can absorb with glucose and sodium together.",
+        "memoryCues": [
+          "Eager drinker is B. Cannot drink is C."
+        ],
+        "allOptions": {
+          "A": "Two signs of some dehydration need watched replacement first",
+          "B": "Irritable, thirsty and a slow pinch mean some dehydration",
+          "C": "He is awake and drinking. IV fluid adds risk with no gain",
+          "D": "It worsens the loss"
+        },
+        "references": [
+          {
+            "source": "WHO: the treatment of diarrhoea, 4th revision (2005)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute watery diarrhoea"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dehydration"
+      ],
+      "teaches": [
+        "b-age-signs",
+        "b-age-kinds"
+      ]
+    },
+    {
+      "id": "q-age-planc",
+      "stem": "An 8-month-old, well nourished, weighs 8 kg. She is lethargic, cannot drink and has a very slow skin pinch. Which order is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ringer lactate 800 mL over 3 hours: 240 mL in 30 minutes, then 560 mL"
+        },
+        {
+          "key": "B",
+          "text": "5% dextrose 800 mL over 6 hours"
+        },
+        {
+          "key": "C",
+          "text": "Normal saline 160 mL over 1 hour, then maintenance"
+        },
+        {
+          "key": "D",
+          "text": "Ringer lactate 800 mL over 6 hours: 240 mL in 1 hour, then 560 mL over 5 hours"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The volume is right, and this is the plan people recall",
+          "B": "Dextrose seems useful for a weak baby",
+          "C": "A 20 mL/kg bolus is habit"
+        },
+        "whyRight": "The deficit is about 100 mL/kg. Under 1 year the rate is halved, since the infant heart and brain tolerate fast shifts poorly.",
+        "memoryCues": [
+          "Infant 1 and 5. Child half and two and a half."
+        ],
+        "allOptions": {
+          "A": "This speed is for children of 1 year and over",
+          "B": "It has no salt, does not fill the circulation, and can cause fatal hyponatraemia",
+          "C": "It leaves most of a 10% deficit unreplaced",
+          "D": "30 mL/kg then 70 mL/kg, at the slower speed for an infant"
+        },
+        "references": [
+          {
+            "source": "WHO: the treatment of diarrhoea, 4th revision (2005)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute watery diarrhoea"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dehydration",
+        "plan C"
+      ],
+      "teaches": [
+        "b-age-planc",
+        "b-age-steps"
+      ]
+    },
+    {
+      "id": "q-age-high",
+      "stem": "A 5-month-old given ORS mixed in too little water is jittery, with doughy skin. Sodium is 164 mmol/L. After a bolus his pulse is good. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5% dextrose alone, to bring the sodium to normal by tonight"
+        },
+        {
+          "key": "B",
+          "text": "Stop all fluid, since the salt load caused this"
+        },
+        {
+          "key": "C",
+          "text": "Replace the deficit slowly over 48 hours, checking sodium every 4 to 6 hours"
+        },
+        {
+          "key": "D",
+          "text": "3% saline 2 mL/kg"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He lacks water, and dextrose is water",
+          "B": "It removes the cause",
+          "D": "It is the drug for a sodium emergency"
+        },
+        "whyRight": "Brain cells make extra solute to hold water in high sodium. That takes days to clear. Aim for a fall of no more than 0.5 mmol/L an hour.",
+        "memoryCues": [
+          "Slow up, slow down."
+        ],
+        "allOptions": {
+          "A": "The brain has adapted. A fast fall makes it swell and fit",
+          "B": "He is still dry",
+          "C": "A slow fall lets the brain shed what it stored",
+          "D": "It is for low sodium"
+        },
+        "references": [
+          {
+            "source": "Royal Children's Hospital Melbourne: hypernatraemia guideline"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "hypernatraemia"
+      ],
+      "teaches": [
+        "b-age-sodium",
+        "b-age-mislead"
+      ]
+    },
+    {
+      "id": "q-age-zincq",
+      "stem": "A 4-month-old breastfed boy with watery stools has no dehydration. In the Indian programme, what zinc does he get?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None, because zinc starts at 6 months"
+        },
+        {
+          "key": "B",
+          "text": "10 mg a day for 14 days"
+        },
+        {
+          "key": "C",
+          "text": "20 mg a day until the stools settle"
+        },
+        {
+          "key": "D",
+          "text": "20 mg once"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Many tables start at 6 months",
+          "C": "20 mg is the dose people remember",
+          "D": "One dose is easy to give"
+        },
+        "whyRight": "From 2 to 6 months the programme dose is 10 mg a day. The course is 14 days, even when the stools settle sooner.",
+        "memoryCues": [
+          "Half a tablet under half a year."
+        ],
+        "allOptions": {
+          "A": "The programme gives it from 2 months, at half the dose",
+          "B": "Half a 20 mg tablet, dissolved in breast milk",
+          "C": "That is from 6 months, and the course is 14 days even when he is well",
+          "D": "Zinc needs a full course to refill the gut and prevent the next illness"
+        },
+        "references": [
+          {
+            "source": "MoHFW: STOP Diarrhoea campaign"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute watery diarrhoea"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "zinc"
+      ],
+      "teaches": [
+        "b-age-zinc",
+        "b-age-zincwhy"
+      ]
+    },
+    {
+      "id": "q-age-abx",
+      "stem": "A 3-year-old has had fever, cramps and small stools with blood and mucus for 2 days. She drinks well and is not dehydrated. What treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral cefixime, ORS after each stool, zinc and normal food"
+        },
+        {
+          "key": "B",
+          "text": "Metronidazole"
+        },
+        {
+          "key": "C",
+          "text": "ORS and zinc alone"
+        },
+        {
+          "key": "D",
+          "text": "Loperamide with ORS"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Blood and mucus are often called amoebic",
+          "C": "Most diarrhoea needs no antibiotic",
+          "D": "It would ease the cramps"
+        },
+        "whyRight": "Shigella leads in bloody diarrhoea in young children. See her again at 48 hours: change the drug if there is no less blood or fever.",
+        "memoryCues": [
+          "Blood means Shigella until the microscope says otherwise."
+        ],
+        "allOptions": {
+          "A": "Visible blood is treated as Shigella",
+          "B": "Amoebae cause few cases at this age. Use it only if trophozoites with red cells are seen",
+          "C": "Bloody diarrhoea is the exception. Treatment shortens it and prevents complications",
+          "D": "It can cause paralytic ileus and worsens invasive infection in children"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute dysentery"
+          },
+          {
+            "source": "WHO: the treatment of diarrhoea, 4th revision (2005)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "antibiotics",
+        "dysentery"
+      ],
+      "teaches": [
+        "b-age-abx",
+        "b-age-eat"
+      ]
+    },
+    {
+      "id": "q-age-home",
+      "stem": "A father has given his son ORS made by \"one spoon from the packet in each glass\" for two days. What is the best advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "That is fine, as the ratio is roughly right"
+        },
+        {
+          "key": "B",
+          "text": "Add sugar to improve the taste"
+        },
+        {
+          "key": "C",
+          "text": "Mix the whole packet in the full amount of water on its label, and throw it away after 24 hours"
+        },
+        {
+          "key": "D",
+          "text": "Boil the ORS once it is mixed"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Small batches seem less wasteful",
+          "B": "Children do refuse the salty taste",
+          "D": "Boiling makes water safe"
+        },
+        "whyRight": "ORS works at one strength. A strong mix can cause hypernatraemia, and a weak one hyponatraemia.",
+        "memoryCues": [
+          "Whole packet, whole litre, one day."
+        ],
+        "allOptions": {
+          "A": "The salts settle and spoons vary, so every glass differs",
+          "B": "Extra sugar draws water into the gut and worsens diarrhoea",
+          "C": "Only the whole packet gives the right strength",
+          "D": "Boil and cool the water first. Boiling the solution concentrates it"
+        },
+        "references": [
+          {
+            "source": "MoHFW: STOP Diarrhoea campaign"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ORS",
+        "counselling"
+      ],
+      "teaches": [
+        "b-age-mix",
+        "b-age-return"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-age-1",
+      "front": "Two signs that mean severe dehydration?",
+      "back": "Any two of: lethargic, drinks poorly, sunken eyes, pinch back in 2 seconds or more.",
+      "sourceBlockId": "b-age-signs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-age-2",
+      "front": "Sodium, glucose and osmolarity of low-osmolarity ORS?",
+      "back": "75, 75 and 245.",
+      "sourceBlockId": "b-age-ors",
+      "kind": "manual"
+    },
+    {
+      "id": "c-age-3",
+      "front": "Plan B?",
+      "back": "ORS 75 mL/kg over 4 hours, then grade again.",
+      "sourceBlockId": "b-age-plans",
+      "kind": "manual"
+    },
+    {
+      "id": "c-age-4",
+      "front": "Plan C under 1 year?",
+      "back": "Ringer lactate 30 mL/kg in 1 hour, then 70 mL/kg in 5 hours.",
+      "sourceBlockId": "b-age-planc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-age-5",
+      "front": "Plan C from 1 year?",
+      "back": "30 mL/kg in 30 minutes, then 70 mL/kg in 2 and a half hours.",
+      "sourceBlockId": "b-age-planc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-age-6",
+      "front": "No vein, and no way to refer quickly?",
+      "back": "ORS by stomach tube, 20 mL/kg an hour for 6 hours.",
+      "sourceBlockId": "b-age-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-age-7",
+      "front": "Safe fall of sodium in hypernatraemia?",
+      "back": "At most 0.5 mmol/L an hour, 10 to 12 a day.",
+      "sourceBlockId": "b-age-sodium",
+      "kind": "manual"
+    },
+    {
+      "id": "c-age-8",
+      "front": "Zinc in the Indian programme?",
+      "back": "20 mg a day for 14 days; 10 mg at 2 to 6 months.",
+      "sourceBlockId": "b-age-zinc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-age-9",
+      "front": "Antibiotic for bloody diarrhoea at home?",
+      "back": "Cefixime 8 mg/kg once a day, at most 400 mg, for 3 days.",
+      "sourceBlockId": "b-age-abx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-age-10",
+      "front": "Single-dose treatment for cholera in a child?",
+      "back": "Azithromycin 20 mg/kg, at most 1 g.",
+      "sourceBlockId": "b-age-abx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-age-11",
+      "front": "Pale child with little urine after bloody diarrhoea?",
+      "back": "Haemolytic uraemic syndrome.",
+      "sourceBlockId": "b-age-hus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-age-12",
+      "front": "Home mix when there is no packet?",
+      "back": "6 level teaspoons of sugar and half a level teaspoon of salt in 1 litre.",
+      "sourceBlockId": "b-age-mix",
+      "kind": "manual"
+    },
+    {
+      "id": "c-age-13",
+      "front": "Two vaccines that lower deaths from diarrhoea?",
+      "back": "Rotavirus and measles.",
+      "sourceBlockId": "b-age-prevent",
+      "kind": "manual"
+    }
+  ]
+}

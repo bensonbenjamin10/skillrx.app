@@ -15,4 +15,6 @@ export const REVIEWED_CONTENTS: Readonly<Record<string, string>> = {
   'bailey-love-28e': 'd44fb8cf4f5cf503a3e39858488dc433d08539a9706e956d684828a797edaab2',
   'williams-obstetrics-26e': 'ee342edf78d121e4b535e4570590b8c02ca686823787a1390f7a7f4aa1413042',
   'williams-gynecology-4e': 'f0a0335bd89c7b5fe654a0f89c930ec4f46136f3d1431647e7f466e49f418f64',
+  /** Paediatrics: the chapter list from the publisher's page, pages not verified. */
+  'nelson-pediatrics-22e': 'c5a06a31c70c5e814a898b0a6e6c4e553678d825f8c4f25bbd52c9545cff64eb',
 };

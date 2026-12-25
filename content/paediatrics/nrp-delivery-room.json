@@ -1,0 +1,1377 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "nrp-delivery-room",
+    "title": "The baby who does not cry: delivery room care and birth asphyxia",
+    "chapter": 123,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Neonatal resuscitation",
+      "NRP",
+      "NSSK",
+      "Birth asphyxia",
+      "HIE",
+      "Hypoxic ischaemic encephalopathy",
+      "Therapeutic hypothermia",
+      "Apgar score",
+      "Meconium stained liquor",
+      "Golden minute",
+      "MR SOPA",
+      "Delayed cord clamping"
+    ],
+    "alsoCovers": [
+      124
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "AHA and AAP: neonatal resuscitation guidelines (2025)",
+      "IAP Standard Treatment Guidelines 2022: neonatal resuscitation",
+      "ICMR standard treatment workflow: post-asphyxial management of neonates",
+      "MoHFW: Navjaat Shishu Suraksha Karyakram (NSSK)",
+      "WHO: essential newborn care"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "reviewModel": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30"
+  },
+  "warmup": [
+    "q-nrp-first",
+    "q-nrp-hr"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-nrp-before",
+      "level": 1,
+      "text": "Before the birth",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-nrp-why",
+      "content": [
+        {
+          "text": "About 9 in 10 babies need only warmth and their mother. Up to 1 in 10 needs help to start breathing, and only a few in 1,000 need compressions or drugs. At birth the lungs must swap fluid for air. If they do not fill, the vessels in them stay shut, and the heart slows from lack of oxygen. So the newborn's slow heart is a "
+        },
+        {
+          "text": "breathing problem",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "ventilation is the treatment",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nrp-ask",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "What is the "
+            },
+            {
+              "text": "gestation",
+              "bold": true
+            },
+            {
+              "text": "?"
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Is the "
+            },
+            {
+              "text": "liquor clear",
+              "bold": true
+            },
+            {
+              "text": "?"
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Any "
+            },
+            {
+              "text": "risk factors",
+              "bold": true
+            },
+            {
+              "text": " in the mother or baby?"
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "What is the plan for the "
+            },
+            {
+              "text": "cord",
+              "bold": true
+            },
+            {
+              "text": "?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nrp-cord",
+      "content": [
+        {
+          "text": "Leave the cord for at least 60 seconds",
+          "bold": true
+        },
+        {
+          "text": " if the baby is breathing or crying, term or preterm, lying on the mother. It adds iron, and in preterm babies it lowers deaths. A baby who needs help at once should have the cord cut and move to the warmer. Milking an intact cord is a fallback only from 28 to 36 weeks: "
+        },
+        {
+          "text": "never below 28 weeks",
+          "bold": true
+        },
+        {
+          "text": ", where it is linked to brain bleeding."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nrp-kit",
+      "caption": "Check it before each birth",
+      "rowHeaders": true,
+      "columns": [
+        "Need",
+        "Have ready"
+      ],
+      "rows": [
+        {
+          "id": "r-warm",
+          "cells": [
+            "Warm",
+            "Room at 25 to 28 C, radiant warmer on, dry towels, cap, plastic bag for under 32 weeks"
+          ]
+        },
+        {
+          "id": "r-clear",
+          "cells": [
+            "Clear",
+            "Bulb syringe or suction at 80 to 100 mmHg"
+          ]
+        },
+        {
+          "id": "r-breathe",
+          "cells": [
+            "Breathe",
+            "Self-inflating bag, masks of sizes 0 and 1, oxygen blender, pulse oximeter"
+          ]
+        },
+        {
+          "id": "r-tube",
+          "cells": [
+            "Tube",
+            "Laryngoscope blades 1, 0 and 00; tubes 2.5, 3.0, 3.5; laryngeal mask size 1"
+          ]
+        },
+        {
+          "id": "r-drug",
+          "cells": [
+            "Drug",
+            "Adrenaline 1 in 10,000, normal saline, umbilical catheter"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nrp-cordq",
+      "questionId": "q-nrp-cordq"
+    },
+    {
+      "type": "heading",
+      "id": "h-nrp-minute",
+      "level": 1,
+      "text": "The first minute",
+      "minutes": 9
+    },
+    {
+      "type": "algorithm",
+      "id": "b-nrp-algo",
+      "title": "From birth to effective breaths",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Term? Good tone? Breathing or crying?",
+          "branches": [
+            {
+              "label": "Yes to all",
+              "outcome": "Skin to skin on the mother, dry, cover, watch. Clamp the cord after 60 seconds"
+            },
+            {
+              "label": "No to any",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Warmer: dry (under 32 weeks, plastic bag without drying), remove wet cloth, position the head, clear the mouth then nose only if blocked, rub the back",
+          "branches": [
+            {
+              "label": "Breathing, heart rate 100 or more",
+              "outcome": "Routine care. If blue or struggling: oximeter, CPAP"
+            },
+            {
+              "label": "Gasping, not breathing, or heart rate below 100",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Ventilate by 60 seconds: 30 to 60 breaths a minute. Check heart rate after 15 seconds",
+          "branches": [
+            {
+              "label": "Rising",
+              "outcome": "Go on until it is above 100 and the baby breathes"
+            },
+            {
+              "label": "Not rising, chest moving",
+              "outcome": "Go on for 15 seconds more, then check again"
+            },
+            {
+              "label": "Not rising, chest not moving",
+              "outcome": "Correct the ventilation (MR SOPA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nrp-ppv",
+      "caption": "Ventilation settings",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Start with"
+      ],
+      "rows": [
+        {
+          "id": "r-rate",
+          "cells": [
+            "Rate",
+            "30 to 60 a minute; \"breathe, two, three\""
+          ]
+        },
+        {
+          "id": "r-press",
+          "cells": [
+            "Pressure",
+            [
+              {
+                "text": "20 to 30 cmH2O",
+                "bold": true
+              },
+              {
+                "text": "; PEEP 5 if the device gives it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o35",
+          "cells": [
+            "Oxygen, 35 weeks or more",
+            [
+              {
+                "text": "21%",
+                "bold": true
+              },
+              {
+                "text": " (room air)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o32",
+          "cells": [
+            "Oxygen, 32 to 34 weeks",
+            "21 to 30%"
+          ]
+        },
+        {
+          "id": "r-o28",
+          "cells": [
+            "Oxygen, under 32 weeks",
+            "IAP 2022: 21 to 30%. AHA 2025 accepts 30 to 100%. Guide by oximeter"
+          ]
+        },
+        {
+          "id": "r-comp",
+          "cells": [
+            "Oxygen, once compressions start",
+            "100%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-nrp-sopa",
+      "mnemonic": "MR SOPA",
+      "expansion": [
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": "ask: reseal. "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "eposition the head. "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "uction mouth and nose. "
+        },
+        {
+          "text": "O",
+          "bold": true
+        },
+        {
+          "text": "pen the mouth. "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "ressure up, by 5 to 10 at a time, to 40 at term. "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "irway: laryngeal mask or tube"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nrp-first",
+      "questionId": "q-nrp-first"
+    },
+    {
+      "type": "trap",
+      "id": "b-nrp-mec",
+      "title": "Where people go wrong: suction for meconium",
+      "content": [
+        {
+          "text": "A limp baby born through meconium is "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " intubated for routine suction, and an active one is not suctioned at all. Trials found no gain, and suction delays the first breath. Do the first steps, then ventilate. Suck out the trachea only if it is blocked and the chest will not move."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nrp-spo2",
+      "caption": "Oxygen saturation, right hand",
+      "rowHeaders": true,
+      "columns": [
+        "Minutes from birth",
+        "Target"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "1",
+            "60 to 65%"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "2",
+            "65 to 70%"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "3",
+            "70 to 75%"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "4",
+            "75 to 80%"
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            "5",
+            "80 to 85%"
+          ]
+        },
+        {
+          "id": "r-f",
+          "cells": [
+            "10",
+            "85 to 95%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nrp-mecq",
+      "questionId": "q-nrp-mecq"
+    },
+    {
+      "type": "heading",
+      "id": "h-nrp-more",
+      "level": 1,
+      "text": "When the heart stays slow",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-nrp-steps",
+      "caption": "After 30 seconds of ventilation that moves the chest",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-tube",
+          "cells": [
+            "Secure the airway",
+            [
+              {
+                "text": "Tube or laryngeal mask "
+              },
+              {
+                "text": "before",
+                "bold": true
+              },
+              {
+                "text": " compressions. Lip mark = weight in kg + 6 cm. Confirm with a carbon dioxide detector"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cc",
+          "cells": [
+            [
+              {
+                "text": "Compressions, if the rate is below 60",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Two thumbs, lower third of the sternum, one third of the depth. "
+              },
+              {
+                "text": "3 compressions to 1 breath",
+                "bold": true
+              },
+              {
+                "text": ": 90 and 30 a minute. Oxygen 100%. Check after 60 seconds"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-adr",
+          "cells": [
+            [
+              {
+                "text": "Adrenaline, if still below 60",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "1 in 10,000 (0.1 mg/mL). By umbilical vein or bone needle: "
+              },
+              {
+                "text": "0.1 to 0.3 mL/kg",
+                "bold": true
+              },
+              {
+                "text": " (0.01 to 0.03 mg/kg), then 3 mL saline. By tube while you get a vein: 0.5 to 1 mL/kg. Repeat every 3 to 5 minutes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vol",
+          "cells": [
+            [
+              {
+                "text": "Volume, if blood loss is likely",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Pale, weak pulse, no response: normal saline or O-negative blood "
+              },
+              {
+                "text": "10 mL/kg over 5 to 10 minutes",
+                "bold": true
+              },
+              {
+                "text": " by the vein"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-look",
+          "cells": [
+            "Still no response",
+            "Look for pneumothorax, a displaced tube, diaphragmatic hernia"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nrp-tube",
+      "content": [
+        {
+          "text": "A flat, sunken belly with breathing distress and bowel sounds in the chest is a "
+        },
+        {
+          "text": "diaphragmatic hernia",
+          "bold": true
+        },
+        {
+          "text": ". Do not use bag and mask, which fills the bowel with gas. Intubate at once and pass a wide stomach tube."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nrp-hr",
+      "questionId": "q-nrp-hr"
+    },
+    {
+      "type": "text",
+      "id": "b-nrp-stop",
+      "content": [
+        {
+          "text": "If there has been "
+        },
+        {
+          "text": "no heart rate at all by about 20 minutes",
+          "bold": true
+        },
+        {
+          "text": " with every step done well, talk with the team and the family about stopping. It is not a fixed cut-off: gestation, the place, and whether cooling is available all count."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nrp-hie",
+      "level": 1,
+      "text": "Afterwards: the brain that went short",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-nrp-hiewhat",
+      "content": [
+        {
+          "text": "Hypoxic-ischaemic encephalopathy",
+          "bold": true
+        },
+        {
+          "text": " is altered behaviour in the first days, in a baby of 35 weeks or more, after a proven lack of oxygen around birth. A low Apgar score alone is not enough. The injury has two waves. Energy fails at birth, recovers, then fails again "
+        },
+        {
+          "text": "6 to 72 hours",
+          "bold": true
+        },
+        {
+          "text": " later. Treatment works in the gap between."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nrp-sarnat",
+      "caption": "How severe? (Sarnat)",
+      "rowHeaders": true,
+      "columns": [
+        "Sign",
+        "Mild",
+        "Moderate",
+        "Severe"
+      ],
+      "rows": [
+        {
+          "id": "r-loc",
+          "cells": [
+            "Alertness",
+            "Over-alert, jittery",
+            "Lethargic",
+            "Unrousable"
+          ]
+        },
+        {
+          "id": "r-tone",
+          "cells": [
+            "Tone",
+            "Normal or raised",
+            [
+              {
+                "text": "Floppy",
+                "bold": true
+              }
+            ],
+            "Flaccid"
+          ]
+        },
+        {
+          "id": "r-suck",
+          "cells": [
+            "Suck, Moro",
+            "Weak suck, strong Moro",
+            "Weak or incomplete",
+            "Absent"
+          ]
+        },
+        {
+          "id": "r-pup",
+          "cells": [
+            "Pupils",
+            "Wide",
+            "Small",
+            "Uneven or fixed"
+          ]
+        },
+        {
+          "id": "r-fit",
+          "cells": [
+            "Fits",
+            "None",
+            [
+              {
+                "text": "Common",
+                "bold": true
+              }
+            ],
+            "Uncommon; EEG flat"
+          ]
+        },
+        {
+          "id": "r-out",
+          "cells": [
+            "Outcome",
+            "Good in most",
+            "Without cooling, death or disability in about a third",
+            "Death or disability in most"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nrp-cool",
+      "caption": "Cooling",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "Who",
+            [
+              {
+                "text": "36 weeks or more",
+                "bold": true
+              },
+              {
+                "text": ", under "
+              },
+              {
+                "text": "6 hours",
+                "bold": true
+              },
+              {
+                "text": " old, 1.8 kg or more, with moderate or severe encephalopathy and proof of insult. ICMR asks for all three: pH below 7.0 or base deficit 16 or more in the first hour; Apgar below 5 at 10 minutes or 10 minutes of ventilation; and an acute event such as abruption or cord prolapse"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-how",
+          "cells": [
+            "How",
+            [
+              {
+                "text": "Rectal temperature "
+              },
+              {
+                "text": "33 to 34 C for 72 hours",
+                "bold": true
+              },
+              {
+                "text": " (ICMR; some protocols use 33.5 to 34.5 C). Then rewarm by no more than 0.5 C an hour"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-where",
+          "cells": [
+            "Where",
+            "Only in a unit with level 3 intensive care and a written protocol. See the HELIX warning below"
+          ]
+        },
+        {
+          "id": "r-not",
+          "cells": [
+            "Avoid",
+            "Fever. It is linked with worse brain injury, cooled or not"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nrp-care",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Temperature 36.5 to 37.5 C unless being cooled."
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Glucose",
+              "bold": true
+            },
+            {
+              "text": " early, then every few hours. Aim for 50 to 125 mg/dL. Below 45 with signs: 10% dextrose 2 mL/kg, then an infusion."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": "Saturation 91 to 95%, normal carbon dioxide: overbreathing cuts blood flow to the brain."
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Fits: "
+            },
+            {
+              "text": "phenobarbitone 20 mg/kg IV over 15 minutes",
+              "bold": true
+            },
+            {
+              "text": ". Correct low glucose and calcium first. If fits go on 15 minutes later, a further 10 mg/kg over 10 minutes; watch the breathing."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": "Watch the kidneys, liver, clotting and gut. Feed slowly once stable."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-nrp-transfer",
+      "title": "Two hours old, 60 km away",
+      "presentation": "After a cord prolapse, a term baby of 3.1 kg had an Apgar of 4 at 10 minutes and cord pH of 6.9. At 2 hours he is lethargic and floppy, with a weak suck. The hospital has no cooling.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "Does he qualify?",
+          "reveal": "Yes: 36 weeks or more, under 6 hours, over 1.8 kg, acute event, pH below 7.0, low Apgar at 10 minutes, moderate encephalopathy."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you do in the next 10 minutes?",
+          "reveal": "Call a level 3 centre with a written cooling protocol, and the transport team. Cooling must start by 6 hours. If no such centre is in reach, he still needs intensive care, without cooling."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "How do you move him?",
+          "reveal": "Airway safe, glucose checked, vein in. Turn the warmer off only if the centre asks for it and you can measure rectal temperature all the way. Do not use ice packs on the road: they can overcool him."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nrp-coolq",
+      "questionId": "q-nrp-coolq"
+    },
+    {
+      "type": "india",
+      "id": "b-nrp-india",
+      "content": [
+        {
+          "text": "The HELIX trial (Lancet Global Health 2021) cooled babies in India, Sri Lanka and Bangladesh. It found "
+        },
+        {
+          "text": "no gain in death or disability (50% against 47%), and more deaths (42% against 31%)",
+          "bold": true
+        },
+        {
+          "text": " in the cooled group. Its authors advise against cooling in low-income and middle-income countries. The ICMR workflow still allows it, but only with level 3 intensive care and a written protocol. For every birth attendant, NSSK teaches the first minute: dry, warm, position, stimulate, and bag by one minute."
+        }
+      ],
+      "sources": [
+        "HELIX trial, Lancet Global Health 2021",
+        "ICMR standard treatment workflow: post-asphyxial management of neonates",
+        "MoHFW: Navjaat Shishu Suraksha Karyakram (NSSK)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nrp-apgar",
+      "questionId": "q-nrp-apgar"
+    },
+    {
+      "type": "summary",
+      "id": "b-nrp-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Breathing baby: skin to skin, cord after 60 seconds."
+        },
+        {
+          "id": "p-b",
+          "text": "Not breathing by 60 seconds: ventilate, in room air from 35 weeks."
+        },
+        {
+          "id": "p-c",
+          "text": "Heart rate is the judge. Not rising: MR SOPA."
+        },
+        {
+          "id": "p-d",
+          "text": "Below 60 after good ventilation: compressions 3 to 1, then adrenaline 1 in 10,000, 0.1 to 0.3 mL/kg IV."
+        },
+        {
+          "id": "p-e",
+          "text": "No routine tracheal suction for meconium."
+        },
+        {
+          "id": "p-f",
+          "text": "Cool only at 36 weeks or more, within 6 hours, for 72 hours, in a level 3 unit with a protocol."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-nrp-cordq",
+      "stem": "A baby of 33 weeks cries at birth and has good tone. The mother is stable. When should the cord be clamped?",
+      "options": [
+        {
+          "key": "A",
+          "text": "After at least 60 seconds, with the baby held warm against the mother"
+        },
+        {
+          "key": "B",
+          "text": "At once, so that the baby reaches the warmer"
+        },
+        {
+          "key": "C",
+          "text": "After milking the cord three times"
+        },
+        {
+          "key": "D",
+          "text": "At 60 seconds only if she were term"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Preterm babies cool fast, so speed seems right",
+          "C": "It gives blood quickly",
+          "D": "Many learnt that delay is for term babies"
+        },
+        "whyRight": "Blood from the placenta raises iron and blood pressure. In preterm babies, waiting 60 seconds or more lowers deaths before discharge.",
+        "memoryCues": [
+          "Crying? Count to sixty."
+        ],
+        "allOptions": {
+          "A": "Vigorous preterm babies gain most from the wait",
+          "B": "She can be dried and kept warm on the mother. Early clamping costs her blood",
+          "C": "Waiting is better studied. Milking is a fallback from 28 to 36 weeks",
+          "D": "The gain is larger in preterm babies"
+        },
+        "references": [
+          {
+            "source": "AHA and AAP: neonatal resuscitation guidelines (2025)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: neonatal resuscitation"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cord clamping"
+      ],
+      "teaches": [
+        "b-nrp-cord"
+      ]
+    },
+    {
+      "id": "q-nrp-first",
+      "stem": "A term baby is limp and not breathing. She has been dried, positioned and rubbed. At 50 seconds she is still not breathing, and her heart rate is 80. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Free-flow oxygen by the face"
+        },
+        {
+          "key": "B",
+          "text": "Bag and mask ventilation in room air"
+        },
+        {
+          "key": "C",
+          "text": "Chest compressions"
+        },
+        {
+          "key": "D",
+          "text": "Rub her back for another 30 seconds"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She is blue, so oxygen seems the answer",
+          "C": "A rate of 80 is slow",
+          "D": "It often works in the first seconds"
+        },
+        "whyRight": "Filling the lungs is the one step that restores the heart rate. In term babies room air has fewer deaths than 100% oxygen.",
+        "memoryCues": [
+          "Not breathing at one minute: bag."
+        ],
+        "allOptions": {
+          "A": "Oxygen cannot reach lungs that are not being filled",
+          "B": "She is not breathing and her heart rate is below 100",
+          "C": "Compressions start below 60, after 30 seconds of ventilation that moves the chest",
+          "D": "More rubbing loses time. She has secondary apnoea until proved otherwise"
+        },
+        "references": [
+          {
+            "source": "AHA and AAP: neonatal resuscitation guidelines (2025)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: neonatal resuscitation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "neonatal resuscitation"
+      ],
+      "teaches": [
+        "b-nrp-algo",
+        "b-nrp-ppv"
+      ]
+    },
+    {
+      "id": "q-nrp-mecq",
+      "stem": "A baby is born through thick meconium, limp and not breathing. What do you do after moving him to the warmer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intubate and suction the trachea before anything else"
+        },
+        {
+          "key": "B",
+          "text": "Suction the mouth as the head is born"
+        },
+        {
+          "key": "C",
+          "text": "Wash out the stomach"
+        },
+        {
+          "key": "D",
+          "text": "Dry, position, clear the mouth and nose if blocked, and ventilate if he is not breathing"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "This was the rule for years",
+          "B": "Clearing it before the first breath seems logical",
+          "C": "Swallowed meconium may be vomited"
+        },
+        "whyRight": "Meconium aspiration mostly happens before birth. What you can still change is the time to the first breath.",
+        "memoryCues": [
+          "Meconium changes who comes to the birth, not what you do first."
+        ],
+        "allOptions": {
+          "A": "It was dropped, since it delays breathing with no benefit",
+          "B": "Large trials showed no benefit",
+          "C": "It has no place in the first minute",
+          "D": "The same first steps as for any other baby"
+        },
+        "references": [
+          {
+            "source": "AHA and AAP: neonatal resuscitation guidelines (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "meconium"
+      ],
+      "teaches": [
+        "b-nrp-mec",
+        "b-nrp-algo"
+      ]
+    },
+    {
+      "id": "q-nrp-hr",
+      "stem": "A 3 kg baby has had 60 seconds of good ventilation by tube with the chest moving, then 60 seconds of compressions with 100% oxygen. The heart rate is 50. The umbilical vein is ready. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adrenaline 1 in 1,000, 0.3 mL IV"
+        },
+        {
+          "key": "B",
+          "text": "Sodium bicarbonate"
+        },
+        {
+          "key": "C",
+          "text": "Adrenaline 1 in 10,000, 0.6 mL IV, then 3 mL of saline"
+        },
+        {
+          "key": "D",
+          "text": "Stop, as the outlook is poor"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "0.3 mL looks right for 3 kg",
+          "B": "Acidosis slows the heart",
+          "D": "A slow rate for minutes is worrying"
+        },
+        "whyRight": "Adrenaline tightens the vessels and restores flow to the coronary arteries. The vein is better than the tube, which gives uncertain absorption.",
+        "memoryCues": [
+          "Newborn adrenaline: 1 in 10,000, a fifth of a mL for each kg."
+        ],
+        "allOptions": {
+          "A": "That is 0.1 mg/kg, over three times the largest IV dose. Newborns need 1 in 10,000",
+          "B": "It has not been shown to help here and can harm",
+          "C": "0.2 mL/kg, within the range of 0.1 to 0.3",
+          "D": "Stopping is discussed at around 20 minutes with no heart rate"
+        },
+        "references": [
+          {
+            "source": "AHA and AAP: neonatal resuscitation guidelines (2025)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: neonatal resuscitation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "compressions",
+        "adrenaline"
+      ],
+      "teaches": [
+        "b-nrp-steps",
+        "b-nrp-ppv"
+      ]
+    },
+    {
+      "id": "q-nrp-coolq",
+      "stem": "Your unit has level 3 intensive care and a written cooling protocol. Which baby meets the criteria for cooling now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "38 weeks, 3 kg, 4 hours old, born after abruption, cord pH 6.95, ventilated for 12 minutes, now lethargic with low tone and one seizure"
+        },
+        {
+          "key": "B",
+          "text": "33 weeks, 2 hours old, cord pH 6.9, floppy"
+        },
+        {
+          "key": "C",
+          "text": "39 weeks, 3 hours old, Apgar 3 at 1 minute, now alert and feeding"
+        },
+        {
+          "key": "D",
+          "text": "40 weeks, 20 hours old, severe encephalopathy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The insult is clear",
+          "C": "A low Apgar score alarms everyone",
+          "D": "He is the sickest"
+        },
+        "whyRight": "In trials from high-income countries, cooling within 6 hours reduced death or disability in moderate and severe encephalopathy. About 7 babies are treated for one more to survive without major disability.",
+        "memoryCues": [
+          "36 weeks, 6 hours, 72 hours, 33 to 34 degrees."
+        ],
+        "allOptions": {
+          "A": "Moderate encephalopathy, proven insult, inside 6 hours",
+          "B": "Cooling has shown no benefit and may harm under 36 weeks",
+          "C": "She has no encephalopathy",
+          "D": "The window has passed. Later cooling is not proven"
+        },
+        "references": [
+          {
+            "source": "AHA and AAP: neonatal resuscitation guidelines (2025)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "HIE",
+        "cooling"
+      ],
+      "teaches": [
+        "b-nrp-cool",
+        "b-nrp-sarnat"
+      ]
+    },
+    {
+      "id": "q-nrp-apgar",
+      "stem": "A baby had an Apgar score of 3 at 1 minute and 8 at 5 minutes. The family asks if his brain is damaged. What do you say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, a score of 3 means asphyxia"
+        },
+        {
+          "key": "B",
+          "text": "The early score does not predict it. He recovered well, and we will watch how he behaves and feeds"
+        },
+        {
+          "key": "C",
+          "text": "He needs an MRI today"
+        },
+        {
+          "key": "D",
+          "text": "He needs cooling as a precaution"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Three is a low score",
+          "C": "A scan feels like proof",
+          "D": "Early action sounds wise"
+        },
+        "whyRight": "Resuscitation starts before the first Apgar score. A score that stays at 5 or below at 10 minutes matters far more.",
+        "memoryCues": [
+          "One minute looks back. Ten minutes looks forward."
+        ],
+        "allOptions": {
+          "A": "The 1-minute score tells you how he was, not how he will be",
+          "B": "A score of 7 or more at 5 minutes is reassuring",
+          "C": "He has no encephalopathy, so it would not help",
+          "D": "Cooling is for encephalopathy, and it has risks"
+        },
+        "references": [
+          {
+            "source": "AHA and AAP: neonatal resuscitation guidelines (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "Apgar score"
+      ],
+      "teaches": [
+        "b-nrp-hiewhat",
+        "b-nrp-ask"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-nrp-1",
+      "front": "How long to wait before clamping the cord of a breathing baby?",
+      "back": "At least 60 seconds, term or preterm.",
+      "sourceBlockId": "b-nrp-cord",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrp-2",
+      "front": "Cord milking below 28 weeks?",
+      "back": "Never. It is linked to brain bleeding.",
+      "sourceBlockId": "b-nrp-cord",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrp-3",
+      "front": "Four questions before a birth?",
+      "back": "Gestation, liquor, risk factors, plan for the cord.",
+      "sourceBlockId": "b-nrp-ask",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrp-4",
+      "front": "Two reasons to start ventilation?",
+      "back": "Not breathing or gasping, or heart rate below 100.",
+      "sourceBlockId": "b-nrp-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrp-5",
+      "front": "Starting oxygen at 35 weeks or more?",
+      "back": "21%, room air.",
+      "sourceBlockId": "b-nrp-ppv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrp-6",
+      "front": "First two steps of MR SOPA?",
+      "back": "Reseal the mask. Reposition the head.",
+      "sourceBlockId": "b-nrp-sopa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrp-7",
+      "front": "Target saturation at 5 minutes?",
+      "back": "80 to 85%, right hand.",
+      "sourceBlockId": "b-nrp-spo2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrp-8",
+      "front": "When do compressions start, and at what ratio?",
+      "back": "Heart rate below 60 after 30 seconds of ventilation that moves the chest. 3 to 1.",
+      "sourceBlockId": "b-nrp-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrp-9",
+      "front": "IV adrenaline in a newborn?",
+      "back": "1 in 10,000, 0.1 to 0.3 mL/kg, then 3 mL saline, every 3 to 5 minutes.",
+      "sourceBlockId": "b-nrp-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrp-10",
+      "front": "Flat belly, breathing distress, bowel sounds in the chest?",
+      "back": "Diaphragmatic hernia. Intubate. No bag and mask.",
+      "sourceBlockId": "b-nrp-tube",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrp-11",
+      "front": "Cooling: age, temperature, length?",
+      "back": "Start within 6 hours; rectal 33 to 34 C (ICMR); 72 hours.",
+      "sourceBlockId": "b-nrp-cool",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrp-12",
+      "front": "What marks moderate encephalopathy?",
+      "back": "Lethargy, floppiness, weak suck, small pupils, fits.",
+      "sourceBlockId": "b-nrp-sarnat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrp-13",
+      "front": "First drug for newborn fits?",
+      "back": "Phenobarbitone 20 mg/kg IV over 15 minutes, after checking glucose and calcium.",
+      "sourceBlockId": "b-nrp-care",
+      "kind": "manual"
+    }
+  ]
+}
