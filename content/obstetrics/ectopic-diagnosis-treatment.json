@@ -1,0 +1,1887 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ectopic-diagnosis-treatment",
+    "title": "Ectopic pregnancy: finding it, methotrexate and surgery",
+    "book": "williams-obstetrics-26e",
+    "chapter": 12,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "practice",
+        "minutes": 23
+      },
+      {
+        "segment": "pg",
+        "minutes": 23
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Tubal pregnancy",
+      "Ruptured ectopic",
+      "Caesarean scar pregnancy",
+      "Pregnancy of unknown location",
+      "PUL",
+      "Discriminatory zone",
+      "Methotrexate for ectopic",
+      "Interstitial pregnancy",
+      "Heterotopic pregnancy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ACOG Practice Bulletin 193: Tubal Ectopic Pregnancy (2018)",
+      "NICE NG126: Ectopic pregnancy and miscarriage (updated 2026)",
+      "RCOG Green-top Guideline 21: Diagnosis and Management of Ectopic Pregnancy (2016)",
+      "ESHRE recommendations: terminology for ectopic pregnancy (2020)",
+      "SMFM Consult Series 63: Cesarean scar ectopic pregnancy (2022)",
+      "ACOG Clinical Practice Update: RhD immune globulin under 12 weeks (2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T16:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-ep-stable",
+    "q-ep-hcg"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ep-who",
+      "level": 1,
+      "text": "Who gets it and how it looks",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ep-def",
+      "content": [
+        {
+          "text": "An ectopic pregnancy grows outside the uterine cavity: about 1 to 2 in 100 pregnancies. More than 9 in 10 are in the tube, "
+        },
+        {
+          "text": "most in the ampulla (about 70%)",
+          "bold": true
+        },
+        {
+          "text": ", then the isthmus and the fimbrial end. The narrow isthmus ruptures early, at 6 to 8 weeks. The interstitial part stretches, ruptures later and bleeds hardest."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ep-risk",
+      "caption": "Risk factors",
+      "rowHeaders": true,
+      "columns": [
+        "Factor",
+        "What to know"
+      ],
+      "rows": [
+        {
+          "id": "r-prev",
+          "cells": [
+            "Earlier ectopic",
+            "Strongest common factor: about 10% recurrence after one, about 25% or more after two"
+          ]
+        },
+        {
+          "id": "r-tube",
+          "cells": [
+            "Damaged tube",
+            [
+              {
+                "text": "Pelvic infection (chlamydia, gonorrhoea, "
+              },
+              {
+                "text": "genital TB in India",
+                "bold": true
+              },
+              {
+                "text": "), tubal surgery, endometriosis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ster",
+          "cells": [
+            "Failed sterilisation",
+            "Pregnancy is rare, but about a third of those that happen are ectopic, more after laparoscopic cautery"
+          ]
+        },
+        {
+          "id": "r-iud",
+          "cells": [
+            "Intrauterine device",
+            [
+              {
+                "text": "Lowers the overall risk. "
+              },
+              {
+                "text": "But if she conceives with a hormonal one in place, about half are ectopic",
+                "bold": true
+              },
+              {
+                "text": "; the share is lower with copper"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-art",
+          "cells": [
+            "Infertility, IVF",
+            "Raised, and heterotopic pregnancy becomes possible"
+          ]
+        },
+        {
+          "id": "r-smoke",
+          "cells": [
+            "Smoking, age over 35",
+            "Raised, with dose for smoking"
+          ]
+        },
+        {
+          "id": "r-none",
+          "cells": [
+            "None",
+            [
+              {
+                "text": "A third to a half have no risk factor",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ep-clin",
+      "content": [
+        {
+          "text": "The classic three are "
+        },
+        {
+          "text": "missed period, pain and bleeding",
+          "bold": true
+        },
+        {
+          "text": ", usually at 6 to 8 weeks. Many women have only one or two. Bleeding is often scanty and dark, and she may call it a period. Signs range from none to adnexal tenderness, pain on moving the cervix, and a rigid abdomen. "
+        },
+        {
+          "text": "Shoulder-tip pain, fainting, or an urge to pass stool",
+          "bold": true
+        },
+        {
+          "text": " means blood in the peritoneum. A young woman may keep a normal pulse and BP until she has lost over a litre, and blood in the peritoneum can even slow the pulse."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ep-shock",
+      "content": [
+        {
+          "text": "If she is unstable, do not send her for a scan.",
+          "bold": true
+        },
+        {
+          "text": " Positive test plus shock plus a tender abdomen is a ruptured ectopic. Call theatre, the anaesthetist and the blood bank together. Two wide cannulas, group and crossmatch, blood early, small fluid volumes until the bleeding is held. A bedside scan showing free fluid is enough, and it must not hold up the operation."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ep-trap-gastro",
+      "title": "Where people go wrong: calling it gastroenteritis",
+      "content": [
+        {
+          "text": "Diarrhoea, vomiting and dizziness in a woman who could be pregnant is a known way to miss a fatal ectopic. "
+        },
+        {
+          "text": "Every woman of reproductive age with abdominal pain, collapse or odd bleeding gets a urine pregnancy test",
+          "bold": true
+        },
+        {
+          "text": ", whatever she says about periods, contraception or sterilisation. If the test is negative but doubt remains, send a serum hCG."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ep-q-stable",
+      "questionId": "q-ep-stable"
+    },
+    {
+      "type": "heading",
+      "id": "h-ep-dx",
+      "level": 1,
+      "text": "Scan, hCG and pregnancy of unknown location",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ep-scan",
+      "content": [
+        {
+          "text": "For a stable woman the first test is a "
+        },
+        {
+          "text": "transvaginal scan at any hCG",
+          "bold": true
+        },
+        {
+          "text": ". It answers one question: where is the pregnancy? A yolk sac or embryo inside the cavity proves it is in the uterus. A yolk sac or embryo in an adnexal mass proves it is not."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ep-signs",
+      "caption": "What the scan shows, and how sure it is",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-def",
+          "cells": [
+            "Adnexal sac with yolk sac or embryo, moving apart from the ovary",
+            [
+              {
+                "text": "Ectopic, certain",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ring",
+          "cells": [
+            "Empty ring in the adnexa (tubal ring, \"bagel\")",
+            "Very likely ectopic"
+          ]
+        },
+        {
+          "id": "r-blob",
+          "cells": [
+            "Solid mixed mass beside the ovary that slides separately (\"blob\")",
+            [
+              {
+                "text": "Very likely; "
+              },
+              {
+                "text": "the commonest finding",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cl",
+          "cells": [
+            "Cyst or ring that moves with the ovary",
+            "Usually the corpus luteum. A \"ring of fire\" on Doppler is seen in both"
+          ]
+        },
+        {
+          "id": "r-pseudo",
+          "cells": [
+            "Central fluid in the cavity, no double ring, pointed shape",
+            "Pseudosac: bleeding in the decidua. A true sac is off-centre with an echogenic rim"
+          ]
+        },
+        {
+          "id": "r-fluid",
+          "cells": [
+            "Echogenic free fluid",
+            "Blood. It can also come from the open end of an unruptured tube"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ep-lap",
+      "kind": "photo",
+      "asset": {
+        "sha256": "4d0b5d5f07707777b018fbd00286ecdabef706439a967eee31581ca4da9fe3b2",
+        "width": 781,
+        "height": 605
+      },
+      "alt": "Laparoscopic view of the pelvis with printed labels. The uterus lies on the left. An arrow points to the right fallopian tube, which is swollen into a smooth, dusky, congested ball between the uterus and the white right ovary. Dark blood lies in the pelvis behind and in front.",
+      "caption": "A tubal ectopic at laparoscopy: the tube is swollen and dusky, the ovary beside it is normal, and blood has collected although no tear is seen in this view.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Right tubal ectopic pregnancy with haemoperitoneum, laparoscopy (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12786598/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: J Clin Med 2025;15(1):272, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-ep-disc",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "discriminatory level",
+          "bold": true
+        },
+        {
+          "text": " is the hCG above which a normal uterine pregnancy should be visible by transvaginal scan. It used to be 1,500 to 2,000 IU/L. At that level normal pregnancies were treated as ectopic, so ACOG (2018) advises a cautious "
+        },
+        {
+          "text": "3,500 IU/L",
+          "bold": true
+        },
+        {
+          "text": " if a level is used at all. Two limits remain. An ectopic can be seen, and can rupture, at any hCG. And an empty uterus above the level may be a recent miscarriage or early twins."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ep-rise",
+      "caption": "Reading two hCG levels 48 hours apart",
+      "rowHeaders": true,
+      "columns": [
+        "Change in 48 hours",
+        "What it suggests",
+        "Next step"
+      ],
+      "rows": [
+        {
+          "id": "r-up",
+          "cells": [
+            "Up by more than 63% (NICE)",
+            "Growing uterine pregnancy likely; ectopic still possible",
+            "Scan in 7 to 14 days, sooner if hCG is 1,500 or more"
+          ]
+        },
+        {
+          "id": "r-min",
+          "cells": [
+            [
+              {
+                "text": "Smallest rise expected in a normal pregnancy (ACOG): 49%",
+                "bold": true
+              },
+              {
+                "text": " if the first hCG is under 1,500; 40% from 1,500 to 3,000; 33% above 3,000"
+              }
+            ],
+            "A slower rise suggests a failing or ectopic pregnancy",
+            "Clinical review and repeat scan"
+          ]
+        },
+        {
+          "id": "r-mid",
+          "cells": [
+            "Between a 50% fall and a 63% rise",
+            "Ectopic must be excluded",
+            "Senior review within 24 hours"
+          ]
+        },
+        {
+          "id": "r-down",
+          "cells": [
+            "Down by more than 50%",
+            "Failing pregnancy, wherever it is",
+            "Urine test in 14 days; return if pain"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ep-pul",
+      "content": [
+        {
+          "text": "Pregnancy of unknown location",
+          "bold": true
+        },
+        {
+          "text": " is a positive test with nothing seen inside or outside the uterus. It is a label for a gap in knowledge, not a diagnosis. Most prove to be failing or early uterine pregnancies; a minority, often quoted as 10 to 20%, are ectopic. If she is well, she goes home with written advice and a phone number and returns at 48 hours. A low progesterone (below about 10 nmol/L, 3 ng/mL) points to a failing pregnancy, but it does not say where. It cannot be read if she takes progesterone. NICE advises against using it to diagnose either a uterine pregnancy or an ectopic when you have serial hCG."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ep-q-disc",
+      "questionId": "q-ep-disc"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ep-algo",
+      "title": "Positive test with pain or bleeding",
+      "nodes": [
+        {
+          "id": "n-stab",
+          "text": "Shock, fainting or a rigid abdomen?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Resuscitate and operate now."
+            },
+            {
+              "label": "No",
+              "to": "n-tvs"
+            }
+          ]
+        },
+        {
+          "id": "n-tvs",
+          "text": "Transvaginal scan: what is seen?",
+          "branches": [
+            {
+              "label": "Yolk sac or embryo in the cavity",
+              "outcome": "Uterine pregnancy. Look at both adnexa all the same, above all after IVF."
+            },
+            {
+              "label": "Ectopic seen",
+              "outcome": "Choose expectant, methotrexate or surgical care by symptoms, size, heartbeat and hCG."
+            },
+            {
+              "label": "Nothing in either place",
+              "to": "n-pul"
+            }
+          ]
+        },
+        {
+          "id": "n-pul",
+          "text": "Unknown location, and well: hCG now and at 48 hours. What happens?",
+          "branches": [
+            {
+              "label": "Falls by more than 50%",
+              "outcome": "Urine test in 14 days."
+            },
+            {
+              "label": "Rises by more than 63%",
+              "outcome": "Scan in 7 to 14 days, sooner if hCG is 1,500 or more."
+            },
+            {
+              "label": "In between",
+              "to": "n-mid"
+            }
+          ]
+        },
+        {
+          "id": "n-mid",
+          "text": "Senior review and repeat scan. Is a normal pregnancy excluded, by plateau or fall on repeated tests?",
+          "branches": [
+            {
+              "label": "Not yet",
+              "outcome": "Repeat hCG and scan. No methotrexate."
+            },
+            {
+              "label": "Yes, and still no location",
+              "outcome": "Uterine aspiration. Villi mean miscarriage. No villi and hCG not falling the next day mean ectopic: treat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ep-trap-mtx-pul",
+      "title": "Where people go wrong: methotrexate for an empty uterus",
+      "content": [
+        {
+          "text": "One hCG of 2,400 with an empty uterus is "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " an ectopic. Methotrexate at this point has killed or deformed wanted, normal pregnancies. In a stable woman who wants the pregnancy, never treat on one hCG. See the ectopic on scan, or show with repeated tests that the pregnancy cannot be normal."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ep-q-hcg",
+      "questionId": "q-ep-hcg"
+    },
+    {
+      "type": "heading",
+      "id": "h-ep-mtx",
+      "level": 1,
+      "text": "Waiting and methotrexate",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-ep-choose",
+      "caption": "Three ways to treat a tubal ectopic (NICE NG126)",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Expectant",
+        "Methotrexate",
+        "Surgery first"
+      ],
+      "rows": [
+        {
+          "id": "r-sx",
+          "cells": [
+            "Symptoms",
+            "Stable, pain free",
+            "No significant pain",
+            "Significant pain, or unstable"
+          ]
+        },
+        {
+          "id": "r-mass",
+          "cells": [
+            "Mass",
+            "Under 35 mm",
+            "Under 35 mm, not ruptured",
+            "35 mm or more"
+          ]
+        },
+        {
+          "id": "r-hb",
+          "cells": [
+            "Heartbeat",
+            "None",
+            "None",
+            [
+              {
+                "text": "Seen",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hcg",
+          "cells": [
+            "hCG (IU/L)",
+            "1,000 or less: offer. 1,000 to 1,500: consider",
+            [
+              {
+                "text": "Under 1,500: offer. "
+              },
+              {
+                "text": "1,500 to under 5,000: her choice",
+                "bold": true
+              },
+              {
+                "text": " of drug or surgery"
+              }
+            ],
+            "5,000 or more"
+          ]
+        },
+        {
+          "id": "r-fu",
+          "cells": [
+            "Follow-up",
+            "Must be able to return",
+            "Must be able to return",
+            "Cannot return"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ep-expect",
+      "content": [
+        {
+          "text": "Waiting is real treatment for a small ectopic with a low, falling hCG. Test on "
+        },
+        {
+          "text": "days 2, 4 and 7",
+          "bold": true
+        },
+        {
+          "text": ": each value should fall by 15% or more, then weekly until under 20 IU/L. For such women trials show that methotrexate works little better than waiting. ACOG also accepts waiting when hCG plateaus or falls; success is about 88% when it starts below 200."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ep-contra",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-abs",
+          "text": [
+            {
+              "text": "Do not give methotrexate if:",
+              "bold": true
+            },
+            {
+              "text": " a uterine pregnancy is possible, rupture or unstable, breastfeeding, immunodeficiency, haemoglobin or white cells or platelets clearly low, liver or kidney disease, active lung disease (TB included), active peptic ulcer, alcohol dependence, allergy to it, or she cannot return."
+            }
+          ]
+        },
+        {
+          "id": "i-rel",
+          "text": [
+            {
+              "text": "More likely to fail:",
+              "bold": true
+            },
+            {
+              "text": " heartbeat seen, hCG above 5,000, mass above 4 cm, or hCG rising fast before treatment. She must also accept blood if needed."
+            }
+          ]
+        },
+        {
+          "id": "i-test",
+          "text": [
+            {
+              "text": "Before the dose:",
+              "bold": true
+            },
+            {
+              "text": " blood count, creatinine, liver enzymes, blood group, height and weight. Chest X-ray if there is any lung history."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ep-regimen",
+      "caption": "Methotrexate protocols (ACOG)",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Single dose",
+        "Two dose",
+        "Multiple dose"
+      ],
+      "rows": [
+        {
+          "id": "r-dose",
+          "cells": [
+            "Dose",
+            [
+              {
+                "text": "50 mg/m2 IM on day 1",
+                "bold": true
+              }
+            ],
+            "50 mg/m2 IM on days 1 and 4",
+            "1 mg/kg IM on days 1, 3, 5, 7"
+          ]
+        },
+        {
+          "id": "r-lv",
+          "cells": [
+            "Folinic acid",
+            "None",
+            "None",
+            "0.1 mg/kg IM on days 2, 4, 6, 8"
+          ]
+        },
+        {
+          "id": "r-hcg",
+          "cells": [
+            "hCG",
+            "Days 1, 4 and 7",
+            "Days 1, 4 and 7",
+            "Each methotrexate day"
+          ]
+        },
+        {
+          "id": "r-ok",
+          "cells": [
+            "Working if",
+            [
+              {
+                "text": "Falls 15% or more from day 4 to day 7",
+                "bold": true
+              }
+            ],
+            "Falls 15% or more from day 4 to day 7",
+            "Falls more than 15% from the last value: stop the doses"
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            "If not",
+            "Repeat 50 mg/m2 on day 7; after 2 doses without response, operate",
+            "Dose on day 7, check day 11; if needed dose on day 11, check day 14; then operate",
+            "Give the next pair, 4 at most; then operate"
+          ]
+        },
+        {
+          "id": "r-then",
+          "cells": [
+            "Then",
+            "Weekly to not pregnant level",
+            "Weekly",
+            "Weekly"
+          ]
+        },
+        {
+          "id": "r-use",
+          "cells": [
+            "Best for",
+            "Low hCG",
+            "Higher starting hCG",
+            "Interstitial, cervical, or high hCG"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ep-bsa",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "content": [
+        {
+          "text": "Worked dose: 160 cm, 60 kg. Body surface area is the square root of (160 x 60 / 3,600), which is 1.63 m2. Times 50 is "
+        },
+        {
+          "text": "82 mg, given once",
+          "bold": true
+        },
+        {
+          "text": ". Check the unit twice: "
+        },
+        {
+          "text": "this is one injection, not a daily drug",
+          "bold": true
+        },
+        {
+          "text": ". Daily methotrexate in error has killed patients. Written orders should say \"single dose\" and give the date."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ep-q-day4",
+      "questionId": "q-ep-day4"
+    },
+    {
+      "type": "trap",
+      "id": "b-ep-trap-day4",
+      "title": "Where people go wrong: panicking at day 4",
+      "content": [
+        {
+          "text": "hCG often "
+        },
+        {
+          "text": "rises from day 1 to day 4",
+          "bold": true
+        },
+        {
+          "text": ", because dying trophoblast lets it go. Judge by day 4 to day 7 only. Pain from "
+        },
+        {
+          "text": "day 3 to day 7",
+          "bold": true
+        },
+        {
+          "text": " is also common, as the tube distends or aborts the pregnancy. But the tube can rupture while hCG is falling. So examine her, repeat the haemoglobin and scan for blood. Stable: paracetamol and watch. Peritonism, falling haemoglobin or more free fluid: theatre."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ep-advice",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-no",
+          "text": [
+            {
+              "text": "Until hCG is negative:",
+              "bold": true
+            },
+            {
+              "text": " no alcohol, folic acid tablets, NSAIDs, vigorous exercise or sex; keep out of strong sun; as few internal examinations as possible."
+            }
+          ]
+        },
+        {
+          "id": "i-back",
+          "text": [
+            {
+              "text": "Come back at once",
+              "bold": true
+            },
+            {
+              "text": " for worse pain, fainting, shoulder pain or heavy bleeding. Someone should be with her at night, within reach of a hospital that can operate."
+            }
+          ]
+        },
+        {
+          "id": "i-side",
+          "text": [
+            {
+              "text": "Side effects:",
+              "bold": true
+            },
+            {
+              "text": " nausea, mouth ulcers, loose stools; rarely low counts, liver injury or pneumonitis. Fever with mouth ulcers means an urgent blood count and folinic acid rescue."
+            }
+          ]
+        },
+        {
+          "id": "i-time",
+          "text": [
+            {
+              "text": "Time:",
+              "bold": true
+            },
+            {
+              "text": " 2 to 5 weeks for hCG to clear, sometimes 8."
+            }
+          ]
+        },
+        {
+          "id": "i-next",
+          "text": [
+            {
+              "text": "Next pregnancy:",
+              "bold": true
+            },
+            {
+              "text": " wait 3 months (RCOG); ACOG asks for at least one full cycle. Take folic acid again after hCG clears."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ep-evid",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "content": [
+        {
+          "text": "Results: in pooled older studies about 88% of single-dose and 93% of multiple-dose courses avoided surgery, with more side effects on multiple doses. Women with hCG of 1,000 to 5,000 in the GEM3 trial did less well: "
+        },
+        {
+          "text": "about 3 in 10 needed surgery",
+          "bold": true
+        },
+        {
+          "text": ", and adding gefitinib did not help. Tell her this before she chooses."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ep-q-mtxwho",
+      "questionId": "q-ep-mtxwho"
+    },
+    {
+      "type": "heading",
+      "id": "h-ep-surg",
+      "level": 1,
+      "text": "Surgery, and ectopics outside the tube",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ep-surgwhen",
+      "content": [
+        {
+          "text": "Surgery is by "
+        },
+        {
+          "text": "laparoscopy",
+          "bold": true
+        },
+        {
+          "text": " when she is stable and the skill is there. Open surgery is right when she is collapsing or the team is not ready for laparoscopy. The choice then is to remove the tube or open it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ep-compare",
+      "caption": "Salpingectomy or salpingotomy",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Salpingectomy (remove)",
+        "Salpingotomy (open and empty; also called salpingostomy)"
+      ],
+      "rows": [
+        {
+          "id": "r-use",
+          "cells": [
+            "When",
+            [
+              {
+                "text": "Standard when the other tube is healthy",
+                "bold": true
+              },
+              {
+                "text": "; rupture, bleeding, badly damaged tube, second ectopic in the same tube, family complete"
+              }
+            ],
+            "Other tube damaged or missing and she wants to conceive naturally"
+          ]
+        },
+        {
+          "id": "r-left",
+          "cells": [
+            "Trophoblast left behind",
+            "Under 1%",
+            "About 7%; up to 1 in 5 need more treatment, usually single-dose methotrexate"
+          ]
+        },
+        {
+          "id": "r-preg",
+          "cells": [
+            "Natural pregnancy in 3 years (ESEP trial)",
+            "56%",
+            "61%: no significant difference"
+          ]
+        },
+        {
+          "id": "r-fu",
+          "cells": [
+            "Follow-up",
+            "Urine test at 3 weeks",
+            [
+              {
+                "text": "hCG at 7 days, then weekly until negative",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ep-steps",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "style": "number",
+      "items": [
+        {
+          "id": "i-see",
+          "text": "Suck out the blood, find the uterus, both tubes and ovaries; press or clamp the bleeding tube first."
+        },
+        {
+          "id": "i-mes",
+          "text": [
+            {
+              "text": "Salpingectomy: seal and cut the mesosalpinx "
+            },
+            {
+              "text": "close to the tube",
+              "bold": true
+            },
+            {
+              "text": ", to spare the ovarian blood supply, from the fimbrial end to the cornu (or from the cornu outwards)."
+            }
+          ]
+        },
+        {
+          "id": "i-cut",
+          "text": "Salpingotomy: dilute vasopressin into the mesosalpinx (tell the anaesthetist), cut 1 to 2 cm along the side away from the mesentery, flush the pregnancy out, seal bleeding points sparingly, leave the cut open."
+        },
+        {
+          "id": "i-out",
+          "text": "Take the tissue out in a bag, wash the pelvis, look for fragments, send for histology."
+        },
+        {
+          "id": "i-note",
+          "text": "Record the state of the other tube. It decides her next options."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ep-q-surg",
+      "questionId": "q-ep-surg"
+    },
+    {
+      "type": "table",
+      "id": "b-ep-sites",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "caption": "Ectopics outside the tube proper",
+      "rowHeaders": true,
+      "columns": [
+        "Site",
+        "Clue on scan",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-int",
+          "cells": [
+            "Interstitial (once called cornual)",
+            [
+              {
+                "text": "Sac at the side of the fundus, thin muscle around it, "
+              },
+              {
+                "text": "interstitial line",
+                "bold": true
+              },
+              {
+                "text": " from cavity to sac"
+              }
+            ],
+            "Cornuotomy or resection by laparoscopy with salpingectomy; methotrexate if small and stable. Later births by planned caesarean"
+          ]
+        },
+        {
+          "id": "r-cx",
+          "cells": [
+            "Cervical",
+            "Sac below the internal os, blood flow around it, does not slide",
+            [
+              {
+                "text": "Methotrexate, multiple dose or into the sac; suction with a balloon ready. "
+              },
+              {
+                "text": "Blunt curettage alone bleeds badly",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ov",
+          "cells": [
+            "Ovarian",
+            "Ring inside the ovary; linked with IUD use",
+            "Take out the pregnancy, keep the ovary"
+          ]
+        },
+        {
+          "id": "r-ab",
+          "cells": [
+            "Abdominal",
+            "Empty uterus, sac among bowel or behind the uterus",
+            [
+              {
+                "text": "Early: laparoscopic removal. Late: senior team, blood ready, "
+              },
+              {
+                "text": "usually leave the placenta in place",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-het",
+          "cells": [
+            "Heterotopic",
+            "Uterine pregnancy and an ectopic together; think of it after IVF",
+            [
+              {
+                "text": "Remove the ectopic by surgery or potassium chloride into the sac. "
+              },
+              {
+                "text": "Never systemic methotrexate",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ep-csp",
+      "level": 2,
+      "text": "Caesarean scar pregnancy"
+    },
+    {
+      "type": "text",
+      "id": "b-ep-csp",
+      "content": [
+        {
+          "text": "The sac implants in the scar niche of an earlier caesarean. She may have no symptoms, or painless bleeding, and it is easily taken for a low sac or a miscarriage. Look for: "
+        },
+        {
+          "text": "empty cavity and cervix, sac low in front in the scar, thin or absent muscle between sac and bladder, rich flow around it",
+          "bold": true
+        },
+        {
+          "text": ". It is an early form of placenta accreta spectrum. Scan early in every pregnancy after a caesarean; it is clearest at 6 to 7 weeks."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ep-csp-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "99f0adcdc915e5f1793ce6b38d5875e4cd2dc6abb922148e1960e14681b5a155",
+        "width": 785,
+        "height": 440
+      },
+      "alt": "Two transvaginal ultrasound views, side by side, with printed labels. A round dark gestational sac sits at the front, low in the uterus, between the empty uterine body, outlined by a dashed line, and the cervical canal. In the second view the sac holds an embryo, power Doppler shows bright flow along its front wall, and only a thin strip separates it from the bladder.",
+      "caption": "Caesarean scar pregnancy: the uterine body is empty and the sac lies in the scar, with rich flow and almost no muscle between it and the bladder.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Caesarean scar pregnancy, transvaginal ultrasound (Figure 10)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12842302/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: J Clin Med 2026;15(2):507, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-ep-csprx",
+      "content": [
+        {
+          "text": "SMFM (2022) advises "
+        },
+        {
+          "text": "against waiting",
+          "bold": true
+        },
+        {
+          "text": " when there is a heartbeat, because of rupture, haemorrhage and hysterectomy. It suggests surgical removal (laparoscopic, open or transvaginal) or "
+        },
+        {
+          "text": "suction under ultrasound",
+          "bold": true
+        },
+        {
+          "text": ", with a balloon and blood ready. Methotrexate may go into the sac. "
+        },
+        {
+          "text": "Systemic methotrexate alone is not advised",
+          "bold": true
+        },
+        {
+          "text": ": it worked in about 59% in an international registry. "
+        },
+        {
+          "text": "Sharp curettage alone is dangerous.",
+          "bold": true
+        },
+        {
+          "text": " If she chooses to go on, she needs an accreta centre and birth by caesarean at 34 weeks to 35 weeks 6 days. Tell every woman the risk of recurrence."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ep-antid",
+      "caption": "Anti-D for an RhD-negative woman with an ectopic",
+      "rowHeaders": true,
+      "columns": [
+        "Source",
+        "Advice"
+      ],
+      "rows": [
+        {
+          "id": "r-nice",
+          "cells": [
+            "NICE NG126 (changed in 2026)",
+            [
+              {
+                "text": "None up to 11 weeks 6 days",
+                "bold": true
+              },
+              {
+                "text": ", even after surgery. At 12 weeks to 12 weeks 6 days, at least 250 IU (50 micrograms) if treated by drugs or surgery. Count weeks by scan"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rcog",
+          "cells": [
+            "Older UK advice (RCOG 2016, BSH)",
+            "250 IU after an ectopic. NICE 2026 now advises against this up to 11 weeks 6 days"
+          ]
+        },
+        {
+          "id": "r-acog",
+          "cells": [
+            "ACOG",
+            "50 micrograms within 72 hours (2017). The 2024 update drops routine use under 12 weeks for abortion and pregnancy loss; it does not settle ectopic"
+          ]
+        },
+        {
+          "id": "r-fogsi",
+          "cells": [
+            "FOGSI (2022)",
+            "150 micrograms IM before 20 weeks, ectopic included (300 if 150 is not available)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-ep-q-csp",
+      "questionId": "q-ep-csp"
+    },
+    {
+      "type": "india",
+      "id": "b-ep-india",
+      "content": [
+        {
+          "text": "In India the ectopic often arrives late and ruptured. Three habits save lives. "
+        },
+        {
+          "text": "First, no abortion pills without checking the site and dates",
+          "bold": true
+        },
+        {
+          "text": ": mifepristone and misoprostol do not treat an ectopic, and the bleeding they cause hides one. If pain follows, or bleeding is scanty, scan her. Second, ask about genital TB when the tubes look beaded or stuck, and send tissue for testing. Third, where there is no scan or theatre, a positive test with shock, or old blood that does not clot from the pouch of Douglas, is reason to transfer with a cannula, blood group sample and a phone call. Give anti-D by the FOGSI table until Indian advice changes."
+        }
+      ],
+      "sources": [
+        "MoHFW: Comprehensive Abortion Care guidelines",
+        "FOGSI advice on anti-D prophylaxis (2022)"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ep-after",
+      "content": [
+        {
+          "text": "Before she goes home: say plainly that she has lost a pregnancy, and offer support, since anxiety and post-traumatic stress are common. About two in three women who try will have a uterine pregnancy later. "
+        },
+        {
+          "text": "Scan the next pregnancy at 6 to 7 weeks.",
+          "bold": true
+        },
+        {
+          "text": " Any contraceptive may be used, IUDs included. Screen for chlamydia, and advise on smoking."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-ep-summary",
+      "points": [
+        {
+          "id": "p-test",
+          "text": "Pregnancy test for every woman of reproductive age with pain, collapse or bleeding."
+        },
+        {
+          "id": "p-shock",
+          "text": "Shock and a positive test: theatre, not the scan room."
+        },
+        {
+          "id": "p-scan",
+          "text": "Diagnose by what you see in the adnexa, not by an empty uterus."
+        },
+        {
+          "id": "p-hcg",
+          "text": "Discriminatory level 3,500 IU/L, never alone. Two values, 48 hours apart."
+        },
+        {
+          "id": "p-mtx",
+          "text": "Methotrexate: pain free, under 35 mm, no heartbeat, hCG best under 1,500, can return. 50 mg/m2 IM once."
+        },
+        {
+          "id": "p-fall",
+          "text": "Expect 15% or more fall from day 4 to day 7."
+        },
+        {
+          "id": "p-tube",
+          "text": "Healthy other tube: salpingectomy. Damaged other tube: consider salpingotomy, then follow hCG."
+        },
+        {
+          "id": "p-csp",
+          "text": "Scar pregnancy: do not wait, no sharp curettage, no systemic methotrexate alone."
+        },
+        {
+          "id": "p-antid",
+          "text": "Anti-D: NICE 2026 gives none before 12 weeks; FOGSI still gives 150 micrograms."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ep-stable",
+      "stem": "A 27-year-old collapses at home. Pulse 124, BP 78/50, abdomen rigid. Urine pregnancy test is positive. Two cannulas are in and blood is on its way. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Formal transvaginal scan in radiology"
+        },
+        {
+          "key": "B",
+          "text": "Serum hCG, then decide"
+        },
+        {
+          "key": "C",
+          "text": "Immediate surgery to stop the bleeding"
+        },
+        {
+          "key": "D",
+          "text": "Two litres of crystalloid and wait for BP to become normal"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A scan is the best test for a stable woman. She may arrest in the lift.",
+          "B": "hCG guides a woman who is well. No value would change what she needs.",
+          "D": "She does need volume. But fluid alone dilutes clotting and the tube goes on bleeding."
+        },
+        "whyRight": "A positive test with shock and peritonism is a ruptured ectopic until proved otherwise. Bleeding control is the resuscitation. Laparotomy, or laparoscopy in a ready and expert team, with salpingectomy.",
+        "memoryCues": [
+          "Shock plus positive test equals theatre."
+        ],
+        "allOptions": {
+          "A": "Delays control of bleeding.",
+          "B": "Irrelevant now.",
+          "C": "Correct.",
+          "D": "Resuscitate on the way to theatre."
+        },
+        "references": [
+          {
+            "source": "NICE NG126: Ectopic pregnancy and miscarriage (2019, updated 2026)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "rupture",
+        "shock"
+      ],
+      "teaches": [
+        "b-ep-shock"
+      ]
+    },
+    {
+      "id": "q-ep-disc",
+      "stem": "A woman, 5 weeks 4 days, has light bleeding and no pain. hCG is 2,300 IU/L. Transvaginal scan: empty uterus, normal adnexa, no fluid. She wants this pregnancy. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Methotrexate 50 mg/m2 today"
+        },
+        {
+          "key": "B",
+          "text": "Diagnostic laparoscopy"
+        },
+        {
+          "key": "C",
+          "text": "Uterine aspiration for villi"
+        },
+        {
+          "key": "D",
+          "text": "Repeat hCG in 48 hours, with clear advice on when to return"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "hCG is above the old level of 1,500 to 2,000. That level mislabels normal pregnancies.",
+          "B": "It can find an ectopic. A small one may be invisible, and she is well.",
+          "C": "This helps once a normal pregnancy has been excluded. It has not been."
+        },
+        "whyRight": "This is a pregnancy of unknown location at an hCG below 3,500. She may have a normal early pregnancy, a miscarriage or an ectopic. Two values 48 hours apart and a repeat scan will separate them while she stays safe.",
+        "memoryCues": [
+          "Empty uterus is a question, not an answer.",
+          "Stable and wanted: buy 48 hours."
+        ],
+        "allOptions": {
+          "A": "Could destroy a normal pregnancy.",
+          "B": "Invasive and premature.",
+          "C": "Would end a possible normal pregnancy.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 193: Tubal Ectopic Pregnancy (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "discriminatory zone",
+        "PUL"
+      ],
+      "teaches": [
+        "b-ep-disc",
+        "b-ep-rise"
+      ]
+    },
+    {
+      "id": "q-ep-hcg",
+      "stem": "hCG was 900 IU/L and is 1,130 after 48 hours. The scan is still empty. She has mild left-sided pain and is stable. Which statement is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A rise proves a uterine pregnancy"
+        },
+        {
+          "key": "B",
+          "text": "A 26% rise is too slow for a normal pregnancy in almost all cases: review by a senior and rescan"
+        },
+        {
+          "key": "C",
+          "text": "She may go home for a urine test in 14 days"
+        },
+        {
+          "key": "D",
+          "text": "hCG is under 1,500, so an ectopic cannot rupture"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Normal pregnancies rise. So do many ectopics.",
+          "C": "That is the plan when hCG falls by more than half.",
+          "D": "Low hCG lowers the risk but does not remove it. Rupture is reported at any level."
+        },
+        "whyRight": "For a first hCG under 1,500 the smallest rise expected in a normal pregnancy is 49% in 48 hours. Hers is 26%, so it is abnormal, but the place is still unknown. She lies between a 50% fall and a 63% rise, and needs a senior review within 24 hours.",
+        "memoryCues": [
+          "Under 49%: worry. Middle zone: see today."
+        ],
+        "allOptions": {
+          "A": "A rise does not locate it.",
+          "B": "Correct.",
+          "C": "She is in the risky middle group.",
+          "D": "Unsafe belief."
+        },
+        "references": [
+          {
+            "source": "NICE NG126: Ectopic pregnancy and miscarriage (2019, updated 2026)"
+          },
+          {
+            "source": "ACOG Practice Bulletin 193: Tubal Ectopic Pregnancy (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hCG"
+      ],
+      "teaches": [
+        "b-ep-rise",
+        "b-ep-pul",
+        "b-ep-algo"
+      ],
+      "stillConfused": [
+        {
+          "kind": "concept",
+          "title": "What the 48-hour change can tell",
+          "body": "It tells you whether trophoblast is growing. It never tells you where."
+        },
+        {
+          "kind": "compare",
+          "title": "Two rules, two jobs",
+          "body": "ACOG 49% is the slowest rise that a normal pregnancy usually shows. NICE 63% is the rise above which a uterine pregnancy is likely."
+        },
+        {
+          "kind": "recap",
+          "title": "Use",
+          "body": "Below 49%: probably abnormal. Above 63%: probably uterine. Either way, scan."
+        }
+      ]
+    },
+    {
+      "id": "q-ep-day4",
+      "stem": "Single-dose methotrexate was given for a 22 mm ectopic. hCG: day 1, 1,400; day 4, 1,750; day 7, 1,320 IU/L. She has no pain. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Weekly hCG until negative"
+        },
+        {
+          "key": "B",
+          "text": "Second dose now, because hCG rose on day 4"
+        },
+        {
+          "key": "C",
+          "text": "Salpingectomy today"
+        },
+        {
+          "key": "D",
+          "text": "Second dose, because day 7 is only 6% below day 1"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A rise by day 4 is common and is not failure.",
+          "C": "Surgery is for pain, rupture or failed drug treatment. She has none.",
+          "D": "Day 1 is the natural starting point to use, but the rule compares day 4 with day 7."
+        },
+        "whyRight": "From day 4 to day 7 the fall is 430 of 1,750, about 25%. That is above the 15% needed, so treatment is working. She needs hCG every week until it is negative, and must return for pain, as rupture can still happen.",
+        "memoryCues": [
+          "Four to seven, fifteen per cent."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Wrong comparison.",
+          "C": "Not indicated.",
+          "D": "The fall from day 4 is 25%."
+        },
+        "references": [
+          {
+            "source": "ACOG Practice Bulletin 193: Tubal Ectopic Pregnancy (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "methotrexate",
+        "follow-up"
+      ],
+      "teaches": [
+        "b-ep-regimen"
+      ]
+    },
+    {
+      "id": "q-ep-mtxwho",
+      "stem": "Which woman is the best candidate for methotrexate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "hCG 1,200, mass 24 mm, no heartbeat, pain free, lives 200 km away with no phone"
+        },
+        {
+          "key": "B",
+          "text": "hCG 8,400, mass 30 mm, heartbeat seen, pain free"
+        },
+        {
+          "key": "C",
+          "text": "hCG 1,300, mass 20 mm, no heartbeat, pain free, lives near the hospital"
+        },
+        {
+          "key": "D",
+          "text": "hCG 900, mass 18 mm, no heartbeat, breastfeeding a 5-month-old"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The numbers are perfect. She cannot come back if it ruptures.",
+          "B": "She is comfortable and unruptured. But heartbeat and high hCG predict failure.",
+          "D": "Small and low. But methotrexate passes into milk."
+        },
+        "whyRight": "She is stable, has low hCG, a small mass and no heartbeat, and can return. Methotrexate needs all of these. She could also be offered expectant care, as her hCG is under 1,500.",
+        "memoryCues": [
+          "Small, silent, low, near."
+        ],
+        "allOptions": {
+          "A": "Follow-up is part of the treatment.",
+          "B": "Surgery first.",
+          "C": "Correct.",
+          "D": "Contraindicated; waiting may suit her."
+        },
+        "references": [
+          {
+            "source": "NICE NG126: Ectopic pregnancy and miscarriage (2019, updated 2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "methotrexate",
+        "selection"
+      ],
+      "teaches": [
+        "b-ep-choose",
+        "b-ep-contra"
+      ]
+    },
+    {
+      "id": "q-ep-surg",
+      "stem": "At laparoscopy for a 40 mm left ampullary ectopic, the right tube is healthy. She is stable and wants children. Best operation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Left salpingotomy, as she wants children"
+        },
+        {
+          "key": "B",
+          "text": "Left salpingectomy"
+        },
+        {
+          "key": "C",
+          "text": "Left salpingo-oophorectomy"
+        },
+        {
+          "key": "D",
+          "text": "Milk the pregnancy out through the fimbria"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Saving the tube sounds better for fertility. The ESEP trial found no significant gain when the other tube is healthy.",
+          "C": "It removes everything in one bite. The ovary is not involved.",
+          "D": "It is tempting for a distal ectopic. It causes bleeding and leaves tissue behind."
+        },
+        "whyRight": "With a healthy opposite tube, natural pregnancy rates at 3 years were 56% after salpingectomy and 61% after salpingotomy, not significantly different. Salpingotomy left trophoblast in 7% against under 1%, and needs weekly hCG tests.",
+        "memoryCues": [
+          "Good other tube: take this one.",
+          "Bad other tube: think of saving it."
+        ],
+        "allOptions": {
+          "A": "More persistent trophoblast, no clear benefit.",
+          "B": "Correct.",
+          "C": "Costs her an ovary for nothing.",
+          "D": "Not advised for an ampullary ectopic."
+        },
+        "references": [
+          {
+            "source": "NICE NG126: Ectopic pregnancy and miscarriage (2019, updated 2026)"
+          },
+          {
+            "source": "ESEP trial (Mol and colleagues, Lancet 2014)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "salpingectomy",
+        "ESEP"
+      ],
+      "teaches": [
+        "b-ep-compare"
+      ]
+    },
+    {
+      "id": "q-ep-csp",
+      "stem": "A woman with two caesareans, 6 weeks 5 days, has painless spotting. Scan: empty cavity, closed cervix, a sac with a heartbeat low in the front wall, 1.5 mm of muscle between it and the bladder. What is the best advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Threatened miscarriage: rescan in 2 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Sharp curettage under general anaesthetic"
+        },
+        {
+          "key": "C",
+          "text": "Systemic methotrexate 50 mg/m2 once and discharge"
+        },
+        {
+          "key": "D",
+          "text": "Refer now for ultrasound-guided suction or surgical removal"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Spotting with a heartbeat usually is just that. The place of the sac is the point.",
+          "B": "It is quick for a miscarriage. Here there is no muscle to contract and the scar can tear.",
+          "C": "It treats small tubal ectopics. In scar pregnancy it fails too often when used alone."
+        },
+        "whyRight": "This is a caesarean scar pregnancy. SMFM advises against expectant care when it is live, against sharp curettage alone and against systemic methotrexate alone. Early removal in an experienced unit, with a balloon and blood ready, is safest.",
+        "memoryCues": [
+          "Sac low, in front, behind the bladder: scar.",
+          "No waiting, no sharp curette, no lone injection."
+        ],
+        "allOptions": {
+          "A": "Misses the diagnosis.",
+          "B": "Severe bleeding, perforation.",
+          "C": "Not advised as sole treatment.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "SMFM Consult Series 63: Cesarean scar ectopic pregnancy (2022)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "caesarean scar pregnancy"
+      ],
+      "teaches": [
+        "b-ep-csp",
+        "b-ep-csprx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ep-site",
+      "front": "Commonest site of ectopic pregnancy?",
+      "back": "The ampulla of the tube, about 70%.",
+      "sourceBlockId": "b-ep-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-iud",
+      "front": "Pregnant with a hormonal IUD in place: chance it is ectopic?",
+      "back": "About half; lower with copper. Any IUD still lowers her overall risk.",
+      "sourceBlockId": "b-ep-risk",
+      "sourcePart": "r-iud",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-norisk",
+      "front": "How many women with an ectopic have no risk factor?",
+      "back": "A third to a half.",
+      "sourceBlockId": "b-ep-risk",
+      "sourcePart": "r-none",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-unstable",
+      "front": "Positive pregnancy test and shock: next step?",
+      "back": "Theatre. Do not delay for a formal scan or hCG.",
+      "sourceBlockId": "b-ep-shock",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-disc",
+      "front": "Discriminatory hCG, old and new?",
+      "back": "Old: 1,500 to 2,000 IU/L. ACOG 2018: as high as 3,500, and never used alone.",
+      "sourceBlockId": "b-ep-disc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-rise",
+      "front": "Smallest normal 48-hour hCG rise if the first value is under 1,500?",
+      "back": "49% (ACOG). NICE uses a 63% rise to call a uterine pregnancy likely.",
+      "sourceBlockId": "b-ep-rise",
+      "sourcePart": "r-min",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-blob",
+      "front": "Commonest scan finding in tubal ectopic?",
+      "back": "A mixed solid mass beside the ovary that slides separately from it.",
+      "sourceBlockId": "b-ep-signs",
+      "sourcePart": "r-blob",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-pseudo",
+      "front": "Pseudosac or true sac?",
+      "back": "Pseudosac: central, no double ring. True sac: off-centre, with an echogenic rim.",
+      "sourceBlockId": "b-ep-signs",
+      "sourcePart": "r-pseudo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-pul",
+      "front": "What is a pregnancy of unknown location?",
+      "back": "Positive test, nothing seen inside or outside the uterus on transvaginal scan. Not a final diagnosis.",
+      "sourceBlockId": "b-ep-pul",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-elig",
+      "front": "NICE limits for offering methotrexate?",
+      "back": "No significant pain, unruptured, mass under 35 mm, no heartbeat, hCG under 1,500 (choice up to 5,000), can return.",
+      "sourceBlockId": "b-ep-choose",
+      "sourcePart": "r-hcg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-dose",
+      "front": "Single-dose methotrexate for ectopic?",
+      "back": "50 mg/m2 IM once. hCG on days 4 and 7: a fall of 15% or more between them means it is working.",
+      "sourceBlockId": "b-ep-regimen",
+      "sourcePart": "r-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-multi",
+      "front": "Multiple-dose regimen?",
+      "back": "Methotrexate 1 mg/kg on days 1, 3, 5, 7 with folinic acid 0.1 mg/kg on days 2, 4, 6, 8. Stop when hCG falls more than 15%.",
+      "sourceBlockId": "b-ep-regimen",
+      "sourcePart": "r-lv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-d4",
+      "front": "hCG has risen on day 4 after methotrexate. What now?",
+      "back": "Expected. Compare day 4 with day 7.",
+      "sourceBlockId": "b-ep-trap-day4",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-avoid",
+      "front": "What to avoid after methotrexate?",
+      "back": "Folic acid, NSAIDs, alcohol, sex, strong sun; pregnancy for 3 months.",
+      "sourceBlockId": "b-ep-advice",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-tube",
+      "front": "Healthy other tube: which operation?",
+      "back": "Salpingectomy.",
+      "sourceBlockId": "b-ep-compare",
+      "sourcePart": "r-use",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-esep",
+      "front": "ESEP trial: natural pregnancy after salpingotomy and salpingectomy?",
+      "back": "61% and 56% at 3 years: no significant difference.",
+      "sourceBlockId": "b-ep-compare",
+      "sourcePart": "r-preg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-het",
+      "front": "Heterotopic pregnancy: which treatment is forbidden?",
+      "back": "Systemic methotrexate.",
+      "sourceBlockId": "b-ep-sites",
+      "sourcePart": "r-het",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-csp",
+      "front": "Scan signs of caesarean scar pregnancy?",
+      "back": "Empty cavity and cervix, sac low in the front in the scar, thin muscle to the bladder, rich flow.",
+      "sourceBlockId": "b-ep-csp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ep-antid",
+      "front": "Anti-D for an ectopic at 7 weeks: NICE 2026 and FOGSI?",
+      "back": "NICE: none before 12 weeks. FOGSI: 150 micrograms.",
+      "sourceBlockId": "b-ep-antid",
+      "kind": "manual"
+    }
+  ]
+}

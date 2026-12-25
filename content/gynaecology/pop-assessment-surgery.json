@@ -1,0 +1,2088 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "pop-assessment-surgery",
+    "title": "Prolapse: supports, staging and surgery",
+    "book": "williams-gynecology-4e",
+    "chapter": 24,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 40
+      },
+      {
+        "segment": "practice",
+        "minutes": 36
+      },
+      {
+        "segment": "pg",
+        "minutes": 32
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 24
+      }
+    ],
+    "aliases": [
+      "POP",
+      "POP-Q",
+      "Uterine prolapse",
+      "Cystocele",
+      "Rectocele",
+      "Enterocele",
+      "Vault prolapse",
+      "Procidentia",
+      "Pessary",
+      "Sacrospinous fixation",
+      "Sling operation",
+      "Manchester operation"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "NICE NG123: Urinary incontinence and pelvic organ prolapse in women",
+      "ICS POP-Q staging system (1996)",
+      "FDA order on transvaginal mesh for prolapse (2019)",
+      "Cochrane review: surgery for apical vaginal prolapse"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-25T15:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-pop-pessary",
+    "q-pop-mesh"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pop-anatomy",
+      "level": 1,
+      "text": "What holds the pelvic organs up",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-pop-def",
+      "content": [
+        {
+          "text": "Pelvic organ prolapse is the descent of one or more of: the "
+        },
+        {
+          "text": "anterior vaginal wall",
+          "bold": true
+        },
+        {
+          "text": " (bladder behind it, cystocele), the "
+        },
+        {
+          "text": "posterior wall",
+          "bold": true
+        },
+        {
+          "text": " (rectum, rectocele), the "
+        },
+        {
+          "text": "uterus and cervix",
+          "bold": true
+        },
+        {
+          "text": ", or the "
+        },
+        {
+          "text": "vaginal vault",
+          "bold": true
+        },
+        {
+          "text": " after hysterectomy. An "
+        },
+        {
+          "text": "enterocele",
+          "bold": true
+        },
+        {
+          "text": " is small bowel in a peritoneal sac, usually at the top of the posterior wall. Some descent is normal after childbirth. It becomes a disease when it causes symptoms, usually once the leading edge reaches the hymen."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pop-delancey",
+      "caption": "DeLancey's three levels of support",
+      "rowHeaders": true,
+      "columns": [
+        "Level",
+        "Structures",
+        "If it fails",
+        "Repair"
+      ],
+      "rows": [
+        {
+          "id": "r-l1",
+          "cells": [
+            "I: suspension (cervix and upper vagina)",
+            [
+              {
+                "text": "Uterosacral and cardinal ligaments",
+                "bold": true
+              }
+            ],
+            "Uterine or vault prolapse, enterocele",
+            "Uterosacral or sacrospinous suspension, sacrocolpopexy"
+          ]
+        },
+        {
+          "id": "r-l2",
+          "cells": [
+            "II: attachment (mid-vagina)",
+            [
+              {
+                "text": "Pubocervical and rectovaginal fascia, joined at the side to the "
+              },
+              {
+                "text": "arcus tendineus fascia pelvis",
+                "bold": true
+              },
+              {
+                "text": " and levator fascia"
+              }
+            ],
+            "Cystocele, rectocele, paravaginal defect",
+            "Anterior and posterior repair"
+          ]
+        },
+        {
+          "id": "r-l3",
+          "cells": [
+            "III: fusion (lower vagina)",
+            [
+              {
+                "text": "Perineal membrane, perineal body",
+                "bold": true
+              },
+              {
+                "text": ", levator ani"
+              }
+            ],
+            "Gaping introitus, low rectocele, urethral hypermobility",
+            "Perineorrhaphy"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pop-levator",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "levator ani",
+          "bold": true
+        },
+        {
+          "text": " is the floor that carries the load. While it is healthy, it closes the hiatus and the ligaments are slack. When it is torn from the pubic bone at birth or loses its nerve supply, the hiatus widens, and the ligaments take the strain and slowly stretch. This is why stitching fascia alone often fails, and why a wide hiatus predicts recurrence."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pop-apex",
+      "content": [
+        {
+          "text": "Check the apex every time.",
+          "bold": true
+        },
+        {
+          "text": " Many large cystoceles are really apical failures: if holding up the cervix or vault corrects the anterior wall, an anterior repair without apical support will fail."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pop-risk",
+      "content": [
+        {
+          "text": "The main risks are "
+        },
+        {
+          "text": "vaginal birth",
+          "bold": true
+        },
+        {
+          "text": ", above all forceps delivery and big babies, then age, obesity, chronic cough, constipation and heavy lifting. Other causes are connective tissue disease, a family history and previous pelvic surgery. In India, many births close together, early return to heavy work and poor nutrition add to the load. Prolapse in a woman who has never given birth suggests weak connective tissue or, rarely, a spinal or bladder exstrophy disorder."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-pop-assess",
+      "level": 1,
+      "text": "Assessment and staging",
+      "minutes": 9
+    },
+    {
+      "type": "question",
+      "id": "b-q-pop-level",
+      "questionId": "q-pop-level"
+    },
+    {
+      "type": "list",
+      "id": "b-pop-symptoms",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-bulge",
+          "text": [
+            {
+              "text": "A bulge she can see or feel",
+              "bold": true
+            },
+            {
+              "text": " is the most specific symptom; worse by evening and after standing"
+            }
+          ]
+        },
+        {
+          "id": "i-urine",
+          "text": "Bladder: slow stream, incomplete emptying, pushing the bulge back to pass urine, urgency, infections, leakage"
+        },
+        {
+          "id": "i-bowel",
+          "text": [
+            {
+              "text": "Bowel: pressing on the vagina or perineum to empty the rectum ("
+            },
+            {
+              "text": "splinting",
+              "bold": true
+            },
+            {
+              "text": ")"
+            }
+          ]
+        },
+        {
+          "id": "i-sex",
+          "text": "Sex: discomfort, looseness, embarrassment"
+        },
+        {
+          "id": "i-back",
+          "text": "Backache alone is a weak clue: do not promise that surgery will cure it"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pop-exam",
+      "content": [
+        {
+          "text": "Examine at rest and on straining, lying on her side with a "
+        },
+        {
+          "text": "Sims speculum",
+          "bold": true
+        },
+        {
+          "text": ", then standing if the findings do not match her story. Look at each wall in turn, then the apex. Test levator strength, cough for leakage "
+        },
+        {
+          "text": "with the prolapse reduced",
+          "bold": true
+        },
+        {
+          "text": ", and do a rectovaginal examination for enterocele. Look for ulcers, atrophy and an elongated cervix. Then: urine test, "
+        },
+        {
+          "text": "residual volume",
+          "bold": true
+        },
+        {
+          "text": ", and kidney ultrasound when prolapse is stage III or IV. Assess the uterus and cervix before any operation that keeps or removes them."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pop-popq",
+      "caption": "POP-Q points: centimetres from the hymen (minus inside, plus outside)",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Where it is",
+        "Range or normal"
+      ],
+      "rows": [
+        {
+          "id": "r-aa",
+          "cells": [
+            "Aa, Ap",
+            "Midline of the anterior and posterior wall, 3 cm inside the opening",
+            "-3 to +3; normal -3"
+          ]
+        },
+        {
+          "id": "r-ba",
+          "cells": [
+            "Ba, Bp",
+            "Lowest part of the rest of each wall above Aa and Ap",
+            "-3 when there is no prolapse"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "C",
+            [
+              {
+                "text": "Lowest edge of the "
+              },
+              {
+                "text": "cervix, or the vault",
+                "bold": true
+              },
+              {
+                "text": " after hysterectomy"
+              }
+            ],
+            "About -(total length)"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "D",
+            [
+              {
+                "text": "Posterior fornix, at the uterosacral ligaments. "
+              },
+              {
+                "text": "Left out after hysterectomy",
+                "bold": true
+              }
+            ],
+            "Far above C means a long cervix"
+          ]
+        },
+        {
+          "id": "r-len",
+          "cells": [
+            "gh, pb, tvl",
+            "Genital hiatus, perineal body, total vaginal length",
+            [
+              {
+                "text": "tvl is the only one measured with the prolapse "
+              },
+              {
+                "text": "reduced",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pop-stages",
+      "caption": "POP-Q stages (ICS): by the lowest point",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Leading edge"
+      ],
+      "rows": [
+        {
+          "id": "r-s0",
+          "cells": [
+            "0",
+            "No descent: Aa, Ap, Ba, Bp at -3, and C or D within 2 cm of tvl"
+          ]
+        },
+        {
+          "id": "r-s1",
+          "cells": [
+            "I",
+            [
+              {
+                "text": "More than 1 cm above",
+                "bold": true
+              },
+              {
+                "text": " the hymen"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            "II",
+            [
+              {
+                "text": "From "
+              },
+              {
+                "text": "1 cm above to 1 cm below",
+                "bold": true
+              },
+              {
+                "text": " the hymen"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            "III",
+            "More than 1 cm below the hymen, but not fully everted: less than (tvl minus 2) cm"
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            "IV",
+            [
+              {
+                "text": "Complete eversion: at least (tvl minus 2) cm. Uterus outside: "
+              },
+              {
+                "text": "procidentia",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pop-old",
+      "title": "Where people go wrong: mixing old degrees with POP-Q stages",
+      "content": [
+        {
+          "text": "The older Indian teaching counts degrees for the "
+        },
+        {
+          "text": "cervix",
+          "bold": true
+        },
+        {
+          "text": " alone: first, it has come down but is still inside the vagina; second, it reaches the introitus (in some books, passes through it); third, it lies outside. Some books keep third degree for the whole uterus outside. POP-Q measures "
+        },
+        {
+          "text": "every",
+          "bold": true
+        },
+        {
+          "text": " wall from the "
+        },
+        {
+          "text": "hymen",
+          "bold": true
+        },
+        {
+          "text": ". \"Second degree\" and \"stage II\" are not the same finding, so write which system you used."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pop-stage",
+      "questionId": "q-pop-stage"
+    },
+    {
+      "type": "active-lesson",
+      "id": "b-pop-lesson",
+      "title": "Stage this prolapse",
+      "minutes": 5,
+      "reason": "POP-Q is easy to read and hard to apply; staging one real set of numbers, then matching each defect to its repair, is a skill that only practice builds.",
+      "intro": "Take one set of POP-Q numbers from stage to operation.",
+      "case": [
+        {
+          "text": "A 58-year-old, para 4, feels a bulge by evening and must push it back to pass urine. "
+        },
+        {
+          "text": "Aa +1, Ba +3, C +1, D -5, Ap -2, Bp -2, tvl 9.",
+          "bold": true
+        }
+      ],
+      "steps": [
+        {
+          "kind": "pick",
+          "id": "st-stage",
+          "prompt": "What is the POP-Q stage?",
+          "hint": "Find the lowest point, then compare it with +1 and with tvl minus 2.",
+          "why": [
+            {
+              "text": "The leading edge is "
+            },
+            {
+              "text": "Ba at +3",
+              "bold": true
+            },
+            {
+              "text": ". That is more than +1 but less than 7 (9 minus 2): "
+            },
+            {
+              "text": "stage III",
+              "bold": true
+            },
+            {
+              "text": ", anterior."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-2",
+              "text": "Stage II",
+              "why": "Stage II ends at +1. Ba is at +3."
+            },
+            {
+              "id": "op-3",
+              "text": "Stage III",
+              "right": true
+            },
+            {
+              "id": "op-4",
+              "text": "Stage IV",
+              "why": "That needs a point at +7 or beyond here."
+            },
+            {
+              "id": "op-1",
+              "text": "Stage I",
+              "why": "Stage I stays more than 1 cm above the hymen."
+            }
+          ]
+        },
+        {
+          "kind": "sort",
+          "id": "st-sort",
+          "prompt": "Which compartment does each number describe, and is it affected?",
+          "hint": "A is anterior, P is posterior, C and D are the apex.",
+          "why": [
+            {
+              "text": "The front wall and the apex have both failed. The back wall is well supported, so it needs no repair."
+            }
+          ],
+          "bins": [
+            {
+              "id": "bn-ant",
+              "label": "Anterior: descended"
+            },
+            {
+              "id": "bn-api",
+              "label": "Apex: descended"
+            },
+            {
+              "id": "bn-ok",
+              "label": "Well supported"
+            }
+          ],
+          "items": [
+            {
+              "id": "it-ba",
+              "text": "Ba +3",
+              "bin": "bn-ant",
+              "why": "The anterior wall is 3 cm outside the hymen."
+            },
+            {
+              "id": "it-aa",
+              "text": "Aa +1",
+              "bin": "bn-ant",
+              "why": "Point Aa is on the anterior wall; normal is -3."
+            },
+            {
+              "id": "it-c",
+              "text": "C +1",
+              "bin": "bn-api",
+              "why": "The cervix is 1 cm outside."
+            },
+            {
+              "id": "it-bp",
+              "text": "Bp -2",
+              "bin": "bn-ok",
+              "why": "The posterior wall is close to its normal -3."
+            }
+          ]
+        },
+        {
+          "kind": "pick",
+          "id": "st-long",
+          "prompt": "C is +1 but D is -5. What does the 6 cm gap tell you?",
+          "hint": "C is the tip of the cervix and D is its upper end at the back.",
+          "why": [
+            {
+              "text": "A large gap between C and D means an "
+            },
+            {
+              "text": "elongated cervix",
+              "bold": true
+            },
+            {
+              "text": ". Some of the descent is length, not loss of support."
+            }
+          ],
+          "options": [
+            {
+              "id": "op-ent",
+              "text": "There is an enterocele",
+              "why": "D would be low, as the posterior fornix comes down."
+            },
+            {
+              "id": "op-elo",
+              "text": "The cervix is elongated",
+              "right": true
+            },
+            {
+              "id": "op-err",
+              "text": "The measurements must be wrong",
+              "why": "C and D can differ by the length of the cervix, which varies."
+            }
+          ]
+        },
+        {
+          "kind": "reveal",
+          "id": "st-plan",
+          "prompt": "She declines a pessary, has finished her family and leaks when she coughs with the prolapse pushed back. What should you discuss?",
+          "why": [
+            {
+              "text": "The operation must cover each failed level, and the hidden leakage must be discussed before surgery, not found after it."
+            }
+          ],
+          "answer": [
+            {
+              "text": "Apical support "
+            },
+            {
+              "text": "and",
+              "bold": true
+            },
+            {
+              "text": " anterior repair, with no posterior repair. Options for the uterus: vaginal hysterectomy with vault suspension, a Manchester repair (which suits a long cervix) or sacrospinous hysteropexy. Discuss "
+            },
+            {
+              "text": "occult stress incontinence",
+              "bold": true
+            },
+            {
+              "text": ": a continence procedure now, or wait and treat later if it troubles her."
+            }
+          ]
+        }
+      ],
+      "fallback": [
+        {
+          "text": "Find the lowest point first. Ba at +3 with a vaginal length of 9 cm is stage III (beyond +1, short of +7). The cervix is at +1, so the apex has failed too; the posterior wall at -2 is well supported. C and D are 6 cm apart, which means a long cervix. Plan apical support with anterior repair, leave the posterior wall alone, and discuss the leakage that appears when the prolapse is reduced."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-pop-conserve",
+      "level": 1,
+      "text": "Treatment without surgery",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pop-who",
+      "content": [
+        {
+          "text": "No symptoms, no treatment",
+          "bold": true
+        },
+        {
+          "text": ": explain, and advise on weight, cough, constipation and lifting. Prolapse does not always get worse. Treat when it bothers her, obstructs the bladder or kidneys, or ulcerates. Supervised "
+        },
+        {
+          "text": "pelvic floor muscle training for at least 16 weeks",
+          "bold": true
+        },
+        {
+          "text": " is the first option for symptomatic stage I or II (NICE). It eases symptoms; it does not lift a stage III prolapse. Vaginal oestrogen helps atrophy, not the prolapse itself."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pop-pessary",
+      "caption": "Pessaries",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "For whom?",
+            [
+              {
+                "text": "Any stage",
+                "bold": true
+              },
+              {
+                "text": ", any age: her choice, more children planned, pregnancy, unfit or waiting for surgery"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-type",
+          "cells": [
+            "Which?",
+            [
+              {
+                "text": "Ring first",
+                "bold": true
+              },
+              {
+                "text": ", with or without support. Space-filling types (Gellhorn, donut, cube) for stage III to IV or a wide hiatus"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fit",
+          "cells": [
+            "Fit",
+            "The largest that is comfortable. A finger passes around it; it stays on coughing and squatting, and she can pass urine before she leaves"
+          ]
+        },
+        {
+          "id": "r-care",
+          "cells": [
+            "Care",
+            "Teach her to remove and clean it if she can. Otherwise change it every 3 to 6 months, never longer, with a look at the vaginal walls. A cube must come out every day"
+          ]
+        },
+        {
+          "id": "r-fail",
+          "cells": [
+            "Why it fails",
+            "Short vagina, wide hiatus, previous hysterectomy, posterior prolapse, leakage that appears"
+          ]
+        },
+        {
+          "id": "r-harm",
+          "cells": [
+            "Harm",
+            [
+              {
+                "text": "Discharge, erosion, bleeding. "
+              },
+              {
+                "text": "Forgotten pessaries",
+                "bold": true
+              },
+              {
+                "text": " embed and cause fistulas"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pop-people",
+      "content": [
+        {
+          "text": "A pessary is a real alternative to surgery. In the Dutch "
+        },
+        {
+          "text": "PEOPLE trial",
+          "bold": true
+        },
+        {
+          "text": " (JAMA 2022), 76.3% of women felt better at 2 years with a pessary first, against 81.5% with surgery. Over half of the pessary group had moved to surgery by then, so offer it honestly as a first step that she can leave."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pop-ulcer",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "decubitus ulcer",
+          "bold": true
+        },
+        {
+          "text": " on a prolapsed cervix or vagina comes from congestion and poor blood flow, not from friction alone. Reduce the prolapse, keep it in with packing (glycerine-acriflavine packs are widely used in India) or a pessary, and give vaginal oestrogen after the menopause. It usually heals within a few weeks, and surgery follows. "
+        },
+        {
+          "text": "Biopsy",
+          "bold": true
+        },
+        {
+          "text": " an ulcer with raised edges, contact bleeding or no healing. If a procidentia cannot be reduced, rest, elevation and packing shrink the swelling. Check kidney function: kinked ureters can cause "
+        },
+        {
+          "text": "hydronephrosis",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pop-followup",
+      "title": "Where people go wrong: fitting a pessary and losing the patient",
+      "content": [
+        {
+          "text": "A ring left for years is found by its fistula. Record the size and date, give her a card with the next visit, and tell a relative if she has memory loss. NICE advises a pessary clinic every 6 months for women at risk of complications."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pop-pessary",
+      "questionId": "q-pop-pessary"
+    },
+    {
+      "type": "heading",
+      "id": "h-pop-surgery",
+      "level": 1,
+      "text": "Choosing and doing the operation",
+      "minutes": 12
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pop-algo",
+      "title": "Symptomatic prolapse, wants surgery",
+      "nodes": [
+        {
+          "id": "n1",
+          "text": "Does she want vaginal intercourse in future?",
+          "branches": [
+            {
+              "label": "No, and she is old or frail",
+              "outcome": "Colpocleisis (LeFort if the uterus stays, after checking cervix and endometrium)."
+            },
+            {
+              "label": "Yes, or unsure",
+              "to": "n2"
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "text": "Is the apex (cervix or vault) down?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Repair only the failed wall: anterior or posterior repair with her own tissue, no mesh."
+            },
+            {
+              "label": "Yes",
+              "to": "n3"
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "text": "Is there a uterus?",
+          "branches": [
+            {
+              "label": "No: vault prolapse",
+              "outcome": "Sacrospinous fixation (vaginal), or sacrocolpopexy with mesh (abdominal or laparoscopic). Add wall repairs as needed."
+            },
+            {
+              "label": "Yes",
+              "to": "n4"
+            }
+          ]
+        },
+        {
+          "id": "n4",
+          "text": "Does she want more children?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Pessary until the family is complete. If surgery cannot wait: a sling operation or sacrohysteropexy."
+            },
+            {
+              "label": "No, but wants to keep the uterus",
+              "outcome": "Sacrospinous hysteropexy, Manchester repair or sacrohysteropexy, if cervix and uterus are healthy."
+            },
+            {
+              "label": "No, and happy to lose it",
+              "outcome": "Vaginal hysterectomy with vault suspension, plus wall repairs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pop-repairs",
+      "caption": "Wall repairs: anterior and posterior",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Anterior repair",
+        "Posterior repair and perineorrhaphy"
+      ],
+      "rows": [
+        {
+          "id": "r-open",
+          "cells": [
+            "Open",
+            "Midline incision; separate the epithelium from the fascia and bladder out to the pubic rami",
+            "Midline incision from the perineum; separate the epithelium from the rectovaginal fascia"
+          ]
+        },
+        {
+          "id": "r-repair",
+          "cells": [
+            "Repair",
+            "Plicate the pubocervical fascia in the midline with delayed absorbable sutures",
+            "Plicate the fascia in the midline, or close the exact tear; rebuild the perineal body"
+          ]
+        },
+        {
+          "id": "r-close",
+          "cells": [
+            "Close",
+            "Trim little epithelium; check the bladder",
+            "Keep the introitus at least two fingers wide; examine the rectum for sutures"
+          ]
+        },
+        {
+          "id": "r-risk",
+          "cells": [
+            "At risk",
+            [
+              {
+                "text": "Bladder, urethra, ureters near the trigone. "
+              },
+              {
+                "text": "Highest recurrence of the three compartments",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Rectum. "
+              },
+              {
+                "text": "Do not plicate the levators",
+                "bold": true
+              },
+              {
+                "text": " in a sexually active woman: painful sex"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pop-vh",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-vh1",
+          "text": "Circle the cervix, push the bladder up, and open the posterior then the anterior peritoneum"
+        },
+        {
+          "id": "i-vh2",
+          "text": [
+            {
+              "text": "Clamp, cut and tie the "
+            },
+            {
+              "text": "uterosacral and cardinal ligaments",
+              "bold": true
+            },
+            {
+              "text": "; keep the ties long. Pull down on the cervix and hold the bladder up, to keep the "
+            },
+            {
+              "text": "ureter",
+              "bold": true
+            },
+            {
+              "text": " out of the clamp"
+            }
+          ]
+        },
+        {
+          "id": "i-vh3",
+          "text": "Then the uterine vessels, then the upper pedicle: ovarian and round ligaments and tube. Look at the ovaries; remove the tubes if easy"
+        },
+        {
+          "id": "i-vh4",
+          "text": [
+            {
+              "text": "Close any enterocele. "
+            },
+            {
+              "text": "Suspend the vault",
+              "bold": true
+            },
+            {
+              "text": ": McCall culdoplasty, high uterosacral suspension or sacrospinous fixation"
+            }
+          ]
+        },
+        {
+          "id": "i-vh5",
+          "text": [
+            {
+              "text": "Repair the walls that need it. "
+            },
+            {
+              "text": "Cystoscopy",
+              "bold": true
+            },
+            {
+              "text": " to see both ureters spill after uterosacral sutures"
+            }
+          ]
+        },
+        {
+          "id": "i-vh6",
+          "text": "Complications: bleeding, vault haematoma or abscess, bladder, ureteric or bowel injury, urinary retention, later vault prolapse"
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pop-vault",
+      "content": [
+        {
+          "text": "A hysterectomy alone does not treat prolapse.",
+          "bold": true
+        },
+        {
+          "text": " The uterus is a passenger. What prevents vault prolapse is fixing the vault to a strong ligament at the same operation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pop-apical",
+      "caption": "Ways to hold up the apex",
+      "rowHeaders": true,
+      "columns": [
+        "Operation",
+        "Fixed to",
+        "Structures at risk",
+        "Good to know"
+      ],
+      "rows": [
+        {
+          "id": "r-uss",
+          "cells": [
+            "High uterosacral suspension",
+            "Uterosacral ligaments near the ischial spine",
+            [
+              {
+                "text": "Ureter",
+                "bold": true
+              },
+              {
+                "text": " kinking: always do cystoscopy"
+              }
+            ],
+            "Keeps the axis central; needs entry to the peritoneum"
+          ]
+        },
+        {
+          "id": "r-ssf",
+          "cells": [
+            "Sacrospinous fixation",
+            [
+              {
+                "text": "Sacrospinous ligament, usually right, "
+              },
+              {
+                "text": "about 2 cm medial to the ischial spine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Pudendal nerve and vessels, inferior gluteal vessels",
+                "bold": true
+              },
+              {
+                "text": ", sciatic nerve, rectum"
+              }
+            ],
+            "Buttock pain, which usually settles within weeks; pulls the vagina back, so new cystoceles are common"
+          ]
+        },
+        {
+          "id": "r-scp",
+          "cells": [
+            "Sacrocolpopexy",
+            "Anterior longitudinal ligament at the sacral promontory, by a Y-shaped mesh",
+            [
+              {
+                "text": "Middle sacral vessels, left common iliac vein",
+                "bold": true
+              },
+              {
+                "text": ", right ureter, sigmoid; L5-S1 disc"
+              }
+            ],
+            "Most durable, less painful sex; longer operation, mesh exposure"
+          ]
+        },
+        {
+          "id": "r-lat",
+          "cells": [
+            "Colpocleisis",
+            "The front and back walls are sewn together",
+            "Few; leave side channels for drainage",
+            "Over 90% success; no vaginal sex afterwards"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pop-evidence",
+      "content": [
+        {
+          "text": "In the "
+        },
+        {
+          "text": "OPTIMAL trial",
+          "bold": true
+        },
+        {
+          "text": ", uterosacral suspension and sacrospinous fixation gave similar results at 2 and 5 years. By 5 years the strict surgical failure rate was high in both (61.5% and 70.3%), though symptoms stayed better. Sacrocolpopexy recurs less than vaginal surgery, but in the long follow-up of the "
+        },
+        {
+          "text": "CARE trial",
+          "bold": true
+        },
+        {
+          "text": " the estimated chance of mesh exposure reached "
+        },
+        {
+          "text": "10.5% at 7 years",
+          "bold": true
+        },
+        {
+          "text": ". Vaginal oestrogen around surgery does not prevent recurrence. In a randomised trial (JAMA 2023), repair had failed by 12 months in 19% with oestrogen cream and 9% with placebo, a difference that was not significant."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pop-uterus",
+      "caption": "Keeping the uterus",
+      "rowHeaders": true,
+      "columns": [
+        "Operation",
+        "What is done",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-ssh",
+          "cells": [
+            "Sacrospinous hysteropexy",
+            "Cervix fixed to the sacrospinous ligament",
+            "In the SAVE U trial, better than vaginal hysterectomy for apical failure at 5 years"
+          ]
+        },
+        {
+          "id": "r-man",
+          "cells": [
+            [
+              {
+                "text": "Manchester (Fothergill)",
+                "bold": true
+              }
+            ],
+            "Amputate the long cervix, join the cardinal ligaments in front of the stump, repair the anterior wall",
+            [
+              {
+                "text": "In the SAM trial, 87.3% success at 2 years against 77.0% for sacrospinous hysteropexy. Cervical stenosis, miscarriage and preterm birth: "
+              },
+              {
+                "text": "for completed families",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-shp",
+          "cells": [
+            "Sacrohysteropexy",
+            "Mesh from the cervix to the promontory",
+            "Abdominal or laparoscopic; mesh counselling"
+          ]
+        },
+        {
+          "id": "r-not",
+          "cells": [
+            [
+              {
+                "text": "Do "
+              },
+              {
+                "text": "not",
+                "bold": true
+              },
+              {
+                "text": " keep the uterus"
+              }
+            ],
+            "Postmenopausal bleeding, abnormal cervical screening, endometrial thickening, high genetic cancer risk",
+            "Investigate first"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pop-ssf",
+      "questionId": "q-pop-ssf"
+    },
+    {
+      "type": "india",
+      "id": "b-pop-slings",
+      "content": [
+        {
+          "text": "Young Indian women with prolapse who want more children led surgeons here to devise "
+        },
+        {
+          "text": "abdominal sling operations",
+          "bold": true
+        },
+        {
+          "text": ", using a non-absorbable tape on the cervix or isthmus. "
+        },
+        {
+          "text": "Purandare cervicopexy",
+          "bold": true
+        },
+        {
+          "text": ": to the rectus sheath, in front. It is simple, but relies on good abdominal muscles. "
+        },
+        {
+          "text": "Shirodkar sling",
+          "bold": true
+        },
+        {
+          "text": ": to the sacral promontory, behind. It gives the most natural position, but it is hard and puts ureter, sigmoid and vessels at risk. "
+        },
+        {
+          "text": "Khanna sling",
+          "bold": true
+        },
+        {
+          "text": ": to both anterior superior iliac spines, avoiding the promontory. The tape can be felt, and a skin infection can reach the bone. "
+        },
+        {
+          "text": "Virkud composite sling",
+          "bold": true
+        },
+        {
+          "text": ": promontory on the right, rectus sheath on the left, avoiding the sigmoid. It can rotate the uterus, so the left uterosacral ligament is plicated. "
+        },
+        {
+          "text": "Joshi sling",
+          "bold": true
+        },
+        {
+          "text": ": to the pectineal ligaments on both sides, away from ureter and sigmoid; needs skill in the retropubic space. Evidence is mostly case series, so offer a pessary first. Plan a later birth individually: a tape in front (Purandare, Joshi) can be cut at caesarean."
+        }
+      ],
+      "sources": [
+        "Conservative Operations in Genital Prolapse, J Obstet Gynaecol India 2016",
+        "Conservative Management of Pelvic Organ Prolapse: Indian Contribution, J Obstet Gynaecol India 2021"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pop-young",
+      "content": [
+        {
+          "text": "For a young woman, say plainly: nothing here is urgent unless there is ulceration or a blocked bladder. A pessary is safe while she tries to conceive and in early pregnancy, when a prolapse is most troublesome; it often rises out of the pelvis by itself in the second trimester. Muscle training, treatment of cough and constipation, and better nutrition come alongside. Surgery lasts longest when it is done after her last birth."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pop-young",
+      "questionId": "q-pop-young"
+    },
+    {
+      "type": "heading",
+      "id": "h-pop-mesh",
+      "level": 1,
+      "text": "Mesh, bladder and follow-up",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-pop-mesh",
+      "caption": "Where mesh stands now",
+      "rowHeaders": true,
+      "columns": [
+        "Use",
+        "Position"
+      ],
+      "rows": [
+        {
+          "id": "r-tvm",
+          "cells": [
+            [
+              {
+                "text": "Transvaginal mesh for prolapse",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "FDA stopped its sale in the United States in "
+              },
+              {
+                "text": "April 2019",
+                "bold": true
+              },
+              {
+                "text": ". NICE advises anterior and posterior repair "
+              },
+              {
+                "text": "without",
+                "bold": true
+              },
+              {
+                "text": " mesh. The PROSPECT trial found no benefit over the woman's own tissue at 2 years, and mesh complications in about 12%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-abd",
+          "cells": [
+            "Abdominal mesh (sacrocolpopexy)",
+            "Still used. Explain exposure, pain, further surgery, and that full removal may be impossible"
+          ]
+        },
+        {
+          "id": "r-sling",
+          "cells": [
+            "Mid-urethral tape for stress incontinence",
+            "A different operation and evidence base. The UK paused it in July 2018 and it is now rarely done there; used elsewhere"
+          ]
+        },
+        {
+          "id": "r-record",
+          "cells": [
+            "For any mesh",
+            "Written information, the name of the device in her record, a registry where there is one"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pop-expose",
+      "content": [
+        {
+          "text": "Mesh exposure",
+          "bold": true
+        },
+        {
+          "text": " shows as discharge, bleeding, pain with sex, or a partner who feels something sharp, sometimes years later. Examine with a speculum. A small exposure without pain can be treated with vaginal oestrogen; otherwise trim or excise it. Fever and back pain weeks after sacrocolpopexy suggest "
+        },
+        {
+          "text": "infection of the L5-S1 disc",
+          "bold": true
+        },
+        {
+          "text": ": do an MRI and blood cultures."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pop-occult",
+      "content": [
+        {
+          "text": "Prolapse can kink the urethra and hide stress incontinence. After repair, leakage may appear ("
+        },
+        {
+          "text": "occult stress incontinence",
+          "bold": true
+        },
+        {
+          "text": "). Cough-test with the prolapse reduced and tell her the risk. A continence procedure at the same time lowers later leakage but adds complications and retention. NICE advises "
+        },
+        {
+          "text": "against",
+          "bold": true
+        },
+        {
+          "text": " preventive continence surgery in women who do not leak. American practice offers a choice, above all when the reduced cough test is positive."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pop-after",
+      "content": [
+        {
+          "text": "After surgery: antibiotic and clot prevention as for other pelvic operations, catheter out within 24 to 48 hours, and a "
+        },
+        {
+          "text": "trial of voiding with a residual volume check",
+          "bold": true
+        },
+        {
+          "text": ". She should avoid heavy lifting and intercourse for about 6 weeks, treat cough and constipation, and walk early. Severe flank pain or little urine means a ureteric injury until excluded. NICE asks for a review with examination at "
+        },
+        {
+          "text": "6 months",
+          "bold": true
+        },
+        {
+          "text": ". Prevent the next prolapse: pelvic floor training after birth, fewer forceps deliveries, and safe spacing of births."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pop-mesh",
+      "questionId": "q-pop-mesh"
+    },
+    {
+      "type": "summary",
+      "id": "b-pop-summary",
+      "points": [
+        {
+          "id": "p-lev",
+          "text": "Level I uterosacral-cardinal: apex. Level II arcus: walls. Level III perineal body: introitus."
+        },
+        {
+          "id": "p-stage",
+          "text": "POP-Q from the hymen: II is -1 to +1, III beyond +1, IV within 2 cm of full eversion."
+        },
+        {
+          "id": "p-apex",
+          "text": "Always test the apex. A repair without apical support fails."
+        },
+        {
+          "id": "p-cons",
+          "text": "No symptoms: no treatment. Muscle training for stage I to II; a pessary at any stage, with follow-up."
+        },
+        {
+          "id": "p-ulcer",
+          "text": "Ulcer: reduce, oestrogen, biopsy if it does not heal; then operate."
+        },
+        {
+          "id": "p-op",
+          "text": "Vaginal hysterectomy needs vault suspension. Sacrospinous: 2 cm medial to the spine. Sacrocolpopexy: watch the middle sacral vessels."
+        },
+        {
+          "id": "p-young",
+          "text": "Wants children: pessary, then a sling or sacrohysteropexy. Manchester only when the family is complete."
+        },
+        {
+          "id": "p-mesh",
+          "text": "No transvaginal mesh for primary prolapse. Abdominal mesh needs full counselling."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pop-level",
+      "stem": [
+        {
+          "text": "Two years after hysterectomy a woman has a bulge. The vaginal vault comes down to the hymen; the perineum is firm. Which support has failed?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Perineal body and perineal membrane"
+        },
+        {
+          "key": "B",
+          "text": "Pubocervical fascia at the arcus tendineus"
+        },
+        {
+          "key": "C",
+          "text": "Uterosacral and cardinal ligaments"
+        },
+        {
+          "key": "D",
+          "text": "Round ligaments"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The bulge is felt at the opening.",
+          "B": "This gives the commonest prolapse, a cystocele.",
+          "D": "They attach to the uterus and are cut at hysterectomy."
+        },
+        "whyRight": [
+          {
+            "text": "The apex hangs from the "
+          },
+          {
+            "text": "uterosacral-cardinal complex, level I",
+            "bold": true
+          },
+          {
+            "text": ". At hysterectomy it is cut from the cervix, and if it is not fixed to the vault the vault can descend. Repair must restore apical support."
+          }
+        ],
+        "memoryCues": [
+          "I hangs, II hammocks, III holds the door.",
+          "Vault prolapse is level I."
+        ],
+        "allOptions": {
+          "A": "Level III: the perineum here is firm.",
+          "B": "Level II: the middle vagina, not the vault.",
+          "C": "Correct: level I holds the apex.",
+          "D": "They do not hold the vault up."
+        },
+        "references": [
+          {
+            "source": "DeLancey: levels of vaginal support, Am J Obstet Gynecol 1992"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "anatomy"
+      ],
+      "teaches": [
+        "b-pop-delancey"
+      ]
+    },
+    {
+      "id": "q-pop-stage",
+      "stem": [
+        {
+          "text": "A woman who has had a hysterectomy has POP-Q points Aa -2, Ba 0, C -7, Ap -1, Bp -1 and tvl 8. What is the stage?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Stage I"
+        },
+        {
+          "key": "B",
+          "text": "Stage III"
+        },
+        {
+          "key": "C",
+          "text": "Stage cannot be given, because point D is missing"
+        },
+        {
+          "key": "D",
+          "text": "Stage II"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Most points are still inside the hymen.",
+          "B": "The anterior wall reaches the hymen, which looks advanced.",
+          "C": "D is part of the full grid."
+        },
+        "whyRight": [
+          {
+            "text": "Stage by the "
+          },
+          {
+            "text": "lowest point",
+            "bold": true
+          },
+          {
+            "text": ". Ba is at the hymen (0), which lies between -1 and +1: stage II. The vault at -7 with a length of 8 is well supported, so she does not need an apical repair."
+          }
+        ],
+        "memoryCues": [
+          "Minus 1 to plus 1 is II.",
+          "No uterus, no D."
+        ],
+        "allOptions": {
+          "A": "Stage I needs every point to stay more than 1 cm above the hymen.",
+          "B": "Stage III starts beyond +1.",
+          "C": "D is left out after hysterectomy; C is the vault.",
+          "D": "Correct: the lowest point is Ba at 0, between -1 and +1."
+        },
+        "references": [
+          {
+            "source": "ICS POP-Q staging system (1996)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pop-q"
+      ],
+      "teaches": [
+        "b-pop-popq",
+        "b-pop-stages"
+      ]
+    },
+    {
+      "id": "q-pop-pessary",
+      "stem": [
+        {
+          "text": "A 76-year-old with heart failure (NYHA III) has stage III uterine prolapse that rubs and bleeds. She has a 1 cm clean ulcer on the cervix, whose biopsy is benign. What is the best first plan?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Reduce the prolapse, give vaginal oestrogen, and fit a pessary once the ulcer heals"
+        },
+        {
+          "key": "B",
+          "text": "Vaginal hysterectomy this week"
+        },
+        {
+          "key": "C",
+          "text": "Abdominal sacrocolpopexy"
+        },
+        {
+          "key": "D",
+          "text": "Pelvic floor exercises alone"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Surgery is the definitive cure.",
+          "C": "It is the most durable apical repair.",
+          "D": "They are first line and safe."
+        },
+        "whyRight": [
+          {
+            "text": "Treat what harms her today. The ulcer heals when the prolapse is "
+          },
+          {
+            "text": "reduced",
+            "bold": true
+          },
+          {
+            "text": " and the tissue has oestrogen. A "
+          },
+          {
+            "text": "pessary",
+            "bold": true
+          },
+          {
+            "text": " then controls symptoms. If it fails and she does not wish for vaginal sex, a colpocleisis under regional block is a short, effective operation."
+          }
+        ],
+        "memoryCues": [
+          "Heal the ulcer, then support.",
+          "Frail: pessary first, colpocleisis second."
+        ],
+        "allOptions": {
+          "A": "Correct: relief with little risk.",
+          "B": "High risk, and never on an unhealed ulcer.",
+          "C": "A long operation in the head-down position, badly suited to her heart.",
+          "D": "They help stage I and II, not a bleeding stage III prolapse."
+        },
+        "references": [
+          {
+            "source": "NICE NG123: Urinary incontinence and pelvic organ prolapse in women"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pessary"
+      ],
+      "teaches": [
+        "b-pop-pessary",
+        "b-pop-ulcer"
+      ]
+    },
+    {
+      "id": "q-pop-ssf",
+      "stem": [
+        {
+          "text": "During right sacrospinous fixation, the suture is placed too close to the ischial spine and brisk bleeding starts. She later has pain and numbness of the perineum. Which structure was hit?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Obturator neurovascular bundle"
+        },
+        {
+          "key": "B",
+          "text": "Middle sacral vessels"
+        },
+        {
+          "key": "C",
+          "text": "Uterine artery and ureter"
+        },
+        {
+          "key": "D",
+          "text": "Pudendal vessels and nerve"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It runs along the pelvic side wall.",
+          "B": "They bleed badly in apical surgery.",
+          "C": "They are the usual worry in gynaecology."
+        },
+        "whyRight": [
+          {
+            "text": "The pudendal bundle passes "
+          },
+          {
+            "text": "behind the sacrospinous ligament at the ischial spine",
+            "bold": true
+          },
+          {
+            "text": ". Place sutures about "
+          },
+          {
+            "text": "2 cm medial",
+            "bold": true
+          },
+          {
+            "text": " to the spine and through the ligament, not around it. Early severe nerve pain means take the suture out; it does not settle by waiting."
+          }
+        ],
+        "memoryCues": [
+          "Two centimetres in from the spine.",
+          "Promontory: middle sacral. Spine: pudendal."
+        ],
+        "allOptions": {
+          "A": "Anterior, in the obturator canal; the pain is in the inner thigh.",
+          "B": "At the promontory: the risk in sacrocolpopexy.",
+          "C": "At the cervix, well above and in front.",
+          "D": "Correct: they pass behind the ischial spine and the end of the ligament."
+        },
+        "references": [
+          {
+            "source": "Maher et al.: Surgery for women with apical vaginal prolapse, Cochrane review"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "surgical anatomy"
+      ],
+      "teaches": [
+        "b-pop-apical"
+      ]
+    },
+    {
+      "id": "q-pop-young",
+      "stem": [
+        {
+          "text": "A 24-year-old with no children has stage III uterine prolapse with a firm perineum. She hopes to conceive next year. What is the best first advice?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Vaginal hysterectomy with vault suspension"
+        },
+        {
+          "key": "B",
+          "text": "Manchester repair"
+        },
+        {
+          "key": "C",
+          "text": "A pessary with pelvic floor training now; a uterus-sparing suspension only if that fails"
+        },
+        {
+          "key": "D",
+          "text": "Colpocleisis"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the standard operation for uterine prolapse.",
+          "B": "It keeps the uterus.",
+          "D": "It has the highest success rate."
+        },
+        "whyRight": [
+          {
+            "text": "She needs relief that leaves conception possible. A "
+          },
+          {
+            "text": "pessary",
+            "bold": true
+          },
+          {
+            "text": " does this. If it fails or she cannot use it, an apical suspension that leaves the cervix whole, such as a sling operation or sacrohysteropexy, is the next step. Long-term evidence and pregnancy data are limited, so tell her that."
+          }
+        ],
+        "memoryCues": [
+          "Wants a baby: spare the uterus and the cervix.",
+          "Manchester is for completed families."
+        ],
+        "allOptions": {
+          "A": "It ends her chance of pregnancy.",
+          "B": "Cervical amputation risks stenosis, miscarriage and preterm birth.",
+          "C": "Correct: symptom relief without closing any door.",
+          "D": "It closes the vagina."
+        },
+        "references": [
+          {
+            "source": "NICE NG123: Urinary incontinence and pelvic organ prolapse in women"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "young woman"
+      ],
+      "teaches": [
+        "b-pop-uterus",
+        "b-pop-slings",
+        "b-pop-algo"
+      ]
+    },
+    {
+      "id": "q-pop-mesh",
+      "stem": [
+        {
+          "text": "A 55-year-old with a first, stage II anterior wall prolapse and a well-supported apex wants surgery after a pessary failed. She does not leak urine. What do you offer?"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Anterior repair with transvaginal polypropylene mesh"
+        },
+        {
+          "key": "B",
+          "text": "Anterior repair with her own tissue"
+        },
+        {
+          "key": "C",
+          "text": "Vaginal hysterectomy"
+        },
+        {
+          "key": "D",
+          "text": "Anterior repair with a routine mid-urethral sling"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Mesh gives a stronger anatomical result.",
+          "C": "It is often added to any prolapse repair.",
+          "D": "Leakage could appear afterwards."
+        },
+        "whyRight": [
+          {
+            "text": "Repair "
+          },
+          {
+            "text": "only what has failed",
+            "bold": true
+          },
+          {
+            "text": ", with native tissue. Tell her that anterior repairs recur most often, that new stress leakage is possible, and that either can be treated later."
+          }
+        ],
+        "memoryCues": [
+          "Own tissue in the vagina, mesh only through the abdomen."
+        ],
+        "allOptions": {
+          "A": "More exposure and pain without better symptoms; off the US market since 2019.",
+          "B": "Correct: the right level, without mesh.",
+          "C": "The apex is well supported; removal adds risk and no benefit.",
+          "D": "She does not leak; explain the risk and treat only if it happens."
+        },
+        "references": [
+          {
+            "source": "NICE NG123: Urinary incontinence and pelvic organ prolapse in women"
+          },
+          {
+            "source": "PROSPECT trial, Lancet 2017"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "mesh"
+      ],
+      "teaches": [
+        "b-pop-mesh",
+        "b-pop-algo",
+        "b-pop-occult"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pop-l1",
+      "front": "DeLancey level I: structures, and what fails?",
+      "back": "Uterosacral and cardinal ligaments. Uterine or vault prolapse, enterocele.",
+      "sourceBlockId": "b-pop-delancey",
+      "kind": "manual",
+      "sourcePart": "r-l1"
+    },
+    {
+      "id": "c-pop-l2",
+      "front": "DeLancey level II attaches the mid-vagina to what?",
+      "back": "The arcus tendineus fascia pelvis. Failure gives cystocele or rectocele.",
+      "sourceBlockId": "b-pop-delancey",
+      "kind": "manual",
+      "sourcePart": "r-l2"
+    },
+    {
+      "id": "c-pop-apex",
+      "front": "Large cystocele: what must you test?",
+      "back": "Apical support. If lifting the apex corrects it, add an apical suspension.",
+      "sourceBlockId": "b-pop-apex",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pop-aa",
+      "front": "Where is point Aa, and what is its range?",
+      "back": "Midline anterior wall, 3 cm inside the opening. From -3 to +3.",
+      "sourceBlockId": "b-pop-popq",
+      "kind": "manual",
+      "sourcePart": "r-aa"
+    },
+    {
+      "id": "c-pop-d",
+      "front": "Which POP-Q point is left out after hysterectomy?",
+      "back": "D, the posterior fornix. C becomes the vault.",
+      "sourceBlockId": "b-pop-popq",
+      "kind": "manual",
+      "sourcePart": "r-d"
+    },
+    {
+      "id": "c-pop-s2",
+      "front": "POP-Q stage II?",
+      "back": "Leading edge between 1 cm above and 1 cm below the hymen.",
+      "sourceBlockId": "b-pop-stages",
+      "kind": "manual",
+      "sourcePart": "r-s2"
+    },
+    {
+      "id": "c-pop-s4",
+      "front": "POP-Q stage IV?",
+      "back": "Leading edge at least (tvl minus 2) cm outside: complete eversion.",
+      "sourceBlockId": "b-pop-stages",
+      "kind": "manual",
+      "sourcePart": "r-s4"
+    },
+    {
+      "id": "c-pop-pfmt",
+      "front": "Pelvic floor training for prolapse: how long, which stages (NICE)?",
+      "back": "Supervised, at least 16 weeks, symptomatic stage I or II.",
+      "sourceBlockId": "b-pop-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pop-ring",
+      "front": "First pessary to try, and one for stage IV?",
+      "back": "Ring first. Gellhorn or another space-filling type for advanced prolapse.",
+      "sourceBlockId": "b-pop-pessary",
+      "kind": "manual",
+      "sourcePart": "r-type"
+    },
+    {
+      "id": "c-pop-ulcer",
+      "front": "Decubitus ulcer on a prolapse: treatment?",
+      "back": "Reduce and pack, vaginal oestrogen; biopsy if suspicious or not healing.",
+      "sourceBlockId": "b-pop-ulcer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pop-ssf",
+      "front": "Sacrospinous fixation: where does the suture go, and why?",
+      "back": "About 2 cm medial to the ischial spine, to spare the pudendal vessels and nerve.",
+      "sourceBlockId": "b-pop-apical",
+      "kind": "manual",
+      "sourcePart": "r-ssf"
+    },
+    {
+      "id": "c-pop-scp",
+      "front": "Vessels at risk in sacrocolpopexy?",
+      "back": "Middle sacral vessels and left common iliac vein.",
+      "sourceBlockId": "b-pop-apical",
+      "kind": "manual",
+      "sourcePart": "r-scp"
+    },
+    {
+      "id": "c-pop-uss",
+      "front": "Main risk of uterosacral suspension, and the check?",
+      "back": "Ureteric kinking. Cystoscopy for flow from both ureters.",
+      "sourceBlockId": "b-pop-apical",
+      "kind": "manual",
+      "sourcePart": "r-uss"
+    },
+    {
+      "id": "c-pop-man",
+      "front": "Manchester (Fothergill) operation: steps, and who should not have it?",
+      "back": "Cervical amputation, cardinal ligaments joined in front, anterior repair. Not for women who want children.",
+      "sourceBlockId": "b-pop-uterus",
+      "kind": "manual",
+      "sourcePart": "r-man"
+    },
+    {
+      "id": "c-pop-slings",
+      "front": "Purandare, Shirodkar, Khanna slings: fixed to what?",
+      "back": "Purandare: rectus sheath. Shirodkar: sacral promontory. Khanna: both anterior superior iliac spines.",
+      "sourceBlockId": "b-pop-slings",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pop-fda",
+      "front": "Transvaginal mesh for prolapse: FDA position?",
+      "back": "Sale stopped in April 2019. Sacrocolpopexy mesh is not included.",
+      "sourceBlockId": "b-pop-mesh",
+      "kind": "manual",
+      "sourcePart": "r-tvm"
+    },
+    {
+      "id": "c-pop-occult",
+      "front": "Occult stress incontinence: how do you find it?",
+      "back": "Cough test with the prolapse reduced and a comfortably full bladder.",
+      "sourceBlockId": "b-pop-occult",
+      "kind": "manual"
+    }
+  ]
+}
