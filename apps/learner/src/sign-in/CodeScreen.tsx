@@ -38,8 +38,6 @@ async function stepHref(prime: Promise<OnboardingStep | null>): Promise<Href> {
   const step = await Promise.race([prime.catch(() => null), timeout]);
   return step ? hrefFor(step) : '/';
 }
-const changeNumber = () => (router.canGoBack() ? router.back() : router.replace('/sign-in'));
-
 /**
  * Spine step 2b: the code (ADR-0042). It checks itself once all six digits are in; the notes behind read faster with
  * each digit, and stop on a wrong one. Then "You're in" stands while her plan or her step loads.
@@ -47,6 +45,8 @@ const changeNumber = () => (router.canGoBack() ? router.back() : router.replace(
 export function CodeScreen() {
   const start = useRef(pendingSignIn()).current;
   const opening = useRef(isSavingStart()).current;
+  // After a reload there is no page behind this one: the number is changed where it was given.
+  const changeNumber = () => (router.canGoBack() ? router.back() : router.replace(opening ? '/start/save' : '/sign-in'));
   const flag = useSavedFlag(opening);
   const [name] = useState(() => (opening ? startDraft().name.trim() : ''));
   const { client, signedIn, status } = useSession();
@@ -72,7 +72,7 @@ export function CodeScreen() {
   const [notice, setNotice] = useState(false);
   const waiting = useRef<string | null>(null);
 
-  // Opened directly (a reload, a deep link) there is no number to check against: start sign-in again.
+  // Opened directly (a deep link, or a reload once the code is too old) there is no number to check against: start sign-in again.
   if (!start) return <Redirect href={status === 'signedIn' ? '/' : '/sign-in'} />;
   // Signed in by this screen: it is already on its way to the doctor's step, so don't bounce through Welcome.
   if (status === 'signedIn' && !leaving.current) return <Redirect href="/" />;
@@ -163,6 +163,7 @@ export function CodeScreen() {
       setChannel(r.channel);
       setAlternatives(r.alternatives);
       restart(r.resendAfterSeconds);
+      setPendingSignIn({ phone, ...r, delayed: false });
     } catch (e) {
       // A send the limits refused keeps the server's words, with one line on why (codeProblemHelp).
       setProblem({ kind: isCode(e, 'RATE_LIMITED') ? 'sendRefused' : 'other', message: isCode(e, 'CODE_DELAYED') ? SLOW : signInError(e) });

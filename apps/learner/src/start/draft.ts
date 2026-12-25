@@ -1,10 +1,11 @@
-import { NOT_GIVEN, type DailyMinutes, type PublicPreviewParams, type SegmentId } from '@skillrx/contracts';
+import { DailyMinutes, NOT_GIVEN, SegmentId, type PublicPreviewParams } from '@skillrx/contracts';
 import { useSyncExternalStore } from 'react';
 import { forgetOnSignOut } from '../session/signedOut';
+import { tabKeep } from '../session/tabKeep';
 
 /**
- * A new doctor's answers before she has an account (ADR-0034): kept on the device, in memory, until the code is right;
- * then sent once (finishStart). Nothing is sent to the server before that but the public plan's questions.
+ * A new doctor's answers before she has an account (ADR-0034): kept on the device until the code is right, then
+ * sent once (finishStart): in memory, and on the web in this tab for an hour, so a reload does not start her again. Nothing is sent to the server before that but the public plan's questions.
  */
 export interface StartDraft {
   segment: SegmentId | null;
@@ -26,9 +27,27 @@ export interface StartDraft {
 export const START_MINUTES: DailyMinutes = 45;
 const EMPTY: StartDraft = { segment: null, specialtyId: null, residencyYear: null, examId: null, date: null, minutes: START_MINUTES, name: '', awaitingChoice: false };
 
-let draft: StartDraft = EMPTY;
+interface Kept {
+  draft: StartDraft;
+  saving: boolean;
+}
+const text = (v: unknown) => v === null || typeof v === 'string';
+/** Exported for its test. */
+export function isKept(v: unknown): v is Kept {
+  const d = (v as Partial<Kept> | null)?.draft as Partial<StartDraft> | undefined;
+  return (
+    !!d && SegmentId.safeParse(d.segment).success && DailyMinutes.safeParse(d.minutes).success && typeof d.name === 'string' && d.awaitingChoice === false &&
+    text(d.specialtyId) && text(d.examId) && text(d.date) && (d.residencyYear === null || typeof d.residencyYear === 'number') && typeof (v as Kept).saving === 'boolean'
+  );
+}
+const tab = tabKeep<Kept>('skillrx.start.v1', 60 * 60, isKept);
+const kept = tab.read()?.value;
+
+let draft: StartDraft = kept?.draft ?? EMPTY;
 /** True from "Save my plan" until the answers are sent or dropped: the code screen finishes the start. */
-let saving = false;
+let saving = kept?.saving ?? false;
+/** Answers that wait on Today for her choice are not kept: they belong to an account, and its plan is safe. */
+const keep = () => tab.write(draft.segment && !draft.awaitingChoice ? { draft, saving } : null);
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
@@ -36,14 +55,17 @@ export const startDraft = (): StartDraft => draft;
 export const isSavingStart = (): boolean => saving;
 export function setStartDraft(change: Partial<StartDraft>): void {
   draft = { ...draft, ...change };
+  keep();
   emit();
 }
 export function markSavingStart(on: boolean): void {
   saving = on;
+  keep();
 }
 export function clearStartDraft(): void {
   draft = EMPTY;
   saving = false;
+  keep();
   emit();
 }
 // A sign-in is when these answers are used (finishStart); only a sign-out drops them.
