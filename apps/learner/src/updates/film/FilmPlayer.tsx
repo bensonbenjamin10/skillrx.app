@@ -45,8 +45,9 @@ export function FilmPlayer({ film, width, play }: { film: Film; width: number; p
               </View>
             ))}
           </View>
+          {/* Once words stand on it, over the picture: a doctor stops it to read. */}
           {playing ? null : (
-            <View style={[styles.circle, { top: height * 0.54, left: width / 2 - 36 }]}>
+            <View style={[styles.circle, { top: height * (begun ? 0.26 : 0.54), left: width / 2 - 36 }]}>
               <Icon name="play" size={34} tint={readerTheme.paper.ink} filled />
             </View>
           )}

@@ -1,7 +1,8 @@
 import { FILM_ART_H, FILM_H, FILM_LEAD_SECONDS, FILM_W, type FilmLayer, type FilmScene, flowSeconds } from '@skillrx/contracts';
 
-/** Letters that fit across the picture in the sentence's size, whatever the letters are. */
-const ACROSS = 36;
+/** The room across the picture, in the sentence's own size, less a little: a letter's width here is a near guess. */
+const ACROSS = 18.3;
+const widthOf = (s: string): number => [...s].reduce((n, c) => n + (/[ijlI.,:;'’|!()]/.test(c) ? 0.3 : /[ftr\s-]/.test(c) ? 0.42 : /[mwMW%@≤≥+]/.test(c) ? 0.92 : /[A-Z]/.test(c) ? 0.76 : 0.61), 0);
 
 /** A scene's sentence in lines that fit, none left with a lone short word where that can be helped. */
 export function flowLines(say: string): string[] {
@@ -9,13 +10,13 @@ export function flowLines(say: string): string[] {
   const fill = (most: number) =>
     words.reduce<string[]>((lines, w) => {
       const last = lines.at(-1);
-      if (last !== undefined && last.length + 1 + w.length <= most) lines[lines.length - 1] = `${last} ${w}`;
+      if (last !== undefined && widthOf(`${last} ${w}`) <= most) lines[lines.length - 1] = `${last} ${w}`;
       else lines.push(w);
       return lines;
     }, []);
   const least = fill(ACROSS);
   // The narrowest width that takes no more lines: they come out about as long as each other.
-  for (let most = Math.max(...words.map((w) => w.length)); most < ACROSS; most++) {
+  for (let most = Math.max(...words.map(widthOf)); most < ACROSS; most += 0.5) {
     const even = fill(most);
     if (even.length === least.length) return even;
   }

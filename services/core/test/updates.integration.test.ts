@@ -187,19 +187,17 @@ describe('the updates that came with the build', () => {
     expect(who).toMatchObject({ live: null, draft: { state: 'ready' } });
     expect((await call('GET', '/v1/updates/who-sepsis-guideline-2026')).status).toBe(404);
     const full = (await call('GET', `${A}/${who.id}`, undefined, admin)).json;
-    expect((await call('POST', `${A}/${who.id}/discard`, { hash: full.review.hash }, admin)).status).toBe(200);
-    expect(await review.loadShipped()).toBe(0);
+    expect([(await call('POST', `${A}/${who.id}/discard`, { hash: full.review.hash }, admin)).status, await review.loadShipped()]).toEqual([200, 0]);
     // A later build's own version takes the place of one still waiting as it came, and never of one a doctor touched.
     const shipped = app.get<ShippedUpdates>(SHIPPED);
     const mended = (await shipped.all()).map((x) => ({ ...x, title: `${x.title.slice(0, 90)}, now with more` }));
-    const was = shipped.all;
+    const { all: was } = shipped;
     shipped.all = async () => mended;
     try {
       const teclistamab = ((await call('GET', A, undefined, admin)).json.updates as Json[]).find((u) => u.slug === 'fda-teclistamab-myeloma-2026')!;
       const before = (await call('GET', `${A}/${teclistamab.id}`, undefined, admin)).json;
       await call('POST', `${A}/${teclistamab.id}/send-back`, { hash: before.review.hash, reason: 'Say more on cost' }, admin);
-      expect(await review.loadShipped()).toBe(1);
-      expect(await review.loadShipped()).toBe(0);
+      expect([await review.loadShipped(), await review.loadShipped()]).toEqual([1, 0]);
       await review.idle();
       const list = (await call('GET', A, undefined, admin)).json.updates as Json[];
       expect(list.find((u) => u.slug.startsWith('peitho-3'))).toMatchObject({ title: expect.stringContaining('now with more'), draft: { state: 'ready' } });
@@ -224,8 +222,7 @@ describe('the updates that came with the build', () => {
       await review.idle();
       const again = (await call('GET', `${A}/${peitho.id}`, undefined, admin)).json;
       expect(again).toMatchObject({ live: { version: 1 }, draft: { state: 'ready' } });
-      expect((await call('POST', `${A}/${peitho.id}/discard`, { hash: again.review.hash }, admin)).status).toBe(200);
-      expect(await review.loadShipped()).toBe(0); // discarded once, it does not come back
+      expect([(await call('POST', `${A}/${peitho.id}/discard`, { hash: again.review.hash }, admin)).status, await review.loadShipped()]).toEqual([200, 0]); // discarded once, it does not come back
       shipped.all = async () => mended;
       // One an admin saved by hand is theirs, whatever the build carries.
       const third = mended.find((x) => x.slug.startsWith('peitho-3'))!;
@@ -243,7 +240,10 @@ describe('the updates that came with the build', () => {
       await review.idle();
       const waits = (await call('GET', `${A}/${fixed!.id}`, undefined, admin)).json;
       expect(waits).toMatchObject({ live: { version: 1 }, draft: { state: 'ready' }, review: { article: { summary: c.summary } } });
-      expect([(await call('POST', `${A}/${fixed!.id}/discard`, { hash: waits.review.hash }, admin)).status, await review.loadShipped()]).toEqual([200, 0]);
+      // Sent back, it gives way to a build's better one, which once discarded does not come back.
+      await call('POST', `${A}/${fixed!.id}/send-back`, { hash: waits.review.hash, reason: 'Say who it is for' }, admin);
+      shipped.corrections = async () => [{ ...c, summary: 'Shorter still, and it says who it is for: adults.' }];
+      expect([await review.loadShipped(), (await call('POST', `${A}/${fixed!.id}/discard`, { hash: (await call('GET', `${A}/${fixed!.id}`, undefined, admin)).json.review.hash }, admin)).status, await review.loadShipped()]).toEqual([1, 200, 0]);
     } finally {
       Object.assign(shipped, { all: was, corrections });
     }

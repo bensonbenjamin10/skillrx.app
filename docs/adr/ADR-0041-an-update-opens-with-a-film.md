@@ -35,7 +35,7 @@ words could not be read by the checker, by a screen reader, or corrected.
    One a doctor edited, sent back, discarded or withdrew is left alone.
 9. **A live update can be corrected from the repository,** whoever wrote it: `content/updates/<slug>.correction.json` holds only what changes and
    the hash of the version it was written for (`packages/contracts/src/update-correction.ts`). Over that version, with no draft waiting, it comes once
-   as a draft for a doctor's sign-off; over any other it does nothing. The first three mend engine updates published on 25 Dec with an invented curve,
+   as a draft for a doctor's sign-off; over any other it does nothing. One sent back is mended by a new file, not by the engine. The first three mend engine updates published on 25 Dec with an invented curve,
    a misnamed endpoint and a wrong chart title.
 
 ## Consequences

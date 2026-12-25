@@ -65,8 +65,11 @@ export const UpdateArticle = UpdateCard.extend({
   checkedAt: z.iso.datetime(),
   /** It was corrected after it was first published. */
   corrected: z.boolean(),
-  /** The film it opens with (ADR-0041). `voice` is always null: a page still open from when films had one asks for the field. */
-  film: Film.extend({ voice: z.null().default(null) }).nullable().default(null),
+  /**
+   * The film it opens with (ADR-0041). `voice` is always null: a page still open from when films had
+   * one asks for the field, and a server from then may still send one.
+   */
+  film: Film.extend({ voice: z.unknown().transform(() => null) }).nullable().default(null),
   blocks: z.array(UpdateBlock),
   /** Live notes only. */
   notes: z.array(z.object({ slug: Slug, title: z.string(), line: z.string() })),

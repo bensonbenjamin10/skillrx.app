@@ -81,8 +81,12 @@ export class UpdatesReviewService implements OnApplicationShutdown {
     }
     for (const c of await this.shipped.corrections()) {
       const was = await this.articles.bySlug(c.slug);
-      // Over the very version it was written for, while nothing else waits: a doctor's own later word stands.
-      if (!was?.live || was.live.hash !== c.corrects || was.draft || was.withdrawn) continue;
+      // Over the very version it was written for. A draft that waits stands, unless a build brought that too (sent back or not).
+      if (!was?.live || was.live.hash !== c.corrects || was.withdrawn) continue;
+      if (was.draft && !(await this.articles.cameShipped(was.id, was.draft.hash))) {
+        log.info('UPDATE_SHIPPED_LEFT', `update ${c.slug}: a draft waits, so its correction does not come`, { origin: was.origin });
+        continue;
+      }
       const document = correctUpdate(was.live.document, c);
       if (!document) log.error('UPDATE_SHIPPED_REFUSED', 'the correction does not fit the live update', { slug: c.slug });
       else if (!(await this.articles.wasDraft(was.id, hashUpdate(document))) && (await this.bring(document, hashUpdate(document), was, now))) came++;
@@ -102,7 +106,7 @@ export class UpdatesReviewService implements OnApplicationShutdown {
     }
     const originals = await this.checking.open(document);
     const draft = { document, hash, claims: this.checking.first(document, originals), reading: 'running' as const, origin: 'hand' as const, findId: null, actorId: null };
-    const u = await this.articles.saveDraft(draft, now, was ? { hash: was.draft?.hash ?? null, sentBackFor: null, shipped: { liveHash: was.live?.hash ?? null } } : null);
+    const u = await this.articles.saveDraft(draft, now, was ? { hash: was.draft?.hash ?? null, sentBackFor: was.draft?.sentBackFor ?? null, shipped: { liveHash: was.live?.hash ?? null } } : null);
     if (!u) return false; // another server was first
     log.info('UPDATE_DRAFTED', `update ${u.slug}`, { origin: 'hand', shipped: true, opened: originals.size });
     this.readAgain(u.id, draft.hash, document, originals);

@@ -39,7 +39,7 @@ discard, publish, send back, withdraw, run the engine; questions, answer one, le
   draft, one sent back, one whose second reading is still under way, any `unsourced` claim, a `look` claim not ticked,
   and an admin with no public name. A second reading that could not be made (or was cut off for ten minutes) adds a check of its own, `second-reading`:
   the doctor ticks that they read every line. The review lists the words the page does not show: what a screen reader
-  says for each drawing, what Rx says over each scene of a film, and lines on notes that are not live. A live update can be withdrawn while a new draft waits.
+  says for each drawing, the sentence on each scene of a film, and lines on notes that are not live. A live update can be withdrawn while a new draft waits.
 - **The check.** `domain/claims.ts`: each quote is looked for in the original (spaces, dashes and quote marks evened
   out, a minus sign kept); each number the update states, in digits or as a word from three up, is looked for in its
   claims; then the second reader's doubts turn a claim to `look`. Both read `updateLines` (contracts): every line, the drawings' words too. No list is cut short.

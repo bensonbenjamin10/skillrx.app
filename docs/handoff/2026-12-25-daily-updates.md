@@ -56,9 +56,9 @@ they show on Today only to doctors who study those, so not on the admin account,
 - Benson published the three in their first form at 4:06 to 4:10 pm IST, before the films were merged. The film versions therefore come as
   corrections that wait in Updates to check; the live ones stand until they are signed off.
 - First runs for the new specialties, 25 Dec: Radiation Oncology 2 drafts, General Surgery 2, Obstetrics and Gynaecology 1. Their doubted lines
-  were fair but too many (3 to 10 each), so the engine now mends its own words once before it draws (R1-277). Drafts written before that keep theirs.
-- 7:17 pm IST: Benson did not like the voice over the films: music alone, with text that flows. Done in R1-278; the voice's code is gone.
-- 7:16 pm: Benson chose to keep the meningioma, liver SBRT and amniocentesis updates live while corrected versions come to Updates to check (R1-278,
+  were fair but too many (3 to 10 each), so the engine now mends its own words once before it draws (R1-290). Drafts written before that keep theirs.
+- 7:17 pm IST: Benson did not like the voice over the films: music alone, with text that flows. Done in R1-291; the voice's code is gone.
+- 7:16 pm: Benson chose to keep the meningioma, liver SBRT and amniocentesis updates live while corrected versions come to Updates to check (R1-291,
   `content/updates/*.correction.json`). They need Benson's sign-off.
 - 7:19 pm: Benson said yes to three next steps: the engine reads the full paper where it is free, the reviewing doctor can fix a marked line, and
   doctors see what was corrected and when.

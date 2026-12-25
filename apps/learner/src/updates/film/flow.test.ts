@@ -9,8 +9,13 @@ describe('a scene’s sentence', () => {
   it('is broken into even lines that fit, with every word kept', () => {
     const lines = flowLines(say);
     expect(lines.join(' ')).toBe(say);
-    expect(Math.max(...lines.map((l) => l.length))).toBeLessThanOrEqual(36);
+    expect(Math.max(...lines.map((l) => l.length))).toBeLessThanOrEqual(38);
     expect(Math.min(...lines.map((l) => l.length))).toBeGreaterThan(20);
+  });
+  it('is broken by how wide its letters are', () => {
+    const wide = 'an amniocentesis-informed management';
+    expect(flowLines(wide).length).toBe(2);
+    expect(flowLines('the first full trial, still in little')).toHaveLength(1);
   });
   it('has its figures apart', () => {
     expect(figuresIn('78% against 49%, over 1,234 women').filter((r) => r.figure).map((r) => r.text)).toEqual(['78%', '49%', '1,234']);
