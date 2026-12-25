@@ -1,0 +1,1719 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "tb-child-ntep",
+    "title": "Childhood TB the NTEP way: suspect, sample, treat by weight and protect the contacts",
+    "chapter": 261,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "practice",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "TB in children",
+      "Paediatric tuberculosis",
+      "Primary complex",
+      "Childhood TB treatment",
+      "Paediatric AKT",
+      "Paediatric FDC weight bands",
+      "TB meningitis in children",
+      "Miliary TB",
+      "TB lymph node",
+      "TPT in children",
+      "INH prophylaxis",
+      "BCG adenitis"
+    ],
+    "alsoCovers": [
+      260,
+      263
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "NTEP: Paediatric TB Management Guideline (2022)",
+      "ICMR Standard Treatment Workflow: paediatric intrathoracic tuberculosis (2022)",
+      "IAP Standard Treatment Guidelines 2022: childhood tuberculosis",
+      "NTEP: National Guidelines for Management of Drug Resistant TB (2024)",
+      "Central TB Division: letter on expansion of TB preventive treatment, 6 August 2025",
+      "WHO: management of tuberculosis in children and adolescents (2022)",
+      "ATS/IDSA/CDC guidelines on nontuberculous mycobacteria"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-tbc-dose",
+    "q-tbc-contactq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tbc-suspect",
+      "level": 1,
+      "text": "Which child might have TB?",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tbc-path",
+      "content": [
+        {
+          "text": "A child catches TB from an adult, nearly always at home. The bacilli settle in the lung and drain to a chest node: the "
+        },
+        {
+          "text": "primary complex",
+          "bold": true
+        },
+        {
+          "text": ". Most children hold it there. The youngest cannot. Without treatment, about "
+        },
+        {
+          "text": "3 to 4 in 10 infected infants",
+          "bold": true
+        },
+        {
+          "text": " fall ill, most within a year. The risk is lowest at 5 to 10 years and rises again in the teens."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tbc-clues",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-f",
+          "text": [
+            {
+              "text": "Fever",
+              "bold": true
+            },
+            {
+              "text": " for 2 weeks or more, measured and written down"
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Cough",
+              "bold": true
+            },
+            {
+              "text": " for more than 2 weeks that does not let up"
+            }
+          ]
+        },
+        {
+          "id": "i-w",
+          "text": [
+            {
+              "text": "Weight loss of more than 5%",
+              "bold": true
+            },
+            {
+              "text": " in 3 months, or no gain in 3 months despite enough food"
+            }
+          ]
+        },
+        {
+          "id": "i-s",
+          "text": "Malnutrition that does not improve with proper feeding"
+        },
+        {
+          "id": "i-n",
+          "text": [
+            {
+              "text": "Add a "
+            },
+            {
+              "text": "contact with TB in the last 2 years",
+              "bold": true
+            },
+            {
+              "text": ", and the chance goes up sharply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbc-forms",
+      "caption": "Where TB shows itself in children",
+      "rowHeaders": true,
+      "columns": [
+        "Form",
+        "Picture",
+        "Best sample"
+      ],
+      "rows": [
+        {
+          "id": "r-node",
+          "cells": [
+            [
+              {
+                "text": "Chest nodes and lung",
+                "bold": true
+              }
+            ],
+            "Hilar or paratracheal nodes, a collapsed lobe, consolidation that lingers",
+            "Gastric aspirate, induced sputum"
+          ]
+        },
+        {
+          "id": "r-ln",
+          "cells": [
+            [
+              {
+                "text": "Neck nodes",
+                "bold": true
+              }
+            ],
+            "Painless, matted, over 2 cm, may soften and drain",
+            "Needle aspirate: NAAT and cytology"
+          ]
+        },
+        {
+          "id": "r-mil",
+          "cells": [
+            [
+              {
+                "text": "Miliary",
+                "bold": true
+              }
+            ],
+            "A sick infant, big liver and spleen, tiny even dots on the film",
+            "Any body fluid, and a lumbar puncture"
+          ]
+        },
+        {
+          "id": "r-cns",
+          "cells": [
+            [
+              {
+                "text": "Meningitis",
+                "bold": true
+              }
+            ],
+            "A week or more of fever, vomiting, dullness, then squint, fits and coma",
+            "CSF, as much as is safe"
+          ]
+        },
+        {
+          "id": "r-ple",
+          "cells": [
+            [
+              {
+                "text": "Pleural effusion",
+                "bold": true
+              }
+            ],
+            "Older child, chest pain, straw-coloured fluid with lymphocytes",
+            "Fluid, and pleural biopsy if unclear"
+          ]
+        },
+        {
+          "id": "r-abd",
+          "cells": [
+            [
+              {
+                "text": "Abdomen",
+                "bold": true
+              }
+            ],
+            "Belly pain, fever, weight loss, a swollen or doughy belly, fluid, or blocked gut",
+            "Ultrasound first. Then ascitic fluid, node or bowel tissue"
+          ]
+        },
+        {
+          "id": "r-bone",
+          "cells": [
+            [
+              {
+                "text": "Spine and bone",
+                "bold": true
+              }
+            ],
+            "Back pain, a stiff back, a gibbus, or one swollen joint",
+            "MRI, tissue"
+          ]
+        },
+        {
+          "id": "r-teen",
+          "cells": [
+            [
+              {
+                "text": "Adult type",
+                "bold": true
+              }
+            ],
+            "Teenager with cavities, sputum and blood",
+            "Sputum. She can infect others"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tbc-asthma",
+      "content": [
+        {
+          "text": "A child treated many times for \"asthma\" or \"pneumonia\" on the "
+        },
+        {
+          "text": "same side",
+          "bold": true
+        },
+        {
+          "text": " may have a node pressing on a bronchus. Take a film before the next inhaler."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tbc-suspectq",
+      "questionId": "q-tbc-suspectq"
+    },
+    {
+      "type": "heading",
+      "id": "h-tbc-prove",
+      "level": 1,
+      "text": "Prove it, or make a careful clinical diagnosis",
+      "minutes": 7
+    },
+    {
+      "type": "algorithm",
+      "id": "b-tbc-steps",
+      "title": "Presumptive lung TB, no risk of drug resistance (NTEP)",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Take a chest X-ray first. What does it show?",
+          "branches": [
+            {
+              "label": "Highly suggestive: miliary dots, hilar or paratracheal nodes, cavities",
+              "to": "n-n2"
+            },
+            {
+              "label": "Non-specific shadow",
+              "outcome": "Amoxicillin or co-amoxiclav for a full course, then see again. Send a NAAT if the shadow and symptoms persist"
+            },
+            {
+              "label": "Normal",
+              "outcome": "Look for TB outside the chest, and for another cause"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Send sputum, induced sputum or gastric aspirate for NAAT. Is M. tuberculosis found?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-n3"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Is rifampicin resistance found?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Proven TB. Start 2HRZE then 4HRE, and notify"
+            },
+            {
+              "label": "Yes",
+              "outcome": "Repeat the test if the child has no risk factor. Refer to the drug-resistant TB centre"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Repeat the NAAT on a fresh good sample, and send a culture. Still negative?",
+          "branches": [
+            {
+              "label": "Now positive",
+              "outcome": "Proven TB. Treat by the rifampicin result"
+            },
+            {
+              "label": "Negative, but contact, symptoms and film fit, and other causes are excluded",
+              "outcome": "Clinically diagnosed TB. Treat, notify, and review at 4 weeks"
+            },
+            {
+              "label": "Negative, and the picture does not fit",
+              "outcome": "Do not start TB drugs. CT, or a specialist"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tbc-sample",
+      "content": [
+        {
+          "text": "Getting a sample from a child who cannot spit.",
+          "bold": true
+        },
+        {
+          "text": " Gastric aspirate: early morning, after an overnight fast (4 to 6 hours at the least), before the child gets up. Or give salbutamol, then nebulised 3% saline, and suck from the throat. One good sample goes for NAAT, and what is left for culture. WHO also accepts "
+        },
+        {
+          "text": "stool",
+          "bold": true
+        },
+        {
+          "text": " for NAAT. India was still studying stool tests in late 2024."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbc-testlimits",
+      "caption": "What each test can and cannot say",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "It tells you",
+        "It does not"
+      ],
+      "rows": [
+        {
+          "id": "r-naat",
+          "cells": [
+            [
+              {
+                "text": "NAAT",
+                "bold": true
+              },
+              {
+                "text": " (CBNAAT, Truenat)"
+              }
+            ],
+            "TB and rifampicin resistance in 2 hours",
+            "Rule TB out. Children have few bacilli. Nor is it for follow-up"
+          ]
+        },
+        {
+          "id": "r-cul",
+          "cells": [
+            [
+              {
+                "text": "Liquid culture",
+                "bold": true
+              }
+            ],
+            "Finds more cases, with full drug results",
+            "Help today. It takes weeks"
+          ]
+        },
+        {
+          "id": "r-tst",
+          "cells": [
+            [
+              {
+                "text": "Mantoux",
+                "bold": true
+              },
+              {
+                "text": " (10 mm or more, 5 mm with HIV)"
+              }
+            ],
+            "That the child is infected. IGRA, a blood test, says the same and is not confused by BCG",
+            "Prove disease. It is falsely negative in malnutrition, measles, HIV and miliary TB"
+          ]
+        },
+        {
+          "id": "r-xray",
+          "cells": [
+            [
+              {
+                "text": "Chest X-ray",
+                "bold": true
+              }
+            ],
+            "Nodes, miliary dots, cavities",
+            "Name the germ in a plain consolidation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tbc-trial",
+      "title": "Where people go wrong: treating a skin test or a wrong antibiotic",
+      "content": [
+        {
+          "text": "A positive Mantoux alone is "
+        },
+        {
+          "text": "not a reason to start TB treatment",
+          "bold": true
+        },
+        {
+          "text": ", and ESR and TB antibody tests have no place. Never use "
+        },
+        {
+          "text": "linezolid or a quinolone",
+          "bold": true
+        },
+        {
+          "text": " as the trial antibiotic. They kill TB bacilli, hide the disease and breed resistance."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tbc-negnaat",
+      "questionId": "q-tbc-negnaat"
+    },
+    {
+      "type": "heading",
+      "id": "h-tbc-treat",
+      "level": 1,
+      "text": "Treat: the right number of tablets",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-tbc-why",
+      "content": [
+        {
+          "text": "Why four drugs? "
+        },
+        {
+          "text": "Isoniazid (H)",
+          "bold": true
+        },
+        {
+          "text": " kills the fast growers. "
+        },
+        {
+          "text": "Rifampicin (R)",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "pyrazinamide (Z)",
+          "bold": true
+        },
+        {
+          "text": " kill the slow ones that cause relapse. "
+        },
+        {
+          "text": "Ethambutol (E)",
+          "bold": true
+        },
+        {
+          "text": " guards rifampicin, as isoniazid resistance is common in India. Children clear these drugs faster than adults, so "
+        },
+        {
+          "text": "their doses per kg are higher",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbc-doses",
+      "caption": "Daily doses in NTEP",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "mg/kg a day",
+        "Most in a day",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-h",
+          "cells": [
+            [
+              {
+                "text": "Isoniazid",
+                "bold": true
+              }
+            ],
+            "10 (7 to 15)",
+            "300 mg",
+            "Hepatitis, nerve damage"
+          ]
+        },
+        {
+          "id": "r-r",
+          "cells": [
+            [
+              {
+                "text": "Rifampicin",
+                "bold": true
+              }
+            ],
+            "15 (10 to 20)",
+            "600 mg",
+            "Hepatitis, orange urine, drug interactions"
+          ]
+        },
+        {
+          "id": "r-z",
+          "cells": [
+            [
+              {
+                "text": "Pyrazinamide",
+                "bold": true
+              }
+            ],
+            "35 (30 to 40)",
+            "2,000 mg",
+            "Hepatitis, joint pain"
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            [
+              {
+                "text": "Ethambutol",
+                "bold": true
+              }
+            ],
+            "20 (15 to 25)",
+            "1,500 mg",
+            "Loss of colour vision, then of sight"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbc-bands",
+      "caption": "Tablets a day by weight. P = child tablet, E = ethambutol 100 mg, A = adult tablet",
+      "rowHeaders": true,
+      "columns": [
+        "Weight",
+        "Tablets each day"
+      ],
+      "rows": [
+        {
+          "id": "r-b1",
+          "cells": [
+            "4 to 7 kg",
+            [
+              {
+                "text": "1 P + 1 E",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b2",
+          "cells": [
+            "8 to 11 kg",
+            [
+              {
+                "text": "2 P + 2 E",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b3",
+          "cells": [
+            "12 to 15 kg",
+            [
+              {
+                "text": "3 P + 3 E",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b4",
+          "cells": [
+            "16 to 24 kg",
+            [
+              {
+                "text": "4 P + 4 E",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b5",
+          "cells": [
+            "25 to 29 kg",
+            [
+              {
+                "text": "3 P + 3 E + 1 A",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b6",
+          "cells": [
+            "30 to 39 kg",
+            [
+              {
+                "text": "2 P + 2 E + 2 A",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b7",
+          "cells": [
+            "Above 39 kg",
+            "As for adults"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tbc-bandhow",
+      "content": [
+        {
+          "text": "The number stays the same for all 6 months. "
+        },
+        {
+          "text": "Only the tablet changes.",
+          "bold": true
+        },
+        {
+          "text": " First 2 months: P is HRZ 50/75/150 and A is HRZE 75/150/400/275. Next 4 months: P is HR 50/75 and A is HRE 75/150/275. P melts in water. E does not. Weigh at each visit and change the band as the child grows."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbc-regimen",
+      "caption": "How long, and what else",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Treatment",
+        "Add"
+      ],
+      "rows": [
+        {
+          "id": "r-usual",
+          "cells": [
+            [
+              {
+                "text": "Lung, nodes, pleura, most others",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "2HRZE + 4HRE",
+                "bold": true
+              }
+            ],
+            "Pyridoxine 10 mg a day for all"
+          ]
+        },
+        {
+          "id": "r-cns",
+          "cells": [
+            [
+              {
+                "text": "Meningitis, spine",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "2HRZE + 10HRE",
+                "bold": true
+              }
+            ],
+            "Steroid in meningitis"
+          ]
+        },
+        {
+          "id": "r-peri",
+          "cells": [
+            "Pericarditis, miliary with low oxygen, airway squeezed by a node",
+            "By the site of TB",
+            "Steroid"
+          ]
+        },
+        {
+          "id": "r-ster",
+          "cells": [
+            "The steroid",
+            "Prednisolone 1 to 2 mg/kg a day (at most 60 mg) or dexamethasone 0.6 mg/kg a day",
+            "Full dose 2 to 4 weeks, then taper over 4 weeks"
+          ]
+        },
+        {
+          "id": "r-who",
+          "cells": [
+            "Mild TB, 3 months to 16 years",
+            "WHO allows 4 months: 2HRZ(E) + 2HR",
+            "NTEP's guideline still says 6 months"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tbc-dose",
+      "questionId": "q-tbc-dose"
+    },
+    {
+      "type": "text",
+      "id": "b-tbc-tbm",
+      "content": [
+        {
+          "text": "TB meningitis: hours matter.",
+          "bold": true
+        },
+        {
+          "text": " CSF is clear with lymphocytes, high protein and low sugar. NAAT on CSF misses many cases, so treat on suspicion. CT shows bright basal cisterns, wide ventricles and infarcts. Call the neurosurgeon if ventricles are big or alertness falls. Watch sodium. WHO also allows an intensive 6-month course with ethionamide in place of ethambutol, at higher doses, in expert hands."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tbc-follow",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-w2",
+          "text": [
+            {
+              "text": "2 weeks",
+              "bold": true
+            },
+            {
+              "text": ": right tablets, right number, no vomiting."
+            }
+          ]
+        },
+        {
+          "id": "i-mo",
+          "text": [
+            {
+              "text": "Every month",
+              "bold": true
+            },
+            {
+              "text": ": weight, symptoms, side effects, tablets left. A child who gains weight is getting better."
+            }
+          ]
+        },
+        {
+          "id": "i-x",
+          "text": "X-ray at the end, or sooner if worse. Nodes can take many months to shrink."
+        },
+        {
+          "id": "i-lft",
+          "text": "No routine liver tests. Do them for vomiting, belly pain or jaundice. Stop H, R and Z if ALT is above 3 times normal with symptoms, or 5 times without."
+        },
+        {
+          "id": "i-after",
+          "text": "See again at 6, 12, 18 and 24 months after treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tbc-tbmq",
+      "questionId": "q-tbc-tbmq"
+    },
+    {
+      "type": "case",
+      "id": "b-tbc-worse",
+      "title": "Bigger nodes at week 6",
+      "presentation": "A 6-year-old on treatment for proven neck node TB has gained 1 kg and has no fever. But the nodes are larger, and one is soft.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "Has treatment failed?",
+          "reveal": [
+            {
+              "text": "Probably not. This is a "
+            },
+            {
+              "text": "paradoxical reaction",
+              "bold": true
+            },
+            {
+              "text": " from recovering immunity. The clue is a child who is otherwise better."
+            }
+          ]
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you check?",
+          "reveal": "Tablets taken, dose for the new weight, contact with resistant TB. If pus is there, aspirate it for NAAT, culture and drug tests."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What do you do?",
+          "reveal": [
+            {
+              "text": "Go on with the same drugs. Aspirate if it is about to burst. "
+            },
+            {
+              "text": "Never add one new drug",
+              "bold": true
+            },
+            {
+              "text": " to a regimen that seems to fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbc-dr",
+      "caption": "Drug-resistant TB: suspect, test, refer",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "What NTEP does"
+      ],
+      "rows": [
+        {
+          "id": "r-when",
+          "cells": [
+            [
+              {
+                "text": "Suspect it",
+                "bold": true
+              }
+            ],
+            "Contact with resistant TB, treatment before, or no gain on good treatment"
+          ]
+        },
+        {
+          "id": "r-h",
+          "cells": [
+            [
+              {
+                "text": "Isoniazid resistant only",
+                "bold": true
+              }
+            ],
+            "Levofloxacin, rifampicin, ethambutol and pyrazinamide for 6 to 9 months"
+          ]
+        },
+        {
+          "id": "r-u14",
+          "cells": [
+            [
+              {
+                "text": "Rifampicin resistant, under 14 years",
+                "bold": true
+              }
+            ],
+            "An all-oral course of 9 to 11 months if it fits, or a longer one. Bedaquiline from 5 years and 15 kg"
+          ]
+        },
+        {
+          "id": "r-o14",
+          "cells": [
+            [
+              {
+                "text": "Rifampicin resistant, 14 and over",
+                "bold": true
+              }
+            ],
+            "BPaLM for 6 months if eligible"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-tbc-contact",
+      "level": 1,
+      "text": "Contacts, newborns, BCG and the \"other\" mycobacteria",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tbc-tpt",
+      "content": [
+        {
+          "text": "Every child in the house of a person with lung TB is checked for TB, then protected.",
+          "bold": true
+        },
+        {
+          "text": " First rule out disease: no symptoms, normal growth and, where possible, a normal film. "
+        },
+        {
+          "text": "Under 5 years",
+          "bold": true
+        },
+        {
+          "text": ", give preventive treatment without a skin test. From 5 years, test if you can, but do not hold back treatment because there is no test."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbc-tptdose",
+      "caption": "TB preventive treatment (TPT)",
+      "rowHeaders": true,
+      "columns": [
+        "Regimen",
+        "Dose",
+        "Who"
+      ],
+      "rows": [
+        {
+          "id": "r-h6",
+          "cells": [
+            [
+              {
+                "text": "6H",
+                "bold": true
+              },
+              {
+                "text": ": isoniazid daily, 6 months"
+              }
+            ],
+            [
+              {
+                "text": "10 mg/kg under 10 years, 5 mg/kg from 10 years",
+                "bold": true
+              },
+              {
+                "text": ", at most 300 mg"
+              }
+            ],
+            "Any age. Under 2 years, and with HIV drugs that clash with rifapentine"
+          ]
+        },
+        {
+          "id": "r-hp",
+          "cells": [
+            [
+              {
+                "text": "3HP",
+                "bold": true
+              },
+              {
+                "text": ": isoniazid with rifapentine once a week, 12 doses"
+              }
+            ],
+            "By weight. 10 to 15 kg: H 300 mg + rifapentine 300 mg. 16 to 23 kg: 500 + 450. 24 to 30 kg: 600 + 600. Above 30 kg, to 14 years: 700 + 750",
+            [
+              {
+                "text": "2 years and over.",
+                "bold": true
+              },
+              {
+                "text": " All states asked in 2025 to scale it up for children"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lfx",
+          "cells": [
+            [
+              {
+                "text": "6Lfx",
+                "bold": true
+              },
+              {
+                "text": ": levofloxacin daily, 6 months"
+              }
+            ],
+            "15 to 20 mg/kg once a day, at most 750 mg under 15 years",
+            "Contacts of rifampicin-resistant TB that is sensitive to quinolones"
+          ]
+        },
+        {
+          "id": "r-r4",
+          "cells": [
+            [
+              {
+                "text": "4R",
+                "bold": true
+              },
+              {
+                "text": ": rifampicin daily, 4 months"
+              }
+            ],
+            "15 mg/kg under 10 years, 10 mg/kg from 10 years, at most 600 mg",
+            "Contacts of TB resistant to isoniazid only"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbc-newborn",
+      "caption": "The mother has TB, and the baby is born",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-ill",
+          "cells": [
+            "Is the baby ill?",
+            "Poor feeding, big liver, breathing trouble or a poor film: look for congenital TB. Gastric aspirate, CSF, placenta. Treat if it fits"
+          ]
+        },
+        {
+          "id": "r-well",
+          "cells": [
+            "Baby well?",
+            "Isoniazid 10 mg/kg a day for 6 months, once disease is ruled out"
+          ]
+        },
+        {
+          "id": "r-bcg",
+          "cells": [
+            "BCG?",
+            "NTEP: can be given at birth even with isoniazid. WHO: after preventive treatment. Never with known HIV or immune deficiency"
+          ]
+        },
+        {
+          "id": "r-milk",
+          "cells": [
+            "Breastfeeding?",
+            [
+              {
+                "text": "Yes.",
+                "bold": true
+              },
+              {
+                "text": " The mother wears a mask, and takes her tablets"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mdr",
+          "cells": [
+            "Mother has resistant TB?",
+            "No isoniazid. Watch closely with the TB centre"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tbc-contactq",
+      "questionId": "q-tbc-contactq"
+    },
+    {
+      "type": "text",
+      "id": "b-tbc-bcg",
+      "content": [
+        {
+          "text": "BCG node:",
+          "bold": true
+        },
+        {
+          "text": " a swelling in the left armpit, at any time in the first year or so, in a well baby. "
+        },
+        {
+          "text": "Leave it alone.",
+          "bold": true
+        },
+        {
+          "text": " TB drugs do not help. If it softens, draw the pus with a needle. Many swellings with fever, thrush or poor growth suggest spread, so test for immune deficiency."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tbc-ntm",
+      "caption": "Non-tuberculous mycobacteria (NTM), from soil and water",
+      "rowHeaders": true,
+      "columns": [
+        "Form",
+        "Who",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-node",
+          "cells": [
+            [
+              {
+                "text": "Neck node",
+                "bold": true
+              }
+            ],
+            "Well child of 1 to 5 years. One side, below the jaw, painless, skin turns violet",
+            [
+              {
+                "text": "Remove the whole node",
+                "bold": true
+              },
+              {
+                "text": " (cure 96%, against 66% with drugs in one trial). Do not cut and drain it: a sinus follows. Or watch, if the facial nerve is at risk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-lung",
+          "cells": [
+            "Lung",
+            "Cystic fibrosis, bronchiectasis",
+            "Two or more good samples before you treat. Months of a macrolide with other drugs"
+          ]
+        },
+        {
+          "id": "r-skin",
+          "cells": [
+            "Skin",
+            "After injections, surgery or a fish tank",
+            "Culture, then drugs by species"
+          ]
+        },
+        {
+          "id": "r-spread",
+          "cells": [
+            "Widespread",
+            "Advanced HIV, or a defect of interferon-gamma or IL-12",
+            "Clarithromycin with ethambutol, and an immune work-up"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tbc-nodeq",
+      "questionId": "q-tbc-nodeq"
+    },
+    {
+      "type": "india",
+      "id": "b-tbc-india",
+      "content": [
+        {
+          "text": "Notify every child with TB on "
+        },
+        {
+          "text": "Ni-kshay",
+          "bold": true
+        },
+        {
+          "text": ", public or private. NAAT, child tablets and TPT are free. The family gets "
+        },
+        {
+          "text": "Rs 1,000 a month",
+          "bold": true
+        },
+        {
+          "text": " for food through Ni-kshay Poshan Yojana. Test every child with TB for HIV. And look for the source: one adult with a cough is often the case nobody has found."
+        }
+      ],
+      "sources": [
+        "NTEP: Paediatric TB Management Guideline (2022)",
+        "Central TB Division: TB Mukt Bharat Abhiyan campaign guidance (2026)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-tbc-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Suspect: 2 weeks of fever or cough, 5% weight loss or no gain, and a contact."
+        },
+        {
+          "id": "p-b",
+          "text": "X-ray, then NAAT on a good sample. A negative NAAT does not rule out TB."
+        },
+        {
+          "id": "p-c",
+          "text": "2HRZE + 4HRE by weight band. 2HRZE + 10HRE for meningitis and spine, with a steroid for meningitis."
+        },
+        {
+          "id": "p-d",
+          "text": "Pyridoxine 10 mg a day. Weigh monthly and move up the bands."
+        },
+        {
+          "id": "p-e",
+          "text": "Contact under 5 with no disease: TPT without a test. 6H under 2 years, 3HP from 2 years."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tbc-suspectq",
+      "stem": "Which child most needs a TB work-up today?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 5-year-old with 4 days of cough, cold and fever"
+        },
+        {
+          "key": "B",
+          "text": "A well 9-year-old with small, soft neck nodes for years"
+        },
+        {
+          "key": "C",
+          "text": "A 14-month-old with no weight gain for 3 months and low fever for 3 weeks, whose grandfather is on TB treatment"
+        },
+        {
+          "key": "D",
+          "text": "A 7-year-old who coughs only at night and after running, and grows well"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fever and cough are the classic pair",
+          "B": "Nodes suggest TB",
+          "D": "The cough has lasted for months"
+        },
+        "whyRight": "Lasting symptoms, poor growth and a contact at home together matter far more than any one of them.",
+        "memoryCues": [
+          "Fever, cough, weight, contact."
+        ],
+        "allOptions": {
+          "A": "Four days is a viral illness. TB symptoms last 2 weeks or more",
+          "B": "Small, soft, unchanged nodes in a well child are normal",
+          "C": "Three clues in the age group at highest risk",
+          "D": "This is asthma until shown otherwise. He is growing and has no fever"
+        },
+        "references": [
+          {
+            "source": "NTEP: Paediatric TB Management Guideline (2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tuberculosis",
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-tbc-clues",
+        "b-tbc-path"
+      ]
+    },
+    {
+      "id": "q-tbc-negnaat",
+      "stem": "A 3-year-old has had fever and weight loss for 5 weeks. Her mother has proven rifampicin-sensitive TB. The film shows a large right hilar node. Two gastric aspirates are NAAT negative. Lymphoma is thought unlikely. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat as clinically diagnosed TB, with the culture still running"
+        },
+        {
+          "key": "B",
+          "text": "Rule out TB, as two NAATs were negative"
+        },
+        {
+          "key": "C",
+          "text": "Wait 6 weeks for the culture"
+        },
+        {
+          "key": "D",
+          "text": "Isoniazid alone for 6 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Two negatives sound final",
+          "C": "Proof would be ideal",
+          "D": "She is a contact under 5"
+        },
+        "whyRight": "NTEP allows a clinical diagnosis after two good negative samples when the picture fits and other causes are excluded. Look again at 4 weeks: if she is no better, question the diagnosis.",
+        "memoryCues": [
+          "Negative test, positive story: treat, and review."
+        ],
+        "allOptions": {
+          "A": "Contact, symptoms and a highly suggestive film outweigh a negative test in a disease with few bacilli",
+          "B": "NAAT misses many children with TB",
+          "C": "At 3 years she can get miliary TB or meningitis while you wait",
+          "D": "That is for a child without disease. One drug for active TB breeds resistance"
+        },
+        "references": [
+          {
+            "source": "NTEP: Paediatric TB Management Guideline (2022)"
+          },
+          {
+            "source": "ICMR Standard Treatment Workflow: paediatric intrathoracic tuberculosis (2022)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "NAAT",
+        "clinical diagnosis"
+      ],
+      "teaches": [
+        "b-tbc-steps",
+        "b-tbc-testlimits"
+      ]
+    },
+    {
+      "id": "q-tbc-dose",
+      "stem": "A boy with new lung TB, rifampicin sensitive, weighs 13 kg. What is his daily treatment for the first 2 months?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 child tablets and 2 ethambutol"
+        },
+        {
+          "key": "B",
+          "text": "3 child tablets, without ethambutol"
+        },
+        {
+          "key": "C",
+          "text": "1 adult tablet"
+        },
+        {
+          "key": "D",
+          "text": "3 child tablets and 3 ethambutol 100 mg, with pyridoxine 10 mg"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is one band off",
+          "B": "Many avoid ethambutol in children who cannot report vision",
+          "C": "One tablet is simple"
+        },
+        "whyRight": "He gets H 150, R 225, Z 450 and E 300 mg, close to 12, 17, 35 and 23 mg/kg. The count stays at 3 + 3 for the next 4 months, without pyrazinamide.",
+        "memoryCues": [
+          "Fours: 4, 8, 12, 16 kg start 1, 2, 3, 4 tablets."
+        ],
+        "allOptions": {
+          "A": "That is for 8 to 11 kg. He would be underdosed",
+          "B": "NTEP gives it at every age. At 15 to 25 mg/kg eye harm is rare",
+          "C": "Adult tablets start at 25 kg. This gives too little isoniazid and rifampicin",
+          "D": "The band for 12 to 15 kg, once a day"
+        },
+        "references": [
+          {
+            "source": "NTEP: Paediatric TB Management Guideline (2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "FDC",
+        "treatment"
+      ],
+      "teaches": [
+        "b-tbc-bands",
+        "b-tbc-bandhow"
+      ]
+    },
+    {
+      "id": "q-tbc-tbmq",
+      "stem": "A 2-year-old has had fever and vomiting for 10 days. She is now drowsy with a squint. CSF: 180 cells, mostly lymphocytes, protein 210 and sugar 22 mg/dL. CSF NAAT is negative. CT shows enhancing basal cisterns. What do you start?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ceftriaxone alone, and repeat the CSF in 5 days"
+        },
+        {
+          "key": "B",
+          "text": "2HRZE + 4HRE"
+        },
+        {
+          "key": "C",
+          "text": "2HRZE + 10HRE with a steroid and pyridoxine, today"
+        },
+        {
+          "key": "D",
+          "text": "Nothing until the CSF culture is back"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Meningitis needs antibiotics first",
+          "B": "It is the standard course",
+          "D": "Twelve months of drugs needs proof"
+        },
+        "whyRight": "A negative CSF NAAT is common in TB meningitis. The outcome depends on how awake the child is when treatment starts.",
+        "memoryCues": [
+          "Brain and spine: 2 and 10."
+        ],
+        "allOptions": {
+          "A": "Give it until cultures return, but not alone. Ten days, a squint and basal enhancement mean TB",
+          "B": "Six months is for most other sites. Brain and spine get 12 in the NTEP plan",
+          "C": "Treat on suspicion. The steroid lowers deaths",
+          "D": "A culture takes weeks. Delay is what kills and disables"
+        },
+        "references": [
+          {
+            "source": "NTEP: Paediatric TB Management Guideline (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "TB meningitis"
+      ],
+      "teaches": [
+        "b-tbc-regimen",
+        "b-tbc-tbm"
+      ]
+    },
+    {
+      "id": "q-tbc-contactq",
+      "stem": "A father has new sputum-positive TB, sensitive to rifampicin and isoniazid. His 18-month-old son, 10 kg, is well and growing, with a normal chest X-ray. What do you offer the boy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mantoux test, and treat only if it is 10 mm or more"
+        },
+        {
+          "key": "B",
+          "text": "Isoniazid 100 mg a day for 6 months, with pyridoxine"
+        },
+        {
+          "key": "C",
+          "text": "Four-drug treatment for 6 months"
+        },
+        {
+          "key": "D",
+          "text": "Nothing, since he had BCG at birth"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A test sounds logical",
+          "C": "His risk is high",
+          "D": "BCG protects small children"
+        },
+        "whyRight": "An infected toddler has a high chance of disease within a year. Preventive treatment cuts that risk by more than half.",
+        "memoryCues": [
+          "Under five: no test, just protect. Under two: 6H."
+        ],
+        "allOptions": {
+          "A": "Under 5 the test is not needed, and may still be negative early on",
+          "B": "Under 5, disease ruled out, too young for 3HP: 10 mg/kg daily",
+          "C": "He has no disease. Four drugs add harm with no gain",
+          "D": "It lowers the risk of severe TB. It does not remove it"
+        },
+        "references": [
+          {
+            "source": "NTEP: Paediatric TB Management Guideline (2022)"
+          },
+          {
+            "source": "Central TB Division: letter on expansion of TB preventive treatment, 6 August 2025"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "TPT",
+        "contacts"
+      ],
+      "teaches": [
+        "b-tbc-tpt",
+        "b-tbc-tptdose"
+      ]
+    },
+    {
+      "id": "q-tbc-nodeq",
+      "stem": "A well 4-month-old has a 2 cm firm, painless node in the left armpit. He had BCG at birth in the left arm and is growing well. No one at home coughs. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Watch it, with no drugs, and see him if it softens"
+        },
+        {
+          "key": "B",
+          "text": "Isoniazid and rifampicin for 6 months"
+        },
+        {
+          "key": "C",
+          "text": "Cut and drain it now"
+        },
+        {
+          "key": "D",
+          "text": "Full TB treatment after a Mantoux test"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "BCG is a mycobacterium",
+          "C": "Drainage works for abscesses",
+          "D": "A positive Mantoux would seem to prove TB"
+        },
+        "whyRight": "Same side as the vaccine, well baby, no contact. He needs no test. Fever, poor growth, thrush or nodes elsewhere would change that.",
+        "memoryCues": [
+          "Left armpit, well baby: leave it."
+        ],
+        "allOptions": {
+          "A": "A simple BCG node settles on its own over months",
+          "B": "TB drugs neither shrink the node nor stop it from softening",
+          "C": "It is firm, and a cut can leave a sinus. If pus forms, use a needle",
+          "D": "BCG itself turns the Mantoux positive"
+        },
+        "references": [
+          {
+            "source": "NTEP: Paediatric TB Management Guideline (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "BCG",
+        "lymph node"
+      ],
+      "teaches": [
+        "b-tbc-bcg"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-tbc-1",
+      "front": "Weight clue for TB in a child?",
+      "back": "Loss of more than 5% in 3 months, or no gain in 3 months.",
+      "sourceBlockId": "b-tbc-clues",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbc-2",
+      "front": "First test for a child with suspected lung TB in NTEP?",
+      "back": "Chest X-ray, then NAAT.",
+      "sourceBlockId": "b-tbc-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbc-3",
+      "front": "Two antibiotics never to use as a trial before ruling out TB?",
+      "back": "Linezolid and any quinolone.",
+      "sourceBlockId": "b-tbc-trial",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbc-4",
+      "front": "NTEP daily doses of H, R, Z and E in children?",
+      "back": "10, 15, 35 and 20 mg/kg.",
+      "sourceBlockId": "b-tbc-doses",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbc-5",
+      "front": "Tablets for a child of 18 kg?",
+      "back": "4 child tablets and 4 ethambutol 100 mg.",
+      "sourceBlockId": "b-tbc-bands",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbc-6",
+      "front": "What is in the child tablet for the first 2 months?",
+      "back": "Isoniazid 50, rifampicin 75, pyrazinamide 150 mg.",
+      "sourceBlockId": "b-tbc-bandhow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbc-7",
+      "front": "Regimen for TB meningitis in NTEP?",
+      "back": "2HRZE + 10HRE, with a steroid.",
+      "sourceBlockId": "b-tbc-regimen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbc-9",
+      "front": "Nodes grow while the child gets better?",
+      "back": "Paradoxical reaction. Go on with the same drugs.",
+      "sourceBlockId": "b-tbc-worse",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbc-10",
+      "front": "Contact under 5, well, no test done?",
+      "back": "Give TPT once disease is ruled out.",
+      "sourceBlockId": "b-tbc-tpt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbc-11",
+      "front": "Preventive isoniazid under 10 years?",
+      "back": "10 mg/kg a day, at most 300 mg, for 6 months.",
+      "sourceBlockId": "b-tbc-tptdose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbc-12",
+      "front": "Youngest age for 3HP?",
+      "back": "2 years.",
+      "sourceBlockId": "b-tbc-tptdose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbc-13",
+      "front": "BCG node in a well infant?",
+      "back": "Leave it. Needle if it softens. No TB drugs.",
+      "sourceBlockId": "b-tbc-bcg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-tbc-14",
+      "front": "Best treatment for an NTM neck node?",
+      "back": "Removal of the whole node, not cutting and draining.",
+      "sourceBlockId": "b-tbc-ntm",
+      "kind": "manual"
+    }
+  ]
+}
