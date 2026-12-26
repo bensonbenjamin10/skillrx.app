@@ -916,6 +916,8 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   check: left or right, and only on `px`); the list returns `side` on margin notes only, the summary counts `margin`
   per block (0 from an older server). Compaction clears points and never rewrites a stroke, so the side stays. A
   change with no `side` hashes as before. Test: `test/ink-margin.integration.test.ts`.
+- **The pen is on (R1-171, Benson, 26 Dec 2026):** the web app on Railway and both store profiles in `eas.json` set
+  `EXPO_PUBLIC_PEN=1`. Writing needs the installed app; the web shows ink and writes none.
 - **App: showing ink (R1-166, behind `EXPO_PUBLIC_PEN`).** The reader lists a note's ink once when it opens
   (`useNoteInk`; a failed load logs `READER_INK_LOAD_FAILED` and never blocks reading). The opening cover waits for
   the answer, at most 800 ms, so cards are in the first layout; a later answer (or a reload) holds the block she is
