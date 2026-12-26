@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 25
+        "minutes": 51
       },
       {
         "segment": "practice",
-        "minutes": 22
+        "minutes": 44
       },
       {
         "segment": "pg",
-        "minutes": 24
+        "minutes": 49
       },
       {
         "segment": "mbbs",
-        "minutes": 17
+        "minutes": 35
       }
     ],
     "aliases": [
@@ -48,8 +48,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T01:20:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-nx-level",
@@ -61,7 +60,30 @@
       "id": "h-nx-anat",
       "level": 1,
       "text": "The path of the needle",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-nx-start",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "spinal",
+          "bold": true
+        },
+        {
+          "text": " puts a small dose of local anaesthetic into the fluid around the nerve roots, and an "
+        },
+        {
+          "text": "epidural",
+          "bold": true
+        },
+        {
+          "text": " puts a larger one into the fat just outside that fluid. Together they are called neuraxial blocks. You will be asked to do a spinal in your first weeks. After this note you should be able to position the patient, find the space, read what the needle tells you, know what to do when it hits bone, and treat the fall in blood pressure that follows."
+        }
+      ]
     },
     {
       "type": "text",
@@ -75,30 +97,169 @@
           "bold": true
         },
         {
-          "text": ", then the epidural space, dura and arachnoid, and reaches cerebrospinal fluid. A paramedian needle misses the first two ligaments, so the ligamentum flavum is the first firm resistance. That route helps when the old, stiff back has no gaps."
+          "text": ", then the epidural space, dura and arachnoid, and reaches cerebrospinal fluid (CSF). Learn them by feel. The first two ligaments grip the needle gently, like pushing into a rubber. The ligamentum flavum is tougher and springy. After it comes a sudden give, which is the "
+        },
+        {
+          "text": "epidural space",
+          "bold": true
+        },
+        {
+          "text": ", only a few millimetres deep. A second, softer pop is the dura."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-nx-img-layers",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "1e88f051cd9927d57b436d6844328b09f7a3ba93d2245f1a1fc1fbfbdc532a45",
+        "width": 792,
+        "height": 369
+      },
+      "alt": "Two drawings of a lumbar vertebra. The cross-section shows a midline needle passing between the spinous processes and a paramedian needle entering from the side; both cross the yellow ligamentum flavum into the epidural space next to the purple dura around the cauda equina. The view from behind shows the same two needles meeting the ligamentum flavum in the gap between two laminae.",
+      "caption": [
+        {
+          "text": "Where the needle goes.",
+          "bold": true
+        },
+        {
+          "text": " Left: the vertebra seen from above, with the patient's back at the bottom. Follow the midline needle through the ligament (yellow) into the thin epidural space, then the dura (purple) with the cauda equina inside. Right: the same seen from behind. Notice how small the gap between the bones is, and that the paramedian needle reaches the same place from the side."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Midline and paramedian needle paths to the epidural space",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11522780/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: BJA Educ 2024;24(10):361-70, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Two drawings of a lumbar vertebra. The cross-section shows a midline needle passing between the spinous processes and a paramedian needle entering from the side; both cross the yellow ligamentum flavum into the epidural space next to the purple dura around the cauda equina. The view from behind shows the same two needles meeting the ligamentum flavum in the gap between two laminae."
     },
     {
       "type": "text",
       "id": "b-nx-cord",
       "content": [
         {
-          "text": "The cord ends at about "
+          "text": "Why must a spinal go in low?",
+          "bold": true
+        },
+        {
+          "text": " Because the cord itself ends at about "
         },
         {
           "text": "L1 to L2 in adults and L3 at birth",
           "bold": true
         },
         {
-          "text": "; the dural sac ends at about S2 in adults and S3 at birth. So a spinal needle goes in at "
+          "text": ". Below that hang the loose roots of the cauda equina (the \"horse's tail\"), which slide away from a needle instead of being speared. The sac of fluid goes on to about S2 in adults and S3 at birth. So a spinal needle goes in at "
         },
         {
           "text": "L3/4 or lower",
           "bold": true
         },
         {
-          "text": ". The line joining the iliac crests (Tuffier's line) is taught as L4 or L4/5, but fingers often judge the level wrongly, and the needle is then usually one or two spaces higher than thought. When unsure, go lower or use ultrasound."
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nx-land",
+      "content": [
+        {
+          "text": "Finding the level.",
+          "bold": true
+        },
+        {
+          "text": " Put your index fingers on the tops of the hip bones (iliac crests) and let your thumbs meet in the midline. This line, called Tuffier's line, is taught as L4 or the L4/5 space. Fingers often judge the level wrongly, and the needle is then usually one or two spaces "
+        },
+        {
+          "text": "higher",
+          "bold": true
+        },
+        {
+          "text": " than thought. In pregnancy the line itself also crosses higher. When unsure, go lower or use ultrasound."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-nx-img-uslong",
+      "kind": "scan",
+      "asset": {
+        "sha256": "42dfbabf6d9d69419e49c78a7f38f6564264928518e63f6ab2a2726bd44b1380",
+        "width": 709,
+        "height": 595
+      },
+      "alt": "Ultrasound of the lumbar spine beside the midline. Two bright laminae marked L with dark shadows below them. Between them a bright line marked LF/PD, then a dark band marked intrathecal space, and a deeper bright area marked VB.",
+      "caption": [
+        {
+          "text": "Ultrasound beside the midline, probe along the spine and tilted inwards.",
+          "bold": true
+        },
+        {
+          "text": " The laminae (L) are bright humps with a black shadow below, like the teeth of a saw. Look through the gap between two teeth. The first bright line is the ligamentum flavum with the dura (LF/PD), the dark band is the spinal fluid, and the deep bright line is the back of the vertebral body (VB). Count the gaps up from the sacrum to name the level."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Lumbar spine ultrasound: paramedian sagittal oblique view",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11671738/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Australas J Ultrasound Med 2024;27(4):210-7, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "image",
+      "id": "b-nx-img-ustrans",
+      "kind": "scan",
+      "asset": {
+        "sha256": "90210e41636df146fd92229267f58d82002e4430234d9535b6ca8539f740ecb4",
+        "width": 709,
+        "height": 672
+      },
+      "alt": "Ultrasound across the lumbar spine between two spinous processes. A dark vertical shadow in the midline below the spinous process marked SP, bright articular processes marked AP at the sides, a bright line marked LF/PD, a dark intrathecal space and a bright line marked VB.",
+      "caption": [
+        {
+          "text": "Ultrasound across the back.",
+          "bold": true
+        },
+        {
+          "text": " Turn the probe across the spine and slide it until you see through the gap. The two side bumps (AP) are level when you are straight. The line LF/PD is the ligament and dura: "
+        },
+        {
+          "text": "measure its depth",
+          "bold": true
+        },
+        {
+          "text": " from the skin, and mark the skin at the middle of the probe. That mark is where the needle goes in."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Lumbar spine ultrasound: transverse interlaminar view",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11671738/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Australas J Ultrasound Med 2024;27(4):210-7, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-nx-dermw",
+      "content": [
+        {
+          "text": "Each spinal nerve serves a strip of skin called a "
+        },
+        {
+          "text": "dermatome",
+          "bold": true
+        },
+        {
+          "text": ". You use the strips twice: before the block, to decide how high it must reach, and after it, to test how high it has reached."
         }
       ]
     },
@@ -118,7 +279,7 @@
           "cells": [
             "Little finger",
             "C8",
-            "A sign that a block has gone too far"
+            "Not needed for any operation: numbness here is a sign that the block has gone too far"
           ]
         },
         {
@@ -126,15 +287,15 @@
           "cells": [
             "Nipple",
             "T4",
-            "Caesarean, upper abdomen"
+            "Caesarean and upper abdominal surgery"
           ]
         },
         {
-          "id": "r-tip-of-the",
+          "id": "r-lower-tip-of",
           "cells": [
-            "Tip of the breastbone",
+            "Lower tip of the breastbone",
             "T6",
-            "Lower abdomen, appendix"
+            "Lower abdominal surgery, appendix"
           ]
         },
         {
@@ -142,7 +303,7 @@
           "cells": [
             "Umbilicus",
             "T10",
-            "Hip, prostate, vaginal birth"
+            "Hip and prostate surgery, vaginal birth"
           ]
         },
         {
@@ -158,10 +319,39 @@
           "cells": [
             "Perineum",
             "S2 to S4",
-            "Piles, saddle block"
+            "Haemorrhoids; this small low block is called a saddle block"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-nx-img-derm",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "18e53e8006e9b9fc9654085be64b0f236ef05e4b452d64f96fd7cb9e77835090",
+        "width": 783,
+        "height": 953
+      },
+      "alt": "Line drawing of a body from the front, the back of the legs and the side of the head, divided into labelled dermatomes from C2 to S4-5. Black dots mark the test point of each one: T4 at the nipple line, T10 at the umbilicus, C8 at the little finger.",
+      "caption": [
+        {
+          "text": "Dermatomes, with a dot where each one is tested.",
+          "bold": true
+        },
+        {
+          "text": " Find four of them now: C8 on the little finger, T4 level with the nipples, T10 at the umbilicus, and the sacral segments between the buttocks. On the trunk go up in steps of one strip with ice or a blunt pin, and stop where it feels normal: the block has reached the strip below."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Dermatomes and their test points",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10125238/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Malays J Med Sci 2023;30(2):172-9, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Line drawing of a body from the front, the back of the legs and the side of the head, divided into labelled dermatomes from C2 to S4-5. Black dots mark the test point of each one: T4 at the nipple line, T10 at the umbilicus, C8 at the little finger."
     },
     {
       "type": "pearl",
@@ -175,7 +365,7 @@
           "bold": true
         },
         {
-          "text": ". If a patient is numb to the umbilicus and vomits when the surgeon pulls, the block is too low for the job, not \"working fine\"."
+          "text": ", because the nerves of the gut enter the cord much higher than the nerves of the skin over it. If a patient is numb to the umbilicus and vomits when the surgeon pulls, the block is too low for the job, not \"working fine\"."
         }
       ]
     },
@@ -183,8 +373,73 @@
       "type": "heading",
       "id": "h-nx-spinal",
       "level": 1,
-      "text": "The spinal: small dose, dense block, no way back",
+      "text": "Doing a spinal",
       "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-nx-spwhat",
+      "content": "Once the drug is in, you cannot take it out. So most of the work comes before the needle: the right patient, a clean technique, a back that is well curved, and an ampoule you have read yourself. Who must not have the block is in the note \"Complications of spinal and epidural block, and timing with blood thinners\"."
+    },
+    {
+      "type": "text",
+      "id": "b-nx-pos-lead",
+      "content": [
+        {
+          "text": "Position: this is most of the success:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nx-pos",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-sitting-is-the",
+          "text": [
+            {
+              "text": "Sitting",
+              "bold": true
+            },
+            {
+              "text": " is the easiest for a beginner, because the midline is easy to see. The patient sits across the table with the feet on a stool, hugs a pillow, drops the shoulders and puts the chin on the chest"
+            }
+          ]
+        },
+        {
+          "id": "i-ask-them-to",
+          "text": [
+            {
+              "text": "Ask them to "
+            },
+            {
+              "text": "push the lower back out towards your hand, like an angry cat",
+              "bold": true
+            },
+            {
+              "text": ". This opens the gaps between the spines. A straight back closes them"
+            }
+          ]
+        },
+        {
+          "id": "i-a-helper-stands",
+          "text": "A helper stands in front, holds the shoulders, talks to the patient and watches for a faint"
+        },
+        {
+          "id": "i-on-the-side",
+          "text": [
+            {
+              "text": "On the side",
+              "bold": true
+            },
+            {
+              "text": ": back at the very edge of the table, knees drawn up, chin down, hips and shoulders stacked straight above each other. Use it for the frail, for a hip fracture, or when the patient feels faint"
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "text",
@@ -221,28 +476,287 @@
           ]
         },
         {
-          "id": "i-sitting-or-on",
-          "text": "Sitting or on the side, back curved. L3/4 or L4/5"
+          "id": "i-feel-for-l3",
+          "text": "Feel for L3/4 or L4/5. Numb the skin and the deeper track with 1% lignocaine, and wait a minute"
         },
         {
-          "id": "i-pencil-point-needle",
+          "id": "i-put-the-short",
+          "text": "Put the short, stout introducer in the midline, in the middle of the gap, with a slight tilt towards the head. It steers the fine needle, which would bend alone"
+        },
+        {
+          "id": "i-pass-a-pencil",
           "text": [
             {
-              "text": "Pencil-point needle, 25 to 27 gauge",
+              "text": "Pass a "
+            },
+            {
+              "text": "pencil-point needle, 25 to 27 gauge",
               "bold": true
             },
             {
-              "text": ": less headache than a cutting tip"
+              "text": ": it parts the fibres of the dura instead of cutting them, and causes less headache. Go in slowly, with the back of your hand resting on the patient's back"
             }
           ]
         },
         {
-          "id": "i-clear-free-flow",
-          "text": "Clear free flow, then inject over 10 to 15 seconds. Pain or tingling on injection means stop and move"
+          "id": "i-after-each-pop",
+          "text": [
+            {
+              "text": "After each \"pop\", take out the inner wire (stylet) and wait a few seconds for "
+            },
+            {
+              "text": "clear fluid",
+              "bold": true
+            },
+            {
+              "text": ". A thin needle drips slowly"
+            }
+          ]
+        },
+        {
+          "id": "i-fix-the-hub",
+          "text": [
+            {
+              "text": "Fix the hub with finger and thumb. Attach the syringe, draw back a little fluid, and inject over 10 to 15 seconds. "
+            },
+            {
+              "text": "Pain or tingling on injection means stop and move",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-take-out-the",
+          "text": "Take out the needle and introducer together, and lay the patient down"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nx-feel",
+      "caption": "What the needle tells you",
+      "rowHeaders": true,
+      "columns": [
+        "What you feel or see",
+        "What it means",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-a-firm-grip",
+          "cells": [
+            "A firm grip that holds the needle up by itself",
+            "The tip is in the midline ligaments",
+            "Good. Go on slowly"
+          ]
+        },
+        {
+          "id": "r-no-grip-the",
+          "cells": [
+            "No grip, the needle flops about",
+            "You are beside the ligaments, in muscle or fat",
+            "Come back to just under the skin and check the midline"
+          ]
+        },
+        {
+          "id": "r-hard-gritty-stop",
+          "cells": [
+            "Hard, gritty stop",
+            "Bone",
+            "Note the depth, and follow the steps for bone below"
+          ]
+        },
+        {
+          "id": "r-a-sharp-shock",
+          "cells": [
+            "A sharp shock down one leg",
+            "The tip has touched a nerve root on that side",
+            "Stop and draw back. If it fades, aim away from that side. Never inject while it lasts"
+          ]
+        },
+        {
+          "id": "r-a-pop-but",
+          "cells": [
+            "A pop, but no fluid",
+            "The hole may face a root or the wall of the sac, or the tip is not yet through",
+            "Turn the needle a quarter circle and wait. Then advance a millimetre or two with the stylet in"
+          ]
+        },
+        {
+          "id": "r-blood-in-the",
+          "cells": [
+            "Blood in the fluid",
+            "You passed through a small vein",
+            "If it clears, inject. If it keeps flowing, take the needle out and try again"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nx-bone-lead",
+      "content": [
+        {
+          "text": "You hit bone: do not poke about, think in depths:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nx-bone",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-note-how-deep",
+          "text": [
+            {
+              "text": "Note how deep",
+              "bold": true
+            },
+            {
+              "text": " the needle was. Withdraw it until the tip is just under the skin. A needle still held in the ligaments cannot change direction, it only bends"
+            }
+          ]
+        },
+        {
+          "id": "i-tilt-a-little",
+          "text": [
+            {
+              "text": "Tilt a little more towards the "
+            },
+            {
+              "text": "head",
+              "bold": true
+            },
+            {
+              "text": " and advance again"
+            }
+          ]
+        },
+        {
+          "id": "i-bone-again-but",
+          "text": [
+            {
+              "text": "Bone again, but deeper",
+              "bold": true
+            },
+            {
+              "text": ": you are sliding down the top of the lower spinous process. You are going the right way, so tilt a little more towards the head"
+            }
+          ]
+        },
+        {
+          "id": "i-bone-again-but-2",
+          "text": [
+            {
+              "text": "Bone again, but shallower",
+              "bold": true
+            },
+            {
+              "text": ": you are climbing the upper spinous process. Tilt towards the feet"
+            }
+          ]
+        },
+        {
+          "id": "i-bone-at-the",
+          "text": [
+            {
+              "text": "Bone at the same depth each time",
+              "bold": true
+            },
+            {
+              "text": ": you are off the midline, walking along the lamina. Feel the midline again, and ask the patient whether they feel you on the left or the right"
+            }
+          ]
+        },
+        {
+          "id": "i-after-two-or",
+          "text": "After two or three honest tries, change something: the curve of the back, the space, the paramedian route, or ultrasound. Then change the operator. Many attempts mean more headache, more bleeding and a frightened patient"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nx-para",
+      "content": [
+        {
+          "text": "The paramedian route",
+          "bold": true
+        },
+        {
+          "text": " starts to one side, misses the first two ligaments, and helps when an old, stiff back cannot open its gaps. Numb and enter 1 cm to the side of the midline and 1 cm below the lower edge of the upper spinous process. Aim 10 to 15 degrees towards the midline and slightly to the head. The first bone you meet is usually the lamina: walk the needle off it towards the head, until you feel the ligamentum flavum and then the give."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nx-boneq",
+      "questionId": "q-nx-boneq"
+    },
+    {
+      "type": "heading",
+      "id": "h-nx-dosing",
+      "level": 1,
+      "text": "Dose, height and the spinal that fails",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-nx-check-lead",
+      "content": [
+        {
+          "text": "The next twenty minutes decide whether the block is safe and whether it works:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nx-check",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-measure-the-pressure",
+          "text": [
+            {
+              "text": "Measure the pressure "
+            },
+            {
+              "text": "every 1 to 2 minutes for the first 15 minutes",
+              "bold": true
+            },
+            {
+              "text": ", then every 3 to 5."
+            }
+          ]
+        },
+        {
+          "id": "i-ask-about-warm",
+          "text": "Ask about warm, heavy feet within the first minutes. No change by 5 minutes should make you suspicious"
+        },
+        {
+          "id": "i-test-with-something",
+          "text": [
+            {
+              "text": "Test with "
+            },
+            {
+              "text": "something cold",
+              "bold": true
+            },
+            {
+              "text": " (an alcohol swab or ice) from the feet upwards, on both sides. Ask, \"Is it as cold as on your shoulder?\" Test again with a blunt pin"
+            }
+          ]
+        },
+        {
+          "id": "i-test-power-can",
+          "text": "Test power: can they lift a straight leg, bend the knee, move the foot?"
         },
         {
           "id": "i-test-the-level",
-          "text": "Test the level every few minutes until it stops rising, about 20 minutes"
+          "text": "Test the level every few minutes until it stops rising, about 20 minutes."
         }
       ]
     },
@@ -262,7 +776,7 @@
           "cells": [
             "Perineum, saddle block",
             "S2 to S4",
-            "5 to 7.5 mg (1 to 1.5 mL), sit for 5 minutes"
+            "5 to 7.5 mg (1 to 1.5 mL), then stay sitting for 5 minutes"
           ]
         },
         {
@@ -303,14 +817,26 @@
           "bold": true
         },
         {
-          "text": ". Heavy solution (with glucose) runs downhill: tilt the head down and it rises, sit the patient and it sinks. Then come the site of injection, and things that shrink the fluid space: pregnancy, obesity, ascites. Height matters a little. Speed of injection, age and coughing matter less than people think."
+          "text": ". Baricity is the weight of the solution compared with CSF. \"Heavy\" bupivacaine contains glucose, so it runs downhill: tilt the head down and it rises, sit the patient and it sinks. Then come the site of injection, and things that squeeze the sac and leave less fluid to dilute the drug: pregnancy, obesity, ascites. Height matters a little. Speed of injection, age and coughing matter less than people think."
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nx-level",
+      "questionId": "q-nx-level"
     },
     {
       "type": "text",
       "id": "b-nx-adj",
       "content": [
+        {
+          "text": "What can be added.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
         {
           "text": "Fentanyl 10 to 25 micrograms",
           "bold": true
@@ -323,14 +849,15 @@
           "bold": true
         },
         {
-          "text": " (preservative free) gives up to 24 hours of relief, with itching and nausea. Breathing can slow late, mostly 6 to 12 hours after spinal morphine but reported up to 24, so sedation and breathing are charted for 24 hours. Never put a drug in the spine that you have not read the ampoule of yourself: tranexamic acid given by mistake for bupivacaine kills about half of its victims, usually after back pain, jerking legs and fits."
+          "text": " (preservative free) gives up to 24 hours of relief, with itching and nausea. It dissolves poorly in fat, so it stays in the fluid and drifts up to the brainstem. Breathing can therefore slow late, mostly 6 to 12 hours after spinal morphine but reported up to 24, so sedation and breathing are charted for 24 hours."
         }
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-nx-level",
-      "questionId": "q-nx-level"
+      "type": "trap",
+      "id": "b-nx-txawarn",
+      "title": "The wrong ampoule",
+      "content": "Never put a drug in the spine that you have not read the ampoule of yourself. Tranexamic acid given by mistake for bupivacaine kills about half of its victims, usually after back pain, jerking legs and fits. Read the label aloud with a second person before you draw it up."
     },
     {
       "type": "text",
@@ -355,7 +882,12 @@
       "id": "h-nx-epi",
       "level": 1,
       "text": "The epidural and the caudal: volume, segments and a catheter",
-      "minutes": 6
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-nx-epiwhy",
+      "content": "Choose an epidural when one dose is not enough: labour, a long operation, or days of pain after a big cut in the chest or belly. The drug lies outside the dura and has to soak through to the nerve roots, so it needs about ten times the dose of a spinal and works more slowly. In return a catheter lets you give more, or stop."
     },
     {
       "type": "table",
@@ -369,59 +901,59 @@
       ],
       "rows": [
         {
-          "id": "r-where-the-drug",
+          "id": "r-where-does-the",
           "cells": [
-            "Where the drug goes",
-            "Cerebrospinal fluid",
-            "Fat and veins outside the dura, at any level"
+            "Where does the drug go?",
+            "Into the cerebrospinal fluid",
+            "Into the fat and veins outside the dura, at any level of the spine"
           ]
         },
         {
-          "id": "r-volume",
+          "id": "r-how-much-volume",
           "cells": [
-            "Volume",
+            "How much volume?",
             "1.5 to 3 mL",
-            "10 to 20 mL; about 1 to 2 mL for each segment"
+            "10 to 20 mL; about 1 to 2 mL for each segment you want numb"
           ]
         },
         {
-          "id": "r-start",
+          "id": "r-how-soon-does",
           "cells": [
-            "Start",
-            "5 minutes",
-            "15 to 30 minutes"
+            "How soon does it work?",
+            "In about 5 minutes",
+            "In 15 to 30 minutes"
           ]
         },
         {
-          "id": "r-block",
+          "id": "r-what-does-the",
           "cells": [
-            "Block",
-            "Dense, all below a level",
-            "A band; can spare the legs"
+            "What does the block look like?",
+            "Dense, with everything numb below one level",
+            "A band around the body, which can spare the legs"
           ]
         },
         {
-          "id": "r-pressure-falls",
+          "id": "r-how-does-the",
           "cells": [
-            "Pressure falls",
+            "How does the pressure fall?",
             "Fast",
-            "Slowly"
+            "Slowly, so there is time to treat it"
           ]
         },
         {
-          "id": "r-length",
+          "id": "r-how-long-does",
           "cells": [
-            "Length",
+            "How long does it last?",
             "2 to 3 hours",
-            "Days, by catheter"
+            "For days, by topping up the catheter"
           ]
         },
         {
-          "id": "r-if-it-goes",
+          "id": "r-what-if-it",
           "cells": [
-            "If it goes in the wrong place",
-            "Rarely a problem",
-            "Into the spine: total spinal. Into a vein: fits and arrest"
+            "What if it goes in the wrong place?",
+            "Rarely a problem, because the dose is small",
+            "In the spinal fluid: total spinal. In a vein: fits and cardiac arrest"
           ]
         }
       ]
@@ -431,7 +963,7 @@
       "id": "b-nx-episteps-lead",
       "content": [
         {
-          "text": "Finding the space:",
+          "text": "Finding the epidural space, step by step:",
           "bold": true
         }
       ]
@@ -442,37 +974,101 @@
       "style": "number",
       "items": [
         {
-          "id": "i-tuohy-needle-16",
-          "text": "Tuohy needle, 16 to 18 gauge, at the segment in the middle of the wound: T6 to T8 for the upper abdomen, T9 to T11 for the lower abdomen"
+          "id": "i-position-and-clean",
+          "text": "Position and clean the back as for a spinal. Choose the segment in the middle of the wound: T6 to T8 for the upper abdomen, T9 to T11 for the lower abdomen, a lumbar space for labour"
         },
         {
-          "id": "i-advance-with-steady",
+          "id": "i-numb-the-skin",
           "text": [
             {
-              "text": "Advance with steady pressure on "
+              "text": "Numb the skin. Put the "
+            },
+            {
+              "text": "Tuohy needle",
+              "bold": true
+            },
+            {
+              "text": " (16 to 18 gauge, with a blunt curved tip that points the catheter upwards) into the ligament until it is "
+            },
+            {
+              "text": "held firmly",
+              "bold": true
+            },
+            {
+              "text": ", then take out the stylet"
+            }
+          ]
+        },
+        {
+          "id": "i-attach-a-low",
+          "text": [
+            {
+              "text": "Attach a low-resistance syringe filled with "
             },
             {
               "text": "saline",
               "bold": true
             },
             {
-              "text": " in a low-resistance syringe, until the resistance goes. Saline is safer than air"
+              "text": ", which is safer than air. Rest the back of your non-dominant hand on the patient's back and hold the needle's hub or wings: this hand is the "
+            },
+            {
+              "text": "brake",
+              "bold": true
             }
           ]
         },
         {
-          "id": "i-depth-to-the",
-          "text": "Depth to the space is most often 4 to 6 cm in the lumbar spine"
+          "id": "i-press-the-plunger",
+          "text": "Press the plunger steadily and go forward a millimetre or two at a time. In ligament the plunger bounces back. In the ligamentum flavum the resistance is greatest"
         },
         {
-          "id": "i-leave-4-to",
-          "text": "Leave 4 to 5 cm of catheter inside. Never pull the catheter back through the needle: it can shear off"
-        },
-        {
-          "id": "i-aspirate-then-a",
+          "id": "i-then-the-plunger",
           "text": [
             {
-              "text": "Aspirate, then a test dose: "
+              "text": "Then the plunger "
+            },
+            {
+              "text": "suddenly runs in",
+              "bold": true
+            },
+            {
+              "text": ": that is the loss of resistance. Stop the needle at once. Depth to the space is most often 4 to 6 cm in the lumbar spine. Read the marks on the needle"
+            }
+          ]
+        },
+        {
+          "id": "i-thread-the-catheter",
+          "text": [
+            {
+              "text": "Thread the catheter gently. It should slide. Take the needle out over it, and leave "
+            },
+            {
+              "text": "4 to 5 cm",
+              "bold": true
+            },
+            {
+              "text": " of catheter inside"
+            }
+          ]
+        },
+        {
+          "id": "i-never-pull-the",
+          "text": [
+            {
+              "text": "Never pull the catheter back through the needle",
+              "bold": true
+            },
+            {
+              "text": ": the tip can shear it off. Take out both together"
+            }
+          ]
+        },
+        {
+          "id": "i-aspirate-for-blood",
+          "text": [
+            {
+              "text": "Aspirate for blood or clear fluid, then give a test dose: "
             },
             {
               "text": "lignocaine 45 mg with adrenaline 15 micrograms",
@@ -486,11 +1082,60 @@
       ]
     },
     {
+      "type": "table",
+      "id": "b-nx-epitrouble",
+      "caption": "Trouble while finding the space",
+      "rowHeaders": true,
+      "columns": [
+        "What happens",
+        "Likely reason",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-the-plunger-gives",
+          "cells": [
+            "The plunger gives way early, but the catheter will not thread",
+            "The tip is in soft tissue between the ligaments, or beside them: a false loss of resistance",
+            "Put the stylet back and go on, or start again in the midline"
+          ]
+        },
+        {
+          "id": "r-clear-fluid-pours",
+          "cells": [
+            "Clear fluid pours out of the wide needle",
+            "You have gone through the dura, a \"dural tap\"",
+            "Tell your senior now. Thread the catheter as a clearly labelled spinal catheter, or move to another space. See the patient daily for headache"
+          ]
+        },
+        {
+          "id": "r-blood-in-the",
+          "cells": [
+            "Blood in the catheter",
+            "It lies in an epidural vein",
+            "Pull it back a little and flush with saline; if blood still comes, take it out and use another space"
+          ]
+        },
+        {
+          "id": "r-one-side-stays",
+          "cells": [
+            "One side stays numb and the other is sore",
+            "The catheter has slipped to one side",
+            "Draw it back 1 to 2 cm, then give the next dose in small parts and test both sides again"
+          ]
+        }
+      ]
+    },
+    {
       "type": "text",
       "id": "b-nx-test",
       "content": [
         {
-          "text": "Read the test dose with care. A pulse up by 20 within a minute: the catheter is in a vein. Numb bottom or heavy legs within 3 to 5 minutes: it is in the spinal fluid. Beta blockers hide the first sign, and labour pains imitate it. So give every later dose in parts of 3 to 5 mL too. "
+          "text": "Read the test dose with care.",
+          "bold": true
+        },
+        {
+          "text": " It asks two questions. Is the catheter in a vein? Then the adrenaline raises the pulse by 20 within a minute. Is it in the spinal fluid? Then the lignocaine gives a numb bottom or heavy legs within 3 to 5 minutes. Beta blockers hide the first sign, and labour pains imitate it. A catheter can also move later. So give every later dose in parts of 3 to 5 mL too. "
         },
         {
           "text": "Each top-up is a test dose.",
@@ -510,7 +1155,7 @@
           "bold": true
         },
         {
-          "text": " is an epidural through the sacral hiatus, under the two sacral cornua, best in small children for surgery below the umbilicus. Volume sets the height: "
+          "text": " is an epidural through the sacral hiatus, a gap low in the sacrum under the two bony knobs called the sacral cornua. It is best in small children for surgery below the umbilicus. Volume sets the height: "
         },
         {
           "text": "0.5 mL/kg for the perineum, 1 mL/kg for the groin, 1.25 mL/kg for the lower chest segments",
@@ -529,9 +1174,91 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-nx-img-caudal",
+      "kind": "scan",
+      "asset": {
+        "sha256": "69446f714bdce719dac47623da654b122aa7e0ea5c30c628962b11c04bfd03f3",
+        "width": 752,
+        "height": 565
+      },
+      "alt": "Ultrasound along the lower sacrum with the probe position shown on a model of the sacrum. Arrows follow a needle sloping down through the sacrococcygeal ligament marked SCL into the sacral hiatus marked SH, above the bright base of the sacrum marked BS.",
+      "caption": [
+        {
+          "text": "Needle entering the sacral hiatus",
+          "bold": true
+        },
+        {
+          "text": " (probe along the midline, as in the small picture of the sacrum). The arrows follow the needle through the sacrococcygeal ligament (SCL), which is the pop you feel, into the hiatus (SH). The bright line underneath is bone (BS). Here the anatomy is easy to see; in the usual landmark method you do this by feel."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Caudal block: needle in the sacral hiatus on ultrasound",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5346404/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Biomed Res Int 2017;2017:9217145, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "question",
       "id": "b-q-nx-testq",
       "questionId": "q-nx-testq"
+    },
+    {
+      "type": "text",
+      "id": "b-nx-caudhow-lead",
+      "content": [
+        {
+          "text": "How the caudal is done in a child who is already asleep:",
+          "bold": true
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nx-caudhow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-turn-the-child",
+          "text": "Turn the child on the side with hips and knees bent. The two back dimples and the hiatus make a triangle with equal sides"
+        },
+        {
+          "id": "i-feel-the-two",
+          "text": "Feel the two cornua with a fingertip. The hollow between them is the hiatus"
+        },
+        {
+          "id": "i-clean-the-skin",
+          "text": "Clean the skin. Enter at about 45 degrees with a short 22 or 23 gauge cannula, until you feel a pop through the ligament. Flatten the needle and slide the plastic part in without force"
+        },
+        {
+          "id": "i-aspirate-for-blood",
+          "text": [
+            {
+              "text": "Aspirate for blood and fluid. Inject in small parts, watching the ECG. "
+            },
+            {
+              "text": "A lump under the skin",
+              "bold": true
+            },
+            {
+              "text": " means that you are outside the canal"
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
     },
     {
       "type": "text",
@@ -559,6 +1286,11 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-nx-caudq",
+      "questionId": "q-nx-caudq"
+    },
+    {
       "type": "text",
       "id": "b-nx-cse",
       "content": [
@@ -575,11 +1307,6 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-nx-caudq",
-      "questionId": "q-nx-caudq"
-    },
-    {
       "type": "heading",
       "id": "h-nx-effects",
       "level": 1,
@@ -591,7 +1318,14 @@
       "id": "b-nx-cvs",
       "content": [
         {
-          "text": "Sympathetic nerves leave from T1 to L2. Block them and veins and arteries open, blood pools, and pressure falls within minutes. Above "
+          "text": "A spinal does more than numb. "
+        },
+        {
+          "text": "Sympathetic nerves",
+          "bold": true
+        },
+        {
+          "text": ", which hold the vessels tight, leave the cord from T1 to L2. Block them and veins and arteries open, blood pools in the legs and gut, and pressure falls within minutes. Above "
         },
         {
           "text": "T4",
@@ -615,7 +1349,7 @@
       "title": "The young, fit patient who arrests",
       "content": [
         {
-          "text": "A healthy man of 28 with a spinal for his knee yawns, says he feels sick, and his pulse goes from 60 to 35 to nothing. Low filling plus unopposed vagus can stop a normal heart, sometimes half an hour after the spinal. Early signs are nausea, yawning and a falling pulse. "
+          "text": "A healthy man of 28 with a spinal for his knee yawns, says he feels sick, and his pulse goes from 60 to 35 to nothing. An empty heart, with the vagus nerve acting alone on it, can stop even when it is normal, sometimes half an hour after the spinal. Early signs are nausea, yawning and a falling pulse. "
         },
         {
           "text": "Give atropine 0.6 mg and ephedrine at once, raise the legs, and go to adrenaline early",
@@ -642,24 +1376,64 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-breathing-normal-until",
-          "text": "Breathing: normal until the block nears the neck, but the feeling of breathing is lost when the chest is numb, and a good cough goes"
+          "id": "i-breathing-stays-normal",
+          "text": [
+            {
+              "text": "Breathing",
+              "bold": true
+            },
+            {
+              "text": " stays normal until the block nears the neck, because the diaphragm still works. But when the chest is numb patients cannot feel themselves breathe, and a good cough goes. Tell them this before it happens"
+            }
+          ]
         },
         {
           "id": "i-bowel-small-and",
-          "text": "Bowel: small and active, which helps the surgeon"
+          "text": [
+            {
+              "text": "Bowel",
+              "bold": true
+            },
+            {
+              "text": ": small and active, which helps the surgeon"
+            }
+          ]
         },
         {
-          "id": "i-bladder-retention-until",
-          "text": "Bladder: retention until S2 to S4 recover"
+          "id": "i-bladder-the-patient",
+          "text": [
+            {
+              "text": "Bladder",
+              "bold": true
+            },
+            {
+              "text": ": the patient cannot pass urine until S2 to S4 recover, so look for a full bladder"
+            }
+          ]
         },
         {
-          "id": "i-heat-warm-skin",
-          "text": "Heat: warm skin loses heat, and patients shiver"
+          "id": "i-heat-warm-open",
+          "text": [
+            {
+              "text": "Heat",
+              "bold": true
+            },
+            {
+              "text": ": warm, open skin vessels lose heat, and patients shiver. Warm them"
+            }
+          ]
         },
         {
-          "id": "i-less-bleeding-in",
-          "text": "Less bleeding in hip surgery, fewer clots than with general anaesthesia in older trials; mortality is much the same in recent ones"
+          "id": "i-bleeding-and-clots",
+          "text": [
+            {
+              "text": "Bleeding and clots",
+              "bold": true
+            },
+            {
+              "text": ": less bleeding in hip surgery, and fewer clots than with general anaesthesia in older trials; mortality is much the same in recent ones"
+            }
+          ]
         }
       ]
     },
@@ -675,7 +1449,14 @@
           "bold": true
         },
         {
-          "text": "), then a whisper, then no breath. Pupils may be large. It is not brain damage. Intubate with a small dose of sleep drug, support the pressure and wait 1 to 3 hours. Tell the patient what is happening, because they may be awake."
+          "text": "), then a whisper, then no breath, because the phrenic nerve (C3 to C5) is next. This is a "
+        },
+        {
+          "text": "high or total spinal",
+          "bold": true
+        },
+        {
+          "text": ". Pupils may be large. It is not brain damage. Intubate with a small dose of sleep drug, support the pressure and wait 1 to 3 hours. Tell the patient what is happening, because they may be awake."
         }
       ]
     },
@@ -767,6 +1548,14 @@
           "text": "Cord ends at L1 to L2: needle at L3/4 or lower, and assume you are higher than you think."
         },
         {
+          "id": "p-a-well-curved",
+          "text": "A well-curved back is most of the success."
+        },
+        {
+          "id": "p-bone-note-the",
+          "text": "Bone: note the depth. Deeper, tilt to the head; shallower, to the feet; same depth, find the midline."
+        },
+        {
           "id": "p-skin-level-is",
           "text": "Skin level is not organ level: abdomen needs T4 to T6."
         },
@@ -790,6 +1579,59 @@
     }
   ],
   "questions": [
+    {
+      "id": "q-nx-boneq",
+      "stem": "You are doing your first spinals. The needle meets bone at 3 cm. You draw it back to under the skin, tilt it a little to the head, and meet bone again, now at 4.5 cm. The patient feels no pain in the legs. What does this tell you, and what next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "You are off the midline: move 2 cm to the side"
+        },
+        {
+          "key": "B",
+          "text": "You are too close to the head: tilt towards the feet"
+        },
+        {
+          "key": "C",
+          "text": "You are sliding down the top of the lower spinous process: tilt a little more to the head"
+        },
+        {
+          "key": "D",
+          "text": "The space is closed: give a general anaesthetic"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Bone twice suggests the wrong line.",
+          "B": "It is the natural thing to try the other way.",
+          "D": "Two failures feel like enough."
+        },
+        "whyRight": "Deeper bone means progress towards the gap, shallower bone means the upper spine, and the same depth means the lamina.",
+        "memoryCues": [
+          "Deeper: more to the head. Shallower: to the feet. Same: find the midline."
+        ],
+        "allOptions": {
+          "A": "Off the midline you would meet the lamina at the same depth each time.",
+          "B": "Tilting to the feet brings you back onto the lower spine.",
+          "C": "Correct: deeper bone means that you are nearly in the gap.",
+          "D": "You have learnt something from each pass, and one more small change will often do it."
+        },
+        "references": [
+          {
+            "source": "Simulation-based teaching of subarachnoid block (Anesthesiol Res Pract, 2014)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "technique"
+      ],
+      "teaches": [
+        "b-nx-bone",
+        "b-nx-feel"
+      ]
+    },
     {
       "id": "q-nx-level",
       "stem": "An open appendicectomy starts under spinal. The skin is numb to T10. The patient retches and complains of deep pain when the caecum is pulled. Why?",
@@ -895,6 +1737,7 @@
         "drug error"
       ],
       "teaches": [
+        "b-nx-txawarn",
         "b-nx-adj"
       ]
     },
@@ -1214,6 +2057,20 @@
       "front": "First sign of a block reaching the neck?",
       "back": "Tingling fingers and a weak grip.",
       "sourceBlockId": "b-nx-total",
+      "kind": "manual"
+    },
+    {
+      "id": "c-second-bone-contact",
+      "front": "Second bone contact during a spinal: deeper, shallower, or at the same depth. What does each tell you?",
+      "back": "Deeper: tilt more to the head. Shallower: to the feet. Same: you are off the midline.",
+      "sourceBlockId": "b-nx-bone",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shock-down-one",
+      "front": "Shock down one leg during a spinal?",
+      "back": "Stop, draw back, and never inject while it lasts.",
+      "sourceBlockId": "b-nx-feel",
       "kind": "manual"
     }
   ]

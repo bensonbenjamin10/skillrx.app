@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 19
+        "minutes": 33
       },
       {
         "segment": "practice",
-        "minutes": 16
+        "minutes": 28
       },
       {
         "segment": "pg",
-        "minutes": 18
+        "minutes": 31
       },
       {
         "segment": "mbbs",
-        "minutes": 12
+        "minutes": 21
       }
     ],
     "aliases": [
@@ -52,8 +52,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T12:15:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:32:00+05:30"
   },
   "warmup": [
     "q-dy-sedq",
@@ -65,7 +64,32 @@
       "id": "h-dy-day",
       "level": 1,
       "text": "Home the same day",
-      "minutes": 6
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-dy-start",
+      "content": "Much of an anaesthetist's work has no hospital bed at the end of it, and often no operating theatre at the start. You will send people home hours after an anaesthetic, sedate them for endoscopy, and work in the MRI room or the ECT suite. The drugs are ones you know. What is different is what is missing: a night nurse, a colleague next door, space round the head. After this note you can choose the patient, sedate safely, and set up a strange room before you start."
+    },
+    {
+      "type": "text",
+      "id": "b-dy-why",
+      "content": [
+        {
+          "text": "Why send people home?",
+          "bold": true
+        },
+        {
+          "text": " They sleep and eat better in their own bed, walk sooner, catch fewer infections and pay less. It works only if nothing dangerous is likely to happen in the night, and if somebody is there to notice when it does. So the choice is not about whether he is healthy enough for the anaesthetic. It is about "
+        },
+        {
+          "text": "whether the night is safe",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
     },
     {
       "type": "text",
@@ -90,19 +114,19 @@
               "bold": true
             },
             {
-              "text": ": little bleeding, pain that tablets can hold, eats and drinks soon"
+              "text": ": little bleeding, pain that tablets can hold, and he can eat and drink soon after"
             }
           ]
         },
         {
-          "id": "i-the-patient-illness",
+          "id": "i-the-patient-his",
           "text": [
             {
               "text": "The patient",
               "bold": true
             },
             {
-              "text": ": illness steady. Age and weight alone are no bar"
+              "text": ": his illnesses are steady and well treated. Age and weight alone are no bar"
             }
           ]
         },
@@ -114,7 +138,7 @@
               "bold": true
             },
             {
-              "text": ": an adult for 24 hours, a phone, a way back within an hour or so"
+              "text": ": an adult for 24 hours, a phone, a way back to hospital within an hour or so"
             }
           ]
         }
@@ -123,32 +147,32 @@
     {
       "type": "table",
       "id": "b-dy-no",
-      "caption": "Think twice",
+      "caption": "Think twice, or plan it with a senior",
       "rowHeaders": true,
       "columns": [
-        "Finding",
-        "Why"
+        "What you find",
+        "Why, and what to do"
       ],
       "rows": [
         {
           "id": "r-sleep-apnoea-untreated",
           "cells": [
             "Sleep apnoea, untreated, and opioids needed",
-            "Stops breathing at night"
+            "Opioids and sleep together close his airway or stop his breathing at night, with nobody watching"
           ]
         },
         {
           "id": "r-weak-heart-unstable",
           "cells": [
             "Weak heart, unstable angina, recent stent",
-            "Needs watching"
+            "He needs watching, and a stent can clot when its drugs are stopped"
           ]
         },
         {
-          "id": "r-born-early-under",
+          "id": "r-baby-born-early",
           "cells": [
-            "Born early, under 60 weeks from conception",
-            "Apnoea"
+            "Baby born early, under 60 weeks from conception",
+            "Apnoea for up to 12 hours after an anaesthetic"
           ]
         },
         {
@@ -167,17 +191,17 @@
           ]
         },
         {
-          "id": "r-bmi-over-50",
+          "id": "r-body-mass-index",
           "cells": [
-            "BMI over 50",
-            "Senior advice; weight alone is no bar"
+            "Body mass index (BMI) over 50",
+            "Ask for senior advice; weight alone is no bar"
           ]
         },
         {
           "id": "r-alcohol-or-drug",
           "cells": [
             "Alcohol or drug use today, nobody at home",
-            "No safe night"
+            "No safe night: put it off"
           ]
         }
       ]
@@ -187,18 +211,18 @@
       "id": "b-dy-how",
       "content": [
         {
-          "text": "Fast and clear waking",
+          "text": "The anaesthetic is built backwards from the front door.",
           "bold": true
         },
         {
-          "text": ": propofol, short-acting opioid or none, laryngeal mask, paracetamol with NSAID, block or local in the wound, "
+          "text": " He must be awake, comfortable, not sick and able to walk. So use propofol, a short-acting opioid or none, and a laryngeal mask where it is safe. Give paracetamol with an NSAID, and a block or local anaesthetic in the wound, because pain that needs an injection keeps him in. Give "
         },
         {
           "text": "two drugs or more against vomiting",
           "bold": true
         },
         {
-          "text": " by risk. Spinal: low dose (bupivacaine 5 to 7.5 mg, prilocaine 40 to 60 mg, chloroprocaine 40 to 50 mg)."
+          "text": " by risk. A spinal is possible with a low dose, so that the legs come back early: bupivacaine 5 to 7.5 mg, prilocaine 40 to 60 mg, chloroprocaine 40 to 50 mg."
         }
       ]
     },
@@ -210,32 +234,32 @@
     {
       "type": "table",
       "id": "b-dy-pads",
-      "caption": "Ready for home: 9 of 10 points",
+      "caption": "Ready for home? Score each line 0 to 2; he needs 9 of 10 points (the PADSS, a discharge score)",
       "rowHeaders": true,
       "columns": [
         "Sign",
-        "2 points"
+        "What earns 2 points"
       ],
       "rows": [
         {
           "id": "r-pressure-and-pulse",
           "cells": [
             "Pressure and pulse",
-            "Within 20% of before"
+            "Within 20% of the values before surgery"
           ]
         },
         {
           "id": "r-walking",
           "cells": [
             "Walking",
-            "Steady, not dizzy"
+            "Steady, and not dizzy"
           ]
         },
         {
-          "id": "r-vomiting",
+          "id": "r-nausea-and-vomiting",
           "cells": [
-            "Vomiting",
-            "Little"
+            "Nausea and vomiting",
+            "Little, and held by tablets"
           ]
         },
         {
@@ -249,7 +273,7 @@
           "id": "r-bleeding",
           "cells": [
             "Bleeding",
-            "Little"
+            "Little, no new dressing needed"
           ]
         }
       ]
@@ -259,11 +283,11 @@
       "id": "b-dy-stay",
       "content": [
         {
-          "text": "Why people stay in",
+          "text": "Why people stay in after all",
           "bold": true
         },
         {
-          "text": ": pain, vomiting, bleeding, no urine, no escort. Each can be foreseen. Plan the block, the two drugs against vomiting and tablets to take home. After a spinal, power and feeling must be back before he walks. If he cannot pass urine by 4 to 6 hours, scan the bladder: over about 500 mL, empty it once."
+          "text": ": pain, vomiting, bleeding, no urine, no escort. Each can be foreseen. Plan the block, the two drugs against vomiting and the tablets to take home. After a spinal, power and feeling must be back before he walks. If he cannot pass urine by 4 to 6 hours, scan the bladder: over about 500 mL, empty it once."
         }
       ],
       "segments": [
@@ -291,14 +315,14 @@
           "bold": true
         },
         {
-          "text": " first, unless at risk: hernia, back passage or bladder surgery, long spinal, earlier retention. "
+          "text": " first, unless he is at risk: hernia, back passage or bladder surgery, a long spinal, earlier retention. For "
         },
         {
           "text": "24 hours",
           "bold": true
         },
         {
-          "text": ": no driving, no alcohol, no signing, no lone care of a child. Written advice, a number to ring, and a call next day."
+          "text": ": no driving, no alcohol, no signing, no lone care of a child, because he feels clear before he is. Give written advice, a number to ring, and a call next day."
         }
       ]
     },
@@ -311,7 +335,7 @@
           "bold": true
         },
         {
-          "text": ", where there is no drip. Risk goes up with female sex, age under 50, past vomiting after surgery, opioid in recovery and nausea in recovery. With several of these, give a long-acting drug or tablets to take home. See the note on aspiration and nausea."
+          "text": ", where there is no drip. The risk goes up with female sex, age under 50, past vomiting after surgery, opioid in recovery and nausea in recovery. With several of these, give a long-acting drug or tablets to take home. See the note on aspiration and nausea."
         }
       ]
     },
@@ -325,25 +349,41 @@
       "id": "h-dy-sed",
       "level": 1,
       "text": "Sedation",
-      "minutes": 7
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-dy-sedwhy",
+      "content": [
+        {
+          "text": "Sedation looks easier than an anaesthetic, and that is its danger. There is no tube, no ventilator and often a dark room, and the same dose leaves one patient chatting and stops the breath of the next. "
+        },
+        {
+          "text": "What harms is an airway that closes without anyone seeing it.",
+          "bold": true
+        },
+        {
+          "text": " So this section has two aims: to know at each minute how deep he is, and to see at once when he stops breathing."
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-dy-level",
-      "caption": "Four levels",
+      "caption": "Four levels. Test with voice, then touch, then a firm squeeze of the shoulder",
       "rowHeaders": true,
       "columns": [
         "Level",
-        "He answers",
-        "Airway"
+        "How he answers",
+        "Can he keep his airway?"
       ],
       "rows": [
         {
-          "id": "r-light",
+          "id": "r-light-minimal",
           "cells": [
-            "Light",
+            "Light (minimal)",
             "Normally to voice",
-            "Own"
+            "Yes"
           ]
         },
         {
@@ -355,24 +395,24 @@
                 "bold": true
               }
             ],
-            "Purposefully to voice or touch",
-            "Own"
+            "With purpose to voice or a light touch: he opens his eyes, does what you ask",
+            "Yes"
           ]
         },
         {
           "id": "r-deep",
           "cells": [
             "Deep",
-            "Purposefully only to pain",
-            "May need help"
+            "With purpose only to pain or repeated touch: he pushes your hand away",
+            "He may need help"
           ]
         },
         {
-          "id": "r-general",
+          "id": "r-general-anaesthesia",
           "cells": [
-            "General",
-            "Not at all",
-            "Often needs help"
+            "General anaesthesia",
+            "Not at all, or only a reflex pulling back",
+            "He often needs help"
           ]
         }
       ]
@@ -382,28 +422,27 @@
       "id": "b-dy-rescue",
       "content": [
         {
-          "text": "Levels slide. Whoever sedates must be able to "
+          "text": "Levels slide.",
+          "bold": true
+        },
+        {
+          "text": " He goes deeper when the pain stops and the drug is still rising. So whoever sedates must be able to "
         },
         {
           "text": "rescue from one level deeper",
           "bold": true
         },
         {
-          "text": " than planned. One person does nothing but watch: saturation, pressure, ECG, and "
+          "text": " than planned: for moderate sedation this means handling an airway with jaw thrust and mask. One person does nothing but watch him: saturation, pressure, ECG and "
         },
         {
           "text": "carbon dioxide",
           "bold": true
         },
         {
-          "text": ", which shows apnoea a minute or more before the oximeter does. Oxygen hides it."
+          "text": "."
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-dy-levq",
-      "questionId": "q-dy-levq"
     },
     {
       "type": "text",
@@ -421,14 +460,14 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-same-visit-as",
-          "text": "Same visit as for an anaesthetic: airway, sleep apnoea, heart, drugs, allergy"
+          "id": "i-the-same-visit",
+          "text": "The same visit as for an anaesthetic: airway, sleep apnoea, heart, drugs, allergy"
         },
         {
-          "id": "i-same-fasting-6",
+          "id": "i-the-same-fasting",
           "text": [
             {
-              "text": "Same fasting",
+              "text": "The same fasting",
               "bold": true
             },
             {
@@ -438,7 +477,7 @@
         },
         {
           "id": "i-consent-that-says",
-          "text": "Consent that says he may remember parts of it"
+          "text": "Consent that says he may remember parts of it. Sedation is not sleep, and patients who expect sleep feel cheated"
         },
         {
           "id": "i-agree-who-stops",
@@ -447,57 +486,213 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-dy-levq",
+      "questionId": "q-dy-levq"
+    },
+    {
       "type": "table",
       "id": "b-dy-sdrug",
       "caption": "Drugs, healthy adult",
       "rowHeaders": true,
       "columns": [
         "Drug",
-        "Start",
-        "Undo"
+        "How to start",
+        "What undoes it"
       ],
       "rows": [
         {
-          "id": "r-midazolam",
+          "id": "r-midazolam-calms-and",
           "cells": [
-            "Midazolam",
+            "Midazolam: calms and takes memory away, but treats no pain",
             "0.5 to 2 mg, wait 2 to 3 minutes; half in the old",
             "Flumazenil 0.2 mg a minute, up to 1 mg"
           ]
         },
         {
-          "id": "r-fentanyl",
+          "id": "r-fentanyl-treats-pain",
           "cells": [
-            "Fentanyl",
+            "Fentanyl: treats pain, slows breathing",
             "25 to 50 micrograms",
             "Naloxone 40 to 100 micrograms every 2 to 3 minutes"
           ]
         },
         {
-          "id": "r-propofol",
+          "id": "r-propofol-quick-clear",
           "cells": [
-            "Propofol",
+            "Propofol: quick, clear waking, narrow margin",
             "0.5 mg/kg, then 10 to 20 mg",
-            "None: support"
+            "Nothing: support the airway until it wears off"
           ]
         },
         {
-          "id": "r-ketamine",
+          "id": "r-ketamine-pain-relief",
           "cells": [
-            "Ketamine",
+            "Ketamine: pain relief with breathing kept; raises pulse and pressure",
             "0.25 to 1 mg/kg",
-            "None"
+            "Nothing"
           ]
         },
         {
-          "id": "r-dexmedetomidine",
+          "id": "r-dexmedetomidine-calm-and",
           "cells": [
-            "Dexmedetomidine",
+            "Dexmedetomidine: calm and can be woken",
             "0.5 to 1 microgram/kg over 10 to 20 min, then 0.2 to 0.7 microgram/kg/h",
-            "None; slow pulse"
+            "Nothing; expect a slow pulse"
           ]
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-dy-sedhow-lead",
+      "content": [
+        {
+          "text": "A safe sedation, step by step:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dy-sedhow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-monitors-on-a",
+          "text": [
+            {
+              "text": "Monitors on, a drip in, oxygen by a nasal cannula "
+            },
+            {
+              "text": "with a carbon dioxide line",
+              "bold": true
+            },
+            {
+              "text": ". See a trace before the first drug"
+            }
+          ]
+        },
+        {
+          "id": "i-bag-and-mask",
+          "text": "Bag and mask connected, suction on, and within your reach"
+        },
+        {
+          "id": "i-ask-for-local",
+          "text": "Ask for local anaesthetic first. Good local needs little sedation"
+        },
+        {
+          "id": "i-give-one-small",
+          "text": [
+            {
+              "text": "Give one small dose. "
+            },
+            {
+              "text": "Wait until it has peaked",
+              "bold": true
+            },
+            {
+              "text": " before the next: 2 to 3 minutes for midazolam, longer in the old. Most disasters are a second dose given too early"
+            }
+          ]
+        },
+        {
+          "id": "i-an-opioid-and",
+          "text": "An opioid and midazolam together stop breathing far more than either alone: give less of each"
+        },
+        {
+          "id": "i-every-few-minutes",
+          "text": "Every few minutes say his name. Watch the chest, not only the screen"
+        },
+        {
+          "id": "i-when-the-procedure",
+          "text": [
+            {
+              "text": "When the procedure stops, the pain stops: he is at his deepest "
+            },
+            {
+              "text": "now",
+              "bold": true
+            },
+            {
+              "text": ". Stay until he answers and holds his saturation on air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dy-capno",
+      "content": [
+        {
+          "text": "Reading the trace.",
+          "bold": true
+        },
+        {
+          "text": " Oxygen given by the nose fills the lungs, so saturation can stay at 98% for minutes after the last breath. The carbon dioxide trace shows it at once. With a nasal line the "
+        },
+        {
+          "text": "number",
+          "bold": true
+        },
+        {
+          "text": " is not exact, because room air and oxygen mix in. The "
+        },
+        {
+          "text": "shape",
+          "bold": true
+        },
+        {
+          "text": " is what counts. Regular waves: he breathes. Small or uneven waves: shallow breaths or a half-closed throat. "
+        },
+        {
+          "text": "A flat line: no breath, a closed throat, or a line that has come off. Look at him first, then at the line.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-dy-capnopic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "bc3c3bdbb7f5471ed14c4ab7ce72d1ade708f676e4440ec1fcfe32598760ede4",
+        "width": 675,
+        "height": 296
+      },
+      "alt": "Two green carbon dioxide traces from a monitor. In A two tall waves are followed by waves of less than half the height. In B, after one full wave, the trace runs along the bottom as an almost flat, faintly rippled line and then returns with one tall wave.",
+      "caption": [
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": ", shallow breaths: the waves shrink to less than half. "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": ", apnoea: the line is flat for 10 seconds or more. Look at the number in "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": ": the monitor still shows 29, a value from an earlier breath. So trust the shape, not the number, and act on B at once: call him, lift the jaw."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Carbon dioxide traces under sedation: shallow breathing and apnoea",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5561208/",
+        "licence": "cc-by-4.0",
+        "credit": "Trace: Sci Rep 2017;7:8685, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "question",
@@ -509,7 +704,23 @@
       "id": "h-dy-far",
       "level": 1,
       "text": "Far from theatre",
-      "minutes": 8
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-dy-farwhy",
+      "content": [
+        {
+          "text": "Work outside theatre is called "
+        },
+        {
+          "text": "NORA",
+          "bold": true
+        },
+        {
+          "text": ", non-operating room anaesthesia. The patients are often sicker than those on the list, since they are there because surgery was too risky. The room was built for the scanner or the endoscope and not for you, and the people in it may never have seen a cardiac arrest. So arrive early, check it like a theatre, and tell the team what you will need them to do."
+        }
+      ]
     },
     {
       "type": "text",
@@ -551,11 +762,11 @@
         },
         {
           "id": "i-someone-trained-to",
-          "text": "Someone trained to help you, and a way to call for more"
+          "text": "Someone trained to help you, and a way to call for more. Know the number, and how long they need to reach you"
         },
         {
           "id": "i-a-place-to",
-          "text": "A place to wake up"
+          "text": "A place to wake up, with a nurse and monitors, and a trolley that tips head down"
         }
       ]
     },
@@ -566,7 +777,7 @@
       "rowHeaders": true,
       "columns": [
         "Where",
-        "What to know"
+        "What to know before you go"
       ],
       "rows": [
         {
@@ -578,45 +789,125 @@
                 "bold": true
               }
             ],
-            "Magnet always on; see below"
+            "The magnet is always on; see below"
           ]
         },
         {
-          "id": "r-ct-contrast",
+          "id": "r-ct-with-contrast",
           "cells": [
-            "CT, contrast",
-            "Allergy; kidney: water, metformin stopped if filtration is under 30"
+            "CT with contrast",
+            "Ask about allergy and kidneys: give water, and stop metformin if filtration is under 30"
           ]
         },
         {
-          "id": "r-radiology-of-vessels",
+          "id": "r-vessels-angiography-coiling",
           "cells": [
-            "Radiology of vessels",
-            "Heparin, dye, far from help; stroke: speed, systolic 140 to 180"
+            "Vessels (angiography, coiling, stroke)",
+            "Heparin, dye, and far from help. In a stroke speed counts, and the systolic pressure stays at 140 to 180 until the vessel is open"
           ]
         },
         {
-          "id": "r-endoscopy-bile-ducts",
+          "id": "r-endoscopy-and-bile",
           "cells": [
-            "Endoscopy, bile ducts (ERCP)",
-            "Prone, shared airway; tube if full stomach or bleeding"
+            "Endoscopy and bile ducts (ERCP)",
+            "The endoscopist shares the airway, and for the bile ducts he lies prone. Use a tube for a full stomach or bleeding"
           ]
         },
         {
           "id": "r-heart-room",
           "cells": [
             "Heart room",
-            "Cardioversion: propofol in small steps"
+            "Cardioversion takes seconds: propofol in small steps, monitor on, pads on before he sleeps"
           ]
         },
         {
           "id": "r-radiotherapy",
           "cells": [
             "Radiotherapy",
-            "Nobody in the room: camera on patient and monitor"
+            "Nobody may stay in the room: a camera on the patient and one on the monitor"
           ]
         }
       ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dy-tube",
+      "content": [
+        {
+          "text": "The room decides the plan.",
+          "bold": true
+        },
+        {
+          "text": " He is prone, in the dark, his head behind an X-ray arm or inside a tunnel. If you could not reach the airway in seconds, secure it before you start. Add length to every line, and try the full travel of the table once before the drapes go on."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dy-mri",
+      "title": "The magnet is never off",
+      "content": [
+        {
+          "text": "It pulls iron harder the closer it comes, and in the last metre nobody can hold it. Cylinders, laryngoscopes and scissors have killed. Take in only "
+        },
+        {
+          "text": "MR-safe or conditional",
+          "bold": true
+        },
+        {
+          "text": " equipment. Ask for pacemaker, aneurysm clips, pumps, shrapnel. Coiled wires and ECG leads "
+        },
+        {
+          "text": "burn",
+          "bold": true
+        },
+        {
+          "text": " the skin. The noise harms hearing: ear plugs, also for the sleeping patient. "
+        },
+        {
+          "text": "Arrest: start CPR and pull him out of the room",
+          "bold": true
+        },
+        {
+          "text": "; do not let the team run in. A quench (letting the magnet's cold helium boil off) drives out oxygen: everyone out."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-dy-mripic",
+      "kind": "photo",
+      "asset": {
+        "sha256": "9e0c7f8267de6462136230beb000b34ddd28c10818f86462acb464520512ed79",
+        "width": 633,
+        "height": 922
+      },
+      "alt": "Upper part, a photograph: scissors held back by a cord float in the air in front of the opening of an MRI scanner, pointing into it. Lower part, a drawing: a curve of pulling force that is low far from the magnet, rises to a sharp peak at the mouth of the tunnel, and falls again inside.",
+      "caption": [
+        {
+          "text": "The scissors are not falling: the magnet holds them in the air, and only the cord stops them. The curve below shows that the pull is weak far away and "
+        },
+        {
+          "text": "greatest at the mouth of the tunnel",
+          "bold": true
+        },
+        {
+          "text": ", just where the patient's head goes in. So the warning comes too late. Empty your pockets at the door."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Photo and diagram: scissors pulled towards an MRI magnet",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11782421/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Eur Radiol 2025;35(2):572-9, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "pearl",
@@ -641,63 +932,14 @@
           "bold": true
         },
         {
-          "text": ": safe only up to the stated field and distance. "
+          "text": ": safe only up to the field and distance on its label. "
         },
         {
           "text": "MR unsafe",
           "bold": true
         },
         {
-          "text": ": never past the door. Everybody is screened, staff too. Gadolinium: ask about bad kidneys. Long leads for the oximeter must be fibre-optic; the ECG trace is distorted by the field and cannot be used to judge ST."
-        }
-      ],
-      "segments": [
-        "resident",
-        "practice",
-        "pg"
-      ]
-    },
-    {
-      "type": "trap",
-      "id": "b-dy-mri",
-      "title": "The magnet is never off",
-      "content": [
-        {
-          "text": "Iron flies: cylinders, laryngoscopes, scissors have killed. Only "
-        },
-        {
-          "text": "MR-safe or conditional",
-          "bold": true
-        },
-        {
-          "text": " equipment. Ask for pacemaker, clips, pumps, shrapnel. Coiled wires and ECG leads "
-        },
-        {
-          "text": "burn",
-          "bold": true
-        },
-        {
-          "text": ". Ear plugs. "
-        },
-        {
-          "text": "Arrest: start CPR and pull him out of the room",
-          "bold": true
-        },
-        {
-          "text": "; do not let the team run in. A quench drives out oxygen: everyone out."
-        }
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-dy-tube",
-      "content": [
-        {
-          "text": "The room decides the plan.",
-          "bold": true
-        },
-        {
-          "text": " Prone, in the dark, the head behind a C-arm or inside a tunnel: if you could not reach the airway in seconds, secure it before you start. Add length to every line, and try the full travel of the table once before the drapes go on."
+          "text": ": never past the door. Everybody is screened, staff too. Gadolinium, the dye: ask about bad kidneys. The oximeter needs a fibre-optic lead; the ECG trace is distorted by the field and cannot be used to judge ST."
         }
       ],
       "segments": [
@@ -708,28 +950,49 @@
     },
     {
       "type": "text",
-      "id": "b-dy-ect",
+      "id": "b-dy-mrihow-lead",
       "content": [
         {
-          "text": "Electroconvulsive therapy",
+          "text": "An anaesthetic for MRI:",
           "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dy-mrihow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-induce-outside-the",
+          "text": [
+            {
+              "text": "Induce "
+            },
+            {
+              "text": "outside",
+              "bold": true
+            },
+            {
+              "text": " the magnet room, on a trolley that is safe for it. Fix the airway there"
+            }
+          ]
         },
         {
-          "text": ": methohexital 0.5 to 1 mg/kg where you can get it; propofol 0.75 to 1 shortens the fit, etomidate 0.15 to 0.3 lengthens it. Suxamethonium 0.5 to 1 mg/kg, bite block, mask breaths a little fast. First "
+          "id": "i-take-off-ecg",
+          "text": "Take off ECG dots, patches with metal, and anything in pockets. Keep wires straight, off the skin, and with padding between skin and tunnel"
         },
         {
-          "text": "slow pulse for seconds",
-          "bold": true
+          "id": "i-long-breathing-tubes",
+          "text": "Long breathing tubes and drip lines, with every joint checked"
         },
         {
-          "text": ", then fast pulse and high pressure for minutes: esmolol or labetalol ready. Many aim for a fit of 15 seconds in the muscles or 25 on the EEG; past "
+          "id": "i-watch-from-the",
+          "text": "Watch from the control room: carbon dioxide trace, saturation, and the rise of the chest through the window or camera"
         },
         {
-          "text": "2 minutes",
-          "bold": true
-        },
-        {
-          "text": ", stop it. Lithium lengthens relaxants. Talk first: raised pressure in the skull, recent heart attack or stroke, aneurysm. The law in India is in the note \"Epilepsy, Parkinson's, stroke, psychiatric drugs and ECT\"."
+          "id": "i-cooling-the-room",
+          "text": "Cooling: the room is cold, so cover a small child, yet the scan itself warms him. Measure if it takes long"
         }
       ]
     },
@@ -737,6 +1000,95 @@
       "type": "question",
       "id": "b-q-dy-mriq",
       "questionId": "q-dy-mriq"
+    },
+    {
+      "type": "text",
+      "id": "b-dy-ect",
+      "content": [
+        {
+          "text": "Electroconvulsive therapy (ECT)",
+          "bold": true
+        },
+        {
+          "text": " treats severe depression with a short fit under a short anaesthetic. The sleep must be light enough to let the fit happen, and the relaxant just enough to stop it breaking bones. Drugs: methohexital 0.5 to 1 mg/kg where you can get it; propofol 0.75 to 1 shortens the fit, etomidate 0.15 to 0.3 lengthens it. Suxamethonium 0.5 to 1 mg/kg. The current fires first the vagus and then the adrenal: "
+        },
+        {
+          "text": "slow pulse for seconds, then fast pulse and high pressure for minutes",
+          "bold": true
+        },
+        {
+          "text": ". Have esmolol or labetalol ready. Many aim for a fit of 15 seconds in the muscles or 25 on the EEG; past "
+        },
+        {
+          "text": "2 minutes",
+          "bold": true
+        },
+        {
+          "text": ", stop it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dy-ecthow-lead",
+      "content": [
+        {
+          "text": "The five minutes of an ECT:",
+          "bold": true
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dy-ecthow",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-talk-first-about",
+          "text": "Talk first about raised pressure in the skull, a recent heart attack or stroke, and an aneurysm. Lithium lengthens relaxants"
+        },
+        {
+          "id": "i-fasted-bladder-empty",
+          "text": "Fasted, bladder empty, dentures out, oxygen by mask"
+        },
+        {
+          "id": "i-sleep-drug-then",
+          "text": "Sleep drug, then suxamethonium. Wait until the small muscle twitches have passed down to the feet"
+        },
+        {
+          "id": "i-mask-breaths-a",
+          "text": [
+            {
+              "text": "Mask breaths a little fast: low carbon dioxide makes the fit easier. Then a "
+            },
+            {
+              "text": "bite block",
+              "bold": true
+            },
+            {
+              "text": ", because the current clenches the jaw directly, whatever the relaxant"
+            }
+          ]
+        },
+        {
+          "id": "i-after-the-fit",
+          "text": "After the fit, breathe for him until he does it himself. He may be confused for half an hour: a quiet place and one familiar nurse"
+        },
+        {
+          "id": "i-the-law-in",
+          "text": "The law in India is in the note \"Epilepsy, Parkinson's, stroke, psychiatric drugs and ECT\""
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
     },
     {
       "type": "question",
@@ -814,8 +1166,12 @@
           "text": "Be able to rescue from one level deeper."
         },
         {
+          "id": "p-one-small-dose",
+          "text": "One small dose, wait for its peak, then the next."
+        },
+        {
           "id": "p-carbon-dioxide-trace",
-          "text": "Carbon dioxide trace shows apnoea before saturation."
+          "text": "Carbon dioxide trace shows apnoea before saturation. Flat line: look at him first."
         },
         {
           "id": "p-mri-the-magnet",
@@ -1215,6 +1571,20 @@
       "front": "What marks deep sedation?",
       "back": "Purposeful answer only to repeated or painful touch.",
       "sourceBlockId": "b-dy-level",
+      "kind": "manual"
+    },
+    {
+      "id": "c-flat-carbon-dioxide",
+      "front": "Flat carbon dioxide trace under sedation, saturation 98%: what does it mean?",
+      "back": "No breath, a closed throat, or a line that has come off. Look at the patient first.",
+      "sourceBlockId": "b-dy-capno",
+      "kind": "manual"
+    },
+    {
+      "id": "c-when-is-a",
+      "front": "When is a sedated patient at his deepest?",
+      "back": "When the procedure, and with it the pain, stops.",
+      "sourceBlockId": "b-dy-sedhow",
       "kind": "manual"
     }
   ]

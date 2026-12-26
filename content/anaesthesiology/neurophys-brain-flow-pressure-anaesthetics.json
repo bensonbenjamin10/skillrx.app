@@ -6,23 +6,23 @@
     "title": "Brain blood flow, skull pressure and what our drugs do to them",
     "chapter": 26,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 38
       },
       {
         "segment": "practice",
-        "minutes": 18
+        "minutes": 33
       },
       {
         "segment": "pg",
-        "minutes": 20
+        "minutes": 37
       },
       {
         "segment": "mbbs",
-        "minutes": 13
+        "minutes": 23
       }
     ],
     "aliases": [
@@ -51,8 +51,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T07:15:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:29:00+05:30"
   },
   "warmup": [
     "q-nb-cppq",
@@ -68,17 +67,22 @@
     },
     {
       "type": "text",
+      "id": "b-nb-start",
+      "content": "Every patient with a head injury, a brain tumour or a stroke depends on one thing you control minute by minute: blood flow to the brain. You will meet this on emergency nights, in the scanner and in intensive care. After this note you should be able to work out the pressure that feeds the brain, say what each of your drugs does to it, and treat a rising skull pressure in the right order."
+    },
+    {
+      "type": "text",
       "id": "b-nb-num",
       "content": [
         {
           "text": "The brain is 2% of body weight and takes 15% of cardiac output: about "
         },
         {
-          "text": "50 mL/100 g/min",
+          "text": "50 mL of blood for each 100 g of brain every minute",
           "bold": true
         },
         {
-          "text": ". It uses 3 to 3.5 mL of oxygen per 100 g each minute and has almost no reserve. Below about 20 mL the EEG slows, near 15 it is flat, and below 10 cells die within minutes."
+          "text": ". It uses 3 to 3.5 mL of oxygen per 100 g each minute and stores almost none, which is why a person faints within seconds when flow stops. As flow falls, function goes first and life later. Below about 20 mL the EEG (electroencephalogram, the brain's electrical trace) slows, near 15 it is flat, and below 10 cells die within minutes. Between \"flat\" and \"dead\" lies tissue that can still be saved. That is the tissue you are protecting."
         }
       ]
     },
@@ -87,11 +91,14 @@
       "id": "b-nb-cpp",
       "content": [
         {
-          "text": "Cerebral perfusion pressure = mean arterial pressure − skull pressure",
+          "text": "The skull squeezes the vessels inside it, so blood gets in only if arterial pressure is higher than the squeeze. "
+        },
+        {
+          "text": "Cerebral perfusion pressure = mean arterial pressure − intracranial pressure",
           "bold": true
         },
         {
-          "text": " (or venous pressure, if that is higher). Skull pressure is normally 5 to 15 mmHg. After head injury keep perfusion pressure at "
+          "text": " (pressure inside the skull, ICP), or minus venous pressure at the head if that is higher. Skull pressure is normally 5 to 15 mmHg. After head injury keep perfusion pressure at "
         },
         {
           "text": "60 to 70 mmHg",
@@ -105,110 +112,14 @@
           "bold": true
         },
         {
-          "text": ". Forcing perfusion above 70 with fluid and vasopressor injures the lungs."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-nb-mon",
-      "content": [
+          "text": ". Do not force perfusion above 70 with fluid and vasopressor: the extra fluid and drug injure the lungs, and patients do not gain. "
+        },
         {
-          "text": "Measuring it.",
+          "text": "Worked example:",
           "bold": true
         },
         {
-          "text": " A drain in the ventricle is the reference: it reads the pressure and lets fluid out, but it can bleed and get infected, and it cannot do both jobs at the same moment. A wire in the brain tissue is safer to place and drifts with time. Zero the arterial line and the skull line at the "
-        },
-        {
-          "text": "same level, the ear canal",
-          "bold": true
-        },
-        {
-          "text": "; with the transducer at the heart and the head up 30 degrees you overrate perfusion by 10 mmHg or more. At the bedside an optic nerve sheath wider than about 5 to 6 mm on ultrasound, or a midline shift on CT, points to high pressure but does not rule it out when absent."
-        }
-      ],
-      "segments": [
-        "resident",
-        "practice",
-        "pg"
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-nb-what",
-      "caption": "What moves brain blood flow",
-      "rowHeaders": true,
-      "columns": [
-        "Factor",
-        "Effect",
-        "Remember"
-      ],
-      "rows": [
-        {
-          "id": "r-carbon-dioxide",
-          "cells": [
-            "Carbon dioxide",
-            [
-              {
-                "text": "1 to 2 mL/100 g/min for each mmHg",
-                "bold": true
-              }
-            ],
-            "Works within a minute or so; wears off over 6 to 24 h"
-          ]
-        },
-        {
-          "id": "r-oxygen",
-          "cells": [
-            "Oxygen",
-            "Rises steeply once PaO2 is under 50 to 60 mmHg",
-            "Little effect above"
-          ]
-        },
-        {
-          "id": "r-mean-pressure",
-          "cells": [
-            "Mean pressure",
-            "Flat within the autoregulated range",
-            "Lost in injury, tumour bed, deep volatile"
-          ]
-        },
-        {
-          "id": "r-temperature",
-          "cells": [
-            "Temperature",
-            "Use falls 6 to 7% for each °C",
-            "Fever does harm"
-          ]
-        },
-        {
-          "id": "r-activity-fits",
-          "cells": [
-            "Activity, fits",
-            "Raise use and flow",
-            "Stop fits fast"
-          ]
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-nb-auto",
-      "content": [
-        {
-          "text": "Autoregulation",
-          "bold": true
-        },
-        {
-          "text": ": vessels narrow when pressure rises and widen when it falls, so flow stays level. The old textbook range is a mean of about 60 to 150 mmHg, but it differs from person to person and is narrower than once drawn. In "
-        },
-        {
-          "text": "long-standing hypertension",
-          "bold": true
-        },
-        {
-          "text": " the whole curve sits further right, so a mean of 60 may already starve the brain. Injury, tumour, a recent stroke, high carbon dioxide and deep volatile anaesthesia flatten it: flow then simply follows pressure."
+          "text": " mean 80, skull pressure 25, so perfusion is 55. Two routes lead back to 60: raise the mean, or lower the skull pressure. You usually need both."
         }
       ]
     },
@@ -217,25 +128,41 @@
       "id": "b-nb-mk",
       "content": [
         {
-          "text": "Monro and Kellie",
+          "text": "Why skull pressure stays calm, then jumps.",
           "bold": true
         },
         {
-          "text": ": the skull is a closed box with brain (80%), blood (12%) and fluid (8%). If one grows, another must leave. At first spinal fluid and venous blood shift out and pressure hardly changes. When that is used up, a few millilitres send pressure up steeply. Spinal fluid is made at about 500 mL a day, and only about 150 mL is there at one time, so a blocked outflow becomes dangerous within hours."
+          "text": " The Monro and Kellie rule says that the adult skull is a closed box with brain (80%), blood (12%) and cerebrospinal fluid (8%). If one grows, another must leave. At first spinal fluid moves down into the spine and venous blood drains out, and the pressure hardly changes. When that reserve is used up, a few more millilitres send the pressure up steeply. So a patient who was \"stable all evening\" can cone within minutes. Spinal fluid is made at about 500 mL a day, and only about 150 mL is there at one time, so a blocked outflow (hydrocephalus) becomes dangerous within hours."
         }
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-nb-cppq",
-      "questionId": "q-nb-cppq"
+      "type": "image",
+      "id": "b-nb-mkfig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "7e2f9aa6ef8e1c7fac7f3c75747c6827ea7c7ab6f27beff66fc105c2375fe460",
+        "width": 700,
+        "height": 458
+      },
+      "alt": "Two stacked columns showing brain, spinal fluid, arterial blood and venous blood. The left column is labelled normal. The right one, labelled decompensated, has an extra black layer of volume on top. A red line for intracranial pressure runs flat beneath the normal column and climbs steeply across the decompensated one.",
+      "caption": "The Monro and Kellie rule. The black layer is the added volume: a clot, a tumour or swelling. Follow the red pressure line. It is flat while spinal fluid and venous blood can still leave, then turns steeply upwards. On the steep part a cough or a small rise in carbon dioxide is enough to cause coning.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Monro-Kellie doctrine with the pressure curve (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8946972/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Diagnostics (Basel) 2022;12(3):767, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Two stacked columns showing brain, spinal fluid, arterial blood and venous blood. The left column is labelled normal. The right one, labelled decompensated, has an extra black layer of volume on top. A red line for intracranial pressure runs flat beneath the normal column and climbs steeply across the decompensated one."
     },
     {
       "type": "text",
       "id": "b-nb-signs-lead",
       "content": [
         {
-          "text": "Skull pressure is climbing:",
+          "text": "How a rising skull pressure shows itself:",
           "bold": true
         }
       ]
@@ -246,24 +173,195 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-headache-worse-in",
-          "text": "Headache worse in the morning, vomiting, drowsiness, swollen discs"
+          "id": "i-early-headache-that",
+          "text": [
+            {
+              "text": "Early",
+              "bold": true
+            },
+            {
+              "text": ": headache that is worse in the morning or on coughing, vomiting, and a patient who becomes drowsy or restless. Falling alertness is the sign to trust"
+            }
+          ]
         },
         {
-          "id": "i-late-high-pressure",
+          "id": "i-over-days-swollen",
+          "text": [
+            {
+              "text": "Over days",
+              "bold": true
+            },
+            {
+              "text": ": swollen optic discs (papilloedema). Normal discs do not exclude high pressure in a new injury"
+            }
+          ]
+        },
+        {
+          "id": "i-late-high-blood",
           "text": [
             {
               "text": "Late",
               "bold": true
             },
             {
-              "text": ": high pressure with a slow pulse and irregular breathing (Cushing)"
+              "text": ": high blood pressure with a slow pulse and irregular breathing, called "
+            },
+            {
+              "text": "Cushing's response",
+              "bold": true
+            },
+            {
+              "text": ". The brainstem is short of blood and drives the pressure up to get some"
             }
           ]
         },
         {
-          "id": "i-one-wide-fixed",
-          "text": "One wide, fixed pupil: the uncus is pressing on nerve III"
+          "id": "i-coning-on-one",
+          "text": [
+            {
+              "text": "Coning on one side",
+              "bold": true
+            },
+            {
+              "text": ": one wide pupil that does not react. The inner edge of the temporal lobe (the uncus) is pressing on nerve III. The weak limbs are usually on the opposite side"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-nb-ctfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "35fca7c2d461a8c0469f1b85f10872aafa9e78a607827578bb91e035849130ed",
+        "width": 677,
+        "height": 486
+      },
+      "alt": "Six panels. Head CT slices show a bright lens-shaped collection between the skull and the brain on one side, larger in the lower row than in the upper. A three-dimensional skull view has red arrowheads on a fracture line, and a contrast scan has yellow arrows on small bright dots within the clot.",
+      "caption": [
+        {
+          "text": "An extradural haematoma that grew within an hour. Look for the white "
+        },
+        {
+          "text": "lens shape",
+          "bold": true
+        },
+        {
+          "text": " pressed against the skull (A, B), the fracture above it (C), and the larger clot 50 minutes later (D, E). The grooves of the brain on that side are squashed flat and the midline is pushed across by about 5 mm. Bright spots after contrast (F) mean that it is still bleeding. This patient needs theatre, not observation."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "CT of a large acute extradural haematoma that enlarges (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11064596/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Int J Surg Case Rep 2024;118:109704, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-nb-auto",
+      "content": [
+        {
+          "text": "Autoregulation",
+          "bold": true
+        },
+        {
+          "text": ": brain vessels narrow when blood pressure rises and widen when it falls, so flow stays level. The old textbook range is a mean of about 60 to 150 mmHg, but it differs from person to person and is narrower than once drawn. In "
+        },
+        {
+          "text": "long-standing hypertension",
+          "bold": true
+        },
+        {
+          "text": " the vessel walls are thick and the whole curve sits further right, so a mean of 60 may already starve the brain. Injury, tumour, a recent stroke, high carbon dioxide and deep volatile anaesthesia weaken autoregulation. The vessels then behave like stiff pipes, and flow simply follows pressure: every low reading becomes low flow."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-nb-autofig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "ffecaa68235001c09d48b914bcb6eaff809a69f2634a911d8c33599c7d58fef5",
+        "width": 1600,
+        "height": 879
+      },
+      "alt": "Graph of cerebral blood flow against mean arterial pressure. A solid line for normal people is level at 50 mL per 100 g per minute from about 60 to 150 mmHg, falls away below and climbs above. A dashed line for chronic hypertension has the same shape but lies to the right, with its lower limit near 105 mmHg.",
+      "caption": "The autoregulation curve. On the flat part, flow stays at 50 although pressure changes. Now put your finger on a mean of 75. On the solid line the brain is safe. On the dashed line, for old untreated hypertension, flow has already dropped. The numbers are only an illustration, not targets.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Autoregulation in normal and hypertensive brains (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13863311/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Cureus 2026;18:e119547, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Graph of cerebral blood flow against mean arterial pressure. A solid line for normal people is level at 50 mL per 100 g per minute from about 60 to 150 mmHg, falls away below and climbs above. A dashed line for chronic hypertension has the same shape but lies to the right, with its lower limit near 105 mmHg."
+    },
+    {
+      "type": "table",
+      "id": "b-nb-what",
+      "caption": "What else moves brain blood flow",
+      "rowHeaders": true,
+      "columns": [
+        "Factor",
+        "What it does to flow",
+        "What to remember"
+      ],
+      "rows": [
+        {
+          "id": "r-carbon-dioxide",
+          "cells": [
+            "Carbon dioxide",
+            [
+              {
+                "text": "Flow changes by "
+              },
+              {
+                "text": "1 to 2 mL/100 g/min for each mmHg",
+                "bold": true
+              },
+              {
+                "text": ". High carbon dioxide widens the vessels, low narrows them"
+              }
+            ],
+            "It works within a minute or so, and the effect wears off over 6 to 24 hours as spinal fluid adjusts"
+          ]
+        },
+        {
+          "id": "r-oxygen",
+          "cells": [
+            "Oxygen",
+            "Flow rises steeply once arterial oxygen (PaO2) is under 50 to 60 mmHg",
+            "Above that it has little effect, so extra oxygen does not harm flow"
+          ]
+        },
+        {
+          "id": "r-mean-blood-pressure",
+          "cells": [
+            "Mean blood pressure",
+            "Flow is level within the autoregulated range",
+            "This protection is lost around an injury, in a tumour bed and under a deep volatile agent"
+          ]
+        },
+        {
+          "id": "r-temperature",
+          "cells": [
+            "Temperature",
+            "Oxygen use falls 6 to 7% for each °C of cooling, and flow follows",
+            "Fever raises the need of a brain that is short of supply, so treat it"
+          ]
+        },
+        {
+          "id": "r-activity-and-fits",
+          "cells": [
+            "Activity and fits",
+            "Both raise use and flow",
+            "A fit can double the demand and raise skull pressure, so stop it fast"
+          ]
         }
       ]
     },
@@ -273,6 +371,125 @@
       "questionId": "q-nb-autoq"
     },
     {
+      "type": "question",
+      "id": "b-q-nb-cppq",
+      "questionId": "q-nb-cppq"
+    },
+    {
+      "type": "text",
+      "id": "b-nb-mon",
+      "content": [
+        {
+          "text": "Measuring skull pressure.",
+          "bold": true
+        },
+        {
+          "text": " A drain in the ventricle (external ventricular drain) is the reference: it reads the pressure and lets fluid out, but it can bleed and get infected, and it cannot do both jobs at the same moment. A wire in the brain tissue is safer to place and drifts with time. Zero the arterial line and the skull line at the "
+        },
+        {
+          "text": "same level, the ear canal",
+          "bold": true
+        },
+        {
+          "text": ". With the transducer at the heart and the head up 30 degrees you overrate perfusion by 10 mmHg or more."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nb-evd-lead",
+      "content": [
+        {
+          "text": "Moving or anaesthetising a patient with a ventricular drain:",
+          "bold": true
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nb-evd",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ask-the-surgeon",
+          "text": "Ask the surgeon at which height the drain must hang, and whether it is open or closed for the journey"
+        },
+        {
+          "id": "i-close-it-before",
+          "text": [
+            {
+              "text": "Close it before you raise, lower or turn the patient.",
+              "bold": true
+            },
+            {
+              "text": " If the head is raised above an open drain too much fluid can run out, and if the bag is lifted fluid can run back"
+            }
+          ]
+        },
+        {
+          "id": "i-after-every-change",
+          "text": "After every change of position, set the zero again at the ear canal, then open it"
+        },
+        {
+          "id": "i-look-at-the",
+          "text": [
+            {
+              "text": "Look at the wave. A normal wave has three small peaks, P1, P2 and P3, each lower than the one before. When "
+            },
+            {
+              "text": "P2 stands higher than P1",
+              "bold": true
+            },
+            {
+              "text": " the brain has lost its reserve, even if the number still looks acceptable"
+            }
+          ]
+        },
+        {
+          "id": "i-no-wave-and",
+          "text": "No wave and no flow: look for a closed tap or a kink, and tell the surgeon. Do not flush it yourself"
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nb-onsd",
+      "content": [
+        {
+          "text": "No monitor?",
+          "bold": true
+        },
+        {
+          "text": " An optic nerve sheath wider than about 5 to 6 mm on ultrasound of the closed eye, or a midline shift on CT, points to high pressure. Their absence does not rule it out. The clinical picture decides."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nb-mkq",
+      "questionId": "q-nb-mkq"
+    },
+    {
       "type": "heading",
       "id": "h-nb-drugs",
       "level": 1,
@@ -280,14 +497,19 @@
       "minutes": 6
     },
     {
+      "type": "text",
+      "id": "b-nb-drugwhy",
+      "content": "You cannot avoid changing brain blood flow: every anaesthetic does it. In a normal brain this hardly matters. In a tight one the choice of drug, the dose and the carbon dioxide decide whether the surgeon sees a slack brain or a bulging one."
+    },
+    {
       "type": "table",
       "id": "b-nb-table",
-      "caption": "Flow and use",
+      "caption": "What the drugs do to the brain",
       "rowHeaders": true,
       "columns": [
         "Drug",
         "Oxygen use",
-        "Flow",
+        "Blood flow",
         "Skull pressure"
       ],
       "rows": [
@@ -295,52 +517,88 @@
           "id": "r-propofol-thiopentone-etomidate",
           "cells": [
             "Propofol, thiopentone, etomidate",
-            "Down",
+            "Falls",
             [
               {
-                "text": "Down",
+                "text": "Falls",
                 "bold": true
+              },
+              {
+                "text": " with it"
               }
             ],
-            "Down"
+            "Falls, as long as blood pressure is held"
           ]
         },
         {
-          "id": "r-volatile-agents",
+          "id": "r-volatile-agents-sevoflurane",
           "cells": [
-            "Volatile agents",
-            "Down",
-            "Up, above about 1 MAC",
-            "Same or up"
+            "Volatile agents (sevoflurane, isoflurane, desflurane)",
+            "Falls",
+            "Rises above about 1 MAC (the dose at which half of patients do not move)",
+            "Same at low dose, or up at high dose"
           ]
         },
         {
           "id": "r-nitrous-oxide",
           "cells": [
             "Nitrous oxide",
-            "Up",
-            "Up",
-            "Up; expands air"
+            "Rises",
+            "Rises",
+            "Rises, and it makes any trapped air expand"
           ]
         },
         {
           "id": "r-ketamine",
           "cells": [
             "Ketamine",
-            "Same or up in parts",
-            "Up",
-            "No clear rise if ventilated and sedated"
+            "Same, or up in some parts",
+            "Rises",
+            "No clear rise when the patient is ventilated and sedated"
           ]
         },
         {
-          "id": "r-opioids-dexmedetomidine",
+          "id": "r-opioids-and-dexmedetomidine",
           "cells": [
-            "Opioids, dexmedetomidine",
+            "Opioids and dexmedetomidine",
             "Little change",
-            "Little change or down",
-            "Same, if breathing is controlled"
+            "Little change, or down",
+            "Same, if you control the breathing"
           ]
         }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nb-couple",
+      "content": [
+        {
+          "text": "Normally flow follows use, which is called "
+        },
+        {
+          "text": "coupling",
+          "bold": true
+        },
+        {
+          "text": ": a busy area gets more blood. Propofol keeps this link, so use and flow fall together. Volatile agents lower use but open the vessels directly. Under 1 MAC, with normal carbon dioxide, this rarely matters. In a tight brain choose a propofol infusion."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nb-steal",
+      "content": [
+        {
+          "text": "Steal and its opposite.",
+          "bold": true
+        },
+        {
+          "text": " A drug that opens healthy vessels can draw blood away from a damaged area, whose vessels are already fully open. Propofol, thiopentone or low carbon dioxide narrow the healthy vessels and may send blood towards the damaged area. Neither effect is a reason to over-ventilate a stroke."
+        }
+      ],
+      "segments": [
+        "practice",
+        "pg"
       ]
     },
     {
@@ -356,75 +614,68 @@
     {
       "type": "list",
       "id": "b-nb-induct",
-      "style": "bullet",
+      "style": "number",
       "items": [
         {
-          "id": "i-slow-deep-and",
+          "id": "i-before-you-start",
           "text": [
             {
-              "text": "Slow, deep and smooth: propofol with a vasopressor in hand, or ketamine or etomidate if he is bleeding. "
+              "text": "Before you start: head up 30 degrees, drip running, vasopressor drawn up, arterial line first if there is time. "
             },
             {
               "text": "One low pressure is worse than one cough",
               "bold": true
+            },
+            {
+              "text": ", because a damaged brain has no autoregulation to defend it"
             }
           ]
         },
         {
-          "id": "i-blunt-the-laryngoscope",
-          "text": "Blunt the laryngoscope: remifentanil or fentanyl, or lignocaine 1 to 1.5 mg/kg"
+          "id": "i-preoxygenate-well-and",
+          "text": "Preoxygenate well, and do not let carbon dioxide climb while you ventilate by mask"
+        },
+        {
+          "id": "i-go-slow-deep",
+          "text": "Go slow, deep and smooth: propofol with a vasopressor in hand, or ketamine or etomidate if the patient is bleeding"
+        },
+        {
+          "id": "i-blunt-the-response",
+          "text": "Blunt the response to the laryngoscope, which sends pressure and skull pressure up together: remifentanil or fentanyl, or lignocaine 1 to 1.5 mg/kg"
         },
         {
           "id": "i-suxamethonium-raises-skull",
           "text": "Suxamethonium raises skull pressure a little and briefly. Hypoxia raises it far more, so do not avoid it if it is the right drug for the airway"
         },
         {
-          "id": "i-peep-of-5",
-          "text": "PEEP of 5 to 10 is safe if the mean pressure holds"
+          "id": "i-tape-the-tube",
+          "text": "Tape the tube instead of tying it round the neck: a tight tie blocks the neck veins"
         },
         {
-          "id": "i-isotonic-fluid-0",
+          "id": "i-positive-end-expiratory",
+          "text": "Positive end-expiratory pressure (PEEP) of 5 to 10 cmH2O is safe if the mean pressure holds"
+        },
+        {
+          "id": "i-give-isotonic-fluid",
           "text": [
             {
-              "text": "Isotonic fluid: 0.9% saline or a balanced fluid. Ringer's lactate is slightly hypotonic, so large volumes are not ideal. "
+              "text": "Give isotonic fluid: 0.9% saline or a balanced fluid. Ringer's lactate is slightly hypotonic, so large volumes are not ideal. "
             },
             {
               "text": "No glucose drip",
               "bold": true
             },
             {
-              "text": " unless the sugar is low"
+              "text": " unless the sugar is low, because the glucose is used up and the free water left behind swells the brain"
             }
           ]
-        },
-        {
-          "id": "i-light-sedation-without",
-          "text": "Light sedation without a guarded airway is a trap: carbon dioxide climbs, and so does pressure"
         }
       ]
     },
     {
-      "type": "text",
-      "id": "b-nb-couple",
-      "content": [
-        {
-          "text": "Normally flow follows use: "
-        },
-        {
-          "text": "coupling",
-          "bold": true
-        },
-        {
-          "text": ". Propofol keeps it. Volatile agents lower use but open the vessels directly. Under 1 MAC, with normal carbon dioxide, this rarely matters. In a tight brain choose a propofol infusion. "
-        },
-        {
-          "text": "Steal and its opposite:",
-          "bold": true
-        },
-        {
-          "text": " a drug that opens healthy vessels can draw blood away from a damaged area, while propofol, thiopentone or low carbon dioxide narrow the healthy ones and may send blood towards it. Neither effect is a reason to over-ventilate a stroke."
-        }
-      ]
+      "type": "pearl",
+      "id": "b-nb-sed",
+      "content": "Light sedation without a guarded airway is a trap. The patient breathes less, carbon dioxide climbs, brain vessels open, skull pressure rises, and the patient becomes sleepier still. If a restless head-injured patient needs a sedative to lie still in the scanner, he usually needs a tube."
     },
     {
       "type": "question",
@@ -434,7 +685,7 @@
     {
       "type": "table",
       "id": "b-nb-ep",
-      "caption": "Watching the pathways while he sleeps",
+      "caption": "Watching the pathways during surgery",
       "rowHeaders": true,
       "columns": [
         "Signal",
@@ -443,34 +694,34 @@
       ],
       "rows": [
         {
-          "id": "r-somatosensory",
+          "id": "r-somatosensory-evoked-potentials",
           "cells": [
-            "Somatosensory",
-            "Back of the cord, sensory cortex",
-            "Volatile agents and nitrous oxide; cold. Relaxant helps"
+            "Somatosensory evoked potentials: a nerve in the limb is stimulated and read at the scalp",
+            "The back of the cord and the sensory cortex",
+            "Volatile agents, nitrous oxide and cold weaken it. A relaxant helps, as it removes muscle noise"
           ]
         },
         {
-          "id": "r-motor",
+          "id": "r-motor-evoked-potentials",
           "cells": [
-            "Motor",
-            "Front of the cord, motor tracts",
+            "Motor evoked potentials: the scalp is stimulated and the muscle is read",
+            "The front of the cord and the motor tracts",
             [
               {
-                "text": "Relaxant abolishes it",
+                "text": "A full dose of relaxant abolishes it.",
                 "bold": true
               },
               {
-                "text": "; volatile agents weaken it most"
+                "text": " Volatile agents weaken it more than any other signal"
               }
             ]
           ]
         },
         {
-          "id": "r-brainstem-auditory",
+          "id": "r-brainstem-auditory-potentials",
           "cells": [
-            "Brainstem auditory",
-            "Nerve VIII and brainstem",
+            "Brainstem auditory potentials: clicks in the ear",
+            "Nerve VIII and the brainstem",
             "Hardly anything we give"
           ]
         },
@@ -478,8 +729,8 @@
           "id": "r-eeg",
           "cells": [
             "EEG",
-            "Cortex under a clip or clamp",
-            "Deep anaesthesia, cold, low flow"
+            "The cortex when an artery is clipped or clamped",
+            "Deep anaesthesia, cold and low flow all slow it"
           ]
         }
       ],
@@ -494,7 +745,7 @@
       "id": "b-nb-eploss",
       "content": [
         {
-          "text": "The signal has gone: tell the surgeon and ask what he just did. Meanwhile "
+          "text": "The signal has gone: tell the surgeon and ask what was just done. Meanwhile "
         },
         {
           "text": "raise the mean pressure",
@@ -524,6 +775,11 @@
     },
     {
       "type": "text",
+      "id": "b-nb-treatwhy",
+      "content": "Only four things can be made smaller inside the skull: blood, spinal fluid, brain water, and whatever does not belong there, such as a clot. Each step below works on one of them. Start with the simple ones, because they are quick, free and often forgotten."
+    },
+    {
+      "type": "text",
       "id": "b-nb-steps-lead",
       "content": [
         {
@@ -538,14 +794,14 @@
       "style": "number",
       "items": [
         {
-          "id": "i-basics-head-up",
+          "id": "i-basics-for-venous",
           "text": [
             {
-              "text": "Basics",
+              "text": "Basics, for venous blood and demand",
               "bold": true
             },
             {
-              "text": ": head up 30 degrees and straight, no tight ties, oxygen, sedation and pain relief, treat fever and fits, sodium normal, carbon dioxide 35 to 38"
+              "text": ": head up 30 degrees and straight, no tight ties, good oxygenation, sedation and pain relief, treat fever and fits, keep sodium normal and carbon dioxide at 35 to 38 mmHg"
             }
           ]
         },
@@ -553,19 +809,26 @@
           "id": "i-drain-spinal-fluid",
           "text": [
             {
-              "text": "Drain",
+              "text": "Drain spinal fluid",
               "bold": true
             },
             {
-              "text": " spinal fluid if a ventricular drain is in place"
+              "text": " if a ventricular drain is in place"
             }
           ]
         },
         {
-          "id": "i-mannitol-0-25",
+          "id": "i-pull-water-out",
           "text": [
             {
-              "text": "Mannitol 0.25 to 1 g/kg",
+              "text": "Pull water out of the brain",
+              "bold": true
+            },
+            {
+              "text": " with an osmotic drug: "
+            },
+            {
+              "text": "mannitol 0.25 to 1 g/kg",
               "bold": true
             },
             {
@@ -576,17 +839,33 @@
               "bold": true
             },
             {
-              "text": " over 10 to 20 minutes. Give doses by need, not by the clock"
+              "text": " over 10 to 20 minutes. Give doses by need, not by the clock. A urinary catheter must be in before mannitol"
             }
           ]
         },
         {
-          "id": "i-deeper-sedation-relaxant",
-          "text": "Deeper sedation; relaxant if he coughs or strains"
+          "id": "i-lower-demand-further",
+          "text": [
+            {
+              "text": "Lower demand further",
+              "bold": true
+            },
+            {
+              "text": ": deeper sedation, and a relaxant if the patient coughs or strains against the ventilator"
+            }
+          ]
         },
         {
-          "id": "i-carbon-dioxide-32",
-          "text": "Carbon dioxide 32 to 35 for a short time"
+          "id": "i-narrow-the-arteries",
+          "text": [
+            {
+              "text": "Narrow the arteries",
+              "bold": true
+            },
+            {
+              "text": ": carbon dioxide 32 to 35 mmHg, for a short time only"
+            }
+          ]
         },
         {
           "id": "i-last-opening-the",
@@ -596,9 +875,29 @@
               "bold": true
             },
             {
-              "text": ": opening the skull, or barbiturate coma. Opening the skull late lowers deaths, but more people survive with severe disability"
+              "text": ": opening the skull (decompressive craniectomy), or barbiturate coma. Opening the skull late lowers deaths, but more people survive with severe disability"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nb-mandose",
+      "content": [
+        {
+          "text": "Mannitol, worked out.",
+          "bold": true
+        },
+        {
+          "text": " The 20% solution holds 20 g in 100 mL. For 0.5 g/kg in a 60 kg adult you need 30 g, which is "
+        },
+        {
+          "text": "150 mL",
+          "bold": true
+        },
+        {
+          "text": ". Hold the bottle up to the light first: in a cold room it forms crystals, so use a filter set and never give a cloudy bottle."
         }
       ]
     },
@@ -614,60 +913,36 @@
       ],
       "rows": [
         {
-          "id": "r-volume",
+          "id": "r-what-it-does",
           "cells": [
-            "Volume",
-            "Passes urine: may leave him dry",
-            "Fills the vessels"
+            "What it does to blood volume",
+            "The patient passes a lot of urine and may be left dry",
+            "It fills the vessels"
           ]
         },
         {
-          "id": "r-good-in",
+          "id": "r-good-choice-in",
           "cells": [
-            "Good in",
-            "Stable pressure",
-            "Shock, low sodium"
+            "Good choice in",
+            "A patient with a stable blood pressure",
+            "A patient in shock or with a low sodium"
           ]
         },
         {
-          "id": "r-stop-at",
+          "id": "r-stop-when",
           "cells": [
-            "Stop at",
-            "Osmolality over 320, or sodium over 155",
+            "Stop when",
+            "Osmolality is over 320 mOsm/kg, or sodium over 155 mmol/L",
             "The same two limits"
           ]
         },
         {
-          "id": "r-beware",
+          "id": "r-beware-of",
           "cells": [
-            "Beware",
-            "Kidney failure, heart failure at first",
-            "High sodium in long use; vein irritation"
+            "Beware of",
+            "Kidney failure, and heart failure in the first minutes, when volume rises before the urine comes",
+            "High sodium with long use, and irritation of a small vein"
           ]
-        }
-      ]
-    },
-    {
-      "type": "trap",
-      "id": "b-nb-ster",
-      "title": "No steroid for a head injury",
-      "content": [
-        {
-          "text": "Dexamethasone shrinks the swelling around a "
-        },
-        {
-          "text": "tumour",
-          "bold": true
-        },
-        {
-          "text": " or abscess. In head injury steroids "
-        },
-        {
-          "text": "raised deaths",
-          "bold": true
-        },
-        {
-          "text": " in the CRASH trial (2004), so they have no place there. SIBICC also advises against furosemide, a steady mannitol drip and routine cooling below 35 °C."
         }
       ]
     },
@@ -684,20 +959,7 @@
           "bold": true
         },
         {
-          "text": " to about 30 to 32 mmHg, with mannitol or strong saline running, while he goes to theatre or to the scanner. It buys minutes. Carbon dioxide under 25 mmHg does harm."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-nb-prot",
-      "content": [
-        {
-          "text": "Protecting the brain",
-          "bold": true
-        },
-        {
-          "text": ": no drug has been proven. What works is avoiding insults: mean pressure up, saturation over 94%, glucose 6 to 10 mmol/L (about 110 to 180 mg/dL), no fever, normal carbon dioxide. Cooling helps in certain newborns; after arrest, avoiding fever counts most. Cooling after head injury did not improve outcome."
+          "text": ", to about 30 to 32 mmHg, with mannitol or strong saline running, while the patient goes to theatre or to the scanner. Narrow arteries hold less blood, so the pressure falls within a minute. It buys minutes, at the price of less flow. Carbon dioxide under 25 mmHg does harm."
         }
       ]
     },
@@ -705,6 +967,30 @@
       "type": "question",
       "id": "b-q-nb-osmq",
       "questionId": "q-nb-osmq"
+    },
+    {
+      "type": "trap",
+      "id": "b-nb-ster",
+      "title": "No steroid for a head injury",
+      "content": [
+        {
+          "text": "Dexamethasone shrinks the swelling around a "
+        },
+        {
+          "text": "tumour",
+          "bold": true
+        },
+        {
+          "text": " or abscess, where the vessel walls leak. In head injury steroids "
+        },
+        {
+          "text": "raised deaths",
+          "bold": true
+        },
+        {
+          "text": " in the CRASH trial (2004), so they have no place there. The SIBICC consensus on raised skull pressure also advises against furosemide, a steady mannitol drip and routine cooling below 35 °C."
+        }
+      ]
     },
     {
       "type": "question",
@@ -718,7 +1004,7 @@
       "nodes": [
         {
           "id": "n-p",
-          "text": "Is the number real: zero, head up, neck straight, not coughing?",
+          "text": "Is the number real: zero at the ear, head up, neck straight, not coughing?",
           "branches": [
             {
               "label": "No",
@@ -732,11 +1018,11 @@
         },
         {
           "id": "n-q",
-          "text": "Pupil change or Cushing signs?",
+          "text": "Pupil change or Cushing's response?",
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Coning: 30 mmHg carbon dioxide for minutes, mannitol or saline, scan or theatre"
+              "outcome": "Coning: carbon dioxide about 30 mmHg for minutes, mannitol or strong saline, then scan or theatre"
             },
             {
               "label": "No",
@@ -750,13 +1036,26 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Raise mean pressure, then lower skull pressure"
+              "outcome": "Raise the mean pressure with fluid or a vasopressor, then lower the skull pressure"
             },
             {
               "label": "No",
-              "outcome": "Sedate, drain, osmotic drug; scan again if it goes on"
+              "outcome": "Sedate, drain, give an osmotic drug, and scan again if it goes on"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nb-prot",
+      "content": [
+        {
+          "text": "Protecting the brain",
+          "bold": true
+        },
+        {
+          "text": ": no drug has been proven. What works is avoiding insults. Keep the mean pressure up, saturation over 94%, glucose 6 to 10 mmol/L (about 110 to 180 mg/dL), carbon dioxide normal, and no fever. Cooling helps in certain newborns. After cardiac arrest, avoiding fever counts most. Cooling after head injury did not improve outcome."
         }
       ]
     },
@@ -772,7 +1071,7 @@
           "bold": true
         },
         {
-          "text": " gave results as good as care by a number. This suits many Indian centres: hourly pupils and score, head up, sodium, no low pressure, a planned second scan."
+          "text": " gave results as good as care by a number. This suits many Indian centres: hourly pupils and coma score, head up, a normal sodium, no low pressure, and a planned second scan."
         }
       ],
       "sources": [
@@ -785,19 +1084,27 @@
       "points": [
         {
           "id": "p-perfusion-pressure-mean",
-          "text": "Perfusion pressure = mean minus skull pressure; 60 to 70 after injury."
+          "text": "Perfusion pressure = mean pressure minus skull pressure; keep it at 60 to 70 after injury."
+        },
+        {
+          "id": "p-skull-pressure-stays",
+          "text": "Skull pressure stays flat until the reserve is gone, then jumps. Drowsiness is the early sign."
+        },
+        {
+          "id": "p-old-hypertension-moves",
+          "text": "Old hypertension moves the autoregulation curve right: a mean of 60 may be too low."
         },
         {
           "id": "p-carbon-dioxide-moves",
-          "text": "Carbon dioxide moves flow in seconds; over-ventilation only for coning."
+          "text": "Carbon dioxide moves flow within a minute; over-ventilation is only for coning."
         },
         {
           "id": "p-propofol-lowers-flow",
           "text": "Propofol lowers flow and use together; volatile agents above 1 MAC raise flow."
         },
         {
-          "id": "p-basics-drain-osmotic",
-          "text": "Basics, drain, osmotic drug, deeper sedation, surgery."
+          "id": "p-order-of-treatment",
+          "text": "Order of treatment: basics, drain, osmotic drug, deeper sedation, surgery."
         },
         {
           "id": "p-shock-with-a",
@@ -805,16 +1112,64 @@
         },
         {
           "id": "p-no-steroid-for",
-          "text": "No steroid for head injury."
-        },
-        {
-          "id": "p-no-protective-drug",
-          "text": "No protective drug replaces pressure, oxygen, sugar and temperature."
+          "text": "No steroid for head injury. No protective drug replaces pressure, oxygen, sugar and temperature."
         }
       ]
     }
   ],
   "questions": [
+    {
+      "id": "q-nb-autoq",
+      "stem": "A woman of 70 with poorly treated hypertension, usual mean pressure 115 mmHg, sits in the beach-chair position for shoulder surgery. The cuff on her arm shows a mean of 62. Why does this matter more in her than in a fit woman of 25?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It does not: 60 is the safe lower limit for everyone"
+        },
+        {
+          "key": "B",
+          "text": "Her brain uses more oxygen"
+        },
+        {
+          "key": "C",
+          "text": "Her autoregulation curve lies further right, and pressure at the brain is lower still than at the arm"
+        },
+        {
+          "key": "D",
+          "text": "Hypertension opens the brain vessels wide"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The textbook curve starts at 60.",
+          "B": "Ageing seems to raise the need.",
+          "D": "High pressure suggests high flow."
+        },
+        "whyRight": "Keep her within about 20% of her usual mean, and measure or calculate it at ear level.",
+        "memoryCues": [
+          "Old hypertension: the curve moves right."
+        ],
+        "allOptions": {
+          "A": "That curve was drawn for healthy people, and hers has moved to the right.",
+          "B": "Brain oxygen use falls slowly with age.",
+          "C": "Correct: sitting up, each 10 cm of height takes about 7 to 8 mmHg off the mean.",
+          "D": "The vessels are thick and narrow, and flow is normal at her usual pressure."
+        },
+        "references": [
+          {
+            "source": "Morgan & Mikhail 7e, neurophysiology (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "autoregulation"
+      ],
+      "teaches": [
+        "b-nb-auto"
+      ]
+    },
     {
       "id": "q-nb-cppq",
       "stem": "A man with a head injury has a mean pressure of 75 mmHg with the transducer at the ear, and a skull pressure of 27. What is the first conclusion?",
@@ -869,55 +1224,56 @@
       ]
     },
     {
-      "id": "q-nb-autoq",
-      "stem": "A woman of 70 with poorly treated hypertension, usual mean pressure 115 mmHg, sits in the beach-chair position for shoulder surgery. The cuff on her arm shows a mean of 62. Why does this matter more in her than in a fit woman of 25?",
+      "id": "q-nb-mkq",
+      "stem": "A man with a small extradural haematoma has been awake and talking for five hours while he waits for theatre. In the last ten minutes he has vomited, become drowsy, and needs a loud voice to wake. Pulse and pupils are normal. What does this mean?",
       "options": [
         {
           "key": "A",
-          "text": "It does not: 60 is the safe lower limit for everyone"
+          "text": "He is tired and it is late at night: let him sleep and look again in an hour"
         },
         {
           "key": "B",
-          "text": "Her brain uses more oxygen"
+          "text": "His reserve is used up: call the surgeon now, secure the airway and go to theatre"
         },
         {
           "key": "C",
-          "text": "Her autoregulation curve lies further right, and pressure at the brain is lower still than at the arm"
+          "text": "Wait for a wide pupil or a slow pulse before you act"
         },
         {
           "key": "D",
-          "text": "Hypertension opens the brain vessels wide"
+          "text": "Give a strong opioid for the headache and rescan in the morning"
         }
       ],
-      "correct": "C",
+      "correct": "B",
       "explanation": {
         "whyYourPickFeltRight": {
-          "A": "The textbook curve starts at 60.",
-          "B": "Ageing seems to raise the need.",
-          "D": "High pressure suggests high flow."
+          "A": "He was well for five hours.",
+          "C": "Those are the classic signs.",
+          "D": "Vomiting suggests pain or a migraine."
         },
-        "whyRight": "Keep her within about 20% of her usual mean, and measure or calculate it at ear level.",
+        "whyRight": "Spinal fluid and venous blood had made room for the clot. When no more can leave, a few millilitres raise the pressure steeply.",
         "memoryCues": [
-          "Old hypertension: the curve moves right."
+          "Drowsy is early, the pupil is late."
         ],
         "allOptions": {
-          "A": "That curve was drawn for healthy people, and hers has moved to the right.",
-          "B": "Brain oxygen use falls slowly with age.",
-          "C": "Correct: sitting up, each 10 cm of height takes about 7 to 8 mmHg off the mean.",
-          "D": "The vessels are thick and narrow, and flow is normal at her usual pressure."
+          "A": "The calm was his reserve being used up. In an hour he may have coned.",
+          "B": "Correct: falling alertness is the early sign, and the steep part of the curve has begun.",
+          "C": "They come late, when the brainstem is already pressed.",
+          "D": "It hides his alertness and raises carbon dioxide."
         },
         "references": [
           {
-            "source": "Morgan & Mikhail 7e, neurophysiology (background reading)"
+            "source": "Brain Trauma Foundation: severe traumatic brain injury, fourth edition (2016)"
           }
         ]
       },
       "difficulty": "medium",
       "tags": [
-        "autoregulation"
+        "raised-pressure"
       ],
       "teaches": [
-        "b-nb-auto"
+        "b-nb-mk",
+        "b-nb-signs"
       ]
     },
     {
@@ -1213,6 +1569,20 @@
       "front": "When is over-ventilation right?",
       "back": "For minutes, in coning.",
       "sourceBlockId": "b-nb-cone",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-can-a",
+      "front": "Why can a patient with a growing clot be stable, then cone within minutes?",
+      "back": "Spinal fluid and venous blood leave to make room. When that reserve is gone, a few millilitres raise the pressure steeply.",
+      "sourceBlockId": "b-nb-mk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-do-you",
+      "front": "What do you do with a ventricular drain before you move the patient?",
+      "back": "Close it, move, set the zero again at the ear canal, then open it.",
+      "sourceBlockId": "b-nb-evd",
       "kind": "manual"
     }
   ]

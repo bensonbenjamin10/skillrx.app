@@ -6,23 +6,23 @@
     "title": "The liver: cirrhosis, resection and transplant",
     "chapter": 34,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 34
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 29
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 33
       },
       {
         "segment": "mbbs",
-        "minutes": 14
+        "minutes": 22
       }
     ],
     "alsoCovers": [
@@ -56,8 +56,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T09:30:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-lv-inrq",
@@ -73,47 +72,78 @@
     },
     {
       "type": "text",
+      "id": "b-lv-intro",
+      "content": "A patient with a damaged liver may look well in a chair and die after a small operation. You will meet such patients for a hernia, a fracture or a bleeding varix, often with a yellow eye or a strange blood test as the only clue. After this note you should be able to read liver tests, judge who should not have planned surgery, choose drugs that will not tip the patient into coma, and explain why a high INR does not need plasma."
+    },
+    {
+      "type": "text",
       "id": "b-lv-flow",
       "content": [
         {
-          "text": "The liver takes 25% of cardiac output: three quarters through the "
+          "text": "The liver takes 25% of cardiac output by two routes: three quarters through the "
         },
         {
           "text": "portal vein",
           "bold": true
         },
         {
-          "text": ", one quarter through the artery, each giving about half of the oxygen. When portal flow drops, the artery opens (buffer response). In cirrhosis the liver leans on its artery, so low pressure hurts more. Low pressure, high PEEP and pulling by the surgeon all cut flow; halothane does too, isoflurane and sevoflurane hardly. Keep pressure up; that matters more than the choice of drug."
+          "text": ", which brings blood from the bowel, and one quarter through the hepatic artery. Portal blood has already given up some oxygen, so each route brings about half of the oxygen. When portal flow drops, the artery opens to make up for it (the buffer response). In cirrhosis scar tissue blocks the portal route and the liver leans on its artery, so low blood pressure hurts it more. Low pressure, high PEEP (pressure held in the lungs, which dams back the veins) and pulling by the surgeon all cut flow. Halothane does too; isoflurane and sevoflurane hardly do. "
+        },
+        {
+          "text": "Keep the pressure up: that matters more than the choice of drug.",
+          "bold": true
         }
       ]
     },
     {
-      "type": "text",
+      "type": "table",
       "id": "b-lv-tests",
-      "content": [
+      "caption": "Read liver tests as three questions",
+      "rowHeaders": true,
+      "columns": [
+        "The question",
+        "The tests",
+        "What to know"
+      ],
+      "rows": [
         {
-          "text": "Read liver tests as three questions. "
+          "id": "r-are-liver-cells",
+          "cells": [
+            [
+              {
+                "text": "Are liver cells dying?",
+                "bold": true
+              }
+            ],
+            "AST and ALT, enzymes that leak out of dead cells",
+            "They show damage now, not strength. Near the end of cirrhosis they can be normal, because few cells are left to die"
+          ]
         },
         {
-          "text": "Are cells dying?",
-          "bold": true
+          "id": "r-is-bile-blocked",
+          "cells": [
+            [
+              {
+                "text": "Is bile blocked?",
+                "bold": true
+              }
+            ],
+            "Alkaline phosphatase, GGT and bilirubin",
+            "All three climb together when a stone or tumour blocks the duct. Ultrasound shows the wide ducts"
+          ]
         },
         {
-          "text": " AST, ALT. "
-        },
-        {
-          "text": "Is bile blocked?",
-          "bold": true
-        },
-        {
-          "text": " Alkaline phosphatase, GGT, bilirubin. "
-        },
-        {
-          "text": "Does it still work?",
-          "bold": true
-        },
-        {
-          "text": " INR, albumin, bilirubin. Albumin is slow (half-life about 3 weeks), INR is quick. A patient near the end of cirrhosis can have normal enzymes."
+          "id": "r-does-the-liver",
+          "cells": [
+            [
+              {
+                "text": "Does the liver still work?",
+                "bold": true
+              }
+            ],
+            "INR (a clotting time), albumin, bilirubin",
+            "The liver makes clotting factors and albumin. INR changes within a day; albumin is slow, with a half-life of about 3 weeks"
+          ]
         }
       ]
     },
@@ -126,7 +156,7 @@
           "bold": true
         },
         {
-          "text": ": most often broken-down blood (transfusion, bruise), sepsis or low flow; then a drug, or a duct tied off. Enzymes in the thousands on day 1 or 2 mean a shocked liver. Anaesthetic hepatitis is the last thing on the list, mostly after halothane."
+          "text": " is most often broken-down blood (from transfusion or a large bruise), sepsis or low flow to the liver. Then think of a drug, or a duct tied off by the surgeon. Enzymes in the thousands on day 1 or 2 mean a shocked liver: look back for the hour when pressure was low. Hepatitis from an anaesthetic is the last thing on the list, and was mostly caused by halothane."
         }
       ]
     },
@@ -139,7 +169,7 @@
           "bold": true
         },
         {
-          "text": " until enzymes and bilirubin have settled. In raised enzymes without symptoms, repeat the test, ask about alcohol, drugs and herbs, and go ahead if they are below two to three times normal and the liver works."
+          "text": " until enzymes and bilirubin have settled. If the enzymes are raised without symptoms, repeat the test and ask about alcohol, drugs and herbs. Go ahead if they are below two to three times normal and the liver works."
         }
       ]
     },
@@ -148,18 +178,159 @@
       "id": "h-lv-cirr",
       "level": 1,
       "text": "The patient with cirrhosis",
-      "minutes": 9
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-lv-why",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "cirrhosis",
+          "bold": true
+        },
+        {
+          "text": " scar tissue replaces the liver. Two things follow, and every problem in this section comes from one of them. First, "
+        },
+        {
+          "text": "the liver fails at its work",
+          "bold": true
+        },
+        {
+          "text": ": it makes less albumin and fewer clotting factors, and clears less ammonia and fewer drugs. Second, "
+        },
+        {
+          "text": "blood cannot pass through it",
+          "bold": true
+        },
+        {
+          "text": ", so pressure in the portal vein climbs (portal hypertension). Blood then finds a way round through swollen veins in the oesophagus, the varices, and fluid collects in the belly, the ascites."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lv-exam-lead",
+      "content": [
+        {
+          "text": "Two minutes at the bedside:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-lv-exam",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-look-for-yellow",
+          "text": "Look for yellow eyes, spider naevi (small red spots with fine legs on the chest), red palms, bruises and thin arms"
+        },
+        {
+          "id": "i-look-at-the",
+          "text": "Look at the belly for ascites, a hernia and wide veins around the navel"
+        },
+        {
+          "id": "i-ask-the-patient",
+          "text": [
+            {
+              "text": "Ask the patient to hold the arms out with the hands bent back. A slow flap, the "
+            },
+            {
+              "text": "liver flap",
+              "bold": true
+            },
+            {
+              "text": ", or day and night turned round, means encephalopathy"
+            }
+          ]
+        },
+        {
+          "id": "i-ask-about-black",
+          "text": "Ask about black stools, vomited blood, and the last endoscopy"
+        },
+        {
+          "id": "i-read-the-platelet",
+          "text": "Read the platelet count: under 150 suggests portal hypertension, because the big spleen traps platelets"
+        },
+        {
+          "id": "i-measure-saturation-lying",
+          "text": "Measure saturation lying and then sitting. A fall on sitting up points to the lungs"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-lv-childp",
+      "caption": "The Child-Pugh score: give points for five things, then add them",
+      "rowHeaders": true,
+      "columns": [
+        "What you measure",
+        "1 point",
+        "2 points",
+        "3 points"
+      ],
+      "rows": [
+        {
+          "id": "r-bilirubin-mg-dl",
+          "cells": [
+            "Bilirubin, mg/dL",
+            "Under 2",
+            "2 to 3",
+            "Over 3"
+          ]
+        },
+        {
+          "id": "r-albumin-g-dl",
+          "cells": [
+            "Albumin, g/dL",
+            "Over 3.5",
+            "2.8 to 3.5",
+            "Under 2.8"
+          ]
+        },
+        {
+          "id": "r-inr",
+          "cells": [
+            "INR",
+            "Under 1.7",
+            "1.7 to 2.3",
+            "Over 2.3"
+          ]
+        },
+        {
+          "id": "r-ascites",
+          "cells": [
+            "Ascites",
+            "None",
+            "Mild, or controlled by diuretics",
+            "Moderate or severe"
+          ]
+        },
+        {
+          "id": "r-encephalopathy",
+          "cells": [
+            "Encephalopathy",
+            "None",
+            "Grade 1 to 2: slow, muddled",
+            "Grade 3 to 4: very drowsy or in coma"
+          ]
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-lv-child",
-      "caption": "**Child-Pugh**: risk of dying after abdominal surgery",
+      "caption": "**Child-Pugh**: the class and the risk of dying after abdominal surgery",
       "rowHeaders": true,
       "columns": [
         "Class",
         "Points",
         "Deaths, older series",
-        "Advice"
+        "What to advise"
       ],
       "rows": [
         {
@@ -168,7 +339,7 @@
             "A",
             "5 to 6",
             "about 10%",
-            "Go ahead with care"
+            "Go ahead, with care"
           ]
         },
         {
@@ -177,7 +348,7 @@
             "B",
             "7 to 9",
             "about 30%",
-            "Improve first; smallest operation"
+            "Improve the patient first, then do the smallest operation that works"
           ]
         },
         {
@@ -186,45 +357,8 @@
             "C",
             "10 to 15",
             "about 75 to 80%",
-            "No planned surgery; think of transplant"
+            "No planned surgery. Think of transplant"
           ]
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-lv-childp-lead",
-      "content": [
-        {
-          "text": "The five parts of the score:",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "id": "b-lv-childp",
-      "style": "bullet",
-      "items": [
-        {
-          "id": "i-bilirubin",
-          "text": "Bilirubin"
-        },
-        {
-          "id": "i-albumin",
-          "text": "Albumin"
-        },
-        {
-          "id": "i-inr",
-          "text": "INR"
-        },
-        {
-          "id": "i-ascites",
-          "text": "Ascites"
-        },
-        {
-          "id": "i-encephalopathy",
-          "text": "Encephalopathy"
         }
       ]
     },
@@ -233,7 +367,7 @@
       "id": "b-lv-meld",
       "content": [
         {
-          "text": "Old vs new.",
+          "text": "Old and new scores.",
           "bold": true
         },
         {
@@ -244,7 +378,7 @@
           "bold": true
         },
         {
-          "text": " (bilirubin, INR, creatinine, now with sodium) knows nothing about the operation. The American guideline of 2025 prefers the "
+          "text": " (Model for End-stage Liver Disease: bilirubin, INR, creatinine, now with sodium) knows nothing about the operation. The American guideline of 2025 prefers the "
         },
         {
           "text": "VOCAL-Penn",
@@ -258,83 +392,135 @@
           "bold": true
         },
         {
-          "text": ", ask the transplant team first. A tight portal system (varices, ascites, low platelets, stiff liver) is the strongest warning of all."
+          "text": ", ask the transplant team first. Portal hypertension (varices, ascites, low platelets, stiff liver) is the strongest warning of all."
         }
       ]
     },
     {
+      "type": "algorithm",
+      "id": "b-lv-riskalg",
+      "title": "Cirrhosis and a planned operation",
+      "nodes": [
+        {
+          "id": "n-a",
+          "text": "Is it urgent?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Operate, with the smallest procedure, the liver team informed and a high-care bed afterwards"
+            },
+            {
+              "label": "No",
+              "to": "n-b"
+            }
+          ]
+        },
+        {
+          "id": "n-b",
+          "text": "What are the Child-Pugh class and the VOCAL-Penn risk?",
+          "branches": [
+            {
+              "label": "A, low score",
+              "outcome": "Go ahead, by keyhole if it can be done"
+            },
+            {
+              "label": "B, or MELD about 10 to 15",
+              "outcome": "Improve first: control ascites, treat varices, stop alcohol, give 2 weeks of food and protein; then decide"
+            },
+            {
+              "label": "C, MELD over 15, or 90-day risk of 15% or more",
+              "outcome": "Do not operate; send to the liver team and think of transplant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lv-riskq",
+      "questionId": "q-lv-riskq"
+    },
+    {
       "type": "table",
       "id": "b-lv-body",
-      "caption": "Trouble in every system",
+      "caption": "Cirrhosis causes trouble in every system",
       "rowHeaders": true,
       "columns": [
         "System",
-        "What",
-        "For you"
+        "What goes wrong",
+        "What it means for you"
       ],
       "rows": [
         {
           "id": "r-circulation",
           "cells": [
             "Circulation",
-            "Open vessels, high output, low pressure",
-            "Noradrenaline works; ephedrine less"
+            "Blood vessels stay wide open, so cardiac output is high and pressure is low",
+            "Noradrenaline works well; ephedrine works less"
           ]
         },
         {
-          "id": "r-lung",
+          "id": "r-lungs",
           "cells": [
-            "Lung",
+            "Lungs",
             [
               {
-                "text": "Hepatopulmonary",
+                "text": "Hepatopulmonary syndrome",
                 "bold": true
               },
               {
-                "text": ": worse sitting up"
+                "text": ": tiny lung vessels open too wide and blood passes without taking oxygen, worse sitting up"
               }
             ],
-            "Oxygen helps; transplant cures"
+            "Oxygen helps; a transplant cures it"
           ]
         },
         {
-          "id": "r-lung-vessels",
+          "id": "r-lung-arteries",
           "cells": [
-            "Lung vessels",
+            "Lung arteries",
             [
               {
-                "text": "Portopulmonary",
+                "text": "Portopulmonary hypertension",
                 "bold": true
               },
               {
-                "text": ": high pressure in the lung arteries"
+                "text": ": the lung arteries are tight and their pressure is high"
               }
             ],
-            "Echo first. Mean 35 to 45 mmHg: treat before transplant. Over 45 to 50: transplant ruled out until it falls"
+            "Do an echo first. Mean 35 to 45 mmHg: treat before transplant. Over 45 to 50: transplant is ruled out until it falls"
           ]
         },
         {
-          "id": "r-kidney",
+          "id": "r-kidneys",
           "cells": [
-            "Kidney",
-            "Hepatorenal, after other causes are out",
-            "Terlipressin with albumin; noradrenaline in the ICU. Terlipressin can flood the lungs: watch saturation"
+            "Kidneys",
+            [
+              {
+                "text": "Hepatorenal syndrome",
+                "bold": true
+              },
+              {
+                "text": ": kidneys shut down from poor flow. Call it that only after other causes are out"
+              }
+            ],
+            "Terlipressin with albumin, or noradrenaline in the ICU. Terlipressin can flood the lungs, so watch saturation"
           ]
         },
         {
           "id": "r-brain",
           "cells": [
             "Brain",
-            "Encephalopathy",
-            "No benzodiazepine; lactulose; keep potassium normal"
+            "Encephalopathy: ammonia makes the patient slow, muddled and then drowsy",
+            "Give no benzodiazepine; give lactulose; keep potassium normal"
           ]
         },
         {
           "id": "r-belly",
           "cells": [
             "Belly",
-            "Ascites, varices",
-            "Full stomach; careful with gastric tubes"
+            "Ascites pushes the diaphragm up; varices can bleed",
+            "Treat as a full stomach, and be gentle and sparing with gastric tubes"
           ]
         }
       ]
@@ -348,30 +534,102 @@
           "bold": true
         },
         {
-          "text": " Both brakes and drivers are made in the liver and both fall. INR measures only one side, so it does "
+          "text": " The liver makes both the factors that build a clot and the natural brakes on clotting, such as protein C, and both fall together. INR measures only the first side, so it does "
         },
         {
           "text": "not",
           "bold": true
         },
         {
-          "text": " predict bleeding. Fresh frozen plasma \"to correct INR\" adds volume, raises portal pressure and does harm. If he does bleed, treat by thromboelastography where you have it: "
+          "text": " predict bleeding. Fresh frozen plasma \"to correct INR\" adds volume, raises portal pressure and does harm. If the patient does bleed, treat by thromboelastography where you have it: a bedside machine that draws the clot forming in whole blood. Give "
         },
         {
           "text": "fibrinogen first",
           "bold": true
         },
         {
-          "text": " (keep it over 1 to 1.5 g/L, with cryoprecipitate or concentrate), platelets over about 50, calcium, warmth. These patients also get "
+          "text": " (keep it over 1 to 1.5 g/L, with cryoprecipitate or concentrate), platelets to over about 50, calcium and warmth. These patients also get "
         },
         {
           "text": "clots",
           "bold": true
         },
         {
-          "text": ": do not leave out prevention because the INR is high. Platelets under 50 and planned surgery: a thrombopoietin drug (avatrombopag, lusutrombopag) for some days before can spare a transfusion."
+          "text": ": do not leave out prevention because the INR is high."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-lv-tegpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "e62f637e41123a40d26350e40e7a92cb7ed1ae8e83c2bb16d61fcc6e3de82eec",
+        "width": 716,
+        "height": 368
+      },
+      "alt": "A thromboelastography trace on a black screen. A flat line splits after some minutes into an upper and a lower curve that open like a wine glass on its side and then run level. Below it is a row of coloured values: R 17.0 minutes, K 6.8 minutes, angle 30.4 degrees, MA 54.0 mm and LY30 0 percent, each with its normal range.",
+      "caption": [
+        {
+          "text": "A normal trace. "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": ", the flat start, is the time until fibrin forms: if long, clotting factors are short. "
+        },
+        {
+          "text": "Angle",
+          "bold": true
+        },
+        {
+          "text": " is how fast the clot builds: if low, fibrinogen is short. "
+        },
+        {
+          "text": "MA",
+          "bold": true
+        },
+        {
+          "text": ", the widest point, is clot strength: if small, platelets or fibrinogen are short. In one study of cirrhosis with poor routine tests, 65% had a normal trace."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Normal thromboelastography curve with its measurements (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11546942/",
+        "licence": "cc-by-4.0",
+        "credit": "Trace: J Clin Med 2024;13(21):6614, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "A thromboelastography trace on a black screen. A flat line splits after some minutes into an upper and a lower curve that open like a wine glass on its side and then run level. Below it is a row of coloured values: R 17.0 minutes, K 6.8 minutes, angle 30.4 degrees, MA 54.0 mm and LY30 0 percent, each with its normal range."
+    },
+    {
+      "type": "pearl",
+      "id": "b-lv-plt",
+      "content": [
+        {
+          "text": "Platelets under 50 and planned surgery: some days of a "
+        },
+        {
+          "text": "thrombopoietin drug",
+          "bold": true
+        },
+        {
+          "text": " by mouth (avatrombopag, lusutrombopag), which makes the marrow produce more, can spare a transfusion."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lv-inrq",
+      "questionId": "q-lv-inrq"
     },
     {
       "type": "text",
@@ -382,14 +640,14 @@
           "bold": true
         },
         {
-          "text": " Body water is up, so the first dose of a relaxant may seem weak; clearance is down, so the second lasts far too long. Less albumin means more free drug. The brain is already half sedated by ammonia: "
+          "text": " Body water is up, so the first dose of a relaxant is diluted and may seem weak; clearance is down, so the second lasts far too long. Less albumin means more free, active drug. The brain is already half sedated by ammonia: "
         },
         {
           "text": "midazolam and morphine",
           "bold": true
         },
         {
-          "text": " can tip him into coma. A wound or abdominal wall block helps; a spinal is possible when platelets and whole-blood tests are good, but never by the INR alone."
+          "text": " can tip the patient into coma. A wound or abdominal wall block helps. A spinal is possible when platelets and whole-blood tests are good, but never decide by the INR alone."
         }
       ]
     },
@@ -409,41 +667,44 @@
       "style": "number",
       "items": [
         {
-          "id": "i-rapid-sequence-with",
-          "text": "Rapid sequence with ascites or a recent bleed"
+          "id": "i-use-a-rapid",
+          "text": "Use a rapid sequence if there is ascites or a recent bleed, because the stomach may be full"
         },
         {
-          "id": "i-propofol-in-small",
+          "id": "i-give-propofol-in",
           "text": [
             {
-              "text": "Propofol in small steps; "
+              "text": "Give propofol in small steps; use "
             },
             {
               "text": "cisatracurium or atracurium",
               "bold": true
             },
             {
-              "text": "; remifentanil or small fentanyl doses. Suxamethonium can last a little longer"
+              "text": ", which need no liver; remifentanil or small fentanyl doses. Suxamethonium can last a little longer, because the liver makes the enzyme that breaks it down"
             }
           ]
         },
         {
-          "id": "i-arterial-line-warm",
-          "text": "Arterial line; warm; noradrenaline early"
+          "id": "i-place-an-arterial",
+          "text": "Place an arterial line, keep the patient warm, and start noradrenaline early"
         },
         {
           "id": "i-avoid-low-carbon",
           "text": "Avoid low carbon dioxide and low potassium: both push ammonia into the brain"
         },
         {
-          "id": "i-albumin-8-g",
+          "id": "i-when-over-5",
           "text": [
             {
-              "text": "Albumin 8 g for each litre",
+              "text": "When over 5 L of ascites is drained, give "
+            },
+            {
+              "text": "albumin 8 g for each litre",
               "bold": true
             },
             {
-              "text": " of ascites (6 to 8 is accepted) when over 5 L is drained"
+              "text": " (6 to 8 is accepted). Without it fluid leaves the blood to fill the belly again, and pressure and kidneys fail"
             }
           ]
         },
@@ -460,19 +721,68 @@
             {
               "text": "No NSAID",
               "bold": true
+            },
+            {
+              "text": ": it harms the kidneys and starts bleeding"
             }
           ]
         },
         {
-          "id": "i-afterwards-lactulose-early",
-          "text": "Afterwards: lactulose, early feeding, watch glucose, sodium and the first sleepy hour"
+          "id": "i-afterwards-give-lactulose",
+          "text": [
+            {
+              "text": "Afterwards give lactulose and early food, and check glucose and sodium. "
+            },
+            {
+              "text": "A patient who is slow to wake",
+              "bold": true
+            },
+            {
+              "text": " needs a sugar and a carbon dioxide check before you blame the liver"
+            }
+          ]
         }
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-lv-inrq",
-      "questionId": "q-lv-inrq"
+      "type": "pearl",
+      "id": "b-lv-var",
+      "content": [
+        {
+          "text": "A variceal bleed.",
+          "bold": true
+        },
+        {
+          "text": " Call for help and take blood for cross-match. Put a tube in the trachea before endoscopy if the patient is drowsy or vomiting blood, not in everyone. Transfuse only "
+        },
+        {
+          "text": "below 7 g/dL, to 7 to 8",
+          "bold": true
+        },
+        {
+          "text": ": overfilling raises portal pressure and brings the bleeding back. Give terlipressin or octreotide before the scope, and ceftriaxone 1 g a day, because infection makes the bleeding recur. No plasma for the INR."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-lv-varpic",
+      "kind": "photo",
+      "asset": {
+        "sha256": "b1e862c55776218725e076e85ebeecefd36f147b170ab9974cadcb6abaab4412",
+        "width": 915,
+        "height": 744
+      },
+      "alt": "Endoscopic view down the lower oesophagus: smooth, bulging, bluish-pink columns of veins running along the wall and narrowing the lumen.",
+      "caption": "Varices seen through the endoscope. These columns should not be there: they are veins under high pressure with only a thin lining over them. This is why a gastric tube is passed gently, and only when it is needed.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Endoscopy showing grade 2 varices in the lower third of the oesophagus (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13834818/",
+        "licence": "cc-by-4.0",
+        "credit": "Endoscopy: JPGN Rep 2026 (online ahead of print), doi 10.1002/jpr3.70315, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "question",
@@ -480,35 +790,15 @@
       "questionId": "q-lv-painq"
     },
     {
-      "type": "pearl",
-      "id": "b-lv-var",
-      "content": [
-        {
-          "text": "A variceal bleed",
-          "bold": true
-        },
-        {
-          "text": ": tube him before endoscopy if he is drowsy or vomiting blood, not everyone. Transfuse only "
-        },
-        {
-          "text": "below 7 g/dL, to 7 to 8",
-          "bold": true
-        },
-        {
-          "text": "; terlipressin or octreotide before the scope; ceftriaxone 1 g a day. No plasma for the INR. Overfilling brings the bleeding back."
-        }
-      ]
-    },
-    {
       "type": "trap",
       "id": "b-lv-hernia",
       "title": "\"He is too sick, leave the hernia\"",
       "content": [
         {
-          "text": "An umbilical hernia over tense ascites looks like a thing to leave alone, and in Child-Pugh C that is often right today. But the skin thins, and the day it bursts or strangles he comes as an emergency, with a much higher risk. So do not write \"unfit\" and close the file: "
+          "text": "An umbilical hernia over tense ascites looks like a thing to leave alone, and in Child-Pugh C that is often right today. But the skin thins, and the day it bursts or strangles the patient comes as an emergency, with a much higher risk. So do not write \"unfit\" and close the file: "
         },
         {
-          "text": "control the ascites, feed him, ask the liver team, and set a date to look again",
+          "text": "control the ascites, feed the patient, ask the liver team, and set a date to look again",
           "bold": true
         },
         {
@@ -517,55 +807,31 @@
       ]
     },
     {
-      "type": "algorithm",
-      "id": "b-lv-riskalg",
-      "title": "Cirrhosis and a planned operation",
-      "nodes": [
-        {
-          "id": "n-a",
-          "text": "Is it urgent?",
-          "branches": [
-            {
-              "label": "Yes",
-              "outcome": "Operate with the smallest procedure, liver team, high care"
-            },
-            {
-              "label": "No",
-              "to": "n-b"
-            }
-          ]
-        },
-        {
-          "id": "n-b",
-          "text": "Child-Pugh class, and VOCAL-Penn?",
-          "branches": [
-            {
-              "label": "A, low score",
-              "outcome": "Go ahead, by keyhole if it can be done"
-            },
-            {
-              "label": "B, or MELD about 10 to 15",
-              "outcome": "Improve: ascites, 2 weeks of food and protein, alcohol, varices; then decide"
-            },
-            {
-              "label": "C, MELD over 15, or 90-day risk of 15% or more",
-              "outcome": "Do not operate; liver team, transplant"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-lv-riskq",
-      "questionId": "q-lv-riskq"
+      "type": "image",
+      "id": "b-lv-herniapic",
+      "kind": "photo",
+      "asset": {
+        "sha256": "0c7053205bce485946e421f1f9994c1cae1366233777e009437cb9d8a9fb8b37",
+        "width": 590,
+        "height": 681
+      },
+      "alt": "A hugely swollen, tight abdomen. At the navel a large round hernia bulges out; the skin over it is dark purple, thin and crusted with black scab. A wide vein runs under the skin above it.",
+      "caption": "Tense ascites in cirrhosis with a hernia whose skin has died in the middle. Skin like this is about to burst, and this one did. Dark, thin or leaking skin over the hernia means call the surgeon and the liver team today.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Ulcerated umbilical hernia with massive ascites in cirrhosis (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10589406/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Pan Afr Med J 2023;45:159, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "heading",
       "id": "h-lv-surg",
       "level": 1,
-      "text": "Resection and jaundice",
-      "minutes": 3
+      "text": "Liver resection and blocked bile ducts",
+      "minutes": 4
     },
     {
       "type": "text",
@@ -576,16 +842,44 @@
           "bold": true
         },
         {
-          "text": ": a low central venous pressure (under 5 mmHg) until the cut is done lowers bleeding from liver veins. The price: air embolism, low pressure. Keep it with little fluid, head up only a little, and noradrenaline; then fill up. Clamping the portal inflow ("
+          "text": " is cutting out part of the liver. The cut surface bleeds from liver veins, which have no valves and stay open, so blood loss follows the pressure in the central veins. A low central venous pressure ("
         },
         {
-          "text": "Pringle",
+          "text": "under 5 mmHg",
           "bold": true
         },
         {
-          "text": ") for 15 minutes with 5 minutes of flow between is well borne. Afterwards INR climbs for some days: with an epidural in place, check it before the catheter comes out. Many units choose spinal morphine or wound catheters instead."
+          "text": ") until the cut is done lowers the bleeding. The price is low blood pressure and "
+        },
+        {
+          "text": "air embolism",
+          "bold": true
+        },
+        {
+          "text": ", because an open vein at low pressure sucks air in. Keep it low with little fluid, head up only a little, and noradrenaline; then fill up when the cut is finished."
         }
       ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-lv-pringle",
+      "content": [
+        {
+          "text": "Clamping the portal vein and artery together, the "
+        },
+        {
+          "text": "Pringle manoeuvre",
+          "bold": true
+        },
+        {
+          "text": ", stops the inflow. Clamping for 15 minutes with 5 minutes of flow between is well borne. Afterwards the INR climbs for some days. With an epidural in place, check it before the catheter comes out. Many units choose spinal morphine or wound catheters instead."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lv-airq",
+      "questionId": "q-lv-airq"
     },
     {
       "type": "text",
@@ -596,14 +890,9 @@
           "bold": true
         },
         {
-          "text": ": infection, weak kidneys, vitamin K lack. Vitamin K 10 mg IV, no faster than 1 mg a minute, fluid, antibiotics. Drain the duct first in cholangitis, or when surgery must wait. Bile salts and low volume injure the kidneys, so fill him the evening before and give no NSAID. Opioids can tighten the sphincter of Oddi; glucagon or nitroglycerine opens it."
+          "text": " bring three dangers: infection, weak kidneys and lack of vitamin K, which needs bile to be absorbed. Give vitamin K 10 mg IV, no faster than 1 mg a minute, with fluid and antibiotics. Drain the duct first in cholangitis (infected bile, with fever, pain and jaundice), or when surgery must wait. Bile salts and low volume injure the kidneys, so fill the patient the evening before and give no NSAID. Opioids can tighten the sphincter of Oddi at the end of the duct; glucagon or nitroglycerine opens it."
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-lv-airq",
-      "questionId": "q-lv-airq"
     },
     {
       "type": "heading",
@@ -613,52 +902,68 @@
       "minutes": 5
     },
     {
+      "type": "text",
+      "id": "b-lv-txwhy",
+      "content": "You will not run a liver transplant alone, but you may be the second pair of hands. Know the three acts and the one minute that kills.",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
       "type": "table",
       "id": "b-lv-tx",
-      "caption": "Transplant in three acts",
+      "caption": "A liver transplant in three acts",
       "rowHeaders": true,
       "columns": [
         "Act",
-        "Danger"
+        "What can go wrong, and why"
       ],
       "rows": [
         {
-          "id": "r-old-liver-out",
+          "id": "r-the-old-liver",
           "cells": [
-            "Old liver out",
-            "Bleeding from varices and old scars; ascites; low pressure when the cava is clamped"
+            "The old liver comes out",
+            "Bleeding from varices and old scars; pressure falls when ascites is let out and when the great vein (vena cava) is clamped"
           ]
         },
         {
-          "id": "r-no-liver",
+          "id": "r-no-liver-in",
           "cells": [
             [
               {
                 "text": "No liver",
                 "bold": true
+              },
+              {
+                "text": " in the body"
               }
             ],
             [
               {
-                "text": "Acid, "
+                "text": "Acid builds up. "
               },
               {
-                "text": "low calcium",
+                "text": "Calcium falls",
                 "bold": true
               },
               {
-                "text": " (citrate is not cleared), low sugar, cold, clot breakdown"
+                "text": ", because the citrate in blood bags is not cleared. Low sugar, cold, and clots that break down"
               }
             ]
           ]
         },
         {
-          "id": "r-reperfusion",
+          "id": "r-reperfusion-the-new",
           "cells": [
             [
               {
                 "text": "Reperfusion",
                 "bold": true
+              },
+              {
+                "text": ": the new liver is opened"
               }
             ],
             [
@@ -673,10 +978,10 @@
           ]
         },
         {
-          "id": "r-after",
+          "id": "r-afterwards",
           "cells": [
-            "After",
-            "Sugar and calcium rise, lactate and noradrenaline fall: the graft works. Enzymes shooting up later: Doppler for a clotted artery"
+            "Afterwards",
+            "Sugar and calcium rise while lactate and noradrenaline fall: the graft works. Enzymes shooting up later: ask for a Doppler to look for a clotted artery"
           ]
         }
       ],
@@ -695,14 +1000,14 @@
           "bold": true
         },
         {
-          "text": " kills by brain swelling and sepsis. In India think of hepatitis A and E, tuberculosis drugs and rat poison. Tube him when he can no longer be roused properly; head up 30 degrees, normal carbon dioxide, sodium "
+          "text": " is a healthy liver that dies in days. It kills by brain swelling and sepsis. In India think of hepatitis A and E, tuberculosis drugs and rat poison. Put in a tracheal tube when the patient can no longer be roused properly. Keep the head up 30 degrees, carbon dioxide normal, sodium "
         },
         {
           "text": "145 to 155 mmol/L",
           "bold": true
         },
         {
-          "text": ", noradrenaline, glucose by the hour. Do not correct the INR without bleeding or a procedure: it is the number that decides about transplant. Send him early, while he can still travel."
+          "text": ", pressure up with noradrenaline, and check glucose every hour. Do not correct the INR without bleeding or a procedure: it is the number that decides about transplant. Send the patient early, while travel is still safe."
         }
       ],
       "segments": [
@@ -753,8 +1058,8 @@
       "id": "b-lv-sum",
       "points": [
         {
-          "id": "p-pressure-protects-the",
-          "text": "Pressure protects the liver more than any drug choice."
+          "id": "p-good-blood-pressure",
+          "text": "Good blood pressure protects the liver more than any drug choice."
         },
         {
           "id": "p-child-pugh-c",
@@ -765,17 +1070,70 @@
           "text": "INR in cirrhosis does not predict bleeding; do not chase it with plasma."
         },
         {
-          "id": "p-cisatracurium-small-opioid",
-          "text": "Cisatracurium, small opioid doses, no benzodiazepine, no NSAID, paracetamol up to 2 g a day."
+          "id": "p-use-cisatracurium-small",
+          "text": "Use cisatracurium, small opioid doses and paracetamol up to 2 g a day. No benzodiazepine, no NSAID."
         },
         {
-          "id": "p-low-central-pressure",
-          "text": "Low central pressure for resection. Reperfusion: calcium ready."
+          "id": "p-keep-central-venous",
+          "text": "Keep central venous pressure low for resection. At reperfusion have calcium ready."
         }
       ]
     }
   ],
   "questions": [
+    {
+      "id": "q-lv-riskq",
+      "stem": "A man with ascites, bilirubin 3.4 mg/dL, albumin 2.5 g/dL, INR 2.4 and mild confusion wants his painless gallstones removed. What do you say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Do it by keyhole, it is small"
+        },
+        {
+          "key": "B",
+          "text": "No planned surgery: he is Child-Pugh C, refer him for transplant assessment"
+        },
+        {
+          "key": "C",
+          "text": "Do it under spinal"
+        },
+        {
+          "key": "D",
+          "text": "Drain the ascites today and operate tomorrow"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Keyhole is kinder.",
+          "C": "It avoids drugs.",
+          "D": "It eases breathing."
+        },
+        "whyRight": "Stones without symptoms seldom need an operation in anyone. In class A or B with symptoms, keyhole surgery is reasonable.",
+        "memoryCues": [
+          "Child C: no planned surgery."
+        ],
+        "allOptions": {
+          "A": "His risk of dying is still very high.",
+          "B": "Correct: the operation would not help him live.",
+          "C": "The danger is the liver, not the anaesthetic.",
+          "D": "One tap does not change the class."
+        },
+        "references": [
+          {
+            "source": "ACG: perioperative risk in cirrhosis (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "risk"
+      ],
+      "teaches": [
+        "b-lv-child",
+        "b-lv-meld"
+      ]
+    },
     {
       "id": "q-lv-inrq",
       "stem": "A man with cirrhosis is listed for an umbilical hernia repair. INR is 1.9, platelets 68, no bleeding history. A colleague orders 4 units of plasma \"to get INR under 1.5\". Your view?",
@@ -880,59 +1238,6 @@
       "teaches": [
         "b-lv-doing",
         "b-lv-body"
-      ]
-    },
-    {
-      "id": "q-lv-riskq",
-      "stem": "A man with ascites, bilirubin 3.4, albumin 2.5, INR 2.4 and mild confusion wants his painless gallstones removed. What do you say?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Do it by keyhole, it is small"
-        },
-        {
-          "key": "B",
-          "text": "No planned surgery: he is Child-Pugh C, refer him for transplant assessment"
-        },
-        {
-          "key": "C",
-          "text": "Do it under spinal"
-        },
-        {
-          "key": "D",
-          "text": "Drain the ascites today and operate tomorrow"
-        }
-      ],
-      "correct": "B",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "Keyhole is kinder.",
-          "C": "It avoids drugs.",
-          "D": "It eases breathing."
-        },
-        "whyRight": "Stones without symptoms seldom need an operation in anyone. In class A or B with symptoms, keyhole surgery is reasonable.",
-        "memoryCues": [
-          "Child C: no planned surgery."
-        ],
-        "allOptions": {
-          "A": "His risk of dying is still very high.",
-          "B": "Correct: the operation would not help him live.",
-          "C": "The danger is the liver, not the anaesthetic.",
-          "D": "One tap does not change the class."
-        },
-        "references": [
-          {
-            "source": "ACG: perioperative risk in cirrhosis (2025)"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "risk"
-      ],
-      "teaches": [
-        "b-lv-child",
-        "b-lv-meld"
       ]
     },
     {

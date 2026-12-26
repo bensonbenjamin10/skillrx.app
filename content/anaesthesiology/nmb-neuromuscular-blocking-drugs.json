@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 26
+        "minutes": 48
       },
       {
         "segment": "practice",
-        "minutes": 22
+        "minutes": 41
       },
       {
         "segment": "pg",
-        "minutes": 24
+        "minutes": 45
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 30
       }
     ],
     "aliases": [
@@ -33,7 +33,10 @@
       "Atracurium",
       "Vecuronium",
       "Scoline apnoea",
-      "Train-of-four"
+      "Train-of-four",
+      "Nerve stimulator",
+      "Post-tetanic count",
+      "Neuromuscular monitoring"
     ]
   },
   "source": {
@@ -49,8 +52,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:55:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T20:10:00+05:30"
   },
   "warmup": [
     "q-nm-hyperk",
@@ -62,7 +64,12 @@
       "id": "h-nm-junction",
       "level": 1,
       "text": "The junction, and two ways to block it",
-      "minutes": 4
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-nm-intro",
+      "content": "Muscle relaxants open the larynx for the tube and keep the abdomen soft for the surgeon. They also stop the patient breathing, and they hide a patient who is awake. This note explains how they work, how to choose and dose one, when suxamethonium can kill, and how to place a nerve stimulator and read it. After it you should be able to give a relaxant safely and say, with a number, when it has gone."
     },
     {
       "type": "text",
@@ -76,7 +83,63 @@
           "bold": true
         },
         {
-          "text": " on the muscle end plate. Two molecules must bind one receptor to open it. Sodium enters, the muscle fires, and acetylcholinesterase clears the acetylcholine within a millisecond. There is a large reserve: twitch height starts to fall only when about 70 to 75% of receptors are blocked, and disappears at about 90 to 95%. So a patient who can lift the head may still have most receptors blocked."
+          "text": " on the motor end plate, the patch of muscle under the nerve. Two molecules must bind one receptor to open it. Sodium enters, the muscle fires, and the enzyme acetylcholinesterase clears the acetylcholine within a millisecond, so that the muscle is ready for the next impulse."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-nm-f-junction",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "0299d4b2a50fe32245703c9a4f8e2898b1c4e517bb9f428dd8f9f35af577ccd8",
+        "width": 784,
+        "height": 330
+      },
+      "alt": "Three drawings of the nerve ending above the muscle. In A, acetylcholine packets leave the nerve and open a receptor so that sodium enters the muscle. In B, green triangles, the depolarising blocker, sit in the receptor and hold it open. In C, red diamonds, the non-depolarising blocker, sit on closed receptors; sugammadex rings in a blood vessel take up red diamonds, and an inhibitor sits on acetylcholinesterase.",
+      "caption": [
+        {
+          "text": "A:",
+          "bold": true
+        },
+        {
+          "text": " acetylcholine opens the channel and the muscle fires. "
+        },
+        {
+          "text": "B:",
+          "bold": true
+        },
+        {
+          "text": " suxamethonium opens it too, then stays, so the muscle cannot fire again. "
+        },
+        {
+          "text": "C:",
+          "bold": true
+        },
+        {
+          "text": " rocuronium sits in the lock without opening it. The right side of C shows both ways to reverse it: sugammadex swallows the drug, and neostigmine blocks the enzyme so that acetylcholine builds up."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "The neuromuscular junction: normal, depolarising and non-depolarising block",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10856567/",
+        "licence": "cc-by-4.0",
+        "credit": "Drawing: J Clin Med 2024;13(3):861, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Three drawings of the nerve ending above the muscle. In A, acetylcholine packets leave the nerve and open a receptor so that sodium enters the muscle. In B, green triangles, the depolarising blocker, sit in the receptor and hold it open. In C, red diamonds, the non-depolarising blocker, sit on closed receptors; sugammadex rings in a blood vessel take up red diamonds, and an inhibitor sits on acetylcholinesterase."
+    },
+    {
+      "type": "pearl",
+      "id": "b-nm-reserve",
+      "content": [
+        {
+          "text": "There is a large reserve.",
+          "bold": true
+        },
+        {
+          "text": " Twitch height starts to fall only when about 70 to 75% of receptors are blocked, and disappears at about 90 to 95%. So a patient who can lift the head may still have most receptors blocked. This is why we measure recovery and do not guess it."
         }
       ]
     },
@@ -87,8 +150,8 @@
       "rowHeaders": true,
       "columns": [
         "Feature",
-        "Suxamethonium (phase I)",
-        "Rocuronium, atracurium and others"
+        "Suxamethonium, the only depolarising drug in use (phase I block)",
+        "Rocuronium, atracurium and the other non-depolarising drugs"
       ],
       "rows": [
         {
@@ -96,29 +159,29 @@
           "cells": [
             "What it does",
             "Acts like acetylcholine and stays, so the end plate cannot reset",
-            "Sits in the receptor and does nothing"
+            "Sits in the receptor, does nothing itself, and keeps acetylcholine out"
           ]
         },
         {
           "id": "r-first-sign",
           "cells": [
             "First sign",
-            "Fasciculation",
-            "Quiet onset"
+            "Fasciculation: ripples of small twitches from face to feet",
+            "A quiet onset"
           ]
         },
         {
-          "id": "r-train-of-four",
+          "id": "r-four-small-shocks",
           "cells": [
-            "Train-of-four",
-            "All four fall equally, ratio near 1",
+            "Four small shocks to the nerve (train-of-four)",
+            "All four twitches fall equally, so the last is about as strong as the first",
             [
               {
                 "text": "Fade",
                 "bold": true
               },
               {
-                "text": ": each twitch smaller than the last"
+                "text": ": each twitch is smaller than the last"
               }
             ]
           ]
@@ -126,18 +189,31 @@
         {
           "id": "r-after-a-tetanus",
           "cells": [
-            "After a tetanus",
-            "No facilitation",
-            "Post-tetanic facilitation"
+            "After a tetanus (a 5 second burst of shocks)",
+            "No stronger than before",
+            "Twitches are stronger for a while: post-tetanic facilitation"
           ]
         },
         {
           "id": "r-neostigmine",
           "cells": [
             "Neostigmine",
-            "Makes it longer",
+            "Makes the block longer",
             "Reverses it when recovery has begun"
           ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nm-whyfade",
+      "content": [
+        {
+          "text": "Why fade?",
+          "bold": true
+        },
+        {
+          "text": " The nerve has receptors of its own, which call up more acetylcholine when impulses come fast. A non-depolarising drug blocks these too, so the second, third and fourth shocks each release less."
         }
       ]
     },
@@ -190,7 +266,7 @@
       "id": "h-nm-sux",
       "level": 1,
       "text": "Suxamethonium: one minute on, about ten minutes off, many ways to harm",
-      "minutes": 7
+      "minutes": 9
     },
     {
       "type": "text",
@@ -204,7 +280,7 @@
           "bold": true
         },
         {
-          "text": " gives intubating conditions in 45 to 60 seconds and spontaneous breathing returns in about 10 minutes. By intramuscular injection it is 4 mg/kg (the US label allows 150 mg at most) and takes 2 to 3 minutes, used for laryngospasm with no vein. Plasma cholinesterase destroys most of the dose before it reaches the muscle. It remains the fastest drug for a full stomach, but even it does not save a patient who cannot be oxygenated: hypoxia comes before breathing does."
+          "text": " gives intubating conditions in 45 to 60 seconds, and spontaneous breathing returns in about 10 minutes. By intramuscular injection it is 4 mg/kg (the US label allows 150 mg at most) and takes 2 to 3 minutes; this is used for laryngospasm with no vein. Plasma cholinesterase, an enzyme made by the liver, destroys most of the dose before it reaches the muscle. It is still the quickest on and off for a patient with a full stomach, but it does not save a patient who cannot be oxygenated: hypoxia comes before breathing does."
         }
       ]
     },
@@ -215,7 +291,7 @@
       "rowHeaders": true,
       "columns": [
         "Effect",
-        "Who",
+        "Who is at risk",
         "What to do"
       ],
       "rows": [
@@ -223,56 +299,56 @@
           "id": "r-potassium-rises-by",
           "cells": [
             "Potassium rises by about 0.5 mmol/L",
-            "Everyone",
+            "Everyone, because the open channels let potassium out",
             "Harmless if it starts normal, even in kidney failure. Avoid if potassium is already high"
           ]
         },
         {
           "id": "r-massive-potassium-rise",
           "cells": [
-            "Massive potassium rise and arrest",
+            "Massive potassium rise and cardiac arrest",
             "Burns, crush, denervation, stroke with paralysis, long ICU stay, muscular dystrophy",
             "Never give it. If it happens: calcium, insulin with glucose, long CPR"
           ]
         },
         {
-          "id": "r-malignant-hyperthermia",
+          "id": "r-malignant-hyperthermia-a",
           "cells": [
-            "Malignant hyperthermia",
-            "Inherited",
-            "Never give it to the patient or family"
+            "Malignant hyperthermia, a runaway of muscle metabolism",
+            "People who inherit the tendency",
+            "Never give it to the patient or to blood relatives"
           ]
         },
         {
           "id": "r-slow-heart-even",
           "cells": [
             "Slow heart, even asystole",
-            "Children, and anyone after a second dose",
-            "Atropine ready"
+            "Children, and anyone after a second dose, as it also acts on the heart's muscarinic receptors",
+            "Atropine drawn up and ready"
           ]
         },
         {
           "id": "r-muscle-pain",
           "cells": [
             "Muscle pain",
-            "Young adults walking the next day",
+            "Young adults who walk about the next day",
             "Warn them. A little rocuronium first reduces it"
           ]
         },
         {
-          "id": "r-raised-eye-and",
+          "id": "r-raised-pressure-in",
           "cells": [
-            "Raised eye and stomach pressure",
-            "Brief",
-            "Small. It does not outweigh a full stomach"
+            "Raised pressure in the eye and stomach",
+            "Everyone, for a few minutes",
+            "The rise is small. It does not outweigh the danger of a full stomach"
           ]
         },
         {
-          "id": "r-masseter-spasm",
+          "id": "r-masseter-spasm-a",
           "cells": [
-            "Masseter spasm",
+            "Masseter spasm, a jaw that clamps",
             "Children above all",
-            "If the jaw will not open, stop, watch for malignant hyperthermia"
+            "If the jaw will not open, stop, and watch for malignant hyperthermia"
           ]
         }
       ]
@@ -282,7 +358,7 @@
       "id": "b-nm-window",
       "content": [
         {
-          "text": "After a major burn or a spinal cord injury suxamethonium is safe for the first day only. "
+          "text": "After a major burn or a spinal cord injury suxamethonium is safe for the first day only, because the new receptors need time to grow. "
         },
         {
           "text": "Avoid it from 24 hours",
@@ -299,41 +375,14 @@
       "title": "The healthy boy who arrests",
       "content": [
         {
-          "text": "A little boy, slow to walk, has suxamethonium for a tonsillectomy and arrests with wide complexes. It is not anaphylaxis. It is "
+          "text": "A little boy, slow to walk, has suxamethonium for a tonsillectomy and arrests with wide complexes on the ECG. It is not anaphylaxis. It is "
         },
         {
           "text": "potassium",
           "bold": true
         },
         {
-          "text": ", from an undiagnosed Duchenne dystrophy. Give calcium chloride first. This is why suxamethonium in children is kept for emergencies and laryngospasm, not routine intubation."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-nm-apnoea",
-      "content": [
-        {
-          "text": "Scoline apnoea.",
-          "bold": true
-        },
-        {
-          "text": " If paralysis lasts an hour or more after a normal dose, plasma cholinesterase is missing or abnormal. The "
-        },
-        {
-          "text": "dibucaine number",
-          "bold": true
-        },
-        {
-          "text": " tells you the quality of the enzyme: dibucaine blocks about 80% of the normal enzyme, 40 to 60% in carriers and about 20% in people with two abnormal genes (about 1 in 2,500). Carriers are slow by minutes, up to half an hour; people with two abnormal genes stay paralysed for "
-        },
-        {
-          "text": "4 to 8 hours",
-          "bold": true
-        },
-        {
-          "text": ". Treatment is simple: keep them asleep, ventilate, wait, monitor the twitch. Test the family. Mivacurium is broken down by the same enzyme, so it is out too. Pregnancy and liver disease also lower the enzyme, usually with little effect. Organophosphates can block it completely, and then paralysis lasts for hours."
+          "text": ", from an undiagnosed Duchenne dystrophy: the fragile muscle breaks down and empties its potassium into the blood. Give calcium chloride first. This is why suxamethonium in children is kept for emergencies and laryngospasm, not routine intubation."
         }
       ]
     },
@@ -343,9 +392,87 @@
       "questionId": "q-nm-hyperk"
     },
     {
-      "type": "question",
-      "id": "b-q-nm-apnoea",
-      "questionId": "q-nm-apnoea"
+      "type": "text",
+      "id": "b-nm-apnoea",
+      "content": [
+        {
+          "text": "Scoline apnoea",
+          "bold": true
+        },
+        {
+          "text": " (\"scoline\" is an old name for suxamethonium). If paralysis lasts an hour or more after a normal dose, plasma cholinesterase is missing or abnormal, usually from birth. People find out only when they are given the drug. The "
+        },
+        {
+          "text": "dibucaine number",
+          "bold": true
+        },
+        {
+          "text": " tells you the quality of the enzyme: dibucaine, a local anaesthetic, blocks about 80% of the normal enzyme, 40 to 60% in carriers and about 20% in people with two abnormal genes (about 1 in 2,500). Carriers are slow by minutes, up to half an hour; people with two abnormal genes stay paralysed for "
+        },
+        {
+          "text": "4 to 8 hours",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nm-apnoeado-lead",
+      "content": [
+        {
+          "text": "When the twitch does not come back:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nm-apnoeado",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-keep-the-patient",
+          "text": [
+            {
+              "text": "Keep the patient asleep",
+              "bold": true
+            },
+            {
+              "text": " and ventilate. The danger is not the paralysis but waking up inside it"
+            }
+          ]
+        },
+        {
+          "id": "i-wait-and-check",
+          "text": "Wait, and check the twitch every half hour. Do not give neostigmine"
+        },
+        {
+          "id": "i-extubate-only-when",
+          "text": "Extubate only when the train-of-four has fully recovered"
+        },
+        {
+          "id": "i-explain-it-to",
+          "text": [
+            {
+              "text": "Explain it to the patient, test the enzyme later, and "
+            },
+            {
+              "text": "test the family",
+              "bold": true
+            },
+            {
+              "text": ". Give a written warning. Mivacurium is broken down by the same enzyme, so it is out too"
+            }
+          ]
+        },
+        {
+          "id": "i-pregnancy-and-liver",
+          "text": "Pregnancy and liver disease also lower the enzyme, usually with little effect. Organophosphates, the farm poisons, can block it completely, and then paralysis lasts for hours"
+        }
+      ]
     },
     {
       "type": "question",
@@ -353,11 +480,21 @@
       "questionId": "q-nm-childq"
     },
     {
+      "type": "question",
+      "id": "b-q-nm-apnoea",
+      "questionId": "q-nm-apnoea"
+    },
+    {
       "type": "heading",
       "id": "h-nm-nondep",
       "level": 1,
       "text": "The non-depolarisers: pick by speed and by how they leave",
-      "minutes": 6
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-nm-nondept",
+      "content": "These are your everyday relaxants. All give the same block. Choose by two questions: how fast must the tube go in, and are the liver and kidneys working?"
     },
     {
       "type": "table",
@@ -400,7 +537,7 @@
             "0.1 mg/kg",
             "2.5 to 3 min",
             "25 to 40 min",
-            "Liver and kidney; active metabolite builds up in ICU"
+            "Liver and kidney; an active product builds up in ICU"
           ]
         },
         {
@@ -410,7 +547,7 @@
             "0.5 mg/kg",
             "2 to 3 min",
             "35 to 45 min",
-            "Hofmann breakdown and esterases"
+            "Hofmann breakdown and esterases (see below)"
           ]
         },
         {
@@ -430,8 +567,57 @@
             "0.1 mg/kg",
             "3 to 5 min",
             "Over an hour",
-            "Kidney. Raises the pulse"
+            "Kidney. It also raises the pulse"
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nm-give-lead",
+      "content": [
+        {
+          "text": "Giving a relaxant in an ordinary case:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nm-give",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-the-patient-is",
+          "text": "The patient is asleep, you can ventilate by mask, and the vapour or propofol is running"
+        },
+        {
+          "id": "i-the-nerve-stimulator",
+          "text": "The nerve stimulator is on and has shown four strong, equal twitches: your baseline"
+        },
+        {
+          "id": "i-give-the-dose",
+          "text": "Give the dose into a running drip and flush it. Atracurium goes in slowly, over about a minute"
+        },
+        {
+          "id": "i-ventilate-by-mask",
+          "text": "Ventilate by mask until the twitches have gone, or for the time in the table. Trying too early means a coughing patient, a poor view and a sore larynx"
+        },
+        {
+          "id": "i-top-up-only",
+          "text": [
+            {
+              "text": "Top up only when it is needed.",
+              "bold": true
+            },
+            {
+              "text": " When two or three twitches are back and the surgeon still needs a relaxed field, give a small dose: rocuronium 0.1 to 0.2 mg/kg, atracurium 0.08 to 0.1 mg/kg, or vecuronium 0.01 to 0.015 mg/kg. It lasts roughly 12 to 25 minutes"
+            }
+          ]
+        },
+        {
+          "id": "i-give-none-in",
+          "text": "Give none in the last half hour if you can. A tight abdomen may be a light patient: check the vapour and the opioid first"
         }
       ]
     },
@@ -498,7 +684,15 @@
       "items": [
         {
           "id": "i-volatile-anaesthetics-desflurane",
-          "text": "Volatile anaesthetics, desflurane and sevoflurane most"
+          "text": [
+            {
+              "text": "Volatile anaesthetics",
+              "bold": true
+            },
+            {
+              "text": ", desflurane and sevoflurane most"
+            }
+          ]
         },
         {
           "id": "i-magnesium-give-less",
@@ -513,16 +707,40 @@
           ]
         },
         {
-          "id": "i-aminoglycosides-clindamycin-lithium",
-          "text": "Aminoglycosides, clindamycin, lithium, high-dose local anaesthetic"
+          "id": "i-other-drugs-aminoglycosides",
+          "text": [
+            {
+              "text": "Other drugs",
+              "bold": true
+            },
+            {
+              "text": ": aminoglycosides, clindamycin, lithium, high-dose local anaesthetic"
+            }
+          ]
         },
         {
-          "id": "i-cold-respiratory-acidosis",
-          "text": "Cold, respiratory acidosis, low potassium, low calcium"
+          "id": "i-the-patient-s",
+          "text": [
+            {
+              "text": "The patient's state",
+              "bold": true
+            },
+            {
+              "text": ": cold, respiratory acidosis, low potassium, low calcium"
+            }
+          ]
         },
         {
           "id": "i-old-age-for",
-          "text": "Old age, for rocuronium and vecuronium"
+          "text": [
+            {
+              "text": "Old age",
+              "bold": true
+            },
+            {
+              "text": ", for rocuronium and vecuronium, because liver and kidney clear them more slowly"
+            }
+          ]
         },
         {
           "id": "i-the-other-way",
@@ -552,31 +770,466 @@
     },
     {
       "type": "heading",
-      "id": "h-nm-monitor",
+      "id": "h-nm-stim",
       "level": 1,
-      "text": "Measure it: train-of-four and what the numbers mean",
-      "minutes": 6
+      "text": "Placing and using a nerve stimulator",
+      "minutes": 8
     },
     {
       "type": "text",
-      "id": "b-nm-tof",
+      "id": "b-nm-stimt",
       "content": [
         {
-          "text": "Four supramaximal stimuli, half a second apart, go to the "
+          "text": "A "
+        },
+        {
+          "text": "peripheral nerve stimulator",
+          "bold": true
+        },
+        {
+          "text": " is a small box that sends a shock to a nerve, and you see or feel the muscle answer. It tells you when to intubate, when to top up and how to reverse. A "
+        },
+        {
+          "text": "quantitative monitor",
+          "bold": true
+        },
+        {
+          "text": " adds a sensor that measures the answer and shows a number. The simple box is good for the depth of a block; only the quantitative monitor can prove that the block has gone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nm-place-lead",
+      "content": [
+        {
+          "text": "Putting it on, at the wrist:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nm-place",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-choose-the-arm",
+          "text": [
+            {
+              "text": "Choose the arm",
+              "bold": true
+            },
+            {
+              "text": " that you can reach and see, not the one with the blood pressure cuff. The standard is the "
+            },
+            {
+              "text": "ulnar nerve",
+              "bold": true
+            },
+            {
+              "text": ", which moves the thumb inwards through one muscle, the "
+            },
+            {
+              "text": "adductor pollicis",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-prepare-the-skin",
+          "text": [
+            {
+              "text": "Prepare the skin.",
+              "bold": true
+            },
+            {
+              "text": " Shave hair, wipe with alcohol and let it dry. Dry, oily or hairy skin is the commonest reason for a weak twitch"
+            }
+          ]
+        },
+        {
+          "id": "i-find-the-nerve",
+          "text": [
+            {
+              "text": "Find the nerve.",
+              "bold": true
+            },
+            {
+              "text": " Turn the palm up. The ulnar nerve runs on the little finger side of the wrist, just on the thumb side of the tendon you can feel there (flexor carpi ulnaris)"
+            }
+          ]
+        },
+        {
+          "id": "i-electrodes-put-the",
+          "text": [
+            {
+              "text": "Electrodes.",
+              "bold": true
+            },
+            {
+              "text": " Put the first one over the nerve, 1 to 2 cm above the wrist crease. Put the second about 3 cm further up the forearm on the same line (2 to 6 cm is accepted). The "
+            },
+            {
+              "text": "negative (usually black) lead goes to the one near the hand",
+              "bold": true
+            },
+            {
+              "text": ", where it excites the nerve best"
+            }
+          ]
+        },
+        {
+          "id": "i-sensor-if-there",
+          "text": [
+            {
+              "text": "Sensor",
+              "bold": true
+            },
+            {
+              "text": ", if there is one: tape it to the thumb where it moves most, and leave the thumb "
+            },
+            {
+              "text": "free to move",
+              "bold": true
+            },
+            {
+              "text": ". Fix the rest of the hand"
+            }
+          ]
+        },
+        {
+          "id": "i-tape-the-arm",
+          "text": "Tape the arm so that the hand stays warm and visible"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-nm-f-place",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "96334b6434381d586d9f60234d0bea7ae848bb64a43d71cd5632149ff95c7acf",
+        "width": 782,
+        "height": 590
+      },
+      "alt": "Two line drawings of a left hand, palm up, with an electrode strip. A dashed line marks the ulnar nerve on the little finger side of the wrist. Two stimulating electrodes, labelled 1, lie on that line above the wrist crease. In the left drawing the sensing electrodes 2 and 3 are on the ball of the thumb and the thumb; in the right drawing they are at the edge of the palm and on the little finger.",
+      "caption": [
+        {
+          "text": "Follow the dashed line: the "
         },
         {
           "text": "ulnar nerve",
           "bold": true
         },
         {
-          "text": " at the wrist, and you measure the thumb ("
+          "text": ". The two stimulating electrodes (1) sit on it, just above the wrist crease on the little finger side. Drawing "
         },
         {
-          "text": "adductor pollicis",
+          "text": "a",
           "bold": true
         },
         {
-          "text": "). The number of twitches gives the depth, and the ratio of the fourth to the first gives the recovery. The thumb recovers after the diaphragm and larynx, so a recovered thumb is a safe sign. The eyebrow recovers earlier and deceives you: never decide to extubate from the face."
+          "text": " is the standard: the answer is read over the thumb muscle (2). Drawing "
+        },
+        {
+          "text": "b",
+          "bold": true
+        },
+        {
+          "text": " reads the little finger muscle instead, for when the thumb cannot be used."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Electrode sites for train-of-four at the wrist and hand",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12609800/",
+        "licence": "agreement",
+        "credit": "Drawing: J Clin Med 2025;14(21):7462, illustration courtesy of Senzime AB, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      },
+      "longDescription": "Two line drawings of a left hand, palm up, with an electrode strip. A dashed line marks the ulnar nerve on the little finger side of the wrist. Two stimulating electrodes, labelled 1, lie on that line above the wrist crease. In the left drawing the sensing electrodes 2 and 3 are on the ball of the thumb and the thumb; in the right drawing they are at the edge of the palm and on the little finger."
+    },
+    {
+      "type": "image",
+      "id": "b-nm-f-hand",
+      "kind": "photo",
+      "asset": {
+        "sha256": "f2c6345ec16005f81c338453d292109f800c51c57382cb63641f12842063b89b",
+        "width": 770,
+        "height": 423
+      },
+      "alt": "Photograph of a left forearm and hand taped palm up on an arm board. Two electrodes lie on the little finger side of the forearm above the wrist. A small sensor on a white cable is taped to the thumb. A second sensor with a red wire lies on the ball of the thumb. The fingers are held down by tape and the thumb is free.",
+      "caption": [
+        {
+          "text": "The same in a real patient. Find the two electrodes on the little finger side of the wrist and the motion sensor on the "
+        },
+        {
+          "text": "thumb",
+          "bold": true
+        },
+        {
+          "text": ". The arm and the fingers are taped so that only the thumb moves. (The round sensor with the red wire is an experimental microphone from the study. You will not have one.)"
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Nerve stimulator electrodes and thumb sensor in place",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11117765/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Bioengineering (Basel) 2024;11(5):486, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-nm-use-lead",
+      "content": [
+        {
+          "text": "Using it through the case:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nm-use",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-after-the-patient",
+          "text": [
+            {
+              "text": "After the patient is asleep and before the relaxant",
+              "bold": true
+            },
+            {
+              "text": ", switch it on. The shocks hurt: in an awake patient use them only if you must, and never the tetanus"
+            }
+          ]
+        },
+        {
+          "id": "i-set-the-current",
+          "text": [
+            {
+              "text": "Set the current.",
+              "bold": true
+            },
+            {
+              "text": " Raise it until the thumb twitch gets no stronger, then go a little higher. This is "
+            },
+            {
+              "text": "supramaximal",
+              "bold": true
+            },
+            {
+              "text": ": every fibre of the nerve is excited, so a weaker twitch later must be the drug. Most adults need about 40 to 60 mA. Quantitative monitors find it for you: press the calibration button now"
+            }
+          ]
+        },
+        {
+          "id": "i-see-that-the",
+          "text": [
+            {
+              "text": "See that the "
+            },
+            {
+              "text": "thumb",
+              "bold": true
+            },
+            {
+              "text": " moves towards the palm. This is your baseline of four equal twitches"
+            }
+          ]
+        },
+        {
+          "id": "i-give-the-relaxant",
+          "text": "Give the relaxant and repeat the train-of-four, not more often than every 10 to 15 seconds"
+        },
+        {
+          "id": "i-by-hand-lay",
+          "text": [
+            {
+              "text": "By hand:",
+              "bold": true
+            },
+            {
+              "text": " lay your fingertips lightly on the thumb, pushing it a little outwards, and feel each push. Compare the fourth with the first"
+            }
+          ]
+        },
+        {
+          "id": "i-during-surgery-check",
+          "text": "During surgery check every 10 to 15 minutes and before each top-up. At the end, check before you reverse and again before you take the tube out"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nm-pattern",
+      "caption": "Which button to press",
+      "columns": [
+        "Button",
+        "What it does",
+        "When you use it"
+      ],
+      "rows": [
+        {
+          "id": "r-train-of-four",
+          "cells": [
+            [
+              {
+                "text": "Train-of-four (TOF)",
+                "bold": true
+              }
+            ],
+            "Four shocks, half a second apart",
+            "Almost always: onset, top-ups, recovery"
+          ]
+        },
+        {
+          "id": "r-tetanus",
+          "cells": [
+            [
+              {
+                "text": "Tetanus",
+                "bold": true
+              }
+            ],
+            "50 shocks a second for 5 seconds. Painful",
+            "As part of the post-tetanic count, only in a sleeping patient"
+          ]
+        },
+        {
+          "id": "r-post-tetanic-count",
+          "cells": [
+            [
+              {
+                "text": "Post-tetanic count (PTC)",
+                "bold": true
+              }
+            ],
+            "Tetanus, a pause of 3 seconds, then one shock a second",
+            "Only when the train-of-four shows no twitch"
+          ]
+        },
+        {
+          "id": "r-double-burst",
+          "cells": [
+            [
+              {
+                "text": "Double burst",
+                "bold": true
+              }
+            ],
+            "Two short bursts, three quarters of a second apart",
+            "To feel fade a little better when you have no quantitative monitor"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nm-fault",
+      "caption": "When the answer does not fit",
+      "rowHeaders": true,
+      "columns": [
+        "What you see",
+        "Likely cause",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-no-twitch-before",
+          "cells": [
+            "No twitch before any relaxant",
+            "Dry electrode, flat battery, lead off, electrode not over the nerve",
+            "Check the leads, clean the skin, move the electrode to the little finger side"
+          ]
+        },
+        {
+          "id": "r-the-fingers-or",
+          "cells": [
+            "The fingers or forearm jump but the thumb does not move in",
+            "The shock reaches the muscle directly, not through the nerve",
+            "Move the electrodes higher and exactly over the ulnar nerve; lower the current"
+          ]
+        },
+        {
+          "id": "r-four-good-twitches",
+          "cells": [
+            "Four good twitches although the patient is limp and easy to ventilate",
+            "Direct muscle stimulation, or the drug did not reach the patient",
+            "Check the drip, then the electrodes"
+          ]
+        },
+        {
+          "id": "r-weak-twitches-although",
+          "cells": [
+            "Weak twitches although no drug has been given for hours",
+            "A cold hand, an old electrode, or real block",
+            "Warm the hand, change the electrode, and measure at the other arm"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nm-sites",
+      "content": [
+        {
+          "text": "If the arms are tucked away.",
+          "bold": true
+        },
+        {
+          "text": " At the ankle, stimulate the posterior tibial nerve behind the inner ankle bone and watch the big toe bend. On the face, stimulate the facial nerve in front of the ear with a low current, 40 mA or less. The muscle above the eyebrow behaves like the diaphragm and larynx: useful to tell you when to intubate, but it "
+        },
+        {
+          "text": "recovers before the throat does",
+          "bold": true
+        },
+        {
+          "text": ". Move to the thumb before you decide to extubate."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nm-placeq",
+      "questionId": "q-nm-placeq"
+    },
+    {
+      "type": "heading",
+      "id": "h-nm-monitor",
+      "level": 1,
+      "text": "Read it: what the numbers mean",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-nm-tof",
+      "content": [
+        {
+          "text": "Train-of-four",
+          "bold": true
+        },
+        {
+          "text": " gives you two numbers. While fewer than four twitches answer, count them: the "
+        },
+        {
+          "text": "count",
+          "bold": true
+        },
+        {
+          "text": ", 0 to 4, gives the depth. Once all four are back, compare the fourth with the first: the "
+        },
+        {
+          "text": "ratio",
+          "bold": true
+        },
+        {
+          "text": ", 0 to 1, gives the recovery. A ratio of 0.5 means that the fourth twitch is half as strong as the first. The thumb recovers after the diaphragm and larynx, so a recovered thumb is a safe sign. The eyebrow recovers earlier and deceives you: never decide to extubate from the face."
         }
       ]
     },
@@ -585,21 +1238,11 @@
       "id": "b-nm-ptc",
       "content": [
         {
-          "text": "When there are no twitches, use the "
-        },
-        {
-          "text": "post-tetanic count",
+          "text": "The post-tetanic count",
           "bold": true
         },
         {
-          "text": ": 5 seconds of tetanus at 50 Hz, a 3-second pause, then single twitches once a second. Count the replies. One or two is a deep block; about ten means the first of the four twitches is about to return. Start the monitor after the patient is asleep and "
-        },
-        {
-          "text": "before",
-          "bold": true
-        },
-        {
-          "text": " the relaxant, so that it has a baseline. Monitors that measure movement can read a ratio above 1 before any relaxant, so with them some aim nearer to 1.0 at the end."
+          "text": " measures a block that is too deep for the train-of-four. Give 5 seconds of tetanus at 50 Hz, a 3-second pause, then single twitches once a second, and count the replies. The tetanus fills the junction with acetylcholine, so for a moment a few twitches break through. One or two is a deep block; about ten means the first of the four twitches is about to return. Wait at least 2 to 3 minutes before you repeat it, and do not trust a train-of-four taken straight after it, because it looks too good."
         }
       ],
       "segments": [
@@ -623,8 +1266,8 @@
           "id": "r-complete",
           "cells": [
             "Complete",
-            "No response to post-tetanic count",
-            "Needed only at a few moments"
+            "No response, even to a post-tetanic count",
+            "Needed only at a few moments of surgery"
           ]
         },
         {
@@ -632,7 +1275,7 @@
           "cells": [
             "Deep",
             "Post-tetanic count 1 or more, no twitches",
-            "Diaphragm still; some laparoscopy"
+            "The diaphragm is still; used in some laparoscopy and eye surgery"
           ]
         },
         {
@@ -648,7 +1291,7 @@
           "cells": [
             "Shallow",
             "4 twitches, ratio under 0.4",
-            "Fade you can feel"
+            "Fade that you can feel"
           ]
         },
         {
@@ -675,6 +1318,53 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-nm-f-levels",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "fda260bd1f50bd98b71cdb222a0aaf9ac7e745828b959116263e301e1fd103bd",
+        "width": 775,
+        "height": 339
+      },
+      "alt": "Bar drawing of twitch heights over the course of one dose of a non-depolarising relaxant. Four equal bars at baseline, falling bars at onset, no bars in complete block, a row of shrinking bars after a tetanus in deep block, then one, two and three bars, then four bars with strong fade, four bars with slight fade, and four equal bars again. The level of block and its train-of-four and post-tetanic count are written below.",
+      "caption": [
+        {
+          "text": "Read it from left to right as one patient's journey. Each bar is a twitch. The four "
+        },
+        {
+          "text": "equal",
+          "bold": true
+        },
+        {
+          "text": " bars shrink and vanish. In "
+        },
+        {
+          "text": "deep block",
+          "bold": true
+        },
+        {
+          "text": " only a tetanus brings replies. Then one, two, three bars return, then four that slope down: "
+        },
+        {
+          "text": "fade",
+          "bold": true
+        },
+        {
+          "text": ". In \"minimal\" block the slope is so gentle that a finger cannot feel it. (TOF is train-of-four, TOFR its ratio, PTC post-tetanic count, NMBA the relaxant.)"
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Twitch pattern at each depth of non-depolarising block",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11566562/",
+        "licence": "agreement",
+        "credit": "Diagram: Anesth Pain Med (Seoul) 2024;19(Suppl 1):S12-24, CC BY-NC, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      },
+      "longDescription": "Bar drawing of twitch heights over the course of one dose of a non-depolarising relaxant. Four equal bars at baseline, falling bars at onset, no bars in complete block, a row of shrinking bars after a tetanus in deep block, then one, two and three bars, then four bars with strong fade, four bars with slight fade, and four equal bars again. The level of block and its train-of-four and post-tetanic count are written below."
+    },
+    {
       "type": "trap",
       "id": "b-nm-feel",
       "title": "\"Four good twitches\"",
@@ -689,6 +1379,16 @@
         {
           "text": "."
         }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nm-overone",
+      "content": "Monitors that measure movement (acceleromyography) can read a ratio above 1 before any relaxant, because the thumb does not fall back to the same place. If the baseline was 1.1, a reading of 0.9 at the end is not full recovery, so with these monitors some aim nearer to 1.0.",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
       ]
     },
     {
@@ -750,8 +1450,12 @@
           "text": "Magnesium, volatile agents, cold and acidosis deepen a non-depolarising block."
         },
         {
-          "id": "p-extubate-at-a",
-          "text": "Extubate at a measured train-of-four ratio of 0.9 or more at the thumb."
+          "id": "p-nerve-stimulator-ulnar",
+          "text": "Nerve stimulator: ulnar nerve at the wrist, negative lead near the hand, thumb free, on before the relaxant."
+        },
+        {
+          "id": "p-count-twitches-for",
+          "text": "Count twitches for depth, measure the ratio for recovery. Extubate at a measured train-of-four ratio of 0.9 or more at the thumb."
         }
       ]
     }
@@ -815,58 +1519,6 @@
       ]
     },
     {
-      "id": "q-nm-apnoea",
-      "stem": "Ninety minutes after suxamethonium 100 mg for a 5-minute procedure a woman is still not breathing. Train-of-four shows no twitches. She was given no other relaxant. What is best?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Neostigmine 2.5 mg with glycopyrrolate"
-        },
-        {
-          "key": "B",
-          "text": "Sugammadex 16 mg/kg"
-        },
-        {
-          "key": "C",
-          "text": "Naloxone, because she must be narcotised"
-        },
-        {
-          "key": "D",
-          "text": "Keep her anaesthetised and ventilated until the twitches return, then test her and her family"
-        }
-      ],
-      "correct": "D",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "It is the usual reversal.",
-          "B": "It reverses even deep block.",
-          "C": "Opioids do stop breathing."
-        },
-        "whyRight": "The absent twitch proves paralysis. The danger is waking her up while she cannot move.",
-        "memoryCues": [
-          "Scoline apnoea: sleep, ventilate, wait."
-        ],
-        "allOptions": {
-          "A": "It also blocks the little cholinesterase she has, and may lengthen the block.",
-          "B": "It binds rocuronium and vecuronium only.",
-          "C": "They do not abolish the twitch.",
-          "D": "Correct: it is a missing enzyme, and time is the treatment."
-        },
-        "references": [
-          {
-            "source": "Hereditary pseudocholinesterase deficiency: case report and review (2025)"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "scoline apnoea"
-      ],
-      "teaches": [
-        "b-nm-apnoea"
-      ]
-    },
-    {
       "id": "q-nm-childq",
       "stem": "A 4-year-old boy who walked late has suxamethonium for laryngospasm. Two minutes later the monitor shows wide complexes and then no pulse. The airway is now clear. After starting compressions, which drug treats the likely cause?",
       "options": [
@@ -917,6 +1569,58 @@
       "teaches": [
         "b-nm-child",
         "b-nm-suxbad"
+      ]
+    },
+    {
+      "id": "q-nm-apnoea",
+      "stem": "Ninety minutes after suxamethonium 100 mg for a 5-minute procedure a woman is still not breathing. Train-of-four shows no twitches. She was given no other relaxant. What is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Neostigmine 2.5 mg with glycopyrrolate"
+        },
+        {
+          "key": "B",
+          "text": "Sugammadex 16 mg/kg"
+        },
+        {
+          "key": "C",
+          "text": "Naloxone, because she must be narcotised"
+        },
+        {
+          "key": "D",
+          "text": "Keep her anaesthetised and ventilated until the twitches return, then test her and her family"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the usual reversal.",
+          "B": "It reverses even deep block.",
+          "C": "Opioids do stop breathing."
+        },
+        "whyRight": "The absent twitch proves paralysis. The danger is waking her up while she cannot move.",
+        "memoryCues": [
+          "Scoline apnoea: sleep, ventilate, wait."
+        ],
+        "allOptions": {
+          "A": "It also blocks the little cholinesterase she has, and may lengthen the block.",
+          "B": "It binds rocuronium and vecuronium only.",
+          "C": "They do not abolish the twitch.",
+          "D": "Correct: it is a missing enzyme, and time is the treatment."
+        },
+        "references": [
+          {
+            "source": "Hereditary pseudocholinesterase deficiency: case report and review (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "scoline apnoea"
+      ],
+      "teaches": [
+        "b-nm-apnoea"
       ]
     },
     {
@@ -1022,6 +1726,62 @@
       ],
       "teaches": [
         "b-nm-potent"
+      ]
+    },
+    {
+      "id": "q-nm-placeq",
+      "stem": "Three minutes after rocuronium 0.6 mg/kg a 70 kg man is easy to ventilate and his jaw is loose. The nerve stimulator still makes the hand jump four times, but it is the fingers that move, not the thumb. The electrodes lie across the middle of the wrist. What is the best explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "He is resistant to rocuronium, so give a second full dose"
+        },
+        {
+          "key": "B",
+          "text": "The block is complete and the machine is broken"
+        },
+        {
+          "key": "C",
+          "text": "The shock reaches the muscles directly, so move the electrodes over the ulnar nerve"
+        },
+        {
+          "key": "D",
+          "text": "He is waking up, so deepen the vapour"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Four strong twitches suggest that the drug has failed.",
+          "B": "It does not fit the patient.",
+          "D": "Movement often means light anaesthesia."
+        },
+        "whyRight": "The test is only as good as its place. Put the electrodes in line on the little finger side of the wrist, look for the thumb moving inwards, and do it before the relaxant so that you know the baseline.",
+        "memoryCues": [
+          "Watch the thumb, not the fingers."
+        ],
+        "allOptions": {
+          "A": "A loose jaw and easy ventilation say that it is working.",
+          "B": "The machine is working: the hand moves.",
+          "C": "Correct: directly stimulated muscle twitches whatever the relaxant does at the junction.",
+          "D": "These movements come with each shock, not from the patient."
+        },
+        "references": [
+          {
+            "source": "ASA guideline (2023)"
+          },
+          {
+            "source": "ESAIC guideline (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "nerve stimulator"
+      ],
+      "teaches": [
+        "b-nm-place",
+        "b-nm-use"
       ]
     },
     {
@@ -1249,6 +2009,20 @@
       "front": "Myasthenia: response to suxamethonium and to rocuronium?",
       "back": "Resistant to the first, very sensitive to the second.",
       "sourceBlockId": "b-nm-extra",
+      "kind": "manual"
+    },
+    {
+      "id": "c-where-do-the",
+      "front": "Where do the two stimulating electrodes go?",
+      "back": "Over the ulnar nerve on the little finger side: one 1 to 2 cm above the wrist crease, one about 3 cm higher. Negative lead near the hand.",
+      "sourceBlockId": "b-nm-place",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-does-a",
+      "front": "What does a supramaximal current mean?",
+      "back": "Every fibre of the nerve is excited, so a weaker twitch must be due to the drug.",
+      "sourceBlockId": "b-nm-use",
       "kind": "manual"
     }
   ]

@@ -1,10 +1,20 @@
 # Media plan: Myasthenia, dystrophy and other muscle disease (Morgan & Mikhail 7e, chapter 29)
 
-- `h-nd-mg`: none. Two diseases are compared in a table.
-- `h-nd-weak`: none.
-- `h-nd-dys`: none. Unknown weakness is an algorithm.
+- `h-nd-mg`: photo of drooping lids (eyes only); chest CT of a thymoma.
+- `h-nd-weak`: none. The bedside test of breathing is a list. Snakebite photos found show whole faces and were not used.
+- `h-nd-dys`: photo of large calves from behind.
 
-No picture was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| myasthenia-ptosis-eyes | https://pmc-oa-opendata.s3.amazonaws.com/PMC10895900.1/cureus-0016-00000053044-i01.jpg | Ptosis in myasthenia gravis before the ice test (Figure 1) | Photo: Cureus 2024;16(1):e53044, CC BY 4.0, via PMC | 56c4590381833ddeb7d3208faf2eb80973c77f20508df14b92b77ed3eb93bffb |
+| thymoma-anterior-mediastinum-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13430944.1/cureus-0018-00000112033-i01.jpg | Chest CT: thymoma in the anterior mediastinum (Figure 1) | Scan: Cureus 2026;18(7):e112033, CC BY 4.0, via PMC | f3f1c1c4add0990ee40b68bb891e34274a44d05712ed46c1df2ed01c5e5711e4 |
+| duchenne-calf-from-behind | https://pmc-oa-opendata.s3.amazonaws.com/PMC12831191.1/cureus-0017-00000100053-i03.jpg | Calf pseudohypertrophy in Duchenne dystrophy (Figure 3) | Photo: Cureus 2025;17(12):e100053, CC BY 4.0, via PMC | cd08191bfb8272a53042b5d9d0f052303b14036e0d418c9376ecdf246d3fd691 |
+
+## Drawings wanted
+
+- After `nd-nmj`: one synapse in three panels, normal, myasthenia (few receptors) and Lambert-Eaton (blocked calcium channels). Labels: calcium channel, acetylcholine, receptor, cholinesterase, and the place where rocuronium, suxamethonium, neostigmine and sugammadex act.
 
 ## Coverage map
 
@@ -14,9 +24,17 @@ No picture was placed.
 - Plasma cholinesterase deficiency -> the muscle relaxant note
 - Guillain-Barré -> the epilepsy and Parkinson's note
 - Active lesson -> left out: the algorithm carries the decision
+- Added 26 Dec 2026: introduction, how the synapse works, ice test, bedside test of breathing, krait bite, clean machine -> all sections
 
 ## Verify
 
+- Second writing pass, 26 Dec 2026 (depth and pictures; not yet reviewed):
+  - Confirmed: ice test, about 2 minutes (PMC11398977, 2024; PMC11645178, 2024; 2 to 5 minutes in PMC2984327).
+  - Confirmed: a single-breath count of 21 or less goes with a vital capacity under 20 mL/kg (PMC13805882, 2026; PMC10990392, 2024).
+  - Confirmed: krait bites at night, painless, floor sleepers, belly pain (PMC9278408, 2022; PMC12828855, 2025).
+  - Confirmed: machine wash-out can take up to 60 minutes, by machine (PMC8667359, 2021). The note gives no fixed time. Charcoal filters: standard teaching.
+  - 2 to 4 mg of rocuronium for 60 kg is arithmetic from the confirmed 0.03 to 0.06 mg/kg.
+  - No dose, limit or answer key was changed.
 - Review, 26 Dec 2026 (second agent, not the writer).
 - Confirmed: Leventhal figures 6 years, 750 mg, 2.9 L, and that later series disagree (PMC8475491); sugammadex 2.6 against 14.6 minutes (PMC12764343); child calcium chloride 10% 0.2 mL/kg up to 10 mL, gluconate 0.5 to 1 mL/kg up to 20 mL (PMC11363364); Duchenne vital capacity 50% and 30% (PMC13614003, PMC13617150); arrest in a child after suxamethonium (US label); myotonic dystrophy, 24 h, neostigmine, pads (Myotonic Dystrophy Foundation); rebound potassium (PMC13061553).
 - Confirmed by reading the national guideline: antivenom 10 vials, 10 more after 1 h, 20 at most; same dose in a child; atropine 0.6 mg with neostigmine 1.5 mg IV, child 0.05 and 0.04 mg/kg; half the ptosis gone in 1 h; not in proven krait bite; no skin test.

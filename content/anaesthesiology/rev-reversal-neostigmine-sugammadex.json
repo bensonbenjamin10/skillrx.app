@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 19
+        "minutes": 32
       },
       {
         "segment": "practice",
-        "minutes": 16
+        "minutes": 27
       },
       {
         "segment": "pg",
-        "minutes": 18
+        "minutes": 30
       },
       {
         "segment": "mbbs",
-        "minutes": 12
+        "minutes": 21
       }
     ],
     "aliases": [
@@ -31,7 +31,8 @@
       "Residual curarisation",
       "PORC",
       "Edrophonium",
-      "Recurarisation"
+      "Recurarisation",
+      "Reversal agent"
     ]
   },
   "source": {
@@ -46,8 +47,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T01:05:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T20:40:00+05:30"
   },
   "warmup": [
     "q-rv-choose",
@@ -59,30 +59,118 @@
       "id": "h-rv-why",
       "level": 1,
       "text": "Residual block: common, quiet and harmful",
-      "minutes": 4
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-rv-intro",
+      "content": "At the end of most operations you must decide whether the muscle relaxant has gone, and help it on its way if it has not. Get this wrong and the patient leaves theatre awake but too weak to swallow or keep the throat open. This note shows how to find that weakness, how neostigmine and sugammadex work, which one to give and how much, and how to be sure before you take the tube out."
+    },
+    {
+      "type": "text",
+      "id": "b-rv-words",
+      "content": [
+        {
+          "text": "Three terms first.",
+          "bold": true
+        },
+        {
+          "text": " The "
+        },
+        {
+          "text": "train-of-four",
+          "bold": true
+        },
+        {
+          "text": " is four small shocks to the ulnar nerve at the wrist while you watch the thumb. The number of twitches that answer (the count, 0 to 4) shows the depth of a block. The "
+        },
+        {
+          "text": "train-of-four ratio",
+          "bold": true
+        },
+        {
+          "text": " is the strength of the fourth twitch divided by the first, and shows recovery: "
+        },
+        {
+          "text": "0.9 or more",
+          "bold": true
+        },
+        {
+          "text": " is safe. When no twitch answers, the "
+        },
+        {
+          "text": "post-tetanic count",
+          "bold": true
+        },
+        {
+          "text": " measures the block: a 5 second burst of shocks, then single shocks, and you count the replies. How to place the electrodes is in \"Muscle relaxants: suxamethonium, the non-depolarisers and how to monitor them\"."
+        }
+      ]
     },
     {
       "type": "text",
       "id": "b-rv-prob",
       "content": [
         {
-          "text": "Without a monitor, roughly "
+          "text": "Residual block",
+          "bold": true
+        },
+        {
+          "text": " is a train-of-four ratio below 0.9 after the operation. Without a monitor, roughly "
         },
         {
           "text": "a third",
           "bold": true
         },
         {
-          "text": " of patients have a train-of-four ratio "
+          "text": " of patients have it after extubation; a simple nerve stimulator hardly changes that. A quantitative monitor, one that measures the twitch and shows a number, brings it down to about 1 in 9. These patients look awake. But the pharynx does not close well on swallowing, the upper airway collapses on breathing in, and the carotid body, which senses oxygen, answers poorly to hypoxia. The results are obstruction, aspiration, reintubation and pneumonia, mostly in the old, the obese and after long operations."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-rv-f-airway",
+      "kind": "photo",
+      "asset": {
+        "sha256": "ee68ed6223ed2c980cde0002f4ce7da0a1e699788801c2394cd08d2ebf237f5e",
+        "width": 790,
+        "height": 426
+      },
+      "alt": "Eight views through an endoscope of the airway behind the tongue in two patients. Upper row, after induction: a dark open passage in both. Lower row, after extubation: in panel A, train-of-four ratio 100 percent, the passage is smaller but still open on breathing in. In panel B, ratio 13 percent, only a thin slit is left on breathing in and no opening is seen on breathing out.",
+      "caption": [
+        {
+          "text": "The airway behind the tongue, seen through an endoscope, in two patients. The upper row is after induction, the "
         },
         {
-          "text": "below 0.9",
+          "text": "lower row after extubation",
           "bold": true
         },
         {
-          "text": " after extubation; a simple nerve stimulator hardly changes that. A quantitative monitor brings it down to about 1 in 9. They look awake. But the pharynx does not close well, the upper airway collapses on breathing in, and the carotid body answers poorly to hypoxia. The results are obstruction, aspiration, reintubation and pneumonia, mostly in the old, the obese and after long operations."
+          "text": ". "
+        },
+        {
+          "text": "Panel A, ratio 1.0:",
+          "bold": true
+        },
+        {
+          "text": " an open passage remains on breathing in. "
+        },
+        {
+          "text": "Panel B, ratio 0.13:",
+          "bold": true
+        },
+        {
+          "text": " the walls have fallen together, with a slit on breathing in and nothing on breathing out."
         }
-      ]
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Airway behind the tongue with and without residual block",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12194582/",
+        "licence": "cc-by-4.0",
+        "credit": "Endoscopy: J Clin Med 2025;14(12):4374, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "text",
@@ -100,20 +188,65 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-jerky-fish-out",
-          "text": "Jerky, fish-out-of-water movements and shallow breaths"
+          "id": "i-jerky-floppy-movements",
+          "text": [
+            {
+              "text": "Jerky, floppy movements",
+              "bold": true
+            },
+            {
+              "text": ", like a fish out of water, and shallow breaths"
+            }
+          ]
         },
         {
           "id": "i-double-vision-drooping",
-          "text": "Double vision, drooping lids, a weak voice, trouble swallowing"
+          "text": [
+            {
+              "text": "Double vision, drooping lids, a weak voice, trouble swallowing.",
+              "bold": true
+            },
+            {
+              "text": " The small muscles of the eyes and throat are the most sensitive"
+            }
+          ]
         },
         {
           "id": "i-an-anxious-patient",
-          "text": "An anxious patient who cannot say why. Do not sedate this one"
+          "text": [
+            {
+              "text": "An anxious patient who cannot say why.",
+              "bold": true
+            },
+            {
+              "text": " Do not sedate this one"
+            }
+          ]
         },
         {
           "id": "i-falling-saturation-in",
-          "text": "Falling saturation in a patient who was fine in theatre"
+          "text": [
+            {
+              "text": "Falling saturation",
+              "bold": true
+            },
+            {
+              "text": " in a patient who was fine in theatre"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rv-bedside",
+      "content": [
+        {
+          "text": "Bedside tests can prove weakness but not strength.",
+          "bold": true
+        },
+        {
+          "text": " A patient who cannot hold up the head for five seconds, or lets a spatula be pulled from between the teeth, is weak. One who can may still have a ratio near 0.5. Only the number settles it."
         }
       ]
     },
@@ -129,7 +262,7 @@
           "bold": true
         },
         {
-          "text": " (37% in one study). The only proof is a measured ratio."
+          "text": " (37% in one study). People clear the drug at very different speeds. The only proof is a measured ratio."
         }
       ]
     },
@@ -138,14 +271,14 @@
       "id": "h-rv-neo",
       "level": 1,
       "text": "Neostigmine: more acetylcholine, with a ceiling",
-      "minutes": 6
+      "minutes": 7
     },
     {
       "type": "text",
       "id": "b-rv-mech",
       "content": [
         {
-          "text": "Neostigmine blocks acetylcholinesterase, so acetylcholine builds up and competes with the relaxant. It cannot remove a single molecule of relaxant. Once all the enzyme is blocked, more neostigmine adds nothing. So there is a "
+          "text": "At the junction between nerve and muscle, acetylcholine and the relaxant compete for the same receptor. Neostigmine blocks acetylcholinesterase, the enzyme that destroys acetylcholine, so acetylcholine builds up and wins more of the seats. It cannot remove a single molecule of relaxant. Once all the enzyme is blocked, more neostigmine adds nothing. So there is a "
         },
         {
           "text": "ceiling",
@@ -164,7 +297,7 @@
       "columns": [
         "Drug",
         "Dose",
-        "Peak",
+        "Peak effect",
         "Partner"
       ],
       "rows": [
@@ -206,6 +339,33 @@
       ]
     },
     {
+      "type": "pearl",
+      "id": "b-rv-sum60",
+      "content": [
+        {
+          "text": "A worked dose.",
+          "bold": true
+        },
+        {
+          "text": " A patient of 60 kg has four twitches and a ratio of 0.45. Neostigmine 0.04 × 60 = "
+        },
+        {
+          "text": "2.4 mg",
+          "bold": true
+        },
+        {
+          "text": ". Glycopyrrolate 0.2 × 2.4 = about "
+        },
+        {
+          "text": "0.5 mg",
+          "bold": true
+        },
+        {
+          "text": ". Give them together, slowly, over at least a minute, and then wait for the peak."
+        }
+      ]
+    },
+    {
       "type": "text",
       "id": "b-rv-when",
       "content": [
@@ -217,9 +377,42 @@
           "bold": true
         },
         {
-          "text": ", and best when the ratio has reached 0.4. From there most patients reach 0.9 within about 10 minutes. Given at one to three twitches it may take from half an hour to over two hours. If the ratio is still under 0.9 after 10 minutes the drug has done its work: wait, or give sugammadex if the relaxant was rocuronium or vecuronium. When the ratio is already 0.9 do not give it: more than 0.03 mg/kg can then cause weakness itself."
+          "text": ", and best when the ratio has reached 0.4. From there most patients reach 0.9 within about 10 minutes. Given at one to three twitches it may take from half an hour to over two hours. If the ratio is still under 0.9 after 10 minutes the drug has done its work: wait, or give sugammadex if the relaxant was rocuronium or vecuronium. When the ratio is already 0.9 do not give it: more than 0.03 mg/kg can then cause weakness itself, because too much acetylcholine also tires the receptor."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-rv-f-neo",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "5513b84cf784d8c0b9828757c75e938f06ca9ba8fec99ca3fb8bba28d25cb260",
+        "width": 738,
+        "height": 507
+      },
+      "alt": "Line graph of recovery in percent against time in minutes after neostigmine. The train-of-four ratio starts at zero, reaches about 50% at 3 minutes, 80% at 9 minutes and just over 90% at 15 minutes. The error bars are wide, from about 65 to 100% at 10 minutes.",
+      "caption": [
+        {
+          "text": "Neostigmine given "
+        },
+        {
+          "text": "too early",
+          "bold": true
+        },
+        {
+          "text": ", when only two twitches were back after rocuronium. Follow the open circles, the train-of-four ratio: on average it passes 90% only after about 14 minutes. Now look at the long upright bars, the spread between patients: at 10 minutes some are still near 65%."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Recovery after neostigmine given at the second twitch",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4891535/",
+        "licence": "agreement",
+        "credit": "Graph: Korean J Anesthesiol 2016;69(3):239-43, CC BY-NC, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      },
+      "longDescription": "Line graph of recovery in percent against time in minutes after neostigmine. The train-of-four ratio starts at zero, reaches about 50% at 3 minutes, 80% at 9 minutes and just over 90% at 15 minutes. The error bars are wide, from about 65 to 100% at 10 minutes."
     },
     {
       "type": "pearl",
@@ -245,32 +438,41 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-rv-neoq",
+      "questionId": "q-rv-neoq"
+    },
+    {
       "type": "text",
       "id": "b-rv-musc",
       "content": [
         {
-          "text": "The extra acetylcholine also reaches "
+          "text": "Why a partner drug?",
+          "bold": true
+        },
+        {
+          "text": " The extra acetylcholine does not stay at the muscle. It also reaches "
         },
         {
           "text": "muscarinic",
           "bold": true
         },
         {
-          "text": " receptors: slow pulse, wheeze, secretions, cramps. The anticholinergic partner stops this. Match the speeds: glycopyrrolate with neostigmine, atropine with quick edrophonium. A transplanted heart has no vagus, yet asystole after neostigmine has been reported, so be ready."
+          "text": " receptors in the heart, bronchi, glands and gut: slow pulse, wheeze, secretions, cramps. The anticholinergic partner stops this. Match the speeds: glycopyrrolate with neostigmine, atropine with quick edrophonium. A partner that is too slow lets the pulse drop first; one that is too quick leaves a fast pulse and then a slow one. A transplanted heart has no vagus, yet asystole after neostigmine has been reported, so be ready."
         }
       ]
     },
     {
       "type": "question",
-      "id": "b-q-rv-neoq",
-      "questionId": "q-rv-neoq"
+      "id": "b-q-rv-late",
+      "questionId": "q-rv-late"
     },
     {
       "type": "heading",
       "id": "h-rv-sug",
       "level": 1,
       "text": "Sugammadex: it takes the drug away",
-      "minutes": 6
+      "minutes": 9
     },
     {
       "type": "text",
@@ -291,14 +493,41 @@
           "bold": true
         },
         {
-          "text": ", one molecule for one. The free relaxant in plasma falls to nothing, more leaves the junction, and strength returns in about 2 to 3 minutes. It has no effect on cholinesterase, so it needs no anticholinergic. It does nothing for atracurium, cisatracurium or suxamethonium."
+          "text": ", one molecule for one. The free relaxant in plasma falls to nothing, so more leaves the junction to fill the gap and is swallowed too. Strength returns in about 2 to 3 minutes, and the pair leaves in the urine. It has no effect on cholinesterase, so it needs no anticholinergic. It does nothing for atracurium, cisatracurium or suxamethonium: their molecules do not fit the ring."
         }
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-rv-late",
-      "questionId": "q-rv-late"
+      "type": "image",
+      "id": "b-rv-f-ring",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "584ec867a73e80a5c46dcfaea92ad0ecd28f45c5ae12d6e69a4e996226831371",
+        "width": 1600,
+        "height": 878
+      },
+      "alt": "Chemical drawing. On the left, the rocuronium molecule in red above a hollow, bucket-shaped sugammadex molecule in black. An arrow leads to the right, where rocuronium lies inside the bucket and a charged arm of sugammadex holds its nitrogen.",
+      "caption": [
+        {
+          "text": "The red molecule is rocuronium, the hollow bucket is sugammadex. On the right the drug lies "
+        },
+        {
+          "text": "inside",
+          "bold": true
+        },
+        {
+          "text": " the ring, and the ring's negative arms hold its positive nitrogen. Shut in like this, it cannot reach the receptor. You need enough buckets for all the molecules, which is why the dose rises with the depth of the block."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Sugammadex enclosing a rocuronium molecule",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13620224/",
+        "licence": "cc-by-4.0",
+        "credit": "Drawing: Front Pharmacol 2026;17:1881882, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Chemical drawing. On the left, the rocuronium molecule in red above a hollow, bucket-shaped sugammadex molecule in black. An arrow leads to the right, where rocuronium lies inside the bucket and a charged arm of sugammadex holds its nitrogen."
     },
     {
       "type": "table",
@@ -308,7 +537,7 @@
       "columns": [
         "Depth when you give it",
         "Dose",
-        "Time to 0.9"
+        "Time to a ratio of 0.9"
       ],
       "rows": [
         {
@@ -346,6 +575,52 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-rv-f-sug",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "da1087497711f0182fbef78b9decc722b98bf70e0243f7ae4b6db53bdb44b3cb",
+        "width": 738,
+        "height": 507
+      },
+      "alt": "Line graph of recovery in percent against time in minutes after sugammadex. The train-of-four ratio rises from zero to nearly 90% at 1 minute and to over 100% at 2 minutes, then stays level. The first twitch rises more slowly to about 90% at 6 minutes.",
+      "caption": [
+        {
+          "text": "The same study and the same starting point, two twitches, but with "
+        },
+        {
+          "text": "sugammadex",
+          "bold": true
+        },
+        {
+          "text": ". The open circles pass 90% between the first and second minute, and the bars are short: nearly every patient is there by two minutes. Compare it with the neostigmine graph above."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Recovery after sugammadex given at the second twitch",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4891535/",
+        "licence": "agreement",
+        "credit": "Graph: Korean J Anesthesiol 2016;69(3):239-43, CC BY-NC, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      },
+      "longDescription": "Line graph of recovery in percent against time in minutes after sugammadex. The train-of-four ratio rises from zero to nearly 90% at 1 minute and to over 100% at 2 minutes, then stays level. The first twitch rises more slowly to about 90% at 6 minutes."
+    },
+    {
+      "type": "pearl",
+      "id": "b-rv-vial",
+      "content": [
+        {
+          "text": "How it is given.",
+          "bold": true
+        },
+        {
+          "text": " One vial of 200 mg is 2 mL (100 mg/mL). Give it as a single bolus over about 10 seconds into a running drip, look at the pulse and pressure for five minutes, and repeat the train-of-four. For 60 kg, 2 mg/kg is 120 mg, or 1.2 mL."
+        }
+      ]
+    },
+    {
       "type": "text",
       "id": "b-rv-sugside-lead",
       "content": [
@@ -379,7 +654,15 @@
         },
         {
           "id": "i-slow-pulse-rarely",
-          "text": "Slow pulse, rarely arrest: keep atropine at hand"
+          "text": [
+            {
+              "text": "Slow pulse",
+              "bold": true
+            },
+            {
+              "text": ", rarely arrest: keep atropine at hand"
+            }
+          ]
         },
         {
           "id": "i-hormonal-contraception-of",
@@ -395,11 +678,27 @@
         },
         {
           "id": "i-severe-kidney-failure",
-          "text": "Severe kidney failure (clearance under 30 mL/min): the label advises against it, though reports of use are reassuring"
+          "text": [
+            {
+              "text": "Severe kidney failure",
+              "bold": true
+            },
+            {
+              "text": " (clearance under 30 mL/min): the label advises against it, because the pair leaves by the kidney, though reports of use are reassuring"
+            }
+          ]
         },
         {
           "id": "i-to-paralyse-again",
-          "text": "To paralyse again within 24 hours, cisatracurium or atracurium is simplest. In an emergency, rocuronium 1.2 mg/kg works from 5 minutes after a dose of up to 4 mg/kg, but may take about 4 minutes to act. After 16 mg/kg wait 24 hours"
+          "text": [
+            {
+              "text": "To paralyse again within 24 hours",
+              "bold": true
+            },
+            {
+              "text": ", cisatracurium or atracurium is simplest, as they do not fit the ring. In an emergency, rocuronium 1.2 mg/kg works from 5 minutes after a dose of up to 4 mg/kg, but may take about 4 minutes to act. After 16 mg/kg wait 24 hours"
+            }
+          ]
         }
       ],
       "segments": [
@@ -407,6 +706,11 @@
         "practice",
         "pg"
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rv-choose",
+      "questionId": "q-rv-choose"
     },
     {
       "type": "text",
@@ -424,7 +728,7 @@
           "bold": true
         },
         {
-          "text": " rocuronium with sugammadex avoids neostigmine, which on top of daily pyridostigmine can cause cholinergic weakness. In old age and poor cardiac output sugammadex works more slowly, so measure before you trust it. Children get the same doses per kilogram; the US label starts at 2 years."
+          "text": " rocuronium with sugammadex avoids neostigmine, which on top of daily pyridostigmine can cause cholinergic weakness, a weakness from too much acetylcholine. In old age and poor cardiac output sugammadex works more slowly, so measure before you trust it. Children get the same doses per kilogram; the US label starts at 2 years."
         }
       ],
       "segments": [
@@ -446,6 +750,41 @@
         },
         {
           "text": " in the ward. Give the dose the monitor asks for, and check the ratio afterwards too."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rv-pill",
+      "questionId": "q-rv-pill"
+    },
+    {
+      "type": "heading",
+      "id": "h-rv-practice",
+      "level": 1,
+      "text": "Putting it together at the end of a case",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-rv-pract",
+      "content": [
+        {
+          "text": "The decision needs only two facts: "
+        },
+        {
+          "text": "which relaxant",
+          "bold": true
+        },
+        {
+          "text": " was used and "
+        },
+        {
+          "text": "how deep",
+          "bold": true
+        },
+        {
+          "text": " the block is now. Read the anaesthetic chart for the first and the monitor for the second."
         }
       ]
     },
@@ -507,23 +846,6 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-rv-choose",
-      "questionId": "q-rv-choose"
-    },
-    {
-      "type": "question",
-      "id": "b-q-rv-pill",
-      "questionId": "q-rv-pill"
-    },
-    {
-      "type": "heading",
-      "id": "h-rv-practice",
-      "level": 1,
-      "text": "Putting it together at the end of a case",
-      "minutes": 3
-    },
-    {
       "type": "text",
       "id": "b-rv-steps-lead",
       "content": [
@@ -540,15 +862,35 @@
       "items": [
         {
           "id": "i-start-the-monitor",
-          "text": "Start the monitor before the relaxant, not at the end"
+          "text": [
+            {
+              "text": "Start the monitor before the relaxant",
+              "bold": true
+            },
+            {
+              "text": ", not at the end, so that you have a baseline"
+            }
+          ]
         },
         {
           "id": "i-give-the-smallest",
-          "text": "Give the smallest top-up that surgery needs"
+          "text": "Give the smallest top-up that surgery needs, and none in the last half hour if you can"
         },
         {
-          "id": "i-reverse-by-depth",
-          "text": "Reverse by depth, not by habit"
+          "id": "i-as-the-skin",
+          "text": [
+            {
+              "text": "As the skin is being closed, check the train-of-four at the thumb. "
+            },
+            {
+              "text": "Reverse by depth, not by habit",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-keep-the-vapour",
+          "text": "Keep the vapour or propofol on. Reversing a patient who is still asleep is safe; waking one who is still paralysed is not"
         },
         {
           "id": "i-measure-0-9",
@@ -568,6 +910,31 @@
         {
           "id": "i-only-then-turn",
           "text": "Only then turn off the anaesthetic and wake the patient"
+        },
+        {
+          "id": "i-tell-the-recovery",
+          "text": [
+            {
+              "text": "Tell the recovery nurse which relaxant and which reversal you gave, when, and "
+            },
+            {
+              "text": "the last ratio",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rv-notreach",
+      "content": [
+        {
+          "text": "The ratio will not reach 0.9.",
+          "bold": true
+        },
+        {
+          "text": " Check the monitor first: electrodes, a cold hand, a trapped thumb. Then ask why the block is deep: a cold patient, acidosis, magnesium, a recent antibiotic such as gentamicin, a late top-up, kidney or liver failure, or a muscle disease nobody knew about. Keep the patient asleep and ventilated, and treat what you find."
         }
       ]
     },
@@ -576,6 +943,51 @@
       "id": "b-rv-mono",
       "title": "\"He is strong enough: tidal volume 500 mL\"",
       "content": "The diaphragm is the first muscle to come back. A normal tidal volume can be produced with most of the throat still weak. Breathing volume, oxygen saturation on the ventilator and hand grip are not tests for extubation."
+    },
+    {
+      "type": "text",
+      "id": "b-rv-weak-lead",
+      "content": [
+        {
+          "text": "A weak patient in recovery:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rv-weak",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-give-100-oxygen",
+          "text": "Give 100% oxygen, sit the patient up, lift the jaw, and call for help"
+        },
+        {
+          "id": "i-support-each-breath",
+          "text": [
+            {
+              "text": "Support each breath",
+              "bold": true
+            },
+            {
+              "text": " with a mask and bag. If the airway or breathing fails, give a sleep drug and put the tube back"
+            }
+          ]
+        },
+        {
+          "id": "i-talk-to-the",
+          "text": "Talk to the patient: they are awake and frightened. Do not give a sedative for the fear alone"
+        },
+        {
+          "id": "i-check-the-train",
+          "text": "Check the train-of-four. After rocuronium or vecuronium give sugammadex by depth. After atracurium give neostigmine only if four twitches are present and it has not been given in full"
+        },
+        {
+          "id": "i-think-also-of",
+          "text": "Think also of opioids, low glucose, low temperature and a stroke"
+        }
+      ]
     },
     {
       "type": "india",
@@ -630,6 +1042,10 @@
         {
           "id": "p-seven-days-of",
           "text": "Seven days of extra contraception after sugammadex."
+        },
+        {
+          "id": "p-weak-in-recovery",
+          "text": "Weak in recovery: support the breathing, measure, reverse. Do not sedate."
         },
         {
           "id": "p-measure-0-9",
@@ -1056,6 +1472,13 @@
       "front": "Which muscle recovers first and misleads you?",
       "back": "The diaphragm.",
       "sourceBlockId": "b-rv-mono",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-does-a",
+      "front": "What does a five-second head lift prove?",
+      "back": "Only that the patient is not very weak. The ratio may still be near 0.5.",
+      "sourceBlockId": "b-rv-bedside",
       "kind": "manual"
     }
   ]

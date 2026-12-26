@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 26
+        "minutes": 37
       },
       {
         "segment": "practice",
-        "minutes": 22
+        "minutes": 32
       },
       {
         "segment": "pg",
-        "minutes": 25
+        "minutes": 35
       },
       {
         "segment": "mbbs",
-        "minutes": 19
+        "minutes": 26
       }
     ],
     "aliases": [
@@ -49,8 +49,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T02:15:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:25:00+05:30"
   },
   "warmup": [
     "q-cx-adr",
@@ -66,6 +65,11 @@
     },
     {
       "type": "text",
+      "id": "b-cx-start",
+      "content": "Sooner or later a patient will collapse, close the airway or fail to wake while you are the only doctor at the head of the table. This note prepares you for those minutes. After reading you should be able to run the first minute of any crisis, treat anaphylaxis, laryngospasm and aspiration, prevent awareness and injuries from position, and work out why a patient does not wake. Read it before you need it, because there is no time to look things up."
+    },
+    {
+      "type": "text",
       "id": "b-cx-human",
       "content": [
         {
@@ -76,7 +80,7 @@
           "bold": true
         },
         {
-          "text": ": treating the first idea while the evidence points elsewhere. NAP7 found cardiac arrest in about 1 in 3,000 anaesthetics in the UK. Major bleeding (17%), slow heart rhythms (9%) and cardiac ischaemia (7%) led the causes."
+          "text": ": treating the first idea while the evidence points elsewhere. NAP7 (the seventh national audit of the UK anaesthetists, on cardiac arrest) found an arrest in about 1 in 3,000 anaesthetics. Major bleeding (17%), slow heart rhythms (9%) and cardiac ischaemia (7%) led the causes."
         }
       ]
     },
@@ -97,27 +101,75 @@
       "items": [
         {
           "id": "i-say-i-have",
-          "text": "Say \"I have a problem\" aloud. Stop the stimulus"
+          "text": [
+            {
+              "text": "Say \"I have a problem\" aloud",
+              "bold": true
+            },
+            {
+              "text": ", and ask the surgeon to stop. Nobody can help with a problem you keep to yourself"
+            }
+          ]
         },
         {
-          "id": "i-oxygen-100-and",
-          "text": "Oxygen: 100%, and look at the inspired reading"
+          "id": "i-oxygen-turn-it",
+          "text": [
+            {
+              "text": "Oxygen",
+              "bold": true
+            },
+            {
+              "text": ": turn it to 100%, and look at the reading of oxygen going in, to be sure that oxygen is what comes out"
+            }
+          ]
         },
         {
-          "id": "i-trace-is-there",
-          "text": "Trace: is there carbon dioxide?"
+          "id": "i-carbon-dioxide-trace",
+          "text": [
+            {
+              "text": "Carbon dioxide trace",
+              "bold": true
+            },
+            {
+              "text": ": is it there? No trace means no breathing, a wrong tube or no circulation"
+            }
+          ]
         },
         {
           "id": "i-hand-on-the",
-          "text": "Hand on the bag: is the chest easy to inflate?"
+          "text": [
+            {
+              "text": "Hand on the bag",
+              "bold": true
+            },
+            {
+              "text": ": is the chest easy to inflate? Stiff means a problem in circuit, tube or lungs"
+            }
+          ]
         },
         {
-          "id": "i-pulse-pressure-colour",
-          "text": "Pulse, pressure, colour, heart rhythm"
+          "id": "i-circulation-feel-a",
+          "text": [
+            {
+              "text": "Circulation",
+              "bold": true
+            },
+            {
+              "text": ": feel a pulse, repeat the pressure, look at the colour and the heart rhythm"
+            }
+          ]
         },
         {
           "id": "i-call-for-help",
-          "text": "Call for help early, and give someone the checklist to read out"
+          "text": [
+            {
+              "text": "Call for help early",
+              "bold": true
+            },
+            {
+              "text": ", and give someone the checklist (the Quick Reference Handbook) to read out. Under stress we forget steps we know well"
+            }
+          ]
         }
       ]
     },
@@ -146,10 +198,30 @@
     },
     {
       "type": "text",
+      "id": "b-cx-anawhy",
+      "content": [
+        {
+          "text": "Anaphylaxis",
+          "bold": true
+        },
+        {
+          "text": " is a sudden, severe allergic reaction. Mast cells in the tissues release histamine and other substances all at once. The vessels open, fluid leaks out of them within minutes, and the airways tighten. The heart is left with too little blood to pump. "
+        },
+        {
+          "text": "Adrenaline answers all of it",
+          "bold": true
+        },
+        {
+          "text": ": it narrows the vessels, opens the airways, strengthens the heart and stops the mast cells from releasing more. That is why it comes first and nothing replaces it."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-cx-anasign",
       "content": [
         {
-          "text": "In NAP6 the first sign was most often "
+          "text": "Under anaesthesia it looks different from the ward. In NAP6 (the UK audit of anaphylaxis during anaesthesia, 2018) the first sign was most often "
         },
         {
           "text": "low blood pressure",
@@ -159,6 +231,51 @@
           "text": " (46%), then bronchospasm (18%), and every patient became hypotensive at some stage. A rash is often absent or under the drapes. The commonest causes were antibiotics (co-amoxiclav and teicoplanin), muscle relaxants, chlorhexidine and blue dye. It starts within minutes of an antibiotic or relaxant, but later with chlorhexidine or dye. So a pressure that falls hard after a drug, and does not answer to repeated phenylephrine or ephedrine, is anaphylaxis until shown otherwise."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-cx-anapic",
+      "kind": "photo",
+      "asset": {
+        "sha256": "eef689278fce32e5708018086d5a53460783cc59006a188cd7d5f5a462a2622c",
+        "width": 1600,
+        "height": 550
+      },
+      "alt": "Three videolaryngoscope views of the same larynx, each with the breathing tube. In A the tissue round the glottis is pale, wet and swollen, with arrows on it. In B there is less swelling. In C the epiglottis and the vocal cords have normal, sharp edges.",
+      "caption": [
+        {
+          "text": "Swelling of the larynx in anaphylaxis at induction. "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": ", day 0: swollen folds (arrows) nearly hide the opening, G. "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": ", day 1: less. "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": ": normal again, with clear vocal cords. This is why the tube goes in early, and why it stays until the swelling has gone."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Laryngeal swelling in anaphylaxis, over time",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13818786/",
+        "licence": "cc-by-4.0",
+        "credit": "Videolaryngoscopy: Cureus 2026;18(10):e118887, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "text",
@@ -187,13 +304,13 @@
               "bold": true
             },
             {
-              "text": " (0.5 mL of 1 in 10,000). Repeat every minute or two. No vein: 500 micrograms IM"
+              "text": " (0.5 mL of 1 in 10,000). Repeat every minute or two until the pressure holds. No vein: 500 micrograms into the muscle of the outer thigh"
             }
           ]
         },
         {
           "id": "i-fluid-fast-500",
-          "text": "Fluid fast: 500 mL to 1 L, repeat. Several litres may be needed"
+          "text": "Fluid fast: 500 mL to 1 L, repeat. Several litres may be needed, because the vessels leak"
         },
         {
           "id": "i-100-oxygen-legs",
@@ -201,7 +318,7 @@
         },
         {
           "id": "i-after-three-doses",
-          "text": "After three doses start an adrenaline infusion. Still low: add noradrenaline or vasopressin. On a beta blocker: glucagon 1 mg"
+          "text": "After three doses start an adrenaline infusion. Still low: add noradrenaline or vasopressin. In a patient on a beta blocker adrenaline may fail: give glucagon 1 mg"
         },
         {
           "id": "i-systolic-pressure-below",
@@ -219,8 +336,19 @@
           ]
         },
         {
-          "id": "i-tryptase-as-soon",
-          "text": "Tryptase as soon as stable, at 1 to 2 hours, and after 24 hours"
+          "id": "i-blood-for-tryptase",
+          "text": [
+            {
+              "text": "Blood for "
+            },
+            {
+              "text": "tryptase",
+              "bold": true
+            },
+            {
+              "text": " (an enzyme that mast cells release) as soon as stable, at 1 to 2 hours, and after 24 hours. A rise that falls back proves the reaction afterwards. It never guides the treatment"
+            }
+          ]
         }
       ]
     },
@@ -278,7 +406,7 @@
           "bold": true
         },
         {
-          "text": ": the cords close by reflex, usually in a child, in light anaesthesia, with blood or saliva on the larynx. You see a tug at the neck and a chest that moves the wrong way. First comes a crowing noise, then silence. Silence is worse."
+          "text": " is a protective reflex that has gone too far. Something touches the larynx, and the vocal cords slam shut and stay shut. It happens usually in a child, in light anaesthesia, with blood or saliva on the larynx. You see a tug at the notch above the breastbone, and a chest that sinks while the belly rises. First comes a crowing noise, then silence. Silence is worse."
         }
       ]
     },
@@ -302,8 +430,8 @@
           "text": "Stop the stimulus, clear the pharynx, 100% oxygen"
         },
         {
-          "id": "i-jaw-thrust-hard",
-          "text": "Jaw thrust hard behind the ears, with continuous positive pressure by mask"
+          "id": "i-jaw-thrust-press",
+          "text": "Jaw thrust: press hard with both middle fingers in the hollow behind the ear lobes and pull the jaw forward, with continuous positive pressure by a tight mask"
         },
         {
           "id": "i-propofol-0-5",
@@ -331,54 +459,92 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-cx-highwhy",
+      "content": [
+        {
+          "text": "When the chest is hard to inflate",
+          "bold": true
+        },
+        {
+          "text": ", the block is somewhere between the machine and the air sacs. Walk along that line from the outside in. Two quick moves, a bag and a suction catheter, tell you in twenty seconds whether the fault lies in the machine, the tube or the patient."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-cx-highp",
       "caption": "The chest is hard to inflate: is it the machine, the tube or the lungs?",
       "rowHeaders": true,
       "columns": [
-        "Look",
-        "Cause",
-        "Act"
+        "Do this",
+        "What you find",
+        "What it means, and what to do"
       ],
       "rows": [
         {
-          "id": "r-disconnect-the-machine",
+          "id": "r-take-the-machine",
           "cells": [
-            "Disconnect the machine and use a bag",
-            "Now easy: the machine or circuit",
-            "Carry on with the bag"
+            [
+              {
+                "text": "Take the machine off and squeeze a self-inflating bag",
+                "bold": true
+              }
+            ],
+            "It is now easy",
+            "The fault is in the machine or the circuit. Carry on with the bag, and keep the patient asleep with a drug into the vein"
           ]
         },
         {
           "id": "r-pass-a-suction",
           "cells": [
-            "Pass a suction catheter down the tube",
-            "It will not pass: kink, bite, plug, cuff",
-            "Straighten or change the tube"
+            [
+              {
+                "text": "Pass a suction catheter down the tube",
+                "bold": true
+              }
+            ],
+            "It will not pass",
+            "The tube is kinked, bitten, plugged with mucus, or blocked by its own cuff. Straighten it, clear it, or change it"
           ]
         },
         {
-          "id": "r-depth-at-the",
+          "id": "r-read-the-depth",
           "cells": [
-            "Depth at the teeth",
-            "Too deep: right main bronchus",
-            "Pull back"
+            [
+              {
+                "text": "Read the depth at the teeth",
+                "bold": true
+              }
+            ],
+            "It is deeper than you left it, and the left side is quiet",
+            "The tube is in the right main bronchus. Let the cuff down and pull it back"
           ]
         },
         {
-          "id": "r-both-sides-wheeze",
+          "id": "r-listen-to-both",
           "cells": [
-            "Both sides wheeze",
-            "Asthma, light anaesthesia, anaphylaxis, aspiration",
-            "Deepen, salbutamol 250 micrograms slow IV or by nebuliser, magnesium 2 g over 20 minutes, small doses of adrenaline"
+            [
+              {
+                "text": "Listen to both sides",
+                "bold": true
+              }
+            ],
+            "Wheeze on both sides",
+            "Asthma, light anaesthesia, anaphylaxis or aspiration. Deepen the anaesthetic; salbutamol 250 micrograms slowly IV or by nebuliser; magnesium 2 g over 20 minutes; small doses of adrenaline"
           ]
         },
         {
-          "id": "r-one-side-silent",
+          "id": "r-listen-and-look",
           "cells": [
-            "One side silent, pressure falling",
-            "Tension pneumothorax",
-            "Decompress now"
+            [
+              {
+                "text": "Listen, and look at the pressure",
+                "bold": true
+              }
+            ],
+            "One side silent, and the pressure falling",
+            "Tension pneumothorax: air trapped round the lung presses on the heart. Let it out now, without waiting for a film"
           ]
         }
       ]
@@ -392,7 +558,7 @@
           "bold": true
         },
         {
-          "text": " happens at induction or at waking, in people with full stomachs, bowel obstruction, late pregnancy, or a poor airway plan. If you see vomit: head down and to the side, suction "
+          "text": " (stomach contents in the lungs) happens at induction or at waking, in people with full stomachs, bowel obstruction or late pregnancy, or after a poor airway plan. If you see vomit: head down and to the side, suction "
         },
         {
           "text": "before",
@@ -402,11 +568,11 @@
           "text": " the first breath of positive pressure, then a tube, and suction down the tube. Bronchoscopy only for solid pieces. "
         },
         {
-          "text": "No routine steroid or antibiotic, and no lavage.",
+          "text": "No routine steroid or antibiotic, and no lavage",
           "bold": true
         },
         {
-          "text": " If the patient is well after 2 hours with normal saturation and a clear chest film, serious harm is unlikely."
+          "text": " (washing out), because the injury is a chemical burn. If the patient is well after 2 hours with normal saturation and a clear chest film, serious harm is unlikely."
         }
       ]
     },
@@ -420,18 +586,18 @@
       "id": "b-cx-gas",
       "content": [
         {
-          "text": "Gas embolism.",
+          "text": "Gas embolism",
           "bold": true
         },
         {
-          "text": " Air enters open veins when the wound is above the heart (sitting craniotomy, neck surgery), and carbon dioxide can enter at laparoscopy. End-tidal carbon dioxide "
+          "text": " means a bubble of gas in the veins that travels to the heart and blocks the way to the lungs. Air enters open veins when the wound is above the heart (sitting craniotomy, neck surgery), and carbon dioxide can enter at laparoscopy. End-tidal carbon dioxide "
         },
         {
           "text": "falls suddenly",
           "bold": true
         },
         {
-          "text": ", then the pressure. Stop the gas or flood the wound with saline, lower the wound below the heart, give 100% oxygen and stop nitrous oxide, and aspirate a central line if one is in. Left side and head down may help if it does not delay CPR."
+          "text": ", because blood no longer reaches the lungs, and then the pressure falls. Stop the gas or flood the wound with saline, lower the wound below the heart, give 100% oxygen and stop nitrous oxide, and aspirate a central line if one is in. Left side and head down may help if it does not delay CPR."
         }
       ]
     },
@@ -449,10 +615,23 @@
     },
     {
       "type": "text",
+      "id": "b-cx-awarewhy",
+      "content": [
+        {
+          "text": "Accidental awareness",
+          "bold": true
+        },
+        {
+          "text": " means that a patient was conscious during a general anaesthetic and remembers it. The sleep drug did not reach the brain in time or in sufficient amount, while a relaxant kept the body still. A patient who is not paralysed moves, and you notice. A paralysed one cannot tell you."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-cx-awaret",
       "content": [
         {
-          "text": "NAP5 counted reports of awareness in about "
+          "text": "NAP5, the UK audit of awareness (2014), counted reports of awareness in about "
         },
         {
           "text": "1 in 19,000",
@@ -486,35 +665,71 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-vapour-keep-the",
+          "id": "i-with-a-vapour",
           "text": [
             {
-              "text": "Vapour: keep the end-tidal level above "
+              "text": "With a vapour",
+              "bold": true
+            },
+            {
+              "text": ": keep the end-tidal level above "
             },
             {
               "text": "0.7 MAC",
               "bold": true
             },
             {
-              "text": ", age-adjusted, with the low alarm on"
+              "text": ", corrected for age, with the low alarm on. MAC is the level at which half of patients do not move to a cut"
             }
           ]
         },
         {
-          "id": "i-intravenous-anaesthesia-with",
-          "text": "Intravenous anaesthesia with a relaxant: use processed EEG, and see the cannula at all times"
+          "id": "i-with-a-propofol",
+          "text": [
+            {
+              "text": "With a propofol infusion and a relaxant",
+              "bold": true
+            },
+            {
+              "text": " there is no end-tidal number to protect you. Use processed EEG (a sensor on the forehead that estimates the depth of sleep), and keep the cannula where you can see it: a drip that has come out gives no sleep"
+            }
+          ]
         },
         {
           "id": "i-after-induction-start",
-          "text": "After induction, start the maintenance before you move the patient"
+          "text": [
+            {
+              "text": "After induction",
+              "bold": true
+            },
+            {
+              "text": ", start the vapour or infusion before you move the patient or go on to the next task"
+            }
+          ]
         },
         {
-          "id": "i-high-risk-emergency",
-          "text": "High risk: emergency, caesarean, bleeding, heart surgery, obesity, a difficult airway that takes time, past awareness"
+          "id": "i-know-who-is",
+          "text": [
+            {
+              "text": "Know who is at high risk",
+              "bold": true
+            },
+            {
+              "text": ": emergency surgery, caesarean, bleeding, heart surgery, obesity, a difficult airway that takes time, and past awareness"
+            }
+          ]
         },
         {
-          "id": "i-no-relaxant-unless",
-          "text": "No relaxant unless surgery needs it, and full reversal before waking"
+          "id": "i-give-no-relaxant",
+          "text": [
+            {
+              "text": "Give no relaxant unless surgery needs it",
+              "bold": true
+            },
+            {
+              "text": ", and reverse it fully before waking"
+            }
+          ]
         }
       ]
     },
@@ -547,6 +762,26 @@
       "minutes": 6
     },
     {
+      "type": "text",
+      "id": "b-cx-poswhy",
+      "content": [
+        {
+          "text": "A sleeping patient cannot shift when something hurts. A nerve that is "
+        },
+        {
+          "text": "pressed or stretched",
+          "bold": true
+        },
+        {
+          "text": " for hours loses its blood supply, and the eye loses its blink. So you must do for the patient what they would do for themselves. A useful test: "
+        },
+        {
+          "text": "would I lie like this for three hours?",
+          "bold": true
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-cx-nerve",
       "caption": "Common injuries and their prevention",
@@ -554,74 +789,194 @@
       "columns": [
         "Injury",
         "How it happens",
-        "Prevent"
+        "How to prevent it"
       ],
       "rows": [
         {
-          "id": "r-ulnar-nerve",
+          "id": "r-ulnar-nerve-little",
           "cells": [
-            "Ulnar nerve",
-            "Elbow on a hard edge; often no cause found",
-            "Pad the elbow, palm up"
+            [
+              {
+                "text": "Ulnar nerve",
+                "bold": true
+              },
+              {
+                "text": " (little finger numb, weak grip)"
+              }
+            ],
+            "The elbow rests on a hard edge; often no cause is found",
+            "Pad the elbow and turn the palm up, which lifts the nerve off the table"
           ]
         },
         {
-          "id": "r-brachial-plexus",
+          "id": "r-brachial-plexus-weak",
           "cells": [
-            "Brachial plexus",
-            "Arm out beyond 90 degrees, head turned away",
-            "Under 90 degrees, head in the middle"
+            [
+              {
+                "text": "Brachial plexus",
+                "bold": true
+              },
+              {
+                "text": " (weak shoulder or arm)"
+              }
+            ],
+            "Arm out beyond 90 degrees with the head turned away: the nerves are stretched",
+            "Keep the arm under 90 degrees and the head in the middle"
           ]
         },
         {
-          "id": "r-common-peroneal-foot",
+          "id": "r-common-peroneal-nerve",
           "cells": [
-            "Common peroneal: foot drop",
-            "Leg support pressing on the neck of the fibula",
-            "Pad the outer knee"
+            [
+              {
+                "text": "Common peroneal nerve",
+                "bold": true
+              },
+              {
+                "text": " (foot drop)"
+              }
+            ],
+            "A leg support presses on the neck of the fibula, where the nerve lies just under the skin",
+            "Pad the outer side of the knee"
           ]
         },
         {
           "id": "r-sciatic-and-femoral",
           "cells": [
-            "Sciatic and femoral",
-            "Extreme hip bend or spread in lithotomy",
-            "Move both legs together, limit the time"
+            [
+              {
+                "text": "Sciatic and femoral nerves",
+                "bold": true
+              }
+            ],
+            "Extreme bending or spreading of the hips in lithotomy (on the back with the legs up in supports)",
+            "Move both legs together, and limit the time"
           ]
         },
         {
           "id": "r-calf-compartment-syndrome",
           "cells": [
-            "Calf compartment syndrome",
-            "Legs up for over 4 hours, low pressure",
+            [
+              {
+                "text": "Calf compartment syndrome",
+                "bold": true
+              },
+              {
+                "text": " (swelling inside a tight muscle sheath)"
+              }
+            ],
+            "Legs up for over 4 hours, or low blood pressure",
             "Lower the legs every 2 hours"
           ]
         },
         {
-          "id": "r-cornea",
+          "id": "r-cornea-the-clear",
           "cells": [
-            "Cornea",
-            "Lids open under the drapes; the commonest eye injury",
-            "Tape the lids at once after induction"
+            [
+              {
+                "text": "Cornea",
+                "bold": true
+              },
+              {
+                "text": " (the clear front of the eye)"
+              }
+            ],
+            "The lids stay open under the drapes, and the surface dries or is scratched. This is the commonest eye injury",
+            "Tape the lids shut at once after induction"
           ]
         },
         {
-          "id": "r-blindness-after-prone",
+          "id": "r-blindness-after-spine",
           "cells": [
-            "Blindness after prone spine surgery",
-            "Poor flow to the optic nerve: long, bloody, head low",
-            "Head level with the heart, avoid low pressure and anaemia, no pressure on the eye"
+            [
+              {
+                "text": "Blindness after spine surgery lying face down",
+                "bold": true
+              },
+              {
+                "text": " (prone)"
+              }
+            ],
+            "Poor blood flow to the optic nerve in long, bloody surgery with the head low",
+            "Head level with the heart, no pressure on the eye, and avoid low blood pressure and anaemia"
           ]
         },
         {
           "id": "r-teeth",
           "cells": [
-            "Teeth",
-            "Laryngoscopy, biting on waking",
-            "Look, warn, record; soft bite block"
+            [
+              {
+                "text": "Teeth",
+                "bold": true
+              }
+            ],
+            "Laryngoscopy, or biting on waking",
+            "Look, warn the patient, write it down, and use a soft bite block"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-cx-peropic",
+      "kind": "photo",
+      "asset": {
+        "sha256": "bb71a9aa63f0a3fdd07ef84ad2df5ae7f9193e0d281d8235d8739a05b9f79003",
+        "width": 750,
+        "height": 483
+      },
+      "alt": "Surgical view of the outer side of a right knee. Forceps lift a pale, flat cord, marked 3, that winds round the bony head of the fibula, marked 4.",
+      "caption": [
+        {
+          "text": "The common peroneal nerve (3) at the head of the fibula (4), opened at surgery for another cause. See how "
+        },
+        {
+          "text": "it winds round the bone with only skin and fat over it",
+          "bold": true
+        },
+        {
+          "text": ". A leg support that presses here gives foot drop."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "The common peroneal nerve at the neck of the fibula",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13333204/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2026;18(6):e110319, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "image",
+      "id": "b-cx-eyepic",
+      "kind": "photo",
+      "asset": {
+        "sha256": "35a1478d7dfadc588933ce45c08f87458fdf5d93fec53f5fd0a286663ca2f1ea",
+        "width": 750,
+        "height": 734
+      },
+      "alt": "An eye under blue light after a drop of dye. A bright green patch lies on the lower part of the clear surface of the eye.",
+      "caption": [
+        {
+          "text": "A corneal abrasion after a general anaesthetic. The dye fluorescein glows "
+        },
+        {
+          "text": "green where the surface has been lost",
+          "bold": true
+        },
+        {
+          "text": ". The patient wakes with a painful, watering, red eye. It heals in days, but ask an eye doctor to see it."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Corneal abrasion after general anaesthesia",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11578649/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2024;16(10):e72061, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "pearl",
@@ -646,7 +1001,7 @@
       "nodes": [
         {
           "id": "n-a",
-          "text": "Breathing, oxygen, circulation and carbon dioxide all right? Vapour and pumps really off?",
+          "text": "Are breathing, oxygen, circulation and carbon dioxide all right? Are vapour and pumps really off?",
           "branches": [
             {
               "label": "No",
@@ -674,7 +1029,7 @@
         },
         {
           "id": "n-g",
-          "text": "Glucose, temperature, sodium, blood gas: anything wrong?",
+          "text": "Check glucose, temperature, sodium and a blood gas. Is anything wrong?",
           "branches": [
             {
               "label": "Yes",
@@ -725,11 +1080,11 @@
       "id": "b-cx-fire",
       "content": [
         {
-          "text": "Fire",
+          "text": "Fire in theatre",
           "bold": true
         },
         {
-          "text": " needs three things: oxygen, a spark (diathermy, laser) and fuel (tube, swab, wet alcohol skin wash). Keep oxygen below 30% when a spark is used near the airway, and let the skin wash dry. If the tube burns: stop the gas flow and take the tube out at once, pour in saline, then ventilate by mask and look down with a bronchoscope."
+          "text": " needs three things: oxygen, a spark (diathermy, laser) and fuel (tube, swab, wet alcohol skin wash). Keep oxygen below 30% when a spark is used near the airway, and let the skin wash dry. If the tube burns: stop the gas flow and take the tube out at once, pour in saline, then ventilate by mask and look down with a bronchoscope for burns and burnt pieces."
         }
       ]
     },
@@ -1207,6 +1562,13 @@
     }
   ],
   "cards": [
+    {
+      "id": "c-why-does-adrenaline",
+      "front": "Why does adrenaline come first in anaphylaxis?",
+      "back": "It narrows leaking vessels, opens the airways, strengthens the heart and stops mast cells from releasing more.",
+      "sourceBlockId": "b-cx-anawhy",
+      "kind": "manual"
+    },
     {
       "id": "c-how-often-did",
       "front": "How often did cardiac arrest occur in NAP7?",

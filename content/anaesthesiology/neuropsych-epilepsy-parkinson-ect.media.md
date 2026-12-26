@@ -1,11 +1,19 @@
 # Media plan: Epilepsy, Parkinson's, stroke, psychiatric drugs and ECT (Morgan & Mikhail 7e, chapter 28)
 
-- `h-np-epi`: none.
+- `h-np-epi`: none. No open EEG good enough for a beginner was found.
 - `h-np-pd`: none. Safe and unsafe drugs are a table.
 - `h-np-psy`: none. The hot, stiff patient is a table.
-- `h-np-ect`: none. Confusion after surgery is an algorithm.
+- `h-np-ect`: heart rate curves in five patients during ECT.
 
-No picture was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| ect-heart-rate-curves | https://pmc-oa-opendata.s3.amazonaws.com/PMC3695879.1/1744-859X-12-19-1.jpg | Heart rate curves during electroconvulsive therapy (Figure 1) | Trace: Ann Gen Psychiatry 2013;12:19, CC BY 4.0, via PMC | 50b86416995d1cb1658a27b10dd65666d6f58550bcf8373ccc1ef309a238c4b0 |
+
+## Drawings wanted
+
+- After `np-ectdo`: patient set up for ECT. Labels: electrodes on both temples, bite block, EEG leads, cuff blown up on one ankle, drip in the arm, bag and mask.
 
 ## Coverage map
 
@@ -15,9 +23,15 @@ No picture was placed.
 - ECT, the law in India, confusion after surgery -> `h-np-ect`
 - Syringomyelia, autonomic failure -> left out: rare
 - Active lesson -> left out: the algorithm carries the decision
+- Added 26 Dec 2026: introduction, what to ask in epilepsy, first minutes of a fit, planning the Parkinson day, why psychiatric drugs go on, how to look for clonus, ECT step by step with the isolated foot and the bite block -> all sections
 
 ## Verify
 
+- Second writing pass, 26 Dec 2026 (depth and pictures; not yet reviewed):
+  - Confirmed: vagal phase of 10 to 15 seconds, then the sympathetic phase (PMC9361056, 2022; PMC5444214, 2017).
+  - Confirmed: cuff on the lower leg before suxamethonium to time the fit, bite block after the fasciculations (PMC7428102, 2020).
+  - Confirmed: the jaw muscles are stimulated directly by the current (PMC4444586, 2015; PMC13523428, 2026).
+  - No dose, limit or answer key was changed.
 - Review, 26 Dec 2026 (second agent, not the writer).
 - Confirmed by reading: stroke or TIA, delay 3 months or more, class 2a (AHA and ACC 2024); Mental Healthcare Act 2017, sections 94(3) and 95 (bare act text); Parkinson's disease (Centre for Perioperative Care, October 2026: 30 minutes, one dose or 4 hours, antiemetics, apomorphine with ondansetron, MAO-B inhibitors); ECT doses and fit length (Indian Psychiatric Society 2023, PMC10096214).
 - Confirmed: lithium 72 h before major surgery, MAO inhibitor go on or 10 to 14 days (SPAQI 2022, summary; PMC11704528); second drugs for status and their maximum (PMC6982635, PMC7576920); midazolam 10 mg IM, lorazepam 4 mg (PMC13394038); cyproheptadine 12 mg then 2 mg every 2 h (PMC13552625); vital capacity 20 mL/kg (PMC12092332); buprenorphine goes on (PMC13461782).

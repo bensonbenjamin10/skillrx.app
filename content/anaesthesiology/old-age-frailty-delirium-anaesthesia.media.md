@@ -2,9 +2,13 @@
 
 - `h-ol-body`: none.
 - `h-ol-frail`: none. The frailty scale pictures are under copyright.
-- `h-ol-del`: none.
+- `h-ol-del`: EEG strips from light to burst suppression (`b-ol-eegpic`).
 
-No picture was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+|---|---|---|---|---|
+| eeg-anaesthesia-stages-burst-suppression | https://pmc-oa-opendata.s3.amazonaws.com/PMC10557275.1/12871_2023_2297_Fig1_HTML.jpg | EEG strips: light, surgical and too deep anaesthesia | Trace: BMC Anesthesiol 2023;23:337, CC BY 4.0, via PMC | c33bda3d6c0b8a240ea9f2fa06a65a87b5ee62de3865a08932a3ddaac2fd6d71 |
 
 ## Coverage map
 
@@ -13,6 +17,7 @@ No picture was placed.
 - Delirium, memory trouble, spinal or general, resuscitation orders -> `h-ol-del`
 - Hip fracture -> bone surgery note
 - Active lesson -> left out: the algorithm carries the decision
+- Added: reserve explained, gentle induction step by step, what frailty is, Mini-Cog, 4AT with its points, PINCH ME spelt out, why the ward resuscitation order does not fit theatre -> all sections
 
 ## Verify
 
@@ -25,3 +30,7 @@ No picture was placed.
   - Confirmed: Delirium 15 to 25%, half after hip fracture. PMC5706782: 15 to 25% after major elective surgery, 50% after hip fracture repair.
   - Corrected: Prevention works in a third. Cochrane 2021, PMC8623130: 10.5 against 18.4%, risk ratio 0.57; PMC4872181: 40% preventable. Change: heading now says about four in ten cases can be avoided.
   - Confirmed: Quetiapine small dose in Parkinson disease. Parkinson's Foundation, Safe and contraindicated medications (2026): consider quetiapine, avoid haloperidol; PMC5706782: 12.5 to 25 mg, with caution in parkinsonism.
+- Deepened for beginners, 26 Dec 2026 (new facts):
+  - Confirmed: 4AT items and points (PMC10976736, PMC7435102; 4 or more, PMC13025903).
+  - Confirmed: the EEG strips come from a trial in patients of 60 and over that kept propofol at levels C to D (PMC10557275). The paper gives no legend for each letter; the wording for D and E is read from the traces.
+  - Standard teaching, no source opened: Mini-Cog steps, fourfold rise of heart output in the young.

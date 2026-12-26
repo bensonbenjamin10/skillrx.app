@@ -6,23 +6,23 @@
     "title": "The pregnant patient: general anaesthesia, bleeding, pre-eclampsia and surgery",
     "chapter": 41,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 27
+        "minutes": 50
       },
       {
         "segment": "practice",
-        "minutes": 23
+        "minutes": 43
       },
       {
         "segment": "pg",
-        "minutes": 26
+        "minutes": 48
       },
       {
         "segment": "mbbs",
-        "minutes": 17
+        "minutes": 32
       }
     ],
     "alsoCovers": [
@@ -59,8 +59,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T11:15:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:32:00+05:30"
   },
   "warmup": [
     "q-ob-failq",
@@ -72,54 +71,72 @@
       "id": "h-ob-phys",
       "level": 1,
       "text": "What pregnancy changes",
-      "minutes": 6
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ob-start",
+      "content": "A pregnant woman brings two patients and a body that works differently. You will meet her on your first nights on call: a caesarean that cannot wait, a uterus that bleeds, a pressure of 180, an appendix at 24 weeks. After this note you should be able to say what has changed in her, give a general anaesthetic for a caesarean with a plan for a failed tube, start treating a haemorrhage, and lead the first five minutes of a cardiac arrest."
     },
     {
       "type": "pearl",
       "id": "b-ob-see",
-      "content": "Labour epidurals, the spinal for caesarean and its low pressure are in the Obstetrics note on labour pain relief and anaesthesia. This one is about the rest."
+      "content": "Labour epidurals, the spinal for caesarean and the low pressure that follows it are in the Obstetrics note on labour pain relief and anaesthesia. This note is about everything else."
+    },
+    {
+      "type": "text",
+      "id": "b-ob-whychange",
+      "content": [
+        {
+          "text": "Why her body changes.",
+          "bold": true
+        },
+        {
+          "text": " The placenta makes progesterone, which drives breathing and relaxes smooth muscle: blood vessels, bronchi and the valve above the stomach. The uterus takes about a tenth of the heart's output, so heart and blood volume must grow. It also pushes the diaphragm up and lies on the great veins. Almost every rule below follows from these three facts."
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-ob-change",
-      "caption": "What changes by term, and what it does to you",
+      "caption": "What changes by term, and what it means for you",
       "rowHeaders": true,
       "columns": [
-        "Change",
-        "By",
-        "So"
+        "What changes",
+        "By how much",
+        "What you do about it"
       ],
       "rows": [
         {
           "id": "r-oxygen-use",
           "cells": [
             "Oxygen use",
-            "Up about 20%, more in labour",
-            "Saturation falls within 2 to 3 minutes of apnoea"
+            "Up about 20%, and more in labour",
+            "Her oxygen store is used up sooner: saturation falls within 2 to 3 minutes once she stops breathing"
           ]
         },
         {
-          "id": "r-lung-reserve-frc",
+          "id": "r-lung-reserve-functional",
           "cells": [
-            "Lung reserve (FRC)",
-            "Down 20%, more when flat",
-            "Head up 20 to 30 degrees, full pre-oxygenation"
+            "Lung reserve: functional residual capacity (FRC), the air left after a quiet breath out",
+            "Down 20%, and more when she lies flat",
+            "Raise the head 20 to 30 degrees, and pre-oxygenate until the expired oxygen is 0.9"
           ]
         },
         {
-          "id": "r-breathing",
+          "id": "r-breathing-minute-ventilation",
           "cells": [
-            "Breathing",
+            "Breathing: minute ventilation",
             [
               {
-                "text": "Up 45%; "
+                "text": "Up 45%, so the "
               },
               {
-                "text": "normal PaCO₂ 28 to 32 mmHg",
+                "text": "normal PaCO₂ is 28 to 32 mmHg",
                 "bold": true
               }
             ],
-            "A value of 40 is a tired woman"
+            "A PaCO₂ of 40 is not normal. It means that she is tiring"
           ]
         },
         {
@@ -128,70 +145,140 @@
             "Heart output",
             [
               {
-                "text": "Up 30 to 50%; highest just "
+                "text": "Up 30 to 50%. It is highest "
               },
               {
-                "text": "after birth",
+                "text": "just after birth",
                 "bold": true
+              },
+              {
+                "text": ", when the uterus squeezes its blood back"
               }
             ],
-            "Weak hearts fail on day 0 and 1"
+            "A weak heart or a tight valve fails on the day of birth or the day after"
           ]
         },
         {
           "id": "r-blood-volume",
           "cells": [
             "Blood volume",
-            "Up 45%, red cells 25%",
-            "Hides 1 to 1.5 L of loss"
+            "Up 45%, but red cells only 25%, so the haemoglobin falls",
+            "She can lose 1 to 1.5 L before pulse and pressure change"
           ]
         },
         {
           "id": "r-stomach",
           "cells": [
             "Stomach",
-            "Loose valve above it",
-            "Many treat her as full from about 20 weeks; always in labour"
+            "The valve above it is loose and the uterus pushes on it",
+            "Treat her as having a full stomach from about 20 weeks (units differ), and always in labour"
           ]
         },
         {
           "id": "r-airway",
           "cells": [
             "Airway",
-            "Swollen, bleeds easily",
-            "Tube 6.5 to 7; nothing through the nose"
+            "The lining is swollen and bleeds easily, and the breasts are in the way",
+            "Use a smaller tube, 6.5 to 7, and put nothing through the nose"
           ]
         },
         {
           "id": "r-clotting",
           "cells": [
             "Clotting",
-            "Fibrinogen 4 to 6 g/L",
+            "Fibrinogen rises to 4 to 6 g/L, so she clots easily",
             [
               {
-                "text": "Under 2 predicts severe bleeding",
+                "text": "A \"normal\" 2.5 is low for her. "
+              },
+              {
+                "text": "Under 2 g/L predicts severe bleeding",
                 "bold": true
               }
             ]
           ]
         },
         {
-          "id": "r-anaesthetic-need",
+          "id": "r-anaesthetic-need-minimum",
           "cells": [
-            "Anaesthetic need",
-            "MAC down by up to 30%",
-            "Not an excuse for light anaesthesia"
+            "Anaesthetic need: minimum alveolar concentration (MAC)",
+            "Down by up to 30%",
+            "This is no reason for light anaesthesia: she can still be aware"
           ]
         },
         {
           "id": "r-spinal-and-epidural",
           "cells": [
             "Spinal and epidural space",
-            "Smaller; nerves more sensitive",
-            "Less local anaesthetic"
+            "Narrower because its veins are full, and the nerves are more sensitive",
+            "Give less local anaesthetic"
           ]
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-ob-cava",
+      "content": [
+        {
+          "text": "Aortocaval compression.",
+          "bold": true
+        },
+        {
+          "text": " From about "
+        },
+        {
+          "text": "20 weeks",
+          "bold": true
+        },
+        {
+          "text": " the uterus is heavy enough to press on the inferior vena cava, and partly on the aorta, when she lies on her back. Less blood returns to the heart. Heart output may fall by a quarter while the pressure in the arm looks normal, because her vessels tighten; the placenta pays the price. Some women turn pale, sweat and feel faint. A spinal or general anaesthetic takes away the tightening, and then the pressure falls hard. "
+        },
+        {
+          "text": "Tilt her 15 degrees to the left, or push the uterus to the left by hand.",
+          "bold": true
+        },
+        {
+          "text": " If she still feels faint, turn her further."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ob-tiltpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "901d3d5e77a8a1837fd25267d4db50e6b617276d779a6f0e85dbaf60c36450f1",
+        "width": 780,
+        "height": 260
+      },
+      "alt": "Four cross-sections through the abdomen of a pregnant woman at term. In the first and third a 15 degree wedge under her right side lets the uterus fall to the left, and the vena cava and aorta beside the spine are open. In the second and fourth she lies flat and the uterus flattens both vessels against the spine.",
+      "caption": [
+        {
+          "text": "Compare the blue vein (V) and the red artery (A) beside the spine. Lying flat, the uterus squeezes them. A 15 degree wedge under the "
+        },
+        {
+          "text": "right",
+          "bold": true
+        },
+        {
+          "text": " side lets it roll to the left and off the vein. In this study of healthy women the tilt did not change the measured heart output after a spinal, so a wedge does not replace a vasopressor or watching the pressure."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Diagram: uterus on the great vessels, flat and with 15 degrees of left tilt",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8996426/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: BMC Anesthesiol 2022;22:103, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Four cross-sections through the abdomen of a pregnant woman at term. In the first and third a 15 degree wedge under her right side lets the uterus fall to the left, and the vena cava and aorta beside the spine are open. In the second and fourth she lies flat and the uterus flattens both vessels against the spine."
+    },
+    {
+      "type": "question",
+      "id": "b-q-ob-co2q",
+      "questionId": "q-ob-co2q"
     },
     {
       "type": "text",
@@ -202,14 +289,14 @@
           "bold": true
         },
         {
-          "text": " Small, fat-soluble, uncharged drugs cross in minutes: volatile agents, propofol, ketamine, opioids, midazolam, atropine, ephedrine. Big or charged ones hardly cross: "
+          "text": " The placenta lets small, fat-soluble, uncharged drugs through within minutes: volatile agents, propofol, ketamine, opioids, midazolam, atropine, ephedrine. Large or charged drugs hardly cross: "
         },
         {
-          "text": "relaxants, heparin, insulin, glycopyrrolate",
+          "text": "muscle relaxants, heparin, insulin, glycopyrrolate",
           "bold": true
         },
         {
-          "text": ". The knife-to-birth time matters more than the time from induction: a baby born within 3 minutes of the cut into the uterus does best. Tell the baby team which opioid you gave."
+          "text": ". That is why she can be paralysed and the baby still moves and breathes. The time from the cut into the uterus to the birth matters more than the time from induction: a baby born within 3 minutes of that cut does best. Tell the baby team which opioid you gave and when, because a sleepy baby may need help with breathing."
         }
       ],
       "segments": [
@@ -219,36 +306,68 @@
       ]
     },
     {
-      "type": "text",
-      "id": "b-ob-cava",
-      "content": [
-        {
-          "text": "From 20 weeks",
-          "bold": true
-        },
-        {
-          "text": " the uterus lies on the great veins when she is on her back. Heart output may fall by a quarter without a change at the arm. Tilt 15 degrees or push the uterus to the left; in arrest push it by hand."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-ob-co2q",
-      "questionId": "q-ob-co2q"
-    },
-    {
       "type": "heading",
       "id": "h-ob-ga",
       "level": 1,
       "text": "Caesarean under general anaesthesia",
-      "minutes": 8
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ob-gawhy",
+      "content": "Most caesareans are done under a spinal: she keeps her own airway and is awake for the birth. A general anaesthetic is for when a spinal is not safe or there is truly no time. Its three dangers are a tube that will not go in, stomach acid in the lungs, and a mother who is aware."
+    },
+    {
+      "type": "table",
+      "id": "b-ob-cat",
+      "caption": "How urgent is it? Ask for the category before you plan",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "Meaning",
+        "What it means for the anaesthetist"
+      ],
+      "rows": [
+        {
+          "id": "r-1",
+          "cells": [
+            "1",
+            "Immediate threat to the life of the mother or the baby: cord prolapse, rupture of the uterus, a very slow fetal heart",
+            "Aim for birth within 30 minutes. A working epidural can be topped up on the way; if there is none, one quick spinal or a general anaesthetic"
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            "2",
+            "The mother or baby is in trouble, but not dying",
+            "Usually time for a spinal"
+          ]
+        },
+        {
+          "id": "r-3",
+          "cells": [
+            "3",
+            "No trouble yet, but the birth is needed early",
+            "Time to empty the stomach, correct pressure and get blood"
+          ]
+        },
+        {
+          "id": "r-4",
+          "cells": [
+            "4",
+            "Planned at a time that suits everyone",
+            "Full fasting and preparation, neuraxial block first choice"
+          ]
+        }
+      ]
     },
     {
       "type": "text",
       "id": "b-ob-when-lead",
       "content": [
         {
-          "text": "When:",
+          "text": "Reasons to choose a general anaesthetic:",
           "bold": true
         }
       ]
@@ -259,12 +378,20 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-no-time-immediate",
-          "text": "No time (immediate threat to life) and no working epidural"
+          "id": "i-there-is-no",
+          "text": "There is no time (immediate threat to life) and no working epidural"
         },
         {
-          "id": "i-bleeding-heavily-clotting",
-          "text": "Bleeding heavily, clotting failure, refusal, a block that failed"
+          "id": "i-she-is-bleeding",
+          "text": "She is bleeding heavily or shocked. A spinal would open the vessels that hold her pressure up"
+        },
+        {
+          "id": "i-her-clotting-has",
+          "text": "Her clotting has failed, so a needle near the cord could cause a haematoma"
+        },
+        {
+          "id": "i-she-refuses-a",
+          "text": "She refuses a block, or a block has failed"
         },
         {
           "id": "i-a-spinal-may",
@@ -282,10 +409,58 @@
     },
     {
       "type": "text",
+      "id": "b-ob-prep-lead",
+      "content": [
+        {
+          "text": "In the two minutes before you start:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ob-prep",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-look-at-her",
+          "text": "Look at her airway, ask about allergy, bleeding and pressure, and check that blood is grouped"
+        },
+        {
+          "id": "i-have-a-wide",
+          "text": "Have a wide drip, suction, videolaryngoscope, bougie, small tubes and a second-generation laryngeal mask within reach"
+        },
+        {
+          "id": "i-agree-aloud-if",
+          "text": [
+            {
+              "text": "Agree aloud: "
+            },
+            {
+              "text": "\"If I cannot intubate, we wake her\"",
+              "bold": true
+            },
+            {
+              "text": ", or "
+            },
+            {
+              "text": "\"we go on\"",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-the-surgeon-is",
+          "text": "The surgeon is scrubbed and the baby team is in the room"
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-ob-steps-lead",
       "content": [
         {
-          "text": "How:",
+          "text": "From the antacid to the tube coming out:",
           "bold": true
         }
       ]
@@ -296,18 +471,45 @@
       "style": "number",
       "items": [
         {
-          "id": "i-antacid-sodium-citrate",
-          "text": "Antacid: sodium citrate 30 mL; ranitidine is gone from many markets, so famotidine or a proton pump inhibitor"
-        },
-        {
-          "id": "i-tilt-head-up",
-          "text": "Tilt, head up, tight mask until expired oxygen is 0.9, nasal oxygen left on; cleaned and draped before you start"
-        },
-        {
-          "id": "i-propofol-2-to",
+          "id": "i-antacid-so-that",
           "text": [
             {
-              "text": "Propofol 2 to 2.5 mg/kg (ketamine 1 to 1.5 mg/kg if bleeding); "
+              "text": "Antacid",
+              "bold": true
+            },
+            {
+              "text": ", so that any acid that reaches the lungs does less harm: sodium citrate 30 mL by mouth. Ranitidine is gone from many markets, so add famotidine or a proton pump inhibitor"
+            }
+          ]
+        },
+        {
+          "id": "i-position-tilt-to",
+          "text": [
+            {
+              "text": "Position",
+              "bold": true
+            },
+            {
+              "text": ": tilt to the left, head up. Hold a tight mask until the expired oxygen is 0.9, and leave nasal oxygen on. She is cleaned and draped "
+            },
+            {
+              "text": "before",
+              "bold": true
+            },
+            {
+              "text": " you start, so that less drug reaches the baby"
+            }
+          ]
+        },
+        {
+          "id": "i-induce-propofol-2",
+          "text": [
+            {
+              "text": "Induce",
+              "bold": true
+            },
+            {
+              "text": ": propofol 2 to 2.5 mg/kg (ketamine 1 to 1.5 mg/kg if she is bleeding), then at once "
             },
             {
               "text": "suxamethonium 1 to 1.5 mg/kg or rocuronium 1.2 mg/kg",
@@ -317,36 +519,64 @@
         },
         {
           "id": "i-cricoid-pressure-may",
-          "text": "Cricoid pressure \"may be considered\" (AIDAA 2025): let go at once if the view or the mask is poor. Gentle mask breaths under 20 cmH₂O are allowed"
+          "text": "Cricoid pressure \"may be considered\" (AIDAA 2025). Let go at once if the view or the mask is poor. Gentle mask breaths under 20 cmH₂O are allowed: they prevent low oxygen and do not fill the stomach"
         },
         {
-          "id": "i-videolaryngoscope-first-small",
-          "text": "Videolaryngoscope first, small tube, carbon dioxide trace, then \"go\""
-        },
-        {
-          "id": "i-volatile-with-nitrous",
+          "id": "i-tube-videolaryngoscope-first",
           "text": [
             {
-              "text": "Volatile with nitrous oxide, 1 MAC or more in all, until birth. Then cut the volatile to about "
+              "text": "Tube",
+              "bold": true
+            },
+            {
+              "text": ": videolaryngoscope first, small tube, look for the carbon dioxide trace, and only then say \"go\" to the surgeon"
+            }
+          ]
+        },
+        {
+          "id": "i-until-birth-a",
+          "text": [
+            {
+              "text": "Until birth",
+              "bold": true
+            },
+            {
+              "text": ": a volatile with nitrous oxide, 1 MAC or more in all. Keep end-tidal carbon dioxide at 30 to 32 mmHg, her normal"
+            }
+          ]
+        },
+        {
+          "id": "i-after-birth-cut",
+          "text": [
+            {
+              "text": "After birth",
+              "bold": true
+            },
+            {
+              "text": ": cut the volatile to about "
             },
             {
               "text": "half a MAC",
               "bold": true
             },
             {
-              "text": ", because it relaxes the uterus, and add opioid and nitrous oxide or a propofol infusion: the total stays over 0.7 MAC"
+              "text": ", because it relaxes the uterus and makes it bleed. Add opioid and nitrous oxide, or a propofol infusion: the total stays over 0.7 MAC"
             }
           ]
         },
         {
-          "id": "i-antibiotic-before-the",
-          "text": "Antibiotic before the cut; oxytocin slowly after birth; blocks in the belly wall if no spinal morphine"
+          "id": "i-give-the-antibiotic",
+          "text": "Give the antibiotic before the cut and oxytocin slowly after birth. Ask for or place blocks in the belly wall, since she has no spinal morphine"
         },
         {
-          "id": "i-tube-out-awake",
+          "id": "i-wake-take-the",
           "text": [
             {
-              "text": "Tube out awake, on her side or sitting. "
+              "text": "Wake",
+              "bold": true
+            },
+            {
+              "text": ": take the tube out only when she is awake, sitting or on her side. "
             },
             {
               "text": "Many deaths happen here, not at induction",
@@ -359,7 +589,15 @@
     {
       "type": "pearl",
       "id": "b-ob-aware",
-      "content": "Awareness is commoner here than anywhere else, about 1 in 670 in the UK audit (NAP5) and 1 in 212 when women were asked directly: no premedication, a short time from induction to knife. Give full doses, and visit her the next day."
+      "content": [
+        {
+          "text": "Awareness",
+          "bold": true
+        },
+        {
+          "text": " is commoner here than anywhere else: about 1 in 670 in the UK audit (NAP5), and 1 in 212 when women were asked directly. She gets no sedative beforehand, no opioid until birth, and the knife comes a minute after induction, before the volatile has built up. Give full doses, turn the vapour on early with a high gas flow, and visit her the next day to ask."
+        }
+      ]
     },
     {
       "type": "algorithm",
@@ -410,14 +648,14 @@
           "bold": true
         },
         {
-          "text": " (stuck head, inverted uterus, tight cervix round a placenta): "
+          "text": " (a stuck head, a uterus turned inside out, a tight cervix round a placenta): give "
         },
         {
           "text": "nitroglycerine 100 micrograms IV",
           "bold": true
         },
         {
-          "text": " (50 to 200), repeated after a minute; trials disagree on a stuck placenta, with phenylephrine in the other hand. It works in under a minute and is gone in a few. A volatile agent at a high dose does the same but needs a tube, and the uterus bleeds until it is washed out."
+          "text": " (50 to 200), and repeat after a minute if needed. Trials disagree on whether it helps a stuck placenta. It works in under a minute and is gone in a few. Her pressure falls too: have phenylephrine ready. A volatile agent at a high dose does the same but needs a tube, and the uterus bleeds until it is washed out."
         }
       ],
       "segments": [
@@ -431,16 +669,33 @@
       "id": "h-ob-bleed",
       "level": 1,
       "text": "Bleeding",
-      "minutes": 7
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ob-bleedwhy",
+      "content": [
+        {
+          "text": "After birth the placenta leaves a raw surface fed by large open arteries. No clot could hold them. What stops the blood is the "
+        },
+        {
+          "text": "uterine muscle, which tightens round the vessels and pinches them shut",
+          "bold": true
+        },
+        {
+          "text": ". A soft, tired uterus therefore bleeds fast, and the first treatment is always to make it contract. She hides the loss at first, so count it, and do not wait for the pressure to fall."
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-ob-four",
-      "caption": "Four causes of bleeding after birth",
+      "caption": "The four causes of bleeding after birth, \"the four Ts\"",
       "rowHeaders": true,
       "columns": [
-        "T",
-        "Do"
+        "Cause",
+        "How you recognise it",
+        "What to do"
       ],
       "rows": [
         {
@@ -455,47 +710,119 @@
                 "text": " (7 of 10)"
               }
             ],
-            "Rub, oxytocin, ergometrine, carboprost, misoprostol"
+            "The uterus is soft and high, and blood comes in gushes",
+            "Rub the uterus, then oxytocin, ergometrine, carboprost or misoprostol"
           ]
         },
         {
           "id": "r-trauma",
           "cells": [
-            "Trauma",
-            "Repair; think of a rupture"
+            [
+              {
+                "text": "Trauma",
+                "bold": true
+              }
+            ],
+            "The uterus is firm, but bright blood goes on",
+            "Repair tears; think of a rupture after an old caesarean"
           ]
         },
         {
           "id": "r-tissue",
           "cells": [
-            "Tissue",
-            "Take out placenta"
+            [
+              {
+                "text": "Tissue",
+                "bold": true
+              }
+            ],
+            "The placenta is still inside, or a piece is missing",
+            "Take it out by hand, under anaesthesia"
           ]
         },
         {
           "id": "r-thrombin",
           "cells": [
-            "Thrombin",
-            "Fibrinogen, plasma, tranexamic acid"
+            [
+              {
+                "text": "Thrombin",
+                "bold": true
+              }
+            ],
+            "Blood does not clot; it oozes from needle holes",
+            "Fibrinogen, plasma and tranexamic acid"
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ob-first10-lead",
+      "content": [
+        {
+          "text": "Your first ten minutes:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ob-first10",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-call-for-help",
+          "text": "Call for help by name: senior anaesthetist, senior obstetrician, blood bank, a runner"
+        },
+        {
+          "id": "i-oxygen-two-wide",
+          "text": "Oxygen, two wide drips, and bloods: count, clotting with fibrinogen, crossmatch, gas"
+        },
+        {
+          "id": "i-is-the-uterus",
+          "text": "Is the uterus soft? One person rubs it, or squeezes it between two hands, while you draw up the drugs"
+        },
+        {
+          "id": "i-oxytocin-then-tranexamic",
+          "text": [
+            {
+              "text": "Oxytocin, then "
+            },
+            {
+              "text": "tranexamic acid 1 g over 10 minutes",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-warm-fluid-until",
+          "text": "Warm fluid until blood comes. Weigh the swabs and say the total aloud"
+        },
+        {
+          "id": "i-empty-the-bladder",
+          "text": "Empty the bladder: a full one keeps the uterus soft"
+        },
+        {
+          "id": "i-decide-on-theatre",
+          "text": "Decide on theatre early. In shock, choose a general anaesthetic with a small dose of ketamine; a spinal can stop her heart"
         }
       ]
     },
     {
       "type": "table",
       "id": "b-ob-uter",
-      "caption": "Drugs for the uterus",
+      "caption": "Drugs that make the uterus contract, and one that protects the clot",
       "rowHeaders": true,
       "columns": [
         "Drug",
         "Dose",
-        "Beware"
+        "What can go wrong"
       ],
       "rows": [
         {
           "id": "r-oxytocin-to-prevent",
           "cells": [
-            "Oxytocin, to prevent at caesarean",
+            "Oxytocin, to prevent bleeding at caesarean",
             [
               {
                 "text": "3 to 5 units over about a minute",
@@ -505,7 +832,7 @@
                 "text": " (1 unit may do in a planned case), then an infusion"
               }
             ],
-            "Fast push: pressure falls, ST changes. In heart disease infusion only"
+            "A fast push opens the vessels: the pressure falls and the ECG shows ST changes. In heart disease give only the infusion"
           ]
         },
         {
@@ -513,7 +840,7 @@
           "cells": [
             "Oxytocin, to treat",
             "5 units slowly (WHO: 10 units IM or slow IV), then 5 to 10 units/h",
-            "Water overload over many hours"
+            "It acts like the antidiuretic hormone, so many hours of it overload her with water"
           ]
         },
         {
@@ -529,7 +856,7 @@
                 "text": ", slowly; no infusion needed"
               }
             ],
-            "For prevention, not treatment; same care as oxytocin"
+            "It is a long-acting oxytocin for prevention, not treatment. Take the same care as with oxytocin"
           ]
         },
         {
@@ -539,7 +866,10 @@
             "Methylergometrine 0.2 mg or ergometrine 0.5 mg, IM",
             [
               {
-                "text": "Never with high pressure",
+                "text": "It tightens all vessels: "
+              },
+              {
+                "text": "never with high pressure",
                 "bold": true
               },
               {
@@ -552,14 +882,17 @@
           "id": "r-carboprost",
           "cells": [
             "Carboprost",
-            "250 micrograms IM, every 15 min or more, at most 8",
+            "250 micrograms IM, every 15 min or more, at most 8 doses",
             [
               {
-                "text": "Never in asthma",
+                "text": "It tightens the bronchi: "
+              },
+              {
+                "text": "never in asthma",
                 "bold": true
               },
               {
-                "text": ", never IV; care with lung hypertension"
+                "text": ", and never IV. Take care with high pressure in the lungs"
               }
             ]
           ]
@@ -569,7 +902,7 @@
           "cells": [
             "Misoprostol",
             "800 micrograms under the tongue, once",
-            "Shivering and fever"
+            "Shivering and fever, but it needs no fridge and no needle"
           ]
         },
         {
@@ -585,10 +918,10 @@
                 "bold": true
               },
               {
-                "text": "; again after 30 min"
+                "text": "; again after 30 min if she still bleeds"
               }
             ],
-            "Never near the spinal tray: a mix-up kills"
+            "It keeps clots from dissolving. Never put it near the spinal tray: a mix-up kills"
           ]
         }
       ]
@@ -609,7 +942,14 @@
           "bold": true
         },
         {
-          "text": " whatever the signs. At caesarean the old line is 1,000 mL. She is young and hides it: a pulse over the systolic pressure (shock index over 1) is severe loss."
+          "text": " whatever the signs. At caesarean the old line is 1,000 mL. A pulse faster than the systolic pressure ("
+        },
+        {
+          "text": "shock index",
+          "bold": true
+        },
+        {
+          "text": " over 1) means severe loss, even if the pressure still reads 100."
         }
       ]
     },
@@ -618,14 +958,18 @@
       "id": "b-ob-pph",
       "content": [
         {
-          "text": "Weigh the swabs. Two large drips, warm everything. Send fibrinogen early and "
+          "text": "When it goes on.",
+          "bold": true
+        },
+        {
+          "text": " Send fibrinogen early and "
         },
         {
           "text": "keep it over 2 g/L",
           "bold": true
         },
         {
-          "text": " (3 to 4 g of concentrate, or 10 units of cryoprecipitate). Platelets over 50,000, ionised calcium over 1.1 mmol/L. Red cells O negative if there is no time; no results yet: plasma 12 to 15 mL/kg after 4 units of red cells. Then balloon, stitches, embolisation, and hysterectomy "
+          "text": " with 3 to 4 g of concentrate or 10 units of cryoprecipitate; it is the first clotting factor to run out. Keep platelets over 50,000 and ionised calcium over 1.1 mmol/L, because stored blood binds calcium and a uterus without calcium stays soft. Give O negative red cells if there is no time to match. With no results yet, give plasma 12 to 15 mL/kg after 4 units of red cells. Keep her warm: cold blood does not clot. The surgeon goes step by step: balloon, compression stitches, embolisation, and hysterectomy "
         },
         {
           "text": "before",
@@ -651,27 +995,99 @@
       "id": "b-ob-acc",
       "content": [
         {
-          "text": "Placenta in the wall",
+          "text": "Placenta grown into the wall of the uterus",
           "bold": true
         },
         {
-          "text": " (accreta): suspect it when the placenta lies low over an old caesarean scar. With a praevia the risk is about "
+          "text": " (placenta accreta spectrum): it cannot separate, and pulling on it causes torrential bleeding. Suspect it when the placenta lies low (praevia) over an old caesarean scar. With a praevia the risk is about "
         },
         {
           "text": "3% with no caesarean before, 11% after one, 40% after two, 61% after three",
           "bold": true
         },
         {
-          "text": ". Planned at 34 to 36 weeks (ACOG) or 36 to 37 if she does not bleed (RCOG 2026). Two large drips, arterial line, blood in the room, cell salvage, a hysterectomy likely. Neuraxial or general: either, by plan."
+          "text": ". Birth is planned at 34 to 36 weeks (ACOG) or 36 to 37 if she does not bleed (RCOG 2026), in a centre with a blood bank. Prepare two large drips, an arterial line, blood in the room and cell salvage (washing and returning her own blood), and expect a hysterectomy. Neuraxial or general can both be right, by plan."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-ob-accpic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "60d562e556f6d63d1f88757ee8c895a56bdb7791800ca3f111df03849e12059b",
+        "width": 762,
+        "height": 315
+      },
+      "alt": "Two grey-scale ultrasound images of a low placenta over the lower uterus. The placenta has a mottled, moth-eaten texture with several irregular black spaces, and the thin dark line that should separate it from the uterine wall is missing.",
+      "caption": [
+        {
+          "text": "Ultrasound of a low placenta that has grown into the wall. Look for the irregular "
+        },
+        {
+          "text": "black lakes",
+          "bold": true
+        },
+        {
+          "text": " (lacunae) in the placenta and for the "
+        },
+        {
+          "text": "missing dark line",
+          "bold": true
+        },
+        {
+          "text": " between placenta and uterus. A report with these words changes your plan: senior help, blood in the room, arterial line."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound: placenta accreta spectrum with lacunae and lost clear zone",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13359870/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Diagnostics (Basel) 2026;16(13):1960, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "heading",
       "id": "h-ob-pre",
       "level": 1,
-      "text": "Pre-eclampsia, heart, embolism",
-      "minutes": 7
+      "text": "Pre-eclampsia, heart disease, embolism and arrest",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ob-pewhat",
+      "content": [
+        {
+          "text": "Pre-eclampsia",
+          "bold": true
+        },
+        {
+          "text": " is a new pressure of 140/90 or more after 20 weeks, with protein in the urine or a sign that an organ is suffering: headache, flashing lights, low platelets, raised liver enzymes, high creatinine, fluid in the lungs. The placenta sends out substances that tighten and damage small vessels everywhere. So she has a "
+        },
+        {
+          "text": "high pressure, an empty and leaky circulation, and swollen tissues, all at once",
+          "bold": true
+        },
+        {
+          "text": ": she may bleed into the brain, flood her lungs after modest fluid, and have a swollen larynx. "
+        },
+        {
+          "text": "Eclampsia",
+          "bold": true
+        },
+        {
+          "text": " is a fit on top of this. "
+        },
+        {
+          "text": "HELLP",
+          "bold": true
+        },
+        {
+          "text": " is its form with haemolysis, raised liver enzymes and low platelets."
+        }
+      ]
     },
     {
       "type": "text",
@@ -689,52 +1105,65 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-160-110-for",
+          "id": "i-a-pressure-of",
           "text": [
             {
-              "text": "160/110 for 15 minutes: treat within 30 to 60 minutes",
+              "text": "A pressure of 160/110 for 15 minutes: treat within 30 to 60 minutes",
               "bold": true
             },
             {
-              "text": ": labetalol 20 mg IV, then 40, then 80, ten minutes apart (300 mg in all; not in asthma); or hydralazine 5 mg slowly, then 5 to 10; or nifedipine 10 mg swallowed, then 10 to 20"
+              "text": ", because at this level strokes happen. Labetalol 20 mg IV, then 40, then 80, ten minutes apart (300 mg in all; not in asthma); or hydralazine 5 mg slowly, then 5 to 10; or nifedipine 10 mg swallowed, then 10 to 20"
             }
           ]
         },
         {
-          "id": "i-magnesium-4-g",
+          "id": "i-magnesium-prevents-fits",
           "text": [
             {
-              "text": "Magnesium 4 g over 5 to 15 min, then 1 g/h, until 24 hours after birth. "
+              "text": "Magnesium",
+              "bold": true
+            },
+            {
+              "text": " prevents fits: 4 g over 5 to 15 min, then 1 g/h, until 24 hours after birth. Keep it going in theatre. "
             },
             {
               "text": "It lengthens rocuronium and its relatives",
               "bold": true
             },
             {
-              "text": ": give a smaller repeat dose and measure. Keep it going in theatre"
+              "text": ", so give a smaller repeat dose and measure"
             }
           ]
         },
         {
-          "id": "i-too-much-magnesium",
-          "text": "Too much magnesium: knee jerks go first, then breathing. Stop it, calcium gluconate 10% 10 mL over 10 min"
-        },
-        {
-          "id": "i-platelets-a-count",
-          "text": "Platelets: a count within 6 hours if falling. 70,000 or more: a neuraxial block is reasonable"
+          "id": "i-platelets-can-fall",
+          "text": [
+            {
+              "text": "Platelets",
+              "bold": true
+            },
+            {
+              "text": " can fall within hours: a count within 6 hours if they are falling. At 70,000 or more a neuraxial block is reasonable, and an early epidural is a good way to keep her pressure down"
+            }
+          ]
         },
         {
           "id": "i-fluid-at-about",
-          "text": "Fluid at about 80 mL/h: lungs flood easily"
+          "text": [
+            {
+              "text": "Fluid",
+              "bold": true
+            },
+            {
+              "text": " at about 80 mL/h in all. Little urine is no reason for litres of fluid: her lungs flood easily"
+            }
+          ]
         },
         {
           "id": "i-general-anaesthesia-blunt",
           "text": [
             {
-              "text": "General anaesthesia: "
-            },
-            {
-              "text": "blunt the tube",
+              "text": "General anaesthesia: blunt the response to the tube",
               "bold": true
             },
             {
@@ -746,11 +1175,62 @@
     },
     {
       "type": "table",
+      "id": "b-ob-mg",
+      "caption": "Too much magnesium: the signs come in order",
+      "rowHeaders": true,
+      "columns": [
+        "Blood level",
+        "What you find",
+        "What you do"
+      ],
+      "rows": [
+        {
+          "id": "r-2-to-3",
+          "cells": [
+            "2 to 3.5 mmol/L (4 to 7 mEq/L)",
+            "The treatment range: warm, a little flushed, knee jerks present",
+            "Go on. Check knee jerks, breaths and urine every hour"
+          ]
+        },
+        {
+          "id": "r-about-4-to",
+          "cells": [
+            "About 4 to 5 mmol/L (8 to 10 mEq/L)",
+            [
+              {
+                "text": "The knee jerks go",
+                "bold": true
+              }
+            ],
+            "Stop the infusion and send a level. Think of the kidneys, which clear it"
+          ]
+        },
+        {
+          "id": "r-about-6-5",
+          "cells": [
+            "About 6.5 mmol/L and more (13 mEq/L)",
+            "Breathing becomes weak and stops",
+            [
+              {
+                "text": "Support breathing, "
+              },
+              {
+                "text": "calcium gluconate 10% 10 mL over 10 min",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
       "id": "b-ob-heart",
-      "caption": "Which heart with what",
+      "caption": "Heart disease in pregnancy: think of what the heart cannot do",
       "rowHeaders": true,
       "columns": [
         "Heart",
+        "Why pregnancy harms it",
         "Plan"
       ],
       "rows": [
@@ -758,14 +1238,16 @@
           "id": "r-mitral-stenosis",
           "cells": [
             "Mitral stenosis",
-            "Slow epidural, slow pulse, no fluid load; danger after birth"
+            "A narrow valve needs time to fill the heart, and pregnancy makes the pulse fast",
+            "Slow epidural, slow pulse, no fluid load. The danger is just after birth, when blood returns from the uterus and floods the lungs"
           ]
         },
         {
           "id": "r-aortic-stenosis-severe",
           "cells": [
             "Aortic stenosis, severe",
-            "Slow epidural or general; pressure held up"
+            "The output is fixed, so a fall in vessel tone means a fall in pressure",
+            "Slow epidural or a general anaesthetic, with the pressure held up from the start"
           ]
         },
         {
@@ -780,22 +1262,47 @@
                 "text": " (late pregnancy to about 5 months after)"
               }
             ],
-            "Ejection fraction under 45% with no other cause. Breathless at rest is not normal: echo. Epidural, little fluid"
+            "The ejection fraction is under 45% with no other cause",
+            "Breathlessness when lying down or at rest is not normal in pregnancy: ask for an echo. Epidural, little fluid"
           ]
         },
         {
           "id": "r-pulmonary-hypertension",
           "cells": [
             "Pulmonary hypertension",
-            "Special centre; deaths high; pregnancy best avoided"
+            "The right heart cannot raise its output against tight lung vessels",
+            "Special centre. Many of these women die, so pregnancy is best avoided"
           ]
         }
       ]
     },
     {
       "type": "question",
+      "id": "b-q-ob-mgq",
+      "questionId": "q-ob-mgq"
+    },
+    {
+      "type": "question",
       "id": "b-q-ob-peq",
       "questionId": "q-ob-peq"
+    },
+    {
+      "type": "trap",
+      "id": "b-ob-afe",
+      "title": "Collapse around birth",
+      "content": [
+        {
+          "text": "Amniotic fluid embolism",
+          "bold": true
+        },
+        {
+          "text": ": fetal material enters her blood and sets off a storm in lungs, heart and clotting. You see sudden low oxygen and low pressure, then bleeding that will not clot, in labour or within 30 minutes of birth. No test proves it, so treat what you see: CPR if there is no pulse, a tube, noradrenaline, little fluid, early fibrinogen and blood. Others look alike and some have a quick cure: "
+        },
+        {
+          "text": "high spinal, magnesium, local anaesthetic in a vein, allergy, a clot in the lung, hidden bleeding.",
+          "bold": true
+        }
+      ]
     },
     {
       "type": "text",
@@ -813,62 +1320,88 @@
       "style": "number",
       "items": [
         {
-          "id": "i-push-the-uterus",
+          "id": "i-she-lies-flat",
           "text": [
             {
-              "text": "Push the uterus to the left "
+              "text": "She lies flat, with the usual compressions, drugs and shocks. One person does nothing but push the uterus to the left "
             },
             {
               "text": "by hand",
               "bold": true
             },
             {
-              "text": ", she lies flat; same compressions, drugs and shocks"
+              "text": ". Do not tilt the table, because compressions on a slope are weak"
             }
           ]
         },
         {
           "id": "i-drip-above-the",
-          "text": "Drip above the diaphragm; tube early, small"
+          "text": "Drip above the diaphragm, because blood from the legs cannot pass the uterus. Tube early, and a small one"
         },
         {
           "id": "i-no-pulse-by",
           "text": [
             {
-              "text": "No pulse by 4 minutes: open the belly "
-            },
-            {
-              "text": "where she lies",
+              "text": "No pulse by 4 minutes: open the belly where she lies; baby out by 5.",
               "bold": true
             },
             {
-              "text": "; baby out by 5. It is done for "
+              "text": " It is done for "
             },
             {
               "text": "her",
               "bold": true
+            },
+            {
+              "text": ": it frees the great veins and returns the blood of the uterus to her heart"
             }
           ]
         },
         {
-          "id": "i-magnesium-running-stop",
-          "text": "Magnesium running: stop it, calcium chloride 10% 10 mL (or gluconate 10% 30 mL)"
+          "id": "i-if-magnesium-was",
+          "text": "If magnesium was running, stop it and give calcium chloride 10% 10 mL (or gluconate 10% 30 mL)"
         }
       ]
     },
     {
-      "type": "trap",
-      "id": "b-ob-afe",
-      "title": "Collapse around birth",
-      "content": [
+      "type": "image",
+      "id": "b-ob-ludpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "bf01ad35f1e8ae8228c4c7b1d7fee096ec5cb809f9c0ae1cfc6d86720960b32e",
+        "width": 900,
+        "height": 350
+      },
+      "alt": "Two drawings of a pregnant abdomen seen from the front, her head at the top. In A one gloved hand on her right side pushes the uterus across. In B a rescuer uses both hands on her right side to pull the uterus towards her left.",
+      "caption": [
         {
-          "text": "Amniotic fluid embolism",
+          "text": "Moving the uterus by hand. "
+        },
+        {
+          "text": "A",
           "bold": true
         },
         {
-          "text": ": sudden low oxygen, low pressure, then bleeding that will not clot, in labour or within 30 minutes of birth. No test proves it. CPR, tube, noradrenaline, little fluid, early fibrinogen and blood. Others that look alike: high spinal, magnesium, local anaesthetic, allergy, clot, bleeding."
+          "text": ": standing on her right, push with one hand, up and to the left. "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": ": standing on her left, reach across and pull with both hands. Push sideways and not down, since pressing down closes the vein. The uterus should move 3 to 4 cm from the midline, and stay there until the baby is out."
         }
-      ]
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Drawing: manual displacement of the uterus to the left",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13690382/",
+        "licence": "agreement",
+        "credit": "Drawing: Felipe Lage Starling, in Rev Bras Ginecol Obstet 2026;48:e-FPS11, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      },
+      "longDescription": "Two drawings of a pregnant abdomen seen from the front, her head at the top. In A one gloved hand on her right side pushes the uterus across. In B a rescuer uses both hands on her right side to pull the uterus towards her left."
     },
     {
       "type": "question",
@@ -880,7 +1413,7 @@
       "id": "h-ob-surg",
       "level": 1,
       "text": "An operation during pregnancy",
-      "minutes": 4
+      "minutes": 5
     },
     {
       "type": "text",
@@ -894,7 +1427,14 @@
           "bold": true
         },
         {
-          "text": " Planned ones wait until after birth; what cannot wait is best in the middle three months. No anaesthetic in use is proven to harm a human baby. What harms is low oxygen, low pressure, high carbon dioxide, sepsis and early labour."
+          "text": " Planned ones wait until after birth. What cannot wait that long is best in the middle three months: the organs of the baby are formed, the risk of early labour is lower, and the uterus is not yet in the way. No anaesthetic in use is proven to harm a human baby. What harms is "
+        },
+        {
+          "text": "low oxygen, low pressure, high carbon dioxide, sepsis and early labour",
+          "bold": true
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -920,19 +1460,19 @@
       "items": [
         {
           "id": "i-tilt-from-20",
-          "text": "Tilt from 20 weeks (many start at 18); pressure at her usual level (phenylephrine)"
+          "text": "Tilt from 20 weeks (many start at 18). Hold the pressure at her usual level with phenylephrine: the placenta cannot adjust its own blood flow, so its flow follows her pressure"
         },
         {
-          "id": "i-spinal-or-block",
-          "text": "Spinal or block if it will do; if not, a tube, not a laryngeal mask, once she counts as a full stomach"
+          "id": "i-a-spinal-or",
+          "text": "A spinal or a block if it will do. If not, use a tube and not a laryngeal mask once she counts as having a full stomach"
         },
         {
-          "id": "i-gas-in-the",
-          "text": "Gas in the belly at 10 to 15 mmHg; end-tidal carbon dioxide 30 to 35"
+          "id": "i-for-keyhole-surgery",
+          "text": "For keyhole surgery, gas in the belly at 10 to 15 mmHg and end-tidal carbon dioxide at 30 to 35"
         },
         {
-          "id": "i-fetal-heart-before",
-          "text": "Fetal heart before and after; during, if the baby could live outside and someone could deliver it"
+          "id": "i-listen-to-the",
+          "text": "Listen to the fetal heart before and after. Watch it during surgery only if the baby could live outside and someone could deliver it"
         },
         {
           "id": "i-no-nsaid-after",
@@ -942,7 +1482,7 @@
               "bold": true
             },
             {
-              "text": " (UK advice: 28): fetal kidney and duct"
+              "text": " (UK advice: 28). It harms the fetal kidney and can close the duct that the fetal circulation needs"
             }
           ]
         },
@@ -957,13 +1497,13 @@
               "bold": true
             },
             {
-              "text": ", because neostigmine crosses a little and glycopyrrolate does not. Sugammadex binds progesterone in the laboratory: the American obstetric anaesthetists (SOAP, 2019) avoid it in early pregnancy and are cautious near term. It stays the rescue drug"
+              "text": ", because neostigmine crosses a little and glycopyrrolate does not, so the baby's pulse could slow. Sugammadex binds progesterone in the laboratory: the American obstetric anaesthetists (SOAP, 2019) avoid it in early pregnancy and are cautious near term. It stays the rescue drug"
             }
           ]
         },
         {
-          "id": "i-clot-prevention",
-          "text": "Clot prevention"
+          "id": "i-prevent-clots-stockings",
+          "text": "Prevent clots: stockings or pumps, early walking, heparin if the obstetrician agrees"
         }
       ],
       "segments": [
@@ -984,7 +1524,7 @@
           "bold": true
         },
         {
-          "text": ", yet many first-referral units still have no anaesthetist at night. Medical officers with the short training in life-saving anaesthetic skills do spinals there: the notes they need are the test of block, the vasopressor, and when to send on."
+          "text": ", yet many first-referral units still have no anaesthetist at night. Medical officers with the short training in life-saving anaesthetic skills do spinals there. The notes they need are the test of the block, the vasopressor, and when to send her on."
         }
       ],
       "sources": [
@@ -1002,31 +1542,35 @@
       "points": [
         {
           "id": "p-paco-28-to",
-          "text": "PaCO₂ 28 to 32 is normal in pregnancy."
+          "text": "PaCO₂ 28 to 32 is normal in pregnancy; 40 means that she is tiring."
         },
         {
           "id": "p-tilt-from-20",
-          "text": "Tilt from 20 weeks."
+          "text": "Tilt from 20 weeks, because the uterus lies on the vena cava."
         },
         {
-          "id": "p-general-full-dose",
-          "text": "General: full dose, videolaryngoscope, two tries, plan said before."
+          "id": "p-general-anaesthesia-full",
+          "text": "General anaesthesia: full dose, videolaryngoscope, two tries, and the plan for failure said before."
         },
         {
           "id": "p-oxytocin-small-and",
           "text": "Oxytocin small and slow; carbetocin 100 micrograms once."
         },
         {
-          "id": "p-bleeding-fibrinogen-over",
-          "text": "Bleeding: fibrinogen over 2, tranexamic acid within 3 hours."
+          "id": "p-bleeding-make-the",
+          "text": "Bleeding: make the uterus contract, fibrinogen over 2 g/L, tranexamic acid within 3 hours."
         },
         {
           "id": "p-ergometrine-not-with",
           "text": "Ergometrine not with high pressure; carboprost not with asthma."
         },
         {
-          "id": "p-arrest-uterus-left",
-          "text": "Arrest: uterus left, baby out by 5 minutes."
+          "id": "p-magnesium-the-knee",
+          "text": "Magnesium: the knee jerks go before the breathing."
+        },
+        {
+          "id": "p-arrest-uterus-to",
+          "text": "Arrest: uterus to the left by hand, baby out by 5 minutes."
         },
         {
           "id": "p-needed-surgery-is",
@@ -1257,6 +1801,58 @@
       ],
       "teaches": [
         "b-ob-uter"
+      ]
+    },
+    {
+      "id": "q-ob-mgq",
+      "stem": "A woman with severe pre-eclampsia has had magnesium at 1 g/h for 14 hours. She has passed 60 mL of urine in 6 hours. Now she is drowsy, her knee jerks are gone, and she breathes 8 times a minute. What do you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give another 4 g of magnesium"
+        },
+        {
+          "key": "B",
+          "text": "Send a level, and go on until it is back"
+        },
+        {
+          "key": "C",
+          "text": "Furosemide, to wash the magnesium out"
+        },
+        {
+          "key": "D",
+          "text": "Stop the magnesium, support her breathing with oxygen, and give calcium gluconate 10% 10 mL over 10 minutes"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Drowsiness may come before a fit.",
+          "B": "A number would prove it.",
+          "C": "Little urine is why it built up."
+        },
+        "whyRight": "Magnesium leaves the body only through the kidneys. When urine falls under about 25 mL an hour, slow or stop it before the jerks go.",
+        "memoryCues": [
+          "Jerks gone, magnesium off."
+        ],
+        "allOptions": {
+          "A": "She has far too much already: the jerks are gone.",
+          "B": "The signs are proof enough, and her breathing may stop first.",
+          "C": "It takes hours, and she is not breathing well now.",
+          "D": "Correct: calcium works against magnesium at the nerve and muscle, within minutes."
+        },
+        "references": [
+          {
+            "source": "ACOG: gestational hypertension and pre-eclampsia (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "magnesium"
+      ],
+      "teaches": [
+        "b-ob-mg"
       ]
     },
     {
@@ -1527,6 +2123,34 @@
       "front": "Which anaesthetic drugs hardly cross the placenta?",
       "back": "Relaxants and glycopyrrolate.",
       "sourceBlockId": "b-ob-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-is-a",
+      "front": "What is a category 1 caesarean?",
+      "back": "One for an immediate threat to the life of the mother or the baby.",
+      "sourceBlockId": "b-ob-cat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-three-dangers-of",
+      "front": "Three dangers of a general anaesthetic for caesarean?",
+      "back": "A failed tube, acid in the lungs, awareness.",
+      "sourceBlockId": "b-ob-gawhy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-stops-bleeding",
+      "front": "What stops bleeding from the placental bed?",
+      "back": "The uterine muscle, which tightens round the vessels.",
+      "sourceBlockId": "b-ob-bleedwhy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-first-sign-of",
+      "front": "First sign of too much magnesium?",
+      "back": "The knee jerks go.",
+      "sourceBlockId": "b-ob-mg",
       "kind": "manual"
     }
   ]

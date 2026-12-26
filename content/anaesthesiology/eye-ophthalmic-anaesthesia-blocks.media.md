@@ -1,10 +1,20 @@
 # Media plan: Anaesthesia for the eye (Morgan & Mikhail 7e, chapter 36)
 
 - `h-ey-iop`: none. What moves eye pressure is a table.
-- `h-ey-block`: none. A side view of the orbit with the three injection planes would help later.
-- `h-ey-ga`: none. The choice of anaesthetic is an algorithm.
+- `h-ey-block`: diagram of sub-Tenon and in-cone spread; CT of blood behind the eye.
+- `h-ey-ga`: diagram of the oculocardiac reflex.
 
-No picture was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| subtenon-retrobulbar-spread-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC8749498.1/fmj-7-105-g001.jpg | Sub-Tenon and retrobulbar spread of local anaesthetic (Figure 1) | Diagram: Fujita Med J 2021;7(3):105-9, CC BY 4.0, via PMC | 36c636350e87ee0108c56526d5c5711ab2a3c29ba4460e94eecd12aec2c5b74e |
+| orbital-compartment-guitar-pick-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC6075486.1/cpcem-02-268-g001.jpg | CT: orbital compartment syndrome with a tented globe (Image 1) | Scan: Clin Pract Cases Emerg Med 2018;2(3):268-9, CC BY 4.0, via PMC | 7e44179a5905f8165b44dab699e43d16cfef3637cf1bd42856e6752eccb312d1 |
+| oculocardiac-reflex-path | https://pmc-oa-opendata.s3.amazonaws.com/PMC11337609.1/CCR-20-E290424229476_F10.jpg | The oculocardiac reflex (Figure 10) | Diagram: Curr Cardiol Rev 2024;20(5):E290424229476, CC BY 4.0, via PMC | e9638367642fc9f9062bf7bcbeca0ebf135a1f9cf54650488f3e3440dae7073f |
+
+## Drawings wanted
+
+- After `ey-stdo`: front view of a right eye looking up and out, with the cut in the lower inner quadrant 5 mm from the edge of the cornea, and a side view of the curved cannula following the eyeball. Labels: cornea, limbus, medial and inferior rectus, Tenon's capsule, sclera, cannula.
 
 ## Coverage map
 
@@ -13,9 +23,15 @@ No picture was placed.
 - Oculocardiac reflex, squint, gas bubble, drops that reach the body, choice -> `h-ey-ga`
 - Nausea score and child doses -> the adjuncts note; canthotomy detail -> content/surgery/eyeorbit-red-eye-trauma-proptosis.json
 - Active lesson -> left out: the algorithm carries the decision
+- Added 26 Dec 2026: introduction, anatomy of the cone and Tenon's capsule, sub-Tenon block step by step, how each complication shows itself, sharing the face with the surgeon -> all sections
 
 ## Verify
 
+- Second writing pass, 26 Dec 2026 (depth and pictures; not yet reviewed):
+  - Confirmed: sub-Tenon cut in the lower inner quadrant about 5 mm from the limbus, blunt curved cannula (PMC5141624, 2016; PMC10228847, 2023; PMC13302358, 2026 gives 5 to 7 mm).
+  - Standard teaching, no open source read: waiting 5 to 10 minutes and testing movement; gentle pressure after the block.
+  - The reflex diagram spells "ophthalmic" and "arrhythmias" wrongly; the path itself is right.
+  - No dose, limit or answer key was changed.
 - Review, 26 Dec 2026 (second agent, not the writer).
 - Guideline: the 2012 joint document is still the current one; the RCoA 2025 ophthalmic chapter cites it and no newer joint guideline was found.
 - Confirmed: sub-Tenon 3 to 5 mL and little pressure rise up to 5 mL (PMC3417980, EyeWiki); peribulbar needle 25 mm, long eyes from 26 mm (PMC3658342, PMC5100477); brainstem spread, signs and recovery (PMC5100477); drip before any sharp needle block (RCoA 2025, 3.17); suxamethonium and open eye (US label), rise 6 to 8 mmHg over within about 6 minutes (PMC12129440; one paper gives 10 to 20); SF6 1 to 2 weeks, C3F8 6 to 8 weeks (PMC12031774); blindness from nitrous oxide 37 days after surgery (Eye 2004 abstract), RCOphth alert 2018 (title read); phenylephrine 10% (PMC12969749); New York State guideline (Anesthesiology 2000, title read); reflex 37 to 71% in children (PMC13893471, PMC13532649) and first step (PMC13842414); atropine 0.01 to 0.03 mg/kg (US label).

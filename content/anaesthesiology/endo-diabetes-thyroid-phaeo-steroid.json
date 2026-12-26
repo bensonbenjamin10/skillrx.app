@@ -6,23 +6,23 @@
     "title": "Diabetes, thyroid, phaeochromocytoma and steroids",
     "chapter": 35,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 24
+        "minutes": 42
       },
       {
         "segment": "practice",
-        "minutes": 21
+        "minutes": 35
       },
       {
         "segment": "pg",
-        "minutes": 23
+        "minutes": 40
       },
       {
         "segment": "mbbs",
-        "minutes": 16
+        "minutes": 27
       }
     ],
     "aliases": [
@@ -56,8 +56,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T09:45:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-en-sgltq",
@@ -69,14 +68,32 @@
       "id": "h-en-dm",
       "level": 1,
       "text": "Diabetes on the day of surgery",
-      "minutes": 8
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-en-intro",
+      "content": "One patient in most lists has diabetes, and sooner or later you will meet a large goitre, a patient on steroid tablets or a hidden adrenal tumour. Hormones decide how the body answers the stress of surgery, so too much or too little of one shows itself on your monitor. After this note you should be able to plan insulin and tablets for the day, keep glucose safe in theatre, and recognise four emergencies: ketoacidosis, thyroid storm, adrenal crisis and the bleeding neck."
+    },
+    {
+      "type": "text",
+      "id": "b-en-dmwhy",
+      "content": [
+        {
+          "text": "What surgery does to sugar.",
+          "bold": true
+        },
+        {
+          "text": " Pain and injury release cortisol, adrenaline and glucagon, which all push sugar up and block insulin. Fasting and tablets push it down. So the same patient can swing either way. High sugar slows healing and feeds infection; low sugar starves the brain while anaesthesia hides the signs. Your job is to stay in the middle."
+        }
+      ]
     },
     {
       "type": "text",
       "id": "b-en-dmpre-lead",
       "content": [
         {
-          "text": "See him early for:",
+          "text": "What to look for when you see the patient early:",
           "bold": true
         }
       ]
@@ -87,14 +104,14 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-hba1c-american-advice",
+          "id": "i-hba1c-the-average",
           "text": [
             {
               "text": "HbA1c",
               "bold": true
             },
             {
-              "text": ": American advice is under 8%, British under "
+              "text": ", the average sugar of the last 2 to 3 months. American advice is under 8%, British under "
             },
             {
               "text": "8.5%",
@@ -106,8 +123,16 @@
           ]
         },
         {
-          "id": "i-heart-kidney-eyes",
-          "text": "Heart, kidney, eyes; feet"
+          "id": "i-damage-from-diabetes",
+          "text": [
+            {
+              "text": "Damage from diabetes",
+              "bold": true
+            },
+            {
+              "text": ": heart, kidneys, eyes and feet. A heart attack may have been silent, so look at the ECG"
+            }
+          ]
         },
         {
           "id": "i-autonomic-nerve-damage",
@@ -117,58 +142,69 @@
               "bold": true
             },
             {
-              "text": ": dizzy on standing, no sweating, full after two bites. Expect pressure drops and a full stomach"
+              "text": ": the nerves that steady the pulse and empty the stomach have failed. Ask about dizziness on standing, no sweating, and feeling full after two bites. Expect pressure drops at induction and a full stomach"
             }
           ]
         },
         {
-          "id": "i-stiff-joints-can",
-          "text": "Stiff joints: can he press his palms flat together? If not, the airway may be hard"
+          "id": "i-stiff-joints-ask",
+          "text": [
+            {
+              "text": "Stiff joints",
+              "bold": true
+            },
+            {
+              "text": ": ask the patient to press the palms flat together. If a gap stays, the neck and jaw may be stiff too and the airway hard"
+            }
+          ]
         }
       ]
     },
     {
       "type": "table",
       "id": "b-en-dmdrug",
-      "caption": "Tablets and insulin",
+      "caption": "Tablets and insulin around surgery",
       "rowHeaders": true,
       "columns": [
         "Drug",
-        "Day before",
-        "Morning"
+        "The day before",
+        "The morning of surgery"
       ],
       "rows": [
         {
           "id": "r-metformin",
           "cells": [
             "Metformin",
-            "Take",
-            "Omit; UK units give it if only one meal is missed. Stop with bad kidneys"
+            "Take as usual",
+            "Omit; UK units give it if only one meal is missed. Stop it if the kidneys are poor"
           ]
         },
         {
-          "id": "r-sulfonylurea",
+          "id": "r-sulfonylurea-such-as",
           "cells": [
-            "Sulfonylurea",
-            "Take",
+            "Sulfonylurea, such as glimepiride",
+            "Take as usual",
             [
               {
                 "text": "Omit",
                 "bold": true
               },
               {
-                "text": " (low sugar)"
+                "text": ": it goes on pushing insulin out, so a fasting patient gets low sugar"
               }
             ]
           ]
         },
         {
-          "id": "r-sglt2-inhibitor",
+          "id": "r-sglt2-inhibitor-the",
           "cells": [
             [
               {
                 "text": "SGLT2 inhibitor",
                 "bold": true
+              },
+              {
+                "text": ", the gliflozins"
               }
             ],
             [
@@ -177,26 +213,26 @@
                 "bold": true
               },
               {
-                "text": " (ertugliflozin 4). UK: only the day before and the day itself"
+                "text": " (ertugliflozin 4). UK: omit only the day before and the day itself"
               }
             ],
-            "Omit; check ketones after"
+            "Omit; check blood ketones afterwards"
           ]
         },
         {
           "id": "r-dpp-4-inhibitor",
           "cells": [
-            "DPP-4 inhibitor",
-            "Take",
-            "Take (UK); many units omit"
+            "DPP-4 inhibitor, the gliptins",
+            "Take as usual",
+            "Take (UK); many units omit it"
           ]
         },
         {
           "id": "r-glp-1-agonist",
           "cells": [
-            "GLP-1 agonist",
+            "GLP-1 agonist, such as semaglutide",
             "See the preoperative note",
-            "As agreed"
+            "As agreed: it slows the stomach"
           ]
         },
         {
@@ -219,7 +255,7 @@
           "id": "r-premixed-insulin",
           "cells": [
             "Premixed insulin",
-            "Usual",
+            "Usual dose",
             "Half the morning dose, once sugar is checked"
           ]
         },
@@ -227,7 +263,7 @@
           "id": "r-short-acting-insulin",
           "cells": [
             "Short-acting insulin",
-            "Usual with meals",
+            "Usual dose with meals",
             "Omit while fasting"
           ]
         }
@@ -238,51 +274,101 @@
       "id": "b-en-type1",
       "content": [
         {
-          "text": "A patient with type 1 diabetes must "
+          "text": "A patient with type 1 diabetes makes no insulin at all and must "
         },
         {
           "text": "never be without basal insulin",
           "bold": true
         },
         {
-          "text": ", even when he eats nothing and his sugar is normal. Without it, ketoacidosis starts within hours. IV insulin works for minutes only: do not take the drip down until long-acting insulin has been given under the skin."
+          "text": ", even when eating nothing and with a normal sugar. Without insulin the body burns fat, fat turns into ketone acids, and ketoacidosis starts within hours. IV insulin works for minutes only: do not take the drip down until long-acting insulin has been given under the skin."
         }
       ]
     },
     {
       "type": "text",
-      "id": "b-en-dmtheatre",
+      "id": "b-en-dmtheatre-lead",
       "content": [
         {
-          "text": "First on the list. Measure sugar every hour if he is on insulin or a sulfonylurea. Aim for "
-        },
-        {
-          "text": "100 to 180 mg/dL",
+          "text": "Running the day:",
           "bold": true
-        },
-        {
-          "text": " (6 to 10 mmol/L). Tight control under 110 brings low sugars and more deaths. Treat above 215 (12 mmol/L): in type 2, rapid insulin "
-        },
-        {
-          "text": "0.1 units/kg",
-          "bold": true
-        },
-        {
-          "text": " under the skin, look again in an hour, repeat after two. If more than one meal will be missed, or type 1 is unstable, run insulin by a pump "
-        },
-        {
-          "text": "together with",
-          "bold": true
-        },
-        {
-          "text": " glucose and potassium. Dexamethasone 4 to 8 mg for nausea is allowed: check sugar more often."
         }
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-en-sgltq",
-      "questionId": "q-en-sgltq"
+      "type": "list",
+      "id": "b-en-dmtheatre",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-put-the-patient",
+          "text": [
+            {
+              "text": "Put the patient "
+            },
+            {
+              "text": "first on the list",
+              "bold": true
+            },
+            {
+              "text": ", so that the fast is short"
+            }
+          ]
+        },
+        {
+          "id": "i-measure-sugar-on",
+          "text": "Measure sugar on arrival, and every hour if the patient is on insulin or a sulfonylurea"
+        },
+        {
+          "id": "i-aim-for-100",
+          "text": [
+            {
+              "text": "Aim for "
+            },
+            {
+              "text": "100 to 180 mg/dL",
+              "bold": true
+            },
+            {
+              "text": " (6 to 10 mmol/L). Tight control under 110 brings low sugars and more deaths"
+            }
+          ]
+        },
+        {
+          "id": "i-treat-above-215",
+          "text": [
+            {
+              "text": "Treat above 215 mg/dL (12 mmol/L). In type 2 give rapid insulin "
+            },
+            {
+              "text": "0.1 units/kg",
+              "bold": true
+            },
+            {
+              "text": " under the skin, look again in an hour, and repeat only after two hours, because doses given close together add up"
+            }
+          ]
+        },
+        {
+          "id": "i-if-more-than",
+          "text": [
+            {
+              "text": "If more than one meal will be missed, or type 1 is unstable, run insulin by a pump "
+            },
+            {
+              "text": "together with",
+              "bold": true
+            },
+            {
+              "text": " glucose and potassium. Insulin alone would empty the blood of both"
+            }
+          ]
+        },
+        {
+          "id": "i-dexamethasone-4-to",
+          "text": "Dexamethasone 4 to 8 mg for nausea is allowed: check sugar more often"
+        }
+      ]
     },
     {
       "type": "pearl",
@@ -293,14 +379,14 @@
           "bold": true
         },
         {
-          "text": ", under 70 mg/dL: glucose IV, "
+          "text": ", under 70 mg/dL: give glucose IV, "
         },
         {
           "text": "150 to 200 mL of 10%",
           "bold": true
         },
         {
-          "text": " over 15 minutes or faster if he is unconscious, and check again in 10 to 15 minutes. On insulin or a sulfonylurea, act already under 108 (6 mmol/L) while he is asleep. Under anaesthesia it is silent: a sweat, a fast pulse, or nothing at all."
+          "text": " over 15 minutes, or faster if the patient is unconscious, and check again in 10 to 15 minutes. In a patient on insulin or a sulfonylurea who is asleep, act already under 108 (6 mmol/L). Under anaesthesia low sugar is silent: a sweat, a fast pulse, or nothing at all. A patient who does not wake needs a sugar check first."
         }
       ]
     },
@@ -310,11 +396,91 @@
       "questionId": "q-en-t1q"
     },
     {
+      "type": "text",
+      "id": "b-en-dka",
+      "content": [
+        {
+          "text": "Ketoacidosis",
+          "bold": true
+        },
+        {
+          "text": " is the emergency that looks like something else. The patient is sick, dry, breathes deep and fast, and may have belly pain that sends them to a surgeon. Three findings make it: diabetes, ketones of 3 mmol/L or more, and acid blood (pH under 7.3 or bicarbonate under 18). The sugar is usually high, but on an "
+        },
+        {
+          "text": "SGLT2 inhibitor it can be near normal",
+          "bold": true
+        },
+        {
+          "text": ", because the drug pours sugar out in the urine."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-en-alg",
+      "title": "Sugar over 215 mg/dL (12 mmol/L) before planned surgery",
+      "nodes": [
+        {
+          "id": "n-a",
+          "text": "What are the blood ketones?",
+          "branches": [
+            {
+              "label": "3 mmol/L or more, or acid blood",
+              "outcome": "Ketoacidosis: treat it and cancel"
+            },
+            {
+              "label": "1.5 to 3",
+              "outcome": "Treat, call the diabetes team and delay"
+            },
+            {
+              "label": "Under 1.5",
+              "to": "n-b"
+            }
+          ]
+        },
+        {
+          "id": "n-b",
+          "text": "Does sugar fall with a small dose of rapid insulin within an hour or two?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Go ahead and check every hour"
+            },
+            {
+              "label": "No",
+              "outcome": "Start an insulin drip with glucose and potassium; postpone if the operation is planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-en-sgltq",
+      "questionId": "q-en-sgltq"
+    },
+    {
       "type": "heading",
       "id": "h-en-thy",
       "level": 1,
       "text": "Thyroid",
-      "minutes": 7
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-en-thywhy",
+      "content": [
+        {
+          "text": "Thyroid hormone sets the speed of the body. Too much gives a fast heart, heat, tremor and weight loss; too little gives a slow heart, cold and sleepiness. For planned surgery the aim is a patient who is "
+        },
+        {
+          "text": "euthyroid",
+          "bold": true
+        },
+        {
+          "text": ", with normal hormone levels. The gland also sits on the trachea, so a large one is an airway problem."
+        }
+      ]
     },
     {
       "type": "text",
@@ -325,31 +491,127 @@
           "bold": true
         },
         {
-          "text": ": no planned surgery until he is euthyroid, by carbimazole over "
+          "text": ": no planned surgery until the patient is euthyroid, by carbimazole over "
         },
         {
           "text": "4 to 8 weeks",
           "bold": true
         },
         {
-          "text": " and a beta blocker. Go by free T4 and T3: TSH stays low for months. Iodine for the last 10 days is for "
+          "text": " and a beta blocker. Go by free T4 and T3, because TSH stays low for months. Iodine for the last 10 days is for "
         },
         {
           "text": "Graves disease only",
           "bold": true
         },
         {
-          "text": "; it feeds a toxic nodule. In an emergency: beta blocker, antithyroid drug, iodine an hour or more later, hydrocortisone. In theatre: deep enough, warm but not hot, tape the eyes, avoid ketamine and ephedrine. A big goitre: look at the CT for a squeezed windpipe before you plan the tube."
+          "text": "; it feeds a toxic nodule. If surgery cannot wait, give a beta blocker, an antithyroid drug, iodine an hour or more later, and hydrocortisone. In theatre keep the patient deep enough and warm but not hot, tape the eyes, and avoid ketamine and ephedrine, which drive the heart."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-en-goitre-lead",
+      "content": [
+        {
+          "text": "A big goitre: what to do before you plan the tube:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-en-goitre",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ask-is-it",
+          "text": [
+            {
+              "text": "Ask: is it hard to breathe "
+            },
+            {
+              "text": "lying flat",
+              "bold": true
+            },
+            {
+              "text": "? Is there noise on breathing in, a change of voice or trouble swallowing?"
+            }
+          ]
+        },
+        {
+          "id": "i-feel-for-the",
+          "text": "Feel for the lower edge. If you cannot get below it, the goitre goes behind the breastbone"
+        },
+        {
+          "id": "i-look-at-the",
+          "text": [
+            {
+              "text": "Look at the CT yourself.",
+              "bold": true
+            },
+            {
+              "text": " Find the narrowest point of the trachea, measure it, and see how far it lies above the carina"
+            }
+          ]
+        },
+        {
+          "id": "i-choose-a-tube",
+          "text": "Choose a tube that passes that point with its cuff beyond it, and have two smaller sizes ready"
+        },
+        {
+          "id": "i-if-the-patient",
+          "text": "If the patient cannot lie flat or the trachea is very narrow, stop and call your consultant. Keep the patient breathing; an awake intubation is often chosen"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-en-goitrepic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "a15d9e5627069284171200055d78a8a97a641c6ab4b6e577eed58c54b7219e6b",
+        "width": 1600,
+        "height": 1663
+      },
+      "alt": "Four contrast CT views of the neck and chest. A very large bright, lumpy thyroid surrounds the black air of the trachea. In the cross-section, panel c, a double arrow marks a trachea only 7 mm wide pushed to one side. Panel d shows a long arrow from the narrow part down to where the trachea divides.",
+      "caption": "A goitre behind the breastbone. Panel c: the trachea is squeezed to 7 mm. A size 7 tube is 9.6 mm wide outside. The team laid out sizes 5, 5.5 and 6; the size 6 passed at the first try, because a trachea squeezed from outside can give a little. Never force it. Panel d measures how much trachea lies below the narrow part, which tells you where the cuff can sit.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT of a giant retrosternal goitre with tracheal compression to 7 mm (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13773634/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: J Med Cases 2026;17(12):712, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-en-thylo",
+      "content": [
+        {
+          "text": "Underactive thyroid",
+          "bold": true
+        },
+        {
+          "text": ": go ahead if it is mild or treated. Put off surgery if it is severe (myxoedema: cold, slow, drowsy, low sodium). Such patients are sensitive to sedatives, empty the stomach slowly and cannot raise the pulse. In myxoedema coma, or if the pituitary may be at fault, give "
+        },
+        {
+          "text": "hydrocortisone before thyroxine",
+          "bold": true
+        },
+        {
+          "text": ": thyroxine speeds up the use of cortisol, and failing adrenals cannot follow. Keep the patient warm and ventilate early."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-en-storm",
-      "caption": "**Thyroid storm**: hours to a day after surgery or another illness",
+      "caption": "**Thyroid storm**: fever, fast heart and confusion, hours to a day after surgery or another illness",
       "rowHeaders": true,
       "columns": [
-        "Step",
+        "Step, and what it blocks",
         "Drug"
       ],
       "rows": [
@@ -359,7 +621,7 @@
             "Slow the heart",
             [
               {
-                "text": "Propranolol 60 to 80 mg by tube every 4 h. "
+                "text": "Propranolol 60 to 80 mg by tube every 4 hours. "
               },
               {
                 "text": "Failing heart: esmolol",
@@ -374,83 +636,61 @@
         {
           "id": "r-stop-new-hormone",
           "cells": [
-            "Stop new hormone",
-            "Propylthiouracil 500 to 1,000 mg by tube, then 250 mg every 4 h; or carbimazole 80 to 100 mg a day"
+            "Stop new hormone being made",
+            "Propylthiouracil 500 to 1,000 mg by tube, then 250 mg every 4 hours; or carbimazole 80 to 100 mg a day"
           ]
         },
         {
-          "id": "r-stop-release",
+          "id": "r-stop-stored-hormone",
           "cells": [
-            "Stop release",
+            "Stop stored hormone being released",
             [
               {
-                "text": "Lugol's iodine 8 drops every 6 h, "
+                "text": "Lugol's iodine 8 drops every 6 hours, "
               },
               {
                 "text": "1 hour or more after",
                 "bold": true
               },
               {
-                "text": " the antithyroid drug"
+                "text": " the antithyroid drug, so that the iodine cannot be used to make more"
               }
             ]
           ]
         },
         {
-          "id": "r-block-conversion-cover",
+          "id": "r-block-conversion-to",
           "cells": [
-            "Block conversion, cover adrenal",
-            "Hydrocortisone 300 mg, then 100 mg every 8 h"
+            "Block conversion to the active form, and cover the adrenals",
+            "Hydrocortisone 300 mg, then 100 mg every 8 hours"
           ]
         },
         {
-          "id": "r-cool",
+          "id": "r-cool-the-patient",
           "cells": [
-            "Cool",
+            "Cool the patient",
             [
               {
-                "text": "Paracetamol, ice; "
+                "text": "Paracetamol and ice; "
               },
               {
                 "text": "not aspirin",
                 "bold": true
+              },
+              {
+                "text": ", which frees hormone from its protein"
               }
             ]
           ]
         }
       ]
-    },
-    {
-      "type": "text",
-      "id": "b-en-thylo",
-      "content": [
-        {
-          "text": "Underactive thyroid",
-          "bold": true
-        },
-        {
-          "text": ": mild or treated disease, go ahead. Severe (myxoedema: cold, slow, drowsy, low sodium) put off. Such patients are sensitive to sedatives, empty the stomach slowly and cannot raise the pulse. In myxoedema coma, or if the pituitary may be at fault, give "
-        },
-        {
-          "text": "hydrocortisone before thyroxine",
-          "bold": true
-        },
-        {
-          "text": ", as the adrenal may be failing too. Keep him warm and ventilate early."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-en-stormq",
-      "questionId": "q-en-stormq"
     },
     {
       "type": "text",
       "id": "b-en-thyop-lead",
       "content": [
         {
-          "text": "After thyroid surgery:",
+          "text": "After thyroid surgery: three things that close the airway:",
           "bold": true
         }
       ]
@@ -461,36 +701,126 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-tight-neck-with",
+          "id": "i-bleeding-a-tight",
           "text": [
             {
-              "text": "Tight neck with noise or trouble swallowing: open the wound at the bedside",
+              "text": "Bleeding.",
               "bold": true
             },
             {
-              "text": ", skin to muscle, then the tube. Saturation falls last"
+              "text": " A tight neck with noise or trouble swallowing: open the wound at the bedside. Saturation falls last, so do not wait for it"
             }
           ]
         },
         {
-          "id": "i-both-recurrent-nerves",
-          "text": "Both recurrent nerves hurt: stridor as soon as the tube is out. One nerve: hoarse"
+          "id": "i-nerve-injury-one",
+          "text": [
+            {
+              "text": "Nerve injury.",
+              "bold": true
+            },
+            {
+              "text": " One recurrent laryngeal nerve hurt gives a hoarse voice. Both hurt give stridor (a harsh noise on breathing in) as soon as the tube is out"
+            }
+          ]
         },
         {
-          "id": "i-low-calcium-lowest",
+          "id": "i-low-calcium-because",
           "text": [
             {
               "text": "Low calcium",
               "bold": true
             },
             {
-              "text": ", lowest at 24 to 72 hours: tingling lips, cramps, spasm of the larynx. Calcium gluconate 10%, 10 to 20 mL over 10 minutes with the ECG on, then a drip"
+              "text": ", because the parathyroid glands were stunned or removed. It is lowest at 24 to 72 hours: tingling lips, cramps, spasm of the larynx. Give calcium gluconate 10%, 10 to 20 mL over 10 minutes with the ECG on, then a drip"
             }
           ]
         },
         {
-          "id": "i-soft-windpipe-under",
-          "text": "Soft windpipe under a long-standing goitre: collapse is rare; check for a leak"
+          "id": "i-a-soft-trachea",
+          "text": "A soft trachea under a long-standing goitre can collapse. It is rare; check for a leak round the deflated cuff"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-en-stormq",
+      "questionId": "q-en-stormq"
+    },
+    {
+      "type": "text",
+      "id": "b-en-scoop-lead",
+      "content": [
+        {
+          "text": "Opening a bleeding neck on the ward: SCOOP (UK guideline, 2021):",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-en-scoop",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-skin-exposure-sit",
+          "text": [
+            {
+              "text": "S",
+              "bold": true
+            },
+            {
+              "text": "kin exposure: sit the patient up, give oxygen, pull off the dressing. Someone calls the surgeon and the anaesthetist while you work"
+            }
+          ]
+        },
+        {
+          "id": "i-cut-the-sutures",
+          "text": [
+            {
+              "text": "C",
+              "bold": true
+            },
+            {
+              "text": "ut the sutures or pull out the clips"
+            }
+          ]
+        },
+        {
+          "id": "i-open-the-skin",
+          "text": [
+            {
+              "text": "O",
+              "bold": true
+            },
+            {
+              "text": "pen the skin with your fingers"
+            }
+          ]
+        },
+        {
+          "id": "i-open-the-muscles",
+          "text": [
+            {
+              "text": "O",
+              "bold": true
+            },
+            {
+              "text": "pen the muscles, the superficial and the deep layer, until clot comes out"
+            }
+          ]
+        },
+        {
+          "id": "i-pack-the-wound",
+          "text": [
+            {
+              "text": "P",
+              "bold": true
+            },
+            {
+              "text": "ack the wound with gauze, then go to theatre. If breathing does not improve at once, intubate; the larynx may be swollen, so use a smaller tube"
+            }
+          ]
         }
       ]
     },
@@ -502,13 +832,41 @@
           "text": "After a total thyroidectomy measure "
         },
         {
-          "text": "calcium and PTH within 24 hours",
+          "text": "calcium and PTH (parathyroid hormone) within 24 hours",
           "bold": true
         },
         {
-          "text": ". A PTH under about 10 to 15 pg/mL means trouble is coming: start calcium and calcitriol before the first tingle. The low point may come after she has gone home, so tell her the signs."
+          "text": ". A PTH under about 10 to 15 pg/mL means trouble is coming: start calcium and calcitriol before the first tingle. The low point may come after the patient has gone home, so explain the signs. For the bedside test, keep a pressure cuff inflated above systolic pressure for 3 minutes and watch the hand."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-en-trousspic",
+      "kind": "photo",
+      "asset": {
+        "sha256": "af6e8293f2a0fdb2dadec1379dd333c65d9aa72aec1a5f38f2fa663b909d3183",
+        "width": 750,
+        "height": 422
+      },
+      "alt": "An adult hand resting on a white surface. The wrist is bent, the fingers are straight but bent at the knuckles, and the thumb is drawn across the palm.",
+      "caption": [
+        {
+          "text": "Trousseau sign",
+          "bold": true
+        },
+        {
+          "text": " after 3 minutes with the cuff inflated. The hand cramps with a bent wrist, straight fingers and the thumb pulled in. It means low calcium. The same spasm can reach the larynx, so give calcium now."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Trousseau sign in severe hypocalcaemia after 3 minutes of cuff inflation (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10710766/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2023;15(11):e48555, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "question",
@@ -520,119 +878,28 @@
       "id": "h-en-adr",
       "level": 1,
       "text": "Adrenal: too much and too little",
-      "minutes": 8
+      "minutes": 9
     },
     {
       "type": "text",
-      "id": "b-en-phae",
+      "id": "b-en-adrwhy",
       "content": [
         {
-          "text": "Phaeochromocytoma",
+          "text": "The adrenal gland has two parts. The outer cortex makes "
+        },
+        {
+          "text": "cortisol",
           "bold": true
         },
         {
-          "text": ": headache, sweating, pounding heart, with high pressure in bursts. Prepare for "
+          "text": ", which lets blood vessels answer adrenaline and keeps sugar and salt up. The inner medulla makes "
         },
         {
-          "text": "7 to 14 days",
+          "text": "adrenaline and noradrenaline",
           "bold": true
         },
         {
-          "text": ": alpha block with phenoxybenzamine 10 mg once or twice a day, raised every 2 to 3 days, or doxazosin; salt and water; then, only for a fast pulse and after 3 to 4 days, a "
-        },
-        {
-          "text": "beta blocker, never first",
-          "bold": true
-        },
-        {
-          "text": ". Ready when pressure is under 130/80 sitting and over 90 systolic standing, and the nose is blocked. ECG for all, echo if in doubt: the heart may be weak. "
-        },
-        {
-          "text": "Arterial line before induction.",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-en-phaeop",
-      "caption": "In theatre",
-      "rowHeaders": true,
-      "columns": [
-        "Moment",
-        "What",
-        "Drug"
-      ],
-      "rows": [
-        {
-          "id": "r-tube-gas-in",
-          "cells": [
-            "Tube, gas in the belly, tumour touched",
-            "Storm",
-            [
-              {
-                "text": "Ask the surgeon to stop.",
-                "bold": true
-              },
-              {
-                "text": " Deepen; phentolamine up to 5 mg at a time, nitroprusside, nicardipine, magnesium; esmolol for the pulse, after these"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-vein-clamped",
-          "cells": [
-            [
-              {
-                "text": "Vein clamped",
-                "bold": true
-              }
-            ],
-            "Crash",
-            "Fluid in beforehand; stop dilators; noradrenaline, vasopressin"
-          ]
-        },
-        {
-          "id": "r-after",
-          "cells": [
-            "After",
-            "Low sugar, low pressure, sleepy",
-            "Check sugar every hour for a day"
-          ]
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-en-phaeno-lead",
-      "content": [
-        {
-          "text": "Avoid:",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "id": "b-en-phaeno",
-      "style": "bullet",
-      "items": [
-        {
-          "id": "i-metoclopramide-droperidol-ketamine",
-          "text": "Metoclopramide, droperidol, ketamine, ephedrine, atropine"
-        },
-        {
-          "id": "i-morphine-and-atracurium",
-          "text": "Morphine and atracurium in big doses (histamine)"
-        },
-        {
-          "id": "i-steroid-or-glucagon",
-          "text": "Steroid or glucagon without preparation"
-        },
-        {
-          "id": "i-pressing-on-the",
-          "text": "Pressing on the belly"
+          "text": ". A tumour of the medulla floods the body with them. A cortex that has slept through years of steroid tablets cannot answer the stress of surgery. The second is far commoner, so learn it first."
         }
       ]
     },
@@ -652,28 +919,23 @@
           "bold": true
         },
         {
-          "text": ". Major surgery: "
+          "text": ". For major surgery give "
         },
         {
           "text": "hydrocortisone 100 mg at induction, then 200 mg over 24 hours",
           "bold": true
         },
         {
-          "text": " by infusion (or 50 mg every 6 hours) until he eats, then double the usual tablet for 48 hours. Dexamethasone 6 to 8 mg covers the first 24 hours of a man on steroid tablets, but "
+          "text": " by infusion (or 50 mg every 6 hours) until the patient eats, then double the usual tablet for 48 hours. Dexamethasone 6 to 8 mg covers the first 24 hours of a patient on steroid tablets, but "
         },
         {
           "text": "not Addison's disease",
           "bold": true
         },
         {
-          "text": ": it does no salt work. Asthma guidance sets a lower bar for cover (see the lung disease note). Etomidate is a poor choice here."
+          "text": ", in which the gland itself is destroyed: dexamethasone does not hold salt. Asthma guidance sets a lower bar for cover (see the lung disease note). Etomidate is a poor choice here, because it blocks cortisol."
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-en-phaeq",
-      "questionId": "q-en-phaeq"
     },
     {
       "type": "trap",
@@ -681,30 +943,195 @@
       "title": "Low pressure that no vasopressor moves",
       "content": [
         {
-          "text": "Think of "
+          "text": "You raise the noradrenaline and nothing happens. Think of "
         },
         {
           "text": "adrenal crisis",
           "bold": true
         },
         {
-          "text": ": long steroid use, tuberculosis of the adrenals, etomidate, sepsis. Low sodium, high potassium, low sugar. "
+          "text": ": long steroid use, tuberculosis of the adrenals, etomidate, sepsis. The clues are low sodium, high potassium and low sugar. Give "
         },
         {
-          "text": "Hydrocortisone 100 mg IV at once",
+          "text": "hydrocortisone 100 mg IV at once",
           "bold": true
         },
         {
-          "text": ", saline 1 L, glucose. Take cortisol if you can, but do not wait for it."
+          "text": ", saline 1 L, and glucose. Take blood for cortisol if you can, but do not wait for it: a dose that was not needed does no harm, and a missing one kills."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-en-phae",
+      "content": [
+        {
+          "text": "Phaeochromocytoma",
+          "bold": true
+        },
+        {
+          "text": " is the adrenaline-making tumour: headache, sweating and a pounding heart, with high pressure in bursts. Prepare for "
+        },
+        {
+          "text": "7 to 14 days",
+          "bold": true
+        },
+        {
+          "text": ". First "
+        },
+        {
+          "text": "alpha block",
+          "bold": true
+        },
+        {
+          "text": " to open the vessels: phenoxybenzamine 10 mg once or twice a day, raised every 2 to 3 days, or doxazosin. Add salt and water, because the tight vessels held little blood. Then, only for a fast pulse and after 3 to 4 days, add a "
+        },
+        {
+          "text": "beta blocker, never first",
+          "bold": true
+        },
+        {
+          "text": ". The patient is ready when pressure is under 130/80 sitting and over 90 systolic standing, and the nose is stuffy, a sign that the alpha block is working. Do an ECG for all and an echo if in doubt, because the heart may be weak. "
+        },
+        {
+          "text": "Arterial line before induction.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-en-crq",
+      "questionId": "q-en-crq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-en-phaewhy",
+      "content": [
+        {
+          "text": "Why never the beta blocker first?",
+          "bold": true
+        },
+        {
+          "text": " Adrenaline tightens vessels through alpha receptors and opens some through beta-2 receptors. Block beta first and only the tightening is left. The pressure soars while the heart is held back, and the lungs flood."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-en-phaeno-lead",
+      "content": [
+        {
+          "text": "Avoid these before the tumour is out:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-en-phaeno",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-metoclopramide-droperidol-ketamine",
+          "text": "Metoclopramide, droperidol, ketamine, ephedrine and atropine: each sets hormone free or drives the heart"
+        },
+        {
+          "id": "i-morphine-and-atracurium",
+          "text": "Morphine and atracurium in big doses, because they release histamine"
+        },
+        {
+          "id": "i-a-steroid-or",
+          "text": "A steroid or glucagon without preparation: both can set off a storm"
+        },
+        {
+          "id": "i-pressing-on-the",
+          "text": "Pressing on the belly"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-en-phaeop",
+      "caption": "Phaeochromocytoma in theatre: a storm, then a crash",
+      "rowHeaders": true,
+      "columns": [
+        "Moment",
+        "What happens",
+        "What you do"
+      ],
+      "rows": [
+        {
+          "id": "r-the-tube-goes",
+          "cells": [
+            "The tube goes in, gas enters the belly, or the tumour is touched",
+            "Hormone pours out: a storm of pressure and pulse",
+            [
+              {
+                "text": "Ask the surgeon to stop.",
+                "bold": true
+              },
+              {
+                "text": " Deepen the anaesthetic; phentolamine up to 5 mg at a time, nitroprusside, nicardipine or magnesium; esmolol for the pulse, only after these"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-the-vein-of",
+          "cells": [
+            [
+              {
+                "text": "The vein of the tumour is clamped",
+                "bold": true
+              }
+            ],
+            "The hormone is cut off: pressure crashes",
+            "Have the fluid in beforehand; stop the dilators; give noradrenaline or vasopressin"
+          ]
+        },
+        {
+          "id": "r-afterwards",
+          "cells": [
+            "Afterwards",
+            "Insulin is no longer held back, so sugar falls; the patient is sleepy with low pressure",
+            "Check sugar every hour for a day"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-en-phaepic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "274200d3d338b128ea53e4012b2771cfe034d270bf00fba4d545a38c7971c96f",
+        "width": 750,
+        "height": 422
+      },
+      "alt": "An anaesthetic chart over 290 minutes. A red arterial pressure line jumps from about 100 to nearly 260 mmHg at about 75 minutes, stays near 150 while the tumour is handled, then falls to about 70 at about 200 minutes. A green pulse line climbs slowly. Below, a table shows phentolamine and nicardipine during the high part, then phenylephrine and noradrenaline after the fall.",
+      "caption": "Follow the red line. It shoots to 258 mmHg after the gas goes in, is held near 150 with phentolamine and nicardipine while the tumour is handled, then falls suddenly. Now read the drug rows: the dilators stop and noradrenaline starts. Have both kinds of drug running into the line before you begin.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Intraoperative pressures and drugs during phaeochromocytoma surgery (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13004649/",
+        "licence": "cc-by-4.0",
+        "credit": "Chart: Cureus 2026;18(2):e103864, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "An anaesthetic chart over 290 minutes. A red arterial pressure line jumps from about 100 to nearly 260 mmHg at about 75 minutes, stays near 150 while the tumour is handled, then falls to about 70 at about 200 minutes. A green pulse line climbs slowly. Below, a table shows phentolamine and nicardipine during the high part, then phenylephrine and noradrenaline after the fall."
+    },
+    {
+      "type": "question",
+      "id": "b-q-en-phaeq",
+      "questionId": "q-en-phaeq"
     },
     {
       "type": "heading",
       "id": "h-en-ob",
       "level": 1,
       "text": "Obesity, carcinoid and other glands",
-      "minutes": 7
+      "minutes": 6
     },
     {
       "type": "text",
@@ -722,59 +1149,119 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-stop-bang-5",
+          "id": "i-sleep-apnoea-score",
           "text": [
             {
-              "text": "STOP-Bang 5 or more",
+              "text": "Sleep apnoea.",
               "bold": true
             },
             {
-              "text": ": likely sleep apnoea. Continue his own CPAP"
+              "text": " Score STOP-Bang, eight yes-or-no points: snoring, tiredness, observed pauses, high pressure, body mass index, age, neck size and gender. "
+            },
+            {
+              "text": "5 or more",
+              "bold": true
+            },
+            {
+              "text": " makes it likely. Continue the patient's own CPAP mask before and after surgery"
             }
           ]
         },
         {
-          "id": "i-ramp-ear-level",
-          "text": "Ramp: ear level with breastbone. Head up. Videolaryngoscope"
-        },
-        {
-          "id": "i-doses-propofol-induction",
+          "id": "i-position-build-a",
           "text": [
             {
-              "text": "Doses: propofol induction, rocuronium, atracurium, fentanyl, paracetamol, local anaesthetic on "
+              "text": "Position.",
+              "bold": true
+            },
+            {
+              "text": " Build a "
+            },
+            {
+              "text": "ramp",
+              "bold": true
+            },
+            {
+              "text": " until the ear is level with the breastbone, and tilt the head up. The lungs hold more oxygen and the larynx is easier to see. Use a videolaryngoscope"
+            }
+          ]
+        },
+        {
+          "id": "i-doses-fat-takes",
+          "text": [
+            {
+              "text": "Doses.",
+              "bold": true
+            },
+            {
+              "text": " Fat takes up little of most drugs at first. Use "
             },
             {
               "text": "lean",
               "bold": true
             },
             {
-              "text": " weight. Propofol infusion, neostigmine (5 mg at most) and heparin on "
+              "text": " weight for propofol induction, rocuronium, atracurium, fentanyl, paracetamol and local anaesthetic. Use "
             },
             {
               "text": "adjusted",
               "bold": true
             },
             {
-              "text": " weight (ideal plus 40% of the excess). "
+              "text": " weight (ideal plus 40% of the excess) for a propofol infusion, neostigmine (5 mg at most) and heparin. "
             },
             {
-              "text": "Suxamethonium and, by its label, sugammadex on actual",
+              "text": "Use actual weight for suxamethonium and, by its label, sugammadex",
               "bold": true
-            },
-            {
-              "text": " weight"
             }
           ]
         },
         {
-          "id": "i-peep-keyhole-little",
-          "text": "PEEP, keyhole, little opioid, awake extubation sitting up"
+          "id": "i-lungs-use-peep",
+          "text": [
+            {
+              "text": "Lungs.",
+              "bold": true
+            },
+            {
+              "text": " Use PEEP, prefer keyhole surgery, give little opioid, and take the tube out awake and sitting up"
+            }
+          ]
         },
         {
           "id": "i-clot-prevention-walk",
-          "text": "Clot prevention: walk the same day. After weight-loss surgery enoxaparin 40 mg twice a day from a BMI of 40; after other surgery follow the local rule"
+          "text": [
+            {
+              "text": "Clot prevention.",
+              "bold": true
+            },
+            {
+              "text": " Walk the same day. After weight-loss surgery give enoxaparin 40 mg twice a day from a BMI of 40; after other surgery follow the local rule"
+            }
+          ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-en-ramppic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "1047c9a35c513c1ece7b83e533e7a09c48035b48025b422e03b8b0b6a7ffebd7",
+        "width": 647,
+        "height": 411
+      },
+      "alt": "Two line drawings of a person with obesity lying on the back. Above, flat on the table with the head tipped back and the chest higher than the face. Below, a stack of folded blankets under the shoulders, neck and head lifts them until the ear is level with the front of the chest.",
+      "caption": "Above, flat: the chest and chin crowd the airway. Below, on a ramp of folded sheets: the ear is level with the breastbone. Look from the side and check this line before you give any drug.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Flat and ramped positions for intubation in obesity (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11932637/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Arch Endocrinol Metab 2025;69(1):e240411, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Two line drawings of a person with obesity lying on the back. Above, flat on the table with the head tipped back and the chest higher than the face. Below, a stack of folded blankets under the shoulders, neck and head lifts them until the ear is level with the front of the chest."
     },
     {
       "type": "text",
@@ -785,10 +1272,10 @@
           "bold": true
         },
         {
-          "text": ": flushing, wheeze, diarrhoea; tricuspid and pulmonary valves stiffen, so "
+          "text": " is a slow tumour, usually of the bowel, that releases serotonin and other substances. Once it has spread to the liver it causes flushing, wheeze and diarrhoea, and the tricuspid and pulmonary valves stiffen, so "
         },
         {
-          "text": "echo first",
+          "text": "do an echo first",
           "bold": true
         },
         {
@@ -825,39 +1312,39 @@
     {
       "type": "table",
       "id": "b-en-other",
-      "caption": "Other glands in one line",
+      "caption": "Other glands: the one or two things to remember",
       "rowHeaders": true,
       "columns": [
         "Condition",
-        "Remember"
+        "What to remember"
       ],
       "rows": [
         {
-          "id": "r-cushing-s",
+          "id": "r-cushing-s-syndrome",
           "cells": [
-            "Cushing's",
-            "High sugar and pressure, low potassium, thin skin, soft bones; steroid cover after the gland is out"
+            "Cushing's syndrome (too much cortisol)",
+            "High sugar and pressure, low potassium, thin skin and soft bones, so move the patient gently. Give steroid cover after the gland is out"
           ]
         },
         {
-          "id": "r-conn-s",
+          "id": "r-conn-s-syndrome",
           "cells": [
-            "Conn's",
-            "Low potassium, high pressure: spironolactone and potassium first; do not overventilate"
+            "Conn's syndrome (too much aldosterone)",
+            "Low potassium with high pressure. Give spironolactone and potassium first; do not overventilate, as that lowers potassium further"
           ]
         },
         {
-          "id": "r-acromegaly",
+          "id": "r-acromegaly-too-much",
           "cells": [
-            "Acromegaly",
-            "Big tongue and jaw, narrow larynx, sleep apnoea, heart: plan a hard airway"
+            "Acromegaly (too much growth hormone)",
+            "Big tongue and jaw, narrow larynx, sleep apnoea and a large heart: plan for a hard airway"
           ]
         },
         {
-          "id": "r-high-calcium-parathyroid",
+          "id": "r-high-calcium-from",
           "cells": [
-            "High calcium (parathyroid)",
-            "Dry him no further: saline first, correct a high level before planned surgery; after the gland is out, watch for low calcium"
+            "High calcium from a parathyroid tumour",
+            "The patient is dry. Give saline first and correct a high level before planned surgery; after the gland is out, watch for low calcium"
           ]
         }
       ],
@@ -873,50 +1360,6 @@
       "questionId": "q-en-carcq"
     },
     {
-      "type": "question",
-      "id": "b-q-en-crq",
-      "questionId": "q-en-crq"
-    },
-    {
-      "type": "algorithm",
-      "id": "b-en-alg",
-      "title": "Sugar over 215 mg/dL (12 mmol/L) before planned surgery",
-      "nodes": [
-        {
-          "id": "n-a",
-          "text": "Blood ketones?",
-          "branches": [
-            {
-              "label": "3 mmol/L or more, or acid blood",
-              "outcome": "Ketoacidosis: treat, cancel"
-            },
-            {
-              "label": "1.5 to 3",
-              "outcome": "Treat, call the diabetes team, delay"
-            },
-            {
-              "label": "Under 1.5",
-              "to": "n-b"
-            }
-          ]
-        },
-        {
-          "id": "n-b",
-          "text": "Falls with a small dose of rapid insulin within an hour or two?",
-          "branches": [
-            {
-              "label": "Yes",
-              "outcome": "Go ahead, check every hour"
-            },
-            {
-              "label": "No",
-              "outcome": "Insulin drip with glucose and potassium; postpone if planned"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "type": "india",
       "id": "b-en-india",
       "content": [
@@ -928,7 +1371,7 @@
           "bold": true
         },
         {
-          "text": " people with diabetes, 11.4% of adults, and many learn of it in the preanaesthetic clinic. So check sugar or HbA1c before major surgery in any adult at risk. Ask also about steroids bought over the counter or hidden in \"joint powders\": with a round face, thin skin and bruises on the arms, cover with hydrocortisone even when he denies taking them."
+          "text": " people with diabetes, 11.4% of adults, and many learn of it in the preanaesthetic clinic. So check sugar or HbA1c before major surgery in any adult at risk. Ask also about steroids bought over the counter or hidden in \"joint powders\": with a round face, thin skin and bruises on the arms, cover with hydrocortisone even when the patient denies taking them."
         }
       ],
       "sources": [
@@ -940,12 +1383,16 @@
       "id": "b-en-sum",
       "points": [
         {
-          "id": "p-sugar-100-to",
-          "text": "Sugar 100 to 180 mg/dL. Type 1: basal insulin always."
+          "id": "p-keep-sugar-at",
+          "text": "Keep sugar at 100 to 180 mg/dL. Type 1 always needs basal insulin."
         },
         {
-          "id": "p-sglt2-inhibitor-stop",
-          "text": "SGLT2 inhibitor: stop 3 days before; fast breathing means ketones."
+          "id": "p-stop-an-sglt2",
+          "text": "Stop an SGLT2 inhibitor 3 days before; fast breathing afterwards means check ketones."
+        },
+        {
+          "id": "p-big-goitre-look",
+          "text": "Big goitre: look at the CT and measure the trachea before you plan the tube."
         },
         {
           "id": "p-thyroid-storm-beta",
@@ -953,15 +1400,15 @@
         },
         {
           "id": "p-after-thyroid-surgery",
-          "text": "After thyroid surgery: tight neck, open; tingling, calcium."
+          "text": "After thyroid surgery: a tight neck means open it; tingling means calcium."
         },
         {
-          "id": "p-phaeochromocytoma-alpha-salt",
-          "text": "Phaeochromocytoma: alpha, salt and water, then beta. Crash after the vein is tied."
+          "id": "p-phaeochromocytoma-alpha-blocker",
+          "text": "Phaeochromocytoma: alpha blocker, salt and water, then beta blocker. Pressure crashes after the vein is tied."
         },
         {
           "id": "p-steroid-users-hydrocortisone",
-          "text": "Steroid users: hydrocortisone 100 mg at induction, 200 mg over 24 hours."
+          "text": "Steroid users: hydrocortisone 100 mg at induction, then 200 mg over 24 hours."
         },
         {
           "id": "p-carcinoid-crisis-vasopressor",
@@ -972,8 +1419,61 @@
   ],
   "questions": [
     {
+      "id": "q-en-t1q",
+      "stem": "A woman of 24 with type 1 diabetes has an infected knee washed out at 10 am. She has fasted since midnight and will miss lunch as well. Her sugar is 128 mg/dL, and the ward has stopped all her insulin \"because she is not eating\". What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Agree, and check sugar after surgery"
+        },
+        {
+          "key": "B",
+          "text": "Give 5% glucose alone"
+        },
+        {
+          "key": "C",
+          "text": "Give 80% of her long-acting insulin, and run insulin with glucose and potassium, sugar every hour"
+        },
+        {
+          "key": "D",
+          "text": "Short-acting insulin 10 units now"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "128 is a normal value.",
+          "B": "She is fasting.",
+          "D": "She has had none."
+        },
+        "whyRight": "Check blood ketones now: infection plus a missed dose is how ketoacidosis starts.",
+        "memoryCues": [
+          "Type 1: no food, still insulin."
+        ],
+        "allOptions": {
+          "A": "Without insulin she makes ketones even at a normal sugar.",
+          "B": "Sugar without insulin only climbs.",
+          "C": "Correct: she always needs basal insulin, and two meals are missed.",
+          "D": "Without food it brings a deep low under anaesthesia."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists and JBDS: perioperative diabetes (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "type 1"
+      ],
+      "teaches": [
+        "b-en-dmtheatre",
+        "b-en-type1"
+      ]
+    },
+    {
       "id": "q-en-sgltq",
-      "stem": "Twenty hours after a bowel resection a man who took dapagliflozin until the day before is sick and breathes 32 a minute. Glucose is 162 mg/dL, pH 7.16, bicarbonate 9, lactate 1.4. What is it?",
+      "stem": "Twenty hours after a bowel resection a man who took dapagliflozin until the day before is sick and breathes 32 a minute. Glucose is 162 mg/dL, pH 7.16, bicarbonate 9 mmol/L, lactate 1.4 mmol/L. What is it?",
       "options": [
         {
           "key": "A",
@@ -1032,59 +1532,6 @@
       ],
       "teaches": [
         "b-en-dmdrug",
-        "b-en-type1"
-      ]
-    },
-    {
-      "id": "q-en-t1q",
-      "stem": "A woman of 24 with type 1 diabetes has an infected knee washed out at 10 am. She has fasted since midnight and will miss lunch as well. Her sugar is 128 mg/dL, and the ward has stopped all her insulin \"because she is not eating\". What do you do?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Agree, and check sugar after surgery"
-        },
-        {
-          "key": "B",
-          "text": "Give 5% glucose alone"
-        },
-        {
-          "key": "C",
-          "text": "Give 80% of her long-acting insulin, and run insulin with glucose and potassium, sugar every hour"
-        },
-        {
-          "key": "D",
-          "text": "Short-acting insulin 10 units now"
-        }
-      ],
-      "correct": "C",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "128 is a normal value.",
-          "B": "She is fasting.",
-          "D": "She has had none."
-        },
-        "whyRight": "Check blood ketones now: infection plus a missed dose is how ketoacidosis starts.",
-        "memoryCues": [
-          "Type 1: no food, still insulin."
-        ],
-        "allOptions": {
-          "A": "Without insulin she makes ketones even at a normal sugar.",
-          "B": "Sugar without insulin only climbs.",
-          "C": "Correct: she always needs basal insulin, and two meals are missed.",
-          "D": "Without food it brings a deep low under anaesthesia."
-        },
-        "references": [
-          {
-            "source": "Association of Anaesthetists and JBDS: perioperative diabetes (2026)"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "type 1"
-      ],
-      "teaches": [
-        "b-en-dmtheatre",
         "b-en-type1"
       ]
     },
@@ -1194,8 +1641,61 @@
       ]
     },
     {
+      "id": "q-en-crq",
+      "stem": "A woman who has taken prednisolone 10 mg for years for arthritis missed it for three days before an emergency laparotomy. After surgery she has 70/40 on noradrenaline 0.4 micrograms/kg/min, sodium 126, potassium 5.9, glucose 58. What is missing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hydrocortisone 100 mg IV, with glucose and saline"
+        },
+        {
+          "key": "B",
+          "text": "More noradrenaline alone"
+        },
+        {
+          "key": "C",
+          "text": "Fludrocortisone tablets"
+        },
+        {
+          "key": "D",
+          "text": "Insulin for potassium"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Pressure is still low.",
+          "C": "Low sodium and high potassium suggest it.",
+          "D": "5.9 is high."
+        },
+        "whyRight": "Every patient on steroid tablets needs one line on the chart: who gives the next dose, and when.",
+        "memoryCues": [
+          "Shock, low sugar, steroid user: hydrocortisone."
+        ],
+        "allOptions": {
+          "A": "Correct: her adrenals are asleep; without cortisol, vessels do not answer noradrenaline.",
+          "B": "Vessels cannot respond without cortisol.",
+          "C": "It is slow and not needed at these hydrocortisone doses.",
+          "D": "Her sugar is 58."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: glucocorticoids in surgery (2020)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "adrenal"
+      ],
+      "teaches": [
+        "b-en-crisis",
+        "b-en-ster"
+      ]
+    },
+    {
       "id": "q-en-phaeq",
-      "stem": "A man with a known phaeochromocytoma has a pulse of 125. His doctor started propranolol yesterday, before any other drug. Now he has a pressure of 250/140 and water in the lungs. Why?",
+      "stem": "A man with a known phaeochromocytoma has a pulse of 125. His doctor started propranolol yesterday, before any other drug. Now he has a pressure of 250/140 and pulmonary oedema (fluid in the lungs). Why?",
       "options": [
         {
           "key": "A",
@@ -1297,59 +1797,6 @@
       "teaches": [
         "b-en-carc"
       ]
-    },
-    {
-      "id": "q-en-crq",
-      "stem": "A woman who has taken prednisolone 10 mg for years for arthritis missed it for three days before an emergency laparotomy. After surgery she has 70/40 on noradrenaline 0.4 micrograms/kg/min, sodium 126, potassium 5.9, glucose 58. What is missing?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Hydrocortisone 100 mg IV, with glucose and saline"
-        },
-        {
-          "key": "B",
-          "text": "More noradrenaline alone"
-        },
-        {
-          "key": "C",
-          "text": "Fludrocortisone tablets"
-        },
-        {
-          "key": "D",
-          "text": "Insulin for potassium"
-        }
-      ],
-      "correct": "A",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "B": "Pressure is still low.",
-          "C": "Low sodium and high potassium suggest it.",
-          "D": "5.9 is high."
-        },
-        "whyRight": "Every patient on steroid tablets needs one line on the chart: who gives the next dose, and when.",
-        "memoryCues": [
-          "Shock, low sugar, steroid user: hydrocortisone."
-        ],
-        "allOptions": {
-          "A": "Correct: her adrenals are asleep; without cortisol, vessels do not answer noradrenaline.",
-          "B": "Vessels cannot respond without cortisol.",
-          "C": "It is slow and not needed at these hydrocortisone doses.",
-          "D": "Her sugar is 58."
-        },
-        "references": [
-          {
-            "source": "Association of Anaesthetists: glucocorticoids in surgery (2020)"
-          }
-        ]
-      },
-      "difficulty": "hard",
-      "tags": [
-        "adrenal"
-      ],
-      "teaches": [
-        "b-en-crisis",
-        "b-en-ster"
-      ]
     }
   ],
   "cards": [
@@ -1442,6 +1889,13 @@
       "front": "First drug in a carcinoid crisis, 2026 consensus?",
       "back": "A vasopressor; octreotide is an extra.",
       "sourceBlockId": "b-en-carc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-does-scoop",
+      "front": "What does SCOOP stand for in a bleeding neck after thyroid surgery?",
+      "back": "Skin exposure, cut sutures, open skin, open muscles, pack the wound.",
+      "sourceBlockId": "b-en-scoop",
       "kind": "manual"
     }
   ]

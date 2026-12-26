@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 30
+        "minutes": 49
       },
       {
         "segment": "practice",
-        "minutes": 25
+        "minutes": 42
       },
       {
         "segment": "pg",
-        "minutes": 28
+        "minutes": 47
       },
       {
         "segment": "mbbs",
-        "minutes": 20
+        "minutes": 34
       }
     ],
     "aliases": [
@@ -49,8 +49,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:30:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:25:00+05:30"
   },
   "warmup": [
     "q-aw-capno",
@@ -66,10 +65,26 @@
     },
     {
       "type": "text",
+      "id": "b-aw-start",
+      "content": [
+        {
+          "text": "This note is about one question you must answer before every anaesthetic: "
+        },
+        {
+          "text": "if I cannot pass the tube, how will this patient get oxygen?",
+          "bold": true
+        },
+        {
+          "text": " You will learn to examine an airway in two minutes, fill the lungs with oxygen, choose the tool, prove that the tube is in, and follow one plan when it is not. How to hold a mask and a laryngoscope is taught in \"Airway skills by hand: the mask, the laryngeal mask and the tube\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-aw-four",
       "content": [
         {
-          "text": "A preoperative airway examination answers four questions, not one. Will the "
+          "text": "A sleeping patient can get oxygen by four routes, so the examination answers four questions, not one. Will the "
         },
         {
           "text": "face mask",
@@ -79,11 +94,11 @@
           "text": " work? Will a "
         },
         {
-          "text": "supraglottic device",
+          "text": "supraglottic airway",
           "bold": true
         },
         {
-          "text": " seat? Will I "
+          "text": " seat (a device that sits above the larynx, such as a laryngeal mask)? Will I "
         },
         {
           "text": "see the larynx",
@@ -97,78 +112,173 @@
           "bold": true
         },
         {
-          "text": "? When a difficult tube comes together with any other bad answer, a high aspiration risk or a patient who cannot stand a minute without oxygen, think of intubating awake."
+          "text": ", the soft window at the front of the neck between the thyroid and cricoid cartilages? When a difficult tube comes together with any other bad answer, with a high risk of aspiration, or with a patient who cannot stand a minute without oxygen, think of intubating "
+        },
+        {
+          "text": "awake",
+          "bold": true
+        },
+        {
+          "text": "."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-aw-tests",
-      "caption": "Bedside tests and what worries you",
+      "caption": "Bedside tests: what each one tells you, and what should worry you",
       "rowHeaders": true,
       "columns": [
-        "Test",
-        "How",
+        "Test and what it tells you",
+        "How to do it",
         "Worrying result"
       ],
       "rows": [
         {
-          "id": "r-mouth-opening",
+          "id": "r-mouth-opening-is",
           "cells": [
-            "Mouth opening",
-            "Between the incisors",
-            "Under 3 cm, or under two fingers"
+            [
+              {
+                "text": "Mouth opening",
+                "bold": true
+              },
+              {
+                "text": ": is there room for a blade or a laryngeal mask?"
+              }
+            ],
+            "Ask the patient to open wide, and measure between the front teeth",
+            "Under 3 cm, or less than two fingers"
           ]
         },
         {
-          "id": "r-modified-mallampati",
+          "id": "r-modified-mallampati-class",
           "cells": [
-            "Modified Mallampati",
-            "Sitting, mouth wide, tongue out, no phonation",
-            "Class III (soft palate and base of uvula only) or IV (hard palate only)"
+            [
+              {
+                "text": "Modified Mallampati class",
+                "bold": true
+              },
+              {
+                "text": ": how much of the throat does the tongue hide?"
+              }
+            ],
+            "Patient sitting, mouth wide open, tongue out, without saying \"ah\" (that lifts the palate and flatters the class). Look at eye level",
+            "Class III (only soft palate and base of the uvula) or IV (only hard palate)"
           ]
         },
         {
-          "id": "r-thyromental-distance",
+          "id": "r-thyromental-distance-is",
           "cells": [
-            "Thyromental distance",
-            "Chin to thyroid notch, head extended",
+            [
+              {
+                "text": "Thyromental distance",
+                "bold": true
+              },
+              {
+                "text": ": is there space under the jaw to push the tongue into?"
+              }
+            ],
+            "Head tilted back; measure from the chin to the notch of the thyroid cartilage",
             "Under 6 cm"
           ]
         },
         {
-          "id": "r-jaw-protrusion",
+          "id": "r-jaw-protrusion-can",
           "cells": [
-            "Jaw protrusion",
-            "Lower teeth in front of upper",
-            "Cannot reach the upper lip"
+            [
+              {
+                "text": "Jaw protrusion",
+                "bold": true
+              },
+              {
+                "text": ": can the jaw be pulled forward?"
+              }
+            ],
+            "Ask the patient to bring the lower teeth in front of the upper ones and bite the upper lip",
+            "The lower teeth cannot reach the upper lip"
           ]
         },
         {
-          "id": "r-neck-extension",
+          "id": "r-neck-extension-can",
           "cells": [
-            "Neck extension",
-            "Look at the ceiling",
-            "Fixed or painful neck, collar, ankylosing spondylitis"
+            [
+              {
+                "text": "Neck extension",
+                "bold": true
+              },
+              {
+                "text": ": can you line up mouth and larynx?"
+              }
+            ],
+            "Ask the patient to look at the ceiling, without moving the shoulders",
+            "A stiff or painful neck, a collar, ankylosing spondylitis (a spine that has fused)"
           ]
         },
         {
-          "id": "r-neck-circumference",
+          "id": "r-neck-circumference-how",
           "cells": [
-            "Neck circumference",
-            "At the thyroid cartilage",
+            [
+              {
+                "text": "Neck circumference",
+                "bold": true
+              },
+              {
+                "text": ": how much soft tissue can fall inwards?"
+              }
+            ],
+            "Tape measure at the level of the thyroid cartilage",
             "Over 40 cm, more so with obesity"
           ]
         },
         {
-          "id": "r-cricothyroid-membrane",
+          "id": "r-cricothyroid-membrane-could",
           "cells": [
-            "Cricothyroid membrane",
-            "Laryngeal handshake with the neck extended; ultrasound if unsure",
-            "Cannot be felt: mark it with ultrasound, and plan a vertical cut"
+            [
+              {
+                "text": "Cricothyroid membrane",
+                "bold": true
+              },
+              {
+                "text": ": could I cut here?"
+              }
+            ],
+            "Feel it with the neck extended, as shown below; use ultrasound if you are not sure",
+            "It cannot be felt: mark it with ultrasound, and plan a vertical cut"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-aw-mallpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "911f2133ddd3e3c581816f3e0dd0509c85c550986c5ed1e5c9eb007b20ff3af7",
+        "width": 630,
+        "height": 286
+      },
+      "alt": "Four drawings of an open mouth with the tongue out. In class 1 the soft palate, the whole uvula and the pillars at the sides show. In class 2 soft palate and uvula show. In class 3 only the soft palate and the base of the uvula show. In class 4 only the hard palate shows.",
+      "caption": [
+        {
+          "text": "The Mallampati classes. "
+        },
+        {
+          "text": "Follow the uvula",
+          "bold": true
+        },
+        {
+          "text": ": seen whole in classes 1 and 2, only its base in 3, gone in 4. In classes 3 and 4 the tongue is large for the mouth and will be in your way."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "The four Mallampati classes",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10469716/",
+        "licence": "cc-by-4.0",
+        "credit": "Drawing: Anesthesiol Res Pract 2023;2023:2193403, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Four drawings of an open mouth with the tongue out. In class 1 the soft palate, the whole uvula and the pillars at the sides show. In class 2 soft palate and uvula show. In class 3 only the soft palate and the base of the uvula show. In class 4 only the hard palate shows."
     },
     {
       "type": "pearl",
@@ -188,10 +298,100 @@
     },
     {
       "type": "text",
+      "id": "b-aw-ctmfeel-lead",
+      "content": [
+        {
+          "text": "Finding the cricothyroid membrane with your fingers (the \"laryngeal handshake\"):",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-aw-ctmfeel",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-extend-the-neck",
+          "text": "Extend the neck. Stand at the patient's side and take the larynx between thumb and middle finger of one hand. It moves gently from side to side"
+        },
+        {
+          "id": "i-start-high-at",
+          "text": "Start high, at the wide wings of the thyroid cartilage, and slide down in the midline over its front, the Adam's apple"
+        },
+        {
+          "id": "i-your-index-finger",
+          "text": [
+            {
+              "text": "Your index finger drops into a small "
+            },
+            {
+              "text": "dip",
+              "bold": true
+            },
+            {
+              "text": ". This is the membrane"
+            }
+          ]
+        },
+        {
+          "id": "i-check-from-below",
+          "text": [
+            {
+              "text": "Check from below: the next hard ring is the "
+            },
+            {
+              "text": "cricoid cartilage",
+              "bold": true
+            },
+            {
+              "text": ", and below it the soft rings of the trachea begin"
+            }
+          ]
+        },
+        {
+          "id": "i-practise-on-every",
+          "text": "Practise on every easy neck before induction. In women and in obese patients the Adam's apple is hard to feel, and fingers are often wrong. There, find the membrane with ultrasound and mark the skin"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-aw-ctmpic",
+      "kind": "photo",
+      "asset": {
+        "sha256": "142f1a6dcb7b6c58a3456dbd61daf81b759459c4c4bdaed44f0bc58845ea3367",
+        "width": 708,
+        "height": 361
+      },
+      "alt": "Two photographs of the front of a woman's neck. On the left, thumb and middle finger hold the larynx from both sides. On the right, the index finger is placed in the midline between them.",
+      "caption": [
+        {
+          "text": "Left: thumb and middle finger "
+        },
+        {
+          "text": "hold the larynx still",
+          "bold": true
+        },
+        {
+          "text": ". Right: the index finger feels in the midline for the dip between the thyroid cartilage above and the cricoid ring below. If the whole hand slides off to one side, start again from the top."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Feeling for the cricothyroid membrane",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9103161/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: J Clin Med 2022;11(9):2316, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
       "id": "b-aw-mask-lead",
       "content": [
         {
-          "text": "Expect a difficult mask when you see:",
+          "text": "A poor mask is more dangerous than a poor view of the larynx, because the mask is what keeps the patient alive between attempts. Expect a difficult mask when you see:",
           "bold": true
         }
       ]
@@ -203,23 +403,63 @@
       "items": [
         {
           "id": "i-a-beard-or",
-          "text": "A beard, or a face with no teeth (leave dentures in for the mask, take them out for the tube)"
+          "text": [
+            {
+              "text": "A beard, or no teeth",
+              "bold": true
+            },
+            {
+              "text": ": the mask cannot seal. Leave dentures in for the mask, and take them out for the tube"
+            }
+          ]
         },
         {
           "id": "i-obesity-snoring-or",
-          "text": "Obesity, snoring or known sleep apnoea"
+          "text": [
+            {
+              "text": "Obesity, snoring or known sleep apnoea",
+              "bold": true
+            },
+            {
+              "text": " (the throat closes during sleep): the soft tissue falls in as soon as the patient sleeps"
+            }
+          ]
         },
         {
           "id": "i-age-over-55",
-          "text": "Age over 55, or a stiff chest"
+          "text": [
+            {
+              "text": "Age over 55, or a stiff chest",
+              "bold": true
+            },
+            {
+              "text": ": more pressure is needed to move the lungs"
+            }
+          ]
         },
         {
           "id": "i-mallampati-iii-or",
-          "text": "Mallampati III or IV, or a jaw that will not come forward"
+          "text": [
+            {
+              "text": "Mallampati III or IV, or a jaw that will not come forward",
+              "bold": true
+            },
+            {
+              "text": ": you cannot lift the tongue out of the way"
+            }
+          ]
         },
         {
-          "id": "i-previous-neck-radiotherapy",
-          "text": "Previous neck radiotherapy, one of the strongest warnings of all"
+          "id": "i-previous-radiotherapy-to",
+          "text": [
+            {
+              "text": "Previous radiotherapy to the neck",
+              "bold": true
+            },
+            {
+              "text": ": the tissues are stiff like leather. This is one of the strongest warnings of all"
+            }
+          ]
         }
       ]
     },
@@ -229,14 +469,14 @@
       "title": "The easy larynx in the dying patient",
       "content": [
         {
-          "text": "A normal neck does not mean a safe intubation. Shock, severe acidosis, right heart failure and hypoxia kill within a minute of induction even when the tube goes in first time. This is the "
+          "text": "A normal neck does not mean a safe intubation. Induction drugs open the vessels, the ventilator pushes on the heart, and breathing stops for a while. A patient with shock, severe acidosis, right heart failure or low oxygen may die within a minute of this, even when the tube goes in first time. This is the "
         },
         {
           "text": "physiologically difficult airway",
           "bold": true
         },
         {
-          "text": ". Resuscitate first, have a vasopressor running or in your hand, reduce the induction dose, and keep a patient with severe acidosis breathing fast after the tube."
+          "text": ". Treat the patient first. Have a vasopressor (a drug that raises pressure) running or in your hand, reduce the dose of the sleep drug, and keep a patient with severe acidosis breathing fast after the tube."
         }
       ]
     },
@@ -257,7 +497,18 @@
       "id": "b-aw-why",
       "content": [
         {
-          "text": "Breathing air, the lungs hold about 450 mL of oxygen and an adult burns about 250 mL a minute: roughly a minute of safety. Filling the functional residual capacity with oxygen raises the store to about 2.5 to 3 L, which can buy a healthy adult "
+          "text": "Why three minutes of oxygen buys so much time.",
+          "bold": true
+        },
+        {
+          "text": " At the end of a normal breath out, about 2.5 litres of gas stay in the lungs. This is the "
+        },
+        {
+          "text": "functional residual capacity",
+          "bold": true
+        },
+        {
+          "text": ". When we breathe air most of it is nitrogen, and only about 450 mL is oxygen. An adult uses about 250 mL a minute: roughly a minute of safety once breathing stops. Breathing 100% oxygen washes the nitrogen out and raises the store to about 2.5 to 3 L, which can buy a healthy adult "
         },
         {
           "text": "up to about 8 minutes",
@@ -285,34 +536,70 @@
       "items": [
         {
           "id": "i-position-ear-level",
-          "text": "Position: ear level with the sternal notch, head up 25 to 30 degrees; ramp the shoulders in obesity"
-        },
-        {
-          "id": "i-tight-mask-100",
-          "text": "Tight mask, 100% oxygen, flow of 10 L a minute or more"
-        },
-        {
-          "id": "i-at-least-three",
-          "text": "At least three minutes of quiet breathing, five if there is a leak; or eight deep breaths in a minute"
-        },
-        {
-          "id": "i-stop-when-end",
           "text": [
             {
-              "text": "Stop when "
+              "text": "Position",
+              "bold": true
+            },
+            {
+              "text": ": ear level with the notch above the breastbone, head up 25 to 30 degrees. In obesity build a ramp under shoulders and head. Sitting up lets the belly fall away from the lungs, so the store is larger"
+            }
+          ]
+        },
+        {
+          "id": "i-seal-a-tight",
+          "text": [
+            {
+              "text": "Seal",
+              "bold": true
+            },
+            {
+              "text": ": a tight mask and 100% oxygen at 10 L a minute or more. Hold it yourself; a mask that rests on the face lets air in"
+            }
+          ]
+        },
+        {
+          "id": "i-time-at-least",
+          "text": [
+            {
+              "text": "Time",
+              "bold": true
+            },
+            {
+              "text": ": at least three minutes of quiet breathing, five if there is a leak; or eight deep breaths in a minute"
+            }
+          ]
+        },
+        {
+          "id": "i-end-point-stop",
+          "text": [
+            {
+              "text": "End point",
+              "bold": true
+            },
+            {
+              "text": ": stop when "
             },
             {
               "text": "end-tidal oxygen is 0.9",
               "bold": true
             },
             {
-              "text": ", not when the clock says so. A trace that will not rise means a leak"
+              "text": " (the oxygen fraction at the end of a breath out), not when the clock says so. A number that will not rise means a leak"
             }
           ]
         },
         {
-          "id": "i-leave-nasal-oxygen",
-          "text": "Leave nasal oxygen on during laryngoscopy (15 L a minute, or high flow up to 70 L), so oxygen still flows down while nobody is breathing"
+          "id": "i-keep-it-going",
+          "text": [
+            {
+              "text": "Keep it going",
+              "bold": true
+            },
+            {
+              "text": ": leave nasal oxygen on during laryngoscopy (15 L a minute, or high flow up to 70 L), so that oxygen still flows down while nobody is breathing"
+            }
+          ]
         }
       ]
     },
@@ -321,14 +608,14 @@
       "id": "b-aw-pero",
       "content": [
         {
-          "text": "DAS 2025 calls this "
+          "text": "The Difficult Airway Society (DAS, the British society whose plan most of us use) calls this "
         },
         {
           "text": "peroxygenation",
           "bold": true
         },
         {
-          "text": ": oxygen before, during and between attempts, not only before. It is the cheapest change you can make to your practice."
+          "text": " in its 2025 guideline: oxygen before, during and between attempts, not only before. It is the cheapest change you can make to your practice."
         }
       ]
     },
@@ -337,16 +624,169 @@
       "id": "b-aw-maskhow",
       "content": [
         {
-          "text": "Hold the mask with the C and E grip: lift the jaw into the mask, never push the mask on to the jaw. If it leaks, use "
-        },
-        {
-          "text": "two hands and a second person on the bag",
+          "text": "If the mask leaks",
           "bold": true
         },
         {
-          "text": ", add an oral airway, and deepen the anaesthetic. A muscle relaxant usually makes mask ventilation easier, not harder. Keep inflation pressure under 20 cmH2O, because higher pressures blow gas into the stomach."
+          "text": ", lift the jaw into the mask with "
+        },
+        {
+          "text": "two hands and let a second person squeeze the bag",
+          "bold": true
+        },
+        {
+          "text": ", add an oral airway, and deepen the anaesthetic. A muscle relaxant usually makes mask ventilation easier, not harder, because it opens a closed larynx and a stiff chest. Keep the inflation pressure under 20 cmH2O, because higher pressures blow gas into the stomach."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-aw-words",
+      "content": [
+        {
+          "text": "Know the tools by sight.",
+          "bold": true
+        },
+        {
+          "text": " A "
+        },
+        {
+          "text": "Macintosh laryngoscope",
+          "bold": true
+        },
+        {
+          "text": " is the ordinary curved metal blade with a light: you look along it with your own eye. A "
+        },
+        {
+          "text": "videolaryngoscope",
+          "bold": true
+        },
+        {
+          "text": " has a camera near the tip of the blade and shows the larynx on a screen, so you can see round the corner. A "
+        },
+        {
+          "text": "bougie",
+          "bold": true
+        },
+        {
+          "text": " is a thin, flexible rod, 60 to 70 cm long, with a bent tip. You slide it into the trachea first, because it is much thinner than the tube, and then pass the tube over it. A "
+        },
+        {
+          "text": "stylet",
+          "bold": true
+        },
+        {
+          "text": " is a stiff wire inside the tube that holds it in the shape you want, and it is pulled out as the tip passes the cords."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-aw-toolpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "0a9a05e3191396536c0af7fcb30349216e792fe77f2b194ffbc44222a57710c8",
+        "width": 776,
+        "height": 752
+      },
+      "alt": "Four drawings. A direct laryngoscope: handle with curved blade. A tracheal tube with a wire stylet inside. A videolaryngoscope: handle and blade joined by a cable to a screen that shows the vocal cords. A bougie: a long thin rod with a bent tip.",
+      "caption": [
+        {
+          "text": "Direct laryngoscope, tube with stylet, videolaryngoscope and bougie. Look at the "
+        },
+        {
+          "text": "bent tip of the bougie",
+          "bold": true
+        },
+        {
+          "text": ": it points forwards, slides under the epiglottis and clicks over the rings of the trachea."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Laryngoscope, videolaryngoscope, stylet and bougie",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12264701/",
+        "licence": "agreement",
+        "credit": "Drawing: Am J Respir Crit Care Med 2025;211:1156-64, laryngoscopes adapted from NEJM, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      },
+      "longDescription": "Four drawings. A direct laryngoscope: handle with curved blade. A tracheal tube with a wire stylet inside. A videolaryngoscope: handle and blade joined by a cable to a screen that shows the vocal cords. A bougie: a long thin rod with a bent tip."
+    },
+    {
+      "type": "text",
+      "id": "b-aw-sgaword",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "supraglottic airway",
+          "bold": true
+        },
+        {
+          "text": " is a soft bowl on a tube that covers the opening of the larynx from above. It goes in without a laryngoscope, in seconds, and needs no view: this is why it is the rescue when the tube fails. The "
+        },
+        {
+          "text": "first-generation",
+          "bold": true
+        },
+        {
+          "text": " laryngeal mask is only bowl and tube. A "
+        },
+        {
+          "text": "second-generation",
+          "bold": true
+        },
+        {
+          "text": " device adds a "
+        },
+        {
+          "text": "drain channel",
+          "bold": true
+        },
+        {
+          "text": " that opens in the gullet, so that you can pass a tube into the stomach and see fluid come up, and it seals better, so you can ventilate with more pressure."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-aw-sgapic",
+      "kind": "photo",
+      "asset": {
+        "sha256": "1720f07388349d39e7edae389dd87b71d622bff51db5e8e544c65b449cae58ce",
+        "width": 750,
+        "height": 563
+      },
+      "alt": "Five labelled photographs. Four supraglottic airways, each a bowl-shaped mask on a curved tube; three have a thin line for inflating a cuff and one has a solid green gel bowl. The fifth picture is a training model of head, airway and lungs.",
+      "caption": [
+        {
+          "text": "Four second-generation devices (a to d) and a practice manikin (e). Find two things on each: the "
+        },
+        {
+          "text": "bowl",
+          "bold": true
+        },
+        {
+          "text": " that sits on the larynx, and the "
+        },
+        {
+          "text": "second channel",
+          "bold": true
+        },
+        {
+          "text": " beside the breathing tube. Device a has a gel bowl and needs no air; b, c and d have a cuff to inflate."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Second-generation supraglottic airways",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11424386/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2024;16(8):e67863, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "table",
@@ -355,56 +795,84 @@
       "rowHeaders": true,
       "columns": [
         "Device",
-        "Good at",
-        "Limits"
+        "What it is good at",
+        "Its limits"
       ],
       "rows": [
         {
           "id": "r-macintosh-blade",
           "cells": [
-            "Macintosh blade",
-            "Universal, cheap, a skill to keep",
-            "Needs the mouth, pharynx and larynx in one line"
+            [
+              {
+                "text": "Macintosh blade",
+                "bold": true
+              }
+            ],
+            "Found everywhere, cheap, works with an empty battery and blood in the mouth. Keep up the skill",
+            "Mouth, throat and larynx must come into one straight line"
           ]
         },
         {
           "id": "r-videolaryngoscope",
           "cells": [
-            "Videolaryngoscope",
             [
               {
-                "text": "Better view, fewer failed attempts; "
-              },
-              {
-                "text": "first choice in DAS 2025 where available",
+                "text": "Videolaryngoscope",
                 "bold": true
               }
             ],
-            "A good view with a tube that will not turn the corner: use a stylet or bougie. Blood on the lens"
+            [
+              {
+                "text": "Better view and fewer failed attempts. "
+              },
+              {
+                "text": "First choice in DAS 2025 where available",
+                "bold": true
+              }
+            ],
+            "The view can be good while the tube will not turn the corner: shape it on a stylet, or use a bougie. Blood covers the lens"
           ]
         },
         {
           "id": "r-bougie",
           "cells": [
-            "Bougie",
-            "Grade 2b and 3a views; feel tracheal clicks",
-            "Useless when no epiglottis is seen"
+            [
+              {
+                "text": "Bougie",
+                "bold": true
+              }
+            ],
+            "Views in which you see only the arytenoids or a lifting epiglottis. You feel it click over the tracheal rings",
+            "Useless when you cannot see even the epiglottis"
           ]
         },
         {
           "id": "r-second-generation-supraglottic",
           "cells": [
-            "Second-generation supraglottic device",
-            "Drain tube, better seal, rescue ventilation",
+            [
+              {
+                "text": "Second-generation supraglottic airway",
+                "bold": true
+              }
+            ],
+            "Rescue ventilation within seconds, with a drain and a better seal",
             "Does not guarantee protection from aspiration"
           ]
         },
         {
-          "id": "r-flexible-scope",
+          "id": "r-flexible-scope-a",
           "cells": [
-            "Flexible scope",
-            "Awake intubation, fixed neck, small mouth",
-            "Blood, secretions, time and practice"
+            [
+              {
+                "text": "Flexible scope",
+                "bold": true
+              },
+              {
+                "text": " (a thin steerable camera; the tube is slid over it)"
+              }
+            ],
+            "Awake intubation, a fixed neck, a small mouth",
+            "Blood and secretions blind it, and it needs time and practice"
           ]
         }
       ]
@@ -414,11 +882,11 @@
       "id": "b-aw-sizes",
       "content": [
         {
-          "text": "Sizes to have open.",
+          "text": "Sizes to have ready.",
           "bold": true
         },
         {
-          "text": " Tube: 7.0 to 7.5 mm for most women, 7.5 to 8.0 mm for most men; in a child over 2 years a cuffed tube of about age divided by 4, plus 3.5. Laryngeal mask by weight: size 3 for 30 to 50 kg, 4 for 50 to 70 kg, 5 above 70 kg. Always open one size smaller as well."
+          "text": " The number of a tube is its inner diameter in mm. Tube: 7.0 to 7.5 mm for most women, 7.5 to 8.0 mm for most men; in a child over 2 years a cuffed tube of about age divided by 4, plus 3.5. Laryngeal mask by weight: size 3 for 30 to 50 kg, 4 for 50 to 70 kg, 5 above 70 kg. Always open one size smaller as well."
         }
       ]
     },
@@ -427,55 +895,96 @@
       "id": "b-aw-cl",
       "content": [
         {
-          "text": "Record the best view by the Cormack and Lehane grade: "
+          "text": "Record what you saw",
+          "bold": true
+        },
+        {
+          "text": " by the Cormack and Lehane grade, so that the next anaesthetist knows what to expect. "
         },
         {
           "text": "1",
           "bold": true
         },
         {
-          "text": " whole glottis, "
+          "text": ": the whole glottis (the opening between the vocal cords). "
         },
         {
           "text": "2a",
           "bold": true
         },
         {
-          "text": " part of the glottis, "
+          "text": ": part of the glottis. "
         },
         {
           "text": "2b",
           "bold": true
         },
         {
-          "text": " arytenoids only, "
+          "text": ": only the arytenoids, the two bumps at the back. "
         },
         {
           "text": "3a",
           "bold": true
         },
         {
-          "text": " epiglottis that lifts, "
+          "text": ": only the epiglottis, and it lifts off the back wall. "
         },
         {
           "text": "3b",
           "bold": true
         },
         {
-          "text": " epiglottis stuck to the pharynx, "
+          "text": ": only the epiglottis, stuck to the back wall. "
         },
         {
           "text": "4",
           "bold": true
         },
         {
-          "text": " nothing. Before a second attempt change something: head position, a bougie or stylet, external laryngeal pressure guided by your own hand, blade type, or operator. If cricoid force is on, take it off. Check that the relaxant has worked. The same attempt twice gives the same failure and more swelling."
+          "text": ": not even the epiglottis."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-aw-clpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "c8005d87b4e474f301abb8f5adc0b9d076aef9a90ef344ef27cfd44bc57909b8",
+        "width": 750,
+        "height": 204
+      },
+      "alt": "Four line drawings of the view at laryngoscopy. Grade 1 shows the whole triangle between the vocal cords. Grade 2 shows only its back part. Grade 3 shows only the curved epiglottis. Grade 4 shows only the line of the tongue.",
+      "caption": [
+        {
+          "text": "The Cormack and Lehane grades. The lines at the top are the tongue and the epiglottis, and the triangle under them is the glottis. "
+        },
+        {
+          "text": "Grade 1 and 2: you see where the tube goes. Grade 3: use a bougie. Grade 4: stop, oxygenate and change something.",
+          "bold": true
         }
       ],
-      "segments": [
-        "resident",
-        "practice",
-        "pg"
+      "source": {
+        "origin": "open-licence",
+        "title": "Cormack and Lehane grades 1 to 4",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12020663/",
+        "licence": "cc-by-4.0",
+        "credit": "Drawing: D Nikolla, Cureus 2025;17(3):e81159, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Four line drawings of the view at laryngoscopy. Grade 1 shows the whole triangle between the vocal cords. Grade 2 shows only its back part. Grade 3 shows only the curved epiglottis. Grade 4 shows only the line of the tongue."
+    },
+    {
+      "type": "text",
+      "id": "b-aw-change2",
+      "content": [
+        {
+          "text": "Before a second attempt change something.",
+          "bold": true
+        },
+        {
+          "text": " Improve the head position. Press on the larynx from outside with your own right hand, find the best view, and ask the assistant to hold it there. Take a bougie or stylet, a different blade, or a more experienced operator. If somebody is pressing on the cricoid, ask them to let go. Check that the relaxant has worked. The same attempt twice gives the same failure and more swelling."
+        }
       ]
     },
     {
@@ -500,14 +1009,14 @@
       "id": "b-aw-capno",
       "content": [
         {
-          "text": "A tube is in the trachea when there is "
+          "text": "A tube in the oesophagus (the gullet) is a common mistake and easy to put right. Patients die when nobody recognises it. A tube is in the trachea when there is "
         },
         {
           "text": "sustained exhaled carbon dioxide",
           "bold": true
         },
         {
-          "text": ". The PUMA guideline asks for all four: it rises on breathing out and falls on breathing in; it stays level or grows over "
+          "text": ". The PUMA guideline (an international group on airway safety, 2022) asks for all four: the trace rises on breathing out and falls on breathing in; it stays level or grows over "
         },
         {
           "text": "at least seven breaths",
@@ -521,9 +1030,75 @@
           "bold": true
         },
         {
-          "text": " above baseline; and it fits the patient in front of you. DAS 2025 adds a second check: see the tube between the cords. Breath sounds, misting, chest movement and even having \"seen it go through\" have all been wrong in patients who died. A flat trace means the oesophagus until proved otherwise. The trace does not exclude a tube in one bronchus."
+          "text": " above baseline; and it fits the patient in front of you."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-aw-capno2",
+      "content": [
+        {
+          "text": "Why seven breaths?",
+          "bold": true
+        },
+        {
+          "text": " Gas that was blown into the stomach through the mask can hold a little carbon dioxide. It gives a few small waves that fade. Only lungs keep making more. DAS 2025 adds a second check: see the tube between the cords. Breath sounds, misting, chest movement and even having \"seen it go through\" have all been wrong in patients who died. A flat trace means the oesophagus until proved otherwise. One limit: the trace does not exclude a tube that is too deep, in one bronchus."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-aw-capnopic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "7240816d673eb5fe4d0a99d14e5ac609e346457b4066d3eefb92349acbb56794",
+        "width": 1600,
+        "height": 884
+      },
+      "alt": "Left: six capnography strips from a training model. In a1 and a2 square waves of equal height repeat. In b1 the first wave is tall and the next ones fade. In b2 low waves stay constant. In c1 and c2 the line is almost flat. Right: two ultrasound images of the neck.",
+      "caption": [
+        {
+          "text": "Traces from a model. "
+        },
+        {
+          "text": "a",
+          "bold": true
+        },
+        {
+          "text": ": tube in the trachea, square waves that stay. "
+        },
+        {
+          "text": "b1",
+          "bold": true
+        },
+        {
+          "text": ": waves that fade, so take the tube out. "
+        },
+        {
+          "text": "b2",
+          "bold": true
+        },
+        {
+          "text": ": low but steady waves, which can be a tube in the right place with little blood flow. "
+        },
+        {
+          "text": "c",
+          "bold": true
+        },
+        {
+          "text": ": tube in the oesophagus, almost flat. Ignore the ultrasound at the right for now."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Capnography: trachea, fading trace and oesophagus",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13815989/",
+        "licence": "cc-by-4.0",
+        "credit": "Traces: Int J Emerg Med 2026;19:303, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Left: six capnography strips from a training model. In a1 and a2 square waves of equal height repeat. In b1 the first wave is tall and the next ones fade. In b2 low waves stay constant. In c1 and c2 the line is almost flat. Right: two ultrasound images of the neck."
     },
     {
       "type": "trap",
@@ -559,19 +1134,51 @@
       "items": [
         {
           "id": "i-cuff-pressure-20",
-          "text": "Cuff pressure 20 to 30 cmH2O, measured, not squeezed"
+          "text": [
+            {
+              "text": "Cuff pressure 20 to 30 cmH2O, measured",
+              "bold": true
+            },
+            {
+              "text": " and not squeezed between the fingers. Less leaks; more stops the blood flow in the lining of the trachea"
+            }
+          ]
         },
         {
-          "id": "i-listen-to-both",
-          "text": "Listen to both axillae: at 24 to 26 cm at the teeth the right main bronchus is near. Usual depth is about 21 cm in women and 23 cm in men"
+          "id": "i-listen-in-both",
+          "text": [
+            {
+              "text": "Listen in both armpits",
+              "bold": true
+            },
+            {
+              "text": ". At 24 to 26 cm at the teeth the tip is near the right main bronchus, and the left lung goes quiet. The usual depth is about 21 cm in women and 23 cm in men"
+            }
+          ]
         },
         {
           "id": "i-tie-or-tape",
-          "text": "Tie or tape, then check the trace again after every move of the patient"
+          "text": [
+            {
+              "text": "Tie or tape",
+              "bold": true
+            },
+            {
+              "text": " the tube, then check the trace again after every move of the patient"
+            }
+          ]
         },
         {
-          "id": "i-write-down-the",
-          "text": "Write down the view, the device, the number of attempts and how the mask went"
+          "id": "i-write-it-down",
+          "text": [
+            {
+              "text": "Write it down",
+              "bold": true
+            },
+            {
+              "text": ": the view, the device, the number of attempts and how the mask went. The next anaesthetist will thank you"
+            }
+          ]
         }
       ]
     },
@@ -592,7 +1199,7 @@
       "id": "b-aw-abcd",
       "content": [
         {
-          "text": "The plan is a straight line with a door at every step. "
+          "text": "When a tube will not go in, people keep trying, and time disappears. A plan made beforehand protects you from this. It is a straight line with a door at every step. "
         },
         {
           "text": "Plan A",
@@ -606,7 +1213,7 @@
           "bold": true
         },
         {
-          "text": ": a second-generation supraglottic device. "
+          "text": ": a second-generation supraglottic airway. "
         },
         {
           "text": "Plan C",
@@ -620,10 +1227,17 @@
           "bold": true
         },
         {
-          "text": ": the front of the neck. Oxygenation, not the tube, decides when you go through the next door. Say each change aloud: \"This is a failed intubation.\" The kit for the neck moves with you: within reach when intubation fails, "
+          "text": ": the front of the neck. "
         },
         {
-          "text": "opened when the supraglottic device fails",
+          "text": "Oxygenation, not the tube, decides",
+          "bold": true
+        },
+        {
+          "text": " when you go through the next door. Say each change aloud: \"This is a failed intubation.\" The kit for the neck moves with you: within reach when intubation fails, "
+        },
+        {
+          "text": "opened when the supraglottic airway fails",
           "bold": true
         },
         {
@@ -638,7 +1252,7 @@
       "nodes": [
         {
           "id": "n-a",
-          "text": "Plan A: up to 3 attempts, and 1 more by a more experienced person. Change something each time, oxygenate between. Trace seen?",
+          "text": "Plan A: up to 3 attempts at the tube, and 1 more by a more experienced person. Change something each time, and oxygenate in between. Do you see a carbon dioxide trace?",
           "branches": [
             {
               "label": "Yes",
@@ -652,7 +1266,7 @@
         },
         {
           "id": "n-b",
-          "text": "Plan B: call for help. Supraglottic device, up to 3 tries, change size or type. Can you oxygenate?",
+          "text": "Plan B: call for help. Put in a supraglottic airway, up to 3 tries, and change its size or type. Can you oxygenate?",
           "branches": [
             {
               "label": "Yes",
@@ -692,6 +1306,19 @@
     },
     {
       "type": "text",
+      "id": "b-aw-fonawhy",
+      "content": [
+        {
+          "text": "Why the cricothyroid membrane?",
+          "bold": true
+        },
+        {
+          "text": " It is the place where the airway lies closest to the skin, below the vocal cords and above the thyroid gland, with few large vessels in the midline. So a hole here goes past every blocked mouth, tongue and larynx."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-aw-fona-lead",
       "content": [
         {
@@ -713,14 +1340,14 @@
           "id": "i-hold-the-larynx",
           "text": [
             {
-              "text": "Hold the larynx with your other hand. Make a "
+              "text": "Hold the larynx with your other hand, and do not let go: it is your landmark. Make a "
             },
             {
               "text": "vertical midline skin cut of 8 to 10 cm",
               "bold": true
             },
             {
-              "text": ", from the sternal notch towards the chin. Pull the tissues apart with your fingers and find the membrane"
+              "text": ", from the sternal notch towards the chin. It will bleed; carry on by touch. Pull the tissues apart with your fingers and find the membrane"
             }
           ]
         },
@@ -741,7 +1368,7 @@
         },
         {
           "id": "i-stab-through-the",
-          "text": "Stab through the cricothyroid membrane with a wide blade (size 10), sharp edge towards you, then turn it so the sharp edge faces the feet"
+          "text": "Stab through the cricothyroid membrane with a wide blade (size 10), sharp edge towards you, then turn it so that the sharp edge faces the feet. Leave the blade in: it holds the hole open"
         },
         {
           "id": "i-slide-a-bougie",
@@ -749,13 +1376,63 @@
         },
         {
           "id": "i-take-the-scalpel",
-          "text": "Take the scalpel out, railroad a size 6.0 cuffed tube with a turning movement, inflate, look for the trace"
+          "text": "Take the scalpel out and pass a size 6.0 cuffed tube over the bougie with a turning movement. Inflate the cuff and look for the carbon dioxide trace"
         },
         {
           "id": "i-if-it-fails",
           "text": "If it fails: lengthen the cut, use a smaller tube, change position or operator"
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-aw-fonapic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "f3e0e79cf72227c77c33572ec297a19b865c613a68aafb7eb0e18564f5326d31",
+        "width": 679,
+        "height": 480
+      },
+      "alt": "Three line drawings of the front of the neck. A: a dashed vertical line in the midline over the larynx. B: an open oval wound held apart by fingers, with the cartilages in it. C: a finger below the membrane and a scalpel making a short horizontal cut, drawn in red.",
+      "caption": [
+        {
+          "text": "Three steps to remember. "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": ": long vertical skin cut in the midline. "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": ": fingers spread the tissues and feel the cartilages. "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": ": short horizontal cut (red) through the membrane. "
+        },
+        {
+          "text": "Vertical through the skin, horizontal through the membrane.",
+          "bold": true
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Cricothyroidotomy in three steps",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10963650/",
+        "licence": "cc-by-4.0",
+        "credit": "Drawing: Int J Surg Case Rep 2024;117:109526, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Three line drawings of the front of the neck. A: a dashed vertical line in the midline over the larynx. B: an open oval wound held apart by fingers, with the cartilages in it. C: a finger below the membrane and a scalpel making a short horizontal cut, drawn in red."
     },
     {
       "type": "pearl",
@@ -769,7 +1446,7 @@
           "bold": true
         },
         {
-          "text": " A direct transverse stab remains only for a membrane that was checked beforehand and could be felt, or was marked with ultrasound. Fingers find the membrane badly under stress, above all in obese necks. It also puts the videolaryngoscope first, and expects paralysis before failure is declared."
+          "text": " A direct transverse stab remains only for a membrane that was checked beforehand and could be felt, or was marked with ultrasound. Fingers find the membrane badly when you are frightened, above all in obese necks. It also puts the videolaryngoscope first, and expects paralysis before failure is declared."
         }
       ]
     },
@@ -796,14 +1473,14 @@
           "bold": true
         },
         {
-          "text": ". Then move between tube, supraglottic device and mask "
+          "text": ". Then move between tube, supraglottic airway and mask "
         },
         {
           "text": "in any order",
           "bold": true
         },
         {
-          "text": ", up to three failed tries at tube and at supraglottic device, and try again only while saturation is 95% or more. If all three fail that is "
+          "text": ", up to three failed tries at tube and at supraglottic airway, and try again only while saturation is 95% or more. If all three fail that is "
         },
         {
           "text": "complete ventilation failure",
@@ -817,12 +1494,25 @@
           "bold": true
         },
         {
-          "text": ". In pregnancy the limits are lower: 2 plus 1 attempts at the tube, 2 at the device. AIDAA also recommends the videolaryngoscope as the first device, but where there is none a bougie, two sizes of second-generation laryngeal mask, and a scalpel with a size 6 tube on every anaesthetic trolley do more good than one expensive device in a locked room. Submucous fibrosis from areca nut is common here: mouth opening may be under 2 cm in a young person with a normal neck. Measure it in every gutka user, and plan a nasal awake intubation when it is small. After any difficulty give the patient a written airway alert to carry."
+          "text": ". In pregnancy the limits are lower: 2 plus 1 attempts at the tube, 2 at the device. AIDAA also recommends the videolaryngoscope as the first device. Where there is none, a bougie, two sizes of second-generation laryngeal mask, and a scalpel with a size 6 tube on every anaesthetic trolley do more good than one expensive device in a locked room."
         }
       ],
       "sources": [
         "AIDAA: unanticipated difficult airway in adults (2025)",
         "AIDAA: difficult airway in obstetrics (2025)"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-aw-osmf",
+      "content": [
+        {
+          "text": "Submucous fibrosis",
+          "bold": true
+        },
+        {
+          "text": " (scar bands in the cheeks from chewing areca nut or gutka) is common in India. The mouth opening may be under 2 cm in a young person with a normal neck, and a relaxant does not open it. Measure the mouth in every gutka user, and plan an awake intubation through the nose when it is small. After any difficulty give the patient a written airway alert to carry."
+        }
       ]
     },
     {
@@ -895,7 +1585,7 @@
           "B": "Mouth opening limits every device.",
           "D": "A beard does make a mask leak."
         },
-        "whyRight": "Radiotherapy can defeat mask, laryngoscope and neck access together. That combination is what awake intubation is for.",
+        "whyRight": "Radiotherapy can defeat mask, laryngoscope and neck access together. That combination is what awake intubation is for: the patient keeps breathing until the tube is in.",
         "memoryCues": [
           "Radiation hits all four questions at once."
         ],
@@ -1245,7 +1935,7 @@
         "India"
       ],
       "teaches": [
-        "b-aw-india",
+        "b-aw-osmf",
         "b-aw-devices"
       ]
     }
@@ -1347,6 +2037,20 @@
       "front": "Kit for front-of-neck access in an adult?",
       "back": "Scalpel (size 10), bougie, size 6 cuffed tube.",
       "sourceBlockId": "b-aw-fona",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-is-a",
+      "front": "What is a bougie for?",
+      "back": "A thin bent-tipped rod that goes into the trachea first; the tube is passed over it. Best for grades 2b and 3a.",
+      "sourceBlockId": "b-aw-words",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-does-a",
+      "front": "What does a second-generation supraglottic airway add?",
+      "back": "A drain channel to the stomach and a better seal.",
+      "sourceBlockId": "b-aw-sgaword",
       "kind": "manual"
     },
     {

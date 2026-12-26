@@ -6,23 +6,23 @@
     "title": "Sodium, potassium, calcium and magnesium around surgery",
     "chapter": 49,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 32
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 27
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 30
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 22
       }
     ],
     "aliases": [
@@ -53,8 +53,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T13:30:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-ly-naq",
@@ -70,6 +69,11 @@
     },
     {
       "type": "text",
+      "id": "b-ly-intro",
+      "content": "An abnormal salt on a blood report is one of the commonest calls a resident gets. Some values can wait until morning, and some stop a heart within the hour. After this note you should be able to tell which is which, treat fits from a low sodium without harming the brain, read the ECG of a high and a low potassium, and write a potassium drip that is safe."
+    },
+    {
+      "type": "text",
       "id": "b-ly-comp",
       "content": [
         {
@@ -80,14 +84,14 @@
           "bold": true
         },
         {
-          "text": ", one third outside, and a quarter of that third is plasma. Sodium holds the water outside, potassium the water inside. "
+          "text": ", one third outside, and a quarter of that third is plasma. Sodium holds the water outside, potassium the water inside. So "
         },
         {
-          "text": "The sodium concentration tells you about water, not about the amount of salt.",
+          "text": "the sodium concentration tells you about water, not about the amount of salt",
           "bold": true
         },
         {
-          "text": " Osmolality ≈ 2 × Na + glucose ÷ 18 + BUN ÷ 2.8 (mg/dL), normally 280 to 295 mOsm/kg."
+          "text": ": a low sodium nearly always means too much water for the salt that is there. When it falls quickly, water moves into the cells. Most organs can swell; the brain is shut in the skull and cannot. That is why low sodium shows as headache, vomiting, confusion, fits and coma."
         }
       ]
     },
@@ -96,14 +100,21 @@
       "id": "b-ly-first",
       "content": [
         {
-          "text": "First ask whether a low sodium is real. "
+          "text": "First ask whether a low sodium is real, by the "
+        },
+        {
+          "text": "osmolality",
+          "bold": true
+        },
+        {
+          "text": ", the number of dissolved particles in the blood. Osmolality ≈ 2 × Na + glucose ÷ 18 + BUN ÷ 2.8 (mg/dL), normally 280 to 295 mOsm/kg. "
         },
         {
           "text": "High glucose or mannitol",
           "bold": true
         },
         {
-          "text": " draws water out of the cells: osmolality is normal or high. High fats or a paraprotein fool the laboratory analyser, but not the blood gas machine. Only a "
+          "text": " draws water out of the cells and dilutes the sodium: osmolality is normal or high. Very high fats or an abnormal protein fool the laboratory analyser, but not the blood gas machine. Only a "
         },
         {
           "text": "low osmolality (under 275)",
@@ -117,39 +128,45 @@
     {
       "type": "table",
       "id": "b-ly-na",
-      "caption": "True low sodium: volume and urine",
+      "caption": "True low sodium: look at the patient's volume, then at the urine sodium",
       "rowHeaders": true,
       "columns": [
         "Volume",
         "Urine sodium (mmol/L)",
-        "Cause"
+        "Likely cause"
       ],
       "rows": [
         {
-          "id": "r-low",
+          "id": "r-low-dry-fast",
           "cells": [
             [
               {
                 "text": "Low",
                 "bold": true
+              },
+              {
+                "text": ": dry, fast pulse"
               }
             ],
-            "30 or less",
-            "Vomiting, diarrhoea, burns, bowel fluid"
+            "30 or less: the kidney is saving salt",
+            "Vomiting, diarrhoea, burns, fluid lost into the bowel"
           ]
         },
         {
-          "id": "r-low-2",
+          "id": "r-low",
           "cells": [
             "Low",
-            "Over 30",
+            "Over 30: the kidney is losing salt",
             [
               {
-                "text": "Diuretic, primary adrenal failure, "
+                "text": "A diuretic, primary adrenal failure, "
               },
               {
                 "text": "cerebral salt wasting",
                 "bold": true
+              },
+              {
+                "text": " after a brain injury"
               }
             ]
           ]
@@ -163,14 +180,14 @@
                 "bold": true
               }
             ],
-            "Over 30, urine osmolality over 100",
+            "Over 30, with urine osmolality over 100",
             [
               {
                 "text": "SIADH",
                 "bold": true
               },
               {
-                "text": ": pain, nausea, surgery, lung, brain, drugs. First rule out low cortisol and thyroid"
+                "text": ", too much antidiuretic hormone: pain, nausea, surgery, lung or brain disease, drugs. First rule out low cortisol and low thyroid hormone"
               }
             ]
           ]
@@ -194,7 +211,7 @@
           "bold": true
         },
         {
-          "text": " from pain, nausea and opioids. In SIADH 0.9% saline can lower the sodium further: the kidney passes the salt in a little strong urine and keeps the water. Restrict water, treat the cause."
+          "text": " from pain, nausea and opioids. ADH (antidiuretic hormone) tells the kidney to keep water. In SIADH 0.9% saline can lower the sodium further: the kidney passes the salt in a little strong urine and keeps the water. Restrict water and treat the cause."
         }
       ]
     },
@@ -203,7 +220,7 @@
       "id": "b-ly-nado-lead",
       "content": [
         {
-          "text": "Fits, coma or vomiting with a low sodium:",
+          "text": "Fits, coma or vomiting with a low sodium: treat now, before the cause is known:",
           "bold": true
         }
       ]
@@ -214,14 +231,17 @@
       "style": "number",
       "items": [
         {
-          "id": "i-3-saline-150",
+          "id": "i-give-3-saline",
           "text": [
+            {
+              "text": "Give "
+            },
             {
               "text": "3% saline 150 mL over 10 to 20 minutes",
               "bold": true
             },
             {
-              "text": " (2 mL/kg in a small adult). One dose lifts sodium by about 2 mmol/L"
+              "text": " (2 mL/kg in a small adult). One dose lifts sodium by about 2 mmol/L, which is enough to shrink the brain a little"
             }
           ]
         },
@@ -236,7 +256,7 @@
               "bold": true
             },
             {
-              "text": " or he is better. Then stop the 3% saline"
+              "text": " or the patient is better. Then stop the 3% saline"
             }
           ]
         },
@@ -271,7 +291,7 @@
           "id": "i-rising-too-fast",
           "text": [
             {
-              "text": "Rising too fast: stop, 5% glucose about 10 mL/kg over an hour, "
+              "text": "Rising too fast: stop, give 5% glucose about 10 mL/kg over an hour and "
             },
             {
               "text": "desmopressin 2 micrograms IV",
@@ -295,14 +315,14 @@
       "title": "The brain that shrinks",
       "content": [
         {
-          "text": "With a low sodium for over 48 hours, or for an unknown time, the brain has thrown out solute to keep its size. Raise sodium fast and the myelin breaks: "
+          "text": "When sodium has been low for over 48 hours, or for an unknown time, the brain has thrown out solute to keep its size. Raise sodium fast and water leaves these cells too quickly, and the myelin around the nerves breaks: "
         },
         {
           "text": "osmotic demyelination",
           "bold": true
         },
         {
-          "text": ". He wakes, looks better, and "
+          "text": ". The patient wakes, looks better, and "
         },
         {
           "text": "2 to 6 days later",
@@ -316,9 +336,73 @@
           "bold": true
         },
         {
-          "text": ": count it. The commonest reason for overshoot is not the drip but the kidney, which suddenly pours out water once the cause has gone."
+          "text": ", so count it. The commonest reason for overshoot is not the drip but the kidney, which suddenly pours out water once the cause has gone. So watch the urine: over 100 mL of clear urine an hour is the warning."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-ly-odspic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "3160e14283ae829f6fff4cc1135b4f89e03c7db2442e21c6f754225685881b2a",
+        "width": 750,
+        "height": 834
+      },
+      "alt": "Axial T2-weighted MRI through the pons and the orbits. In the centre of the pons is a symmetric bright area shaped like a trident, with a darker rim of normal pons around it.",
+      "caption": "Osmotic demyelination on MRI. The bright, trident-shaped patch in the middle of the pons is damaged myelin. The nerves that move the face, throat and limbs run through here.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Osmotic demyelination syndrome, trident-shaped central pontine lesion on T2-weighted MRI (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13477632/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Cureus 2026;18(7):e112757, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ly-alg",
+      "title": "True low sodium (osmolality low)",
+      "nodes": [
+        {
+          "id": "n-a",
+          "text": "Is there a fit, coma or vomiting?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "3% saline 150 mL, repeat if needed; raise sodium by 5 mmol/L, then hold"
+            },
+            {
+              "label": "No",
+              "to": "n-b"
+            }
+          ]
+        },
+        {
+          "id": "n-b",
+          "text": "Stop any thiazide and watery drips. What is the volume?",
+          "branches": [
+            {
+              "label": "Low",
+              "outcome": "0.9% saline; watch for a sudden flood of urine"
+            },
+            {
+              "label": "Normal",
+              "outcome": "SIADH: less water, treat pain and the cause; check cortisol"
+            },
+            {
+              "label": "High",
+              "outcome": "Less water, a diuretic, and treat the heart or liver"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ly-naq",
+      "questionId": "q-ly-naq"
     },
     {
       "type": "text",
@@ -329,21 +413,36 @@
           "bold": true
         },
         {
-          "text": ": no access to water, fever, osmotic diuresis, diabetes insipidus. Water missing (L) ≈ 0.6 × kg × (Na ÷ 140 − 1); use 0.5 in women and the old. In shock, fill first with a balanced solution. Then water by tube or 5% glucose, plus the losses that go on. If it has lasted over 48 hours, or for an unknown time, "
+          "text": ": no access to water, fever, sugar pulling water into the urine, or diabetes insipidus. Water missing (L) ≈ 0.6 × kg × (Na ÷ 140 − 1); use 0.5 in women and the old. In shock, fill first with a balanced solution. Then give water by tube or 5% glucose, plus the losses that go on. If it has lasted over 48 hours, or for an unknown time, "
         },
         {
           "text": "bring it down by no more than about 10 mmol/L a day",
           "bold": true
         },
         {
-          "text": ", or the brain swells."
+          "text": ": the brain has taken on extra solute, and water that comes back fast makes it swell."
         }
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-ly-naq",
-      "questionId": "q-ly-naq"
+      "type": "pearl",
+      "id": "b-ly-di",
+      "content": [
+        {
+          "text": "Diabetes insipidus",
+          "bold": true
+        },
+        {
+          "text": " is the loss of ADH, after pituitary surgery, head injury or brain death: litres of clear urine, sodium climbing over 145, urine osmolality under 300. Replace the water, give "
+        },
+        {
+          "text": "desmopressin 1 to 2 micrograms IV",
+          "bold": true
+        },
+        {
+          "text": ", measure sodium every few hours and let the patient drink if awake. Give the next dose only when the urine flows again, or sodium drops too far."
+        }
+      ]
     },
     {
       "type": "question",
@@ -359,27 +458,7 @@
           "bold": true
         },
         {
-          "text": " (common practice, not a trial limit): put off planned surgery under 130 or over 150, or with any brain signs. An urgent hip should not wait for a mild change. Low sodium lowers the MAC, swells the brain and slows waking; high sodium means an empty patient whose pressure drops at induction."
-        }
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-ly-di",
-      "content": [
-        {
-          "text": "Diabetes insipidus",
-          "bold": true
-        },
-        {
-          "text": " after pituitary surgery, head injury or brain death: litres of clear urine, sodium climbing over 145, urine osmolality under 300. Replace the water, give "
-        },
-        {
-          "text": "desmopressin 1 to 2 micrograms IV",
-          "bold": true
-        },
-        {
-          "text": ", measure sodium every few hours and let him drink if he is awake. Give the next dose only when the urine flows again, or sodium drops too far."
+          "text": " (common practice, not a trial limit): put off planned surgery with a sodium under 130 or over 150, or with any brain signs. An urgent hip should not wait for a mild change. Low sodium lowers the MAC (the dose of vapour needed), swells the brain and slows waking. High sodium means an empty patient whose pressure drops at induction."
         }
       ]
     },
@@ -388,52 +467,78 @@
       "id": "h-ly-pot",
       "level": 1,
       "text": "Potassium",
-      "minutes": 7
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ly-potwhy",
+      "content": [
+        {
+          "text": "Almost all potassium, 98%, sits inside the cells. The small amount outside sets the resting charge of heart and muscle, so a change from 4 to 7 mmol/L in the blood can stop the heart although the body holds little extra. Blood potassium moves in two ways: "
+        },
+        {
+          "text": "shift",
+          "bold": true
+        },
+        {
+          "text": " in or out of cells within minutes, and "
+        },
+        {
+          "text": "true gain or loss",
+          "bold": true
+        },
+        {
+          "text": " through kidney and gut over days. Insulin, salbutamol and alkalosis push it in. Acidosis, dead cells and suxamethonium let it out."
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-ly-ecg",
-      "caption": "What the ECG shows",
+      "caption": "What the ECG shows, from early to late",
       "rowHeaders": true,
       "columns": [
-        "Low (under 3.5)",
-        "High (over 5.5)"
+        "Low potassium (under 3.5)",
+        "High potassium (over 5.5)"
       ],
       "rows": [
         {
-          "id": "r-flat-t-u",
+          "id": "r-flat-t-wave",
           "cells": [
             [
               {
-                "text": "Flat T, "
+                "text": "Flat T wave, a "
               },
               {
                 "text": "U wave",
                 "bold": true
               },
               {
-                "text": ", ST down"
+                "text": " (an extra hump after the T) and ST depression"
               }
             ],
             [
               {
-                "text": "Tall pointed T",
+                "text": "Tall, narrow, pointed T wave",
                 "bold": true
+              },
+              {
+                "text": ", as if it would hurt to sit on"
               }
             ]
           ]
         },
         {
-          "id": "r-long-qu",
+          "id": "r-the-qt-or",
           "cells": [
-            "Long QU",
-            "P flat, PR long"
+            "The QT, or QU, interval looks long",
+            "The P wave flattens and goes, and the PR interval gets long"
           ]
         },
         {
-          "id": "r-extra-beats-torsades",
+          "id": "r-extra-beats-then",
           "cells": [
-            "Extra beats, torsades",
+            "Extra beats, then torsades (a twisting ventricular tachycardia)",
             [
               {
                 "text": "Broad QRS, slow pulse, sine wave, arrest",
@@ -441,6 +546,108 @@
               }
             ]
           ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ly-lowpic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "bc9252ae18e609bd5f3d5d99e8c0d013d41f6db3c027c6d440dc74bfcda3034a",
+        "width": 750,
+        "height": 509
+      },
+      "alt": "12-lead ECG with a heart rate of 110 per minute. In lead II at the bottom a red arrow marks a prominent hump after the T wave and a green arrow an inverted T wave; the chest leads V2 and V3 show tall humps following the T waves.",
+      "caption": [
+        {
+          "text": "Low potassium: 1.7 mmol/L. Find the QRS, then the T wave (green arrow, here turned down), then the extra hump after it: the "
+        },
+        {
+          "text": "U wave",
+          "bold": true
+        },
+        {
+          "text": " (red arrow). Look in V2 and V3, where U waves are easiest to see."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Electrocardiogram in thyrotoxic periodic paralysis showing sinus tachycardia and prominent U waves (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9872846/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Cureus 2022;14(12):e32926, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "image",
+      "id": "b-ly-highpic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "172f065e0cda93a925462eafbc70645e1bf6ba1ef166e9b500be4648bad92172",
+        "width": 1600,
+        "height": 898
+      },
+      "alt": "A 12-lead ECG with a slow rhythm. Tall, narrow, pointed T waves in V3 and V4 are circled in red.",
+      "caption": "High potassium, an early sign. The circled T waves are narrow, steep on both sides and pointed. The rhythm is slow, which is a warning in itself.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Hyperkalaemia ECG with bradycardia and peaked T waves (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13708270/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Cureus 2026;18(9):e116978, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "image",
+      "id": "b-ly-sinepic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "f7fd4be32fada4abd9a2dc0e0a6c86c06aeb943db1e81a30c870ba8b1e43b2b5",
+        "width": 1520,
+        "height": 697
+      },
+      "alt": "Left, two CT slices of the pelvis. Right, three rhythm strips one under the other. The first has normal beats with P waves. The second, 3 minutes later, has no P waves and wider beats. The third, 1 minute after that, is a smooth rolling wave with no separate QRS.",
+      "caption": [
+        {
+          "text": "Look at panel C. High potassium in one patient over "
+        },
+        {
+          "text": "four minutes",
+          "bold": true
+        },
+        {
+          "text": ": sinus rhythm at 21:07, P waves gone and QRS wider at 21:10, a "
+        },
+        {
+          "text": "sine wave",
+          "bold": true
+        },
+        {
+          "text": " at 21:11. Arrest comes next. Potassium had poured out of bowel that was dead after a trapped hernia. (A and B are the CT of that hernia.)"
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Rhythm strips: sinus rhythm to sine wave in severe hyperkalaemia, with hernia CT (Fig. 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13526521/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG and CT: Surg Case Rep 2026;12(1):26-0515, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-ly-ecgn",
+      "content": [
+        {
+          "text": "A normal ECG does not make a potassium of 7 safe",
+          "bold": true
+        },
+        {
+          "text": ": the trace can miss it, and arrest may be the first sign."
         }
       ]
     },
@@ -453,81 +660,101 @@
           "bold": true
         },
         {
-          "text": ": vomiting, diuretic, salbutamol, insulin, alkalosis, low magnesium. Only 2% of the body's potassium is outside the cells, so a fall from 4 to 3 means that 200 to 400 mmol are missing. "
-        },
-        {
-          "text": "By mouth if he can. By vein up to 10 mmol/h in a small vein (at most 40 mmol/L), up to 20 mmol/h by a central line with an ECG. Never as a bolus.",
-          "bold": true
-        },
-        {
-          "text": " Mix in saline, not glucose, and give magnesium with it. A steady 3.0 to 3.5 does not stop surgery; under 2.8, or low with digoxin or rhythm trouble, it does. Under anaesthesia do not overventilate: alkalosis pushes it lower."
+          "text": " comes from vomiting, diuretics, salbutamol, insulin, alkalosis or low magnesium. Because so little lies outside the cells, a fall from 4 to 3 means that 200 to 400 mmol are missing. You cannot replace that in an hour. A steady 3.0 to 3.5 does not stop surgery; under 2.8, or low with digoxin or rhythm trouble, it does. Under anaesthesia do not overventilate: alkalosis pushes it lower."
         }
       ]
     },
     {
       "type": "text",
-      "id": "b-ly-hicause-lead",
+      "id": "b-ly-kdrip-lead",
       "content": [
         {
-          "text": "High potassium in theatre: where from?",
+          "text": "Giving potassium by vein, safely:",
           "bold": true
         }
       ]
     },
     {
       "type": "list",
-      "id": "b-ly-hicause",
-      "style": "bullet",
+      "id": "b-ly-kdrip",
+      "style": "number",
       "items": [
         {
-          "id": "i-kidney-injury-ace",
+          "id": "i-by-mouth-if",
           "text": [
             {
-              "text": "Kidney",
+              "text": "By mouth if the patient can swallow.",
               "bold": true
             },
             {
-              "text": ": injury, ACE inhibitor, spironolactone, NSAID, trimethoprim"
+              "text": " It is safer and works well"
             }
           ]
         },
         {
-          "id": "i-out-of-the",
+          "id": "i-by-a-small",
           "text": [
             {
-              "text": "Out of the cells",
+              "text": "By a small vein: at most "
+            },
+            {
+              "text": "10 mmol an hour",
               "bold": true
             },
             {
-              "text": ": suxamethonium in burns, cord injury or muscle disease; malignant hyperthermia; acidosis; crushed or dead tissue; a tourniquet let down"
+              "text": ", no stronger than "
+            },
+            {
+              "text": "40 mmol in a litre",
+              "bold": true
+            },
+            {
+              "text": ". Example: 20 mmol in 500 mL of saline over 2 hours"
             }
           ]
         },
         {
-          "id": "i-given-old-blood",
+          "id": "i-by-a-central",
           "text": [
             {
-              "text": "Given",
-              "bold": true
+              "text": "By a central line, with an ECG running: up to "
             },
             {
-              "text": ": old blood run fast, potassium drips, cardioplegia"
+              "text": "20 mmol an hour",
+              "bold": true
             }
           ]
         },
         {
-          "id": "i-false-cells-burst",
+          "id": "i-never-as-a",
           "text": [
             {
-              "text": "False",
+              "text": "Never as a bolus.",
               "bold": true
             },
             {
-              "text": ": cells burst in the tube, tight tourniquet, very high platelets. A well patient with a normal ECG: repeat it on the gas machine"
+              "text": " The ampoule is strong enough to stop the heart. Dilute it, turn the bag over several times to mix, label it, and use a pump"
             }
           ]
+        },
+        {
+          "id": "i-mix-in-saline",
+          "text": "Mix in saline, not glucose: glucose brings insulin, which pushes potassium into the cells"
+        },
+        {
+          "id": "i-give-magnesium-with",
+          "text": "Give magnesium with it. Without magnesium the kidney goes on losing potassium"
+        },
+        {
+          "id": "i-measure-again-before",
+          "text": "Measure again before you order more, and look at the vein for pain and redness"
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ly-lowq",
+      "questionId": "q-ly-lowq"
     },
     {
       "type": "text",
@@ -545,14 +772,14 @@
       "style": "number",
       "items": [
         {
-          "id": "i-ecg-change-calcium",
+          "id": "i-ecg-change-give",
           "text": [
             {
-              "text": "ECG change: calcium",
+              "text": "ECG change: give calcium",
               "bold": true
             },
             {
-              "text": ". 10% gluconate 30 mL over 10 minutes, or 10% chloride 10 mL over 5 minutes by a central or large vein. Repeat if the ECG is not better"
+              "text": " to steady the heart. 10% gluconate 30 mL over 10 minutes, or 10% chloride 10 mL over 5 minutes by a central or large vein. Repeat if the ECG is not better"
             }
           ]
         },
@@ -564,7 +791,7 @@
               "bold": true
             },
             {
-              "text": ". Watch sugar for at least 6 hours; if it started under 126 mg/dL (7 mmol/L), run 10% glucose 50 mL/h for 5 hours"
+              "text": " to push potassium into the cells. Watch sugar for at least 6 hours; if it started under 126 mg/dL (7 mmol/L), run 10% glucose 50 mL/h for 5 hours"
             }
           ]
         },
@@ -576,13 +803,21 @@
               "bold": true
             },
             {
-              "text": " by nebuliser (less in heart disease)"
+              "text": " by nebuliser (less in heart disease). It works the same way as insulin and adds to it"
             }
           ]
         },
         {
           "id": "i-get-it-out",
-          "text": "Get it out: dialysis, a binder, a diuretic if he passes urine. Bicarbonate only with acidosis"
+          "text": [
+            {
+              "text": "Get it out",
+              "bold": true
+            },
+            {
+              "text": ": dialysis, a binder, a diuretic if the patient passes urine. Give bicarbonate only with acidosis"
+            }
+          ]
         },
         {
           "id": "i-stop-what-gives",
@@ -591,9 +826,69 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-ly-lowq",
-      "questionId": "q-ly-lowq"
+      "type": "text",
+      "id": "b-ly-hicause-lead",
+      "content": [
+        {
+          "text": "High potassium in theatre: where does it come from?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ly-hicause",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-the-kidney-does",
+          "text": [
+            {
+              "text": "The kidney does not clear it",
+              "bold": true
+            },
+            {
+              "text": ": injury, ACE inhibitor, spironolactone, NSAID, trimethoprim"
+            }
+          ]
+        },
+        {
+          "id": "i-it-leaves-the",
+          "text": [
+            {
+              "text": "It leaves the cells",
+              "bold": true
+            },
+            {
+              "text": ": suxamethonium in burns, cord injury or muscle disease; malignant hyperthermia; acidosis; crushed or dead tissue; a tourniquet let down"
+            }
+          ]
+        },
+        {
+          "id": "i-we-gave-it",
+          "text": [
+            {
+              "text": "We gave it",
+              "bold": true
+            },
+            {
+              "text": ": old blood run fast, potassium drips, the cardioplegia that stops the heart in bypass surgery"
+            }
+          ]
+        },
+        {
+          "id": "i-it-is-false",
+          "text": [
+            {
+              "text": "It is false",
+              "bold": true
+            },
+            {
+              "text": ": cells burst in the tube, a tight tourniquet, very high platelets. In a well patient with a normal ECG, repeat it on the gas machine"
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "question",
@@ -601,34 +896,37 @@
       "questionId": "q-ly-kq"
     },
     {
-      "type": "pearl",
-      "id": "b-ly-ecgn",
-      "content": [
-        {
-          "text": "A normal ECG does not make a potassium of 7 safe",
-          "bold": true
-        },
-        {
-          "text": ": the trace can miss it, and arrest may be the first sign."
-        }
-      ]
-    },
-    {
       "type": "heading",
       "id": "h-ly-ca",
       "level": 1,
       "text": "Calcium, magnesium, phosphate",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ly-cawhy",
+      "content": [
+        {
+          "text": "These three get forgotten because nobody sends them. Calcium makes heart and vessels squeeze. Magnesium steadies nerve and heart and holds potassium in the body. Phosphate is the fuel store of every muscle, the diaphragm included. "
+        },
+        {
+          "text": "Think of them when something will not come right",
+          "bold": true
+        },
+        {
+          "text": ": a pressure that stays low after a big transfusion, a potassium that will not rise, a patient who cannot leave the ventilator."
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-ly-camg",
-      "caption": "Too little, too much (mmol/L)",
+      "caption": "Too little and too much (normal range in mmol/L)",
       "rowHeaders": true,
       "columns": [
         "Salt",
-        "Low",
-        "High"
+        "When it is low",
+        "When it is high"
       ],
       "rows": [
         {
@@ -652,7 +950,7 @@
                 "bold": true
               },
               {
-                "text": ", low pressure: after thyroid surgery, big transfusion, pancreatitis. "
+                "text": ", low pressure. Seen after thyroid surgery, big transfusion, pancreatitis. Give "
               },
               {
                 "text": "10% gluconate 10 to 20 mL over 10 minutes",
@@ -668,7 +966,7 @@
                 "bold": true
               },
               {
-                "text": ": saline first, calcitonin, zoledronate"
+                "text": ". Saline first, then calcitonin and zoledronate"
               }
             ]
           ]
@@ -687,14 +985,14 @@
             ],
             [
               {
-                "text": "Torsades, fits, low potassium or calcium that will not rise: "
+                "text": "Torsades, fits, and a potassium or calcium that will not rise. Give "
               },
               {
                 "text": "2 g IV over 10 to 15 minutes",
                 "bold": true
               }
             ],
-            "Reflexes go, then breathing; longer relaxant: stop it, give calcium"
+            "Tendon reflexes go first, then breathing; relaxants last longer. Stop it and give calcium"
           ]
         },
         {
@@ -711,14 +1009,17 @@
             ],
             [
               {
-                "text": "Weak diaphragm",
+                "text": "A "
+              },
+              {
+                "text": "weak diaphragm",
                 "bold": true
               },
               {
-                "text": ", no weaning; refeeding, insulin"
+                "text": " and a patient who cannot leave the ventilator. Seen in refeeding and with insulin"
               }
             ],
-            "Kidney failure, dying muscle: calcium falls"
+            "Kidney failure or dying muscle. It binds calcium, so calcium falls"
           ]
         }
       ]
@@ -728,23 +1029,48 @@
       "id": "b-ly-albumin",
       "content": [
         {
-          "text": "Total calcium falls with albumin: add 0.8 mg/dL for each 1 g/dL under 4. Better, "
+          "text": "About 40% of blood calcium rides on albumin and does nothing; only the free, "
+        },
+        {
+          "text": "ionised",
+          "bold": true
+        },
+        {
+          "text": " part works. Total calcium falls with albumin: add 0.8 mg/dL for each 1 g/dL under 4. Better, "
         },
         {
           "text": "measure ionised calcium",
           "bold": true
         },
         {
-          "text": ". Alkalosis binds calcium to albumin, so a patient who overbreathes has tingling fingers with a normal total. Citrate does the same. Calcium "
+          "text": " on the gas machine. Alkalosis binds calcium to albumin, so a patient who overbreathes has tingling fingers with a normal total. The citrate in blood bags binds it too."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ly-cagive",
+      "content": [
+        {
+          "text": "Giving calcium.",
+          "bold": true
+        },
+        {
+          "text": " Calcium "
         },
         {
           "text": "chloride",
           "bold": true
         },
         {
-          "text": " holds three times as much calcium as gluconate and burns a small vein. Never run calcium in the same line as bicarbonate, phosphate or blood."
+          "text": " holds three times as much calcium as the same volume of gluconate and burns a small vein, so use a central or large vein for it. Never run calcium in the same line as bicarbonate, phosphate or blood: it forms solid grains or clots. Give it slowly with the ECG on."
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ly-caq",
+      "questionId": "q-ly-caq"
     },
     {
       "type": "pearl",
@@ -755,53 +1081,9 @@
           "bold": true
         },
         {
-          "text": " (tumour, parathyroid): over 14 mg/dL, or with confusion, is an emergency. He is dry: 0.9% saline first, then calcitonin for quick help and zoledronate for days 2 to 4. No thiazide; furosemide only if overloaded. In theatre avoid acidosis, which raises ionised calcium, and measure the relaxant: its effect is hard to foretell."
+          "text": " (tumour, parathyroid): over 14 mg/dL, or with confusion, is an emergency. The patient is dry, because high calcium makes the kidney lose water. Give 0.9% saline first, then calcitonin for quick help and zoledronate for days 2 to 4. No thiazide; furosemide only if overloaded. In theatre avoid acidosis, which raises ionised calcium, and measure the relaxant: its effect is hard to foretell."
         }
       ]
-    },
-    {
-      "type": "algorithm",
-      "id": "b-ly-alg",
-      "title": "True low sodium (osmolality low)",
-      "nodes": [
-        {
-          "id": "n-a",
-          "text": "Fits, coma, vomiting?",
-          "branches": [
-            {
-              "label": "Yes",
-              "outcome": "3% saline 150 mL, repeat; up by 5 mmol/L, then hold"
-            },
-            {
-              "label": "No",
-              "to": "n-b"
-            }
-          ]
-        },
-        {
-          "id": "n-b",
-          "text": "Stop thiazide and watery drips. Volume?",
-          "branches": [
-            {
-              "label": "Low",
-              "outcome": "0.9% saline; watch for a sudden flood of urine"
-            },
-            {
-              "label": "Normal",
-              "outcome": "SIADH: less water, treat pain and cause; check cortisol"
-            },
-            {
-              "label": "High",
-              "outcome": "Less water, diuretic, treat heart or liver"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-ly-caq",
-      "questionId": "q-ly-caq"
     },
     {
       "type": "india",
@@ -842,32 +1124,32 @@
       "id": "b-ly-sum",
       "points": [
         {
-          "id": "p-sodium-tells-about",
-          "text": "Sodium tells about water. First check that osmolality is low."
+          "id": "p-sodium-tells-you",
+          "text": "Sodium tells you about water. First check that osmolality is low."
         },
         {
           "id": "p-fits-3-saline",
-          "text": "Fits: 3% saline 150 mL; up by 5, at most 10 in a day, 8 if at risk."
+          "text": "Fits: 3% saline 150 mL. Raise sodium by 5, at most 10 in a day, 8 if at high risk."
         },
         {
           "id": "p-clear-urine-in",
           "text": "Clear urine in quantity: sodium is about to shoot up."
         },
         {
-          "id": "p-high-sodium-down",
-          "text": "High sodium: down by about 10 mmol/L a day."
+          "id": "p-bring-a-high",
+          "text": "Bring a high sodium down by about 10 mmol/L a day."
         },
         {
           "id": "p-high-potassium-with",
-          "text": "High potassium with ECG change: calcium, insulin with glucose, get it out."
+          "text": "High potassium with an ECG change: calcium, insulin with glucose, then get it out."
         },
         {
           "id": "p-potassium-by-vein",
-          "text": "Potassium by vein: 10 mmol/h, 20 by a central line with ECG, never a bolus. Magnesium with it."
+          "text": "Potassium by vein: 10 mmol an hour, 20 by a central line with an ECG, never a bolus. Give magnesium with it."
         },
         {
-          "id": "p-big-transfusion-calcium",
-          "text": "Big transfusion: calcium."
+          "id": "p-after-a-big",
+          "text": "After a big transfusion give calcium."
         }
       ]
     }
@@ -1036,7 +1318,7 @@
     },
     {
       "id": "q-ly-lowq",
-      "stem": "After five days of ileus on furosemide a man has runs of torsades. Potassium 2.6, QT long, creatinine normal. He has had 80 mmol of potassium since the morning and it has hardly moved. What now?",
+      "stem": "After five days of ileus on furosemide a man has runs of torsades. Potassium is 2.6 mmol/L, the QT is long and creatinine is normal. He has had 80 mmol of potassium since the morning and it has hardly moved. What now?",
       "options": [
         {
           "key": "A",
@@ -1280,6 +1562,13 @@
       "front": "Why do fingers tingle in overbreathing?",
       "back": "Alkalosis binds calcium, so ionised calcium falls.",
       "sourceBlockId": "b-ly-albumin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-is-potassium",
+      "front": "Why is potassium mixed in saline and not in glucose?",
+      "back": "Glucose brings insulin, which pushes potassium into the cells.",
+      "sourceBlockId": "b-ly-kdrip",
       "kind": "manual"
     }
   ]

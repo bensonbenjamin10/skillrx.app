@@ -1,11 +1,24 @@
 # Media plan: The liver: cirrhosis, resection and transplant (Morgan & Mikhail 7e, chapters 33 and 34)
 
 - `h-lv-phys`: none.
-- `h-lv-cirr`: none. Scores and organ trouble are tables; the decision is an algorithm.
+- `h-lv-cirr`: normal thromboelastography trace after `b-lv-clot`; varices after `b-lv-var`; ulcerated hernia with ascites after `b-lv-hernia`.
 - `h-lv-surg`: none.
-- `h-lv-txp`: none. A pressure trace at reperfusion would help later.
+- `h-lv-txp`: none.
 
-No picture was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+|---|---|---|---|---|
+| thromboelastography-normal-trace | https://pmc-oa-opendata.s3.amazonaws.com/PMC11546942.1/jcm-13-06614-g001.jpg | Normal thromboelastography curve with its measurements (Figure 1) | Trace: J Clin Med 2024;13(21):6614, CC BY 4.0, via PMC | e62f637e41123a40d26350e40e7a92cb7ed1ae8e83c2bb16d61fcc6e3de82eec |
+| cc-oesophageal-varices | https://pmc-oa-opendata.s3.amazonaws.com/PMC13834818.1/JPR3-9999-0-g001.webp | Endoscopy showing grade 2 varices in the lower third of the oesophagus (Figure 1) | Endoscopy: JPGN Rep 2026 (online ahead of print), doi 10.1002/jpr3.70315, CC BY 4.0, via PMC | b1e862c55776218725e076e85ebeecefd36f147b170ab9974cadcb6abaab4412 |
+| umbilical-hernia-ulcerated-ascites | https://pmc-oa-opendata.s3.amazonaws.com/PMC10589406.1/PAMJ-45-159-g001.jpg | Ulcerated umbilical hernia with massive ascites in cirrhosis (Figure 1) | Photo: Pan Afr Med J 2023;45:159, CC BY 4.0, via PMC | 0c7053205bce485946e421f1f9994c1cae1366233777e009437cb9d8a9fb8b37 |
+
+Every picture was looked at. `license_code` is "CC BY" for each in the PMC open-data JSON. No faces, hospital names or patient numbers.
+
+## Drawings wanted
+
+- Portal circulation with a blocked liver: portal vein, varices, navel veins, big spleen, ascites. After `b-lv-why`.
+- Pressure, potassium and calcium through the three acts of a transplant, with the dip at reperfusion. After `b-lv-tx`.
 
 ## Coverage map
 
@@ -16,6 +29,7 @@ No picture was placed.
 - Halothane hepatitis -> the inhalation anaesthetics note
 - Ascites, infection of ascites and hepatorenal doses -> content/medicine/cirrhosis-complications.json
 - Active lesson -> left out: the algorithm carries the decision
+- Beginner pass, 26 Dec 2026. Added: why cirrhosis does what it does, bedside examination, the Child-Pugh points, how to read a thromboelastography trace.
 
 ## Verify
 
@@ -29,3 +43,9 @@ No picture was placed.
   - Corrected: Go ahead when enzymes are under twice normal. University of Washington perioperative medicine sheet 2016 (go ahead without symptoms under 3 times normal; look further above it). Change: now two to three times normal.
   - Confirmed: Isoflurane and sevoflurane hardly change liver flow. PMC4558465, 2015 (less effect on liver blood flow than other volatile agents).
   - Confirmed: Tube in acute liver failure when he cannot be roused properly. Intensive care of severe acute liver failure 2015, PMC7121699 (grade III or IV, or GCS under 8).
+- Beginner pass, 26 Dec 2026 (writer, not yet reviewed):
+  - Confirmed: Child-Pugh points agree with content/medicine/cirrhosis.json (reviewed); albumin limits 2.8 and 3.5 (PMC13846682).
+  - Confirmed: 69 of 106 cirrhotic patients with poor routine clotting tests (65.1%) had a normal trace (PMC11546942, 2024).
+  - Hernia picture: man of 45 with cirrhosis, the hernia ruptured (PMC10589406).
+  - Standard teaching, no source read: how to test for the flap; vitamin K needs bile.
+  - `b-lv-childp` was a list and is now a table; `b-lv-tests` was a text. Ids kept.

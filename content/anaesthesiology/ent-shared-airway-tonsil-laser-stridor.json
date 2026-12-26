@@ -6,23 +6,23 @@
     "title": "ENT and neck surgery: the shared airway",
     "chapter": 37,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 21
+        "minutes": 36
       },
       {
         "segment": "practice",
-        "minutes": 18
+        "minutes": 30
       },
       {
         "segment": "pg",
-        "minutes": 20
+        "minutes": 34
       },
       {
         "segment": "mbbs",
-        "minutes": 14
+        "minutes": 24
       }
     ],
     "aliases": [
@@ -56,8 +56,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T10:30:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:29:00+05:30"
   },
   "warmup": [
     "q-et-bleedq",
@@ -70,6 +69,11 @@
       "level": 1,
       "text": "Sharing the airway",
       "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-et-start",
+      "content": "In ear, nose and throat surgery the surgeon works in the place that you normally guard. Blood, swelling and instruments lie beside your tube, and once the drapes are on you cannot see it. You will meet the routine tonsil in your first months, and the bleeding tonsil, the child with stridor and the blocked tracheostomy on call. After this note you should be able to plan a shared airway aloud, and act in the right order in each of those emergencies."
     },
     {
       "type": "text",
@@ -88,11 +92,11 @@
       "items": [
         {
           "id": "i-who-holds-the",
-          "text": "Who holds the airway, and what if it is lost?"
+          "text": "Who holds the airway, and what do we do if it is lost?"
         },
         {
           "id": "i-which-tube-preformed",
-          "text": "Which tube: preformed, small microlaryngeal, nasal, laser-safe, or none?"
+          "text": "Which tube: preformed (bent so that it lies out of the way), small microlaryngeal, nasal, laser-safe, or none?"
         },
         {
           "id": "i-adrenaline-how-much",
@@ -106,20 +110,53 @@
               "bold": true
             },
             {
-              "text": ": written on the board, a tail outside, counted out loud"
+              "text": ": written on the board, a tail left outside, counted out loud. A forgotten pack blocks the airway after the tube is out"
             }
           ]
         },
         {
-          "id": "i-awake-deep-or",
-          "text": "Awake, deep or left with a tube at the end?"
+          "id": "i-at-the-end",
+          "text": "At the end: awake, deep, or left with a tube?"
         }
       ]
     },
     {
       "type": "pearl",
       "id": "b-et-look",
-      "content": "Before you plan, read the surgeon's flexible scope findings and the CT. A growth on the cords or a hoarse voice with noise on breathing in means a narrow gap: small tubes ready, awake if in doubt, a surgeon scrubbed."
+      "content": "Before you plan, read the surgeon's flexible scope findings and the CT. A growth on the cords, or a hoarse voice with noise on breathing in, means a narrow gap: small tubes ready, awake if in doubt, a surgeon scrubbed."
+    },
+    {
+      "type": "text",
+      "id": "b-et-safe-lead",
+      "content": [
+        {
+          "text": "Look after a tube you cannot reach:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-et-safe",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-fix-it-well",
+          "text": "Fix it well, note the depth at the teeth, and let the surgeon see where it lies"
+        },
+        {
+          "id": "i-listen-to-both",
+          "text": "Listen to both sides again after the head has been turned, the mouth gag opened or the table moved"
+        },
+        {
+          "id": "i-the-capnograph-is",
+          "text": "The capnograph is now your eyes. A new slope or a lost trace means a kink, a disconnection or a tube that has moved: tell the surgeon to stop, and look"
+        },
+        {
+          "id": "i-use-long-tubing",
+          "text": "Use long tubing, and support its weight so that it does not drag"
+        }
+      ]
     },
     {
       "type": "table",
@@ -128,50 +165,53 @@
       "rowHeaders": true,
       "columns": [
         "Way",
-        "Good",
-        "Danger"
+        "What is good",
+        "What is dangerous"
       ],
       "rows": [
         {
           "id": "r-small-cuffed-tube",
           "cells": [
-            "Small cuffed tube (5 to 6 mm)",
-            "Lungs safe, carbon dioxide trace",
-            "In the surgeon's way; slow breath out"
+            "Small cuffed tube (5 to 6 mm inside)",
+            "The lungs are safe, and you have a carbon dioxide trace",
+            "It is in the surgeon's way, and breath leaves slowly through a thin tube"
           ]
         },
         {
-          "id": "r-breathing-by-himself",
+          "id": "r-breathing-on-his",
           "cells": [
             [
               {
-                "text": "Breathing by himself with "
+                "text": "Breathing on his own with "
               },
               {
                 "text": "high-flow nasal oxygen",
                 "bold": true
               },
               {
-                "text": ", propofol"
+                "text": " and propofol"
               }
             ],
-            "Clear field",
-            "Obstruction; fire with laser"
+            "A clear field with no tube",
+            "Obstruction, and fire with a laser"
           ]
         },
         {
-          "id": "r-jet",
+          "id": "r-jet-short-pushes",
           "cells": [
             [
               {
                 "text": "Jet",
                 "bold": true
+              },
+              {
+                "text": ": short pushes of high-pressure oxygen through a thin needle or tube"
               }
             ],
-            "No tube",
+            "No tube in the way",
             [
               {
-                "text": "Burst lung if breath cannot get "
+                "text": "The lung bursts if breath cannot get "
               },
               {
                 "text": "out",
@@ -187,9 +227,22 @@
           "id": "r-short-apnoea-with",
           "cells": [
             "Short apnoea with oxygen",
-            "Still field",
-            "Carbon dioxide climbs, faster in a child or fat patient"
+            "A still field",
+            "Carbon dioxide climbs, and saturation falls faster in a child or an obese patient"
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-et-firewhy",
+      "content": [
+        {
+          "text": "Why the airway can burn.",
+          "bold": true
+        },
+        {
+          "text": " A fire needs three things: a spark (laser or diathermy), something to burn (tube, swab, tissue) and oxygen. In the airway all three lie together. You control the oxygen. Nitrous oxide feeds a flame just as oxygen does."
         }
       ]
     },
@@ -215,7 +268,7 @@
               "text": "Oxygen "
             },
             {
-              "text": "as low as he stands, 30% or less",
+              "text": "as low as the patient tolerates, 30% or less",
               "bold": true
             },
             {
@@ -234,7 +287,7 @@
               "bold": true
             },
             {
-              "text": "; wet swabs round it"
+              "text": ", so that a hole shows and water meets the spark; wet swabs round it"
             }
           ]
         },
@@ -245,14 +298,17 @@
               "text": "50 mL saline at hand. "
             },
             {
-              "text": "Fire: gas off and tube out together, saline in",
+              "text": "Fire: gas off and tube out together, saline in.",
               "bold": true
+            },
+            {
+              "text": " Then ventilate by mask, look down with a scope, and expect swelling"
             }
           ]
         },
         {
-          "id": "i-eyes-taped-and",
-          "text": "Eyes taped and covered with wet pads; goggles for the right wave length for staff"
+          "id": "i-the-patient-s",
+          "text": "The patient's eyes taped and covered with wet pads; goggles for the right wave length for staff"
         },
         {
           "id": "i-smoke-sucked-away",
@@ -282,14 +338,14 @@
       "id": "b-et-tonsil",
       "content": [
         {
-          "text": "Most children have surgery for "
+          "text": "Most children have tonsils out for "
         },
         {
           "text": "sleep apnoea",
           "bold": true
         },
         {
-          "text": " now. Such children are sensitive to opioids: halve the dose and titrate. Give paracetamol, an NSAID (the American guideline recommends ibuprofen), one dose of "
+          "text": " now: large tonsils close the throat at night, and the child snores, stops breathing and wakes. After months of low oxygen such children are sensitive to opioids, so halve the dose and titrate. Give paracetamol, an NSAID (the American guideline recommends ibuprofen), one dose of "
         },
         {
           "text": "dexamethasone, 0.15 mg/kg",
@@ -303,7 +359,74 @@
           "bold": true
         },
         {
-          "text": " Keep overnight: under 3 years, severe apnoea (10 or more events an hour, or a lowest saturation under 80%), obesity, heart or face disease."
+          "text": " Some children turn codeine into morphine very fast and have stopped breathing at home."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-et-tonsdo-lead",
+      "content": [
+        {
+          "text": "An ordinary tonsillectomy:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-et-tonsdo",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ask-about-snoring",
+          "text": "Ask about snoring, pauses at night, a cold in the last two weeks, loose teeth, and bleeding in the family"
+        },
+        {
+          "id": "i-induce-by-vapour",
+          "text": "Induce by vapour or by drip, as the child prefers. Have a drip in before the surgeon starts"
+        },
+        {
+          "id": "i-preformed-tube-or",
+          "text": "Preformed tube or flexible supraglottic airway, fixed in the midline"
+        },
+        {
+          "id": "i-watch-the-capnograph",
+          "text": [
+            {
+              "text": "Watch the capnograph as the "
+            },
+            {
+              "text": "gag",
+              "bold": true
+            },
+            {
+              "text": " opens. If the trace goes or the pressure climbs, ask the surgeon to close it and start again"
+            }
+          ]
+        },
+        {
+          "id": "i-give-the-painkillers",
+          "text": "Give the painkillers, dexamethasone and ondansetron now, while the child is asleep. Give fluid: the child will not want to drink"
+        },
+        {
+          "id": "i-at-the-end",
+          "text": [
+            {
+              "text": "At the end: suck out under vision, check that the pack and swabs are out, look behind the soft palate, and turn the child "
+            },
+            {
+              "text": "on the side with the head low",
+              "bold": true
+            },
+            {
+              "text": ", so that blood runs out and not down"
+            }
+          ]
+        },
+        {
+          "id": "i-take-the-tube",
+          "text": "Take the tube out awake. In recovery, watch for frequent swallowing: it is the first sign of bleeding"
         }
       ]
     },
@@ -322,8 +445,8 @@
           "id": "r-preformed-tube-with",
           "cells": [
             "Preformed tube with a cuff",
-            "Blood kept out",
-            "The gag can kink it or push it down one side: listen again once it is open"
+            "It keeps blood out of the lungs",
+            "The gag can kink it or push it down one side: listen again once the gag is open"
           ]
         },
         {
@@ -331,7 +454,7 @@
           "cells": [
             "Flexible supraglottic airway",
             "Smooth waking",
-            "Poor fit in a small or fat child; needs a practised pair"
+            "Poor fit in a small or obese child; it needs a practised pair of surgeon and anaesthetist"
           ]
         }
       ]
@@ -349,9 +472,14 @@
           "bold": true
         },
         {
-          "text": ". Suck it out under vision. Then wake him on his side, head low."
+          "text": ". Suck it out under vision. Then wake the child on the side, head low."
         }
       ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-et-stay",
+      "content": "Keep overnight: under 3 years, severe apnoea (10 or more events an hour, or a lowest saturation under 80%), obesity, heart or face disease. The first night after surgery the throat is swollen and the sleep is deep, so the apnoea is still there."
     },
     {
       "type": "text",
@@ -362,14 +490,14 @@
           "bold": true
         },
         {
-          "text": ": within 24 hours, or later, mostly around "
+          "text": " comes within 24 hours, or later, mostly around "
         },
         {
           "text": "day 5 to 10",
           "bold": true
         },
         {
-          "text": ", when the slough comes off. The child swallows the blood: you see little, he has lost much. Fast pulse and pallor count; pressure falls last."
+          "text": ", when the slough comes off. The child swallows the blood: you see little, but much has been lost. Fast pulse, pallor and cold hands count; pressure falls last. Two dangers meet at induction: an empty circulation and a full stomach."
         }
       ]
     },
@@ -378,7 +506,7 @@
       "id": "b-et-bleed2-lead",
       "content": [
         {
-          "text": "Taking him back to theatre:",
+          "text": "Taking the child back to theatre:",
           "bold": true
         }
       ]
@@ -390,7 +518,7 @@
       "items": [
         {
           "id": "i-fluid-or-blood",
-          "text": "Fluid or blood first; cross-match; haemoglobin may mislead"
+          "text": "Fluid or blood first; cross-match. Haemoglobin may mislead, because it has not had time to fall"
         },
         {
           "id": "i-look-at-the",
@@ -403,19 +531,19 @@
               "bold": true
             },
             {
-              "text": " now"
+              "text": " now, as the throat is swollen"
             }
           ]
         },
         {
-          "id": "i-two-suckers-two",
+          "id": "i-two-suckers-because",
           "text": [
             {
               "text": "Two suckers",
               "bold": true
             },
             {
-              "text": ", two blades, head-down table, surgeon scrubbed"
+              "text": ", because a clot will block one; two blades, head-down table, surgeon scrubbed"
             }
           ]
         },
@@ -436,7 +564,7 @@
         },
         {
           "id": "i-empty-the-stomach",
-          "text": "Empty the stomach before waking; awake, on his side"
+          "text": "Empty the stomach before waking; take the tube out awake, on the side"
         }
       ]
     },
@@ -453,39 +581,116 @@
       "minutes": 8
     },
     {
+      "type": "text",
+      "id": "b-et-stridwhy",
+      "content": [
+        {
+          "text": "Stridor",
+          "bold": true
+        },
+        {
+          "text": " is a harsh, high sound of air forced through a narrow place. Listen to when it comes. On breathing "
+        },
+        {
+          "text": "in",
+          "bold": true
+        },
+        {
+          "text": ", the narrowing is at the larynx or above, where the walls are sucked together. On breathing "
+        },
+        {
+          "text": "out",
+          "bold": true
+        },
+        {
+          "text": ", it is in the chest. "
+        },
+        {
+          "text": "Both ways",
+          "bold": true
+        },
+        {
+          "text": " means a fixed narrowing, often just below the cords. The airway of a small child is only a few millimetres wide, so 1 mm of swelling takes away most of it. Noise that becomes "
+        },
+        {
+          "text": "softer",
+          "bold": true
+        },
+        {
+          "text": " while the child becomes tired is not improvement: too little air is moving to make a sound."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-et-stridbad-lead",
+      "content": [
+        {
+          "text": "This child is tiring:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-et-stridbad",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-the-breastbone-and",
+          "text": "The breastbone and the spaces between the ribs are drawn in on each breath"
+        },
+        {
+          "id": "i-the-child-is",
+          "text": "The child is restless, then quiet and drowsy"
+        },
+        {
+          "id": "i-pale-or-blue",
+          "text": "Pale or blue lips, a saturation that falls in air, and at last a slow pulse"
+        },
+        {
+          "id": "i-do-not-make",
+          "text": "Do not make a child cry: crying doubles the flow and pulls the narrow part shut. Leave the child in the parent's arms, hold oxygen near the face, and call an anaesthetist and an ENT surgeon together"
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-et-stridor",
-      "caption": "Child with stridor",
+      "caption": "The child with stridor: what is it?",
       "rowHeaders": true,
       "columns": [
         "Illness",
         "Picture",
-        "Do"
+        "What to do"
       ],
       "rows": [
         {
-          "id": "r-croup",
+          "id": "r-croup-a-virus",
           "cells": [
-            "Croup",
-            "6 months to 3 years, barking cough, days",
+            "Croup, a virus below the cords",
+            "6 months to 3 years, barking cough, a cold for some days",
             [
               {
                 "text": "Dexamethasone 0.15 to 0.6 mg/kg",
                 "bold": true
               },
               {
-                "text": "; adrenaline by nebuliser if severe"
+                "text": ". If severe, nebulised adrenaline 1 mg/mL, 0.5 mL/kg up to 5 mL, and watch for hours as it wears off"
               }
             ]
           ]
         },
         {
-          "id": "r-epiglottitis",
+          "id": "r-epiglottitis-a-bacterial",
           "cells": [
             [
               {
                 "text": "Epiglottitis",
                 "bold": true
+              },
+              {
+                "text": ", a bacterial swelling above the cords"
               }
             ],
             "Fast, high fever, drools, sits forward, quiet",
@@ -496,8 +701,8 @@
           "id": "r-bacterial-tracheitis",
           "cells": [
             "Bacterial tracheitis",
-            "Looks poisoned, croup that does not answer",
-            "Tube, suck out, antibiotics"
+            "Looks very toxic, like croup that does not answer to treatment",
+            "Tube, suck out the pus, antibiotics"
           ]
         },
         {
@@ -509,16 +714,16 @@
                 "bold": true
               }
             ],
-            "Choked, then one-sided wheeze; the film may be normal",
+            "Choked while eating or playing, then one-sided wheeze; the film may be normal",
             "Rigid bronchoscopy"
           ]
         },
         {
-          "id": "r-retropharyngeal-abscess",
+          "id": "r-retropharyngeal-abscess-pus",
           "cells": [
-            "Retropharyngeal abscess",
+            "Retropharyngeal abscess, pus behind the throat",
             "Stiff neck, drools",
-            "Careful tube, no blind pass"
+            "Careful tube under vision, no blind pass"
           ]
         }
       ]
@@ -532,16 +737,54 @@
           "bold": true
         },
         {
-          "text": ": keep him on his mother's lap. No throat look, no drip, no film. In theatre with an ENT surgeon ready to cut: sitting, sevoflurane in oxygen, slowly deep; then drip; tube a size smaller. "
+          "text": ": keep the child on the mother's lap. No throat look, no drip, no film, because crying or lying flat can close the airway. In theatre with an ENT surgeon ready to cut: sitting, sevoflurane in oxygen, slowly deep; then the drip; then a tube a size smaller. "
         },
         {
           "text": "A bubble",
           "bold": true
         },
         {
-          "text": " seen on pressing the chest shows the way in. Ceftriaxone. The vaccine against Haemophilus type b has made it rare in children; adults still get it."
+          "text": " seen on pressing the chest shows the way in. Give ceftriaxone. The vaccine against Haemophilus type b has made it rare in children; adults still get it, with a sore throat worse than anything you can see in the mouth."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-et-thumbfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "b34b305b8d6eabd0b2c69da6f868192d195fb9cfe407ce04dc21a9bff171caea",
+        "width": 750,
+        "height": 750
+      },
+      "alt": "Side view X-ray of an adult neck. A red arrow points to a large rounded soft-tissue shadow at the base of the tongue, above the dark air of the larynx.",
+      "caption": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "thumb sign",
+          "bold": true
+        },
+        {
+          "text": " in an adult who could still lie still for a film. The epiglottis is normally a thin leaf. Here it is as thick as a thumb seen from the side (arrow), and the black strip of air behind it is narrow. In a child with this picture at the bedside you do "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " send for a film."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Lateral neck X-ray: swollen epiglottis, thumb sign (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640370/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2025;17(10):e95152, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "text",
@@ -552,14 +795,14 @@
           "bold": true
         },
         {
-          "text": ": the classic is a peanut in a child of 1 to 3 years. Sevoflurane or propofol, an anticholinergic, lignocaine to the cords ("
+          "text": ": the classic is a peanut in a child of 1 to 3 years. Use sevoflurane or propofol, an anticholinergic to dry secretions, and lignocaine to the cords ("
         },
         {
           "text": "5 mg/kg is the ceiling, 4 under 6 months",
           "bold": true
         },
         {
-          "text": ", on ideal weight; less is often enough). Breathing by himself or gentle controlled breaths: both work, and neither has been proved safer. Agree aloud on the last resort: if it sticks in the windpipe and blocks both sides, "
+          "text": ", on ideal weight; less is often enough). The child may breathe on his own or be given gentle controlled breaths: both work, and neither has been proved safer. With controlled breaths leave a long time for breathing out, because air passes the nut going in and is trapped behind it. Agree aloud on the last resort: if it sticks in the windpipe and blocks both sides, "
         },
         {
           "text": "push it down into one main bronchus",
@@ -571,22 +814,53 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-et-fbfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "53cc8b7ba103c40cc72d05ce73151645646168ef7b33814dd47580902f54a7eb",
+        "width": 750,
+        "height": 795
+      },
+      "alt": "Chest X-ray of a small child. The lung on the right side of the picture is darker and larger than the other, and the diaphragm on that side is lower and flatter. No object is visible.",
+      "caption": [
+        {
+          "text": "A foreign body that you cannot see. Compare the two sides: the child's left lung (right side of the picture) is blacker and bigger, and its diaphragm is pushed down. Air gets in past the object and cannot get out. A nut does not show on a film. With a story of choking, even a "
+        },
+        {
+          "text": "normal",
+          "bold": true
+        },
+        {
+          "text": " film does not excuse you from bronchoscopy."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest X-ray: trapped air from an inhaled foreign body (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9361084/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2022;14(7):e26710, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "text",
       "id": "b-et-ludwig",
       "content": [
         {
-          "text": "Abscess of the floor of the mouth (Ludwig)",
+          "text": "Abscess of the floor of the mouth (Ludwig's angina)",
           "bold": true
         },
         {
-          "text": " or deep neck: hard swelling, raised tongue, tight jaw, drooling. A sleeping patient cannot be ventilated by mask, and the front of the neck is swollen too. Sit him up, antibiotics, CT only if he can lie flat. "
+          "text": " or of the deep neck, mostly from a bad tooth: hard swelling, raised tongue, tight jaw, drooling. Once asleep, this patient cannot be ventilated by mask, and the front of the neck is swollen too, so your rescue plan is also weak. Sit him up, start antibiotics, and do a CT only if he can lie flat. Choose an "
         },
         {
-          "text": "Awake flexible scope through the nose",
+          "text": "awake flexible scope through the nose",
           "bold": true
         },
         {
-          "text": ", or an awake tracheostomy under local anaesthesia, with the surgeon ready. Leave the tube in until the swelling is gone."
+          "text": ", or an awake tracheostomy under local anaesthesia, with the surgeon ready. The steps are in the note \"Emergency airway: rapid sequence, awake intubation and safe extubation\". Leave the tube in until the swelling is gone."
         }
       ]
     },
@@ -605,7 +879,69 @@
       "id": "h-et-neck",
       "level": 1,
       "text": "Tracheostomy, ear and nose",
-      "minutes": 8
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-et-trachwhy",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "tracheostomy",
+          "bold": true
+        },
+        {
+          "text": " is a hole from the skin into the windpipe; the larynx above is still there, so air can also come from the mouth. After a "
+        },
+        {
+          "text": "laryngectomy",
+          "bold": true
+        },
+        {
+          "text": " the larynx has been removed and the windpipe ends at the skin: the mouth no longer leads to the lungs. "
+        },
+        {
+          "text": "Oxygen on the face does nothing for that patient.",
+          "bold": true
+        },
+        {
+          "text": " This one difference decides what you do in an emergency."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-et-trachfig",
+      "kind": "photo",
+      "asset": {
+        "sha256": "3e259a43e3759f7896c7c4dcffb336e36bdde63231fca0cf7ace589590212486",
+        "width": 734,
+        "height": 477
+      },
+      "alt": "Parts of a tracheostomy tube on a table with numbered labels. Number 1 is the cuff, 2 the flange, 3 the connector end of the outer tube, 4 the small balloon, 5 a separate curved inner tube and 6 a curved guide with a pointed tip.",
+      "caption": [
+        {
+          "text": "The parts, named before you need them. 1 cuff, 2 flange (neck plate), 3 outer tube, 4 pilot balloon, 5 "
+        },
+        {
+          "text": "inner tube",
+          "bold": true
+        },
+        {
+          "text": ", 6 introducer. In a blocked tracheostomy the plug usually sits in number 5: take it out and the outer tube may be clear. Some makes need an inner tube in place before the bag will fit, so keep a spare at the bed."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Parts of a cuffed tracheostomy tube with inner cannula",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594468/",
+        "licence": "agreement",
+        "credit": "Photo: Klaus D. Peter, CC BY 3.0 DE, in J Educ Teach Emerg Med 2025;10(4):T1-T41, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      }
     },
     {
       "type": "algorithm",
@@ -682,6 +1018,11 @@
       "questionId": "q-et-trachq"
     },
     {
+      "type": "question",
+      "id": "b-q-et-laryq",
+      "questionId": "q-et-laryq"
+    },
+    {
       "type": "text",
       "id": "b-et-ear",
       "content": [
@@ -690,14 +1031,14 @@
           "bold": true
         },
         {
-          "text": ": dry field (head up, slow pulse, mean 60 to 70 in the fit). Nitrous oxide swells the closed middle ear and lifts the graft, then sucks as it leaves: best not used at all. Facial nerve monitor: "
+          "text": " is done under a microscope, so one drop of blood hides the field. Keep the head up, the pulse slow and the mean pressure at 60 to 70 in the fit. Nitrous oxide swells the closed middle ear and lifts the graft, then sucks as it leaves: best not used at all. If the surgeon watches the facial nerve with a monitor: "
         },
         {
           "text": "no relaxant after the tube",
           "bold": true
         },
         {
-          "text": ". Vomiting is common: two drugs or more. Turn the head only as far as he can awake. Bandage on, no cough."
+          "text": ". Vomiting is common, because the balance organ is next door: give two drugs or more. Turn the head only as far as the patient can awake. Bandage on, no cough."
         }
       ]
     },
@@ -710,7 +1051,7 @@
           "bold": true
         },
         {
-          "text": ": propofol infusion, head up and a slow pulse give the best view. Throat pack or careful suction: swallowed blood makes him sick. Both nostrils packed means mouth breathing, worse in sleep apnoea: wake him fully first. Adrenaline, phenylephrine or cocaine soaked up from the nose can send pressure up: stop, deepen, and give a direct dilator if it stays. "
+          "text": ": a propofol infusion, head up and a slow pulse give the best view. Use a throat pack or careful suction, as swallowed blood makes the patient sick. Both nostrils packed means mouth breathing, worse in sleep apnoea: wake the patient fully first. Adrenaline, phenylephrine or cocaine soaked up from the nose can send pressure up: stop, deepen, and give a direct dilator if it stays. "
         },
         {
           "text": "Not a beta blocker",
@@ -730,7 +1071,7 @@
           "bold": true
         },
         {
-          "text": ": pulling at the carotid sinus slows the pulse; open veins draw in air; a cut on the right side can lengthen QT. Both sides done: face and larynx swell, so plan a tracheostomy. After radiation tissue is like wood: awake intubation. A free flap wants a warm, well-filled patient with a good pressure."
+          "text": ": pulling at the carotid sinus slows the pulse; open veins draw in air; a cut on the right side can lengthen QT. When both sides are done, face and larynx swell, so plan a tracheostomy. After radiation the tissue is like wood: awake intubation. A free flap lives on two tiny vessels and wants a warm, well-filled patient with a good pressure."
         }
       ],
       "segments": [
@@ -758,7 +1099,7 @@
           "bold": true
         },
         {
-          "text": ", found in about 4% of Indians in surveys and far more in chewers: a mouth that opens by one finger in a healthy-looking man. No relaxant loosens it. Ask everyone \"open your mouth\" in the clinic, long before the day of surgery. At 2 cm or less: awake nasal intubation by flexible scope."
+          "text": ", found in about 4% of Indians in surveys and far more in chewers: a mouth that opens by one finger in a healthy-looking man. No relaxant loosens it, because the cheek is scar. Ask everyone \"open your mouth\" in the clinic, long before the day of surgery. At 2 cm or less: awake nasal intubation by flexible scope."
         }
       ],
       "sources": [
@@ -783,6 +1124,10 @@
           "text": "Bleeding tonsil: fill, two suckers, reduced dose, smaller tube."
         },
         {
+          "id": "p-stridor-that-gets",
+          "text": "Stridor that gets softer in a tired child is worse, not better."
+        },
+        {
           "id": "p-epiglottitis-do-not",
           "text": "Epiglottitis: do not upset, gas induction, surgeon ready."
         },
@@ -795,8 +1140,8 @@
           "text": "Swollen floor of the mouth: awake."
         },
         {
-          "id": "p-blocked-tracheostomy-catheter",
-          "text": "Blocked tracheostomy: catheter, cuff, take it out, ventilate from above."
+          "id": "p-blocked-tracheostomy-inner",
+          "text": "Blocked tracheostomy: inner tube, catheter, cuff, take it out, ventilate from above. No larynx: only through the neck."
         }
       ]
     }
@@ -1125,6 +1470,59 @@
       "teaches": [
         "b-et-trach"
       ]
+    },
+    {
+      "id": "q-et-laryq",
+      "stem": "A man who had his larynx removed a year ago is found drowsy on the ward with a saturation of 78%. A nurse is holding an oxygen mask on his mouth and nose at 15 litres a minute. There is a hole in his neck with dried crusts in it. What do you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Turn the oxygen up and squeeze the bag through the face mask"
+        },
+        {
+          "key": "B",
+          "text": "Intubate through the mouth with a videolaryngoscope"
+        },
+        {
+          "key": "C",
+          "text": "Put the oxygen on the hole in the neck, clear the crusts and suck out, then ventilate through the hole if needed"
+        },
+        {
+          "key": "D",
+          "text": "Cover the hole to stop the leak, then ventilate from above"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the usual first step for low oxygen.",
+          "B": "He is drowsy and needs a tube.",
+          "D": "That is right after a tracheostomy tube is taken out."
+        },
+        "whyRight": "Look for a sign at the bed and ask: tracheostomy or laryngectomy? If nobody knows, give oxygen to both the face and the neck.",
+        "memoryCues": [
+          "No larynx: the neck is the only way in."
+        ],
+        "allOptions": {
+          "A": "His mouth no longer leads to his lungs.",
+          "B": "There is no larynx to find. The tube would go into the gullet.",
+          "C": "Correct: it is his only airway.",
+          "D": "In him it closes the only way in."
+        },
+        "references": [
+          {
+            "source": "National Tracheostomy Safety Project (2012)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "laryngectomy"
+      ],
+      "teaches": [
+        "b-et-trachwhy",
+        "b-et-trach"
+      ]
     }
   ],
   "cards": [
@@ -1217,6 +1615,20 @@
       "front": "What must you avoid when the facial nerve is watched?",
       "back": "A relaxant after intubation.",
       "sourceBlockId": "b-et-ear",
+      "kind": "manual"
+    },
+    {
+      "id": "c-stridor-on-breathing",
+      "front": "Stridor on breathing in, out, or both: where is the narrowing?",
+      "back": "In: larynx or above. Out: in the chest. Both: a fixed narrowing, often just below the cords.",
+      "sourceBlockId": "b-et-stridwhy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-is-face",
+      "front": "Why is face-mask oxygen useless after a laryngectomy?",
+      "back": "The windpipe ends at the skin of the neck. The mouth no longer leads to the lungs.",
+      "sourceBlockId": "b-et-trachwhy",
       "kind": "manual"
     }
   ]

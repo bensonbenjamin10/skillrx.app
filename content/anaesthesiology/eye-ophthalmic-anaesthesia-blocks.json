@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 16
+        "minutes": 27
       },
       {
         "segment": "practice",
-        "minutes": 14
+        "minutes": 23
       },
       {
         "segment": "pg",
-        "minutes": 15
+        "minutes": 26
       },
       {
         "segment": "mbbs",
-        "minutes": 11
+        "minutes": 19
       }
     ],
     "aliases": [
@@ -54,8 +54,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T10:15:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:28:00+05:30"
   },
   "warmup": [
     "q-ey-openq",
@@ -71,31 +70,36 @@
     },
     {
       "type": "text",
+      "id": "b-ey-start",
+      "content": "Eye lists are short, busy and full of old, sick patients, and the surgeon works millimetres from your airway. You will also meet the child with a pencil in the eye at night. After this note you should be able to keep the pressure in the eye low, choose between drops, a block and general anaesthesia, know what a needle behind the eye can do, and act in the first minute when it goes wrong."
+    },
+    {
+      "type": "text",
       "id": "b-ey-iop1",
       "content": [
         {
-          "text": "Normal pressure in the eye is 10 to 21 mmHg. It rests on three things: the watery fluid made and drained, the "
+          "text": "Normal pressure in the eye is 10 to 21 mmHg. The eye is a closed ball, and its pressure rests on three things: the watery fluid that is made and drained, the "
         },
         {
           "text": "blood in the choroid",
           "bold": true
         },
         {
-          "text": ", and squeezing from outside. In a closed eye too much pressure starves the optic nerve. In an "
+          "text": " (the vessel layer behind the retina), and squeezing from outside. A cough or a head-down table fills the choroid with venous blood within a second, which is why it matters more than any drug. In a closed eye too much pressure starves the optic nerve. In an "
         },
         {
           "text": "open",
           "bold": true
         },
         {
-          "text": " eye any squeeze pushes out what is inside."
+          "text": " eye any squeeze pushes out what is inside, and that sight does not come back."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-ey-iopw",
-      "caption": "What moves it",
+      "caption": "What moves the pressure in the eye",
       "rowHeaders": true,
       "columns": [
         "Up",
@@ -117,8 +121,8 @@
         {
           "id": "r-laryngoscopy-and-a",
           "cells": [
-            "Laryngoscopy and a tube in a light patient",
-            "Deep anaesthesia, full relaxation"
+            "Laryngoscopy and a tube in a patient who is too light",
+            "Deep anaesthesia and full relaxation"
           ]
         },
         {
@@ -129,10 +133,10 @@
           ]
         },
         {
-          "id": "r-tight-mask-large",
+          "id": "r-a-tight-mask",
           "cells": [
-            "Tight mask, large block, full neck veins",
-            "Mannitol, acetazolamide"
+            "A tight mask, a large block, full neck veins",
+            "Mannitol and acetazolamide (it slows the making of eye fluid)"
           ]
         },
         {
@@ -147,12 +151,7 @@
     {
       "type": "pearl",
       "id": "b-ey-smooth",
-      "content": "A smooth wake-up protects the stitches. Two drugs against vomiting, a supraglottic airway where the stomach is empty, or lignocaine 1 to 1.5 mg/kg IV before the tube comes out. Rocuronium does not raise eye pressure."
-    },
-    {
-      "type": "question",
-      "id": "b-q-ey-openq",
-      "questionId": "q-ey-openq"
+      "content": "A smooth wake-up protects the stitches. Give two drugs against vomiting, use a supraglottic airway where the stomach is empty, or give lignocaine 1 to 1.5 mg/kg IV before the tube comes out. Rocuronium does not raise eye pressure."
     },
     {
       "type": "text",
@@ -170,22 +169,27 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-hard-shield-that",
-          "text": "Hard shield that rests on bone; nobody presses, not even to measure"
+          "id": "i-put-on-a",
+          "text": "Put on a hard shield that rests on bone. Nobody presses on the eye, not even to measure it"
         },
         {
-          "id": "i-drug-against-vomiting",
-          "text": "Drug against vomiting, pain relief, antibiotic, tetanus"
+          "id": "i-give-a-drug",
+          "text": "Give a drug against vomiting, pain relief, an antibiotic and tetanus cover"
         },
         {
           "id": "i-look-for-a",
-          "text": "Look for a head or face injury; CT for metal, no MRI until metal is excluded"
+          "text": "Look for a head or face injury. Ask for a CT if metal may be inside, and no MRI until metal is excluded, because the magnet moves it"
         },
         {
-          "id": "i-close-within-about",
-          "text": "Close within about a day. The eye surgeon says how urgent it is: he weighs sight against a full stomach with you"
+          "id": "i-close-it-within",
+          "text": "Close it within about a day. The eye surgeon says how urgent it is, and weighs sight against a full stomach with you"
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ey-openq",
+      "questionId": "q-ey-openq"
     },
     {
       "type": "heading",
@@ -195,43 +199,96 @@
       "minutes": 7
     },
     {
-      "type": "pearl",
-      "id": "b-ey-can",
+      "type": "text",
+      "id": "b-ey-anat",
       "content": [
         {
-          "text": "Local anaesthesia fails him who cannot "
-        },
-        {
-          "text": "lie flat and still for half an hour",
+          "text": "What the needle passes.",
           "bold": true
         },
         {
-          "text": ": cough, heart failure, tremor, dementia, deafness, great fear. Ask this before you choose the technique."
+          "text": " The four straight muscles run from the back of the orbit to the eyeball and form a "
+        },
+        {
+          "text": "cone",
+          "bold": true
+        },
+        {
+          "text": ". Inside the cone lie the optic nerve, the ophthalmic artery and the nerves that move the eye. The optic nerve carries a sleeve of the brain's coverings with it, so anything injected into that sleeve can run straight to the brainstem. Around the eyeball lies "
+        },
+        {
+          "text": "Tenon's capsule",
+          "bold": true
+        },
+        {
+          "text": ", a thin layer like a glove. Drug placed under it bathes the nerves without a needle going near the cone."
         }
       ]
     },
     {
+      "type": "image",
+      "id": "b-ey-blockfig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "36c636350e87ee0108c56526d5c5711ab2a3c29ba4460e94eecd12aec2c5b74e",
+        "width": 683,
+        "height": 633
+      },
+      "alt": "Two drawings of an eyeball in its orbit, seen from above, each with a syringe. On the left a blunt cannula hugs the eyeball and blue fluid spreads in a thin layer around the back of it. On the right a long needle goes past the eyeball and blue fluid lies as a ball around the optic nerve behind it.",
+      "caption": [
+        {
+          "text": "Where the drug goes. Left, "
+        },
+        {
+          "text": "sub-Tenon",
+          "bold": true
+        },
+        {
+          "text": ": a blunt cannula stays on the eyeball, and the drug spreads as a thin shell around it. Right, an injection "
+        },
+        {
+          "text": "into the cone",
+          "bold": true
+        },
+        {
+          "text": ": the tip ends beside the optic nerve and the artery. In this study the needle went in through Tenon's capsule; the classic retrobulbar needle enters through the lower lid and ends in the same dangerous place."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Sub-Tenon and retrobulbar spread of local anaesthetic (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8749498/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Fujita Med J 2021;7(3):105-9, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Two drawings of an eyeball in its orbit, seen from above, each with a syringe. On the left a blunt cannula hugs the eyeball and blue fluid spreads in a thin layer around the back of it. On the right a long needle goes past the eyeball and blue fluid lies as a ball around the optic nerve behind it."
+    },
+    {
       "type": "table",
       "id": "b-ey-blocks",
-      "caption": "Four ways in",
+      "caption": "Four ways to numb an eye",
       "rowHeaders": true,
       "columns": [
         "Block",
         "How",
-        "Point"
+        "What to know"
       ],
       "rows": [
         {
-          "id": "r-drops",
+          "id": "r-drops-topical",
           "cells": [
             [
               {
                 "text": "Drops",
                 "bold": true
+              },
+              {
+                "text": " (topical)"
               }
             ],
             "Surface only; the surgeon may add lignocaine inside the eye",
-            "The eye still moves; most cataracts"
+            "The eye still moves and the patient still sees. Enough for most cataracts"
           ]
         },
         {
@@ -243,25 +300,145 @@
                 "bold": true
               }
             ],
-            "Blunt cannula under the capsule, 3 to 5 mL",
-            "Safest of the injections; good for long eyes; red, swollen conjunctiva"
+            "A blunt cannula under the capsule, 3 to 5 mL",
+            "Safest of the injections, and good for long eyes. The white of the eye turns red and swells for a day or two"
           ]
         },
         {
           "id": "r-peribulbar",
           "cells": [
             "Peribulbar",
-            "Needle outside the cone, 5 to 10 mL, no more than 25 mm deep",
-            "Slower; less risk than behind the globe"
+            [
+              {
+                "text": "A needle "
+              },
+              {
+                "text": "outside",
+                "bold": true
+              },
+              {
+                "text": " the cone, 5 to 10 mL, no more than 25 mm deep. The drug soaks inwards"
+              }
+            ],
+            "Slower, over about 10 minutes; less risk than behind the globe"
           ]
         },
         {
           "id": "r-retrobulbar",
           "cells": [
             "Retrobulbar",
-            "Needle into the cone, 2 to 4 mL",
-            "Fast; highest risk to nerve, vessel and brainstem"
+            [
+              {
+                "text": "A needle "
+              },
+              {
+                "text": "into",
+                "bold": true
+              },
+              {
+                "text": " the cone, 2 to 4 mL"
+              }
+            ],
+            "Fast, with the highest risk to nerve, vessel and brainstem"
           ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ey-can",
+      "content": [
+        {
+          "text": "Local anaesthesia fails the patient who cannot "
+        },
+        {
+          "text": "lie flat and still for half an hour",
+          "bold": true
+        },
+        {
+          "text": ": cough, heart failure, tremor, dementia, deafness, great fear. Ask this before you choose the technique. Try it: lay the bed flat in the ward and watch for ten minutes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ey-stdo-lead",
+      "content": [
+        {
+          "text": "A sub-Tenon block, step by step. Learn it with an eye surgeon or a senior beside you:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ey-stdo",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-check-name-and",
+          "text": [
+            {
+              "text": "Check name and "
+            },
+            {
+              "text": "side",
+              "bold": true
+            },
+            {
+              "text": " against the mark, and read the axial length of the eye and the clotting result. Monitor on, oxygen and a bag at hand"
+            }
+          ]
+        },
+        {
+          "id": "i-numb-the-surface",
+          "text": "Numb the surface with drops, clean with aqueous iodine, and put in a lid speculum"
+        },
+        {
+          "id": "i-ask-the-patient",
+          "text": [
+            {
+              "text": "Ask the patient to look "
+            },
+            {
+              "text": "up and out",
+              "bold": true
+            },
+            {
+              "text": ". This opens the lower inner quadrant, where there are few vessels and no muscle"
+            }
+          ]
+        },
+        {
+          "id": "i-with-blunt-forceps",
+          "text": "With blunt forceps lift the conjunctiva and Tenon's capsule about 5 mm from the edge of the cornea, and make a small cut with blunt scissors until you see bare white sclera"
+        },
+        {
+          "id": "i-slide-the-blunt",
+          "text": [
+            {
+              "text": "Slide the blunt curved cannula through the hole and backwards, "
+            },
+            {
+              "text": "following the curve of the eyeball",
+              "bold": true
+            },
+            {
+              "text": ". It should glide. If it stops, do not push"
+            }
+          ]
+        },
+        {
+          "id": "i-inject-3-to",
+          "text": "Inject 3 to 5 mL slowly. Fluid that runs back means that the tip is too far forward"
+        },
+        {
+          "id": "i-close-the-lid",
+          "text": "Close the lid and press gently for a few minutes. After 5 to 10 minutes ask the patient to look up, down and to both sides: the eye should hardly move"
+        },
+        {
+          "id": "i-ask-about-pain",
+          "text": "Ask about pain and sight throughout. Sudden pain or loss of sight: stop"
         }
       ]
     },
@@ -277,7 +454,7 @@
           "bold": true
         },
         {
-          "text": " helps it spread and may protect the eye muscles; rare allergy looks like an infected orbit. Patient looks "
+          "text": ", an enzyme that loosens tissue, helps it spread and may protect the eye muscles; rare allergy looks like an infected orbit a day or so later. For a needle block the patient looks "
         },
         {
           "text": "straight ahead",
@@ -285,74 +462,6 @@
         },
         {
           "text": ", never up and in: that turns the optic nerve into the path of the needle. Aspirate, inject slowly, press gently."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-ey-blockx-lead",
-      "content": [
-        {
-          "text": "Complications:",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "id": "b-ey-blockx",
-      "style": "bullet",
-      "items": [
-        {
-          "id": "i-bleeding-behind-the",
-          "text": [
-            {
-              "text": "Bleeding behind the eye",
-              "bold": true
-            },
-            {
-              "text": ": tense, pushed-out eye, sight fades"
-            }
-          ]
-        },
-        {
-          "id": "i-hole-in-the",
-          "text": [
-            {
-              "text": "Hole in the globe",
-              "bold": true
-            },
-            {
-              "text": ": pain, soft eye, sudden loss of sight; more in "
-            },
-            {
-              "text": "long eyes over 26 mm",
-              "bold": true
-            }
-          ]
-        },
-        {
-          "id": "i-slow-pulse-from",
-          "text": "Slow pulse from the reflex"
-        },
-        {
-          "id": "i-fit-at-once",
-          "text": [
-            {
-              "text": "Fit at once (into an artery), or "
-            },
-            {
-              "text": "brainstem spread",
-              "bold": true
-            },
-            {
-              "text": " along the nerve sheath within minutes"
-            }
-          ]
-        },
-        {
-          "id": "i-double-vision-for",
-          "text": "Double vision for weeks: muscle hurt by needle or drug"
         }
       ]
     },
@@ -373,9 +482,107 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-ey-brainq",
-      "questionId": "q-ey-brainq"
+      "type": "text",
+      "id": "b-ey-blockx-lead",
+      "content": [
+        {
+          "text": "Complications, and how each one shows itself:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ey-blockx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-bleeding-behind-the",
+          "text": [
+            {
+              "text": "Bleeding behind the eye",
+              "bold": true
+            },
+            {
+              "text": " (retrobulbar haemorrhage): a tense, pushed-out eye, and sight fades"
+            }
+          ]
+        },
+        {
+          "id": "i-hole-in-the",
+          "text": [
+            {
+              "text": "Hole in the globe",
+              "bold": true
+            },
+            {
+              "text": ": pain, a soft eye, sudden loss of sight; more in "
+            },
+            {
+              "text": "long eyes over 26 mm",
+              "bold": true
+            },
+            {
+              "text": ", which have a thin wall"
+            }
+          ]
+        },
+        {
+          "id": "i-slow-pulse-from",
+          "text": "Slow pulse from the oculocardiac reflex, explained in the next section"
+        },
+        {
+          "id": "i-a-fit-at",
+          "text": "A fit at once: drug went into an artery and straight to the brain"
+        },
+        {
+          "id": "i-brainstem-spread-along",
+          "text": [
+            {
+              "text": "Brainstem spread",
+              "bold": true
+            },
+            {
+              "text": " along the nerve sheath, within minutes: drowsy, cannot swallow, stops breathing"
+            }
+          ]
+        },
+        {
+          "id": "i-double-vision-for",
+          "text": "Double vision for weeks: a muscle hurt by the needle or the drug"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ey-bleedfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "7e44179a5905f8165b44dab699e43d16cfef3637cf1bd42856e6752eccb312d1",
+        "width": 795,
+        "height": 765
+      },
+      "alt": "Axial CT through both orbits. On the left side of the picture the eyeball is pushed forward by a grey collection marked with asterisks, and its back wall is pulled into a point, marked with yellow arrows. A red guitar pick is drawn in the corner for comparison.",
+      "caption": [
+        {
+          "text": "Blood behind the eye. This one followed a fall, but a bleed after a needle block does the same. The clot (asterisks) pushes the eyeball forward, and the optic nerve holds it back, so the back of the eyeball is pulled to a point like a "
+        },
+        {
+          "text": "guitar pick",
+          "bold": true
+        },
+        {
+          "text": ". Sight can be lost for good after about 90 minutes. You should never need this scan first: the hard, bulging eye makes the diagnosis."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "CT: orbital compartment syndrome with a tented globe (Image 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6075486/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Clin Pract Cases Emerg Med 2018;2(3):268-9, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "question",
@@ -383,11 +590,21 @@
       "questionId": "q-ey-bleedq"
     },
     {
+      "type": "question",
+      "id": "b-q-ey-brainq",
+      "questionId": "q-ey-brainq"
+    },
+    {
       "type": "heading",
       "id": "h-ey-ga",
       "level": 1,
       "text": "Under general anaesthesia",
-      "minutes": 9
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ey-gawhy",
+      "content": "Under the drapes you cannot reach the face. Fix the tube or the laryngeal mask well, tape the other eye, use long tubing, and settle everything before the surgeon starts. A sudden move with an instrument inside the eye can cost the eye, so keep the patient deep or fully relaxed until the last stitch."
     },
     {
       "type": "text",
@@ -398,9 +615,30 @@
           "bold": true
         },
         {
-          "text": ": pull on a muscle or press on the eye, slow pulse, sometimes a pause (nerve V in, nerve X out). It hits a third or more of children with squint, and also comes with a block, or a muscle trapped in a broken orbit. High carbon dioxide, low oxygen and light depth make it worse. It tires if the pull is repeated."
+          "text": ": a pull on a muscle or pressure on the eye gives a slow pulse, sometimes a pause. The message goes in by nerve V and out by nerve X, the vagus. It hits a third or more of children having squint surgery, and also comes with a block, or with a muscle trapped in a broken orbit. High carbon dioxide, low oxygen and light depth make it worse. It tires if the pull is repeated."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-ey-reflexfig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "e9638367642fc9f9062bf7bcbeca0ebf135a1f9cf54650488f3e3440dae7073f",
+        "width": 779,
+        "height": 470
+      },
+      "alt": "Drawing of the reflex path. Dotted arrows run from the eye muscles along the ophthalmic nerve to the trigeminal ganglion and the brainstem. From the vagus nucleus a second arrow runs along the vagus nerve to the heart, with a list: bradycardia, arrhythmias, hypotension, asystole.",
+      "caption": "The reflex path. Follow the dotted arrows: a pull on an eye muscle travels in the ophthalmic branch of nerve V to the brainstem, jumps to the vagus nucleus and runs down nerve X to the heart. You can break the loop at two points: the surgeon lets go (way in), or atropine blocks the vagus (way out).",
+      "source": {
+        "origin": "open-licence",
+        "title": "The oculocardiac reflex (Figure 10)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337609/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Curr Cardiol Rev 2024;20(5):E290424229476, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Drawing of the reflex path. Dotted arrows run from the eye muscles along the ophthalmic nerve to the trigeminal ganglion and the brainstem. From the vagus nucleus a second arrow runs along the vagus nerve to the heart, with a list: bradycardia, arrhythmias, hypotension, asystole."
     },
     {
       "type": "text",
@@ -411,7 +649,7 @@
           "bold": true
         },
         {
-          "text": " in a child: more than half may vomit without prevention. Ondansetron with dexamethasone, propofol infusion, paracetamol, little opioid. Squint alone does not mean malignant hyperthermia. But squint with "
+          "text": " in a child: more than half may vomit without prevention. Give ondansetron with dexamethasone, a propofol infusion, paracetamol, and little opioid. Squint alone does not mean malignant hyperthermia. But squint with "
         },
         {
           "text": "droopy lids or weak muscles",
@@ -433,7 +671,7 @@
       "title": "Nitrous oxide after retinal surgery",
       "content": [
         {
-          "text": "Sulphur hexafluoride (SF6) stays in the eye for "
+          "text": "The surgeon may leave a gas bubble in the eye to press the retina back into place. Sulphur hexafluoride (SF6) stays for "
         },
         {
           "text": "1 to 2 weeks or more",
@@ -447,14 +685,14 @@
           "bold": true
         },
         {
-          "text": ". Nitrous oxide floods into the bubble, pressure climbs, and the eye goes "
+          "text": ". Nitrous oxide floods into the bubble faster than the gas can leave, pressure climbs, the retinal artery closes, and the eye goes "
         },
         {
           "text": "blind",
           "bold": true
         },
         {
-          "text": ": it has happened 37 days after surgery. Stop nitrous oxide at least 15 minutes before the bubble goes in. Ask every patient about recent eye surgery and look for a wrist band. No flying either."
+          "text": ": it has happened 37 days after surgery. Stop nitrous oxide at least 15 minutes before the bubble goes in. Ask every patient about recent eye surgery and look for a wrist band. No flying either, because the bubble grows as cabin pressure falls."
         }
       ]
     },
@@ -463,7 +701,7 @@
       "id": "b-ey-drops-lead",
       "content": [
         {
-          "text": "Eye drops that reach the body:",
+          "text": "Eye drops reach the body through the tear duct and the nose, without passing the liver:",
           "bold": true
         }
       ]
@@ -481,17 +719,17 @@
               "bold": true
             },
             {
-              "text": ": severe hypertension, slow pulse, lung oedema. Use 2.5%, few drops, wipe away the rest"
+              "text": ": severe hypertension, slow pulse, pulmonary oedema (fluid in the lungs). Use 2.5%, few drops, and wipe away the rest"
             }
           ]
         },
         {
-          "id": "i-timolol-slow-pulse",
-          "text": "Timolol: slow pulse, asthma"
+          "id": "i-timolol-a-beta",
+          "text": "Timolol, a beta blocker: slow pulse, asthma"
         },
         {
-          "id": "i-ecothiopate-suxamethonium-lasts",
-          "text": "Ecothiopate: suxamethonium lasts long"
+          "id": "i-ecothiopate-an-old",
+          "text": "Ecothiopate, an old glaucoma drop: it blocks the enzyme that breaks down suxamethonium, which then lasts long"
         },
         {
           "id": "i-acetazolamide-tablet-or",
@@ -534,7 +772,7 @@
         },
         {
           "id": "n-b",
-          "text": "Short, front of the eye, helpful patient?",
+          "text": "Short operation on the front of the eye, helpful patient?",
           "branches": [
             {
               "label": "Yes",
@@ -661,6 +899,58 @@
       ]
     },
     {
+      "id": "q-ey-bleedq",
+      "stem": "One minute after a peribulbar block the eye is pushed forward, hard as a stone and black round the lids. He sees only light, and the pupil no longer reacts. What saves the sight?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Press on the eye for 20 minutes and go on"
+        },
+        {
+          "key": "B",
+          "text": "CT of the orbit"
+        },
+        {
+          "key": "C",
+          "text": "Call the eye surgeon to cut the outer corner of the lids and its tendon now"
+        },
+        {
+          "key": "D",
+          "text": "Acetazolamide and look again in an hour"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Gentle pressure stops small bleeds.",
+          "B": "It shows the blood.",
+          "D": "It lowers eye pressure."
+        },
+        "whyRight": "Sight can be lost for good after about 90 minutes. Record vision before and after. Postpone the operation.",
+        "memoryCues": [
+          "Hard, bulging, blind: cut the corner."
+        ],
+        "allOptions": {
+          "A": "Pressure in the orbit already cuts off the artery to the retina.",
+          "B": "The diagnosis is made by hand and eye, and minutes count.",
+          "C": "Correct: it opens the box and lets blood back to the nerve.",
+          "D": "Useful as an extra, too slow alone."
+        },
+        "references": [
+          {
+            "source": "Royal College of Anaesthetists and Royal College of Ophthalmologists: local anaesthesia for ophthalmic surgery (2012)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "retrobulbar-haemorrhage"
+      ],
+      "teaches": [
+        "b-ey-blockx"
+      ]
+    },
+    {
       "id": "q-ey-brainq",
       "stem": "Five minutes after a retrobulbar block a woman of 70 becomes drowsy, cannot swallow, then stops breathing. Pulse 104, pressure 168/92. What do you do?",
       "options": [
@@ -711,58 +1001,6 @@
       "teaches": [
         "b-ey-blockx",
         "b-ey-blocks"
-      ]
-    },
-    {
-      "id": "q-ey-bleedq",
-      "stem": "One minute after a peribulbar block the eye is pushed forward, hard as a stone and black round the lids. He sees only light, and the pupil no longer reacts. What saves the sight?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Press on the eye for 20 minutes and go on"
-        },
-        {
-          "key": "B",
-          "text": "CT of the orbit"
-        },
-        {
-          "key": "C",
-          "text": "Call the eye surgeon to cut the outer corner of the lids and its tendon now"
-        },
-        {
-          "key": "D",
-          "text": "Acetazolamide and look again in an hour"
-        }
-      ],
-      "correct": "C",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "Gentle pressure stops small bleeds.",
-          "B": "It shows the blood.",
-          "D": "It lowers eye pressure."
-        },
-        "whyRight": "Sight can be lost for good after about 90 minutes. Record vision before and after. Postpone the operation.",
-        "memoryCues": [
-          "Hard, bulging, blind: cut the corner."
-        ],
-        "allOptions": {
-          "A": "Pressure in the orbit already cuts off the artery to the retina.",
-          "B": "The diagnosis is made by hand and eye, and minutes count.",
-          "C": "Correct: it opens the box and lets blood back to the nerve.",
-          "D": "Useful as an extra, too slow alone."
-        },
-        "references": [
-          {
-            "source": "Royal College of Anaesthetists and Royal College of Ophthalmologists: local anaesthesia for ophthalmic surgery (2012)"
-          }
-        ]
-      },
-      "difficulty": "hard",
-      "tags": [
-        "retrobulbar-haemorrhage"
-      ],
-      "teaches": [
-        "b-ey-blockx"
       ]
     },
     {
@@ -984,6 +1222,20 @@
       "front": "Strength of phenylephrine drops to use?",
       "back": "2.5%, not 10%.",
       "sourceBlockId": "b-ey-drops",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-can-a",
+      "front": "How can a local anaesthetic behind the eye reach the brainstem?",
+      "back": "The optic nerve carries a sleeve of the brain's coverings. Drug injected into it runs back to the brainstem.",
+      "sourceBlockId": "b-ey-anat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-where-do-you",
+      "front": "Where do you enter for a sub-Tenon block?",
+      "back": "The lower inner quadrant, about 5 mm from the edge of the cornea, while the patient looks up and out.",
+      "sourceBlockId": "b-ey-stdo",
       "kind": "manual"
     }
   ]

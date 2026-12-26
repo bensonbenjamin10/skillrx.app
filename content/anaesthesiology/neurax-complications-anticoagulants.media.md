@@ -2,10 +2,20 @@
 
 - `h-nc-before`: none. The contraindications are a table.
 - `h-nc-thin`: none. The timings are a table.
-- `h-nc-cord`: none. The weak leg is an algorithm. The surgery anaesthesia note already carries an MRI of a haematoma.
-- `h-nc-headache`: none. Treatment is a list.
+- `h-nc-cord`: `b-nc-img-haem` (haematoma), `b-nc-img-absc` (abscess).
+- `h-nc-headache`: `b-nc-img-brain` (sagging brain).
 
-No picture was imported: none was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+|---|---|---|---|---|
+| epidural-haematoma-thoracic-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC12353422.1/cureus-0017-00000088030-i02.jpg | MRI: thoracic epidural haematoma after an epidural catheter | Image: Cureus 2025;17(7):e88030, CC BY 4.0, via PMC | 79ea4eee19c1691a972b0df81b1e227b9cdb3fdbf8595862f5a66b4dea71ec92 |
+| epidural-abscess-lumbar-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC11669180.1/cureus-0016-00000074397-i01.jpg | MRI: lumbar epidural abscess | Image: Cureus 2024;16(11):e74397, CC BY 4.0, via PMC | a3e3cbd12cd51abc0bc4521f27c78b1f69542fdabac3140d7f422b67ffc5a043 |
+| csf-leak-brain-sagging-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC12456975.1/cureus-0017-00000090906-i02.jpg | MRI before and after a spinal fluid leak: sagging brain | Image: Cureus 2025;17(8):e90906, CC BY 4.0, via PMC | 6a8934dd0a80c8cedbea56dc6ad3c22b8c0985139087c6791a182d0e05501c96 |
+
+## Drawings wanted
+
+- Two clocks on one time line: last dose, needle, catheter out, next dose, for enoxaparin 40 mg. After `b-nc-clocks`.
 
 ## Coverage map
 
@@ -15,6 +25,7 @@ No picture was imported: none was placed.
 - Post-dural puncture headache, blood patch, red flags -> `h-nc-headache`
 - High spinal, falling pressure -> note 1; local anaesthetic toxicity -> chapter 16 note
 - Transient leg pain, cauda equina syndrome, arachnoiditis -> left out: rare; lignocaine spinals are warned against in the chapter 16 note
+- Added in the deepening: why each contraindication exists, five questions to ask -> `h-nc-before`; two clocks explained, taking the catheter out -> `h-nc-thin`; testing the legs with the modified Bromage score -> `h-nc-cord`; bedside review of a headache, how a patch is done -> `h-nc-headache`
 
 ## Verify
 
@@ -26,3 +37,10 @@ No picture was imported: none was placed.
 - Sources for the open facts, 26 Dec 2026:
   - Corrected: Prasugrel and ticagrelor restart at about 24 hours. PMC13200797, 2026 (table of ASRA 2025: at once if no loading dose, 6 h after catheter removal with one); OpenAnesthesia and NYSORA (ASRA 2018) agree. Change: row now says at once; 6 hours with a loading dose; no catheter.
   - Confirmed: High-dose enoxaparin: 24 h after the needle, 48 to 72 after high-risk surgery. OpenAnesthesia part 1 (ASRA 2018: 24 h, and 48 h after high-risk surgery); PMC13200797 (24 to 72 h by bleeding risk; 4 h or more after the catheter is out).
+
+## Deepened and illustrated, 26 Dec 2026 (writer; needs a new review)
+
+- Modified Bromage score 0 to 3: PMC2911613, PMC3862143.
+- Taking the catheter out on the side needs less force than sitting; flex, change position, never force: PMC5292835, PMC2892593.
+- Blood patch under sterile conditions for both the back and the blood: PMC9331680. Rest and no lifting afterwards: advice differs between units (PMC10958270, PMC13714896 on spontaneous leaks), so no time is given.
+- No waiting time was changed.

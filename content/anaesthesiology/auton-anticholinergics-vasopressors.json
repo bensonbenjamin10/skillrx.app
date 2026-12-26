@@ -6,23 +6,23 @@
     "title": "Atropine to noradrenaline: autonomic drugs in theatre",
     "chapter": 14,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 37
       },
       {
         "segment": "practice",
-        "minutes": 18
+        "minutes": 32
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 36
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 26
       }
     ],
     "alsoCovers": [
@@ -56,14 +56,272 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T02:10:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:20:34+05:30"
   },
   "warmup": [
     "q-au-pressq",
     "q-au-spinalq"
   ],
   "blocks": [
+    {
+      "type": "heading",
+      "id": "h-au-map",
+      "level": 1,
+      "text": "Two nerves, a few receptors",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-au-start",
+      "content": [
+        {
+          "text": "You will give one of these drugs on your first day: the pressure falls after induction, or the pulse drops as the surgeon pulls on the bowel. This note explains how the nerves and receptors work, and then how to choose, dilute and give each drug. After reading it you should be able to look at a pulse and a pressure, say "
+        },
+        {
+          "text": "what has failed",
+          "bold": true
+        },
+        {
+          "text": ", and pick the right syringe with the right dose."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-au-ans",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "autonomic nervous system",
+          "bold": true
+        },
+        {
+          "text": " runs the organs without our thinking. It has two halves. The "
+        },
+        {
+          "text": "sympathetic",
+          "bold": true
+        },
+        {
+          "text": " nerves prepare for effort: they release noradrenaline at the heart and vessels, and the adrenal gland adds adrenaline to the blood. The "
+        },
+        {
+          "text": "parasympathetic",
+          "bold": true
+        },
+        {
+          "text": " nerves, above all the "
+        },
+        {
+          "text": "vagus",
+          "bold": true
+        },
+        {
+          "text": ", run the body at rest and release acetylcholine. The heart is pulled both ways, so its rate can rise in two ways: more sympathetic drive, or less vagus. Anaesthetics, and a spinal block even more, turn down the sympathetic side. That is why pressure falls."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-au-rec",
+      "caption": "What each receptor does when a drug switches it on",
+      "rowHeaders": true,
+      "columns": [
+        "Receptor",
+        "Where it matters",
+        "Effect you see"
+      ],
+      "rows": [
+        {
+          "id": "r-muscarinic",
+          "cells": [
+            "Muscarinic",
+            "Heart, glands, bronchi, gut and bladder",
+            "The vagus acts here: slow pulse, wet mouth, tight bronchi, active gut"
+          ]
+        },
+        {
+          "id": "r-alpha-1",
+          "cells": [
+            "Alpha-1",
+            "Arteries and veins",
+            "Vessels tighten. The pressure rises, and the pulse falls by reflex"
+          ]
+        },
+        {
+          "id": "r-alpha-2",
+          "cells": [
+            "Alpha-2",
+            "Brainstem and nerve endings",
+            "Less noradrenaline is released, so the patient is calmer and the pulse slower"
+          ]
+        },
+        {
+          "id": "r-beta-1",
+          "cells": [
+            "Beta-1",
+            "Heart muscle and pacemaker cells",
+            "The heart beats faster and harder, and uses more oxygen"
+          ]
+        },
+        {
+          "id": "r-beta-2",
+          "cells": [
+            "Beta-2",
+            "Bronchi, uterus and the vessels of muscle",
+            "They relax. Potassium also moves from the blood into the cells"
+          ]
+        },
+        {
+          "id": "r-v1-vasopressin",
+          "cells": [
+            "V1 (vasopressin)",
+            "Smooth muscle of vessels",
+            "Vessels tighten by a separate path, which still works when the blood is acid"
+          ]
+        },
+        {
+          "id": "r-dopamine-1",
+          "cells": [
+            "Dopamine-1",
+            "Kidney and gut vessels",
+            "They relax. This does not protect the kidney, so \"renal dose\" dopamine is no longer used"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-au-frame",
+      "content": [
+        {
+          "text": "Blood pressure is "
+        },
+        {
+          "text": "flow times resistance",
+          "bold": true
+        },
+        {
+          "text": ", and flow is pulse times the volume of each beat. Before you pick a drug, ask which part has failed. A "
+        },
+        {
+          "text": "warm",
+          "bold": true
+        },
+        {
+          "text": " patient with a bounding pulse has lost "
+        },
+        {
+          "text": "resistance",
+          "bold": true
+        },
+        {
+          "text": ": use an alpha agonist or vasopressin. A "
+        },
+        {
+          "text": "cold",
+          "bold": true
+        },
+        {
+          "text": " patient with a weak heart has lost "
+        },
+        {
+          "text": "flow",
+          "bold": true
+        },
+        {
+          "text": ": use a beta agonist. An "
+        },
+        {
+          "text": "empty",
+          "bold": true
+        },
+        {
+          "text": " patient needs "
+        },
+        {
+          "text": "volume",
+          "bold": true
+        },
+        {
+          "text": "; a vasopressor only buys time while you give it."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-au-loopfig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "18b38d5f138176e047a647463c8488a095b0726bf7c6b7a2868dea632cd93626",
+        "width": 1600,
+        "height": 1026
+      },
+      "alt": "A graph of left ventricular pressure against volume with three dashed loops. The black baseline loop is tall. The red loop is narrower and lower, with its slope line leaning to the right. The green loop is wider and lower, with its arterial line less steep. Horizontal bars compare the stroke volume of each.",
+      "caption": [
+        {
+          "text": "One heartbeat drawn as a loop: pressure upwards, volume across. The width is the "
+        },
+        {
+          "text": "stroke volume",
+          "bold": true
+        },
+        {
+          "text": ", the blood sent out by that beat. Red: the muscle is weaker (Ees, the squeeze, has fallen) and the loop narrows, so give a beta agonist. Green: the vessels have opened (Ea, the load, has fallen) and the loop is wider but lower, so give a vasoconstrictor."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Pressure-volume loops with reduced contractility and reduced afterload (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13673359/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Ann Intensive Care 2026;16:100170, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "A graph of left ventricular pressure against volume with three dashed loops. The black baseline loop is tall. The red loop is narrower and lower, with its slope line leaning to the right. The green loop is wider and lower, with its arterial line less steep. Horizontal bars compare the stroke volume of each."
+    },
+    {
+      "type": "text",
+      "id": "b-au-reflex",
+      "content": [
+        {
+          "text": "The reflex that explains the pulse.",
+          "bold": true
+        },
+        {
+          "text": " Stretch sensors in the neck and aorta watch the pressure. When it rises, they tell the brain to slow the heart; when it falls, they speed it up. So a pure vasoconstrictor such as phenylephrine "
+        },
+        {
+          "text": "raises the pressure and slows the pulse",
+          "bold": true
+        },
+        {
+          "text": ". This is expected. It becomes a problem only if the pulse was already slow. Volatile anaesthetics blunt this reflex, so a bleeding patient under anaesthesia may not show the fast pulse you were waiting for."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-au-alpha2",
+      "content": [
+        {
+          "text": "Alpha-2 agonists: clonidine and dexmedetomidine.",
+          "bold": true
+        },
+        {
+          "text": " They act in the brainstem to cut the sympathetic signal. They give sedation and some pain relief, spare opioid, and slow the pulse. A fast bolus first "
+        },
+        {
+          "text": "raises",
+          "bold": true
+        },
+        {
+          "text": " pressure, because vessels have alpha-2 receptors too. That is why dexmedetomidine is loaded over 10 to 20 minutes. A patient on regular clonidine must not miss it: stopping suddenly brings rebound hypertension. Do not start it to protect the heart: in the POISE-2 trial it caused more low pressure and prevented no heart attacks."
+        }
+      ]
+    },
     {
       "type": "heading",
       "id": "h-au-vagal",
@@ -76,23 +334,54 @@
       "id": "b-au-musc",
       "content": [
         {
-          "text": "Atropine, glycopyrrolate and hyoscine compete with acetylcholine at "
+          "text": "A slow pulse in theatre is often the vagus: pulling on the bowel, the eye muscles or the cervix, or filling the belly with gas. "
         },
         {
-          "text": "muscarinic",
+          "text": "Atropine, glycopyrrolate and hyoscine",
           "bold": true
         },
         {
-          "text": " receptors. The pulse rises, glands dry up, bronchi relax and gut and bladder slow down. They do nothing at the muscle junction. The main difference is the "
+          "text": " compete with acetylcholine at muscarinic receptors, so they take the vagus away. The pulse rises, glands dry up, bronchi relax, and gut and bladder slow down. They do nothing at the junction of nerve and muscle, so they cause no weakness. The main difference is the "
         },
         {
           "text": "blood-brain barrier",
           "bold": true
         },
         {
-          "text": ": atropine and hyoscine are tertiary amines and cross it; glycopyrrolate is a quaternary amine and stays out."
+          "text": ": atropine and hyoscine cross it and can confuse; glycopyrrolate carries a permanent charge (a quaternary amine) and stays out."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-au-vagusfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "fceda97d6ac31b8ef1a9c8983527ef29e5e3686a6b0729c6430a3f313a3ebb2d",
+        "width": 750,
+        "height": 462
+      },
+      "alt": "Three ECG monitor strips. Strip A shows regular beats at a rate of 49. Strip B, labelled asystole, shows three beats with long gaps in which small P waves continue without a QRS. Strip C shows widely spaced beats at a rate of 25 with a saturation of 74.",
+      "caption": [
+        {
+          "text": "The vagus at work during a colonoscopy, all within one minute. A: a slow regular pulse. B: small P waves go on but no beat follows them, a sudden heart block. C: a rate of 25. The first treatment is always the same: "
+        },
+        {
+          "text": "ask the operator to stop pulling or let the gas out",
+          "bold": true
+        },
+        {
+          "text": ", then give atropine if the pulse stays slow."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Rhythm strips of vagal bradycardia and transient heart block during colonoscopy (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12816810/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Cureus 2025;17(12):e99741, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "table",
@@ -101,8 +390,8 @@
       "rowHeaders": true,
       "columns": [
         "Drug",
-        "Pulse",
-        "Drying",
+        "Effect on the pulse",
+        "Drying of the mouth",
         "Sedation",
         "Use it for"
       ],
@@ -111,20 +400,20 @@
           "id": "r-atropine",
           "cells": [
             "Atropine",
-            "Fast, strong",
+            "Fast and strong, within a minute",
             "Some",
-            "Little",
-            "Severe bradycardia: 300 to 600 micrograms IV, repeat; up to 3 mg in all"
+            "Little, but it can confuse the old",
+            "Severe bradycardia: 300 to 600 micrograms IV, repeated, up to 3 mg in all"
           ]
         },
         {
           "id": "r-glycopyrrolate",
           "cells": [
             "Glycopyrrolate",
-            "Slower, moderate",
+            "Slower and gentler; the vagal block lasts 2 to 3 hours",
             "Strong",
             "None",
-            "Bradycardia 200 to 400 micrograms; with neostigmine; before awake intubation"
+            "Bradycardia, 200 to 400 micrograms IV; given with neostigmine; drying the mouth before an awake intubation"
           ]
         },
         {
@@ -134,7 +423,7 @@
             "Weak",
             "Strong",
             "Strong",
-            "Sickness; amnesia. Avoid in the old"
+            "Sickness, and loss of memory. Avoid it in the old"
           ]
         }
       ]
@@ -160,11 +449,11 @@
       "id": "b-au-cas",
       "content": [
         {
-          "text": "Central anticholinergic syndrome.",
+          "text": "Central anticholinergic syndrome",
           "bold": true
         },
         {
-          "text": " Restless or drowsy, hot, dry and flushed, wide pupils, fast pulse. It is often called \"emergence delirium\". First exclude hypoxia, high carbon dioxide, low glucose and a full bladder. The treatment is "
+          "text": " is too much muscarinic block inside the brain, usually from hyoscine or atropine. The patient in recovery is restless or drowsy, hot, dry and flushed, with wide pupils and a fast pulse. It is often called \"emergence delirium\" and missed. First exclude the common dangers: hypoxia, high carbon dioxide, low glucose and a full bladder. The treatment is "
         },
         {
           "text": "physostigmine",
@@ -184,7 +473,7 @@
           "bold": true
         },
         {
-          "text": " Its resting pulse is fast, often 80 to 100. Atropine and glycopyrrolate will not speed it, and ephedrine works poorly because it needs nerve endings. Use drugs that act directly: isoprenaline or adrenaline for a slow pulse, phenylephrine or noradrenaline for a low pressure. The reflex fast pulse is lost too, so keep the heart full and give dilators with great care."
+          "text": " The nerves were cut and only partly grow back. Its resting pulse is fast, often 80 to 100, because nothing holds it back. Atropine and glycopyrrolate will not speed it, and ephedrine works poorly because it needs nerve endings. Use drugs that act directly on the receptor: isoprenaline or adrenaline for a slow pulse, phenylephrine or noradrenaline for a low pressure. The reflex fast pulse is lost too, so keep the heart full and give drugs that open vessels with great care."
         }
       ]
     },
@@ -192,110 +481,6 @@
       "type": "question",
       "id": "b-q-au-casq",
       "questionId": "q-au-casq"
-    },
-    {
-      "type": "heading",
-      "id": "h-au-map",
-      "level": 1,
-      "text": "Receptors: a short map",
-      "minutes": 4
-    },
-    {
-      "type": "table",
-      "id": "b-au-rec",
-      "caption": "What each receptor does",
-      "rowHeaders": true,
-      "columns": [
-        "Receptor",
-        "Where it matters",
-        "Effect"
-      ],
-      "rows": [
-        {
-          "id": "r-alpha-1",
-          "cells": [
-            "Alpha-1",
-            "Arteries and veins",
-            "Tightens: pressure rises, pulse falls by reflex"
-          ]
-        },
-        {
-          "id": "r-alpha-2",
-          "cells": [
-            "Alpha-2",
-            "Brain and nerve endings",
-            "Less noradrenaline released: sedation, slow pulse"
-          ]
-        },
-        {
-          "id": "r-beta-1",
-          "cells": [
-            "Beta-1",
-            "Heart",
-            "Faster, stronger"
-          ]
-        },
-        {
-          "id": "r-beta-2",
-          "cells": [
-            "Beta-2",
-            "Bronchi, uterus, muscle vessels",
-            "Relaxes; moves potassium into cells"
-          ]
-        },
-        {
-          "id": "r-v1",
-          "cells": [
-            "V1",
-            "Vessels",
-            "Tightens, and still works in acidosis"
-          ]
-        },
-        {
-          "id": "r-dopamine-1",
-          "cells": [
-            "Dopamine-1",
-            "Kidney and gut vessels",
-            "Relaxes; \"renal dose\" dopamine does not protect the kidney"
-          ]
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-au-frame",
-      "content": [
-        {
-          "text": "Blood pressure is "
-        },
-        {
-          "text": "flow times resistance",
-          "bold": true
-        },
-        {
-          "text": ". Before you pick a drug, ask which one has failed. A warm patient with a bounding pulse has lost resistance: use an alpha agonist or vasopressin. A cold patient with a weak heart has lost flow: use a beta agonist. An empty patient needs volume; a vasopressor only buys time."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-au-alpha2",
-      "content": [
-        {
-          "text": "Alpha-2 agonists",
-          "bold": true
-        },
-        {
-          "text": " act in the brainstem to cut sympathetic outflow. Clonidine and dexmedetomidine give sedation and some pain relief, spare opioid, and slow the pulse. A fast bolus first "
-        },
-        {
-          "text": "raises",
-          "bold": true
-        },
-        {
-          "text": " pressure, because vessels have alpha-2 receptors too. A patient on regular clonidine must not miss it: stopping suddenly brings rebound hypertension. Do not start it to protect the heart: in POISE-2 it caused more hypotension and prevented no heart attacks."
-        }
-      ]
     },
     {
       "type": "question",
@@ -310,14 +495,19 @@
       "minutes": 8
     },
     {
+      "type": "text",
+      "id": "b-au-pressintro",
+      "content": "Two syringes should be ready before every anaesthetic: one that tightens vessels and one that also speeds the heart. Learn these two well. The stronger drugs, further down, follow the same rules."
+    },
+    {
       "type": "table",
       "id": "b-au-agents",
       "caption": "Doses you should know without looking",
       "rowHeaders": true,
       "columns": [
         "Drug",
-        "Acts on",
-        "Bolus",
+        "What it acts on",
+        "Bolus into a vein",
         "Infusion"
       ],
       "rows": [
@@ -325,7 +515,7 @@
           "id": "r-phenylephrine",
           "cells": [
             "Phenylephrine",
-            "Alpha-1",
+            "Alpha-1 only: tightens vessels, slows the pulse",
             "50 to 100 micrograms",
             "25 to 50 micrograms/min"
           ]
@@ -334,8 +524,8 @@
           "id": "r-ephedrine",
           "cells": [
             "Ephedrine",
-            "Beta and alpha, mostly by releasing noradrenaline",
-            "5 to 10 mg, up to 30 mg; little effect beyond",
+            "Beta and alpha, mostly by making nerve endings release noradrenaline",
+            "5 to 10 mg, up to 30 mg in all; little effect beyond that",
             "Not used"
           ]
         },
@@ -343,7 +533,7 @@
           "id": "r-noradrenaline",
           "cells": [
             "Noradrenaline",
-            "Alpha-1, some beta-1",
+            "Mainly alpha-1, with some beta-1",
             "4 to 8 micrograms, well diluted, in some spinal protocols",
             "0.05 to 0.5 micrograms/kg/min"
           ]
@@ -352,8 +542,8 @@
           "id": "r-adrenaline",
           "cells": [
             "Adrenaline",
-            "Beta at low doses, alpha at high",
-            "10 to 100 micrograms in crisis; 1 mg in arrest",
+            "Beta at low doses, alpha as well at high doses",
+            "10 to 100 micrograms in a crisis; 1 mg in cardiac arrest",
             "0.05 to 0.5 micrograms/kg/min"
           ]
         },
@@ -361,8 +551,8 @@
           "id": "r-vasopressin",
           "cells": [
             "Vasopressin",
-            "V1",
-            "0.5 to 1 unit in vasoplegia",
+            "V1 receptors on vessels",
+            "0.5 to 1 unit when vessels no longer answer",
             "0.03 units/min in septic shock"
           ]
         },
@@ -370,9 +560,138 @@
           "id": "r-dobutamine",
           "cells": [
             "Dobutamine",
-            "Beta-1, beta-2",
-            "None",
+            "Beta-1 and beta-2: a stronger heart, open vessels",
+            "Not given as a bolus",
             "2.5 to 20 micrograms/kg/min"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-au-eph",
+      "content": [
+        {
+          "text": "Phenylephrine or ephedrine? Let the pulse choose.",
+          "bold": true
+        },
+        {
+          "text": " Phenylephrine raises pressure and lets the pulse fall, so it suits a normal or fast pulse. Ephedrine raises both, so it suits a slow pulse. A dose of phenylephrine fades within about five minutes; ephedrine lasts longer. But ephedrine weakens with repeated doses as nerve endings run out of noradrenaline: this is "
+        },
+        {
+          "text": "tachyphylaxis",
+          "bold": true
+        },
+        {
+          "text": ". It is dangerous with MAO inhibitors (older drugs for depression and Parkinson's disease), which leave the nerve endings overfull. At caesarean, phenylephrine by infusion is preferred, because ephedrine crosses the placenta and makes the baby more acidotic."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-au-dilute-lead",
+      "content": [
+        {
+          "text": "Making up the syringes: read the ampoule every time, because strengths differ:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-au-dilute",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-phenylephrine-10-mg",
+          "text": [
+            {
+              "text": "Phenylephrine",
+              "bold": true
+            },
+            {
+              "text": ": 10 mg into 100 mL of saline gives "
+            },
+            {
+              "text": "100 micrograms/mL",
+              "bold": true
+            },
+            {
+              "text": ". Take 10 mL into a syringe. One dose is 0.5 to 1 mL"
+            }
+          ]
+        },
+        {
+          "id": "i-ephedrine-one-30",
+          "text": [
+            {
+              "text": "Ephedrine",
+              "bold": true
+            },
+            {
+              "text": ": one 30 mg ampoule made up to 10 mL gives "
+            },
+            {
+              "text": "3 mg/mL",
+              "bold": true
+            },
+            {
+              "text": ". A 6 mg dose is 2 mL"
+            }
+          ]
+        },
+        {
+          "id": "i-adrenaline-for-a",
+          "text": [
+            {
+              "text": "Adrenaline for a crisis",
+              "bold": true
+            },
+            {
+              "text": ": 1 mg into 100 mL gives "
+            },
+            {
+              "text": "10 micrograms/mL",
+              "bold": true
+            },
+            {
+              "text": ". A 50 microgram dose is 5 mL"
+            }
+          ]
+        },
+        {
+          "id": "i-noradrenaline-infusion-4",
+          "text": [
+            {
+              "text": "Noradrenaline infusion",
+              "bold": true
+            },
+            {
+              "text": ": 4 mg of base made up to 50 mL gives "
+            },
+            {
+              "text": "80 micrograms/mL",
+              "bold": true
+            },
+            {
+              "text": ". In a 60 kg patient 0.1 micrograms/kg/min is 6 micrograms a minute, which is "
+            },
+            {
+              "text": "4.5 mL/h",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-label-the-syringe",
+          "text": [
+            {
+              "text": "Label",
+              "bold": true
+            },
+            {
+              "text": " the syringe with the drug and the strength before you put it down. A colleague should be able to use it without asking you"
+            }
           ]
         }
       ]
@@ -390,81 +709,7 @@
           "bold": true
         },
         {
-          "text": ". 1 in 10,000 holds 100 micrograms in 1 mL. A 50 microgram dose is 0.5 mL of the weaker one. Mixing them up causes a tenfold overdose: severe hypertension, a bleed in the brain, or VF. Say the dose in micrograms, out loud."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-au-eph",
-      "content": [
-        {
-          "text": "Phenylephrine or ephedrine?",
-          "bold": true
-        },
-        {
-          "text": " Phenylephrine raises pressure and lets the pulse fall. Ephedrine raises both, but it fades with repeat doses as nerve endings run out of noradrenaline: "
-        },
-        {
-          "text": "tachyphylaxis",
-          "bold": true
-        },
-        {
-          "text": ". It is dangerous with MAO inhibitors. At caesarean, phenylephrine by infusion is preferred, because ephedrine makes the baby more acidotic."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-au-nor",
-      "content": [
-        {
-          "text": "Noradrenaline",
-          "bold": true
-        },
-        {
-          "text": " is first in septic and vasodilated shock. Aim for a mean pressure of about "
-        },
-        {
-          "text": "65 mmHg",
-          "bold": true
-        },
-        {
-          "text": "; from the age of 65 the 2026 Surviving Sepsis guideline accepts "
-        },
-        {
-          "text": "60 to 65",
-          "bold": true
-        },
-        {
-          "text": ". Start it through a good vein in the forearm or elbow, for a short time and checked often, rather than waiting for a central line."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-au-second",
-      "content": [
-        {
-          "text": "When noradrenaline keeps climbing",
-          "bold": true
-        },
-        {
-          "text": ", add "
-        },
-        {
-          "text": "vasopressin",
-          "bold": true
-        },
-        {
-          "text": " 0.03 units/min. The 2021 guideline named 0.25 to 0.5 micrograms/kg/min as the moment. The 2026 edition gives no fixed dose; its panel members add it at a median of 0.3. Add "
-        },
-        {
-          "text": "hydrocortisone 200 mg a day",
-          "bold": true
-        },
-        {
-          "text": " (50 mg every 6 hours) when 0.25 or more has been needed for about 4 hours. Adrenaline comes third."
+          "text": ". 1 in 10,000 holds 100 micrograms in 1 mL. A 50 microgram dose is 0.5 mL of the weaker one. Mixing them up causes a tenfold overdose: severe hypertension, a bleed in the brain, or ventricular fibrillation. Say the dose in micrograms, out loud."
         }
       ]
     },
@@ -474,32 +719,16 @@
       "questionId": "q-au-spinalq"
     },
     {
-      "type": "pearl",
-      "id": "b-au-leak",
-      "content": [
-        {
-          "text": "Noradrenaline under the skin kills tissue. Stop, leave the cannula, draw back, and infiltrate "
-        },
-        {
-          "text": "phentolamine 5 to 10 mg in 10 to 15 mL of saline",
-          "bold": true
-        },
-        {
-          "text": " around the area."
-        }
-      ]
-    },
-    {
       "type": "algorithm",
       "id": "b-au-choose",
       "title": "Pressure has dropped in theatre",
       "nodes": [
         {
           "id": "n-v",
-          "text": "Bleeding, empty, or a surgeon pressing on the great veins?",
+          "text": "Is the patient bleeding or empty, or is a surgeon pressing on the great veins?",
           "branches": [
             {
-              "label": "Yes: treat that first, with small vasopressor doses to hold",
+              "label": "Yes: treat that first, with small vasopressor doses to hold the pressure",
               "to": "n-p"
             },
             {
@@ -510,7 +739,7 @@
         },
         {
           "id": "n-p",
-          "text": "Pulse?",
+          "text": "What is the pulse?",
           "branches": [
             {
               "label": "Slow",
@@ -528,14 +757,14 @@
         },
         {
           "id": "n-c",
-          "text": "Anaphylaxis, tension pneumothorax, embolus, heart failure?",
+          "text": "Could it be anaphylaxis, a tension pneumothorax, an embolus or heart failure?",
           "branches": [
             {
-              "label": "Rash, wheeze or recent drug",
+              "label": "Rash, wheeze or a drug just given",
               "outcome": "Adrenaline 50 micrograms IV"
             },
             {
-              "label": "Poor heart on echo",
+              "label": "Weak heart on echo",
               "outcome": "Adrenaline or dobutamine"
             },
             {
@@ -548,14 +777,156 @@
     },
     {
       "type": "text",
-      "id": "b-au-vaso",
+      "id": "b-au-after",
       "content": [
         {
-          "text": "Pressure that will not answer.",
+          "text": "After every dose, look again in a minute.",
           "bold": true
         },
         {
-          "text": " An ACE inhibitor or ARB, sepsis or a heart-lung bypass can leave vessels deaf to phenylephrine and ephedrine. Exclude bleeding and anaphylaxis, lighten the anaesthetic, then give "
+          "text": " Repeat the cuff, feel the pulse and look at the carbon dioxide trace. A dose that works tells you that the vessels were the problem. If two doses do little, stop repeating the same syringe: the diagnosis is wrong, or the drug is not reaching the patient. Look at the cannula, then at the blood in the suction bottle, and call for help."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-au-shock",
+      "level": 1,
+      "text": "When boluses are not enough",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-au-nor",
+      "content": [
+        {
+          "text": "Noradrenaline",
+          "bold": true
+        },
+        {
+          "text": " is the first drug in septic shock and in any shock from open vessels. It tightens vessels strongly and supports the heart a little, so output does not fall as it can with phenylephrine. Aim for a mean pressure of about "
+        },
+        {
+          "text": "65 mmHg",
+          "bold": true
+        },
+        {
+          "text": ", the level below which kidney and brain begin to suffer. From the age of 65 the 2026 Surviving Sepsis guideline accepts "
+        },
+        {
+          "text": "60 to 65",
+          "bold": true
+        },
+        {
+          "text": ". Start it through a good vein in the forearm or elbow, for a short time and checked often, rather than waiting for a central line."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-au-run-lead",
+      "content": [
+        {
+          "text": "Running a vasopressor safely:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-au-run",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-give-it-a",
+          "text": [
+            {
+              "text": "Give it a line or lumen of its own. "
+            },
+            {
+              "text": "Never flush or inject through it",
+              "bold": true
+            },
+            {
+              "text": ": the drug lying in the tubing would go in as a bolus"
+            }
+          ]
+        },
+        {
+          "id": "i-put-in-an",
+          "text": "Put in an arterial line early. A cuff that reads every few minutes is too slow for a drug that acts in one"
+        },
+        {
+          "id": "i-change-the-rate",
+          "text": "Change the rate in small steps and wait a few minutes for the effect"
+        },
+        {
+          "id": "i-have-the-next",
+          "text": "Have the next syringe ready before the first runs out. Half a minute without noradrenaline can mean a pressure of 40"
+        },
+        {
+          "id": "i-look-at-the",
+          "text": "Look at the cannula site and at the fingers and toes. Pale, cold or painful skin needs action at once"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-au-leak",
+      "content": [
+        {
+          "text": "Noradrenaline under the skin kills tissue",
+          "bold": true
+        },
+        {
+          "text": ", because the vessels there clamp shut. Stop, leave the cannula in, draw back what you can, and infiltrate "
+        },
+        {
+          "text": "phentolamine 5 to 10 mg in 10 to 15 mL of saline",
+          "bold": true
+        },
+        {
+          "text": " around the area. Phentolamine blocks alpha receptors and opens the vessels again. Restart the infusion elsewhere without delay."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-au-second",
+      "content": [
+        {
+          "text": "When the noradrenaline dose keeps climbing",
+          "bold": true
+        },
+        {
+          "text": ", add "
+        },
+        {
+          "text": "vasopressin",
+          "bold": true
+        },
+        {
+          "text": " 0.03 units/min, because it tightens vessels through another receptor. The 2021 guideline named 0.25 to 0.5 micrograms/kg/min as the moment. The 2026 edition gives no fixed dose; its panel members add it at a median of 0.3. Add "
+        },
+        {
+          "text": "hydrocortisone 200 mg a day",
+          "bold": true
+        },
+        {
+          "text": " (50 mg every 6 hours) when 0.25 or more has been needed for about 4 hours. Adrenaline comes third."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-au-vaso",
+      "content": [
+        {
+          "text": "Pressure that will not answer (vasoplegia).",
+          "bold": true
+        },
+        {
+          "text": " An ACE inhibitor or ARB (common tablets for blood pressure), sepsis or a heart-lung bypass can leave vessels deaf to phenylephrine and ephedrine. Exclude bleeding and anaphylaxis, lighten the anaesthetic, then give "
         },
         {
           "text": "vasopressin 0.5 to 1 unit IV",
@@ -569,9 +940,14 @@
           "bold": true
         },
         {
-          "text": ", which blocks the nitric oxide pathway. Avoid it in G6PD deficiency and in patients on serotonergic drugs, and expect the oximeter to read falsely low."
+          "text": ", which blocks the nitric oxide pathway that holds vessels open. Avoid it in G6PD deficiency (red cells break down) and in patients on serotonergic drugs, and expect the oximeter to read falsely low."
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-au-rateq",
+      "questionId": "q-au-rateq"
     },
     {
       "type": "text",
@@ -582,14 +958,14 @@
           "bold": true
         },
         {
-          "text": " Dobutamine raises contraction and dilates vessels, so pressure may fall. "
+          "text": " Dobutamine raises contraction and opens vessels, so pressure may fall. "
         },
         {
           "text": "Milrinone",
           "bold": true
         },
         {
-          "text": " blocks phosphodiesterase 3, works even when beta receptors are blocked, lowers lung pressures, and lasts for hours, longer in kidney failure. Adrenaline raises lactate through beta-2 receptors: this is not always worse shock."
+          "text": " blocks the enzyme phosphodiesterase 3, works even when beta receptors are blocked, lowers lung pressures, and lasts for hours, longer in kidney failure. Adrenaline raises lactate through beta-2 receptors: this is not always worse shock."
         }
       ],
       "segments": [
@@ -620,18 +996,35 @@
       "id": "b-au-block",
       "content": [
         {
+          "text": "A fast pulse makes the heart work harder and gives it less time to fill and to feed itself. Beta blockers slow it, but only use one after you have asked "
+        },
+        {
+          "text": "why",
+          "bold": true
+        },
+        {
+          "text": " the pulse is fast. "
+        },
+        {
           "text": "Esmolol",
           "bold": true
         },
         {
-          "text": " is made for theatre: it acts in a minute and is gone in about 10, broken down by red cell esterase. Give 500 micrograms/kg over a minute, then 50 to 150 micrograms/kg/min. "
+          "text": " is made for theatre: it acts in a minute and is gone in about 10, broken down by an enzyme in red cells. Give 500 micrograms/kg over a minute, then 50 to 150 micrograms/kg/min. "
         },
         {
           "text": "Labetalol",
           "bold": true
         },
         {
-          "text": " blocks alpha and beta (about 1 to 7 when given IV): 5 to 20 mg at a time. Metoprolol 1 to 5 mg lasts for hours."
+          "text": " blocks alpha and beta (about 1 to 7 when given IV), so it lowers pressure without a reflex fast pulse: 5 to 20 mg at a time. "
+        },
+        {
+          "text": "Metoprolol",
+          "bold": true
+        },
+        {
+          "text": " 1 to 5 mg lasts for hours, so an error lasts for hours too."
         }
       ]
     },
@@ -652,19 +1045,51 @@
       "items": [
         {
           "id": "i-asthma-with-wheeze",
-          "text": "Asthma with wheeze"
+          "text": [
+            {
+              "text": "Asthma with wheeze",
+              "bold": true
+            },
+            {
+              "text": ": the bronchi need beta-2 to stay open"
+            }
+          ]
         },
         {
           "id": "i-heart-block-or",
-          "text": "Heart block or decompensated heart failure"
+          "text": [
+            {
+              "text": "Heart block or a failing, decompensated heart",
+              "bold": true
+            },
+            {
+              "text": ": the pulse is all that keeps the output up"
+            }
+          ]
         },
         {
           "id": "i-cocaine-poisoning-and",
-          "text": "Cocaine poisoning, and phaeochromocytoma before alpha block: vessels stay tight without beta-2 relaxation"
+          "text": [
+            {
+              "text": "Cocaine poisoning, and phaeochromocytoma before alpha block",
+              "bold": true
+            },
+            {
+              "text": " (a tumour that pours out adrenaline): vessels stay tight without beta-2 relaxation"
+            }
+          ]
         },
         {
-          "id": "i-fast-pulse-from",
-          "text": "Fast pulse from bleeding, pain or hypoxia: treat the cause"
+          "id": "i-a-fast-pulse",
+          "text": [
+            {
+              "text": "A fast pulse from bleeding, pain or hypoxia",
+              "bold": true
+            },
+            {
+              "text": ": treat the cause. The pulse is keeping the patient alive"
+            }
+          ]
         }
       ]
     },
@@ -673,14 +1098,14 @@
       "id": "b-au-continue",
       "content": [
         {
-          "text": "A patient who already takes a beta blocker keeps taking it, on the morning of surgery too. Do "
+          "text": "A patient who already takes a beta blocker keeps taking it, on the morning of surgery too, because stopping suddenly leaves the heart oversensitive. Do "
         },
         {
           "text": "not start",
           "bold": true
         },
         {
-          "text": " one on the day of surgery: it prevents heart attacks at the price of strokes and deaths."
+          "text": " one on the day of surgery: in the POISE trial it prevented heart attacks at the price of strokes and deaths."
         }
       ]
     },
@@ -721,28 +1146,24 @@
       "id": "b-au-sum",
       "points": [
         {
-          "id": "p-glycopyrrolate-stays-out",
-          "text": "Glycopyrrolate stays out of the brain; atropine and hyoscine do not."
-        },
-        {
-          "id": "p-physostigmine-treats-central",
-          "text": "Physostigmine treats central anticholinergic syndrome."
-        },
-        {
           "id": "p-ask-what-failed",
-          "text": "Ask what failed: resistance, flow or volume."
+          "text": "Ask what failed: resistance, flow or volume. Then choose."
         },
         {
           "id": "p-slow-pulse-ephedrine",
-          "text": "Slow pulse: ephedrine. Normal or fast: phenylephrine."
+          "text": "Slow pulse: ephedrine. Normal or fast: phenylephrine. Look again after a minute."
+        },
+        {
+          "id": "p-glycopyrrolate-stays-out",
+          "text": "Glycopyrrolate stays out of the brain; atropine and hyoscine do not. Physostigmine treats central anticholinergic syndrome."
+        },
+        {
+          "id": "p-say-adrenaline-doses",
+          "text": "Say adrenaline doses in micrograms, and pump rates in micrograms/kg/min."
         },
         {
           "id": "p-noradrenaline-first-in",
           "text": "Noradrenaline first in septic shock, target mean about 65 mmHg; then vasopressin."
-        },
-        {
-          "id": "p-say-adrenaline-doses",
-          "text": "Say adrenaline doses in micrograms."
         },
         {
           "id": "p-a-transplanted-heart",
@@ -916,6 +1337,59 @@
       "teaches": [
         "b-au-eph",
         "b-au-anti"
+      ]
+    },
+    {
+      "id": "q-au-rateq",
+      "stem": "A 60 kg woman with septic shock is on noradrenaline, 4 mg of base in 50 mL. The pump has gone up through the night and now runs at 18 mL/h. Her mean pressure is 58 mmHg and the echo shows a full, strong heart. What does the pump rate tell you, and what do you add?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is about 0.1 micrograms/kg/min: only turn it up"
+        },
+        {
+          "key": "B",
+          "text": "It is about 0.4 micrograms/kg/min: add dobutamine"
+        },
+        {
+          "key": "C",
+          "text": "It is about 0.4 micrograms/kg/min: add vasopressin 0.03 units/min, and think about hydrocortisone"
+        },
+        {
+          "key": "D",
+          "text": "It is about 4 micrograms/kg/min: stop it at once"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "0.1 is a common starting dose.",
+          "B": "A second drug is right.",
+          "D": "It looks like a tenfold error."
+        },
+        "whyRight": "Speak in micrograms/kg/min, not mL/h: strengths differ between units. Look too for a cause that has been missed, such as an undrained abscess.",
+        "memoryCues": [
+          "Turn mL into micrograms before you judge the dose."
+        ],
+        "allOptions": {
+          "A": "That would be 4.5 mL/h. She is on four times as much.",
+          "B": "Her heart is strong, and dobutamine opens vessels further.",
+          "C": "Correct: 18 mL/h of 80 micrograms/mL is 24 micrograms a minute, or 0.4 for each kg.",
+          "D": "The sum gives 0.4, and stopping would let the pressure collapse."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "infusion"
+      ],
+      "teaches": [
+        "b-au-dilute",
+        "b-au-second"
       ]
     },
     {
@@ -1196,6 +1670,20 @@
       "front": "Why not a beta blocker first in phaeochromocytoma?",
       "back": "Alpha tightening is left unopposed.",
       "sourceBlockId": "b-au-blockno",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-does-phenylephrine",
+      "front": "Why does phenylephrine slow the pulse?",
+      "back": "Pressure sensors in the neck and aorta answer the higher pressure by slowing the heart.",
+      "sourceBlockId": "b-au-reflex",
+      "kind": "manual"
+    },
+    {
+      "id": "c-noradrenaline-4-mg",
+      "front": "Noradrenaline 4 mg in 50 mL: rate for 0.1 micrograms/kg/min at 60 kg?",
+      "back": "4.5 mL/h (80 micrograms/mL).",
+      "sourceBlockId": "b-au-dilute",
       "kind": "manual"
     }
   ]

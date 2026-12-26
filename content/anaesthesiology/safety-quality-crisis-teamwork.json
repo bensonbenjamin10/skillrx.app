@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 15
+        "minutes": 24
       },
       {
         "segment": "practice",
-        "minutes": 13
+        "minutes": 20
       },
       {
         "segment": "pg",
-        "minutes": 14
+        "minutes": 22
       },
       {
         "segment": "mbbs",
-        "minutes": 11
+        "minutes": 17
       }
     ],
     "aliases": [
@@ -52,8 +52,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T15:30:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T19:05:00+05:30"
   },
   "warmup": [
     "q-sq-txaq"
@@ -68,28 +67,65 @@
     },
     {
       "type": "text",
+      "id": "b-sq-intro",
+      "content": "Every anaesthetist will one day pick up the wrong syringe. Whether that harms a patient depends on what has been set up around the mistake: a label, a second reader, a colleague who dares to speak. These are skills like any other, and you need them from the first list. After reading this you will be able to run the surgical checklist, set out your drugs so that a slip is caught, lead or help in a crisis, and act rightly on the day that harm is done."
+    },
+    {
+      "type": "text",
       "id": "b-sq-swiss",
       "content": [
         {
-          "text": "Harm comes when "
+          "text": "Think of safety as slices of cheese: the checklist, the label, the monitor, the colleague. Each slice has holes. Harm comes when "
         },
         {
           "text": "holes in several slices line up",
           "bold": true
         },
         {
-          "text": ": a tired doctor, look-alike ampoules, no second reader. Ask \"what let this happen?\" before \"who did it?\". Death from anaesthesia alone is now rare in healthy people, and many times commoner where monitors are missing."
+          "text": ": a tired doctor, look-alike ampoules, no second reader. Take away any one hole and the patient is safe. So ask \"what let this happen?\" before \"who did it?\". Blame makes people hide mistakes, and the holes stay open. Death from anaesthesia alone is now rare in healthy people, and many times commoner where monitors are missing."
         }
       ]
     },
     {
+      "type": "image",
+      "id": "b-sq-f1",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "c08d8b9c192e6f0a61fa74359ebb445f879bd87c432e50e149e752ea1c5920e0",
+        "width": 795,
+        "height": 476
+      },
+      "alt": "Four slices of cheese with holes stand one behind the other. A black arrow labelled hazards passes through a hole in every slice and comes out at the end as losses. Notes say that some holes are due to active failures and others to latent conditions.",
+      "caption": [
+        {
+          "text": "The Swiss cheese model. "
+        },
+        {
+          "text": "The arrow gets through only because one hole in each slice lies in line.",
+          "bold": true
+        },
+        {
+          "text": " \"Active failures\" are the slips of the person at the table; \"latent conditions\" were there for months, such as two like ampoules in one drawer. The second kind is easier to mend."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Diagram: Swiss cheese model of accidents, after Reason (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10123717/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Nurs Rep 2023;13(2):634-43, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Four slices of cheese with holes stand one behind the other. A black arrow labelled hazards passes through a hole in every slice and comes out at the end as losses. Notes say that some holes are due to active failures and others to latent conditions."
+    },
+    {
       "type": "table",
       "id": "b-sq-who",
-      "caption": "WHO checklist",
+      "caption": "The WHO surgical safety checklist: three pauses",
       "rowHeaders": true,
       "columns": [
         "Moment",
-        "Ask"
+        "What is asked aloud"
       ],
       "rows": [
         {
@@ -101,10 +137,10 @@
                 "bold": true
               },
               {
-                "text": ", before sleep"
+                "text": ", before the patient sleeps"
               }
             ],
-            "Name, site, consent, oximeter works, allergy, hard airway, blood loss over 500 mL"
+            "Name, site, consent, working oximeter, allergy, difficult airway, expected blood loss over 500 mL"
           ]
         },
         {
@@ -121,14 +157,14 @@
             ],
             [
               {
-                "text": "All say their names; patient, site, operation; "
+                "text": "Everyone says name and role; patient, site, operation; "
               },
               {
                 "text": "antibiotic in the last 60 min",
                 "bold": true
               },
               {
-                "text": "; feared steps; films on show"
+                "text": "; the steps each person fears; films on show"
               }
             ]
           ]
@@ -142,7 +178,7 @@
                 "bold": true
               },
               {
-                "text": ", before he leaves"
+                "text": ", before the patient leaves"
               }
             ],
             "Counts right, specimen named, equipment faults, worries for recovery"
@@ -162,14 +198,14 @@
           "bold": true
         },
         {
-          "text": ". It works when it is "
+          "text": " after the checklist came in, and major complications from 11 to 7%. It works when it is "
         },
         {
           "text": "spoken by all",
           "bold": true
         },
         {
-          "text": ", and not when it is ticked in the corridor."
+          "text": ", with every hand still, and not when it is ticked in the corridor. Saying names aloud has a reason of its own: a person who has spoken once will speak again when something is wrong."
         }
       ]
     },
@@ -197,14 +233,77 @@
           "bold": true
         },
         {
-          "text": " is given with an error or a near miss when someone watches a theatre list. The usual ones: wrong syringe picked up, wrong dose after a mental sum, a drug left out, a line not flushed. Tired eyes read what they expect to see, so a warning alone changes little. "
+          "text": " is given with an error or a near miss when someone watches a theatre list. The usual ones: a wrong syringe picked up, a wrong dose after a mental sum, a drug left out, a line not flushed. Tired eyes read what they expect to see, so a warning alone changes little. "
         },
         {
           "text": "Change the thing",
           "bold": true
         },
         {
-          "text": ": other ampoule, other drawer, other connector, ready-made dilution."
+          "text": ": another ampoule, another drawer, another connector, a ready-made dilution."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sq-draw-lead",
+      "content": [
+        {
+          "text": "Drawing up a drug, the same way every time:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sq-draw",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-one-drug-at",
+          "text": "One drug at a time, from ampoule to labelled syringe, before you touch the next"
+        },
+        {
+          "id": "i-read-the-ampoule",
+          "text": [
+            {
+              "text": "Read the ampoule "
+            },
+            {
+              "text": "aloud",
+              "bold": true
+            },
+            {
+              "text": ": name, strength, expiry date"
+            }
+          ]
+        },
+        {
+          "id": "i-label-the-syringe",
+          "text": [
+            {
+              "text": "Label the syringe "
+            },
+            {
+              "text": "at once",
+              "bold": true
+            },
+            {
+              "text": ", with name and strength in mg or micrograms for each mL. An unlabelled syringe goes in the bin, whoever says what is in it"
+            }
+          ]
+        },
+        {
+          "id": "i-lay-it-in",
+          "text": "Lay it in its fixed place on the tray, with emergency drugs apart from the routine ones"
+        },
+        {
+          "id": "i-before-you-inject",
+          "text": "Before you inject: read the label again, say name, dose and route, and look at which line you are holding"
+        },
+        {
+          "id": "i-after-you-inject",
+          "text": "After you inject: flush the line, above all after a relaxant or opioid. A dose left in a cannula can stop the breathing in recovery or on the ward"
         }
       ]
     },
@@ -224,23 +323,8 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-label-every-syringe",
-          "text": [
-            {
-              "text": "Label "
-            },
-            {
-              "text": "every",
-              "bold": true
-            },
-            {
-              "text": " syringe at once; read it aloud: name, dose, route"
-            }
-          ]
-        },
-        {
-          "id": "i-colour-codes-relaxant",
-          "text": "Colour codes (relaxant red, opioid blue, vasopressor violet), dangerous drugs apart"
+          "id": "i-colour-codes-for",
+          "text": "Colour codes for classes (relaxant red, opioid blue, vasopressor violet). The colour names the class only, so still read the word"
         },
         {
           "id": "i-concentrated-potassium-never",
@@ -258,6 +342,10 @@
         {
           "id": "i-two-people-for",
           "text": "Two people for infusions, children, blood"
+        },
+        {
+          "id": "i-write-0-5",
+          "text": "Write 0.5, never .5, and \"micrograms\" in full: a lost point or letter means ten or a thousand times the dose"
         }
       ]
     },
@@ -267,7 +355,7 @@
       "title": "Two clear ampoules, side by side",
       "content": [
         {
-          "text": "Tranexamic acid and heavy bupivacaine can look the same. In a review of 21 mix-ups "
+          "text": "Tranexamic acid and heavy bupivacaine can look the same. In the spinal fluid tranexamic acid switches off the brake on nerve cells: burning pain, jerks, fits, and fatal heart rhythms. In a review of 21 mix-ups "
         },
         {
           "text": "10 patients died",
@@ -299,6 +387,11 @@
     },
     {
       "type": "text",
+      "id": "b-sq-crisw",
+      "content": "In a crisis the mind narrows. Good doctors forget steps they know well, and hear nothing. So the team's habits must do what one head cannot."
+    },
+    {
+      "type": "text",
       "id": "b-sq-crm-lead",
       "content": [
         {
@@ -313,30 +406,30 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-call-early-say",
+          "id": "i-call-early-and",
           "text": [
             {
               "text": "Call early",
               "bold": true
             },
             {
-              "text": "; say \"This is an emergency\""
+              "text": ", and say \"This is an emergency\""
             }
           ]
         },
         {
           "id": "i-one-leader-hands",
-          "text": "One leader, hands free, at the foot of the bed"
+          "text": "One leader, hands free, at the foot of the bed, who sees everything"
         },
         {
-          "id": "i-closed-loop-ravi",
+          "id": "i-closed-loop-an",
           "text": [
             {
               "text": "Closed loop",
               "bold": true
             },
             {
-              "text": ": \"Ravi, adrenaline 50 micrograms\" ... \"50 micrograms given\""
+              "text": ": an order goes to a name, and comes back when done. \"Ravi, adrenaline 50 micrograms\" ... \"50 micrograms given\""
             }
           ]
         },
@@ -362,6 +455,75 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-sq-sbar-lead",
+      "content": [
+        {
+          "text": "Calling for help or handing over: SBAR:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sq-sbar",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-situation-who-and",
+          "text": [
+            {
+              "text": "Situation",
+              "bold": true
+            },
+            {
+              "text": ": who and where you are, and the problem in one line. \"Theatre 2. I cannot ventilate this patient.\""
+            }
+          ]
+        },
+        {
+          "id": "i-background-age-operation",
+          "text": [
+            {
+              "text": "Background",
+              "bold": true
+            },
+            {
+              "text": ": age, operation, what has just been done"
+            }
+          ]
+        },
+        {
+          "id": "i-assessment-the-numbers",
+          "text": [
+            {
+              "text": "Assessment",
+              "bold": true
+            },
+            {
+              "text": ": the numbers, and what you think it is"
+            }
+          ]
+        },
+        {
+          "id": "i-recommendation-what-you",
+          "text": [
+            {
+              "text": "Recommendation",
+              "bold": true
+            },
+            {
+              "text": ": what you want. \"Come now, and bring the airway trolley.\""
+            }
+          ]
+        },
+        {
+          "id": "i-the-listener-repeats",
+          "text": "The listener repeats it. The whole call takes twenty seconds"
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-sq-bias",
       "caption": "Traps of the mind",
@@ -380,37 +542,37 @@
                 "bold": true
               },
               {
-                "text": " on one idea"
+                "text": " on one idea, such as passing the tube once more"
               }
             ],
-            "\"What if I am wrong?\"; a fresh pair of eyes"
+            "Ask \"What if I am wrong?\"; let a fresh pair of eyes look"
           ]
         },
         {
           "id": "r-this-and-only",
           "cells": [
-            "\"This and only this\"",
-            "Name two other causes"
+            "\"This and only this\": the first diagnosis closes the search",
+            "Name two other causes aloud"
           ]
         },
         {
           "id": "r-all-is-well",
           "cells": [
-            "\"All is well: a monitor fault\"",
+            "\"All is well, the monitor is faulty\"",
             "The patient is ill until proven otherwise"
           ]
         },
         {
-          "id": "r-junior-sees-it",
+          "id": "r-a-junior-sees",
           "cells": [
-            "Junior sees it and is silent",
+            "A junior sees the danger and is silent",
             [
               {
                 "text": "CUS",
                 "bold": true
               },
               {
-                "text": ": I am Concerned, Uncomfortable, this is a Safety issue"
+                "text": ": I am Concerned, I am Uncomfortable, this is a Safety issue"
               }
             ]
           ]
@@ -422,7 +584,7 @@
       "id": "b-sq-fire-lead",
       "content": [
         {
-          "text": "Fire in theatre: spark, fuel, oxygen:",
+          "text": "Fire in theatre needs three things: a spark, fuel and oxygen:",
           "bold": true
         }
       ]
@@ -434,7 +596,15 @@
       "items": [
         {
           "id": "i-prevent-oxygen-under",
-          "text": "Prevent: oxygen under 30% near the face, spirit dry for at least 3 minutes, no pooling"
+          "text": [
+            {
+              "text": "Prevent",
+              "bold": true
+            },
+            {
+              "text": ": oxygen under 30% near the face, spirit dry for at least 3 minutes, no pooling, drapes open so that oxygen cannot gather"
+            }
+          ]
         },
         {
           "id": "i-fire-in-the",
@@ -444,13 +614,69 @@
               "bold": true
             },
             {
-              "text": "; then mask, look with a scope"
+              "text": "; then mask, and look with a scope"
             }
           ]
         },
         {
           "id": "i-fire-on-the",
-          "text": "Fire on the patient: gas off, drapes off, water or saline; if it goes on, a carbon dioxide extinguisher"
+          "text": [
+            {
+              "text": "Fire on the patient",
+              "bold": true
+            },
+            {
+              "text": ": gas off, drapes off, water or saline; if it goes on, a carbon dioxide extinguisher"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sq-f2",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "70ecb93e0d002f983d8f88cdc1801d0385e329faa8e45c78f9a50eb2b8ecc65f",
+        "width": 700,
+        "height": 699
+      },
+      "alt": "A large triangle made of four smaller ones. The top one is heat, with cautery, laser, light source and defibrillator. The lower left is fuel, with prep agent, sponge, drape and gown. The lower right is oxygen, with oxygen and nitrous oxide. The middle one reads fire triangle.",
+      "caption": [
+        {
+          "text": "The fire triangle. "
+        },
+        {
+          "text": "Take away any one corner and there is no fire.",
+          "bold": true
+        },
+        {
+          "text": " Heat belongs to the surgeon, fuel to the scrub nurse, and oxygen to you, so before diathermy near the face all three must speak."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "The fire triangle in the operating room (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012309/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: MedEdPORTAL 2020;16:10871, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "A large triangle made of four smaller ones. The top one is heat, with cautery, laser, light source and defibrillator. The lower left is fuel, with prep agent, sponge, drape and gown. The lower right is oxygen, with oxygen and nitrous oxide. The middle one reads fire triangle."
+    },
+    {
+      "type": "pearl",
+      "id": "b-sq-help",
+      "content": [
+        {
+          "text": "A call for help is a skill, not a defeat. Agree at the morning brief "
+        },
+        {
+          "text": "who comes, on which number, and how fast",
+          "bold": true
+        },
+        {
+          "text": ". In a small hospital that may be the surgeon, the physician and a nurse who has practised the crisis card with you."
         }
       ]
     },
@@ -473,22 +699,6 @@
       ]
     },
     {
-      "type": "pearl",
-      "id": "b-sq-help",
-      "content": [
-        {
-          "text": "A call for help is a skill, not a defeat. Agree at the morning brief "
-        },
-        {
-          "text": "who comes, on which number, and how fast",
-          "bold": true
-        },
-        {
-          "text": ". In a small hospital that may be the surgeon, the physician and a nurse who has practised the crisis card with you."
-        }
-      ]
-    },
-    {
       "type": "question",
       "id": "b-q-sq-fireq",
       "questionId": "q-sq-fireq"
@@ -499,6 +709,11 @@
       "level": 1,
       "text": "Afterwards",
       "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-sq-afterw",
+      "content": "What you do in the hours after harm decides whether the family trusts you, whether it happens again, and whether your colleague stays in medicine."
     },
     {
       "type": "text",
@@ -517,7 +732,7 @@
       "items": [
         {
           "id": "i-patient-safe-first",
-          "text": "Patient safe first; keep ampoules and machine; write facts with times, change nothing later"
+          "text": "Patient safe first. Keep ampoules and machine as they are. Write facts with times, and change nothing later"
         },
         {
           "id": "i-tell-the-family",
@@ -527,13 +742,24 @@
               "bold": true
             },
             {
-              "text": ": what happened, that you are sorry, what comes next"
+              "text": ", with your senior: what happened, that you are sorry, what comes next. Do not guess at causes you do not know yet"
             }
           ]
         },
         {
           "id": "i-report-it-so",
-          "text": "Report it so that others learn; look for the holes (root cause analysis), fix one, and check that it stays fixed"
+          "text": [
+            {
+              "text": "Report it so that others learn. A "
+            },
+            {
+              "text": "root cause analysis",
+              "bold": true
+            },
+            {
+              "text": " asks \"why?\" again and again until it reaches the holes; mend one, and check that it stays mended"
+            }
+          ]
         },
         {
           "id": "i-look-after-the",
@@ -546,7 +772,7 @@
               "bold": true
             },
             {
-              "text": ": not alone tonight, not back in theatre at once"
+              "text": ", the \"second victim\", who may lie awake and doubt every step: not alone tonight, not back in theatre at once"
             }
           ]
         }
@@ -559,7 +785,7 @@
       "nodes": [
         {
           "id": "n-a",
-          "text": "Patient: oxygen, breath, pulse?",
+          "text": "Look at the patient first: oxygen, breathing, pulse?",
           "branches": [
             {
               "label": "Bad",
@@ -573,7 +799,7 @@
         },
         {
           "id": "n-b",
-          "text": "Machine, lines, drugs: anything changed in five minutes?",
+          "text": "Machine, lines, drugs: has anything changed in the last five minutes?",
           "branches": [
             {
               "label": "Yes",
@@ -599,7 +825,7 @@
           "bold": true
         },
         {
-          "text": ", for the anaesthetic, in a language he reads, apart from the surgeon's: the Supreme Court (Samira Kohli, 2008) asks for real information and limits it to what was agreed, unless life is at stake. After "
+          "text": ", for the anaesthetic, in a language the patient reads, apart from the surgeon's: the Supreme Court (Samira Kohli, 2008) asks for real information and limits it to what was agreed, unless life is at stake. After "
         },
         {
           "text": "Jacob Mathew (2005)",
@@ -632,23 +858,23 @@
       "points": [
         {
           "id": "p-look-for-holes",
-          "text": "Look for holes in the system first."
+          "text": "Look for holes in the system first, then at the person."
         },
         {
           "id": "p-checklist-aloud-all",
-          "text": "Checklist aloud, all stop, all speak."
+          "text": "Checklist aloud: all stop, all speak."
         },
         {
-          "id": "p-label-at-once",
-          "text": "Label at once; tranexamic acid far from the spinal tray."
+          "id": "p-one-drug-at",
+          "text": "One drug at a time, labelled at once; tranexamic acid far from the spinal tray."
         },
         {
-          "id": "p-call-early-one",
-          "text": "Call early, one leader, closed loop, crisis card."
+          "id": "p-call-early-with",
+          "text": "Call early with SBAR, one leader, closed loop, crisis card."
         },
         {
-          "id": "p-say-the-number",
-          "text": "Say the number, name the state, act."
+          "id": "p-to-a-senior",
+          "text": "To a senior who is stuck: say the number, name the state, act."
         },
         {
           "id": "p-tell-the-truth",
@@ -990,6 +1216,13 @@
       "front": "When may an Indian doctor be charged with crime?",
       "back": "For gross negligence (Jacob Mathew, 2005).",
       "sourceBlockId": "b-sq-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-do-you",
+      "front": "What do you do with a syringe that has no label?",
+      "back": "Throw it away.",
+      "sourceBlockId": "b-sq-draw",
       "kind": "manual"
     }
   ]

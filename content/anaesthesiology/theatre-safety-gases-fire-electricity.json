@@ -10,23 +10,20 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 34
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 29
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 32
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 23
       }
-    ],
-    "alsoCovers": [
-      1
     ],
     "aliases": [
       "Operating room safety",
@@ -56,8 +53,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T03:35:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-th-fireq",
@@ -70,6 +66,11 @@
       "level": 1,
       "text": "A short history and why safety is the job",
       "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-th-intro",
+      "content": "The theatre is a closed room full of compressed gas, electricity, alcohol and sharp steel, and the patient in it cannot speak or move away. You will spend most of your working life there. After this note you should be able to read a cylinder before you open it, run the three stops of the safety checklist, put out a fire on or inside a patient, and say what an electrical alarm means and what to unplug."
     },
     {
       "type": "text",
@@ -108,7 +109,7 @@
       "id": "b-th-who-lead",
       "content": [
         {
-          "text": "The checklist has three stops:",
+          "text": "The checklist has three stops. Each belongs to a moment when a mistake can still be undone:",
           "bold": true
         }
       ]
@@ -126,7 +127,7 @@
               "bold": true
             },
             {
-              "text": ", before anaesthesia: identity, site, consent, allergy, airway, blood loss risk, machine checked"
+              "text": ", before anaesthesia: the patient's identity, site and side, consent, allergy, airway risk, risk of blood loss, and that the machine has been checked. Ask the patient while awake: afterwards nobody can"
             }
           ]
         },
@@ -138,7 +139,7 @@
               "bold": true
             },
             {
-              "text": ", before the cut: names and roles, patient, site, antibiotic within 60 minutes, worries"
+              "text": ", before the cut: everyone stops and gives name and role. The team says aloud the patient, the operation and the site, whether the antibiotic went in within the last 60 minutes, and what each person is worried about"
             }
           ]
         },
@@ -150,9 +151,29 @@
               "bold": true
             },
             {
-              "text": ", before leaving: counts, specimen labels, equipment faults, recovery plan"
+              "text": ", before leaving: swab, needle and instrument counts, specimen labels read aloud, equipment faults, and the plan for recovery"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-th-speak",
+      "content": [
+        {
+          "text": "How a junior stops a room.",
+          "bold": true
+        },
+        {
+          "text": " Use three steps, louder each time. First, ask: \"Can we check the side?\" Then say your worry: \"I am concerned, the consent says left.\" Then the stop: \""
+        },
+        {
+          "text": "Stop. I am not happy to go on.",
+          "bold": true
+        },
+        {
+          "text": "\" Nobody has to agree with you for the room to pause."
         }
       ]
     },
@@ -169,6 +190,22 @@
       "minutes": 5
     },
     {
+      "type": "text",
+      "id": "b-th-gaswhy",
+      "content": [
+        {
+          "text": "You will connect a cylinder in the middle of an emergency, in poor light. The wrong one can kill in minutes. So the gas is marked in three ways: a colour, a label and a pattern of holes. "
+        },
+        {
+          "text": "Pin index",
+          "bold": true
+        },
+        {
+          "text": " means that the valve of each small cylinder has two holes in fixed places. The holder on the machine (the yoke) has pins that match only one gas."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-th-colour",
       "caption": "Know the cylinder, then read the label",
@@ -176,7 +213,7 @@
       "columns": [
         "Gas",
         "Indian and ISO marking",
-        "Stored as",
+        "How it is stored",
         "Pin index"
       ],
       "rows": [
@@ -196,7 +233,7 @@
                 "text": " shoulder"
               }
             ],
-            "Gas; hospitals keep it liquid below minus 119 °C",
+            "As gas in the cylinder; the hospital tank keeps it liquid below minus 119 °C",
             "2, 5"
           ]
         },
@@ -205,7 +242,7 @@
           "cells": [
             "Nitrous oxide",
             "Blue",
-            "Liquid under its own vapour",
+            "Liquid under its own vapour, so the gauge does not show the content",
             "3, 5"
           ]
         },
@@ -214,23 +251,23 @@
           "cells": [
             "Air",
             "Grey body, white and black shoulder",
-            "Gas",
+            "As gas",
             "1, 5"
           ]
         },
         {
           "id": "r-oxygen-with-nitrous",
           "cells": [
-            "Oxygen with nitrous oxide, half each (Entonox)",
+            "Oxygen with nitrous oxide, half each (Entonox), for labour and dressings",
             "Blue body, white and blue shoulder",
-            "Gas; may separate below about minus 6 °C",
+            "As gas; the two may separate below about minus 6 °C, and then the first breaths are rich and the last ones hold too little oxygen",
             "7"
           ]
         },
         {
-          "id": "r-carbon-dioxide",
+          "id": "r-carbon-dioxide-for",
           "cells": [
-            "Carbon dioxide",
+            "Carbon dioxide, for laparoscopy",
             "Grey",
             "Liquid under its own vapour",
             "1, 6 (2, 6 for a mix of oxygen with up to 7% carbon dioxide)"
@@ -256,24 +293,93 @@
     },
     {
       "type": "text",
+      "id": "b-th-change-lead",
+      "content": [
+        {
+          "text": "Changing a cylinder on the machine:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-th-change",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-read-the-label",
+          "text": [
+            {
+              "text": "Read the "
+            },
+            {
+              "text": "label",
+              "bold": true
+            },
+            {
+              "text": ": name of the gas, and the date. Then look at the colour"
+            }
+          ]
+        },
+        {
+          "id": "i-check-that-one",
+          "text": "Check that one, and only one, sealing washer sits in the yoke. Two washers can defeat the pins"
+        },
+        {
+          "id": "i-take-off-the",
+          "text": "Take off the plastic seal. Point the outlet away from people and open the valve for a moment, to blow out dust"
+        },
+        {
+          "id": "i-fit-the-pins",
+          "text": [
+            {
+              "text": "Fit the pins into the holes. They should go in "
+            },
+            {
+              "text": "without force",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-tighten-the-yoke",
+          "text": "Tighten the yoke, open the valve slowly, and read the gauge. Listen for a leak"
+        },
+        {
+          "id": "i-close-it-again",
+          "text": "Close it again if the pipeline is working, and mark the old one \"empty\""
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-th-labelq",
+      "questionId": "q-th-labelq"
+    },
+    {
+      "type": "text",
       "id": "b-th-crit",
       "content": [
         {
-          "text": "Oxygen's "
+          "text": "Why is oxygen a gas and nitrous oxide a liquid in the same kind of cylinder?",
+          "bold": true
+        },
+        {
+          "text": " Every gas has a "
         },
         {
           "text": "critical temperature",
           "bold": true
         },
         {
-          "text": " is minus 119 °C. Above it no pressure makes oxygen liquid, so a cylinder at room temperature holds gas, and liquid oxygen must stay in a vacuum-insulated tank. Nitrous oxide's is 36.5 °C, so at room temperature it is liquid. One litre of liquid oxygen gives about "
+          "text": ": above it, no pressure can make it liquid. Oxygen's is minus 119 °C, so a cylinder at room temperature holds gas, and liquid oxygen must stay in a vacuum-insulated tank, like a giant flask. Nitrous oxide's is 36.5 °C, so at room temperature it is liquid. One litre of liquid oxygen gives about "
         },
         {
           "text": "860 litres",
           "bold": true
         },
         {
-          "text": " of gas."
+          "text": " of gas, which is why a large hospital buys it in this form."
         }
       ]
     },
@@ -357,9 +463,36 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-th-labelq",
-      "questionId": "q-th-labelq"
+      "type": "image",
+      "id": "b-th-avsupic",
+      "kind": "photo",
+      "asset": {
+        "sha256": "69a7f86fab057867cfb99cbace3623b50d9883fb11c7ca034d2192547bf76169",
+        "width": 742,
+        "height": 513
+      },
+      "alt": "Photograph of a hospital wall. Blue and yellow gas pipes come down from the ceiling into a glass-fronted box with five valves and five pressure gauges. Beside it hangs an alarm panel with a row of coloured lights and digital displays, one for each gas.",
+      "caption": [
+        {
+          "text": "The box holds one "
+        },
+        {
+          "text": "shut-off valve and one gauge for each gas",
+          "bold": true
+        },
+        {
+          "text": " in the area; the panel beside it sounds when a pressure is high or low. Find yours this week, and read the label that says which rooms it feeds."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Area shut-off valves and gas alarm panel for a theatre (Figure 10)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3821266/",
+        "licence": "agreement",
+        "credit": "Photo: Indian J Anaesth 2013;57(5):489-99, CC BY-NC-SA, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      }
     },
     {
       "type": "heading",
@@ -406,6 +539,51 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-th-tripic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "70ecb93e0d002f983d8f88cdc1801d0385e329faa8e45c78f9a50eb2b8ecc65f",
+        "width": 700,
+        "height": 699
+      },
+      "alt": "A large triangle made of four smaller ones. The top one is Heat: electrocautery, laser, fibreoptic light source, defibrillator. The lower left is Fuel: prep agent, sponge, drape, gown. The lower right is Oxygen: oxygen, nitrous oxide. The middle reads Fire Triangle.",
+      "caption": [
+        {
+          "text": "Take away any "
+        },
+        {
+          "text": "one",
+          "bold": true
+        },
+        {
+          "text": " side and there is no fire. The side in your hands is the oxygen: turn it down before the heat arrives."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "The fire triangle in the operating room (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012309/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: MedEdPORTAL 2020;16:10871, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "A large triangle made of four smaller ones. The top one is Heat: electrocautery, laser, fibreoptic light source, defibrillator. The lower left is Fuel: prep agent, sponge, drape, gown. The lower right is Oxygen: oxygen, nitrous oxide. The middle reads Fire Triangle."
+    },
+    {
+      "type": "text",
+      "id": "b-th-oxpool",
+      "content": [
+        {
+          "text": "Why open oxygen is so dangerous.",
+          "bold": true
+        },
+        {
+          "text": " In air, a drape or a hair may only smoulder. In extra oxygen it bursts into flame and burns fast. Oxygen from a mask or prongs does not blow away: it collects under the drapes, close to the surgeon's diathermy (the electric knife that cuts and seals with heat). Nitrous oxide feeds a fire as well as oxygen does."
+        }
+      ]
+    },
+    {
       "type": "text",
       "id": "b-th-prevent-lead",
       "content": [
@@ -431,7 +609,7 @@
               "bold": true
             },
             {
-              "text": " near the flame, or put in a tube or supraglottic airway"
+              "text": " near the flame. If the patient needs more, put in a tube or supraglottic airway, so that oxygen no longer leaks to the wound"
             }
           ]
         },
@@ -446,21 +624,21 @@
               "bold": true
             },
             {
-              "text": ", far longer on hair (up to an hour); no pooling"
+              "text": ", far longer on hair (up to an hour). No pools under the patient, no wet drapes"
             }
           ]
         },
         {
-          "id": "i-do-not-tent",
-          "text": "Do not tent drapes so that oxygen collects"
+          "id": "i-do-not-make",
+          "text": "Do not make a tent of the drapes in which oxygen collects. Leave them open to the room on your side"
         },
         {
           "id": "i-before-diathermy-near",
-          "text": "Before diathermy near an airway: tell the surgeon, lower the oxygen, stop nitrous oxide, and wait a few minutes. At low fresh gas flow it can take 5 minutes or more to fall"
+          "text": "Before diathermy near an airway: tell the surgeon, lower the oxygen, stop nitrous oxide, and wait a few minutes. At low fresh gas flow it can take 5 minutes or more to fall, so look at the measured value"
         },
         {
           "id": "i-for-laser-in",
-          "text": "For laser in the airway: a laser-resistant tube, cuffs filled with dyed saline, saline ready"
+          "text": "For laser in the airway: a laser-resistant tube, cuffs filled with dyed saline so that a hole shows at once, and a syringe of saline ready"
         }
       ]
     },
@@ -470,13 +648,52 @@
       "title": "Fire in the airway: the first seconds",
       "content": [
         {
+          "text": "You hear a pop, and see a flash or smoke in the circuit. "
+        },
+        {
           "text": "Stop all gas flow and take the tube out at the same moment.",
           "bold": true
         },
         {
-          "text": " Pour saline into the airway. Only when the fire is out, ventilate by mask, first with air if you can. Then look with a bronchoscope for burns and bits of tube, and intubate again early if there is injury."
+          "text": " The tube is burning like a blowtorch and the gas is feeding it, so leaving it in to save the airway makes the burn worse. Pour saline into the airway. Only when the fire is out, ventilate by mask, first with air if you can. Then look with a bronchoscope for burns and bits of tube, and intubate again early if there is injury: the airway swells over hours."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-th-sootpic",
+      "kind": "photo",
+      "asset": {
+        "sha256": "40a9f154c06a7238faa555b4df17b99aaca3d3224aa6d1ae1ad834a1e16580d4",
+        "width": 786,
+        "height": 526
+      },
+      "alt": "Two photographs of a wire-reinforced tracheal tube held over green drapes after a fire. The inside of the whole tube is black with soot, from the connector to near the cuff.",
+      "caption": [
+        {
+          "text": "This tube came out of a patient after a fire in the breathing circuit. The "
+        },
+        {
+          "text": "soot runs the whole length",
+          "bold": true
+        },
+        {
+          "text": ", so smoke and heat reached the lungs. That is why the tube comes out at once and why a bronchoscope looks for burns afterwards."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Tracheal tube after a breathing circuit fire, with soot inside (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8569503/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: BMC Anesthesiol 2021;21:271, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-th-sedq",
+      "questionId": "q-th-sedq"
     },
     {
       "type": "pearl",
@@ -493,6 +710,60 @@
           "text": " extinguisher is the one for theatre."
         }
       ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-th-firealg",
+      "title": "Fire on or in the patient",
+      "nodes": [
+        {
+          "id": "n-s",
+          "text": "Is it in the airway or breathing circuit?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Gas off and tube out together, saline in, mask ventilation once it is out, then bronchoscopy"
+            },
+            {
+              "label": "No",
+              "to": "n-d"
+            }
+          ]
+        },
+        {
+          "id": "n-d",
+          "text": "Stop oxygen and nitrous oxide, pull off burning drapes, pour on saline. Is it out?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Ventilate with air first, look under the drapes, treat burns, keep all the materials for the inquiry"
+            },
+            {
+              "label": "No",
+              "to": "n-e"
+            }
+          ]
+        },
+        {
+          "id": "n-e",
+          "text": "Carbon dioxide extinguisher. Is it out now?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Check patient and room; move if there is smoke"
+            },
+            {
+              "label": "No",
+              "outcome": "Alarm, move the patient out, close the doors, shut the oxygen valve"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-th-fireq",
+      "questionId": "q-th-fireq"
     },
     {
       "type": "text",
@@ -567,70 +838,34 @@
       ]
     },
     {
-      "type": "algorithm",
-      "id": "b-th-firealg",
-      "title": "Fire on or in the patient",
-      "nodes": [
-        {
-          "id": "n-s",
-          "text": "Is it in the airway or breathing circuit?",
-          "branches": [
-            {
-              "label": "Yes",
-              "outcome": "Gas off and tube out together, saline in, mask ventilation once it is out, then bronchoscopy"
-            },
-            {
-              "label": "No",
-              "to": "n-d"
-            }
-          ]
-        },
-        {
-          "id": "n-d",
-          "text": "Stop oxygen and nitrous oxide, pull off burning drapes, pour on saline. Is it out?",
-          "branches": [
-            {
-              "label": "Yes",
-              "outcome": "Ventilate with air first, look under the drapes, treat burns, keep all the materials for the inquiry"
-            },
-            {
-              "label": "No",
-              "to": "n-e"
-            }
-          ]
-        },
-        {
-          "id": "n-e",
-          "text": "Carbon dioxide extinguisher. Is it out now?",
-          "branches": [
-            {
-              "label": "Yes",
-              "outcome": "Check patient and room; move if there is smoke"
-            },
-            {
-              "label": "No",
-              "outcome": "Alarm, move the patient out, close the doors, shut the oxygen valve"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-th-fireq",
-      "questionId": "q-th-fireq"
-    },
-    {
-      "type": "question",
-      "id": "b-q-th-sedq",
-      "questionId": "q-th-sedq"
-    },
-    {
       "type": "heading",
       "id": "h-th-elec",
       "level": 1,
       "text": "Electricity",
       "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-th-shockwhy",
+      "content": [
+        {
+          "text": "A shock needs a complete circle: from the mains, through the body, to earth. Current does the harm, and its path decides how much. Dry skin resists well, and only a small part of the current then crosses the heart. A wet floor lowers the resistance, and a wire that ends inside the heart takes it away. "
+        },
+        {
+          "text": "Macroshock",
+          "bold": true
+        },
+        {
+          "text": " means current through the skin; "
+        },
+        {
+          "text": "microshock",
+          "bold": true
+        },
+        {
+          "text": " means a tiny current straight to the heart."
+        }
+      ]
     },
     {
       "type": "table",
@@ -700,21 +935,21 @@
           "bold": true
         },
         {
-          "text": ". A theatre with an "
+          "text": ". An "
         },
         {
           "text": "isolation transformer",
           "bold": true
         },
         {
-          "text": " has a supply not tied to earth, so one fault does not shock anyone. The "
+          "text": " gives the theatre a supply that is not tied to earth, so one fault does not complete the circle and shocks nobody. A second fault would. The "
         },
         {
           "text": "line isolation monitor",
           "bold": true
         },
         {
-          "text": " sounds when a first fault makes the supply unsafe (2 to 5 mA). Pull out the last device you plugged in. An ordinary earth-leakage breaker protects too, but it cuts the power."
+          "text": " sounds when a first fault makes the supply unsafe (2 to 5 mA). It is a warning, not a shock. Pull out the last device you plugged in. An ordinary earth-leakage breaker protects too, but it cuts the power, which is a danger if the ventilator has no battery."
         }
       ]
     },
@@ -735,6 +970,11 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-th-shockq",
+      "questionId": "q-th-shockq"
+    },
+    {
       "type": "text",
       "id": "b-th-dia",
       "content": [
@@ -743,21 +983,46 @@
           "bold": true
         },
         {
-          "text": " uses very high frequency, which does not stop the heart. Burns happen when current leaves through a small point: a poorly stuck return plate or an ECG dot. Put the plate on dry, muscular skin near the operation, away from a pacemaker and metal implants. "
+          "text": " passes current through the patient on purpose. It uses very high frequency, which makes heat but does not stop the heart. In "
         },
         {
-          "text": "Bipolar",
+          "text": "monopolar",
           "bold": true
         },
         {
-          "text": " diathermy needs no plate and suits patients with a pacemaker."
+          "text": " diathermy the current enters at the small tip, where it burns, and leaves through a large sticky "
+        },
+        {
+          "text": "return plate",
+          "bold": true
+        },
+        {
+          "text": ", where it is spread so wide that the skin stays cool. Burns happen when it leaves through a small point instead: a poorly stuck plate or an ECG dot. Put the plate on dry, muscular skin near the operation, away from a pacemaker and metal implants. In "
+        },
+        {
+          "text": "bipolar",
+          "bold": true
+        },
+        {
+          "text": " diathermy the current runs only between the two tips of a forceps. It needs no plate and suits patients with a pacemaker."
         }
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-th-shockq",
-      "questionId": "q-th-shockq"
+      "type": "pearl",
+      "id": "b-th-plate",
+      "content": [
+        {
+          "text": "Check three things about the plate yourself: the whole of it is "
+        },
+        {
+          "text": "stuck down",
+          "bold": true
+        },
+        {
+          "text": " with no lifted edge, the skin under it is dry and free of hair, scar and bone, and it is still stuck after the patient has been turned."
+        }
+      ]
     },
     {
       "type": "question",
@@ -776,7 +1041,7 @@
       "id": "b-th-vent",
       "content": [
         {
-          "text": "Clean air comes in at the ceiling and flows out at the floor. The Indian accreditation guide (NABH, 2018) asks for at least "
+          "text": "The air of the theatre is part of infection control. Clean air comes in at the ceiling, flows down over the patient and out at the floor, and a small extra pressure keeps corridor air out: each open door spoils it. The Indian accreditation guide (NABH, 2018) asks for at least "
         },
         {
           "text": "20 air changes an hour, 4 of them fresh air",
@@ -804,14 +1069,24 @@
           "bold": true
         },
         {
-          "text": ". At 2 metres from the source you get a quarter of the dose at 1 metre. Step back; wear lead, a thyroid collar and a badge. Staff limit in India: 20 mSv a year averaged over five years, and never over 30 in one year. In the MRI room the magnet is "
+          "text": ". At 2 metres from the source you get a quarter of the dose at 1 metre, so two steps back protect you more than anything else. Most of your dose is scattered from the patient's body. Wear lead, a thyroid collar and a badge. Staff limit in India: 20 mSv a year averaged over five years, and never over 30 in one year."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-th-mri",
+      "title": "The magnet is always on",
+      "content": [
+        {
+          "text": "An MRI scanner pulls iron and steel at all times, even at night with no patient. A steel oxygen cylinder flies into it like a shell. "
         },
         {
-          "text": "always on",
+          "text": "No steel cylinder, laryngoscope battery, scissors or stethoscope goes in",
           "bold": true
         },
         {
-          "text": ": no steel cylinder, laryngoscope battery or stethoscope goes in."
+          "text": ", and nobody enters without the metal check, not even to help in an arrest. Bring the patient out to resuscitate."
         }
       ]
     },
@@ -836,7 +1111,7 @@
         },
         {
           "id": "p-read-the-label",
-          "text": "Read the label, not the colour."
+          "text": "Read the label, not the colour. Pins go in without force."
         },
         {
           "id": "p-fire-oxidiser-ignition",
@@ -853,6 +1128,10 @@
         {
           "id": "p-about-100-ma",
           "text": "About 100 mA through the skin or 0.1 mA at the heart can cause fibrillation."
+        },
+        {
+          "id": "p-the-whole-return",
+          "text": "The whole return plate stuck on dry muscle. The magnet is always on."
         }
       ]
     }
@@ -964,59 +1243,6 @@
       ]
     },
     {
-      "id": "q-th-fireq",
-      "stem": "During a tracheostomy the surgeon opens the trachea with diathermy, with 100% oxygen running. There is a pop and flame in the wound. What are the first actions?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Turn oxygen up to protect the brain"
-        },
-        {
-          "key": "B",
-          "text": "Fetch the extinguisher from the corridor"
-        },
-        {
-          "key": "C",
-          "text": "Stop the gas flow, pull out the burning tube, pour in saline"
-        },
-        {
-          "key": "D",
-          "text": "Leave the tube, so the airway is not lost"
-        }
-      ],
-      "correct": "C",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "Fear of hypoxia is natural.",
-          "B": "It is how you fight fires.",
-          "D": "A lost airway is frightening."
-        },
-        "whyRight": "Prevention is simple: open the trachea with a scalpel, not diathermy, and bring oxygen down first.",
-        "memoryCues": [
-          "Gas off, tube out, water in."
-        ],
-        "allOptions": {
-          "A": "It feeds the fire.",
-          "B": "In the airway it takes too long and does harm.",
-          "C": "Correct: it removes oxidiser and fuel and cools the tissue.",
-          "D": "A burning tube is a blowtorch in the lungs."
-        },
-        "references": [
-          {
-            "source": "ASA: operating room fires (2013)"
-          }
-        ]
-      },
-      "difficulty": "hard",
-      "tags": [
-        "airway-fire"
-      ],
-      "teaches": [
-        "b-th-airfire",
-        "b-th-tri"
-      ]
-    },
-    {
       "id": "q-th-sedq",
       "stem": "An old man is having a skin cancer cut from his cheek under sedation. He gets oxygen at 6 L/min by face mask under the drapes, and the surgeon asks for diathermy. Saturation is 98%. What is the best plan?",
       "options": [
@@ -1069,6 +1295,59 @@
       ],
       "teaches": [
         "b-th-prevent",
+        "b-th-tri"
+      ]
+    },
+    {
+      "id": "q-th-fireq",
+      "stem": "During a tracheostomy the surgeon opens the trachea with diathermy, with 100% oxygen running. There is a pop and flame in the wound. What are the first actions?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Turn oxygen up to protect the brain"
+        },
+        {
+          "key": "B",
+          "text": "Fetch the extinguisher from the corridor"
+        },
+        {
+          "key": "C",
+          "text": "Stop the gas flow, pull out the burning tube, pour in saline"
+        },
+        {
+          "key": "D",
+          "text": "Leave the tube, so the airway is not lost"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fear of hypoxia is natural.",
+          "B": "It is how you fight fires.",
+          "D": "A lost airway is frightening."
+        },
+        "whyRight": "Prevention is simple: open the trachea with a scalpel, not diathermy, and bring oxygen down first.",
+        "memoryCues": [
+          "Gas off, tube out, water in."
+        ],
+        "allOptions": {
+          "A": "It feeds the fire.",
+          "B": "In the airway it takes too long and does harm.",
+          "C": "Correct: it removes oxidiser and fuel and cools the tissue.",
+          "D": "A burning tube is a blowtorch in the lungs."
+        },
+        "references": [
+          {
+            "source": "ASA: operating room fires (2013)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "airway-fire"
+      ],
+      "teaches": [
+        "b-th-airfire",
         "b-th-tri"
       ]
     },
@@ -1261,6 +1540,13 @@
       "front": "Diathermy suited to a patient with a pacemaker?",
       "back": "Bipolar.",
       "sourceBlockId": "b-th-dia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cardiac-arrest-in",
+      "front": "Cardiac arrest in the MRI room: first move?",
+      "back": "Bring the patient out of the room, then resuscitate.",
+      "sourceBlockId": "b-th-mri",
       "kind": "manual"
     }
   ]

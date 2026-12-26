@@ -6,23 +6,23 @@
     "title": "Anaesthesia for brain and spine surgery",
     "chapter": 27,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 24
+        "minutes": 44
       },
       {
         "segment": "practice",
-        "minutes": 20
+        "minutes": 37
       },
       {
         "segment": "pg",
-        "minutes": 22
+        "minutes": 42
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 28
       }
     ],
     "aliases": [
@@ -54,8 +54,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T07:30:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:29:00+05:30"
   },
   "warmup": [
     "q-ns-vaeq",
@@ -71,10 +70,15 @@
     },
     {
       "type": "text",
+      "id": "b-ns-start",
+      "content": "A brain operation is a normal anaesthetic with three extra demands: the brain must be slack so that the surgeon can work, the blood pressure must never dip, and the patient must wake fast enough to be examined. You will meet these patients on planned tumour lists and, more often, as head injuries at night. After this note you should be able to plan a craniotomy, recognise air embolism, and hold the right pressure in a bleed, a stroke and a cord injury."
+    },
+    {
+      "type": "text",
       "id": "b-ns-goals-lead",
       "content": [
         {
-          "text": "Four aims:",
+          "text": "Four aims, and what each one asks of you:",
           "bold": true
         }
       ]
@@ -95,17 +99,17 @@
               "bold": true
             },
             {
-              "text": " for the surgeon"
+              "text": " for the surgeon: normal carbon dioxide, head up, free neck veins, propofol rather than a deep vapour"
             }
           ]
         },
         {
           "id": "i-perfusion-pressure-never",
-          "text": "Perfusion pressure never low"
+          "text": "Perfusion pressure never low: a retracted or injured brain has lost its own defence against low pressure"
         },
         {
           "id": "i-no-cough-no",
-          "text": "No cough, no strain, no surge of pressure"
+          "text": "No cough, no strain, no surge of pressure: each of them swells the brain or bursts a vessel"
         },
         {
           "id": "i-a-patient-awake",
@@ -118,9 +122,62 @@
               "bold": true
             },
             {
-              "text": ", for an examination"
+              "text": ", because the examination is the first and best test for a clot"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ns-gcs",
+      "caption": "The Glasgow Coma Scale: add the best answer in each row (3 to 15)",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "Scores",
+        "How to test"
+      ],
+      "rows": [
+        {
+          "id": "r-eyes-1-to",
+          "cells": [
+            "Eyes, 1 to 4",
+            "4 open by themselves, 3 to voice, 2 to pain, 1 not at all",
+            "Speak first, then press on a fingernail"
+          ]
+        },
+        {
+          "id": "r-voice-1-to",
+          "cells": [
+            "Voice, 1 to 5",
+            "5 knows person, place and time, 4 confused, 3 single words, 2 sounds only, 1 none",
+            "Write \"T\" if there is a tube"
+          ]
+        },
+        {
+          "id": "r-movement-1-to",
+          "cells": [
+            "Movement, 1 to 6",
+            "6 obeys, 5 reaches to the pain, 4 pulls away, 3 bends abnormally, 2 stretches out, 1 none",
+            "Use the best limb, and press above the eye socket or on the shoulder muscle. This part predicts most"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ns-gcstip",
+      "content": [
+        {
+          "text": "Write the three parts, not only the sum: \"E2 V2 M5\" tells the next doctor much more than \"9\". Do it with the pupils "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " you give any drug, or nobody will ever know what the brain could do."
         }
       ]
     },
@@ -129,7 +186,7 @@
       "id": "b-ns-plan-lead",
       "content": [
         {
-          "text": "Plan:",
+          "text": "Plan for a craniotomy:",
           "bold": true
         }
       ]
@@ -141,52 +198,95 @@
       "items": [
         {
           "id": "i-note-the-score",
-          "text": "Note the score, pupils and weakness before you start. No heavy premedication if skull pressure is high"
+          "text": "Note the score, pupils and weakness before you start. No heavy premedication if skull pressure is high, because a sleepy patient retains carbon dioxide"
         },
         {
-          "id": "i-arterial-line-for",
-          "text": "Arterial line for most, level with the ear. Two big drips; the head will be out of reach"
+          "id": "i-put-in-an",
+          "text": "Put in an arterial line for most, with the transducer level with the ear. Put in two large drips now: once the drapes are on, the head and arms are out of reach"
         },
         {
-          "id": "i-induction-propofol-opioid",
+          "id": "i-induce-with-propofol",
+          "text": "Induce with propofol, an opioid and full relaxation. The gentle induction for a tight skull is in the note \"Brain blood flow, skull pressure and what our drugs do to them\""
+        },
+        {
+          "id": "i-blunt-the-pins",
           "text": [
             {
-              "text": "Induction: propofol, opioid, full relaxation. "
-            },
-            {
-              "text": "Blunt the pins",
+              "text": "Blunt the pins.",
               "bold": true
             },
             {
-              "text": " of the head holder: scalp block, or extra propofol or remifentanil"
+              "text": " The head holder drives three steel points into the skull, and pressure can leap within seconds. Give a scalp block beforehand, or extra propofol or remifentanil just before"
             }
           ]
         },
         {
-          "id": "i-tape-eyes-two",
-          "text": "Tape eyes; two fingers between chin and breastbone; no tight tie on the neck"
+          "id": "i-position-tape-the",
+          "text": "Position: tape the eyes, leave two fingers between chin and breastbone, and put no tight tie on the neck. A bent neck blocks the veins and swells the brain and tongue"
         },
         {
-          "id": "i-propofol-or-a",
+          "id": "i-maintain-with-propofol",
           "text": [
             {
-              "text": "Propofol, or a volatile under 1 MAC, with remifentanil; carbon dioxide "
+              "text": "Maintain with propofol, or a volatile agent under 1 MAC, together with remifentanil. Keep carbon dioxide at "
             },
             {
-              "text": "35 to 38",
+              "text": "35 to 38 mmHg",
               "bold": true
             }
           ]
         },
         {
-          "id": "i-isotonic-fluid-no",
-          "text": "Isotonic fluid. No glucose, no hypotonic drips"
+          "id": "i-give-isotonic-fluid",
+          "text": "Give isotonic fluid. No glucose and no hypotonic drips, because free water goes into the brain"
         },
         {
-          "id": "i-dexamethasone-for-tumours",
-          "text": "Dexamethasone for tumours, never for a head injury; mannitol 0.25 to 1 g/kg if asked for. Ask about an anti-epileptic dose: they are not needed for everyone"
+          "id": "i-dexamethasone-is-for",
+          "text": "Dexamethasone is for tumours, never for a head injury. Give mannitol 0.25 to 1 g/kg if asked for. Ask about an anti-epileptic dose: it is not needed for everyone"
+        },
+        {
+          "id": "i-before-the-end",
+          "text": "Before the end: tell the surgeon the pressure, give paracetamol and an antiemetic, and plan the waking"
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-ns-scalp",
+      "content": [
+        {
+          "text": "The scalp block",
+          "bold": true
+        },
+        {
+          "text": " numbs six nerves on each side: supraorbital and supratrochlear above the eyebrow, zygomaticotemporal at the temple, auriculotemporal in front of the ear, and the lesser and greater occipital nerves behind. It is given just under the skin, one side after the other. The scalp is full of vessels, so aspirate, add up the total dose for both sides, and stay under the limit for the drug. Before the auriculotemporal nerve is injected, feel for the superficial temporal artery beside it."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ns-pinfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "23b287e45904820b9571638fe847a5df87b6e5456fd2d8cc63e775a35f57f22f",
+        "width": 709,
+        "height": 390
+      },
+      "alt": "Two head CT slices. The left one has an arrow on a bright band between skull and brain, with the dark ventricle pushed to the other side. The right one, set for bone, has an arrow and a dotted circle around a small break in the skull at the same place.",
+      "caption": "The head holder can do harm. After an operation in pins, this scan shows a large extradural clot (A, arrow), and the bone view shows a small fracture where a pin had been (B, arrow). The ventricles are pushed to the opposite side. A patient who does not wake after head pins needs a CT, even when the wound looks perfect.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Extradural haematoma from a head pin fracture (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11259508/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Clin Case Rep 2024;12(7):e9210, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "pearl",
@@ -200,7 +300,7 @@
           "bold": true
         },
         {
-          "text": ", not to \"wait and see\". First check: relaxant, opioid, carbon dioxide, sugar, sodium, temperature, fit."
+          "text": ", not to \"wait and see\". On the way, check: leftover relaxant, opioid, carbon dioxide, sugar, sodium, temperature, and a silent fit."
         }
       ]
     },
@@ -209,14 +309,18 @@
       "id": "b-ns-bpwake",
       "content": [
         {
-          "text": "A surge on waking bleeds into the wound. Keep systolic pressure under about "
+          "text": "How to wake the patient.",
+          "bold": true
+        },
+        {
+          "text": " A surge of pressure bleeds into the wound. Keep systolic pressure under about "
         },
         {
           "text": "140 to 160 mmHg",
           "bold": true
         },
         {
-          "text": " with labetalol, esmolol or nicardipine; remove the tube without coughing under a trace of remifentanil, or lignocaine."
+          "text": " with labetalol, esmolol or nicardipine. Suck out the mouth while the patient is still deep, change to 100% oxygen, and remove the tube without coughing under a trace of remifentanil, or after lignocaine. Then ask for four things: open your eyes, tell me your name, squeeze my hands, lift your legs. Write down the time."
         }
       ]
     },
@@ -241,54 +345,93 @@
           "bold": true
         },
         {
-          "text": ": the wound lies above the heart, veins in bone and dura are held open, and air is drawn in. Risk is highest in the sitting position. A hole between the atria (about a quarter of people) lets air cross to the brain: look with echo first and avoid sitting if it is there."
+          "text": " means that air is sucked into an open vein. It happens when the wound lies above the heart: pressure in the vein is then below that of the room, and veins in bone and in the dura are held open and cannot collapse. The air travels to the right heart and blocks the lung vessels, so blood reaches the lungs less and carbon dioxide cannot get out. That is why the first sign in every theatre is a "
+        },
+        {
+          "text": "falling end-tidal carbon dioxide",
+          "bold": true
+        },
+        {
+          "text": ". Risk is highest in the sitting position, but any head-up craniotomy can do it. A hole between the atria (about a quarter of people) lets air cross to the brain or heart: look with echo first, and avoid sitting if it is there."
         }
       ]
     },
     {
+      "type": "image",
+      "id": "b-ns-vaefig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "26e21912d6da4346d7c5a587db82307c8a3f20726a4a9eab30d0329054fb5a86",
+        "width": 770,
+        "height": 482
+      },
+      "alt": "An electronic anaesthesia record. A ring and a curved arrow mark end-tidal carbon dioxide values of 28, 19 and 11 mmHg in successive columns. Below, the blood pressure lines fall steeply, and a second ring marks a pressure of 78 over 58.",
+      "caption": [
+        {
+          "text": "Air embolism on a real chart, five minutes after the skull was opened for a head injury. The patient was "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " sitting. End-tidal carbon dioxide falls first, 28, then 19, then 11 (ring). The blood pressure follows (straight arrow). The heart stopped about three minutes after the first drop. This is the time you have, so act on the carbon dioxide and do not wait for the pressure."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Anaesthesia record during intraoperative air embolism (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5373014/",
+        "licence": "cc-by-4.0",
+        "credit": "Chart: Diagnostics (Basel) 2017;7(1):5, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "An electronic anaesthesia record. A ring and a curved arrow mark end-tidal carbon dioxide values of 28, 19 and 11 mmHg in successive columns. Below, the blood pressure lines fall steeply, and a second ring marks a pressure of 78 over 58."
+    },
+    {
       "type": "table",
       "id": "b-ns-vaesens",
-      "caption": "How early each monitor sees it",
+      "caption": "How early each monitor sees the air",
       "rowHeaders": true,
       "columns": [
         "Monitor",
-        "Order"
+        "When it changes"
       ],
       "rows": [
         {
-          "id": "r-oesophageal-echo",
+          "id": "r-oesophageal-echo-a",
           "cells": [
-            "Oesophageal echo",
-            "First: the most sensitive"
+            "Oesophageal echo (a probe behind the heart)",
+            "First. It is the most sensitive, but it needs a trained eye"
           ]
         },
         {
-          "id": "r-chest-wall-doppler",
+          "id": "r-doppler-probe-on",
           "cells": [
             [
               {
-                "text": "Chest wall "
-              },
-              {
                 "text": "Doppler",
                 "bold": true
+              },
+              {
+                "text": " probe on the chest wall"
               }
             ],
-            "Close second; mill-wheel sound"
+            "Close second. The steady swish turns into a rough roar; a loud churning \"mill-wheel\" sound means a lot of air"
           ]
         },
         {
           "id": "r-end-tidal-carbon",
           "cells": [
-            "End-tidal carbon dioxide drops; end-tidal nitrogen appears",
-            "Middle: in every theatre"
+            "End-tidal carbon dioxide drops, or end-tidal nitrogen appears",
+            "In the middle. Carbon dioxide is the one that every theatre has"
           ]
         },
         {
           "id": "r-pressure-drops-pulse",
           "cells": [
-            "Pressure drops, pulse up, saturation falls",
-            "Late"
+            "Pressure drops, pulse rises, saturation falls",
+            "Late, when much air has already gone in"
           ]
         }
       ]
@@ -298,7 +441,7 @@
       "id": "b-ns-vaedo-lead",
       "content": [
         {
-          "text": "What to do:",
+          "text": "What to do, in this order and aloud:",
           "bold": true
         }
       ]
@@ -319,13 +462,13 @@
               "bold": true
             },
             {
-              "text": ", wax the bone, cover"
+              "text": " with saline, wax the bone, cover the wound. This closes the door"
             }
           ]
         },
         {
-          "id": "i-100-oxygen-stop",
-          "text": "100% oxygen; stop nitrous oxide"
+          "id": "i-give-100-oxygen",
+          "text": "Give 100% oxygen and stop nitrous oxide, which makes each bubble grow"
         },
         {
           "id": "i-get-the-wound",
@@ -351,17 +494,17 @@
           "text": "Draw air from the central line if its tip is at the atrium. Do not lose time putting one in"
         },
         {
-          "id": "i-fluid-and-vasopressor",
+          "id": "i-give-fluid-and",
           "text": [
             {
-              "text": "Fluid and vasopressor. "
+              "text": "Give fluid and a vasopressor. Start "
             },
             {
-              "text": "Chest compressions",
+              "text": "chest compressions",
               "bold": true
             },
             {
-              "text": " if he collapses: they also break up the air lock. Left side down only if surgery allows"
+              "text": " if the patient collapses: they also break up the air lock. Turn left side down only if surgery allows"
             }
           ]
         }
@@ -370,12 +513,65 @@
     {
       "type": "pearl",
       "id": "b-ns-pf",
-      "content": "Surgery near the brainstem gives sudden slow pulse or pressure surges: tell the surgeon, and he stops. Afterwards ask: does he swallow, cough, breathe evenly? If not, leave the tube in. After sitting surgery air trapped in the skull can cause a late, silent drowsiness; nitrous oxide makes it worse."
+      "content": [
+        {
+          "text": "Surgery near the brainstem",
+          "bold": true
+        },
+        {
+          "text": " gives sudden slow pulse or pressure surges. Tell the surgeon, who stops, and the pulse usually returns without a drug. Afterwards ask: does the patient swallow, cough and breathe evenly? If not, leave the tube in, because the nerves of the throat run beside the wound."
+        }
+      ]
     },
     {
       "type": "question",
       "id": "b-q-ns-vaeq",
       "questionId": "q-ns-vaeq"
+    },
+    {
+      "type": "text",
+      "id": "b-ns-pneumo",
+      "content": [
+        {
+          "text": "Air trapped in the skull (pneumocephalus).",
+          "bold": true
+        },
+        {
+          "text": " After sitting surgery the brain sinks and air takes its place. A little is normal. If it is under pressure the patient wakes slowly or becomes silent and drowsy hours later, with no bleeding to explain it. Nitrous oxide makes it worse. The treatment is 100% oxygen, lying flat and a call to the surgeon, who may let the air out through a small hole."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ns-sitfig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "50f1b954d2eefeef1ff96f3275c5751863498154085cb3d239f8b80e8c3e7010",
+        "width": 649,
+        "height": 402
+      },
+      "alt": "Three parts. A drawing of a patient half sitting in a head holder with the legs raised. A side view of the head with a syringe letting out air from the space in front of the brain. A brain CT in which black air over both frontal lobes leaves two peaks of brain between them.",
+      "caption": [
+        {
+          "text": "The half-sitting position and its late problem. (a) The head is above the heart, and the legs are raised to keep the vein pressure up. (b) Trapped air under pressure is let out through a small hole. (c) On CT the black air pushes the frontal lobes down into two peaks, the "
+        },
+        {
+          "text": "Mount Fuji sign",
+          "bold": true
+        },
+        {
+          "text": " (arrow). In a drowsy patient this picture means air under tension."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Semi-sitting position and tension pneumocephalus (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7550361/",
+        "licence": "cc-by-4.0",
+        "credit": "Figure: Acta Neurochir (Wien) 2020;162(11):2629-36, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Three parts. A drawing of a patient half sitting in a head holder with the legs raised. A side view of the head with a syringe letting out air from the space in front of the brain. A brain CT in which black air over both frontal lobes leaves two peaks of brain between them."
     },
     {
       "type": "heading",
@@ -389,11 +585,11 @@
       "id": "b-ns-sah",
       "content": [
         {
-          "text": "Subarachnoid haemorrhage.",
+          "text": "Subarachnoid haemorrhage",
           "bold": true
         },
         {
-          "text": " Two dangers: "
+          "text": " is bleeding on the surface of the brain, mostly from a burst aneurysm (a weak bulge on an artery). The story is a sudden, worst-ever headache, often with vomiting or a brief faint. There are two dangers: "
         },
         {
           "text": "bleeding again",
@@ -407,7 +603,51 @@
           "bold": true
         },
         {
-          "text": " from spasm (day 4 to 14). Before the aneurysm is closed, avoid surges, falls and swings. The 2023 American guideline names "
+          "text": " from spasm of the arteries (day 4 to 14). They pull in opposite directions. Before the aneurysm is closed, a pressure surge can burst it; afterwards, a low pressure starves the brain."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ns-sahfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "d1a6dd89a7dc70901508ccaec7bcdc24324393f030d70fa92725c736a6f89c5b",
+        "width": 750,
+        "height": 559
+      },
+      "alt": "Axial head CT without contrast. A pale star-shaped area lies in the centre around the brainstem, with a pale streak running to one side. The two temporal horns of the ventricles are visible as dark crescents.",
+      "caption": [
+        {
+          "text": "Subarachnoid blood on a plain CT. Around the brainstem you expect black spinal fluid. Here it is "
+        },
+        {
+          "text": "white, in the shape of a star",
+          "bold": true
+        },
+        {
+          "text": ": fresh blood in the basal cisterns. The dark crescents on each side are the temporal horns of the ventricles. They are normally hardly visible, so hydrocephalus is starting and a drain may be needed."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "CT: subarachnoid blood in the basal cisterns (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13020767/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Cureus 2026;18(2):e104188, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-ns-sahbp",
+      "content": [
+        {
+          "text": "What to do about the pressure and the spasm.",
+          "bold": true
+        },
+        {
+          "text": " Before the aneurysm is closed, avoid surges, falls and swings. The 2023 American guideline names "
         },
         {
           "text": "no target number",
@@ -421,7 +661,7 @@
           "bold": true
         },
         {
-          "text": ", never the capsule contents into a vein. If it drops the pressure, halve the dose and give it every 2 hours rather than stop. Close the aneurysm within 24 hours if you can."
+          "text": ", never the capsule contents into a vein. It improves recovery, probably by protecting the brain rather than by opening the arteries. If it drops the pressure, halve the dose and give it every 2 hours rather than stop. Close the aneurysm within 24 hours if you can, with a clip at open surgery or with coils through an artery."
         }
       ]
     },
@@ -441,12 +681,28 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-ecg-changes-raised",
-          "text": "ECG changes, raised troponin, a stunned heart (often recovers)"
+          "id": "i-heart-the-burst",
+          "text": [
+            {
+              "text": "Heart",
+              "bold": true
+            },
+            {
+              "text": ": the burst of adrenaline causes ECG changes, a raised troponin and a stunned heart, which often recovers. Do an echo before you blame the arteries"
+            }
+          ]
         },
         {
-          "id": "i-water-in-the",
-          "text": "Water in the lungs"
+          "id": "i-lungs-pulmonary-oedema",
+          "text": [
+            {
+              "text": "Lungs",
+              "bold": true
+            },
+            {
+              "text": ": pulmonary oedema (fluid in the lungs), from the same burst or from the weak heart"
+            }
+          ]
         },
         {
           "id": "i-low-sodium-from",
@@ -456,7 +712,7 @@
               "bold": true
             },
             {
-              "text": ": from salt wasting or from SIADH. Do not restrict water in these patients: it brings ischaemia. Aim for a "
+              "text": ": from salt wasting or from too much antidiuretic hormone (SIADH). Do not restrict water in these patients: it brings ischaemia. Aim for a "
             },
             {
               "text": "normal",
@@ -468,8 +724,16 @@
           ]
         },
         {
-          "id": "i-water-on-the",
-          "text": "Water on the brain (hydrocephalus): drowsy, needs a drain. Do not drop skull pressure suddenly before the aneurysm is closed"
+          "id": "i-hydrocephalus-blood-blocks",
+          "text": [
+            {
+              "text": "Hydrocephalus",
+              "bold": true
+            },
+            {
+              "text": ": blood blocks the outflow of spinal fluid, the patient becomes drowsy and needs a drain. Do not drop skull pressure suddenly before the aneurysm is closed, as that takes away the support around it"
+            }
+          ]
         },
         {
           "id": "i-late-ischaemia-new",
@@ -479,7 +743,7 @@
               "bold": true
             },
             {
-              "text": ", new weakness or drowsiness after day 4: once the aneurysm is closed and volume is normal, raise the pressure and see if he improves"
+              "text": ": new weakness or drowsiness after day 4. Once the aneurysm is closed and volume is normal, raise the pressure and see if the patient improves"
             }
           ]
         }
@@ -491,14 +755,14 @@
       "title": "It bursts while the surgeon is working",
       "content": [
         {
-          "text": "Say \"bleeding?\" aloud. 100% oxygen, blood in the room, volume. A short time of "
+          "text": "Say \"bleeding?\" aloud. Give 100% oxygen, call for blood and give volume. A short time of "
         },
         {
           "text": "low pressure",
           "bold": true
         },
         {
-          "text": " (mean about 50) or a clip on the feeding artery lets him see. "
+          "text": " (mean about 50) or a clip on the feeding artery lets the surgeon see. "
         },
         {
           "text": "Adenosine",
@@ -512,7 +776,7 @@
           "bold": true
         },
         {
-          "text": " pressure to help the side channels. In coiling: reverse heparin at once with protamine, about 1 mg for each 100 units still active."
+          "text": " the pressure to help the side channels. In coiling, reverse heparin at once with protamine, about 1 mg for each 100 units still active."
         }
       ]
     },
@@ -521,11 +785,11 @@
       "id": "b-ns-evt",
       "content": [
         {
-          "text": "Clot removal in stroke",
+          "text": "Clot removal in stroke (thrombectomy)",
           "bold": true
         },
         {
-          "text": ": every minute counts, so no line may delay the puncture. General anaesthesia and sedation give similar results if pressure is held. Keep systolic pressure "
+          "text": ": a catheter pulls the clot out of a large brain artery. Brain dies every minute, so no line may delay the puncture. General anaesthesia and sedation give similar results if pressure is held. The brain beyond the clot lives on small side channels, whose flow follows pressure, so keep systolic pressure at "
         },
         {
           "text": "140 to 180 mmHg",
@@ -539,14 +803,14 @@
           "bold": true
         },
         {
-          "text": ". The 2026 American guideline says that pushing systolic pressure "
+          "text": ", because the reopened vessels are fragile. The 2026 American guideline says that pushing systolic pressure "
         },
         {
           "text": "under 140",
           "bold": true
         },
         {
-          "text": " after a successful opening is harmful. If alteplase or tenecteplase was given, the same 180/105 limit holds for 24 hours."
+          "text": " after a successful opening is harmful. If a clot-dissolving drug (alteplase or tenecteplase) was given, the same 180/105 limit holds for 24 hours."
         }
       ]
     },
@@ -564,8 +828,13 @@
       "type": "heading",
       "id": "h-ns-other",
       "level": 1,
-      "text": "Awake, pituitary, spine",
-      "minutes": 6
+      "text": "Awake, pituitary, spine and head injury",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ns-otherwhy",
+      "content": "Three ideas link this section: the awake patient as his own monitor, the salt disorders that follow brain surgery, and the injured cord, which needs pressure as much as the brain does."
     },
     {
       "type": "text",
@@ -576,14 +845,14 @@
           "bold": true
         },
         {
-          "text": " maps speech and movement. Scalp block, dexmedetomidine or light propofol and remifentanil, no benzodiazepine. "
+          "text": " is used when a tumour lies beside the areas for speech or movement: the surgeon touches the brain with a small current while the patient talks. Give a scalp block, dexmedetomidine or light propofol and remifentanil, and no benzodiazepine, which blurs the testing. Choose a calm patient, meet him the day before, and make the position comfortable. "
         },
         {
           "text": "Fit during mapping",
           "bold": true
         },
         {
-          "text": ": ice-cold saline on the brain first, then a small dose of propofol if it goes on; watch the airway."
+          "text": ": the surgeon stops the current and pours ice-cold saline on the brain first, then you give a small dose of propofol if it goes on. Watch the airway."
         }
       ],
       "segments": [
@@ -601,14 +870,14 @@
           "bold": true
         },
         {
-          "text": " through the nose. In acromegaly expect a big tongue, a difficult mask and sleep apnoea. In Cushing's disease thin skin, sugar, hypertension. Give hydrocortisone if the axis is low. A throat pack is counted; no positive pressure by mask afterwards. Large volumes of dilute urine with sodium "
+          "text": " goes through the nose. In acromegaly (too much growth hormone) expect a big tongue and jaw, a difficult mask and sleep apnoea. In Cushing's disease (too much cortisol) expect thin skin, high sugar and hypertension. Give hydrocortisone if the patient makes too little cortisol. A throat pack is counted. Give no positive pressure by mask afterwards, because it can blow air and germs through the hole into the skull. Large volumes of dilute urine with sodium "
         },
         {
           "text": "over 145",
           "bold": true
         },
         {
-          "text": ": diabetes insipidus."
+          "text": " mean diabetes insipidus: the hormone that holds water back is missing."
         }
       ],
       "segments": [
@@ -620,7 +889,7 @@
     {
       "type": "table",
       "id": "b-ns-sodium",
-      "caption": "Sodium after brain surgery",
+      "caption": "Sodium after brain surgery: look at urine and volume, not only at the number",
       "rowHeaders": true,
       "columns": [
         "Point",
@@ -629,6 +898,15 @@
         "Salt wasting"
       ],
       "rows": [
+        {
+          "id": "r-what-is-wrong",
+          "cells": [
+            "What is wrong",
+            "Too little antidiuretic hormone, so water is lost",
+            "Too much of it, so water is kept",
+            "The kidney loses salt, and water follows"
+          ]
+        },
         {
           "id": "r-serum-sodium",
           "cells": [
@@ -647,9 +925,9 @@
           "id": "r-urine",
           "cells": [
             "Urine",
-            "Large, dilute",
-            "Small, concentrated",
-            "Large, salty"
+            "Large volumes, dilute",
+            "Small volume, concentrated",
+            "Large volumes, salty"
           ]
         },
         {
@@ -662,19 +940,22 @@
               {
                 "text": "Low",
                 "bold": true
+              },
+              {
+                "text": ": fast pulse, flat neck veins"
               }
             ]
           ]
         },
         {
-          "id": "r-treat",
+          "id": "r-treatment",
           "cells": [
-            "Treat",
-            "Water, desmopressin",
+            "Treatment",
+            "Water, and desmopressin",
             "Restrict water",
             [
               {
-                "text": "Salt and volume",
+                "text": "Give salt and volume",
                 "bold": true
               }
             ]
@@ -685,40 +966,40 @@
     {
       "type": "table",
       "id": "b-ns-spine",
-      "caption": "Cord injury: early and late",
+      "caption": "Spinal cord injury: early and late",
       "rowHeaders": true,
       "columns": [
         "Time",
         "Problem",
-        "Do"
+        "What to do"
       ],
       "rows": [
         {
-          "id": "r-first-days-above",
+          "id": "r-first-days-injury",
           "cells": [
-            "First days, above T6",
+            "First days, injury above T6",
             [
               {
-                "text": "Low pressure, "
+                "text": "Low pressure with a "
               },
               {
                 "text": "slow pulse",
                 "bold": true
               },
               {
-                "text": " (neurogenic shock)"
+                "text": " (neurogenic shock): the sympathetic nerves are cut off, vessels open and the vagus acts alone"
               }
             ],
             [
               {
-                "text": "Noradrenaline, atropine; mean pressure at least "
+                "text": "Noradrenaline, and atropine for the pulse. Mean pressure at least "
               },
               {
                 "text": "75 to 80",
                 "bold": true
               },
               {
-                "text": ", not pushed above 90 to 95, for 3 to 7 days"
+                "text": ", not pushed above 90 to 95, for 3 to 7 days. Look for bleeding first"
               }
             ]
           ]
@@ -727,22 +1008,22 @@
           "id": "r-c3-to-c5",
           "cells": [
             "C3 to C5",
-            "The diaphragm fails",
-            "Early tube; hold the neck in line; videolaryngoscope"
+            "The phrenic nerve fails and the diaphragm stops",
+            "Intubate early, before exhaustion. Hold the neck in line and use a videolaryngoscope"
           ]
         },
         {
-          "id": "r-from-24-h",
+          "id": "r-from-24-hours",
           "cells": [
-            "From 24 h",
-            "Extra receptors spread over the muscle",
+            "From 24 hours",
+            "Extra receptors spread over the muscle, and suxamethonium then releases a flood of potassium",
             [
               {
                 "text": "No suxamethonium",
                 "bold": true
               },
               {
-                "text": ". Some texts allow 48 h; the safe rule is one day"
+                "text": ". Some texts allow 48 hours; the safe rule is one day"
               }
             ]
           ]
@@ -755,9 +1036,12 @@
               {
                 "text": "Autonomic dysreflexia",
                 "bold": true
+              },
+              {
+                "text": ": a storm of high pressure"
               }
             ],
-            "Next block"
+            "See the next block"
           ]
         }
       ]
@@ -773,14 +1057,81 @@
       "title": "A full bladder and a pressure of 230/120",
       "content": [
         {
-          "text": "Autonomic dysreflexia: a stimulus below the lesion sets off a storm; the head goes red and throbs, the pulse is slow. Sit him up, "
+          "text": "Autonomic dysreflexia",
+          "bold": true
+        },
+        {
+          "text": ": a stimulus below the lesion sets off a sympathetic storm, and the brain cannot send the signal to stop it. The head goes red and throbs, and the pulse is slow. Sit the patient up, "
         },
         {
           "text": "empty the bladder",
           "bold": true
         },
         {
-          "text": ", loosen everything, stop the surgeon, deepen the anaesthetic; then a short-acting drug such as nitroglycerine or nicardipine. A spinal prevents it, even though he feels nothing below."
+          "text": ", loosen everything, stop the surgeon and deepen the anaesthetic. Then give a short-acting drug such as nitroglycerine or nicardipine. A spinal prevents it, even though the patient feels nothing below."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ns-sciq",
+      "questionId": "q-ns-sciq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ns-adq",
+      "questionId": "q-ns-adq"
+    },
+    {
+      "type": "text",
+      "id": "b-ns-pronedo-lead",
+      "content": [
+        {
+          "text": "Turning a patient prone for spine surgery:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ns-pronedo",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-before-the-turn",
+          "text": "Before the turn: tube taped well, eyes taped, lines long enough. Disconnect what you can, but keep the carbon dioxide trace until the last moment"
+        },
+        {
+          "id": "i-you-hold-the",
+          "text": "You hold the head and the tube, and you give the count. Four or more people turn the patient in one movement, with the neck in line"
+        },
+        {
+          "id": "i-reconnect-look-for",
+          "text": "Reconnect, look for carbon dioxide, listen to both sides, and check the pressure at once"
+        },
+        {
+          "id": "i-belly-hanging-free",
+          "text": [
+            {
+              "text": "Belly hanging free",
+              "bold": true
+            },
+            {
+              "text": ": pressure on it fills the veins around the spine, which bleed, and pushes up the airway pressure"
+            }
+          ]
+        },
+        {
+          "id": "i-eyes-free-of",
+          "text": "Eyes free of all pressure, and checked again at regular times through the case. Head at or above heart level"
+        },
+        {
+          "id": "i-arms-bent-forwards",
+          "text": "Arms bent forwards at 90 degrees or less, elbows padded; breasts and genitals free"
+        },
+        {
+          "id": "i-know-where-a",
+          "text": "Know where a trolley stands, in case the patient must be turned back for an arrest"
         }
       ]
     },
@@ -789,26 +1140,75 @@
       "id": "b-ns-prone",
       "content": [
         {
-          "text": "Prone spine surgery: eyes free of pressure, head at or above heart level, belly hanging free. "
-        },
-        {
           "text": "Loss of sight",
           "bold": true
         },
         {
-          "text": " comes from long operations with big blood loss, not only from pressure on the eye. Agree on staged surgery for the longest cases. In big spine cases ask for tranexamic acid and cell salvage early."
+          "text": " after prone surgery comes from long operations with big blood loss, not only from pressure on the eye: the optic nerve swells and starves. Agree on staged surgery for the longest cases. In big spine cases ask for tranexamic acid and cell salvage early."
         }
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-ns-adq",
-      "questionId": "q-ns-adq"
+      "type": "algorithm",
+      "id": "b-ns-hi",
+      "title": "A head injury arrives",
+      "nodes": [
+        {
+          "id": "n-t",
+          "text": "Score 8 or less, or cannot guard the airway, or saturation low?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-p"
+            },
+            {
+              "label": "No",
+              "outcome": "Oxygen, look again every 15 minutes, CT by rule"
+            }
+          ]
+        },
+        {
+          "id": "n-p",
+          "text": "Tube by rapid sequence: neck held in line, full dose of relaxant, no drop in pressure. Systolic pressure under 110?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Find and stop the bleeding, give blood early, then CT"
+            },
+            {
+              "label": "No",
+              "to": "n-u"
+            }
+          ]
+        },
+        {
+          "id": "n-u",
+          "text": "One wide pupil, or falling score?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Coning: mannitol or 3% saline, brief over-ventilation, CT and theatre"
+            },
+            {
+              "label": "No",
+              "outcome": "CT within the hour; carbon dioxide 35 to 38"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "question",
-      "id": "b-q-ns-sciq",
-      "questionId": "q-ns-sciq"
+      "type": "text",
+      "id": "b-ns-second",
+      "content": [
+        {
+          "text": "Why the first hour counts.",
+          "bold": true
+        },
+        {
+          "text": " The blow itself cannot be undone. The second injury, from low pressure, low oxygen, high or very low carbon dioxide, fever and a growing clot, can be prevented, and most of it happens before theatre. So the anaesthetist's work in casualty is simple: oxygen in, pressure up, bleeding stopped, scan fast."
+        }
+      ]
     },
     {
       "type": "text",
@@ -836,53 +1236,9 @@
       ]
     },
     {
-      "type": "algorithm",
-      "id": "b-ns-hi",
-      "title": "Head injury arrives",
-      "nodes": [
-        {
-          "id": "n-t",
-          "text": "Score 8 or less, or cannot guard the airway, or saturation low?",
-          "branches": [
-            {
-              "label": "Yes",
-              "to": "n-p"
-            },
-            {
-              "label": "No",
-              "outcome": "Oxygen, watch every 15 minutes, CT by rule"
-            }
-          ]
-        },
-        {
-          "id": "n-p",
-          "text": "Tube by rapid sequence: neck held in line, full dose of relaxant, no drop in pressure. Systolic pressure under 110?",
-          "branches": [
-            {
-              "label": "Yes",
-              "outcome": "Find and stop the bleeding, blood early, then CT"
-            },
-            {
-              "label": "No",
-              "to": "n-u"
-            }
-          ]
-        },
-        {
-          "id": "n-u",
-          "text": "One wide pupil, or falling score?",
-          "branches": [
-            {
-              "label": "Yes",
-              "outcome": "Coning: mannitol or 3% saline, brief over-ventilation, CT and theatre"
-            },
-            {
-              "label": "No",
-              "outcome": "CT within the hour; carbon dioxide 35 to 38"
-            }
-          ]
-        }
-      ]
+      "type": "question",
+      "id": "b-q-ns-gcsq",
+      "questionId": "q-ns-gcsq"
     },
     {
       "type": "india",
@@ -910,15 +1266,15 @@
       "points": [
         {
           "id": "p-slack-brain-guarded",
-          "text": "Slack brain, guarded perfusion, smooth and fast waking."
+          "text": "Slack brain, guarded perfusion, smooth and fast waking. Score and pupils before any drug."
         },
         {
           "id": "p-slow-to-wake",
           "text": "Slow to wake after brain surgery: CT."
         },
         {
-          "id": "p-air-embolism-flood",
-          "text": "Air embolism: flood the wound first."
+          "id": "p-falling-carbon-dioxide",
+          "text": "Falling carbon dioxide with an open skull is air: flood the wound first."
         },
         {
           "id": "p-subarachnoid-haemorrhage-nimodipine",
@@ -1213,6 +1569,61 @@
       ]
     },
     {
+      "id": "q-ns-sciq",
+      "stem": "Five days after a complete C5 injury a man is tiring and needs a tube. Pressure is 88/50, pulse 48, potassium 4.3 mmol/L. Which plan is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Suxamethonium 1.5 mg/kg: potassium is normal"
+        },
+        {
+          "key": "B",
+          "text": "Wait until carbon dioxide passes 60 mmHg"
+        },
+        {
+          "key": "C",
+          "text": "Atropine and noradrenaline ready, rocuronium 1.2 mg/kg, neck held in line, videolaryngoscope"
+        },
+        {
+          "key": "D",
+          "text": "Awake tracheostomy as the first step"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is quick.",
+          "B": "He is still talking.",
+          "D": "It avoids moving the neck."
+        },
+        "whyRight": "Suction or the laryngoscope can stop his heart, because nothing opposes the vagus.",
+        "memoryCues": [
+          "Cord injury after a day: rocuronium, atropine ready."
+        ],
+        "allOptions": {
+          "A": "New receptors have spread; the potassium leap can stop his heart.",
+          "B": "He is failing already, and a rushed tube is the dangerous one.",
+          "C": "Correct: it guards the cord, the pulse and the potassium.",
+          "D": "It is a later choice for long ventilation, not the first."
+        },
+        "references": [
+          {
+            "source": "AO Spine and Praxis: acute spinal cord injury (2024)"
+          },
+          {
+            "source": "Product information: suxamethonium"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "spinal-cord"
+      ],
+      "teaches": [
+        "b-ns-spine"
+      ]
+    },
+    {
       "id": "q-ns-adq",
       "stem": "A man with a complete C6 lesion for two years has a stone crushed in the bladder. \"He feels nothing, so just monitor him.\" What is your plan?",
       "options": [
@@ -1266,58 +1677,56 @@
       ]
     },
     {
-      "id": "q-ns-sciq",
-      "stem": "Five days after a complete C5 injury a man is tiring and needs a tube. Pressure is 88/50, pulse 48, potassium 4.3 mmol/L. Which plan is right?",
+      "id": "q-ns-gcsq",
+      "stem": "A man of 30 fell from a scooter. He opens his eyes only when you press on his nail, makes sounds but no words, and pulls his hand away from the pain. Saturation is 97% on oxygen, pressure 128/76, pupils equal. The radiographer is waiting. What next?",
       "options": [
         {
           "key": "A",
-          "text": "Suxamethonium 1.5 mg/kg: potassium is normal"
+          "text": "Send him to CT now with an escort, as his saturation is good"
         },
         {
           "key": "B",
-          "text": "Wait until carbon dioxide passes 60 mmHg"
+          "text": "Score E2 V2 M4 = 8: write it down, intubate with the neck held in line, then CT"
         },
         {
           "key": "C",
-          "text": "Atropine and noradrenaline ready, rocuronium 1.2 mg/kg, neck held in line, videolaryngoscope"
+          "text": "Give midazolam so that he lies still"
         },
         {
           "key": "D",
-          "text": "Awake tracheostomy as the first step"
+          "text": "Give dexamethasone and wait for the surgeon"
         }
       ],
-      "correct": "C",
+      "correct": "B",
       "explanation": {
         "whyYourPickFeltRight": {
-          "A": "It is quick.",
-          "B": "He is still talking.",
-          "D": "It avoids moving the neck."
+          "A": "The scan is urgent.",
+          "C": "He will move in the scanner.",
+          "D": "Swelling is feared."
         },
-        "whyRight": "Suction or the laryngoscope can stop his heart, because nothing opposes the vagus.",
+        "whyRight": "Score first, then drugs, then the tube, then the scan. Keep the systolic pressure at 110 or more throughout.",
         "memoryCues": [
-          "Cord injury after a day: rocuronium, atropine ready."
+          "Eight or less: intubate before the scan."
         ],
         "allOptions": {
-          "A": "New receptors have spread; the potassium leap can stop his heart.",
-          "B": "He is failing already, and a rushed tube is the dangerous one.",
-          "C": "Correct: it guards the cord, the pulse and the potassium.",
-          "D": "It is a later choice for long ventilation, not the first."
+          "A": "He cannot guard his airway, and will lie flat in a dark room far from help.",
+          "B": "Correct: at 8 or less he cannot protect his airway.",
+          "C": "He will breathe less, carbon dioxide will climb, and the airway is still open to vomit.",
+          "D": "Steroids raised deaths in head injury."
         },
         "references": [
           {
-            "source": "AO Spine and Praxis: acute spinal cord injury (2024)"
-          },
-          {
-            "source": "Product information: suxamethonium"
+            "source": "Brain Trauma Foundation: severe traumatic brain injury, fourth edition (2016)"
           }
         ]
       },
-      "difficulty": "hard",
+      "difficulty": "medium",
       "tags": [
-        "spinal-cord"
+        "head-injury"
       ],
       "teaches": [
-        "b-ns-spine"
+        "b-ns-gcs",
+        "b-ns-hi"
       ]
     }
   ],
@@ -1404,6 +1813,20 @@
       "front": "Main risk for loss of sight in prone surgery?",
       "back": "Long operation with large blood loss.",
       "sourceBlockId": "b-ns-prone",
+      "kind": "manual"
+    },
+    {
+      "id": "c-at-which-coma",
+      "front": "At which coma score is the airway no longer safe?",
+      "back": "8 or less.",
+      "sourceBlockId": "b-ns-gcs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-does-end",
+      "front": "Why does end-tidal carbon dioxide fall in air embolism?",
+      "back": "Air blocks the lung vessels, so less blood brings carbon dioxide to the lungs.",
+      "sourceBlockId": "b-ns-vaewhy",
       "kind": "manual"
     }
   ]

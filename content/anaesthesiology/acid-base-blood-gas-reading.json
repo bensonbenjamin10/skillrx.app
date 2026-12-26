@@ -6,23 +6,23 @@
     "title": "Reading a blood gas",
     "chapter": 50,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 21
+        "minutes": 32
       },
       {
         "segment": "practice",
-        "minutes": 18
+        "minutes": 27
       },
       {
         "segment": "pg",
-        "minutes": 20
+        "minutes": 30
       },
       {
         "segment": "mbbs",
-        "minutes": 14
+        "minutes": 22
       }
     ],
     "aliases": [
@@ -53,8 +53,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T13:45:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:33:44+05:30"
   },
   "warmup": [
     "q-ab-mixq",
@@ -66,7 +65,46 @@
       "id": "h-ab-basic",
       "level": 1,
       "text": "Normal and the first look",
-      "minutes": 5
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ab-start",
+      "content": "Someone hands you a slip of paper with a row of numbers and asks, \"What do we do?\" This will happen in theatre, in intensive care and at three in the morning. The slip answers two questions: is the patient moving enough gas, and are the cells getting enough oxygen? After this note you should be able to take the sample, read any gas in six steps, find the second disorder that hides behind the first, and know when bicarbonate helps."
+    },
+    {
+      "type": "text",
+      "id": "b-ab-idea",
+      "content": [
+        {
+          "text": "One idea explains it all.",
+          "bold": true
+        },
+        {
+          "text": " Acid in the blood is held in balance by two partners. "
+        },
+        {
+          "text": "Carbon dioxide",
+          "bold": true
+        },
+        {
+          "text": " is the acid partner, and the lungs change it in minutes. "
+        },
+        {
+          "text": "Bicarbonate",
+          "bold": true
+        },
+        {
+          "text": " (HCO₃) is the alkaline partner, and the kidneys change it over days. pH follows the ratio of the two. Carbon dioxide up: acid. Bicarbonate down: acid. If one partner moves, the body moves the other "
+        },
+        {
+          "text": "in the same direction",
+          "bold": true
+        },
+        {
+          "text": " to bring the ratio back. That is called compensation."
+        }
+      ]
     },
     {
       "type": "table",
@@ -86,9 +124,9 @@
           ]
         },
         {
-          "id": "r-paco",
+          "id": "r-paco-the-pressure",
           "cells": [
-            "PaCO₂",
+            "PaCO₂, the pressure of carbon dioxide",
             "35 to 45 mmHg (4.7 to 6.0 kPa)"
           ]
         },
@@ -132,6 +170,107 @@
     },
     {
       "type": "text",
+      "id": "b-ab-draw-lead",
+      "content": [
+        {
+          "text": "Taking the sample from the radial artery:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ab-draw",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-rest-the-wrist",
+          "text": [
+            {
+              "text": "Rest the wrist",
+              "bold": true
+            },
+            {
+              "text": " on a rolled towel, bent back a little. Feel the pulse with two fingers, clean the skin, and use a little local anaesthetic: a crying patient blows off carbon dioxide"
+            }
+          ]
+        },
+        {
+          "id": "i-use-a-syringe",
+          "text": [
+            {
+              "text": "Use a syringe with dry heparin",
+              "bold": true
+            },
+            {
+              "text": " and a fine needle (22 or 23 gauge). Point it up the arm against the pulse, at about 45 degrees to the skin"
+            }
+          ]
+        },
+        {
+          "id": "i-go-in-slowly",
+          "text": [
+            {
+              "text": "Go in slowly.",
+              "bold": true
+            },
+            {
+              "text": " Bright blood fills the syringe by itself, in beats. If you hit bone, draw back slowly: you have often gone through the artery"
+            }
+          ]
+        },
+        {
+          "id": "i-press-for-5",
+          "text": [
+            {
+              "text": "Press for 5 minutes",
+              "bold": true
+            },
+            {
+              "text": ", longer if clotting is poor. Then look at the hand"
+            }
+          ]
+        },
+        {
+          "id": "i-push-out-every",
+          "text": [
+            {
+              "text": "Push out every bubble",
+              "bold": true
+            },
+            {
+              "text": ", cap it, roll it between the hands, write down the "
+            },
+            {
+              "text": "FiO₂",
+              "bold": true
+            },
+            {
+              "text": " (the fraction of oxygen breathed) and the temperature, and run it at once"
+            }
+          ]
+        },
+        {
+          "id": "i-avoid-an-arm",
+          "text": "Avoid an arm with a dialysis fistula, infected skin or no second pulse at the wrist"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ab-tech",
+      "content": [
+        {
+          "text": "A false gas.",
+          "bold": true
+        },
+        {
+          "text": " Air bubble: carbon dioxide falls, oxygen moves towards 150. Too much liquid heparin: carbon dioxide and bicarbonate fall. Left standing over 30 minutes: oxygen and pH fall, carbon dioxide and lactate rise, because the blood cells go on living. A venous sample gives a pH about 0.03 lower and a carbon dioxide some 5 mmHg higher: good enough to screen, not for oxygen, and poor in shock."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-ab-steps-lead",
       "content": [
         {
@@ -153,42 +292,69 @@
               "bold": true
             },
             {
-              "text": " Look at him before the paper"
+              "text": " Look at him before the paper. A number that does not fit the patient is measured again"
             }
           ]
         },
         {
           "id": "i-ph-acid-or",
-          "text": "pH: acid or alkaline?"
+          "text": [
+            {
+              "text": "pH",
+              "bold": true
+            },
+            {
+              "text": ": acid or alkaline?"
+            }
+          ]
         },
         {
-          "id": "i-which-one-moved",
-          "text": "Which one moved it that way: carbon dioxide (respiratory) or bicarbonate (metabolic)?"
+          "id": "i-which-partner-moved",
+          "text": [
+            {
+              "text": "Which partner moved it that way",
+              "bold": true
+            },
+            {
+              "text": ": carbon dioxide (respiratory) or bicarbonate (metabolic)?"
+            }
+          ]
         },
         {
           "id": "i-is-the-other",
-          "text": "Is the other one as far off as it should be? If not, there is a second disorder"
+          "text": [
+            {
+              "text": "Is the other partner as far off as it should be?",
+              "bold": true
+            },
+            {
+              "text": " If not, there is a second disorder"
+            }
+          ]
         },
         {
           "id": "i-anion-gap-corrected",
-          "text": "Anion gap, corrected for albumin; if it is high, the delta ratio"
+          "text": [
+            {
+              "text": "Anion gap",
+              "bold": true
+            },
+            {
+              "text": ", corrected for albumin; if it is high, the delta ratio"
+            }
+          ]
         },
         {
           "id": "i-oxygen-pao-against",
-          "text": "Oxygen: PaO₂ against what he breathes"
-        }
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-ab-tech",
-      "content": [
-        {
-          "text": "A false gas.",
-          "bold": true
-        },
-        {
-          "text": " Air bubble: carbon dioxide falls, oxygen moves towards 150. Too much liquid heparin: carbon dioxide and bicarbonate fall. Left standing over 30 minutes: oxygen and pH fall, carbon dioxide and lactate rise. A venous sample gives a pH about 0.03 lower and a carbon dioxide some 5 mmHg higher: good enough to screen, not for oxygen, and poor in shock."
+          "text": [
+            {
+              "text": "Oxygen",
+              "bold": true
+            },
+            {
+              "text": ": PaO₂ against what he breathes"
+            }
+          ]
         }
       ]
     },
@@ -201,7 +367,7 @@
           "bold": true
         },
         {
-          "text": " is the acid or alkali needed to bring blood back to pH 7.40 at a carbon dioxide of 40. It shows the metabolic part alone. Below −6 after injury, expect to need blood."
+          "text": " is the acid or alkali needed to bring blood back to pH 7.40 at a carbon dioxide of 40. It shows the metabolic part alone. A negative number means that acid has been added or bicarbonate lost. Below −6 after injury, expect to need blood."
         }
       ]
     },
@@ -228,7 +394,7 @@
           "bold": true
         },
         {
-          "text": ", the lungs are fine and he is simply not breathing enough. Quicker: PaO₂ ÷ FiO₂ = 225; 300 or less with white lungs suggests ARDS."
+          "text": ", the lungs are fine and he is simply not breathing enough. Quicker: PaO₂ ÷ FiO₂ = 225; 300 or less with white lungs suggests acute respiratory distress syndrome (ARDS)."
         }
       ]
     },
@@ -237,7 +403,23 @@
       "id": "h-ab-comp",
       "level": 1,
       "text": "Is the answer right?",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ab-compwhy",
+      "content": [
+        {
+          "text": "Compensation follows known rules, so you can calculate what the other partner "
+        },
+        {
+          "text": "should",
+          "bold": true
+        },
+        {
+          "text": " be. This step finds the patient who is about to stop breathing, and it is the one most often left out."
+        }
+      ]
     },
     {
       "type": "table",
@@ -246,7 +428,7 @@
       "rowHeaders": true,
       "columns": [
         "Disorder",
-        "Expected"
+        "What to expect"
       ],
       "rows": [
         {
@@ -267,7 +449,7 @@
                 "bold": true
               },
               {
-                "text": " (Winters)"
+                "text": " (Winters formula)"
               }
             ]
           ]
@@ -292,7 +474,7 @@
                 "bold": true
               },
               {
-                "text": " for each 10 mmHg"
+                "text": " for each 10 mmHg of carbon dioxide over 40"
               }
             ]
           ]
@@ -319,7 +501,7 @@
           "id": "r-respiratory-alkalosis-new",
           "cells": [
             "Respiratory alkalosis, new",
-            "HCO₃ down 2 for each 10 mmHg"
+            "HCO₃ down 2 for each 10 mmHg of carbon dioxide under 40"
           ]
         },
         {
@@ -328,6 +510,19 @@
             "Respiratory alkalosis, old",
             "HCO₃ down 4 to 5 for each 10 mmHg"
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-new",
+      "content": [
+        {
+          "text": "New or old?",
+          "bold": true
+        },
+        {
+          "text": " The rules for carbon dioxide come in pairs because the kidney is slow. Take a PaCO₂ of 60, which is 20 over normal. If it rose an hour ago after morphine, bicarbonate is about 26 and pH is low: he needs help now. If it has been so for years, bicarbonate is 31 to 32 and pH is nearly normal: this is how he lives."
         }
       ]
     },
@@ -372,7 +567,7 @@
           "bold": true
         },
         {
-          "text": " Avoid the tube if you can. If you cannot, match her minute volume from the first breath."
+          "text": " Avoid the tube if you can. If you cannot, match her minute volume (rate × size of each breath) from the first breath."
         }
       ]
     },
@@ -408,12 +603,71 @@
       "id": "h-ab-met",
       "level": 1,
       "text": "Metabolic acidosis",
-      "minutes": 8
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ab-gapwhy",
+      "content": [
+        {
+          "text": "What the gap is.",
+          "bold": true
+        },
+        {
+          "text": " Blood must hold as many minus charges as plus charges. The laboratory measures the main plus charge (sodium) and two of the minus charges (chloride, bicarbonate). What is missing is the "
+        },
+        {
+          "text": "anion gap",
+          "bold": true
+        },
+        {
+          "text": ": mostly albumin, and a little phosphate. When an acid such as lactic acid is added, it uses up bicarbonate and leaves its own minus charge behind, so the gap grows. When bicarbonate itself is lost, the kidney keeps chloride in its place, and the gap stays normal."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ab-gapfig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "087007d975b6c650d74d91555121093256cc9ab3ef0b021b3a70ae691bc14b7a",
+        "width": 750,
+        "height": 387
+      },
+      "alt": "Two pairs of stacked columns for plus and minus charges, normal plasma on the left and a patient with acidosis on the right",
+      "caption": [
+        {
+          "text": "Each pair of columns has the same height, because plus and minus must match. Compare the right-hand columns. In the patient the "
+        },
+        {
+          "text": "bicarbonate (HCO3, purple) has shrunk",
+          "bold": true
+        },
+        {
+          "text": " and the "
+        },
+        {
+          "text": "unmeasured anions (UA, light green) have grown",
+          "bold": true
+        },
+        {
+          "text": " by the same amount: here they are ketones. Chloride (CL) is unchanged. In a saline acidosis chloride would grow instead."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Gamblegram: normal plasma and high-gap acidosis",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12087673/",
+        "licence": "cc-by-4.0",
+        "credit": "Chart: Cureus 2025;17(4):e82585, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Two pairs of stacked columns for plus and minus charges, normal plasma on the left and a patient with acidosis on the right"
     },
     {
       "type": "table",
       "id": "b-ab-gap",
-      "caption": "Two groups",
+      "caption": "Two groups of metabolic acidosis",
       "rowHeaders": true,
       "columns": [
         "High gap: an acid was added",
@@ -451,7 +705,7 @@
           "id": "r-kidney-failure",
           "cells": [
             "Kidney failure",
-            "Renal tubular acidosis"
+            "Renal tubular acidosis: the kidney cannot throw out acid"
           ]
         },
         {
@@ -479,7 +733,7 @@
           "bold": true
         },
         {
-          "text": ": measured minus calculated osmolality (2 × Na + glucose ÷ 18 + BUN ÷ 2.8). Over 10 points to methanol or glycol, but late in the poisoning it can be normal again."
+          "text": ": measured minus calculated osmolality (2 × Na + glucose ÷ 18 + BUN ÷ 2.8, where BUN is blood urea nitrogen). Over 10 points to methanol or glycol, but late in the poisoning it can be normal again."
         }
       ]
     },
@@ -492,7 +746,7 @@
           "bold": true
         },
         {
-          "text": " = (gap − 12) ÷ (24 − HCO₃). Under 0.4: normal-gap acidosis. 0.4 to 0.8: both kinds. 1 to 2: high gap alone. Over 2: a metabolic alkalosis, or an old respiratory acidosis, hides beneath."
+          "text": " = (gap − 12) ÷ (24 − HCO₃). It asks if the gap has grown by as much as the bicarbonate has fallen. Under 0.4: normal-gap acidosis. 0.4 to 0.8: both kinds. 1 to 2: high gap alone. Over 2: a metabolic alkalosis, or an old respiratory acidosis, hides beneath."
         }
       ],
       "segments": [
@@ -531,11 +785,6 @@
       "questionId": "q-ab-albq"
     },
     {
-      "type": "question",
-      "id": "b-q-ab-hclq",
-      "questionId": "q-ab-hclq"
-    },
-    {
       "type": "pearl",
       "id": "b-ab-rta",
       "content": [
@@ -570,6 +819,11 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-ab-hclq",
+      "questionId": "q-ab-hclq"
+    },
+    {
       "type": "text",
       "id": "b-ab-lac",
       "content": [
@@ -578,14 +832,131 @@
           "bold": true
         },
         {
-          "text": " rises when oxygen does not reach the cells (type A: shock, dead bowel, seizure) or without that (type B: adrenaline, salbutamol, liver failure, metformin, linezolid, propofol infusion syndrome, low thiamine). "
+          "text": " is what a cell makes from sugar when it has to work without oxygen. It rises when oxygen does not reach the cells (type A: shock, dead bowel, seizure) or without that (type B: adrenaline, salbutamol, liver failure, metformin, linezolid, propofol infusion syndrome, low thiamine). "
         },
         {
           "text": "The trend matters",
           "bold": true
         },
         {
-          "text": " more than one value. If it does not fall after fluid and pressure, look for the source again."
+          "text": " more than one value. If it does not fall after fluid and pressure, look for the source again: pus, dead bowel, a tight limb."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ab-does",
+      "caption": "Why pH matters: what it does to the body",
+      "rowHeaders": true,
+      "columns": [
+        "Below 7.2",
+        "Above 7.55"
+      ],
+      "rows": [
+        {
+          "id": "r-the-heart-squeezes",
+          "cells": [
+            "The heart squeezes less, and adrenaline works less",
+            "Ionised calcium and potassium fall"
+          ]
+        },
+        {
+          "id": "r-potassium-leaves-the",
+          "cells": [
+            "Potassium leaves the cells",
+            "Rhythm trouble and fits"
+          ]
+        },
+        {
+          "id": "r-lung-vessels-tighten",
+          "cells": [
+            "Lung vessels tighten",
+            "Brain vessels tighten; breathing slows"
+          ]
+        },
+        {
+          "id": "r-haemoglobin-lets-oxygen",
+          "cells": [
+            "Haemoglobin lets oxygen go more easily",
+            "Haemoglobin holds on to oxygen"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-cure-lead",
+      "content": [
+        {
+          "text": "Treat the cause, not the number:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ab-cure",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-lactate-give-flow",
+          "text": [
+            {
+              "text": "Lactate",
+              "bold": true
+            },
+            {
+              "text": ": give flow back. Fluid, blood, vasopressor, and drain or cut out the source"
+            }
+          ]
+        },
+        {
+          "id": "i-ketones-fluid-insulin",
+          "text": [
+            {
+              "text": "Ketones",
+              "bold": true
+            },
+            {
+              "text": ": fluid, insulin and potassium. The acid itself is burnt once insulin works"
+            }
+          ]
+        },
+        {
+          "id": "i-kidney-failure-dialysis",
+          "text": [
+            {
+              "text": "Kidney failure",
+              "bold": true
+            },
+            {
+              "text": ": dialysis if there is another reason for it"
+            }
+          ]
+        },
+        {
+          "id": "i-saline-or-diarrhoea",
+          "text": [
+            {
+              "text": "Saline or diarrhoea",
+              "bold": true
+            },
+            {
+              "text": ": change to a balanced fluid and replace what is lost"
+            }
+          ]
+        },
+        {
+          "id": "i-poison-antidote-and",
+          "text": [
+            {
+              "text": "Poison",
+              "bold": true
+            },
+            {
+              "text": ": antidote and dialysis; do not wait for the level"
+            }
+          ]
         }
       ]
     },
@@ -598,7 +969,7 @@
           "bold": true
         },
         {
-          "text": " Consider it at "
+          "text": " It turns acid into carbon dioxide, which must then be breathed out. Consider it at "
         },
         {
           "text": "pH 7.20 or less with kidney injury of stage 2 or 3",
@@ -617,41 +988,36 @@
       ]
     },
     {
-      "type": "table",
-      "id": "b-ab-does",
-      "caption": "What the pH does",
-      "rowHeaders": true,
-      "columns": [
-        "Below 7.2",
-        "Above 7.55"
-      ],
-      "rows": [
+      "type": "algorithm",
+      "id": "b-ab-alg",
+      "title": "pH under 7.35",
+      "nodes": [
         {
-          "id": "r-heart-squeezes-less",
-          "cells": [
-            "Heart squeezes less, adrenaline works less",
-            "Ionised calcium and potassium fall"
+          "id": "n-a",
+          "text": "Is PaCO₂ over 45?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Respiratory: open the airway, ventilate, reverse the drug. Is bicarbonate low as well? Then both are present"
+            },
+            {
+              "label": "No",
+              "to": "n-b"
+            }
           ]
         },
         {
-          "id": "r-potassium-leaves-the",
-          "cells": [
-            "Potassium leaves the cells",
-            "Rhythm trouble, fits"
-          ]
-        },
-        {
-          "id": "r-lung-vessels-tighten",
-          "cells": [
-            "Lung vessels tighten",
-            "Brain vessels tighten; breathing slows"
-          ]
-        },
-        {
-          "id": "r-haemoglobin-lets-oxygen",
-          "cells": [
-            "Haemoglobin lets oxygen go more easily",
-            "Haemoglobin holds oxygen"
+          "id": "n-b",
+          "text": "Is the gap, corrected for albumin, over 12?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Look for lactate, ketones, creatinine and poisons, and work out the delta ratio"
+            },
+            {
+              "label": "No",
+              "outcome": "Look for saline, loss from the gut, or a kidney tubule that fails"
+            }
           ]
         }
       ]
@@ -666,7 +1032,12 @@
       "id": "h-ab-rest",
       "level": 1,
       "text": "Alkalosis and the lungs",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ab-restwhy",
+      "content": "Alkalosis looks harmless next to acidosis, but it takes away the drive to breathe and the potassium from the blood. It is a common, forgotten reason why a patient does not come off the ventilator."
     },
     {
       "type": "text",
@@ -677,10 +1048,10 @@
           "bold": true
         },
         {
-          "text": " Urine chloride "
+          "text": " Two things are needed: something that starts it (acid lost from the stomach, or a diuretic) and something that keeps it going (too little chloride, volume or potassium, so that the kidney cannot let bicarbonate go). Urine chloride tells you which. "
         },
         {
-          "text": "under 20",
+          "text": "Under 20",
           "bold": true
         },
         {
@@ -691,7 +1062,7 @@
           "bold": true
         },
         {
-          "text": ": diuretic now, too much aldosterone, very low potassium. After a big transfusion citrate turns into bicarbonate. It slows breathing and weaning. If he is full of water, acetazolamide helps."
+          "text": ": diuretic now, too much aldosterone, very low potassium. After a big transfusion citrate turns into bicarbonate. If he is full of water, acetazolamide helps."
         }
       ]
     },
@@ -711,7 +1082,7 @@
           "bold": true
         },
         {
-          "text": ": pain, fear, low oxygen, early sepsis, lung clot, pregnancy (PaCO₂ about 30 is normal there), liver failure, or a ventilator set too high."
+          "text": ": pain, fear, low oxygen, early sepsis, lung clot, pregnancy (PaCO₂ about 30 is normal there), liver failure, or a ventilator set too high. Never put fast breathing down to fear until oxygen, sepsis and a clot have been thought of."
         }
       ]
     },
@@ -721,37 +1092,22 @@
       "questionId": "q-ab-alkq"
     },
     {
-      "type": "algorithm",
-      "id": "b-ab-alg",
-      "title": "pH under 7.35",
-      "nodes": [
+      "type": "text",
+      "id": "b-ab-vent",
+      "content": [
         {
-          "id": "n-a",
-          "text": "PaCO₂ over 45?",
-          "branches": [
-            {
-              "label": "Yes",
-              "outcome": "Respiratory: open the airway, ventilate, reverse. Is bicarbonate low as well? Then both"
-            },
-            {
-              "label": "No",
-              "to": "n-b"
-            }
-          ]
+          "text": "Using the gas to set the ventilator.",
+          "bold": true
         },
         {
-          "id": "n-b",
-          "text": "Gap corrected for albumin over 12?",
-          "branches": [
-            {
-              "label": "Yes",
-              "outcome": "Lactate, ketones, creatinine, poisons; delta ratio"
-            },
-            {
-              "label": "No",
-              "outcome": "Saline, gut, kidney tubule"
-            }
-          ]
+          "text": " Carbon dioxide falls in proportion to the minute volume. So: new minute volume = present one × present PaCO₂ ÷ the PaCO₂ you want. With 6 L a minute, a PaCO₂ of 60 and a target of 45, set 6 × 60 ÷ 45 = 8 L. Raise the rate first, check the gas again after 20 to 30 minutes, and aim for the patient's "
+        },
+        {
+          "text": "own",
+          "bold": true
+        },
+        {
+          "text": " normal pH, not for 40."
         }
       ]
     },
@@ -1232,6 +1588,13 @@
       "front": "Target when ventilating an old carbon dioxide retainer?",
       "back": "His own pH and usual PaCO₂, not 40.",
       "sourceBlockId": "b-ab-resp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-new-minute-volume",
+      "front": "New minute volume to correct carbon dioxide?",
+      "back": "Present minute volume × present PaCO₂ ÷ wanted PaCO₂.",
+      "sourceBlockId": "b-ab-vent",
       "kind": "manual"
     }
   ]

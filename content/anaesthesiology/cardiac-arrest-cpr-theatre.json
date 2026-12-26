@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 23
+        "minutes": 39
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 33
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 37
       },
       {
         "segment": "mbbs",
-        "minutes": 16
+        "minutes": 27
       }
     ],
     "aliases": [
@@ -52,8 +52,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T14:30:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:24:33+05:30"
   },
   "warmup": [
     "q-ca-peaq",
@@ -64,8 +63,93 @@
       "type": "heading",
       "id": "h-ca-basic",
       "level": 1,
-      "text": "Good compressions",
-      "minutes": 5
+      "text": "The first two minutes",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ca-start",
+      "content": "Someone shouts for help from bed 9, or the trace on your own monitor goes flat. For the next minutes people will look at you, because an anaesthetist owns the airway, the drugs and the monitor. This note teaches the ordinary arrest first: compressions, the shock, the drugs and the search for a cause. Then it shows what changes in theatre, in children, and after the heart has started again."
+    },
+    {
+      "type": "text",
+      "id": "b-ca-first-lead",
+      "content": [
+        {
+          "text": "You find an adult who does not answer:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ca-first",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-shake-and-shout",
+          "text": [
+            {
+              "text": "Shake and shout. No answer: "
+            },
+            {
+              "text": "call for help and the defibrillator",
+              "bold": true
+            },
+            {
+              "text": " before anything else"
+            }
+          ]
+        },
+        {
+          "id": "i-tilt-the-head",
+          "text": [
+            {
+              "text": "Tilt the head, lift the chin, and look at the chest for up to 10 seconds. Slow gasps are not breathing: they are a "
+            },
+            {
+              "text": "sign of arrest",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-not-breathing-normally",
+          "text": "Not breathing normally: start compressions. If you are trained, feel for a pulse in the same 10 seconds. If in doubt, push"
+        },
+        {
+          "id": "i-when-the-defibrillator",
+          "text": [
+            {
+              "text": "When the defibrillator comes, put the pads on "
+            },
+            {
+              "text": "while compressions go on",
+              "bold": true
+            },
+            {
+              "text": ", and look at the rhythm at once"
+            }
+          ]
+        },
+        {
+          "id": "i-give-each-person",
+          "text": "Give each person one job by name: compressions, airway, drugs, defibrillator, time and notes. One person leads and does nothing with the hands"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ca-why",
+      "content": [
+        {
+          "text": "Why push without stopping?",
+          "bold": true
+        },
+        {
+          "text": " Compressions make a pressure in the aorta that feeds the heart muscle and the brain. It takes many compressions to build that pressure up, and it is gone within seconds when you stop. A heart that has been fed answers to a shock; a starved one does not. This is why every pause costs so much."
+        }
+      ]
     },
     {
       "type": "text",
@@ -83,41 +167,45 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-100-to-120",
+          "id": "i-push-100-to",
           "text": [
             {
-              "text": "100 to 120 a minute, 5 to 6 cm deep",
+              "text": "Push 100 to 120 times a minute, 5 to 6 cm deep",
               "bold": true
             },
             {
-              "text": ", lower half of the breastbone, hard surface. Let the chest rise fully and change hands every 2 minutes"
+              "text": ", with the heel of the hand on the lower half of the breastbone, arms straight, on a hard surface. Let the chest rise fully, because that is when the heart fills. Change hands every 2 minutes, even if you feel strong"
             }
           ]
         },
         {
-          "id": "i-pauses-under-10",
+          "id": "i-keep-pauses-under",
           "text": [
             {
-              "text": "Pauses under 10 seconds",
+              "text": "Keep pauses under 10 seconds",
               "bold": true
             },
             {
-              "text": " for a rhythm check, under 5 round a shock. Charge the machine while compressions go on"
+              "text": " for a rhythm check, and under 5 round a shock. Charge the machine while compressions go on"
             }
           ]
         },
         {
-          "id": "i-30-to-2",
+          "id": "i-give-30-compressions",
           "text": [
             {
-              "text": "30 to 2 until there is a tube or laryngeal mask that seals; then without a stop, "
+              "text": "Give 30 compressions to 2 breaths",
+              "bold": true
+            },
+            {
+              "text": " until there is a tube or laryngeal mask that seals; then compress without a stop, with "
             },
             {
               "text": "10 breaths a minute",
               "bold": true
             },
             {
-              "text": ", each over 1 second"
+              "text": ", each over 1 second. More breaths raise the pressure in the chest and keep blood out of the heart"
             }
           ]
         },
@@ -125,20 +213,32 @@
           "id": "i-shock-as-soon",
           "text": [
             {
-              "text": "Shock as soon as the machine is there. Pads: under the right collarbone, and "
+              "text": "Shock as soon as the machine is there.",
+              "bold": true
+            },
+            {
+              "text": " Place one pad under the right collarbone, and the other "
             },
             {
               "text": "below the left armpit",
               "bold": true
             },
             {
-              "text": " in the mid-axillary line"
+              "text": " in the mid-axillary line, so that the current crosses the heart"
             }
           ]
         },
         {
-          "id": "i-vein-first-a",
-          "text": "Vein first; a bone needle if two tries fail"
+          "id": "i-try-a-vein",
+          "text": [
+            {
+              "text": "Try a vein first",
+              "bold": true
+            },
+            {
+              "text": ", and use a bone needle if two tries fail. Flush every drug in with fluid"
+            }
+          ]
         }
       ]
     },
@@ -147,11 +247,11 @@
       "id": "b-ca-co2",
       "content": [
         {
-          "text": "Carbon dioxide trace.",
+          "text": "The carbon dioxide trace",
           "bold": true
         },
         {
-          "text": " It proves the tube and shows how good the compressions are: aim for 20 mmHg or more (the UK now says 25), and do better if it stays under 10. A "
+          "text": " proves that the tube is in the lungs and shows how good the compressions are: aim for 20 mmHg or more (the UK now says 25), and push better if it stays under 10. A "
         },
         {
           "text": "sudden jump",
@@ -161,6 +261,45 @@
           "text": " suggests that the heart is back, but look for a second sign (movement, arterial wave) before you stop. With a line in the artery, aim at a diastolic of 30 or more."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-ca-co2fig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "eaea4d4951deace4ec1f4732dcd27b7125007535736fdf4f930bd00eba03f08e",
+        "width": 5504,
+        "height": 3500
+      },
+      "alt": "Four box plots of end-tidal carbon dioxide over the last 20 minutes of resuscitation. In the green plots of patients without return of circulation, the boxes start near 30 mmHg and slowly fall to about 20. In the blue and orange plots, for return of circulation and survivors, they rise from about 30 to 50 or more at the end.",
+      "caption": [
+        {
+          "text": "End-tidal carbon dioxide in the last 20 minutes of real arrests. Top left, the heart did not restart: values drift "
+        },
+        {
+          "text": "down",
+          "bold": true
+        },
+        {
+          "text": ". Top right, it did: values climb, with a jump at the end (dashed line). Watch the "
+        },
+        {
+          "text": "direction",
+          "bold": true
+        },
+        {
+          "text": ", not one number: the boxes overlap widely, so never stop because of a single low value."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "End-tidal carbon dioxide over time in cardiac arrest, by outcome (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11227078/",
+        "licence": "cc-by-4.0",
+        "credit": "Chart: JAMA Netw Open 2024;7(7):e2419274, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Four box plots of end-tidal carbon dioxide over the last 20 minutes of resuscitation. In the green plots of patients without return of circulation, the boxes start near 30 mmHg and slowly fall to about 20. In the blue and orange plots, for return of circulation and survivors, they rise from about 30 to 50 or more at the end."
     },
     {
       "type": "trap",
@@ -188,8 +327,151 @@
       "type": "heading",
       "id": "h-ca-als",
       "level": 1,
-      "text": "Two paths",
-      "minutes": 8
+      "text": "Two paths: to shock or not to shock",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-ca-rhythm",
+      "content": [
+        {
+          "text": "The rhythm decides everything that follows. In "
+        },
+        {
+          "text": "ventricular fibrillation (VF)",
+          "bold": true
+        },
+        {
+          "text": " the muscle only quivers, and in "
+        },
+        {
+          "text": "pulseless ventricular tachycardia (VT)",
+          "bold": true
+        },
+        {
+          "text": " it beats too fast to fill. Electricity can stop both, so that the heart's own pacemaker takes over. In "
+        },
+        {
+          "text": "asystole",
+          "bold": true
+        },
+        {
+          "text": " there is no electrical activity, and in "
+        },
+        {
+          "text": "pulseless electrical activity (PEA)",
+          "bold": true
+        },
+        {
+          "text": " the ECG looks organised but no pulse follows. There is nothing for a shock to stop: here the drug is adrenaline, and the cure is the cause."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ca-vffig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "9f20e6be1c3ff7e1bb3eeebbd29667dc8dd1dc5ffdd0c7302da9a507104a4d76",
+        "width": 750,
+        "height": 251
+      },
+      "alt": "Rhythm strip labelled Paddles: irregular, chaotic waves of varying height and shape with no recognisable QRS complexes or T waves.",
+      "caption": [
+        {
+          "text": "VF: shock it.",
+          "bold": true
+        },
+        {
+          "text": " The line is never flat and never regular, and no beat can be picked out. Small, fine waves count as VF too and are shocked. Before you call it, check that nobody is touching the patient: movement can look like this."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ventricular fibrillation recorded by emergency medical services (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13455840/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Cureus 2026;18(7):e112463, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-ca-shocksteps-lead",
+      "content": [
+        {
+          "text": "Giving a safe shock:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ca-shocksteps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-pads-on-monitor",
+          "text": "Pads on, monitor set to read through the pads. Stop compressions, look for less than 5 seconds: \"VF, continue compressions\""
+        },
+        {
+          "id": "i-choose-the-energy",
+          "text": [
+            {
+              "text": "Choose the energy (at least 150 J) and press "
+            },
+            {
+              "text": "charge while the compressions go on",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-take-an-open",
+          "text": [
+            {
+              "text": "Take an open oxygen mask at least "
+            },
+            {
+              "text": "1 metre",
+              "bold": true
+            },
+            {
+              "text": " from the chest, because oxygen feeds fire. A closed circuit on the tube may stay connected"
+            }
+          ]
+        },
+        {
+          "id": "i-stand-clear-look",
+          "text": [
+            {
+              "text": "\""
+            },
+            {
+              "text": "Stand clear",
+              "bold": true
+            },
+            {
+              "text": "\": look from head to foot that nobody touches the patient or the bed"
+            }
+          ]
+        },
+        {
+          "id": "i-press-shock-and",
+          "text": [
+            {
+              "text": "Press "
+            },
+            {
+              "text": "shock",
+              "bold": true
+            },
+            {
+              "text": ", and restart compressions at once. Do not look at the screen or feel for a pulse for 2 minutes"
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "table",
@@ -198,8 +480,8 @@
       "rowHeaders": true,
       "columns": [
         "Step",
-        "Shock: VF, pulseless VT",
-        "No shock: PEA, asystole"
+        "To shock: VF, pulseless VT",
+        "Not to shock: PEA, asystole"
       ],
       "rows": [
         {
@@ -227,8 +509,8 @@
           "id": "r-then",
           "cells": [
             "Then",
-            "CPR 2 minutes, look again",
-            "CPR 2 minutes, look again"
+            "CPR for 2 minutes, then look at the rhythm again",
+            "CPR for 2 minutes, then look at the rhythm again"
           ]
         },
         {
@@ -251,27 +533,30 @@
           ]
         },
         {
-          "id": "r-amiodarone",
+          "id": "r-amiodarone-which-steadies",
           "cells": [
-            "Amiodarone",
-            "300 mg after the 3rd, 150 after the 5th (or lignocaine 100 mg, then 50)",
+            "Amiodarone, which steadies the rhythm",
+            "300 mg after the 3rd shock, 150 after the 5th (or lignocaine 100 mg, then 50)",
             "None"
           ]
         },
         {
-          "id": "r-does-not-work",
+          "id": "r-if-it-does",
           "cells": [
-            "Does not work",
+            "If it does not work",
             [
               {
-                "text": "New pads "
+                "text": "New pads, "
               },
               {
                 "text": "front and back",
                 "bold": true
+              },
+              {
+                "text": ", so that the current takes another path"
               }
             ],
-            "Look for the cause"
+            "Look for the cause again"
           ]
         }
       ]
@@ -302,17 +587,52 @@
       "questionId": "q-ca-shockq"
     },
     {
+      "type": "image",
+      "id": "b-ca-tdpfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "6e2e406aab62969924e35689e4726a532ebb0a2f832fa90a96c26f0443b7f7c8",
+        "width": 1600,
+        "height": 771
+      },
+      "alt": "Bedside monitor strip in leads I, II and aVR: sinus beats with frequent ventricular ectopics, then a sudden fast run of broad complexes whose height swells and shrinks as they twist around the baseline.",
+      "caption": [
+        {
+          "text": "Torsades de pointes",
+          "bold": true
+        },
+        {
+          "text": ", on the monitor of a woman under general anaesthesia. The broad beats grow and shrink as if they twist around the line. It comes from a "
+        },
+        {
+          "text": "long QT interval",
+          "bold": true
+        },
+        {
+          "text": ", often with low potassium or magnesium or a drug such as ondansetron or haloperidol. No pulse: shock it like VF. Then stop the drug, and give magnesium 2 g IV and potassium. Do not give amiodarone, which makes the QT longer still."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Monitor ECG showing ventricular ectopics and sudden-onset torsades de pointes (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13789860/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Front Med (Lausanne) 2026;13:2021656, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
       "type": "table",
       "id": "b-ca-cause",
-      "caption": "Four Hs and four Ts",
+      "caption": "Four Hs and four Ts: go through them aloud",
       "rowHeaders": true,
       "columns": [
-        "H",
-        "T"
+        "H, and what to do",
+        "T, and what to do"
       ],
       "rows": [
         {
-          "id": "r-hypoxia-tube-oxygen",
+          "id": "r-hypoxia-check-the",
           "cells": [
             [
               {
@@ -320,7 +640,7 @@
                 "bold": true
               },
               {
-                "text": ": tube, oxygen"
+                "text": ": check the tube and the oxygen supply"
               }
             ],
             [
@@ -329,13 +649,13 @@
                 "bold": true
               },
               {
-                "text": " pneumothorax: open the chest"
+                "text": " pneumothorax: open the chest with a finger or a needle"
               }
             ]
           ]
         },
         {
-          "id": "r-hypovolaemia-blood-fluid",
+          "id": "r-hypovolaemia-find-the",
           "cells": [
             [
               {
@@ -343,7 +663,7 @@
                 "bold": true
               },
               {
-                "text": ": blood, fluid"
+                "text": ": find the bleeding, give blood or fluid"
               }
             ],
             [
@@ -352,7 +672,7 @@
                 "bold": true
               },
               {
-                "text": ": echo, drain or open"
+                "text": ": look with echo, then drain or open"
               }
             ]
           ]
@@ -375,7 +695,7 @@
                 "bold": true
               },
               {
-                "text": ": lung (thrombolysis, then 60 to 90 min CPR), heart (catheter)"
+                "text": " in the lung: thrombolysis, then 60 to 90 min of CPR. In the heart: to the catheter room"
               }
             ]
           ]
@@ -398,7 +718,7 @@
                 "bold": true
               },
               {
-                "text": ": lipid for local anaesthetic, with adrenaline 1 microgram/kg or less; naloxone; antidote"
+                "text": ": lipid for local anaesthetic, with adrenaline 1 microgram/kg or less; naloxone for opioids; the antidote if there is one"
               }
             ]
           ]
@@ -406,18 +726,50 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-ca-kfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "172f065e0cda93a925462eafbc70645e1bf6ba1ef166e9b500be4648bad92172",
+        "width": 1600,
+        "height": 898
+      },
+      "alt": "A 12-lead ECG with a slow rhythm. Tall, narrow, pointed T waves in V3 and V4 are circled in red.",
+      "caption": [
+        {
+          "text": "A warning you can see before the arrest.",
+          "bold": true
+        },
+        {
+          "text": " High potassium: tall, narrow, pointed T waves (circled) with a slow pulse. If it goes on, the P waves vanish and the QRS widens into a wave. Give calcium at this stage. In theatre think of it after suxamethonium, massive transfusion, or when a tourniquet or clamp comes off."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Hyperkalaemia ECG with bradycardia and peaked T waves (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13708270/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Cureus 2026;18(9):e116978, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-15"
+      }
+    },
+    {
       "type": "pearl",
       "id": "b-ca-us",
       "content": [
         {
-          "text": "Echo in the 10-second pause: swollen right heart, fluid round the heart, no filling. Never hold up compressions for a better picture. Do "
+          "text": "Echo in the 10-second pause",
+          "bold": true
+        },
+        {
+          "text": " can show fluid round the heart, or an empty heart that needs volume. A swollen right heart alone does not prove a lung clot, because it swells in any long arrest. Never hold up compressions for a better picture. Do "
         },
         {
           "text": "not",
           "bold": true
         },
         {
-          "text": " give calcium or bicarbonate without a reason: potassium, a calcium blocker, tricyclics."
+          "text": " give calcium or bicarbonate without a reason: high potassium, an overdose of a calcium blocker, or tricyclic poisoning."
         }
       ]
     },
@@ -431,7 +783,7 @@
       "id": "h-ca-or",
       "level": 1,
       "text": "In theatre",
-      "minutes": 6
+      "minutes": 7
     },
     {
       "type": "text",
@@ -442,98 +794,41 @@
           "bold": true
         },
         {
-          "text": " (UK, 2023) counted 881 arrests, about "
+          "text": ", a UK survey of 2023, counted 881 arrests, about "
         },
         {
           "text": "1 in 3,000 anaesthetics",
           "bold": true
         },
         {
-          "text": ". Commonest causes: big bleeding 17%, slow heart 9%, heart ischaemia 7%. "
+          "text": ". The commonest causes were major bleeding (17%), a slow heart (9%) and lack of blood to the heart muscle (7%). "
         },
         {
           "text": "75% got their heart back and 52% left hospital",
           "bold": true
         },
         {
-          "text": ", about twice as many as after an arrest on the ward: the cause is often known and someone is watching. Four of five rhythms were not for shocking."
+          "text": ", about twice as many as after an arrest on the ward, because the cause is often known and someone is watching. Four of five rhythms were not for shocking. So in theatre the cause matters more than the machine."
         }
       ]
     },
     {
-      "type": "table",
-      "id": "b-ca-diff",
-      "caption": "What is different",
-      "rowHeaders": true,
-      "columns": [
-        "Usual",
-        "In theatre"
-      ],
-      "rows": [
+      "type": "pearl",
+      "id": "b-ca-spot",
+      "content": [
         {
-          "id": "r-feel-a-pulse",
-          "cells": [
-            "Feel a pulse",
-            [
-              {
-                "text": "Carbon dioxide falls",
-                "bold": true
-              },
-              {
-                "text": ", arterial line flat. Systolic "
-              },
-              {
-                "text": "under 50",
-                "bold": true
-              },
-              {
-                "text": " and not answering to treatment: start CPR"
-              }
-            ]
-          ]
+          "text": "How you notice it.",
+          "bold": true
         },
         {
-          "id": "r-adrenaline-1-mg",
-          "cells": [
-            "Adrenaline 1 mg",
-            [
-              {
-                "text": "50 to 100 micrograms in steps",
-                "bold": true
-              },
-              {
-                "text": " first; when 1 mg in all has failed, 1 mg every 3 to 5 min"
-              }
-            ]
-          ]
+          "text": " The patient cannot collapse in front of you. The signs are a "
         },
         {
-          "id": "r-on-the-back",
-          "cells": [
-            "On the back",
-            "Prone: push over the shoulder blades, pads on both sides; turn him if carbon dioxide stays low"
-          ]
+          "text": "sudden fall in carbon dioxide",
+          "bold": true
         },
         {
-          "id": "r-look-for-a",
-          "cells": [
-            "Look for a cause",
-            "Bleeding, belly gas, reflex, allergy, high spinal, local anaesthetic, potassium, embolism"
-          ]
-        },
-        {
-          "id": "r-shock-pads",
-          "cells": [
-            "Shock pads",
-            "On before the start if risk is high"
-          ]
-        },
-        {
-          "id": "r-heart-surgery-in",
-          "cells": [
-            "Heart surgery in the last 10 days",
-            "Adrenaline 50 to 100 micrograms, chest reopened within 5 min"
-          ]
+          "text": ", a flat arterial line, an oximeter that loses its wave, and a cuff that tries again and again without a reading. The ECG can look normal all the while. Do not spend minutes changing probes: put two fingers on the carotid pulse."
         }
       ]
     },
@@ -563,23 +858,139 @@
               "bold": true
             },
             {
-              "text": "\", time on the board, one leader"
+              "text": "\" aloud, have the time written on the board, and name one leader"
             }
           ]
         },
         {
-          "id": "i-100-oxygen-volatile",
-          "text": "100% oxygen, volatile off, belly gas out, surgeon stops pulling and presses on what bleeds"
+          "id": "i-give-100-oxygen",
+          "text": "Give 100% oxygen, turn the volatile off, let the gas out of the belly. The surgeon stops pulling and presses on what bleeds"
         },
         {
-          "id": "i-look-tube-trace",
-          "text": "Look: tube, trace, blood loss, last drug given"
+          "id": "i-look-at-four",
+          "text": "Look at four things: the tube, the carbon dioxide trace, the blood loss, and the last drug given"
         },
         {
-          "id": "i-table-flat-and",
-          "text": "Table flat and low enough for straight arms"
+          "id": "i-put-the-table",
+          "text": "Put the table flat and low enough for straight arms, and start compressions"
         }
       ]
+    },
+    {
+      "type": "table",
+      "id": "b-ca-diff",
+      "caption": "What is different",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "On the ward",
+        "In theatre"
+      ],
+      "rows": [
+        {
+          "id": "r-how-you-know",
+          "cells": [
+            "How you know",
+            "You feel for a pulse",
+            [
+              {
+                "text": "Carbon dioxide falls",
+                "bold": true
+              },
+              {
+                "text": " and the arterial line goes flat. If the systolic stays "
+              },
+              {
+                "text": "under 50",
+                "bold": true
+              },
+              {
+                "text": " in spite of treatment, start CPR"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-adrenaline",
+          "cells": [
+            "Adrenaline",
+            "1 mg",
+            [
+              {
+                "text": "50 to 100 micrograms in steps",
+                "bold": true
+              },
+              {
+                "text": " first, as a heart that is only weak may go into VF after 1 mg. When 1 mg in all has failed, 1 mg every 3 to 5 min"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-position",
+          "cells": [
+            "Position",
+            "On the back",
+            "If prone, push over the shoulder blades, with pads on both sides; turn him if carbon dioxide stays low"
+          ]
+        },
+        {
+          "id": "r-the-cause",
+          "cells": [
+            "The cause",
+            "Go through the Hs and Ts",
+            "Bleeding, belly gas, a reflex, allergy, high spinal, local anaesthetic, potassium, embolism"
+          ]
+        },
+        {
+          "id": "r-shock-pads",
+          "cells": [
+            "Shock pads",
+            "Put on during the arrest",
+            "Put on before the start if the risk is high"
+          ]
+        },
+        {
+          "id": "r-heart-surgery-in",
+          "cells": [
+            "Heart surgery in the last 10 days",
+            "Not usual",
+            "Adrenaline 50 to 100 micrograms, and the chest reopened within 5 min"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ca-asysfig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "e536882730a4baeb85863a5376dddb957ea0bd734d1b6535c71ff5513705c41d",
+        "width": 1600,
+        "height": 442
+      },
+      "alt": "An electronic anaesthetic chart from 08:00 to 10:00. Black dots for the pulse run steadily near 60, drop to zero at 09:00 where an arrow points, jump to about 135, and then settle near 75.",
+      "caption": [
+        {
+          "text": "An anaesthetic chart of a healthy woman of 44. The pulse (black dots) runs near 60, then falls to "
+        },
+        {
+          "text": "zero",
+          "bold": true
+        },
+        {
+          "text": " (arrow) moments after gas is let into the belly. The gas was let out and compressions given, and the heart came back after one round. Quick action turned an arrest into one bad minute on the chart."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Anaesthetic record of asystole at gas filling for laparoscopy (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13615560/",
+        "licence": "cc-by-4.0",
+        "credit": "Chart: Cureus 2026;18(8):e115281, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "An electronic anaesthetic chart from 08:00 to 10:00. Black dots for the pulse run steadily near 60, drop to zero at 09:00 where an arrow points, jump to about 135, and then settle near 75."
     },
     {
       "type": "question",
@@ -587,50 +998,74 @@
       "questionId": "q-ca-bradq"
     },
     {
-      "type": "text",
+      "type": "table",
       "id": "b-ca-spec",
-      "content": [
+      "caption": "Special arrests in and near theatre",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "What to do first, and why"
+      ],
+      "rows": [
         {
-          "text": "Special arrests in and near theatre.",
-          "bold": true
+          "id": "r-pregnant-20-weeks",
+          "cells": [
+            [
+              {
+                "text": "Pregnant, 20 weeks or more",
+                "bold": true
+              }
+            ],
+            "Push the uterus to the left by hand, because it presses on the great veins. The baby should be out by 5 minutes: this helps the mother's heart too"
+          ]
         },
         {
-          "text": " "
+          "id": "r-injury",
+          "cells": [
+            [
+              {
+                "text": "Injury",
+                "bold": true
+              }
+            ],
+            "Stop the bleeding, secure the tube, open both sides of the chest, give blood. These come before compressions if hands are few, because an empty heart cannot be pumped"
+          ]
         },
         {
-          "text": "Pregnant, 20 weeks or more",
-          "bold": true
+          "id": "r-allergy-anaphylaxis",
+          "cells": [
+            [
+              {
+                "text": "Allergy (anaphylaxis)",
+                "bold": true
+              }
+            ],
+            "Adrenaline in steps of 50 micrograms IV, and litres of fluid"
+          ]
         },
         {
-          "text": ": push the uterus to the left by hand, baby out by 5 minutes. "
+          "id": "r-dialysis-or-suxamethonium",
+          "cells": [
+            [
+              {
+                "text": "Dialysis, or suxamethonium just given",
+                "bold": true
+              }
+            ],
+            "Treat high potassium first: calcium, then bicarbonate"
+          ]
         },
         {
-          "text": "Injury",
-          "bold": true
-        },
-        {
-          "text": ": stop the bleeding, tube, open both sides of the chest, blood; these come before compressions if hands are few. "
-        },
-        {
-          "text": "Allergy",
-          "bold": true
-        },
-        {
-          "text": ": adrenaline 50 micrograms IV steps and litres of fluid. "
-        },
-        {
-          "text": "Dialysis or suxamethonium",
-          "bold": true
-        },
-        {
-          "text": ": treat potassium first. "
-        },
-        {
-          "text": "High spinal",
-          "bold": true
-        },
-        {
-          "text": ": legs up, fluid, adrenaline early; he may be awake inside, so give a sleep dose when the heart is back."
+          "id": "r-high-spinal",
+          "cells": [
+            [
+              {
+                "text": "High spinal",
+                "bold": true
+              }
+            ],
+            "Legs up, fluid, adrenaline early. He may be awake inside, so give a sleep dose when the heart is back"
+          ]
         }
       ]
     },
@@ -645,6 +1080,22 @@
       "level": 1,
       "text": "When the heart is back",
       "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ca-postwhy",
+      "content": [
+        {
+          "text": "The heart beats, and everyone wants to relax. The brain is now at its most fragile: it swells, it cannot control its own blood flow, and every hour of fever, low pressure or poor oxygen does new harm. Go through airway, breathing, circulation again, find out "
+        },
+        {
+          "text": "why",
+          "bold": true
+        },
+        {
+          "text": " it happened, and move the patient to intensive care."
+        }
+      ]
     },
     {
       "type": "text",
@@ -665,29 +1116,40 @@
           "id": "i-oxygen-100-until",
           "text": [
             {
-              "text": "Oxygen 100% until you can measure, then "
+              "text": "Oxygen",
+              "bold": true
+            },
+            {
+              "text": ": 100% until you can measure, then "
             },
             {
               "text": "94 to 98%",
               "bold": true
             },
             {
-              "text": " (AHA accepts 90 to 98). Carbon dioxide normal: "
+              "text": " (AHA accepts 90 to 98). Carbon dioxide normal, "
             },
             {
               "text": "35 to 45 mmHg",
               "bold": true
+            },
+            {
+              "text": ", as a low value narrows brain vessels"
             }
           ]
         },
         {
-          "id": "i-mean-pressure-at",
+          "id": "i-pressure-mean-at",
           "text": [
             {
-              "text": "Mean pressure at least "
+              "text": "Pressure",
+              "bold": true
             },
             {
-              "text": "60 to 65",
+              "text": ": mean at least "
+            },
+            {
+              "text": "60 to 65 mmHg",
               "bold": true
             },
             {
@@ -696,28 +1158,52 @@
           ]
         },
         {
-          "id": "i-12-lead-ecg",
-          "text": "12-lead ECG, repeated after 8 minutes, as the first can mislead. ST elevation: catheter now. None, and stable: it can wait"
-        },
-        {
-          "id": "i-no-heart-cause",
-          "text": "No heart cause: CT from head to pelvis"
-        },
-        {
-          "id": "i-no-fever-at",
+          "id": "i-ecg-12-leads",
           "text": [
             {
-              "text": "No fever: at or under 37.5 °C for 36 to 72 hours.",
+              "text": "ECG",
               "bold": true
             },
             {
-              "text": " The AHA allows any steady target from 32 to 37.5 °C. Cooling to 33 °C did no better in TTM2. Do not actively warm him from 32 to 36"
+              "text": ": 12 leads, repeated after 8 minutes, as the first can mislead. ST elevation: to the catheter room now. None, and stable: it can wait"
             }
           ]
         },
         {
-          "id": "i-treat-fits-you",
-          "text": "Treat fits you see on EEG (levetiracetam or valproate), none to prevent them; sugar under 180 mg/dL"
+          "id": "i-ct-from-head",
+          "text": [
+            {
+              "text": "CT",
+              "bold": true
+            },
+            {
+              "text": " from head to pelvis if there is no sign of a heart cause"
+            }
+          ]
+        },
+        {
+          "id": "i-temperature-no-fever",
+          "text": [
+            {
+              "text": "Temperature: no fever, at or under 37.5 °C for 36 to 72 hours.",
+              "bold": true
+            },
+            {
+              "text": " The AHA allows any steady target from 32 to 37.5 °C. Cooling to 33 °C did no better in the TTM2 trial. Do not actively warm him from 32 to 36"
+            }
+          ]
+        },
+        {
+          "id": "i-fits-and-sugar",
+          "text": [
+            {
+              "text": "Fits and sugar",
+              "bold": true
+            },
+            {
+              "text": ": treat fits you see on EEG (levetiracetam or valproate), but give nothing to prevent them. Keep sugar under 180 mg/dL"
+            }
+          ]
         }
       ]
     },
@@ -737,21 +1223,21 @@
           "bold": true
         },
         {
-          "text": ", with sedatives gone. Poor outcome is likely if he does not obey and at least "
+          "text": ", with sedatives gone, because early signs mislead and a wrong judgement cannot be undone. Poor outcome is likely if he does not obey and at least "
         },
         {
           "text": "two",
           "bold": true
         },
         {
-          "text": " agree: no pupil "
+          "text": " of these agree: no pupil "
         },
         {
           "text": "and",
           "bold": true
         },
         {
-          "text": " corneal reflex, N20 wave absent on both sides, NSE over 60 micrograms/L at 48 or 72 hours, flat or burst-suppressed EEG after 24 hours, status myoclonus within 72 hours, wide damage on CT or MRI. A good motor response or a calm EEG speaks for hope."
+          "text": " corneal reflex; the N20 wave (the brain's answer to a shock at the wrist) absent on both sides; NSE, a protein from dying nerve cells, over 60 micrograms/L at 48 or 72 hours; flat or burst-suppressed EEG after 24 hours; status myoclonus (jerks that do not stop) within 72 hours; wide damage on CT or MRI. A good motor response or a calm EEG speaks for hope."
         }
       ]
     },
@@ -765,12 +1251,32 @@
       "id": "h-ca-young",
       "level": 1,
       "text": "Children, and when to stop",
-      "minutes": 4
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ca-childwhy",
+      "content": [
+        {
+          "text": "A child's heart rarely stops by itself.",
+          "bold": true
+        },
+        {
+          "text": " It stops because oxygen ran out, from a blocked airway, laryngospasm or bronchiolitis. First the pulse slows, then it stops. So breaths come first, and a "
+        },
+        {
+          "text": "slow pulse is the alarm",
+          "bold": true
+        },
+        {
+          "text": ": at that point oxygen alone may still save the child."
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-ca-child",
-      "caption": "A child",
+      "caption": "A child: the figures you need",
       "rowHeaders": true,
       "columns": [
         "What",
@@ -778,16 +1284,16 @@
       ],
       "rows": [
         {
-          "id": "r-cause",
+          "id": "r-first-step",
           "cells": [
-            "Cause",
+            "First step",
             [
               {
                 "text": "Oxygen first",
                 "bold": true
               },
               {
-                "text": ": 5 breaths, then 15 to 2"
+                "text": ": 5 breaths, then 15 compressions to 2 breaths"
               }
             ]
           ]
@@ -796,13 +1302,13 @@
           "id": "r-compressions",
           "cells": [
             "Compressions",
-            "A third of the chest, 100 to 120 a minute; in a baby two thumbs, hands round the chest"
+            "A third of the depth of the chest, 100 to 120 a minute; in a baby use two thumbs, hands round the chest"
           ]
         },
         {
-          "id": "r-start-at",
+          "id": "r-when-to-start",
           "cells": [
-            "Start at",
+            "When to start",
             [
               {
                 "text": "Pulse "
@@ -840,9 +1346,9 @@
           ]
         },
         {
-          "id": "r-breaths-with-a",
+          "id": "r-breaths-once-there",
           "cells": [
-            "Breaths with a tube",
+            "Breaths once there is a tube",
             "25 a minute in a baby, 20 from 1 year, 15 from 8, 10 from 12"
           ]
         }
@@ -864,7 +1370,20 @@
           "bold": true
         },
         {
-          "text": ", and wide pupils mean nothing. Go on longer in cold, poison, lung clot, youth, VF, or if a heart-lung machine is near. Decide as a team, speak with the family the same hour, sitting down, and hold a short debrief."
+          "text": ", and wide pupils mean nothing. Go on longer in cold, poison, lung clot, youth, VF, or if a heart-lung machine is near. Decide as a team: ask each person whether anything has been missed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ca-family",
+      "content": [
+        {
+          "text": "Afterwards.",
+          "bold": true
+        },
+        {
+          "text": " Speak with the family the same hour, sitting down, in a quiet room, with your phone silent. Say the word \"died\" if that is what happened, then wait. Write down the times, the rhythms and the doses while people still remember them. Then hold a short debrief with the team: what went well, what would we change, and is everyone all right? An arrest in theatre shakes the people in it, and you too."
         }
       ]
     },
@@ -1435,6 +1954,20 @@
       "front": "Arrest dose of adrenaline in a child?",
       "back": "10 micrograms/kg.",
       "sourceBlockId": "b-ca-child",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-far-away",
+      "front": "How far away must an open oxygen mask be for a shock?",
+      "back": "At least 1 metre from the chest.",
+      "sourceBlockId": "b-ca-shocksteps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-first-sign-of",
+      "front": "First sign of arrest under anaesthesia?",
+      "back": "A sudden fall in the carbon dioxide trace.",
+      "sourceBlockId": "b-ca-spot",
       "kind": "manual"
     }
   ]

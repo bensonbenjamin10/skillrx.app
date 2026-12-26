@@ -1,11 +1,21 @@
 # Media plan: Heart and vessels: the physiology behind every pressure drop (Morgan & Mikhail 7e, chapter 20)
 
-- `h-cp-out`: none. A drawn pressure-volume loop would help later.
+- `h-cp-out`: heart curves (`b-cp-starpic`), pressure-volume loops (`b-cp-pvlpic`).
 - `h-cp-cor`: none. Territories are a table.
-- `h-cp-ref`: none.
+- `h-cp-ref`: none. Reflexes are a list.
 - `h-cp-do2`: none. The approach to low pressure is an algorithm.
 
-No picture was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+|---|---|---|---|---|
+| frank-starling-curves-fluid-bolus | https://pmc-oa-opendata.s3.amazonaws.com/PMC12716701.1/pone.0338504.g001.jpg | Heart curves for weak, normal and strong hearts, with a fluid bolus (Figure 1) | Diagram: PLoS One 2025;20(12):e0338504, CC BY 4.0, via PMC | 2cc18dcb87950940b1bd77c97c82a60c10e4775b87de249d6ed4d1fd7303f194 |
+| pressure-volume-loops-afterload | https://pmc-oa-opendata.s3.amazonaws.com/PMC12842241.1/jcm-15-00659-g001.jpg | Pressure-volume loops: normal, and as afterload rises (Figure 1) | Diagram: J Clin Med 2026;15(2):659, CC BY 4.0, via PMC | 03f70e67191b9f08a4aa93336f751c95e3130a34ab4bd8deaa4c9640605b781c |
+
+## Drawings wanted
+
+- Left and right coronary flow through one heartbeat, under the aortic pressure (labels: systole, diastole, left flow almost nil in systole), after `b-cp-corp`.
+- One normal pressure-volume loop with its four phases named and a second loop for more preload, more afterload and more contractility, after `b-cp-loop`: the PMC figure shows aortic stenosis only.
 
 ## Coverage map
 
@@ -15,6 +25,7 @@ No picture was placed.
 - Oxygen delivery, mixed venous saturation, action potential, effects of anaesthetics, low pressure -> `h-cp-do2`
 - Venous waveform, pulmonary artery catheter -> the circulation monitoring note
 - Active lesson -> left out: the algorithm carries the decision
+- Added: introduction, a worked example of output against resistance, why the left ventricle is fed in diastole, steps for a new ST change, order of questions for a sudden slow pulse
 
 ## Verify
 
@@ -30,3 +41,6 @@ No picture was placed.
 - Confirmed: Autoregulation 60 to 150 mmHg. PMC13899267; PMC13863311 (also says the limit varies).
 - STILL OPEN: Ejection fraction 55 to 70% (not looked up in a source for this range; kept: common teaching, nobody acts on the edge of the range).
 - Second check, 26 Dec 2026: Systemic resistance: "up to about 1,500 in some healthy adults" added. MSD Manual gives 1,130 with a standard deviation of 178, and the formula with mean 90, venous 5 and output 5 gives 1,360.
+- Depth and pictures pass, 26 Dec 2026 (writer; waits for its reviewer):
+  - Arithmetic: with output unchanged, resistance down by a third takes a mean of 90 to about 60 mmHg.
+  - No dose, limit or answer key was changed.

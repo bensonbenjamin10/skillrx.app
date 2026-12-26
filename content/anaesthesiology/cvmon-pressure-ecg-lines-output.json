@@ -6,23 +6,23 @@
     "title": "Watching the circulation: ECG, pressure lines and cardiac output",
     "chapter": 5,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 46
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 39
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 43
       },
       {
         "segment": "mbbs",
-        "minutes": 14
+        "minutes": 30
       }
     ],
     "aliases": [
@@ -52,8 +52,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T03:50:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-cm-zeroq",
@@ -69,10 +68,22 @@
     },
     {
       "type": "text",
+      "id": "b-cm-start",
+      "content": "Anaesthetic drugs open vessels and weaken the heart, and surgery takes blood. The patient cannot tell you that he feels faint, so you read it from the ECG, the cuff and, in sicker patients, a line in an artery or a central vein. After this note you should be able to place the leads, trust or reject a pressure, put in an arterial and a central line step by step, and read their waves."
+    },
+    {
+      "type": "text",
       "id": "b-cm-ecg",
       "content": [
         {
-          "text": "Lead "
+          "text": "The ECG on the screen shows "
+        },
+        {
+          "text": "rate, rhythm and ischaemia",
+          "bold": true
+        },
+        {
+          "text": ", not whether blood is flowing: a normal trace can go on with no pulse. Lead "
         },
         {
           "text": "II",
@@ -86,7 +97,7 @@
           "bold": true
         },
         {
-          "text": ", in the fifth space on the front armpit line, finds most ischaemia. Watch both and you catch about 80% of ischaemic changes; add V4 and you catch over 90%. A new horizontal or down-sloping fall of "
+          "text": ", in the fifth space on the front armpit line, looks at the thick wall of the left ventricle and finds most ischaemia. Watch both and you catch about 80% of ischaemic changes; add V4 and you catch over 90%. A new horizontal or down-sloping fall of the ST segment of "
         },
         {
           "text": "1 mm",
@@ -100,7 +111,7 @@
           "bold": true
         },
         {
-          "text": " before you judge an ST segment."
+          "text": " before you judge it, because the usual monitor filter bends the ST segment."
         }
       ]
     },
@@ -120,7 +131,7 @@
           "bold": true
         },
         {
-          "text": ", and it sees the front and side wall far better than lead II. A new broad QRS, tall T waves or a long QT on the screen deserves a strip and an electrolyte check too."
+          "text": ", and it sees the front and side wall far better than lead II. If you see a new broad QRS, tall T waves or a long QT, print a strip and send electrolytes."
         }
       ]
     },
@@ -129,21 +140,21 @@
       "id": "b-cm-cuff",
       "content": [
         {
-          "text": "The automatic cuff finds the point of greatest oscillation, which is the "
+          "text": "The automatic cuff blows up until the artery is shut, then lets down slowly and feels the wall shake. It finds the point of greatest shaking, which is the "
         },
         {
           "text": "mean",
           "bold": true
         },
         {
-          "text": " pressure. Systolic and diastolic are worked out from it. The bladder should be about 40% of the arm's circumference wide and go round 80% of it. "
+          "text": " pressure (the average over the whole beat). Systolic and diastolic are worked out from it. The bladder should be about 40% of the arm's circumference wide and go round 80% of it. "
         },
         {
-          "text": "Too small a cuff reads too high.",
+          "text": "Too small a cuff reads too high",
           "bold": true
         },
         {
-          "text": " In shivering, atrial fibrillation and shock it is slow or wrong."
+          "text": ", because extra pressure is needed to squeeze a thick arm shut. In shivering, atrial fibrillation and shock it is slow or wrong."
         }
       ]
     },
@@ -166,6 +177,22 @@
     },
     {
       "type": "text",
+      "id": "b-cm-artin",
+      "content": [
+        {
+          "text": "An arterial line is a thin cannula in an artery, joined by stiff tubing to a "
+        },
+        {
+          "text": "transducer",
+          "bold": true
+        },
+        {
+          "text": ", a small chip that turns pressure into a wave. It shows every beat, where a cuff shows one value every few minutes, and it gives blood for tests without another needle. It is the first invasive skill you will learn, so it is taught here in full."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-cm-artwhy-lead",
       "content": [
         {
@@ -181,34 +208,34 @@
       "items": [
         {
           "id": "i-pressure-that-will",
-          "text": "Pressure that will change within a minute: major vessels, big blood loss, phaeochromocytoma"
+          "text": "Pressure that will change within a minute: major vessel surgery, big blood loss, phaeochromocytoma (a tumour that releases adrenaline)"
         },
         {
           "id": "i-a-heart-that",
           "text": [
             {
-              "text": "A heart that cannot stand a fall (line in "
+              "text": "A heart that cannot stand a fall, with the line in "
             },
             {
               "text": "before",
               "bold": true
             },
             {
-              "text": " induction): tight aortic stenosis, severe coronary disease"
+              "text": " induction: tight aortic stenosis, severe coronary disease"
             }
           ]
         },
         {
-          "id": "i-vasopressor-infusions",
-          "text": "Vasopressor infusions"
+          "id": "i-drugs-that-hold",
+          "text": "Drugs that hold up the pressure, given as an infusion"
         },
         {
           "id": "i-repeated-blood-gases",
           "text": "Repeated blood gases"
         },
         {
-          "id": "i-the-cuff-cannot",
-          "text": "The cuff cannot be used"
+          "id": "i-a-cuff-that",
+          "text": "A cuff that cannot be used, as in severe burns or a very obese arm"
         }
       ]
     },
@@ -217,7 +244,7 @@
       "id": "b-cm-artset-lead",
       "content": [
         {
-          "text": "Setting it up:",
+          "text": "Set up the transducer first, because the artery will not wait:",
           "bold": true
         }
       ]
@@ -228,23 +255,38 @@
       "style": "number",
       "items": [
         {
-          "id": "i-radial-artery-under",
+          "id": "i-hang-a-bag",
+          "text": "Hang a bag of saline in a pressure bag at 300 mmHg. This pushes a few millilitres an hour through the line and keeps it open"
+        },
+        {
+          "id": "i-run-the-fluid",
           "text": [
             {
-              "text": "Radial artery, under ultrasound if the pulse is weak. The "
+              "text": "Run the fluid through and get rid of "
+            },
+            {
+              "text": "every bubble",
+              "bold": true
+            },
+            {
+              "text": ". Use short, stiff tubing"
+            }
+          ]
+        },
+        {
+          "id": "i-choose-the-radial",
+          "text": [
+            {
+              "text": "Choose the radial artery at the wrist: it is shallow, easy to press on, and the hand has a second artery. The "
             },
             {
               "text": "Allen test",
               "bold": true
             },
             {
-              "text": " does not predict hand injury reliably; look at the hand afterwards instead"
+              "text": " (press both arteries, let one go, watch the hand turn pink) does not predict hand injury reliably. Look at the hand afterwards instead"
             }
           ]
-        },
-        {
-          "id": "i-pressure-bag-at",
-          "text": "Pressure bag at 300 mmHg, short stiff tubing, no bubbles"
         },
         {
           "id": "i-level-the-transducer",
@@ -254,19 +296,19 @@
               "bold": true
             },
             {
-              "text": " the transducer with the heart: fourth space, mid-armpit line. In sitting surgery, level it with the ear"
+              "text": " the transducer with the heart: fourth space, mid-armpit line. In sitting surgery, level it with the ear, because the brain is the organ at risk"
             }
           ]
         },
         {
-          "id": "i-zero-it-by",
+          "id": "i-zero-it-open",
           "text": [
             {
               "text": "Zero",
               "bold": true
             },
             {
-              "text": " it by opening it to air"
+              "text": " it: open the tap to air and press zero, so that the monitor counts room pressure as nothing"
             }
           ]
         },
@@ -277,16 +319,260 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-cm-transpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "29f44cbaf0b72e5c0f5c8dfc9f7f8d324a51ff2d63cc4192254538a426695125",
+        "width": 767,
+        "height": 410
+      },
+      "alt": "Drawing of a half-sitting patient. A horizontal line runs from the middle of the side of the chest, marked phlebostatic axis, to a transducer on a drip stand. An arrow up is marked artificially low BP, an arrow down artificially high BP. A bag of fluid hangs above and a monitor shows the trace.",
+      "caption": [
+        {
+          "text": "The transducer sits on the line of the "
+        },
+        {
+          "text": "heart",
+          "bold": true
+        },
+        {
+          "text": ": fourth space, mid-armpit line. Move it "
+        },
+        {
+          "text": "down",
+          "bold": true
+        },
+        {
+          "text": " and the reading goes falsely "
+        },
+        {
+          "text": "up",
+          "bold": true
+        },
+        {
+          "text": "; move it up and the reading goes falsely down. Each time the table or the patient moves, look at this line again."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Where to level the arterial pressure transducer (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733910/",
+        "licence": "cc-by-4.0",
+        "credit": "Drawing: J Clin Med 2025;14(24):8616, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Drawing of a half-sitting patient. A horizontal line runs from the middle of the side of the chest, marked phlebostatic axis, to a transducer on a drip stand. An arrow up is marked artificially low BP, an arrow down artificially high BP. A bag of fluid hangs above and a monitor shows the trace."
+    },
+    {
+      "type": "text",
+      "id": "b-cm-artin2-lead",
+      "content": [
+        {
+          "text": "Putting in a radial arterial line, step by step:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cm-artin2",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-tell-an-awake",
+          "text": "Tell an awake patient what you will do. Rest the arm on a board, palm up, with a small roll under the wrist to bend it back a little. Too much bend flattens the artery"
+        },
+        {
+          "id": "i-feel-the-pulse",
+          "text": "Feel the pulse just above the wrist crease, or put a small ultrasound probe across it: the artery is a small dark circle that beats and stays round when you press lightly"
+        },
+        {
+          "id": "i-clean-the-skin",
+          "text": "Clean the skin, wear sterile gloves, and put a small bleb of plain lignocaine in the skin if the patient is awake. Without adrenaline"
+        },
+        {
+          "id": "i-hold-a-20",
+          "text": [
+            {
+              "text": "Hold a "
+            },
+            {
+              "text": "20 gauge",
+              "bold": true
+            },
+            {
+              "text": " cannula like a pencil. Enter at "
+            },
+            {
+              "text": "30 to 45 degrees",
+              "bold": true
+            },
+            {
+              "text": ", pointing up the arm along the artery. Go slowly"
+            }
+          ]
+        },
+        {
+          "id": "i-bright-blood-fills",
+          "text": [
+            {
+              "text": "Bright blood fills the hub. The needle tip is in, but the plastic may not be. "
+            },
+            {
+              "text": "Lower the needle to about 15 degrees and go on 1 to 2 mm",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-hold-the-needle",
+          "text": "Hold the needle still and slide the plastic off it. It should glide with no force. If you use a wire, it must also glide"
+        },
+        {
+          "id": "i-press-on-the",
+          "text": "Press on the artery above the tip, take out the needle, and connect the tubing. Screw every joint tight"
+        },
+        {
+          "id": "i-look-for-an",
+          "text": "Look for an arterial wave on the monitor. Fix it well, put the wrist back in a natural position, and look at the colour of the fingers"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cm-dntppic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "c2a6ce7c96211df66d1d8e144b02931fe230116e492a606261682f4cf4f50e99",
+        "width": 800,
+        "height": 1473
+      },
+      "alt": "Five rows, each with an ultrasound picture on the left and a side-view drawing on the right. The radial artery is a dark circle. In rows A, C and E a bright dot marks the needle tip above, then inside the artery. In rows B and D the probe has moved forward and the dot has gone.",
+      "caption": [
+        {
+          "text": "Read each row across. "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": ": the bright dot over the dark artery is the needle tip. "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": ": slide the probe a little towards the elbow until the dot vanishes. "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": ": push the needle until the dot comes back. Repeat until the dot lies "
+        },
+        {
+          "text": "in the middle of the artery",
+          "bold": true
+        },
+        {
+          "text": " (E). Only then slide the cannula off."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Following the needle tip into the radial artery with ultrasound (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8121362/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan and drawing: PLoS One 2021;16(5):e0251712, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Five rows, each with an ultrasound picture on the left and a side-view drawing on the right. The radial artery is a dark circle. In rows A, C and E a bright dot marks the needle tip above, then inside the artery. In rows B and D the probe has moved forward and the dot has gone."
+    },
+    {
       "type": "table",
-      "id": "b-cm-damp",
-      "caption": "Fast flush: read the bounce",
+      "id": "b-cm-arttrouble",
+      "caption": "It is not going in: what do you feel, and what does it mean?",
       "rowHeaders": true,
       "columns": [
-        "Trace after the flush",
+        "What happens",
+        "Likely reason",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-no-blood-at",
+          "cells": [
+            "No blood at all",
+            "You are beside the artery",
+            "Come back to the skin, feel or scan again, and change direction. Do not fish from side to side"
+          ]
+        },
+        {
+          "id": "r-blood-comes-then",
+          "cells": [
+            "Blood comes, then stops as you go on",
+            "The needle has passed through the far wall",
+            "Draw back very slowly until blood runs again, then lower the needle and slide the plastic off, or use a wire"
+          ]
+        },
+        {
+          "id": "r-good-blood-flow",
+          "cells": [
+            "Good blood flow, but the plastic will not slide",
+            "Only the needle tip is inside, or the tip lies against the wall",
+            "Lower the angle, go in 1 mm, and try again. Never push hard"
+          ]
+        },
+        {
+          "id": "r-the-pulse-has",
+          "cells": [
+            "The pulse has gone",
+            "The artery is in spasm, or a clot has formed",
+            "Stop. Press for some minutes and use another place. After two or three tries ask someone else"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cm-zeroq",
+      "questionId": "q-cm-zeroq"
+    },
+    {
+      "type": "text",
+      "id": "b-cm-dampin",
+      "content": [
+        {
+          "text": "Can you believe the wave?",
+          "bold": true
+        },
+        {
+          "text": " The fluid and tubing between the artery and the chip can spoil it. "
+        },
+        {
+          "text": "Damping",
+          "bold": true
+        },
+        {
+          "text": " is what soaks up the swing. Too much, from a bubble or a clot, rounds the wave off. Too little, and the tubing rings like a bell and adds height. Test it: open the flush for a second, let go, and watch how the line comes back."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cm-damp",
+      "caption": "The fast flush: read the bounce",
+      "rowHeaders": true,
+      "columns": [
+        "What you see after the flush",
         "Name",
-        "Systolic",
-        "Diastolic",
-        "Causes"
+        "Systolic reads",
+        "Diastolic reads",
+        "Usual causes"
       ],
       "rows": [
         {
@@ -296,7 +582,7 @@
             "Good",
             "True",
             "True",
-            "None"
+            "Nothing is wrong"
           ]
         },
         {
@@ -311,7 +597,7 @@
             ],
             "Too low",
             "Too high",
-            "Bubble, clot, kink, soft tubing"
+            "Bubble, clot, kink, soft tubing, or an empty pressure bag"
           ]
         },
         {
@@ -326,10 +612,53 @@
             ],
             "Too high",
             "Too low",
-            "Long stiff tubing, fast pulse"
+            "Long stiff tubing, or a fast pulse"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-cm-artwpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "8939bca9023f2d90746bceac5f72d311a67097ad55c0620c10ea2a4b59dd72e5",
+        "width": 723,
+        "height": 420
+      },
+      "alt": "Three arterial waves side by side. A, normal: a steep upstroke, a peak, a small dicrotic notch and a slow fall. B, overdamped: a low rounded hump with no notch. C, underdamped: a tall narrow peak followed by several extra spikes.",
+      "caption": [
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": " is normal: steep rise, one clear notch as the aortic valve closes. "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": " is overdamped: round, low, no notch. "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": " is underdamped: tall and spiky. Learn B and C by shape, because the number beside them will mislead you."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Normal, overdamped and underdamped arterial waves (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733910/",
+        "licence": "cc-by-4.0",
+        "credit": "Trace: J Clin Med 2025;14(24):8616, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Three arterial waves side by side. A, normal: a steep upstroke, a peak, a small dicrotic notch and a slow fall. B, overdamped: a low rounded hump with no notch. C, underdamped: a tall narrow peak followed by several extra spikes."
     },
     {
       "type": "pearl",
@@ -343,7 +672,7 @@
           "bold": true
         },
         {
-          "text": ", so when the trace looks strange, treat the mean."
+          "text": ", so when the trace looks strange, treat the mean. Then mend the line."
         }
       ]
     },
@@ -351,11 +680,6 @@
       "type": "question",
       "id": "b-q-cm-dampq",
       "questionId": "q-cm-dampq"
-    },
-    {
-      "type": "question",
-      "id": "b-q-cm-zeroq",
-      "questionId": "q-cm-zeroq"
     },
     {
       "type": "text",
@@ -369,6 +693,11 @@
           "text": " The further from the heart, the taller and narrower the wave: systolic at the foot is higher than in the aorta, yet the mean is slightly lower. A slow upstroke suggests aortic stenosis. A big swing with each ventilator breath suggests an empty circulation."
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cm-slideq",
+      "questionId": "q-cm-slideq"
     },
     {
       "type": "text",
@@ -439,21 +768,21 @@
       "id": "b-cm-cvpwhy",
       "content": [
         {
-          "text": "Put in a central line for "
+          "text": "A central line is a long catheter whose tip lies in the great vein just above the heart. Blood flow there is so fast that a strong drug is diluted at once. Put one in for "
         },
         {
           "text": "drugs",
           "bold": true
         },
         {
-          "text": " that burn small veins, for long access, dialysis, pacing or air removal. Not to judge fluid: a single central venous pressure does "
+          "text": " that burn small veins, such as noradrenaline for hours or strong potassium, for long access, dialysis, pacing or air removal. Not to judge fluid: a single central venous pressure does "
         },
         {
           "text": "not",
           "bold": true
         },
         {
-          "text": " predict who will respond to fluid."
+          "text": " predict who will respond to fluid. A strong drug can start through a good arm vein while you prepare."
         }
       ]
     },
@@ -464,23 +793,23 @@
       "rowHeaders": true,
       "columns": [
         "Site",
-        "For",
-        "Against"
+        "Good for",
+        "Speaks against it"
       ],
       "rows": [
         {
           "id": "r-right-internal-jugular",
           "cells": [
             "Right internal jugular",
-            "Straight path, easy ultrasound view, low lung risk",
-            "Carotid puncture; awkward when awake"
+            "Straight path to the heart, easy ultrasound view, low risk to the lung",
+            "The carotid artery lies beside it; awkward for a patient who is awake"
           ]
         },
         {
           "id": "r-subclavian",
           "cells": [
             "Subclavian",
-            "Comfortable; lowest infection rate",
+            "Comfortable, and has the lowest infection rate",
             [
               {
                 "text": "Highest risk of "
@@ -490,7 +819,7 @@
                 "bold": true
               },
               {
-                "text": "; cannot be pressed on if it bleeds"
+                "text": " (air round the lung); cannot be pressed on if it bleeds"
               }
             ]
           ]
@@ -499,90 +828,56 @@
           "id": "r-femoral",
           "cells": [
             "Femoral",
-            "Fast, away from chest and airway",
-            "More clots; infection risk; keeps the patient in bed"
+            "Fast, and away from the chest and the airway in an emergency",
+            "More clots, a risk of infection, and it keeps the patient in bed"
           ]
         }
       ]
     },
     {
-      "type": "table",
-      "id": "b-cm-waves",
-      "caption": "Waves of the venous trace",
-      "rowHeaders": true,
-      "columns": [
-        "Wave",
-        "Moment",
-        "Changes"
-      ],
-      "rows": [
+      "type": "image",
+      "id": "b-cm-ijvpic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "d333b032808e3452e5affdf48e0be569bcd1dad7040e21a7c5b9d749f56a5f1f",
+        "width": 1357,
+        "height": 1182
+      },
+      "alt": "Ultrasound picture across the neck. A large dark oval labelled IJV, measured with dotted yellow lines, lies under a muscle labelled SCM. To its lower right is a smaller round dark area labelled CCA.",
+      "caption": [
         {
-          "id": "r-a",
-          "cells": [
-            "a",
-            "Atrium contracts",
-            [
-              {
-                "text": "Gone in atrial fibrillation; giant ("
-              },
-              {
-                "text": "cannon",
-                "bold": true
-              },
-              {
-                "text": ") in complete heart block and junctional rhythm"
-              }
-            ]
-          ]
+          "text": "The large dark oval is the "
         },
         {
-          "id": "r-c",
-          "cells": [
-            "c",
-            "Tricuspid valve bulges",
-            "Small"
-          ]
+          "text": "internal jugular vein",
+          "bold": true
         },
         {
-          "id": "r-x-descent",
-          "cells": [
-            "x descent",
-            "Atrium relaxes",
-            "Lost in tricuspid regurgitation"
-          ]
+          "text": " (IJV), under the sternomastoid muscle (SCM). The rounder one beside and below it is the "
         },
         {
-          "id": "r-v",
-          "cells": [
-            "v",
-            "Atrium fills",
-            "Tall in tricuspid regurgitation, running into the c wave"
-          ]
+          "text": "common carotid artery",
+          "bold": true
         },
         {
-          "id": "r-y-descent",
-          "cells": [
-            "y descent",
-            "Tricuspid valve opens",
-            [
-              {
-                "text": "Steep in constriction; blunted in "
-              },
-              {
-                "text": "tamponade",
-                "bold": true
-              }
-            ]
-          ]
+          "text": " (CCA). Press with the probe: the vein flattens, the artery stays round and beats."
         }
-      ]
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound of the internal jugular vein beside the carotid artery (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13665494/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Healthcare (Basel) 2026;14:3272, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "text",
       "id": "b-cm-cvpsafe-lead",
       "content": [
         {
-          "text": "Putting it in safely:",
+          "text": "Putting one in the right internal jugular vein, step by step:",
           "bold": true
         }
       ]
@@ -593,57 +888,193 @@
       "style": "number",
       "items": [
         {
-          "id": "i-right-internal-jugular",
+          "id": "i-prepare-check-clotting",
           "text": [
             {
-              "text": "Right internal jugular under "
+              "text": "Prepare.",
+              "bold": true
+            },
+            {
+              "text": " Check clotting and consent. Attach the ECG. Tilt the bed "
+            },
+            {
+              "text": "head down",
+              "bold": true
+            },
+            {
+              "text": ", which fills the vein and stops air being sucked in. Turn the head a little to the left, not far, or the vein slides over the artery"
+            }
+          ]
+        },
+        {
+          "id": "i-scan-before-you",
+          "text": [
+            {
+              "text": "Scan before you clean.",
+              "bold": true
+            },
+            {
+              "text": " Find the vein beside the carotid. Press: the vein flattens and the artery does not. A vein with a clot does not flatten: choose another"
+            }
+          ]
+        },
+        {
+          "id": "i-clean-and-cover",
+          "text": [
+            {
+              "text": "Clean and cover.",
+              "bold": true
+            },
+            {
+              "text": " Chlorhexidine, left to dry. Cap, mask, sterile gown and gloves, a large drape over the whole patient, and a sterile cover on the probe. Fill every channel of the catheter with saline"
+            }
+          ]
+        },
+        {
+          "id": "i-needle-under-live",
+          "text": [
+            {
+              "text": "Needle.",
+              "bold": true
+            },
+            {
+              "text": " Under "
             },
             {
               "text": "live ultrasound",
               "bold": true
             },
             {
-              "text": ", full sterile cover, chlorhexidine, head down"
+              "text": ", with lignocaine in the skin, go in just above the probe and draw back on the syringe all the way. Watch the "
+            },
+            {
+              "text": "tip",
+              "bold": true
+            },
+            {
+              "text": ", not the shaft. Dark blood should come freely"
             }
           ]
         },
         {
-          "id": "i-see-the-wire",
+          "id": "i-wire-take-off",
           "text": [
             {
-              "text": "See the "
+              "text": "Wire.",
+              "bold": true
+            },
+            {
+              "text": " Take off the syringe, cover the hub with your thumb, and slide the wire in. It must run with no force. Read its marks and never go beyond 20 cm: a wire in the heart starts extra beats. If they come, pull back a little"
+            }
+          ]
+        },
+        {
+          "id": "i-prove-it-see",
+          "text": [
+            {
+              "text": "Prove it.",
+              "bold": true
+            },
+            {
+              "text": " See the "
             },
             {
               "text": "wire in the vein",
               "bold": true
             },
             {
-              "text": ", or measure pressure, "
+              "text": " with the probe, or measure the pressure, "
             },
             {
               "text": "before",
               "bold": true
             },
             {
-              "text": " you dilate"
+              "text": " you dilate. This is the step that prevents the worst injury"
             }
           ]
         },
         {
-          "id": "i-hold-the-wire",
-          "text": "Hold the wire at all times; count it out"
+          "id": "i-dilate-make-a",
+          "text": [
+            {
+              "text": "Dilate.",
+              "bold": true
+            },
+            {
+              "text": " Make a small skin cut beside the wire. Turn the dilator in along the wire only as deep as the vein, not to its full length. Take it out and press with gauze"
+            }
+          ]
         },
         {
-          "id": "i-tip-near-the",
-          "text": "Tip near the junction of superior vena cava and atrium. Check with a film or ECG"
+          "id": "i-catheter-pass-it",
+          "text": [
+            {
+              "text": "Catheter.",
+              "bold": true
+            },
+            {
+              "text": " Pass it over the wire. "
+            },
+            {
+              "text": "Hold the wire at all times",
+              "bold": true
+            },
+            {
+              "text": ", and see it come out of the back of the catheter before you push on. Put the wire in the dish and say aloud, \"Wire is out\""
+            }
+          ]
         },
         {
-          "id": "i-cover-the-hub",
-          "text": "Cover the hub at every moment: air can be sucked in when the patient breathes"
+          "id": "i-depth-on-the",
+          "text": [
+            {
+              "text": "Depth.",
+              "bold": true
+            },
+            {
+              "text": " On the right side about the height in centimetres divided by 10, so 16 to 17 cm for a person of 165 cm. This is only a first guess"
+            }
+          ]
         },
         {
-          "id": "i-take-it-out",
-          "text": "Take it out the day it is no longer needed, head down, with firm pressure"
+          "id": "i-finish-blood-must",
+          "text": [
+            {
+              "text": "Finish.",
+              "bold": true
+            },
+            {
+              "text": " Blood must draw back from every channel. Flush, close the caps, stitch, and put on a clear dressing. Take a "
+            },
+            {
+              "text": "chest film",
+              "bold": true
+            },
+            {
+              "text": ": the tip should lie near the junction of superior vena cava and atrium, and there should be no air round the lung. An ECG method can also check the tip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cm-cvpcare",
+      "content": [
+        {
+          "text": "Afterwards.",
+          "bold": true
+        },
+        {
+          "text": " Cover the hub at every moment: air can be sucked in when the patient breathes in. Clean the port before each use. Ask every day if the line is still needed, and take it out on the day it is not. Lay the patient flat or head down, pull while he holds his breath, press firmly until bleeding stops, and put on an "
+        },
+        {
+          "text": "airtight dressing",
+          "bold": true
+        },
+        {
+          "text": " for 24 to 48 hours."
         }
       ]
     },
@@ -660,7 +1091,34 @@
           "bold": true
         },
         {
-          "text": ". A large hole in the carotid bleeds into the neck, blocks the airway or sends a clot to the brain. Leave it in place, call a vascular surgeon, and plan removal in theatre or with a closure device. With only a thin needle, take it out and press."
+          "text": ". A thin needle leaves a hole that closes when you press. A dilator leaves a large one, which bleeds into the neck, blocks the airway or sends a clot to the brain. Leave it in place, call a vascular surgeon, and plan removal in theatre or with a closure device. With only a thin needle, take it out and press."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cm-wavein",
+      "content": [
+        {
+          "text": "The venous wave.",
+          "bold": true
+        },
+        {
+          "text": " The central line shows the pressure in the right atrium, usually a few mmHg. Each beat makes three rises (a, c, v) and two falls (x, y). Match them to the ECG: "
+        },
+        {
+          "text": "a",
+          "bold": true
+        },
+        {
+          "text": " follows the P wave, "
+        },
+        {
+          "text": "v",
+          "bold": true
+        },
+        {
+          "text": " comes after the QRS near the end of the T wave. Read it at the end of a breath out. The shape often tells you more than the number."
         }
       ]
     },
@@ -668,6 +1126,141 @@
       "type": "question",
       "id": "b-q-cm-dilq",
       "questionId": "q-cm-dilq"
+    },
+    {
+      "type": "table",
+      "id": "b-cm-waves",
+      "caption": "Waves of the venous trace",
+      "rowHeaders": true,
+      "columns": [
+        "Wave",
+        "What the heart is doing",
+        "What changes it"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "a",
+            "The atrium contracts",
+            [
+              {
+                "text": "Gone in atrial fibrillation; giant ("
+              },
+              {
+                "text": "cannon",
+                "bold": true
+              },
+              {
+                "text": ") when the atrium beats against a closed valve, in complete heart block and junctional rhythm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "c",
+            "The tricuspid valve closes and bulges back",
+            "Small, and often not seen"
+          ]
+        },
+        {
+          "id": "r-x-descent",
+          "cells": [
+            "x descent",
+            "The atrium relaxes",
+            "Lost in tricuspid regurgitation, when blood leaks back"
+          ]
+        },
+        {
+          "id": "r-v",
+          "cells": [
+            "v",
+            "The atrium fills while the valve is closed",
+            "Tall in tricuspid regurgitation, running into the c wave"
+          ]
+        },
+        {
+          "id": "r-y-descent",
+          "cells": [
+            "y descent",
+            "The tricuspid valve opens and the atrium empties",
+            [
+              {
+                "text": "Steep in constriction; blunted in "
+              },
+              {
+                "text": "tamponade",
+                "bold": true
+              },
+              {
+                "text": " (fluid squeezing the heart)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cm-cvpwpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "a72ede87ed1419f1d9c2e8a1137a35b34c1441b66af62cbc1380489481bc565f",
+        "width": 678,
+        "height": 862
+      },
+      "alt": "A chart of pressure traces under an ECG. Normal central venous, right ventricular, pulmonary artery, wedge and arterial waves are at the top left. Fifteen lettered panels follow, among them H atrial fibrillation with no A wave, I AV dissociation with tall cannon A waves, J tricuspid insufficiency with large V waves, and O tamponade with a flat Y descent.",
+      "caption": [
+        {
+          "text": "Zoom in and start at the top left with the blue "
+        },
+        {
+          "text": "CVP",
+          "bold": true
+        },
+        {
+          "text": " trace: a and c, then the x fall, then v, then the y fall. Then find "
+        },
+        {
+          "text": "H",
+          "bold": true
+        },
+        {
+          "text": " (no a wave in atrial fibrillation), "
+        },
+        {
+          "text": "I",
+          "bold": true
+        },
+        {
+          "text": " (cannon waves, CA), "
+        },
+        {
+          "text": "J",
+          "bold": true
+        },
+        {
+          "text": " (tall v of tricuspid regurgitation) and "
+        },
+        {
+          "text": "O",
+          "bold": true
+        },
+        {
+          "text": " (tamponade, y fall almost gone). The traces of the pulmonary artery can wait until you need them."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Normal and abnormal pressure waves of the right heart (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8894225/",
+        "licence": "cc-by-4.0",
+        "credit": "Traces: J Clin Monit Comput 2022;36(1):5-15, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "A chart of pressure traces under an ECG. Normal central venous, right ventricular, pulmonary artery, wedge and arterial waves are at the top left. Fifteen lettered panels follow, among them H atrial fibrillation with no A wave, I AV dissociation with tall cannon A waves, J tricuspid insufficiency with large V waves, and O tamponade with a flat Y descent."
     },
     {
       "type": "question",
@@ -683,6 +1276,129 @@
     },
     {
       "type": "text",
+      "id": "b-cm-flowwhy",
+      "content": [
+        {
+          "text": "Pressure is not flow. A patient with tight vessels can have a good pressure and a poor output. When the pressure is low, the question that matters is: "
+        },
+        {
+          "text": "will fluid raise the output, or only fill the lungs?",
+          "bold": true
+        },
+        {
+          "text": " The tools below help you answer it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cm-ppv",
+      "content": [
+        {
+          "text": "Pulse pressure variation.",
+          "bold": true
+        },
+        {
+          "text": " Each ventilator breath raises the pressure in the chest and holds back blood on its way to the heart. An empty heart feels this at once, and the pulse height falls and rises with the breaths. A full heart hardly notices. The monitor gives the swing as a percentage. Above about "
+        },
+        {
+          "text": "13%",
+          "bold": true
+        },
+        {
+          "text": " the patient will probably respond to fluid; below 9% probably not; between lies a grey zone."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cm-ppvpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "a388be405f7aa7d0830bafda9d50a1308287b54d962b091aff527b95d4a2b0db",
+        "width": 797,
+        "height": 484
+      },
+      "alt": "Graph of stroke volume against cardiac preload with two curves. On the steep upper curve the same increase in preload gives a clear rise, and an inset arterial trace, High PPV, swings widely. On the flat lower curve the rise is small and the trace, Low PPV, is even.",
+      "caption": [
+        {
+          "text": "Look at the two small traces. "
+        },
+        {
+          "text": "Top",
+          "bold": true
+        },
+        {
+          "text": ": the height of the beats swings with each ventilator breath, and the heart is on the steep part, so fluid helps. "
+        },
+        {
+          "text": "Bottom",
+          "bold": true
+        },
+        {
+          "text": ": the beats are even, the curve is flat, and fluid would only fill the lungs."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Pulse pressure variation and the heart curve (Figure 8)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696276/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Ann Intensive Care 2025;15:192, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Graph of stroke volume against cardiac preload with two curves. On the steep upper curve the same increase in preload gives a clear rise, and an inset arterial trace, High PPV, swings widely. On the flat lower curve the rise is small and the trace, Low PPV, is even."
+    },
+    {
+      "type": "text",
+      "id": "b-cm-ppvno-lead",
+      "content": [
+        {
+          "text": "It misleads when:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cm-ppvno",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-the-patient-breathes",
+          "text": "The patient breathes for himself, because the swing then goes the other way and varies"
+        },
+        {
+          "id": "i-the-lungs-are",
+          "text": "The lungs are stiff, or the rate is so fast that there are fewer than about 4 beats a breath"
+        },
+        {
+          "id": "i-the-tidal-volume",
+          "text": [
+            {
+              "text": "The tidal volume is under "
+            },
+            {
+              "text": "8 mL/kg",
+              "bold": true
+            },
+            {
+              "text": ": a small breath makes a small swing"
+            }
+          ]
+        },
+        {
+          "id": "i-the-rhythm-is",
+          "text": "The rhythm is irregular, because the pulse then varies by itself"
+        },
+        {
+          "id": "i-the-chest-is",
+          "text": "The chest is open, the belly is blown up, or the right heart is failing"
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-cm-pac",
       "content": [
         {
@@ -690,7 +1406,7 @@
           "bold": true
         },
         {
-          "text": " floats through the right heart. Normal: right atrium 0 to 8, right ventricle 15 to 30 over 0 to 8, pulmonary artery 15 to 30 over 5 to 15, wedge about 4 to 12 mmHg. Trials show no better survival with routine use. Risks on the way in: arrhythmia, and "
+          "text": " is a long line with a balloon that floats through the right heart into the lung artery. Normal pressures: right atrium 0 to 8, right ventricle 15 to 30 over 0 to 8, pulmonary artery 15 to 30 over 5 to 15, wedge (balloon up, an estimate of left atrial pressure) about 4 to 12 mmHg. Trials show no better survival with routine use. Risks on the way in: arrhythmia, and "
         },
         {
           "text": "complete heart block",
@@ -803,69 +1519,9 @@
       ]
     },
     {
-      "type": "text",
-      "id": "b-cm-ppv",
-      "content": [
-        {
-          "text": "Pulse pressure variation",
-          "bold": true
-        },
-        {
-          "text": " is the swing of the pulse height over a ventilator breath. Above about "
-        },
-        {
-          "text": "13%",
-          "bold": true
-        },
-        {
-          "text": " the patient will probably respond to fluid; below 9% probably not; between lies a grey zone."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-cm-ppvno-lead",
-      "content": [
-        {
-          "text": "It misleads when:",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "id": "b-cm-ppvno",
-      "style": "bullet",
-      "items": [
-        {
-          "id": "i-the-patient-breathes",
-          "text": "The patient breathes for himself"
-        },
-        {
-          "id": "i-the-lungs-are",
-          "text": "The lungs are stiff, or the rate is so fast that there are fewer than about 4 beats a breath"
-        },
-        {
-          "id": "i-tidal-volume-is",
-          "text": [
-            {
-              "text": "Tidal volume is under "
-            },
-            {
-              "text": "8 mL/kg",
-              "bold": true
-            }
-          ]
-        },
-        {
-          "id": "i-the-rhythm-is",
-          "text": "The rhythm is irregular"
-        },
-        {
-          "id": "i-the-chest-is",
-          "text": "The chest is open, the belly is blown up, or the right heart is failing"
-        }
-      ]
+      "type": "question",
+      "id": "b-q-cm-ppvq",
+      "questionId": "q-cm-ppvq"
     },
     {
       "type": "text",
@@ -884,11 +1540,6 @@
         "practice",
         "pg"
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-cm-ppvq",
-      "questionId": "q-cm-ppvq"
     },
     {
       "type": "algorithm",
@@ -1051,6 +1702,59 @@
       ]
     },
     {
+      "id": "q-cm-zeroq",
+      "stem": "The table is raised by 20 cm during surgery and nobody moves the transducer, which is fixed to a drip stand. The arterial pressure on the screen goes up by about 15 mmHg. The patient's true pressure is",
+      "options": [
+        {
+          "key": "A",
+          "text": "higher, because raising the table shifts blood to the heart"
+        },
+        {
+          "key": "B",
+          "text": "unchanged, and the reading is right"
+        },
+        {
+          "key": "C",
+          "text": "unchanged, and the reading is falsely high"
+        },
+        {
+          "key": "D",
+          "text": "lower"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Position does change the circulation.",
+          "B": "The number comes from the artery itself.",
+          "D": "It is easy to turn the direction round."
+        },
+        "whyRight": "Fix the transducer to the table, not to the stand.",
+        "memoryCues": [
+          "Transducer low, number high."
+        ],
+        "allOptions": {
+          "A": "The whole table went up; nothing shifted within the body.",
+          "B": "The transducer now lies below the heart and adds a column of fluid.",
+          "C": "Correct: each 10 cm below the heart adds about 7.5 mmHg.",
+          "D": "A transducer below the heart reads high; above it, low."
+        },
+        "references": [
+          {
+            "source": "ASA: standards for basic anaesthetic monitoring"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "transducer"
+      ],
+      "teaches": [
+        "b-cm-artset",
+        "b-cm-cuffwhere"
+      ]
+    },
+    {
       "id": "q-cm-dampq",
       "stem": "An arterial line reads 98/72 with a mean of 81 mmHg. The wave is rounded with no notch, and after a fast flush it creeps back without a swing. The cuff reads 124/64, mean 84. What do you do?",
       "options": [
@@ -1103,56 +1807,56 @@
       ]
     },
     {
-      "id": "q-cm-zeroq",
-      "stem": "The table is raised by 20 cm during surgery and nobody moves the transducer, which is fixed to a drip stand. The arterial pressure on the screen goes up by about 15 mmHg. The patient's true pressure is",
+      "id": "q-cm-slideq",
+      "stem": "You enter the radial artery with a 20 gauge cannula at 45 degrees and bright blood fills the hub. You try to slide the plastic off the needle and it stops at once. Blood still flows. What do you do?",
       "options": [
         {
           "key": "A",
-          "text": "higher, because raising the table shifts blood to the heart"
+          "text": "Push the plastic harder, as you are clearly in the artery"
         },
         {
           "key": "B",
-          "text": "unchanged, and the reading is right"
+          "text": "Lower the needle to about 15 degrees, go on 1 to 2 mm, and slide again"
         },
         {
           "key": "C",
-          "text": "unchanged, and the reading is falsely high"
+          "text": "Take everything out and press for five minutes"
         },
         {
           "key": "D",
-          "text": "lower"
+          "text": "Connect the tubing to the needle and use it as it is"
         }
       ],
-      "correct": "C",
+      "correct": "B",
       "explanation": {
         "whyYourPickFeltRight": {
-          "A": "Position does change the circulation.",
-          "B": "The number comes from the artery itself.",
-          "D": "It is easy to turn the direction round."
+          "A": "Blood in the hub proves the needle is inside.",
+          "C": "Starting again feels clean.",
+          "D": "The wave would show."
         },
-        "whyRight": "Fix the transducer to the table, not to the stand.",
+        "whyRight": "The needle tip leads the plastic by a millimetre or two. First blood means that only the tip has arrived.",
         "memoryCues": [
-          "Transducer low, number high."
+          "Blood seen: flatten, forward a little, then slide."
         ],
         "allOptions": {
-          "A": "The whole table went up; nothing shifted within the body.",
-          "B": "The transducer now lies below the heart and adds a column of fluid.",
-          "C": "Correct: each 10 cm below the heart adds about 7.5 mmHg.",
-          "D": "A transducer below the heart reads high; above it, low."
+          "A": "The plastic is shorter than the needle, so its end is still in the wall. Force strips the wall away.",
+          "B": "Correct: this brings the end of the plastic into the artery and along its length.",
+          "C": "You are nearly there, and each new hole raises the risk of spasm and bruising.",
+          "D": "A steel needle cuts the artery when the wrist moves."
         },
         "references": [
           {
-            "source": "ASA: standards for basic anaesthetic monitoring"
+            "source": "Evidence summary: ultrasound-guided peripheral arterial catheter placement (2026)"
           }
         ]
       },
       "difficulty": "medium",
       "tags": [
-        "transducer"
+        "arterial-line"
       ],
       "teaches": [
-        "b-cm-artset",
-        "b-cm-cuffwhere"
+        "b-cm-artin2",
+        "b-cm-arttrouble"
       ]
     },
     {
@@ -1410,6 +2114,13 @@
       "front": "Smallest tidal volume for it to be valid?",
       "back": "8 mL/kg.",
       "sourceBlockId": "b-cm-ppvno",
+      "kind": "manual"
+    },
+    {
+      "id": "c-first-blood-in",
+      "front": "First blood in the hub of an arterial cannula: next move?",
+      "back": "Lower to about 15 degrees, go on 1 to 2 mm, then slide the plastic off.",
+      "sourceBlockId": "b-cm-artin2",
       "kind": "manual"
     }
   ]

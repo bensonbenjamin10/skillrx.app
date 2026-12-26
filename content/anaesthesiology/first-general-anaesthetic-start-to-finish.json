@@ -1,0 +1,1546 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "first-general-anaesthetic-start-to-finish",
+    "title": "Your first general anaesthetic, from start to finish",
+    "chapter": 1,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 29
+      },
+      {
+        "segment": "practice",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "General anaesthesia",
+      "GA",
+      "Induction of anaesthesia",
+      "Maintenance of anaesthesia",
+      "Emergence",
+      "Balanced anaesthesia",
+      "Triad of anaesthesia",
+      "Routine anaesthetic"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Association of Anaesthetists: standards of monitoring (2021)",
+      "Difficult Airway Society (2025)",
+      "ASA: neuromuscular blockade guideline (2023)",
+      "WHO: Surgical Safety Checklist"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T16:30:00+05:30"
+  },
+  "warmup": [
+    "q-ga-orderq",
+    "q-ga-lowq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ga-what",
+      "level": 1,
+      "text": "What an anaesthetic has to do",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ga-start",
+      "content": [
+        {
+          "text": "This note walks through one ordinary anaesthetic: a fit, fasted adult of 60 kg who needs a planned operation of about an hour, with a breathing tube. Read it before your first list. The later notes explain each drug and each machine in depth; here the aim is that you know "
+        },
+        {
+          "text": "what happens next, and why",
+          "bold": true
+        },
+        {
+          "text": ", at every minute."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ga-triad",
+      "caption": "The four jobs of a general anaesthetic",
+      "rowHeaders": true,
+      "columns": [
+        "Job",
+        "What does it",
+        "What happens if you forget it"
+      ],
+      "rows": [
+        {
+          "id": "r-sleep-no-awareness",
+          "cells": [
+            [
+              {
+                "text": "Sleep",
+                "bold": true
+              },
+              {
+                "text": ": no awareness and no memory"
+              }
+            ],
+            "Propofol to start, then a vapour such as sevoflurane, or a propofol infusion",
+            "The patient is awake, and if paralysed cannot tell you"
+          ]
+        },
+        {
+          "id": "r-pain-relief",
+          "cells": [
+            [
+              {
+                "text": "Pain relief",
+                "bold": true
+              }
+            ],
+            "An opioid such as fentanyl, paracetamol, an NSAID, local anaesthetic",
+            "Pulse and pressure climb with the cut, and the patient wakes in pain"
+          ]
+        },
+        {
+          "id": "r-stillness",
+          "cells": [
+            [
+              {
+                "text": "Stillness",
+                "bold": true
+              }
+            ],
+            "A muscle relaxant, when the tube or the surgeon needs it",
+            "Coughing on the tube, a tight abdomen"
+          ]
+        },
+        {
+          "id": "r-safety-airway-breathing",
+          "cells": [
+            [
+              {
+                "text": "Safety",
+                "bold": true
+              },
+              {
+                "text": ": airway, breathing, circulation, warmth"
+              }
+            ],
+            "You",
+            "Everything else you did is wasted"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ga-balance",
+      "content": [
+        {
+          "text": "No single drug does all four jobs well. A dose of propofol large enough to stop a patient moving at the cut would also drop the blood pressure dangerously. So we use a "
+        },
+        {
+          "text": "smaller dose of several drugs",
+          "bold": true
+        },
+        {
+          "text": ", each for its own job. This is called "
+        },
+        {
+          "text": "balanced anaesthesia",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ga-phases",
+      "content": [
+        {
+          "text": "Think of a flight. "
+        },
+        {
+          "text": "Induction",
+          "bold": true
+        },
+        {
+          "text": " is take-off: the few minutes from awake to asleep with a safe airway. "
+        },
+        {
+          "text": "Maintenance",
+          "bold": true
+        },
+        {
+          "text": " is the cruise: the patient is kept asleep while surgery goes on. "
+        },
+        {
+          "text": "Emergence",
+          "bold": true
+        },
+        {
+          "text": " is landing: the drugs are stopped, breathing returns and the tube comes out. Most trouble comes at take-off and landing, so those are the times for full attention, no phone and a second pair of hands."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ga-words",
+      "caption": "Words you will hear on the first day",
+      "rowHeaders": true,
+      "columns": [
+        "Word",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-capnograph-end-tidal",
+          "cells": [
+            "Capnograph, end-tidal CO2",
+            "The monitor that shows carbon dioxide in each breath, and its value at the end of a breath out: normally 35 to 45 mmHg"
+          ]
+        },
+        {
+          "id": "r-fio2",
+          "cells": [
+            "FiO2",
+            "The fraction of oxygen breathed in: 0.21 is air, 1.0 is pure oxygen"
+          ]
+        },
+        {
+          "id": "r-peep",
+          "cells": [
+            "PEEP",
+            "Positive end-expiratory pressure: a little pressure left in the lungs at the end of each breath, which keeps the small air sacs open"
+          ]
+        },
+        {
+          "id": "r-mac",
+          "cells": [
+            "MAC",
+            "Minimum alveolar concentration: the end-tidal level of a vapour at which half of patients do not move to a cut. It is the unit of vapour dose"
+          ]
+        },
+        {
+          "id": "r-supraglottic-airway",
+          "cells": [
+            "Supraglottic airway",
+            "A device, such as a laryngeal mask, that sits above the larynx instead of passing through it"
+          ]
+        },
+        {
+          "id": "r-train-of-four",
+          "cells": [
+            "Train-of-four",
+            "Four small shocks to a nerve that show how much muscle relaxant is still acting"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ga-jobq",
+      "questionId": "q-ga-jobq"
+    },
+    {
+      "type": "heading",
+      "id": "h-ga-ready",
+      "level": 1,
+      "text": "Before the patient comes in",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ga-room-lead",
+      "content": [
+        {
+          "text": "Set up the room in the same order every morning:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ga-room",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-oxygen-and-a",
+          "text": [
+            {
+              "text": "Oxygen and a way to give it",
+              "bold": true
+            },
+            {
+              "text": ": a self-inflating bag and a full oxygen cylinder that do not depend on the machine"
+            }
+          ]
+        },
+        {
+          "id": "i-the-machine-do",
+          "text": [
+            {
+              "text": "The machine",
+              "bold": true
+            },
+            {
+              "text": ": do the full check. It has its own note"
+            }
+          ]
+        },
+        {
+          "id": "i-suction-on-strong",
+          "text": [
+            {
+              "text": "Suction",
+              "bold": true
+            },
+            {
+              "text": ": on, strong, and within reach of your right hand"
+            }
+          ]
+        },
+        {
+          "id": "i-airway-a-face",
+          "text": [
+            {
+              "text": "Airway",
+              "bold": true
+            },
+            {
+              "text": ": a face mask that fits, two sizes of oral airway, laryngoscope with a working light, the tube you plan and one size smaller with cuffs tested, a bougie, a laryngeal mask, tape"
+            }
+          ]
+        },
+        {
+          "id": "i-drugs-draw-up",
+          "text": [
+            {
+              "text": "Drugs",
+              "bold": true
+            },
+            {
+              "text": ": draw up, label at once with name and strength, and lay them out in the order of use"
+            }
+          ]
+        },
+        {
+          "id": "i-monitors-oximeter-ecg",
+          "text": [
+            {
+              "text": "Monitors",
+              "bold": true
+            },
+            {
+              "text": ": oximeter, ECG, blood pressure cuff, capnograph, temperature probe, nerve stimulator"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ga-tray",
+      "caption": "A drug tray for our 60 kg adult",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose for each kg",
+        "For 60 kg",
+        "Why it is there"
+      ],
+      "rows": [
+        {
+          "id": "r-fentanyl",
+          "cells": [
+            "Fentanyl",
+            "1 to 2 micrograms",
+            "60 to 120 micrograms",
+            "Blunts the response to laryngoscopy and the first cut"
+          ]
+        },
+        {
+          "id": "r-propofol-1-10",
+          "cells": [
+            "Propofol 1% (10 mg/mL)",
+            "1.5 to 2.5 mg",
+            "90 to 150 mg, 9 to 15 mL",
+            "Puts the patient to sleep"
+          ]
+        },
+        {
+          "id": "r-atracurium-or-rocuronium",
+          "cells": [
+            [
+              {
+                "text": "Atracurium, "
+              },
+              {
+                "text": "or",
+                "bold": true
+              },
+              {
+                "text": " rocuronium"
+              }
+            ],
+            [
+              {
+                "text": "0.5 mg, "
+              },
+              {
+                "text": "or",
+                "bold": true
+              },
+              {
+                "text": " 0.6 mg"
+              }
+            ],
+            [
+              {
+                "text": "30 mg, "
+              },
+              {
+                "text": "or",
+                "bold": true
+              },
+              {
+                "text": " 36 mg"
+              }
+            ],
+            "Relaxes the larynx for the tube"
+          ]
+        },
+        {
+          "id": "r-phenylephrine-or-ephedrine",
+          "cells": [
+            "Phenylephrine or ephedrine",
+            "Small steps",
+            "50 to 100 micrograms, or 6 mg",
+            "Treats the fall in pressure after induction"
+          ]
+        },
+        {
+          "id": "r-atropine",
+          "cells": [
+            "Atropine",
+            "Emergency",
+            "0.6 mg",
+            "Treats a slow pulse"
+          ]
+        },
+        {
+          "id": "r-suxamethonium",
+          "cells": [
+            "Suxamethonium",
+            "1 to 1.5 mg",
+            "60 to 90 mg",
+            "For laryngospasm or an emergency tube. Know where it is, even if you do not draw it up"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ga-less",
+      "content": [
+        {
+          "text": "These doses are for the fit. In an old, frail, dehydrated or bleeding patient, "
+        },
+        {
+          "text": "halve the sleep drug and give it slowly",
+          "bold": true
+        },
+        {
+          "text": ". Their circulation is slow, so wait a full minute before you decide that they need more."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ga-signin-lead",
+      "content": [
+        {
+          "text": "When the patient arrives:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ga-signin",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-say-who-you",
+          "text": "Say who you are. Confirm the name, the operation, the side and the consent"
+        },
+        {
+          "id": "i-ask-again-about",
+          "text": "Ask again about allergy, last food and drink, loose teeth and previous anaesthetics"
+        },
+        {
+          "id": "i-open-the-mouth",
+          "text": "Open the mouth and move the neck yourself, even if someone else has written it down"
+        },
+        {
+          "id": "i-put-in-a",
+          "text": "Put in a cannula, 18 gauge or larger, and see that the fluid runs freely"
+        },
+        {
+          "id": "i-attach-the-monitors",
+          "text": [
+            {
+              "text": "Attach the monitors and take a "
+            },
+            {
+              "text": "first set of numbers",
+              "bold": true
+            },
+            {
+              "text": ". Later you will want to know what was normal for this patient"
+            }
+          ]
+        },
+        {
+          "id": "i-say-your-airway",
+          "text": "Say your airway plan aloud, with what you will do if the tube does not go in. Who will help, and where is the difficult airway trolley?"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ga-setupq",
+      "questionId": "q-ga-setupq"
+    },
+    {
+      "type": "heading",
+      "id": "h-ga-in",
+      "level": 1,
+      "text": "Induction, minute by minute",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-ga-steps-lead",
+      "content": [
+        {
+          "text": "From awake to a safe airway:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ga-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-position-raise-the",
+          "text": [
+            {
+              "text": "Position.",
+              "bold": true
+            },
+            {
+              "text": " Raise the head on a pillow, with the table tilted head up. Bring the table to the height of your lower chest"
+            }
+          ]
+        },
+        {
+          "id": "i-preoxygenate-hold-the",
+          "text": [
+            {
+              "text": "Preoxygenate.",
+              "bold": true
+            },
+            {
+              "text": " Hold the mask tightly on the face with 100% oxygen until the end-tidal oxygen is 0.9, usually about 3 minutes. This fills the lungs with a store of oxygen that lasts while nobody is breathing"
+            }
+          ]
+        },
+        {
+          "id": "i-fentanyl-first-because",
+          "text": [
+            {
+              "text": "Fentanyl",
+              "bold": true
+            },
+            {
+              "text": " first, because it needs 3 to 5 minutes to reach its peak"
+            }
+          ]
+        },
+        {
+          "id": "i-propofol-slowly-over",
+          "text": [
+            {
+              "text": "Propofol",
+              "bold": true
+            },
+            {
+              "text": " slowly, over about 30 seconds. Talk to the patient. They stop answering, the eyelash reflex goes, and breathing stops soon after"
+            }
+          ]
+        },
+        {
+          "id": "i-take-over-the",
+          "text": [
+            {
+              "text": "Take over the breathing",
+              "bold": true
+            },
+            {
+              "text": " with the mask and bag. Look for the chest rising and for a carbon dioxide trace"
+            }
+          ]
+        },
+        {
+          "id": "i-turn-on-the",
+          "text": [
+            {
+              "text": "Turn on the vapour",
+              "bold": true
+            },
+            {
+              "text": ", so that sleep continues when the propofol wears off in 5 to 10 minutes"
+            }
+          ]
+        },
+        {
+          "id": "i-muscle-relaxant-now",
+          "text": [
+            {
+              "text": "Muscle relaxant",
+              "bold": true
+            },
+            {
+              "text": ", now that the patient is asleep. Start the nerve stimulator just before it. Go on with the mask for 2 to 3 minutes until the twitches have gone"
+            }
+          ]
+        },
+        {
+          "id": "i-laryngoscopy-and-tube",
+          "text": [
+            {
+              "text": "Laryngoscopy and tube.",
+              "bold": true
+            },
+            {
+              "text": " Inflate the cuff, connect, and look for "
+            },
+            {
+              "text": "carbon dioxide with every breath, for at least seven breaths",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-listen-to-both",
+          "text": "Listen to both sides of the chest, fix the tube, close the eyes with tape, and start the ventilator"
+        },
+        {
+          "id": "i-check-the-blood",
+          "text": [
+            {
+              "text": "Check the blood pressure at once",
+              "bold": true
+            },
+            {
+              "text": ", then every 2 to 3 minutes for the first ten minutes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ga-why",
+      "content": [
+        {
+          "text": "Why this order?",
+          "bold": true
+        },
+        {
+          "text": " Oxygen goes first because every later step can take breathing away. Sleep goes before the relaxant because nobody should be paralysed awake. The vapour goes on early because a relaxant lasts longer than propofol: a tube that takes time is a common way to have a paralysed patient waking up."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ga-vent",
+      "content": [
+        {
+          "text": "First ventilator settings for a healthy adult",
+          "bold": true
+        },
+        {
+          "text": ": tidal volume 6 to 8 mL for each kg of "
+        },
+        {
+          "text": "predicted",
+          "bold": true
+        },
+        {
+          "text": " weight (it follows height, not fat), 12 breaths a minute, PEEP 5 cmH2O. Then adjust. If end-tidal carbon dioxide is above 45 mmHg, give more breaths a minute; if below 35, give fewer. Lower the oxygen from 100% to what keeps the saturation at 94% or more, often 30 to 50%."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ga-after",
+      "title": "Everyone relaxes when the tube is in",
+      "content": [
+        {
+          "text": "The tube is fixed, the surgeon is still scrubbing, and people turn away. This is when pressure falls most: the sleep drug and vapour are acting and there is no cut to push the pressure up. Stand and watch. If the mean pressure falls under about 65 mmHg, lighten the vapour a little, give fluid if the patient is dry, and give "
+        },
+        {
+          "text": "phenylephrine 50 to 100 micrograms, or ephedrine 6 mg if the pulse is slow",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ga-orderq",
+      "questionId": "q-ga-orderq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ga-lowq",
+      "questionId": "q-ga-lowq"
+    },
+    {
+      "type": "heading",
+      "id": "h-ga-keep",
+      "level": 1,
+      "text": "Keeping the patient asleep and safe",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-ga-scan-lead",
+      "content": [
+        {
+          "text": "Look at the same things in the same order every five minutes, and write them down:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ga-scan",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-airway-and-breathing",
+          "text": [
+            {
+              "text": "Airway and breathing",
+              "bold": true
+            },
+            {
+              "text": ": carbon dioxide trace, airway pressure, saturation, oxygen going in"
+            }
+          ]
+        },
+        {
+          "id": "i-circulation-pulse-pressure",
+          "text": [
+            {
+              "text": "Circulation",
+              "bold": true
+            },
+            {
+              "text": ": pulse, pressure, blood in the suction bottle and swabs"
+            }
+          ]
+        },
+        {
+          "id": "i-depth-end-tidal",
+          "text": [
+            {
+              "text": "Depth",
+              "bold": true
+            },
+            {
+              "text": ": end-tidal vapour at 0.7 MAC or more, corrected for age, or a processed EEG of 40 to 60"
+            }
+          ]
+        },
+        {
+          "id": "i-relaxation-number-of",
+          "text": [
+            {
+              "text": "Relaxation",
+              "bold": true
+            },
+            {
+              "text": ": number of twitches, and whether the surgeon still needs it"
+            }
+          ]
+        },
+        {
+          "id": "i-patient-temperature-eyes",
+          "text": [
+            {
+              "text": "Patient",
+              "bold": true
+            },
+            {
+              "text": ": temperature, eyes closed, arms padded and not stretched beyond 90 degrees, drip running"
+            }
+          ]
+        },
+        {
+          "id": "i-surgery-how-far",
+          "text": [
+            {
+              "text": "Surgery",
+              "bold": true
+            },
+            {
+              "text": ": how far along it is, and what comes next"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ga-scanpic",
+      "kind": "photo",
+      "asset": {
+        "sha256": "80ae7a1aef50d1c308df64436844c4c4da92f3544075983e9333aad2f38a45c7",
+        "width": 777,
+        "height": 398
+      },
+      "alt": "Photograph of a dark monitor screen. Green ECG traces run across the top, a red arterial trace below them and yellow square carbon dioxide waves under that. On the right are the numbers: pulse 70, saturation 99, arterial pressure 141/82 with mean 92, respiratory rate 15, tidal volume 485, end-tidal carbon dioxide 4.3, temperature 36.8, bispectral index 60 and train-of-four 99.",
+      "caption": [
+        {
+          "text": "Practise the five-minute scan here. "
+        },
+        {
+          "text": "Yellow",
+          "bold": true
+        },
+        {
+          "text": " (8): square carbon dioxide waves, end-tidal 4.3 "
+        },
+        {
+          "text": "kPa",
+          "bold": true
+        },
+        {
+          "text": ", which is 32 mmHg. Many screens use kPa, so look at the unit. "
+        },
+        {
+          "text": "Blue",
+          "bold": true
+        },
+        {
+          "text": " (4): saturation. "
+        },
+        {
+          "text": "Red",
+          "bold": true
+        },
+        {
+          "text": " (7): arterial pressure with the mean in brackets. "
+        },
+        {
+          "text": "Green",
+          "bold": true
+        },
+        {
+          "text": " (2, 3): ECG and pulse. Below: temperature (11), bispectral index (12), train-of-four ratio (13)."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "The screen of a theatre monitor, with each value numbered (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9149329/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: BMC Anesthesiol 2022;22:167, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-ga-pain",
+      "content": [
+        {
+          "text": "Plan for the pain of waking up while the patient is still asleep.",
+          "bold": true
+        },
+        {
+          "text": " Give paracetamol 1 g (15 mg/kg under 50 kg), an NSAID if kidneys, stomach and bleeding risk allow, and ask the surgeon to put local anaesthetic into the wound. Add a longer opioid such as morphine in small doses if the surgery is painful. Dexamethasone 4 to 8 mg after induction and ondansetron 4 mg near the end prevent vomiting."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ga-change",
+      "title": "Something has changed on the monitor",
+      "nodes": [
+        {
+          "id": "n-o",
+          "text": "Is the saturation falling, or has the carbon dioxide trace gone?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "100% oxygen, ventilate by hand, call for help, then follow the tube from the patient to the machine"
+            },
+            {
+              "label": "No",
+              "to": "n-p"
+            }
+          ]
+        },
+        {
+          "id": "n-p",
+          "text": "Is the blood pressure low?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Feel a pulse. Ask the surgeon about bleeding. Reduce the vapour, give fluid and a vasopressor"
+            },
+            {
+              "label": "No",
+              "to": "n-h"
+            }
+          ]
+        },
+        {
+          "id": "n-h",
+          "text": "Are pulse and pressure high?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Check that vapour or propofol is reaching the patient, then treat pain. Then think of a full bladder, high carbon dioxide or a wrong drug"
+            },
+            {
+              "label": "No",
+              "outcome": "Go on with the five-minute scan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ga-call",
+      "content": [
+        {
+          "text": "Call for help early.",
+          "bold": true
+        },
+        {
+          "text": " Say what you see and what you need: \"Saturation is 85, I cannot ventilate, come now.\" No senior is annoyed by a call that turns out to be unnecessary. Every senior remembers the one that came late."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ga-out",
+      "level": 1,
+      "text": "Waking up",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ga-wake-lead",
+      "content": [
+        {
+          "text": "From the last stitch to the recovery room:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ga-wake",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-as-the-wound",
+          "text": "As the wound is being closed, check the train-of-four. Give no more relaxant"
+        },
+        {
+          "id": "i-reverse-the-relaxant",
+          "text": [
+            {
+              "text": "Reverse the relaxant",
+              "bold": true
+            },
+            {
+              "text": " by the monitor. With four twitches back and a ratio of 0.4 or more, neostigmine 0.04 mg/kg (2.4 mg for 60 kg) with glycopyrrolate 0.2 mg for each mg. After rocuronium, sugammadex 2 mg/kg from two twitches. Wait for a measured ratio of "
+            },
+            {
+              "text": "0.9 or more",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-suck-the-mouth",
+          "text": "Suck the mouth and throat clear under vision while the patient is still deep"
+        },
+        {
+          "id": "i-turn-off-the",
+          "text": "Turn off the vapour, give 100% oxygen at a high flow, and let carbon dioxide rise a little so that breathing starts"
+        },
+        {
+          "id": "i-sit-the-patient",
+          "text": [
+            {
+              "text": "Sit the patient up. Wait until they breathe regularly, open their eyes and "
+            },
+            {
+              "text": "do what you ask",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-let-the-cuff",
+          "text": "Let the cuff down and take the tube out as they breathe out or at the top of a breath. Put the mask on at once and see the carbon dioxide trace"
+        },
+        {
+          "id": "i-stay-until-they",
+          "text": "Stay until they can breathe, talk and hold their saturation. Then move, with oxygen on"
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ga-half",
+      "title": "Taking the tube out halfway",
+      "content": [
+        {
+          "text": "A patient who coughs and moves but does not open the eyes is in the middle zone. Touching the larynx now can close it: "
+        },
+        {
+          "text": "laryngospasm",
+          "bold": true
+        },
+        {
+          "text": ". Take the tube out when the patient is truly awake. If you are not sure, wait two more minutes. Nobody has been harmed by those two minutes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ga-hand",
+      "content": [
+        {
+          "text": "Handover in recovery.",
+          "bold": true
+        },
+        {
+          "text": " Attach the monitor first and speak second. Say who the patient is, what was done, how the airway was, which drugs were given and when (above all the last opioid and the reversal), blood lost, and what to do for pain, vomiting and low pressure. Leave only when the nurse has no more questions."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ga-outq",
+      "questionId": "q-ga-outq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ga-handq",
+      "questionId": "q-ga-handq"
+    },
+    {
+      "type": "india",
+      "id": "b-ga-india",
+      "content": [
+        {
+          "text": "In a busy Indian list one resident may run a table while the consultant covers two. Agree "
+        },
+        {
+          "text": "before the list starts",
+          "bold": true
+        },
+        {
+          "text": " on which patients you will not induce alone, and on the number to call. Pulse oximetry and expired carbon dioxide monitoring are mandatory under the Indian Society of Anaesthesiologists' standards. If your table has no capnograph, ask for one before you ask for anything else."
+        }
+      ],
+      "sources": [
+        "Indian Society of Anaesthesiologists: monitoring standards (2007)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-ga-sum",
+      "points": [
+        {
+          "id": "p-four-jobs-sleep",
+          "text": "Four jobs: sleep, pain relief, stillness, safety."
+        },
+        {
+          "id": "p-order-at-induction",
+          "text": "Order at induction: oxygen, opioid, sleep, mask, vapour, relaxant, tube, carbon dioxide."
+        },
+        {
+          "id": "p-the-relaxant-outlasts",
+          "text": "The relaxant outlasts the propofol, so start the vapour early."
+        },
+        {
+          "id": "p-pressure-falls-most",
+          "text": "Pressure falls most between the tube and the cut. Stand and watch."
+        },
+        {
+          "id": "p-same-scan-every",
+          "text": "Same scan every five minutes, written down."
+        },
+        {
+          "id": "p-tube-out-only",
+          "text": [
+            {
+              "text": "Tube out only with a ratio of 0.9 or more "
+            },
+            {
+              "text": "and",
+              "bold": true
+            },
+            {
+              "text": " a patient who obeys."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ga-jobq",
+      "stem": "Ten minutes into surgery a patient has had propofol, a relaxant and sevoflurane, but no painkiller. At the skin cut the pulse goes from 70 to 115 and the pressure from 110/70 to 165/95. The end-tidal sevoflurane is 1 MAC. Which job of the anaesthetic is missing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stillness: give more relaxant"
+        },
+        {
+          "key": "B",
+          "text": "Pain relief: give an opioid such as fentanyl"
+        },
+        {
+          "key": "C",
+          "text": "Sleep: give a benzodiazepine"
+        },
+        {
+          "key": "D",
+          "text": "Safety: give a beta blocker"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A tense patient and a light patient can look alike.",
+          "C": "A fast pulse can mean awareness, so check the vapour first.",
+          "D": "It would bring the numbers down."
+        },
+        "whyRight": "A patient can be unconscious and still answer pain with a fast pulse and a high pressure. Check that the sleep drug is reaching the patient, then treat pain.",
+        "memoryCues": [
+          "Asleep is not pain free."
+        ],
+        "allOptions": {
+          "A": "The patient is not moving, and a relaxant treats no pain.",
+          "B": "Correct: sleep and stillness are covered, but the body still responds to the cut.",
+          "C": "You did check: the vapour is at 1 MAC.",
+          "D": "It treats the number and leaves the cause."
+        },
+        "references": [
+          {
+            "source": "Morgan & Mikhail's Clinical Anesthesiology 7e, The Practice of Anesthesiology (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "basics"
+      ],
+      "teaches": [
+        "b-ga-triad",
+        "b-ga-balance"
+      ]
+    },
+    {
+      "id": "q-ga-setupq",
+      "stem": "You are ready to induce. The patient is on the table with monitors attached, drugs are drawn up and the machine is checked. You press the suction and hear a weak hiss. The surgeon asks you to start. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start, and ask for it to be mended meanwhile"
+        },
+        {
+          "key": "B",
+          "text": "Start, but use a laryngeal mask instead of a tube"
+        },
+        {
+          "key": "C",
+          "text": "Stop, and do not induce until strong suction works at the head of the table"
+        },
+        {
+          "key": "D",
+          "text": "Turn the patient on the side for induction"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The patient is fasted, so vomit is unlikely.",
+          "B": "It is a smaller procedure.",
+          "D": "It lets fluid drain out."
+        },
+        "whyRight": "A planned operation can always wait two minutes. Once the patient is asleep you cannot leave the head to fix equipment.",
+        "memoryCues": [
+          "No suction, no induction."
+        ],
+        "allOptions": {
+          "A": "Secretions, blood and vomit come without warning, and at induction there is no time.",
+          "B": "It protects less if the stomach empties.",
+          "C": "Correct: it is one of the few things you cannot do without in the first minute of trouble.",
+          "D": "It makes the airway harder and does not replace suction."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: checking anaesthetic equipment"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "preparation"
+      ],
+      "teaches": [
+        "b-ga-room"
+      ]
+    },
+    {
+      "id": "q-ga-orderq",
+      "stem": "A colleague gives propofol and rocuronium. The first look with the laryngoscope fails and mask ventilation goes on for eight minutes with 100% oxygen. The pulse and pressure rise steadily. Saturation is 99%. What has probably been forgotten?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A second dose of relaxant"
+        },
+        {
+          "key": "B",
+          "text": "A sleep drug: the propofol is wearing off, and no vapour or propofol infusion is running"
+        },
+        {
+          "key": "C",
+          "text": "Oxygen"
+        },
+        {
+          "key": "D",
+          "text": "An antihypertensive"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The first attempt failed, so the relaxant may be weak.",
+          "C": "It is the first thing to check.",
+          "D": "The pressure is rising."
+        },
+        "whyRight": "Whenever the airway takes time, someone must say aloud what is keeping the patient asleep. Turn on the vapour through the mask, or give more propofol.",
+        "memoryCues": [
+          "Paralysed for forty minutes, asleep for ten."
+        ],
+        "allOptions": {
+          "A": "Rocuronium 0.6 mg/kg lasts 30 to 45 minutes.",
+          "B": "Correct: one dose lasts 5 to 10 minutes, and the relaxant much longer.",
+          "C": "Saturation is 99%.",
+          "D": "The pressure is a sign here, not the disease."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: standards of monitoring (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "induction"
+      ],
+      "teaches": [
+        "b-ga-steps",
+        "b-ga-why"
+      ]
+    },
+    {
+      "id": "q-ga-lowq",
+      "stem": "Six minutes after induction a fit woman has a pressure of 74/40 mmHg (mean 51) and a pulse of 78. The capnograph and airway pressure are normal, there is no rash, and surgery has not begun. What do you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait for the surgeon to cut, as that will raise it"
+        },
+        {
+          "key": "B",
+          "text": "Adrenaline 1 mg"
+        },
+        {
+          "key": "C",
+          "text": "Turn off the vapour completely"
+        },
+        {
+          "key": "D",
+          "text": "Give phenylephrine 50 to 100 micrograms, reduce the vapour a little, and run in fluid"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It often does.",
+          "B": "It is the strongest drug for low pressure.",
+          "C": "The vapour is part of the cause."
+        },
+        "whyRight": "Then look again in a minute. If two doses do not hold it, think of another cause: anaphylaxis, bleeding, a pneumothorax, a heart problem.",
+        "memoryCues": [
+          "Quiet surgeon, falling pressure: be there."
+        ],
+        "allOptions": {
+          "A": "A mean of 51 is too low to wait for.",
+          "B": "That is a dose for cardiac arrest.",
+          "C": "She may wake, paralysed.",
+          "D": "Correct: the usual cause is open vessels from the drugs, and this treats it at once."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: Quick Reference Handbook (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypotension"
+      ],
+      "teaches": [
+        "b-ga-after",
+        "b-ga-less"
+      ]
+    },
+    {
+      "id": "q-ga-outq",
+      "stem": "At the end of surgery the patient coughs on the tube and moves both arms, but the eyes stay shut and he does not squeeze your hand when asked. Tidal volume is 400 mL and the train-of-four ratio is 0.95. The surgeon says he is awake. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Take the tube out before he bites it"
+        },
+        {
+          "key": "B",
+          "text": "Give more relaxant to stop the coughing"
+        },
+        {
+          "key": "C",
+          "text": "Leave the tube, keep 100% oxygen on, do not stimulate him, and wait until he obeys"
+        },
+        {
+          "key": "D",
+          "text": "Give another dose of neostigmine"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Coughing looks like waking.",
+          "B": "It would make him still.",
+          "D": "Weakness is a common reason to wait."
+        },
+        "whyRight": "You need both: strength, shown by a measured ratio of 0.9, and wakefulness, shown by obeying a request.",
+        "memoryCues": [
+          "Coughing is not waking."
+        ],
+        "allOptions": {
+          "A": "He is between deep and awake, where laryngospasm is most likely.",
+          "B": "He would be paralysed while waking.",
+          "C": "Correct: reversal is complete, and only consciousness is missing.",
+          "D": "At 0.95 he is not weak, and extra neostigmine can itself cause weakness."
+        },
+        "references": [
+          {
+            "source": "ASA: neuromuscular blockade guideline (2023)"
+          },
+          {
+            "source": "Difficult Airway Society: extubation guideline (2012)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "extubation"
+      ],
+      "teaches": [
+        "b-ga-wake",
+        "b-ga-half"
+      ]
+    },
+    {
+      "id": "q-ga-handq",
+      "stem": "You bring a patient to recovery. She is drowsy but rousable. What comes first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Attach oxygen, the oximeter and the cuff, look at the first numbers, then hand over"
+        },
+        {
+          "key": "B",
+          "text": "Give the full history while the nurse looks for the leads"
+        },
+        {
+          "key": "C",
+          "text": "Write up the chart"
+        },
+        {
+          "key": "D",
+          "text": "Go back to start the next case"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Information matters.",
+          "C": "The drugs must be recorded.",
+          "D": "The list is running late."
+        },
+        "whyRight": "Journeys are done with little monitoring, so the first reading on arrival often holds the surprise.",
+        "memoryCues": [
+          "Monitor first, words second."
+        ],
+        "allOptions": {
+          "A": "Correct: she is at risk while you talk.",
+          "B": "A blocked airway can be missed for minutes.",
+          "C": "It can wait until she is safe and handed over.",
+          "D": "You leave only after the nurse has taken over."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: standards of monitoring (2021)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "handover"
+      ],
+      "teaches": [
+        "b-ga-hand",
+        "b-ga-wake"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-the-four-jobs",
+      "front": "The four jobs of a general anaesthetic?",
+      "back": "Sleep, pain relief, stillness, safety.",
+      "sourceBlockId": "b-ga-triad",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-is-balanced",
+      "front": "What is balanced anaesthesia?",
+      "back": "Small doses of several drugs, each for one job, instead of a large dose of one.",
+      "sourceBlockId": "b-ga-balance",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-does-peep",
+      "front": "What does PEEP do?",
+      "back": "It leaves a little pressure at the end of the breath, which keeps the small air sacs open.",
+      "sourceBlockId": "b-ga-words",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-oxygen-source",
+      "front": "Which oxygen source must not depend on the machine?",
+      "back": "A self-inflating bag with its own full cylinder.",
+      "sourceBlockId": "b-ga-room",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-do-you",
+      "front": "How do you change the induction dose in a frail patient?",
+      "back": "Halve it, give it slowly, and wait a full minute.",
+      "sourceBlockId": "b-ga-less",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-is-fentanyl",
+      "front": "Why is fentanyl given before propofol?",
+      "back": "It takes 3 to 5 minutes to reach its peak.",
+      "sourceBlockId": "b-ga-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-turn-on",
+      "front": "Why turn on the vapour before you intubate?",
+      "back": "Propofol wears off in 5 to 10 minutes and the relaxant lasts much longer.",
+      "sourceBlockId": "b-ga-why",
+      "kind": "manual"
+    },
+    {
+      "id": "c-first-ventilator-settings",
+      "front": "First ventilator settings for a healthy adult?",
+      "back": "6 to 8 mL/kg of predicted weight, 12 breaths a minute, PEEP 5 cmH2O.",
+      "sourceBlockId": "b-ga-vent",
+      "kind": "manual"
+    },
+    {
+      "id": "c-when-does-pressure",
+      "front": "When does pressure fall most in a routine case?",
+      "back": "Between the tube and the first cut.",
+      "sourceBlockId": "b-ga-after",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lowest-end-tidal",
+      "front": "Lowest end-tidal vapour that protects against awareness?",
+      "back": "About 0.7 MAC, corrected for age.",
+      "sourceBlockId": "b-ga-scan",
+      "kind": "manual"
+    },
+    {
+      "id": "c-two-things-you",
+      "front": "Two things you need before the tube comes out?",
+      "back": "A measured ratio of 0.9 or more, and a patient who obeys.",
+      "sourceBlockId": "b-ga-wake",
+      "kind": "manual"
+    },
+    {
+      "id": "c-risk-of-taking",
+      "front": "Risk of taking the tube out half awake?",
+      "back": "Laryngospasm.",
+      "sourceBlockId": "b-ga-half",
+      "kind": "manual"
+    }
+  ]
+}

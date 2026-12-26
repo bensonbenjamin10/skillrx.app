@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 26
+        "minutes": 42
       },
       {
         "segment": "practice",
-        "minutes": 21
+        "minutes": 34
       },
       {
         "segment": "pg",
-        "minutes": 25
+        "minutes": 40
       },
       {
         "segment": "mbbs",
-        "minutes": 17
+        "minutes": 27
       }
     ],
     "aliases": [
@@ -49,8 +49,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:40:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-la-calc",
@@ -66,31 +65,60 @@
     },
     {
       "type": "text",
+      "id": "b-la-start",
+      "content": [
+        {
+          "text": "You will inject local anaesthetic, or watch a surgeon do it, on almost every list: into skin before a cannula, around a nerve, into the spine, into the wound at the end. It is one of the safest drugs in theatre in the right dose and place, and it can stop the heart in the wrong one. After this note you should be able to choose the drug, work out the most you may give "
+        },
+        {
+          "text": "in millilitres",
+          "bold": true
+        },
+        {
+          "text": ", and treat a patient who has had too much."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-la-nerve",
+      "content": [
+        {
+          "text": "What a nerve does.",
+          "bold": true
+        },
+        {
+          "text": " A resting nerve cell is negative inside. An impulse is a wave of sodium ions rushing in through channels in the nerve's membrane; each opened patch opens the next, and the wave runs along to the brain. If the sodium channels over a short length of nerve cannot open, the wave stops there. The brain never hears about the cut, although the patient is awake."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-la-mech",
       "content": [
         {
-          "text": "A local anaesthetic crosses the nerve membrane in its "
+          "text": "A local anaesthetic is a weak base, so it exists in two forms that change into each other. The "
         },
         {
           "text": "uncharged",
           "bold": true
         },
         {
-          "text": " form, picks up a hydrogen ion inside, and the "
+          "text": " form dissolves in fat and can cross the nerve membrane. Once inside it picks up a hydrogen ion, and the "
         },
         {
           "text": "charged",
           "bold": true
         },
         {
-          "text": " form then blocks the sodium channel from within. No sodium enters, so no impulse travels. The drug holds open and inactivated channels more tightly than resting ones, so a nerve that fires often is blocked sooner. That is use dependence, and it is also why a beating heart is at risk."
+          "text": " form then blocks the sodium channel from within. No sodium enters, so no impulse travels. The drug holds open and recently used channels more tightly than resting ones, so a nerve that fires often is blocked sooner. That is called use dependence. It is also why the heart, whose channels open with every beat, is at risk."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-la-props",
-      "caption": "Three properties explain almost everything",
+      "caption": "Three properties explain why the drugs behave differently",
       "rowHeaders": true,
       "columns": [
         "Property",
@@ -99,27 +127,48 @@
       ],
       "rows": [
         {
-          "id": "r-pka",
+          "id": "r-pka-the-ph",
           "cells": [
-            "pKa",
-            "Speed. Nearer to 7.4 means more uncharged drug and a faster start",
-            "Lignocaine 7.9 is quick; bupivacaine 8.1 is slower. Exception: chloroprocaine (8.7 to 9) is fast because it is given strong (3%)"
+            [
+              {
+                "text": "pKa",
+                "bold": true
+              },
+              {
+                "text": " (the pH at which half the drug is charged)"
+              }
+            ],
+            "Speed of onset. The nearer the pKa is to the body's 7.4, the more uncharged drug there is to cross the membrane, and the faster the start",
+            "Lignocaine, 7.9, is quick; bupivacaine, 8.1, is slower. The exception is chloroprocaine (8.7 to 9), which is fast because it is given in a strong 3% solution"
           ]
         },
         {
-          "id": "r-lipid-solubility",
+          "id": "r-lipid-solubility-how",
           "cells": [
-            "Lipid solubility",
-            "Potency, and toxicity",
+            [
+              {
+                "text": "Lipid solubility",
+                "bold": true
+              },
+              {
+                "text": " (how well it dissolves in fat)"
+              }
+            ],
+            "Potency: a more soluble drug enters the nerve better, and also enters the brain and heart better, so it is more toxic",
             "Bupivacaine is high in both"
           ]
         },
         {
           "id": "r-protein-binding",
           "cells": [
-            "Protein binding",
-            "Length of action",
-            "Bupivacaine 95%, lignocaine about 65%"
+            [
+              {
+                "text": "Protein binding",
+                "bold": true
+              }
+            ],
+            "How long it lasts, because drug bound to protein stays at the channel",
+            "Bupivacaine is 95% bound and lasts for hours; lignocaine is about 65% bound and lasts one or two"
           ]
         }
       ]
@@ -129,14 +178,14 @@
       "id": "b-la-pus",
       "content": [
         {
-          "text": "Infected tissue is acid. More of the drug is charged and stays outside the nerve, so "
+          "text": "Infected tissue is acid. In acid more of the drug is charged, and charged drug cannot cross the membrane, so "
         },
         {
-          "text": "a block in an abscess fails",
+          "text": "an injection into an abscess fails",
           "bold": true
         },
         {
-          "text": ". Block the nerve at a distance, through healthy skin. Adding bicarbonate to lignocaine does the reverse and speeds the start."
+          "text": ". Block the nerve at a distance, through healthy skin. Adding bicarbonate to lignocaine does the reverse: it makes the solution less acid, which speeds the start and stings less."
         }
       ]
     },
@@ -145,30 +194,28 @@
       "id": "b-la-class",
       "content": [
         {
+          "text": "There are two chemical families, and the name tells you which. "
+        },
+        {
           "text": "Amides",
           "bold": true
         },
         {
-          "text": " have an \"i\" before the \"-caine\" (lignocaine, bupivacaine, ropivacaine, prilocaine) and are broken down in the liver, so heart failure and liver disease raise their levels. "
+          "text": " have an \"i\" before the \"-caine\" (lignocaine, bupivacaine, ropivacaine, prilocaine). The liver breaks them down, so heart failure (less blood to the liver) and liver disease raise their levels. "
         },
         {
           "text": "Esters",
           "bold": true
         },
         {
-          "text": " have only one \"i\" (procaine, tetracaine, chloroprocaine) and are split by plasma cholinesterase. Esters make para-aminobenzoic acid, the usual cause of the rare true allergy. A patient allergic to one ester should avoid the others, but can have an amide."
+          "text": " have only the one \"i\" in \"-caine\" (procaine, tetracaine, chloroprocaine). An enzyme in the blood, plasma cholinesterase, splits them quickly. The split makes para-aminobenzoic acid, the usual cause of the rare true allergy. A patient allergic to one ester should avoid the others, but can have an amide."
         }
       ]
     },
     {
-      "type": "text",
-      "id": "b-la-order",
-      "content": "A mixed nerve loses function in a rough order: sympathetic fibres first, then pinprick and temperature, then touch, then movement. After a spinal the sympathetic block can therefore sit about two segments above the sensory level, and the motor block about two below. This differential block is also why weak epidural solutions can take pain away and leave the legs moving.",
-      "segments": [
-        "resident",
-        "pg",
-        "mbbs"
-      ]
+      "type": "pearl",
+      "id": "b-la-allergy",
+      "content": "Many patients say they are \"allergic to the dentist's injection\". Ask what happened. A racing heart is most often the adrenaline in the cartridge, and a faint is fear. A rash, swelling, wheeze or collapse is an allergy until it has been tested, and the culprit may be a preservative or something else given at the same time."
     },
     {
       "type": "question",
@@ -176,11 +223,37 @@
       "questionId": "q-la-pus"
     },
     {
+      "type": "text",
+      "id": "b-la-order",
+      "content": [
+        {
+          "text": "A nerve is a cable of thick and thin fibres, and they do not all fail together. The rough order is sympathetic fibres first, then pinprick and temperature, then touch, then movement. After a spinal the sympathetic block can therefore sit about two segments above the sensory level, and the motor block about two below. This "
+        },
+        {
+          "text": "differential block",
+          "bold": true
+        },
+        {
+          "text": " has two uses. Warm, dry, flushed skin is an early sign that a block is working. And a weak epidural solution can take pain away and leave the legs moving."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "mbbs"
+      ]
+    },
+    {
       "type": "heading",
       "id": "h-la-dose",
       "level": 1,
       "text": "The safe dose, worked out in millilitres",
       "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-la-dosewhy",
+      "content": "The drug you inject does its work at the nerve and is then carried away by the blood. Harm begins when it arrives in the blood faster than the body can spread and break it down. A maximum dose is an attempt to keep the peak below the level that upsets the brain. So the limit depends on the patient's weight, on the drug, and on whether adrenaline slows its escape."
     },
     {
       "type": "table",
@@ -237,27 +310,115 @@
       "id": "b-la-percent",
       "content": [
         {
-          "text": "1% is 10 mg in 1 mL.",
+          "text": "1% is 10 mg in 1 mL",
           "bold": true
         },
         {
-          "text": " Work out the limit in millilitres before you draw it up, use lean weight, and add together every local anaesthetic given by anyone in the room, surgeon included. Two half-doses of different drugs make one full dose."
+          "text": ", because 1% means 1 g in 100 mL. So 0.5% is 5 mg/mL and 2% is 20 mg/mL. Work out the limit in millilitres before you draw it up, use lean weight, and add together every local anaesthetic given by anyone in the room, surgeon included. Two half-doses of different drugs make one full dose."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-la-sum3-lead",
+      "content": [
+        {
+          "text": "Three sums for a 60 kg patient who needs plain 0.5% bupivacaine:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-la-sum3",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-the-limit-in",
+          "text": [
+            {
+              "text": "The limit in milligrams: 60 kg × 2 mg/kg = "
+            },
+            {
+              "text": "120 mg",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-the-strength-0",
+          "text": [
+            {
+              "text": "The strength: 0.5 × 10 = "
+            },
+            {
+              "text": "5 mg in each mL",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-the-limit-in-2",
+          "text": [
+            {
+              "text": "The limit in millilitres: 120 ÷ 5 = "
+            },
+            {
+              "text": "24 mL",
+              "bold": true
+            },
+            {
+              "text": ". Say this number aloud to the team, and draw up no more than that"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-la-calc",
+      "questionId": "q-la-calc"
     },
     {
       "type": "text",
       "id": "b-la-sources",
       "content": [
         {
-          "text": "These are agreed limits, not measured ones. For plain lignocaine this note uses the cautious UK figure of 3 mg/kg; US labels allow 4.5 mg/kg. The site matters as much as the dose. Blood levels are highest after "
+          "text": "These are agreed limits, not measured ones. For plain lignocaine this note uses the cautious UK figure of 3 mg/kg; US labels allow 4.5 mg/kg. The "
+        },
+        {
+          "text": "site matters as much as the dose",
+          "bold": true
+        },
+        {
+          "text": ", because a site with many vessels sends the drug into the blood faster. Blood levels are highest after "
         },
         {
           "text": "intercostal",
           "bold": true
         },
         {
-          "text": " block, then caudal, epidural, brachial plexus, and lowest after skin infiltration. Fascial plane blocks use large volumes on both sides and can pass the limit easily. Reduce the dose in the old, the frail, small children, pregnancy, and heart, liver or kidney failure."
+          "text": " block, then caudal, epidural, brachial plexus, and lowest after injection under the skin. Fascial plane blocks (drug spread between two muscle layers) use large volumes on both sides and can pass the limit easily. Reduce the dose in the old, the frail, small children, pregnancy, and heart, liver or kidney failure."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-la-adr",
+      "content": [
+        {
+          "text": "Why add adrenaline?",
+          "bold": true
+        },
+        {
+          "text": " It narrows the vessels around the injection. The drug stays longer at the nerve, the blood level is lower and the wound bleeds less. This helps lignocaine far more than bupivacaine or ropivacaine. The usual strength, "
+        },
+        {
+          "text": "1 in 200,000, is 5 micrograms in 1 mL",
+          "bold": true
+        },
+        {
+          "text": ". Adrenaline is also a warning light: a pulse that jumps by 10 to 20 beats or more within a minute of a test dose means the needle is in a vessel. The old ban on adrenaline in fingers has been relaxed for healthy digits, but avoid it where blood supply is already poor."
         }
       ]
     },
@@ -268,21 +429,62 @@
     },
     {
       "type": "text",
-      "id": "b-la-adr",
+      "id": "b-la-infil-lead",
       "content": [
         {
-          "text": "Adrenaline 1 in 200,000 is 5 micrograms in 1 mL.",
+          "text": "How to numb the skin before a cannula or a small cut:",
           "bold": true
-        },
-        {
-          "text": " It narrows vessels, so the drug stays longer, blood levels are lower and bleeding is less. It helps lignocaine far more than bupivacaine or ropivacaine. It also warns you: a pulse that jumps by 10 to 20 beats or more within a minute of a test dose means the needle is in a vessel. The old ban on adrenaline in fingers has been relaxed for healthy digits, but avoid it where blood supply is already poor."
         }
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-la-calc",
-      "questionId": "q-la-calc"
+      "type": "list",
+      "id": "b-la-infil",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-check-the-drug",
+          "text": "Check the drug, its strength and the limit in mL. Draw up plain or adrenaline-containing 1% lignocaine and change to a fine needle, 25 gauge or smaller"
+        },
+        {
+          "id": "i-clean-the-skin",
+          "text": "Clean the skin. Warn the patient of a sting that lasts a few seconds"
+        },
+        {
+          "id": "i-enter-at-a",
+          "text": [
+            {
+              "text": "Enter at a shallow angle, pull back on the plunger to look for blood, and raise a small pale "
+            },
+            {
+              "text": "bleb",
+              "bold": true
+            },
+            {
+              "text": " just under the surface. A bleb in the skin works within a minute; the same drug deep in the fat works slowly"
+            }
+          ]
+        },
+        {
+          "id": "i-go-on-through",
+          "text": [
+            {
+              "text": "Go on through skin that is already numb. "
+            },
+            {
+              "text": "Inject slowly while the needle moves",
+              "bold": true
+            },
+            {
+              "text": ", and pull back before each new injection made with a still needle"
+            }
+          ]
+        },
+        {
+          "id": "i-wait-two-minutes",
+          "text": "Wait two minutes for lignocaine, then test with something sharp. \"I feel you pushing\" is normal, because touch is lost after pain. \"It is sharp\" means wait or add more, within the limit"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -290,6 +492,11 @@
       "level": 1,
       "text": "Choosing the drug, and three special uses",
       "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-la-choosewhy",
+      "content": "Choose by asking three things: how soon must it work, how long must it last, and what happens if it goes into a vein? Lignocaine starts quickly and is the more forgiving drug. Bupivacaine lasts for hours and is the less forgiving one."
     },
     {
       "type": "table",
@@ -307,15 +514,15 @@
           "cells": [
             "Lignocaine",
             "1 to 2 hours; 2 to 4 with adrenaline",
-            "Infiltration, Bier block, test dose. Not for spinals: causes transient leg pain"
+            "Skin infiltration, Bier block, epidural test dose. Not used for spinals, because it can leave pain in the buttocks and legs for a day or two"
           ]
         },
         {
           "id": "r-bupivacaine",
           "cells": [
             "Bupivacaine",
-            "4 to 12 hours or more in a plexus",
-            "Spinal, epidural, plexus. The most toxic to the heart"
+            "4 to 12 hours or more around a large nerve or plexus",
+            "Spinal, epidural and plexus blocks. It is the most toxic of the group to the heart"
           ]
         },
         {
@@ -323,15 +530,15 @@
           "cells": [
             "Levobupivacaine",
             "As bupivacaine",
-            "Single mirror form, somewhat safer for the heart"
+            "One of the two mirror-image forms that make up bupivacaine; somewhat safer for the heart"
           ]
         },
         {
           "id": "r-ropivacaine",
           "cells": [
             "Ropivacaine",
-            "Slightly shorter",
-            "Less motor block, safer for the heart; good for infusions"
+            "Slightly shorter than bupivacaine",
+            "Weakens the muscles less and is safer for the heart, so it suits infusions and patients who must walk"
           ]
         },
         {
@@ -339,7 +546,7 @@
           "cells": [
             "Prilocaine",
             "1 to 2 hours",
-            "Bier block, day-case spinals. Methaemoglobin above 600 mg"
+            "Bier block and day-case spinals. Above 600 mg it can turn haemoglobin into methaemoglobin, which cannot carry oxygen"
           ]
         },
         {
@@ -347,7 +554,7 @@
           "cells": [
             "Chloroprocaine",
             "30 to 60 minutes",
-            "Top-up for urgent caesarean, short spinals. Gone from blood in under a minute"
+            "Topping up an epidural for an urgent caesarean, and short spinals. Plasma cholinesterase clears it from the blood in under a minute"
           ]
         }
       ]
@@ -361,22 +568,91 @@
           "bold": true
         },
         {
-          "text": " is 2.5% lignocaine with 2.5% prilocaine. Put it on intact skin under a dressing for at least an hour. Avoid it on broken skin, in anyone with methaemoglobinaemia, and in babies who are taking drugs that cause it. If a patient turns blue with a saturation stuck near 85% and a normal arterial oxygen pressure, think methaemoglobin and give "
+          "text": " is a cream of 2.5% lignocaine with 2.5% prilocaine. Put it on intact skin under a dressing for at least an hour before a cannula, above all in a child. Avoid it on broken skin, in anyone with methaemoglobinaemia, and in babies who are taking drugs that cause it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-la-methb",
+      "content": [
+        {
+          "text": "Methaemoglobinaemia",
+          "bold": true
+        },
+        {
+          "text": " is haemoglobin whose iron has been oxidised, so it no longer carries oxygen. Prilocaine is the local anaesthetic best known for it. The patient turns blue-grey, the pulse oximeter sticks near 85%, oxygen does not help, and yet the oxygen pressure in an arterial sample is normal. The blood looks brown. Give "
         },
         {
           "text": "methylene blue 1 to 2 mg/kg IV over 5 minutes",
           "bold": true
         },
         {
-          "text": ". It may be repeated once after an hour; stay under 7 mg/kg in all. It can cause haemolysis in "
+          "text": ". It may be repeated once after an hour; stay under 7 mg/kg in all. It can break down red cells in "
         },
         {
           "text": "G6PD deficiency",
           "bold": true
         },
         {
-          "text": ", and serotonin syndrome with an SSRI."
+          "text": " (a common inherited enzyme defect), and cause serotonin syndrome in a patient on an SSRI antidepressant."
         }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-la-img-methb",
+      "kind": "photo",
+      "asset": {
+        "sha256": "7a1bec86169070e787bbfe0839d77e5d5adf409d6d5a30f4e70ecae9a901cba4",
+        "width": 750,
+        "height": 865
+      },
+      "alt": "A capped syringe lying on a wooden table, half filled with venous blood that is dark chocolate brown, almost black, instead of dark red.",
+      "caption": [
+        {
+          "text": "Chocolate-brown blood.",
+          "bold": true
+        },
+        {
+          "text": " This is venous blood from a patient with severe methaemoglobinaemia (from a swallowed nitrite, not from prilocaine; the blood looks the same). Normal venous blood is dark red and turns bright red when it meets air. This blood "
+        },
+        {
+          "text": "stays brown",
+          "bold": true
+        },
+        {
+          "text": ". Put a drop on a white swab next to your own: it is a bedside test you can do before the co-oximeter answers."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Methaemoglobinaemia: chocolate-brown venous blood",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11806928/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Cureus 2025;17(1):e77190, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-la-bierwhy",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "Bier block",
+          "bold": true
+        },
+        {
+          "text": ", or intravenous regional anaesthesia, numbs a whole forearm by filling its empty veins with local anaesthetic while a cuff keeps the drug from leaving. It is easy, quick and reliable for a short hand or forearm operation such as setting a wrist fracture. All its danger lies in one moment: the cuff coming down."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
       ]
     },
     {
@@ -384,7 +660,7 @@
       "id": "b-la-bier-lead",
       "content": [
         {
-          "text": "Bier block (intravenous regional anaesthesia), for a short hand or forearm operation:",
+          "text": "Bier block, step by step:",
           "bold": true
         }
       ],
@@ -400,20 +676,43 @@
       "style": "number",
       "items": [
         {
-          "id": "i-two-cannulas-one",
-          "text": "Two cannulas: one in the hand to be blocked, one in the other arm. Fast, monitor, and have lipid in the room"
+          "id": "i-put-in-two",
+          "text": [
+            {
+              "text": "Put in "
+            },
+            {
+              "text": "two cannulas",
+              "bold": true
+            },
+            {
+              "text": ": a small one in the back of the hand to be blocked, and one in the other arm for emergencies. The patient is fasted and monitored, and lipid emulsion is in the room"
+            }
+          ]
         },
         {
-          "id": "i-double-cuff-on",
-          "text": "Double cuff on the upper arm. Drain the arm by raising it and wrapping it"
+          "id": "i-put-a-padded",
+          "text": "Put a padded double cuff on the upper arm, and test that both halves hold. Drain the arm of blood by raising it and wrapping it tightly from the fingers up"
         },
         {
           "id": "i-inflate-the-upper",
-          "text": "Inflate the upper cuff to 100 mmHg above systolic pressure, 300 at most, and check that the radial pulse has gone"
+          "text": [
+            {
+              "text": "Inflate the upper cuff to 100 mmHg above systolic pressure, 300 at most. Take the wrap off. The arm should be pale, with "
+            },
+            {
+              "text": "no radial pulse",
+              "bold": true
+            }
+          ]
         },
         {
           "id": "i-inject-0-5",
-          "text": "Inject 0.5% prilocaine or lignocaine, up to 3 mg/kg (about 40 mL at 70 kg; lignocaine 200 mg at most), slowly. If the cuff hurts later, inflate the lower one over numb skin, then let the upper one down"
+          "text": "Inject 0.5% prilocaine or lignocaine slowly, up to 3 mg/kg (about 40 mL at 70 kg; lignocaine 200 mg at most). The skin goes blotchy and warm, and is numb within about 10 minutes"
+        },
+        {
+          "id": "i-if-the-cuff",
+          "text": "If the cuff hurts later, inflate the lower half, which now lies over numb skin, check that it holds, and only then let the upper half down"
         },
         {
           "id": "i-never-let-the",
@@ -423,7 +722,7 @@
               "bold": true
             },
             {
-              "text": ", even if the operation took five, and not longer than about 45. Then deflate in short cycles and watch for an hour"
+              "text": ", even if the operation took five, and not longer than about 45. Then deflate in short cycles, ask about ringing ears or odd tastes, and watch for an hour"
             }
           ]
         }
@@ -457,7 +756,11 @@
       "id": "b-la-signs",
       "content": [
         {
-          "text": "Toxicity comes from a needle in a vessel (within a minute) or from absorption (up to an hour or later, and with infusions, days). The classic order is "
+          "text": "Local anaesthetic systemic toxicity (LAST)",
+          "bold": true
+        },
+        {
+          "text": " means that enough drug has reached the brain and heart to poison them. It comes from a needle in a vessel (signs within a minute) or from absorption (up to an hour or later, and with infusions, days). The classic order is "
         },
         {
           "text": "numb lips, metal taste, ringing ears, agitation, twitching, fits, coma, arrest",
@@ -467,6 +770,48 @@
           "text": ". Do not wait for it. Many patients skip the early steps, a sedated patient cannot report them, and bupivacaine can stop the heart with no warning. Any sudden change in mind or rhythm after a block is toxicity until you find another cause."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-la-brain",
+      "content": [
+        {
+          "text": "Why does a drug that quietens nerves cause fits?",
+          "bold": true
+        },
+        {
+          "text": " The brain's calming nerve cells are blocked first. The exciting ones then run free, and the patient becomes restless, twitches and fits. As the level rises these are blocked too, and coma and stopped breathing follow. The heart shows the same poison as a wide QRS on the ECG, a slow pulse, a falling pressure, and in the end ventricular arrhythmia or asystole (no beat at all)."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-la-img-levels",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "1f99bd1ccff1024c027fb1e7473e8744786d37f3a3db918dde301b114489c0f2",
+        "width": 709,
+        "height": 382
+      },
+      "alt": "Chart with the blood level of lidocaine from 0 to 25 micrograms per mL along the top. Arrows below show brain signs from muscular twitch through unconsciousness and convulsion to coma, and heart signs from low pressure and slow pulse to cardiac arrest at higher levels, with breathing stopping last.",
+      "caption": [
+        {
+          "text": "Why the signs come in an order.",
+          "bold": true
+        },
+        {
+          "text": " Read from left to right as the lignocaine level in the blood rises. The brain arrow comes first (twitching, then loss of consciousness and fits, then coma), and the heart arrow reaches arrest only at much higher levels. With bupivacaine the two arrows lie almost on top of each other, which is why the heart may stop without a warning."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Signs of local anaesthetic toxicity as the lignocaine level rises",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5667269/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Acute Med Surg 2017;4(2):152-60, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Chart with the blood level of lidocaine from 0 to 25 micrograms per mL along the top. Arrows below show brain signs from muscular twitch through unconsciousness and convulsion to coma, and heart signs from low pressure and slow pulse to cardiac arrest at higher levels, with breathing stopping last."
     },
     {
       "type": "text",
@@ -496,7 +841,7 @@
       "id": "b-la-prevent-lead",
       "content": [
         {
-          "text": "Prevent toxicity:",
+          "text": "How to prevent toxicity in every block you do:",
           "bold": true
         }
       ]
@@ -507,24 +852,39 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-ultrasound-smaller-doses",
-          "text": "Ultrasound: smaller doses, vessel seen"
+          "id": "i-use-ultrasound-when",
+          "text": "Use ultrasound when you can: you see the vessels, and you need a smaller dose"
         },
         {
-          "id": "i-aspirate-before-each",
-          "text": "Aspirate before each injection"
+          "id": "i-pull-back-on",
+          "text": "Pull back on the plunger (aspirate) before each injection. No blood does not prove that you are outside a vein, because a thin wall can be sucked against the needle"
         },
         {
           "id": "i-inject-3-to",
-          "text": "Inject 3 to 5 mL at a time and wait, watching the face and the ECG"
+          "text": "Inject 3 to 5 mL at a time and wait. Watch the patient's face and the ECG, and keep the patient talking"
         },
         {
           "id": "i-add-up-all",
-          "text": "Add up all doses, and tell the surgeon how much is left"
+          "text": "Add up all the doses, and tell the surgeon how many millilitres are left for the wound"
         },
         {
           "id": "i-keep-watching-for",
-          "text": "Keep watching for at least 30 minutes after a large block"
+          "text": "Keep watching for at least 30 minutes after a large block, because absorption peaks late"
+        },
+        {
+          "id": "i-know-where-the",
+          "text": [
+            {
+              "text": "Know where the lipid is kept "
+            },
+            {
+              "text": "before",
+              "bold": true
+            },
+            {
+              "text": " you pick up the needle"
+            }
+          ]
         }
       ]
     },
@@ -535,7 +895,7 @@
       "nodes": [
         {
           "id": "n-stop",
-          "text": "Stop injecting. Call for help and the lipid. 100% oxygen, secure the airway, avoid a high carbon dioxide. Is there a pulse?",
+          "text": "Stop injecting. Call for help and for the lipid. Give 100% oxygen, secure the airway, and avoid a high carbon dioxide. Is there a pulse?",
           "branches": [
             {
               "label": "Yes",
@@ -543,17 +903,17 @@
             },
             {
               "label": "No",
-              "outcome": "CPR without a break. Lipid at once. Adrenaline 1 microgram/kg or less at a time. No vasopressin. Go on for over an hour; think of bypass."
+              "outcome": "CPR without a break. Give lipid at once. Adrenaline 1 microgram/kg or less at a time. No vasopressin. Go on for over an hour, and think of cardiopulmonary bypass."
             }
           ]
         },
         {
           "id": "n-fit",
-          "text": "Fitting?",
+          "text": "Is the patient fitting?",
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Midazolam 2 to 5 mg IV in small steps. Then lipid if fits go on, or if pressure or rhythm changes."
+              "outcome": "Midazolam 2 to 5 mg IV in small steps. Then give lipid if the fits go on, or if the pressure or rhythm changes."
             },
             {
               "label": "No",
@@ -563,7 +923,7 @@
         },
         {
           "id": "n-circ",
-          "text": "Low pressure, arrhythmia or a drowsy patient?",
+          "text": "Is there low pressure, arrhythmia or drowsiness?",
           "branches": [
             {
               "label": "Yes",
@@ -571,9 +931,22 @@
             },
             {
               "label": "No",
-              "outcome": "Monitor for at least 2 hours after a brief fit or mild signs, lipid at the bedside; 4 to 6 hours if the heart was affected."
+              "outcome": "Monitor for at least 2 hours after a brief fit or mild signs, with lipid at the bedside; 4 to 6 hours if the heart was affected."
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-la-lipwhy",
+      "content": [
+        {
+          "text": "Why does fat treat this?",
+          "bold": true
+        },
+        {
+          "text": " The emulsion is a fluid of tiny fat droplets. Bupivacaine dissolves in fat, so the droplets pick it up from the heart and brain and carry it to the liver and muscle. The large volume also fills the heart and supports its beat."
         }
       ]
     },
@@ -601,26 +974,34 @@
             {
               "text": "100 mL",
               "bold": true
+            },
+            {
+              "text": ". Draw it up in 50 mL syringes and push it by hand"
             }
           ]
         },
         {
-          "id": "i-infusion-15-ml",
-          "text": "Infusion 15 mL/kg an hour: about 17.5 mL a minute"
+          "id": "i-then-an-infusion",
+          "text": "Then an infusion of 15 mL/kg an hour: about 17.5 mL a minute"
         },
         {
           "id": "i-still-unstable-at",
           "text": "Still unstable at 5 and at 10 minutes: repeat the bolus each time, and double the infusion"
         },
         {
-          "id": "i-most-you-may",
-          "text": "Most you may give: 12 mL/kg, about 840 mL"
+          "id": "i-the-most-you",
+          "text": "The most you may give is 12 mL/kg, about 840 mL"
         },
         {
           "id": "i-afterwards-intensive-care",
-          "text": "Afterwards: intensive care or high dependency, check for pancreatitis, report it"
+          "text": "Afterwards: intensive care or high dependency, check for pancreatitis, record it and report it"
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-la-early",
+      "questionId": "q-la-early"
     },
     {
       "type": "trap",
@@ -640,19 +1021,9 @@
           "bold": true
         },
         {
-          "text": ". Avoid lignocaine as an antiarrhythmic, beta blockers, calcium channel blockers and vasopressin."
+          "text": ". Avoid lignocaine as an antiarrhythmic (it is the same poison), and beta blockers, calcium channel blockers and vasopressin."
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-la-early",
-      "questionId": "q-la-early"
-    },
-    {
-      "type": "question",
-      "id": "b-q-la-arrest",
-      "questionId": "q-la-arrest"
     },
     {
       "type": "india",
@@ -682,6 +1053,11 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-la-arrest",
+      "questionId": "q-la-arrest"
+    },
+    {
       "type": "summary",
       "id": "b-la-sum",
       "points": [
@@ -703,7 +1079,7 @@
         },
         {
           "id": "p-any-sudden-change",
-          "text": "Any sudden change after a block is toxicity. Lipid 20%: 1.5 mL/kg, then 15 mL/kg an hour, maximum 12."
+          "text": "Any sudden change after a block is toxicity. Lipid 20%: 1.5 mL/kg, then 15 mL/kg an hour, maximum 12 mL/kg."
         },
         {
           "id": "p-in-arrest-adrenaline",
@@ -767,6 +1143,62 @@
       ]
     },
     {
+      "id": "q-la-calc",
+      "stem": "A 50 kg woman needs infiltration with plain 2% lignocaine, the only strength in the clinic. What is the most you may inject under the 3 mg/kg limit?",
+      "options": [
+        {
+          "key": "A",
+          "text": "15 mL"
+        },
+        {
+          "key": "B",
+          "text": "7.5 mL"
+        },
+        {
+          "key": "C",
+          "text": "17.5 mL"
+        },
+        {
+          "key": "D",
+          "text": "3 mL"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "150 mg and 15 mL look right together.",
+          "C": "It uses the 7 mg/kg limit.",
+          "D": "It mixes up mg/kg and mL."
+        },
+        "whyRight": "50 kg times 3 mg/kg is 150 mg, and 2% is 20 mg/mL. If you need more volume, dilute it to 1% or 0.5% with saline.",
+        "memoryCues": [
+          "Percent times 10 gives mg in each mL."
+        ],
+        "allOptions": {
+          "A": "That is the volume for 1%. In 2% it holds 300 mg.",
+          "B": "Correct: 150 mg divided by 20 mg in each mL.",
+          "C": "That limit needs adrenaline in the solution.",
+          "D": "It is safe, but not the limit."
+        },
+        "references": [
+          {
+            "source": "UK product information for lidocaine"
+          },
+          {
+            "source": "CMAJ: local anesthetic systemic toxicity (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dose calculation"
+      ],
+      "teaches": [
+        "b-la-max",
+        "b-la-percent"
+      ]
+    },
+    {
       "id": "q-la-mix",
       "stem": "A 70 kg man has had 20 mL of 0.5% plain bupivacaine in a nerve block. The surgeon now asks for 1% lignocaine with adrenaline in the wound. About how much is still safe?",
       "options": [
@@ -817,62 +1249,6 @@
       "tags": [
         "dose calculation",
         "mixed drugs"
-      ],
-      "teaches": [
-        "b-la-max",
-        "b-la-percent"
-      ]
-    },
-    {
-      "id": "q-la-calc",
-      "stem": "A 50 kg woman needs infiltration with plain 2% lignocaine, the only strength in the clinic. What is the most you may inject under the 3 mg/kg limit?",
-      "options": [
-        {
-          "key": "A",
-          "text": "15 mL"
-        },
-        {
-          "key": "B",
-          "text": "7.5 mL"
-        },
-        {
-          "key": "C",
-          "text": "17.5 mL"
-        },
-        {
-          "key": "D",
-          "text": "3 mL"
-        }
-      ],
-      "correct": "B",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "150 mg and 15 mL look right together.",
-          "C": "It uses the 7 mg/kg limit.",
-          "D": "It mixes up mg/kg and mL."
-        },
-        "whyRight": "50 kg times 3 mg/kg is 150 mg, and 2% is 20 mg/mL. If you need more volume, dilute it to 1% or 0.5% with saline.",
-        "memoryCues": [
-          "Percent times 10 gives mg in each mL."
-        ],
-        "allOptions": {
-          "A": "That is the volume for 1%. In 2% it holds 300 mg.",
-          "B": "Correct: 150 mg divided by 20 mg in each mL.",
-          "C": "That limit needs adrenaline in the solution.",
-          "D": "It is safe, but not the limit."
-        },
-        "references": [
-          {
-            "source": "UK product information for lidocaine"
-          },
-          {
-            "source": "CMAJ: local anesthetic systemic toxicity (2022)"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "dose calculation"
       ],
       "teaches": [
         "b-la-max",
@@ -1197,6 +1573,13 @@
       "front": "Why is propofol not a lipid rescue?",
       "back": "It is 10% lipid, and the volume needed would stop the heart.",
       "sourceBlockId": "b-la-propofol",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-does-local",
+      "front": "Why does local anaesthetic toxicity cause fits?",
+      "back": "The calming nerve cells of the brain are blocked first.",
+      "sourceBlockId": "b-la-brain",
       "kind": "manual"
     }
   ]

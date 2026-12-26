@@ -1,10 +1,21 @@
 # Media plan: Feeding the surgical and critically ill patient (Morgan & Mikhail 7e, chapter 53)
 
 - `h-nu-who`: none.
-- `h-nu-how`: none. A film of a well placed stomach tube would help later; content/medicine/ennutr-enteral-parenteral.json has pictures of tube placement.
+- `h-nu-how`: X-rays of a stomach tube in the right place and in the right main bronchus, after `b-nu-place`.
 - `h-nu-ref`: none. The decision is an algorithm.
 
-No picture was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+|---|---|---|---|---|
+| ng-tube-gastric-position-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13629512.1/cureus-0018-00000115588-i01.webp | Chest and abdominal X-ray of an enteric feeding tube correctly placed in the stomach (Figure 1) | Radiograph: Cureus 2026;18(9):e115588, CC BY 4.0, via PMC | 36e5e43db3ac45cec571224612429bb7f80383217004870ab9c8e3ee853af12c |
+| ng-tube-right-bronchus-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13629512.1/cureus-0018-00000115588-i03.webp | Chest X-ray of an enteric feeding tube misplaced into the right main bronchus (Figure 3) | Radiograph: Cureus 2026;18(9):e115588, CC BY 4.0, via PMC | 00f25ae1bbd7bdcac0bfb05e90f76edb8c6ca7789fae535444fb686c37cdbcc0 |
+
+Every picture was looked at. `license_code` is "CC BY" for each in the PMC open-data JSON. No faces, hospital names or patient numbers.
+
+## Drawings wanted
+
+- Where to measure a stomach tube: nose, earlobe, lower end of the breastbone. After `b-nu-tube`.
 
 ## Coverage map
 
@@ -13,6 +24,7 @@ No picture was placed.
 - Refeeding, feeding by vein in theatre, India -> `h-nu-ref`
 - Carbohydrate drink and early food -> the enhanced recovery note; long-term feeding by vein -> content/medicine/ennutr-enteral-parenteral.json
 - Active lesson -> left out: the algorithm carries the decision
+- Beginner pass, 26 Dec 2026. Added: finding the starved patient, a worked feed order, how to pass a stomach tube, why sugar causes the refeeding fall.
 
 ## Verify
 
@@ -24,3 +36,9 @@ No picture was placed.
   - Confirmed: 70% of need, protein 1.3 g/kg, 48 h restriction. ESPEN intensive care guideline 2023, full text read (Clin Nutr 2023;42:1671, edepot.wur.nl/637160), recommendations on early low energy feeding, 25 and 59.
   - Confirmed: Feed stopped only shortly before theatre with a cuffed tube in place. UTHealth Houston pre-operative protocol: stop when called for theatre; PMID 38029630 (2024, abstract): under 6 h against longer, same rate of aspiration.
   - Confirmed: Tube feed at 10 to 20 mL/h. PMC7035530 (2020): trophic feeding 10 to 20 mL/h once vasopressors are stable or falling.
+- Beginner pass, 26 Dec 2026 (writer, not yet reviewed):
+  - Confirmed: nose, earlobe, xiphoid measurement in use (PMC13858962, JIPMER 2026; PMC13757115). It can be a little short, so position is always proved.
+  - Confirmed: a skull base fracture is a contraindication to a tube through the nose (PMC12396971, 2025).
+  - Confirmed: standard feed of 1 kcal/mL (PMC13363418, PMC12364390). 40 g of protein in a litre is an example, and the note says to read the bag.
+  - Checked by arithmetic: 25 x 60 = 1,500; 1,500 / 24 = 62.5; 1.5 L x 40 = 60 g; 72 - 60 = 12.
+  - Standard teaching, no source read: the steps for passing the tube.

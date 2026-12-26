@@ -6,23 +6,23 @@
     "title": "Epilepsy, Parkinson's, stroke, psychiatric drugs and ECT",
     "chapter": 28,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 23
+        "minutes": 36
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 30
       },
       {
         "segment": "pg",
-        "minutes": 22
+        "minutes": 34
       },
       {
         "segment": "mbbs",
-        "minutes": 14
+        "minutes": 22
       }
     ],
     "aliases": [
@@ -55,8 +55,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T07:45:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:26:00+05:30"
   },
   "warmup": [
     "q-np-pdq",
@@ -68,7 +67,12 @@
       "id": "h-np-epi",
       "level": 1,
       "text": "Epilepsy and stroke",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-np-start",
+      "content": "Many surgical patients take a drug for the brain: for fits, stiffness, mood or psychosis. Most trouble comes from two mistakes, stopping a drug that should go on, or adding one that does not go with it. You will also run ECT lists, often far from the main theatre. After this note you should be able to decide what to continue, treat a fit, tell three \"hot and stiff\" syndromes apart, and give an anaesthetic for ECT."
     },
     {
       "type": "text",
@@ -79,14 +83,47 @@
           "bold": true
         },
         {
-          "text": " The usual tablets go on, on the morning of surgery too, and in the drip if he cannot swallow. Most fits around surgery come from a "
+          "text": " Tell the patient to take the usual tablets, on the morning of surgery too, with a sip of water. Give them through the drip if he cannot swallow. Most fits around surgery come from a "
         },
         {
           "text": "missed dose",
           "bold": true
         },
         {
-          "text": ". Old enzyme inducers (phenytoin, carbamazepine, phenobarbitone) shorten rocuronium and raise opioid need. Propofol and thiopentone stop fits."
+          "text": ": drug levels fall within a day, while fasting, pain and lost sleep make a fit easier to start. Older drugs that speed up the liver enzymes (phenytoin, carbamazepine, phenobarbitone) shorten the action of rocuronium and raise opioid need, so use the nerve stimulator and expect to top up sooner. Propofol and thiopentone stop fits, so the usual induction is safe."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-np-epiask-lead",
+      "content": [
+        {
+          "text": "Ask every patient with epilepsy:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-np-epiask",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-what-do-your",
+          "text": "What do your fits look like, and how long do they last? The recovery nurse needs to recognise one"
+        },
+        {
+          "id": "i-when-was-the",
+          "text": "When was the last fit, and what sets them off?"
+        },
+        {
+          "id": "i-which-tablets-at",
+          "text": "Which tablets, at what times, and when was the last dose?"
+        },
+        {
+          "id": "i-do-you-drive",
+          "text": "Do you drive, or live alone? This decides whether he can go home the same day"
         }
       ]
     },
@@ -106,12 +143,27 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-pethidine-norpethidine-tramadol",
-          "text": "Pethidine (norpethidine), tramadol"
+          "id": "i-pethidine-because-its",
+          "text": [
+            {
+              "text": "Pethidine",
+              "bold": true
+            },
+            {
+              "text": ", because its breakdown product norpethidine causes fits, and "
+            },
+            {
+              "text": "tramadol",
+              "bold": true
+            },
+            {
+              "text": ", which lowers the threshold"
+            }
+          ]
         },
         {
           "id": "i-etomidate-and-high",
-          "text": "Etomidate and high-dose sevoflurane with low carbon dioxide: spikes on the EEG"
+          "text": "Etomidate, and high-dose sevoflurane with low carbon dioxide: both give spikes on the EEG (the brain's electrical trace)"
         },
         {
           "id": "i-alfentanil-and-remifentanil",
@@ -119,7 +171,7 @@
         },
         {
           "id": "i-long-fasting-low",
-          "text": "Long fasting, low sodium, low glucose, over-ventilation"
+          "text": "Long fasting, low sodium, low glucose and over-ventilation"
         }
       ]
     },
@@ -139,8 +191,8 @@
       "style": "number",
       "items": [
         {
-          "id": "i-airway-100-oxygen",
-          "text": "Airway, 100% oxygen, sugar"
+          "id": "i-turn-the-patient",
+          "text": "Turn the patient on the side, clear the airway, give 100% oxygen, look at the clock, and check the sugar. Do not force anything between the teeth. Most fits stop by themselves within two or three minutes"
         },
         {
           "id": "i-at-5-minutes",
@@ -153,7 +205,14 @@
               "bold": true
             },
             {
-              "text": " treat it as status epilepticus: "
+              "text": " treat it as "
+            },
+            {
+              "text": "status epilepticus",
+              "bold": true
+            },
+            {
+              "text": " (a fit that will not stop alone): "
             },
             {
               "text": "lorazepam 0.1 mg/kg, up to 4 mg IV",
@@ -175,13 +234,17 @@
               "bold": true
             },
             {
-              "text": ", one of: levetiracetam 60 mg/kg (up to 4.5 g), valproate 40 mg/kg (up to 3 g) or fosphenytoin 20 mg/kg (up to 1.5 g). The ESETT trial found them equal. No valproate in pregnancy"
+              "text": ", one loading dose of: levetiracetam 60 mg/kg (up to 4.5 g), valproate 40 mg/kg (up to 3 g) or fosphenytoin 20 mg/kg (up to 1.5 g). The ESETT trial found them equal. No valproate in pregnancy"
             }
           ]
         },
         {
           "id": "i-at-40-minutes",
-          "text": "At 40 minutes, or sooner if the airway fails: propofol, midazolam or thiopentone, tube, intensive care, EEG."
+          "text": "At 40 minutes, or sooner if the airway fails: propofol, midazolam or thiopentone, a tube, intensive care and an EEG"
+        },
+        {
+          "id": "i-meanwhile-look-for",
+          "text": "Meanwhile look for the cause: missed tablets, low sodium, low sugar, low oxygen, local anaesthetic toxicity, or a bleed in the head"
         }
       ]
     },
@@ -203,6 +266,11 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-np-fitq",
+      "questionId": "q-np-fitq"
+    },
+    {
       "type": "text",
       "id": "b-np-stroke",
       "content": [
@@ -211,40 +279,39 @@
           "bold": true
         },
         {
-          "text": " wait at least "
+          "text": " (transient ischaemic attack, a stroke that clears) wait at least "
         },
         {
           "text": "3 months",
           "bold": true
         },
         {
-          "text": " for planned surgery (AHA and ACC, 2024): the risk of another falls steeply over that time and then hardly changes. Surgery on a tight carotid, or a cancer that cannot wait, is decided case by case. With a paralysed limb avoid "
+          "text": " before planned surgery (AHA and ACC, 2024). The injured area has lost autoregulation, and the disease that caused the first stroke is still active. The risk of another falls steeply over those months and then hardly changes. Surgery on a tight carotid, or a cancer that cannot wait, is decided case by case. Keep aspirin going unless the surgeon has a strong reason to stop it."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-np-strokeweak",
+      "content": [
+        {
+          "text": "With a paralysed limb avoid "
         },
         {
           "text": "suxamethonium",
           "bold": true
         },
         {
-          "text": " from the second day: potassium can surge. Put the twitch monitor on the "
+          "text": " from the second day. The muscle that has lost its nerve grows new receptors all over its surface, and the drug then releases a surge of potassium. Put the twitch monitor on the "
         },
         {
           "text": "good",
           "bold": true
         },
         {
-          "text": " side: a weak limb resists relaxants and misleads you."
+          "text": " side: a weak limb resists relaxants, so it would tell you that he is recovering while the rest of him is still paralysed."
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-np-fitq",
-      "questionId": "q-np-fitq"
-    },
-    {
-      "type": "pearl",
-      "id": "b-np-strokebp",
-      "content": "Emergency surgery soon after a stroke: keep the usual pressure or a little above it. The injured area has lost autoregulation, so its flow follows pressure."
     },
     {
       "type": "question",
@@ -252,50 +319,123 @@
       "questionId": "q-np-strokeq"
     },
     {
+      "type": "pearl",
+      "id": "b-np-strokebp",
+      "content": "Emergency surgery soon after a stroke: keep the usual pressure or a little above it. The injured area has lost autoregulation, so its flow follows pressure. Write down the weakness that was there before you start, or nobody can tell a new stroke from the old one."
+    },
+    {
       "type": "heading",
       "id": "h-np-pd",
       "level": 1,
       "text": "Parkinson's and other conditions",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-np-pdwhy",
+      "content": [
+        {
+          "text": "In Parkinson's disease the cells that make "
+        },
+        {
+          "text": "dopamine",
+          "bold": true
+        },
+        {
+          "text": " die, and movement becomes slow, stiff and shaky. Treatment puts dopamine back. So two things harm the patient around surgery: running out of dopamine, and being given a drug that blocks it. Both are common on a surgical ward and both can be prevented by you."
+        }
+      ]
     },
     {
       "type": "text",
       "id": "b-np-pd1",
       "content": [
         {
-          "text": "Parkinson's disease",
+          "text": "Levodopa",
           "bold": true
         },
         {
-          "text": ": levodopa lasts only 1 to 3 hours. A missed dose brings stiffness, trouble swallowing, weak breathing, and can set off a picture like malignant neuroleptic syndrome. Give every dose "
+          "text": " lasts only 1 to 3 hours. A missed dose brings stiffness, trouble swallowing and weak breathing, and can set off a picture like neuroleptic malignant syndrome. Give every dose "
         },
         {
           "text": "within 30 minutes of its time",
           "bold": true
         },
         {
-          "text": ", up to the moment he is sent for, and at once after. If he misses more than one dose or 4 hours, change the route: dispersible levodopa by gastric tube first, a "
+          "text": ", up to the moment the patient is sent for, and at once after. If he misses more than one dose or 4 hours, change the route: dispersible levodopa by gastric tube first, a "
         },
         {
           "text": "rotigotine patch",
           "bold": true
         },
         {
-          "text": " if the gut is shut, with specialist advice. Expect low pressure on standing, a weak swallow and confusion. With a "
-        },
+          "text": " (another drug that acts like dopamine) if the gut is shut, with specialist advice. Expect low pressure on standing, a weak swallow and confusion."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-np-pdplan-lead",
+      "content": [
         {
-          "text": "deep brain stimulator",
+          "text": "Planning the day:",
           "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-np-pdplan",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-copy-the-tablets",
+          "text": [
+            {
+              "text": "Copy the tablets with their "
+            },
+            {
+              "text": "exact times",
+              "bold": true
+            },
+            {
+              "text": " on to the anaesthetic chart, not \"three times a day\""
+            }
+          ]
         },
         {
-          "text": " use bipolar diathermy."
+          "id": "i-put-the-patient",
+          "text": "Put the patient first on the list, so that the times are certain"
+        },
+        {
+          "id": "i-choose-a-block",
+          "text": "Choose a block where it fits: the tablets go on, and there is less sickness. A tremor may need a light hand with sedation"
+        },
+        {
+          "id": "i-with-a-deep",
+          "text": [
+            {
+              "text": "With a "
+            },
+            {
+              "text": "deep brain stimulator",
+              "bold": true
+            },
+            {
+              "text": " (wires in the brain and a battery under the collar bone) use bipolar diathermy, and ask the neurology team how to switch it off and on"
+            }
+          ]
+        },
+        {
+          "id": "i-in-recovery-the",
+          "text": "In recovery the first question is not pain but \"when is the next levodopa due?\""
         }
       ]
     },
     {
       "type": "pearl",
       "id": "b-np-pdair",
-      "content": "In Parkinson's disease the upper airway muscles move badly too: he can drool, choke, or close his larynx in spasm after the tube comes out. Take the tube out awake and sitting, with full strength measured. A regional block is a good choice, as tablets go on and there is less sickness, but the tremor may need a light hand with sedation.",
+      "content": "In Parkinson's disease the upper airway muscles move badly too: the patient can drool, choke, or close the larynx in spasm after the tube comes out. Take the tube out awake and sitting, with full strength measured.",
       "segments": [
         "resident",
         "practice",
@@ -305,7 +445,7 @@
     {
       "type": "table",
       "id": "b-np-pd2",
-      "caption": "Sickness and calm in Parkinson's",
+      "caption": "Sickness and calm in Parkinson's: what you may give and what you must not",
       "rowHeaders": true,
       "columns": [
         "Give",
@@ -313,21 +453,24 @@
       ],
       "rows": [
         {
-          "id": "r-ondansetron-dexamethasone-domperidone",
+          "id": "r-for-sickness-ondansetron",
           "cells": [
-            "Ondansetron, dexamethasone; domperidone if QT is normal; cyclizine 25 mg",
+            "For sickness: ondansetron, dexamethasone; domperidone if the QT interval is normal; cyclizine 25 mg",
             [
               {
                 "text": "Metoclopramide, droperidol, prochlorperazine, promethazine",
                 "bold": true
+              },
+              {
+                "text": ": all block dopamine in the brain"
               }
             ]
           ]
         },
         {
-          "id": "r-lorazepam-0-5",
+          "id": "r-for-distress-lorazepam",
           "cells": [
-            "Lorazepam 0.5 to 1 mg or quetiapine in small doses",
+            "For distress: lorazepam 0.5 to 1 mg, or quetiapine in small doses",
             [
               {
                 "text": "Haloperidol",
@@ -377,13 +520,16 @@
                 "bold": true
               },
               {
-                "text": ": morphine, paracetamol, blocks"
+                "text": " (they slow the breakdown of dopamine): morphine, paracetamol, blocks"
               }
             ],
             [
               {
                 "text": "Pethidine, tramadol",
                 "bold": true
+              },
+              {
+                "text": ": serotonin syndrome"
               }
             ]
           ]
@@ -397,31 +543,31 @@
       "rowHeaders": true,
       "columns": [
         "Condition",
-        "Remember"
+        "What matters for the anaesthetic"
       ],
       "rows": [
         {
-          "id": "r-multiple-sclerosis",
+          "id": "r-multiple-sclerosis-patches",
           "cells": [
-            "Multiple sclerosis",
+            "Multiple sclerosis (patches of lost nerve covering)",
             [
               {
                 "text": "Heat",
                 "bold": true
               },
               {
-                "text": " makes it worse; epidural is accepted, spinal debated; tell of possible relapse; no suxamethonium if limbs are weak"
+                "text": " makes it worse, so treat fever. Epidural is accepted, spinal is debated. Tell the patient that a relapse can follow any operation. No suxamethonium if limbs are weak"
               }
             ]
           ]
         },
         {
-          "id": "r-guillain-barr",
+          "id": "r-guillain-barr-syndrome",
           "cells": [
-            "Guillain-Barré",
+            "Guillain-Barré syndrome (weakness climbing from the legs)",
             [
               {
-                "text": "No suxamethonium, even after recovery; pulse and pressure swing; tube when vital capacity is under "
+                "text": "No suxamethonium, even after recovery. Pulse and pressure swing without warning. Intubate when vital capacity is under "
               },
               {
                 "text": "20 mL/kg",
@@ -436,22 +582,22 @@
         {
           "id": "r-motor-neurone-disease",
           "cells": [
-            "Motor neurone disease",
-            "Weak throat and breathing; no suxamethonium; little relaxant, always reversed and measured"
+            "Motor neurone disease (nerves to muscle die)",
+            "Weak throat and breathing. No suxamethonium. Little relaxant, always reversed and measured"
           ]
         },
         {
-          "id": "r-alzheimer-s",
+          "id": "r-alzheimer-s-disease",
           "cells": [
-            "Alzheimer's",
-            "Rivastigmine and donepezil: longer suxamethonium, weaker effect of others; avoid hyoscine"
+            "Alzheimer's disease",
+            "Rivastigmine and donepezil raise acetylcholine: suxamethonium lasts longer and other relaxants act less. Avoid hyoscine, which confuses"
           ]
         },
         {
           "id": "r-raised-skull-pressure",
           "cells": [
             "Raised skull pressure",
-            "No spinal if a mass is present"
+            "No spinal if a mass is present: fluid lost below lets the brain move down"
           ]
         }
       ],
@@ -471,7 +617,23 @@
       "id": "h-np-psy",
       "level": 1,
       "text": "Psychiatric drugs",
-      "minutes": 6
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-np-psywhy",
+      "content": [
+        {
+          "text": "Most psychiatric drugs change serotonin, noradrenaline or dopamine, the same messengers that our drugs touch. Stopping them can bring back a severe illness, and that is a real danger to life. So the rule is "
+        },
+        {
+          "text": "go on",
+          "bold": true
+        },
+        {
+          "text": ", and change your own drugs to fit. Lithium before major surgery is the main exception."
+        }
+      ]
     },
     {
       "type": "table",
@@ -485,17 +647,17 @@
       ],
       "rows": [
         {
-          "id": "r-ssri-snri",
+          "id": "r-ssri-and-snri",
           "cells": [
-            "SSRI, SNRI",
+            "SSRI and SNRI (sertraline, escitalopram, venlafaxine): they keep serotonin in the synapse",
             "Go on",
-            "Bleeding a little; tramadol, pethidine, methylene blue"
+            "A little more bleeding. Tramadol, pethidine and methylene blue can cause serotonin syndrome"
           ]
         },
         {
-          "id": "r-tricyclic",
+          "id": "r-tricyclic-amitriptyline-imipramine",
           "cells": [
-            "Tricyclic",
+            "Tricyclic (amitriptyline, imipramine)",
             "Go on",
             "Long QT, dry mouth; ephedrine acts unpredictably"
           ]
@@ -518,10 +680,10 @@
                 "bold": true
               },
               {
-                "text": " before; minor: go on. Check level, sodium, kidney"
+                "text": " before; minor: go on. Check level, sodium and kidney function"
               }
             ],
-            "NSAID, ACE inhibitor and thiazide raise its level; longer relaxants"
+            "An NSAID, an ACE inhibitor or a thiazide raises its level. Relaxants last longer"
           ]
         },
         {
@@ -536,7 +698,7 @@
                 "bold": true
               },
               {
-                "text": " (phenelzine, tranylcypromine)"
+                "text": " (phenelzine, tranylcypromine): it blocks the enzyme that clears these messengers"
               }
             ],
             "Go on, with a safe anaesthetic. Or stop 10 to 14 days before, only with the psychiatrist",
@@ -546,17 +708,17 @@
                 "bold": true
               },
               {
-                "text": ": phenylephrine in small doses"
+                "text": ". For low pressure give phenylephrine in small doses"
               }
             ]
           ]
         },
         {
-          "id": "r-antipsychotics",
+          "id": "r-antipsychotics-haloperidol-olanzapine",
           "cells": [
-            "Antipsychotics",
+            "Antipsychotics (haloperidol, olanzapine, risperidone)",
             "Go on",
-            "Long QT, low pressure"
+            "Long QT, low pressure from open vessels"
           ]
         },
         {
@@ -564,83 +726,9 @@
           "cells": [
             "Clozapine",
             "Go on; restart slowly if 48 h were missed",
-            "Bowel stops, low white cells"
+            "The bowel can stop, and white cells can fall"
           ]
         }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-np-subst",
-      "caption": "Alcohol and other drugs",
-      "rowHeaders": true,
-      "columns": [
-        "Drug",
-        "Today's anaesthetic",
-        "Afterwards"
-      ],
-      "rows": [
-        {
-          "id": "r-alcohol-long-use",
-          "cells": [
-            "Alcohol, long use",
-            "Needs more hypnotic; think of liver, heart, bleeding",
-            [
-              {
-                "text": "Withdrawal from 6 to 96 h",
-                "bold": true
-              },
-              {
-                "text": ": benzodiazepine, thiamine before glucose"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-alcohol-drunk-now",
-          "cells": [
-            "Alcohol, drunk now",
-            "Needs less; full stomach; look for a head injury",
-            "Watch the airway"
-          ]
-        },
-        {
-          "id": "r-opioid-methadone-or",
-          "cells": [
-            "Opioid, methadone or buprenorphine",
-            [
-              {
-                "text": "Go on with the daily dose",
-                "bold": true
-              },
-              {
-                "text": " and add ordinary pain relief, blocks first"
-              }
-            ],
-            "Needs more opioid, in a monitored bed; do not give pentazocine or nalbuphine"
-          ]
-        },
-        {
-          "id": "r-cannabis",
-          "cells": [
-            "Cannabis",
-            "Put off planned surgery if he is intoxicated; fast pulse, touchy airway",
-            "More pain and nausea"
-          ]
-        },
-        {
-          "id": "r-cocaine-amphetamine",
-          "cells": [
-            "Cocaine, amphetamine",
-            "Fast rhythms, high pressure; no ephedrine; no beta blocker alone",
-            "Sleepy crash"
-          ]
-        }
-      ],
-      "segments": [
-        "resident",
-        "practice",
-        "pg"
       ]
     },
     {
@@ -652,28 +740,28 @@
           "bold": true
         },
         {
-          "text": ": within hours. Restless, sweating, fast pulse, wide pupils, "
+          "text": " is too much serotonin in the brain and cord, nearly always from two drugs together. It starts within hours. The patient is restless and sweating, with a fast pulse, wide pupils, "
         },
         {
           "text": "jerks and brisk reflexes in the legs",
           "bold": true
         },
         {
-          "text": ", gut noisy. The Hunter criteria turn on "
+          "text": " and a noisy gut. The Hunter criteria turn on "
         },
         {
           "text": "clonus",
           "bold": true
         },
         {
-          "text": ". Stop the drug, benzodiazepine, cool; "
+          "text": ": bend the foot up quickly and hold it, and feel for rhythmic beats. Stop the drug, give a benzodiazepine, and cool. "
         },
         {
-          "text": "cyproheptadine",
+          "text": "Cyproheptadine",
           "bold": true
         },
         {
-          "text": " 12 mg by mouth or tube, then 2 mg every 2 hours as needed (off label). Common triggers in theatre: tramadol, pethidine, fentanyl, ondansetron rarely, "
+          "text": " blocks serotonin: 12 mg by mouth or tube, then 2 mg every 2 hours as needed (off label). Common triggers in theatre: tramadol, pethidine, fentanyl, ondansetron rarely, "
         },
         {
           "text": "methylene blue",
@@ -696,8 +784,8 @@
       "rowHeaders": true,
       "columns": [
         "Feature",
-        "Serotonin",
-        "Neuroleptic malignant",
+        "Serotonin syndrome",
+        "Neuroleptic malignant syndrome",
         "Malignant hyperthermia"
       ],
       "rows": [
@@ -705,8 +793,8 @@
           "id": "r-starts",
           "cells": [
             "Starts",
-            "Hours",
-            "Days",
+            "Within hours of the drug",
+            "Over days",
             "Minutes to an hour after a trigger"
           ]
         },
@@ -714,35 +802,35 @@
           "id": "r-muscles",
           "cells": [
             "Muscles",
-            "Jerks, brisk",
+            "Jerks and brisk reflexes, most in the legs",
             [
               {
-                "text": "Lead pipe",
+                "text": "Stiff like a lead pipe",
                 "bold": true
               },
               {
-                "text": ", slow"
+                "text": ", with slow reflexes"
               }
             ],
-            "Stiff, carbon dioxide soaring"
+            "Stiff, with carbon dioxide soaring"
           ]
         },
         {
-          "id": "r-drug",
+          "id": "r-set-off-by",
           "cells": [
-            "Drug",
-            "SSRI plus opioid",
-            "Dopamine blocker, or levodopa stopped",
-            "Volatile, suxamethonium"
+            "Set off by",
+            "An SSRI plus an opioid or methylene blue",
+            "A dopamine blocker, or levodopa stopped",
+            "A volatile agent or suxamethonium"
           ]
         },
         {
-          "id": "r-treat",
+          "id": "r-treatment-besides-stopping",
           "cells": [
-            "Treat",
-            "Cyproheptadine",
+            "Treatment, besides stopping the drug and cooling",
+            "Benzodiazepine, cyproheptadine",
             "Bromocriptine, dantrolene",
-            "Dantrolene"
+            "Dantrolene at once"
           ]
         }
       ]
@@ -753,198 +841,78 @@
       "questionId": "q-np-seroq"
     },
     {
-      "type": "heading",
-      "id": "h-np-ect",
-      "level": 1,
-      "text": "Anaesthesia for ECT",
-      "minutes": 5
-    },
-    {
-      "type": "text",
-      "id": "b-np-ectb",
-      "content": [
+      "type": "table",
+      "id": "b-np-subst",
+      "caption": "Alcohol and other drugs",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Today's anaesthetic",
+        "Afterwards"
+      ],
+      "rows": [
         {
-          "text": "The current causes a fit of the brain: many aim for a motor fit of 15 seconds or more, or 25 seconds on the EEG, though these cut-offs predict the result poorly. End it with a benzodiazepine or the induction drug if it passes "
-        },
-        {
-          "text": "2 minutes",
-          "bold": true
-        },
-        {
-          "text": ". First the "
-        },
-        {
-          "text": "vagus",
-          "bold": true
-        },
-        {
-          "text": " fires: slow pulse, even a pause. Then the "
-        },
-        {
-          "text": "sympathetic",
-          "bold": true
-        },
-        {
-          "text": " storm: pulse and pressure rise for some minutes."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-np-ectdo-lead",
-      "content": [
-        {
-          "text": "Doing it:",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "id": "b-np-ectdo",
-      "style": "number",
-      "items": [
-        {
-          "id": "i-fasted-empty-bladder",
-          "text": [
-            {
-              "text": "Fasted, empty bladder, teeth checked, "
-            },
-            {
-              "text": "bite block",
-              "bold": true
-            }
+          "id": "r-alcohol-long-use",
+          "cells": [
+            "Alcohol, long use",
+            "Needs more hypnotic. Think of the liver, the heart and bleeding",
+            [
+              {
+                "text": "Withdrawal from 6 to 96 h",
+                "bold": true
+              },
+              {
+                "text": ": tremor, sweating, fits, confusion. Give a benzodiazepine, and thiamine before glucose"
+              }
+            ]
           ]
         },
         {
-          "id": "i-preoxygenate-breathe-him",
-          "text": "Preoxygenate; breathe him a little fast: low carbon dioxide lengthens the fit (not in pregnancy)"
-        },
-        {
-          "id": "i-methohexital-0-5",
-          "text": [
-            {
-              "text": "Methohexital 0.5 to 1 mg/kg",
-              "bold": true
-            },
-            {
-              "text": " is the standard but hard to find in India. "
-            },
-            {
-              "text": "Propofol 0.75 to 1 mg/kg",
-              "bold": true
-            },
-            {
-              "text": " or "
-            },
-            {
-              "text": "thiopentone 3 to 5 mg/kg",
-              "bold": true
-            },
-            {
-              "text": " are used instead. Etomidate 0.15 to 0.3 mg/kg or ketamine if the fit is too short"
-            }
+          "id": "r-alcohol-drunk-now",
+          "cells": [
+            "Alcohol, drunk now",
+            "Needs less. Treat as a full stomach, and look for a head injury",
+            "Watch the airway until he is awake"
           ]
         },
         {
-          "id": "i-suxamethonium-0-5",
-          "text": [
-            {
-              "text": "Suxamethonium "
-            },
-            {
-              "text": "0.5 to 1 mg/kg",
-              "bold": true
-            },
-            {
-              "text": ". A cuff on one ankle, blown up first, lets you see the fit. If it is unsafe: rocuronium with sugammadex"
-            }
+          "id": "r-opioid-methadone-or",
+          "cells": [
+            "Opioid, methadone or buprenorphine",
+            [
+              {
+                "text": "Go on with the daily dose",
+                "bold": true
+              },
+              {
+                "text": " and add ordinary pain relief, blocks first"
+              }
+            ],
+            "Needs more opioid than others, in a monitored bed. Do not give pentazocine or nalbuphine, which bring on withdrawal"
           ]
         },
         {
-          "id": "i-esmolol-or-labetalol",
-          "text": "Esmolol or labetalol if the heart needs protection. Atropine or glycopyrrolate only for those at risk of a pause"
+          "id": "r-cannabis",
+          "cells": [
+            "Cannabis",
+            "Put off planned surgery if he is intoxicated. Fast pulse, touchy airway",
+            "More pain and nausea"
+          ]
         },
         {
-          "id": "i-write-down-what",
-          "text": "Write down what you gave and how he was: he comes back in two or three days"
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-np-ectno-lead",
-      "content": [
-        {
-          "text": "Talk it over first:",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "id": "b-np-ectno",
-      "style": "bullet",
-      "items": [
-        {
-          "id": "i-recent-heart-attack",
-          "text": "Recent heart attack or stroke: how long to wait depends on how ill his mind is"
-        },
-        {
-          "id": "i-raised-skull-pressure",
-          "text": "Raised skull pressure or a mass"
-        },
-        {
-          "id": "i-untreated-phaeochromocytoma-unstable",
-          "text": "Untreated phaeochromocytoma; unstable aneurysm"
-        },
-        {
-          "id": "i-pacemaker-is-fine",
-          "text": "Pacemaker is fine; switch shocks off in a defibrillator"
-        },
-        {
-          "id": "i-pregnancy-possible-with",
-          "text": "Pregnancy: possible, with obstetric advice"
-        }
-      ]
-    },
-    {
-      "type": "india",
-      "id": "b-np-india",
-      "content": [
-        {
-          "text": "Section 95 of India's Mental Healthcare Act, 2017 forbids ECT "
-        },
-        {
-          "text": "without the use of muscle relaxants and anaesthesia",
-          "bold": true
-        },
-        {
-          "text": ". It also forbids ECT for "
-        },
-        {
-          "text": "minors",
-          "bold": true
-        },
-        {
-          "text": ", unless the psychiatrist in charge finds it is needed, the guardian gives informed consent and the Mental Health Review Board gives permission "
-        },
-        {
-          "text": "beforehand",
-          "bold": true
-        },
-        {
-          "text": ". Section 94 does not allow ECT as emergency treatment. In practice, even a small hospital needs a monitor, oxygen, suction, an anaesthetist and written consent."
+          "id": "r-cocaine-amphetamine",
+          "cells": [
+            "Cocaine, amphetamine",
+            "Fast rhythms and high pressure. No ephedrine. No beta blocker alone, as it leaves the vessels tight",
+            "A sleepy crash"
+          ]
         }
       ],
-      "sources": [
-        "Mental Healthcare Act, India (2017), sections 94 and 95"
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-np-ectq",
-      "questionId": "q-np-ectq"
     },
     {
       "type": "algorithm",
@@ -953,7 +921,7 @@
       "nodes": [
         {
           "id": "n-d",
-          "text": "Oxygen, carbon dioxide, sugar, sodium, pressure, temperature normal?",
+          "text": "Oxygen, carbon dioxide, sugar, sodium, pressure and temperature normal?",
           "branches": [
             {
               "label": "No",
@@ -1000,6 +968,272 @@
       ]
     },
     {
+      "type": "heading",
+      "id": "h-np-ect",
+      "level": 1,
+      "text": "Anaesthesia for ECT",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-np-ectwhy",
+      "content": [
+        {
+          "text": "Electroconvulsive therapy",
+          "bold": true
+        },
+        {
+          "text": " (ECT) passes a short current through the head to cause a controlled fit. It works for severe depression, catatonia and some psychosis, often when tablets have failed. The fit in the brain is the treatment. The fit in the muscles only causes harm, such as broken bones and a bitten tongue. Your task is to hide the second without weakening the first, for about ten minutes, and to do it again two or three days later."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-np-ectb",
+      "content": [
+        {
+          "text": "What the body does.",
+          "bold": true
+        },
+        {
+          "text": " The current first excites the "
+        },
+        {
+          "text": "vagus",
+          "bold": true
+        },
+        {
+          "text": ": a slow pulse, even a pause, for 10 to 15 seconds. Then comes the "
+        },
+        {
+          "text": "sympathetic",
+          "bold": true
+        },
+        {
+          "text": " storm: pulse and pressure rise for some minutes. Many aim for a motor fit of 15 seconds or more, or 25 seconds on the EEG, though these cut-offs predict the result poorly. End it with a benzodiazepine or the induction drug if it passes "
+        },
+        {
+          "text": "2 minutes",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-np-ectfig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "50b86416995d1cb1658a27b10dd65666d6f58550bcf8373ccc1ef309a238c4b0",
+        "width": 600,
+        "height": 773
+      },
+      "alt": "Five graphs, A to E, of heart rate against time in five patients. A dotted line marks the end of the current and a dashed line the end of the fit. In A and C the line drops close to zero at the dotted line, then jumps to about 150. In D it falls close to zero after the dashed line.",
+      "caption": [
+        {
+          "text": "Heart rate in five patients during ECT. Dotted line: the current stops. Dashed line: the fit ends. In A and C the heart pauses around the current, then races to about 150: "
+        },
+        {
+          "text": "vagus first, sympathetic second",
+          "bold": true
+        },
+        {
+          "text": ". In D the pause comes at the end of the fit. So keep your finger on the pulse from the current until the patient is awake."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Heart rate curves during electroconvulsive therapy (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3695879/",
+        "licence": "cc-by-4.0",
+        "credit": "Trace: Ann Gen Psychiatry 2013;12:19, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Five graphs, A to E, of heart rate against time in five patients. A dotted line marks the end of the current and a dashed line the end of the fit. In A and C the line drops close to zero at the dotted line, then jumps to about 150. In D it falls close to zero after the dashed line."
+    },
+    {
+      "type": "text",
+      "id": "b-np-ectdo-lead",
+      "content": [
+        {
+          "text": "Doing it:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-np-ectdo",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-check-the-room",
+          "text": "Check the room as for any anaesthetic: oxygen, suction, monitor, bag and mask, emergency drugs. Read the last ECT chart"
+        },
+        {
+          "id": "i-the-patient-is",
+          "text": "The patient is fasted, with an empty bladder, and the teeth are checked"
+        },
+        {
+          "id": "i-preoxygenate-and-breathe",
+          "text": "Preoxygenate, and breathe the patient a little fast by mask: low carbon dioxide lengthens the fit (not in pregnancy)"
+        },
+        {
+          "id": "i-sleep-methohexital-0",
+          "text": [
+            {
+              "text": "Sleep.",
+              "bold": true
+            },
+            {
+              "text": " Methohexital 0.5 to 1 mg/kg is the standard but hard to find in India. "
+            },
+            {
+              "text": "Propofol 0.75 to 1 mg/kg",
+              "bold": true
+            },
+            {
+              "text": " or "
+            },
+            {
+              "text": "thiopentone 3 to 5 mg/kg",
+              "bold": true
+            },
+            {
+              "text": " are used instead. Use etomidate 0.15 to 0.3 mg/kg or ketamine if the fit is too short"
+            }
+          ]
+        },
+        {
+          "id": "i-relax-blow-up",
+          "text": [
+            {
+              "text": "Relax.",
+              "bold": true
+            },
+            {
+              "text": " Blow up a cuff on one ankle first: the relaxant does not reach that foot, so you can see and time the fit there. Then give suxamethonium "
+            },
+            {
+              "text": "0.5 to 1 mg/kg",
+              "bold": true
+            },
+            {
+              "text": ". If it is unsafe, use rocuronium with sugammadex"
+            }
+          ]
+        },
+        {
+          "id": "i-when-the-twitching",
+          "text": [
+            {
+              "text": "When the twitching of suxamethonium has passed down to the toes, put in the "
+            },
+            {
+              "text": "bite block",
+              "bold": true
+            },
+            {
+              "text": ". The jaw muscles are stimulated directly, so they clench in spite of the relaxant"
+            }
+          ]
+        },
+        {
+          "id": "i-everyone-off-the",
+          "text": "Everyone off the patient, then the current. Time the fit"
+        },
+        {
+          "id": "i-ventilate-with-oxygen",
+          "text": "Ventilate with oxygen until the patient breathes well, then turn on the side. Expect some confusion and headache"
+        },
+        {
+          "id": "i-give-esmolol-or",
+          "text": "Give esmolol or labetalol if the heart needs protection. Atropine or glycopyrrolate is only for those at risk of a pause"
+        },
+        {
+          "id": "i-write-down-what",
+          "text": "Write down what you gave and how the patient was: he comes back in two or three days"
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-np-india",
+      "content": [
+        {
+          "text": "Section 95 of India's Mental Healthcare Act, 2017 forbids ECT "
+        },
+        {
+          "text": "without the use of muscle relaxants and anaesthesia",
+          "bold": true
+        },
+        {
+          "text": ". It also forbids ECT for "
+        },
+        {
+          "text": "minors",
+          "bold": true
+        },
+        {
+          "text": ", unless the psychiatrist in charge finds it is needed, the guardian gives informed consent and the Mental Health Review Board gives permission "
+        },
+        {
+          "text": "beforehand",
+          "bold": true
+        },
+        {
+          "text": ". Section 94 does not allow ECT as emergency treatment. In practice, even a small hospital needs a monitor, oxygen, suction, an anaesthetist and written consent."
+        }
+      ],
+      "sources": [
+        "Mental Healthcare Act, India (2017), sections 94 and 95"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-np-ectq",
+      "questionId": "q-np-ectq"
+    },
+    {
+      "type": "text",
+      "id": "b-np-ectno-lead",
+      "content": [
+        {
+          "text": "Talk it over with the psychiatrist first:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-np-ectno",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-recent-heart-attack",
+          "text": "Recent heart attack or stroke: how long to wait depends on how ill the mind is"
+        },
+        {
+          "id": "i-raised-skull-pressure",
+          "text": "Raised skull pressure or a mass, because the fit raises the pressure further"
+        },
+        {
+          "id": "i-untreated-phaeochromocytoma-or",
+          "text": "Untreated phaeochromocytoma, or an unstable aneurysm: the storm of pressure is the danger"
+        },
+        {
+          "id": "i-a-pacemaker-is",
+          "text": "A pacemaker is fine. Switch shocks off in an implanted defibrillator, and on again afterwards"
+        },
+        {
+          "id": "i-pregnancy-possible-with",
+          "text": "Pregnancy: possible, with obstetric advice"
+        }
+      ]
+    },
+    {
       "type": "question",
       "id": "b-q-np-lawq",
       "questionId": "q-np-lawq"
@@ -1010,11 +1244,15 @@
       "points": [
         {
           "id": "p-epilepsy-never-miss",
-          "text": "Epilepsy: never miss a dose. Fit: benzodiazepine, then levetiracetam, valproate or fosphenytoin."
+          "text": "Epilepsy: never miss a dose. Fit: benzodiazepine, then levetiracetam, valproate or fosphenytoin in a full loading dose."
+        },
+        {
+          "id": "p-a-relaxant-stops",
+          "text": "A relaxant stops the jerks, not the fit."
         },
         {
           "id": "p-stroke-wait-three",
-          "text": "Stroke: wait three months for planned surgery."
+          "text": "Stroke: wait three months for planned surgery. No suxamethonium with a paralysed limb."
         },
         {
           "id": "p-parkinson-s-levodopa",
@@ -1493,6 +1731,20 @@
       "id": "c-suxamethonium-dose-in",
       "front": "Suxamethonium dose in ECT?",
       "back": "0.5 to 1 mg/kg.",
+      "sourceBlockId": "b-np-ectdo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-is-a",
+      "front": "Why is a fit not over when rocuronium stops the jerks?",
+      "back": "The relaxant acts on muscle only. The brain is still fitting, so give propofol or midazolam and get an EEG.",
+      "sourceBlockId": "b-np-fitrel",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-do-you",
+      "front": "Why do you blow up a cuff on the ankle before suxamethonium in ECT?",
+      "back": "The foot stays free of relaxant, so you can see and time the fit.",
       "sourceBlockId": "b-np-ectdo",
       "kind": "manual"
     }

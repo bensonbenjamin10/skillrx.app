@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 21
+        "minutes": 36
       },
       {
         "segment": "practice",
-        "minutes": 18
+        "minutes": 31
       },
       {
         "segment": "pg",
-        "minutes": 20
+        "minutes": 34
       },
       {
         "segment": "mbbs",
-        "minutes": 14
+        "minutes": 24
       }
     ],
     "aliases": [
@@ -52,8 +52,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T03:00:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-cb-bainq",
@@ -69,10 +68,33 @@
     },
     {
       "type": "text",
+      "id": "b-cb-start",
+      "content": "The breathing system is the set of tubes, bag and valves between the machine and the patient. You will hold one in your hand in every case, and you will be asked to choose one for a transfer, for a baby or when the machine fails. After this note you should be able to draw the common systems, set the fresh gas flow for each, find out why a patient is breathing carbon dioxide back, and test the system before you trust it."
+    },
+    {
+      "type": "text",
       "id": "b-cb-idea",
       "content": [
         {
-          "text": "A breathing system carries fresh gas to the patient and expired gas away. Mapleson systems have no valves between the two limbs and no absorber. Only the "
+          "text": "What must it do?",
+          "bold": true
+        },
+        {
+          "text": " It brings fresh gas to the patient, takes used gas away and lets you squeeze a breath in. "
+        },
+        {
+          "text": "Rebreathing",
+          "bold": true
+        },
+        {
+          "text": " means that used gas, with its carbon dioxide, goes back into the lungs. A circle prevents it with an absorber. The simpler "
+        },
+        {
+          "text": "Mapleson systems",
+          "bold": true
+        },
+        {
+          "text": ", named A to F, have no absorber and no valves to separate the two directions, so gas runs both ways in one tube. Only the "
         },
         {
           "text": "fresh gas flow",
@@ -84,22 +106,103 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-cb-names",
+      "content": [
+        {
+          "text": "Three parts, one order.",
+          "bold": true
+        },
+        {
+          "text": " Each system has a fresh gas inlet, a bag, and a valve that lets surplus gas out: the "
+        },
+        {
+          "text": "APL valve",
+          "bold": true
+        },
+        {
+          "text": " (adjustable pressure-limiting valve). The letters differ only in where these stand along the tube. Learn A and D. In "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": " the valve is at the patient and the fresh gas comes from the far end. In "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": " it is the other way round: the fresh gas arrives at the patient, and the valve is at the far end. Flows are given against the "
+        },
+        {
+          "text": "minute volume",
+          "bold": true
+        },
+        {
+          "text": ", the gas a person breathes in one minute: about 70 to 100 mL for each kg in an adult."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cb-bainpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "b476ef2e39bbdeecf8a01ea00533c332983922ed3042f5b3d2ee2ac884664c2f",
+        "width": 742,
+        "height": 342
+      },
+      "alt": "Line drawing of a Bain system. A narrow fresh gas tube runs inside a wide corrugated tube to the patient end on the right. The reservoir bag and the APL valve are at the machine end on the left. An arrow in the outer tube points back towards the bag.",
+      "caption": [
+        {
+          "text": "Fresh gas (FGF) runs down the "
+        },
+        {
+          "text": "thin inner tube",
+          "bold": true
+        },
+        {
+          "text": " and comes out beside the patient. Used gas goes back along the "
+        },
+        {
+          "text": "wide outer tube",
+          "bold": true
+        },
+        {
+          "text": " to the bag (RB) and the pressure valve (APL). If the inner tube breaks or slips off, all of the outer tube becomes dead space."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Bain's coaxial form of the Mapleson D system (Figure 5)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3821268/",
+        "licence": "agreement",
+        "credit": "Drawing: Indian J Anaesth 2013;57(5):507-15, CC BY-NC-SA, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      },
+      "longDescription": "Line drawing of a Bain system. A narrow fresh gas tube runs inside a wide corrugated tube to the patient end on the right. The reservoir bag and the APL valve are at the machine end on the left. An arrow in the outer tube points back towards the bag."
+    },
+    {
       "type": "table",
       "id": "b-cb-letters",
-      "caption": "A to F, and how much flow each needs",
+      "caption": "A to F, and how much fresh gas each needs",
       "rowHeaders": true,
       "columns": [
         "System",
-        "Name",
-        "Spontaneous breathing",
-        "Controlled breathing"
+        "Name and use",
+        "The patient breathes alone",
+        "You or a ventilator push the breath"
       ],
       "rows": [
         {
           "id": "r-a",
           "cells": [
             "A",
-            "Magill",
+            "Magill: the old system for adults breathing for themselves",
             [
               {
                 "text": "Best",
@@ -116,7 +219,7 @@
           "id": "r-b-and-c",
           "cells": [
             "B and C",
-            "C is the Waters bag",
+            "C is the Waters bag, for transfer",
             "High: 20 to 25 L/min to stop all rebreathing",
             "High: full oxygen flow"
           ]
@@ -125,7 +228,7 @@
           "id": "r-d",
           "cells": [
             "D",
-            "Bain (coaxial)",
+            "Bain, with the fresh gas tube inside the wide tube (coaxial)",
             "2 to 3 times minute volume",
             [
               {
@@ -142,7 +245,7 @@
           "id": "r-e",
           "cells": [
             "E",
-            "Ayre's T-piece",
+            "Ayre's T-piece: a tube with no bag and no valve",
             "2 to 3 times minute volume",
             "1.5 to 2 times minute volume"
           ]
@@ -151,7 +254,7 @@
           "id": "r-f",
           "cells": [
             "F",
-            "Jackson-Rees: T-piece with an open bag",
+            "Jackson-Rees: T-piece with an open-ended bag, for small children",
             "2 to 3 times minute volume",
             "1.5 to 2 times minute volume"
           ]
@@ -169,7 +272,11 @@
       "id": "b-cb-why",
       "content": [
         {
-          "text": "Why does A suit spontaneous breathing? The valve sits beside the patient. The first gas out is dead-space gas, still clean, and it runs back up the tube to be used again. The alveolar gas then leaves through the valve. Squeeze the bag and the clean gas is lost through the valve instead. The "
+          "text": "Why does A suit a patient who breathes alone?",
+          "bold": true
+        },
+        {
+          "text": " The valve sits beside the patient. The first gas to come out is from the windpipe. It has met no alveoli, holds no carbon dioxide, and runs back up the tube to be used again. The carbon dioxide-rich gas from the alveoli comes last and leaves through the valve. So a flow as small as the minute volume is enough. Squeeze the bag and it goes wrong: the clean gas near the patient is lost through the valve, and used gas is pushed back in. The "
         },
         {
           "text": "Lack",
@@ -179,6 +286,24 @@
           "text": " is an A system with the valve moved to the machine end, so it is easier to handle."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-cb-whyd",
+      "content": [
+        {
+          "text": "Why does D suit driven breaths?",
+          "bold": true
+        },
+        {
+          "text": " Fresh gas pours in beside the patient all the time. In the pause after a breath out it sweeps the used gas down the tube, away from the mouth. A ventilator set to a slow rate leaves a long pause, so the next breath is clean. A patient who breathes fast for himself leaves no pause and pulls used gas back from the tube. That is why the same Bain needs two to three times more gas then."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cb-bainq",
+      "questionId": "q-cb-bainq"
     },
     {
       "type": "text",
@@ -201,33 +326,90 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-cb-bainuse-lead",
+      "content": [
+        {
+          "text": "Using a Bain for the first time:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cb-bainuse",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-look-at-the",
+          "text": "Look at the inner tube through the clear outer one: it must reach the patient end and be fixed at the machine end"
+        },
+        {
+          "id": "i-do-the-two",
+          "text": "Do the two tests in the box below, before every list"
+        },
+        {
+          "id": "i-set-the-flow",
+          "text": "Set the flow: 70 to 100 mL/kg/min if you or a ventilator push the breath, 2 to 3 times the minute volume if the patient breathes alone. For a driven 60 kg adult that is about 4 to 6 L/min"
+        },
+        {
+          "id": "i-open-the-valve",
+          "text": "Open the valve fully for a patient who breathes. Close it a little, just until the bag fills, when you squeeze"
+        },
+        {
+          "id": "i-watch-the-capnograph",
+          "text": [
+            {
+              "text": "Watch the capnograph. The line must come back to "
+            },
+            {
+              "text": "zero",
+              "bold": true
+            },
+            {
+              "text": " in every breath in. If it does not, raise the flow first"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "trap",
       "id": "b-cb-innerbreak",
       "title": "A Bain with a broken inner tube",
       "content": [
         {
-          "text": "The whole outer tube turns into dead space and the patient breathes mostly expired gas. Test before use: with oxygen flowing, close the inner tube's end with a finger or syringe plunger and the flowmeter bobbin should "
+          "text": "Fresh gas now enters far from the patient, the whole outer tube turns into dead space, and the patient breathes mostly expired gas. It looks normal from outside. Test before use. "
+        },
+        {
+          "text": "First",
+          "bold": true
+        },
+        {
+          "text": ", with oxygen flowing, close the inner tube's end with a finger or syringe plunger: the flowmeter bobbin should "
         },
         {
           "text": "drop",
           "bold": true
         },
         {
-          "text": "; then open it and use the oxygen flush, and the bag should "
+          "text": ", because the gas meets resistance. "
+        },
+        {
+          "text": "Then",
+          "bold": true
+        },
+        {
+          "text": " open it and press the oxygen flush: the fast jet sucks gas along with it, and the bag should "
         },
         {
           "text": "collapse",
           "bold": true
         },
         {
-          "text": " by suction (Pethick's test)."
+          "text": " (Pethick's test). A bag that fills instead means a leak."
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-cb-bainq",
-      "questionId": "q-cb-bainq"
     },
     {
       "type": "question",
@@ -259,23 +441,70 @@
       "id": "b-cb-circ",
       "content": [
         {
-          "text": "Two one-way valves make gas move round in one direction. An "
+          "text": "The circle is on almost every modern machine, so this is the system you will use most. Two "
+        },
+        {
+          "text": "one-way valves",
+          "bold": true
+        },
+        {
+          "text": " make gas move round in one direction. An "
         },
         {
           "text": "absorber",
           "bold": true
         },
         {
-          "text": " takes out carbon dioxide, so expired gas can be used again. This keeps heat, moisture and volatile agent, allows flows under 1 L/min, and keeps the theatre clean. The price is more joints, more parts to fail, and slow change of concentration at low flow."
+          "text": " takes out carbon dioxide, so expired gas can be used again. This keeps heat, moisture and volatile agent, allows flows under 1 L/min, and keeps the theatre clean. The price is more joints and parts that can fail, and slow change: at low flow, turning the vaporiser dial up takes many minutes to reach the patient. When you need a quick change, raise the fresh gas flow as well."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-cb-circpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "408f6fdbdfbc9505eb16ec63fa226dc0fd38cac7c960e9666168b4b487ba7d52",
+        "width": 741,
+        "height": 494
+      },
+      "alt": "Line drawing of an oval circuit. The patient is on the right. An inspiratory limb runs along the top and an expiratory limb along the bottom, each with a one-way valve. On the left stand the carbon dioxide absorber, marked CAN, with fresh gas entering above it, and the reservoir bag and APL valve below it.",
+      "caption": [
+        {
+          "text": "Trace one breath with your finger. Used gas leaves the patient along the "
+        },
+        {
+          "text": "lower limb",
+          "bold": true
+        },
+        {
+          "text": ", passes its one-way valve, fills the bag (RB) or leaves by the pressure valve (APL), is cleaned in the absorber (CAN), meets fresh gas (FGF) and comes back through the "
+        },
+        {
+          "text": "upper limb",
+          "bold": true
+        },
+        {
+          "text": ". The two valves keep it going one way only."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Arrangement of a circle breathing system (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3821269/",
+        "licence": "agreement",
+        "credit": "Drawing: Indian J Anaesth 2013;57(5):516-24, CC BY-NC-SA, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      },
+      "longDescription": "Line drawing of an oval circuit. The patient is on the right. An inspiratory limb runs along the top and an expiratory limb along the bottom, each with a one-way valve. On the left stand the carbon dioxide absorber, marked CAN, with fresh gas entering above it, and the reservoir bag and APL valve below it."
     },
     {
       "type": "text",
       "id": "b-cb-rules-lead",
       "content": [
         {
-          "text": "Three rules for putting a circle together:",
+          "text": "Three rules for putting a circle together, each to stop rebreathing:",
           "bold": true
         }
       ]
@@ -296,7 +525,7 @@
               "bold": true
             },
             {
-              "text": " limbs"
+              "text": " limbs. Without one, gas swings back and forth in that tube"
             }
           ]
         },
@@ -311,7 +540,7 @@
               "bold": true
             },
             {
-              "text": " enter between the expiratory valve and the patient"
+              "text": " enter between the expiratory valve and the patient, or it is blown away with the used gas"
             }
           ]
         },
@@ -326,7 +555,7 @@
               "bold": true
             },
             {
-              "text": " sit between the patient and the inspiratory valve"
+              "text": " sit between the patient and the inspiratory valve, or clean gas escapes before the patient has used it"
             }
           ]
         }
@@ -335,19 +564,19 @@
     {
       "type": "table",
       "id": "b-cb-parts",
-      "caption": "Parts and their failures",
+      "caption": "Parts of the circle and how each one fails",
       "rowHeaders": true,
       "columns": [
         "Part",
-        "If it fails",
-        "You see"
+        "What goes wrong",
+        "What you see"
       ],
       "rows": [
         {
           "id": "r-one-way-valve",
           "cells": [
-            "One-way valve stuck open",
-            "Expired gas comes back",
+            "One-way valve that stays open",
+            "Expired gas slips back and is breathed again",
             [
               {
                 "text": "Inspired carbon dioxide "
@@ -357,7 +586,7 @@
                 "bold": true
               },
               {
-                "text": "; a slope that stays up"
+                "text": ": the trace no longer returns to the baseline, or falls late and slowly"
               }
             ]
           ]
@@ -366,35 +595,68 @@
           "id": "r-one-way-valve-2",
           "cells": [
             "One-way valve stuck shut",
-            "No flow",
-            "High pressure, no trace"
+            "No gas can pass",
+            "High airway pressure and no carbon dioxide trace"
           ]
         },
         {
           "id": "r-absorber-used-up",
           "cells": [
             "Absorber used up",
-            "Carbon dioxide returns",
-            "Baseline rises; higher fresh gas flow fixes it"
+            "Carbon dioxide goes round and comes back",
+            "The baseline rises. A higher fresh gas flow makes it fall again"
           ]
         },
         {
           "id": "r-leak-at-a",
           "cells": [
             "Leak at a joint",
-            "Bellows or bag empty",
-            "Low pressure alarm, falling volumes"
+            "Gas escapes with each breath",
+            "Bellows or bag empty, a low pressure alarm, and falling expired volumes"
           ]
         },
         {
           "id": "r-pressure-valve-left",
           "cells": [
             "Pressure valve left shut",
-            "Pressure builds",
-            "Low blood pressure, burst lung"
+            "Gas goes in and cannot leave, so pressure builds",
+            "Tight bag, low blood pressure, and in the end a burst lung"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-cb-valvepic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "b5400d15f690e0937ae9c6c28fb4241cac74380a748931eb3d8adb08ca34a9e3",
+        "width": 741,
+        "height": 444
+      },
+      "alt": "Two drawings of a dome-topped valve. On the left the thin disc sits on its seat and gas coming from the wrong side is stopped. On the right gas from below lifts the disc under its cage and flows on.",
+      "caption": [
+        {
+          "text": "A light "
+        },
+        {
+          "text": "disc",
+          "bold": true
+        },
+        {
+          "text": " sits on a round seat under a clear dome. Gas from the right side lifts it; gas from the wrong side presses it shut. Water drops or a bent disc hold it open, and used gas slips back to the patient."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "How a one-way valve of the circle works (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3821269/",
+        "licence": "agreement",
+        "credit": "Drawing: Indian J Anaesth 2013;57(5):516-24, CC BY-NC-SA, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      },
+      "longDescription": "Two drawings of a dome-topped valve. On the left the thin disc sits on its seat and gas coming from the wrong side is stopped. On the right gas from below lifts the disc under its cage and flows on."
     },
     {
       "type": "text",
@@ -405,21 +667,28 @@
           "bold": true
         },
         {
-          "text": " is mostly calcium hydroxide with some sodium hydroxide, 14 to 19% water and a dye. Granules of 4 to 8 mesh balance surface against resistance; gas that finds a loose path ("
-        },
-        {
-          "text": "channelling",
-          "bold": true
-        },
-        {
-          "text": ") escapes unabsorbed. Carbon dioxide first makes carbonic acid with the water, then carbonate, with "
+          "text": " is mostly calcium hydroxide with some sodium hydroxide, 14 to 19% water and a dye. It works by a chemical reaction: carbon dioxide first makes carbonic acid with the water, then carbonate, with "
         },
         {
           "text": "heat",
           "bold": true
         },
         {
-          "text": " and more water. 100 g takes up at most about 26 L of carbon dioxide, less in practice. The dye turns violet when it is used up, and may go "
+          "text": " and more water. So a canister that works is "
+        },
+        {
+          "text": "warm",
+          "bold": true
+        },
+        {
+          "text": ". The granules (4 to 8 mesh) are a compromise: small ones have more surface, large ones let gas through easily. Gas that finds a loose path ("
+        },
+        {
+          "text": "channelling",
+          "bold": true
+        },
+        {
+          "text": ") escapes unabsorbed; a canister must be packed full. 100 g takes up at most about 26 L of carbon dioxide, less in practice. The dye turns violet when the lime is used up, and may go "
         },
         {
           "text": "back to white",
@@ -435,14 +704,14 @@
       "id": "b-cb-ypiece",
       "content": [
         {
-          "text": "In a circle, dead space starts only at the "
+          "text": "In a circle, dead space (gas that is breathed back and forth) starts only at the "
         },
         {
           "text": "Y-piece",
           "bold": true
         },
         {
-          "text": ". Long tubes do not add dead space while the valves work. They do add compliance, so small children may get less than the set volume."
+          "text": ", where the two limbs meet. Long tubes do not add dead space while the valves work. They do stretch with each breath, so small children may get less than the set volume."
         }
       ]
     },
@@ -450,6 +719,63 @@
       "type": "question",
       "id": "b-q-cb-limeq",
       "questionId": "q-cb-limeq"
+    },
+    {
+      "type": "text",
+      "id": "b-cb-rebr-lead",
+      "content": [
+        {
+          "text": "The capnograph line does not return to zero: find out why:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cb-rebr",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-raise-the-fresh",
+          "text": [
+            {
+              "text": "Raise the fresh gas flow to 8 to 10 L/min.",
+              "bold": true
+            },
+            {
+              "text": " This treats the patient while you think"
+            }
+          ]
+        },
+        {
+          "id": "i-did-the-line",
+          "text": "Did the line go back to zero? The absorbent is used up: change the canister. At the end of a case or between cases is best, unless your machine lets you change it safely in use"
+        },
+        {
+          "id": "i-still-above-zero",
+          "text": [
+            {
+              "text": "Still above zero? Look at the two valve domes. Both "
+            },
+            {
+              "text": "discs",
+              "bold": true
+            },
+            {
+              "text": " should lift and fall with each breath. Water or a bent disc holds one open: dry it or change it"
+            }
+          ]
+        },
+        {
+          "id": "i-still-not-clear",
+          "text": "Still not clear? Change to a self-inflating bag or another machine, and have the circuit examined"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cb-valveq",
+      "questionId": "q-cb-valveq"
     },
     {
       "type": "text",
@@ -480,11 +806,6 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-cb-valveq",
-      "questionId": "q-cb-valveq"
-    },
-    {
       "type": "heading",
       "id": "h-cb-humid",
       "level": 1,
@@ -503,21 +824,21 @@
           "bold": true
         },
         {
-          "text": ". A tube skips the nose, so dry gas thickens mucus, stops the cilia and cools the patient, babies most of all. Gas in the lungs holds "
+          "text": ", while gas in the lungs holds "
         },
         {
           "text": "44 mg of water per litre",
           "bold": true
         },
         {
-          "text": " at 37 °C. A circle at low flow adds some warmth and water from the absorber. A "
+          "text": " at 37 °C. The nose normally makes up the difference, and a tracheal tube skips the nose. Dry gas thickens mucus, stops the cilia (the fine hairs that move it) and cools the patient, babies most of all. A circle at low flow adds some warmth and water from the absorber. A "
         },
         {
           "text": "heat and moisture exchanger",
           "bold": true
         },
         {
-          "text": " at the Y-piece traps the patient's own and gives back about 30 mg/L. A heated humidifier does most, and can burn or flood."
+          "text": " at the Y-piece traps the patient's own water in a paper or foam and gives back about 30 mg/L. A heated humidifier does most, and can burn or flood."
         }
       ]
     },
@@ -537,14 +858,14 @@
           "bold": true
         },
         {
-          "text": ", protects the circuit; many departments then keep one circuit for up to 7 days if it stays clean and its maker allows it. It adds dead space and resistance, which matters in a baby. "
+          "text": ", protects the circuit from germs; many departments then keep one circuit for up to 7 days if it stays clean and its maker allows it. It adds dead space and resistance, which matters in a baby: choose the size by weight. "
         },
         {
-          "text": "Sputum, blood or water can block it",
+          "text": "Sputum, blood or water can block it.",
           "bold": true
         },
         {
-          "text": ": the pressure climbs and it looks like bronchospasm."
+          "text": " The pressure climbs, the chest goes quiet, and it looks like bronchospasm. Taking it off takes three seconds, so do that before you give a drug."
         }
       ]
     },
@@ -563,16 +884,16 @@
           "id": "r-open-drop",
           "cells": [
             "Open drop",
-            "Ether dripped on gauze over a wire mask",
-            "Depth is a guess; no oxygen, no bag; vapour fills the room and burns"
+            "Ether is dripped on gauze over a wire mask, and the patient breathes through it",
+            "Depth is a guess; no oxygen, no bag; the vapour fills the room and burns"
           ]
         },
         {
           "id": "r-insufflation",
           "cells": [
             "Insufflation",
-            "Gas blown over the face without contact",
-            "Good for a frightened child; pollution, no control of breathing"
+            "Gas is blown over the face without touching it",
+            "Good for a frightened child, but it pollutes the room and gives no control of breathing"
           ]
         },
         {
@@ -580,7 +901,7 @@
           "cells": [
             "Draw-over",
             "The patient's breath, or a self-inflating bag, pulls room air through a low-resistance vaporiser",
-            "Works without cylinders; add oxygen"
+            "It works without cylinders, so it suits camps and disasters; add oxygen when you have it"
           ]
         }
       ],
@@ -607,14 +928,65 @@
       "id": "b-cb-bvmhow",
       "content": [
         {
-          "text": "A bag-valve-mask fills itself from the room, so it works "
+          "text": "A "
+        },
+        {
+          "text": "self-inflating bag",
+          "bold": true
+        },
+        {
+          "text": " (bag-valve-mask) springs open after each squeeze and fills itself from the room, so it works "
         },
         {
           "text": "with no gas supply",
           "bold": true
         },
         {
-          "text": ". A valve at the patient end stops rebreathing. With oxygen at 10 to 15 L/min and a reservoir bag it gives close to 100% oxygen; without a reservoir, about 40 to 60%."
+          "text": ". This makes it the last safety net in every room. A valve at the patient end sends the breath to the patient and the used gas to the room, which stops rebreathing. With oxygen at 10 to 15 L/min and a reservoir bag it gives close to 100% oxygen; without a reservoir it fills partly with room air and gives about 40 to 60%."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cb-bvmtest-lead",
+      "content": [
+        {
+          "text": "Test it in ten seconds:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cb-bvmtest",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-squeeze-it-with",
+          "text": "Squeeze it with the patient end open: it should empty and spring back at once"
+        },
+        {
+          "id": "i-block-the-patient",
+          "text": "Block the patient end with your palm and squeeze: it should stay firm. If it empties, there is a leak or a missing valve"
+        },
+        {
+          "id": "i-turn-on-the",
+          "text": [
+            {
+              "text": "Turn on the oxygen and see the "
+            },
+            {
+              "text": "reservoir bag fill",
+              "bold": true
+            },
+            {
+              "text": ". Read the cylinder gauge"
+            }
+          ]
+        },
+        {
+          "id": "i-check-that-a",
+          "text": "Check that a mask of the right size is with it"
         }
       ]
     },
@@ -622,7 +994,7 @@
       "type": "trap",
       "id": "b-cb-bvmweak",
       "title": "It feels the same when the oxygen is off",
-      "content": "A T-piece or circle bag goes flat when gas stops: that warns you. A self-inflating bag refills with room air and says nothing. Check the oxygen flow with your eyes. It is also a poor way to give oxygen to a patient breathing for himself: the valve is stiff."
+      "content": "A T-piece or circle bag goes flat when gas stops: that warns you. A self-inflating bag refills with room air and says nothing. Check the oxygen flow with your eyes. It is also a poor way to give oxygen to a patient who breathes for himself: the valve is stiff, and he gets little unless you squeeze in time with him."
     },
     {
       "type": "pearl",
@@ -639,6 +1011,11 @@
           "text": " place where anaesthesia is given, within reach and tested. When the machine, the gas or the power fails, it is the answer."
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cb-bvmq",
+      "questionId": "q-cb-bvmq"
     },
     {
       "type": "algorithm",
@@ -682,11 +1059,6 @@
           ]
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-cb-bvmq",
-      "questionId": "q-cb-bvmq"
     },
     {
       "type": "india",
@@ -1164,6 +1536,13 @@
       "front": "Water in gas saturated at body temperature?",
       "back": "44 mg/L.",
       "sourceBlockId": "b-cb-hum",
+      "kind": "manual"
+    },
+    {
+      "id": "c-baseline-above-zero",
+      "front": "Baseline above zero on a circle: first step?",
+      "back": "Raise the fresh gas flow, then look at absorbent and valves.",
+      "sourceBlockId": "b-cb-rebr",
       "kind": "manual"
     }
   ]

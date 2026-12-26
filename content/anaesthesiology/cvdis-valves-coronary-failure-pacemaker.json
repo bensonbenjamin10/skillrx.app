@@ -6,23 +6,23 @@
     "title": "Anaesthesia with a bad heart: coronary disease, valves, failure, devices",
     "chapter": 21,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 24
+        "minutes": 42
       },
       {
         "segment": "practice",
-        "minutes": 21
+        "minutes": 36
       },
       {
         "segment": "pg",
-        "minutes": 23
+        "minutes": 40
       },
       {
         "segment": "mbbs",
-        "minutes": 17
+        "minutes": 29
       }
     ],
     "aliases": [
@@ -55,8 +55,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T05:00:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:22:56+05:30"
   },
   "warmup": [
     "q-cd-asq",
@@ -68,7 +67,50 @@
       "id": "h-cd-cad",
       "level": 1,
       "text": "Coronary disease and hypertension",
-      "minutes": 7
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-cd-start",
+      "content": [
+        {
+          "text": "Many patients on an ordinary list have a bad heart: an old man with angina, a young woman with a tight mitral valve, someone with a pacemaker. The operation may be small and the anaesthetic still dangerous. This note gives you, for each heart, "
+        },
+        {
+          "text": "four targets: pulse, rhythm, filling and resistance",
+          "bold": true
+        },
+        {
+          "text": ". If you know them, you know which drug to reach for when the pressure falls, and which one could kill."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cd-supply",
+      "content": [
+        {
+          "text": "How a heart starves.",
+          "bold": true
+        },
+        {
+          "text": " The left ventricle gets its own blood mainly in "
+        },
+        {
+          "text": "diastole",
+          "bold": true
+        },
+        {
+          "text": ", between beats, when the muscle is relaxed. So its supply depends on the length of diastole, the diastolic pressure and the oxygen in the blood. Its demand rises with pulse, pressure and force. A "
+        },
+        {
+          "text": "fast pulse",
+          "bold": true
+        },
+        {
+          "text": " is the worst enemy, because it does both: more work and less time to feed. A low diastolic pressure is the second."
+        }
+      ]
     },
     {
       "type": "text",
@@ -89,7 +131,7 @@
           "bold": true
         },
         {
-          "text": ". Most heart attacks after surgery come in the "
+          "text": ". Shivering, pain and bleeding all break the plan after surgery too. Most heart attacks come in the "
         },
         {
           "text": "first 48 hours",
@@ -103,7 +145,7 @@
           "bold": true
         },
         {
-          "text": ": this is why troponin is measured in high-risk patients."
+          "text": ", because painkillers hide it. This is why troponin, a protein that leaks from injured heart muscle, is measured at 24 and 48 hours in high-risk patients."
         }
       ]
     },
@@ -112,14 +154,18 @@
       "id": "b-cd-tab",
       "content": [
         {
-          "text": "Continue the beta blocker and the statin, and never start a beta blocker on the day. Continue aspirin if there is a stent, unless bleeding into a closed space would be a disaster. "
-        },
-        {
-          "text": "Waits before planned surgery:",
+          "text": "Tablets and stents.",
           "bold": true
         },
         {
-          "text": " 12 months after a drug-eluting stent for an acute syndrome, 6 after one for stable disease; 3 months at least if delay is the greater danger; 14 days after a balloon alone; 60 days after a heart attack without a stent. In the first "
+          "text": " Continue the beta blocker and the statin, and never start a beta blocker on the day. Continue aspirin if there is a stent, unless bleeding into a closed space, such as the brain or spine, would be a disaster. A new stent is bare metal inside the artery until the lining grows over it, and surgery makes blood clot more easily. So planned surgery "
+        },
+        {
+          "text": "waits",
+          "bold": true
+        },
+        {
+          "text": ": 12 months after a drug-eluting stent for an acute syndrome, 6 after one for stable disease; 3 months at least if delay is the greater danger; 14 days after a balloon alone; 60 days after a heart attack without a stent. In the first "
         },
         {
           "text": "30 days",
@@ -142,7 +188,81 @@
           "bold": true
         },
         {
-          "text": " alone is not a reason to cancel. At or above it, repeat it calmly; if it stays there, treat and postpone planned surgery. Do not chase a quick number with a tablet under the tongue."
+          "text": " alone is not a reason to cancel. At or above it, repeat it calmly; if it stays there, treat and postpone planned surgery. Do not chase a quick number with a tablet under the tongue: the fall is sudden and cannot be steered."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cd-induce-lead",
+      "content": [
+        {
+          "text": "A careful induction for any bad heart:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cd-induce",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-look-at-the",
+          "text": "Look at the last echo and ask about breathlessness: can the patient climb a flight of stairs?"
+        },
+        {
+          "id": "i-put-in-the",
+          "text": [
+            {
+              "text": "Put in the "
+            },
+            {
+              "text": "arterial line before induction",
+              "bold": true
+            },
+            {
+              "text": ", under local anaesthetic, if the disease is severe"
+            }
+          ]
+        },
+        {
+          "id": "i-run-a-vasopressor",
+          "text": "Run a vasopressor or have it drawn up and connected, not in a drawer"
+        },
+        {
+          "id": "i-give-oxygen-then",
+          "text": [
+            {
+              "text": "Give oxygen, then an opioid, then a "
+            },
+            {
+              "text": "small",
+              "bold": true
+            },
+            {
+              "text": " dose of the sleep drug, slowly. Blood moves slowly in a weak heart, so wait a full minute before you give more"
+            }
+          ]
+        },
+        {
+          "id": "i-use-an-ecg",
+          "text": [
+            {
+              "text": "Use an ECG with five leads and watch "
+            },
+            {
+              "text": "lead II and lead V5",
+              "bold": true
+            },
+            {
+              "text": " together: II shows the rhythm and the lower wall, V5 the large front and side wall"
+            }
+          ]
+        },
+        {
+          "id": "i-blunt-the-response",
+          "text": "Blunt the response to the tube, and treat the first fall in pressure at once"
         }
       ]
     },
@@ -155,35 +275,193 @@
           "bold": true
         },
         {
-          "text": " Give enough oxygen, stop the surgical stimulus, find the cause: pulse, pressure, bleeding, depth, spasm. Restore pressure first with a vasopressor if diastolic is low. Then esmolol for a fast pulse, and nitroglycerine if pressure is high. Take a 12-lead ECG and troponin, and correct anaemia. If it does not settle, or ST "
+          "text": " The ST segment is the stretch between the QRS and the T wave. When it sinks by 1 mm or more, muscle is short of oxygen; when it "
         },
         {
           "text": "rises",
           "bold": true
         },
         {
-          "text": ", talk to the cardiologist before the end of surgery."
+          "text": ", an artery may be blocked. Give enough oxygen, stop the surgical stimulus, and find the cause: pulse, pressure, bleeding, depth, spasm. Restore pressure first with a vasopressor if diastolic is low. Then give esmolol for a fast pulse, and nitroglycerine if pressure is high. Take a 12-lead ECG and troponin, and correct anaemia. If it does not settle, or ST rises, talk to the cardiologist before the end of surgery."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-cd-stfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "1e0a1aa29b34909ed3e709b78b51e1bb28fded55b8d4c51d24d8d83b69349de1",
+        "width": 708,
+        "height": 416
+      },
+      "alt": "Three monitor strips of lead II in white on black. In strip A the ST segment starts just below the baseline and climbs quickly to the T wave. In strip B it lies lower and climbs slowly. In strip C it runs flat, well below the baseline, before a tall T wave.",
+      "caption": [
+        {
+          "text": "Lead II on the theatre monitor during a liver resection. A, before induction. B, early in surgery: the ST segment after each QRS sits lower and climbs slowly. C, as the heart fails: the segment is "
+        },
+        {
+          "text": "flat and well below the line",
+          "bold": true
+        },
+        {
+          "text": ", the pattern of ischaemia. The change from B to C was the moment to act. Set the monitor's ST alarm before you start."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Monitor ECG in lead II: ST depression growing during liver resection (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8907374/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: JA Clin Rep 2022;8:19, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-cd-stqq",
+      "questionId": "q-cd-stqq"
     },
     {
       "type": "heading",
       "id": "h-cd-valve",
       "level": 1,
       "text": "Valves",
-      "minutes": 9
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-cd-valveintro",
+      "content": "A narrow valve is an obstruction: the chamber behind it needs time and pressure to push blood through. A leaking valve lets blood run backwards: the heart needs help to send it forwards. Every target in the table follows from these two sentences. The loop below is the easiest way to see it."
+    },
+    {
+      "type": "image",
+      "id": "b-cd-loopfig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "3d3d1c5f36c2e1e1e82382623f39f3f9b52633c5402594a12dddd40fd6ff65a3",
+        "width": 712,
+        "height": 413
+      },
+      "alt": "A loop on a graph of left ventricular pressure against volume. Point D at the lower left is where the mitral valve opens; the filling line runs right to A, where it closes. The line rises to B, where the aortic valve opens, curves over to C, where it closes, and falls back to D.",
+      "caption": [
+        {
+          "text": "One normal heartbeat. Follow the arrows: the ventricle "
+        },
+        {
+          "text": "fills",
+          "bold": true
+        },
+        {
+          "text": " along the bottom (D to A), squeezes with all valves shut (A to B), "
+        },
+        {
+          "text": "ejects",
+          "bold": true
+        },
+        {
+          "text": " over the top (B to C) and relaxes (C to D). The width is the stroke volume and the height is the pressure the muscle must make."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Normal left ventricular pressure-volume loop with its four phases (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12897667/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: J Clin Med 2026;15(3):1311, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "A loop on a graph of left ventricular pressure against volume. Point D at the lower left is where the mitral valve opens; the filling line runs right to A, where it closes. The line rises to B, where the aortic valve opens, curves over to C, where it closes, and falls back to D."
+    },
+    {
+      "type": "table",
+      "id": "b-cd-loops",
+      "caption": "How each disease bends the loop",
+      "rowHeaders": true,
+      "columns": [
+        "Lesion",
+        "The loop becomes",
+        "Why, and what it tells you"
+      ],
+      "rows": [
+        {
+          "id": "r-aortic-stenosis",
+          "cells": [
+            "Aortic stenosis",
+            [
+              {
+                "text": "Tall",
+                "bold": true
+              }
+            ],
+            "The ventricle must make a very high pressure to push blood through the narrow valve. Thick muscle needs a good diastolic pressure to feed it"
+          ]
+        },
+        {
+          "id": "r-mitral-stenosis",
+          "cells": [
+            "Mitral stenosis",
+            [
+              {
+                "text": "Small and shifted to the left",
+                "bold": true
+              }
+            ],
+            "The ventricle is healthy but never fills. More time in diastole is what helps"
+          ]
+        },
+        {
+          "id": "r-aortic-regurgitation",
+          "cells": [
+            "Aortic regurgitation",
+            [
+              {
+                "text": "Wide, far to the right",
+                "bold": true
+              }
+            ],
+            "Blood leaks back in diastole, so the ventricle is large. A short diastole means less leak"
+          ]
+        },
+        {
+          "id": "r-mitral-regurgitation",
+          "cells": [
+            "Mitral regurgitation",
+            [
+              {
+                "text": "Wide, with a sloping right side",
+                "bold": true
+              }
+            ],
+            "Blood escapes backwards as soon as the squeeze starts. Lower resistance sends more of it forwards"
+          ]
+        },
+        {
+          "id": "r-hypertrophic-obstruction",
+          "cells": [
+            "Hypertrophic obstruction",
+            [
+              {
+                "text": "Small, tall and narrow",
+                "bold": true
+              }
+            ],
+            "A stiff, small cavity that closes its own way out. Filling keeps it open"
+          ]
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-cd-valves",
-      "caption": "The five pictures",
+      "caption": "The five pictures: what to aim for",
       "rowHeaders": true,
       "columns": [
         "Lesion",
         "Pulse",
         "Rhythm",
         "Filling",
-        "Resistance"
+        "Resistance of the vessels"
       ],
       "rows": [
         {
@@ -196,7 +474,7 @@
               }
             ],
             "60 to 80",
-            "Sinus is vital",
+            "Sinus is vital: the atrial kick fills a stiff ventricle",
             "Full",
             [
               {
@@ -226,7 +504,7 @@
             ],
             "Sinus, or slow fibrillation",
             "Full, not flooded",
-            "Keep; protect the lung vessels"
+            "Keep it normal, and protect the lung vessels"
           ]
         },
         {
@@ -236,7 +514,7 @@
             "80 to 100",
             "Sinus",
             "Full",
-            "Lower"
+            "Lower it a little"
           ]
         },
         {
@@ -246,7 +524,7 @@
             "80 to 100",
             "Often fibrillation",
             "Full, not flooded",
-            "Lower"
+            "Lower it a little"
           ]
         },
         {
@@ -267,85 +545,9 @@
                 "bold": true
               },
               {
-                "text": "; no stronger beat"
+                "text": ", and avoid a stronger beat"
               }
             ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-cd-severe",
-      "caption": "When is it severe?",
-      "rowHeaders": true,
-      "columns": [
-        "Lesion",
-        "Echo cut-offs"
-      ],
-      "rows": [
-        {
-          "id": "r-aortic-stenosis",
-          "cells": [
-            "Aortic stenosis",
-            [
-              {
-                "text": "Area "
-              },
-              {
-                "text": "1 cm² or less",
-                "bold": true
-              },
-              {
-                "text": ", mean gradient 40 mmHg or more, jet 4 m/s or more. A weak heart gives a "
-              },
-              {
-                "text": "low gradient",
-                "bold": true
-              },
-              {
-                "text": " through a tight valve"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-mitral-stenosis",
-          "cells": [
-            "Mitral stenosis",
-            [
-              {
-                "text": "Area "
-              },
-              {
-                "text": "1.5 cm² or less",
-                "bold": true
-              },
-              {
-                "text": "; very severe at 1 cm² or less"
-              }
-            ]
-          ]
-        },
-        {
-          "id": "r-aortic-regurgitation",
-          "cells": [
-            "Aortic regurgitation",
-            "Jet waist (vena contracta) over 6 mm, leak 60 mL a beat or more"
-          ]
-        },
-        {
-          "id": "r-mitral-regurgitation-valve",
-          "cells": [
-            "Mitral regurgitation (valve disease)",
-            "Vena contracta 7 mm or more, leak 60 mL a beat or more"
-          ]
-        },
-        {
-          "id": "r-hypertrophic-obstruction",
-          "cells": [
-            "Hypertrophic obstruction",
-            "Outflow gradient 30 mmHg or more; 50 or more usually matters"
           ]
         }
       ]
@@ -362,7 +564,7 @@
           "bold": true
         },
         {
-          "text": " valves: slow, tight, sinus. "
+          "text": " valves: slow, tight vessels, sinus rhythm. "
         },
         {
           "text": "Leaking",
@@ -374,6 +576,120 @@
       ]
     },
     {
+      "type": "table",
+      "id": "b-cd-severe",
+      "caption": "When is it severe? Read these numbers in the echo report",
+      "rowHeaders": true,
+      "columns": [
+        "Lesion",
+        "Echo cut-offs"
+      ],
+      "rows": [
+        {
+          "id": "r-aortic-stenosis",
+          "cells": [
+            "Aortic stenosis",
+            [
+              {
+                "text": "Valve area "
+              },
+              {
+                "text": "1 cm² or less",
+                "bold": true
+              },
+              {
+                "text": ", mean gradient 40 mmHg or more, jet speed 4 m/s or more. A weak heart gives a "
+              },
+              {
+                "text": "low gradient",
+                "bold": true
+              },
+              {
+                "text": " through a tight valve, so do not be reassured by the gradient alone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mitral-stenosis",
+          "cells": [
+            "Mitral stenosis",
+            [
+              {
+                "text": "Valve area "
+              },
+              {
+                "text": "1.5 cm² or less",
+                "bold": true
+              },
+              {
+                "text": "; very severe at 1 cm² or less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-aortic-regurgitation",
+          "cells": [
+            "Aortic regurgitation",
+            "Narrowest part of the leaking jet (vena contracta) over 6 mm, leak 60 mL a beat or more"
+          ]
+        },
+        {
+          "id": "r-mitral-regurgitation-valve",
+          "cells": [
+            "Mitral regurgitation (valve disease)",
+            "Vena contracta 7 mm or more, leak 60 mL a beat or more"
+          ]
+        },
+        {
+          "id": "r-hypertrophic-obstruction",
+          "cells": [
+            "Hypertrophic obstruction",
+            "Gradient in the outflow of 30 mmHg or more; 50 or more usually matters"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cd-asfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "28b353ecb49fde03ce1ca28939d205622e431fb9583a5f157fdc11ae9d92e892",
+        "width": 1600,
+        "height": 931
+      },
+      "alt": "Continuous-wave Doppler trace across the aortic valve, with a small apical echo view at the top. Dense systolic envelopes point downward to about 4.6 metres per second; one is traced, and a measurement box reads Vmax 463 cm/s, max PG 86 mmHg, MPG 58 mmHg.",
+      "caption": [
+        {
+          "text": "How severe aortic stenosis looks in the report. Each white peak is one heartbeat of blood squeezed through the valve, and its depth is the speed. Read the box: "
+        },
+        {
+          "text": "Vmax 463 cm/s",
+          "bold": true
+        },
+        {
+          "text": " (4.6 m/s, over 4) and "
+        },
+        {
+          "text": "mean gradient 58 mmHg",
+          "bold": true
+        },
+        {
+          "text": " (over 40). Both say severe."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Continuous-wave Doppler of severe bicuspid aortic stenosis (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13531054/",
+        "licence": "cc-by-4.0",
+        "credit": "Echo: JACC Case Rep 2026;31(34):109110, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
+    },
+    {
       "type": "text",
       "id": "b-cd-as",
       "content": [
@@ -382,14 +698,14 @@
           "bold": true
         },
         {
-          "text": " Warning signs are angina, fainting and breathlessness: with any of them, "
+          "text": " Suspect it from a harsh systolic murmur that spreads to the neck. Warning signs are angina, fainting and breathlessness: with any of them, "
         },
         {
           "text": "valve first",
           "bold": true
         },
         {
-          "text": ", if surgery can wait. With no symptoms and a good ventricle, low-risk surgery can go on. Low pressure starves the thick muscle, which fails, which lowers the pressure: a spiral that CPR rarely breaks. Give "
+          "text": ", if surgery can wait. With no symptoms and a good ventricle, low-risk surgery can go on. Low pressure starves the thick muscle, which fails, which lowers the pressure: a spiral that CPR rarely breaks, because compressions cannot push blood through the valve. Give "
         },
         {
           "text": "phenylephrine or noradrenaline early",
@@ -416,14 +732,14 @@
           "bold": true
         },
         {
-          "text": " to empty; a pulse of 130 floods the lungs. If it is severe, ask about balloon or surgical treatment before planned surgery. Control the rate with a beta blocker (esmolol in theatre), avoid big fluid loads, use phenylephrine for low pressure, and avoid anything that tightens lung vessels: hypoxia, high carbon dioxide, acidosis, cold, pain. Most with atrial fibrillation take "
+          "text": " to empty through the small hole. At a pulse of 130 there is no time: pressure backs up and the lungs flood. If it is severe, ask about balloon or surgical treatment before planned surgery. Control the rate with a beta blocker (esmolol in theatre), avoid big fluid loads, use phenylephrine for low pressure, and avoid anything that tightens lung vessels: hypoxia, high carbon dioxide, acidosis, cold, pain. Most with atrial fibrillation take "
         },
         {
           "text": "warfarin, not a DOAC",
           "bold": true
         },
         {
-          "text": ". Late pregnancy and the minutes after delivery are the most dangerous time."
+          "text": ". Late pregnancy and the minutes after delivery are the most dangerous time, because the blood volume is high and the womb, as it contracts, squeezes still more into the circulation."
         }
       ]
     },
@@ -434,6 +750,26 @@
     },
     {
       "type": "text",
+      "id": "b-cd-leak",
+      "content": [
+        {
+          "text": "Leaking valves are kinder to you.",
+          "bold": true
+        },
+        {
+          "text": " In aortic and mitral regurgitation the fall in resistance after induction helps, because more blood goes forwards. A spinal is usually well tolerated. What harms is a slow pulse (more time to leak back) and a sudden rise in pressure from pain or a pure vasoconstrictor. For a low pressure here, choose "
+        },
+        {
+          "text": "ephedrine",
+          "bold": true
+        },
+        {
+          "text": " before phenylephrine. Beware of the sudden leak, from a torn leaflet or endocarditis: the ventricle has had no time to stretch, and the lungs flood."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-cd-hocm",
       "content": [
         {
@@ -441,7 +777,7 @@
           "bold": true
         },
         {
-          "text": " gets worse when the ventricle is small or beats hard. Give fluid, phenylephrine and a beta blocker, and keep the usual beta blocker going. Avoid adrenaline, ephedrine, dobutamine and nitrates. A pressure drop that gets "
+          "text": " is an inherited thickening of the wall between the ventricles. It narrows the way out more when the ventricle is small or beats hard. Give fluid, phenylephrine and a beta blocker, and keep the usual beta blocker going. Avoid adrenaline, ephedrine, dobutamine and nitrates. A pressure drop that gets "
         },
         {
           "text": "worse",
@@ -473,6 +809,22 @@
       "level": 1,
       "text": "Endocarditis cover",
       "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-cd-iewhy",
+      "content": [
+        {
+          "text": "Dental work pushes mouth bacteria into the blood for some minutes. On a normal valve they do not stick. On an artificial valve or a scar they can, and the infection that follows can destroy the valve and kill. So a single dose of antibiotic is given "
+        },
+        {
+          "text": "only to those at the highest risk",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
     },
     {
       "type": "text",
@@ -514,13 +866,13 @@
       "rowHeaders": true,
       "columns": [
         "Patient",
-        "Drug"
+        "Drug and dose for an adult"
       ],
       "rows": [
         {
-          "id": "r-usual",
+          "id": "r-usual-patient",
           "cells": [
-            "Usual",
+            "Usual patient",
             [
               {
                 "text": "Amoxicillin 2 g",
@@ -557,14 +909,14 @@
         {
           "id": "r-no-longer-advised",
           "cells": [
-            "No longer advised",
+            "No longer advised for anyone",
             [
               {
                 "text": "Clindamycin",
                 "bold": true
               },
               {
-                "text": ", since AHA 2021 and ESC 2023: severe bowel infection"
+                "text": ", since AHA 2021 and ESC 2023, because of severe bowel infection"
               }
             ]
           ]
@@ -597,7 +949,7 @@
       "id": "h-cd-fail",
       "level": 1,
       "text": "Failure, lungs and tamponade",
-      "minutes": 6
+      "minutes": 7
     },
     {
       "type": "text",
@@ -608,7 +960,7 @@
           "bold": true
         },
         {
-          "text": " that is not under control is one of the strongest predictors of death after surgery. Delay planned surgery until it is treated. Continue the beta blocker and usually the ACE inhibitor or ARB; stop SGLT2 inhibitors 3 days before (ertugliflozin 4). In theatre: small doses, slow induction, arterial line, little fluid at a time, noradrenaline or dobutamine ready. A nerve block or careful regional technique often serves well. A normal ejection fraction does not rule failure out."
+          "text": " that is not under control is one of the strongest predictors of death after surgery. Look for it the day before: breathless lying flat, swollen ankles, full neck veins, crackles at the lung bases. Delay planned surgery until it is treated. Continue the beta blocker and usually the ACE inhibitor or ARB; stop SGLT2 inhibitors 3 days before (ertugliflozin 4), because they can cause acidosis while fasting. In theatre: small doses, slow induction, arterial line, little fluid at a time, noradrenaline or dobutamine ready. A nerve block or careful regional technique often serves well. A normal ejection fraction (the share of blood pumped out at each beat) does not rule failure out: a stiff heart also fails."
         }
       ]
     },
@@ -621,7 +973,7 @@
           "bold": true
         },
         {
-          "text": " is a mean lung artery pressure above 20 mmHg at rest. The right ventricle fails when lung vessels tighten. "
+          "text": " is a mean lung artery pressure above 20 mmHg at rest. The right ventricle is a thin-walled pump made for low pressure, and it fails when lung vessels tighten. "
         },
         {
           "text": "Continue the patient's lung drugs",
@@ -642,7 +994,7 @@
           "bold": true
         },
         {
-          "text": ". Inhaled nitric oxide or a prostacyclin opens only the lung. No single-shot spinal; low airway pressures."
+          "text": ", so that the right ventricle keeps its own blood supply. Inhaled nitric oxide or a prostacyclin opens only the lung. No single-shot spinal; low airway pressures."
         }
       ]
     },
@@ -652,21 +1004,21 @@
       "title": "Right-to-left shunt: two rules",
       "content": [
         {
-          "text": "In Fallot's or Eisenmenger's the danger is a "
+          "text": "In Fallot's or Eisenmenger's a hole lets blue blood cross to the left side without passing the lungs. The danger is a "
         },
         {
           "text": "fall in systemic resistance",
           "bold": true
         },
         {
-          "text": ": blood then skips the lungs, and saturation drops. Give phenylephrine or noradrenaline, oxygen and fluid. And "
+          "text": ": more blood then skips the lungs, and saturation drops. Give phenylephrine or noradrenaline, oxygen and fluid. And "
         },
         {
           "text": "keep every drip free of air",
           "bold": true
         },
         {
-          "text": ", with a filter if you have one: a bubble in a vein can go to the brain."
+          "text": ", with a filter if you have one: a bubble in a vein can go straight to the brain."
         }
       ]
     },
@@ -679,16 +1031,44 @@
           "bold": true
         },
         {
-          "text": ": fast, full, tight. Keep the patient "
+          "text": " is fluid or clot around the heart, which can no longer fill. Keep it "
+        },
+        {
+          "text": "fast, full, tight",
+          "bold": true
+        },
+        {
+          "text": ": a fast pulse, full veins, tight vessels. The patient lives on his own breathing, which sucks blood into the chest; a ventilator pushes it out. So keep him "
         },
         {
           "text": "breathing by himself",
           "bold": true
         },
         {
-          "text": " as long as you can, because positive pressure stops filling. Ketamine, fluid, adrenaline ready. If you must ventilate: small breaths, little or no PEEP. Best in a fluid collection: drain some under local anaesthesia first; even a small volume helps. Paint and drape before induction."
+          "text": " as long as you can. Have ketamine, fluid and adrenaline ready. If you must ventilate: small breaths, little or no PEEP. Best in a fluid collection: drain some under local anaesthesia first; even a small volume helps. Paint and drape before induction."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-cd-tampfig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "47773de6e3a0a24744d9d6e167cccc5b965308d93e26c4a6faf3a045b6f92f27",
+        "width": 1064,
+        "height": 722
+      },
+      "alt": "A chart over 25 minutes. The red systolic pressure line lies near 80 before the arrow marked drainage and rises to about 105 to 110 soon after it, before the arrow marked intubation. The green pulse line falls from about 112 to 93. A yellow perfusion index line climbs from below 0.5 to about 2.",
+      "caption": "Why you drain first. Fluid was let out under local anaesthetic (first arrow) while the patient was awake. Within minutes the systolic pressure (red) rose from about 80 to over 100 and the pulse (green) fell. Only then was he put to sleep and intubated (second arrow), and the pressure held.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Pressure, pulse and perfusion after pericardial drainage before induction (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13740473/",
+        "licence": "cc-by-4.0",
+        "credit": "Chart: Clin Case Rep 2026;14(11):e73879, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "A chart over 25 minutes. The red systolic pressure line lies near 80 before the arrow marked drainage and rises to about 105 to 110 soon after it, before the arrow marked intubation. The green pulse line falls from about 112 to 93. A yellow perfusion index line climbs from below 0.5 to about 2."
     },
     {
       "type": "text",
@@ -707,7 +1087,7 @@
       "items": [
         {
           "id": "i-low-pressure-full",
-          "text": "Low pressure, full neck veins, quiet heart sounds: all three together are the exception"
+          "text": "Low pressure, full neck veins and quiet heart sounds. All three together are the exception, so do not wait for them"
         },
         {
           "id": "i-systolic-pressure-drops",
@@ -720,25 +1100,28 @@
               "bold": true
             },
             {
-              "text": ")"
+              "text": "). On an arterial line the peaks swing up and down with each breath"
             }
           ]
         },
         {
-          "id": "i-venous-trace-high",
+          "id": "i-central-venous-trace",
           "text": [
             {
-              "text": "Venous trace: high, with a "
+              "text": "Central venous trace: high, with a "
             },
             {
               "text": "blunted y descent",
               "bold": true
+            },
+            {
+              "text": ", because the ventricle cannot open up to fill"
             }
           ]
         },
         {
           "id": "i-ecg-small-or",
-          "text": "ECG small, or changing height from beat to beat. Echo: fluid, with the right side collapsing"
+          "text": "ECG small, or changing height from beat to beat as the heart swings in the fluid. Echo: fluid, with the right side collapsing"
         },
         {
           "id": "i-after-heart-surgery",
@@ -756,7 +1139,68 @@
       "id": "h-cd-dev",
       "level": 1,
       "text": "Pacemakers and defibrillators",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cd-devwhy",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "pacemaker",
+          "bold": true
+        },
+        {
+          "text": " listens for heartbeats and gives a small pulse when none comes. An "
+        },
+        {
+          "text": "implanted defibrillator (ICD)",
+          "bold": true
+        },
+        {
+          "text": " does this too, and shocks the heart out of a deadly rhythm. Both can be fooled by surgical "
+        },
+        {
+          "text": "diathermy",
+          "bold": true
+        },
+        {
+          "text": ", the current that cuts and seals. The device takes the noise for heartbeats. A pacemaker then stays silent, and a dependent patient has no pulse. A defibrillator thinks it hears VF and may fire a shock."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cd-emifig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "629eb84b4a0717b1efc83e6a8801f1e7427a29bbe93bd40e8d9dbe26ae6ec7ee",
+        "width": 723,
+        "height": 381
+      },
+      "alt": "A pacemaker recording of about seven seconds with two traces and a row of markers. For four seconds there are regular small beats marked AP and VS. Then both traces break into dense, tall, jagged spikes, and the lower markers show many letters S in a row.",
+      "caption": [
+        {
+          "text": "What the pacemaker \"hears\". For four seconds it records normal beats. Then the surgeon uses "
+        },
+        {
+          "text": "monopolar diathermy",
+          "bold": true
+        },
+        {
+          "text": " and both leads fill with noise, which the device marks as a rush of heartbeats (the row of S). This is why you set it to a fixed rate, or put on a magnet, before the surgeon starts."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Pacemaker recording with interference from monopolar diathermy (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8705781/",
+        "licence": "cc-by-4.0",
+        "credit": "Trace: Sensors (Basel) 2021;21(24):8346, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "text",
@@ -775,7 +1219,7 @@
       "items": [
         {
           "id": "i-what-is-it",
-          "text": "What is it, and why was it put in?"
+          "text": "What is it, and why was it put in? The patient's card or a chest X-ray tells you: a thick coil on the lead means a defibrillator"
         },
         {
           "id": "i-is-the-patient",
@@ -831,7 +1275,7 @@
     {
       "type": "table",
       "id": "b-cd-magnet",
-      "caption": "The magnet",
+      "caption": "What a magnet on the skin over the device does",
       "rowHeaders": true,
       "columns": [
         "Device",
@@ -851,7 +1295,7 @@
                 "bold": true
               },
               {
-                "text": ", blind to interference"
+                "text": ", blind to interference, for as long as the magnet stays there"
               }
             ]
           ]
@@ -903,14 +1347,14 @@
       "id": "b-cd-dia",
       "content": [
         {
-          "text": "Bipolar diathermy is best. If monopolar, short bursts, and the return plate placed so that the current does not cross the device, which should lie 15 cm or more from the plate and the tip. Watch the "
+          "text": "Bipolar diathermy is best, because the current runs only between the two tips. If monopolar, short bursts, and the return plate placed so that the current does not cross the device, which should lie 15 cm or more from the plate and the tip. Watch the "
         },
         {
           "text": "pulse wave",
           "bold": true
         },
         {
-          "text": ", not only the ECG: spikes are not beats. "
+          "text": " of the oximeter or arterial line, not only the ECG: a pacing spike is not a beat. "
         },
         {
           "text": "Shocks off means pads on",
@@ -1011,6 +1455,10 @@
       "id": "b-cd-sum",
       "points": [
         {
+          "id": "p-for-every-bad",
+          "text": "For every bad heart name four targets: pulse, rhythm, filling, resistance."
+        },
+        {
           "id": "p-coronary-disease-slow",
           "text": "Coronary disease: slow, normal pressure, warm, pain-free."
         },
@@ -1020,19 +1468,15 @@
         },
         {
           "id": "p-aortic-stenosis-phenylephrine",
-          "text": "Aortic stenosis: phenylephrine before the fall, not after."
-        },
-        {
-          "id": "p-hypertrophic-obstruction-worsens",
-          "text": "Hypertrophic obstruction worsens with ephedrine."
+          "text": "Aortic stenosis: phenylephrine before the fall, not after. Hypertrophic obstruction worsens with ephedrine."
         },
         {
           "id": "p-pulmonary-hypertension-avoid",
           "text": "Pulmonary hypertension: avoid hypoxia, high carbon dioxide, acidosis, cold and pain."
         },
         {
-          "id": "p-tamponade-spontaneous-breathing",
-          "text": "Tamponade: spontaneous breathing, surgeon ready."
+          "id": "p-tamponade-drain-first",
+          "text": "Tamponade: drain first if you can, spontaneous breathing, surgeon ready."
         },
         {
           "id": "p-a-magnet-stops",
@@ -1046,6 +1490,59 @@
     }
   ],
   "questions": [
+    {
+      "id": "q-cd-stqq",
+      "stem": "A 68-year-old man with stable angina is having his gall bladder removed. The pulse has gone from 72 to 112, and the ST segment in V5 is now 2 mm down. Pressure is 145/85 mmHg, saturation 99% and blood loss small. The end-tidal vapour is 0.5 MAC. What do you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nitroglycerine under the tongue"
+        },
+        {
+          "key": "B",
+          "text": "Phenylephrine 100 micrograms"
+        },
+        {
+          "key": "C",
+          "text": "Deepen the anaesthetic and give an opioid, ask the surgeon to pause, then esmolol if the pulse stays fast"
+        },
+        {
+          "key": "D",
+          "text": "Wait for the troponin result"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the drug for angina.",
+          "B": "Coronary flow needs pressure.",
+          "D": "It proves the injury."
+        },
+        "whyRight": "Treat the reason for the fast pulse, then the pulse. Look again at the ST segment after two minutes.",
+        "memoryCues": [
+          "ST down: slow the heart, after you ask why it is fast."
+        ],
+        "allOptions": {
+          "A": "It adds a reflex fast pulse, and the cause is left alone.",
+          "B": "His pressure is already high enough.",
+          "C": "Correct: he is light, and a slow pulse gives the heart time to feed itself.",
+          "D": "It takes hours to rise. The ST segment is telling you now."
+        },
+        "references": [
+          {
+            "source": "AHA and ACC: perioperative guideline (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ischaemia"
+      ],
+      "teaches": [
+        "b-cd-stq",
+        "b-cd-supply"
+      ]
+    },
     {
       "id": "q-cd-asq",
       "stem": "An 82-year-old with a valve area of 0.7 cm² and a broken hip has a pressure of 85/45 and a pulse of 74 two minutes after induction. What do you give at once?",
@@ -1464,6 +1961,20 @@
       "front": "Magnet on a defibrillator?",
       "back": "Stops shocks; does not change pacing.",
       "sourceBlockId": "b-cd-magnet",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-is-a",
+      "front": "Why is a fast pulse the worst enemy of a narrowed coronary artery?",
+      "back": "It raises the work and shortens diastole, when the left ventricle is fed.",
+      "sourceBlockId": "b-cd-supply",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vasopressor-of-choice",
+      "front": "Vasopressor of choice in a leaking valve?",
+      "back": "Ephedrine: a slow pulse and tight vessels increase the leak.",
+      "sourceBlockId": "b-cd-leak",
       "kind": "manual"
     }
   ]

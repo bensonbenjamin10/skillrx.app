@@ -6,23 +6,23 @@
     "title": "Myasthenia, dystrophy and other muscle disease",
     "chapter": 29,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 33
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 28
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 31
       },
       {
         "segment": "mbbs",
-        "minutes": 13
+        "minutes": 21
       }
     ],
     "aliases": [
@@ -52,8 +52,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T08:00:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:29:00+05:30"
   },
   "warmup": [
     "q-nd-mgq",
@@ -69,24 +68,83 @@
     },
     {
       "type": "text",
+      "id": "b-nd-start",
+      "content": "A patient with weak muscles can look well on the ward and stop breathing in recovery. The danger comes from our own drugs: a relaxant that lasts for hours, suxamethonium that releases a flood of potassium, a sedative that takes away the last bit of cough. After this note you should be able to ask the right questions of any weak patient, choose a safe anaesthetic for myasthenia and for a dystrophy, and support a patient whose breathing fails."
+    },
+    {
+      "type": "text",
+      "id": "b-nd-nmj",
+      "content": [
+        {
+          "text": "One minute of physiology.",
+          "bold": true
+        },
+        {
+          "text": " A nerve ending releases "
+        },
+        {
+          "text": "acetylcholine",
+          "bold": true
+        },
+        {
+          "text": " into a narrow gap, the synapse. It lands on "
+        },
+        {
+          "text": "receptors",
+          "bold": true
+        },
+        {
+          "text": " on the muscle, and the muscle contracts. The enzyme cholinesterase then clears it away. Rocuronium blocks the receptors. Suxamethonium first excites them, then blocks them. Neostigmine and pyridostigmine stop the enzyme, so more acetylcholine stays. Every disease in this section breaks one link of this chain, and that tells you how the drugs will behave."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-nd-mg1",
       "content": [
         {
-          "text": "Antibodies destroy "
+          "text": "In "
+        },
+        {
+          "text": "myasthenia gravis",
+          "bold": true
+        },
+        {
+          "text": " antibodies destroy the "
         },
         {
           "text": "acetylcholine receptors",
           "bold": true
         },
         {
-          "text": " behind the synapse. Weakness grows with use and mends with rest: lids, eyes, throat, then breathing. Some have antibodies to MuSK instead. The thymus is often large, and 10 to 15% have a thymoma, so ask for a chest CT: a big one can press on the airway."
+          "text": " behind the synapse. With few receptors left, the first squeeze works and the tenth does not: weakness grows with use and mends with rest. It takes the lids first, then the eyes (double vision), the throat, and last the breathing. Some patients have antibodies to MuSK, a protein that holds the receptors in place, instead. The thymus is often large, and 10 to 15% have a thymoma (a tumour of the thymus), so ask for a chest CT: a big one can press on the airway."
         }
       ]
     },
     {
+      "type": "image",
+      "id": "b-nd-ptosisfig",
+      "kind": "photo",
+      "asset": {
+        "sha256": "56c4590381833ddeb7d3208faf2eb80973c77f20508df14b92b77ed3eb93bffb",
+        "width": 750,
+        "height": 220
+      },
+      "alt": "Close view of the eyes only. Both upper lids hang low. The lid on the right side of the picture almost covers the eye.",
+      "caption": "Drooping lids (ptosis) in myasthenia, worse on one side. Test it at the bedside: ask the patient to look up without blinking for a minute, and watch the lids sink. Ice in a glove held on the closed lid for about 2 minutes lifts it again, because cold slows the enzyme that clears acetylcholine.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Ptosis in myasthenia gravis before the ice test (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10895900/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2024;16(1):e53044, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "table",
       "id": "b-nd-mgle",
-      "caption": "Myasthenia against Lambert-Eaton",
+      "caption": "Myasthenia and Lambert-Eaton syndrome side by side",
       "rowHeaders": true,
       "columns": [
         "Point",
@@ -95,33 +153,36 @@
       ],
       "rows": [
         {
-          "id": "r-attack-on",
+          "id": "r-what-the-antibodies",
           "cells": [
-            "Attack on",
-            "Receptor, after the synapse",
+            "What the antibodies attack",
+            "The receptor, after the synapse",
             [
               {
-                "text": "Calcium channel",
+                "text": "The "
+              },
+              {
+                "text": "calcium channel",
                 "bold": true
               },
               {
-                "text": ", before it"
+                "text": " of the nerve ending, before the synapse, so too little acetylcholine is released"
               }
             ]
           ]
         },
         {
-          "id": "r-muscles",
+          "id": "r-muscles-that-suffer",
           "cells": [
-            "Muscles",
-            "Eyes, throat",
+            "Muscles that suffer",
+            "Eyes and throat",
             "Hips and thighs"
           ]
         },
         {
-          "id": "r-exercise",
+          "id": "r-effect-of-exercise",
           "cells": [
-            "Exercise",
+            "Effect of exercise",
             "Worse",
             [
               {
@@ -140,13 +201,16 @@
           ]
         },
         {
-          "id": "r-non-depolarising-relaxant",
+          "id": "r-rocuronium-and-its",
           "cells": [
-            "Non-depolarising relaxant",
+            "Rocuronium and its relatives",
             [
               {
                 "text": "Very sensitive",
                 "bold": true
+              },
+              {
+                "text": ": few receptors to block"
               }
             ],
             "Very sensitive"
@@ -162,7 +226,7 @@
                 "bold": true
               },
               {
-                "text": ", yet it lasts long on pyridostigmine"
+                "text": ": few receptors to excite. Yet it lasts long in a patient on pyridostigmine, which blocks the enzyme that breaks it down"
               }
             ],
             [
@@ -199,8 +263,8 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-is-it-at",
-          "text": "Is it at its best? For planned surgery in severe disease: immunoglobulin or plasma exchange first"
+          "id": "i-is-the-disease",
+          "text": "Is the disease at its best? For planned surgery in severe disease, the neurologist gives immunoglobulin or plasma exchange first"
         },
         {
           "id": "i-go-on-with",
@@ -213,23 +277,47 @@
               "bold": true
             },
             {
-              "text": " on the morning, by common practice, and with steroid (cover if needed). When he cannot swallow, give it by gastric tube"
+              "text": " on the morning, by common practice, and with steroid (extra cover if the dose is high). When the patient cannot swallow, give it by gastric tube"
             }
           ]
         },
         {
-          "id": "i-vital-capacity-swallowing",
-          "text": "Vital capacity, swallowing, voice; first on the list"
+          "id": "i-measure-the-vital",
+          "text": "Measure the vital capacity (the largest breath out after a full breath in). Listen to the voice: a nasal voice or choking on water means a weak throat"
+        },
+        {
+          "id": "i-put-the-patient",
+          "text": "Put the patient first on the list, with a monitored bed booked"
         },
         {
           "id": "i-on-a-complement",
-          "text": "On a complement blocker (eculizumab): fever is meningococcal until ruled out"
+          "text": "On a complement blocker such as eculizumab, fever is meningococcal infection until ruled out"
         },
         {
-          "id": "i-tell-him-that",
-          "text": "Tell him that he may wake on a ventilator"
+          "id": "i-tell-the-patient",
+          "text": "Tell the patient that he may wake on a ventilator"
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-nd-thymfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "f3f1c1c4add0990ee40b68bb891e34274a44d05712ed46c1df2ed01c5e5711e4",
+        "width": 750,
+        "height": 578
+      },
+      "alt": "Axial chest CT with contrast at the level of the great vessels. An arrow points to a rounded mass of mixed grey tones in front of the heart vessels, just behind the breastbone.",
+      "caption": "A thymoma on chest CT (arrow), between the breastbone and the great vessels. Before the anaesthetic, look behind the mass: are the windpipe and the main bronchi round and open? Ask whether the patient can lie flat. If not, muscle relaxation can let the mass close the airway below any tube.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest CT: thymoma in the anterior mediastinum (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13430944/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Cureus 2026;18(7):e112033, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "pearl",
@@ -262,6 +350,11 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-nd-lemsq",
+      "questionId": "q-nd-lemsq"
+    },
+    {
       "type": "text",
       "id": "b-nd-mgdo-lead",
       "content": [
@@ -277,14 +370,29 @@
       "style": "number",
       "items": [
         {
-          "id": "i-regional-where-it",
-          "text": "Regional where it fits; amide local anaesthetics"
+          "id": "i-use-a-regional",
+          "text": "Use a regional block where it fits, with an amide local anaesthetic. A high block that weakens the chest wall is not safer than a tube"
+        },
+        {
+          "id": "i-put-the-nerve",
+          "text": [
+            {
+              "text": "Put the nerve stimulator on the thumb and take a reading "
+            },
+            {
+              "text": "before the first dose",
+              "bold": true
+            },
+            {
+              "text": " of anything: in myasthenia the ratio may be low from the start"
+            }
+          ]
         },
         {
           "id": "i-propofol-with-remifentanil",
           "text": [
             {
-              "text": "Propofol with remifentanil, or a volatile: often "
+              "text": "Propofol with remifentanil, or a volatile agent, often relaxes enough on its own: often "
             },
             {
               "text": "no relaxant is needed",
@@ -293,16 +401,8 @@
           ]
         },
         {
-          "id": "i-if-needed-rocuronium",
-          "text": [
-            {
-              "text": "If needed: rocuronium in small steps of about 0.03 to 0.06 mg/kg (a tenth to a fifth of the ED95, the dose that cuts the twitch by 95%), with the thumb monitor "
-            },
-            {
-              "text": "from before the first dose",
-              "bold": true
-            }
-          ]
+          "id": "i-if-one-is",
+          "text": "If one is needed: rocuronium in small steps of about 0.03 to 0.06 mg/kg (a tenth to a fifth of the ED95, the dose that cuts the twitch by 95%). For 60 kg that is 2 to 4 mg. Wait for the twitch to answer before the next step"
         },
         {
           "id": "i-reverse-with-sugammadex",
@@ -315,17 +415,17 @@
               "bold": true
             },
             {
-              "text": " 2 or 4 mg/kg by the twitch. In a 2025 trial at thymectomy it took about 3 minutes against 15 with neostigmine"
+              "text": " 2 or 4 mg/kg by the twitch. It wraps up the rocuronium and leaves acetylcholine alone. In a 2025 trial at thymectomy it took about 3 minutes against 15 with neostigmine"
             }
           ]
         },
         {
-          "id": "i-block-or-paracetamol",
-          "text": "Block or paracetamol for pain; opioid in small steps"
+          "id": "i-for-pain-use",
+          "text": "For pain use a block, paracetamol, and an opioid only in small steps"
         },
         {
-          "id": "i-extubate-awake-with",
-          "text": "Extubate awake with a ratio of 0.9 and a strong cough; restart pyridostigmine"
+          "id": "i-take-the-tube",
+          "text": "Take the tube out when the patient is awake, sitting, with a ratio of 0.9 and a strong cough. Restart pyridostigmine"
         }
       ]
     },
@@ -334,7 +434,7 @@
       "id": "b-nd-mgbad-lead",
       "content": [
         {
-          "text": "Drugs that unmask or worsen it:",
+          "text": "Drugs that unmask or worsen myasthenia:",
           "bold": true
         }
       ]
@@ -345,25 +445,28 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-aminoglycosides-macrolides-fluoroquinolo",
-          "text": "Aminoglycosides, macrolides, fluoroquinolones"
+          "id": "i-antibiotics-aminoglycosides-gentamicin",
+          "text": "Antibiotics: aminoglycosides (gentamicin, amikacin), macrolides and fluoroquinolones"
         },
         {
-          "id": "i-magnesium",
+          "id": "i-magnesium-which-stops",
           "text": [
             {
               "text": "Magnesium",
               "bold": true
+            },
+            {
+              "text": ", which stops the release of acetylcholine"
             }
           ]
         },
         {
-          "id": "i-beta-blockers-quinine",
-          "text": "Beta blockers, quinine; checkpoint inhibitors can start the disease"
+          "id": "i-beta-blockers-and",
+          "text": "Beta blockers and quinine. Cancer drugs called checkpoint inhibitors can start the disease"
         },
         {
           "id": "i-deep-volatile-anaesthesia",
-          "text": "Deep volatile anaesthesia; long-acting opioid by reflex"
+          "text": "Deep volatile anaesthesia, and long-acting opioids given by habit"
         }
       ]
     },
@@ -376,7 +479,7 @@
           "bold": true
         },
         {
-          "text": " is planned surgery, never the treatment of a crisis. In people under 65 with receptor antibodies it lowers steroid need even without a tumour (MGTX trial, 2016), but the gain takes months. Mostly it is done by scope with one lung collapsed: see the airway plan for a chest mass first, and send him to a monitored bed."
+          "text": " is planned surgery, never the treatment of a crisis. In people under 65 with receptor antibodies it lowers steroid need even without a tumour (MGTX trial, 2016), but the gain takes months. Mostly it is done by scope with one lung collapsed: see the airway plan for a chest mass first, and send the patient to a monitored bed."
         }
       ],
       "segments": [
@@ -394,14 +497,14 @@
           "bold": true
         },
         {
-          "text": ": epidural in labour spares her strength. "
+          "text": ": an epidural in labour spares her strength. "
         },
         {
           "text": "No magnesium",
           "bold": true
         },
         {
-          "text": " for pre-eclampsia unless there is no other way. Watch the newborn for some days: the mother's antibodies can weaken suck and breathing for a few weeks."
+          "text": " for pre-eclampsia unless there is no other way. Watch the newborn for some days: the mother's antibodies cross the placenta and can weaken suck and breathing for a few weeks."
         }
       ],
       "segments": [
@@ -416,26 +519,88 @@
       "questionId": "q-nd-mgq"
     },
     {
-      "type": "question",
-      "id": "b-q-nd-lemsq",
-      "questionId": "q-nd-lemsq"
-    },
-    {
       "type": "heading",
       "id": "h-nd-weak",
       "level": 1,
       "text": "Weak after surgery, weak after a bite",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-nd-weakwhy",
+      "content": "When a weak patient gets weaker, the name of the cause comes second. First decide whether the breathing will last. The lungs are normal, so saturation and carbon dioxide stay good until the muscles give up, and then everything falls at once."
+    },
+    {
+      "type": "text",
+      "id": "b-nd-breath-lead",
+      "content": [
+        {
+          "text": "Judge the breathing at the bedside in two minutes:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nd-breath",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ask-for-one",
+          "text": "Ask for one breath in and count aloud from one, at a normal speed. A count of about 20 or less goes with a vital capacity under 20 mL/kg"
+        },
+        {
+          "id": "i-listen-to-the",
+          "text": "Listen to the cough. A soft, wet cough will not clear a throat"
+        },
+        {
+          "id": "i-ask-for-a",
+          "text": "Ask for a sip of water. Choking or a nasal voice means that the throat is weak too"
+        },
+        {
+          "id": "i-lift-the-head",
+          "text": "Lift the head from the pillow: neck muscles fail together with the diaphragm"
+        },
+        {
+          "id": "i-measure-the-vital",
+          "text": [
+            {
+              "text": "Measure the vital capacity, and again every few hours. "
+            },
+            {
+              "text": "The trend matters more than one number",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-nd-edro",
+      "title": "Do not test for hours: support the breath",
+      "content": [
+        {
+          "text": "Vital capacity under 15 to 20 mL/kg, a failing cough or a rising carbon dioxide means a tube or mask ventilation "
+        },
+        {
+          "text": "now",
+          "bold": true
+        },
+        {
+          "text": ". Blood gases change late. Then stop pyridostigmine for a while, as it only adds secretions, look for infection or a guilty drug, and give immunoglobulin or plasma exchange."
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-nd-crisis",
-      "caption": "Weak after surgery: which crisis?",
+      "caption": "Weak after surgery in a myasthenic patient: which crisis?",
       "rowHeaders": true,
       "columns": [
         "Sign",
-        "Myasthenic",
-        "Cholinergic"
+        "Myasthenic: too few working receptors",
+        "Cholinergic: too much acetylcholine"
       ],
       "rows": [
         {
@@ -452,9 +617,9 @@
           ]
         },
         {
-          "id": "r-secretions-gut",
+          "id": "r-secretions-and-gut",
           "cells": [
-            "Secretions, gut",
+            "Secretions and gut",
             "Normal",
             "Drooling, diarrhoea, cramps"
           ]
@@ -494,23 +659,6 @@
       ]
     },
     {
-      "type": "trap",
-      "id": "b-nd-edro",
-      "title": "Do not test for hours: support the breath",
-      "content": [
-        {
-          "text": "Vital capacity under 15 to 20 mL/kg, a failing cough or a rising carbon dioxide means a tube or mask ventilation "
-        },
-        {
-          "text": "now",
-          "bold": true
-        },
-        {
-          "text": ". Blood gases change late. Then stop pyridostigmine for a while, look for infection or a guilty drug, and give immunoglobulin or plasma exchange."
-        }
-      ]
-    },
-    {
       "type": "india",
       "id": "b-nd-india",
       "content": [
@@ -533,14 +681,14 @@
           "bold": true
         },
         {
-          "text": " for paralysis. Child and adult get the same number. Then "
+          "text": " for paralysis. Child and adult get the same number, because the snake gives the same venom. Then "
         },
         {
           "text": "atropine 0.6 mg and neostigmine 1.5 mg IV",
           "bold": true
         },
         {
-          "text": " (child 0.05 and 0.04 mg/kg); a good answer is half or more of the lid droop gone within an hour. Do not go on with it in a proven krait bite: that venom acts before the synapse. What saves life is a tube and a ventilator for days, even when fixed pupils make him look brain dead."
+          "text": " (child 0.05 and 0.04 mg/kg); a good answer is half or more of the lid droop gone within an hour. Do not go on with it in a proven krait bite: that venom acts before the synapse, so there is no acetylcholine to save. What saves life is a tube and a ventilator for days, even when fixed pupils make the patient look brain dead."
         }
       ],
       "sources": [
@@ -553,6 +701,11 @@
       "questionId": "q-nd-crisisq"
     },
     {
+      "type": "pearl",
+      "id": "b-nd-krait",
+      "content": "A krait bites at night, often a person asleep on the floor. The bite mark is tiny and painless. A patient who wakes with belly pain and drooping lids in the rainy season has a krait bite until proved otherwise. He may hear everything while he cannot move, so talk to him and sedate him on the ventilator."
+    },
+    {
       "type": "question",
       "id": "b-q-nd-snakeq",
       "questionId": "q-nd-snakeq"
@@ -562,7 +715,12 @@
       "id": "h-nd-dys",
       "level": 1,
       "text": "Dystrophies and myotonia",
-      "minutes": 7
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-nd-dyswhy",
+      "content": "In these diseases the fault lies in the muscle itself. The muscle wall is fragile, or the muscle cannot let go. The heart is a muscle too, and it is often what kills."
     },
     {
       "type": "text",
@@ -587,19 +745,19 @@
               "bold": true
             },
             {
-              "text": ": vital capacity, cough strength, sleep study or morning carbon dioxide"
+              "text": ": vital capacity, cough strength, and a sleep study or a morning carbon dioxide, which rises first at night"
             }
           ]
         },
         {
-          "id": "i-heart-ecg-for",
+          "id": "i-heart-an-ecg",
           "text": [
             {
               "text": "Heart",
               "bold": true
             },
             {
-              "text": ": ECG for block, echo for a weak ventricle. Muscle weakness hides it, because he never walks far enough to be breathless"
+              "text": ": an ECG for block, and an echo for a weak ventricle. Muscle weakness hides it, because the patient never walks far enough to be breathless"
             }
           ]
         },
@@ -658,18 +816,18 @@
       "id": "b-nd-dmd",
       "content": [
         {
-          "text": "Duchenne",
+          "text": "Duchenne dystrophy",
           "bold": true
         },
         {
-          "text": ": a boy, trouble climbing stairs at 3 to 5 years, big calves, high creatine kinase. There is no dystrophin to protect the muscle wall. "
+          "text": ": a boy who has trouble climbing stairs at 3 to 5 years and pushes himself up from the floor with his hands (Gowers' sign). He has big calves and a high creatine kinase, an enzyme that leaks from damaged muscle. Dystrophin, the protein that braces the muscle wall, is missing. "
         },
         {
           "text": "Suxamethonium",
           "bold": true
         },
         {
-          "text": " can tear it: potassium soars and the heart stops. Volatile agents alone have caused the same in some. So: no suxamethonium, and propofol infusion. The heart is weak by the teens: echo first. "
+          "text": " can tear the wall: potassium soars and the heart stops. Volatile agents alone have caused the same in some. So: no suxamethonium, and a propofol infusion. The heart is weak by the teens: echo first. "
         },
         {
           "text": "Vital capacity under 50%",
@@ -686,6 +844,37 @@
           "text": " high risk: teach him mask ventilation before surgery and take the tube out straight on to it."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-nd-calffig",
+      "kind": "photo",
+      "asset": {
+        "sha256": "cd08191bfb8272a53042b5d9d0f052303b14036e0d418c9376ecdf246d3fd691",
+        "width": 750,
+        "height": 854
+      },
+      "alt": "A boy's legs from behind, standing. Both calves are wide and rounded, out of proportion to the thighs and ankles.",
+      "caption": [
+        {
+          "text": "Big calves in a boy with Duchenne dystrophy. They look strong and are weak: fat and scar have taken the place of muscle. Look at the calves of every small boy who \"walked late\" or falls often, "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " you draw up suxamethonium."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Calf pseudohypertrophy in Duchenne dystrophy (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12831191/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2025;17(12):e100053, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "trap",
@@ -707,7 +896,7 @@
           "bold": true
         },
         {
-          "text": " (up to 10 mL), or gluconate 10% 0.5 to 1 mL/kg (up to 20 mL). Then insulin with glucose, salbutamol and bicarbonate, and long CPR. This is why the label warns against routine use in children."
+          "text": " (up to 10 mL), or gluconate 10% 0.5 to 1 mL/kg (up to 20 mL). Then give insulin with glucose, salbutamol and bicarbonate, and go on with CPR for a long time, because the heart can come back when potassium falls. This is why the label warns against routine use in children."
         }
       ]
     },
@@ -720,14 +909,21 @@
           "bold": true
         },
         {
-          "text": ": he cannot let go of your hand. Thin face, cataract, diabetes, sleepiness, "
+          "text": ": the patient shakes your hand and cannot let go. That is "
+        },
+        {
+          "text": "myotonia",
+          "bold": true
+        },
+        {
+          "text": ", a muscle that relaxes too slowly. Look for a thin face, cataract, diabetes, sleepiness, "
         },
         {
           "text": "heart block",
           "bold": true
         },
         {
-          "text": ", aspiration. Suxamethonium brings a spasm that no relaxant can release. "
+          "text": " and aspiration. Suxamethonium brings a spasm that no relaxant can release, because the fault lies beyond the synapse. "
         },
         {
           "text": "Cold, shivering and a nerve stimulator",
@@ -741,14 +937,14 @@
           "bold": true
         },
         {
-          "text": " may set it off too, so choose sugammadex. Very sensitive to all sedatives: keep him on saturation and ECG monitoring for "
+          "text": " may set it off too, so choose sugammadex. These patients are very sensitive to all sedatives: keep them on saturation and ECG monitoring for "
         },
         {
           "text": "24 hours",
           "bold": true
         },
         {
-          "text": ". Pacing pads on before induction."
+          "text": ". Put pacing pads on before induction."
         }
       ]
     },
@@ -758,27 +954,69 @@
       "questionId": "q-nd-dmdq"
     },
     {
+      "type": "question",
+      "id": "b-q-nd-dmq",
+      "questionId": "q-nd-dmq"
+    },
+    {
+      "type": "text",
+      "id": "b-nd-clean-lead",
+      "content": [
+        {
+          "text": "\"No volatile agent\" means a clean machine, not only a closed dial:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nd-clean",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-take-the-vaporisers",
+          "text": "Take the vaporisers off the machine"
+        },
+        {
+          "id": "i-fit-a-new",
+          "text": "Fit a new breathing circuit, bag and soda lime"
+        },
+        {
+          "id": "i-flush-the-machine",
+          "text": "Flush the machine with a high flow of oxygen for as long as its maker states, often much more than ten minutes in a modern one. Charcoal filters shorten this"
+        },
+        {
+          "id": "i-put-the-patient",
+          "text": "Put the patient first on the list, when the theatre air is clean, and run propofol by pump"
+        },
+        {
+          "id": "i-watch-end-tidal",
+          "text": "Watch end-tidal carbon dioxide and temperature all the same, and look at the urine: a dark brown colour is myoglobin from broken muscle"
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-nd-other",
-      "caption": "Others in one line",
+      "caption": "Other muscle diseases, and the one thing to remember",
       "rowHeaders": true,
       "columns": [
         "Condition",
-        "Remember"
+        "What matters for the anaesthetic"
       ],
       "rows": [
         {
           "id": "r-periodic-paralysis-low",
           "cells": [
-            "Periodic paralysis, low potassium",
+            "Periodic paralysis, low-potassium type",
             "No glucose load, no cold, no stress; keep potassium up"
           ]
         },
         {
           "id": "r-periodic-paralysis-high",
           "cells": [
-            "Periodic paralysis, high potassium",
-            "No suxamethonium, no potassium, no fasting; give glucose"
+            "Periodic paralysis, high-potassium type",
+            "No suxamethonium, no potassium, no long fast; give glucose"
           ]
         },
         {
@@ -796,9 +1034,9 @@
           ]
         },
         {
-          "id": "r-mitochondrial-disease",
+          "id": "r-mitochondrial-disease-the",
           "cells": [
-            "Mitochondrial disease",
+            "Mitochondrial disease (the cell cannot make enough energy)",
             "No long fast; watch lactate; little propofol by infusion; no valproate"
           ]
         },
@@ -806,7 +1044,7 @@
           "id": "r-central-core-disease",
           "cells": [
             "Central core disease",
-            "Malignant hyperthermia: no trigger"
+            "Malignant hyperthermia: no volatile agent and no suxamethonium"
           ]
         }
       ],
@@ -832,7 +1070,7 @@
           "bold": true
         },
         {
-          "text": ". In theatre: no glucose drip, no insulin, no salbutamol unless he needs it, a warm room, and potassium measured every hour or so. Correct slowly: potassium has moved into the cells, not left the body, and it can rebound high."
+          "text": ". In theatre: no glucose drip, no insulin, no salbutamol unless the patient needs it, a warm room, and potassium measured every hour or so. Correct slowly: potassium has moved into the cells, not left the body, and it can rebound high."
         }
       ],
       "segments": [
@@ -856,11 +1094,6 @@
           "text": ". In Duchenne the danger is muscle breakdown and potassium, not classic malignant hyperthermia. The advice comes out nearly the same: no suxamethonium, no volatile."
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-nd-dmq",
-      "questionId": "q-nd-dmq"
     },
     {
       "type": "question",
@@ -892,7 +1125,7 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Propofol infusion, clean machine, no suxamethonium"
+              "outcome": "Propofol infusion, clean machine without vapour, no suxamethonium"
             },
             {
               "label": "No",
@@ -942,7 +1175,7 @@
         },
         {
           "id": "p-weak-after-surgery",
-          "text": "Weak after surgery: support breathing first, name the crisis later."
+          "text": "Weak after surgery: measure the breath, support it first, name the crisis later."
         },
         {
           "id": "p-cobra-or-krait",
@@ -952,6 +1185,58 @@
     }
   ],
   "questions": [
+    {
+      "id": "q-nd-lemsq",
+      "stem": "A 62-year-old smoker with a lung mass has weak thighs, a dry mouth and absent knee jerks that return after he squeezes his legs hard. How will he respond to relaxants?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Like myasthenia: resistant to suxamethonium"
+        },
+        {
+          "key": "B",
+          "text": "Very sensitive to both kinds; neostigmine will hardly help"
+        },
+        {
+          "key": "C",
+          "text": "Normally, because the reflexes come back"
+        },
+        {
+          "key": "D",
+          "text": "Resistant to rocuronium"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Both are weak muscles at the synapse.",
+          "C": "Exercise does help him.",
+          "D": "Denervated muscle resists it."
+        },
+        "whyRight": "Dry mouth and slow bowels point to it: the same channels work in the autonomic nerves.",
+        "memoryCues": [
+          "Better with effort, sensitive to both."
+        ],
+        "allOptions": {
+          "A": "In his disease the fault is before the synapse, and he is sensitive to it.",
+          "B": "Correct: too little acetylcholine is released.",
+          "C": "The gain lasts only seconds.",
+          "D": "This is not denervation; tiny doses paralyse him."
+        },
+        "references": [
+          {
+            "source": "Muscle relaxants in neuromuscular disorders: review (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "lambert-eaton"
+      ],
+      "teaches": [
+        "b-nd-mgle"
+      ]
+    },
     {
       "id": "q-nd-mgq",
       "stem": "A woman with myasthenia needs an emergency appendicectomy with a tube. Sugammadex is available. Which relaxant plan is best?",
@@ -1002,58 +1287,6 @@
       ],
       "teaches": [
         "b-nd-mgdo",
-        "b-nd-mgle"
-      ]
-    },
-    {
-      "id": "q-nd-lemsq",
-      "stem": "A 62-year-old smoker with a lung mass has weak thighs, a dry mouth and absent knee jerks that return after he squeezes his legs hard. How will he respond to relaxants?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Like myasthenia: resistant to suxamethonium"
-        },
-        {
-          "key": "B",
-          "text": "Very sensitive to both kinds; neostigmine will hardly help"
-        },
-        {
-          "key": "C",
-          "text": "Normally, because the reflexes come back"
-        },
-        {
-          "key": "D",
-          "text": "Resistant to rocuronium"
-        }
-      ],
-      "correct": "B",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "Both are weak muscles at the synapse.",
-          "C": "Exercise does help him.",
-          "D": "Denervated muscle resists it."
-        },
-        "whyRight": "Dry mouth and slow bowels point to it: the same channels work in the autonomic nerves.",
-        "memoryCues": [
-          "Better with effort, sensitive to both."
-        ],
-        "allOptions": {
-          "A": "In his disease the fault is before the synapse, and he is sensitive to it.",
-          "B": "Correct: too little acetylcholine is released.",
-          "C": "The gain lasts only seconds.",
-          "D": "This is not denervation; tiny doses paralyse him."
-        },
-        "references": [
-          {
-            "source": "Muscle relaxants in neuromuscular disorders: review (2024)"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "lambert-eaton"
-      ],
-      "teaches": [
         "b-nd-mgle"
       ]
     },
@@ -1392,6 +1625,20 @@
       "front": "Muscle disease truly linked to malignant hyperthermia?",
       "back": "Central core disease.",
       "sourceBlockId": "b-nd-mhlink",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-is-a",
+      "front": "Why is a normal saturation no comfort in a weak patient?",
+      "back": "The lungs are normal, so saturation and carbon dioxide fail only when the muscles give up.",
+      "sourceBlockId": "b-nd-breath",
+      "kind": "manual"
+    },
+    {
+      "id": "c-when-do-you",
+      "front": "When do you attach the nerve stimulator in myasthenia?",
+      "back": "Before the first dose of any relaxant, because the ratio may be low from the start.",
+      "sourceBlockId": "b-nd-mgdo",
       "kind": "manual"
     }
   ]

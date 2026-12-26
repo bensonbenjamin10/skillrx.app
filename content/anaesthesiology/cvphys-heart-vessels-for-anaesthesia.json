@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 34
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 29
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 33
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 23
       }
     ],
     "aliases": [
@@ -51,8 +51,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T04:45:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-cp-ddq",
@@ -68,21 +67,33 @@
     },
     {
       "type": "text",
+      "id": "b-cp-start",
+      "content": "Blood pressure falls after almost every induction, and you must decide within a minute whether to give fluid, a vasopressor or something else. A few ideas about how the heart fills, squeezes and feeds itself will make that choice for you. After this note you should be able to take any low pressure apart into its causes, explain why a fast pulse harms a bad heart, and say what each common anaesthetic does to the circulation."
+    },
+    {
+      "type": "text",
       "id": "b-cp-eq",
       "content": [
+        {
+          "text": "Two short equations carry the whole subject.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
         {
           "text": "Cardiac output = heart rate × stroke volume",
           "bold": true
         },
         {
-          "text": ", about 5 L/min at rest; indexed to size, 2.5 to 4 L/min/m². "
+          "text": ": how often the heart beats times how much it throws out each time, about 5 L/min at rest. Indexed to body size it is 2.5 to 4 L/min/m². "
         },
         {
           "text": "Mean pressure = output × resistance",
           "bold": true
         },
         {
-          "text": ", plus the small venous pressure. Every fall in pressure comes from one of three things: a pulse too slow, too fast or irregular; a small stroke; open vessels. Under anaesthesia keep the mean at "
+          "text": ", plus the small venous pressure. So every fall in pressure comes from one of three things: a pulse that is too slow, too fast or irregular; a small stroke; or open vessels. Under anaesthesia keep the mean at "
         },
         {
           "text": "60 to 65 mmHg or more",
@@ -94,6 +105,19 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-cp-ex",
+      "content": [
+        {
+          "text": "Try it.",
+          "bold": true
+        },
+        {
+          "text": " A man has a mean pressure of 90 and an output of 5 L/min. After induction the output is still 5, but his vessels have opened by a third. The mean falls to about 60. Fluid will not mend that: his heart is full enough, and his vessels are wide. A vasopressor will. Now suppose that he has lost a litre of blood and his output is 3. A vasopressor lifts the number, but the tissues still get only 3 litres. He needs blood or fluid."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-cp-num",
       "caption": "Resting numbers to know",
@@ -101,21 +125,21 @@
       "columns": [
         "Measure",
         "Adult value",
-        "Worked out from"
+        "How it is worked out"
       ],
       "rows": [
         {
-          "id": "r-stroke-volume",
+          "id": "r-stroke-volume-the",
           "cells": [
-            "Stroke volume",
+            "Stroke volume, the blood in one beat",
             "60 to 100 mL",
             "Output ÷ pulse"
           ]
         },
         {
-          "id": "r-ejection-fraction",
+          "id": "r-ejection-fraction-the",
           "cells": [
-            "Ejection fraction",
+            "Ejection fraction, the share of a full ventricle that is thrown out",
             "55 to 70%",
             "Stroke volume ÷ end-diastolic volume"
           ]
@@ -125,13 +149,13 @@
           "cells": [
             "Mean pressure",
             "70 to 105 mmHg",
-            "Diastolic + one third of the pulse pressure"
+            "Diastolic + one third of the pulse pressure (systolic less diastolic)"
           ]
         },
         {
-          "id": "r-systemic-resistance",
+          "id": "r-systemic-resistance-how",
           "cells": [
-            "Systemic resistance",
+            "Systemic resistance, how tight the body's vessels are",
             "About 800 to 1,200 dyn·s/cm⁵; up to about 1,500 in some healthy adults",
             "80 × (mean pressure − venous pressure) ÷ output"
           ]
@@ -149,36 +173,36 @@
     {
       "type": "table",
       "id": "b-cp-three",
-      "caption": "What sets the stroke",
+      "caption": "What sets the size of the stroke",
       "rowHeaders": true,
       "columns": [
         "Factor",
-        "Means",
-        "At the bedside"
+        "What it means",
+        "What changes it at the bedside"
       ],
       "rows": [
         {
           "id": "r-preload",
           "cells": [
             "Preload",
-            "Stretch of the fibre before it contracts",
-            "Volume, venous tone, atrial kick, chest pressure"
+            "How far the muscle fibres are stretched before they contract",
+            "Blood volume, tone of the veins, the atrial kick, and pressure in the chest"
           ]
         },
         {
           "id": "r-afterload",
           "cells": [
             "Afterload",
-            "Tension in the wall during ejection",
-            "Resistance, valve narrowing, wall thickness and size"
+            "The tension in the wall while it pushes blood out",
+            "Resistance of the vessels, a narrow aortic valve, wall thickness and heart size"
           ]
         },
         {
           "id": "r-contractility",
           "cells": [
             "Contractility",
-            "Force for a given stretch",
-            "Falls with volatile agents, acidosis, hypoxia, ischaemia"
+            "The force for a given stretch",
+            "Falls with volatile agents, acidosis, hypoxia and ischaemia; rises with adrenaline"
           ]
         }
       ]
@@ -192,37 +216,76 @@
           "bold": true
         },
         {
-          "text": ": more stretch gives more stroke, up to a point. The curve then goes flat. On the steep part 250 mL of fluid lifts output; on the flat part it only fills the lungs. "
+          "text": ": the more a muscle fibre is stretched, the harder it pulls, up to a point. The curve then goes flat. On the steep part 250 mL of fluid lifts output; on the flat part it only fills the lungs. That is why you give fluid in small amounts and look at the effect. "
         },
         {
           "text": "Contractility",
           "bold": true
         },
         {
-          "text": " moves the whole curve up or down. Most blood sits in the "
+          "text": " moves the whole curve up or down. Most blood, about two thirds of it, sits in the "
         },
         {
           "text": "veins",
           "bold": true
         },
         {
-          "text": ", about two thirds of it, so a drug or a spinal that relaxes veins cuts filling as surely as bleeding does."
+          "text": ", so a drug or a spinal that relaxes the veins cuts filling as surely as bleeding does."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-cp-starpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "2cc18dcb87950940b1bd77c97c82a60c10e4775b87de249d6ed4d1fd7303f194",
+        "width": 706,
+        "height": 305
+      },
+      "alt": "Graph of stroke volume index against end-diastolic volume. Three curves rise and then flatten: increased, normal and decreased cardiac function. Two blue bands mark the same fluid bolus, one on the steep part with a large rise in stroke volume, one on the flat part with a small rise. A box reads: rise of 10 per cent or more, fluid responsive.",
+      "caption": [
+        {
+          "text": "The two blue bands are the "
+        },
+        {
+          "text": "same bolus",
+          "bold": true
+        },
+        {
+          "text": " of fluid. On the steep left part the stroke rises a lot. On the flat right part it hardly rises, and the fluid goes to the lungs. A weak heart (red) has a lower curve that goes flat early."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Heart curves for weak, normal and strong hearts, with a fluid bolus (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12716701/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: PLoS One 2025;20(12):e0338504, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Graph of stroke volume index against end-diastolic volume. Three curves rise and then flatten: increased, normal and decreased cardiac function. Two blue bands mark the same fluid bolus, one on the steep part with a large rise in stroke volume, one on the flat part with a small rise. A box reads: rise of 10 per cent or more, fluid responsive."
     },
     {
       "type": "pearl",
       "id": "b-cp-kick",
       "content": [
         {
-          "text": "The atrial kick gives 20 to 25% of filling in a normal heart and up to "
+          "text": "The "
+        },
+        {
+          "text": "atrial kick",
+          "bold": true
+        },
+        {
+          "text": " is the last push of blood into the ventricle when the atrium contracts, just before the beat. It gives 20 to 25% of filling in a normal heart and up to "
         },
         {
           "text": "40%",
           "bold": true
         },
         {
-          "text": " in a stiff one (aortic stenosis, old hypertension, diastolic failure). New atrial fibrillation in such a heart can halve the pressure."
+          "text": " in a stiff one (aortic stenosis, old hypertension, diastolic failure). New atrial fibrillation in such a heart can halve the pressure, because the kick is gone and the fast rate leaves no time to fill."
         }
       ]
     },
@@ -235,7 +298,7 @@
           "bold": true
         },
         {
-          "text": " runs anticlockwise: filling, squeezing with all valves shut, ejection, relaxing. Its "
+          "text": " draws one heartbeat, with volume along the bottom and pressure up the side. It runs anticlockwise: filling, squeezing with all valves shut, ejection, relaxing. Its "
         },
         {
           "text": "width is the stroke volume",
@@ -259,15 +322,54 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-cp-pvlpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "03f70e67191b9f08a4aa93336f751c95e3130a34ab4bd8deaa4c9640605b781c",
+        "width": 773,
+        "height": 595
+      },
+      "alt": "Four graphs of left ventricular pressure against volume. A shows a normal loop from 40 to 100 mL with a stroke volume of 60 mL. B is taller at the same width, with a steeper contractility line. C is shifted to the right. D is much taller, further right and narrower, with an ejection fraction of 34 per cent.",
+      "caption": [
+        {
+          "text": "Start with "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": ", the normal loop: its width is the stroke volume, 60 mL. "
+        },
+        {
+          "text": "B to D",
+          "bold": true
+        },
+        {
+          "text": " show a heart working against a narrow aortic valve. First it squeezes harder (B), then it fills more (C), and at last it fails: the loop is tall, narrow and far to the right (D)."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Pressure-volume loops: normal, and as afterload rises (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12842241/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: J Clin Med 2026;15(2):659, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Four graphs of left ventricular pressure against volume. A shows a normal loop from 40 to 100 mL with a stroke volume of 60 mL. B is taller at the same width, with a steeper contractility line. C is shifted to the right. D is much taller, further right and narrower, with an ejection fraction of 34 per cent."
+    },
+    {
       "type": "text",
       "id": "b-cp-wall",
       "content": [
         {
-          "text": "Laplace",
+          "text": "Laplace's law",
           "bold": true
         },
         {
-          "text": ": wall tension = pressure × radius ÷ (2 × thickness). A dilated ventricle works harder for the same pressure. A thick one spreads the load but needs more oxygen and time to fill."
+          "text": ": wall tension = pressure × radius ÷ (2 × thickness). Think of a balloon: the wider it is, the tighter its wall. A dilated ventricle works harder for the same pressure. A thick one spreads the load, but needs more oxygen and more time to fill."
         }
       ]
     },
@@ -285,24 +387,29 @@
     },
     {
       "type": "text",
+      "id": "b-cp-corwhy",
+      "content": "The heart must feed itself while it works. Most heart damage around surgery comes from a mismatch: the muscle needs more oxygen than narrowed arteries can bring. You control most of the factors, and the most important one is the pulse."
+    },
+    {
+      "type": "text",
       "id": "b-cp-corp",
       "content": [
         {
-          "text": "Coronary perfusion pressure of the left ventricle is "
-        },
-        {
-          "text": "aortic diastolic pressure minus left ventricular end-diastolic pressure",
-          "bold": true
-        },
-        {
-          "text": ". The left ventricle is fed mostly in "
+          "text": "When the left ventricle squeezes, it shuts its own small vessels. So it is fed mostly in "
         },
         {
           "text": "diastole",
           "bold": true
         },
         {
-          "text": "; its inner layer suffers first. The right ventricle, under low pressure, is fed in "
+          "text": ", the pause between beats, and its inner layer, which is squeezed hardest, suffers first. What drives the blood is "
+        },
+        {
+          "text": "coronary perfusion pressure: aortic diastolic pressure minus left ventricular end-diastolic pressure",
+          "bold": true
+        },
+        {
+          "text": ". The right ventricle, under low pressure, is fed in "
         },
         {
           "text": "both",
@@ -323,50 +430,60 @@
     {
       "type": "table",
       "id": "b-cp-balance",
-      "caption": "Supply against demand",
+      "caption": "Oxygen for the heart muscle: need against supply",
       "rowHeaders": true,
       "columns": [
-        "Raises demand",
-        "Lowers supply"
+        "Raises the need",
+        "Lowers the supply"
       ],
       "rows": [
         {
-          "id": "r-fast-pulse",
+          "id": "r-a-fast-pulse",
           "cells": [
-            "Fast pulse",
+            "A fast pulse: more beats, more work",
             [
               {
-                "text": "Fast pulse",
+                "text": "A fast pulse",
                 "bold": true
               },
               {
-                "text": " (shorter diastole)"
+                "text": ": a shorter diastole in which to be fed"
               }
             ]
           ]
         },
         {
-          "id": "r-high-pressure-big",
+          "id": "r-high-pressure-or",
           "cells": [
-            "High pressure, big heart",
-            "Low diastolic pressure"
+            "High pressure, or a big heart with a tight wall",
+            "A low diastolic pressure, which drives the flow"
           ]
         },
         {
-          "id": "r-strong-contraction",
+          "id": "r-strong-contraction-as",
           "cells": [
-            "Strong contraction",
-            "High end-diastolic pressure"
+            "Strong contraction, as with adrenaline",
+            "A high end-diastolic pressure, which pushes back"
           ]
         },
         {
-          "id": "r-shivering-pain",
+          "id": "r-shivering-and-pain",
           "cells": [
-            "Shivering, pain",
-            "Anaemia, hypoxia, spasm"
+            "Shivering and pain",
+            "Anaemia, hypoxia, spasm or a clot"
           ]
         }
       ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cp-hr",
+      "content": "A fast pulse stands in both columns. When the rate goes up, diastole is the part of the beat that gets shorter. This is why rate control matters more than any other number in coronary disease."
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-corq",
+      "questionId": "q-cp-corq"
     },
     {
       "type": "table",
@@ -375,16 +492,16 @@
       "rowHeaders": true,
       "columns": [
         "Artery",
-        "Feeds",
-        "ST change in",
-        "Expect"
+        "What it feeds",
+        "Where the ST segment changes",
+        "What to expect"
       ],
       "rows": [
         {
           "id": "r-right-coronary",
           "cells": [
             "Right coronary",
-            "Right ventricle, lower wall, AV node in most people",
+            "Right ventricle, lower wall, and the AV node in most people",
             "II, III, aVF",
             [
               {
@@ -392,7 +509,7 @@
                 "bold": true
               },
               {
-                "text": ", a right ventricle that needs filling"
+                "text": ", and a right ventricle that needs filling"
               }
             ]
           ]
@@ -418,14 +535,52 @@
       ]
     },
     {
-      "type": "pearl",
-      "id": "b-cp-hr",
-      "content": "Fast pulse stands in both columns. This is why rate control matters more than any other number in coronary disease."
+      "type": "text",
+      "id": "b-cp-isch-lead",
+      "content": [
+        {
+          "text": "New ST change on the monitor: what to do:",
+          "bold": true
+        }
+      ]
     },
     {
-      "type": "question",
-      "id": "b-q-cp-corq",
-      "questionId": "q-cp-corq"
+      "type": "list",
+      "id": "b-cp-isch",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-is-it-real",
+          "text": "Is it real? Check the leads and the filter, and print a strip"
+        },
+        {
+          "id": "i-give-100-oxygen",
+          "text": [
+            {
+              "text": "Give 100% oxygen while you look. "
+            },
+            {
+              "text": "Slow the heart",
+              "bold": true
+            },
+            {
+              "text": ": treat pain and light anaesthesia first"
+            }
+          ]
+        },
+        {
+          "id": "i-bring-up-the",
+          "text": "Bring up the diastolic pressure with a vasopressor that does not speed the pulse"
+        },
+        {
+          "id": "i-send-haemoglobin-and",
+          "text": "Send haemoglobin and a blood gas"
+        },
+        {
+          "id": "i-tell-the-surgeon",
+          "text": "Tell the surgeon, call for help, and record a 12-lead ECG. If it does not settle, speak to a cardiologist"
+        }
+      ]
     },
     {
       "type": "question",
@@ -441,6 +596,11 @@
     },
     {
       "type": "text",
+      "id": "b-cp-refwhy",
+      "content": "The body has fast alarms that hold the pressure steady from second to second. Anaesthesia turns most of them down, and surgery can set some of them off. When the pulse drops suddenly, a reflex is often the reason, and stopping the trigger is the treatment."
+    },
+    {
+      "type": "text",
       "id": "b-cp-baro",
       "content": [
         {
@@ -448,7 +608,7 @@
           "bold": true
         },
         {
-          "text": " in the carotid sinus (nerve IX) and aortic arch (nerve X) sense stretch. Pressure falls, they fire less, and the pulse and tone go up. Volatile agents and propofol blunt this, so an anaesthetised patient cannot defend himself. Chronic hypertension resets it higher."
+          "text": " are stretch sensors in the carotid sinus (nerve IX) and the aortic arch (nerve X). When you stand up, the pressure falls, they fire less, and within a beat or two the pulse and the vessel tone go up. Volatile agents and propofol blunt this, so an anaesthetised patient cannot defend himself: tilt the table head up and the pressure simply falls. Chronic hypertension resets the reflex higher."
         }
       ]
     },
@@ -502,31 +662,31 @@
               "bold": true
             },
             {
-              "text": " (V to X), stretch of the bowel or peritoneum: slow pulse, even asystole. Stop the stimulus first"
+              "text": " (signal in by nerve V, out by the vagus, X), or stretch of the bowel or peritoneum: slow pulse, even asystole. Stop the stimulus first"
             }
           ]
         },
         {
-          "id": "i-bezold-jarisch-an",
+          "id": "i-bezold-jarisch-a",
           "text": [
             {
               "text": "Bezold-Jarisch",
               "bold": true
             },
             {
-              "text": ": an empty, squeezing ventricle causes slow pulse and vessel relaxation; seen after spinals and in the sitting position"
+              "text": ": a ventricle that is empty and squeezing hard sends a false signal, and the pulse slows and the vessels relax. Seen after spinals and in the sitting position"
             }
           ]
         },
         {
-          "id": "i-cushing-raised-skull",
+          "id": "i-cushing-raised-pressure",
           "text": [
             {
               "text": "Cushing",
               "bold": true
             },
             {
-              "text": ": raised skull pressure gives high pressure and slow pulse"
+              "text": ": raised pressure in the skull gives a high blood pressure and a slow pulse. It is a late and dangerous sign, so do not treat the pressure"
             }
           ]
         },
@@ -553,7 +713,7 @@
           "bold": true
         },
         {
-          "text": " keeps flow steady over a range of mean pressures, in textbooks 60 to 150 mmHg for the brain. That is an average: the lower limit varies widely from person to person, and in chronic hypertension it sits higher. Volatile agents above 1 MAC weaken it. Below the limit, flow simply follows pressure."
+          "text": " means that an organ widens or narrows its own vessels to keep its flow steady while the pressure changes. In textbooks this holds for the brain between mean pressures of 60 and 150 mmHg. That is an average: the lower limit varies widely from person to person, and in chronic hypertension it sits higher. Volatile agents above 1 MAC (the unit of vapour dose) weaken it. Below the limit, flow simply follows pressure, and this is why a mean of 55 may be harmless in one patient and cause a stroke in another."
         }
       ]
     },
@@ -561,6 +721,19 @@
       "type": "question",
       "id": "b-q-cp-highq",
       "questionId": "q-cp-highq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-cp-slow",
+      "content": [
+        {
+          "text": "A sudden slow pulse: ask three questions in this order.",
+          "bold": true
+        },
+        {
+          "text": " Is the surgeon pulling on something? Is the patient short of oxygen? Has a drug or a block just gone in? The first is cured by letting go, the second by the airway. Atropine treats the rest, and must not hide the first two."
+        }
+      ]
     },
     {
       "type": "question",
@@ -579,25 +752,41 @@
       "id": "b-cp-del",
       "content": [
         {
+          "text": "All of this serves one aim: oxygen at the tissues. "
+        },
+        {
           "text": "Oxygen delivery = output × haemoglobin × 1.34 × saturation × 10",
           "bold": true
         },
         {
-          "text": ", plus a trace dissolved: about 1,000 mL/min. The body uses 250. "
+          "text": ", plus a trace dissolved. Output is in L/min and haemoglobin in g/dL. In a healthy adult that is about 1,000 mL/min, and the body uses 250. "
         },
         {
           "text": "Mixed venous saturation",
           "bold": true
         },
         {
-          "text": " is normally about 65 to 75%. A lower value means too little delivery or too much use; a high value in shock means blood is bypassing the tissues or cells cannot use the oxygen. Output is in L/min and haemoglobin in g/dL."
+          "text": ", in the blood that comes back to the lungs, shows what is left over: normally about 65 to 75%. A lower value means too little delivery or too much use. A high value in shock means that blood is bypassing the tissues or that cells cannot use the oxygen."
         }
       ]
     },
     {
       "type": "pearl",
       "id": "b-cp-hb",
-      "content": "Halve the haemoglobin and you halve the delivery. Raise PaO2 from 100 to 500 mmHg and you add only about 1.2 mL per 100 mL of blood. Output and haemoglobin matter far more than a high PaO2."
+      "content": "Halve the haemoglobin and you halve the delivery. Raise PaO2 (the pressure of oxygen in arterial blood) from 100 to 500 mmHg and you add only about 1.2 mL per 100 mL of blood, because haemoglobin was already full. Output and haemoglobin matter far more than a high PaO2."
+    },
+    {
+      "type": "text",
+      "id": "b-cp-apwhy",
+      "content": [
+        {
+          "text": "The electrical heart.",
+          "bold": true
+        },
+        {
+          "text": " Each cell fires when charged particles rush through its wall. Most drugs that change the rhythm act on one of these gates, so the table lets you predict them."
+        }
+      ]
     },
     {
       "type": "table",
@@ -606,43 +795,48 @@
       "rowHeaders": true,
       "columns": [
         "Phase",
-        "Ion",
+        "What moves",
         "Drugs and salts that act here"
       ],
       "rows": [
         {
-          "id": "r-0-ventricle",
+          "id": "r-0-the-upstroke",
           "cells": [
-            "0, ventricle",
-            "Sodium in, fast",
-            "Class I drugs and bupivacaine block it; high potassium slows it"
+            "0, the upstroke in the ventricle",
+            "Sodium rushes in",
+            "Class I drugs and bupivacaine block it, which widens the QRS; high potassium slows it"
           ]
         },
         {
-          "id": "r-2-plateau",
+          "id": "r-2-the-plateau",
           "cells": [
-            "2, plateau",
-            "Calcium in",
-            "Calcium channel blockers; volatile agents"
+            "2, the plateau, when the cell contracts",
+            "Calcium comes in",
+            "Calcium channel blockers and volatile agents reduce it, so the heart squeezes less"
           ]
         },
         {
-          "id": "r-3-return",
+          "id": "r-3-the-return",
           "cells": [
-            "3, return",
-            "Potassium out",
-            "Class III: amiodarone; long QT drugs"
+            "3, the return to rest",
+            "Potassium goes out",
+            "Class III drugs such as amiodarone delay it; drugs that prolong the QT do the same"
           ]
         },
         {
-          "id": "r-4-sinus-node",
+          "id": "r-4-in-the",
           "cells": [
-            "4, sinus node",
-            "Slow leak in",
-            "Beta agonists speed it; vagus slows it"
+            "4, in the sinus node, the natural pacemaker",
+            "A slow leak inwards until it fires",
+            "Beta agonists speed it; the vagus slows it"
           ]
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-svo2q",
+      "questionId": "q-cp-svo2q"
     },
     {
       "type": "table",
@@ -674,7 +868,7 @@
           "id": "r-propofol",
           "cells": [
             "Propofol",
-            "Falls",
+            "Falls, as the veins open and less blood returns",
             [
               {
                 "text": "Falls",
@@ -690,7 +884,7 @@
             "Ketamine",
             "Rises",
             "Rises",
-            "Rises"
+            "Rises, because it drives the sympathetic nerves"
           ]
         },
         {
@@ -706,7 +900,7 @@
           "id": "r-positive-pressure-ventilation",
           "cells": [
             "Positive pressure ventilation",
-            "Falls: less return to the right heart",
+            "Falls: less blood returns to the right heart",
             "Little change",
             "Up a little, if the reflex works"
           ]
@@ -782,11 +976,6 @@
           ]
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-cp-svo2q",
-      "questionId": "q-cp-svo2q"
     },
     {
       "type": "india",

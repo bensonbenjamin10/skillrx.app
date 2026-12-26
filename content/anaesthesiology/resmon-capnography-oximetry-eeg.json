@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 36
       },
       {
         "segment": "practice",
-        "minutes": 18
+        "minutes": 31
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 35
       },
       {
         "segment": "mbbs",
-        "minutes": 14
+        "minutes": 24
       }
     ],
     "aliases": [
@@ -52,8 +52,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T04:05:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-rm-dropq",
@@ -69,52 +68,154 @@
     },
     {
       "type": "text",
+      "id": "b-rm-start",
+      "content": [
+        {
+          "text": "Two monitors tell you more than all the others together. The "
+        },
+        {
+          "text": "capnograph",
+          "bold": true
+        },
+        {
+          "text": " draws the carbon dioxide in each breath, and the "
+        },
+        {
+          "text": "pulse oximeter",
+          "bold": true
+        },
+        {
+          "text": " gives the oxygen saturation of arterial blood. A third group watches the sleeping brain. You will look at them every few minutes for the rest of your career. After this note you should be able to name a capnogram by its shape and act on it, know when a saturation is lying, and read a depth of anaesthesia number with the right amount of doubt."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rm-why",
+      "content": [
+        {
+          "text": "Why is one small wave worth so much?",
+          "bold": true
+        },
+        {
+          "text": " Carbon dioxide is made in the tissues, carried by the blood and blown out by the lungs. A normal wave therefore proves three things at once: the body is alive and working, "
+        },
+        {
+          "text": "blood is flowing",
+          "bold": true
+        },
+        {
+          "text": " to the lungs, and "
+        },
+        {
+          "text": "gas is moving",
+          "bold": true
+        },
+        {
+          "text": " in and out through the tube. When the wave changes, ask which of the three has failed."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-rm-phases",
       "content": [
         {
-          "text": "Infrared light measures carbon dioxide in each breath. Read the trace in four parts: "
+          "text": "Infrared light measures carbon dioxide in each breath. Read the trace in four parts. "
         },
         {
-          "text": "flat zero",
+          "text": "Flat at zero",
           "bold": true
         },
         {
-          "text": " (dead space, then inspiration), "
+          "text": ": the patient breathes in, and then the first gas out is dead-space gas from the windpipe with no carbon dioxide. "
         },
         {
-          "text": "steep rise",
+          "text": "Steep rise",
           "bold": true
         },
         {
-          "text": " (dead space mixed with alveolar gas), "
+          "text": ": this gas mixed with gas from the alveoli. "
         },
         {
-          "text": "plateau",
+          "text": "Plateau",
           "bold": true
         },
         {
-          "text": " (alveolar gas), "
+          "text": ": alveolar gas alone. "
         },
         {
-          "text": "sharp fall",
+          "text": "Sharp fall",
           "bold": true
         },
         {
-          "text": " (breathing in). The end of the plateau is end-tidal carbon dioxide, normally 35 to 45 mmHg. A "
+          "text": ": breathing in again. The end of the plateau is the "
+        },
+        {
+          "text": "end-tidal carbon dioxide",
+          "bold": true
+        },
+        {
+          "text": ", normally 35 to 45 mmHg (4.7 to 6 kPa)."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-rm-capnpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "0ef9505f6de80a442c14fc3a914591b0767d214b08c7e90265d571898b7f65ae",
+        "width": 679,
+        "height": 388
+      },
+      "alt": "A single capnogram. The line lies flat near zero in phase I, climbs steeply in phase II, runs almost flat and slightly upwards in phase III to a star marked EtCO2, then drops straight to zero in phase 0. Bars below mark inspiration, expiration, inspiration.",
+      "caption": [
+        {
+          "text": "Read it from left to right: "
+        },
+        {
+          "text": "flat, up, flat, down",
+          "bold": true
+        },
+        {
+          "text": ". The star at the end of phase III is the end-tidal value that the monitor prints. Compare every trace in theatre with this square shape."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "A normal capnogram with its phases (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5827051/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Emerg (Tehran) 2018;6(1):e5, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "A single capnogram. The line lies flat near zero in phase I, climbs steeply in phase II, runs almost flat and slightly upwards in phase III to a star marked EtCO2, then drops straight to zero in phase 0. Bars below mark inspiration, expiration, inspiration."
+    },
+    {
+      "type": "text",
+      "id": "b-rm-side",
+      "content": [
+        {
+          "text": "Two kinds of machine.",
+          "bold": true
+        },
+        {
+          "text": " A "
         },
         {
           "text": "sidestream",
           "bold": true
         },
         {
-          "text": " monitor sucks gas through a thin tube: light, usable on a mask, but it lags and can block with water. A "
+          "text": " monitor sucks gas through a thin tube to a sensor in the machine. It is light and can be used on a mask or nasal prongs, but it answers a few seconds late and can block with water. A "
         },
         {
           "text": "mainstream",
           "bold": true
         },
         {
-          "text": " sensor sits on the tube: fast, but heavy and warm."
+          "text": " sensor sits on the tube itself: fast, but heavy and warm."
         }
       ]
     },
@@ -123,14 +224,14 @@
       "id": "b-rm-gap",
       "content": [
         {
-          "text": "End-tidal is lower than arterial by about "
+          "text": "End-tidal carbon dioxide is lower than arterial by about "
         },
         {
           "text": "2 to 5 mmHg",
           "bold": true
         },
         {
-          "text": ", because some alveoli get air but no blood. The gap widens with low output, embolism, lung disease and old age. A widening gap is a finding in itself: send a blood gas."
+          "text": ", because some alveoli get air but no blood, and their empty gas dilutes the rest. The gap widens when more alveoli lose their blood: low output, embolism, lung disease and old age. A widening gap is a finding in itself: send a blood gas."
         }
       ]
     },
@@ -139,7 +240,7 @@
       "id": "b-rm-sustain-lead",
       "content": [
         {
-          "text": "Is the tube in the trachea? Four things make a trace \"sustained\" (PUMA 2022):",
+          "text": "Is the tube in the trachea? Four things make a trace \"sustained\" (PUMA, an international airway guideline, 2022):",
           "bold": true
         }
       ]
@@ -180,6 +281,9 @@
             {
               "text": "7 breaths",
               "bold": true
+            },
+            {
+              "text": ". Gas swallowed into the stomach also holds a little carbon dioxide, but it fades within a few breaths"
             }
           ]
         },
@@ -200,72 +304,195 @@
     {
       "type": "table",
       "id": "b-rm-shapes",
-      "caption": "Shapes to know at sight",
+      "caption": "Shapes to know at sight, and what to do",
       "rowHeaders": true,
       "columns": [
-        "Trace",
-        "Means"
+        "What you see",
+        "What it means",
+        "First action"
       ],
       "rows": [
         {
           "id": "r-flat-from-the",
           "cells": [
-            "Flat from the start",
+            "Flat from the start, or a few fading bumps",
             [
               {
                 "text": "Oesophagus",
                 "bold": true
               },
               {
-                "text": " until proved otherwise; or a disconnection, blocked tube, no flow at all"
+                "text": " until proved otherwise; or a disconnection, a blocked tube, or no flow at all"
               }
-            ]
+            ],
+            "Look at the tube and feel a pulse. If there is no other cause at once, take the tube out and use the mask"
           ]
         },
         {
-          "id": "r-slope-like-a",
+          "id": "r-a-slope-like",
           "cells": [
-            "Slope like a shark fin",
-            "Bronchospasm, kinked tube"
+            "A slope like a shark fin, with no flat top",
+            "Gas leaves the lungs slowly: bronchospasm or a kinked tube",
+            "Pass a suction catheter down the tube, then listen for wheeze"
           ]
         },
         {
-          "id": "r-baseline-above-zero",
+          "id": "r-the-line-does",
           "cells": [
-            "Baseline above zero",
-            "Rebreathing: used-up absorbent, leaking valve, low flow"
+            "The line does not return to zero",
+            "Rebreathing: used-up absorbent, a leaking valve, or too little fresh gas",
+            "Raise the fresh gas flow, then look for the cause"
           ]
         },
         {
-          "id": "r-notch-in-the",
+          "id": "r-a-notch-in",
           "cells": [
-            "Notch in the plateau",
-            "Patient breathing: relaxant wearing off"
+            "A notch in the plateau",
+            "The patient is taking a breath of his own: the relaxant is wearing off, or he is too light",
+            "Check the depth and the train-of-four"
           ]
         },
         {
           "id": "r-ripples-at-the",
           "cells": [
-            "Ripples at the end",
-            "Heartbeat moving gas: harmless"
+            "Ripples at the end of the plateau",
+            "The heartbeat moves a little gas to and fro",
+            "Nothing: harmless"
           ]
         },
         {
-          "id": "r-slow-steady-rise",
+          "id": "r-a-slow-steady",
           "cells": [
-            "Slow steady rise",
+            "A slow steady rise",
             [
               {
-                "text": "Under-ventilation, absorbed gas at laparoscopy, fever; think of "
+                "text": "Under-ventilation, gas absorbed at laparoscopy, or fever; think of "
               },
               {
                 "text": "malignant hyperthermia",
                 "bold": true
               }
-            ]
+            ],
+            "Raise the ventilation and take the temperature. If it goes on rising, treat as malignant hyperthermia"
+          ]
+        },
+        {
+          "id": "r-a-sudden-fall",
+          "cells": [
+            "A sudden fall that stays low",
+            "Less blood reaches the lungs: embolism, big blood loss, a failing heart",
+            "Feel the pulse, take the pressure, call for help"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-rm-cap1pic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "ee38ca50b1e8946c9297f98f218f0225e50f368395593549382b065969c02a24",
+        "width": 750,
+        "height": 560
+      },
+      "alt": "Four red capnogram strips. A shows even square waves. B shows square waves with ragged ripples on the plateau. C shows waves that slope up to a point like shark fins, with no plateau. D shows one normal wave, then one tiny bump, then a flat line.",
+      "caption": [
+        {
+          "text": "Drawn for newborns, but the shapes are the same in adults. "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": " normal. "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": " water in the tubing: ragged tops. "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": " gas leaves slowly: the shark fin of bronchospasm or a kinked tube. "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": " the tube has come out: one small bump, then nothing. Act on D within one breath."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Capnograms: normal, water, raised resistance, tube out (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11024230/",
+        "licence": "cc-by-4.0",
+        "credit": "Traces: Front Pediatr 2024;12:1396846, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Four red capnogram strips. A shows even square waves. B shows square waves with ragged ripples on the plateau. C shows waves that slope up to a point like shark fins, with no plateau. D shows one normal wave, then one tiny bump, then a flat line."
+    },
+    {
+      "type": "question",
+      "id": "b-q-rm-flatq",
+      "questionId": "q-rm-flatq"
+    },
+    {
+      "type": "image",
+      "id": "b-rm-cap2pic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "fa95399c0ab8527ca0d1d701ee549a2500fef76630cce6f5e22cf9ba34320097",
+        "width": 700,
+        "height": 318
+      },
+      "alt": "Four red capnogram strips. A: each wave starts from a higher baseline than the last. B: small notches cut into two of the plateaus. C: waves become steadily lower. D: waves become steadily taller and further apart.",
+      "caption": [
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": " the line no longer returns to zero: the patient breathes carbon dioxide back. "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": " notches in the plateau: the patient is taking breaths of their own. "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": " each wave lower: too much ventilation. "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": " each wave taller: too little ventilation."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Capnograms: rebreathing, own breaths, over- and under-ventilation (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11024230/",
+        "licence": "cc-by-4.0",
+        "credit": "Traces: Front Pediatr 2024;12:1396846, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Four red capnogram strips. A: each wave starts from a higher baseline than the last. B: small notches cut into two of the plateaus. C: waves become steadily lower. D: waves become steadily taller and further apart."
     },
     {
       "type": "pearl",
@@ -279,7 +506,7 @@
           "bold": true
         },
         {
-          "text": " Below 10 mmHg, press better. A sudden jump suggests the heart has restarted."
+          "text": " Below 10 mmHg, press better, because the height shows how much blood your compressions move. A sudden jump suggests that the heart has restarted."
         }
       ]
     },
@@ -287,11 +514,6 @@
       "type": "question",
       "id": "b-q-rm-dropq",
       "questionId": "q-rm-dropq"
-    },
-    {
-      "type": "question",
-      "id": "b-q-rm-flatq",
-      "questionId": "q-rm-flatq"
     },
     {
       "type": "text",
@@ -305,14 +527,14 @@
           "bold": true
         },
         {
-          "text": " and each volatile agent. Three alarms do most of the work: inspired oxygen low, end-tidal agent low (awareness), and apnoea. "
+          "text": " and each volatile agent. Three alarms do most of the work: inspired oxygen low, end-tidal agent low (awareness), and apnoea (no breath). "
         },
         {
           "text": "End-tidal oxygen of 90%",
           "bold": true
         },
         {
-          "text": " or near it tells you preoxygenation is complete."
+          "text": " or near it tells you that preoxygenation is complete."
         }
       ],
       "segments": [
@@ -364,7 +586,68 @@
     {
       "type": "text",
       "id": "b-rm-how",
-      "content": "Two lights, red at 660 nm and infrared at 940 nm, shine through a pulsing bed. Oxygenated blood takes up more infrared; blood without oxygen takes up more red. The machine reads the ratio of the pulsing parts and looks it up in a table made from healthy volunteers. Under about 70 to 80% it is guessing."
+      "content": [
+        {
+          "text": "The oximeter warns you of low oxygen long before you can see blue lips. To know when to doubt it, know how it works. Two lights, red at 660 nm and infrared at 940 nm, shine through a finger. Oxygenated blood takes up more infrared; blood without oxygen takes up more red. Skin, bone and venous blood take up light too, but only "
+        },
+        {
+          "text": "arterial blood pulses",
+          "bold": true
+        },
+        {
+          "text": ", so the machine uses the part that moves with each beat. It works out the ratio of the two and looks it up in a table made from healthy volunteers. Under about 70 to 80% it is guessing."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-rm-oxipic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "bfe16c6ffd56d5eec84578deea897b6115a14b550fdce3010f48c1e32afba1c3",
+        "width": 786,
+        "height": 318
+      },
+      "alt": "Two panels. Left: layers of light absorption, tissue at the bottom, then venous blood, then arterial blood with a pulsing top marked AC. Right: two curves of absorption against wavelength; the blue curve for haemoglobin without oxygen is much higher at the red line near 660 nm, and the red curve for oxygenated haemoglobin is higher at the near-infrared line near 940 nm. They cross at the isosbestic point near 800 nm.",
+      "caption": [
+        {
+          "text": "Left",
+          "bold": true
+        },
+        {
+          "text": ": only the arterial part moves with each beat, so the machine keeps the pulsing part and ignores the rest. "
+        },
+        {
+          "text": "Right",
+          "bold": true
+        },
+        {
+          "text": ": at the red line the two curves are far apart, and at the infrared line they have changed places. The machine uses that difference. Two lights can tell only these two kinds of haemoglobin apart."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "How a pulse oximeter separates arterial blood and its two colours (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13298035/",
+        "licence": "agreement",
+        "credit": "Diagram: Diagnostics 2026;16(12):1812, reproduced there from J Biomed Opt 2024, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      },
+      "longDescription": "Two panels. Left: layers of light absorption, tissue at the bottom, then venous blood, then arterial blood with a pulsing top marked AC. Right: two curves of absorption against wavelength; the blue curve for haemoglobin without oxygen is much higher at the red line near 660 nm, and the red curve for oxygenated haemoglobin is higher at the near-infrared line near 940 nm. They cross at the isosbestic point near 800 nm."
+    },
+    {
+      "type": "pearl",
+      "id": "b-rm-wave",
+      "content": [
+        {
+          "text": "Look at the wave before the number.",
+          "bold": true
+        },
+        {
+          "text": " A tall, regular wave that matches the pulse means the reading can be believed. A small or ragged wave means cold, shock, movement or nail varnish: warm the hand, change the finger, try the ear. If the pulse rate on the oximeter differs from the ECG, do not trust the saturation. A wave that swings with each ventilator breath hints at an empty circulation."
+        }
+      ]
     },
     {
       "type": "table",
@@ -373,27 +656,27 @@
       "rowHeaders": true,
       "columns": [
         "Problem",
-        "Reading",
-        "Truth"
+        "What the oximeter shows",
+        "What is true"
       ],
       "rows": [
         {
-          "id": "r-carbon-monoxide",
+          "id": "r-carbon-monoxide-from",
           "cells": [
-            "Carbon monoxide",
+            "Carbon monoxide, from smoke or a coal fire",
             [
               {
                 "text": "Normal or high",
                 "bold": true
               }
             ],
-            "Dangerously low"
+            "Oxygen in the blood is dangerously low"
           ]
         },
         {
-          "id": "r-methaemoglobin",
+          "id": "r-methaemoglobin-haemoglobin-damaged",
           "cells": [
-            "Methaemoglobin",
+            "Methaemoglobin, haemoglobin damaged by drugs such as benzocaine or prilocaine",
             [
               {
                 "text": "Drifts to about "
@@ -401,17 +684,20 @@
               {
                 "text": "85%",
                 "bold": true
+              },
+              {
+                "text": " and stays there"
               }
             ],
-            "Whatever it is"
+            "It can be anything; send blood to measure it"
           ]
         },
         {
-          "id": "r-methylene-blue-indigo",
+          "id": "r-methylene-blue-or",
           "cells": [
-            "Methylene blue, indigo carmine",
+            "Methylene blue or indigo carmine dye given by vein",
             "Falls for a few minutes",
-            "Normal"
+            "Saturation is normal"
           ]
         },
         {
@@ -430,7 +716,7 @@
                 "text": ", at times more"
               }
             ],
-            "Lower than shown"
+            "A little lower than shown"
           ]
         },
         {
@@ -438,7 +724,7 @@
           "cells": [
             "Cold, shock, movement",
             "Lost or wrong",
-            "Unknown"
+            "Unknown: take a blood gas"
           ]
         },
         {
@@ -446,7 +732,7 @@
           "cells": [
             "Anaemia, foetal haemoglobin",
             "Right",
-            "Saturation is fine; content may not be"
+            "Saturation is fine, but the blood may still carry too little oxygen"
           ]
         }
       ]
@@ -476,6 +762,11 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-rm-methq",
+      "questionId": "q-rm-methq"
+    },
+    {
       "type": "pearl",
       "id": "b-rm-lag",
       "content": [
@@ -487,27 +778,9 @@
           "bold": true
         },
         {
-          "text": ". After oxygen by mask the alveoli hold a store, and the number stays high for minutes after breathing has stopped. A finger probe reacts later than an ear probe, above all when the hand is cold. It measures oxygenation, not ventilation."
+          "text": ". After oxygen by mask the lungs hold a store, and the number stays high for minutes after breathing has stopped. A finger probe reacts later than an ear probe, above all when the hand is cold. It measures oxygenation, not ventilation: a patient on oxygen can stop breathing with a saturation of 98%. Only the capnograph tells you at once."
         }
       ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-rm-wave",
-      "content": [
-        {
-          "text": "Look at the wave before the number.",
-          "bold": true
-        },
-        {
-          "text": " A tall, regular wave that matches the pulse means the reading can be believed. A small or ragged wave means cold, shock, movement or nail varnish: warm the hand, change the finger, try the ear. If the pulse rate on the oximeter differs from the ECG, do not trust the saturation. A wave that swings with each ventilator breath hints at an empty circulation."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-rm-methq",
-      "questionId": "q-rm-methq"
     },
     {
       "type": "question",
@@ -523,6 +796,11 @@
     },
     {
       "type": "text",
+      "id": "b-rm-brainwhy",
+      "content": "A paralysed patient cannot show you that he is awake. Pulse and pressure are poor guides, because drugs and bleeding change them too. So you measure either the dose, as end-tidal vapour, or its effect on the brain."
+    },
+    {
+      "type": "text",
       "id": "b-rm-bis",
       "content": [
         {
@@ -530,7 +808,14 @@
           "bold": true
         },
         {
-          "text": " turns the frontal EEG into a number. For the bispectral index "
+          "text": " takes the electrical waves of the front of the brain from a strip on the forehead and turns them into a number from 0 (flat) to 100 (awake). The best known is the "
+        },
+        {
+          "text": "bispectral index",
+          "bold": true
+        },
+        {
+          "text": ", and "
         },
         {
           "text": "40 to 60",
@@ -544,7 +829,7 @@
           "bold": true
         },
         {
-          "text": ". The Association of Anaesthetists (2021) asks for it whenever those two are combined. With a volatile agent, an end-tidal alarm at 0.7 MAC protects as well."
+          "text": ", because no monitor in daily use shows how much propofol is in the blood, and a drip that has come out of the vein gives no other sign. The Association of Anaesthetists (2021) asks for it whenever those two are combined. With a volatile agent, an end-tidal alarm at 0.7 MAC (minimum alveolar concentration, the unit of vapour dose) protects as well."
         }
       ]
     },
@@ -565,7 +850,7 @@
       "items": [
         {
           "id": "i-ketamine-or-nitrous",
-          "text": "Ketamine or nitrous oxide is used: too high for the depth"
+          "text": "Ketamine or nitrous oxide is used: too high for the depth, because they do not slow the EEG as propofol does"
         },
         {
           "id": "i-muscle-activity-diathermy",
@@ -573,7 +858,7 @@
         },
         {
           "id": "i-the-brain-is",
-          "text": "The brain is cold, short of blood or low in sugar: too low"
+          "text": "The brain is cold, short of blood or low in sugar: too low. A sudden low number with no change of drug is a reason to check the blood pressure"
         },
         {
           "id": "i-the-patient-is",
@@ -593,7 +878,7 @@
           "bold": true
         },
         {
-          "text": ") mean the brain has more than it needs, often in the old at ordinary doses. It goes with confusion after surgery, yet guiding the dose to avoid it did "
+          "text": ") mean the brain has more drug than it needs, often in the old at ordinary doses. It goes with confusion after surgery, yet guiding the dose to avoid it did "
         },
         {
           "text": "not",
@@ -605,29 +890,80 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-rm-burstpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "73989621063fa2e8c7cca2e81500c95bbfeb5c47f9bdd40ada67d7e13518d5ca",
+        "width": 751,
+        "height": 954
+      },
+      "alt": "Three stacked panels from a volunteer given propofol. The top is a coloured map of EEG frequency against time. The middle is a graph of the burst suppression ratio rising to a peak near 80 minutes and falling again. The bottom shows three raw EEG strips: small fast waves when conscious, larger slow waves when unconscious, and short bursts separated by nearly flat stretches in burst suppression.",
+      "caption": [
+        {
+          "text": "Look at the three raw strips at the bottom. "
+        },
+        {
+          "text": "Awake",
+          "bold": true
+        },
+        {
+          "text": ": small, fast waves. "
+        },
+        {
+          "text": "Asleep",
+          "bold": true
+        },
+        {
+          "text": ": larger, slower waves. "
+        },
+        {
+          "text": "Burst suppression",
+          "bold": true
+        },
+        {
+          "text": ": a burst, then an almost flat line. If you see the third one in an ordinary case, the patient is deeper than needed."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "EEG as propofol deepens: awake, asleep, burst suppression (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8222661/",
+        "licence": "cc-by-4.0",
+        "credit": "EEG: Front Psychol 2021;12:673529, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Three stacked panels from a volunteer given propofol. The top is a coloured map of EEG frequency against time. The middle is a graph of the burst suppression ratio rising to a peak near 80 minutes and falling again. The bottom shows three raw EEG strips: small fast waves when conscious, larger slow waves when unconscious, and short bursts separated by nearly flat stretches in burst suppression."
+    },
+    {
+      "type": "question",
+      "id": "b-q-rm-bisq",
+      "questionId": "q-rm-bisq"
+    },
+    {
       "type": "table",
       "id": "b-rm-ep",
-      "caption": "Evoked potentials in spine and brain surgery",
+      "caption": "Evoked potentials: small signals sent along the cord or a nerve, to warn the surgeon during spine and brain surgery",
       "rowHeaders": true,
       "columns": [
         "Signal",
-        "Tests",
-        "Anaesthetic"
+        "What it tests",
+        "What the anaesthetic must be"
       ],
       "rows": [
         {
-          "id": "r-sensory-ssep",
+          "id": "r-sensory-ssep-shock",
           "cells": [
-            "Sensory (SSEP)",
-            "Back of the cord",
+            "Sensory (SSEP): shock at the wrist or ankle, read over the scalp",
+            "The back of the cord",
             "Under about 0.5 to 1 MAC, or propofol; relaxant allowed"
           ]
         },
         {
-          "id": "r-motor-mep",
+          "id": "r-motor-mep-shock",
           "cells": [
-            "Motor (MEP)",
-            "Front of the cord",
+            "Motor (MEP): shock over the scalp, read in the muscles",
+            "The front of the cord",
             [
               {
                 "text": "No relaxant",
@@ -640,10 +976,10 @@
           ]
         },
         {
-          "id": "r-brainstem-baep",
+          "id": "r-brainstem-baep-clicks",
           "cells": [
-            "Brainstem (BAEP)",
-            "Hearing path",
+            "Brainstem (BAEP): clicks in the ear",
+            "The hearing path",
             "Hardly changed by anaesthetics"
           ]
         }
@@ -674,8 +1010,8 @@
     },
     {
       "type": "question",
-      "id": "b-q-rm-bisq",
-      "questionId": "q-rm-bisq"
+      "id": "b-q-rm-mepq",
+      "questionId": "q-rm-mepq"
     },
     {
       "type": "text",
@@ -703,11 +1039,6 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-rm-mepq",
-      "questionId": "q-rm-mepq"
-    },
-    {
       "type": "heading",
       "id": "h-rm-rest",
       "level": 1,
@@ -719,28 +1050,71 @@
       "id": "b-rm-temp",
       "content": [
         {
-          "text": "Measure "
+          "text": "Temperature.",
+          "bold": true
+        },
+        {
+          "text": " Anaesthesia opens the skin vessels, and warm blood from the core cools down in the limbs. A cold patient bleeds more, gets more wound infections and wakes slowly. Measure "
         },
         {
           "text": "core",
           "bold": true
         },
         {
-          "text": " temperature before induction and every 30 minutes until the end: lower oesophagus, nasopharynx or bladder. Skin does not count. The muscle relaxant monitor goes on the "
-        },
-        {
-          "text": "ulnar nerve with the thumb free",
-          "bold": true
-        },
-        {
-          "text": "; use a monitor that gives a number, and aim for a ratio of at least 0.9 before the tube comes out. The face recovers earlier than the thumb and misleads. For true core readings the oesophageal probe sits in the "
+          "text": " temperature before induction and every 30 minutes until the end: lower oesophagus, nasopharynx or bladder. Skin does not count. The oesophageal probe sits in the "
         },
         {
           "text": "lower third",
           "bold": true
         },
         {
-          "text": ", behind the heart; higher up the airway gas cools it. Urine of 0.5 mL/kg/h is a crude guide under anaesthesia: low output alone is not a reason to pour in fluid."
+          "text": ", behind the heart; higher up the airway gas cools it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rm-tof",
+      "content": [
+        {
+          "text": "Muscle relaxant.",
+          "bold": true
+        },
+        {
+          "text": " The monitor gives four small shocks to a nerve (train-of-four) and compares the fourth twitch with the first. It goes on the "
+        },
+        {
+          "text": "ulnar nerve with the thumb free",
+          "bold": true
+        },
+        {
+          "text": ". Use a monitor that gives a number, and aim for a ratio of at least 0.9 before the tube comes out, because the eye and the hand cannot feel weakness above about 0.4. The face recovers earlier than the thumb and misleads."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rm-urine",
+      "content": [
+        {
+          "text": "Urine",
+          "bold": true
+        },
+        {
+          "text": " of 0.5 mL/kg/h is a crude guide under anaesthesia. Surgery and pain make the body hold water, so low output alone is not a reason to pour in fluid. Look at the pressure, the pulse and the lactate as well."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rm-alarmin",
+      "content": [
+        {
+          "text": "When the saturation falls",
+          "bold": true
+        },
+        {
+          "text": ", do not stare at the finger probe. Go from the machine to the patient in a fixed order, and use the capnograph first, because it tells you in one second whether gas is moving."
         }
       ]
     },
@@ -832,6 +1206,10 @@
       "id": "b-rm-sum",
       "points": [
         {
+          "id": "p-a-normal-wave",
+          "text": "A normal wave proves metabolism, blood flow and ventilation at once."
+        },
+        {
           "id": "p-no-sustained-carbon",
           "text": "No sustained carbon dioxide trace: the tube is in the wrong place until proved otherwise."
         },
@@ -841,7 +1219,7 @@
         },
         {
           "id": "p-oximetry-is-late",
-          "text": "Oximetry is late, and blind to carbon monoxide."
+          "text": "Oximetry is late, and blind to carbon monoxide. Look at the wave first."
         },
         {
           "id": "p-stuck-at-85",
@@ -859,6 +1237,58 @@
     }
   ],
   "questions": [
+    {
+      "id": "q-rm-flatq",
+      "stem": "After a difficult intubation you hear air entry on both sides and the tube is misted. The capnograph shows three small humps, each lower than the last, then a flat line. Saturation is 99%. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Go on, since the saturation is 99%"
+        },
+        {
+          "key": "B",
+          "text": "Change the capnograph's water trap and wait"
+        },
+        {
+          "key": "C",
+          "text": "Take the tube out and ventilate by mask"
+        },
+        {
+          "key": "D",
+          "text": "Order a chest film"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is a comforting number.",
+          "B": "Blocked sampling lines do happen.",
+          "D": "It shows where the tube lies."
+        },
+        "whyRight": "Breath sounds and mist mislead in the oesophagus. If you have a real reason to leave the tube, look at once with a videolaryngoscope, and do not delay.",
+        "memoryCues": [
+          "No sustained trace: tube out."
+        ],
+        "allOptions": {
+          "A": "After oxygen by mask it stays high for minutes with no ventilation at all.",
+          "B": "Fading humps are gas washing out of the stomach; waiting costs the time you have.",
+          "C": "Correct: carbon dioxide that fades within a few breaths comes from the stomach.",
+          "D": "It is slow, and a tube in the oesophagus can look well placed."
+        },
+        "references": [
+          {
+            "source": "PUMA: unrecognised oesophageal intubation (2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "capnography"
+      ],
+      "teaches": [
+        "b-rm-sustain"
+      ]
+    },
     {
       "id": "q-rm-dropq",
       "stem": "In a sitting craniotomy end-tidal carbon dioxide drops from 36 to 18 mmHg within a minute. The ventilator, tube and airway pressure are unchanged. Blood pressure is falling. What is the best explanation?",
@@ -910,58 +1340,6 @@
       "teaches": [
         "b-rm-shapes",
         "b-rm-gap"
-      ]
-    },
-    {
-      "id": "q-rm-flatq",
-      "stem": "After a difficult intubation you hear air entry on both sides and the tube is misted. The capnograph shows three small humps, each lower than the last, then a flat line. Saturation is 99%. What do you do?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Go on, since the saturation is 99%"
-        },
-        {
-          "key": "B",
-          "text": "Change the capnograph's water trap and wait"
-        },
-        {
-          "key": "C",
-          "text": "Take the tube out and ventilate by mask"
-        },
-        {
-          "key": "D",
-          "text": "Order a chest film"
-        }
-      ],
-      "correct": "C",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "It is a comforting number.",
-          "B": "Blocked sampling lines do happen.",
-          "D": "It shows where the tube lies."
-        },
-        "whyRight": "Breath sounds and mist mislead in the oesophagus. If you have a real reason to leave the tube, look at once with a videolaryngoscope, and do not delay.",
-        "memoryCues": [
-          "No sustained trace: tube out."
-        ],
-        "allOptions": {
-          "A": "After oxygen by mask it stays high for minutes with no ventilation at all.",
-          "B": "Fading humps are gas washing out of the stomach; waiting costs the time you have.",
-          "C": "Correct: carbon dioxide that fades within a few breaths comes from the stomach.",
-          "D": "It is slow, and a tube in the oesophagus can look well placed."
-        },
-        "references": [
-          {
-            "source": "PUMA: unrecognised oesophageal intubation (2022)"
-          }
-        ]
-      },
-      "difficulty": "easy",
-      "tags": [
-        "capnography"
-      ],
-      "teaches": [
-        "b-rm-sustain"
       ]
     },
     {

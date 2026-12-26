@@ -6,23 +6,23 @@
     "title": "Anaesthesia for children: sizes, doses and safety",
     "chapter": 42,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 23
+        "minutes": 43
       },
       {
         "segment": "practice",
-        "minutes": 20
+        "minutes": 37
       },
       {
         "segment": "pg",
-        "minutes": 22
+        "minutes": 41
       },
       {
         "segment": "mbbs",
-        "minutes": 16
+        "minutes": 30
       }
     ],
     "aliases": [
@@ -44,6 +44,7 @@
     },
     "guidelines": [
       "ESAIC and BJA: airway management in neonates and infants (2024)",
+      "AIDAA: unanticipated difficult airway in children (2025)",
       "ESAIC: fasting in children (2022)",
       "ESRA and ASRA: local anaesthetic doses in children (2018)",
       "European consensus: intraoperative fluid in children (2011)",
@@ -53,8 +54,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T11:30:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:32:00+05:30"
   },
   "warmup": [
     "q-pc-larq",
@@ -66,7 +66,39 @@
       "id": "h-pc-diff",
       "level": 1,
       "text": "Not a small adult",
-      "minutes": 6
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-pc-start",
+      "content": "Sooner or later a child is on your list: a hernia, tonsils, a broken arm at midnight. Most are healthy and do very well, but they give you less time and less room for error than adults. This note gives you the reasons why, the sizes and doses, and the steps of a safe induction, a caudal block and the treatment of laryngospasm. Never do your first small children alone."
+    },
+    {
+      "type": "text",
+      "id": "b-pc-whydiff",
+      "content": [
+        {
+          "text": "Three facts explain most of what goes wrong.",
+          "bold": true
+        },
+        {
+          "text": " First, a child burns oxygen twice as fast as an adult for each kilogram, and stores little of it. Second, his small stiff heart cannot pump much more with each beat, so the output depends on the "
+        },
+        {
+          "text": "rate",
+          "bold": true
+        },
+        {
+          "text": ". Third, low oxygen slows a child's heart. Put these together: a blocked airway makes a small child blue within a minute, then slow, then pulseless. So the drug for a slow pulse in a child is nearly always "
+        },
+        {
+          "text": "oxygen",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
     },
     {
       "type": "table",
@@ -75,24 +107,27 @@
       "rowHeaders": true,
       "columns": [
         "Baby and small child",
-        "So"
+        "What you do about it"
       ],
       "rows": [
         {
           "id": "r-large-head-large",
           "cells": [
-            "Large head, large tongue, larynx at C3 to C4",
-            "Neutral head, towel under the shoulders"
+            "Large head, large tongue, and a larynx that sits high (C3 to C4, against C4 to C6 in the adult) and looks tucked forward",
+            "Keep the head neutral, not bent forward, with a folded towel under the shoulders. A straight blade often shows the cords better in a baby"
           ]
         },
         {
           "id": "r-oxygen-use-6",
           "cells": [
-            "Oxygen use 6 to 8 mL/kg/min, small reserve",
+            "Oxygen use 6 to 8 mL/kg/min with a small reserve in the lungs",
             [
               {
-                "text": "Blue within a minute",
+                "text": "He turns blue within a minute",
                 "bold": true
+              },
+              {
+                "text": ": give small gentle breaths while you wait for the relaxant"
               }
             ]
           ]
@@ -113,39 +148,39 @@
           ]
         },
         {
-          "id": "r-weak-vagal-balance",
+          "id": "r-the-vagus-nerve",
           "cells": [
-            "Weak vagal balance",
-            "Suxamethonium, tube, eye muscle slow the heart"
+            "The vagus nerve is strong, and little balances it",
+            "Suxamethonium, a laryngoscope or a pull on an eye muscle can slow the heart: have atropine ready"
           ]
         },
         {
-          "id": "r-loses-heat-fast",
+          "id": "r-large-skin-for",
           "cells": [
-            "Loses heat fast",
-            "Theatre at 24 to 26 °C or more, warm air"
+            "Large skin for his weight, thin fat: he loses heat fast",
+            "Theatre at 24 to 26 °C or more, warm air, warm fluids, a hat"
           ]
         },
         {
           "id": "r-little-sugar-store",
           "cells": [
             "Little sugar store (newborn)",
-            "Check glucose, add it to fluid"
+            "Check glucose, and add it to the fluid"
           ]
         },
         {
-          "id": "r-mac-highest-at",
+          "id": "r-vapour-need-is",
           "cells": [
             [
               {
-                "text": "MAC highest at about "
+                "text": "Vapour need is highest at about "
               },
               {
                 "text": "6 months",
                 "bold": true
               },
               {
-                "text": " (sevoflurane: in the newborn)"
+                "text": " (for sevoflurane: in the newborn). It is given as MAC, the level at which half do not move to a cut"
               }
             ],
             "Sevoflurane 3.3% in newborns, 2.5% in children"
@@ -154,29 +189,74 @@
         {
           "id": "r-ribs-lie-flat",
           "cells": [
-            "Ribs lie flat, belly breathing",
-            "A full stomach stops the breath: pass a tube after mask breaths"
+            "Ribs lie flat, so he breathes with the belly",
+            "A stomach full of gas stops the breath: pass a stomach tube after mask breaths"
           ]
         },
         {
-          "id": "r-brief-drugs-work",
+          "id": "r-liver-and-kidney",
           "cells": [
-            "Brief drugs work longer in newborns: liver and kidney unripe",
-            "Longer gaps, smaller opioid doses"
+            "Liver and kidney are not ripe in newborns, so drugs last longer",
+            "Longer gaps and smaller opioid doses"
           ]
         }
       ]
     },
     {
+      "type": "image",
+      "id": "b-pc-airpic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "913f9ac53f6cb6ca75cfdbd1ffbd3d2f28789cac82da02ae14674b1632f804bc",
+        "width": 750,
+        "height": 770
+      },
+      "alt": "Side-view CT of the head and neck with the airway coloured from the back of the nose down to the windpipe, and five small cross-sections beside it. The cross-section at the vocal cords, marked d, is a narrow upright slit. The one at the ring cartilage, marked e, is wide and round.",
+      "caption": [
+        {
+          "text": "The airway from nose to windpipe, with cuts across it. Look at "
+        },
+        {
+          "text": "d",
+          "bold": true
+        },
+        {
+          "text": ", the opening between the vocal cords: a narrow slit that can stretch. Look at "
+        },
+        {
+          "text": "e",
+          "bold": true
+        },
+        {
+          "text": ", just below, inside the ring cartilage (cricoid): round, and it "
+        },
+        {
+          "text": "cannot",
+          "bold": true
+        },
+        {
+          "text": " stretch. A tube that passes the cords can still be too tight at the ring, and swelling there gives croup after surgery."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "CT: the upper airway from nose to trachea, with cross-sections",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8916633/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: PLoS One 2022;17(3):e0264981, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "table",
       "id": "b-pc-vital",
-      "caption": "Normal numbers",
+      "caption": "Normal numbers. Learn the row for each age you treat",
       "rowHeaders": true,
       "columns": [
         "Age",
         "Pulse",
-        "Breaths",
-        "Lowest systolic"
+        "Breaths a minute",
+        "Lowest accepted systolic pressure"
       ],
       "rows": [
         {
@@ -227,18 +307,18 @@
       "id": "b-pc-size",
       "content": [
         {
-          "text": "Weight",
+          "text": "Weigh the child.",
           "bold": true
         },
         {
-          "text": " from 1 to 10 years: (age + 4) × 2; heavier children today: 3 × age + 7. Best: weigh the child. "
+          "text": " Every dose, tube and fluid order hangs on the weight. If you cannot weigh him, estimate from 1 to 10 years: (age + 4) × 2, or for heavier children today 3 × age + 7. "
         },
         {
           "text": "Blood volume",
           "bold": true
         },
         {
-          "text": ": 90 mL/kg newborn, 80 infant, 75 child, 70 teenager."
+          "text": " is 90 mL/kg in a newborn, 80 in an infant, 75 in a child and 70 in a teenager. So a 10 kg baby has only 800 mL: a soaked swab or two matters."
         }
       ]
     },
@@ -251,13 +331,13 @@
       "type": "heading",
       "id": "h-pc-tube",
       "level": 1,
-      "text": "Tubes and doses",
-      "minutes": 7
+      "text": "Tubes, airway and doses",
+      "minutes": 9
     },
     {
       "type": "table",
       "id": "b-pc-tubes",
-      "caption": "Tube",
+      "caption": "Which tube, and how deep",
       "rowHeaders": true,
       "columns": [
         "What",
@@ -266,15 +346,15 @@
       ],
       "rows": [
         {
-          "id": "r-cuffed-from-2",
+          "id": "r-cuffed-tube-from",
           "cells": [
             [
               {
-                "text": "Cuffed",
+                "text": "Cuffed tube",
                 "bold": true
               },
               {
-                "text": " (from 2 years)"
+                "text": " (from 2 years), inner diameter in mm"
               }
             ],
             "age ÷ 4 + 3.5",
@@ -282,9 +362,9 @@
           ]
         },
         {
-          "id": "r-uncuffed",
+          "id": "r-uncuffed-tube",
           "cells": [
-            "Uncuffed",
+            "Uncuffed tube",
             "age ÷ 4 + 4",
             "5.0"
           ]
@@ -301,14 +381,14 @@
           "id": "r-newborn-3-kg",
           "cells": [
             "Newborn, 3 kg",
-            "3.0 cuffed or 3.5 uncuffed; depth weight + 6 cm",
-            "9 cm"
+            "3.0 cuffed or 3.5 uncuffed; depth is weight + 6 cm",
+            "9 cm (this newborn)"
           ]
         },
         {
-          "id": "r-laryngeal-mask",
+          "id": "r-laryngeal-mask-by",
           "cells": [
-            "Laryngeal mask",
+            "Laryngeal mask, by weight",
             [
               {
                 "text": "Up to 5 kg: size "
@@ -367,8 +447,8 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-mask-airway-laryngeal",
-          "text": "Mask, airway, laryngeal mask, tubes in three sizes, stylet, two laryngoscopes, suction that works"
+          "id": "i-mask-oral-airway",
+          "text": "Mask, oral airway, laryngeal mask, tubes in three sizes, stylet, two laryngoscopes, suction that works"
         },
         {
           "id": "i-suxamethonium-atropine-and",
@@ -383,64 +463,235 @@
           ]
         },
         {
-          "id": "i-small-volume-drip",
-          "text": "Small-volume drip set or pump; no air bubbles: the oval window may be open"
+          "id": "i-a-small-volume",
+          "text": "A small-volume drip set or a pump. No air bubbles in the line: the oval window between the atria may still be open, and air could reach the brain"
         },
         {
-          "id": "i-bone-needle-for",
-          "text": "Bone needle, for when two or three tries at a vein fail in an emergency"
+          "id": "i-a-bone-intraosseous",
+          "text": "A bone (intraosseous) needle, for when two or three tries at a vein fail in an emergency. It goes 1 to 2 cm below the bump of the shin bone (tibial tuberosity), into the flat inner surface"
         },
         {
           "id": "i-oximeter-ecg-capnograph",
-          "text": "Oximeter, ECG, capnograph, cuff that covers two thirds of the arm, temperature probe"
+          "text": "Oximeter, ECG, capnograph, a cuff that covers two thirds of the arm, temperature probe"
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-pc-airhow-lead",
+      "content": [
+        {
+          "text": "The airway of a small child, by hand:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pc-airhow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-position-head-neutral",
+          "text": [
+            {
+              "text": "Position",
+              "bold": true
+            },
+            {
+              "text": ": head neutral, a folded towel under the shoulders. A pillow under the big head bends the neck and closes the airway. From school age, use the sniffing position as in an adult"
+            }
+          ]
+        },
+        {
+          "id": "i-mask-fingers-only",
+          "text": [
+            {
+              "text": "Mask",
+              "bold": true
+            },
+            {
+              "text": ": fingers only on the bone. Pressure on the soft floor of the mouth pushes the tongue up. Keep the mouth a little open under the mask, and hold a little steady pressure on the bag if he snores"
+            }
+          ]
+        },
+        {
+          "id": "i-breaths-small-just",
+          "text": [
+            {
+              "text": "Breaths",
+              "bold": true
+            },
+            {
+              "text": ": small, just until the chest rises. Big ones blow up the stomach"
+            }
+          ]
+        },
+        {
+          "id": "i-blade-in-a",
+          "text": [
+            {
+              "text": "Blade",
+              "bold": true
+            },
+            {
+              "text": ": in a baby lay the tip of a straight blade under the epiglottis and lift it; from about 2 years use a curved blade in the vallecula. The little finger of the same hand can press the larynx gently into view"
+            }
+          ]
+        },
+        {
+          "id": "i-tube-pass-it",
+          "text": [
+            {
+              "text": "Tube",
+              "bold": true
+            },
+            {
+              "text": ": pass it until the black line is at the cords. Look for carbon dioxide, listen under "
+            },
+            {
+              "text": "both arms",
+              "bold": true
+            },
+            {
+              "text": ", and fix it with the depth written down"
+            }
+          ]
+        },
+        {
+          "id": "i-two-tries-then",
+          "text": [
+            {
+              "text": "Two tries, then change the plan",
+              "bold": true
+            },
+            {
+              "text": ": oxygen by mask between them, a laryngeal mask next (two tries at most), and call for help early"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pc-headmove",
+      "content": [
+        {
+          "text": "The tube moves with the head.",
+          "bold": true
+        },
+        {
+          "text": " The windpipe of a baby is only 4 to 6 cm long. Bend the head forward and the tip goes "
+        },
+        {
+          "text": "down",
+          "bold": true
+        },
+        {
+          "text": ", perhaps into the right lung. Tilt it back and the tip comes "
+        },
+        {
+          "text": "up",
+          "bold": true
+        },
+        {
+          "text": ", perhaps out. \"The tip follows the chin.\" So listen again after every change of position."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pc-headpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "be1deccfe6a313efc6b08a01ca1d51352a3d27fd04c9d50600cbf52a640cc6d5",
+        "width": 708,
+        "height": 383
+      },
+      "alt": "Line drawings of a child's head on the table. A, tilted back 45 degrees with a pad under the shoulders. B, neutral position flat on the table. C, bent forward 45 degrees with a pad under the head. D and E, the head seen from above turned 60 degrees right and left.",
+      "caption": [
+        {
+          "text": "Head positions tested in intubated children. In "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": " (tilted back) the tip of the tube moved up towards the cords, by about 1 cm. In "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": " (bent forward) it moved down towards the lungs, by about half a cm. Check both sides of the chest after each move."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Drawing: head positions that move the tracheal tube in a child",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498351/",
+        "licence": "cc-by-4.0",
+        "credit": "Drawing: Zhuang et al., Front Pediatr 2022;10:998294, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Line drawings of a child's head on the table. A, tilted back 45 degrees with a pad under the shoulders. B, neutral position flat on the table. C, bent forward 45 degrees with a pad under the head. D and E, the head seen from above turned 60 degrees right and left."
+    },
+    {
+      "type": "question",
+      "id": "b-q-pc-moveq",
+      "questionId": "q-pc-moveq"
     },
     {
       "type": "pearl",
       "id": "b-pc-cuff",
       "content": [
         {
-          "text": "Cuffed tubes are safe above 3 kg if the "
+          "text": "Cuff or no cuff?",
+          "bold": true
+        },
+        {
+          "text": " Older teaching avoided cuffs below 8 years. Cuffed tubes are now accepted above 3 kg if the "
         },
         {
           "text": "cuff pressure is measured",
           "bold": true
         },
         {
-          "text": ": just enough to stop the leak, under 20 cmH₂O where you can. Newer advice (ESAIC and BJA, 2024) for babies: "
+          "text": ": just enough to stop the leak, under 20 cmH₂O where you can. With a cuff there are fewer leaks and fewer changes of tube. The narrowest point that cannot stretch is the ring cartilage, and pressure there makes the lining swell. For babies, newer advice (ESAIC and BJA, 2024) is "
         },
         {
           "text": "videolaryngoscope first, a relaxant, and oxygen by the nose during the attempt",
           "bold": true
         },
         {
-          "text": ". The narrowest point that cannot stretch is the ring cartilage. Leaks and repeated tubes are fewer."
+          "text": "."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-pc-dose",
-      "caption": "Doses",
+      "caption": "Doses you will use every day",
       "rowHeaders": true,
       "columns": [
         "Drug",
-        "Dose"
+        "Dose, and a warning where there is one"
       ],
       "rows": [
         {
           "id": "r-propofol",
           "cells": [
             "Propofol",
-            "2.5 to 3.5 mg/kg"
+            "2.5 to 3.5 mg/kg. More than an adult needs, because he has more water to spread it in"
           ]
         },
         {
           "id": "r-ketamine",
           "cells": [
             "Ketamine",
-            "1 to 2 mg/kg IV; 5 to 10 IM to induce"
+            "1 to 2 mg/kg IV; 5 to 10 mg/kg IM to induce without a vein"
           ]
         },
         {
@@ -493,6 +744,9 @@
               {
                 "text": "Under 1 year: 10 to 25",
                 "bold": true
+              },
+              {
+                "text": ", because he clears it slowly and may stop breathing"
               }
             ]
           ]
@@ -519,7 +773,7 @@
           "id": "r-ibuprofen",
           "cells": [
             "Ibuprofen",
-            "5 to 10 mg/kg every 6 to 8 h, from 3 to 6 months"
+            "5 to 10 mg/kg every 6 to 8 h, from 3 to 6 months. Not in a dry child: it can hurt the kidney"
           ]
         },
         {
@@ -532,7 +786,7 @@
                 "bold": true
               },
               {
-                "text": ", nor under 18 after tonsil surgery"
+                "text": ", nor under 18 after tonsil surgery. Some children turn them into strong opioid very fast and stop breathing"
               }
             ]
           ]
@@ -567,14 +821,21 @@
       "title": "Suxamethonium in a boy",
       "content": [
         {
-          "text": "A boy with "
+          "text": "Boys with "
         },
         {
           "text": "muscle disease nobody has noticed",
           "bold": true
         },
         {
-          "text": " can arrest from potassium. So it is for emergencies: laryngospasm, a full stomach, no drip. A child whose heart stops after it has high potassium until shown otherwise: calcium chloride 10% 0.2 mL/kg, long CPR."
+          "text": " (Duchenne) look healthy when small. Suxamethonium makes their muscle leak potassium, and the heart can stop within minutes. So it is not for routine use, but for emergencies: laryngospasm, a full stomach, no drip. A child whose heart stops after it has "
+        },
+        {
+          "text": "high potassium until shown otherwise",
+          "bold": true
+        },
+        {
+          "text": ": calcium chloride 10% 0.2 mL/kg and long CPR."
         }
       ]
     },
@@ -587,26 +848,34 @@
       "type": "heading",
       "id": "h-pc-day",
       "level": 1,
-      "text": "The day",
-      "minutes": 8
+      "text": "The day of surgery",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-pc-daywhy",
+      "content": "Most trouble on the day comes from a few things that can be seen beforehand: a child who has eaten, one with a chest infection, one who is terrified, and one with a family history of muscle disease or trouble under anaesthesia. Ask about all of them. Then talk to the child as well as to the parents, at his height and in short words."
     },
     {
       "type": "table",
       "id": "b-pc-fast",
-      "caption": "Fasting",
+      "caption": "Fasting. Long fasting makes a child dry, hungry and low in sugar, so tell parents when he **must** drink, not only when to stop",
       "rowHeaders": true,
       "columns": [
         "What",
-        "Hours"
+        "Hours before"
       ],
       "rows": [
         {
-          "id": "r-clear-fluid",
+          "id": "r-clear-fluid-water",
           "cells": [
             [
               {
                 "text": "Clear fluid",
                 "bold": true
+              },
+              {
+                "text": ": water, clear juice without pulp"
               }
             ],
             [
@@ -643,7 +912,7 @@
     {
       "type": "table",
       "id": "b-pc-pre",
-      "caption": "A frightened child",
+      "caption": "A frightened child. A struggling induction uses oxygen, and he remembers it",
       "rowHeaders": true,
       "columns": [
         "Way",
@@ -653,7 +922,7 @@
         {
           "id": "r-a-calm-parent",
           "cells": [
-            "A calm parent, a film, a game",
+            "A calm parent, a film on a phone, a game with the mask",
             "Often as good as a drug"
           ]
         },
@@ -668,7 +937,7 @@
           "id": "r-dexmedetomidine-in-the",
           "cells": [
             "Dexmedetomidine in the nose",
-            "1 to 2 micrograms/kg, 30 to 45 minutes before; no breathing trouble, slow pulse"
+            "1 to 2 micrograms/kg, 30 to 45 minutes before. It does not depress breathing, but slows the pulse"
           ]
         },
         {
@@ -689,14 +958,77 @@
           "bold": true
         },
         {
-          "text": " Clear runny nose, no fever, playing: go, with care. "
+          "text": " A virus leaves the airway twitchy for weeks, so laryngospasm, wheeze and low saturation are more likely. Clear runny nose, no fever, playing: go, with care. "
         },
         {
           "text": "Fever over 38, green mucus, wheeze or wet cough, off colour: wait until at least 2 weeks after it has cleared.",
           "bold": true
         },
         {
-          "text": " Risk is higher if under 1 year, born early, asthma, parents who smoke, tube, airway surgery. To lower it: salbutamol first, propofol, mask or laryngeal mask instead of a tube, senior hands."
+          "text": " Risk is higher if he is under 1 year, was born early, has asthma or parents who smoke, or needs a tube or airway surgery. If you go on, lower the risk: salbutamol first, propofol, a mask or laryngeal mask instead of a tube, and senior hands."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pc-gashow-lead",
+      "content": [
+        {
+          "text": "A gas induction, step by step:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pc-gashow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-he-sits-on",
+          "text": "He sits on a parent's lap or lies down, with the oximeter on. Let him hold the mask, or cup your hand round the end of the tubing near his face"
+        },
+        {
+          "id": "i-start-with-oxygen",
+          "text": "Start with oxygen, with or without nitrous oxide, and turn sevoflurane up to 8% over a few breaths. Tell the parent that he will wriggle, roll his eyes and breathe noisily, and that this is normal"
+        },
+        {
+          "id": "i-when-he-goes",
+          "text": "When he goes limp, lay him down. The parent kisses him and leaves with a nurse"
+        },
+        {
+          "id": "i-hold-the-jaw",
+          "text": [
+            {
+              "text": "Hold the jaw and keep a little pressure. Do "
+            },
+            {
+              "text": "not",
+              "bold": true
+            },
+            {
+              "text": " touch the mouth or prick him during the restless stage: it is the time for laryngospasm"
+            }
+          ]
+        },
+        {
+          "id": "i-when-breathing-is",
+          "text": "When breathing is regular and the eyes are still and central, a helper puts in the drip"
+        },
+        {
+          "id": "i-now-turn-sevoflurane",
+          "text": [
+            {
+              "text": "Now turn sevoflurane "
+            },
+            {
+              "text": "down",
+              "bold": true
+            },
+            {
+              "text": " and go on as planned"
+            }
+          ]
         }
       ]
     },
@@ -709,7 +1041,7 @@
           "bold": true
         },
         {
-          "text": " Sevoflurane up to 8% if he fears needles; keep him breathing, then a drip. Numbing cream for 45 to 60 minutes. Do not leave 8% running once you control his breathing: the heart slows and stops."
+          "text": " Use gas if he fears needles or has poor veins. Use a drip if he has a full stomach, is ill, or already has one. Numbing cream needs 45 to 60 minutes. Do not leave 8% running once you control his breathing: before, he would have breathed less as he got deeper, but your hand on the bag has no such brake, and the heart slows and stops."
         }
       ]
     },
@@ -717,6 +1049,26 @@
       "type": "question",
       "id": "b-q-pc-coldq",
       "questionId": "q-pc-coldq"
+    },
+    {
+      "type": "text",
+      "id": "b-pc-larwhat",
+      "content": [
+        {
+          "text": "Laryngospasm",
+          "bold": true
+        },
+        {
+          "text": " is the reflex closing of the vocal cords when something touches or wets them in a half-asleep patient. At first it is partial, with a crowing noise. When it is complete there is "
+        },
+        {
+          "text": "silence",
+          "bold": true
+        },
+        {
+          "text": ": the chest pulls in, the belly heaves, the bag will not move, and the carbon dioxide trace is gone. Saturation falls within seconds, then the pulse."
+        }
+      ]
     },
     {
       "type": "algorithm",
@@ -758,11 +1110,11 @@
       "id": "b-pc-out",
       "content": [
         {
-          "text": "Tube or mask out",
+          "text": "Taking the tube or mask out.",
           "bold": true
         },
         {
-          "text": ": fully awake (opens his eyes, grimaces, moves with purpose) or truly deep, never between. Suction first, a breath in as you pull, oxygen on, then turn him on his side. Most laryngospasm on waking comes from the middle zone, or from a drop of blood behind the palate."
+          "text": " Do it when he is fully awake (opens his eyes, grimaces, moves with purpose) or truly deep, never between. Suck out the throat first, under vision, because a drop of blood behind the palate can fall on the cords. Take the tube out as you give a breath in, put oxygen on at once, and then turn him on his side with the chin up."
         }
       ]
     },
@@ -776,39 +1128,46 @@
       "id": "h-pc-fluid",
       "level": 1,
       "text": "Fluid, pain and waking",
-      "minutes": 6
+      "minutes": 9
     },
     {
       "type": "text",
       "id": "b-pc-fluids",
       "content": [
         {
-          "text": "Fluid in theatre",
+          "text": "Fluid in theatre.",
           "bold": true
         },
         {
-          "text": ": balanced salt solution, about "
+          "text": " Give a balanced salt solution, about "
         },
         {
           "text": "10 mL/kg in the first hour",
           "bold": true
         },
         {
-          "text": ", then by need. Add 1 to 2.5% glucose for newborns, small or starved babies. Bolus 10 mL/kg. "
+          "text": ", then by need. A bolus is 10 mL/kg. Add 1 to 2.5% glucose for newborns and for small or starved babies. "
         },
         {
-          "text": "Never low-sodium fluid (0.18 or 0.45% saline, Isolyte P)",
+          "text": "Never use low-sodium fluid (0.18 or 0.45% saline, Isolyte P).",
           "bold": true
         },
         {
-          "text": ": brains swell and children die. On the ward: the "
+          "text": " Pain and surgery release antidiuretic hormone (ADH), so he keeps water. If the bag holds little salt, sodium falls, the brain swells, and children have died. "
+        },
+        {
+          "text": "On the ward",
+          "bold": true
+        },
+        {
+          "text": " use the "
         },
         {
           "text": "4-2-1 rule",
           "bold": true
         },
         {
-          "text": " (4 mL/kg/h for the first 10 kg, 2 for the next 10, 1 for the rest) with isotonic fluid and glucose. After surgery ADH is high, so give 50 to 80% of it and measure sodium."
+          "text": " with isotonic fluid and glucose: 4 mL/kg/h for the first 10 kg, 2 for the next 10, 1 for the rest. For 15 kg this is 40 + 10 = 50 mL/h. After surgery give 50 to 80% of it, and measure sodium."
         }
       ]
     },
@@ -821,14 +1180,14 @@
           "bold": true
         },
         {
-          "text": " Blood volume × (start Hct − lowest Hct) ÷ start Hct. Example: 10 kg, 800 mL, 36 to 24: about 270 mL. "
+          "text": " Blood volume × (start haematocrit − lowest haematocrit) ÷ start haematocrit. Example: 10 kg, 800 mL, from 36 to 24: about 270 mL. Work it out before the cut and write it on the board. "
         },
         {
           "text": "Red cells 10 mL/kg raise haemoglobin by 2 to 3 g/dL.",
           "bold": true
         },
         {
-          "text": " Fast old blood through a central line: potassium, so fresh or washed cells for babies."
+          "text": " Old blood given fast through a central line carries enough potassium to stop a baby's heart, so ask for fresh or washed cells."
         }
       ]
     },
@@ -837,11 +1196,11 @@
       "id": "b-pc-caud",
       "content": [
         {
-          "text": "Caudal",
+          "text": "Caudal block: one injection that takes away pain below the navel",
           "bold": true
         },
         {
-          "text": ": for surgery below the navel, up to about 20 kg. "
+          "text": ", up to about 20 kg. The needle enters the epidural space through a gap at the lower end of the sacrum. "
         },
         {
           "text": "Volume sets the height",
@@ -855,25 +1214,137 @@
           "bold": true
         },
         {
-          "text": ": bupivacaine 2.5 mg/kg, ropivacaine 2 mg/kg, less in babies. So 1 mL/kg of 0.25% bupivacaine or 0.2% ropivacaine is the ceiling; for more volume, dilute. Aspirate, small parts, watch the ECG for tall T waves. Dural sac ends at "
-        },
-        {
-          "text": "S3 to S4 in a newborn",
-          "bold": true
-        },
-        {
-          "text": "."
+          "text": ": bupivacaine 2.5 mg/kg, ropivacaine 2 mg/kg, less in babies. So 1 mL/kg of 0.25% bupivacaine or 0.2% ropivacaine is the ceiling; for more volume, dilute."
         }
       ]
     },
     {
+      "type": "text",
+      "id": "b-pc-caudhow-lead",
+      "content": [
+        {
+          "text": "How to do it, with a senior beside you:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pc-caudhow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-he-is-asleep",
+          "text": "He is asleep, with a drip in and the ECG on. Turn him on his side with hips and knees bent. Clean, drape, wear sterile gloves"
+        },
+        {
+          "id": "i-find-the-two",
+          "text": [
+            {
+              "text": "Find the two back corners of the pelvis (posterior superior iliac spines). They make a triangle with the "
+            },
+            {
+              "text": "sacral hiatus",
+              "bold": true
+            },
+            {
+              "text": ", which lies at its tip, near the top of the fold between the buttocks. Feel two small bumps, the "
+            },
+            {
+              "text": "cornua",
+              "bold": true
+            },
+            {
+              "text": ", and the soft dip between them"
+            }
+          ]
+        },
+        {
+          "id": "i-pass-a-22",
+          "text": [
+            {
+              "text": "Pass a 22 or 24 gauge needle through the dip at 30 to 45 degrees until a membrane gives way. Flatten the needle and go in only 2 to 3 mm more. In a newborn the sac of spinal fluid ends at "
+            },
+            {
+              "text": "S3 to S4",
+              "bold": true
+            },
+            {
+              "text": ", so a deep needle reaches it"
+            }
+          ]
+        },
+        {
+          "id": "i-let-the-needle",
+          "text": "Let the needle stand open, then aspirate. Blood or clear fluid: stop"
+        },
+        {
+          "id": "i-inject-slowly-in",
+          "text": [
+            {
+              "text": "Inject slowly in small parts, and aspirate between them. It should run easily, with "
+            },
+            {
+              "text": "no swelling under the skin",
+              "bold": true
+            },
+            {
+              "text": ". A "
+            },
+            {
+              "text": "tall T wave",
+              "bold": true
+            },
+            {
+              "text": " or a pulse that jumps by 10 or more means that it is in a vein: stop, and have lipid emulsion ready"
+            }
+          ]
+        },
+        {
+          "id": "i-tell-parents-that",
+          "text": "Tell parents that his legs may be weak for some hours"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-pc-caudpic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "de6c720395506b96a12f0208449291d876b3371586c9620cd99083d27f8f5546",
+        "width": 783,
+        "height": 467
+      },
+      "alt": "Long-axis ultrasound over the lower sacrum. Yellow triangles mark the path of a needle from the upper right, sloping gently down to the left, just above a bright line of bone, into the darker caudal canal.",
+      "caption": [
+        {
+          "text": "Ultrasound along the lower sacrum in a girl of 14. The yellow marks follow the needle: it goes through the membrane and then lies "
+        },
+        {
+          "text": "flat in the canal",
+          "bold": true
+        },
+        {
+          "text": ", above the bright line of bone. If the needle is too steep it hits bone; if it is too shallow, the drug makes a lump under the skin."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound: needle in the sacral hiatus for a caudal block",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12839754/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Children (Basel) 2025;13(1):33, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "table",
       "id": "b-pc-wake",
-      "caption": "Trouble on waking",
+      "caption": "Trouble on waking. First rule out low oxygen and pain",
       "rowHeaders": true,
       "columns": [
-        "What",
-        "Do"
+        "What you see",
+        "What to do"
       ],
       "rows": [
         {
@@ -885,24 +1356,55 @@
                 "bold": true
               },
               {
-                "text": " (2 to 6 years, sevoflurane)"
+                "text": " (2 to 6 years, after sevoflurane): he thrashes, does not look at you and cannot be comforted"
               }
             ],
-            "Rule out pain, low oxygen, low sugar. Propofol 0.5 to 1 mg/kg at the end or dexmedetomidine 0.2 to 0.5 microgram/kg slowly makes it less likely. Most settle in half an hour"
+            "Rule out pain, low oxygen and low sugar, and keep him from hurting himself. Most settle in half an hour. Propofol 0.5 to 1 mg/kg at the end or dexmedetomidine 0.2 to 0.5 microgram/kg slowly makes it less likely"
           ]
         },
         {
           "id": "r-croup-after-a",
           "cells": [
-            "Croup after a tube",
+            [
+              {
+                "text": "Croup after a tube",
+                "bold": true
+              },
+              {
+                "text": ": a barking cough and a harsh noise on breathing in, from swelling at the ring cartilage"
+              }
+            ],
             "Dexamethasone 0.5 to 0.6 mg/kg; adrenaline by nebuliser, and then watch for some hours, as it wears off"
           ]
         },
         {
           "id": "r-vomiting-from-3",
           "cells": [
-            "Vomiting (from 3 years)",
+            [
+              {
+                "text": "Vomiting",
+                "bold": true
+              },
+              {
+                "text": " (from 3 years)"
+              }
+            ],
             "Ondansetron 0.1 mg/kg, dexamethasone 0.15 mg/kg, each 4 mg at most"
+          ]
+        },
+        {
+          "id": "r-pain-judge-it",
+          "cells": [
+            [
+              {
+                "text": "Pain",
+                "bold": true
+              },
+              {
+                "text": ": judge it by face, legs, activity, cry and whether he can be comforted (the FLACC scale, 0 to 10)"
+              }
+            ],
+            "Paracetamol, ibuprofen, a block, then small steps of opioid"
           ]
         },
         {
@@ -944,7 +1446,7 @@
           "bold": true
         },
         {
-          "text": " One short anaesthetic did not (GAS, PANDA, MASK). For repeated ones, or ones over 3 hours, under 3 years of age, some studies find small differences in behaviour; cause not shown. Do not put off surgery that is needed."
+          "text": " You can say that one short anaesthetic did not, in three large studies (GAS, PANDA, MASK). For repeated ones, or ones over 3 hours, under 3 years of age, some studies find small differences in behaviour, but have not shown that the anaesthetic is the cause. Do not put off surgery that is needed."
         }
       ]
     },
@@ -986,7 +1488,7 @@
         },
         {
           "id": "p-cuffed-tube-age",
-          "text": "Cuffed tube: age ÷ 4 + 3.5; depth: age ÷ 2 + 12."
+          "text": "Cuffed tube: age ÷ 4 + 3.5; depth: age ÷ 2 + 12. The tip follows the chin."
         },
         {
           "id": "p-clear-fluid-until",
@@ -1005,8 +1507,8 @@
           "text": "Isotonic fluid only."
         },
         {
-          "id": "p-caudal-bupivacaine-at",
-          "text": "Caudal: bupivacaine at most 2.5 mg/kg, ropivacaine 2."
+          "id": "p-caudal-volume-for",
+          "text": "Caudal: volume for height, dose for safety. Bupivacaine at most 2.5 mg/kg, ropivacaine 2."
         }
       ]
     }
@@ -1062,6 +1564,59 @@
       ],
       "teaches": [
         "b-pc-vital"
+      ]
+    },
+    {
+      "id": "q-pc-moveq",
+      "stem": "A baby of 8 months is intubated for a cleft palate repair, with equal breath sounds. The surgeon puts a roll under the shoulders, tilts the head far back and opens the mouth with a gag. The carbon dioxide trace becomes small and ragged, there is a leak, and saturation falls to 90%. What has most likely happened?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The tube has gone into the right lung"
+        },
+        {
+          "key": "B",
+          "text": "The tip has come up towards the cords: ask for the gag to be let go, bring the head to neutral, look and push the tube back in"
+        },
+        {
+          "key": "C",
+          "text": "Bronchospasm: give salbutamol"
+        },
+        {
+          "key": "D",
+          "text": "The baby is too light: deepen with sevoflurane"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the usual worry after a move.",
+          "C": "Saturation falls and the trace changes.",
+          "D": "He may be coughing on the tube."
+        },
+        "whyRight": "Agree with the surgeon that you listen to the chest after the head is placed and after the gag is opened, before the first cut.",
+        "memoryCues": [
+          "The tip follows the chin."
+        ],
+        "allOptions": {
+          "A": "That comes when the head bends forward. The trace would stay, with sound on one side only.",
+          "B": "Correct: tilting the head back pulls the tip up, and a windpipe of 4 to 6 cm leaves no margin.",
+          "C": "A tight chest gives high pressure and a sloping trace, not a leak.",
+          "D": "Nothing suggests it, and vapour will not arrive through a tube that is coming out."
+        },
+        "references": [
+          {
+            "source": "AIDAA: unanticipated difficult airway in children (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tube-depth"
+      ],
+      "teaches": [
+        "b-pc-headmove",
+        "b-pc-airhow"
       ]
     },
     {
@@ -1477,6 +2032,27 @@
       "front": "Effect of 10 mL/kg red cells?",
       "back": "Haemoglobin up by 2 to 3 g/dL.",
       "sourceBlockId": "b-pc-mabl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-does-a",
+      "front": "Why does a blocked airway turn a child blue so fast?",
+      "back": "He uses oxygen twice as fast as an adult and stores little of it.",
+      "sourceBlockId": "b-pc-whydiff",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-not-leave",
+      "front": "Why not leave sevoflurane at 8% while you ventilate by hand?",
+      "back": "Nothing limits the dose any more: the heart slows and stops.",
+      "sourceBlockId": "b-pc-gas",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sign-on-the",
+      "front": "Sign on the ECG that a caudal dose is in a vein?",
+      "back": "Tall T waves.",
+      "sourceBlockId": "b-pc-caudhow",
       "kind": "manual"
     }
   ]

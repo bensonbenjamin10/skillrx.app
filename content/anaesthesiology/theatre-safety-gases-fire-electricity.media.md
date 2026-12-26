@@ -1,12 +1,23 @@
 # Media plan: The operating theatre: gases, fire, electricity and people (Morgan & Mikhail 7e, chapter 2, note 1; also chapter 1)
 
 - `h-th-start`: none. The checklist is a list.
-- `h-th-gas`: none. Cylinder markings are a table.
-- `h-th-fire`: none. The airway fire steps are a trap block.
+- `h-th-gas`: area shut-off valves (`b-th-avsupic`).
+- `h-th-fire`: fire triangle (`b-th-tripic`) and a sooted tube (`b-th-sootpic`).
 - `h-th-elec`: none. Current thresholds are a table.
 - `h-th-air`: none. Figures are short prose.
 
-No picture was imported: none was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+|---|---|---|---|---|
+| medical-gas-area-shut-off-valves-photo | https://pmc-oa-opendata.s3.amazonaws.com/PMC3821266.1/IJA-57-489-g010.jpg | Area shut-off valves and gas alarm panel for a theatre (Figure 10) | Photo: Indian J Anaesth 2013;57(5):489-99, CC BY-NC-SA, via PMC | 69a7f86fab057867cfb99cbace3623b50d9883fb11c7ca034d2192547bf76169 |
+| surgical-fire-triangle-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC7012309.1/mep-16-10871-g001.jpg | The fire triangle in the operating room (Figure 1) | Diagram: MedEdPORTAL 2020;16:10871, CC BY 4.0, via PMC | 70ecb93e0d002f983d8f88cdc1801d0385e329faa8e45c78f9a50eb2b8ecc65f |
+| airway-fire-soot-tracheal-tube-photo | https://pmc-oa-opendata.s3.amazonaws.com/PMC8569503.1/12871_2021_1488_Fig2_HTML.jpg | Tracheal tube after a breathing circuit fire, with soot inside (Figure 2) | Photo: BMC Anesthesiol 2021;21:271, CC BY 4.0, via PMC | 40a9f154c06a7238faa555b4df17b99aaca3d3224aa6d1ae1ad834a1e16580d4 |
+
+## Drawings wanted
+
+- Pin index: the valve faces of oxygen (2, 5) and nitrous oxide (3, 5) side by side with numbered positions, after `b-th-colour`. PMC photographs found are under 640 px.
+- Monopolar and bipolar diathermy: path of the current through the body, with the return plate stuck down and half peeled off, after `b-th-dia`.
 
 ## Coverage map
 
@@ -16,6 +27,7 @@ No picture was imported: none was placed.
 - Shock, isolated supply, microshock, diathermy -> `h-th-elec`
 - Ventilation, radiation, MRI, Indian fires -> `h-th-air`
 - Left out: quality programmes, noise, laser classes
+- Added: introduction, how a junior stops a room, changing a cylinder, why open oxygen is dangerous, macroshock and microshock, return plate check, MRI trap
 
 ## Verify
 
@@ -32,3 +44,6 @@ No picture was imported: none was placed.
   - History dates: confirmed. Australian Society of Anaesthetists history page (1844, 1846, 1847, 1884); New Zealand history page (1898, 1942, propofol 1984); halothane 1956 (Wikipedia).
   - Title of NFPA 99: confirmed. ANSI and ICC catalogue entries: Health Care Facilities Code.
 - STILL OPEN: Ether and chloroform in India by the late 1840s (Only a teaching slide found (ether, Calcutta, 22 March 1847); safe because it is history and no care depends on it).
+- Depth and pictures pass, 26 Dec 2026 (writer; waits for its reviewer):
+  - Confirmed: cardiac arrest in the MRI room, take the patient out for resuscitation (PMC12065676).
+  - No dose, limit or answer key was changed.

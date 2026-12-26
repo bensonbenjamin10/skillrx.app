@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 24
+        "minutes": 39
       },
       {
         "segment": "practice",
-        "minutes": 20
+        "minutes": 33
       },
       {
         "segment": "pg",
-        "minutes": 23
+        "minutes": 37
       },
       {
         "segment": "mbbs",
-        "minutes": 16
+        "minutes": 27
       }
     ],
     "aliases": [
@@ -53,8 +53,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T01:35:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T19:00:00+05:30"
   },
   "warmup": [
     "q-iv-shockq",
@@ -66,14 +65,19 @@
       "id": "h-iv-how",
       "level": 1,
       "text": "Why one dose wears off in minutes",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-iv-intro",
+      "content": "Every general anaesthetic you give in an adult starts with one of these drugs, and the few minutes after it are the most dangerous of the case. This note explains how they work and why they wear off, how to give each one, and how to match drug and dose to the patient in front of you. After it you should be able to induce a fit adult, cut the dose for a sick one, sedate safely, and set up a propofol infusion that reaches the patient."
     },
     {
       "type": "text",
       "id": "b-iv-redis",
       "content": [
         {
-          "text": "One dose of propofol or thiopentone reaches the brain in one arm-to-brain time, about 30 to 40 seconds. The patient wakes in 5 to 10 minutes, long before the drug has been broken down, because it has moved "
+          "text": "One dose of propofol or thiopentone reaches the brain in one arm-to-brain time, about 30 to 40 seconds. These drugs dissolve in fat, so they cross into the brain at once, and the brain gets a large share of the blood. The patient wakes in 5 to 10 minutes, long before the drug has been broken down, because it has moved "
         },
         {
           "text": "from brain to muscle",
@@ -87,7 +91,14 @@
           "bold": true
         },
         {
-          "text": ". Repeat the dose or run an infusion, and the muscle fills up. Waking then depends on clearance."
+          "text": ". Repeat the dose or run an infusion, and the muscle fills up. Waking then depends on "
+        },
+        {
+          "text": "clearance",
+          "bold": true
+        },
+        {
+          "text": ", the rate at which the liver removes the drug."
         }
       ]
     },
@@ -100,9 +111,49 @@
           "bold": true
         },
         {
-          "text": " is the time for the plasma level to halve after an infusion that has run for a given time. It climbs steeply for thiopentone and fentanyl, slowly for propofol, and stays at 3 to 5 minutes for remifentanil however long it ran. This one idea decides which drugs you may infuse for hours."
+          "text": " is the time for the plasma level to halve after an infusion that has run for a given time. The \"context\" is how long it ran. It climbs steeply for thiopentone and fentanyl, slowly for propofol, and stays at 3 to 5 minutes for remifentanil however long it ran. This one idea decides which drugs you may infuse for hours."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-iv-f-csht",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "11740ae2aeb1f7e64cba79124c81e319d1d99c29b9a2288e009ce981a8e13517",
+        "width": 753,
+        "height": 343
+      },
+      "alt": "Line graph of context-sensitive half-time in minutes against infusion duration from 0 to 8 hours. Dexmedetomidine rises steeply to about 80 minutes by 4 hours, midazolam climbs steadily to 60 minutes at 8 hours, etomidate reaches about 22, and propofol and remimazolam stay flat near 12 and 7 minutes.",
+      "caption": [
+        {
+          "text": "How long the level takes to halve (upright axis) after an infusion of so many hours (flat axis). A "
+        },
+        {
+          "text": "flat",
+          "bold": true
+        },
+        {
+          "text": " line means that waking does not depend on how long you ran the drug: propofol and remimazolam. A "
+        },
+        {
+          "text": "climbing",
+          "bold": true
+        },
+        {
+          "text": " line means a slower and slower wake-up: midazolam and dexmedetomidine. The figures come from different studies, so read the shapes, not the exact minutes."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Context-sensitive half-times of five sedatives",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9675580/",
+        "licence": "agreement",
+        "credit": "Graph: Drug Des Devel Ther 2022;16:3957-74, CC BY-NC, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      },
+      "longDescription": "Line graph of context-sensitive half-time in minutes against infusion duration from 0 to 8 hours. Dexmedetomidine rises steeply to about 80 minutes by 4 hours, midazolam climbs steadily to 60 minutes at 8 hours, etomidate reaches about 22, and propofol and remimazolam stay flat near 12 and 7 minutes."
     },
     {
       "type": "text",
@@ -116,21 +167,21 @@
           "bold": true
         },
         {
-          "text": " inhibition. "
+          "text": ", the receptor that quietens nerve cells. This gives sleep and amnesia, and it also damps the breathing centre. "
         },
         {
           "text": "Ketamine",
           "bold": true
         },
         {
-          "text": " blocks the NMDA receptor instead, and "
+          "text": " blocks the NMDA receptor instead, which carries pain signals. "
         },
         {
-          "text": "dexmedetomidine",
+          "text": "Dexmedetomidine",
           "bold": true
         },
         {
-          "text": " acts at alpha-2 receptors in the locus coeruleus. That is why the last two behave so differently."
+          "text": " acts at alpha-2 receptors in the locus coeruleus, the brainstem centre for wakefulness, and gives something close to natural sleep. That is why the last two behave so differently."
         }
       ]
     },
@@ -143,8 +194,13 @@
       "type": "heading",
       "id": "h-iv-agents",
       "level": 1,
-      "text": "The agents, compared",
-      "minutes": 7
+      "text": "The agents, compared, and how to give them",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-iv-agentst",
+      "content": "Any of these drugs will put a patient to sleep. They differ in what happens to the blood pressure and the breathing in the next five minutes, and that is what you choose by."
     },
     {
       "type": "table",
@@ -154,8 +210,8 @@
       "columns": [
         "Drug",
         "Dose IV",
-        "Pressure",
-        "Breathing"
+        "What happens to blood pressure",
+        "What happens to breathing"
       ],
       "rows": [
         {
@@ -168,8 +224,8 @@
                 "bold": true
               }
             ],
-            "Falls the most",
-            "Stops in most"
+            "Falls the most, as vessels open and the heart does not speed up",
+            "Stops in most patients for a minute or more"
           ]
         },
         {
@@ -177,7 +233,7 @@
           "cells": [
             "Thiopentone",
             "3 to 5 mg/kg",
-            "Falls",
+            "Falls, though the pulse speeds up a little",
             "Stops"
           ]
         },
@@ -186,8 +242,8 @@
           "cells": [
             "Etomidate",
             "0.2 to 0.3 mg/kg",
-            "Steady",
-            "Slight fall"
+            "Hardly changes",
+            "Falls slightly"
           ]
         },
         {
@@ -200,11 +256,11 @@
                 "bold": true
               },
               {
-                "text": ", slowly; 6.5 to 13 mg/kg IM"
+                "text": ", slowly over a minute; 6.5 to 13 mg/kg IM"
               }
             ],
-            "Rises",
-            "Mostly kept"
+            "Rises, with the pulse",
+            "Mostly kept, but a fast bolus can stop it"
           ]
         },
         {
@@ -213,7 +269,7 @@
             "Midazolam",
             "0.3 mg/kg",
             "Falls a little",
-            "Falls"
+            "Falls. It is slow to act, so it is a poor choice for a quick induction"
           ]
         }
       ]
@@ -237,7 +293,103 @@
     {
       "type": "pearl",
       "id": "b-iv-child",
-      "content": "Children need more for each kilogram: propofol 2.5 to 3.5 mg/kg from 3 to 16 years, thiopentone 5 to 6 mg/kg."
+      "content": "Children need more for each kilogram: propofol 2.5 to 3.5 mg/kg from 3 to 16 years, thiopentone 5 to 6 mg/kg. Their circulation is fast and their central volume large for their weight."
+    },
+    {
+      "type": "text",
+      "id": "b-iv-give-lead",
+      "content": [
+        {
+          "text": "Giving propofol to a fit adult:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-iv-give",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-before-you-start",
+          "text": [
+            {
+              "text": "Before you start: preoxygenate, know that suction works, and have a pressor drawn up. The drip must run freely, in a "
+            },
+            {
+              "text": "large vein",
+              "bold": true
+            },
+            {
+              "text": " at the elbow or forearm if you can"
+            }
+          ]
+        },
+        {
+          "id": "i-prevent-the-sting",
+          "text": [
+            {
+              "text": "Prevent the sting.",
+              "bold": true
+            },
+            {
+              "text": " Give lignocaine first. The best-tested way is lignocaine 0.5 mg/kg into the vein with a tourniquet on the forearm for 30 to 120 seconds, then release and inject. If you mix it into the syringe instead, add no more than 20 mg to 200 mg of propofol, just before use"
+            }
+          ]
+        },
+        {
+          "id": "i-warn-the-patient",
+          "text": "Warn the patient that the arm may ache. Ask them to keep talking or to count"
+        },
+        {
+          "id": "i-inject-over-about",
+          "text": [
+            {
+              "text": "Inject over about 30 seconds and "
+            },
+            {
+              "text": "watch the patient, not the syringe",
+              "bold": true
+            },
+            {
+              "text": ". Speech stops, the eyes close, the eyelash reflex goes, and the jaw loosens when you lift it"
+            }
+          ]
+        },
+        {
+          "id": "i-expect-breathing-to",
+          "text": "Expect breathing to stop. Open the airway and ventilate by mask"
+        },
+        {
+          "id": "i-take-the-blood",
+          "text": "Take the blood pressure at once and again every minute or two. If the patient is still awake after a full minute, give 20 to 40 mg more, not the whole dose again"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-iv-notalone",
+      "content": [
+        {
+          "text": "No induction drug makes intubation painless.",
+          "bold": true
+        },
+        {
+          "text": " Laryngoscopy sends pulse and pressure up even in a sleeping patient. In a fit person that is a nuisance; in one with a brain aneurysm or bad coronary arteries it is a danger. Fentanyl 3 to 5 minutes earlier blunts it, and an opioid also lets you use less of the sleep drug."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-iv-one",
+      "level": 1,
+      "text": "The drugs one by one",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-iv-onet",
+      "content": "For each drug, learn one strength and one danger. The strength tells you when to reach for it. The danger tells you when to leave it in the cupboard."
     },
     {
       "type": "text",
@@ -248,7 +400,7 @@
           "bold": true
         },
         {
-          "text": " is the default. It wakes patients clear-headed, prevents vomiting, and blunts airway reflexes, so a supraglottic airway slides in. It costs pressure, through dilated vessels and a heart that does not speed up. It stings: use a large vein and a little lignocaine first. The emulsion of soya oil and egg lecithin "
+          "text": " is the default. It wakes patients clear-headed, prevents vomiting, and blunts airway reflexes, so a supraglottic airway slides in. It costs pressure, through dilated vessels and a heart that does not speed up. The white emulsion of soya oil and egg lecithin "
         },
         {
           "text": "grows bacteria",
@@ -275,7 +427,7 @@
           "bold": true
         },
         {
-          "text": " gives a dissociated state: eyes open, no pain, breathing going on. It releases catecholamines, so pulse and pressure rise and bronchi relax. This makes it useful in shock, in asthma, in burns and where there is little equipment. In a patient with no catecholamine left, its direct depressant effect shows and pressure can fall. Expect saliva and vivid dreams; a small dose of midazolam helps. Avoid it where a surge in pressure would be dangerous, such as aortic dissection or severe ischaemic heart disease. The old ban in head injury has gone: with controlled ventilation, pressure in the skull does not rise."
+          "text": " gives a dissociated state: eyes open and often moving from side to side, no pain, breathing going on. An IV dose works within a minute and lasts 5 to 10 minutes; an IM dose works in 3 to 4 minutes and lasts 12 to 25. It releases catecholamines, the body's own adrenaline and noradrenaline, so pulse and pressure rise and bronchi relax. This makes it useful in shock, in asthma, in burns and where there is little equipment. In a patient with no catecholamine left, its direct depressant effect shows and pressure can fall. Expect saliva and vivid dreams: keep suction near, wake the patient in a quiet place, and give a small dose of midazolam if needed. Avoid it where a surge in pressure would be dangerous, such as aortic dissection or severe ischaemic heart disease. The old ban in head injury has gone: with controlled ventilation, pressure in the skull does not rise."
         }
       ]
     },
@@ -295,7 +447,7 @@
           "bold": true
         },
         {
-          "text": ", so cortisol falls for 6 to 8 hours after "
+          "text": ", the adrenal enzyme that makes cortisol, so cortisol falls for 6 to 8 hours after "
         },
         {
           "text": "one dose",
@@ -316,7 +468,7 @@
           "bold": true
         },
         {
-          "text": " often with etomidate (17% against 22%). Either is acceptable. Jerking movements, pain on injection and vomiting are common."
+          "text": " often with etomidate (17% against 22%). Either is acceptable. Jerking movements (myoclonus), pain on injection and vomiting are common. The jerks are not a fit and stop by themselves; fentanyl before it makes them fewer."
         }
       ]
     },
@@ -334,21 +486,28 @@
           "bold": true
         },
         {
-          "text": " is a quick, cheap anticonvulsant that lowers brain metabolism until the EEG is flat. It is strongly alkaline. Outside a vein it burns; in an "
+          "text": " is a quick, cheap anticonvulsant that lowers brain metabolism until the EEG is flat. It comes as a yellow powder and is usually made up to "
+        },
+        {
+          "text": "2.5% (25 mg/mL)",
+          "bold": true
+        },
+        {
+          "text": ", so check your sum before you inject. It is strongly alkaline. Outside a vein it burns; in an "
         },
         {
           "text": "artery",
           "bold": true
         },
         {
-          "text": " it causes spasm and can cost the hand. It can set off an attack of "
+          "text": " it forms crystals, causes spasm and can cost the hand. It can set off an attack of "
         },
         {
           "text": "acute porphyria",
           "bold": true
         },
         {
-          "text": ", so there it is forbidden. Repeat doses pile up. It releases histamine, so avoid it in wheezy patients."
+          "text": ", so there it is forbidden. Repeat doses pile up, because it is cleared slowly. It releases histamine, so avoid it in wheezy patients."
         }
       ]
     },
@@ -362,7 +521,14 @@
           "bold": true
         },
         {
-          "text": " Inject saline, then lignocaine or papaverine through it to relieve the spasm, give heparin unless surgery forbids it, and call for vascular help. A stellate ganglion or brachial plexus block opens the vessels. Pulling the needle out loses the only route for treatment."
+          "text": " Inject saline, then lignocaine or papaverine through it to relieve the spasm, give heparin unless surgery forbids it, and call for vascular help. A stellate ganglion or brachial plexus block opens the vessels. Pulling the needle out loses the only route for treatment. "
+        },
+        {
+          "text": "Prevent it:",
+          "bold": true
+        },
+        {
+          "text": " never use a cannula that pulsates or fills with bright blood, take care at the inner side of the elbow where the artery is near, and give a small test dose and wait before the rest."
         }
       ]
     },
@@ -381,7 +547,23 @@
       "id": "h-iv-match",
       "level": 1,
       "text": "Matching the drug to the patient",
-      "minutes": 6
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-iv-matcht",
+      "content": [
+        {
+          "text": "Before each induction ask two questions. "
+        },
+        {
+          "text": "Can this circulation bear a fall in pressure? Is there a special danger, such as wheeze, porphyria or malignant hyperthermia?",
+          "bold": true
+        },
+        {
+          "text": " If both answers are reassuring, propofol is fine. If not, use this table."
+        }
+      ]
     },
     {
       "type": "table",
@@ -390,7 +572,7 @@
       "rowHeaders": true,
       "columns": [
         "Patient",
-        "Reasonable first choice",
+        "Reasonable first choice, and why",
         "Avoid"
       ],
       "rows": [
@@ -398,7 +580,7 @@
           "id": "r-shock-bleeding",
           "cells": [
             "Shock, bleeding",
-            "Ketamine or etomidate, reduced dose",
+            "Ketamine or etomidate, reduced dose: they hold the pressure best",
             "Full-dose propofol or thiopentone"
           ]
         },
@@ -406,23 +588,23 @@
           "id": "r-severe-asthma",
           "cells": [
             "Severe asthma",
-            "Ketamine or propofol",
-            "Thiopentone"
+            "Ketamine, which opens the bronchi, or propofol, which blunts airway reflexes",
+            "Thiopentone: it releases histamine"
           ]
         },
         {
           "id": "r-raised-pressure-in",
           "cells": [
             "Raised pressure in the skull, stable circulation",
-            "Propofol or thiopentone, pressure protected",
-            "Any drug that lets blood pressure fall"
+            "Propofol or thiopentone: they lower brain metabolism and blood flow. Protect the blood pressure",
+            "Any drug or dose that lets blood pressure fall, because the brain then loses its supply"
           ]
         },
         {
           "id": "r-tight-aortic-valve",
           "cells": [
             "Tight aortic valve, weak heart",
-            "Etomidate, or very slow small doses",
+            "Etomidate, or very slow small doses of another drug",
             "Fast full-dose propofol"
           ]
         },
@@ -447,7 +629,7 @@
           "cells": [
             "Electroconvulsive therapy",
             "Thiopentone, propofol or etomidate",
-            "Midazolam, which blocks the fit"
+            "Midazolam, which blocks the fit that is the treatment"
           ]
         }
       ]
@@ -506,9 +688,42 @@
       ]
     },
     {
+      "type": "pearl",
+      "id": "b-iv-sickhow",
+      "content": [
+        {
+          "text": "In the sick patient the order changes.",
+          "bold": true
+        },
+        {
+          "text": " Give fluid or blood first if there are minutes to spare. Start the vasopressor "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " the sleep drug, so that it is already running when the pressure falls. Give the drug in small steps through a free-flowing drip, and look at the pressure every minute."
+        }
+      ]
+    },
+    {
       "type": "question",
       "id": "b-q-iv-allergyq",
       "questionId": "q-iv-allergyq"
+    },
+    {
+      "type": "text",
+      "id": "b-iv-sedt",
+      "content": [
+        {
+          "text": "Sedation",
+          "bold": true
+        },
+        {
+          "text": " uses the same drugs in smaller doses, and the danger is that it slides into anaesthesia. The patient should answer when you speak or touch. If they do not, you are giving an anaesthetic without a protected airway. Give a small dose, wait for its full effect, and only then think of more. Keep oxygen, a bag and mask, suction and a carbon dioxide trace at hand."
+        }
+      ]
     },
     {
       "type": "table",
@@ -522,10 +737,10 @@
       ],
       "rows": [
         {
-          "id": "r-midazolam",
+          "id": "r-midazolam-a-benzodiazepine",
           "cells": [
-            "Midazolam",
-            "1 to 2 mg steps for sedation; half in the old",
+            "Midazolam, a benzodiazepine",
+            "1 to 2 mg steps for sedation, each over 2 minutes, then wait 2 minutes more; half in the old",
             "Amnesia, no pain relief. Reverse with flumazenil 0.2 mg a minute, up to 1 mg"
           ]
         },
@@ -538,9 +753,9 @@
           ]
         },
         {
-          "id": "r-remimazolam",
+          "id": "r-remimazolam-a-benzodiazepine",
           "cells": [
-            "Remimazolam",
+            "Remimazolam, a benzodiazepine that wears off fast",
             "Procedural sedation: 5 mg over 1 min, then 2.5 mg no sooner than every 2 min; half in the very ill (US label)",
             "Broken down by tissue esterases; flumazenil reverses it"
           ]
@@ -562,7 +777,20 @@
       "id": "h-iv-tiva",
       "level": 1,
       "text": "Total intravenous anaesthesia, safely",
-      "minutes": 6
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-iv-tivat",
+      "content": [
+        {
+          "text": "Total intravenous anaesthesia (TIVA)",
+          "bold": true
+        },
+        {
+          "text": " keeps the patient asleep with a drug pump alone, nearly always propofol with remifentanil, and no vapour. Patients wake clear and rarely vomit. The weak point is the drip: with a vapour the monitor shows the level in every breath, but nothing on the monitor shows how much propofol is in the blood."
+        }
+      ]
     },
     {
       "type": "text",
@@ -593,7 +821,7 @@
         },
         {
           "id": "i-recording-of-evoked",
-          "text": "Recording of evoked potentials, which volatile agents blunt"
+          "text": "Recording of evoked potentials, electrical tests of the spinal cord during spine surgery, which volatile agents blunt"
         }
       ]
     },
@@ -623,19 +851,37 @@
               "bold": true
             },
             {
-              "text": "), less in the old and with an opioid"
+              "text": "), less in the old and with an opioid. For 60 kg, 6 mg/kg/h of 1% propofol is 36 mL an hour"
             }
           ]
         },
         {
           "id": "i-use-an-anti",
-          "text": "Use an anti-syphon valve on each drug line and a one-way valve on the fluid line"
-        },
-        {
-          "id": "i-keep-the-cannula",
           "text": [
             {
-              "text": "Keep the cannula "
+              "text": "Use an "
+            },
+            {
+              "text": "anti-syphon valve",
+              "bold": true
+            },
+            {
+              "text": " on each drug line, so that the syringe cannot empty itself by gravity, and a "
+            },
+            {
+              "text": "one-way valve",
+              "bold": true
+            },
+            {
+              "text": " on the fluid line, so that propofol cannot run back up the drip and arrive later in a rush"
+            }
+          ]
+        },
+        {
+          "id": "i-join-the-drug",
+          "text": [
+            {
+              "text": "Join the drug line as close to the cannula as you can, and keep the cannula "
             },
             {
               "text": "in sight",
@@ -661,9 +907,37 @@
               "bold": true
             },
             {
-              "text": " monitor"
+              "text": " monitor: a forehead sensor that turns brain waves into a number. Aim for 40 to 60"
             }
           ]
+        },
+        {
+          "id": "i-before-you-disconnect",
+          "text": [
+            {
+              "text": "Before you disconnect, "
+            },
+            {
+              "text": "flush the cannula and its dead space",
+              "bold": true
+            },
+            {
+              "text": ". Remifentanil or propofol left there can stop the patient breathing when the next injection is given in the ward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-iv-tivaend",
+      "content": [
+        {
+          "text": "Waking from TIVA.",
+          "bold": true
+        },
+        {
+          "text": " Give longer-acting pain relief 20 to 30 minutes before the end, because remifentanil leaves none. Lower the propofol as the wound is closed and stop it with the last stitches. After two or three hours the propofol level halves in roughly a quarter of an hour, and most fit patients wake within about that time. If a relaxant was used, prove its recovery first: a patient who is waking and weak has nobody to tell."
         }
       ]
     },
@@ -676,7 +950,7 @@
           "bold": true
         },
         {
-          "text": " uses a pump that knows a pharmacokinetic model. You set the target level; it works out the rate. The Marsh model uses weight; Schnider uses age, height and lean mass as well; Eleveld covers children to the old and obese. Give each model the type of target it was built for, plasma or effect site, and never swap models in the middle of a case."
+          "text": " uses a pump that knows a pharmacokinetic model, the mathematics of how the drug spreads and leaves. You set the target level; it works out the rate. The Marsh model uses weight; Schnider uses age, height and lean mass as well; Eleveld covers children to the old and obese. Give each model the type of target it was built for, plasma or effect site (the brain), and never swap models in the middle of a case."
         }
       ],
       "segments": [
@@ -711,14 +985,14 @@
           "bold": true
         },
         {
-          "text": " is rare and often fatal: acidosis, a failing heart, muscle breakdown, high potassium, high triglycerides, and an ECG with coved ST elevation. The risk climbs above "
+          "text": " is rare and often fatal: acidosis, a failing heart, muscle breakdown, high potassium, high triglycerides, and an ECG with coved ST elevation. Propofol appears to block the cell's use of fat for energy, so heart and muscle starve. The risk climbs above "
         },
         {
           "text": "4 mg/kg/h for more than 48 hours",
           "bold": true
         },
         {
-          "text": ", in children and in patients on catecholamines or steroids. Stop propofol at the first unexplained acidosis."
+          "text": ", in children and in patients on catecholamines or steroids. In long sedation follow lactate, creatine kinase and triglycerides. Stop propofol at the first unexplained acidosis."
         }
       ]
     },
@@ -726,6 +1000,19 @@
       "type": "question",
       "id": "b-q-iv-tivaq",
       "questionId": "q-iv-tivaq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-iv-prisor",
+      "content": [
+        {
+          "text": "Why is 6 to 12 mg/kg/h right in theatre when 4 is a limit in intensive care?",
+          "bold": true
+        },
+        {
+          "text": " The danger is dose multiplied by time. A few hours at a high rate is not the same as days."
+        }
+      ]
     },
     {
       "type": "question",
@@ -758,7 +1045,7 @@
         },
         {
           "id": "p-propofol-1-5",
-          "text": "Propofol 1.5 to 2.5 mg/kg, ketamine 1 to 2, etomidate 0.2 to 0.3, thiopentone 3 to 5. Halve in the old and the shocked."
+          "text": "Propofol 1.5 to 2.5 mg/kg, ketamine 1 to 2, etomidate 0.2 to 0.3, thiopentone 3 to 5. Halve in the old and the shocked, and wait before you give more."
         },
         {
           "id": "p-ketamine-supports-pressure",
@@ -773,8 +1060,12 @@
           "text": "Thiopentone: never in acute porphyria. In an artery, leave the needle in."
         },
         {
+          "id": "p-sedation-if-the",
+          "text": "Sedation: if the patient does not answer, it is an anaesthetic."
+        },
+        {
           "id": "p-tiva-cannula-in",
-          "text": "TIVA: cannula in sight, processed EEG when paralysed."
+          "text": "TIVA: cannula in sight, valves on the lines, processed EEG when paralysed, flush at the end."
         },
         {
           "id": "p-propofol-above-4",
@@ -1262,6 +1553,13 @@
       "front": "Threshold for propofol infusion syndrome?",
       "back": "More than 4 mg/kg/h for more than 48 hours.",
       "sourceBlockId": "b-iv-pris",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-do-you",
+      "front": "How do you prevent the sting of propofol?",
+      "back": "A large vein, and lignocaine 0.5 mg/kg under a forearm tourniquet for 30 to 120 seconds before it.",
+      "sourceBlockId": "b-iv-give",
       "kind": "manual"
     }
   ]

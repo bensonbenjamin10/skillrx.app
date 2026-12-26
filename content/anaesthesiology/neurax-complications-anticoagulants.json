@@ -6,23 +6,23 @@
     "title": "Complications of spinal and epidural block, and timing with blood thinners",
     "chapter": 45,
     "order": 2,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 23
+        "minutes": 35
       },
       {
         "segment": "practice",
-        "minutes": 20
+        "minutes": 30
       },
       {
         "segment": "pg",
-        "minutes": 22
+        "minutes": 33
       },
       {
         "segment": "mbbs",
-        "minutes": 16
+        "minutes": 24
       }
     ],
     "aliases": [
@@ -48,8 +48,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T01:35:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-nc-legs",
@@ -62,6 +61,41 @@
       "level": 1,
       "text": "Who should not have the needle",
       "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-nc-start",
+      "content": "Serious harm from a spinal or an epidural is rare, but it is found by the resident on the ward, often at night. This note covers the three questions you will be asked. May this patient have the block today? When may the epidural catheter come out? And is this weak leg, fever or headache an emergency? After reading it you should be able to answer each one, and know when an MRI cannot wait until morning."
+    },
+    {
+      "type": "text",
+      "id": "b-nc-contrawhy",
+      "content": [
+        {
+          "text": "Most reasons to say no follow from one of three dangers. The needle can carry "
+        },
+        {
+          "text": "germs",
+          "bold": true
+        },
+        {
+          "text": " inwards. It can make a vessel "
+        },
+        {
+          "text": "bleed",
+          "bold": true
+        },
+        {
+          "text": " into a space with no room to spare. And the block opens the vessels, which is dangerous in a patient who cannot answer with "
+        },
+        {
+          "text": "more output from the heart",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
     },
     {
       "type": "table",
@@ -77,56 +111,56 @@
           "id": "r-the-patient-says",
           "cells": [
             "The patient says no",
-            "Stop"
+            "Stop. Explain, and offer another way"
           ]
         },
         {
           "id": "r-infection-of-the",
           "cells": [
             "Infection of the skin at the site",
-            "Stop"
+            "Stop: the needle would carry it inwards"
           ]
         },
         {
           "id": "r-raised-intracranial-pressure",
           "cells": [
             "Raised intracranial pressure from a mass",
-            "Stop: the brain can herniate"
+            "Stop: when fluid leaks out below, the brain can be pushed down through the skull base (herniation)"
           ]
         },
         {
           "id": "r-shock-not-yet",
           "cells": [
             "Shock not yet corrected",
-            "Resuscitate; general anaesthesia"
+            "Resuscitate, and give a general anaesthetic: a spinal takes away the tight vessels that keep the patient alive"
           ]
         },
         {
           "id": "r-clotting-disorder-or",
           "cells": [
-            "Clotting disorder or blood thinner inside its window",
+            "Clotting disorder, or a blood thinner inside its waiting time",
             "Stop, or wait (tables below)"
           ]
         },
         {
           "id": "r-severe-aortic-stenosis",
           "cells": [
-            "Severe aortic stenosis or other fixed output",
-            "No single-shot spinal. A slow, titrated block only in expert hands"
+            "Severe aortic stenosis or another fixed output",
+            "No single-shot spinal, because the heart cannot pump more when the pressure falls. A slow, titrated block only in expert hands"
           ]
         },
         {
           "id": "r-treated-sepsis-fever",
           "cells": [
             "Treated sepsis, fever",
-            "Weigh it; give antibiotics first"
+            "Weigh the gain against the risk; give antibiotics first"
           ]
         },
         {
           "id": "r-old-stable-nerve",
           "cells": [
             "Old, stable nerve disease, multiple sclerosis",
-            "Not a bar. Examine, record, and discuss"
+            "Not a bar. Examine and record the weakness before the block, and discuss it, so that an old sign is not blamed on the needle"
           ]
         }
       ]
@@ -136,14 +170,66 @@
       "id": "b-nc-plate",
       "content": [
         {
-          "text": "There is no magic platelet number. In obstetrics a stable count of "
+          "text": "There is no magic platelet number.",
+          "bold": true
+        },
+        {
+          "text": " In obstetrics a stable count of "
         },
         {
           "text": "70,000 or more",
           "bold": true
         },
         {
-          "text": " with no bleeding is accepted. Outside it many use 80,000 to 100,000 for an epidural. A falling count matters more than a single one, and a spinal with a fine needle is safer than an epidural with a catheter."
+          "text": " with no bleeding is accepted. Outside it many use 80,000 to 100,000 for an epidural. A falling count matters more than a single one, because it may be lower still by the time the catheter comes out. A spinal with a fine needle is safer than an epidural with a wide needle and a catheter."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nc-ask-lead",
+      "content": [
+        {
+          "text": "Five questions before every block:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nc-ask",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-do-you-bleed",
+          "text": "Do you bleed or bruise easily, after a tooth for example? Has anyone in the family a bleeding disease?"
+        },
+        {
+          "id": "i-which-tablets-and",
+          "text": [
+            {
+              "text": "Which tablets and injections do you take? "
+            },
+            {
+              "text": "When was the last dose",
+              "bold": true
+            },
+            {
+              "text": ", to the hour? Look at the drug chart too"
+            }
+          ]
+        },
+        {
+          "id": "i-have-you-had",
+          "text": "Have you had weakness, numbness or a back operation?"
+        },
+        {
+          "id": "i-any-fever-or",
+          "text": "Any fever or infection now?"
+        },
+        {
+          "id": "i-has-a-spinal",
+          "text": "Has a spinal ever caused you trouble?"
         }
       ]
     },
@@ -159,14 +245,27 @@
       "id": "b-nc-why",
       "content": [
         {
-          "text": "The epidural space is full of veins, and a clot there squeezes the cord inside a bony tube. Haematoma is rare: fewer than 1 in 150,000 epidurals and 1 in 220,000 spinals in old figures from patients without blood thinners, but far commoner with enoxaparin twice daily or in old women having hip and knee surgery. "
+          "text": "The epidural space is full of thin-walled veins, and a clot there squeezes the cord inside a bony tube. Haematoma is rare: fewer than 1 in 150,000 epidurals and 1 in 220,000 spinals in old figures from patients without blood thinners. It is far commoner with enoxaparin twice daily, or in old women having hip and knee surgery. "
         },
         {
           "text": "Pulling the catheter is as dangerous as putting it in",
           "bold": true
         },
         {
-          "text": ", so the same clock runs for both."
+          "text": ", because the catheter tears the same veins and may pull a plug off. So the same clock runs for both."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nc-clocks",
+      "content": [
+        {
+          "text": "Two clocks run.",
+          "bold": true
+        },
+        {
+          "text": " The first is from the last dose to the needle: long enough for most of the drug to have gone. The second is from the needle, or from the catheter coming out, to the next dose: long enough for a firm clot to have formed over the hole. Find the drug in the table, and write both times on the chart."
         }
       ]
     },
@@ -219,7 +318,7 @@
           "id": "r-heparin-iv",
           "cells": [
             "Heparin IV",
-            "4 to 6 hours and normal aPTT",
+            "4 to 6 hours and a normal clotting time (aPTT)",
             "1 hour"
           ]
         },
@@ -253,7 +352,7 @@
           "id": "r-rivaroxaban-low-dose",
           "cells": [
             "Rivaroxaban, low dose (10 mg once a day)",
-            "24 hours; 30 if clearance is under 30",
+            "24 hours; 30 if creatinine clearance is under 30 mL/min",
             "6 hours"
           ]
         },
@@ -285,7 +384,7 @@
           "id": "r-warfarin",
           "cells": [
             "Warfarin",
-            "5 days and a normal INR. Catheter out at INR under 1.5",
+            "5 days and a normal INR (the clotting test for warfarin). Catheter out at INR under 1.5",
             "Same day"
           ]
         },
@@ -320,7 +419,11 @@
       "id": "b-nc-words",
       "content": [
         {
-          "text": "Old vs new. ASRA 2025 speaks of "
+          "text": "Old words and new.",
+          "bold": true
+        },
+        {
+          "text": " ASRA is the American regional anaesthesia society that keeps this table, and its 2025 edition speaks of "
         },
         {
           "text": "low dose and high dose",
@@ -345,7 +448,77 @@
           "bold": true
         },
         {
-          "text": " Two clocks run: from the last dose to the needle, and from the needle or catheter removal to the next dose. If surgery means full-dose anticoagulation, choose a single spinal and no catheter. If the tap was bloody, delay the first enoxaparin dose to 24 hours and tell the surgeon. If someone gives a DOAC by mistake with the catheter in, leave the catheter, wait the full time in the table, and check the legs every hour. After removal, go on checking power for 24 hours, or 48 if warfarin is on board."
+          "text": " If surgery means full-dose anticoagulation, choose a single spinal and no catheter. If the tap was bloody, delay the first enoxaparin dose to 24 hours and tell the surgeon. If someone gives a DOAC (a direct oral blood thinner such as apixaban) by mistake with the catheter in, leave the catheter, wait the full time in the table, and check the legs every hour. After removal, go on checking power for 24 hours, or 48 if warfarin is on board."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nc-pull-lead",
+      "content": [
+        {
+          "text": "Taking an epidural catheter out:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nc-pull",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-check-the-time",
+          "text": "Check the time of the last blood thinner, the platelet count and, on warfarin, the INR. Test the power of both legs, so that you know the starting point"
+        },
+        {
+          "id": "i-curl-the-patient",
+          "text": [
+            {
+              "text": "Curl the patient up "
+            },
+            {
+              "text": "on the side",
+              "bold": true
+            },
+            {
+              "text": ": the bones open and let go of the catheter, and it needs less force than when sitting"
+            }
+          ]
+        },
+        {
+          "id": "i-pull-slowly-and",
+          "text": [
+            {
+              "text": "Pull slowly and steadily. If it sticks, "
+            },
+            {
+              "text": "stop",
+              "bold": true
+            },
+            {
+              "text": ". Change the position and try again; force can break it"
+            }
+          ]
+        },
+        {
+          "id": "i-look-at-the",
+          "text": [
+            {
+              "text": "Look at the tip: it must be "
+            },
+            {
+              "text": "complete",
+              "bold": true
+            },
+            {
+              "text": ". Look at the skin for redness or pus, and cover it"
+            }
+          ]
+        },
+        {
+          "id": "i-write-the-time",
+          "text": "Write the time on the drug chart, with the earliest time for the next dose. Ask for leg checks for 24 hours"
         }
       ]
     },
@@ -359,21 +532,142 @@
       "id": "h-nc-cord",
       "level": 1,
       "text": "The legs that will not move",
-      "minutes": 5
+      "minutes": 6
     },
     {
       "type": "text",
       "id": "b-nc-haem",
       "content": [
         {
-          "text": "Dilute epidural solutions leave the legs moving. So "
+          "text": "A weak epidural solution blocks the thin pain fibres and leaves the legs moving. So "
         },
         {
           "text": "new or increasing leg weakness is a haematoma until an MRI says otherwise",
           "bold": true
         },
         {
-          "text": ", even with no back pain. Pain is absent in many. Decompression works best within 8 hours of the first weakness, and hopes fall fast after 12."
+          "text": ", even with no back pain. Pain is absent in many. The cord dies when it is short of blood, and this is measured in hours: decompression works best within 8 hours of the first weakness, and hopes fall fast after 12."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-nc-img-haem",
+      "kind": "scan",
+      "asset": {
+        "sha256": "79ea4eee19c1691a972b0df81b1e227b9cdb3fdbf8595862f5a66b4dea71ec92",
+        "width": 750,
+        "height": 615
+      },
+      "alt": "Sagittal MRI of the thoracic spine. Four red arrows point to a lens-shaped collection behind the spinal cord between T3 and T6, pressing the cord forward.",
+      "caption": [
+        {
+          "text": "An epidural haematoma after an epidural catheter was taken out.",
+          "bold": true
+        },
+        {
+          "text": " The arrows mark a long collection behind the cord from T3 to T6. Look at the dark cord in front of it: it has been pushed forward and narrowed. The clot is several levels above where the legs are served, so scan the "
+        },
+        {
+          "text": "whole",
+          "bold": true
+        },
+        {
+          "text": " spine and not only the level of the needle."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "MRI: thoracic epidural haematoma after an epidural catheter",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12353422/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Cureus 2025;17(7):e88030, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-nc-legtest-lead",
+      "content": [
+        {
+          "text": "How to test the legs at the bedside (the modified Bromage score):",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nc-legtest",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-lift-your-straight",
+          "text": [
+            {
+              "text": "\"Lift your straight leg off the bed.\" Can do it: "
+            },
+            {
+              "text": "score 0",
+              "bold": true
+            },
+            {
+              "text": ", no motor block"
+            }
+          ]
+        },
+        {
+          "id": "i-cannot-lift-it",
+          "text": [
+            {
+              "text": "Cannot lift it, but can bend the knee: "
+            },
+            {
+              "text": "score 1",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-cannot-bend-the",
+          "text": [
+            {
+              "text": "Cannot bend the knee, but can move the foot: "
+            },
+            {
+              "text": "score 2",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-cannot-move-the",
+          "text": [
+            {
+              "text": "Cannot move the foot: "
+            },
+            {
+              "text": "score 3",
+              "bold": true
+            },
+            {
+              "text": ", a complete block"
+            }
+          ]
+        },
+        {
+          "id": "i-do-both-sides",
+          "text": [
+            {
+              "text": "Do both sides and write the numbers with the time. A score that "
+            },
+            {
+              "text": "rises",
+              "bold": true
+            },
+            {
+              "text": " on the same infusion is the alarm, whatever the number"
+            }
+          ]
         }
       ]
     },
@@ -419,7 +713,7 @@
       "rowHeaders": true,
       "columns": [
         "Cause",
-        "When",
+        "When it appears",
         "Clue"
       ],
       "rows": [
@@ -428,7 +722,7 @@
           "cells": [
             "Haematoma",
             "Hours to 2 days",
-            "Weakness first; blood thinner"
+            "Weakness comes first, in a patient on a blood thinner"
           ]
         },
         {
@@ -436,7 +730,7 @@
           "cells": [
             "Abscess",
             "Days to weeks",
-            "Fever, back pain, then weakness; high CRP. Staphylococcus"
+            "Fever and back pain come first, weakness later; the inflammation marker CRP is high. The germ is usually Staphylococcus"
           ]
         },
         {
@@ -444,7 +738,7 @@
           "cells": [
             "Meningitis",
             "1 to 3 days",
-            "Headache, stiff neck, fever. Often mouth bacteria from an operator without a mask"
+            "Headache, stiff neck and fever. Often caused by mouth bacteria from an operator without a mask"
           ]
         },
         {
@@ -452,7 +746,7 @@
           "cells": [
             "Cord stroke (anterior spinal artery)",
             "At once, often after a long low pressure",
-            "Weak and painless; touch and position sense spared"
+            "Weak legs without pain, and touch and position sense are spared, because the back of the cord has its own arteries"
           ]
         },
         {
@@ -460,7 +754,7 @@
           "cells": [
             "Direct nerve injury",
             "At once",
-            "Pain on injection, one root, usually improves over months"
+            "Pain on injection, loss in the area of one root, and it usually improves over months"
           ]
         }
       ]
@@ -478,6 +772,34 @@
           "bold": true
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-nc-img-absc",
+      "kind": "scan",
+      "asset": {
+        "sha256": "a3e3cbd12cd51abc0bc4521f27c78b1f69542fdabac3140d7f422b67ffc5a043",
+        "width": 750,
+        "height": 890
+      },
+      "alt": "Sagittal T2 MRI of the lumbar spine. A red arrow points to a bright collection behind the dural sac that extends over several lumbar levels.",
+      "caption": [
+        {
+          "text": "An epidural abscess in the lumbar spine.",
+          "bold": true
+        },
+        {
+          "text": " The arrow points to pus lying behind the sac of spinal fluid, over several levels (L1 to L4). The space has no barriers, so infection runs up and down it. It followed an epidural catheter in a healthy young man, so do not wait for diabetes or a weak immune system before you think of it."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "MRI: lumbar epidural abscess",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11669180/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Cureus 2024;16(11):e74397, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "question",
@@ -514,7 +836,11 @@
       "id": "b-nc-pdph",
       "content": [
         {
-          "text": "A hole in the dura leaks fluid, the brain sags and pulls on pain nerves. The headache starts within 5 days, most often in "
+          "text": "Post-dural puncture headache (PDPH).",
+          "bold": true
+        },
+        {
+          "text": " The brain floats in fluid. A hole in the dura lets the fluid leak out, the brain sags when the patient sits up, and it pulls on membranes and vessels that feel pain. The headache starts within 5 days, most often in "
         },
         {
           "text": "1 to 3 days",
@@ -528,7 +854,79 @@
           "bold": true
         },
         {
-          "text": ". There may be neck stiffness, ringing ears or double vision from the sixth nerve. After a 16 to 18 gauge epidural needle more than half of young women get it; after a 25 to 27 gauge pencil-point spinal, about 1 in 100 or fewer."
+          "text": ". There may be neck stiffness, ringing ears, or double vision, because the sagging brain stretches the sixth nerve, which moves the eye outwards. After a 16 to 18 gauge epidural needle more than half of young women get it; after a 25 to 27 gauge pencil-point spinal, about 1 in 100 or fewer."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-nc-img-brain",
+      "kind": "scan",
+      "asset": {
+        "sha256": "6a8934dd0a80c8cedbea56dc6ad3c22b8c0985139087c6791a182d0e05501c96",
+        "width": 750,
+        "height": 1327
+      },
+      "alt": "Six brain MRI panels in pairs: before on the left, after repeated lumbar punctures on the right. On the right: thin fluid collections over both hemispheres, a brain stem that has sunk with low cerebellar tonsils, and brightly enhancing membranes.",
+      "caption": [
+        {
+          "text": "What a leak does to the brain.",
+          "bold": true
+        },
+        {
+          "text": " The left column is the same patient ten days earlier. In the right column fluid has collected over both hemispheres (B, open arrows), the brain has sunk so that the cerebellar tonsils sit lower (D, solid arrow), and the membranes light up with contrast (F). This is why the headache comes on sitting up, and why a headache that changes needs a scan."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "MRI before and after a spinal fluid leak: sagging brain",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12456975/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Cureus 2025;17(8):e90906, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-nc-pdphask-lead",
+      "content": [
+        {
+          "text": "See the patient at the bedside, not over the phone:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nc-pdphask",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ask-when-did",
+          "text": "Ask: when did it start, what makes it better, and is it like your usual headache? Ask the patient to lie flat for ten minutes, and see whether it eases"
+        },
+        {
+          "id": "i-look-for-fever",
+          "text": "Look for fever, a stiff neck, drowsiness, weak limbs, abnormal eye movements, and swelling or tenderness of the back"
+        },
+        {
+          "id": "i-after-birth-measure",
+          "text": [
+            {
+              "text": "After birth measure the "
+            },
+            {
+              "text": "blood pressure",
+              "bold": true
+            },
+            {
+              "text": ", and test the urine for protein: pre-eclampsia can start after delivery"
+            }
+          ]
+        },
+        {
+          "id": "i-read-the-anaesthetic",
+          "text": "Read the anaesthetic chart: which needle, how many tries, was there a dural tap?"
         }
       ]
     },
@@ -552,12 +950,12 @@
           "text": "Explain it, and see the patient every day. Bed rest does not cure it, but let the patient lie down when it hurts"
         },
         {
-          "id": "i-drink-normally-extra",
-          "text": "Drink normally; extra fluid does nothing"
+          "id": "i-let-the-patient",
+          "text": "Let the patient drink normally; extra fluid does nothing"
         },
         {
-          "id": "i-paracetamol-and-an",
-          "text": "Paracetamol and an NSAID, a short course of opioid if needed"
+          "id": "i-give-paracetamol-and",
+          "text": "Give paracetamol and an NSAID, and a short course of opioid if needed"
         },
         {
           "id": "i-caffeine-by-mouth",
@@ -571,9 +969,22 @@
               "bold": true
             },
             {
-              "text": " when it stops the patient from living normally: 15 to 20 mL of the patient's own blood, drawn sterile, given slowly at the level of the hole or one space below; stop if the back hurts. Never more than 30 mL. It helps most patients, but complete cure ranged from 33 to 91% in studies, and some need a second. A second is more likely if the first is given within 48 hours, but severe pain need not wait. Not with fever or inside a blood thinner window"
+              "text": " when it stops the patient from living normally: 15 to 20 mL of the patient's own blood, drawn sterile, given slowly at the level of the hole or one space below; stop if the back hurts. Never more than 30 mL. It helps most patients, but complete cure ranged from 33 to 91% in studies, and some need a second. A second is more likely if the first is given within 48 hours, but severe pain need not wait. Not with fever or inside a blood thinner's waiting time"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nc-patch",
+      "content": [
+        {
+          "text": "Why and how a patch works.",
+          "bold": true
+        },
+        {
+          "text": " The blood presses on the sac, which lifts the brain at once, and then the clot seals the hole. It needs two people who are both scrubbed. One finds the epidural space as usual. Only then does the other take blood from a cleaned arm vein, so that it does not clot in the syringe. The patient may feel fullness in the back. Let them rest afterwards, ask them not to lift or strain for some days, and give the same emergency number: fever, weak legs, or a headache that returns."
         }
       ]
     },
@@ -582,14 +993,18 @@
       "id": "b-nc-redflag",
       "content": [
         {
-          "text": "Not every headache after a spinal is from the spinal. A headache that "
+          "text": "Not every headache after a spinal is from the spinal.",
+          "bold": true
+        },
+        {
+          "text": " A headache that "
         },
         {
           "text": "changes from postural to constant",
           "bold": true
         },
         {
-          "text": ", or comes with drowsiness, a fit, fever, or a focal sign, needs a scan. So does one that starts more than 5 days after the block. Think of subdural haematoma, venous sinus thrombosis, meningitis and, after birth, pre-eclampsia."
+          "text": ", or comes with drowsiness, a fit, fever, or a focal sign (weakness or numbness of one part), needs a scan. So does one that starts more than 5 days after the block. Think of subdural haematoma, clotting in the veins of the brain, meningitis and, after birth, pre-eclampsia."
         }
       ]
     },
@@ -1059,6 +1474,13 @@
       "front": "Headache after a spinal that becomes constant: next step?",
       "back": "Scan for subdural haematoma or venous thrombosis.",
       "sourceBlockId": "b-nc-redflag",
+      "kind": "manual"
+    },
+    {
+      "id": "c-modified-bromage-score",
+      "front": "Modified Bromage score of a leg that bends at the knee but cannot be lifted straight?",
+      "back": "1.",
+      "sourceBlockId": "b-nc-legtest",
       "kind": "manual"
     }
   ]

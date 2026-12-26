@@ -1,10 +1,20 @@
 # Media plan: Brain blood flow, skull pressure and what our drugs do to them (Morgan & Mikhail 7e, chapter 26)
 
-- `h-nb-flow`: none. A pressure and volume curve would help later.
+- `h-nb-flow`: three pictures. The Monro-Kellie columns with the pressure curve, a CT of a growing extradural haematoma, and the autoregulation curve for normal and hypertensive people.
 - `h-nb-drugs`: none. Drug effects and evoked potentials are tables.
 - `h-nb-treat`: none. The steps are a list and an algorithm.
 
-No picture was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+| --- | --- | --- | --- | --- |
+| monro-kellie-pressure-curve | https://pmc-oa-opendata.s3.amazonaws.com/PMC8946972.1/diagnostics-12-00767-g001.jpg | Monro-Kellie doctrine with the pressure curve (Figure 1) | Diagram: Diagnostics (Basel) 2022;12(3):767, CC BY 4.0, via PMC | 7e2f9aa6ef8e1c7fac7f3c75747c6827ea7c7ab6f27beff66fc105c2375fe460 |
+| extradural-haematoma-enlarging-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC11064596.1/gr1.jpg | CT of a large acute extradural haematoma that enlarges (Figure 1) | Scan: Int J Surg Case Rep 2024;118:109704, CC BY 4.0, via PMC | 35fca7c2d461a8c0469f1b85f10872aafa9e78a607827578bb91e035849130ed |
+| cerebral-autoregulation-hypertension-curve | https://pmc-oa-opendata.s3.amazonaws.com/PMC13863311.1/cureus-0018-00000119547-i01.webp | Autoregulation in normal and hypertensive brains (Figure 1) | Diagram: Cureus 2026;18:e119547, CC BY 4.0, via PMC | ffecaa68235001c09d48b914bcb6eaff809a69f2634a911d8c33599c7d58fef5 |
+
+## Drawings wanted
+
+- After `nb-evd`: skull pressure wave, normal (P1 above P2 above P3) beside low compliance (P2 above P1). Labels: P1, P2, P3, time, mmHg.
 
 ## Coverage map
 
@@ -14,9 +24,16 @@ No picture was placed.
 - Craniotomy, head injury on arrival -> the brain and spine surgery note
 - Brain oxygen and microdialysis monitoring -> left out: too special for this note
 - Active lesson -> left out: the algorithm carries the decision
+- Added 26 Dec 2026: introduction, reasons for each cut-off, worked perfusion pressure and mannitol volume, early and late signs, ventricular drain in transport, skull pressure wave, question on lost reserve -> `h-nb-flow`, `h-nb-treat`
 
 ## Verify
 
+- Second writing pass, 26 Dec 2026 (depth and pictures; not yet reviewed):
+  - Confirmed: P2 above P1 means lost compliance (PMC11604689, 2024; PMC11341783, 2024).
+  - Confirmed: mannitol crystals in the cold, inspect before use (US label, Osmitrol). The 150 mL example is arithmetic: 0.5 g/kg, 60 kg, 20%.
+  - Standard teaching, no open source read: closing the ventricular drain before the patient is moved, zero at the ear canal afterwards.
+  - Figure 1 of PMC8342764 was rejected as an autoregulation curve: it labels the upper limit "max vasodilation", which is wrong.
+  - No dose, limit or answer key was changed.
 - Review, 26 Dec 2026 (second agent, not the writer).
 - Confirmed: skull pressure over 22, perfusion 60 to 70, pressure limits by age (Brain Trauma Foundation fourth edition, quoted in PMC13860413 and PMC13763588; the 2026 Foundation guideline is for penetrating injury only); SIBICC 22 and 60, drain in tier one, not recommended: furosemide, routine steroid, mannitol drip, cooling below 35 (PMC6863785); sodium 155 and osmolality 320 for both agents (PMC13763588); carbon dioxide 35 to 38, then 32 to 35 (PMC13562141); mannitol 0.25 to 1 g/kg over 15 minutes, 3% saline, propofol first (SNACC cognitive aids 2018).
 - Corrected: sodium limit was "155 to 160"; bridge carbon dioxide "30 to 35".

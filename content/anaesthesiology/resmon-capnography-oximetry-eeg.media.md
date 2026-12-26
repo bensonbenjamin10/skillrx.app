@@ -1,11 +1,23 @@
 # Media plan: Capnography, oximetry, brain and other monitors (Morgan & Mikhail 7e, chapter 6)
 
-- `h-rm-co2`: none. Trace shapes are a table. An own drawing of a normal and four abnormal capnograms would help.
-- `h-rm-spo2`: none. What fools the oximeter is a table.
-- `h-rm-brain`: none. Evoked potentials are a table.
+- `h-rm-co2`: normal capnogram (`b-rm-capnpic`), two sets of abnormal ones (`b-rm-cap1pic`, `b-rm-cap2pic`).
+- `h-rm-spo2`: light absorption (`b-rm-oxipic`).
+- `h-rm-brain`: EEG and burst suppression (`b-rm-burstpic`).
 - `h-rm-rest`: none. The desaturation search is an algorithm.
 
-No picture was imported: none was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+|---|---|---|---|---|
+| capnogram-normal-phases-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC5827051.1/emerg-6-e5-g001.jpg | A normal capnogram with its phases (Figure 1) | Diagram: Emerg (Tehran) 2018;6(1):e5, CC BY 4.0, via PMC | 0ef9505f6de80a442c14fc3a914591b0767d214b08c7e90265d571898b7f65ae |
+| capnogram-abnormal-water-shark-fin-dislodged | https://pmc-oa-opendata.s3.amazonaws.com/PMC11024230.1/fped-12-1396846-g001.jpg | Capnograms: normal, water, raised resistance, tube out (Figure 1) | Traces: Front Pediatr 2024;12:1396846, CC BY 4.0, via PMC | ee38ca50b1e8946c9297f98f218f0225e50f368395593549382b065969c02a24 |
+| capnogram-rebreathing-notch-ventilation | https://pmc-oa-opendata.s3.amazonaws.com/PMC11024230.1/fped-12-1396846-g002.jpg | Capnograms: rebreathing, own breaths, over- and under-ventilation (Figure 2) | Traces: Front Pediatr 2024;12:1396846, CC BY 4.0, via PMC | fa95399c0ab8527ca0d1d701ee549a2500fef76630cce6f5e22cf9ba34320097 |
+| pulse-oximeter-absorption-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC13298035.1/diagnostics-16-01812-g001.jpg | How a pulse oximeter separates arterial blood and its two colours (Figure 1) | Diagram: Diagnostics 2026;16(12):1812, reproduced there from J Biomed Opt 2024, via PMC | bfe16c6ffd56d5eec84578deea897b6115a14b550fdce3010f48c1e32afba1c3 |
+| eeg-propofol-burst-suppression | https://pmc-oa-opendata.s3.amazonaws.com/PMC8222661.1/fpsyg-12-673529-g001.jpg | EEG as propofol deepens: awake, asleep, burst suppression (Figure 1) | EEG: Front Psychol 2021;12:673529, CC BY 4.0, via PMC | 73989621063fa2e8c7cca2e81500c95bbfeb5c47f9bdd40ada67d7e13518d5ca |
+
+## Drawings wanted
+
+- A sudden fall in end-tidal carbon dioxide (embolism, cardiac arrest) on a slow trend, beside a slow rise (malignant hyperthermia), after `b-rm-shapes`.
 
 ## Coverage map
 
@@ -15,6 +27,7 @@ No picture was imported: none was placed.
 - Temperature, relaxant monitor, urine, desaturation -> `h-rm-rest`
 - Twitch patterns -> neuromuscular blocking notes
 - Temperature control -> hypothermia note
+- Added: introduction, what a normal wave proves, first action for each shape, why each monitor misleads, purpose of temperature and twitch monitoring
 
 ## Verify
 
@@ -27,3 +40,8 @@ No picture was imported: none was placed.
   - Volatile limits for evoked potentials: confirmed. Neurophysiological monitoring during surgery on the central nervous system, 2015, PMC13524422: 0.5 MAC for motor, up to 0.8 MAC for sensory signals. Low-dose volatile still weakens motor signals (2025, PMC12326568).
   - Neurophysiology society reference: confirmed. Macdonald, Intraoperative motor evoked potential monitoring: a position statement by the American Society of Neurophysiological Monitoring, Clin Neurophysiol 2013, PMID 24055297.
   - Ketamine 0.5 mg/kg raises the index: confirmed. Effect of ketamine on the bispectral index during propofol and remifentanil, 2025, PMC12063679: over 60 at 4.4 min after about 0.57 mg/kg, peak at 16 min.
+- Depth and pictures pass, 26 Dec 2026 (writer; waits for its reviewer):
+  - Confirmed: the eye fails to see fade above a ratio of 0.4 (PMC13124264).
+  - Confirmed: cold causes coagulopathy, wound infection and slow waking (PMC13477116).
+  - Arithmetic: 35 to 45 mmHg is 4.7 to 6.0 kPa.
+  - No dose, limit or answer key was changed.

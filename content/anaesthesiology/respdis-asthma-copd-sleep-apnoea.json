@@ -6,23 +6,23 @@
     "title": "Anaesthesia with bad lungs: asthma, COPD, embolism and infection",
     "chapter": 24,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 36
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 31
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 34
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 25
       }
     ],
     "aliases": [
@@ -54,8 +54,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T06:30:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:30:52+05:30"
   },
   "warmup": [
     "q-rd-spasmq",
@@ -71,24 +70,94 @@
     },
     {
       "type": "text",
+      "id": "b-rd-start",
+      "content": "Every list has a patient who wheezes, smokes, snores or has a cough. This note tells you how to judge that chest the day before, how to get the patient through the anaesthetic, and what to do in the two emergencies you must know cold: the lungs that suddenly go tight, and the clot that suddenly blocks them. It also answers the commonest question on a children's list: may the child with a cold go ahead?"
+    },
+    {
+      "type": "text",
       "id": "b-rd-who",
       "content": [
         {
-          "text": "Lung trouble after surgery depends most on the operation: "
+          "text": "Lung trouble after surgery means collapse, pneumonia, or a return to the ventilator. It depends most on the operation: "
         },
         {
           "text": "upper abdomen and chest",
           "bold": true
         },
         {
-          "text": " lead. Old age, poor general state, heart failure, low albumin, COPD, smoking and sleep apnoea add to it."
+          "text": " lead, because a cut near the diaphragm hurts with every breath, so the patient breathes shallowly, does not cough, and the bases collapse. Old age, poor general state, heart failure, low albumin, chronic obstructive pulmonary disease (COPD), smoking and sleep apnoea add to it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rd-ask-lead",
+      "content": [
+        {
+          "text": "At the bedside the day before:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rd-ask",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ask-how-far",
+          "text": [
+            {
+              "text": "Ask",
+              "bold": true
+            },
+            {
+              "text": " how far the patient walks on the flat and what stops them, whether today is their best day, and about cough, sputum, wheeze at night and past stays in intensive care"
+            }
+          ]
+        },
+        {
+          "id": "i-look-at-the",
+          "text": [
+            {
+              "text": "Look",
+              "bold": true
+            },
+            {
+              "text": " at the breathing rate, the lips, the use of neck muscles, and the saturation on room air. It counts in the risk score below"
+            }
+          ]
+        },
+        {
+          "id": "i-listen-at-the",
+          "text": [
+            {
+              "text": "Listen",
+              "bold": true
+            },
+            {
+              "text": " at the bases and during a forced breath out. A breath out that takes more than about 6 seconds means narrowed airways"
+            }
+          ]
+        },
+        {
+          "id": "i-ask-the-patient",
+          "text": [
+            {
+              "text": "Ask the patient to cough.",
+              "bold": true
+            },
+            {
+              "text": " A wet, weak cough before surgery will be worse after it"
+            }
+          ]
         }
       ]
     },
     {
       "type": "table",
       "id": "b-rd-ariscat",
-      "caption": "ARISCAT score: under 26 low, 26 to 44 middle, 45 or more high risk",
+      "caption": "ARISCAT, a score for lung trouble after surgery: under 26 low, 26 to 44 middle, 45 or more high risk",
       "rowHeaders": true,
       "columns": [
         "Item",
@@ -138,9 +207,9 @@
           ]
         },
         {
-          "id": "r-emergency",
+          "id": "r-emergency-operation",
           "cells": [
-            "Emergency",
+            "Emergency operation",
             "8"
           ]
         }
@@ -158,7 +227,71 @@
           "bold": true
         },
         {
-          "text": " help everyone. Ask how far he walks and whether today is his best. Do spirometry when breathlessness has no explanation, or before lung resection. No single value forbids surgery outside the chest."
+          "text": " help everyone. Ask how far he walks and whether today is his best. Do spirometry (blowing hard into a machine that measures volume and speed) when breathlessness has no explanation, or before lung resection. No single value forbids surgery outside the chest."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rd-spiro",
+      "caption": "Reading spirometry in one look",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "FEV1 ÷ FVC",
+        "FVC",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-obstructive-gas-leaves",
+          "cells": [
+            [
+              {
+                "text": "Obstructive",
+                "bold": true
+              },
+              {
+                "text": ": gas leaves slowly"
+              }
+            ],
+            "Under 0.7",
+            "Normal, or low from trapped gas",
+            "Asthma if it improves clearly after a bronchodilator; COPD if it does not"
+          ]
+        },
+        {
+          "id": "r-restrictive-small-stiff",
+          "cells": [
+            [
+              {
+                "text": "Restrictive",
+                "bold": true
+              },
+              {
+                "text": ": small, stiff lungs"
+              }
+            ],
+            "Normal or high",
+            "Low",
+            "Lung fibrosis, scoliosis, big belly, weak muscles"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rd-spirow",
+      "content": [
+        {
+          "text": "FEV1 is the volume blown out in the first second, and FVC, the forced vital capacity, is the whole breath out. The "
+        },
+        {
+          "text": "ratio",
+          "bold": true
+        },
+        {
+          "text": " tells you the type of disease, and the FEV1 as a percentage of the predicted value tells you how bad it is."
         }
       ]
     },
@@ -193,20 +326,20 @@
           ]
         },
         {
-          "id": "i-breathing-exercises-before",
-          "text": "Breathing exercises before surgery, taught by a physiotherapist"
+          "id": "i-teach-breathing-exercises",
+          "text": "Teach breathing exercises before surgery, with a physiotherapist: ten slow deep breaths and a supported cough each hour while awake. A patient in pain cannot learn this afterwards"
         },
         {
           "id": "i-treat-infection-and",
-          "text": "Treat infection and wheeze first; carry on inhalers, on the morning too"
+          "text": "Treat infection and wheeze first. Carry on all inhalers, on the morning of surgery too"
         },
         {
-          "id": "i-regional-technique-or",
-          "text": "Regional technique or keyhole surgery where it fits"
+          "id": "i-choose-a-regional",
+          "text": "Choose a regional technique or keyhole surgery where it fits"
         },
         {
           "id": "i-after-surgery-head",
-          "text": "After surgery: head up, pain relief, walking, no routine gastric tube"
+          "text": "After surgery: head up, good pain relief, early walking, and no routine gastric tube"
         }
       ]
     },
@@ -234,10 +367,26 @@
     },
     {
       "type": "text",
+      "id": "b-rd-asthwhy",
+      "content": [
+        {
+          "text": "In asthma the airway walls are swollen and the muscle around them is ready to clamp down. A tube, a cold dry gas or a drug that releases histamine can set it off. Three things protect your patient: "
+        },
+        {
+          "text": "control before surgery, depth before the tube, and time to breathe out",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-rd-asthmap",
       "content": [
         {
-          "text": "Is it controlled? Ask about night waking, reliever use, steroid tablets, and any stay in intensive care. If he wheezes, delay planned surgery. Carry on every inhaler, and give a reliever 20 to 30 minutes before. For poor control give a short course as for a flare, "
+          "text": "Is it controlled? Ask about night waking, reliever use, steroid tablets, and any stay in intensive care. If he wheezes, delay planned surgery. Carry on every inhaler, and give a reliever such as salbutamol 20 to 30 minutes before. For poor control give a short course as for a flare, "
         },
         {
           "text": "prednisolone 40 mg a day for 5 days",
@@ -251,7 +400,7 @@
           "bold": true
         },
         {
-          "text": ", or long high-dose inhaled steroid: GINA advises "
+          "text": ", or long high-dose inhaled steroid, may have put the adrenal glands to sleep: GINA, the global asthma strategy, advises "
         },
         {
           "text": "hydrocortisone",
@@ -265,63 +414,127 @@
     {
       "type": "table",
       "id": "b-rd-choose",
-      "caption": "What to choose",
+      "caption": "What to choose in asthma, and why",
       "rowHeaders": true,
       "columns": [
         "Item",
-        "Good",
+        "Good choice",
         "Avoid"
       ],
       "rows": [
         {
-          "id": "r-induction",
+          "id": "r-induction-drug",
           "cells": [
-            "Induction",
-            "Propofol; ketamine if unstable",
-            "Thiopentone at a light depth"
+            "Induction drug",
+            "Propofol, which relaxes the airway; ketamine if the pressure is low",
+            "Thiopentone at a light depth: the tube then meets an awake airway"
           ]
         },
         {
-          "id": "r-volatile",
+          "id": "r-volatile-agent",
           "cells": [
-            "Volatile",
-            "Sevoflurane",
-            "Desflurane; isoflurane turned up fast"
+            "Volatile agent",
+            "Sevoflurane, a bronchodilator that does not irritate",
+            "Desflurane, or isoflurane turned up fast: both sting the airway"
           ]
         },
         {
           "id": "r-relaxant",
           "cells": [
             "Relaxant",
-            "Rocuronium, vecuronium",
-            "Atracurium in a big fast dose"
+            "Rocuronium or vecuronium",
+            "Atracurium in a big fast dose, which releases histamine"
           ]
         },
         {
           "id": "r-reversal",
           "cells": [
             "Reversal",
-            "Sugammadex; neostigmine with full glycopyrrolate",
-            "Neostigmine alone"
+            "Sugammadex; or neostigmine with full glycopyrrolate",
+            "Neostigmine alone, which tightens the airway"
           ]
         },
         {
-          "id": "r-pain",
+          "id": "r-pain-relief",
           "cells": [
-            "Pain",
-            "Fentanyl, paracetamol, blocks",
-            "NSAID if aspirin has set off asthma"
+            "Pain relief",
+            "Fentanyl, paracetamol, nerve blocks",
+            "An NSAID if aspirin has ever set off asthma"
           ]
         },
         {
           "id": "r-airway",
           "cells": [
             "Airway",
-            "Block or supraglottic airway if safe",
-            "Tube at a light depth"
+            "A block, or a supraglottic airway if it is safe",
+            "A tube passed at a light depth"
           ]
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-rd-asplan",
+      "content": [
+        {
+          "text": "Best plan for an asthmatic.",
+          "bold": true
+        },
+        {
+          "text": " A block or spinal keeps the airway untouched. If a tube is needed, go deep first: propofol, an opioid, full relaxation, and time. At the end, suck out and extubate deep only if the airway is easy and the stomach empty; otherwise awake, after another reliever and lignocaine 1 to 1.5 mg/kg IV. Avoid drugs that release histamine (morphine or atracurium given fast) and beta blockers."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rd-spasmsee",
+      "content": [
+        {
+          "text": "How bronchospasm looks.",
+          "bold": true
+        },
+        {
+          "text": " The bag goes stiff, or the ventilator alarms with a high peak pressure. You hear a wheeze on both sides. The carbon dioxide trace loses its flat top and slopes up like a shark fin, because gas leaves the narrowed parts late. Saturation falls last. "
+        },
+        {
+          "text": "Wheeze is not always asthma",
+          "bold": true
+        },
+        {
+          "text": ": a kinked tube, a tube touching the carina, aspiration and anaphylaxis sound the same."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-rd-capnofig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "3a41d86ba572cdd84cddb5256790a9ab6f7b976c2a9f05b30d59199ebadde9bc",
+        "width": 744,
+        "height": 475
+      },
+      "alt": "Four strips of carbon dioxide trace: square waves at the end of surgery, broken sloping waves two minutes after a drug, then waves with slanted tops at 7 and 45 minutes",
+      "caption": [
+        {
+          "text": "Top strip: normal, with a steep rise and a flat top. The three strips below come after an "
+        },
+        {
+          "text": "anaphylactic reaction",
+          "bold": true
+        },
+        {
+          "text": " to sugammadex: the rise is slow and the top slants up, the shark fin of narrowed airways. For a moment there is almost no wave, because almost no gas is leaving. In a patient like this ask at once about pressure and rash."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Capnogram before and during airway obstruction",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232776/",
+        "licence": "cc-by-4.0",
+        "credit": "Trace: BMC Anesthesiol 2025;25:341, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "text",
@@ -339,24 +552,47 @@
       "style": "number",
       "items": [
         {
-          "id": "i-100-oxygen-by",
-          "text": "100% oxygen, by hand; feel the lung. Call for help"
-        },
-        {
-          "id": "i-rule-out-tube",
+          "id": "i-take-over-by",
           "text": [
             {
-              "text": "Rule out: tube in one bronchus, blocked tube, aspiration, pneumothorax, "
+              "text": "Take over by hand",
+              "bold": true
             },
             {
-              "text": "anaphylaxis",
-              "bold": true
+              "text": " on 100% oxygen and feel how stiff the lung is. Call for help and ask the surgeon to stop"
             }
           ]
         },
         {
-          "id": "i-deepen-sevoflurane-or",
-          "text": "Deepen: sevoflurane or propofol, or ketamine 20 mg"
+          "id": "i-rule-out-the",
+          "text": [
+            {
+              "text": "Rule out the other causes",
+              "bold": true
+            },
+            {
+              "text": ": tube in one bronchus, blocked tube (pass a suction catheter), aspiration, pneumothorax, "
+            },
+            {
+              "text": "anaphylaxis",
+              "bold": true
+            },
+            {
+              "text": " (low pressure, rash)"
+            }
+          ]
+        },
+        {
+          "id": "i-deepen-raise-the",
+          "text": [
+            {
+              "text": "Deepen",
+              "bold": true
+            },
+            {
+              "text": ": raise the sevoflurane, or give propofol, or ketamine 20 mg. If no gas gets in, the vapour cannot get in either, so use the vein"
+            }
+          ]
         },
         {
           "id": "i-salbutamol-by-inhaler",
@@ -372,7 +608,7 @@
         },
         {
           "id": "i-magnesium-2-g",
-          "text": "Magnesium 2 g over 20 minutes; hydrocortisone 200 mg (works in hours)"
+          "text": "Magnesium 2 g over 20 minutes, and hydrocortisone 200 mg (it works in hours, so give it early)"
         },
         {
           "id": "i-adrenaline-10-to",
@@ -385,6 +621,38 @@
               "text": " by steps if he is getting worse"
             }
           ]
+        },
+        {
+          "id": "i-set-the-ventilator",
+          "text": [
+            {
+              "text": "Set the ventilator for a long breath out",
+              "bold": true
+            },
+            {
+              "text": ": a slow rate, and look for the flow to return to zero before the next breath"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rd-mdi",
+      "content": [
+        {
+          "text": "Puffs that reach the lung.",
+          "bold": true
+        },
+        {
+          "text": " Put a spacer into the breathing-in limb of the circuit, just before the Y-piece. Shake the inhaler and press it "
+        },
+        {
+          "text": "as a breath in begins",
+          "bold": true
+        },
+        {
+          "text": ", one puff at a time. Fired into the bend of the tube, or during the breath out, most of the drug sticks to the plastic."
         }
       ]
     },
@@ -392,19 +660,6 @@
       "type": "question",
       "id": "b-q-rd-spasmq",
       "questionId": "q-rd-spasmq"
-    },
-    {
-      "type": "text",
-      "id": "b-rd-asplan",
-      "content": [
-        {
-          "text": "Best plan for an asthmatic.",
-          "bold": true
-        },
-        {
-          "text": " A block or spinal keeps the airway untouched. If a tube is needed, go deep first: propofol, an opioid, full relaxation, and time. Suck out and extubate deep only if the airway is easy and the stomach empty; otherwise awake, after another reliever and lignocaine 1 to 1.5 mg/kg IV. Avoid drugs that release histamine (morphine or atracurium given fast) and beta blockers."
-        }
-      ]
     },
     {
       "type": "pearl",
@@ -418,7 +673,7 @@
           "bold": true
         },
         {
-          "text": " is worse than a noisy one: no air moves. A normal carbon dioxide in a tired asthmatic is a danger sign too: it should be low."
+          "text": " is worse than a noisy one: no air moves. A normal carbon dioxide in a tired asthmatic is a danger sign too. He is breathing fast, so it should be low; normal means that he is failing."
         }
       ]
     },
@@ -426,22 +681,38 @@
       "type": "heading",
       "id": "h-rd-copd",
       "level": 1,
-      "text": "COPD and trapped gas",
-      "minutes": 6
+      "text": "COPD, trapped gas and stiff lungs",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-rd-copdwhy",
+      "content": [
+        {
+          "text": "In COPD the small airways have lost the springs that held them open, so they fold shut on the way out. Gas goes in easily and comes out slowly. Almost every mistake under anaesthesia comes from forgetting that "
+        },
+        {
+          "text": "the breath out needs time",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
     },
     {
       "type": "text",
       "id": "b-rd-copdv",
       "content": [
         {
-          "text": "In COPD air leaves slowly. Give it time: "
+          "text": "Give the breath out that time: "
         },
         {
           "text": "6 to 10 breaths a minute",
           "bold": true
         },
         {
-          "text": ", tidal volume 6 to 8 mL/kg, inspiration to expiration 1 to 3 or longer, low PEEP. Accept a higher carbon dioxide if pH stays above about 7.25. Do not pull carbon dioxide down to 35 in a man who lives at 55: he will not breathe at the end."
+          "text": ", tidal volume 6 to 8 mL/kg, inspiration to expiration 1 to 3 or longer, low PEEP (the pressure left in the lung at the end of a breath). At 10 breaths a minute each breath has 6 seconds; at 20 it has only 3. Accept a higher carbon dioxide if pH stays above about 7.25. Do not pull carbon dioxide down to 35 in a man who lives at 55: his kidneys have stored bicarbonate to balance it, so his blood turns alkaline and he will not breathe at the end."
         }
       ]
     },
@@ -467,6 +738,45 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-rd-autofig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "0cfcf72977ecca7b12948e52d0d1220986e95e10a04dd0e7de03b1a1ab839205",
+        "width": 693,
+        "height": 518
+      },
+      "alt": "Three curves against time for three breaths: airway pressure, flow in and out, and lung volume that climbs with each breath",
+      "caption": [
+        {
+          "text": "Look at the "
+        },
+        {
+          "text": "middle",
+          "bold": true
+        },
+        {
+          "text": " curve, which your ventilator also shows. The breath out has not reached the zero line when the next breath starts: \"remaining air flow\". Below, the lung volume climbs a step with each breath. At the dashed line the outlet is held shut, and the hidden pressure, the "
+        },
+        {
+          "text": "auto-PEEP",
+          "bold": true
+        },
+        {
+          "text": ", appears at the top."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ventilator curves in auto-PEEP",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6374882/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Case Rep Crit Care 2019;2019:2921819, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Three curves against time for three breaths: airway pressure, flow in and out, and lung volume that climbs with each breath"
+    },
+    {
       "type": "text",
       "id": "b-rd-oxy",
       "content": [
@@ -482,7 +792,7 @@
           "bold": true
         },
         {
-          "text": " on the ward if he retains carbon dioxide. Too much oxygen upsets the match of blood and air, and sheds carbon dioxide from haemoglobin. Never leave a patient hypoxic for fear of this."
+          "text": " on the ward if he retains carbon dioxide. Too much oxygen opens vessels to badly aired lung, which upsets the match of blood and air, and it sheds carbon dioxide from haemoglobin. Never leave a patient hypoxic for fear of this."
         }
       ]
     },
@@ -503,7 +813,7 @@
       "items": [
         {
           "id": "i-awake-warm-pain",
-          "text": "Awake, warm, pain controlled, ratio of 0.9 or more on the twitch monitor"
+          "text": "Awake, warm, pain controlled, and a train-of-four ratio of 0.9 or more on the twitch monitor"
         },
         {
           "id": "i-carbon-dioxide-close",
@@ -526,7 +836,7 @@
         },
         {
           "id": "i-if-in-doubt",
-          "text": "If in doubt, extubate straight onto non-invasive ventilation, in a place with staff to watch it"
+          "text": "If in doubt, extubate straight onto non-invasive ventilation (support through a tight mask), in a place with staff to watch it"
         }
       ]
     },
@@ -536,22 +846,29 @@
       "questionId": "q-rd-oxyq"
     },
     {
-      "type": "question",
-      "id": "b-q-rd-autoq",
-      "questionId": "q-rd-autoq"
-    },
-    {
       "type": "text",
       "id": "b-rd-bulla",
       "content": [
         {
-          "text": "Bullae.",
+          "text": "Bullae",
           "bold": true
         },
         {
-          "text": " Nitrous oxide swells them, and high pressure bursts them. Keep pressures low, prefer his own breathing or a block, and have a needle and drain ready: sudden low pressure with one silent side is tension pneumothorax."
+          "text": " are thin-walled air spaces in destroyed lung. Nitrous oxide enters them faster than nitrogen can leave and swells them, and high pressure bursts them. Keep pressures low, prefer his own breathing or a block, and have a needle and drain ready: sudden low pressure with one silent side is "
+        },
+        {
+          "text": "tension pneumothorax",
+          "bold": true
+        },
+        {
+          "text": ", air trapped under pressure between lung and chest wall. \"Ventilators: ARDS, trapped air and getting off\" shows the film and the drill."
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rd-autoq",
+      "questionId": "q-rd-autoq"
     },
     {
       "type": "text",
@@ -562,14 +879,14 @@
           "bold": true
         },
         {
-          "text": " (fibrosis, scoliosis, big belly): small fast breaths, tidal volume about 6 mL/kg, 14 to 20 a minute, plateau under 30. In a patient who has had "
+          "text": " (fibrosis, scoliosis, big belly) are the mirror image: gas leaves fast but the lung resists stretching. Use small fast breaths: tidal volume about 6 mL/kg, 14 to 20 a minute, plateau pressure under 30 cmH2O. In a patient who has had "
         },
         {
           "text": "bleomycin",
           "bold": true
         },
         {
-          "text": ", use the lowest oxygen that keeps saturation safe (88 to 92% is often accepted), for life."
+          "text": ", a cancer drug that scars the lung, use the lowest oxygen that keeps saturation safe (88 to 92% is often accepted), for life."
         }
       ],
       "segments": [
@@ -587,7 +904,7 @@
           "bold": true
         },
         {
-          "text": ": sleeping drugs and opioids close the airway hours after surgery. Bring his own CPAP to the ward, use blocks and few opioids, reverse fully, wake sitting up, and watch saturation overnight if opioids are needed."
+          "text": " means that the throat closes during sleep. Sleeping drugs and opioids do the same thing hours after surgery, when nobody is watching. Bring his own CPAP machine (a mask that holds the throat open with air pressure) to the ward, use blocks and few opioids, reverse fully, wake sitting up, and watch saturation overnight if opioids are needed."
         }
       ]
     },
@@ -597,6 +914,22 @@
       "level": 1,
       "text": "Embolism and the child with a cold",
       "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-rd-pewhy",
+      "content": [
+        {
+          "text": "A clot from a leg vein that lodges in the lung arteries does two things at once. The lung beyond it gets gas but no blood, so carbon dioxide stops coming out. And the thin-walled right ventricle has to push against a wall. "
+        },
+        {
+          "text": "It kills by right heart failure, not by lack of oxygen",
+          "bold": true
+        },
+        {
+          "text": ", and the treatment follows from that."
+        }
+      ]
     },
     {
       "type": "pearl",
@@ -623,7 +956,61 @@
           "bold": true
         },
         {
-          "text": ": end-tidal carbon dioxide drops suddenly, saturation falls, pulse up, pressure down, right heart swollen on echo. Think of it in hip surgery, cancer, long bed rest and after a tourniquet."
+          "text": ": end-tidal carbon dioxide drops suddenly, saturation falls, pulse goes up and pressure down, and the right heart is swollen on echo. The airway pressure stays normal, which tells it from bronchospasm. Think of it in hip surgery, cancer, long bed rest and after a tourniquet."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-rd-rvfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "cdec8e5d3783068175682d1f1cce5aba9d04a5d5d8126577c31e4b96d6766c0a",
+        "width": 669,
+        "height": 298
+      },
+      "alt": "Echo in short axis with an arrow on the flattened wall between the two ventricles, and a Doppler trace of a fast leak at the tricuspid valve",
+      "caption": [
+        {
+          "text": "A: the heart cut across. The left ventricle should be a round ring. Here the swollen "
+        },
+        {
+          "text": "right ventricle",
+          "bold": true
+        },
+        {
+          "text": " above it pushes the wall between them flat (arrow), so the left one looks like the letter "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": ". B: the fast leak through the tricuspid valve shows a high pressure in the lung arteries."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Echo in pulmonary embolism: right ventricle flattens the septum",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11089799/",
+        "licence": "cc-by-4.0",
+        "credit": "Echo: Int J Emerg Med 2024;17:63, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-rd-rv",
+      "content": [
+        {
+          "text": "Support the right heart: "
+        },
+        {
+          "text": "noradrenaline first",
+          "bold": true
+        },
+        {
+          "text": ", because it raises the pressure that feeds the coronary arteries. Give little fluid (steps of 250 mL, 500 mL at most), keep PEEP low and avoid high carbon dioxide, which tightens the lung vessels. Big fluid loads burst what is already stretched."
         }
       ]
     },
@@ -638,7 +1025,7 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Oxygen, tell the surgeon; unfractionated heparin when bleeding allows; CT as soon as surgery is done"
+              "outcome": "Oxygen, and tell the surgeon. Give unfractionated heparin when bleeding allows, and do a CT as soon as surgery is done"
             },
             {
               "label": "No",
@@ -660,25 +1047,9 @@
             },
             {
               "label": "No, fresh surgery",
-              "outcome": "Surgical or catheter removal; ECMO where there is a team"
+              "outcome": "Surgical or catheter removal of the clot; ECMO (a machine that takes over heart and lungs) where there is a team"
             }
           ]
-        }
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-rd-rv",
-      "content": [
-        {
-          "text": "Support the right heart: "
-        },
-        {
-          "text": "noradrenaline first",
-          "bold": true
-        },
-        {
-          "text": ", little fluid (steps of 250 mL, 500 mL at most), low PEEP, avoid high carbon dioxide. Big fluid loads burst what is already stretched."
         }
       ]
     },
@@ -691,7 +1062,7 @@
           "bold": true
         },
         {
-          "text": " Trouble is two to seven times as frequent, and the airway stays twitchy for 2 weeks or more. "
+          "text": " Trouble (laryngospasm, bronchospasm, low saturation) is two to seven times as frequent, because the virus leaves the airway nerves raw, and the airway stays twitchy for 2 weeks or more. "
         },
         {
           "text": "Go ahead",
@@ -713,6 +1084,43 @@
       "type": "question",
       "id": "b-q-rd-peq",
       "questionId": "q-rd-peq"
+    },
+    {
+      "type": "text",
+      "id": "b-rd-urtido-lead",
+      "content": [
+        {
+          "text": "If you go ahead with the child who has a cold:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rd-urtido",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-tell-the-parents",
+          "text": "Tell the parents that breathing trouble is more likely, and that you are ready for it. Write it down"
+        },
+        {
+          "id": "i-have-the-most",
+          "text": "Have the most experienced person at the airway, and do not leave a learner alone with it"
+        },
+        {
+          "id": "i-give-salbutamol-by",
+          "text": "Give salbutamol by spacer before theatre. Choose a mask or supraglottic airway rather than a tube"
+        },
+        {
+          "id": "i-prefer-propofol-to",
+          "text": "Prefer propofol to a slow gas induction where a vein is in, because it calms the larynx"
+        },
+        {
+          "id": "i-have-suxamethonium-and",
+          "text": "Have suxamethonium and atropine drawn up in the child's dose, and watch longer in recovery"
+        }
+      ]
     },
     {
       "type": "india",
@@ -1237,6 +1645,13 @@
       "front": "How long does the airway stay irritable after a cold?",
       "back": "Two weeks or more.",
       "sourceBlockId": "b-rd-urti",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fev1-fvc-under",
+      "front": "FEV1 ÷ FVC under 0.7 means?",
+      "back": "Obstruction: gas leaves slowly.",
+      "sourceBlockId": "b-rd-spiro",
       "kind": "manual"
     }
   ]

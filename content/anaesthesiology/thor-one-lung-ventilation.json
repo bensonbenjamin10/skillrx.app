@@ -6,23 +6,23 @@
     "title": "Chest surgery and one-lung ventilation",
     "chapter": 25,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 23
+        "minutes": 38
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 33
       },
       {
         "segment": "pg",
-        "minutes": 22
+        "minutes": 36
       },
       {
         "segment": "mbbs",
-        "minutes": 14
+        "minutes": 25
       }
     ],
     "aliases": [
@@ -51,8 +51,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T06:45:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:31:48+05:30"
   },
   "warmup": [
     "q-tl-hypoxq",
@@ -68,6 +67,34 @@
     },
     {
       "type": "text",
+      "id": "b-tl-start",
+      "content": "In chest surgery you do something odd: you ventilate one lung and let the other collapse, so that the surgeon can see. A resident meets this on the thoracic list, and again at night with a man who is coughing blood. After this note you should be able to work out who can lose a lobe, pass and check a double-lumen tube, run one lung safely, and act in the right order when the saturation falls."
+    },
+    {
+      "type": "text",
+      "id": "b-tl-fitwhy",
+      "content": [
+        {
+          "text": "Before any lung is cut out, one question comes first: will the patient be able to breathe with what is left? Two tests answer most of it. "
+        },
+        {
+          "text": "FEV1",
+          "bold": true
+        },
+        {
+          "text": " is the volume blown out in the first second, and shows how well air moves. "
+        },
+        {
+          "text": "DLCO",
+          "bold": true
+        },
+        {
+          "text": " is the transfer of a trace of carbon monoxide into blood, and shows how well the alveoli work. Both are given as a percentage of the value predicted for age, sex and height."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-tl-ppo",
       "content": [
         {
@@ -78,43 +105,43 @@
           "bold": true
         },
         {
-          "text": " = present FEV1 × (segments that remain ÷ 19). Do the same for gas transfer (DLCO). The right lung has 10 segments, the left 9."
+          "text": " = present FEV1 × (segments that remain ÷ 19). Do the same for DLCO. The right lung has 10 segments (upper lobe 3, middle 2, lower 5), the left 9 (upper 5, lower 4). Example: FEV1 70%, left upper lobectomy: 14 of 19 segments remain, so 70 × 14 ÷ 19 = 52%."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-tl-cut",
-      "caption": "Reading the result (ACCP 2013)",
+      "caption": "Reading the result (American College of Chest Physicians, ACCP, 2013)",
       "rowHeaders": true,
       "columns": [
-        "Predicted FEV1 and DLCO",
+        "Result",
         "Risk",
         "Next step"
       ],
       "rows": [
         {
-          "id": "r-both-over-60",
+          "id": "r-predicted-fev1-and",
           "cells": [
-            "Both over 60%",
+            "Predicted FEV1 and DLCO both over 60%",
             "Low",
             "Go ahead"
           ]
         },
         {
-          "id": "r-either-30-to",
+          "id": "r-either-is-30",
           "cells": [
-            "Either 30 to 60%",
+            "Either is 30 to 60%",
             "Middle",
-            "Stair climb: over 22 m passes. Shuttle walk: over 400 m passes"
+            "A simple exercise test. Stair climb: over 22 m passes. Shuttle walk: over 400 m passes"
           ]
         },
         {
-          "id": "r-either-under-30",
+          "id": "r-either-is-under",
           "cells": [
-            "Either under 30%",
+            "Either is under 30%",
             "High",
-            "Exercise test (VO2 max)"
+            "A full exercise test on a bicycle, to measure VO2 max, the most oxygen the body can use"
           ]
         },
         {
@@ -146,7 +173,7 @@
               }
             ],
             "Very high",
-            "Smaller resection or no surgery"
+            "A smaller resection or no surgery"
           ]
         }
       ]
@@ -193,19 +220,63 @@
       "items": [
         {
           "id": "i-heart-risk-the",
-          "text": "Heart risk: the operation itself is a high-risk one"
+          "text": [
+            {
+              "text": "Heart risk",
+              "bold": true
+            },
+            {
+              "text": ": the operation itself is a high-risk one, and many of these patients smoke"
+            }
+          ]
         },
         {
-          "id": "i-smoking-stopped-sputum",
-          "text": "Smoking stopped, sputum cleared, exercises started"
+          "id": "i-the-chest-smoking",
+          "text": [
+            {
+              "text": "The chest",
+              "bold": true
+            },
+            {
+              "text": ": smoking stopped, sputum cleared, breathing exercises started"
+            }
+          ]
         },
         {
-          "id": "i-haemoglobin-and-ct",
-          "text": "Haemoglobin, and CT looked at by you: is the windpipe or left main bronchus bent or narrow?"
+          "id": "i-haemoglobin-and-blood",
+          "text": [
+            {
+              "text": "Haemoglobin",
+              "bold": true
+            },
+            {
+              "text": ", and blood ready: the surgeon works beside the great vessels"
+            }
+          ]
         },
         {
-          "id": "i-cancer-ask-about",
-          "text": "Cancer: ask about weakness, low sodium, high calcium and past bleomycin"
+          "id": "i-the-ct-looked",
+          "text": [
+            {
+              "text": "The CT, looked at by you",
+              "bold": true
+            },
+            {
+              "text": ": is the windpipe or left main bronchus bent or narrow? That decides which tube will fit"
+            }
+          ]
+        },
+        {
+          "id": "i-the-cancer-itself",
+          "text": [
+            {
+              "text": "The cancer itself",
+              "bold": true
+            },
+            {
+              "text": ": ask about weakness (myasthenic syndrome), low sodium, high calcium, and past bleomycin, a drug that makes the lung sensitive to oxygen"
+            }
+          ]
         }
       ]
     },
@@ -219,7 +290,30 @@
       "id": "h-tl-tube",
       "level": 1,
       "text": "Separating the lungs",
-      "minutes": 7
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-tl-tubewhy",
+      "content": [
+        {
+          "text": "An ordinary tube ends in the windpipe and feeds both lungs. To treat them differently you need a device that reaches past the "
+        },
+        {
+          "text": "carina",
+          "bold": true
+        },
+        {
+          "text": ", the ridge where the windpipe divides. The skill is not in passing it but in "
+        },
+        {
+          "text": "proving where it lies",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
     },
     {
       "type": "text",
@@ -244,40 +338,105 @@
               "bold": true
             },
             {
-              "text": ": pus or blood in one lung must not flood the other. Absolute"
+              "text": ": pus or blood in one lung must not flood the other. This is an absolute reason"
             }
           ]
         },
         {
-          "id": "i-to-control-a",
+          "id": "i-to-control-with",
           "text": [
             {
               "text": "To control",
               "bold": true
             },
             {
-              "text": ": a big air leak, a burst cyst. Absolute"
+              "text": ": with a big air leak or a burst cyst, the breath takes the easy way out and the good lung gets nothing. Also absolute"
             }
           ]
         },
         {
-          "id": "i-to-see-lung",
+          "id": "i-to-see-surgery",
           "text": [
             {
               "text": "To see",
               "bold": true
             },
             {
-              "text": ": lung, gullet, aorta, keyhole surgery. Now the commonest reason"
+              "text": ": surgery on the lung, gullet or aorta, and all keyhole chest surgery. Now the commonest reason"
             }
           ]
         }
       ]
     },
     {
+      "type": "text",
+      "id": "b-tl-two",
+      "content": [
+        {
+          "text": "Two devices.",
+          "bold": true
+        },
+        {
+          "text": " A "
+        },
+        {
+          "text": "double-lumen tube",
+          "bold": true
+        },
+        {
+          "text": " is two tubes side by side. The longer, bronchial one ends in a main bronchus and has a small blue cuff; the shorter, tracheal one opens above the carina under a large clear cuff. You clamp one side and open it to air, and that lung collapses. A "
+        },
+        {
+          "text": "bronchial blocker",
+          "bold": true
+        },
+        {
+          "text": " is a thin catheter with a balloon that goes through a normal tube and plugs the bronchus of the lung you want to rest."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tl-dltfig",
+      "kind": "photo",
+      "asset": {
+        "sha256": "80b2b2328e28e1f44edb369c1ba01f2af2103e9a384cc3dc6f80512449d3ce24",
+        "width": 669,
+        "height": 518
+      },
+      "alt": "Two photographs of the lower end of a clear double-lumen tube with a blue cuffed tip that bends to one side",
+      "caption": [
+        {
+          "text": "The blue part goes into the "
+        },
+        {
+          "text": "left main bronchus",
+          "bold": true
+        },
+        {
+          "text": "; the blue cuff seals it. The large clear cuff above seals the windpipe, and the opening for the right lung lies between the two. The "
+        },
+        {
+          "text": "bend",
+          "bold": true
+        },
+        {
+          "text": " at the tip steers it to the left. In B the maker's stylet has been curved to a right angle to help passage behind a video laryngoscope."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Bronchial end of a left-sided double-lumen tube",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11010390/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: BMC Anesthesiol 2024;24:142, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "table",
       "id": "b-tl-devices",
-      "caption": "Tube or blocker",
+      "caption": "Tube or blocker?",
       "rowHeaders": true,
       "columns": [
         "Point",
@@ -289,22 +448,22 @@
           "id": "r-speed-and-suction",
           "cells": [
             "Speed and suction",
-            "Quick; both lungs can be sucked out",
-            "Slow to collapse; narrow channel"
+            "Quick collapse, and both lungs can be sucked out",
+            "Slow collapse, through a very narrow channel"
           ]
         },
         {
-          "id": "r-difficult-airway-child",
+          "id": "r-difficult-airway-or",
           "cells": [
-            "Difficult airway, child",
-            "Hard",
+            "Difficult airway, or a child",
+            "Hard: it is wide, stiff and long",
             [
               {
                 "text": "Better",
                 "bold": true
               },
               {
-                "text": ": goes through a normal tube"
+                "text": ": it goes through a normal tube"
               }
             ]
           ]
@@ -313,15 +472,15 @@
           "id": "r-after-surgery",
           "cells": [
             "After surgery",
-            "Must be changed for a normal tube",
+            "Must be changed for a normal tube if ventilation goes on",
             "Just take it out"
           ]
         },
         {
-          "id": "r-slips",
+          "id": "r-slipping-out-of",
           "cells": [
-            "Slips",
-            "Less",
+            "Slipping out of place",
+            "Less often",
             "Often"
           ]
         }
@@ -339,33 +498,104 @@
           "bold": true
         },
         {
-          "text": " tube is used for most operations on either side. The right upper lobe comes off only about 2 cm below the carina, so a right-sided tube easily blocks it. Use a right-sided one when the left main bronchus is cut, narrowed or stretched. Size: about 35 to 37 French in women, 39 to 41 in men; go a size down in short people."
+          "text": " tube is used for most operations on either side. The right upper lobe comes off only about 2 cm below the carina, so the cuff of a right-sided tube easily blocks it; the left main bronchus is about 5 cm long and forgives small errors. Use a right-sided one when the left main bronchus is cut, narrowed or stretched. Size: about 35 to 37 French in women, 39 to 41 in men; go a size down in short people."
         }
       ]
     },
     {
       "type": "text",
-      "id": "b-tl-insert",
+      "id": "b-tl-insert-lead",
       "content": [
         {
-          "text": "Passing a left tube.",
+          "text": "Passing a left double-lumen tube:",
           "bold": true
-        },
-        {
-          "text": " Blue tip forward through the cords, take out the stylet, turn 90 degrees to the left, and advance until it meets slight resistance: about "
-        },
-        {
-          "text": "29 cm at the teeth",
-          "bold": true
-        },
-        {
-          "text": " for a height of 170 cm, 1 cm more or less for each 10 cm. Never push. A torn bronchus shows as air under the skin, a leak or blood."
         }
-      ],
-      "segments": [
-        "resident",
-        "practice",
-        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tl-insert",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-prepare-test-both",
+          "text": [
+            {
+              "text": "Prepare.",
+              "bold": true
+            },
+            {
+              "text": " Test both cuffs, grease the tube, load the stylet, and have the bronchoscope on and ready. Preoxygenate fully: this takes longer than a normal tube"
+            }
+          ]
+        },
+        {
+          "id": "i-through-the-cords",
+          "text": [
+            {
+              "text": "Through the cords",
+              "bold": true
+            },
+            {
+              "text": " with the blue tip pointing forward. As soon as the blue cuff has passed, ask a helper to take out the stylet, so that a stiff tip does not tear the airway"
+            }
+          ]
+        },
+        {
+          "id": "i-turn-90-degrees",
+          "text": [
+            {
+              "text": "Turn 90 degrees to the left",
+              "bold": true
+            },
+            {
+              "text": " (anticlockwise) and advance until it meets slight resistance: about "
+            },
+            {
+              "text": "29 cm at the teeth",
+              "bold": true
+            },
+            {
+              "text": " for a height of 170 cm, 1 cm more or less for each 10 cm"
+            }
+          ]
+        },
+        {
+          "id": "i-never-push-a",
+          "text": [
+            {
+              "text": "Never push.",
+              "bold": true
+            },
+            {
+              "text": " A torn bronchus shows as air under the skin, a leak or blood"
+            }
+          ]
+        },
+        {
+          "id": "i-inflate-the-tracheal",
+          "text": [
+            {
+              "text": "Inflate the tracheal cuff",
+              "bold": true
+            },
+            {
+              "text": " and ventilate: look for the carbon dioxide trace and see both sides rise"
+            }
+          ]
+        },
+        {
+          "id": "i-then-the-bronchial",
+          "text": [
+            {
+              "text": "Then the bronchial cuff",
+              "bold": true
+            },
+            {
+              "text": ", with 1 to 3 mL. If it needs more, it is probably not in the bronchus, or the tube is too small"
+            }
+          ]
+        }
       ]
     },
     {
@@ -384,27 +614,35 @@
       "style": "number",
       "items": [
         {
-          "id": "i-listen-both-lungs",
-          "text": "Listen: both lungs, then clamp each side in turn"
-        },
-        {
-          "id": "i-then-a-bronchoscope",
+          "id": "i-listen-clamp-listen",
           "text": [
             {
-              "text": "Then a "
+              "text": "Listen, clamp, listen.",
+              "bold": true
+            },
+            {
+              "text": " Both lungs first. Clamp the tracheal side: only the left should sound. Clamp the bronchial side: only the right should sound"
+            }
+          ]
+        },
+        {
+          "id": "i-then-pass-a",
+          "text": [
+            {
+              "text": "Then pass a "
             },
             {
               "text": "bronchoscope down the tracheal side",
               "bold": true
             },
             {
-              "text": ": see the carina, and the edge of the blue cuff just inside the left main bronchus"
+              "text": ": see the carina, the open right main bronchus, and just the edge of the blue cuff inside the left main bronchus"
             }
           ]
         },
         {
           "id": "i-look-down-the",
-          "text": "Look down the bronchial side: see both left lobes"
+          "text": "Look down the bronchial side: see both left lobes, so that neither is blocked"
         },
         {
           "id": "i-look-again-after",
@@ -419,15 +657,104 @@
           ]
         },
         {
-          "id": "i-bronchial-cuff-1",
-          "text": "Bronchial cuff: 1 to 3 mL is enough"
+          "id": "i-if-in-doubt",
+          "text": "If in doubt, let both cuffs down, go back to two lungs, and start the check again"
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-tl-fobfig",
+      "kind": "photo",
+      "asset": {
+        "sha256": "49a25c22468b5e0d1a0a55695ecd94deeb66a401731030e3aa8e246d13a23f82",
+        "width": 707,
+        "height": 241
+      },
+      "alt": "Three bronchoscope views at the carina with the blue cuff on the left side of each picture",
+      "caption": [
+        {
+          "text": "The view down the tracheal side. "
+        },
+        {
+          "text": "A, right place",
+          "bold": true
+        },
+        {
+          "text": ": the ridge of the carina, the open right main bronchus, and just the edge of the blue cuff on the left. "
+        },
+        {
+          "text": "B, too deep",
+          "bold": true
+        },
+        {
+          "text": ": the cuff has gone out of sight, and may block the left upper lobe. "
+        },
+        {
+          "text": "C, not deep enough",
+          "bold": true
+        },
+        {
+          "text": ": the cuff bulges over the carina and can cover the right side."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Bronchoscope views of the double-lumen tube at the carina",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11104002/",
+        "licence": "cc-by-4.0",
+        "credit": "Photos: BMC Anesthesiol 2024;24:179, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "question",
       "id": "b-q-tl-checkq",
       "questionId": "q-tl-checkq"
+    },
+    {
+      "type": "text",
+      "id": "b-tl-xray",
+      "content": [
+        {
+          "text": "On a film",
+          "bold": true
+        },
+        {
+          "text": " you follow the dark line in the wall of the tube. It should run down the windpipe and bend into the left main bronchus. A film shows the side, not the exact depth, so it does not replace the bronchoscope."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tl-dltxfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "56a66ff7cddd3e0d850841ed59fa6367fde2ee170b14a2f87814ef04dadda1b5",
+        "width": 750,
+        "height": 693
+      },
+      "alt": "Chest X-ray with a tube running down the windpipe and into the left main bronchus, marked by a red arrow; the right lung is white, the left aerated with patches",
+      "caption": [
+        {
+          "text": "A man with tuberculosis and an air leak on the right. The "
+        },
+        {
+          "text": "red arrow",
+          "bold": true
+        },
+        {
+          "text": " marks the tip of a left double-lumen tube in the left main bronchus. The right side is dense, with a drain; the left lung is aired and can be ventilated alone, so that the breath no longer escapes through the hole."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest X-ray: left double-lumen tube in place",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785421/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2025;17(1):e76756, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "heading",
@@ -438,17 +765,29 @@
     },
     {
       "type": "text",
+      "id": "b-tl-olvwhy",
+      "content": "From the moment you clamp one side, half the lung gets no gas but still gets blood. Everything in this section follows from that: why saturation falls, why it often mends itself, and why small breaths matter."
+    },
+    {
+      "type": "text",
       "id": "b-tl-phys",
       "content": [
         {
-          "text": "In the side position with the upper lung down, blood still passes the collapsed lung: a "
+          "text": "In the side position with the upper lung down (collapsed), blood still passes it: a "
         },
         {
           "text": "shunt",
           "bold": true
         },
         {
-          "text": " of 20 to 30%. Gravity and hypoxic vasoconstriction help by sending blood to the lower lung. High PEEP pushes blood back up; too little lets the lower lung collapse. Saturation is lowest about 15 to 20 minutes in, then improves as the vessels of the upper lung narrow."
+          "text": " (blood that meets no gas) of 20 to 30%. Without help it would be about half. Gravity, and "
+        },
+        {
+          "text": "hypoxic vasoconstriction",
+          "bold": true
+        },
+        {
+          "text": " (lung vessels tighten where oxygen is low), send blood to the lower, ventilated lung. High PEEP (the pressure left at the end of a breath) squeezes the vessels there and pushes blood back up; too little lets the lower lung collapse. Saturation is lowest about 15 to 20 minutes in, then improves as the vessels of the upper lung narrow."
         }
       ]
     },
@@ -461,7 +800,63 @@
           "bold": true
         },
         {
-          "text": " on the collapsed side: volatile agent above 1 MAC, nitroglycerine and nitroprusside, low carbon dioxide, a cold patient, and high pressure in the lower lung. Trials show little difference in oxygen between propofol and volatile agent at 1 MAC or less."
+          "text": " on the collapsed side: volatile agent above 1 MAC (the dose that stops half of patients moving at the cut), nitroglycerine and nitroprusside, low carbon dioxide, a cold patient, and high pressure in the lower lung. Trials show little difference in oxygen between propofol and volatile agent at 1 MAC or less."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tl-begin-lead",
+      "content": [
+        {
+          "text": "Going onto one lung:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tl-begin",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-give-100-oxygen",
+          "text": [
+            {
+              "text": "Give 100% oxygen for some minutes "
+            },
+            {
+              "text": "before",
+              "bold": true
+            },
+            {
+              "text": " you clamp. Oxygen is absorbed quickly, so the lung collapses faster than if it were full of nitrogen"
+            }
+          ]
+        },
+        {
+          "id": "i-first-cut-the",
+          "text": [
+            {
+              "text": "First cut the tidal volume",
+              "bold": true
+            },
+            {
+              "text": " to the one-lung setting, then clamp the side to be rested at the connector, and open its port to air"
+            }
+          ]
+        },
+        {
+          "id": "i-look-at-three",
+          "text": "Look at three things at once: the airway pressure (a small rise is normal), the carbon dioxide trace, and the saturation"
+        },
+        {
+          "id": "i-ask-the-surgeon",
+          "text": "Ask the surgeon if the lung is going down. If not, look with the scope, and suck on that side for a moment"
+        },
+        {
+          "id": "i-take-a-blood",
+          "text": "Take a blood gas after 20 to 30 minutes, when things have settled"
         }
       ]
     },
@@ -491,13 +886,13 @@
               "bold": true
             },
             {
-              "text": " of predicted weight, PEEP about 5 (less in severe COPD). In the PROTHOR trial PEEP of 10 with recruitment did not lower lung complications"
+              "text": " of predicted weight, because one lung now takes the whole breath. PEEP about 5 (less in severe COPD). In the PROTHOR trial PEEP of 10 with recruitment did not lower lung complications"
             }
           ]
         },
         {
-          "id": "i-plateau-under-25",
-          "text": "Plateau under 25 to 30 cmH2O, driving pressure under 15"
+          "id": "i-plateau-pressure-under",
+          "text": "Plateau pressure under 25 to 30 cmH2O, driving pressure (plateau minus PEEP) under 15"
         },
         {
           "id": "i-oxygen-100-at",
@@ -505,11 +900,11 @@
         },
         {
           "id": "i-accept-a-carbon",
-          "text": "Accept a carbon dioxide up to 60 mmHg or so"
+          "text": "Accept a carbon dioxide up to 60 mmHg or so: it is safer than a big breath"
         },
         {
-          "id": "i-little-fluid-keep",
-          "text": "Little fluid; keep the pressure with a vasopressor"
+          "id": "i-give-little-fluid",
+          "text": "Give little fluid, and keep the pressure with a vasopressor. The handled lung leaks, and swells with extra water"
         }
       ]
     },
@@ -534,7 +929,7 @@
         },
         {
           "id": "n-b",
-          "text": "100% oxygen and scope: is the tube in place, are the lobes clear?",
+          "text": "Give 100% oxygen and pass the scope: is the tube in place, are the lobes clear?",
           "branches": [
             {
               "label": "No",
@@ -548,7 +943,7 @@
         },
         {
           "id": "n-c",
-          "text": "Is output and haemoglobin good, volatile not above 1 MAC?",
+          "text": "Are cardiac output and haemoglobin good, and the volatile not above 1 MAC?",
           "branches": [
             {
               "label": "No",
@@ -562,7 +957,7 @@
         },
         {
           "id": "n-d",
-          "text": "Recruit the lower lung, then PEEP 5 to 10. Still low?",
+          "text": "Recruit the lower lung with a slow held breath, then PEEP 5 to 10. Still low?",
           "branches": [
             {
               "label": "No",
@@ -580,6 +975,24 @@
       "type": "question",
       "id": "b-q-tl-setq",
       "questionId": "q-tl-setq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-tl-hypowhy",
+      "content": [
+        {
+          "text": "Why this order?",
+          "bold": true
+        },
+        {
+          "text": " A tube that has moved is the commonest cause and the only one that gets worse if you turn up the pressure. A low output sends poorly filled blood to the lungs, so the shunt does more harm. Oxygen to the upper lung works well, because it gives the shunted blood something to pick up, but it blows up the lung in the surgeon's way: ask first."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tl-hypoxq",
+      "questionId": "q-tl-hypoxq"
     },
     {
       "type": "text",
@@ -602,15 +1015,15 @@
         },
         {
           "id": "i-test-the-stump",
-          "text": "Test the stump under water with the surgeon"
+          "text": "Test the stump under water with the surgeon: bubbles mean a leak"
         },
         {
-          "id": "i-two-lung-settings",
-          "text": "Two-lung settings again: 6 to 8 mL/kg"
+          "id": "i-go-back-to",
+          "text": "Go back to two-lung settings: 6 to 8 mL/kg"
         },
         {
-          "id": "i-drain-in-place",
-          "text": "Drain in place, open and bubbling or swinging. Never clamp it for transport"
+          "id": "i-the-drain-stays",
+          "text": "The drain stays in place, open and bubbling or swinging. Never clamp it for transport: trapped air becomes a tension pneumothorax"
         },
         {
           "id": "i-extubate-in-theatre",
@@ -627,7 +1040,7 @@
           "bold": true
         },
         {
-          "text": " decides whether he coughs. For open surgery a thoracic epidural or paravertebral block; for keyhole surgery PROSPECT advises a "
+          "text": " decides whether he coughs, and a patient who does not cough gets pneumonia. For open surgery use a thoracic epidural or a paravertebral block (local anaesthetic beside the spine, where the nerves leave it); for keyhole surgery PROSPECT, a group that grades pain treatment by operation, advises a "
         },
         {
           "text": "paravertebral or erector spinae block",
@@ -639,11 +1052,6 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-tl-hypoxq",
-      "questionId": "q-tl-hypoxq"
-    },
-    {
       "type": "text",
       "id": "b-tl-pneumon",
       "content": [
@@ -652,7 +1060,7 @@
           "bold": true
         },
         {
-          "text": " the space fills with fluid over weeks. Overfilling is followed by lung oedema with a high death rate, so restrict fluid and keep the remaining lung on small breaths. Atrial fibrillation is common in the first days. Do "
+          "text": " the space fills with fluid over weeks. All the blood now passes one lung, so overfilling is followed by lung oedema with a high death rate: restrict fluid and keep the remaining lung on small breaths. Atrial fibrillation is common in the first days. Do "
         },
         {
           "text": "not",
@@ -666,7 +1074,7 @@
           "bold": true
         },
         {
-          "text": ": turn the empty side up and reopen."
+          "text": ", that is, slipped through the hole in its sac: turn the empty side up and reopen."
         }
       ],
       "segments": [
@@ -684,6 +1092,22 @@
     },
     {
       "type": "text",
+      "id": "b-tl-dangwhy",
+      "content": [
+        {
+          "text": "In these four problems the routine induction (sleep, relax, ventilate) is what kills. The common thread: "
+        },
+        {
+          "text": "the patient's own breathing, or the position they have chosen, is holding things together.",
+          "bold": true
+        },
+        {
+          "text": " Find out what it is before you take it away."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-tl-mass",
       "content": [
         {
@@ -691,16 +1115,58 @@
           "bold": true
         },
         {
-          "text": " (lymphoma, thymoma, goitre, germ cell tumour). Under general anaesthesia the muscle tone that holds the airway open is lost and the windpipe can be crushed "
+          "text": " (lymphoma, thymoma, goitre, germ cell tumour). Awake, muscle tone and the pull of each breath hold the airway open. Under general anaesthesia that is lost, the mass sinks back, and the windpipe can be crushed "
         },
         {
           "text": "below",
           "bold": true
         },
         {
-          "text": " the tube."
+          "text": " the tip of your tube, where you cannot help."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-tl-massfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "21f54f40fdf0693b1ebe297f004120f7ca6dfc03ebc38828ddfc96d944b9086e",
+        "width": 1064,
+        "height": 780
+      },
+      "alt": "Four panels: a CT slice with a grey mass filling the front of the chest and flattening the windpipe, a view inside the narrowed windpipe, and two ultrasound pictures",
+      "caption": [
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": ": the grey mass fills the front of the chest around the great vessels. Find the windpipe, the black space just in front of the spine: it should be round, and here it is a "
+        },
+        {
+          "text": "flat slit",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": ": from inside, the wall bulges in. C and D show the needle taking a sample through the airway wall."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Anterior mediastinal mass narrowing the trachea: CT and bronchoscopy",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13549742/",
+        "licence": "cc-by-4.0",
+        "credit": "Images: Respirol Case Rep 2026;14(9):e70756, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "text",
@@ -719,15 +1185,15 @@
       "items": [
         {
           "id": "i-cannot-lie-flat",
-          "text": "Cannot lie flat, noisy breathing"
+          "text": "Cannot lie flat, or breathes noisily"
         },
         {
           "id": "i-swollen-face-and",
-          "text": "Swollen face and arms (blocked superior vena cava)"
+          "text": "Swollen face and arms: the superior vena cava, the great vein from the upper body, is blocked"
         },
         {
-          "id": "i-fainting-or-a",
-          "text": "Fainting, or a pericardial effusion"
+          "id": "i-fainting-or-fluid",
+          "text": "Fainting, or fluid round the heart (pericardial effusion)"
         },
         {
           "id": "i-windpipe-narrowed-by",
@@ -755,7 +1221,7 @@
           "bold": true
         },
         {
-          "text": ". If he obstructs: turn him to his side or face down, wake him, or pass the rigid scope. A bypass machine on standby comes too late: in the worst cases put the femoral cannulas in "
+          "text": " (because the veins of the arm may not reach the heart). If he obstructs: turn him to his side or face down, wake him, or pass the rigid scope. A bypass machine on standby comes too late: in the worst cases put the femoral cannulas in "
         },
         {
           "text": "under local anaesthetic, before induction",
@@ -775,7 +1241,7 @@
           "bold": true
         },
         {
-          "text": ": sit up, bad side down, drain open and working. Separate the lungs "
+          "text": ": a hole between a bronchus and the space round the lung, often after a resection. Sit him up, bad side down, drain open and working. Separate the lungs "
         },
         {
           "text": "before",
@@ -785,6 +1251,36 @@
           "text": " any positive pressure: awake, or asleep with a fast relaxant and a double-lumen tube at once. Positive pressure before that loses the breath through the hole and floods the good lung."
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tl-massq",
+      "questionId": "q-tl-massq"
+    },
+    {
+      "type": "text",
+      "id": "b-tl-blood",
+      "content": [
+        {
+          "text": "Big bleeding into the airway.",
+          "bold": true
+        },
+        {
+          "text": " The patient drowns long before he bleeds to death. Turn the "
+        },
+        {
+          "text": "bleeding side down",
+          "bold": true
+        },
+        {
+          "text": ", so that blood stays there. Give oxygen, pass a tube of size 8 or more so that a bronchoscope fits, and seal the good lung off by advancing the tube into its bronchus or by a blocker in the bleeding one. Then stop the source: embolisation, in which the radiologist plugs the vessel, is usually first."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tl-fistq",
+      "questionId": "q-tl-fistq"
     },
     {
       "type": "text",
@@ -802,7 +1298,7 @@
           "bold": true
         },
         {
-          "text": ". With a jet, look for the chest to "
+          "text": " (short puffs of oxygen at high pressure through a thin needle). With a jet, look for the chest to "
         },
         {
           "text": "fall",
@@ -817,16 +1313,6 @@
         "practice",
         "pg"
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-tl-fistq",
-      "questionId": "q-tl-fistq"
-    },
-    {
-      "type": "question",
-      "id": "b-q-tl-massq",
-      "questionId": "q-tl-massq"
     },
     {
       "type": "question",
@@ -1098,59 +1584,6 @@
       ]
     },
     {
-      "id": "q-tl-fistq",
-      "stem": "Ten days after a right lung resection a man coughs up brown fluid. The film shows a fluid level on the right that has dropped. He needs surgery. What is the safest start?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Lie him flat, mask breaths, then a single tube"
-        },
-        {
-          "key": "B",
-          "text": "Left side down, to make breathing easier"
-        },
-        {
-          "key": "C",
-          "text": "Drain the chest, keep him sitting and right side down, then isolate the left lung before any positive pressure"
-        },
-        {
-          "key": "D",
-          "text": "Clamp the chest drain so that no air is lost"
-        }
-      ],
-      "correct": "C",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "It is the routine.",
-          "B": "It feels kinder to the bad side.",
-          "D": "It looks as if it would stop the leak."
-        },
-        "whyRight": "Coughing up fluid while the level in the chest falls means that the space is emptying into the airway.",
-        "memoryCues": [
-          "Drain, tilt, isolate, ventilate."
-        ],
-        "allOptions": {
-          "A": "Pus runs into the left lung, and the breath leaks out through the hole.",
-          "B": "It pours pus into his only good lung.",
-          "C": "Correct: drain, position, isolate, and only then ventilate.",
-          "D": "With positive pressure it makes a tension pneumothorax."
-        },
-        "references": [
-          {
-            "source": "Nuances of perioperative lung isolation and airway management, review (2026)"
-          }
-        ]
-      },
-      "difficulty": "hard",
-      "tags": [
-        "fistula"
-      ],
-      "teaches": [
-        "b-tl-fist",
-        "b-tl-why"
-      ]
-    },
-    {
       "id": "q-tl-massq",
       "stem": "A 16-year-old with a big chest mass sleeps sitting up. The windpipe is narrowed by 60%. The team wants a node biopsy from the neck. What do you advise?",
       "options": [
@@ -1205,6 +1638,59 @@
       ]
     },
     {
+      "id": "q-tl-fistq",
+      "stem": "Ten days after a right lung resection a man coughs up brown fluid. The film shows a fluid level on the right that has dropped. He needs surgery. What is the safest start?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lie him flat, mask breaths, then a single tube"
+        },
+        {
+          "key": "B",
+          "text": "Left side down, to make breathing easier"
+        },
+        {
+          "key": "C",
+          "text": "Drain the chest, keep him sitting and right side down, then isolate the left lung before any positive pressure"
+        },
+        {
+          "key": "D",
+          "text": "Clamp the chest drain so that no air is lost"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the routine.",
+          "B": "It feels kinder to the bad side.",
+          "D": "It looks as if it would stop the leak."
+        },
+        "whyRight": "Coughing up fluid while the level in the chest falls means that the space is emptying into the airway.",
+        "memoryCues": [
+          "Drain, tilt, isolate, ventilate."
+        ],
+        "allOptions": {
+          "A": "Pus runs into the left lung, and the breath leaks out through the hole.",
+          "B": "It pours pus into his only good lung.",
+          "C": "Correct: drain, position, isolate, and only then ventilate.",
+          "D": "With positive pressure it makes a tension pneumothorax."
+        },
+        "references": [
+          {
+            "source": "Nuances of perioperative lung isolation and airway management, review (2026)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "fistula"
+      ],
+      "teaches": [
+        "b-tl-fist",
+        "b-tl-why"
+      ]
+    },
+    {
       "id": "q-tl-bloodq",
       "stem": "A man with old tuberculosis is coughing 400 mL of blood. The CT shows a cavity on the right. He is drowsy at 82%. What is the airway plan?",
       "options": [
@@ -1253,8 +1739,8 @@
         "haemoptysis"
       ],
       "teaches": [
-        "b-tl-why",
-        "b-tl-left"
+        "b-tl-blood",
+        "b-tl-why"
       ]
     }
   ],
@@ -1327,6 +1813,20 @@
       "front": "Danger of positive pressure in a bronchopleural fistula?",
       "back": "Breath is lost through the hole, and pus floods the good lung.",
       "sourceBlockId": "b-tl-fist",
+      "kind": "manual"
+    },
+    {
+      "id": "c-when-does-the",
+      "front": "When does the stylet come out of a double-lumen tube?",
+      "back": "As soon as the blue cuff has passed the cords.",
+      "sourceBlockId": "b-tl-insert",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-give-100",
+      "front": "Why give 100% oxygen before you clamp one side?",
+      "back": "It is absorbed quickly, so the lung collapses faster.",
+      "sourceBlockId": "b-tl-begin",
       "kind": "manual"
     }
   ]

@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 16
+        "minutes": 24
       },
       {
         "segment": "practice",
-        "minutes": 13
+        "minutes": 20
       },
       {
         "segment": "pg",
-        "minutes": 15
+        "minutes": 22
       },
       {
         "segment": "mbbs",
-        "minutes": 11
+        "minutes": 16
       }
     ],
     "aliases": [
@@ -52,8 +52,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T14:15:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-nu-refq",
@@ -64,13 +63,38 @@
       "type": "heading",
       "id": "h-nu-who",
       "level": 1,
-      "text": "Who is hungry",
-      "minutes": 4
+      "text": "Who needs feeding before surgery",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-nu-intro",
+      "content": "Feeding looks like somebody else's job until a wound breaks down, a patient cannot leave the ventilator, or a tube turns out to be in the lung. You will order feeds every day in intensive care and see starved patients before cancer surgery. After this note you should be able to pick out the patient who must be fed first, write a simple feed order, check a stomach tube safely, and prevent the collapse that food itself can cause."
+    },
+    {
+      "type": "text",
+      "id": "b-nu-stress",
+      "content": [
+        {
+          "text": "Hunger and illness are different.",
+          "bold": true
+        },
+        {
+          "text": " A healthy person who fasts burns fat and spares muscle. In illness the stress hormones break down "
+        },
+        {
+          "text": "muscle",
+          "bold": true
+        },
+        {
+          "text": ", whatever you feed: it is turned into sugar and into proteins for healing. Thigh muscle lost about 18% of its area in the first ten days of critical illness. Weak muscle means a weak cough and slow weaning. So food, less sedation and early movement go together."
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-nu-risk",
-      "caption": "Severe risk before surgery: any one (ESPEN)",
+      "caption": "Severe risk before surgery: any one of these is enough (ESPEN, the European nutrition society)",
       "rowHeaders": true,
       "columns": [
         "Sign",
@@ -85,9 +109,9 @@
           ]
         },
         {
-          "id": "r-bmi",
+          "id": "r-body-mass-index",
           "cells": [
-            "BMI",
+            "Body mass index (BMI)",
             "Under 18.5"
           ]
         },
@@ -95,13 +119,13 @@
           "id": "r-screening-score",
           "cells": [
             "Screening score",
-            "NRS-2002 of 5 or more, or Subjective Global Assessment grade C"
+            "NRS-2002 (a short hospital score) of 5 or more, or Subjective Global Assessment (a bedside grading) grade C"
           ]
         },
         {
           "id": "r-albumin-without-liver",
           "cells": [
-            "Albumin (without liver or kidney disease)",
+            "Albumin, without liver or kidney disease",
             [
               {
                 "text": "Under 3 g/dL: a mark of "
@@ -119,22 +143,35 @@
       ]
     },
     {
-      "type": "pearl",
-      "id": "b-nu-glim",
+      "type": "text",
+      "id": "b-nu-ask-lead",
       "content": [
         {
-          "text": "GLIM",
+          "text": "Finding it in two minutes:",
           "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nu-ask",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ask-the-usual",
+          "text": "Ask the usual weight and weigh the patient today. Lost weight ÷ usual weight × 100 gives the percentage"
         },
         {
-          "text": " makes the diagnosis: one thing you see (weight loss, low BMI, little muscle) "
+          "id": "i-ask-how-much",
+          "text": "Ask how much of a normal plate is eaten, and for how long it has been less"
         },
         {
-          "text": "and",
-          "bold": true
+          "id": "i-ask-what-stops",
+          "text": "Ask what stops the patient: pain, vomiting, no teeth, no money, no appetite"
         },
         {
-          "text": " one reason (poor intake or absorption, or inflammation). Weigh everyone: a fat patient can be starved."
+          "id": "i-look-at-the",
+          "text": "Look at the temples, the collar bones and the front of the thighs for lost muscle. A heavy patient can be starved under the fat"
         }
       ]
     },
@@ -150,23 +187,27 @@
           "bold": true
         },
         {
-          "text": " (at least 7), also in cancer: it lowers complications. By mouth first, with protein drinks beside meals. For cancer of the gut ESPEN adds a formula with arginine, omega-3 fats and nucleotides for 5 to 7 days. After surgery: food within hours, as in enhanced recovery."
+          "text": " (at least 7), also in cancer: it lowers complications. Give food by mouth first, with protein drinks beside meals and not instead of them. For cancer of the gut ESPEN adds a formula with arginine, omega-3 fats and nucleotides for 5 to 7 days. After surgery, start food within hours, as in enhanced recovery."
         }
       ]
     },
     {
       "type": "pearl",
-      "id": "b-nu-stress",
+      "id": "b-nu-glim",
       "content": [
         {
-          "text": "Hunger burns fat; "
-        },
-        {
-          "text": "illness burns muscle",
+          "text": "GLIM",
           "bold": true
         },
         {
-          "text": ", whatever you feed. Thigh muscle lost about 18% of its area in the first ten days of critical illness. Food, less sedation and early movement go together."
+          "text": " (a worldwide agreed definition) makes the diagnosis: one thing you see (weight loss, low BMI, little muscle) "
+        },
+        {
+          "text": "and",
+          "bold": true
+        },
+        {
+          "text": " one reason (poor intake or absorption, or inflammation)."
         }
       ]
     },
@@ -180,16 +221,16 @@
       "id": "h-nu-how",
       "level": 1,
       "text": "How to feed",
-      "minutes": 6
+      "minutes": 7
     },
     {
       "type": "table",
       "id": "b-nu-need",
-      "caption": "How much",
+      "caption": "How much to give",
       "rowHeaders": true,
       "columns": [
         "What",
-        "Amount a day"
+        "Amount for a day"
       ],
       "rows": [
         {
@@ -198,7 +239,7 @@
             "Energy",
             [
               {
-                "text": "25 to 30 kcal/kg in the steady surgical patient. Critical illness: "
+                "text": "25 to 30 kcal/kg in the steady surgical patient. In critical illness "
               },
               {
                 "text": "not over 70% of need in the first week",
@@ -221,7 +262,7 @@
           "id": "r-fluid",
           "cells": [
             "Fluid",
-            "25 to 30 mL/kg"
+            "25 to 30 mL/kg, with everything counted: drips, drugs and feed"
           ]
         },
         {
@@ -234,7 +275,7 @@
                 "bold": true
               },
               {
-                "text": " of 1% or 2%: count it"
+                "text": ", for the 1% and the 2% strength alike. Count it"
               }
             ]
           ]
@@ -243,8 +284,21 @@
           "id": "r-in-obesity",
           "cells": [
             "In obesity",
-            "Reckon with adjusted weight"
+            "Reckon with adjusted weight, not actual weight"
           ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nu-order",
+      "content": [
+        {
+          "text": "A worked order.",
+          "bold": true
+        },
+        {
+          "text": " A steady 60 kg patient after surgery needs 25 × 60 = 1,500 kcal and 1.2 × 60 = 72 g of protein a day. A standard feed holds 1 kcal in each mL, so 1,500 mL a day is about 63 mL an hour. Then read the protein on the bag: with 40 g in a litre it brings 60 g, so add 12 g as powder."
         }
       ]
     },
@@ -253,63 +307,69 @@
       "id": "b-nu-over",
       "content": [
         {
-          "text": "Too much food harms",
+          "text": "Too much food harms.",
           "bold": true
         },
         {
-          "text": ": high sugar, fatty liver, more carbon dioxide to breathe out, slow weaning. Propofol 1% at 20 mL/h brings 20 × 24 × 1.1 = 528 kcal of pure fat a day. Take it off the feed and make up the protein; check triglycerides."
+          "text": " The body cannot use it: sugar climbs, fat fills the liver, and the extra carbon dioxide has to be breathed out, which slows weaning. Propofol 1% at 20 mL/h brings 20 × 24 × 1.1 = 528 kcal of pure fat a day. Take it off the feed, make up the protein, and check triglycerides."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-nu-route",
-      "caption": "Which way",
+      "caption": "Which way to feed",
       "rowHeaders": true,
       "columns": [
         "Way",
-        "When",
-        "Trouble"
+        "When to use it",
+        "What can go wrong"
       ],
       "rows": [
         {
-          "id": "r-gut",
+          "id": "r-into-the-stomach",
           "cells": [
             [
               {
-                "text": "Gut",
+                "text": "Into the stomach",
                 "bold": true
+              },
+              {
+                "text": ", by mouth or tube"
               }
             ],
-            "Within 24 to 48 hours, once shock is settling",
-            "Diarrhoea (look at the drugs first), wrong place, aspiration: head up 30 to 45 degrees"
+            "First choice, within 24 to 48 hours, once shock is settling. Food keeps the gut lining alive",
+            "Diarrhoea (look at the drugs first), a tube in the wrong place, aspiration: keep the head up 30 to 45 degrees"
           ]
         },
         {
           "id": "r-past-the-stomach",
           "cells": [
-            "Past the stomach",
-            "Stomach does not empty, high aspiration risk",
-            "Hard to place"
+            "Past the stomach, into the small bowel",
+            "When the stomach does not empty or aspiration is likely",
+            "The tube is hard to place"
           ]
         },
         {
-          "id": "r-vein",
+          "id": "r-by-vein-parenteral",
           "cells": [
             [
               {
-                "text": "Vein",
-                "bold": true
-              }
-            ],
-            "Gut not usable: within 3 to 7 days, sooner if very thin",
-            [
-              {
-                "text": "Line infection, sugar, liver, no gut use",
+                "text": "By vein",
                 "bold": true
               },
               {
-                "text": ". Needs its own central lumen"
+                "text": " (parenteral nutrition)"
+              }
+            ],
+            "When the gut cannot be used: within 3 to 7 days, sooner if very thin",
+            [
+              {
+                "text": "Line infection, high sugar, liver trouble, and a gut that wastes from no use",
+                "bold": true
+              },
+              {
+                "text": ". It needs its own central lumen"
               }
             ]
           ]
@@ -317,14 +377,68 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-nu-propq",
-      "questionId": "q-nu-propq"
+      "type": "text",
+      "id": "b-nu-tube-lead",
+      "content": [
+        {
+          "text": "Passing a stomach tube:",
+          "bold": true
+        }
+      ]
     },
     {
-      "type": "pearl",
-      "id": "b-nu-stay",
-      "content": "Bowel sounds are not needed to start. A stomach residue under 500 mL is no reason to stop: try metoclopramide or erythromycin (watch the QT), then a tube beyond the stomach. Real reasons to hold the feed: rising shock, dead or blocked bowel, a tense belly, active bleeding from the gut."
+      "type": "list",
+      "id": "b-nu-tube",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-explain-it-sit",
+          "text": "Explain it, sit the patient up, and ask which nostril is clearer. Do not pass it through the nose if the base of the skull may be broken"
+        },
+        {
+          "id": "i-measure-from-the",
+          "text": [
+            {
+              "text": "Measure",
+              "bold": true
+            },
+            {
+              "text": ": from the tip of the nose to the earlobe, then to the lower end of the breastbone. Note the mark"
+            }
+          ]
+        },
+        {
+          "id": "i-lubricate-and-pass",
+          "text": [
+            {
+              "text": "Lubricate, and pass it straight "
+            },
+            {
+              "text": "back along the floor of the nose",
+              "bold": true
+            },
+            {
+              "text": ", not upwards. At the throat ask the patient to bend the chin down and swallow; push on with each swallow"
+            }
+          ]
+        },
+        {
+          "id": "i-stop-and-pull",
+          "text": [
+            {
+              "text": "Stop and pull back",
+              "bold": true
+            },
+            {
+              "text": " if there is coughing, a change of voice or falling saturation. In an unconscious patient lift the jaw forward, or look with a laryngoscope"
+            }
+          ]
+        },
+        {
+          "id": "i-at-the-mark",
+          "text": "At the mark, look into the mouth: it should not be coiled there. Tape it, and take out no guide wire until its place is proved"
+        }
+      ]
     },
     {
       "type": "pearl",
@@ -338,9 +452,93 @@
           "bold": true
         },
         {
-          "text": " if there is none or the pH is higher (acid blockers raise it). In a ventilated patient many units take the film every time. Air heard over the belly proves nothing. Mark the tube at the nose and look at the mark before each feed."
+          "text": " if there is none or the pH is higher (acid blockers raise it). In a ventilated patient many units take the film every time. Air heard over the belly proves nothing, because sound travels from the lung too. Mark the tube at the nose and look at the mark before each feed."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-nu-goodpic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "36e5e43db3ac45cec571224612429bb7f80383217004870ab9c8e3ee853af12c",
+        "width": 1599,
+        "height": 1351
+      },
+      "alt": "Frontal chest and upper abdomen X-ray: a feeding tube runs straight down the midline, crosses below the left diaphragm and curves into the stomach, with the tip at the white arrow and the side port at the orange arrow; dilated bowel loops lie below.",
+      "caption": [
+        {
+          "text": "Right place.",
+          "bold": true
+        },
+        {
+          "text": " Follow the tube with your finger: down the middle, past the point where the trachea divides, through the diaphragm, then to the left. The tip (white arrow) and the side hole (orange arrow) both lie below the diaphragm."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest and abdominal X-ray of an enteric feeding tube correctly placed in the stomach (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13629512/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: Cureus 2026;18(9):e115588, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "image",
+      "id": "b-nu-badpic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "00f25ae1bbd7bdcac0bfb05e90f76edb8c6ca7789fae535444fb686c37cdbcc0",
+        "width": 1600,
+        "height": 1452
+      },
+      "alt": "Frontal chest X-ray of a patient with monitoring leads: a thin feeding tube runs down to the right of the midline and ends low in the right lung base above the diaphragm (two white arrows), instead of passing below the diaphragm into the stomach.",
+      "caption": [
+        {
+          "text": "Wrong place.",
+          "bold": true
+        },
+        {
+          "text": " The tube leaves the middle, follows the right main bronchus and ends in the right lung. It never crosses the diaphragm. Feed given here floods the lung. Take it out and start again."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest X-ray of an enteric feeding tube misplaced into the right main bronchus (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13629512/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: Cureus 2026;18(9):e115588, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-nu-placeq",
+      "questionId": "q-nu-placeq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-nu-stay",
+      "content": [
+        {
+          "text": "Keep the feed running.",
+          "bold": true
+        },
+        {
+          "text": " Bowel sounds are not needed to start. A stomach residue under 500 mL is no reason to stop: try metoclopramide or erythromycin (watch the QT), then a tube beyond the stomach. Real reasons to hold the feed are rising shock, dead or blocked bowel, a tense belly and active bleeding from the gut."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nu-propq",
+      "questionId": "q-nu-propq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-nu-shockq",
+      "questionId": "q-nu-shockq"
     },
     {
       "type": "text",
@@ -351,7 +549,7 @@
           "bold": true
         },
         {
-          "text": " Long repeated fasts starve him. With a cuffed tube in place and surgery away from the airway and belly, many units stop the feed only shortly before, or not at all, and empty the stomach. Without a protected airway, or for a tracheostomy, use the usual 6 hours."
+          "text": " Long repeated fasts starve the patient. With a cuffed tube in place and surgery away from the airway and belly, many units stop the feed only shortly before, or not at all, and empty the stomach. Without a protected airway, or for a tracheostomy, use the usual 6 hours."
         }
       ],
       "segments": [
@@ -361,20 +559,10 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-nu-shockq",
-      "questionId": "q-nu-shockq"
-    },
-    {
-      "type": "question",
-      "id": "b-q-nu-placeq",
-      "questionId": "q-nu-placeq"
-    },
-    {
       "type": "heading",
       "id": "h-nu-ref",
       "level": 1,
-      "text": "Refeeding",
+      "text": "Refeeding, and feeding by vein",
       "minutes": 5
     },
     {
@@ -383,21 +571,21 @@
       "title": "The meal that kills",
       "content": [
         {
-          "text": "After more than 5 to 10 days with little or no food, sugar brings insulin, and insulin drives "
+          "text": "After more than 5 to 10 days with little or no food the body lives on fat, insulin is low, and the stores of phosphate, potassium and magnesium are empty although the blood values may still look normal. Then sugar arrives. Insulin rises and drives all three "
         },
         {
-          "text": "phosphate, potassium and magnesium",
+          "text": "out of the blood into the cells",
           "bold": true
         },
         {
-          "text": " into the cells. Within 2 to 5 days: weak heart, weak breath, fits. Thiamine is used up: confusion, eyes that do not move, lactate. "
+          "text": ". Within 2 to 5 days come a weak heart, weak breathing and fits. Thiamine (vitamin B1), needed to burn sugar, is used up: confusion, eyes that do not move, high lactate. "
         },
         {
           "text": "A plain glucose drip can start it.",
           "bold": true
         },
         {
-          "text": " ASPEN calls it refeeding when one of the three falls by 10% or more within 5 days."
+          "text": " ASPEN, the American society, calls it refeeding when one of the three falls by 10% or more within 5 days."
         }
       ]
     },
@@ -417,8 +605,8 @@
       "style": "number",
       "items": [
         {
-          "id": "i-at-risk-bmi",
-          "text": "At risk: BMI under 16, over 15% lost, nothing for 10 days, or low salts before food; alcohol adds to it"
+          "id": "i-know-who-is",
+          "text": "Know who is at risk: BMI under 16, over 15% of weight lost, nothing for 10 days, or low salts before food; alcohol adds to it"
         },
         {
           "id": "i-thiamine-before-the",
@@ -434,51 +622,26 @@
         },
         {
           "id": "i-start-with-10",
-          "text": "Start with 10 kcal/kg a day (5 if extreme; ASPEN allows 10 to 20), up over 4 to 7 days"
+          "text": "Start with 10 kcal/kg a day (5 if extreme; ASPEN allows 10 to 20), and climb to full over 4 to 7 days"
         },
         {
-          "id": "i-phosphate-potassium-and",
-          "text": "Phosphate, potassium and magnesium every 12 hours for three days, and replace them"
+          "id": "i-measure-phosphate-potassium",
+          "text": "Measure phosphate, potassium and magnesium every 12 hours for three days, and replace them"
         },
         {
-          "id": "i-phosphate-falls-under",
-          "text": "Phosphate falls under 0.65 mmol/L (2 mg/dL): cut the feed by about half for 48 hours, replace, then climb again"
+          "id": "i-if-phosphate-falls",
+          "text": "If phosphate falls under 0.65 mmol/L (2 mg/dL): cut the feed by about half for 48 hours, replace it, then climb again"
         }
       ]
-    },
-    {
-      "type": "text",
-      "id": "b-nu-tpn",
-      "content": [
-        {
-          "text": "Feeding by vein and theatre",
-          "bold": true
-        },
-        {
-          "text": ": do not stop it suddenly, as sugar can fall, above all with insulin running. Go on at the same or half rate, or hang 10% glucose, and measure sugar every hour. Give "
-        },
-        {
-          "text": "no drug in that lumen",
-          "bold": true
-        },
-        {
-          "text": ". Treat sugar from 180 mg/dL; aim at 140 to 180. New fever: think of the line, and of Candida."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-nu-refq",
-      "questionId": "q-nu-refq"
     },
     {
       "type": "algorithm",
       "id": "b-nu-alg",
-      "title": "How do I feed him?",
+      "title": "How do I feed this patient?",
       "nodes": [
         {
           "id": "n-a",
-          "text": "Can he eat over half of what he needs?",
+          "text": "Can the patient eat over half of what is needed?",
           "branches": [
             {
               "label": "Yes",
@@ -496,17 +659,42 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Tube within 24 to 48 hours"
+              "outcome": "Tube feed within 24 to 48 hours"
             },
             {
               "label": "Shock still rising",
-              "outcome": "Wait, look again every day"
+              "outcome": "Wait, and look again every day"
             },
             {
-              "label": "Gut fails",
+              "label": "The gut fails",
               "outcome": "By vein within 3 to 7 days, sooner if very thin"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nu-refq",
+      "questionId": "q-nu-refq"
+    },
+    {
+      "type": "text",
+      "id": "b-nu-tpn",
+      "content": [
+        {
+          "text": "Feeding by vein and theatre.",
+          "bold": true
+        },
+        {
+          "text": " The bag is strong sugar, and the body answers it with a lot of insulin. If you stop it suddenly the insulin stays and sugar can fall, above all with an insulin drip running. Go on at the same or half rate, or hang 10% glucose, and measure sugar every hour. Give "
+        },
+        {
+          "text": "no drug in that lumen",
+          "bold": true
+        },
+        {
+          "text": ". Treat sugar from 180 mg/dL; aim at 140 to 180. With a new fever think of the line first, and of Candida."
         }
       ]
     },
@@ -535,19 +723,19 @@
       "points": [
         {
           "id": "p-severe-risk-over",
-          "text": "Severe risk (over 10% lost, BMI under 18.5): feed 10 to 14 days first."
+          "text": "Severe risk (over 10% lost, BMI under 18.5): feed for 10 to 14 days first."
         },
         {
-          "id": "p-gut-before-vein",
-          "text": "Gut before vein; within 24 to 48 hours once shock settles."
+          "id": "p-use-the-gut",
+          "text": "Use the gut before the vein, within 24 to 48 hours once shock settles."
         },
         {
-          "id": "p-critical-illness-not",
-          "text": "Critical illness: not over 70% of need in week one. Count propofol."
+          "id": "p-in-critical-illness",
+          "text": "In critical illness give not over 70% of need in week one. Count the fat in propofol."
         },
         {
-          "id": "p-tube-position-ph",
-          "text": "Tube position: pH 5.5 or less, or X-ray. Never the sound of air."
+          "id": "p-prove-the-tube",
+          "text": "Prove the tube's position by a pH of 5.5 or less, or an X-ray. Never by the sound of air."
         },
         {
           "id": "p-thiamine-before-sugar",
@@ -612,6 +800,58 @@
       "teaches": [
         "b-nu-delay",
         "b-nu-risk"
+      ]
+    },
+    {
+      "id": "q-nu-placeq",
+      "stem": "A nurse has passed a stomach tube in a drowsy man. She hears air bubble over the belly and asks to start the feed. No fluid comes back on suction. What do you say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start: the sound is clear"
+        },
+        {
+          "key": "B",
+          "text": "Start with 50 mL of water"
+        },
+        {
+          "key": "C",
+          "text": "Start: he is not coughing"
+        },
+        {
+          "key": "D",
+          "text": "Wait for a chest X-ray read by a trained doctor"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is an old test.",
+          "B": "Water seems harmless.",
+          "C": "A tube in the airway should make him cough."
+        },
+        "whyRight": "On the film the tube runs down the middle, crosses the diaphragm and ends to the left below it.",
+        "memoryCues": [
+          "Never trust the whoosh."
+        ],
+        "allOptions": {
+          "A": "Air in the lung base sounds the same.",
+          "B": "In the lung it is not.",
+          "C": "Drowsy and ventilated patients may not.",
+          "D": "Correct: without an aspirate only the film can tell."
+        },
+        "references": [
+          {
+            "source": "NHS Improvement: nasogastric tube misplacement, patient safety alert (2016)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tube-position"
+      ],
+      "teaches": [
+        "b-nu-place"
       ]
     },
     {
@@ -727,60 +967,8 @@
       ]
     },
     {
-      "id": "q-nu-placeq",
-      "stem": "A nurse has passed a stomach tube in a drowsy man. She hears air bubble over the belly and asks to start the feed. No fluid comes back on suction. What do you say?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Start: the sound is clear"
-        },
-        {
-          "key": "B",
-          "text": "Start with 50 mL of water"
-        },
-        {
-          "key": "C",
-          "text": "Start: he is not coughing"
-        },
-        {
-          "key": "D",
-          "text": "Wait for a chest X-ray read by a trained doctor"
-        }
-      ],
-      "correct": "D",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "It is an old test.",
-          "B": "Water seems harmless.",
-          "C": "A tube in the airway should make him cough."
-        },
-        "whyRight": "On the film the tube runs down the middle, crosses the diaphragm and ends to the left below it.",
-        "memoryCues": [
-          "Never trust the whoosh."
-        ],
-        "allOptions": {
-          "A": "Air in the lung base sounds the same.",
-          "B": "In the lung it is not.",
-          "C": "Drowsy and ventilated patients may not.",
-          "D": "Correct: without an aspirate only the film can tell."
-        },
-        "references": [
-          {
-            "source": "NHS Improvement: nasogastric tube misplacement, patient safety alert (2016)"
-          }
-        ]
-      },
-      "difficulty": "easy",
-      "tags": [
-        "tube-position"
-      ],
-      "teaches": [
-        "b-nu-place"
-      ]
-    },
-    {
       "id": "q-nu-refq",
-      "stem": "A man with cancer of the gullet has eaten almost nothing for three weeks. Two days after full feeding began he cannot be weaned and his heart is weak. Which test?",
+      "stem": "A man with cancer of the oesophagus has eaten almost nothing for three weeks. Two days after full feeding began he cannot be weaned and his heart is weak. Which test?",
       "options": [
         {
           "key": "A",
@@ -901,6 +1089,13 @@
       "front": "Danger of stopping vein feeding suddenly?",
       "back": "Low sugar.",
       "sourceBlockId": "b-nu-tpn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-do-you-2",
+      "front": "How do you measure a stomach tube before you pass it?",
+      "back": "Tip of the nose to the earlobe, then to the lower end of the breastbone.",
+      "sourceBlockId": "b-nu-tube",
       "kind": "manual"
     }
   ]

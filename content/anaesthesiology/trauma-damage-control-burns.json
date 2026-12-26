@@ -6,23 +6,23 @@
     "title": "Trauma and burns: the first hours",
     "chapter": 39,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 42
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 36
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 40
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 28
       }
     ],
     "aliases": [
@@ -56,8 +56,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T11:00:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T17:50:00+05:30"
   },
   "warmup": [
     "q-tr-dcrq",
@@ -72,6 +71,11 @@
       "minutes": 8
     },
     {
+      "type": "text",
+      "id": "b-tr-intro",
+      "content": "You will be called to the emergency room for the airway, and find that you are needed for much more. Injured patients who die in the first hours mostly bleed to death, so every step is judged by one question: does it slow the bleeding or speed it up? After reading this you will be able to work through the first survey in order, put a shocked patient to sleep without killing them, run the blood and the drugs, and give a burned patient the right first hour of fluid."
+    },
+    {
       "type": "mnemonic",
       "id": "b-tr-mne",
       "mnemonic": "xABCDE",
@@ -84,7 +88,7 @@
           "bold": true
         },
         {
-          "text": "sanguinating bleeding stopped first (tourniquet, pressure), then "
+          "text": "sanguinating (life-threatening) bleeding stopped first with a tourniquet or pressure, then "
         },
         {
           "text": "A",
@@ -112,7 +116,7 @@
           "bold": true
         },
         {
-          "text": "isability, "
+          "text": "isability (coma score and pupils), "
         },
         {
           "text": "E",
@@ -124,36 +128,86 @@
       ]
     },
     {
+      "type": "pearl",
+      "id": "b-tr-why",
+      "content": [
+        {
+          "text": "Why this order?",
+          "bold": true
+        },
+        {
+          "text": " It follows what kills soonest: an open artery kills in a few minutes, a blocked airway in several, a tense chest soon after, a bleeding belly within an hour or more. Treat each problem when you find it, before you go to the next letter. If the patient gets worse, start again at x."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tr-prep-lead",
+      "content": [
+        {
+          "text": "Before the patient arrives:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tr-prep",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-give-each-person",
+          "text": "Give each person one job, by name: airway, drugs, lines, writing, runner for blood"
+        },
+        {
+          "id": "i-warm-the-room",
+          "text": "Warm the room and the fluid warmer. Ask the blood centre for the first emergency units"
+        },
+        {
+          "id": "i-draw-up-a",
+          "text": "Draw up a small-dose induction drug, rocuronium and a vasopressor. Lay out suction, a videolaryngoscope, a bougie and the front-of-neck set"
+        },
+        {
+          "id": "i-on-arrival-thirty",
+          "text": "On arrival, thirty seconds of silence for the ambulance handover: what happened, injuries found, vital signs, treatment given"
+        },
+        {
+          "id": "i-then-two-large",
+          "text": "Then two large cannulas (14 or 16 gauge) in arms that are not injured, or a needle in the bone if no vein is found. Take blood for group, count, clotting and a blood gas"
+        }
+      ]
+    },
+    {
       "type": "text",
       "id": "b-tr-air",
       "content": [
         {
-          "text": "Tube",
+          "text": "When to put in a tube",
           "bold": true
         },
         {
-          "text": " for a coma score of 8 or less, a failing airway or breathing, or burns of the airway. "
+          "text": ": a coma score of 8 or less, a failing airway or failing breathing, or burns of the airway. "
         },
         {
-          "text": "Resuscitate before you intubate.",
+          "text": "Resuscitate before you intubate",
           "bold": true
         },
         {
-          "text": " Rapid sequence with "
+          "text": ": blood running and pressure rising first, unless the airway cannot wait. Use a rapid sequence with "
         },
         {
           "text": "ketamine 0.5 to 1 mg/kg or a small dose of etomidate",
           "bold": true
         },
         {
-          "text": " and rocuronium 1.2 mg/kg. Collar off in front, one person holds the head in line; videolaryngoscope and bougie; jaw thrust, not chin lift. Then "
+          "text": ", and rocuronium 1.2 mg/kg. Take off the front of the collar, because it stops the mouth from opening, while one person holds the head in line with both hands. Use a videolaryngoscope and a bougie. Open the airway with a jaw thrust, not a chin lift, which moves the neck. Afterwards aim at a "
         },
         {
           "text": "normal",
           "bold": true
         },
         {
-          "text": " carbon dioxide: overbreathing starves brain and heart."
+          "text": " carbon dioxide: breathing too fast narrows the brain's vessels and hinders the blood returning to the heart."
         }
       ]
     },
@@ -163,14 +217,14 @@
       "title": "The breath that kills",
       "content": [
         {
-          "text": "In an empty patient propofol and positive pressure close the great veins. If a chest is "
+          "text": "A bleeding patient stays alive by squeezing every vein to fill the heart. Propofol opens those veins, and each ventilator breath squeezes the great veins in the chest: the heart empties and stops. If a chest is "
         },
         {
           "text": "tense",
           "bold": true
         },
         {
-          "text": ", ventilation finishes him. Before the drugs: decompress the chest, start blood, vasopressor drawn up. If he is bleeding to death, put him to sleep "
+          "text": " (air under pressure around the lung), ventilation adds more air and finishes the patient. So before the drugs: open the tense chest, start blood, and have a vasopressor drawn up. If the patient is bleeding to death, induce "
         },
         {
           "text": "on the operating table with the surgeon ready",
@@ -184,11 +238,11 @@
     {
       "type": "table",
       "id": "b-tr-shock",
-      "caption": "Shock index (pulse ÷ systolic pressure)",
+      "caption": "Shock index: pulse divided by systolic pressure",
       "rowHeaders": true,
       "columns": [
         "Value",
-        "Meaning"
+        "What it means"
       ],
       "rows": [
         {
@@ -202,7 +256,7 @@
           "id": "r-0-9-or",
           "cells": [
             "0.9 or more",
-            "A warning, even with a normal pressure"
+            "A warning, even if the pressure is normal"
           ]
         },
         {
@@ -218,64 +272,10 @@
           ]
         },
         {
-          "id": "r-normal-pressure-in",
+          "id": "r-any-value-in",
           "cells": [
-            "Normal pressure in a young man",
-            "May hide the loss of a third of his blood"
-          ]
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-tr-org",
-      "caption": "Chest: what to do at once",
-      "rowHeaders": true,
-      "columns": [
-        "Injury",
-        "Remember"
-      ],
-      "rows": [
-        {
-          "id": "r-tension-pneumothorax",
-          "cells": [
-            "Tension pneumothorax",
-            "Finger or needle in the 4th or 5th space, just in front of the mid-armpit line; then drain"
-          ]
-        },
-        {
-          "id": "r-open-pneumothorax",
-          "cells": [
-            "Open pneumothorax",
-            "Vented dressing, or one taped on three sides; drain through another cut"
-          ]
-        },
-        {
-          "id": "r-massive-haemothorax",
-          "cells": [
-            "Massive haemothorax",
-            "Blood running first, then drain and surgeon"
-          ]
-        },
-        {
-          "id": "r-flail-chest",
-          "cells": [
-            "Flail chest",
-            "Pain relief (epidural, paravertebral or erector block) before a ventilator"
-          ]
-        },
-        {
-          "id": "r-heart-tamponade-bruise",
-          "cells": [
-            "Heart: tamponade, bruise",
-            "Echo; open the chest for tamponade. ECG and troponin for a bruise"
-          ]
-        },
-        {
-          "id": "r-torn-aorta",
-          "cells": [
-            "Torn aorta",
-            "Pulse under 80 and systolic 100 to 110 until repaired"
+            "Any value in a fit young adult",
+            "A normal pressure may hide the loss of up to about 30% of the blood volume"
           ]
         }
       ]
@@ -286,6 +286,215 @@
       "questionId": "q-tr-inducq"
     },
     {
+      "type": "table",
+      "id": "b-tr-org",
+      "caption": "Chest injuries: what to do at once",
+      "rowHeaders": true,
+      "columns": [
+        "Injury",
+        "First action"
+      ],
+      "rows": [
+        {
+          "id": "r-tension-pneumothorax-air",
+          "cells": [
+            "Tension pneumothorax: air trapped under pressure",
+            "Open the chest with a finger or a needle in the 4th or 5th space, just in front of the mid-armpit line; then a drain"
+          ]
+        },
+        {
+          "id": "r-open-pneumothorax-a",
+          "cells": [
+            "Open pneumothorax: a hole that sucks air",
+            "A vented dressing, or one taped on three sides so that air can leave; then a drain through another cut"
+          ]
+        },
+        {
+          "id": "r-massive-haemothorax-blood",
+          "cells": [
+            "Massive haemothorax: blood in the chest",
+            "Blood running into the patient first, then the drain, and call the surgeon"
+          ]
+        },
+        {
+          "id": "r-flail-chest-a",
+          "cells": [
+            "Flail chest: a loose piece of broken ribs",
+            "Pain relief (epidural, paravertebral or erector spinae block) before you think of a ventilator"
+          ]
+        },
+        {
+          "id": "r-heart-tamponade-or",
+          "cells": [
+            "Heart: tamponade or bruise",
+            "Ultrasound. Open the chest for tamponade. ECG and troponin for a bruise"
+          ]
+        },
+        {
+          "id": "r-torn-aorta",
+          "cells": [
+            "Torn aorta",
+            "Keep the pulse under 80 and the systolic pressure at 100 to 110 until it is repaired"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tr-finger-lead",
+      "content": [
+        {
+          "text": "Finger thoracostomy: how to open a tense chest in a ventilated patient:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tr-finger",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-arm-out-to",
+          "text": "Arm out to the side. Find the 4th or 5th space, just in front of the mid-armpit line"
+        },
+        {
+          "id": "i-clean-then-cut",
+          "text": [
+            {
+              "text": "Clean, then cut 3 to 4 cm along the "
+            },
+            {
+              "text": "upper edge of the lower rib",
+              "bold": true
+            },
+            {
+              "text": ", because vessels and nerve run under each rib"
+            }
+          ]
+        },
+        {
+          "id": "i-push-closed-forceps",
+          "text": "Push closed forceps through the muscle and pleura, then open them. Expect a hiss or a gush of blood"
+        },
+        {
+          "id": "i-put-in-a",
+          "text": "Put in a gloved finger and sweep: you should feel the lung. Beware of sharp ribs"
+        },
+        {
+          "id": "i-it-worked-if",
+          "text": [
+            {
+              "text": "It worked",
+              "bold": true
+            },
+            {
+              "text": " if airway pressure falls and saturation and pressure rise within a few breaths. If they fall again, put the finger back. A drain follows when there is time"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tr-fast",
+      "content": [
+        {
+          "text": "Where is the blood hidden?",
+          "bold": true
+        },
+        {
+          "text": " An adult can bleed to death into five places: the chest, the belly, the pelvis, the thighs, and onto the floor. "
+        },
+        {
+          "text": "FAST",
+          "bold": true
+        },
+        {
+          "text": " (focused assessment with sonography in trauma) looks for free fluid with four quick views: right side between liver and kidney, left side between spleen and kidney, behind the bladder, and around the heart. Adding both lungs for a pneumothorax makes it "
+        },
+        {
+          "text": "eFAST",
+          "bold": true
+        },
+        {
+          "text": ". Fluid is black. It takes two minutes at the bedside and is repeated if the patient gets worse."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tr-f1",
+      "kind": "scan",
+      "asset": {
+        "sha256": "3b34f4b305e650f6be923eb8ba923a0a9b2bae23c5be5c31c26c4ee7b2cd6d0f",
+        "width": 786,
+        "height": 679
+      },
+      "alt": "Right upper abdominal ultrasound. A black stripe lies between the grey liver above and the oval kidney below, marked by a white arrow.",
+      "caption": [
+        {
+          "text": "A positive FAST, right side. "
+        },
+        {
+          "text": "The black stripe (arrow) between liver and kidney is blood.",
+          "bold": true
+        },
+        {
+          "text": " In a shocked patient this means theatre, not the scanner."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound: positive FAST, right upper quadrant (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12699813/",
+        "licence": "cc-by-4.0",
+        "credit": "Ultrasound: Trials 2025;26:564, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "image",
+      "id": "b-tr-f2",
+      "kind": "scan",
+      "asset": {
+        "sha256": "a01e7094e0855e9e5dd619b72a4aef9dbaae82aebb3a434484bd0ba4bc26f6b5",
+        "width": 785,
+        "height": 566
+      },
+      "alt": "Right upper abdominal ultrasound. The liver and the kidney touch along one bright line, marked by a white arrow, with no black stripe between them.",
+      "caption": [
+        {
+          "text": "A negative FAST in the same view. "
+        },
+        {
+          "text": "Liver and kidney touch along a bright line, with nothing black between them.",
+          "bold": true
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound: negative FAST, right upper quadrant (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12699813/",
+        "licence": "cc-by-4.0",
+        "credit": "Ultrasound: Trials 2025;26:564, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-tr-fastn",
+      "content": [
+        {
+          "text": "A negative FAST does not rule out bleeding.",
+          "bold": true
+        },
+        {
+          "text": " On average more than half a litre must collect before it is seen, and the scan cannot see behind the abdominal lining, where a broken pelvis or a torn kidney bleeds. If the patient stays shocked, repeat it and think of the pelvis. A stable patient goes for CT."
+        }
+      ]
+    },
+    {
       "type": "pearl",
       "id": "b-tr-neck",
       "content": [
@@ -294,14 +503,14 @@
           "bold": true
         },
         {
-          "text": " assume it is broken until cleared. A cord cut above T6 gives low pressure, "
+          "text": " assume it is broken until cleared. A cord cut above T6 cuts off the nerves that tighten the vessels and speed the heart: low pressure, "
         },
         {
           "text": "slow pulse and warm skin",
           "bold": true
         },
         {
-          "text": ". Still look for bleeding first; then noradrenaline, mean 75 to 80 or more. Above C5 the diaphragm goes."
+          "text": ". Bleeding gives a fast pulse and cold skin. Still look for bleeding first; then give noradrenaline and aim at a mean of 75 to 80 or more. Above C5 the diaphragm is lost too, and the patient needs a ventilator."
         }
       ]
     },
@@ -309,6 +518,11 @@
       "type": "question",
       "id": "b-q-tr-tensq",
       "questionId": "q-tr-tensq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-tr-fastq",
+      "questionId": "q-tr-fastq"
     },
     {
       "type": "heading",
@@ -319,21 +533,26 @@
     },
     {
       "type": "text",
+      "id": "b-tr-dcrw",
+      "content": "\"Damage control\" comes from the navy: stop the ship from sinking, and mend it properly later. The first operation and the first hour of fluid have one aim, a patient who stops bleeding and can still form clots."
+    },
+    {
+      "type": "text",
       "id": "b-tr-tri",
       "content": [
         {
-          "text": "Three killers feed each other",
+          "text": "Three killers feed each other.",
           "bold": true
         },
         {
-          "text": ": cold (under 35 °C), acid (pH under 7.2), and blood that does not clot. Low "
+          "text": " Cold (under 35 °C) slows the clotting enzymes and platelets. Acid (pH under 7.2) does the same and weakens the heart. Blood that does not clot brings more bleeding, so more cold and more acid. Low "
         },
         {
           "text": "calcium",
           "bold": true
         },
         {
-          "text": " joins them as the fourth. About a quarter of badly hurt patients already clot poorly when they arrive."
+          "text": " joins them as the fourth: clotting and the heartbeat both need it, and the citrate in blood bags binds it. About a quarter of badly hurt patients already clot poorly when they arrive."
         }
       ]
     },
@@ -354,7 +573,18 @@
       "items": [
         {
           "id": "i-stop-the-bleeding",
-          "text": "Stop the bleeding: surgery, pelvic binder, tourniquet, radiology"
+          "text": [
+            {
+              "text": "Stop the bleeding: surgery, a tourniquet, radiology. For a pelvis, a "
+            },
+            {
+              "text": "binder at the level of the greater trochanters",
+              "bold": true
+            },
+            {
+              "text": " (the hip bones you feel at the side), not around the waist"
+            }
+          ]
         },
         {
           "id": "i-accept-a-systolic",
@@ -364,7 +594,7 @@
               "bold": true
             },
             {
-              "text": " until it is stopped. Not in head or cord injury: "
+              "text": " until it is stopped, because a higher pressure pushes off fresh clots. Not in head or cord injury: there aim at "
             },
             {
               "text": "systolic 110 or more",
@@ -391,36 +621,36 @@
           "id": "i-blood-early-red",
           "text": [
             {
-              "text": "Blood early: red cells, plasma, platelets near "
+              "text": "Blood early: red cells, plasma and platelets near "
             },
             {
               "text": "1:1:1",
               "bold": true
             },
             {
-              "text": ", or whole blood. Little crystalloid; no Ringer's lactate for a severe head injury"
+              "text": ", or whole blood. Little crystalloid, because it cools and thins the blood; no Ringer's lactate for a severe head injury"
             }
           ]
         },
         {
           "id": "i-calcium-chloride-10",
-          "text": "Calcium chloride 10%, 10 mL, early and again with more units; ionised calcium over 1.1 mmol/L"
+          "text": "Calcium chloride 10%, 10 mL, early and again with more units; keep ionised calcium over 1.1 mmol/L"
         },
         {
-          "id": "i-warm-everything-noradrenaline",
-          "text": "Warm everything. Noradrenaline only if blood does not hold the target"
+          "id": "i-warm-everything-patient",
+          "text": "Warm everything: patient, room, blood. Noradrenaline only if blood does not hold the target"
         }
       ]
     },
     {
       "type": "table",
       "id": "b-tr-goal",
-      "caption": "Guided by tests",
+      "caption": "When tests come back, aim at these",
       "rowHeaders": true,
       "columns": [
         "Test",
         "Aim",
-        "With"
+        "How you get there"
       ],
       "rows": [
         {
@@ -432,16 +662,19 @@
           ]
         },
         {
-          "id": "r-fibrinogen",
+          "id": "r-fibrinogen-the-protein",
           "cells": [
             [
               {
                 "text": "Fibrinogen",
                 "bold": true
+              },
+              {
+                "text": ", the protein that makes the net of a clot"
               }
             ],
             "Over 1.5 g/L",
-            "Fibrinogen 3 to 4 g or cryoprecipitate 15 to 20 units"
+            "Fibrinogen 3 to 4 g, or cryoprecipitate 15 to 20 units"
           ]
         },
         {
@@ -455,15 +688,15 @@
         {
           "id": "r-pt-and-aptt",
           "cells": [
-            "PT and APTT",
+            "PT and APTT (clotting times)",
             "Under 1.5 times normal",
-            "Plasma or concentrate"
+            "Plasma or a clotting factor concentrate"
           ]
         },
         {
-          "id": "r-lactate-base-excess",
+          "id": "r-lactate-and-base",
           "cells": [
-            "Lactate, base excess",
+            "Lactate and base excess, which show how starved the tissues are",
             "Falling",
             "Bleeding stopped, then all the above"
           ]
@@ -472,24 +705,38 @@
     },
     {
       "type": "pearl",
+      "id": "b-tr-visco",
+      "content": "Clotting traces (ROTEM or TEG) give a first answer within about 10 to 15 minutes, long before the laboratory. How to read them is in \"Fluids, blood and transfusion reactions\"."
+    },
+    {
+      "type": "question",
+      "id": "b-q-tr-dcrq",
+      "questionId": "q-tr-dcrq"
+    },
+    {
+      "type": "pearl",
       "id": "b-tr-rev",
       "content": [
         {
-          "text": "Ask about blood thinners. Bleeding on "
-        },
-        {
-          "text": "warfarin",
+          "text": "Ask about blood thinners",
           "bold": true
         },
         {
-          "text": ": prothrombin complex and vitamin K 5 to 10 mg IV. "
+          "text": " and reverse them at once if the patient bleeds. "
+        },
+        {
+          "text": "Warfarin",
+          "bold": true
+        },
+        {
+          "text": ": prothrombin complex (the missing clotting factors in a small volume) and vitamin K 5 to 10 mg IV. "
         },
         {
           "text": "Dabigatran",
           "bold": true
         },
         {
-          "text": ": idarucizumab 5 g. Apixaban or rivaroxaban: andexanet where it exists, else prothrombin complex 25 to 50 units/kg."
+          "text": ": idarucizumab 5 g. Apixaban or rivaroxaban: andexanet where it exists, otherwise prothrombin complex 25 to 50 units/kg."
         }
       ]
     },
@@ -502,7 +749,7 @@
           "bold": true
         },
         {
-          "text": ": stop bleeding, stop spill, pack, leave the belly open, out within 60 to 90 minutes. Then warm and correct in intensive care, and back in 24 to 48 hours. If you see pH under 7.2, under 34 °C and oozing everywhere, "
+          "text": ": stop bleeding, stop bowel spill, pack, leave the belly open, and be out within 60 to 90 minutes. Then warm and correct in intensive care, and go back in 24 to 48 hours. You see the warning numbers before the surgeon does. If you see pH under 7.2, temperature under 34 °C and oozing everywhere, "
         },
         {
           "text": "say it to the surgeon",
@@ -514,14 +761,17 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-tr-dcrq",
-      "questionId": "q-tr-dcrq"
-    },
-    {
       "type": "pearl",
       "id": "b-tr-warn",
-      "content": "From 24 hours on: no suxamethonium in crush, burn or cord injury. Crushed muscle: potassium, dark urine, plenty of fluid."
+      "content": [
+        {
+          "text": "From 24 hours on, no suxamethonium",
+          "bold": true
+        },
+        {
+          "text": " in crush, burn or cord injury: damaged muscle grows extra receptors, and the drug then releases enough potassium to stop the heart. Crushed muscle also leaks potassium and myoglobin: look for dark urine, and give plenty of fluid to protect the kidney."
+        }
+      ]
     },
     {
       "type": "question",
@@ -536,14 +786,141 @@
       "minutes": 9
     },
     {
+      "type": "text",
+      "id": "b-tr-burnw",
+      "content": "A large burn makes small vessels leak all over the body, not only under the burn, so plasma pours out for a day or more. The fluid need depends on how much skin is burned. So first measure the burn, then calculate, then let the urine guide you."
+    },
+    {
+      "type": "table",
+      "id": "b-tr-depth",
+      "caption": "How deep is it?",
+      "rowHeaders": true,
+      "columns": [
+        "Depth",
+        "What you see and test",
+        "Does it count in the fluid sum?"
+      ],
+      "rows": [
+        {
+          "id": "r-superficial-like-sunburn",
+          "cells": [
+            "Superficial, like sunburn",
+            "Red, dry, painful, no blisters",
+            "No"
+          ]
+        },
+        {
+          "id": "r-partial-thickness",
+          "cells": [
+            "Partial thickness",
+            "Blisters, wet, pink, very painful; pales when pressed",
+            "Yes"
+          ]
+        },
+        {
+          "id": "r-full-thickness",
+          "cells": [
+            "Full thickness",
+            "White, brown or charred, dry and leathery, no feeling",
+            "Yes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tr-size-lead",
+      "content": [
+        {
+          "text": "How to measure it:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tr-size",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-undress-and-clean",
+          "text": "Undress and clean the skin. Count partial and full thickness only"
+        },
+        {
+          "id": "i-adult-rule-of",
+          "text": [
+            {
+              "text": "Adult, rule of nines",
+              "bold": true
+            },
+            {
+              "text": ": head 9%, each arm 9%, front of trunk 18%, back 18%, each leg 18%, genitals 1%"
+            }
+          ]
+        },
+        {
+          "id": "i-small-or-scattered",
+          "text": "Small or scattered burns: the patient's own palm with the fingers is about 1%"
+        },
+        {
+          "id": "i-children-the-head",
+          "text": [
+            {
+              "text": "Children",
+              "bold": true
+            },
+            {
+              "text": ": the head is large and the legs are small, so use a chart for age (Lund and Browder)"
+            }
+          ]
+        },
+        {
+          "id": "i-write-it-on",
+          "text": "Write it on a body map, so that two people can compare"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tr-f3",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "76aa0ec69ef85107c0d74601c8a799dab9c6795016d353acdabd750dbb206018",
+        "width": 666,
+        "height": 348
+      },
+      "alt": "Four body outlines for ages 1 to 4, 5 to 9, 10 to 14 and over 16 years, with the percentage of body surface for each part. The head falls from 19 to 15, 13 and 10. One leg rises from 15 to 17, 18 and 18. The trunk is 32, 32, 32 and 36, one arm without the hand 7.5, 7.5, 7.5 and 7, and one hand 2.",
+      "caption": [
+        {
+          "text": "Burn area chart by age; each number counts front and back together. "
+        },
+        {
+          "text": "Follow the head and the legs: at 1 to 4 years the head is 19% and a leg 15%, in an adult 10% and 18%.",
+          "bold": true
+        },
+        {
+          "text": " The adult rule of nines would miss half of a small child's burned head."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Diagram: body surface area by age, after Lund and Browder (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7901709/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Burns Trauma 2021;9:tkaa047, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Four body outlines for ages 1 to 4, 5 to 9, 10 to 14 and over 16 years, with the percentage of body surface for each part. The head falls from 19 to 15, 13 and 10. One leg rises from 15 to 17, 18 and 18. The trunk is 32, 32, 32 and 36, one arm without the hand 7.5, 7.5, 7.5 and 7, and one hand 2."
+    },
+    {
       "type": "table",
       "id": "b-tr-burnf",
       "caption": "How much fluid? Ringer's lactate for burns of 20% or more (child 10%)",
       "rowHeaders": true,
       "columns": [
         "Rule",
-        "Per kg and per % burn",
-        "70 kg, 40%"
+        "mL for each kg and each % burned, in the first 24 h",
+        "Example: 70 kg, 40% burn"
       ],
       "rows": [
         {
@@ -589,8 +966,8 @@
         {
           "id": "r-child-under-14",
           "cells": [
-            "Child under 14",
-            "3 mL, plus maintenance with glucose",
+            "Child under 14 years",
+            "3 mL, plus maintenance fluid with glucose, as a child's sugar store is small",
             "By weight"
           ]
         }
@@ -608,58 +985,41 @@
           "bold": true
         },
         {
-          "text": ", not from arrival; the rest over 16. Rule of nines; do not count redness. The formula only sets the first rate: then steer every hour by urine, "
+          "text": ", not from arrival, because the leak is greatest then; the rest over 16. The formula only sets the first rate. After that steer every hour by urine: "
         },
         {
           "text": "0.5 mL/kg/h",
           "bold": true
         },
         {
-          "text": " in adults and 1 mL/kg/h in a child under 30 kg. Too much fluid ("
+          "text": " in adults and 1 mL/kg/h in a child under 30 kg. Too little fluid starves the kidneys and deepens the burn. Too much ("
         },
         {
           "text": "fluid creep",
           "bold": true
         },
         {
-          "text": ") swells airway, belly and limbs: think of albumin and measure bladder pressure. Shock in the first hour is not the burn: look for bleeding."
+          "text": ") swells airway, belly and limbs: think of albumin, and measure bladder pressure. Shock in the first hour is not the burn: look for bleeding."
         }
       ]
     },
     {
-      "type": "text",
-      "id": "b-tr-burna-lead",
+      "type": "pearl",
+      "id": "b-tr-esch",
       "content": [
         {
-          "text": "Airway burn: tube early if:",
+          "text": "A deep burn all the way round",
           "bold": true
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "id": "b-tr-burna",
-      "style": "bullet",
-      "items": [
-        {
-          "id": "i-hoarse-voice-that",
-          "text": "Hoarse voice that gets worse, stridor, swollen mouth"
         },
         {
-          "id": "i-deep-burns-inside",
-          "text": "Deep burns inside the mouth or all round the neck"
+          "text": " a limb or the chest is a tight leather band, and the tissue below it swells. A limb loses its blood supply; a chest cannot expand, and airway pressures climb. The surgeon cuts the dead skin open ("
         },
         {
-          "id": "i-large-burn-over",
-          "text": "Large burn over about 40%, or a long transfer ahead"
+          "text": "escharotomy",
+          "bold": true
         },
         {
-          "id": "i-not-for-singed",
-          "text": "Not for singed nose hair alone: look with a scope, sit him up, look again"
-        },
-        {
-          "id": "i-use-a-big",
-          "text": "Use a big tube (8 or more), uncut, tied not taped"
+          "text": "). If ventilation is getting harder, look at the skin of the chest before you look at the machine."
         }
       ]
     },
@@ -670,28 +1030,116 @@
     },
     {
       "type": "text",
-      "id": "b-tr-co",
+      "id": "b-tr-burna-lead",
       "content": [
         {
-          "text": "Poison gas.",
+          "text": "Airway burn: put in a tube early if there is:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tr-burna",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a-hoarse-voice",
+          "text": "A hoarse voice that gets worse, stridor (a harsh noise on breathing in), or a swollen mouth"
+        },
+        {
+          "id": "i-a-deep-burn",
+          "text": "A deep burn inside the mouth or all round the neck"
+        },
+        {
+          "id": "i-a-large-burn",
+          "text": "A large burn over about 40%, or a long transfer ahead"
+        },
+        {
+          "id": "i-not-for-singed",
+          "text": "Not for singed nose hair alone: look with a scope, sit the patient up, and look again"
+        },
+        {
+          "id": "i-use-a-big",
+          "text": "Use a big tube (8 or more) so that soot can be sucked out; leave it uncut, as the face will swell; tie it, since tape does not stick to burned skin"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tr-swell",
+      "content": [
+        {
+          "text": "Why early?",
           "bold": true
         },
         {
-          "text": " Carbon monoxide: the oximeter lies (99% and dying); measure it by co-oximetry, 100% oxygen until it is under 5% (half-life drops from 5 hours to about 1). "
+          "text": " The lining of the throat swells during the first 24 to 48 hours. A voice that is only hoarse now may belong to an airway that nobody can intubate tonight."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tr-f4",
+      "kind": "photo",
+      "asset": {
+        "sha256": "ba70078cedd1853fcb0a2c784c0c2257596594c04afe5be53291b83d230afda3",
+        "width": 750,
+        "height": 732
+      },
+      "alt": "View down a bronchoscope at the fork of the windpipe. The walls are coated with grey-black soot, with raw red patches between, and three dark airway openings are seen.",
+      "caption": [
+        {
+          "text": "Inhalation injury through a bronchoscope on the first day. "
+        },
+        {
+          "text": "Black soot covers the fork of the windpipe, and the lining between is red and swollen.",
+          "bold": true
+        },
+        {
+          "text": " Soot below the vocal cords proves that hot smoke was breathed in. Expect plugs, and suck the tube often."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Bronchoscopy: soot and mucosal injury in severe inhalation injury (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12579844/",
+        "licence": "cc-by-4.0",
+        "credit": "Bronchoscopy: Cureus 2025;17(10):e93771, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-tr-co",
+      "content": [
+        {
+          "text": "Two poison gases.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Carbon monoxide",
+          "bold": true
+        },
+        {
+          "text": " holds on to haemoglobin so tightly that oxygen has no place. The oximeter cannot tell the two apart and shows 99% in a dying patient. Measure it by co-oximetry on a blood gas, and give 100% oxygen until it is under 5% (the half-life drops from 5 hours to about 1). "
         },
         {
           "text": "Cyanide",
           "bold": true
         },
         {
-          "text": ": closed-room fire with lactate over 8 to 10 mmol/L and coma or shock: "
+          "text": " stops cells from using oxygen. Think of it after a fire in a closed room with lactate over 8 to 10 mmol/L and coma or shock. Give "
         },
         {
           "text": "hydroxocobalamin 5 g IV over 15 minutes",
           "bold": true
         },
         {
-          "text": ", 70 mg/kg in a child. Take blood first: it turns blood red and upsets the readings."
+          "text": ", 70 mg/kg in a child. Take blood samples first: it turns blood red and upsets the readings."
         }
       ]
     },
@@ -723,17 +1171,17 @@
               "bold": true
             },
             {
-              "text": " until healed, a year or more"
+              "text": " until the skin has healed, a year or more"
             }
           ]
         },
         {
           "id": "i-other-relaxants-more",
-          "text": "Other relaxants: more, and more often, from the first week"
+          "text": "Other relaxants: more, and more often, from the first week, because there are more receptors"
         },
         {
-          "id": "i-loses-heat-theatre",
-          "text": "Loses heat: theatre at 28 to 32 °C"
+          "id": "i-skin-holds-in",
+          "text": "Skin holds in heat, and this patient has lost it: theatre at 28 to 32 °C, everything covered that is not being cut"
         },
         {
           "id": "i-cut-skin-bleeds",
@@ -746,13 +1194,13 @@
               "bold": true
             },
             {
-              "text": ": adrenaline swabs, tranexamic acid, tourniquet, blood in the room, stop at about 15 to 20% at one sitting"
+              "text": ": adrenaline swabs, tranexamic acid, a tourniquet, blood in the room, and stop at about 15 to 20% of the body at one sitting"
             }
           ]
         },
         {
           "id": "i-pain-ketamine-opioid",
-          "text": "Pain: ketamine, opioid, blocks; feed early, short fasts if the tube is cuffed"
+          "text": "Pain: ketamine, opioid, blocks. Feed early, with short fasts if the tube is cuffed, as burned patients use up energy very fast"
         }
       ],
       "segments": [
@@ -775,6 +1223,11 @@
     },
     {
       "type": "text",
+      "id": "b-tr-lapw",
+      "content": "The emergency laparotomy at night is the commonest really dangerous case that a resident meets: an old patient, a hole or a block in the bowel, sepsis, and a full stomach. Deaths fall when the same few steps are done every time."
+    },
+    {
+      "type": "text",
       "id": "b-tr-nela-lead",
       "content": [
         {
@@ -789,10 +1242,10 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-risk-of-death",
+          "id": "i-the-risk-of",
           "text": [
             {
-              "text": "Risk of death written down before surgery (NELA score, frailty). "
+              "text": "The risk of death is worked out and written down before surgery, with the NELA score (from the UK's National Emergency Laparotomy Audit) and a look at frailty. "
             },
             {
               "text": "5% or more is high risk",
@@ -811,7 +1264,7 @@
               "bold": true
             },
             {
-              "text": " in sepsis; source closed within "
+              "text": " in sepsis; the source closed within "
             },
             {
               "text": "3 hours in septic shock, 6 in sepsis",
@@ -820,23 +1273,23 @@
           ]
         },
         {
-          "id": "i-stomach-tube-before",
-          "text": "Stomach tube before induction, rapid sequence, small doses, arterial line"
+          "id": "i-empty-the-stomach",
+          "text": "Empty the stomach by tube before induction, then a rapid sequence with small doses, and an arterial line, best before induction"
         },
         {
           "id": "i-fluid-guided-by",
-          "text": "Fluid guided by flow; noradrenaline early, by a good vein if need be"
+          "text": "Fluid guided by flow (stroke volume), and noradrenaline early, by a good arm vein if need be"
         },
         {
           "id": "i-over-65-or",
-          "text": "Over 65 or frail: a physician for the old shares the care"
+          "text": "Over 65 or frail: a physician for older people shares the care"
         }
       ]
     },
     {
       "type": "pearl",
       "id": "b-tr-nelap",
-      "content": "At a risk over 25%, sit down first: surgeon, anaesthetist, intensive care, patient and family. Ask what he would accept. Not operating, with good comfort care, is a plan too."
+      "content": "At a risk over 25%, sit down first: surgeon, anaesthetist, intensive care, patient and family. Ask what the patient would accept. Not operating, with good comfort care, is a plan too."
     },
     {
       "type": "question",
@@ -850,7 +1303,7 @@
       "nodes": [
         {
           "id": "n-a",
-          "text": "Head or cord injury?",
+          "text": "Is there a head or cord injury?",
           "branches": [
             {
               "label": "Yes, aim at systolic 110 or more",
@@ -867,11 +1320,11 @@
           "text": "Where is the blood: outside, chest, belly, pelvis, thigh?",
           "branches": [
             {
-              "label": "Found and stops",
+              "label": "Found, and it stops",
               "outcome": "Whole-body CT"
             },
             {
-              "label": "Will not stop",
+              "label": "It will not stop",
               "outcome": "Theatre or radiology now, blood 1:1:1"
             }
           ]
@@ -919,11 +1372,15 @@
       "points": [
         {
           "id": "p-stop-heavy-bleeding",
-          "text": "Stop heavy bleeding first, then ABC."
+          "text": "Stop heavy bleeding first, then airway, breathing, circulation."
         },
         {
-          "id": "p-shocked-half-dose",
-          "text": "Shocked: half dose or less, on the table, surgeon ready."
+          "id": "p-shocked-patient-half",
+          "text": "Shocked patient: half the dose or less, on the table, with the surgeon ready."
+        },
+        {
+          "id": "p-fast-black-between",
+          "text": "FAST: black between liver and kidney is blood. A negative scan does not rule it out."
         },
         {
           "id": "p-systolic-80-to",
@@ -931,15 +1388,15 @@
         },
         {
           "id": "p-tranexamic-acid-within",
-          "text": "Tranexamic acid within 3 hours; 1:1:1; calcium; warm."
+          "text": "Tranexamic acid within 3 hours; blood 1:1:1; calcium; warmth."
         },
         {
           "id": "p-burns-start-at",
           "text": "Burns: start at 2 mL × kg × % (Parkland 4 in exams), half in 8 hours from the burn, then by urine."
         },
         {
-          "id": "p-closed-room-fire",
-          "text": "Closed-room fire: oxygen for carbon monoxide, hydroxocobalamin for cyanide."
+          "id": "p-fire-in-a",
+          "text": "Fire in a closed room: oxygen for carbon monoxide, hydroxocobalamin for cyanide."
         },
         {
           "id": "p-septic-shock-from",
@@ -1053,6 +1510,59 @@
       "teaches": [
         "b-tr-org",
         "b-tr-kill"
+      ]
+    },
+    {
+      "id": "q-tr-fastq",
+      "stem": "A pedestrian hit by a car has a pressure of 84/50 after two units of blood. The chest film is clear, the FAST shows no free fluid, and the long bones are whole. The pelvis is tender. What do you think?",
+      "options": [
+        {
+          "key": "A",
+          "text": "FAST is negative, so this is not bleeding: look for a heart bruise"
+        },
+        {
+          "key": "B",
+          "text": "Send the patient to CT alone with a nurse, as nothing was found"
+        },
+        {
+          "key": "C",
+          "text": "The pelvis is bleeding behind the abdominal lining: binder on, blood, theatre or radiology, repeat the FAST"
+        },
+        {
+          "key": "D",
+          "text": "More crystalloid and wait an hour"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The scan was clean.",
+          "B": "CT will show everything.",
+          "D": "Pressure may come up."
+        },
+        "whyRight": "Go through the five places: floor, chest, belly, pelvis, thighs. When four are clear, the fifth is your answer.",
+        "memoryCues": [
+          "Clean FAST, shocked patient: pelvis."
+        ],
+        "allOptions": {
+          "A": "It sees fluid inside the belly only, and small amounts not at all.",
+          "B": "A shocked patient should not leave the team.",
+          "C": "Correct: this is the space that ultrasound cannot see.",
+          "D": "It thins the blood while the bleeding goes on."
+        },
+        "references": [
+          {
+            "source": "ATLS, 11th edition (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fast"
+      ],
+      "teaches": [
+        "b-tr-fast",
+        "b-tr-fastn"
       ]
     },
     {
@@ -1421,6 +1931,13 @@
       "front": "Risk of death that needs consultants and intensive care?",
       "back": "5% or more.",
       "sourceBlockId": "b-tr-nela",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-four-places",
+      "front": "Which four places does FAST look at?",
+      "back": "Liver and kidney, spleen and kidney, behind the bladder, around the heart.",
+      "sourceBlockId": "b-tr-fast",
       "kind": "manual"
     }
   ]

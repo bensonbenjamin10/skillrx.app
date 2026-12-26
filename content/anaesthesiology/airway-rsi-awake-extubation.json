@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 26
+        "minutes": 38
       },
       {
         "segment": "practice",
-        "minutes": 22
+        "minutes": 32
       },
       {
         "segment": "pg",
-        "minutes": 25
+        "minutes": 36
       },
       {
         "segment": "mbbs",
-        "minutes": 17
+        "minutes": 25
       }
     ],
     "aliases": [
@@ -54,8 +54,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T04:30:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:25:00+05:30"
   },
   "warmup": [
     "q-ax-rsiq",
@@ -71,17 +70,54 @@
     },
     {
       "type": "text",
+      "id": "b-ax-start",
+      "content": [
+        {
+          "text": "Three moments in airway work go wrong more often than the rest: putting a patient with a full stomach to sleep, a patient whose airway will close when they sleep, and taking the tube out. This note teaches a safe way through each. After reading you should be able to run a "
+        },
+        {
+          "text": "rapid sequence induction",
+          "bold": true
+        },
+        {
+          "text": ", know when to call for an "
+        },
+        {
+          "text": "awake intubation",
+          "bold": true
+        },
+        {
+          "text": ", deal with vomit in the airway, and extubate with a plan for going back."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-ax-why",
       "content": [
         {
-          "text": "A rapid sequence is for the patient whose stomach may be "
+          "text": "A sleeping patient loses the reflexes that keep stomach contents out of the lungs. In a planned, fasted case this seldom matters. A "
+        },
+        {
+          "text": "rapid sequence induction",
+          "bold": true
+        },
+        {
+          "text": " is for the patient whose stomach may be "
         },
         {
           "text": "full",
           "bold": true
         },
         {
-          "text": ": emergency surgery, trauma, bowel obstruction, late pregnancy, severe reflux. The aim is to shorten the time from loss of reflexes to a cuffed tube, without letting the patient become hypoxic or collapse."
+          "text": ": emergency surgery, trauma, bowel obstruction, late pregnancy, severe reflux. You give the sleep drug and a fast relaxant one straight after the other, so that only about a minute lies between losing the reflexes and a tube with its cuff up. The aim is to shorten that minute "
+        },
+        {
+          "text": "without letting the patient become hypoxic or collapse",
+          "bold": true
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -90,7 +126,7 @@
       "id": "b-ax-steps-lead",
       "content": [
         {
-          "text": "The sequence:",
+          "text": "The sequence, and why each step is there:",
           "bold": true
         }
       ]
@@ -101,25 +137,45 @@
       "style": "number",
       "items": [
         {
-          "id": "i-plan-a-b",
-          "text": "Plan A, B, C and D said aloud. Suction under the pillow, tube with stylet or bougie, videolaryngoscope on"
+          "id": "i-say-the-plan",
+          "text": [
+            {
+              "text": "Say the plan aloud",
+              "bold": true
+            },
+            {
+              "text": ": tube, supraglottic airway, mask, front of neck. Suction runs and lies under the pillow, because vomit comes without warning. Have a tube with a stylet or bougie, and the videolaryngoscope switched on"
+            }
+          ]
         },
         {
-          "id": "i-empty-a-nasogastric",
-          "text": "Empty a nasogastric tube that is already in. In bowel obstruction pass one first, if the patient can bear it"
+          "id": "i-empty-the-stomach",
+          "text": [
+            {
+              "text": "Empty the stomach if you can.",
+              "bold": true
+            },
+            {
+              "text": " Suck out a nasogastric tube that is already in. In bowel obstruction pass one first, if the patient can bear it. It never makes the stomach fully empty"
+            }
+          ]
         },
         {
           "id": "i-head-up-20",
           "text": [
             {
-              "text": "Head up 20 to 30 degrees; oxygen at 10 L a minute or more by tight mask for 3 to 5 minutes, to an "
+              "text": "Head up 20 to 30 degrees, and oxygen",
+              "bold": true
+            },
+            {
+              "text": " at 10 L a minute or more by a tight mask for 3 to 5 minutes, to an "
             },
             {
               "text": "end-tidal oxygen of 0.9",
               "bold": true
             },
             {
-              "text": "; keep nasal oxygen on at 15 L a minute"
+              "text": ". Keep nasal oxygen on at 15 L a minute. This is the store that the patient will live on while not breathing"
             }
           ]
         },
@@ -127,22 +183,30 @@
           "id": "i-correct-the-pressure",
           "text": [
             {
-              "text": "Correct the pressure first: fluid or vasopressor running "
+              "text": "Correct the pressure first",
+              "bold": true
+            },
+            {
+              "text": ": have fluid or a vasopressor (a drug that raises pressure) running "
             },
             {
               "text": "before",
               "bold": true
             },
             {
-              "text": " the drug"
+              "text": " the sleep drug"
             }
           ]
         },
         {
-          "id": "i-hypnotic-at-a",
+          "id": "i-give-the-sleep",
           "text": [
             {
-              "text": "Hypnotic at a dose chosen for the circulation, then at once "
+              "text": "Give the sleep drug",
+              "bold": true
+            },
+            {
+              "text": " at a dose chosen for the circulation, then at once "
             },
             {
               "text": "rocuronium 1.2 mg/kg",
@@ -154,21 +218,40 @@
             {
               "text": "suxamethonium 1 to 1.5 mg/kg",
               "bold": true
+            },
+            {
+              "text": ". The high dose of rocuronium is what makes it fast"
             }
           ]
         },
         {
-          "id": "i-intubate-at-60",
+          "id": "i-wait-until-the",
           "text": [
             {
-              "text": "Intubate at 60 seconds, once relaxed; cuff up; see "
+              "text": "Wait until the patient is relaxed",
+              "bold": true
+            },
+            {
+              "text": ", about 60 seconds, and intubate. Too early means coughing and vomiting"
+            }
+          ]
+        },
+        {
+          "id": "i-cuff-up-at",
+          "text": [
+            {
+              "text": "Cuff up at once",
+              "bold": true
+            },
+            {
+              "text": ", then look for "
             },
             {
               "text": "sustained carbon dioxide",
               "bold": true
             },
             {
-              "text": " for at least seven breaths"
+              "text": " for at least seven breaths. Only then may anyone let go of the cricoid"
             }
           ]
         }
@@ -179,7 +262,7 @@
       "id": "b-ax-gentle",
       "content": [
         {
-          "text": "\"No ventilation\" is not a law. A child, a pregnant woman, an obese or a septic patient drops saturation within a minute or two. Give "
+          "text": "The old teaching was to give no breaths at all before the tube, for fear of blowing gas into the stomach. \"No ventilation\" is not a law. A child, a pregnant woman, an obese or a septic patient drops saturation within a minute or two. Give "
         },
         {
           "text": "gentle mask breaths, always under 20 cmH2O",
@@ -193,7 +276,7 @@
           "bold": true
         },
         {
-          "text": ". In severe hypoxia before induction, preoxygenate with non-invasive ventilation: in the PREOXI trial (2024) it halved the number who fell below 85%, from 18.5% to 9.1%."
+          "text": ". If oxygen is already low before induction, preoxygenate with non-invasive ventilation (a ventilator that works through a tight mask): in the PREOXI trial (2024) it halved the number who fell below 85%, from 18.5% to 9.1%."
         }
       ]
     },
@@ -206,7 +289,7 @@
           "bold": true
         },
         {
-          "text": ": 10 N (1 kg) awake, 30 N (3 kg) asleep. The evidence is weak. In the IRIS trial (3,472 patients) aspiration was 0.6% with it and 0.5% with a sham; the trial was too small to prove them equal, but the view was worse and intubation slower. Policies differ: AIDAA says it \"may be considered\" at caesarean. If you use it, "
+          "text": " (Sellick manoeuvre): an assistant presses the cricoid cartilage, the only full ring of the airway, back against the spine with thumb and first finger. This is meant to close the gullet behind it. The force is 10 N (1 kg) while the patient is awake and 30 N (3 kg) once asleep. The evidence is weak. In the IRIS trial (3,472 patients) aspiration was 0.6% with it and 0.5% with a sham (pretended pressure); the trial was too small to prove them equal, but the view was worse and intubation slower. Policies differ: AIDAA says it \"may be considered\" at caesarean. If you use it, "
         },
         {
           "text": "let go at once",
@@ -225,7 +308,7 @@
     {
       "type": "table",
       "id": "b-ax-drugs",
-      "caption": "Which relaxant?",
+      "caption": "Which relaxant? Both work in a minute; they differ in how they end and whom they harm",
       "rowHeaders": true,
       "columns": [
         "Point",
@@ -236,26 +319,41 @@
         {
           "id": "r-conditions-at-60",
           "cells": [
-            "Conditions at 60 s",
+            [
+              {
+                "text": "Conditions at 60 seconds",
+                "bold": true
+              }
+            ],
             "Excellent",
             "Excellent"
           ]
         },
         {
-          "id": "r-duration",
+          "id": "r-how-long-it",
           "cells": [
-            "Duration",
-            "About 10 min",
-            "60 min or more"
+            [
+              {
+                "text": "How long it lasts",
+                "bold": true
+              }
+            ],
+            "About 10 minutes",
+            "60 minutes or more"
           ]
         },
         {
-          "id": "r-rescue",
+          "id": "r-if-you-cannot",
           "cells": [
-            "Rescue",
             [
               {
-                "text": "Wears off, often "
+                "text": "If you cannot intubate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "It wears off, but often "
               },
               {
                 "text": "after",
@@ -265,29 +363,39 @@
                 "text": " the harm is done"
               }
             ],
-            "Sugammadex 16 mg/kg, if it is in the room. It does not open a blocked airway"
+            "Sugammadex 16 mg/kg reverses it, if it is in the room. It does not open a blocked airway"
           ]
         },
         {
           "id": "r-do-not-use",
           "cells": [
-            "Do not use in",
-            "Burns, crush or paralysis from 24 hours on; high potassium; malignant hyperthermia risk; muscular dystrophy; known cholinesterase deficiency",
+            [
+              {
+                "text": "Do not use in",
+                "bold": true
+              }
+            ],
+            "Burns, crush or paralysis from 24 hours on, high potassium, muscular dystrophy (potassium can rise and stop the heart); a risk of malignant hyperthermia; known lack of the enzyme that breaks it down (cholinesterase deficiency)",
             "Allergy to it"
           ]
         },
         {
           "id": "r-after-intubation",
           "cells": [
-            "After intubation",
-            "Give another relaxant once twitches return",
+            [
+              {
+                "text": "After intubation",
+                "bold": true
+              }
+            ],
+            "Give another relaxant once the twitches return",
             [
               {
                 "text": "Give sedation early",
                 "bold": true
               },
               {
-                "text": ": he may be awake and paralysed"
+                "text": ": the sleep drug wears off in minutes, and the patient may be awake and paralysed"
               }
             ]
           ]
@@ -303,18 +411,18 @@
           "text": "Three things kill in the minutes around intubation: "
         },
         {
-          "text": "hypoxia, low pressure, severe acidosis",
+          "text": "low oxygen, low pressure and severe acidosis",
           "bold": true
         },
         {
-          "text": ". In diabetic ketoacidosis the patient is breathing 40 times a minute to stay alive. Paralyse him, set 14 breaths, and pH collapses. Avoid the tube if you can. If you cannot, keep him breathing until the last moment, take the shortest time possible, and "
+          "text": ". The third is the one people forget. In diabetic ketoacidosis the blood is full of acid, and the patient breathes 40 times a minute to blow off carbon dioxide and stay alive. Paralyse them, set 14 breaths, and the carbon dioxide climbs while the pH collapses. Avoid the tube if you can. If you cannot, keep the patient breathing until the last moment, take the shortest time possible, and "
         },
         {
-          "text": "match his old minute volume",
+          "text": "match the old minute volume",
           "bold": true
         },
         {
-          "text": " at once."
+          "text": " at once (minute volume is the size of a breath multiplied by the breaths in a minute)."
         }
       ]
     },
@@ -323,7 +431,7 @@
       "id": "b-ax-drugs2",
       "content": [
         {
-          "text": "The hypnotic.",
+          "text": "The hypnotic (sleep drug).",
           "bold": true
         },
         {
@@ -334,7 +442,7 @@
           "bold": true
         },
         {
-          "text": " and keep the relaxant at full dose or above, because a slow circulation delays it. A short opioid such as fentanyl blunts the pressure surge in pre-eclampsia, a raised skull pressure or an aneurysm; leave it out in shock."
+          "text": ", because more of it reaches a brain and heart that get a larger share of a small output. Keep the relaxant at full dose or above, because a slow circulation delays it. A short opioid such as fentanyl blunts the pressure surge in pre-eclampsia, a raised skull pressure or an aneurysm; leave it out in shock."
         }
       ]
     },
@@ -355,14 +463,48 @@
       "id": "b-ax-awhy",
       "content": [
         {
-          "text": "Do it when you expect that "
+          "text": "A patient who breathes for themselves keeps their own airway open. Sleep and paralysis take that away in seconds. So when you expect that "
         },
         {
-          "text": "mask ventilation, supraglottic airway or neck access may fail",
+          "text": "mask ventilation, a supraglottic airway or neck access may fail",
           "bold": true
         },
         {
-          "text": " together with intubation: a big tumour, mouth opening under 2 cm, after neck radiation, a neck abscess, an unstable neck. A patient who breathes for himself keeps his own airway open. It fails in only 1 to 2%. A patient who refuses, or a child who cannot cooperate, is the main reason not to."
+          "text": " together with intubation, put the tube in first and the patient to sleep second. Typical patients have a big tumour of the mouth or throat, a mouth opening under 2 cm, earlier radiotherapy to the neck, a neck abscess, or an unstable neck. It fails in only 1 to 2%. A patient who refuses, or a child who cannot cooperate, is the main reason not to."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ax-anerve",
+      "content": [
+        {
+          "text": "What you must make numb.",
+          "bold": true
+        },
+        {
+          "text": " Three nerves carry the feeling. The "
+        },
+        {
+          "text": "glossopharyngeal",
+          "bold": true
+        },
+        {
+          "text": " nerve serves the back of the tongue and the throat: touch it and the patient gags. The "
+        },
+        {
+          "text": "superior laryngeal",
+          "bold": true
+        },
+        {
+          "text": " nerve, a branch of the vagus, serves the larynx above the cords. The "
+        },
+        {
+          "text": "recurrent laryngeal",
+          "bold": true
+        },
+        {
+          "text": " nerve serves the cords and the trachea below them: touch it and the patient coughs. Most departments spray all three areas from above; injections (nerve blocks) are an alternative for those who are trained."
         }
       ]
     },
@@ -371,7 +513,7 @@
       "id": "b-ax-ahow-lead",
       "content": [
         {
-          "text": "Four parts, one after another:",
+          "text": "Four parts, one after another. Explain each to the patient first: a patient who knows what comes next needs less sedation:",
           "bold": true
         }
       ]
@@ -389,7 +531,7 @@
               "bold": true
             },
             {
-              "text": ": high-flow nasal oxygen from the start"
+              "text": ": high-flow nasal oxygen from the start to the end"
             }
           ]
         },
@@ -401,14 +543,14 @@
               "bold": true
             },
             {
-              "text": ": lignocaine to nose, tongue, pharynx and cords; at most "
+              "text": ": lignocaine to nose, tongue, throat and cords; at most "
             },
             {
               "text": "9 mg/kg of lean body weight",
               "bold": true
             },
             {
-              "text": " in all, a ceiling and not a target. One spray of 10% holds 10 mg. Add a vasoconstrictor to the nose. Test with a soft sucker before you pass anything"
+              "text": " in all (the weight without the fat), a ceiling and not a target. One spray of 10% holds 10 mg, so a lean 50 kg allows 450 mg, or 45 sprays from all sources together. Add a vasoconstrictor to the nose to widen it and prevent bleeding. Test with a soft sucker at the back of the throat: no gag means that you may begin"
             }
           ]
         },
@@ -420,30 +562,68 @@
               "bold": true
             },
             {
-              "text": " lightly or not at all. A second person does only this. Remifentanil (effect site 1 to 3 ng/mL) or dexmedetomidine, one drug alone; propofol closes the airway more often. Never use sedation to make up for poor numbing"
+              "text": " lightly or not at all. A second person does only this. Remifentanil (effect site 1 to 3 ng/mL, a level set on a special pump) or dexmedetomidine, one drug alone; propofol closes the airway more often. Never use sedation to make up for poor numbing"
             }
           ]
         },
         {
-          "id": "i-perform-sit-up",
+          "id": "i-perform-the-patient",
           "text": [
             {
               "text": "Perform",
               "bold": true
             },
             {
-              "text": ": sit up, face the patient, flexible scope or videolaryngoscope, small tube"
+              "text": ": the patient sits up and you face them. Pass a flexible scope or a videolaryngoscope with a small tube. Keep the dark space of the airway in the middle of the picture, pass between the cords as the patient breathes in, go on until you see the "
+            },
+            {
+              "text": "carina",
+              "bold": true
+            },
+            {
+              "text": " (the ridge where the trachea divides), and slide the tube down over the scope"
             }
           ]
         }
       ]
     },
     {
+      "type": "image",
+      "id": "b-ax-scopepic",
+      "kind": "photo",
+      "asset": {
+        "sha256": "4e4580c452fc134ae05f5036f9612597c32e3619a3f7b9f6e4a7248624d19a0e",
+        "width": 1600,
+        "height": 1562
+      },
+      "alt": "Endoscopic view of the larynx from above. Two pale vocal cords form a narrow upside-down V with a dark gap between them; a yellow arrow points to the gap. Pink tissue surrounds them.",
+      "caption": [
+        {
+          "text": "The view through the flexible scope just before it enters the trachea. "
+        },
+        {
+          "text": "The pale bands are the vocal cords, and the dark gap (arrow) is the way in.",
+          "bold": true
+        },
+        {
+          "text": " Wait for a breath in: the cords open. If you see only pink, you are touching the wall, so draw back."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "The vocal cords seen with a flexible scope in an awake patient",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13816498/",
+        "licence": "cc-by-4.0",
+        "credit": "Endoscopy: Cureus 2026;18(10):e118839, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "pearl",
       "id": "b-ax-dry",
       "content": [
         {
-          "text": "A drying drug is optional. Glycopyrrolate works within minutes IV (100 to 200 micrograms) but needs 40 to 60 minutes IM. Give induction drugs only after a "
+          "text": "A drug that dries saliva is optional; it helps the lignocaine to stick and keeps the lens clear. Glycopyrrolate works within minutes IV (100 to 200 micrograms) but needs 40 to 60 minutes IM. Give induction drugs only after a "
         },
         {
           "text": "two-point check",
@@ -464,7 +644,7 @@
       "id": "b-ax-agentle-lead",
       "content": [
         {
-          "text": "When it goes badly:",
+          "text": "When an awake intubation goes badly:",
           "bold": true
         }
       ],
@@ -518,6 +698,19 @@
     },
     {
       "type": "text",
+      "id": "b-ax-aspidea",
+      "content": [
+        {
+          "text": "Aspiration",
+          "bold": true
+        },
+        {
+          "text": " means that stomach contents have passed the cords into the lungs. The first injury is a chemical burn, not an infection. This one fact explains the treatment: suck, support the breathing, and wait."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-ax-aspdo-lead",
       "content": [
         {
@@ -532,8 +725,8 @@
       "style": "number",
       "items": [
         {
-          "id": "i-head-down-turned",
-          "text": "Head down, turned to the side if you can; suck out"
+          "id": "i-tip-the-head",
+          "text": "Tip the head of the table down, and turn the patient to the side if you can, so that fluid runs out and not in. Suck it out"
         },
         {
           "id": "i-intubate-then-suck",
@@ -546,17 +739,17 @@
               "bold": true
             },
             {
-              "text": " if saturation allows"
+              "text": " if saturation allows. A breath drives the fluid further in"
             }
           ]
         },
         {
-          "id": "i-100-oxygen-then",
-          "text": "100% oxygen, then lower it; PEEP; bronchodilator for wheeze"
+          "id": "i-give-100-oxygen",
+          "text": "Give 100% oxygen, then lower it to what the patient needs. Add PEEP (a little pressure left in at the end of each breath) to hold the burnt air sacs open, and a bronchodilator for wheeze"
         },
         {
-          "id": "i-bronchoscopy-only-for",
-          "text": "Bronchoscopy only for solid pieces"
+          "id": "i-pass-a-bronchoscope",
+          "text": "Pass a bronchoscope only for solid pieces, which block a bronchus"
         },
         {
           "id": "i-no-routine-steroid",
@@ -566,7 +759,7 @@
               "bold": true
             },
             {
-              "text": " routine steroid, washout or antibiotic. Antibiotics if a true infection follows, or if bowel content came up"
+              "text": " routine steroid, washout or antibiotic. Give antibiotics if a true infection follows, or if bowel content came up"
             }
           ]
         }
@@ -588,9 +781,47 @@
           "bold": true
         },
         {
-          "text": ": if saturation on air and the chest film are then normal, serious harm is unlikely. If they are not, he needs a high care bed, and the operation is cut short unless it is urgent."
+          "text": ": if saturation on air and the chest film are then normal, serious harm is unlikely. If they are not, the patient needs a high care bed, and the operation is cut short unless it is urgent."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-ax-asppic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "56cd8fdd3e1dc47e41d3bebdc2fba05ebd38a10bb2addea9f821cb0a020ece63",
+        "width": 800,
+        "height": 380
+      },
+      "alt": "Two frontal chest X-rays of the same patient. Day 1: hazy white shadows over most of both lungs. Day 7: the lungs are dark and clear again apart from faint streaks near the heart.",
+      "caption": [
+        {
+          "text": "Aspiration after childbirth, day 1 and day 7. "
+        },
+        {
+          "text": "Day 1: white haze through both lungs",
+          "bold": true
+        },
+        {
+          "text": ", from fluid in the burnt air sacs. "
+        },
+        {
+          "text": "Day 7: nearly clear.",
+          "bold": true
+        },
+        {
+          "text": " The film may look normal in the first hours, so do not send the patient away on one early picture."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "X-rays: aspiration pneumonitis on day 1 and day 7",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12928926/",
+        "licence": "cc-by-4.0",
+        "credit": "X-rays: Medicine (Baltimore) 2026;105(8):e47816, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "question",
@@ -616,14 +847,14 @@
           "bold": true
         },
         {
-          "text": " of the anaesthetic airway disasters in the UK's NAP4 audit happened at the "
+          "text": " of the airway disasters in the UK's national audit of anaesthesia (NAP4) happened at the "
         },
         {
           "text": "end",
           "bold": true
         },
         {
-          "text": " of anaesthesia or in recovery. Intubation has a plan and three people around it. Extubation often has one tired person and a phone. It is almost always elective, so choose the time, the place and the people. The 2026 PUMA guideline says the same: "
+          "text": " of anaesthesia or in recovery. Intubation has a plan and three people around it. Extubation often has one tired person and a phone. The airway can also be worse than it was at the start: swollen, bloody and half paralysed. But extubation is almost always elective, so choose the time, the place and the people. The 2026 PUMA guideline (from the international airway safety group) says the same: "
         },
         {
           "text": "put it off",
@@ -650,46 +881,78 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-train-of-four",
+          "id": "i-strong-train-of",
           "text": [
             {
-              "text": "Train-of-four ratio "
+              "text": "Strong",
+              "bold": true
+            },
+            {
+              "text": ": train-of-four ratio "
             },
             {
               "text": "0.9",
               "bold": true
             },
             {
-              "text": " or more, measured"
+              "text": " or more, measured with a nerve stimulator. Below this the throat muscles are still weak"
             }
           ]
         },
         {
-          "id": "i-breathing-well-by",
-          "text": "Breathing well by himself, saturation and pressure steady, warm"
-        },
-        {
-          "id": "i-awake-opens-his",
-          "text": "Awake: opens his eyes, does what you ask"
-        },
-        {
-          "id": "i-pharynx-sucked-clear",
+          "id": "i-breathing-well-without",
           "text": [
             {
-              "text": "Pharynx sucked clear "
+              "text": "Breathing well",
+              "bold": true
+            },
+            {
+              "text": " without help, saturation and pressure steady, and warm"
+            }
+          ]
+        },
+        {
+          "id": "i-awake-opens-the",
+          "text": [
+            {
+              "text": "Awake",
+              "bold": true
+            },
+            {
+              "text": ": opens the eyes and does what you ask. Coughing or moving is not enough"
+            }
+          ]
+        },
+        {
+          "id": "i-clear-pharynx-sucked",
+          "text": [
+            {
+              "text": "Clear",
+              "bold": true
+            },
+            {
+              "text": ": pharynx sucked out "
             },
             {
               "text": "under vision",
               "bold": true
             },
             {
-              "text": ", throat pack out and counted"
+              "text": ", throat pack out and counted. A clot behind the palate can fall into the larynx"
             }
           ]
         },
         {
-          "id": "i-bite-block-in",
-          "text": "Bite block in, oxygen at 100% for some minutes, sitting up"
+          "id": "i-prepared-bite-block",
+          "text": [
+            {
+              "text": "Prepared",
+              "bold": true
+            },
+            {
+              "text": ": bite block in, 100% oxygen for some minutes, sitting up, and the kit to put the tube back open beside you"
+            }
+          ]
         }
       ]
     },
@@ -700,11 +963,11 @@
       "nodes": [
         {
           "id": "n-e",
-          "text": "Was the airway hard at the start, or has it changed (swelling, blood, neck surgery, fixed neck)? Or a full stomach, poor lungs?",
+          "text": "Was the airway hard at the start (mask, view or tube), or has it changed (swelling, blood, neck surgery, fixed neck)? Or a full stomach, poor lungs?",
           "branches": [
             {
               "label": "No",
-              "outcome": "Awake extubation; deep only for an expert, an easy airway and an empty stomach"
+              "outcome": "Low risk. Awake extubation. Taking the tube out under deep anaesthesia is only for an expert, an easy airway and an empty stomach"
             },
             {
               "label": "Yes",
@@ -714,11 +977,11 @@
         },
         {
           "id": "n-r",
-          "text": "Can he manage without the tube now?",
+          "text": "At risk. Can the patient manage without the tube now?",
           "branches": [
             {
               "label": "Yes, fairly sure",
-              "outcome": "Awake, in theatre, team present; airway exchange catheter, change to a supraglottic airway, or a remifentanil infusion to stop coughing"
+              "outcome": "Extubate awake, in theatre, with the team present. Aids: an airway exchange catheter, a change to a supraglottic airway, or a remifentanil infusion to stop coughing"
             },
             {
               "label": "No or not sure",
@@ -737,7 +1000,7 @@
           "bold": true
         },
         {
-          "text": ": let the cuff down, listen, and compare the breath given with the breath returned. A difference under about "
+          "text": ": it asks whether there is still space round the tube. Suck out the mouth, let the cuff down, listen for air escaping, and compare the size of the breath given with the breath returned. A difference under about "
         },
         {
           "text": "110 mL",
@@ -764,7 +1027,7 @@
           "bold": true
         },
         {
-          "text": " is a thin hollow guide left in the trachea after the tube comes out. Keep the tip above the carina, no deeper than 25 cm at the lips in an adult. Many patients can talk and breathe round it. Reintubate over it with a small tube and a videolaryngoscope. Give oxygen by mask or nose, "
+          "text": " is a thin hollow guide left in the trachea after the tube comes out. Keep the tip above the carina, no deeper than 25 cm at the lips in an adult. Many patients can talk and breathe round it. If the airway closes, pass a new tube over it: use a small tube and a videolaryngoscope. Give oxygen by mask or nose, "
         },
         {
           "text": "not by jet down the catheter",
@@ -791,7 +1054,7 @@
       "title": "Swelling neck after thyroid surgery",
       "content": [
         {
-          "text": "Trouble swallowing, a rising early-warning score, swelling, anxiety, fast breathing, and "
+          "text": "Blood trapped under the wound presses on the veins of the larynx, and the larynx swells shut. Look for trouble swallowing, a rising early-warning score, swelling, anxiety, fast breathing, and "
         },
         {
           "text": "stridor late",
@@ -825,9 +1088,54 @@
           "bold": true
         },
         {
-          "text": " at extubation: stop the stimulus, 100% oxygen, jaw thrust with firm pressure behind the ear lobes, steady positive pressure. Then propofol 0.25 to 0.5 mg/kg, then suxamethonium 0.25 to 0.5 mg/kg IV, or 4 mg/kg IM with no drip. A strong young man who sucks against a closed larynx can fill his lungs with water within minutes: oxygen and positive pressure usually clear it in 24 to 48 hours."
+          "text": " is a reflex that slams the vocal cords shut when something touches the larynx of a half-awake patient. You hear a crowing noise and then nothing, while the chest pulls in vain. Stop the stimulus, 100% oxygen, jaw thrust with firm pressure behind the ear lobes, steady positive pressure. Then propofol 0.25 to 0.5 mg/kg, then suxamethonium 0.25 to 0.5 mg/kg IV, or 4 mg/kg IM with no drip. A strong young patient who sucks against a closed larynx can pull fluid into the lungs within minutes ("
+        },
+        {
+          "text": "negative-pressure pulmonary oedema",
+          "bold": true
+        },
+        {
+          "text": "): oxygen and positive pressure usually clear it in 24 to 48 hours."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-ax-npopic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "412a602f6973745477347fe38052bfa2945c1302f437fbcb8d825272ae1c50f3",
+        "width": 708,
+        "height": 360
+      },
+      "alt": "Two frontal chest X-rays of the same patient. a: hazy white shadows in both lungs. b: 48 hours later both lungs are darker and clearer.",
+      "caption": [
+        {
+          "text": "Pulmonary oedema after a blocked airway. "
+        },
+        {
+          "text": "a",
+          "bold": true
+        },
+        {
+          "text": ": white shadows in both lungs soon after the obstruction. "
+        },
+        {
+          "text": "b",
+          "bold": true
+        },
+        {
+          "text": ": 48 hours later they have nearly gone. This patient had just had a tracheostomy, but the mechanism is the same."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "X-rays: negative-pressure pulmonary oedema and 48 hours later",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11867986/",
+        "licence": "cc-by-4.0",
+        "credit": "X-rays: JA Clin Rep 2025;11:13, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "question",
@@ -894,8 +1202,8 @@
           "text": "Lignocaine for the airway: at most 9 mg/kg of lean weight."
         },
         {
-          "id": "p-aspiration-suck-support",
-          "text": "Aspiration: suck, support, no routine steroid or antibiotic."
+          "id": "p-aspiration-is-a",
+          "text": "Aspiration is a burn, not an infection: suck, support, no routine steroid or antibiotic."
         },
         {
           "id": "p-extubate-awake-at",
@@ -983,7 +1291,7 @@
         },
         {
           "key": "C",
-          "text": "The tube must be in the gullet"
+          "text": "The tube must be in the oesophagus"
         },
         {
           "key": "D",
@@ -1266,7 +1574,7 @@
           "Closed cords, strong man, pink froth: pressure and oxygen."
         ],
         "allOptions": {
-          "A": "This is water pushed out of the capillaries, and more fluid adds to it.",
+          "A": "This is fluid pulled out of the small lung vessels, and more fluid adds to it.",
           "B": "Correct: positive pressure holds the alveoli open while the fluid clears.",
           "C": "Froth minutes after a closed larynx points to negative pressure.",
           "D": "Nothing else fits, and he has a fresh wound."
@@ -1316,6 +1624,13 @@
       "front": "Two checks before you give induction drugs?",
       "back": "Tube seen in the trachea and carbon dioxide seen.",
       "sourceBlockId": "b-ax-dry",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-nerves-must",
+      "front": "Which nerves must be numb for an awake intubation?",
+      "back": "Glossopharyngeal (throat, gag), superior laryngeal (above the cords), recurrent laryngeal (cords and trachea, cough).",
+      "sourceBlockId": "b-ax-anerve",
       "kind": "manual"
     },
     {

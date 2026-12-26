@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 29
+        "minutes": 40
       },
       {
         "segment": "practice",
-        "minutes": 24
+        "minutes": 34
       },
       {
         "segment": "pg",
-        "minutes": 27
+        "minutes": 38
       },
       {
         "segment": "mbbs",
-        "minutes": 20
+        "minutes": 28
       }
     ],
     "aliases": [
@@ -51,8 +51,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T02:30:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:25:00+05:30"
   },
   "warmup": [
     "q-po-heart",
@@ -65,6 +64,11 @@
       "level": 1,
       "text": "A visit that changes the plan",
       "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-po-start",
+      "content": "The pre-anaesthetic check (PAC) is where you prevent most of the trouble you would otherwise meet at induction. You will do several every day, in a clinic or at the bedside the evening before. After reading you should be able to take the history that matters, say how fit the patient is, decide who needs a heart test, and give clear orders about food, drink and tablets."
     },
     {
       "type": "text",
@@ -84,10 +88,99 @@
     },
     {
       "type": "text",
+      "id": "b-po-order-lead",
+      "content": [
+        {
+          "text": "An order that takes ten minutes:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-po-order",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-read-the-notes",
+          "text": [
+            {
+              "text": "Read the notes first",
+              "bold": true
+            },
+            {
+              "text": ": the operation, the side, how urgent it is, earlier anaesthetic charts, blood results"
+            }
+          ]
+        },
+        {
+          "id": "i-ask-the-questions",
+          "text": [
+            {
+              "text": "Ask",
+              "bold": true
+            },
+            {
+              "text": ": the questions below, in the patient's own language"
+            }
+          ]
+        },
+        {
+          "id": "i-examine-pulse-pressure",
+          "text": [
+            {
+              "text": "Examine",
+              "bold": true
+            },
+            {
+              "text": ": pulse, pressure and saturation; listen to the heart and the bases of the lungs; look at the veins; for a spinal look at the back"
+            }
+          ]
+        },
+        {
+          "id": "i-examine-the-airway",
+          "text": [
+            {
+              "text": "Examine the airway",
+              "bold": true
+            },
+            {
+              "text": ": mouth opening, teeth, Mallampati class, jaw and neck. The next note, \"The airway: assessment, oxygenation, tools and the failed intubation plan\", shows how"
+            }
+          ]
+        },
+        {
+          "id": "i-explain-and-agree",
+          "text": [
+            {
+              "text": "Explain and agree",
+              "bold": true
+            },
+            {
+              "text": ": what will happen, the common and the serious risks, how pain will be treated. Write down what you said"
+            }
+          ]
+        },
+        {
+          "id": "i-write-the-orders",
+          "text": [
+            {
+              "text": "Write the orders",
+              "bold": true
+            },
+            {
+              "text": ": fasting times, which tablets to take and which to leave out, blood to be ready, and whom to call if something changes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-po-ask-lead",
       "content": [
         {
-          "text": "Ask these every time:",
+          "text": "Ask these every time, because each answer changes the plan:",
           "bold": true
         }
       ]
@@ -98,34 +191,86 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-last-anaesthetic-trouble",
-          "text": "Last anaesthetic: trouble with the tube, vomiting, a long wake-up, intensive care?"
+          "id": "i-last-anaesthetic-was",
+          "text": [
+            {
+              "text": "Last anaesthetic",
+              "bold": true
+            },
+            {
+              "text": ": was there trouble with the tube, vomiting, a long wake-up, or a stay in intensive care? What happened once can happen again"
+            }
+          ]
         },
         {
-          "id": "i-family-a-death",
-          "text": "Family: a death or fever under anaesthesia, prolonged paralysis?"
+          "id": "i-family-did-anyone",
+          "text": [
+            {
+              "text": "Family",
+              "bold": true
+            },
+            {
+              "text": ": did anyone die or have a high fever under anaesthesia (malignant hyperthermia), or stay paralysed for hours (lack of the enzyme that breaks down suxamethonium)? Both run in families"
+            }
+          ]
         },
         {
-          "id": "i-can-you-climb",
-          "text": "Can you climb two floors without stopping? If not, what stops you?"
+          "id": "i-exercise-can-you",
+          "text": [
+            {
+              "text": "Exercise",
+              "bold": true
+            },
+            {
+              "text": ": can you climb two floors without stopping? If not, what stops you: breath, chest pain, or knees?"
+            }
+          ]
         },
         {
-          "id": "i-snoring-stopping-breathing",
-          "text": "Snoring, stopping breathing, sleepy in the day?"
+          "id": "i-sleep-do-you",
+          "text": [
+            {
+              "text": "Sleep",
+              "bold": true
+            },
+            {
+              "text": ": do you snore, stop breathing at night, or feel sleepy in the day? This suggests sleep apnoea"
+            }
+          ]
         },
         {
-          "id": "i-reflux-when-you",
-          "text": "Reflux when you lie down?"
+          "id": "i-reflux-does-acid",
+          "text": [
+            {
+              "text": "Reflux",
+              "bold": true
+            },
+            {
+              "text": ": does acid come up when you lie down? It may do so when you sleep under anaesthesia"
+            }
+          ]
         },
         {
           "id": "i-allergy-to-what",
-          "text": "Allergy: to what, and what exactly happened?"
-        },
-        {
-          "id": "i-every-tablet-herb",
           "text": [
             {
-              "text": "Every tablet, herb, inhaler and injection, "
+              "text": "Allergy",
+              "bold": true
+            },
+            {
+              "text": ": to what, and what exactly happened? A stomach upset after an antibiotic is not an allergy; swelling or collapse is"
+            }
+          ]
+        },
+        {
+          "id": "i-medicines-every-tablet",
+          "text": [
+            {
+              "text": "Medicines",
+              "bold": true
+            },
+            {
+              "text": ": every tablet, herb, inhaler and injection, "
             },
             {
               "text": "including weekly injections for weight or sugar",
@@ -134,8 +279,32 @@
           ]
         },
         {
-          "id": "i-tobacco-gutka-alcohol",
-          "text": "Tobacco, gutka, alcohol, cannabis; the chance of pregnancy"
+          "id": "i-habits-tobacco-gutka",
+          "text": [
+            {
+              "text": "Habits",
+              "bold": true
+            },
+            {
+              "text": ": tobacco, gutka, alcohol, cannabis; and ask about the chance of pregnancy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-po-asawhy",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "ASA physical status",
+          "bold": true
+        },
+        {
+          "text": " (from the American Society of Anesthesiologists) puts the health of the patient into one number. Everybody in theatre understands it, so you will be asked for it on every list."
         }
       ]
     },
@@ -162,7 +331,7 @@
           "id": "r-ii",
           "cells": [
             "II",
-            "Mild disease, no limit",
+            "Mild disease that does not limit daily life",
             "Controlled hypertension or diabetes, smoker, pregnancy, BMI 30 to 40"
           ]
         },
@@ -170,8 +339,8 @@
           "id": "r-iii",
           "cells": [
             "III",
-            "Severe disease that limits",
-            "Poor diabetes control, COPD, BMI 40 or more, dialysis, infarct or stent over 3 months ago"
+            "Severe disease that limits the patient",
+            "Poor diabetes control, chronic obstructive lung disease, BMI 40 or more, dialysis, infarct or stent over 3 months ago"
           ]
         },
         {
@@ -221,7 +390,11 @@
       "id": "b-po-tests",
       "content": [
         {
-          "text": "Tests by reason, not by habit. Haemoglobin before surgery that may bleed; creatinine and potassium in kidney disease, diabetes or on diuretics or ACE inhibitors; ECG for known heart disease or higher-risk surgery; HbA1c in diabetes; pregnancy test, with consent, if possible. "
+          "text": "Order a test for a reason, not by habit.",
+          "bold": true
+        },
+        {
+          "text": " In a fit person an abnormal result is usually a false alarm, and it delays surgery. Ask for haemoglobin before surgery that may bleed; creatinine and potassium in kidney disease, in diabetes, or on diuretics or ACE inhibitors; an ECG for known heart disease or higher-risk surgery; HbA1c (the average sugar of the last three months) in diabetes; a pregnancy test, with consent, if pregnancy is possible. "
         },
         {
           "text": "No routine chest X-ray, clotting screen or ECG in a fit person for minor surgery.",
@@ -244,49 +417,86 @@
       "rowHeaders": true,
       "columns": [
         "Finding",
+        "Why it matters",
         "What to do"
       ],
       "rows": [
         {
           "id": "r-pressure-180-110",
           "cells": [
-            "Pressure 180/110 mmHg or more",
+            [
+              {
+                "text": "Pressure 180/110 mmHg or more",
+                "bold": true
+              }
+            ],
+            "The pressure swings widely under anaesthesia, and heart and brain can suffer",
             "Repeat it calmly. If it stays there, treat first and postpone"
           ]
         },
         {
-          "id": "r-new-murmur-or",
+          "id": "r-a-new-murmur",
           "cells": [
-            "New murmur, or breathless without a reason",
-            "Echocardiogram: look for tight aortic or mitral stenosis"
+            [
+              {
+                "text": "A new murmur, or breathlessness without a reason",
+                "bold": true
+              }
+            ],
+            "A tight aortic or mitral valve cannot let more blood through when the pressure falls",
+            "Get an echocardiogram (ultrasound of the heart) before you choose the anaesthetic"
           ]
         },
         {
           "id": "r-hba1c-above-about",
           "cells": [
-            "HbA1c above about 8 to 8.5%",
+            [
+              {
+                "text": "HbA1c above about 8 to 8.5%",
+                "bold": true
+              }
+            ],
+            "High sugar brings wound infection",
             "Improve it if the surgery can wait; do not delay cancer for long"
           ]
         },
         {
           "id": "r-haemoglobin-below-13",
           "cells": [
-            "Haemoglobin below 13 g/dL before major surgery",
+            [
+              {
+                "text": "Haemoglobin below 13 g/dL before major surgery",
+                "bold": true
+              }
+            ],
+            "There is less reserve when bleeding starts, and more transfusion",
             "Look for iron deficiency and treat it"
           ]
         },
         {
-          "id": "r-child-with-fever",
+          "id": "r-a-child-with",
           "cells": [
-            "Child with fever, green nose, wet cough or wheeze",
+            [
+              {
+                "text": "A child with fever, green nose, wet cough or wheeze",
+                "bold": true
+              }
+            ],
+            "The airway is irritable and closes easily",
             "Postpone until at least 2 weeks after the illness clears. A clear runny nose alone in a well child may go ahead with an experienced anaesthetist"
           ]
         },
         {
-          "id": "r-pacemaker-or-defibrillator",
+          "id": "r-a-pacemaker-or",
           "cells": [
-            "Pacemaker or defibrillator",
-            "Have it checked; plan the diathermy; turn off shocks with external pads on"
+            [
+              {
+                "text": "A pacemaker or defibrillator",
+                "bold": true
+              }
+            ],
+            "Diathermy (the electric knife) can confuse it: a pacemaker may stop pacing, a defibrillator may give a shock",
+            "Have it checked, plan the diathermy, and turn off shocks with external pads on"
           ]
         }
       ]
@@ -296,7 +506,7 @@
       "id": "b-po-frail",
       "content": [
         {
-          "text": "Frailty tells you more than age. Score everyone over 65 with the Clinical Frailty Scale: 5 or more needs a plan for delirium, walking and going home. When the predicted risk of death is "
+          "text": "Frailty (little reserve in body and mind) tells you more than age. Score everyone over 65 with the Clinical Frailty Scale, which runs from 1, very fit, to 9, close to death. A score of 5, needing help with money, transport or heavy housework, or more needs a plan for delirium, walking and going home. When the predicted risk of death is "
         },
         {
           "text": "5% or more",
@@ -321,24 +531,60 @@
     },
     {
       "type": "text",
+      "id": "b-po-heartwhy",
+      "content": [
+        {
+          "text": "Most patients with heart disease do well if you find the few who are unstable. Surgery asks the heart for more oxygen: pain and stress raise the pulse, and bleeding lowers the supply. So two things matter: "
+        },
+        {
+          "text": "how big the operation is",
+          "bold": true
+        },
+        {
+          "text": ", and "
+        },
+        {
+          "text": "how much work this heart already does without complaint",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-po-rcri",
       "content": [
         {
           "text": "The "
         },
         {
-          "text": "Revised Cardiac Risk Index",
+          "text": "Revised Cardiac Risk Index (RCRI)",
           "bold": true
         },
         {
-          "text": " gives a point each for high-risk surgery (chest, abdomen, major vessels), coronary disease, heart failure, stroke or TIA, diabetes on insulin, and creatinine above 2 mg/dL. None or one point is low risk; two or more is raised. Function matters as much. Four METs is two flights of stairs. The "
+          "text": " gives one point each for high-risk surgery (chest, abdomen, major vessels), coronary disease, heart failure, stroke or TIA (a stroke that clears within a day), diabetes on insulin, and creatinine above 2 mg/dL. None or one point is low risk; two or more is raised."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-po-mets",
+      "content": [
+        {
+          "text": "Exercise is measured in METs",
+          "bold": true
+        },
+        {
+          "text": " (metabolic equivalents). One MET is the oxygen used sitting still. Four METs is two flights of stairs. A doctor's guess is often wrong, so use the "
         },
         {
           "text": "DASI",
           "bold": true
         },
         {
-          "text": " questionnaire is better than your guess: a score of 34 or less means poor capacity."
+          "text": " (Duke Activity Status Index), twelve questions about daily tasks from dressing to sport: a score of 34 or less means poor capacity."
         }
       ]
     },
@@ -363,7 +609,7 @@
         },
         {
           "id": "n-a",
-          "text": "Unstable now: acute coronary syndrome, heart failure out of control, severe symptomatic valve disease, dangerous arrhythmia?",
+          "text": "Is the heart unstable now: acute coronary syndrome (heart attack or threatened heart attack), heart failure out of control, severe valve disease with symptoms, or a dangerous rhythm?",
           "branches": [
             {
               "label": "Yes",
@@ -410,14 +656,31 @@
       "id": "b-po-bnp",
       "content": [
         {
-          "text": "Who gets a biomarker? Before higher-risk surgery, AHA/ACC 2024 finds BNP or NT-proBNP reasonable in "
+          "text": "Who gets a blood test for the heart?",
+          "bold": true
+        },
+        {
+          "text": " BNP and NT-proBNP are hormones that a stretched heart releases. A low level makes trouble unlikely. Before higher-risk surgery, AHA/ACC 2024 finds BNP or NT-proBNP reasonable in "
         },
         {
           "text": "known heart or vascular disease, age 65 or more, or age 45 or more with symptoms that suggest it",
           "bold": true
         },
         {
-          "text": ". BNP below 92 ng/L or NT-proBNP below 300 ng/L (Canadian cut-offs) means low risk. ESC 2022 advises troponin instead, before surgery and at 24 and 48 hours, because most heart injury after surgery is painless."
+          "text": ". BNP below 92 ng/L or NT-proBNP below 300 ng/L (Canadian cut-offs) means low risk. The European guideline (ESC 2022) advises troponin instead, a protein that leaks from injured heart muscle, before surgery and at 24 and 48 hours, because most heart injury after surgery is painless."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-po-stentwhy",
+      "content": [
+        {
+          "text": "Why wait after a stent?",
+          "bold": true
+        },
+        {
+          "text": " A new stent is a foreign metal surface inside the artery until the lining of the vessel has grown over it. Until then only two antiplatelet drugs (aspirin and a P2Y12 blocker such as clopidogrel) keep it open, and surgery itself makes blood clot more easily. A drug-eluting stent releases a drug that slows this lining, so it needs longer."
         }
       ]
     },
@@ -461,7 +724,7 @@
           "id": "r-any-stent-first",
           "cells": [
             "Any stent, first 30 days",
-            "Never stop dual antiplatelets; emergency surgery only"
+            "Never stop the two antiplatelet drugs; emergency surgery only"
           ]
         },
         {
@@ -587,6 +850,19 @@
     },
     {
       "type": "text",
+      "id": "b-po-fastwhy",
+      "content": [
+        {
+          "text": "Why fast at all?",
+          "bold": true
+        },
+        {
+          "text": " Under anaesthesia the reflexes that guard the lungs are gone. Food or acid that comes up can block a bronchus or burn the lung. Water leaves the stomach within half an hour or so, solids take hours and fat takes longest. This is why the times differ."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-po-slow",
       "content": "Some stomachs do not follow the clock: bowel obstruction, trauma, severe pain, opioids, late pregnancy, diabetic gastroparesis. Treat them as full whatever the time."
     },
@@ -599,7 +875,7 @@
           "bold": true
         },
         {
-          "text": " (semaglutide, liraglutide) and tirzepatide leave food in the stomach after a normal fast. Old vs new: in 2023 the ASA advised stopping a daily drug for a day and a weekly one for a week. Since 2024 several American societies let "
+          "text": " (semaglutide, liraglutide) and tirzepatide are given for diabetes and weight. They work partly by slowing the stomach, so they can leave food in the stomach after a normal fast. Old vs new: in 2023 the American Society of Anesthesiologists (ASA) advised stopping a daily drug for a day and a weekly one for a week. Since 2024 several American societies let "
         },
         {
           "text": "most patients continue",
@@ -659,7 +935,7 @@
       "id": "b-po-glpday",
       "content": [
         {
-          "text": "On the day, ask about nausea, bloating and the last solid food. Scan the stomach if you can. If it holds solids, or you cannot tell in a high-risk patient, postpone or treat it as "
+          "text": "On the day, ask about nausea, bloating and the last solid food. Scan the stomach if you can: place the probe below the breastbone with the patient turned on the right side, and find the antrum, the last part of the stomach, just under the liver. A collapsed antrum is empty. Clear fluid is black, and more than 1.5 mL/kg counts as full. If it holds solids, or you cannot tell in a high-risk patient, postpone or treat it as "
         },
         {
           "text": "full",
@@ -669,6 +945,69 @@
           "text": ": rapid sequence induction with a tube, no supraglottic airway. During the liquid day cut back sulfonylurea and insulin, or the sugar will fall."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-po-usempty",
+      "kind": "scan",
+      "asset": {
+        "sha256": "fc0b3c6f2a6203703a94382d1e5d819baa3e85be4ef71ca008058815825e13ab",
+        "width": 750,
+        "height": 267
+      },
+      "alt": "Three ultrasound images side by side. In each, a small round ring marked A lies below the liver, marked L. The aorta is marked Ao and the pancreas P.",
+      "caption": [
+        {
+          "text": "Empty stomach.",
+          "bold": true
+        },
+        {
+          "text": " The antrum (A) is a small ring with a thick wall and nothing inside, like a target, just below the edge of the liver (L)."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Gastric ultrasound: empty antrum in three patients",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12254052/",
+        "licence": "cc-by-4.0",
+        "credit": "Ultrasound: Cureus 2025;17(6):e85791, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "image",
+      "id": "b-po-ussolid",
+      "kind": "scan",
+      "asset": {
+        "sha256": "73830e054d0db034314a7bec454d8d4e5317bd4d201ab2f74afcc6118ab9d9af",
+        "width": 750,
+        "height": 385
+      },
+      "alt": "Two ultrasound images of one patient. A large bright oval marked A lies beside the liver, marked L, with a grey shadow behind it.",
+      "caption": [
+        {
+          "text": "Solid food.",
+          "bold": true
+        },
+        {
+          "text": " The antrum (A) is large and bright, and it hides what lies behind it. This patient has a "
+        },
+        {
+          "text": "full stomach",
+          "bold": true
+        },
+        {
+          "text": " whatever the clock says: postpone, or do a rapid sequence induction."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Gastric ultrasound: solid food in the antrum",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12254052/",
+        "licence": "cc-by-4.0",
+        "credit": "Ultrasound: Cureus 2025;17(6):e85791, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "trap",
@@ -707,6 +1046,29 @@
       "minutes": 6
     },
     {
+      "type": "text",
+      "id": "b-po-stopwhy",
+      "content": [
+        {
+          "text": "For each drug ask two questions. "
+        },
+        {
+          "text": "What happens if it is taken?",
+          "bold": true
+        },
+        {
+          "text": " It may bring bleeding, low pressure or low sugar. "
+        },
+        {
+          "text": "What happens if it is missed?",
+          "bold": true
+        },
+        {
+          "text": " The heart, a stent or a seizure may punish the gap. Most drugs are safer taken than missed: a sip of water with the morning tablets does not break the fast."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-po-stop",
       "caption": "Usual medicines and the day of surgery",
@@ -726,7 +1088,7 @@
                 "bold": true
               },
               {
-                "text": ", including the morning"
+                "text": ", including the morning of surgery. Stopping them suddenly brings a fast heart, wheeze, seizures or stiffness"
               }
             ]
           ]
@@ -746,9 +1108,9 @@
           ]
         },
         {
-          "id": "r-sglt2-inhibitor",
+          "id": "r-sglt2-inhibitor-names",
           "cells": [
-            "SGLT2 inhibitor",
+            "SGLT2 inhibitor (names end in \"gliflozin\")",
             [
               {
                 "text": "Stop 3 days before",
@@ -778,13 +1140,13 @@
           "id": "r-warfarin",
           "cells": [
             "Warfarin",
-            "Stop 5 days before; INR 1.5 or less the day before. No heparin bridge for most. Bridge a mechanical mitral or older aortic valve, a stroke or venous clot within 3 months, or mitral stenosis with atrial fibrillation"
+            "Stop 5 days before; INR 1.5 or less the day before. No heparin bridge (injections that cover the gap) for most. Bridge a mechanical mitral or older aortic valve, a stroke or venous clot within 3 months, or mitral stenosis with atrial fibrillation"
           ]
         },
         {
-          "id": "r-doac",
+          "id": "r-doac-direct-oral",
           "cells": [
-            "DOAC",
+            "DOAC (direct oral anticoagulant: apixaban, rivaroxaban, dabigatran)",
             [
               {
                 "text": "Skip 1 full day before low-bleeding surgery, "
@@ -817,13 +1179,13 @@
           "id": "r-prednisolone-5-mg",
           "cells": [
             "Prednisolone 5 mg or more for 4 weeks",
-            "Usual dose, plus hydrocortisone 100 mg IV at induction, then 200 mg over 24 hours for major surgery"
+            "The body's own steroid has switched off and cannot rise with stress. Give the usual dose, plus hydrocortisone 100 mg IV at induction, then 200 mg over 24 hours for major surgery"
           ]
         },
         {
-          "id": "r-mao-inhibitor",
+          "id": "r-mao-monoamine-oxidase",
           "cells": [
-            "MAO inhibitor",
+            "MAO (monoamine oxidase) inhibitor, for depression or Parkinson's disease",
             "Carry on, but no pethidine, tramadol or indirect pressor drugs such as ephedrine"
           ]
         },
@@ -846,14 +1208,25 @@
       "id": "b-po-smoke",
       "content": [
         {
-          "text": "Smoking: stopping even the day before clears carbon monoxide. Four weeks or more lowers chest and wound complications, and there is no \"dangerous\" time to stop. Sleep apnoea: use "
+          "text": "Smoking",
+          "bold": true
+        },
+        {
+          "text": ": stopping even the day before clears carbon monoxide. Four weeks or more lowers chest and wound complications, and there is no \"dangerous\" time to stop. "
+        },
+        {
+          "text": "Sleep apnoea",
+          "bold": true
+        },
+        {
+          "text": " (the throat closes during sleep): use "
         },
         {
           "text": "STOP-Bang",
           "bold": true
         },
         {
-          "text": " (snoring, tired, observed apnoea, pressure, BMI over 35, age over 50, neck over 40 cm, male). Three or more is a warning, five or more is high risk: fewer opioids, extubate awake and sitting up, and bring the CPAP machine."
+          "text": " (snoring, tired, observed apnoea, pressure, BMI over 35, age over 50, neck over 40 cm, male). Three or more is a warning, five or more is high risk: fewer opioids, extubate awake and sitting up, and ask the patient to bring their own CPAP machine."
         }
       ]
     },
@@ -1297,6 +1670,13 @@
     }
   ],
   "cards": [
+    {
+      "id": "c-what-is-four",
+      "front": "What is four METs in daily life?",
+      "back": "Climbing two flights of stairs without stopping.",
+      "sourceBlockId": "b-po-mets",
+      "kind": "manual"
+    },
     {
       "id": "c-asa-class-infarct",
       "front": "ASA class: infarct five weeks ago? Five months ago?",

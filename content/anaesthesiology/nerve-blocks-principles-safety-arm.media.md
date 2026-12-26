@@ -1,10 +1,24 @@
 # Media plan: Nerve blocks: safety first, then the arm (Morgan & Mikhail 7e, chapter 46, note 1)
 
-- `h-bk-safe`: none. An ultrasound clip of a needle in plane would help later.
-- `h-bk-arm`: none. Block views are a table; labelled scans would help later.
-- `h-bk-after`: none. The choice of block is an algorithm.
+- `h-bk-safe`: none. The routine is a list.
+- `h-bk-hand`: drawing wanted (needle in the beam).
+- `h-bk-arm`: `b-bk-img-plexus` (plexus), `b-bk-img-phren` (raised diaphragm), `b-bk-img-isb`, `b-bk-img-scb`, `b-bk-img-axb` (three ultrasound views).
+- `h-bk-after`: none.
 
-No picture was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+|---|---|---|---|---|
+| brachial-plexus-roots-to-branches-drawing | https://pmc-oa-opendata.s3.amazonaws.com/PMC13053797.1/gr4.jpg | Brachial plexus from roots to branches | Image: Phys Imaging Radiat Oncol 2026;38:100952, CC BY 4.0, via PMC | 4e09a7909a27a22fb74e771c1193755e2ba2b545c9e07a6853f1cba604d59f45 |
+| interscalene-block-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC13111579.1/423_2026_3980_Fig6_HTML.jpg | Ultrasound: interscalene block with needle path | Image: Langenbecks Arch Surg 2026;411(1):119, CC BY 4.0, via PMC | 48bc2990d1ceec41c248c333cb925c585d8a5b405938a9aa5e288a137c19be7a |
+| supraclavicular-block-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC13111579.1/423_2026_3980_Fig8_HTML.jpg | Ultrasound: supraclavicular block, first rib and lung | Image: Langenbecks Arch Surg 2026;411(1):119, CC BY 4.0, via PMC | 661e7768f89cb7c5a2bc714e368248ede9953a3c9e4cbc89e57022aa27a0b4d8 |
+| axillary-brachial-plexus-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC11951253.1/tzaf003f7.jpg | Ultrasound: nerves around the axillary artery | Image: BJR Open 2025;7(1):tzaf003, CC BY 4.0, via PMC | bacb57e07fa2debed7e4fb5c5c61201fc9f75678e5bd58179fe4f14d4b8c7b4c |
+| phrenic-palsy-interscalene-chest-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC11151183.1/cureus-0016-00000059717-i02.jpg | Chest X-rays: raised diaphragm after interscalene block | Image: Cureus 2024;16(5):e59717, CC BY 4.0, via PMC | 39d3dac6940195d18f2e483a9bfd3d111f12e57d512f0ad6fdfbdeb4af4470f1 |
+
+## Drawings wanted
+
+- Probe and needle: in line with the beam (whole needle seen) against across the beam (one dot), with the tip lost and found. After `b-bk-inplane`.
+- Infraclavicular ultrasound view with three cords, labelled. After `b-bk-sono`.
 
 ## Coverage map
 
@@ -13,6 +27,7 @@ No picture was placed.
 - Nerve injury, breathlessness, catheters, going home -> `h-bk-after`
 - Toxicity treatment and full Bier steps -> the note on local anaesthetics
 - Active lesson -> left out: the algorithm carries the decision
+- Added in the deepening: why the phrenic nerve matters, the road of the plexus, the axillary block step by step -> `h-bk-arm`; ultrasound picture and the in-plane skill -> `h-bk-hand` (a new section, split from `h-bk-safe`)
 
 ## Verify
 
@@ -28,3 +43,10 @@ No picture was placed.
   - Confirmed: Block volumes, arm. NYSORA block pages (interscalene 7 to 15, supraclavicular 20 to 25, infraclavicular 20 to 30, axillary 15 to 20 mL); 5 mL interscalene in the Riazi trial.
   - Confirmed: Catheter 4 to 8 mL/h of ropivacaine 0.2%. NYSORA (5 mL/h); PMC13777169, 2026 (5 to 10 mL/h).
 - STILL OPEN: Exact ASRA 2025 wording on surface blocks (full text is behind a login; safe to keep: agrees with the review above).
+
+## Deepened and illustrated, 26 Dec 2026 (writer; needs a new review)
+
+- Loss of about a quarter of the breath after a phrenic block: vital capacity falls 20 to 30% (PMC13495384, PMC7136300; 28 to 62% of patients fell more than 25% in PMC13232923).
+- Positions of the four nerves at the axilla: PMC11951253 (Figure 7), PMC3119420.
+- UNCHECKED (technique, standard teaching): skin entry 1 to 2 cm from the probe; radial side first in the axillary block.
+- No dose, volume or answer was changed. The question on the 50 kg woman no longer claims to teach the block on additives, because it now follows it.

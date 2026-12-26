@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 17
+        "minutes": 34
       },
       {
         "segment": "practice",
-        "minutes": 15
+        "minutes": 29
       },
       {
         "segment": "pg",
-        "minutes": 16
+        "minutes": 32
       },
       {
         "segment": "mbbs",
-        "minutes": 11
+        "minutes": 22
       }
     ],
     "aliases": [
@@ -51,8 +51,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T11:45:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:30:00+05:30"
   },
   "warmup": [
     "q-nb-pylq",
@@ -64,16 +63,55 @@
       "id": "h-nb-base",
       "level": 1,
       "text": "The first month",
-      "minutes": 5
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-nb-start",
+      "content": "A newborn who needs surgery is the smallest and most fragile patient you will help with. You will rarely be alone, but you may be the one who receives him at night, warms him, stops the wrong mask from being used and prepares theatre. After this note you should know why he turns blue so easily, what to do first for each of five emergencies, why pyloric stenosis is never rushed, and which syndromes hide a difficult airway or a loose neck."
+    },
+    {
+      "type": "text",
+      "id": "b-nb-fetal",
+      "content": [
+        {
+          "text": "How his circulation can go backwards.",
+          "bold": true
+        },
+        {
+          "text": " Before birth the lungs do no work and their vessels are shut tight. Blood skips them through two openings: the "
+        },
+        {
+          "text": "oval window",
+          "bold": true
+        },
+        {
+          "text": " between the atria and the "
+        },
+        {
+          "text": "duct",
+          "bold": true
+        },
+        {
+          "text": " between the lung artery and the aorta. With the first breaths oxygen opens the lung vessels, and over hours to days both openings close. In the first weeks this can reverse. Cold, low oxygen, acid blood and high carbon dioxide tighten the lung vessels again; blood goes back through the openings and misses the lungs; oxygen falls further, and the vessels tighten more. This circle is called "
+        },
+        {
+          "text": "persistent pulmonary hypertension",
+          "bold": true
+        },
+        {
+          "text": ". Most of your care aims at never starting it."
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-nb-why",
-      "caption": "Why he is so fragile",
+      "caption": "Why he is so fragile, and what you do about it",
       "rowHeaders": true,
       "columns": [
-        "What",
-        "So"
+        "What is different",
+        "What you do"
       ],
       "rows": [
         {
@@ -91,23 +129,23 @@
                 "text": " is still open"
               }
             ],
-            "Cold, low oxygen, acid, high carbon dioxide tighten the lung vessels"
+            "Keep him warm, well oxygenated, not acid, and deep enough before anything painful"
           ]
         },
         {
           "id": "r-liver-and-kidney",
           "cells": [
             "Liver and kidney are not ripe",
-            "Opioids and relaxants act longer"
+            "Smaller opioid and relaxant doses with longer gaps, since they act longer"
           ]
         },
         {
-          "id": "r-retina-and-lung",
+          "id": "r-born-early-oxygen",
           "cells": [
-            "Retina and lung, if born early",
+            "Born early: oxygen harms the growing vessels of the eye (retinopathy) and the lungs",
             [
               {
-                "text": "On oxygen, saturation "
+                "text": "On oxygen, aim at a saturation of "
               },
               {
                 "text": "91 to 95%",
@@ -122,8 +160,8 @@
         {
           "id": "r-little-fat-large",
           "cells": [
-            "Little fat, large skin",
-            "Warm room (26 °C or more), wrap, heated gas"
+            "Little fat, large skin: he cannot shiver and burns oxygen to stay warm",
+            "Room at 26 °C or more, wrap him, heat the gas, warm the fluids"
           ]
         },
         {
@@ -139,16 +177,16 @@
                 "bold": true
               },
               {
-                "text": " (2.5 mmol/L); 10% glucose drip runs on in theatre, balanced salt solution for losses"
+                "text": " (2.5 mmol/L). The 10% glucose drip runs on in theatre at its usual rate; balanced salt solution replaces losses"
               }
             ]
           ]
         },
         {
-          "id": "r-clotting",
+          "id": "r-clotting-depends-on",
           "cells": [
-            "Clotting",
-            "Vitamin K given? Ask before the cut"
+            "Clotting depends on vitamin K, which he is born without",
+            "Was vitamin K given? Ask before the cut"
           ]
         }
       ]
@@ -162,7 +200,14 @@
           "bold": true
         },
         {
-          "text": " 4 to 6 mL/kg, 30 to 40 breaths a minute, PEEP 4 to 6, the lowest pressure that moves the chest. Tube: 3.0 uncuffed at 1 to 2 kg, 3.0 to 3.5 at 3 kg; at the lips weight + 6 cm. A movement of 1 cm puts it out or into one lung: check after every turn. The gap between end-tidal and arterial carbon dioxide can be large, so take a gas."
+          "text": " Give 4 to 6 mL/kg, 30 to 40 breaths a minute, PEEP (positive end-expiratory pressure) 4 to 6, and the lowest pressure that moves the chest: his lungs burst easily. "
+        },
+        {
+          "text": "Tube",
+          "bold": true
+        },
+        {
+          "text": ": 3.0 uncuffed at 1 to 2 kg, 3.0 to 3.5 at 3 kg; at the lips weight + 6 cm. A movement of 1 cm puts it out or into one lung, so listen after every turn. The end-tidal carbon dioxide can be far below the arterial value, because breaths are tiny and the sampling line mixes in fresh gas. Take a blood gas."
         }
       ],
       "segments": [
@@ -176,14 +221,18 @@
       "id": "b-nb-ductal",
       "content": [
         {
-          "text": "Put an oximeter on the "
+          "text": "Two oximeters.",
+          "bold": true
+        },
+        {
+          "text": " Put one on the "
         },
         {
           "text": "right hand",
           "bold": true
         },
         {
-          "text": " (before the duct) and one on a foot. A gap of over 5 to 10% means blood is passing the lungs by."
+          "text": ", which gets its blood before the duct, and one on a foot, which gets it after. A gap of over 5 to 10% means that blue blood is crossing the duct: it is passing the lungs by. This is your earliest warning."
         }
       ]
     },
@@ -192,25 +241,25 @@
       "id": "b-nb-apnoea",
       "content": [
         {
-          "text": "Apnoea after anaesthesia",
+          "text": "Apnoea after anaesthesia.",
           "bold": true
         },
         {
-          "text": ": babies born early, up to "
+          "text": " The breathing centre of a baby born early is unripe, and anaesthetics switch it off for hours. The risk lasts up to "
         },
         {
           "text": "60 weeks from conception",
           "bold": true
         },
         {
-          "text": "; anaemia (under 10 g/dL) makes it worse. The risk falls below 1 in 100 only at about 54 to 56 weeks, so most units keep every such baby "
+          "text": ", and anaemia (under 10 g/dL) makes it worse. It falls below 1 in 100 only at about 54 to 56 weeks, so most units keep every such baby "
         },
         {
           "text": "overnight, until 12 hours have passed without apnoea",
           "bold": true
         },
         {
-          "text": ". Caffeine lowers the risk (10 mg/kg of base, which is "
+          "text": ". Caffeine wakes the centre and lowers the risk (10 mg/kg of base, which is "
         },
         {
           "text": "20 mg/kg of caffeine citrate",
@@ -231,7 +280,30 @@
       "id": "h-nb-emerg",
       "level": 1,
       "text": "The five you must know",
-      "minutes": 9
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-nb-emintro",
+      "content": [
+        {
+          "text": "Two rules cover all five. First, "
+        },
+        {
+          "text": "stabilise, then operate",
+          "bold": true
+        },
+        {
+          "text": ": warm him, measure sugar, put in a drip and a stomach tube, and correct what you can. Apart from dead bowel, few of these need a knife in the first hour. Second, ask "
+        },
+        {
+          "text": "where a mask breath will go",
+          "bold": true
+        },
+        {
+          "text": ". In two of the five it goes to the wrong place and makes him worse."
+        }
+      ]
     },
     {
       "type": "table",
@@ -240,46 +312,52 @@
       "rowHeaders": true,
       "columns": [
         "Illness",
-        "Clue",
-        "Anaesthetic point"
+        "How you recognise it",
+        "What matters for the anaesthetic"
       ],
       "rows": [
         {
-          "id": "r-gullet-joined-to",
+          "id": "r-oesophageal-atresia-with",
           "cells": [
             [
               {
-                "text": "Gullet joined to windpipe",
+                "text": "Oesophageal atresia with a fistula",
                 "bold": true
+              },
+              {
+                "text": ": the gullet ends blindly, and its lower part is joined to the windpipe"
               }
             ],
-            "Froths, chokes at the first feed, tube curls up; heart faults in a quarter",
-            "Suck the upper pouch, head up; tube tip past the hole; gentle breaths"
+            "He froths and chokes at the first feed, and a stomach tube will not pass. A quarter have a heart fault",
+            "Suck out the upper pouch all the time, head up. Tube tip past the hole, gentle breaths"
           ]
         },
         {
-          "id": "r-diaphragmatic-hernia",
+          "id": "r-diaphragmatic-hernia-a",
           "cells": [
             [
               {
                 "text": "Diaphragmatic hernia",
                 "bold": true
+              },
+              {
+                "text": ": a hole in the diaphragm, mostly on the left"
               }
             ],
-            "Blue, hollow belly, bowel in the chest",
+            "Blue from birth, hollow belly, bowel sounds or bowel gas in the chest",
             [
               {
                 "text": "No mask ventilation",
                 "bold": true
               },
               {
-                "text": "; tube, wide stomach tube; low pressure; surgery when stable"
+                "text": ", as it blows up bowel in the chest. Tube, wide stomach tube, low pressures; surgery when he is stable"
               }
             ]
           ]
         },
         {
-          "id": "r-gastroschisis-right-of",
+          "id": "r-gastroschisis-a-hole",
           "cells": [
             [
               {
@@ -287,15 +365,15 @@
                 "bold": true
               },
               {
-                "text": " (right of the cord, no sac)"
+                "text": ": a hole to the right of the cord, no sac"
               }
             ],
-            "Bowel in the air",
-            "Wrap in a bag; fluid; watch airway pressure at closing"
+            "Bare bowel lies in the open",
+            "Wrap it in a clean bag at once: he loses heat and fluid from it. Watch airway pressure at closing"
           ]
         },
         {
-          "id": "r-omphalocele-sac-in",
+          "id": "r-omphalocele-bowel-and",
           "cells": [
             [
               {
@@ -303,46 +381,168 @@
                 "bold": true
               },
               {
-                "text": " (sac, in the cord)"
+                "text": ": bowel and often liver in a sac, inside the cord"
               }
             ],
-            "Heart fault, Beckwith: big tongue, low sugar",
-            "Echo first, glucose"
+            "The sac covers it. Often a heart fault, or Beckwith-Wiedemann syndrome: big tongue, low sugar",
+            "Echo first; measure glucose"
           ]
         },
         {
-          "id": "r-dying-bowel-nec",
+          "id": "r-necrotising-enterocolitis-nec",
           "cells": [
-            "Dying bowel (NEC)",
-            "Born early, belly swollen, blood in stool, air in the bowel wall",
-            "Blood, platelets, vasopressor, no nitrous oxide"
+            [
+              {
+                "text": "Necrotising enterocolitis",
+                "bold": true
+              },
+              {
+                "text": " (NEC): dying bowel"
+              }
+            ],
+            "Born early, belly swollen, blood in the stool, air in the bowel wall on the film",
+            "He is septic: blood, platelets, a vasopressor, no nitrous oxide"
           ]
         }
       ]
     },
     {
       "type": "text",
-      "id": "b-nb-wall",
+      "id": "b-nb-tof",
       "content": [
         {
-          "text": "Closing the belly wall.",
+          "text": "Fistula.",
           "bold": true
         },
         {
-          "text": " Bowel pushed back lifts the diaphragm and shuts the veins. Watch airway pressure, leg colour and urine. If peak pressure climbs sharply or the feet turn blue, ask the surgeon to stop and use a "
+          "text": " In the common type (85%) the upper gullet is a blind pouch and the lower gullet opens into the back of the windpipe, just above where it divides. So spit fills the pouch and runs into the lungs, stomach acid comes up through the hole, and ventilator gas goes down it into the stomach."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-nb-tofpic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "8a2631af510ea08fea01f6568e25afdfdcd36dff76087fd6ffe73712df2078b5",
+        "width": 800,
+        "height": 931
+      },
+      "alt": "Chest and abdomen film of a newborn. A thin tube runs down from the mouth and curls back on itself in the upper chest, marked by a yellow arrow. A dark bubble of gas in the stomach is marked by a red arrow.",
+      "caption": [
+        {
+          "text": "Two things to find on this film. "
         },
         {
-          "text": "silo",
+          "text": "Yellow arrow",
           "bold": true
         },
         {
-          "text": ", closing over some days. Full relaxation, no nitrous oxide, stomach tube, fluid in large amounts for bare bowel."
+          "text": ": the feeding tube has curled up in the blind upper pouch. "
+        },
+        {
+          "text": "Red arrow",
+          "bold": true
+        },
+        {
+          "text": ": there is gas in the stomach, so a fistula must join the lower gullet to the windpipe. With a curled tube and "
+        },
+        {
+          "text": "no",
+          "bold": true
+        },
+        {
+          "text": " gas in the belly there is no lower fistula."
         }
       ],
-      "segments": [
-        "resident",
-        "practice",
-        "pg"
+      "source": {
+        "origin": "open-licence",
+        "title": "X-ray: oesophageal atresia with a coiled tube and gas in the stomach",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7781882/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2020;12(12):e11904, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-nb-tofhow-lead",
+      "content": [
+        {
+          "text": "The anaesthetic for a fistula:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nb-tofhow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-before-a-tube",
+          "text": [
+            {
+              "text": "Before: a tube on suction in the upper pouch, head up, nothing by mouth, no mask pressure. An "
+            },
+            {
+              "text": "echo",
+              "bold": true
+            },
+            {
+              "text": " shows the heart, and on which side the aortic arch lies, because the surgeon opens the other side"
+            }
+          ]
+        },
+        {
+          "id": "i-many-teams-look",
+          "text": "Many teams look with a scope first, to see where the hole is"
+        },
+        {
+          "id": "i-keep-him-breathing",
+          "text": "Keep him breathing by himself, or give very gentle breaths, until the hole is closed. Big breaths take the easy way into the stomach"
+        },
+        {
+          "id": "i-tube-placement-the",
+          "text": [
+            {
+              "text": "Tube placement, the classic way",
+              "bold": true
+            },
+            {
+              "text": ": push the tube into the right lung, then draw it back until both sides sound. The tip now lies just above the division, past the hole, with the bevel turned away from it"
+            }
+          ]
+        },
+        {
+          "id": "i-listen-over-the",
+          "text": "Listen over the stomach as well as the chest. Expect the tube to block or slip when the surgeon pulls on the windpipe: carbon dioxide trace on, eyes on the field"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nb-tofq",
+      "questionId": "q-nb-tofq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-nb-tofout",
+      "content": [
+        {
+          "text": "Other faults come with it",
+          "bold": true
+        },
+        {
+          "text": ": look for the VACTERL group (vertebrae, anus, heart, windpipe and gullet, kidney, limbs). Weight under 1,500 g and a major heart fault carry the highest risk of death. "
+        },
+        {
+          "text": "After the repair",
+          "bold": true
+        },
+        {
+          "text": ": keep the neck bent forward if the join is tight, pass no blind stomach tube or deep suction that could open the join, and expect a soft, barking windpipe for months."
+        }
       ]
     },
     {
@@ -361,7 +561,7 @@
           "bold": true
         },
         {
-          "text": ", not an emergency for the knife. European targets (2016): saturation on the "
+          "text": ", not an emergency for the knife. Bowel in the chest kept both lungs from growing before birth, so they are small and their vessels are tight. Pushing the bowel back does not make the lungs larger. That is why he is first ventilated gently until his circulation settles. European targets (2016): saturation on the "
         },
         {
           "text": "right hand 80 to 95%",
@@ -375,54 +575,127 @@
           "bold": true
         },
         {
-          "text": ", peak pressure 25 cmH₂O or less. Keep pH over about 7.2. Operate when pressure, lactate and urine are normal and he needs 50% oxygen or less. Sudden fall in theatre: burst lung on the "
+          "text": ", peak pressure 25 cmH₂O or less. Keep pH over about 7.2."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-nb-cdhpic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "9cff59e2c6a970a703603144fddf8fd8ea136ae49539a3b20962cb23dce3dd3f",
+        "width": 750,
+        "height": 845
+      },
+      "alt": "Chest and abdomen film of an intubated newborn. The left side of the chest is filled with rounded gas bubbles of bowel, the heart and the stomach tube are pushed to the right, the right lung still holds air, and there is little gas in the belly.",
+      "caption": [
+        {
+          "text": "Left diaphragmatic hernia. Follow the bubbles of bowel gas from the belly up into the "
         },
         {
-          "text": "other",
+          "text": "left chest",
           "bold": true
         },
         {
-          "text": " side. No nitrous oxide."
+          "text": ". The heart is pushed to the "
+        },
+        {
+          "text": "right",
+          "bold": true
+        },
+        {
+          "text": ", and on the left almost no lung can be seen. Now you see why a mask breath does harm: it fills this bowel with gas."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "X-ray: left congenital diaphragmatic hernia in a newborn",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9001027/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2022;14(3):e23095, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-nb-cdhhow-lead",
+      "content": [
+        {
+          "text": "What you do for a diaphragmatic hernia:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nb-cdhhow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-at-birth-tube",
+          "text": "At birth: tube at once, no mask. A wide stomach tube on suction keeps the bowel empty"
+        },
+        {
+          "id": "i-gentle-breaths-to",
+          "text": "Gentle breaths to the targets above, oximeters on the right hand and a foot, an arterial line, an echo"
+        },
+        {
+          "id": "i-operate-when-pressure",
+          "text": "Operate when pressure, lactate and urine are normal and he needs 50% oxygen or less. That often takes days"
+        },
+        {
+          "id": "i-in-theatre-opioid",
+          "text": [
+            {
+              "text": "In theatre: opioid and relaxant, no nitrous oxide, because it swells the bowel. A "
+            },
+            {
+              "text": "sudden fall",
+              "bold": true
+            },
+            {
+              "text": " in saturation and pressure is a burst lung on the "
+            },
+            {
+              "text": "other",
+              "bold": true
+            },
+            {
+              "text": " side until proven otherwise: put in a needle or a drain"
+            }
+          ]
+        },
+        {
+          "id": "i-when-the-bowel",
+          "text": "When the bowel is back, resist the wish to blow up the small lung"
         }
       ]
     },
     {
       "type": "text",
-      "id": "b-nb-tof",
+      "id": "b-nb-wall",
       "content": [
         {
-          "text": "Fistula",
+          "text": "Closing the belly wall.",
           "bold": true
         },
         {
-          "text": ": the common type is a blind upper pouch with the lower gullet joined to the windpipe (85%). Classic way: push the tube into the right side, draw it back until both sides sound. Before that, an echo: the side of the aortic arch and the heart. Many now look with a scope, and keep him breathing or ventilate gently until the hole is closed."
+          "text": " A belly that grew without the bowel in it is too small. Pushing the bowel back lifts the diaphragm, squeezes the great veins and cuts off the kidneys and gut. Watch airway pressure, the colour of the legs and the urine. If peak pressure climbs sharply or the feet turn blue, ask the surgeon to stop and use a "
+        },
+        {
+          "text": "silo",
+          "bold": true
+        },
+        {
+          "text": ": a clear bag stitched or sprung round the hole, from which the bowel is let down over some days. Give full relaxation, no nitrous oxide, a stomach tube, and fluid in large amounts for bare bowel."
         }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
       ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-nb-tofout",
-      "content": [
-        {
-          "text": "Before",
-          "bold": true
-        },
-        {
-          "text": ": look for the VACTERL group (vertebrae, anus, heart, kidney, limbs). Weight under 1,500 g and a major heart fault carry the highest risk of death. "
-        },
-        {
-          "text": "After",
-          "bold": true
-        },
-        {
-          "text": ": keep the neck bent forward if the join is tight, no blind stomach tube or deep suction, and expect a soft, barking windpipe for months."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-nb-tofq",
-      "questionId": "q-nb-tofq"
     },
     {
       "type": "question",
@@ -430,11 +703,56 @@
       "questionId": "q-nb-cdhq"
     },
     {
+      "type": "question",
+      "id": "b-q-nb-wallq",
+      "questionId": "q-nb-wallq"
+    },
+    {
       "type": "heading",
       "id": "h-nb-pyl",
       "level": 1,
       "text": "Pyloric stenosis",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-nb-pyintro",
+      "content": [
+        {
+          "text": "A thick muscle at the outlet of the stomach (the pylorus) lets nothing through. A hungry baby of 3 to 6 weeks, mostly a boy, vomits forcefully after each feed, and the vomit has no bile in it because the block is above the bile duct. You will see many, and the lesson is always the same: "
+        },
+        {
+          "text": "mend the blood first, then the pylorus",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-nb-pyx",
+      "title": "It is never an emergency operation",
+      "content": [
+        {
+          "text": "With every vomit he loses stomach acid, which is hydrogen and chloride. What is left is "
+        },
+        {
+          "text": "low chloride, low potassium and high bicarbonate",
+          "bold": true
+        },
+        {
+          "text": ": a metabolic alkalosis. The brain answers alkaline blood by breathing "
+        },
+        {
+          "text": "less",
+          "bold": true
+        },
+        {
+          "text": ". Add an anaesthetic, and after surgery he may stop breathing altogether. Operate only when the blood is mended."
+        }
+      ]
     },
     {
       "type": "pearl",
@@ -445,7 +763,7 @@
           "bold": true
         },
         {
-          "text": ": at first the kidney throws out bicarbonate with sodium. As he dries out it saves sodium and pays with potassium and hydrogen, so the urine turns acid while the blood stays alkaline. That means he is very dry."
+          "text": " is the classic puzzle. At first the kidney throws out bicarbonate, together with sodium. As he dries out, saving sodium becomes more important than the acid balance, and the kidney pays for each sodium with potassium and hydrogen. So the urine turns acid while the blood stays alkaline. It means that he is very dry."
         }
       ],
       "segments": [
@@ -455,26 +773,9 @@
       ]
     },
     {
-      "type": "trap",
-      "id": "b-nb-pyx",
-      "title": "It is never an emergency operation",
-      "content": [
-        {
-          "text": "A baby of 3 to 6 weeks vomits forcefully after feeds, without bile. Loss of stomach acid gives "
-        },
-        {
-          "text": "low chloride, low potassium, high bicarbonate",
-          "bold": true
-        },
-        {
-          "text": ". The body keeps the alkali, and he breathes less. Operate only when it is mended: apnoea after surgery kills."
-        }
-      ]
-    },
-    {
       "type": "table",
       "id": "b-nb-pyfix",
-      "caption": "Ready when",
+      "caption": "He is ready for theatre when",
       "rowHeaders": true,
       "columns": [
         "Test",
@@ -482,12 +783,15 @@
       ],
       "rows": [
         {
-          "id": "r-chloride",
+          "id": "r-chloride-the-best",
           "cells": [
             [
               {
                 "text": "Chloride",
                 "bold": true
+              },
+              {
+                "text": ": the best guide, because the kidney cannot let bicarbonate go without it"
               }
             ],
             "Over 100 mmol/L"
@@ -504,7 +808,7 @@
           "id": "r-sodium-potassium",
           "cells": [
             "Sodium, potassium",
-            "Over 135; over 3.5 (add only once he passes urine)"
+            "Over 135; over 3.5 (add potassium only once he passes urine)"
           ]
         },
         {
@@ -532,8 +836,16 @@
       "style": "number",
       "items": [
         {
-          "id": "i-0-9-saline",
-          "text": "0.9% saline 10 to 20 mL/kg if dry, then 5% glucose in 0.9% saline, with potassium once he passes urine"
+          "id": "i-before-0-9",
+          "text": [
+            {
+              "text": "Before",
+              "bold": true
+            },
+            {
+              "text": ": 0.9% saline 10 to 20 mL/kg if dry, then 5% glucose in 0.9% saline, with potassium once he passes urine. This takes a day or two"
+            }
+          ]
         },
         {
           "id": "i-empty-the-stomach",
@@ -543,17 +855,21 @@
               "bold": true
             },
             {
-              "text": " with a wide tube on the back and both sides"
+              "text": " just before induction, with a wide tube, while he lies on the back and then on both sides. Milk and barium sit there even after hours of fasting"
             }
           ]
         },
         {
           "id": "i-rapid-sequence-with",
-          "text": "Rapid sequence with gentle mask breaths, or gas; no long opioid"
+          "text": "Rapid sequence with gentle mask breaths, because he cannot last through a minute without oxygen; or a gas induction in practised hands"
         },
         {
-          "id": "i-local-anaesthetic-in",
-          "text": "Local anaesthetic in the wound, paracetamol; awake tube out; apnoea monitor"
+          "id": "i-no-long-acting",
+          "text": "No long-acting opioid. Local anaesthetic in the wound and paracetamol are enough"
+        },
+        {
+          "id": "i-tube-out-only",
+          "text": "Tube out only when he is wide awake: eyes open, arms and legs moving, breathing regularly. Then an apnoea monitor overnight, and glucose until he feeds"
         }
       ]
     },
@@ -566,36 +882,66 @@
       "type": "heading",
       "id": "h-nb-synd",
       "level": 1,
-      "text": "Syndromes",
-      "minutes": 5
+      "text": "Syndromes and the baby who turns blue",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-nb-synwhy",
+      "content": [
+        {
+          "text": "A child with an unusual face is often a child with an unusual airway, and faults come in groups. When you hear a syndrome's name, ask four questions: "
+        },
+        {
+          "text": "airway? neck? heart? sugar or calcium?",
+          "bold": true
+        },
+        {
+          "text": " Then look at the old anaesthetic charts and ask the parents, who know more about it than most doctors."
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-nb-syn",
-      "caption": "Syndrome and its trap",
+      "caption": "Each syndrome and its trap",
       "rowHeaders": true,
       "columns": [
         "Syndrome",
-        "Trap"
+        "What to be ready for"
       ],
       "rows": [
         {
-          "id": "r-down",
+          "id": "r-down-trisomy-21",
           "cells": [
             [
               {
                 "text": "Down",
                 "bold": true
+              },
+              {
+                "text": " (trisomy 21)"
               }
             ],
-            "Neck joint loose, small windpipe (tube half a size less), slow pulse with sevoflurane, heart fault, sleep apnoea"
+            "Loose joint at the top of the neck, narrow windpipe (choose a tube half a size less), slow pulse with sevoflurane, heart fault, sleep apnoea from a big tongue"
           ]
         },
         {
           "id": "r-pierre-robin",
           "cells": [
             "Pierre Robin",
-            "Small jaw; easier with age; nurse prone; laryngeal mask, scope through it"
+            [
+              {
+                "text": "Small jaw with the tongue falling back. Nurse him prone. A laryngeal mask, with a scope through it, is the usual rescue. It gets "
+              },
+              {
+                "text": "easier with age",
+                "bold": true
+              },
+              {
+                "text": ", as the jaw grows"
+              }
+            ]
           ]
         },
         {
@@ -604,7 +950,7 @@
             "Treacher Collins",
             [
               {
-                "text": "Small jaw; "
+                "text": "Small jaw and cheekbones. It gets "
               },
               {
                 "text": "harder with age",
@@ -614,17 +960,17 @@
           ]
         },
         {
-          "id": "r-hurler-hunter",
+          "id": "r-hurler-hunter-mucopolysaccharidoses",
           "cells": [
-            "Hurler, Hunter",
-            "Among the worst airways; loose neck"
+            "Hurler, Hunter (mucopolysaccharidoses)",
+            "Sugar-like material thickens tongue, throat and windpipe: among the worst airways of all, and the neck is loose"
           ]
         },
         {
-          "id": "r-digeorge-22q11",
+          "id": "r-digeorge-22q11-deletion",
           "cells": [
-            "DiGeorge (22q11)",
-            "Low calcium; irradiated blood"
+            "DiGeorge (22q11 deletion)",
+            "No parathyroid glands, so low calcium; poor immunity, so ask for irradiated blood; heart faults"
           ]
         },
         {
@@ -638,19 +984,89 @@
           "id": "r-cerebral-palsy",
           "cells": [
             "Cerebral palsy",
-            "Reflux, less MAC, poor heat; suxamethonium is allowed"
+            "Reflux, need for less vapour, poor control of temperature, stiff joints. Suxamethonium is allowed"
           ]
         }
       ]
     },
     {
+      "type": "text",
+      "id": "b-nb-aai",
+      "content": [
+        {
+          "text": "The loose neck in Down syndrome.",
+          "bold": true
+        },
+        {
+          "text": " The ligament that holds the peg of the second neck bone (the dens) against the ring of the first can be slack. When the head bends forward the ring slides, and the spinal cord is caught between bone and bone. Most children have no signs. So keep every child with Down syndrome in the middle position during laryngoscopy and turning, without strong bending or twisting, and ask about walking, hands, bladder and neck pain beforehand."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-nb-aaipic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "d54494b3cbb2979c23278380281d0405c227a53e1dd2844cdceb6c6b4db5681e",
+        "width": 799,
+        "height": 801
+      },
+      "alt": "Four side-view X-rays of the neck of a person with Down syndrome. A, head tilted back. B, head bent forward, with a wider gap between the front ring of the first neck bone and the dens. C and D, after surgery, with metal rods and screws fixing the skull and the upper neck bones.",
+      "caption": [
+        {
+          "text": "The same neck bent back ("
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": ") and forward ("
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": "). Look at the space between the front ring of the first neck bone and the peg behind it: 3 mm in A, but 6 mm in B. The bone slides when the head bends forward, and the cord loses that room. "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": " show it fixed."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "X-rays: unstable upper neck in Down syndrome, before and after fusion",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12734091/",
+        "licence": "cc-by-4.0",
+        "credit": "X-rays: J Clin Med 2025;14(24):8731, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-nb-downq",
+      "questionId": "q-nb-downq"
+    },
+    {
       "type": "algorithm",
       "id": "b-nb-alg",
-      "title": "A newborn turns blue in theatre",
+      "title": "A newborn turns blue in theatre. Give 100% oxygen by hand, tell the surgeon, then ask",
       "nodes": [
         {
           "id": "n-a",
-          "text": "Tube: carbon dioxide trace, both sides?",
+          "text": "Is the tube right: carbon dioxide trace, both sides moving?",
           "branches": [
             {
               "label": "Wrong",
@@ -664,11 +1080,11 @@
         },
         {
           "id": "n-b",
-          "text": "Chest stiff?",
+          "text": "Is the chest stiff to the bag?",
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Burst lung, blocked tube, full belly"
+              "outcome": "Burst lung, blocked tube, or a full belly"
             },
             {
               "label": "No",
@@ -678,7 +1094,7 @@
         },
         {
           "id": "n-c",
-          "text": "Hand and foot saturation differ?",
+          "text": "Do hand and foot saturation differ?",
           "branches": [
             {
               "label": "Yes",
@@ -691,11 +1107,6 @@
           ]
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-nb-downq",
-      "questionId": "q-nb-downq"
     },
     {
       "type": "india",
@@ -721,8 +1132,12 @@
       "id": "b-nb-sum",
       "points": [
         {
-          "id": "p-warm-sugar-saturation",
-          "text": "Warm, sugar, saturation 91 to 95% on oxygen if born early."
+          "id": "p-warm-sugar-checked",
+          "text": "Warm, sugar checked, saturation 91 to 95% on oxygen if born early."
+        },
+        {
+          "id": "p-hand-and-foot",
+          "text": "Hand and foot oximeters: a gap means fetal circulation."
         },
         {
           "id": "p-under-60-weeks",
@@ -730,11 +1145,15 @@
         },
         {
           "id": "p-diaphragmatic-hernia-no",
-          "text": "Diaphragmatic hernia: no mask, gentle, wait."
+          "text": "Diaphragmatic hernia: no mask, gentle breaths, wait."
         },
         {
-          "id": "p-fistula-tube-past",
-          "text": "Fistula: tube past the hole."
+          "id": "p-fistula-suck-the",
+          "text": "Fistula: suck the pouch, tube past the hole."
+        },
+        {
+          "id": "p-belly-wall-rising",
+          "text": "Belly wall: rising airway pressure or blue feet mean a silo."
         },
         {
           "id": "p-pyloric-stenosis-chloride",
@@ -902,6 +1321,59 @@
       ],
       "teaches": [
         "b-nb-cdh"
+      ]
+    },
+    {
+      "id": "q-nb-wallq",
+      "stem": "A boy of 2.4 kg with gastroschisis is having his bowel put back. As the surgeon draws the edges together, peak airway pressure rises from 18 to 34 cmH₂O, saturation on the foot falls to 78% and both legs turn dusky. What do you say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "\"Go on, I will give more relaxant\""
+        },
+        {
+          "key": "B",
+          "text": "\"Go on, I will raise the pressure to keep the breaths\""
+        },
+        {
+          "key": "C",
+          "text": "\"Go on, I will give a fluid bolus\""
+        },
+        {
+          "key": "D",
+          "text": "\"Please let the bowel out again: he needs a silo\""
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A tense belly wall can be a light or poorly relaxed one.",
+          "B": "Volume is falling.",
+          "C": "Low return needs volume."
+        },
+        "whyRight": "After release, look for the legs to turn pink and for the airway pressure to come down. Then plan the closure over some days.",
+        "memoryCues": [
+          "Tight belly, blue feet: open it."
+        ],
+        "allOptions": {
+          "A": "He should be relaxed anyway, but dusky legs show that the belly is simply too full.",
+          "B": "It bursts his lungs, and the veins stay shut.",
+          "C": "Fluid cannot pass a closed vein. It helps after the pressure is off.",
+          "D": "Correct: the pressure in the belly is lifting the diaphragm and closing the great veins, and only more room will help."
+        },
+        "references": [
+          {
+            "source": "Gastroschisis: a state-of-the-art review (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "gastroschisis"
+      ],
+      "teaches": [
+        "b-nb-wall",
+        "b-nb-five"
       ]
     },
     {
@@ -1079,6 +1551,27 @@
       "front": "Which small-jaw syndrome gets harder with age?",
       "back": "Treacher Collins.",
       "sourceBlockId": "b-nb-syn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-pushes-a",
+      "front": "What pushes a newborn back to fetal circulation?",
+      "back": "Cold, low oxygen, acid blood and high carbon dioxide.",
+      "sourceBlockId": "b-nb-fetal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-may-a",
+      "front": "Why may a baby stop breathing after pyloric surgery?",
+      "back": "Alkaline blood makes the brain breathe less, and the anaesthetic adds to it.",
+      "sourceBlockId": "b-nb-pyx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-blue-feet-and",
+      "front": "Blue feet and rising airway pressure at closure of gastroschisis?",
+      "back": "The belly is too full: let the bowel out and use a silo.",
+      "sourceBlockId": "b-nb-wall",
       "kind": "manual"
     }
   ]

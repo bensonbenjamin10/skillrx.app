@@ -1,12 +1,18 @@
 # Media plan: The pregnant patient (Morgan & Mikhail 7e, chapter 41, with 40)
 
-- `h-ob-phys`: none. The changes are a table.
+- `h-ob-phys`: uterus on the great vessels, flat and tilted (`b-ob-tiltpic`).
 - `h-ob-ga`: none. The failed airway is an algorithm.
-- `h-ob-bleed`: none. Drugs are a table.
-- `h-ob-pre`: none.
+- `h-ob-bleed`: ultrasound of placenta accreta (`b-ob-accpic`).
+- `h-ob-pre`: moving the uterus by hand (`b-ob-ludpic`).
 - `h-ob-surg`: none.
 
-No picture was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+|---|---|---|---|---|
+| aortocaval-tilt-cross-section-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC8996426.1/12871_2022_1640_Fig1_HTML.jpg | Diagram: uterus on the great vessels, flat and with 15 degrees of left tilt | Diagram: BMC Anesthesiol 2022;22:103, CC BY 4.0, via PMC | 901d3d5e77a8a1837fd25267d4db50e6b617276d779a6f0e85dbaf60c36450f1 |
+| placenta-accreta-lacunae-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC13359870.1/diagnostics-16-01960-g001.jpg | Ultrasound: placenta accreta spectrum with lacunae and lost clear zone | Scan: Diagnostics (Basel) 2026;16(13):1960, CC BY 4.0, via PMC | 60d562e556f6d63d1f88757ee8c895a56bdb7791800ca3f111df03849e12059b |
+| manual-uterine-displacement-drawing | https://pmc-oa-opendata.s3.amazonaws.com/PMC13690382.1/1806-9339-rbgo-48-e-FPS11-gf01.webp | Drawing: manual displacement of the uterus to the left | Drawing: Felipe Lage Starling, in Rev Bras Ginecol Obstet 2026;48:e-FPS11, via PMC | bf01ad35f1e8ae8228c4c7b1d7fee096ec5cb809f9c0ae1cfc6d86720960b32e |
 
 ## Coverage map
 
@@ -17,6 +23,7 @@ No picture was placed.
 - Surgery during pregnancy, reversal, NSAID -> `h-ob-surg`
 - Labour analgesia, spinal and its low pressure -> content/obstetrics/obanaes-labour-analgesia-anaesthesia.json
 - Active lesson -> left out: the algorithm carries the decision
+- Added: why the body changes, aortocaval compression explained, categories of urgency, two-minute preparation, first ten minutes of a haemorrhage, how the uterus stops bleeding, what pre-eclampsia is, HELLP, magnesium toxicity in order (table and question) -> all sections
 
 ## Verify
 
@@ -33,3 +40,10 @@ No picture was placed.
   - Confirmed: Ionised calcium limit (the note says 1.1 mmol/L). PMC5161642, table 2: Australia and New Zealand over 1.1 mmol/L (the table says calcium, not ionised).
   - Confirmed: UK limit of 28 weeks for NSAIDs. MHRA Drug Safety Update, June 2023: contraindicated after 28 weeks.
 - Second check, 26 Dec 2026: Magnesium and relaxants: "halve the repeat dose" changed to a smaller repeat dose with a monitor, to match the relaxant note. No source gives half (PMID 7734259; PMC9995428).
+- Deepened for beginners, 26 Dec 2026 (new facts):
+  - Confirmed: magnesium 4 to 7 mEq/L in treatment, knee jerks lost at 8 to 10, breathing at about 13 (PMC3570392, PMC9962022); converted to mmol/L by halving. Urine under 25 mL/h: as in the obstetrics eclampsia note.
+  - Confirmed: category 1 is an immediate threat to the life of woman or fetus (PMC13860154, PMC13803185). Confirmed: aim for birth within 30 minutes in most category 1 cases (PMC13860154, quoting current guidance).
+  - Confirmed: uterus moved by hand 3 to 4 cm from the midline, table not tilted during CPR (PMC13155802).
+  - The tilt study found no change in cardiac output after a spinal with or without tilt in healthy women (PMC8996426); the value of 15 degrees is also questioned in PMC12548758. The caption says so.
+  - Standard physiology, no source opened: uterus takes about a tenth of the heart output; uterine flow follows maternal pressure.
+  - The displacement drawing is "used with permission" and carries the illustrator's copyright line inside a CC BY paper, so LEGAL-PENDING. The full note covers two book chapters (40 and 41), hence its length.

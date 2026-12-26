@@ -6,23 +6,23 @@
     "title": "Critical care: shock, sepsis and the daily round",
     "chapter": 57,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 35
       },
       {
         "segment": "practice",
-        "minutes": 18
+        "minutes": 30
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 34
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 25
       }
     ],
     "aliases": [
@@ -53,8 +53,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T15:00:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:33:30+05:30"
   },
   "warmup": [
     "q-ic-shockq",
@@ -66,94 +65,12 @@
       "id": "h-ic-shock",
       "level": 1,
       "text": "Four shocks",
-      "minutes": 7
+      "minutes": 8
     },
     {
-      "type": "table",
-      "id": "b-ic-four",
-      "caption": "Which shock",
-      "rowHeaders": true,
-      "columns": [
-        "Kind",
-        "Hands",
-        "Neck veins",
-        "Echo"
-      ],
-      "rows": [
-        {
-          "id": "r-empty-bleeding-dry",
-          "cells": [
-            [
-              {
-                "text": "Empty",
-                "bold": true
-              },
-              {
-                "text": " (bleeding, dry)"
-              }
-            ],
-            "Cold",
-            "Flat",
-            "Small, squeezing hard"
-          ]
-        },
-        {
-          "id": "r-pump-infarct",
-          "cells": [
-            [
-              {
-                "text": "Pump",
-                "bold": true
-              },
-              {
-                "text": " (infarct)"
-              }
-            ],
-            "Cold",
-            "Full",
-            "Weak"
-          ]
-        },
-        {
-          "id": "r-blocked-clot-tamponade",
-          "cells": [
-            [
-              {
-                "text": "Blocked",
-                "bold": true
-              },
-              {
-                "text": " (clot, tamponade, tension)"
-              }
-            ],
-            "Cold",
-            "Full",
-            "Right heart big, or fluid round it"
-          ]
-        },
-        {
-          "id": "r-wide-open-sepsis",
-          "cells": [
-            [
-              {
-                "text": "Wide open",
-                "bold": true
-              },
-              {
-                "text": " (sepsis, allergy, cord)"
-              }
-            ],
-            [
-              {
-                "text": "Warm",
-                "bold": true
-              }
-            ],
-            "Flat",
-            "Squeezing hard"
-          ]
-        }
-      ]
+      "type": "text",
+      "id": "b-ic-start",
+      "content": "An intensive care unit frightens a new resident with its machines, but the work is simple to describe. Find out why the circulation is failing and mend it. Then, every day, prevent the harm that the bed, the tubes and the drugs do. This note teaches you to name a shock at the bedside, treat sepsis in the first hour, do a round that misses nothing, and handle the end of life by Indian law."
     },
     {
       "type": "text",
@@ -167,30 +84,207 @@
           "bold": true
         },
         {
-          "text": ", not a number. Three windows: "
+          "text": ", not a number. The body protects the brain and heart by closing down the rest, so the pressure may still be normal when the shock is far on. Look through three windows. "
         },
         {
-          "text": "skin",
+          "text": "Skin",
           "bold": true
         },
         {
-          "text": " (press the fingertip 10 seconds: refill over 3 seconds is slow), "
+          "text": ": press the fingertip for 10 seconds; a refill over 3 seconds is slow. "
         },
         {
-          "text": "urine",
+          "text": "Urine",
           "bold": true
         },
         {
-          "text": " (under 0.5 mL/kg/h), "
+          "text": ": under 0.5 mL/kg/h. "
         },
         {
-          "text": "brain",
+          "text": "Brain",
           "bold": true
         },
         {
-          "text": ". Lactate over 2 mmol/L stands beside them. Pressure may still be normal. Put in an arterial line early, and echo everybody."
+          "text": ": restless, then drowsy. Lactate over 2 mmol/L stands beside them, because cells without oxygen make it. Put in an arterial line early, and echo everybody."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-ic-mottfig",
+      "kind": "photo",
+      "asset": {
+        "sha256": "442ba91c3dcd5b87ff0773f853e4390b240a0646bd99827e92d1b2f6c4daf830",
+        "width": 709,
+        "height": 256
+      },
+      "alt": "Two photographs: a swollen abdomen and two knees, with blotchy purple-brown patches on the skin",
+      "caption": [
+        {
+          "text": "Mottling",
+          "bold": true
+        },
+        {
+          "text": ": blotchy, purple patches, here on the belly and over the knees of a patient with dead bowel. The small skin vessels have shut down. It starts at the kneecaps and spreads, so "
+        },
+        {
+          "text": "lift the sheet and look at the knees",
+          "bold": true
+        },
+        {
+          "text": " of every sick patient. On dark skin it is easy to miss: feel for cold knees as well."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Skin mottling over the abdomen and knees",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702435/",
+        "licence": "cc-by-4.0",
+        "credit": "Photos: J Gen Fam Med 2025;26(1):95-7, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-ic-fourwhy",
+      "content": [
+        {
+          "text": "Pressure needs three things: a full tank, a working pump and pipes of the right width. Shock means that one has failed, or that something "
+        },
+        {
+          "text": "blocks",
+          "bold": true
+        },
+        {
+          "text": " the flow. Your hands and eyes can tell which before any machine."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ic-four",
+      "caption": "Which shock is it?",
+      "rowHeaders": true,
+      "columns": [
+        "Kind",
+        "Hands",
+        "Neck veins",
+        "Echo"
+      ],
+      "rows": [
+        {
+          "id": "r-empty-bleeding-or",
+          "cells": [
+            [
+              {
+                "text": "Empty",
+                "bold": true
+              },
+              {
+                "text": ": bleeding, or dry from loss of fluid (hypovolaemic)"
+              }
+            ],
+            "Cold",
+            "Flat",
+            "A small heart, squeezing hard"
+          ]
+        },
+        {
+          "id": "r-pump-a-large",
+          "cells": [
+            [
+              {
+                "text": "Pump",
+                "bold": true
+              },
+              {
+                "text": ": a large infarct, failing muscle or valve (cardiogenic)"
+              }
+            ],
+            "Cold",
+            "Full",
+            "A heart that squeezes weakly"
+          ]
+        },
+        {
+          "id": "r-blocked-a-lung",
+          "cells": [
+            [
+              {
+                "text": "Blocked",
+                "bold": true
+              },
+              {
+                "text": ": a lung clot, tamponade (fluid pressing on the heart), tension pneumothorax (obstructive)"
+              }
+            ],
+            "Cold",
+            "Full",
+            "A big right heart, or fluid round the heart"
+          ]
+        },
+        {
+          "id": "r-wide-open-sepsis",
+          "cells": [
+            [
+              {
+                "text": "Wide open",
+                "bold": true
+              },
+              {
+                "text": ": sepsis, allergy, spinal cord injury (distributive)"
+              }
+            ],
+            [
+              {
+                "text": "Warm",
+                "bold": true
+              },
+              {
+                "text": " at first"
+              }
+            ],
+            "Flat",
+            "A heart that squeezes hard"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ic-tampfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "9fd470eea053604f28e78bc0926258dd65da1333d224a108fcc58810da1c555d",
+        "width": 750,
+        "height": 596
+      },
+      "alt": "Echo from below the ribs showing the heart inside a wide black band of fluid with measuring marks",
+      "caption": [
+        {
+          "text": "The view from just below the breastbone. The heart sits in a "
+        },
+        {
+          "text": "wide black band: fluid round the heart",
+          "bold": true
+        },
+        {
+          "text": " (pericardial effusion), here 4 to 5 cm. In a patient with low pressure and full neck veins this means tamponade until proved otherwise, and the cure is to drain it, not to give drugs."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Echo: large pericardial effusion",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13355908/",
+        "licence": "cc-by-4.0",
+        "credit": "Echo: Cureus 2026;18(6):e110681, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-ic-shockq",
+      "questionId": "q-ic-shockq"
     },
     {
       "type": "trap",
@@ -210,73 +304,71 @@
       ]
     },
     {
-      "type": "table",
-      "id": "b-ic-press",
-      "caption": "Drugs for the pressure",
-      "rowHeaders": true,
-      "columns": [
-        "Drug",
-        "Dose",
-        "For"
-      ],
-      "rows": [
+      "type": "text",
+      "id": "b-ic-plr-lead",
+      "content": [
         {
-          "id": "r-noradrenaline",
-          "cells": [
-            [
-              {
-                "text": "Noradrenaline",
-                "bold": true
-              }
-            ],
-            "0.05 to 0.5 microgram/kg/min",
-            "First in nearly all; a good arm vein will do to begin with"
+          "text": "How to do the leg-raising test:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ic-plr",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-start-with-the",
+          "text": [
+            {
+              "text": "Start",
+              "bold": true
+            },
+            {
+              "text": " with the trunk up at 45 degrees and the legs flat. Measure the flow: the velocity of blood leaving the left heart on echo, or the cardiac output on a monitor"
+            }
           ]
         },
         {
-          "id": "r-vasopressin",
-          "cells": [
-            [
-              {
-                "text": "Vasopressin",
-                "bold": true
-              }
-            ],
-            "0.03 units/min",
-            "Second, on top; not alone"
+          "id": "i-tilt-the-bed",
+          "text": [
+            {
+              "text": "Tilt the bed",
+              "bold": true
+            },
+            {
+              "text": " so that the trunk goes flat and the legs go up to 45 degrees. Use the bed, not your arms: pain and pulling raise the pulse and spoil the test"
+            }
           ]
         },
         {
-          "id": "r-adrenaline",
-          "cells": [
-            "Adrenaline",
-            "0.05 to 0.5 microgram/kg/min",
-            "Third; allergy, weak heart. Lactate rises"
+          "id": "i-measure-again-within",
+          "text": [
+            {
+              "text": "Measure again within a minute.",
+              "bold": true
+            },
+            {
+              "text": " About 300 mL of the patient's own blood has moved from the legs to the heart, and nothing has been given"
+            }
           ]
         },
         {
-          "id": "r-dobutamine",
-          "cells": [
-            "Dobutamine",
-            "2.5 to 20 micrograms/kg/min",
-            "Weak heart, pressure held"
+          "id": "i-tilt-back-the",
+          "text": [
+            {
+              "text": "Tilt back.",
+              "bold": true
+            },
+            {
+              "text": " The flow should return to where it was. A rise of 10% or more means that the heart can use more fluid"
+            }
           ]
         },
         {
-          "id": "r-milrinone",
-          "cells": [
-            "Milrinone",
-            "0.125 to 0.75 microgram/kg/min",
-            "Right heart, beta blocker; less in kidney failure"
-          ]
-        },
-        {
-          "id": "r-dopamine",
-          "cells": [
-            "Dopamine",
-            "Not advised",
-            "More rhythm trouble, no help to the kidney"
-          ]
+          "id": "i-it-does-not",
+          "text": "It does not work with a leg amputation or tight stockings, and is unreliable with a very tense belly"
         }
       ]
     },
@@ -308,14 +400,141 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-ic-shockq",
-      "questionId": "q-ic-shockq"
+      "type": "table",
+      "id": "b-ic-press",
+      "caption": "Drugs for the pressure",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "What it is for"
+      ],
+      "rows": [
+        {
+          "id": "r-noradrenaline-tightens-the",
+          "cells": [
+            [
+              {
+                "text": "Noradrenaline",
+                "bold": true
+              },
+              {
+                "text": ": tightens the vessels"
+              }
+            ],
+            "0.05 to 0.5 microgram/kg/min",
+            "First in nearly all shock; a good arm vein will do to begin with"
+          ]
+        },
+        {
+          "id": "r-vasopressin-tightens-them",
+          "cells": [
+            [
+              {
+                "text": "Vasopressin",
+                "bold": true
+              },
+              {
+                "text": ": tightens them by another route"
+              }
+            ],
+            "0.03 units/min",
+            "Second, on top of noradrenaline; not alone"
+          ]
+        },
+        {
+          "id": "r-adrenaline-tightens-and",
+          "cells": [
+            "Adrenaline: tightens and drives the heart",
+            "0.05 to 0.5 microgram/kg/min",
+            "Third; first in allergy; also for a weak heart. Lactate rises with it"
+          ]
+        },
+        {
+          "id": "r-dobutamine-drives-the",
+          "cells": [
+            "Dobutamine: drives the heart, opens vessels",
+            "2.5 to 20 micrograms/kg/min",
+            "A weak heart when the pressure is held"
+          ]
+        },
+        {
+          "id": "r-milrinone-drives-the",
+          "cells": [
+            "Milrinone: drives the heart, opens lung vessels",
+            "0.125 to 0.75 microgram/kg/min",
+            "A failing right heart, or a patient on a beta blocker; less in kidney failure"
+          ]
+        },
+        {
+          "id": "r-dopamine",
+          "cells": [
+            "Dopamine",
+            "Not advised",
+            "More rhythm trouble, and no help to the kidney"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ic-norad",
+      "content": [
+        {
+          "text": "From dose to pump.",
+          "bold": true
+        },
+        {
+          "text": " Noradrenaline 4 mg made up to 50 mL holds 80 micrograms in each mL. A 60 kg patient at 0.1 microgram/kg/min needs 6 micrograms a minute, which is 360 an hour, or "
+        },
+        {
+          "text": "4.5 mL/h",
+          "bold": true
+        },
+        {
+          "text": ". Run it on its own line, never flush that line, and have the next syringe ready before the first is empty: a gap of a minute can drop the pressure to nothing."
+        }
+      ]
     },
     {
       "type": "question",
       "id": "b-q-ic-fluidq",
       "questionId": "q-ic-fluidq"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ic-alg",
+      "title": "Low pressure in intensive care",
+      "nodes": [
+        {
+          "id": "n-a",
+          "text": "Are the hands warm?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Sepsis, allergy or cord injury: noradrenaline, and find the source"
+            },
+            {
+              "label": "No",
+              "to": "n-b"
+            }
+          ]
+        },
+        {
+          "id": "n-b",
+          "text": "How are the neck veins?",
+          "branches": [
+            {
+              "label": "Flat",
+              "outcome": "Fluid or blood, and stop the bleeding"
+            },
+            {
+              "label": "Full",
+              "outcome": "Echo now: weak pump, lung clot, fluid round the heart, or tension pneumothorax"
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "heading",
@@ -326,6 +545,22 @@
     },
     {
       "type": "text",
+      "id": "b-ic-sepwhy",
+      "content": [
+        {
+          "text": "Sepsis is not the infection. It is the body's own answer to it, out of control: vessels open and leak, small clots block the finest ones, and cells stop using oxygen well. Antibiotics treat the infection. Everything else you do holds the organs up until that works, so "
+        },
+        {
+          "text": "the clock starts when you first think of it",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-ic-def",
       "content": [
         {
@@ -333,7 +568,7 @@
           "bold": true
         },
         {
-          "text": ": infection with organs failing (SOFA up by 2 or more). "
+          "text": ": infection with organs failing, shown by a SOFA score up by 2 or more. SOFA (sequential organ failure assessment) gives 0 to 4 points for each of six organs: lungs, blood clotting, liver, circulation, brain and kidney. "
         },
         {
           "text": "Septic shock",
@@ -347,7 +582,7 @@
           "bold": true
         },
         {
-          "text": " lactate over 2 mmol/L after fluid; about 4 in 10 die. Do not use qSOFA alone to screen: use NEWS or a like score."
+          "text": " lactate over 2 mmol/L after fluid; about 4 in 10 die. Do not use qSOFA, the short bedside version, alone to screen: use NEWS (an early warning score from pulse, pressure, breathing, oxygen, temperature and alertness) or a like score."
         }
       ]
     },
@@ -370,14 +605,18 @@
           "id": "i-lactate-again-in",
           "text": [
             {
-              "text": "Lactate, again in 2 to 4 hours if over 2; cultures "
+              "text": "Lactate",
+              "bold": true
+            },
+            {
+              "text": ", again in 2 to 4 hours if over 2. Take cultures "
             },
             {
               "text": "before",
               "bold": true
             },
             {
-              "text": " antibiotics if this costs under 45 minutes"
+              "text": " antibiotics if this costs under 45 minutes: after the first dose they often grow nothing"
             }
           ]
         },
@@ -389,13 +628,21 @@
               "bold": true
             },
             {
-              "text": " in shock or when sepsis is likely; within 3 hours if unsure and no shock. First dose in full, whatever the kidney"
+              "text": " in shock or when sepsis is likely; within 3 hours if unsure and no shock. Give the first dose in full, whatever the kidney: it has to fill a body swollen with fluid"
             }
           ]
         },
         {
-          "id": "i-at-least-30",
-          "text": "At least 30 mL/kg balanced fluid in 3 hours for low pressure or lactate of 4 or more, in 500 mL steps, looking each time. No starch"
+          "id": "i-fluid-at-least",
+          "text": [
+            {
+              "text": "Fluid",
+              "bold": true
+            },
+            {
+              "text": ": at least 30 mL/kg balanced fluid in 3 hours for low pressure or lactate of 4 or more, in 500 mL steps, looking each time. For 60 kg that is about 1.8 L. No starch"
+            }
+          ]
         },
         {
           "id": "i-noradrenaline-early-mean",
@@ -405,7 +652,7 @@
               "bold": true
             },
             {
-              "text": ", mean 65; from age 65 on, 60 to 65 is enough"
+              "text": ", mean 65; from age 65 on, 60 to 65 is enough. Do not wait for the last bag of fluid"
             }
           ]
         },
@@ -446,9 +693,14 @@
           "bold": true
         },
         {
-          "text": " (50 mg every 6 hours), usually once noradrenaline has been at 0.25 or more for 4 hours. The 2026 guideline suggests both but names no dose of noradrenaline for either. Weak heart on echo: dobutamine."
+          "text": " (50 mg every 6 hours), usually once noradrenaline has been at 0.25 or more for 4 hours, because the adrenal glands cannot keep up. The 2026 guideline suggests both but names no dose of noradrenaline for either. Weak heart on echo: dobutamine."
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ic-sepq",
+      "questionId": "q-ic-sepq"
     },
     {
       "type": "text",
@@ -469,7 +721,11 @@
           "id": "i-narrow-the-antibiotic",
           "text": [
             {
-              "text": "Narrow the antibiotic by culture; "
+              "text": "Narrow the antibiotic",
+              "bold": true
+            },
+            {
+              "text": " by culture; "
             },
             {
               "text": "7 days does for most",
@@ -481,27 +737,30 @@
           ]
         },
         {
-          "id": "i-beta-lactams-after",
-          "text": "Beta-lactams after the first dose as a long infusion"
+          "id": "i-give-beta-lactams",
+          "text": "Give beta-lactams (penicillins, cephalosporins, carbapenems) after the first dose as a long infusion: they work by the time above the killing level"
         },
         {
-          "id": "i-out-of-shock",
-          "text": "Out of shock: take the extra fluid off with a diuretic"
+          "id": "i-once-out-of",
+          "text": "Once out of shock, take the extra fluid off with a diuretic"
         },
         {
-          "id": "i-red-cells-under",
-          "text": "Red cells under 7 g/dL; insulin from 180 mg/dL, aim 140 to 180"
+          "id": "i-give-red-cells",
+          "text": "Give red cells under 7 g/dL. Start insulin from 180 mg/dL, and aim for 140 to 180"
         },
         {
           "id": "i-not-helpful-vitamin",
-          "text": "Not helpful: vitamin C, immunoglobulin, low-dose dopamine, drugs given only to bring a fever down"
+          "text": [
+            {
+              "text": "Not helpful",
+              "bold": true
+            },
+            {
+              "text": ": vitamin C, immunoglobulin, low-dose dopamine, drugs given only to bring a fever down"
+            }
+          ]
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-ic-sepq",
-      "questionId": "q-ic-sepq"
     },
     {
       "type": "heading",
@@ -509,6 +768,88 @@
       "level": 1,
       "text": "The daily round",
       "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ic-daywhy",
+      "content": "Many patients who survive the first days die in the second or third week: of a pneumonia from the tube, an infected line, a clot, a weak body that cannot come off the ventilator. All of these are partly made by us. A round that asks the same questions each morning finds them early."
+    },
+    {
+      "type": "text",
+      "id": "b-ic-round-lead",
+      "content": [
+        {
+          "text": "How to see one patient in ten minutes:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ic-round",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ask-the-nurse",
+          "text": [
+            {
+              "text": "Ask the nurse",
+              "bold": true
+            },
+            {
+              "text": " what changed in the night. Then look at the patient before the chart"
+            }
+          ]
+        },
+        {
+          "id": "i-head-to-toe",
+          "text": [
+            {
+              "text": "Head to toe by system",
+              "bold": true
+            },
+            {
+              "text": ": brain (awake? pain? delirious?), lungs (settings, film), heart (pressure, drugs, lactate), kidney (urine, balance over 24 hours), belly (feed, stools), blood (count, clotting, platelets), infection (temperature, cultures, which day of which antibiotic)"
+            }
+          ]
+        },
+        {
+          "id": "i-touch-every-line",
+          "text": [
+            {
+              "text": "Touch every line and tube",
+              "bold": true
+            },
+            {
+              "text": " and ask if it is still needed today"
+            }
+          ]
+        },
+        {
+          "id": "i-go-through-fast",
+          "text": [
+            {
+              "text": "Go through FAST HUG",
+              "bold": true
+            },
+            {
+              "text": " aloud"
+            }
+          ]
+        },
+        {
+          "id": "i-say-the-plan",
+          "text": [
+            {
+              "text": "Say the plan",
+              "bold": true
+            },
+            {
+              "text": " in one sentence with two or three goals for the day, write it down, and tell the family"
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "mnemonic",
@@ -571,11 +912,11 @@
       "id": "b-ic-sed",
       "content": [
         {
-          "text": "Pain first, then little sedation",
+          "text": "Pain first, then little sedation.",
           "bold": true
         },
         {
-          "text": ": RASS 0 to −2. No benzodiazepine drip. The 2025 update suggests "
+          "text": " Depth is measured with RASS, the Richmond scale: 0 is awake and calm, −1 to −2 drowsy but wakes to voice, −4 to −5 does not wake to voice, and plus numbers mean restless. Aim for RASS 0 to −2. No benzodiazepine drip: it builds up and brings delirium. The 2025 update suggests "
         },
         {
           "text": "dexmedetomidine over propofol",
@@ -596,18 +937,18 @@
     {
       "type": "table",
       "id": "b-ic-del",
-      "caption": "Is he delirious? (CAM-ICU)",
+      "caption": "Is he delirious? The CAM-ICU test, for a patient who opens the eyes to voice",
       "rowHeaders": true,
       "columns": [
         "Step",
-        "Test"
+        "What you test"
       ],
       "rows": [
         {
           "id": "r-1",
           "cells": [
             "1",
-            "Sudden, or up and down"
+            "Did the change come suddenly, or does it go up and down over the day?"
           ]
         },
         {
@@ -620,7 +961,7 @@
                 "bold": true
               },
               {
-                "text": ": squeeze my hand at each A in SAVEAHAART: 3 errors or more"
+                "text": ": \"squeeze my hand at each A\" while you spell SAVEAHAART. Three errors or more is a fail"
               }
             ]
           ]
@@ -629,23 +970,23 @@
           "id": "r-3",
           "cells": [
             "3",
-            "RASS not 0"
+            "Is the RASS anything other than 0 now?"
           ]
         },
         {
           "id": "r-4",
           "cells": [
             "4",
-            "Muddled thinking: \"Does a stone float?\""
+            "Muddled thinking: \"Does a stone float on water?\""
           ]
         },
         {
-          "id": "r-yes-if",
+          "id": "r-the-answer-is",
           "cells": [
-            "Yes if",
+            "The answer is yes if",
             [
               {
-                "text": "1 and 2, with 3 or 4",
+                "text": "1 and 2 are present, with 3 or 4",
                 "bold": true
               }
             ]
@@ -662,16 +1003,21 @@
           "bold": true
         },
         {
-          "text": " (oxygen, sepsis, pain, bladder, bowel, alcohol withdrawal, benzodiazepines). Day and night, glasses, family, walking. Haloperidol does not shorten it: a small dose only if he is in danger. The "
+          "text": " (oxygen, sepsis, pain, bladder, bowel, alcohol withdrawal, benzodiazepines). Give day and night, glasses, family and walking. Haloperidol does not shorten it: a small dose only if he is in danger. The "
         },
         {
           "text": "quiet",
           "bold": true
         },
         {
-          "text": " kind is commonest and most often missed."
+          "text": " kind, a patient who lies still and answers little, is commonest and most often missed."
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ic-sedq",
+      "questionId": "q-ic-sedq"
     },
     {
       "type": "text",
@@ -689,10 +1035,14 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-line-clean-hands",
+          "id": "i-line-infection-clean",
           "text": [
             {
-              "text": "Line: clean hands, full drapes, chlorhexidine, "
+              "text": "Line infection",
+              "bold": true
+            },
+            {
+              "text": ": clean hands, full drapes, chlorhexidine, "
             },
             {
               "text": "neck or collarbone vein and not the groin",
@@ -704,34 +1054,66 @@
           ]
         },
         {
-          "id": "i-ventilator-lung-infection",
-          "text": "Ventilator lung infection: head up 30 to 45 degrees, cuff 20 to 30 cmH₂O, teeth brushed, suction above the cuff, early out"
+          "id": "i-pneumonia-from-the",
+          "text": [
+            {
+              "text": "Pneumonia from the ventilator",
+              "bold": true
+            },
+            {
+              "text": ": head up 30 to 45 degrees, cuff 20 to 30 cmH₂O, teeth brushed, suction above the cuff, early out"
+            }
+          ]
         },
         {
-          "id": "i-low-molecular-weight",
-          "text": "Low-molecular-weight heparin for nearly all; ulcer drug only if ventilated, clotting failure or shock, and stop it when that ends"
+          "id": "i-clots-and-stress",
+          "text": [
+            {
+              "text": "Clots and stress ulcers",
+              "bold": true
+            },
+            {
+              "text": ": low-molecular-weight heparin for nearly all; ulcer drug only if ventilated, clotting failure or shock, and stop it when that ends"
+            }
+          ]
         },
         {
-          "id": "i-feed-the-gut",
-          "text": "Feed the gut within 24 to 48 hours, little at first"
+          "id": "i-starving-feed-the",
+          "text": [
+            {
+              "text": "Starving",
+              "bold": true
+            },
+            {
+              "text": ": feed the gut within 24 to 48 hours, little at first"
+            }
+          ]
         },
         {
-          "id": "i-walk-him-even",
-          "text": "Walk him, even on the ventilator: weakness of critical illness starts in days"
+          "id": "i-weakness-walk-him",
+          "text": [
+            {
+              "text": "Weakness",
+              "bold": true
+            },
+            {
+              "text": ": walk him, even on the ventilator. The weakness of critical illness starts in days"
+            }
+          ]
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-ic-sedq",
-      "questionId": "q-ic-sedq"
     },
     {
       "type": "heading",
       "id": "h-ic-end",
       "level": 1,
       "text": "Kidney, brain death, the end",
-      "minutes": 6
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ic-endwhy",
+      "content": "Three decisions in intensive care are made by rule and not by feeling: when to start dialysis, when a patient with a beating heart is dead, and when to stop. A mistake here cannot be taken back, so learn the exact conditions."
     },
     {
       "type": "text",
@@ -756,8 +1138,13 @@
               "bold": true
             },
             {
-              "text": "cid: pH about 7.15 or less, not answering; "
-            },
+              "text": "cid: pH about 7.15 or less, not answering to treatment"
+            }
+          ]
+        },
+        {
+          "id": "i-electrolyte-potassium-over",
+          "text": [
             {
               "text": "E",
               "bold": true
@@ -775,21 +1162,31 @@
               "bold": true
             },
             {
-              "text": "ntoxication: lithium, methanol, ethylene glycol, aspirin; "
-            },
+              "text": "ntoxication: lithium, methanol, ethylene glycol, aspirin"
+            }
+          ]
+        },
+        {
+          "id": "i-overload-of-the",
+          "text": [
             {
               "text": "O",
               "bold": true
             },
             {
-              "text": "verload of the lungs that diuretics do not move; "
-            },
+              "text": "verload of the lungs that diuretics do not move"
+            }
+          ]
+        },
+        {
+          "id": "i-uraemia-fits-or",
+          "text": [
             {
               "text": "U",
               "bold": true
             },
             {
-              "text": "raemia: fits, pericarditis"
+              "text": "raemia: fits, or pericarditis"
             }
           ]
         },
@@ -798,6 +1195,24 @@
           "text": "With none of these, starting early does not save lives"
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-ic-bdwhy",
+      "content": [
+        {
+          "text": "What brain-stem death means.",
+          "bold": true
+        },
+        {
+          "text": " The brainstem holds the centres for waking and for breathing. When it is destroyed they never come back, and the heart beats only because the ventilator gives oxygen. Cold, drugs and a low pressure can imitate this exactly, so the conditions come first and the examination second."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ic-rrtq",
+      "questionId": "q-ic-rrtq"
     },
     {
       "type": "text",
@@ -815,10 +1230,14 @@
       "style": "number",
       "items": [
         {
-          "id": "i-known-cause-that",
+          "id": "i-conditions-a-known",
           "text": [
             {
-              "text": "Known cause that cannot be mended; no sedative or relaxant left, "
+              "text": "Conditions",
+              "bold": true
+            },
+            {
+              "text": ": a known cause that cannot be mended; no sedative or relaxant left, "
             },
             {
               "text": "core 36 °C or more",
@@ -831,7 +1250,15 @@
         },
         {
           "id": "i-coma-and-no",
-          "text": "Coma, and no reflex of the brainstem: pupils, cornea, eye movements (head turn, cold water), face, gag, cough"
+          "text": [
+            {
+              "text": "Coma, and no reflex of the brainstem",
+              "bold": true
+            },
+            {
+              "text": ": pupils to light, cornea to touch, eye movements (head turn, cold water in the ear), face to pain, gag, and cough to a suction catheter"
+            }
+          ]
         },
         {
           "id": "i-apnoea-test-last",
@@ -841,14 +1268,14 @@
               "bold": true
             },
             {
-              "text": ": 100% oxygen first, start from a normal PaCO₂; no breath at "
+              "text": ": 100% oxygen first, start from a normal PaCO₂, take him off the ventilator with oxygen running into the tube, and watch the chest. No breath at "
             },
             {
               "text": "60 mmHg or more, or 20 above his start",
               "bold": true
             },
             {
-              "text": ". Stop if saturation or pressure falls"
+              "text": ", is positive. Stop if saturation or pressure falls"
             }
           ]
         },
@@ -912,7 +1339,7 @@
           "bold": true
         },
         {
-          "text": ": the Supreme Court allowed this in *Common Cause* (2018) and made it simpler in 2023: a living will before two witnesses and a notary or gazetted officer; a "
+          "text": ": the Supreme Court allowed this in Common Cause (2018) and made it simpler in 2023: a living will before two witnesses and a notary or gazetted officer; a "
         },
         {
           "text": "primary board",
@@ -926,7 +1353,7 @@
           "bold": true
         },
         {
-          "text": ", each to answer within about 48 hours; the magistrate is told, not asked. In March 2026 (*Harish Rana*) the court used these rules for the first time and held that tube feeding is treatment too."
+          "text": ", each to answer within about 48 hours; the magistrate is told, not asked. In March 2026 (Harish Rana) the court used these rules for the first time and held that tube feeding is treatment too."
         }
       ]
     },
@@ -936,40 +1363,55 @@
       "questionId": "q-ic-bdq"
     },
     {
-      "type": "question",
-      "id": "b-q-ic-rrtq",
-      "questionId": "q-ic-rrtq"
+      "type": "text",
+      "id": "b-ic-talk-lead",
+      "content": [
+        {
+          "text": "Speaking with the family:",
+          "bold": true
+        }
+      ]
     },
     {
-      "type": "algorithm",
-      "id": "b-ic-alg",
-      "title": "Low pressure in intensive care",
-      "nodes": [
+      "type": "list",
+      "id": "b-ic-talk",
+      "style": "bullet",
+      "items": [
         {
-          "id": "n-a",
-          "text": "Hands warm?",
-          "branches": [
+          "id": "i-sit-down-in",
+          "text": "Sit down, in a quiet place, with the nurse who knows them. Ask first what they have understood"
+        },
+        {
+          "id": "i-use-plain-words",
+          "text": "Use plain words: \"He is very sick, and I am worried that he may die.\" Then stop, and let the silence be"
+        },
+        {
+          "id": "i-ask-what-he",
+          "text": [
             {
-              "label": "Yes",
-              "outcome": "Sepsis, allergy, cord: noradrenaline, find the source"
+              "text": "Ask what "
             },
             {
-              "label": "No",
-              "to": "n-b"
+              "text": "he",
+              "bold": true
+            },
+            {
+              "text": " would have wanted. Do not ask the family to decide alone: you recommend, they agree or tell you more"
             }
           ]
         },
         {
-          "id": "n-b",
-          "text": "Neck veins?",
-          "branches": [
+          "id": "i-never-say-nothing",
+          "text": [
             {
-              "label": "Flat",
-              "outcome": "Fluid or blood, stop the bleeding"
+              "text": "Never say \"nothing more can be done\". Say what you "
             },
             {
-              "label": "Full",
-              "outcome": "Echo now: pump, clot, fluid round the heart, tension"
+              "text": "will",
+              "bold": true
+            },
+            {
+              "text": " do: no pain, no thirst, no struggle for breath, and that you will be there"
             }
           ]
         }
@@ -1270,6 +1712,58 @@
       ]
     },
     {
+      "id": "q-ic-rrtq",
+      "stem": "Day 3 of sepsis, now settling. Creatinine 4.6 mg/dL, urea 150, urine 25 mL/h and rising. Potassium 5.1, pH 7.31, lungs clear, awake. The junior asks for a dialysis line. What do you say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes: creatinine is over 4"
+        },
+        {
+          "key": "B",
+          "text": "Yes: urea of 150 harms the brain"
+        },
+        {
+          "key": "C",
+          "text": "Wait and look every 6 to 12 hours: none of the five reasons is there"
+        },
+        {
+          "key": "D",
+          "text": "Furosemide by drip to save the kidney"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is stage 3 kidney injury.",
+          "B": "It is high.",
+          "D": "It makes urine."
+        },
+        "whyRight": "Stop harmful drugs, set doses to the kidney, keep the pressure up. Do not wait past a real AEIOU sign.",
+        "memoryCues": [
+          "Letters, not numbers."
+        ],
+        "allOptions": {
+          "A": "The stage alone is no reason; large trials found no gain from an early start.",
+          "B": "He is awake, with no fits and no pericarditis.",
+          "C": "Correct: many kidneys recover, and the line has its own dangers.",
+          "D": "It treats overload, not the kidney, and his lungs are clear."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dialysis"
+      ],
+      "teaches": [
+        "b-ic-rrt"
+      ]
+    },
+    {
       "id": "q-ic-bdq",
       "stem": "A man of 24 has no brainstem reflexes on day 2 after a head injury. Core temperature is 33.8 °C, midazolam ran until two hours ago. The transplant coordinator asks the transplant surgeon to sign as one of the four doctors. What is wrong?",
       "options": [
@@ -1319,58 +1813,6 @@
       ],
       "teaches": [
         "b-ic-bd",
-        "b-ic-rrt"
-      ]
-    },
-    {
-      "id": "q-ic-rrtq",
-      "stem": "Day 3 of sepsis, now settling. Creatinine 4.6 mg/dL, urea 150, urine 25 mL/h and rising. Potassium 5.1, pH 7.31, lungs clear, awake. The junior asks for a dialysis line. What do you say?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Yes: creatinine is over 4"
-        },
-        {
-          "key": "B",
-          "text": "Yes: urea of 150 harms the brain"
-        },
-        {
-          "key": "C",
-          "text": "Wait and look every 6 to 12 hours: none of the five reasons is there"
-        },
-        {
-          "key": "D",
-          "text": "Furosemide by drip to save the kidney"
-        }
-      ],
-      "correct": "C",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "It is stage 3 kidney injury.",
-          "B": "It is high.",
-          "D": "It makes urine."
-        },
-        "whyRight": "Stop harmful drugs, set doses to the kidney, keep the pressure up. Do not wait past a real AEIOU sign.",
-        "memoryCues": [
-          "Letters, not numbers."
-        ],
-        "allOptions": {
-          "A": "The stage alone is no reason; large trials found no gain from an early start.",
-          "B": "He is awake, with no fits and no pericarditis.",
-          "C": "Correct: many kidneys recover, and the line has its own dangers.",
-          "D": "It treats overload, not the kidney, and his lungs are clear."
-        },
-        "references": [
-          {
-            "source": "Surviving Sepsis Campaign (2026)"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "dialysis"
-      ],
-      "teaches": [
         "b-ic-rrt"
       ]
     }

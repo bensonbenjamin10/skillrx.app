@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 25
+        "minutes": 44
       },
       {
         "segment": "practice",
-        "minutes": 22
+        "minutes": 37
       },
       {
         "segment": "pg",
-        "minutes": 24
+        "minutes": 41
       },
       {
         "segment": "mbbs",
-        "minutes": 17
+        "minutes": 29
       }
     ],
     "aliases": [
@@ -49,8 +49,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T01:20:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-vl-mask",
@@ -62,7 +61,23 @@
       "id": "h-vl-uptake",
       "level": 1,
       "text": "How the gas reaches the brain",
-      "minutes": 6
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-vl-intro",
+      "content": [
+        {
+          "text": "A vapour keeps most of your patients asleep, and from your first list you will turn its dial. This note explains why the number on the dial is not the number in the brain, how to judge the dose with "
+        },
+        {
+          "text": "minimum alveolar concentration (MAC)",
+          "bold": true
+        },
+        {
+          "text": ", what each gas does to the body, and which one to choose. After it you should be able to start a vapour, set a safe level, induce a child by mask, and avoid the classic traps."
+        }
+      ]
     },
     {
       "type": "text",
@@ -76,26 +91,109 @@
           "bold": true
         },
         {
-          "text": ". At steady state the partial pressure in brain, blood and alveolar gas is the same, so the end-tidal reading is your window on the brain. The speed of induction is the speed at which alveolar concentration (FA) climbs towards inspired concentration (FI). Whatever carries gas away from the alveolus slows that climb."
+          "text": ", the air sac where gas meets blood. The vapour travels from the vaporiser to the breathing circuit, the alveolus, the blood and the brain, always from high partial pressure to low. "
+        },
+        {
+          "text": "Partial pressure",
+          "bold": true
+        },
+        {
+          "text": " is the push that a gas exerts. Give it time and the push becomes equal in alveolus, blood and brain. So the "
+        },
+        {
+          "text": "end-tidal reading",
+          "bold": true
+        },
+        {
+          "text": ", the concentration at the end of a breath out, is your window on the brain. The speed of induction is the speed at which the alveolar concentration (FA) climbs towards the inspired concentration (FI). Whatever carries gas away from the alveolus slows that climb."
         }
       ]
     },
     {
+      "type": "text",
+      "id": "b-vl-three",
+      "content": [
+        {
+          "text": "You will see three numbers, and they differ in the first minutes. The "
+        },
+        {
+          "text": "dial",
+          "bold": true
+        },
+        {
+          "text": " is what leaves the vaporiser. The "
+        },
+        {
+          "text": "inspired",
+          "bold": true
+        },
+        {
+          "text": " value is what reaches the patient after dilution by gas already in the circuit. The "
+        },
+        {
+          "text": "end-tidal",
+          "bold": true
+        },
+        {
+          "text": " value is what is left in the alveolus after blood has taken some away. Dose by the end-tidal value, never by the dial."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-vl-f-wash",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "3188caa61e1d2295c5a274113256049620c48f4cee37d5576e68e5f8b0adf23b",
+        "width": 753,
+        "height": 279
+      },
+      "alt": "Two line graphs of FA/FI against time in minutes for sevoflurane. On the left, wash-in: both curves jump to 0.4 in the first minute and then climb slowly to about 0.8 at 15 minutes, the salbutamol curve above the control curve. On the right, after the vapour is stopped, both curves fall together to about 0.2 at 15 minutes.",
+      "caption": [
+        {
+          "text": "Read the round dots, the patients without a study drug. "
+        },
+        {
+          "text": "Left:",
+          "bold": true
+        },
+        {
+          "text": " in the first minute breathing fills the lungs and FA/FI jumps to 0.4; then blood carries vapour away and the climb slows. After 15 minutes the alveolus is still only at 0.8 of what goes in. "
+        },
+        {
+          "text": "Right:",
+          "bold": true
+        },
+        {
+          "text": " waking is the same journey backwards."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Sevoflurane wash-in and elimination: FA/FI curves",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8136676/",
+        "licence": "cc-by-4.0",
+        "credit": "Graph: PLoS One 2021;16(5):e0251795, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Two line graphs of FA/FI against time in minutes for sevoflurane. On the left, wash-in: both curves jump to 0.4 in the first minute and then climb slowly to about 0.8 at 15 minutes, the salbutamol curve above the control curve. On the right, after the vapour is stopped, both curves fall together to about 0.2 at 15 minutes."
+    },
+    {
       "type": "table",
       "id": "b-vl-factors",
-      "caption": "What moves FA towards FI",
+      "caption": "What moves the alveolar concentration, and why",
       "rowHeaders": true,
       "columns": [
         "Change",
-        "Alveolar level",
-        "Induction"
+        "What happens in the alveolus",
+        "Speed of induction"
       ],
       "rows": [
         {
           "id": "r-higher-inspired-concentration",
           "cells": [
-            "Higher inspired concentration and fresh gas flow",
-            "Climbs faster",
+            "Higher inspired concentration and higher fresh gas flow",
+            "More vapour is delivered than blood can remove, so the level climbs faster",
             "Faster"
           ]
         },
@@ -103,31 +201,31 @@
           "id": "r-more-alveolar-ventilation",
           "cells": [
             "More alveolar ventilation",
-            "Climbs faster, most for soluble agents",
+            "Each breath replaces what blood has taken. The gain is greatest for soluble agents, because blood removes more of them",
             "Faster"
           ]
         },
         {
-          "id": "r-agent-more-soluble",
+          "id": "r-an-agent-that",
           "cells": [
-            "Agent more soluble in blood",
-            "Climbs slowly: blood is a sink",
+            "An agent that is more soluble in blood",
+            "Blood acts as a large sink, so the level climbs slowly",
             "Slower"
           ]
         },
         {
           "id": "r-higher-cardiac-output",
           "cells": [
-            "Higher cardiac output",
-            "Climbs slowly: more blood carries gas away",
+            "Higher cardiac output, as in an anxious patient",
+            "More blood passes each minute and carries more vapour away",
             "Slower"
           ]
         },
         {
           "id": "r-low-cardiac-output",
           "cells": [
-            "Low cardiac output, shock",
-            "Climbs fast",
+            "Low cardiac output, as in shock",
+            "Little vapour is carried away, so the level climbs quickly",
             "Faster, with a risk of overdose"
           ]
         }
@@ -145,14 +243,14 @@
           "bold": true
         },
         {
-          "text": " tells you how much gas blood will hold at equilibrium. A low number means an insoluble gas: the alveolar level rises fast, and induction and waking are quick. "
+          "text": " tells you how much gas blood holds, compared with the same volume of alveolar gas, once the two are in balance. Isoflurane's figure of 1.4 means that blood holds 1.4 times as much. A low number means an insoluble gas: blood fills quickly, the alveolar level rises fast, and induction and waking are quick. "
         },
         {
           "text": "Potency",
           "bold": true
         },
         {
-          "text": " is a separate matter. It follows solubility in oil. Desflurane is the quickest of the volatile agents and also the weakest."
+          "text": ", how little gas you need, is a separate matter. It follows solubility in oil, because the drug acts in fatty cell membranes and proteins. Desflurane is the quickest of the volatile agents and also the weakest."
         }
       ]
     },
@@ -163,9 +261,9 @@
       "rowHeaders": true,
       "columns": [
         "Agent",
-        "Blood/gas",
+        "Blood/gas partition coefficient",
         "MAC in a middle-aged adult",
-        "Metabolised"
+        "Share broken down in the body"
       ],
       "rows": [
         {
@@ -216,14 +314,73 @@
       ]
     },
     {
-      "type": "pearl",
-      "id": "b-vl-kids",
-      "content": "Children go off fast on a mask. They breathe more for each kilogram, their functional residual capacity is small beside that ventilation, and a larger share of their blood goes to the brain. The same reasons make them easy to overdose."
+      "type": "text",
+      "id": "b-vl-tissue",
+      "content": [
+        {
+          "text": "Where the vapour goes after the blood.",
+          "bold": true
+        },
+        {
+          "text": " Brain, heart, liver and kidney have a rich blood flow and fill within minutes. Muscle fills over hours. Fat has little flow but holds a great deal, so it goes on filling all day. At the end these stores pour vapour back into the blood. This is why a patient after a six-hour isoflurane case wakes more slowly than one after a one-hour case, and why it pays to turn a soluble vapour down early."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-vl-f-tissue",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "ad96e72361ba25ed4e8148503a922974d245f903b130e72973932ff2f4255b22",
+        "width": 708,
+        "height": 811
+      },
+      "alt": "Six simulated graphs in three rows for desflurane, sevoflurane and isoflurane. Left column, ten hours of vapour: the blue line for organs with a rich blood flow reaches 100% almost at once, the orange muscle line takes four to ten hours, and the yellow fat line rises only to 20 to 35%. Right column, vapour stopped: blue falls steeply, orange over several hours, yellow hardly at all.",
+      "caption": [
+        {
+          "text": "A computer model of ten hours of vapour, then ten hours without. "
+        },
+        {
+          "text": "Blue",
+          "bold": true
+        },
+        {
+          "text": " is brain and other well-supplied organs, "
+        },
+        {
+          "text": "orange",
+          "bold": true
+        },
+        {
+          "text": " muscle, "
+        },
+        {
+          "text": "yellow",
+          "bold": true
+        },
+        {
+          "text": " fat. Look at the right-hand column: the blue line drops at once but then has a tail, because muscle and fat are giving vapour back. The tail is lowest for desflurane."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Volatile agents in brain, muscle and fat over 20 hours (simulation)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7943506/",
+        "licence": "cc-by-4.0",
+        "credit": "Graph: J Clin Monit Comput 2021;35(2):343-54, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Six simulated graphs in three rows for desflurane, sevoflurane and isoflurane. Left column, ten hours of vapour: the blue line for organs with a rich blood flow reaches 100% almost at once, the orange muscle line takes four to ten hours, and the yellow fat line rises only to 20 to 35%. Right column, vapour stopped: blue falls steeply, orange over several hours, yellow hardly at all."
     },
     {
       "type": "question",
       "id": "b-q-vl-shock",
       "questionId": "q-vl-shock"
+    },
+    {
+      "type": "pearl",
+      "id": "b-vl-kids",
+      "content": "Children go off fast on a mask. They breathe more for each kilogram, their functional residual capacity (the air left in the lungs after a quiet breath out) is small beside that ventilation, and a larger share of their blood goes to the brain. The same reasons make them easy to overdose."
     },
     {
       "type": "text",
@@ -234,7 +391,7 @@
           "bold": true
         },
         {
-          "text": " No single receptor explains it. Volatile agents strengthen GABA-A and glycine inhibition and open potassium channels that quieten nerve cells. Nitrous oxide and xenon mainly block the NMDA receptor, which is why nitrous oxide relieves pain and volatile agents hardly do."
+          "text": " No single receptor explains it. Volatile agents strengthen the brain's own brakes, the GABA-A and glycine receptors, and open potassium channels that quieten nerve cells. Nitrous oxide and xenon mainly block the NMDA receptor, which carries pain signals. That is why nitrous oxide relieves pain and volatile agents hardly do: a patient on vapour alone still needs an analgesic."
         }
       ]
     },
@@ -243,18 +400,18 @@
       "id": "b-vl-second",
       "content": [
         {
-          "text": "Nitrous oxide does two extra things.",
+          "text": "Nitrous oxide does two extra things",
           "bold": true
         },
         {
-          "text": " Used at a high concentration, it leaves the alveolus in large volumes, so the gases left behind become more concentrated and more is drawn in. This is the "
+          "text": ", because it is given at 50 to 70%, not at 2%. At the start it leaves the alveolus in large volumes, so the gases left behind become more concentrated and more is drawn in. This is the "
         },
         {
           "text": "second gas effect",
           "bold": true
         },
         {
-          "text": ": it slightly speeds the volatile agent. At the end the reverse happens. Nitrous oxide floods out and dilutes alveolar oxygen: "
+          "text": ": it slightly speeds the volatile agent. At the end the reverse happens. Nitrous oxide floods out of the blood and dilutes the oxygen in the alveolus: "
         },
         {
           "text": "diffusion hypoxia",
@@ -270,18 +427,28 @@
       "id": "h-vl-mac",
       "level": 1,
       "text": "MAC: the common ruler",
-      "minutes": 6
+      "minutes": 8
     },
     {
       "type": "text",
       "id": "b-vl-macdef",
       "content": [
         {
-          "text": "MAC",
+          "text": "You need one ruler that works for every vapour, since 2% is a full dose of sevoflurane and a third of a dose of desflurane. "
+        },
+        {
+          "text": "Minimum alveolar concentration (MAC)",
           "bold": true
         },
         {
-          "text": " is the alveolar concentration, at one atmosphere, at which half of patients do not move to a skin cut. It is a measure of the spinal cord's response, not of sleep. Fractions add up: half a MAC of nitrous oxide with half a MAC of sevoflurane is one MAC."
+          "text": " is that ruler: the alveolar concentration, at one atmosphere of pressure, at which "
+        },
+        {
+          "text": "half of patients do not move to a skin cut",
+          "bold": true
+        },
+        {
+          "text": ". The movement is a reflex of the spinal cord, so MAC does not measure sleep. Fractions add up: half a MAC of nitrous oxide with half a MAC of sevoflurane is one MAC."
         }
       ]
     },
@@ -292,41 +459,54 @@
       "rowHeaders": true,
       "columns": [
         "Level",
-        "About",
-        "Meaning"
+        "How many MAC",
+        "What it means for you"
       ],
       "rows": [
         {
           "id": "r-mac-awake",
           "cells": [
             "MAC awake",
-            "0.3 to 0.5 for most volatiles",
-            "Half open their eyes to command"
+            "0.3 to 0.5 for most volatile agents",
+            "Half of patients open their eyes when asked. Below this, expect waking"
           ]
         },
         {
           "id": "r-alarm-level-against",
           "cells": [
             "Alarm level against awareness",
-            "0.7, age-adjusted",
+            "0.7, corrected for age",
             "The usual lower limit in protocols that prevent awareness"
           ]
         },
         {
-          "id": "r-1-3-mac",
+          "id": "r-enough-for-nearly",
           "cells": [
-            "1.3 MAC",
+            "Enough for nearly everyone",
             "1.3",
-            "About 95% do not move"
+            "About 95% do not move to the cut. One MAC alone would let half of them move"
           ]
         },
         {
-          "id": "r-mac-bar",
+          "id": "r-mac-bar-the",
           "cells": [
-            "MAC-BAR",
+            "MAC-BAR, the level that blocks adrenergic responses",
             "1.5 to 2.2",
-            "Blocks the adrenaline response to the cut"
+            "The pulse and pressure no longer jump with the cut. This deep, the vapour itself drops the pressure, so we add an opioid instead"
           ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-vl-why07",
+      "content": [
+        {
+          "text": "Why is 0.7 enough, if one MAC stops only half of patients from moving?",
+          "bold": true
+        },
+        {
+          "text": " Because sleep needs far less vapour than stillness. An opioid and a relaxant take care of movement, and the vapour only has to keep the patient asleep, with some margin."
         }
       ]
     },
@@ -375,6 +555,102 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-vl-run-lead",
+      "content": [
+        {
+          "text": "Running a vapour through an ordinary case:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-vl-run",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-before-the-list",
+          "text": [
+            {
+              "text": "Before the list.",
+              "bold": true
+            },
+            {
+              "text": " Check that the vaporiser is full, the filler is closed and the dial moves freely. Enter the patient's "
+            },
+            {
+              "text": "age",
+              "bold": true
+            },
+            {
+              "text": " on the monitor, or its MAC figure will be wrong"
+            }
+          ]
+        },
+        {
+          "id": "i-after-the-induction",
+          "text": [
+            {
+              "text": "After the induction drug.",
+              "bold": true
+            },
+            {
+              "text": " Turn the vapour on through the mask. Use a fresh gas flow at least as high as the patient's breathing each minute, so that the circuit fills quickly, and set the dial above the end-tidal value you want"
+            }
+          ]
+        },
+        {
+          "id": "i-watch-the-end",
+          "text": [
+            {
+              "text": "Watch the end-tidal value climb",
+              "bold": true
+            },
+            {
+              "text": ", not the clock. As it nears the target, turn the dial and the flow down"
+            }
+          ]
+        },
+        {
+          "id": "i-during-surgery-with",
+          "text": [
+            {
+              "text": "During surgery.",
+              "bold": true
+            },
+            {
+              "text": " With an opioid on board, 0.7 to 1 MAC, corrected for age, suits most patients. Go up before a painful step, down when nothing is happening"
+            }
+          ]
+        },
+        {
+          "id": "i-if-the-pressure",
+          "text": [
+            {
+              "text": "If the pressure falls",
+              "bold": true
+            },
+            {
+              "text": ", lighten the vapour a little and treat the cause. Do not go below 0.7 MAC in a paralysed patient unless another sleep drug is running"
+            }
+          ]
+        },
+        {
+          "id": "i-at-the-end",
+          "text": [
+            {
+              "text": "At the end.",
+              "bold": true
+            },
+            {
+              "text": " Turn the vapour off and the oxygen flow up. The end-tidal value falls, and most patients open their eyes below about 0.3 to 0.5 MAC, later if they have had much opioid"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "trap",
       "id": "b-vl-still",
       "title": "\"He is not moving, so he is asleep\"",
@@ -386,29 +662,124 @@
       "questionId": "q-vl-old"
     },
     {
+      "type": "pearl",
+      "id": "b-vl-empty",
+      "content": [
+        {
+          "text": "The end-tidal vapour is falling and you did not touch the dial.",
+          "bold": true
+        },
+        {
+          "text": " Look in this order: is the vaporiser empty, is it seated properly on its bar, is there a leak or a disconnection, has someone raised the fresh gas flow? Until it is solved, give a bolus of propofol so that the patient stays asleep."
+        }
+      ]
+    },
+    {
       "type": "heading",
       "id": "h-vl-body",
       "level": 1,
       "text": "What each gas does to the body",
-      "minutes": 7
+      "minutes": 9
     },
     {
       "type": "text",
       "id": "b-vl-common",
       "content": [
         {
+          "text": "You choose a vapour less for what it does to sleep, as all do that, than for what it does to the rest of the body. "
+        },
+        {
           "text": "All volatile agents",
           "bold": true
         },
         {
-          "text": " lower blood pressure in step with dose, make breathing fast and shallow with a rise in carbon dioxide, blunt the response to hypoxia even at a tenth of a MAC, relax the bronchi and the uterus, deepen muscle relaxants, and raise brain blood flow while lowering brain metabolism. All of them, but not nitrous oxide, can trigger "
+          "text": " do the following, more with a higher dose:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-vl-commonl",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-circulation-blood-pressure",
+          "text": [
+            {
+              "text": "Circulation:",
+              "bold": true
+            },
+            {
+              "text": " blood pressure falls, mostly because vessels open. This is the commonest reason for treatment in the first ten minutes"
+            }
+          ]
         },
         {
-          "text": "malignant hyperthermia",
-          "bold": true
+          "id": "i-breathing-breaths-become",
+          "text": [
+            {
+              "text": "Breathing:",
+              "bold": true
+            },
+            {
+              "text": " breaths become fast and shallow and carbon dioxide rises. The answer to low oxygen is blunted even at a tenth of a MAC, which matters in the recovery room"
+            }
+          ]
         },
         {
-          "text": ". In a child with Duchenne dystrophy they can also release potassium and stop the heart."
+          "id": "i-bronchi-relax-which",
+          "text": [
+            {
+              "text": "Bronchi",
+              "bold": true
+            },
+            {
+              "text": " relax, which helps in asthma. The "
+            },
+            {
+              "text": "uterus",
+              "bold": true
+            },
+            {
+              "text": " relaxes too, which means more bleeding after delivery"
+            }
+          ]
+        },
+        {
+          "id": "i-muscle-relaxants-act",
+          "text": [
+            {
+              "text": "Muscle relaxants",
+              "bold": true
+            },
+            {
+              "text": " act more deeply and for longer"
+            }
+          ]
+        },
+        {
+          "id": "i-brain-blood-flow",
+          "text": [
+            {
+              "text": "Brain:",
+              "bold": true
+            },
+            {
+              "text": " blood flow goes up while metabolism goes down"
+            }
+          ]
+        },
+        {
+          "id": "i-malignant-hyperthermia-all",
+          "text": [
+            {
+              "text": "Malignant hyperthermia:",
+              "bold": true
+            },
+            {
+              "text": " all of them, but not nitrous oxide, can trigger this inherited, life-threatening storm of muscle metabolism. In a child with Duchenne dystrophy they can also release potassium and stop the heart"
+            }
+          ]
         }
       ]
     },
@@ -421,7 +792,7 @@
           "bold": true
         },
         {
-          "text": " Above about 1 MAC the brain vessels widen and pressure in the skull rises, so in neurosurgery stay below 1 MAC, keep carbon dioxide normal, or use propofol. In one-lung anaesthesia high doses blunt the narrowing of vessels in the collapsed lung and saturation falls; at 1 MAC or less this effect is small."
+          "text": " Above about 1 MAC the brain vessels widen and pressure in the skull rises, so in neurosurgery stay below 1 MAC, keep carbon dioxide normal, or use propofol. In one-lung anaesthesia the body protects itself by narrowing the vessels in the collapsed lung, so that blood goes where the oxygen is. High doses of vapour blunt this and saturation falls; at 1 MAC or less the effect is small."
         }
       ]
     },
@@ -440,24 +811,24 @@
           "id": "r-sevoflurane",
           "cells": [
             "Sevoflurane",
-            "Mask induction: sweet, does not irritate",
-            "Agitated waking in small children; longer QT; compound A with old absorbents"
+            "Mask induction: it smells sweet and does not irritate the airway",
+            "Agitated waking in small children; a longer QT interval on the ECG; compound A with old absorbents"
           ]
         },
         {
           "id": "r-isoflurane",
           "cells": [
             "Isoflurane",
-            "Cheap, stable, long cases",
-            "Pungent: not for mask induction; slower waking"
+            "Long cases where cost matters: it is cheap and stable",
+            "Pungent, so not for mask induction. Soluble, so waking is slower"
           ]
         },
         {
           "id": "r-desflurane",
           "cells": [
             "Desflurane",
-            "Fast waking, long cases in obesity",
-            "Pungent: cough, laryngospasm; a rapid rise gives fast pulse and high pressure; climate harm"
+            "Fast waking after long cases, above all in obesity",
+            "Pungent: cough and laryngospasm. A rapid rise gives a fast pulse and high pressure. Harm to the climate"
           ]
         },
         {
@@ -465,60 +836,90 @@
           "cells": [
             "Halothane",
             "Smooth mask induction where nothing else exists",
-            "Slow pulse, weak heart, rhythm trouble with adrenaline; hepatitis"
+            "Slow pulse, weak heart, rhythm trouble with adrenaline, and rare severe hepatitis"
           ]
         },
         {
           "id": "r-nitrous-oxide",
           "cells": [
             "Nitrous oxide",
-            "Pain relief, helps the volatile",
-            "Expands gas spaces; vitamin B12; nausea"
+            "Pain relief, and less volatile agent needed",
+            "It expands gas spaces, inactivates vitamin B12 and adds to nausea"
           ]
         }
       ]
     },
     {
       "type": "text",
-      "id": "b-vl-n2o-lead",
+      "id": "b-vl-maskhow-lead",
       "content": [
         {
-          "text": "Do not use nitrous oxide when:",
+          "text": "Inducing a child by mask with sevoflurane:",
           "bold": true
         }
       ]
     },
     {
       "type": "list",
-      "id": "b-vl-n2o",
-      "style": "bullet",
+      "id": "b-vl-maskhow",
+      "style": "number",
       "items": [
         {
-          "id": "i-gas-is-trapped",
+          "id": "i-have-the-drip",
           "text": [
             {
-              "text": "Gas is trapped: pneumothorax, blocked bowel, air embolism, recent gas in the eye, middle ear surgery. It enters "
+              "text": "Have the drip trolley, suction, suxamethonium and atropine ready, and "
             },
             {
-              "text": "about 30 times faster",
+              "text": "a second person",
               "bold": true
             },
             {
-              "text": " than nitrogen leaves; in animal work 75% doubled a pneumothorax in 10 minutes. Gas can stay in the eye for weeks after retinal surgery, and nitrous oxide has blinded patients: ask"
+              "text": " who can hold the mask or put in the cannula"
             }
           ]
         },
         {
-          "id": "i-vitamin-b12-is",
-          "text": "Vitamin B12 is low or folate metabolism is disturbed: it inactivates methionine synthase. Repeated use or abuse can damage the spinal cord"
+          "id": "i-fill-the-circuit",
+          "text": "Fill the circuit first: close the patient end, run oxygen at 6 L/min with sevoflurane at 8%, and empty the bag a few times"
         },
         {
-          "id": "i-the-patient-is",
-          "text": "The patient is very prone to vomiting, or needs a high inspired oxygen"
+          "id": "i-sit-the-child",
+          "text": "Sit the child on the parent's lap or lay them down. Hold the mask close, then on the face. Some units raise the vapour in steps; others start at 8%"
         },
         {
-          "id": "i-pressure-in-the",
-          "text": "Pressure in the pulmonary circulation is already high"
+          "id": "i-within-about-a",
+          "text": [
+            {
+              "text": "Within about a minute the eyes close and the eyelash reflex goes. Then comes a short stage of "
+            },
+            {
+              "text": "excitement",
+              "bold": true
+            },
+            {
+              "text": ": the child moves, holds the breath and may drool. Do not touch the airway, put in a cannula or let the room get loud now"
+            }
+          ]
+        },
+        {
+          "id": "i-when-breathing-is",
+          "text": [
+            {
+              "text": "When breathing is regular again and the eyes are still and central, lift the jaw, help with gentle breaths, and "
+            },
+            {
+              "text": "turn the vapour down",
+              "bold": true
+            },
+            {
+              "text": ". Leaving 8% on is how a small child is overdosed"
+            }
+          ]
+        },
+        {
+          "id": "i-put-in-the",
+          "text": "Put in the cannula only now. Give the relaxant or place the airway device after it"
         }
       ]
     },
@@ -545,6 +946,91 @@
     },
     {
       "type": "text",
+      "id": "b-vl-n2owhy",
+      "content": [
+        {
+          "text": "Why nitrous oxide swells gas spaces.",
+          "bold": true
+        },
+        {
+          "text": " Blood carries far more nitrous oxide than nitrogen. Into any closed pocket of air it enters "
+        },
+        {
+          "text": "about 30 times faster",
+          "bold": true
+        },
+        {
+          "text": " than nitrogen can leave. A soft pocket grows; a stiff one builds up pressure."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vl-n2o-lead",
+      "content": [
+        {
+          "text": "Do not use nitrous oxide when:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-vl-n2o",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-gas-is-trapped",
+          "text": [
+            {
+              "text": "Gas is trapped:",
+              "bold": true
+            },
+            {
+              "text": " pneumothorax, blocked bowel, air embolism, recent gas in the eye, middle ear surgery. In animal work 75% doubled a pneumothorax in 10 minutes. Gas can stay in the eye for weeks after retinal surgery, and nitrous oxide has blinded patients: ask"
+            }
+          ]
+        },
+        {
+          "id": "i-vitamin-b12-is",
+          "text": [
+            {
+              "text": "Vitamin B12 is low",
+              "bold": true
+            },
+            {
+              "text": " or folate metabolism is disturbed: it inactivates methionine synthase, the enzyme that needs B12. Repeated use or abuse can damage the spinal cord"
+            }
+          ]
+        },
+        {
+          "id": "i-vomiting-is-very",
+          "text": [
+            {
+              "text": "Vomiting",
+              "bold": true
+            },
+            {
+              "text": " is very likely, or the patient needs a high inspired oxygen"
+            }
+          ]
+        },
+        {
+          "id": "i-pressure-in-the",
+          "text": [
+            {
+              "text": "Pressure in the pulmonary circulation",
+              "bold": true
+            },
+            {
+              "text": " is already high"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-vl-liver",
       "content": [
         {
@@ -552,7 +1038,7 @@
           "bold": true
         },
         {
-          "text": " Halothane caused a mild rise in enzymes in many adults, and rarely a massive necrosis, through an immune reaction to its trifluoroacetylated protein products. Risk rose with repeat exposure within weeks, obesity, middle age and female sex. Isoflurane and desflurane make the same kind of product in tiny amounts, so cases are very rare. Sevoflurane does not make it. Unexplained jaundice or fever after a volatile agent is a reason to avoid halothane for life."
+          "text": " Halothane caused a mild rise in enzymes in many adults, and rarely a massive necrosis, through an immune reaction to its trifluoroacetylated protein products: broken-down halothane sticks to liver proteins, and the body attacks them as foreign. Risk rose with repeat exposure within weeks, obesity, middle age and female sex. Isoflurane and desflurane make the same kind of product in tiny amounts, so cases are very rare. Sevoflurane does not make it. Unexplained jaundice or fever after a volatile agent is a reason to avoid halothane for life."
         }
       ],
       "segments": [
@@ -570,7 +1056,7 @@
           "bold": true
         },
         {
-          "text": " Sevoflurane reacts with older absorbents that contain strong bases and forms "
+          "text": " Sevoflurane reacts with older carbon dioxide absorbents that contain strong bases and forms "
         },
         {
           "text": "compound A",
@@ -584,7 +1070,7 @@
           "bold": true
         },
         {
-          "text": " and advises against flows below 1 L/min. European Union countries set no such limit, and absorbents without strong base make very little compound A."
+          "text": " (for example 1 MAC for two hours) and advises against flows below 1 L/min. European Union countries set no such limit, and absorbents without strong base make very little compound A."
         }
       ],
       "segments": [
@@ -612,7 +1098,7 @@
           "bold": true
         },
         {
-          "text": ". The classic case is the first patient on Monday morning after oxygen was left running all weekend. The oximeter reads normal. Change absorbent that may have dried."
+          "text": ", which blocks haemoglobin. The classic case is the first patient on Monday morning after oxygen was left running all weekend. The oximeter reads normal. Change absorbent that may have dried."
         }
       ]
     },
@@ -627,14 +1113,14 @@
       "title": "\"Any vapour will do in this vaporiser\"",
       "content": [
         {
-          "text": "A vaporiser is built for one vapour pressure. At 20 °C that is about 160 mmHg for sevoflurane, 240 for isoflurane and halothane, and "
+          "text": "Each vaporiser is built for one vapour pressure, the push with which the liquid evaporates. At 20 °C that is about 160 mmHg for sevoflurane, 240 for isoflurane and halothane, and "
         },
         {
           "text": "670 for desflurane",
           "bold": true
         },
         {
-          "text": ", which boils at 23 °C. Isoflurane or halothane in a sevoflurane vaporiser gives an overdose. Desflurane needs its own heated, pressurised vaporiser. Use keyed fillers and read the agent monitor."
+          "text": ", which boils at 23 °C, almost room temperature. Isoflurane or halothane in a sevoflurane vaporiser gives an overdose. Desflurane needs its own heated, pressurised vaporiser. Use keyed fillers, which fit only the right bottle, and read the agent monitor."
         }
       ]
     },
@@ -643,7 +1129,12 @@
       "id": "h-vl-choice",
       "level": 1,
       "text": "Choosing, and wasting less",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-vl-choicet",
+      "content": "In most fit adults any modern vapour works, and habit and cost decide. The choice matters when there is a danger, a mask induction or a need to wake fast. Ask the questions in this order, because the first is about life and the last about convenience."
     },
     {
       "type": "algorithm",
@@ -700,6 +1191,19 @@
     },
     {
       "type": "text",
+      "id": "b-vl-lowwhy",
+      "content": [
+        {
+          "text": "Why low flow?",
+          "bold": true
+        },
+        {
+          "text": " In a circle system the patient breathes the same gas again after carbon dioxide has been removed. The body needs only about 250 mL of oxygen a minute and a little vapour. Everything above that is blown out of the theatre. A lower fresh gas flow saves money, warmth and moisture, but the circuit then changes slowly and its gas can drift, so you must watch it."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-vl-lowflow-lead",
       "content": [
         {
@@ -715,13 +1219,13 @@
       "items": [
         {
           "id": "i-wash-in-at",
-          "text": "Wash in at a high flow until end-tidal agent reaches the target"
+          "text": "Wash in at a high flow until the end-tidal agent reaches the target"
         },
         {
-          "id": "i-turn-fresh-gas",
+          "id": "i-turn-the-fresh",
           "text": [
             {
-              "text": "Turn fresh gas down to about "
+              "text": "Turn the fresh gas down to about "
             },
             {
               "text": "1 L/min",
@@ -766,6 +1270,11 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-vl-monday",
+      "questionId": "q-vl-monday"
+    },
+    {
       "type": "india",
       "id": "b-vl-india",
       "content": [
@@ -802,13 +1311,21 @@
     },
     {
       "type": "question",
-      "id": "b-q-vl-monday",
-      "questionId": "q-vl-monday"
-    },
-    {
-      "type": "question",
       "id": "b-q-vl-wakeq",
       "questionId": "q-vl-wakeq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-vl-why15",
+      "content": [
+        {
+          "text": "Why adrenaline and halothane do not mix.",
+          "bold": true
+        },
+        {
+          "text": " Halothane makes heart muscle fire more easily when adrenaline reaches it. A high carbon dioxide level releases the body's own adrenaline and adds to the danger. So keep the infiltrated dose small and the ventilation good, and look at the ECG while the surgeon injects."
+        }
+      ]
     },
     {
       "type": "question",
@@ -820,6 +1337,10 @@
       "id": "b-vl-sum",
       "points": [
         {
+          "id": "p-dose-by-the",
+          "text": "Dose by the end-tidal value, not by the dial. The brain follows the alveolus."
+        },
+        {
           "id": "p-low-blood-gas",
           "text": "Low blood/gas number means fast in and fast out; oil solubility means potency."
         },
@@ -828,8 +1349,8 @@
           "text": "High cardiac output slows induction; shock speeds it and invites overdose."
         },
         {
-          "id": "p-mac-half-do",
-          "text": "MAC: half do not move. It falls about 6% for each decade after 40, and fractions add."
+          "id": "p-one-mac-half",
+          "text": "One MAC: half do not move. It falls about 6% for each decade after 40, and fractions add. Stay at 0.7 or more, corrected for age."
         },
         {
           "id": "p-sevoflurane-for-the",
@@ -837,7 +1358,7 @@
         },
         {
           "id": "p-nitrous-oxide-expands",
-          "text": "Nitrous oxide expands closed gas spaces and harms vitamin B12."
+          "text": "Nitrous oxide expands closed gas spaces and harms vitamin B12. Give oxygen for 5 to 10 minutes after it."
         },
         {
           "id": "p-volatile-agents-trigger",

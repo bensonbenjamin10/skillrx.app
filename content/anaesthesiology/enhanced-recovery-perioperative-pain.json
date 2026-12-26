@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 23
+        "minutes": 29
       },
       {
         "segment": "practice",
-        "minutes": 20
+        "minutes": 25
       },
       {
         "segment": "pg",
-        "minutes": 22
+        "minutes": 28
       },
       {
         "segment": "mbbs",
-        "minutes": 14
+        "minutes": 18
       }
     ],
     "aliases": [
@@ -52,8 +52,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T13:15:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:50:00+05:30"
   },
   "warmup": [
     "q-er-ivq",
@@ -68,65 +67,18 @@
       "minutes": 5
     },
     {
-      "type": "table",
-      "id": "b-er-steps",
-      "caption": "The steps",
-      "rowHeaders": true,
-      "columns": [
-        "Before",
-        "During",
-        "After"
-      ],
-      "rows": [
+      "type": "text",
+      "id": "b-er-intro",
+      "content": [
         {
-          "id": "r-explain-set-goals",
-          "cells": [
-            "Explain, set goals",
-            "Short-acting drugs",
-            [
-              {
-                "text": "Drink and eat on day 0 or 1",
-                "bold": true
-              }
-            ]
-          ]
+          "text": "Enhanced recovery after surgery ("
         },
         {
-          "id": "r-mend-anaemia-stop",
-          "cells": [
-            "Mend anaemia, stop smoking",
-            "Warm: over 36 °C",
-            [
-              {
-                "text": "Out of bed on day 0",
-                "bold": true
-              }
-            ]
-          ]
+          "text": "ERAS",
+          "bold": true
         },
         {
-          "id": "r-clear-fluids-until",
-          "cells": [
-            "Clear fluids until 2 hours; no long fast",
-            "Balanced fluid, no overload",
-            "Drip out once he drinks"
-          ]
-        },
-        {
-          "id": "r-sugar-drink-2",
-          "cells": [
-            "Sugar drink 2 hours before: optional",
-            "Small cuts, no routine drain or stomach tube",
-            "Catheter out on day 1"
-          ]
-        },
-        {
-          "id": "r-no-sedative",
-          "cells": [
-            "No sedative",
-            "Two drugs or more against vomiting",
-            "Opioid-sparing pain relief"
-          ]
+          "text": ") is a fixed set of small steps, before, during and after an operation, that lets the patient eat, walk and go home sooner. Much of it is your work: fasting orders, fluid, warmth, vomiting and above all pain. After reading this you will be able to write the orders for a patient with major surgery, put pain relief together in layers, set up a patient-controlled pump, and spot the patient whom opioids are about to harm."
         }
       ]
     },
@@ -142,7 +94,7 @@
           "bold": true
         },
         {
-          "text": ": cortisol, adrenaline and cytokines rise, insulin stops working, protein burns. Enhanced recovery blunts it with twenty small steps done by all. Patients who get "
+          "text": ": cortisol, adrenaline and cytokines rise, insulin stops working well, blood sugar climbs and muscle protein is burned. Fasting, cold, pain and lying in bed make it worse. Enhanced recovery blunts it with about twenty small steps done by everybody. Patients who get "
         },
         {
           "text": "70% or more",
@@ -154,11 +106,105 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-er-f1",
+      "kind": "flowchart",
+      "asset": {
+        "sha256": "dda3ff936eadee336cc8c0c433a70041b305f1a9283fc26ffb975f0818637e38",
+        "width": 713,
+        "height": 627
+      },
+      "alt": "A flow chart. Surgical stress acts on the hypothalamus. One arm leads through the anterior pituitary and ACTH to more cortisol, one through the posterior pituitary to more vasopressin, and one through the sympathetic nerves to more adrenaline, more glucagon and less insulin, and through lower kidney blood flow to more renin, angiotensin and aldosterone.",
+      "caption": [
+        {
+          "text": "What the cut does to the hormones. "
+        },
+        {
+          "text": "Read the ends of the arrows: cortisol, adrenaline and glucagon up, insulin down, so sugar rises and muscle is burned; vasopressin and aldosterone up, so water and salt are held back.",
+          "bold": true
+        },
+        {
+          "text": " A nerve block, warmth and early food each weaken this chain."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Flow chart: hormonal stress response to surgery (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11240822/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Cancers (Basel) 2024;16(13):2304, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "A flow chart. Surgical stress acts on the hypothalamus. One arm leads through the anterior pituitary and ACTH to more cortisol, one through the posterior pituitary to more vasopressin, and one through the sympathetic nerves to more adrenaline, more glucagon and less insulin, and through lower kidney blood flow to more renin, angiotensin and aldosterone."
+    },
+    {
+      "type": "table",
+      "id": "b-er-steps",
+      "caption": "The steps of the path",
+      "columns": [
+        "Before surgery",
+        "During surgery",
+        "After surgery"
+      ],
+      "rows": [
+        {
+          "id": "r-explain-what-will",
+          "cells": [
+            "Explain what will happen each day, and set goals",
+            "Short-acting drugs, so that the patient wakes clear",
+            [
+              {
+                "text": "Drink and eat on day 0 or 1",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-treat-anaemia-stop",
+          "cells": [
+            "Treat anaemia, stop smoking",
+            "Keep the core over 36 °C",
+            [
+              {
+                "text": "Out of bed on day 0",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-clear-fluids-until",
+          "cells": [
+            "Clear fluids until 2 hours before; no long fast",
+            "Balanced fluid, no overload",
+            "Take the drip down once the patient drinks"
+          ]
+        },
+        {
+          "id": "r-sugar-drink-2",
+          "cells": [
+            "Sugar drink 2 hours before: optional",
+            "Small cuts, no routine drain or stomach tube",
+            "Bladder catheter out on day 1"
+          ]
+        },
+        {
+          "id": "r-no-sedative-tablet",
+          "cells": [
+            "No sedative tablet",
+            "Two drugs or more against vomiting",
+            "Pain relief that spares opioids"
+          ]
+        }
+      ]
+    },
+    {
       "type": "pearl",
       "id": "b-er-carb",
       "content": [
         {
-          "text": "Old vs new. The "
+          "text": "Old against new. The "
         },
         {
           "text": "sugar drink",
@@ -172,7 +218,7 @@
           "bold": true
         },
         {
-          "text": ": insulin works better, but patients do no better than with a short fast. Skip it with diabetes on insulin or a slow stomach. Clear water until 2 hours stays for all."
+          "text": ": insulin works better after it, but patients do no better than with a short fast. Skip it in diabetes on insulin or a slow stomach. Clear water until 2 hours stays for all."
         }
       ]
     },
@@ -183,8 +229,8 @@
       "rowHeaders": true,
       "columns": [
         "Problem",
-        "Do",
-        "How long"
+        "What to do",
+        "How long it takes"
       ],
       "rows": [
         {
@@ -196,10 +242,10 @@
           ]
         },
         {
-          "id": "r-alcohol-heavy",
+          "id": "r-heavy-alcohol-use",
           "cells": [
-            "Alcohol, heavy",
-            "Stop, watch for withdrawal",
+            "Heavy alcohol use",
+            "Stop, and watch for withdrawal",
             "4 weeks"
           ]
         },
@@ -207,7 +253,7 @@
           "id": "r-anaemia",
           "cells": [
             "Anaemia",
-            "Find the cause, iron by mouth or IV",
+            "Find the cause, give iron by mouth or vein",
             "From the day surgery is planned"
           ]
         },
@@ -217,14 +263,14 @@
             "Weak, thin, inactive",
             [
               {
-                "text": "Walks, strength, protein, breathing practice ("
+                "text": "Walks, strength training, protein, breathing practice ("
               },
               {
                 "text": "prehabilitation",
                 "bold": true
               },
               {
-                "text": ")"
+                "text": ", training before surgery)"
               }
             ],
             "2 to 4 weeks; no one programme is proven best"
@@ -234,7 +280,7 @@
           "id": "r-fear",
           "cells": [
             "Fear",
-            "One talk with a nurse, a leaflet with a plan for each day",
+            "One talk with a nurse, and a leaflet with a plan for each day",
             "Before admission"
           ]
         }
@@ -262,11 +308,14 @@
       "id": "b-er-fluid",
       "content": [
         {
+          "text": "The bowel tells you whether fluid was right: too much makes its wall swell, too little starves it. "
+        },
+        {
           "text": "Neither dry nor drowned.",
           "bold": true
         },
         {
-          "text": " Aim to end big belly surgery "
+          "text": " Aim to end big abdominal surgery "
         },
         {
           "text": "1 to 2 L positive",
@@ -280,7 +329,7 @@
           "bold": true
         },
         {
-          "text": " (8.6 against 5.0%). Over 2.5 kg of weight gain swells the gut and slows it. Low pressure under a working epidural needs a vasopressor and not a third litre."
+          "text": " (8.6 against 5.0%). Over 2.5 kg of weight gain swells the gut and slows it. Low pressure under a working epidural comes from open vessels, so it needs a vasopressor and not a third litre."
         }
       ]
     },
@@ -289,7 +338,7 @@
       "id": "b-er-ileus-lead",
       "content": [
         {
-          "text": "Keep the gut awake:",
+          "text": "Keep the gut awake. Ileus is a bowel that has stopped moving, without a block:",
           "bold": true
         }
       ]
@@ -301,7 +350,7 @@
       "items": [
         {
           "id": "i-keyhole-surgery-little",
-          "text": "Keyhole surgery, little opioid, no stomach tube"
+          "text": "Keyhole surgery, little opioid (opioids slow the bowel directly), no stomach tube"
         },
         {
           "id": "i-chewing-gum-food",
@@ -309,15 +358,15 @@
         },
         {
           "id": "i-potassium-and-magnesium",
-          "text": "Potassium and magnesium in range"
+          "text": "Potassium and magnesium in range, as bowel muscle needs both"
         },
         {
           "id": "i-chest-epidural-for",
-          "text": "Chest epidural for open surgery; for keyhole, spinal morphine or wall blocks do as well"
+          "text": "Chest epidural for open surgery; for keyhole, spinal morphine or abdominal wall blocks do as well"
         },
         {
-          "id": "i-not-passing-wind",
-          "text": "Not passing wind by day 4 to 5, or a belly that swells: look for a leak"
+          "id": "i-no-wind-passed",
+          "text": "No wind passed by day 4 to 5, or a belly that swells: look for a leak where the bowel was joined"
         }
       ]
     },
@@ -353,7 +402,7 @@
           "bold": true
         },
         {
-          "text": " Up to one in three fails in some way. Ask where it hurts and test with ice. "
+          "text": " Up to one in three fails in some way. Ask where it hurts, and test the skin with ice. "
         },
         {
           "text": "One side only",
@@ -367,7 +416,7 @@
           "bold": true
         },
         {
-          "text": ": a bolus, a higher rate. "
+          "text": ": a bolus, then a higher rate. "
         },
         {
           "text": "No block at all",
@@ -388,7 +437,7 @@
           "bold": true
         },
         {
-          "text": ": stop it and watch the clock (see the note on epidural complications)."
+          "text": ": stop it and watch the clock, as a clot may be pressing on the cord (see \"Complications of spinal and epidural block, and timing with blood thinners\")."
         }
       ],
       "segments": [
@@ -414,18 +463,18 @@
       "id": "b-er-harm",
       "content": [
         {
-          "text": "Why pain must be held.",
+          "text": "Why pain must be treated.",
           "bold": true
         },
         {
-          "text": " Pain stops the deep breath and the cough: collapse, then pneumonia. It keeps him in bed: clots, weak muscles. It drives pulse and pressure: a sick heart suffers. Pain badly held in the first days makes "
+          "text": " Pain stops the deep breath and the cough: lung bases collapse, then pneumonia follows. It keeps the patient in bed: clots, weak muscles. It drives pulse and pressure: a sick heart suffers. Badly controlled pain in the first days makes "
         },
         {
-          "text": "pain that stays",
+          "text": "lasting pain",
           "bold": true
         },
         {
-          "text": " more likely. But zero is not the goal: he should be able to "
+          "text": " more likely. But zero is not the goal. The patient should be able to "
         },
         {
           "text": "breathe deeply, turn and walk",
@@ -437,14 +486,34 @@
       ]
     },
     {
+      "type": "pearl",
+      "id": "b-er-multiw",
+      "content": [
+        {
+          "text": "Why several drugs?",
+          "bold": true
+        },
+        {
+          "text": " Pain passes through several stations: the inflamed wound, the nerve, the spinal cord, the brain. Each drug works at another station, so small doses add up while their side effects do not. This is "
+        },
+        {
+          "text": "multimodal analgesia",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-er-multi",
-      "caption": "Layers",
+      "caption": "Build it in layers",
       "rowHeaders": true,
       "columns": [
         "Layer",
-        "What",
-        "Take care"
+        "What you give",
+        "Take care with"
       ],
       "rows": [
         {
@@ -457,15 +526,15 @@
               }
             ],
             "Paracetamol 1 g every 6 h",
-            "Under 50 kg: 15 mg/kg; liver"
+            "Under 50 kg: 15 mg/kg; liver disease"
           ]
         },
         {
           "id": "r-base-second-drug",
           "cells": [
             "Base, second drug",
-            "NSAID or COX-2 drug",
-            "Kidney, ulcer, heart failure, dry"
+            "An NSAID or COX-2 drug: works at the inflamed wound",
+            "Kidney disease, ulcer, heart failure, a dry patient"
           ]
         },
         {
@@ -473,12 +542,12 @@
           "cells": [
             [
               {
-                "text": "At the place",
+                "text": "At the place itself",
                 "bold": true
               }
             ],
-            "Block, wound infiltration, spinal morphine 100 to 150 micrograms",
-            "Total dose"
+            "Nerve block, wound infiltration, or spinal morphine 100 to 150 micrograms",
+            "Total dose of local anaesthetic"
           ]
         },
         {
@@ -491,7 +560,7 @@
               }
             ],
             "Dexamethasone 8 mg; ketamine 0.25 to 0.5 mg/kg for big surgery",
-            "Sugar; dreams"
+            "Sugar rises; vivid dreams"
           ]
         },
         {
@@ -503,8 +572,8 @@
                 "bold": true
               }
             ],
-            "Small opioid when needed, by mouth first",
-            "Breath, bowel"
+            "A small opioid when needed, by mouth first",
+            "Breathing, bowel"
           ]
         },
         {
@@ -520,7 +589,7 @@
                 "text": " and pregabalin"
               }
             ],
-            "Sleepy, slow breathing, falls, little gain"
+            "Sleepiness, slow breathing, falls, for little gain"
           ]
         }
       ]
@@ -528,7 +597,7 @@
     {
       "type": "table",
       "id": "b-er-proc",
-      "caption": "What fits which operation (PROSPECT)",
+      "caption": "What fits which operation (PROSPECT, a group that reviews trials operation by operation)",
       "rowHeaders": true,
       "columns": [
         "Operation",
@@ -539,7 +608,7 @@
           "id": "r-caesarean",
           "cells": [
             "Caesarean",
-            "Spinal morphine; if none, a wall block or infiltration"
+            "Spinal morphine; if none, an abdominal wall block or infiltration"
           ]
         },
         {
@@ -571,7 +640,7 @@
           "id": "r-shoulder-cuff-repair",
           "cells": [
             "Shoulder cuff repair",
-            "Interscalene; suprascapular with axillary if the lungs are weak"
+            "Interscalene block; suprascapular with axillary nerve block if the lungs are weak"
           ]
         },
         {
@@ -582,17 +651,17 @@
           ]
         },
         {
-          "id": "r-breast-large",
+          "id": "r-large-breast-surgery",
           "cells": [
-            "Breast, large",
-            "Paravertebral or PECS block"
+            "Large breast surgery",
+            "Paravertebral or PECS block (between the chest wall muscles)"
           ]
         },
         {
           "id": "r-open-chest-or",
           "cells": [
-            "Open chest or upper belly",
-            "Thoracic epidural; for the chest a paravertebral does as well"
+            "Open chest or upper abdomen",
+            "Thoracic epidural; for the chest a paravertebral block does as well"
           ]
         }
       ]
@@ -623,11 +692,11 @@
           "text": ", no longer than 24 hours. Not under 40 kg. "
         },
         {
-          "text": "No block or wound dose within 4 hours before or after it.",
+          "text": "No block or wound dose within 4 hours before or after it",
           "bold": true
         },
         {
-          "text": " ECG, a watched bed, lipid at hand: people have died of it. A spinal is allowed."
+          "text": ", because all local anaesthetics add up. ECG, a watched bed, lipid at hand: people have died of it. A spinal is allowed, as its dose is tiny."
         }
       ]
     },
@@ -649,14 +718,30 @@
       "minutes": 6
     },
     {
+      "type": "text",
+      "id": "b-er-pumpw",
+      "content": [
+        {
+          "text": "When tablets and blocks are not enough, a "
+        },
+        {
+          "text": "PCA",
+          "bold": true
+        },
+        {
+          "text": " (patient-controlled analgesia) pump lets the patient press a button for a small opioid dose. After each dose the pump locks for some minutes, so that one dose is felt before the next can be given."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-er-pca",
-      "caption": "The patient's own pump (PCA)",
+      "caption": "Usual settings",
       "rowHeaders": true,
       "columns": [
         "Drug",
-        "Dose",
-        "Lock"
+        "Dose at each press",
+        "Locked for"
       ],
       "rows": [
         {
@@ -676,9 +761,9 @@
           ]
         },
         {
-          "id": "r-constant-flow-beside",
+          "id": "r-constant-flow-in",
           "cells": [
-            "Constant flow beside it",
+            "Constant flow in the background",
             [
               {
                 "text": "None",
@@ -702,7 +787,70 @@
           "bold": true
         },
         {
-          "text": " Anything that breaks this rule is dangerous: a constant flow, a helpful relative, a wrong syringe. Fill it so that comfort comes first: 2 to 3 mg of morphine every 5 minutes in recovery, then the pump. Two people check drug and strength. Give drugs against vomiting, and a laxative."
+          "text": " Anything that breaks this rule is dangerous: a constant flow, a helpful relative, a wrong syringe."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-er-pcahow-lead",
+      "content": [
+        {
+          "text": "Starting a pump:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-er-pcahow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-choose-a-patient",
+          "text": [
+            {
+              "text": "Choose a patient who understands the button and can press it. Show it "
+            },
+            {
+              "text": "before",
+              "bold": true
+            },
+            {
+              "text": " surgery"
+            }
+          ]
+        },
+        {
+          "id": "i-comfort-first-2",
+          "text": "Comfort first: 2 to 3 mg of morphine every 5 minutes in recovery until the pain is bearable. The pump only keeps comfort, it cannot catch up"
+        },
+        {
+          "id": "i-two-people-check",
+          "text": "Two people check drug, strength, dose and lock time, and lock the pump"
+        },
+        {
+          "id": "i-connect-it-close",
+          "text": "Connect it close to the cannula, with a one-way valve on the drip line, so that opioid cannot run back up and arrive later all at once"
+        },
+        {
+          "id": "i-tell-patient-and",
+          "text": [
+            {
+              "text": "Tell patient "
+            },
+            {
+              "text": "and family",
+              "bold": true
+            },
+            {
+              "text": ": only the patient presses"
+            }
+          ]
+        },
+        {
+          "id": "i-order-with-it",
+          "text": "Order with it: pulse, breathing rate, sleepiness and pain scores, naloxone, a drug against vomiting, a laxative, paracetamol"
         }
       ]
     },
@@ -719,7 +867,7 @@
           "bold": true
         },
         {
-          "text": ". Score it with the pulse, each hour at first; oxygen by nose hides slow breathing. In a study with constant monitoring (PRODIGY) nearly "
+          "text": ". Score it with the pulse, each hour at first; oxygen by nose hides slow breathing, because saturation stays good while carbon dioxide climbs. In a study with constant monitoring (PRODIGY) nearly "
         },
         {
           "text": "half",
@@ -729,7 +877,7 @@
           "text": " of ward patients on opioids by vein had a spell of depressed breathing. Carbon dioxide at the nose shows it before saturation does. Danger: sleep apnoea, age, kidney failure, a sleeping pill beside it, and "
         },
         {
-          "text": "relatives who press the button for him",
+          "text": "relatives who press the button for the patient",
           "bold": true
         },
         {
@@ -744,8 +892,8 @@
       "rowHeaders": true,
       "columns": [
         "Score",
-        "He is",
-        "You do"
+        "The patient is",
+        "What you do"
       ],
       "rows": [
         {
@@ -777,7 +925,7 @@
           "cells": [
             "3",
             "Hard to wake",
-            "Help him breathe, naloxone in small steps"
+            "Help the breathing with a mask, naloxone in small steps"
           ]
         }
       ]
@@ -791,7 +939,7 @@
           "bold": true
         },
         {
-          "text": " Keep the usual dose going, buprenorphine too (most now continue it), and add blocks, ketamine and non-opioids. Expect him to need more. Going home: "
+          "text": " Keep the usual dose going, buprenorphine too (most now continue it), and add blocks, ketamine and non-opioids. Expect such a patient to need more. Going home: "
         },
         {
           "text": "a few days",
@@ -829,11 +977,11 @@
       "items": [
         {
           "id": "i-sickness-a-drug",
-          "text": "Sickness: a drug of another class, a smaller dose, more of the base"
+          "text": "Sickness: a drug of another class, a smaller opioid dose, more of the base"
         },
         {
           "id": "i-itch-mostly-after",
-          "text": "Itch, mostly after spinal morphine: a tiny dose of naloxone or nalbuphine; antihistamines only make him sleepy"
+          "text": "Itch, mostly after spinal morphine: a tiny dose of naloxone or nalbuphine; antihistamines only make the patient sleepy"
         },
         {
           "id": "i-full-bladder-scan",
@@ -845,7 +993,7 @@
         },
         {
           "id": "i-confusion-look-for",
-          "text": "Confusion: look for infection, low oxygen and sodium too"
+          "text": "Confusion: look for infection, low oxygen and low sodium too"
         }
       ],
       "segments": [
@@ -855,50 +1003,17 @@
       ]
     },
     {
-      "type": "text",
-      "id": "b-er-home-lead",
-      "content": [
-        {
-          "text": "He goes home when:",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "id": "b-er-home",
-      "style": "bullet",
-      "items": [
-        {
-          "id": "i-he-eats-and",
-          "text": "He eats and drinks, and passes wind"
-        },
-        {
-          "id": "i-tablets-hold-the",
-          "text": "Tablets hold the pain; no drip, no catheter"
-        },
-        {
-          "id": "i-he-walks-as",
-          "text": "He walks as he did before"
-        },
-        {
-          "id": "i-he-knows-the",
-          "text": "He knows the danger signs and whom to ring. Call him the next day"
-        }
-      ]
-    },
-    {
       "type": "algorithm",
       "id": "b-er-alg",
-      "title": "Pain is not held after surgery",
+      "title": "Pain is not controlled after surgery",
       "nodes": [
         {
           "id": "n-a",
-          "text": "New, rising or out of proportion?",
+          "text": "Is it new, rising or out of proportion?",
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Look for leak, bleeding, compartment, full bladder"
+              "outcome": "Look for a leak, bleeding, compartment syndrome, a full bladder"
             },
             {
               "label": "No",
@@ -922,11 +1037,11 @@
         },
         {
           "id": "n-c",
-          "text": "Block possible?",
+          "text": "Is a block possible, or in place?",
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Top up or do it"
+              "outcome": "Top it up or do it"
             },
             {
               "label": "No",
@@ -942,6 +1057,39 @@
       "questionId": "q-er-tolq"
     },
     {
+      "type": "text",
+      "id": "b-er-home-lead",
+      "content": [
+        {
+          "text": "A patient goes home when:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-er-home",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-eating-and-drinking",
+          "text": "Eating and drinking go well, and wind has passed"
+        },
+        {
+          "id": "i-tablets-control-the",
+          "text": "Tablets control the pain; no drip, no catheter"
+        },
+        {
+          "id": "i-walking-is-as",
+          "text": "Walking is as it was before"
+        },
+        {
+          "id": "i-the-danger-signs",
+          "text": "The danger signs and the number to ring are known. Call the patient the next day"
+        }
+      ]
+    },
+    {
       "type": "india",
       "id": "b-er-india",
       "content": [
@@ -953,7 +1101,7 @@
           "bold": true
         },
         {
-          "text": ", twice a shift, and ask: can he cough, turn, walk? Paracetamol and diclofenac by the clock, with a wound infiltration by the surgeon, are cheap, are on the national list of essential medicines, and hold most pain after small and middle surgery. Where no pump exists, a nurse with a sleepiness score and small doses of morphine by vein does the same job."
+          "text": ", twice a shift, and ask: can the patient cough, turn, walk? Paracetamol and diclofenac by the clock, with a wound infiltration by the surgeon, are cheap, are on the national list of essential medicines, and control most pain after small and middle surgery. Where no pump exists, a nurse with a sleepiness score and small doses of morphine by vein does the same job."
         }
       ],
       "sources": [
@@ -970,12 +1118,12 @@
           "text": "Many small steps together; 70% or more followed."
         },
         {
-          "id": "p-eat-till-6",
-          "text": "Eat till 6 hours, drink till 2, eat again on day 0 or 1."
+          "id": "p-eat-until-6",
+          "text": "Eat until 6 hours, drink until 2, eat again on day 0 or 1."
         },
         {
           "id": "p-end-1-to",
-          "text": "End 1 to 2 L positive; epidural pressure needs a vasopressor."
+          "text": "End 1 to 2 L positive; low pressure from an epidural needs a vasopressor."
         },
         {
           "id": "p-paracetamol-and-nsaid",
@@ -1448,6 +1596,13 @@
       "front": "He falls asleep while talking: what now?",
       "back": "Stop the opioid.",
       "sourceBlockId": "b-er-sed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-is-a",
+      "front": "Why is a one-way valve put on the drip line beside a PCA pump?",
+      "back": "So that opioid cannot run back up the line and arrive later all at once.",
+      "sourceBlockId": "b-er-pcahow",
       "kind": "manual"
     }
   ]

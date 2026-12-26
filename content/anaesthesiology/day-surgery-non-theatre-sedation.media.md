@@ -1,10 +1,15 @@
 # Media plan: Day surgery, sedation and work outside theatre (Morgan & Mikhail 7e, chapter 44)
 
 - `h-dy-day`: none.
-- `h-dy-sed`: none. Levels are a table.
-- `h-dy-far`: none. MR safety signs would help later.
+- `h-dy-sed`: carbon dioxide traces in shallow breathing and apnoea (`b-dy-capnopic`).
+- `h-dy-far`: scissors pulled by the magnet (`b-dy-mripic`). ECT traces belong to the note with ECT in its title.
 
-No picture was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+|---|---|---|---|---|
+| capnography-sedation-hypopnoea-apnoea | https://pmc-oa-opendata.s3.amazonaws.com/PMC5561208.1/41598_2017_9082_Fig1_HTML.jpg | Carbon dioxide traces under sedation: shallow breathing and apnoea | Trace: Sci Rep 2017;7:8685, CC BY 4.0, via PMC | bc3c3bdbb7f5471ed14c4ab7ce72d1ade708f676e4440ec1fcfe32598760ede4 |
+| mri-magnet-scissors-pull-photo | https://pmc-oa-opendata.s3.amazonaws.com/PMC11782421.1/330_2024_10999_Fig1_HTML.jpg | Photo and diagram: scissors pulled towards an MRI magnet | Photo: Eur Radiol 2025;35(2):572-9, CC BY 4.0, via PMC | 9e0c7f8267de6462136230beb000b34ddd28c10818f86462acb464520512ed79 |
 
 ## Coverage map
 
@@ -13,6 +18,7 @@ No picture was placed.
 - Remote rooms, MRI, ECT -> `h-dy-far`
 - Consent and law for ECT -> epilepsy, Parkinson and ECT note
 - Active lesson -> left out: the algorithm carries the decision
+- Added: why the night decides, safe sedation step by step, reading the trace, NORA spelt out, MRI anaesthetic step by step, the five minutes of ECT -> all sections
 
 ## Verify
 
@@ -25,3 +31,8 @@ No picture was placed.
 - Confirmed: 24 hours: adult at home, no driving, no alcohol; drinking and passing urine not required. Guidelines for day-case surgery 2019, Association of Anaesthetists and BADS, https://core.ac.uk/download/199214128.pdf (adds that a carer may not be needed for the full 24 h after minor work; urine: not always required). On drinking it says only to resume within hours.
 - Confirmed: Chloroprocaine 40 to 50 mg spinal. PMC13632766, 2026 (50 mg); PMC10520744, 2023 (40 mg).
 - STILL OPEN: Scan if no urine by 4 to 6 hours (time not seen in a source; kept: only prompts a scan, harms nobody); 24 hours: no signing, no lone care of a child (not in the guideline text read; kept: cautious advice, harms nobody).
+- Deepened for beginners, 26 Dec 2026 (new facts):
+  - Confirmed: hypopnoea as waves under half height, apnoea as no wave for 10 seconds (PMC5561208, figure 1).
+  - Confirmed: pull of the magnet greatest near the mouth of the bore (PMC11782421, figure 1).
+  - Confirmed: opioid with a sedative slows breathing more than either alone (PMC13703528); hyperventilation may lengthen the ECT seizure (PMC12471483); children under MRI may cool or warm, so measure (PMC11913975).
+  - Standard teaching, no source opened: deepest sedation when the stimulus stops.

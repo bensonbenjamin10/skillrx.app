@@ -1,11 +1,27 @@
 # Media plan: Spinal, epidural and caudal block: anatomy, technique, drugs and effects (Morgan & Mikhail 7e, chapter 45, note 1)
 
-- `h-nx-anat`: none. The layers are given in order and the levels in a table.
-- `h-nx-spinal`: none. Steps and doses are a list and a table.
-- `h-nx-epi`: none. Spinal and epidural are compared in a table.
+- `h-nx-anat`: `b-nx-img-layers` (needle path), `b-nx-img-uslong` and `b-nx-img-ustrans` (lumbar ultrasound), `b-nx-img-derm` (dermatomes).
+- `h-nx-spinal`: drawings wanted (position; hitting bone).
+- `h-nx-dosing`: none. Doses are a table.
+- `h-nx-epi`: `b-nx-img-caudal` (needle in the sacral hiatus).
 - `h-nx-effects`: none. The falling pressure is an algorithm.
 
-No picture was imported: none was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+|---|---|---|---|---|
+| neuraxial-needle-path-midline-paramedian | https://pmc-oa-opendata.s3.amazonaws.com/PMC11522780.1/gr1.jpg | Midline and paramedian needle paths to the epidural space | Image: BJA Educ 2024;24(10):361-70, CC BY 4.0, via PMC | 1e88f051cd9927d57b436d6844328b09f7a3ba93d2245f1a1fc1fbfbdc532a45 |
+| lumbar-spine-ultrasound-paramedian-oblique | https://pmc-oa-opendata.s3.amazonaws.com/PMC11671738.1/AJUM-27-210-g001.jpg | Lumbar spine ultrasound: paramedian sagittal oblique view | Image: Australas J Ultrasound Med 2024;27(4):210-7, CC BY 4.0, via PMC | 42dfbabf6d9d69419e49c78a7f38f6564264928518e63f6ab2a2726bd44b1380 |
+| lumbar-spine-ultrasound-transverse | https://pmc-oa-opendata.s3.amazonaws.com/PMC11671738.1/AJUM-27-210-g002.jpg | Lumbar spine ultrasound: transverse interlaminar view | Image: Australas J Ultrasound Med 2024;27(4):210-7, CC BY 4.0, via PMC | 90210e41636df146fd92229267f58d82002e4430234d9535b6ca8539f740ecb4 |
+| dermatomes-key-sensory-points | https://pmc-oa-opendata.s3.amazonaws.com/PMC10125238.1/mjms3002_art16_bcf1.jpg | Dermatomes and their test points | Image: Malays J Med Sci 2023;30(2):172-9, CC BY 4.0, via PMC | 18e53e8006e9b9fc9654085be64b0f236ef05e4b452d64f96fd7cb9e77835090 |
+| caudal-block-sacral-hiatus-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC5346404.1/BMRI2017-9217145.005.jpg | Caudal block: needle in the sacral hiatus on ultrasound | Image: Biomed Res Int 2017;2017:9217145, CC BY 4.0, via PMC | 69446f714bdce719dac47623da654b122aa7e0ea5c30c628962b11c04bfd03f3 |
+
+## Drawings wanted
+
+- Position for a spinal: sitting, curved against straight back, with the gap between two spinous processes opening and closing; and lying on the side. After `b-nx-pos`.
+- Side view of the layers in the midline (skin, fat, supraspinous, interspinous, ligamentum flavum, epidural space, dura, CSF), with what each feels like. After `b-nx-layers`.
+- Hitting bone: three needle paths (deeper on the lower spine, shallower on the upper spine, same depth on the lamina) with the correction for each. After `b-nx-bone`. (An open drawing exists, PMC4124787 Figure 2, but it is 600 px wide.)
+- Tips of a pencil-point, a cutting and a Tuohy needle side by side. After `b-nx-steps`.
 
 ## Coverage map
 
@@ -15,6 +31,7 @@ No picture was imported: none was placed.
 - Heart, breathing, bowel, bladder, high spinal, arrest -> `h-nx-effects`
 - Contraindications, haematoma, infection, headache, blood thinners -> note 2 of this chapter
 - Labour analgesia and caesarean -> obstetric anaesthesia chapter; continuous spinal -> one line only (test dose question)
+- Added in the deepening: landmarks, paramedian route, what dermatomes are for, ultrasound -> `h-nx-anat`; position, steps, what the needle tells you, hitting bone -> `h-nx-spinal` (section split: doses, height and failure are now `h-nx-dosing`); the first twenty minutes and testing the level -> `h-nx-dosing`; loss of resistance as a hand skill, trouble table, caudal steps -> `h-nx-epi`
 
 ## Verify
 
@@ -28,3 +45,13 @@ No picture was imported: none was placed.
   - Confirmed: Repeat after a failed spinal. Failed spinal for caesarean 2018, PMC6144559 (wait 20 minutes, full dose if no effect at all; less if partial).
   - Corrected: Breathing slows 6 to 18 h after spinal morphine. PMC3324739, 2012 and PMC3395154, 2012 (6 to 12 h); PMC8930253, 2022 (2 to 24 h). Change: now mostly 6 to 12 hours, reported up to 24; 24-hour watch unchanged.
 - STILL OPEN: Bupivacaine figure for babies under 6 months (none given in the note, which only says to use less; safe).
+
+## Deepened and illustrated, 26 Dec 2026 (writer; needs a new review)
+
+- Hitting bone (deeper: more to the head; shallower: to the feet; same depth: off the midline; withdraw to under the skin first): PMC4124787, text and Figure 2.
+- Paramedian entry 1 cm to the side and 1 cm below the upper spinous process, 10 to 15 degrees: PMC11034702, PMC13885862, PMC12296660, PMC12753128.
+- Palpation is often wrong and usually too high: PMC9840403; Tuffier's line crosses higher in pregnancy: PMC4188763.
+- Saline safer than air: PMC11134872, PMC10557188. Catheter 4 to 5 cm in the space, not over 5: PMC11043021, PMC12075973. One-sided block, draw back 1 to 2 cm: PMC3409945, PMC4482209.
+- Caudal landmarks and 45 degrees: PMC5346404, PMC3531002.
+- UNCHECKED (standard teaching): blood pressure every 1 to 2 minutes for 15 minutes; an epidural needs about ten times the dose of a spinal.
+- The wrong-ampoule warning moved from `b-nx-adj` to its own trap `b-nx-txawarn`; the question on it now points there. No dose or answer was changed.

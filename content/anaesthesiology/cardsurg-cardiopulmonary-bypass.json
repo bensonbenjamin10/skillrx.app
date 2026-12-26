@@ -6,23 +6,23 @@
     "title": "Anaesthesia for heart surgery and the bypass machine",
     "chapter": 22,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 24
+        "minutes": 38
       },
       {
         "segment": "practice",
-        "minutes": 20
+        "minutes": 32
       },
       {
         "segment": "pg",
-        "minutes": 23
+        "minutes": 36
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 25
       }
     ],
     "aliases": [
@@ -51,8 +51,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T06:00:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:24:08+05:30"
   },
   "warmup": [
     "q-cs-actq",
@@ -64,37 +63,96 @@
       "id": "h-cs-circuit",
       "level": 1,
       "text": "What the machine does",
-      "minutes": 6
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-cs-start",
+      "content": [
+        {
+          "text": "On your first day in a heart theatre the lungs stop moving, the heart stands still, and nobody is alarmed. A machine is doing the work of both. This note walks you through one operation in order: what the bypass circuit is, how the patient goes on to it, how the patient comes off, and what goes wrong in the hours after. After reading it you should know "
+        },
+        {
+          "text": "what you do at each stage and what to say aloud",
+          "bold": true
+        },
+        {
+          "text": " when a number changes."
+        }
+      ]
     },
     {
       "type": "text",
       "id": "b-cs-loop",
       "content": [
         {
-          "text": "Venous blood drains by gravity from the right atrium into a "
+          "text": "Cardiopulmonary bypass",
+          "bold": true
+        },
+        {
+          "text": " takes blood from the veins, adds oxygen and returns it to the aorta. Venous blood drains by gravity from the right atrium into a "
         },
         {
           "text": "reservoir",
           "bold": true
         },
         {
-          "text": ". A pump drives it through a heat exchanger and a "
+          "text": ", an open tank. A pump drives it through a heat exchanger, which cools or warms it, and a "
         },
         {
           "text": "membrane oxygenator",
           "bold": true
         },
         {
-          "text": ", then a filter, into the ascending aorta. The heart is empty and still, and the lungs get no flow. Flow is set at about "
+          "text": ", which works as the lung. It then passes a filter and enters the ascending aorta. The heart is empty and still, and the lungs get no flow. The perfusionist, who runs the machine, sets the flow at about "
         },
         {
           "text": "2.2 to 2.8 L/min/m²",
           "bold": true
         },
         {
-          "text": " near normal temperature, enough to deliver oxygen above about 250 to 300 mL/min/m². Mean pressure is kept near 50 to 80 mmHg; higher targets have not protected brain or kidney in trials."
+          "text": " near normal temperature, which is what a heart at rest gives. This delivers oxygen above about 250 to 300 mL/min/m². Mean pressure is kept near 50 to 80 mmHg; higher targets have not protected brain or kidney in trials."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-cs-circfig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "66a0b1429be97dd7feed62cfedbdc3e65758f54a331456b5c2e590f8d1f7bac3",
+        "width": 678,
+        "height": 566
+      },
+      "alt": "A drawing of a bypass circuit. A venous line runs from the right side of the heart down to a venous reservoir. Below it are an oxygenator with a heat exchanger, an arterial roller pump and a water circulator. The blood then passes an arterial filter and bubble trap and returns by the arterial line to the aorta. A gas line with a blender, a flow meter and an anaesthetic vaporiser enters the oxygenator.",
+      "caption": [
+        {
+          "text": "Follow the black arrows from the heart: venous line, "
+        },
+        {
+          "text": "reservoir",
+          "bold": true
+        },
+        {
+          "text": ", roller pump, "
+        },
+        {
+          "text": "oxygenator",
+          "bold": true
+        },
+        {
+          "text": " with heat exchanger, filter and bubble trap, then the arterial line to the aorta. Find the box marked \"Anesthetic\" on the gas line at the bottom: on full bypass this vaporiser, not yours, keeps the patient asleep. The haemoconcentrator on the right removes extra water."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Cardiopulmonary bypass circuit with reservoir, oxygenator and arterial filter (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12379719/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Braz J Cardiovasc Surg 2025;40(6):e20250028, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "A drawing of a bypass circuit. A venous line runs from the right side of the heart down to a venous reservoir. Below it are an oxygenator with a heat exchanger, an arterial roller pump and a water circulator. The blood then passes an arterial filter and bubble trap and returns by the arterial line to the aorta. A gas line with a blender, a flow meter and an anaesthetic vaporiser enters the oxygenator."
     },
     {
       "type": "table",
@@ -103,27 +161,30 @@
       "rowHeaders": true,
       "columns": [
         "Part",
-        "Danger",
-        "You see"
+        "What can go wrong",
+        "What you see"
       ],
       "rows": [
         {
           "id": "r-venous-cannula",
           "cells": [
             "Venous cannula",
-            "Air lock, kink",
-            "Reservoir level falls"
+            "An air lock or a kink stops the drainage",
+            "The reservoir level falls and the heart fills up"
           ]
         },
         {
           "id": "r-reservoir",
           "cells": [
             "Reservoir",
-            "Runs dry",
+            "It runs dry, and the pump sends air",
             [
               {
-                "text": "Air to the brain",
+                "text": "Air goes to the brain",
                 "bold": true
+              },
+              {
+                "text": ". The perfusionist must stop the pump at once"
               }
             ]
           ]
@@ -132,24 +193,24 @@
           "id": "r-oxygenator",
           "cells": [
             "Oxygenator",
-            "Clot, failure",
-            "Dark arterial blood, rising pressure before it"
+            "A clot forms in it, or it fails",
+            "The blood in the arterial line turns dark, and the pressure before the oxygenator rises"
           ]
         },
         {
           "id": "r-aortic-cannula",
           "cells": [
             "Aortic cannula",
-            "In the wall or a neck vessel",
-            "High line pressure, one-sided face or eye swelling, no arterial pulse trace"
+            "The tip lies in the wall of the aorta or in a neck vessel",
+            "High pressure in the line, swelling of one side of the face or eye, no pressure on your arterial line"
           ]
         },
         {
-          "id": "r-priming-fluid",
+          "id": "r-priming-fluid-that",
           "cells": [
-            "Priming fluid",
-            "Dilutes blood",
-            "Haematocrit down to 20 to 30%, drug levels drop"
+            "Priming fluid that fills the tubes",
+            "It dilutes the blood",
+            "The haematocrit falls to 20 to 30%, and drug levels drop"
           ]
         }
       ]
@@ -163,14 +224,14 @@
           "bold": true
         },
         {
-          "text": " stops the heart in diastole with cold fluid rich in "
+          "text": " is the fluid that stops the heart so that the surgeon can sew. The aorta is clamped, so the coronary arteries get no blood. Cold fluid rich in "
         },
         {
           "text": "potassium",
           "bold": true
         },
         {
-          "text": ", given into the aortic root or backwards through the coronary sinus. A still, cold heart uses a small share of the normal oxygen. It is repeated about every 20 to 30 minutes; del Nido solution lasts 60 to 90 minutes from one dose. Watch for electrical activity coming back."
+          "text": " is given into the aortic root, or backwards through the coronary sinus, the main vein of the heart. The potassium stops the beat in diastole, when the muscle is relaxed. A still, cold heart uses a small share of the normal oxygen. It is repeated about every 20 to 30 minutes; del Nido solution lasts 60 to 90 minutes from one dose. Watch the ECG for electrical activity coming back, and tell the surgeon."
         }
       ]
     },
@@ -216,7 +277,7 @@
           "bold": true
         },
         {
-          "text": " for the aortic arch: the body is cooled to about 18 to 20 °C and the pump is stopped. Under about 30 minutes is usually tolerated; for longer, blood is sent to the brain through the neck arteries. Pack the head in ice, watch brain oxygen on both sides, and rewarm slowly."
+          "text": " for the aortic arch: the surgeon needs the arch open and empty, so the body is cooled to about 18 to 20 °C and the pump is stopped. Cold slows the brain's need for oxygen. Under about 30 minutes is usually tolerated; for longer, blood is sent to the brain through the neck arteries. Pack the head in ice, watch brain oxygen on both sides, and rewarm slowly."
         }
       ],
       "segments": [
@@ -230,7 +291,12 @@
       "id": "h-cs-steps",
       "level": 1,
       "text": "From induction to bypass",
-      "minutes": 6
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-cs-stepsintro",
+      "content": "Before bypass the diseased heart must still do all the work, so your aim is a dull, steady hour. The targets for each kind of heart are in the note Anaesthesia with a bad heart: coronary disease, valves, failure, devices."
     },
     {
       "type": "text",
@@ -248,8 +314,8 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-continue-beta-blocker",
-          "text": "Continue beta blocker, statin and aspirin"
+          "id": "i-continue-the-beta",
+          "text": "Continue the beta blocker, statin and aspirin"
         },
         {
           "id": "i-arterial-line-before",
@@ -262,13 +328,13 @@
               "bold": true
             },
             {
-              "text": " induction; central line; echo probe; external pads for a repeat operation"
+              "text": " induction; then a central line and an echo probe in the gullet. Put external pads on for a repeat operation, because the saw can tear a heart that is stuck to the breastbone"
             }
           ]
         },
         {
           "id": "i-induction-slow-with",
-          "text": "Induction: slow, with an opioid and a small hypnotic dose; vasopressor in hand"
+          "text": "Induction: slow, with an opioid and a small dose of the sleep drug; vasopressor in hand"
         },
         {
           "id": "i-tranexamic-acid-lowers",
@@ -278,9 +344,33 @@
               "bold": true
             },
             {
-              "text": " lowers bleeding. High doses raise the risk of fits"
+              "text": " lowers bleeding, because it stops clots from dissolving. High doses raise the risk of fits"
             }
           ]
+        },
+        {
+          "id": "i-take-a-first",
+          "text": "Take a first blood gas and a first clotting time. You will compare everything with them"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-stim",
+      "content": [
+        {
+          "text": "Know which moments hurt.",
+          "bold": true
+        },
+        {
+          "text": " Laryngoscopy, the skin cut, and above all the splitting of the breastbone send pulse and pressure up: deepen before them. Taking the vein from the leg and dissecting the artery behind the breastbone hurt little, and the pressure then falls. Stop the ventilator for a few seconds when the surgeon saws, so that the lungs move away from the blade, and remember to "
+        },
+        {
+          "text": "start it again",
+          "bold": true
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -307,7 +397,7 @@
               "bold": true
             },
             {
-              "text": " through a central line, and see blood come back first"
+              "text": " through a central line, and see blood come back first. Plastic makes blood clot within minutes, so nothing goes on bypass without it"
             }
           ]
         },
@@ -322,7 +412,7 @@
               "bold": true
             },
             {
-              "text": ": over "
+              "text": ", a bedside test of how long blood takes to clot: over "
             },
             {
               "text": "480 seconds",
@@ -334,8 +424,16 @@
           ]
         },
         {
+          "id": "i-say-it-aloud",
+          "text": "Say it aloud: \"Heparin is in\", then \"The clotting time is 510\""
+        },
+        {
           "id": "i-systolic-pressure-90",
           "text": "Systolic pressure 90 to 100 mmHg while the aorta is cannulated: high pressure tears it"
+        },
+        {
+          "id": "i-the-aorta-is",
+          "text": "The aorta is cannulated first, so that blood can be given back at once if there is trouble; then the right atrium"
         },
         {
           "id": "i-on-full-flow",
@@ -364,7 +462,7 @@
         },
         {
           "id": "i-mean-pressure-reservoir",
-          "text": "Mean pressure, reservoir level, venous saturation (over about 65 to 70%)"
+          "text": "Mean pressure, reservoir level, and venous saturation (over about 65 to 70%). A low venous saturation means that the body is taking more oxygen than the pump delivers"
         },
         {
           "id": "i-clotting-time-potassium",
@@ -376,14 +474,22 @@
         },
         {
           "id": "i-the-heart-swelling",
-          "text": "The heart: swelling of the left ventricle means a leaking aortic valve or a blocked vent"
+          "text": "The heart: swelling of the left ventricle means a leaking aortic valve or a blocked vent, and stretched muscle will not recover"
         }
       ]
     },
     {
       "type": "pearl",
       "id": "b-cs-aware",
-      "content": "Awareness is commoner in heart surgery than in most operations: at opening of the chest, during rewarming, and when the vaporiser on the pump is empty. Use a processed EEG and check the pump's vaporiser yourself."
+      "content": [
+        {
+          "text": "Awareness is commoner in heart surgery than in most operations",
+          "bold": true
+        },
+        {
+          "text": ": at opening of the chest, during rewarming, and when the vaporiser on the pump is empty. Use a processed EEG and check the pump's vaporiser yourself."
+        }
+      ]
     },
     {
       "type": "question",
@@ -399,7 +505,7 @@
           "bold": true
         },
         {
-          "text": ": platelets fall by half, 5 to 10 days after heparin starts, and clots form. If surgery can wait, wait until the antibodies have gone. If not, the usual substitute on bypass is "
+          "text": " is an immune reaction in which heparin makes platelets clump. Platelets fall by half, 5 to 10 days after heparin starts, and clots form. If surgery can wait, wait until the antibodies have gone. If not, the usual substitute on bypass is "
         },
         {
           "text": "bivalirudin",
@@ -415,7 +521,23 @@
       "id": "h-cs-off",
       "level": 1,
       "text": "Coming off bypass",
-      "minutes": 7
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-cs-offintro",
+      "content": [
+        {
+          "text": "Coming off is the most dangerous quarter of an hour. The heart has been without blood, it is full of potassium and perhaps air, and it must take over the whole circulation within minutes. Go through a list, aloud, with the surgeon and the perfusionist, "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " the pump slows down."
+        }
+      ]
     },
     {
       "type": "mnemonic",
@@ -460,6 +582,87 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-cs-weansteps-lead",
+      "content": [
+        {
+          "text": "How it goes, step by step:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cs-weansteps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-lungs-suck-out",
+          "text": [
+            {
+              "text": "Lungs.",
+              "bold": true
+            },
+            {
+              "text": " Suck out the tube, open the lungs with a few slow breaths while watching the field, and start the ventilator with 100% oxygen. See carbon dioxide return as the heart starts to eject"
+            }
+          ]
+        },
+        {
+          "id": "i-rhythm-a-heart",
+          "text": [
+            {
+              "text": "Rhythm.",
+              "bold": true
+            },
+            {
+              "text": " A heart that will not beat fast enough is paced through wires on its surface, at 80 to 90 a minute. Shock VF from inside the chest"
+            }
+          ]
+        },
+        {
+          "id": "i-fill-and-slow",
+          "text": [
+            {
+              "text": "Fill and slow.",
+              "bold": true
+            },
+            {
+              "text": " The perfusionist holds back the venous line, the heart fills, and the pump flow comes down in steps: \"half flow\", \"quarter flow\", \"off\""
+            }
+          ]
+        },
+        {
+          "id": "i-look-at-the",
+          "text": [
+            {
+              "text": "Look at the heart, not only at the screen.",
+              "bold": true
+            },
+            {
+              "text": " Is it full, is it squeezing, and is the right side tense?"
+            }
+          ]
+        },
+        {
+          "id": "i-name-the-picture",
+          "text": [
+            {
+              "text": "Name the picture and choose the treatment",
+              "bold": true
+            },
+            {
+              "text": " from the plan below. If you need more and more drug, say so early"
+            }
+          ]
+        },
+        {
+          "id": "i-when-the-pressure",
+          "text": "When the pressure holds, the venous cannula comes out, and protamine may start"
+        }
+      ]
+    },
+    {
       "type": "algorithm",
       "id": "b-cs-wean",
       "title": "Pressure is low as bypass comes off",
@@ -488,7 +691,7 @@
         },
         {
           "id": "n-l",
-          "text": "New wall that does not move?",
+          "text": "Is there a part of the wall that has newly stopped moving?",
           "branches": [
             {
               "label": "Yes",
@@ -511,7 +714,7 @@
           "bold": true
         },
         {
-          "text": " binds heparin: 1 mg for each 100 units still active. Many units give 0.6 to 0.8 mg for each 100 units of the first heparin dose; European guidance keeps the ratio "
+          "text": " is a positively charged protein that binds heparin, which is negative. The dose is 1 mg for each 100 units still active. Many units give 0.6 to 0.8 mg for each 100 units of the first heparin dose; European guidance keeps the ratio "
         },
         {
           "text": "under 1 to 1",
@@ -525,7 +728,7 @@
           "bold": true
         },
         {
-          "text": " (the label allows no more than 50 mg in 10 minutes), and tell the surgeon and perfusionist: the pump suckers must stop."
+          "text": " (the label allows no more than 50 mg in 10 minutes), because a fast dose opens the vessels. Tell the surgeon and perfusionist before you start: the pump suckers must stop, or the reservoir will clot."
         }
       ]
     },
@@ -541,36 +744,36 @@
       "rowHeaders": true,
       "columns": [
         "Type",
-        "Picture",
-        "Do"
+        "What you see",
+        "What to do"
       ],
       "rows": [
         {
-          "id": "r-too-fast",
+          "id": "r-given-too-fast",
           "cells": [
-            "Too fast",
-            "Pressure falls, vessels open",
-            "Stop, fluid, vasopressor"
+            "Given too fast",
+            "Pressure falls because vessels open",
+            "Stop, give fluid and a vasopressor, then restart slowly"
           ]
         },
         {
           "id": "r-allergy",
           "cells": [
             "Allergy",
-            "Anaphylaxis; more after NPH insulin or earlier protamine; perhaps with fish allergy",
-            "Adrenaline"
+            "Anaphylaxis. More likely after NPH insulin or earlier protamine; perhaps with fish allergy",
+            "Stop for good, and give adrenaline"
           ]
         },
         {
-          "id": "r-lung-vessels-clamp",
+          "id": "r-the-lung-vessels",
           "cells": [
             [
               {
-                "text": "Lung vessels clamp",
+                "text": "The lung vessels clamp shut",
                 "bold": true
               }
             ],
-            "Lung pressure soars, right heart fails",
+            "Lung artery pressure soars, and the right heart swells and fails",
             "Stop; give heparin, go back on bypass; nitric oxide"
           ]
         }
@@ -590,7 +793,7 @@
           "bold": true
         },
         {
-          "text": " follows 5 to 25% of bypass runs, more after ACE inhibitors: warm skin, strong heart on echo, pressure on the floor. Give noradrenaline, add "
+          "text": " (vessels that have lost their tone) follows 5 to 25% of bypass runs, more after ACE inhibitors. The contact of blood with plastic sets off inflammation, and nitric oxide opens the vessels. You find warm skin, a strong heart on echo, and a very low pressure. Give noradrenaline, add "
         },
         {
           "text": "vasopressin",
@@ -624,9 +827,62 @@
           "bold": true
         },
         {
-          "text": ", or an artery-vein ECMO circuit as a bridge for days. Rising doses of adrenaline with rising lactate are a sign to stop adding drugs and ask for the machine."
+          "text": ", or an artery-vein ECMO circuit (a small bypass machine that can run in intensive care) as a bridge for days. Rising doses of adrenaline with rising lactate are a sign to stop adding drugs and ask for the machine."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-iabp",
+      "content": [
+        {
+          "text": "Balloon pump",
+          "bold": true
+        },
+        {
+          "text": ": a long balloon that lies in the descending aorta. It fills in "
+        },
+        {
+          "text": "diastole",
+          "bold": true
+        },
+        {
+          "text": ", so coronary pressure goes up, and empties just before systole, so the heart ejects against less load. It is ruled out by a leaking aortic valve, because it would push blood back into the ventricle, and by dissection."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-cs-iabpfig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "15f2358199dcbeb30587300c2570d6ed995a436943c488c5127e276a4ad436a7",
+        "width": 711,
+        "height": 303
+      },
+      "alt": "Two drawings of the heart and aorta with a thin balloon in the descending aorta. On the left, in systole, it is empty. On the right, in diastole, it is full. Between them an ECG, an arterial pressure trace with a second peak labelled diastolic augmentation, and a balloon pressure trace.",
+      "caption": [
+        {
+          "text": "Left: in systole the balloon is empty and the heart ejects easily. Right: in diastole it is full and pushes blood back to the coronary arteries. In the red pressure trace look for the "
+        },
+        {
+          "text": "extra, higher peak after each beat",
+          "bold": true
+        },
+        {
+          "text": " (diastolic augmentation): it shows that the timing is right."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Intra-aortic balloon pump: balloon position and timing with ECG and pressure (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12842289/",
+        "licence": "agreement",
+        "credit": "Diagram: J Cardiovasc Dev Dis 2026;13(1):9, CC BY 4.0, adapted from Gillespie et al, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      },
+      "longDescription": "Two drawings of the heart and aorta with a thin balloon in the descending aorta. On the left, in systole, it is empty. On the right, in diastole, it is full. Between them an ECG, an arterial pressure trace with a second peak labelled diastolic augmentation, and a balloon pressure trace."
     },
     {
       "type": "question",
@@ -638,7 +894,40 @@
       "id": "h-cs-after",
       "level": 1,
       "text": "After the operation",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cs-icu-lead",
+      "content": [
+        {
+          "text": "Taking the patient to intensive care:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cs-icu",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-before-you-leave",
+          "text": "Before you leave: stable pressure for some minutes, drains connected and open, infusions with full syringes, pacing box with a working battery"
+        },
+        {
+          "id": "i-travel-with-oxygen",
+          "text": "Travel with oxygen, a full monitor with the arterial trace, a self-inflating bag, and a syringe of vasopressor"
+        },
+        {
+          "id": "i-on-arrival-connect",
+          "text": "On arrival connect the ventilator and monitor first, then talk"
+        },
+        {
+          "id": "i-hand-over-operation",
+          "text": "Hand over: operation and grafts, how the heart looked on echo, how coming off went, drugs and rates now, pacing, blood given, drain volume at this moment, last clotting time and potassium"
+        }
+      ]
     },
     {
       "type": "text",
@@ -649,7 +938,7 @@
           "bold": true
         },
         {
-          "text": " Warm the patient, correct calcium, check for leftover heparin, platelet number and function, and fibrinogen. Treat by test (thromboelastography), not by routine plasma. Usual triggers to look inside again: over "
+          "text": " Blood that has been through the machine clots badly: platelets are tired, clotting proteins are diluted, and some heparin may be left. Warm the patient, correct calcium, check for leftover heparin, platelet number and function, and fibrinogen. Treat by test (thromboelastography, which draws the clot as it forms), not by routine plasma. Usual triggers to look inside again: over "
         },
         {
           "text": "400 mL an hour for 2 hours, or 300 for 3 hours",
@@ -680,7 +969,7 @@
           "bold": true
         },
         {
-          "text": ": the drain has clotted. Echo from the chest wall can miss it. Do not wait: reopen the chest, at the bedside if needed."
+          "text": ": the drain has clotted, and the blood now presses on the heart. Echo from the chest wall can miss it, because the clot often sits behind the right atrium. Do not wait: reopen the chest, at the bedside if needed."
         }
       ]
     },
@@ -689,11 +978,11 @@
       "id": "b-cs-arrest",
       "content": [
         {
-          "text": "Arrest within days of heart surgery is different.",
+          "text": "Arrest within days of heart surgery is different",
           "bold": true
         },
         {
-          "text": " VF: up to "
+          "text": ", because the chest can be opened in minutes and the stitches are fresh. VF: up to "
         },
         {
           "text": "three shocks in a row",
@@ -732,6 +1021,11 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-cs-tampq",
+      "questionId": "q-cs-tampq"
+    },
+    {
       "type": "text",
       "id": "b-cs-fast",
       "content": [
@@ -758,11 +1052,6 @@
     },
     {
       "type": "question",
-      "id": "b-q-cs-tampq",
-      "questionId": "q-cs-tampq"
-    },
-    {
-      "type": "question",
       "id": "b-q-cs-arrestq",
       "questionId": "q-cs-arrestq"
     },
@@ -775,32 +1064,7 @@
           "bold": true
         },
         {
-          "text": " The heart keeps beating while it is lifted and held. Pressure falls when the heart is turned up: head down, fluid, vasopressor, and tell the surgeon to let go. Keep the patient warm yourself, as there is no heat exchanger. Large trials found no better survival than with the pump, and in ROOBY the grafts did worse."
-        }
-      ],
-      "segments": [
-        "resident",
-        "practice",
-        "pg"
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-cs-iabp",
-      "content": [
-        {
-          "text": "Balloon pump",
-          "bold": true
-        },
-        {
-          "text": ": it lies in the descending aorta, fills in "
-        },
-        {
-          "text": "diastole",
-          "bold": true
-        },
-        {
-          "text": " (coronary pressure up) and empties just before systole (load down). It is ruled out by a leaking aortic valve and by dissection."
+          "text": " The heart keeps beating while it is lifted and held. Pressure falls when the heart is turned up, because the veins kink: head down, fluid, vasopressor, and tell the surgeon to let go. Keep the patient warm yourself, as there is no heat exchanger. Large trials found no better survival than with the pump, and in the ROOBY trial the grafts did worse."
         }
       ],
       "segments": [
@@ -823,8 +1087,12 @@
       "id": "b-cs-sum",
       "points": [
         {
+          "id": "p-the-circuit-right",
+          "text": "The circuit: right atrium, reservoir, pump, oxygenator, filter, aorta. An empty reservoir means air to the brain."
+        },
+        {
           "id": "p-heparin-300-to",
-          "text": "Heparin 300 to 400 units/kg, clotting time over 480 seconds."
+          "text": "Heparin 300 to 400 units/kg, clotting time over 480 seconds, said aloud before bypass."
         },
         {
           "id": "p-poor-response-after",
@@ -843,12 +1111,12 @@
           "text": "Protamine slowly. Lung pressure up: back on bypass."
         },
         {
-          "id": "p-a-drain-that",
-          "text": "A drain that goes quiet with falling pressure is tamponade."
-        },
-        {
           "id": "p-strong-heart-but",
           "text": "Strong heart but no pressure: vasopressin, then methylene blue."
+        },
+        {
+          "id": "p-a-drain-that",
+          "text": "A drain that goes quiet with falling pressure is tamponade."
         },
         {
           "id": "p-arrest-after-heart",
@@ -1312,6 +1580,13 @@
       "front": "When does the balloon fill?",
       "back": "In diastole.",
       "sourceBlockId": "b-cs-iabp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-cannula-goes",
+      "front": "Which cannula goes in first, and why?",
+      "back": "The aortic one, so that blood can be given back at once.",
+      "sourceBlockId": "b-cs-hep",
       "kind": "manual"
     }
   ]

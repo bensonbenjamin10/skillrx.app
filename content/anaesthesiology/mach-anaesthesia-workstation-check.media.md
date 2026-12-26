@@ -1,10 +1,20 @@
 # Media plan: The anaesthesia machine: gas path, safety devices and the check (Morgan & Mikhail 7e, chapter 4)
 
-- `h-mw-path`: none. Cylinder contents and safety devices are tables.
-- `h-mw-vap`: none. Vaporiser rules are a list and a trap.
+- `h-mw-path`: pressure zones (`b-mw-zonepic`) and flowmeter order (`b-mw-flowpic`).
+- `h-mw-vap`: splitting of gas in a vaporiser (`b-mw-vappic`).
 - `h-mw-check`: none. The check is a numbered list; the high-pressure drill is an algorithm.
 
-No picture was imported: none was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+|---|---|---|---|---|
+| anaesthesia-machine-pressure-zones-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC3821264.1/IJA-57-472-g001.jpg | High, intermediate and low pressure systems of the anaesthesia machine (Figure 1) | Drawing: Indian J Anaesth 2013;57(5):472-80, CC BY-NC-SA, via PMC | 26a8718665505beea051c4eda6fb80de97ea95c3cf092b25d72f5ccda2115a20 |
+| flowmeter-sequence-oxygen-last-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC3821264.1/IJA-57-472-g007.jpg | Unsafe and safe order of flowmeter tubes (Figure 7) | Drawing: Indian J Anaesth 2013;57(5):472-80, CC BY-NC-SA, via PMC | de45cf91dfe5711ce50f762b4efec5ae142d4d6f2051295adf2a4ad57603e91b |
+| vaporiser-variable-bypass-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC3821262.1/IJA-57-455-g006.jpg | Splitting of the fresh gas in a variable-bypass vaporiser (Figure 6) | Drawing: Indian J Anaesth 2013;57(5):455-63, CC BY-NC-SA, via PMC | dda60ee29ca9f2699f0db8c651848dba7fc1d16a69fb4031610d34c3600016cc |
+
+## Drawings wanted
+
+- Rising against hanging bellows, joined and disconnected (labels: driving gas, patient gas, leak), after `b-mw-vent`. The PMC drawing found (PMC3821261 Fig 4) is too small to read.
 
 ## Coverage map
 
@@ -13,6 +23,7 @@ No picture was imported: none was placed.
 - Daily check, check between cases, machine failure, high airway pressure, scavenging -> `h-mw-check`
 - Circle, absorbent and Mapleson systems -> breathing systems note
 - Left out: flowmeter physics, ventilator waveforms (respiratory chapters), environmental harm of agents (inhalation agents note)
+- Added: introduction, how each guard works and what it misses, why a vaporiser splits gas, reasons for each step of the check, how to halve the fault in high pressure
 
 ## Verify
 
@@ -27,3 +38,7 @@ No picture was imported: none was placed.
   - Confirmed: Oxygen flush 35 to 75 L/min. PMC3695256, 2013; University of Florida Virtual Anesthesia Machine.
   - Confirmed: Hypoxic guard about 25%. University of Detroit Mercy, Anesthesia Gas Machine (25% with nitrous oxide).
   - Confirmed: Leak test 30 cmH2O for 10 seconds. PMC9373492, 2021.
+- Depth and pictures pass, 26 Dec 2026 (writer; waits for its reviewer):
+  - Confirmed: desflurane vaporiser is heated and pressurised (PMC3821263: sump at 39 °C).
+  - Arithmetic: sevoflurane 160 of 760 mmHg is about 21%.
+  - No dose, limit or answer key was changed.

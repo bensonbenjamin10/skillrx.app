@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 19
+        "minutes": 41
       },
       {
         "segment": "practice",
-        "minutes": 17
+        "minutes": 35
       },
       {
         "segment": "pg",
-        "minutes": 19
+        "minutes": 39
       },
       {
         "segment": "mbbs",
-        "minutes": 14
+        "minutes": 29
       }
     ],
     "aliases": [
@@ -54,8 +54,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T14:45:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:25:00+05:30"
   },
   "warmup": [
     "q-rr-hypq",
@@ -67,7 +66,36 @@
       "id": "h-rr-in",
       "level": 1,
       "text": "Coming in, going out",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-rr-start",
+      "content": [
+        {
+          "text": "The recovery room, also called the "
+        },
+        {
+          "text": "post-anaesthesia care unit (PACU)",
+          "bold": true
+        },
+        {
+          "text": ", is where a patient stays from the end of the anaesthetic until they can look after their own airway, breathing and circulation. You will bring patients here several times a day, and you will be the doctor called when something goes wrong. After reading you should be able to hand over well, treat the six or seven common problems, and decide who may leave."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rr-whyhour",
+      "content": [
+        {
+          "text": "Why this hour is dangerous.",
+          "bold": true
+        },
+        {
+          "text": " Several things end at the same moment. The sleep drugs are wearing off, but not completely, so the throat muscles are still slack. The relaxant may not have gone. The surgeon has stopped hurting the patient, so an opioid dose that was right during surgery can now be too much. Bleeding that was hidden shows itself. And the patient moves from a place with one doctor watching to a place with several beds."
+        }
+      ]
     },
     {
       "type": "text",
@@ -82,51 +110,110 @@
     {
       "type": "list",
       "id": "b-rr-hand",
-      "style": "bullet",
+      "style": "number",
       "items": [
         {
-          "id": "i-oxygen-on-monitor",
-          "text": "Oxygen on, monitor on, first numbers read aloud; then all listen"
-        },
-        {
-          "id": "i-who-what-was",
-          "text": "Who, what was done, what went wrong"
-        },
-        {
-          "id": "i-airway-easy-or",
+          "id": "i-make-the-patient",
           "text": [
             {
-              "text": "Airway",
+              "text": "Make the patient safe.",
               "bold": true
             },
             {
-              "text": ": easy or hard, how; relaxant, its reversal and the "
-            },
-            {
-              "text": "ratio at the end",
-              "bold": true
+              "text": " Put on oxygen, the pulse oximeter, the blood pressure cuff and the ECG. Read the first numbers aloud. Only then does everybody stop and listen"
             }
           ]
         },
         {
-          "id": "i-blood-lost-fluid",
+          "id": "i-say-who-and",
           "text": [
             {
-              "text": "Blood lost, fluid, last opioid, last antibiotic, blocks, "
+              "text": "Say who and what.",
+              "bold": true
             },
             {
-              "text": "throat pack out, lines flushed",
-              "bold": true
+              "text": " Name, age, important illnesses, allergies, the operation done, and anything that did not go to plan"
             }
           ]
         },
         {
-          "id": "i-plan-pain-vomiting",
-          "text": "Plan: pain, vomiting, pressure limits, whom to call"
+          "id": "i-describe-the-airway",
+          "text": [
+            {
+              "text": "Describe the airway.",
+              "bold": true
+            },
+            {
+              "text": " Say whether the mask and the tube were easy or hard and what worked. Name the muscle relaxant, the drug that reversed it, and the "
+            },
+            {
+              "text": "train-of-four ratio at the end",
+              "bold": true
+            },
+            {
+              "text": ". This ratio compares the fourth twitch of the thumb with the first; 0.9 or more means that strength is back"
+            }
+          ]
+        },
+        {
+          "id": "i-describe-the-circulation",
+          "text": [
+            {
+              "text": "Describe the circulation.",
+              "bold": true
+            },
+            {
+              "text": " Blood lost, fluid and blood given, the usual blood pressure of this patient"
+            }
+          ]
+        },
+        {
+          "id": "i-say-what-is",
+          "text": [
+            {
+              "text": "Say what is still acting.",
+              "bold": true
+            },
+            {
+              "text": " The last opioid with its time, any nerve block or spinal and its level, the last antibiotic"
+            }
+          ]
+        },
+        {
+          "id": "i-two-safety-checks",
+          "text": [
+            {
+              "text": "Two safety checks.",
+              "bold": true
+            },
+            {
+              "text": " The throat pack is out and counted, and every cannula has been flushed"
+            }
+          ]
+        },
+        {
+          "id": "i-give-a-plan",
+          "text": [
+            {
+              "text": "Give a plan.",
+              "bold": true
+            },
+            {
+              "text": " What to give for pain and for vomiting, the pressure limits you accept, and whom to call"
+            }
+          ]
         },
         {
           "id": "i-stay-until-the",
-          "text": "Stay until the nurse says \"I have him\""
+          "text": [
+            {
+              "text": "Stay",
+              "bold": true
+            },
+            {
+              "text": " until the nurse says that they have taken over and have no more questions"
+            }
+          ]
         }
       ]
     },
@@ -135,70 +222,94 @@
       "id": "b-rr-watch",
       "content": [
         {
-          "text": "Until he holds his own airway he has one trained nurse to himself",
+          "text": "Until patients can hold their own airway, they need one trained nurse to themselves",
           "bold": true
         },
         {
-          "text": ", and a second person is in the room. If a tube or laryngeal mask is still in, watch carbon dioxide as in theatre. Give oxygen on the way too: many drop their saturation between theatre and recovery."
-        }
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-rr-flush",
-      "content": [
-        {
-          "text": "Flush every cannula",
-          "bold": true
-        },
-        {
-          "text": " before he leaves theatre. Relaxant or opioid left in the dead space has stopped breath on the ward hours later."
+          "text": ", with a second person in the room. If a tube or laryngeal mask is still in place, watch the carbon dioxide trace as you do in theatre. Give oxygen during the journey too, because many patients drop their saturation between theatre and recovery, where nobody can see a monitor."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-rr-aldrete",
-      "caption": "Ready to leave: 9 of 10 (modified Aldrete)",
+      "caption": "Ready to leave: the modified Aldrete score needs 9 of 10 points",
       "rowHeaders": true,
       "columns": [
         "Sign",
-        "2 points"
+        "2 points",
+        "1 point",
+        "0 points"
       ],
       "rows": [
         {
           "id": "r-movement",
           "cells": [
-            "Movement",
-            "All four limbs"
+            [
+              {
+                "text": "Movement",
+                "bold": true
+              }
+            ],
+            "Moves all four limbs when asked",
+            "Moves two limbs",
+            "Moves none"
           ]
         },
         {
-          "id": "r-breath",
+          "id": "r-breathing",
           "cells": [
-            "Breath",
-            "Deep, coughs"
+            [
+              {
+                "text": "Breathing",
+                "bold": true
+              }
+            ],
+            "Breathes deeply and coughs freely",
+            "Breathless, or shallow breaths",
+            "Not breathing"
           ]
         },
         {
-          "id": "r-pressure",
+          "id": "r-blood-pressure",
           "cells": [
-            "Pressure",
-            "Within 20% of before"
+            [
+              {
+                "text": "Blood pressure",
+                "bold": true
+              }
+            ],
+            "Within 20% of the value before the anaesthetic",
+            "20 to 49% away from it",
+            "50% or more away from it"
           ]
         },
         {
-          "id": "r-awake",
+          "id": "r-wakefulness",
           "cells": [
-            "Awake",
-            "Fully"
+            [
+              {
+                "text": "Wakefulness",
+                "bold": true
+              }
+            ],
+            "Fully awake",
+            "Wakes when called",
+            "Does not respond"
           ]
         },
         {
-          "id": "r-saturation",
+          "id": "r-oxygen-saturation",
           "cells": [
-            "Saturation",
-            "Over 92% on air"
+            [
+              {
+                "text": "Oxygen saturation",
+                "bold": true
+              }
+            ],
+            "Over 92% breathing air",
+            "Needs oxygen to stay over 90%",
+            "90% or less, even with oxygen"
           ]
         }
       ]
@@ -208,7 +319,7 @@
       "id": "b-rr-out-lead",
       "content": [
         {
-          "text": "The score is not enough: also ask:",
+          "text": "The score measures waking up. It does not ask about comfort, bleeding or late breathing trouble, so also ask:",
           "bold": true
         }
       ]
@@ -219,28 +330,52 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-pain-and-vomiting",
-          "text": "Pain and vomiting under control, wound and drains dry, temperature 36 °C"
+          "id": "i-are-pain-and",
+          "text": "Are pain and vomiting under control, and are the wound and drains dry? Is the temperature at least 36 °C?"
         },
         {
-          "id": "i-time-since-the",
+          "id": "i-how-long-is",
           "text": [
             {
-              "text": "Time since the last IV opioid or naloxone",
+              "text": "How long is it since the last opioid into the vein, or since naloxone?",
               "bold": true
             },
             {
-              "text": ": long enough to see its full effect"
+              "text": " Wait long enough to see the full effect while a nurse is still beside the patient"
             }
           ]
         },
         {
-          "id": "i-spinal-level-falling",
-          "text": "Spinal: level falling, pressure steady; tell the ward when the legs should move"
+          "id": "i-after-a-spinal",
+          "text": "After a spinal: is the numb level falling, and is the pressure steady? Tell the ward when the legs should move again, so that a leg that stays weak is reported and not explained away"
         },
         {
-          "id": "i-sleep-apnoea-watch",
-          "text": "Sleep apnoea: watch him asleep and without stimulation, on air"
+          "id": "i-sleep-apnoea-the",
+          "text": [
+            {
+              "text": "Sleep apnoea (the throat closes during sleep): watch the patient "
+            },
+            {
+              "text": "asleep, undisturbed and on air",
+              "bold": true
+            },
+            {
+              "text": " before you let them go. Anyone can keep a good saturation while people are talking to them"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rr-flush",
+      "content": [
+        {
+          "text": "Flush every cannula before the patient leaves theatre.",
+          "bold": true
+        },
+        {
+          "text": " A cannula and its extension hold a little of the last drug in their dead space (the volume inside the tubing). If that drug is a relaxant or an opioid, the next injection on the ward pushes it in, and the patient stops breathing hours later with nobody near."
         }
       ]
     },
@@ -254,94 +389,256 @@
       "id": "h-rr-lung",
       "level": 1,
       "text": "Low oxygen and a tight neck",
-      "minutes": 8
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-rr-lungwhy",
+      "content": "Of all the calls from recovery, breathing trouble is the one that harms fastest. After any general anaesthetic the lungs hold less air than before, and parts of them at the back and the base have collapsed. Blood still flows through these airless parts and returns without oxygen. On top of that comes the special cause: a slack tongue, weakness, too much opioid, or a closed larynx."
+    },
+    {
+      "type": "text",
+      "id": "b-rr-lungdo-lead",
+      "content": [
+        {
+          "text": "Saturation is falling: do these in order, at the bedside:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rr-lungdo",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-turn-the-oxygen",
+          "text": [
+            {
+              "text": "Turn the oxygen up and look at the patient, not the monitor.",
+              "bold": true
+            },
+            {
+              "text": " Is the chest moving? Is there snoring, crowing or silence?"
+            }
+          ]
+        },
+        {
+          "id": "i-open-the-airway",
+          "text": [
+            {
+              "text": "Open the airway",
+              "bold": true
+            },
+            {
+              "text": ": tilt the head, lift the jaw, suck the mouth clear"
+            }
+          ]
+        },
+        {
+          "id": "i-not-breathing-or",
+          "text": [
+            {
+              "text": "Not breathing, or hardly breathing? Give breaths with bag and mask",
+              "bold": true
+            },
+            {
+              "text": " and call for help"
+            }
+          ]
+        },
+        {
+          "id": "i-sit-the-patient",
+          "text": "Sit the patient up if the pressure allows. This lets the diaphragm drop and opens the bases of the lungs"
+        },
+        {
+          "id": "i-listen-on-both",
+          "text": "Listen on both sides. Then ask for the test that fits: a chest film, a blood gas or a lung ultrasound"
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-rr-hypo",
-      "caption": "Why",
+      "caption": "The common causes: what you see, and what to do",
       "rowHeaders": true,
       "columns": [
         "Cause",
-        "Clue",
-        "Do"
+        "What you see",
+        "What to do"
       ],
       "rows": [
         {
-          "id": "r-tongue-sleepy",
+          "id": "r-the-tongue-has",
           "cells": [
             [
               {
-                "text": "Tongue, sleepy",
+                "text": "The tongue has fallen back",
                 "bold": true
-              }
-            ],
-            "Snores, chest pulls",
-            "Jaw, side, airway"
-          ]
-        },
-        {
-          "id": "r-relaxant-left-over",
-          "cells": [
-            [
-              {
-                "text": "Relaxant left over",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Floppy, jerks; "
               },
               {
-                "text": "ratio under 0.9",
+                "text": " in a sleepy patient"
+              }
+            ],
+            "Snoring, with the chest drawn in on each breath",
+            "Lift the jaw, turn the patient on the side, put in an oral or nasal airway"
+          ]
+        },
+        {
+          "id": "r-muscle-relaxant-left",
+          "cells": [
+            [
+              {
+                "text": "Muscle relaxant left over",
+                "bold": true
+              },
+              {
+                "text": " (residual block)"
+              }
+            ],
+            [
+              {
+                "text": "Awake and frightened, floppy, with weak, jerky movements and shallow breaths. The train-of-four "
+              },
+              {
+                "text": "ratio is under 0.9",
                 "bold": true
               }
             ],
-            "Help the breath; sugammadex 2 mg/kg (4 if deep) or neostigmine by the ratio; tube again if weak"
+            "Support the breathing. Give sugammadex 2 mg/kg (4 mg/kg if the block is deep) after rocuronium, or neostigmine chosen by the ratio. Put the tube back if the patient is too weak"
           ]
         },
         {
-          "id": "r-opioid",
+          "id": "r-too-much-opioid",
           "cells": [
-            "Opioid",
-            "Slow, sleepy, small pupils",
-            "Breathe for him, naloxone 40 to 100 micrograms every 2 to 3 min"
+            [
+              {
+                "text": "Too much opioid",
+                "bold": true
+              }
+            ],
+            "Calm and sleepy, slow breaths, small pupils",
+            "Call the name and stimulate, give breaths with the bag, then naloxone 40 to 100 micrograms every 2 to 3 minutes until the breathing is adequate. Do not aim for full wakefulness: that brings back all the pain"
           ]
         },
         {
-          "id": "r-collapsed-lung",
+          "id": "r-collapsed-lung-bases",
           "cells": [
-            "Collapsed lung",
-            "Fat, belly surgery",
-            "Sit up, pain relief, CPAP"
+            [
+              {
+                "text": "Collapsed lung bases",
+                "bold": true
+              },
+              {
+                "text": " (atelectasis)"
+              }
+            ],
+            "Obesity, or surgery on the upper abdomen; quiet bases",
+            "Sit up, relieve the pain so that a deep breath is possible, and use CPAP (steady pressure by a tight mask)"
           ]
         },
         {
-          "id": "r-laryngospasm",
+          "id": "r-laryngospasm-the-vocal",
           "cells": [
-            "Laryngospasm",
-            "Crowing, then silent and pulling in",
-            "Pressure, propofol, suxamethonium"
+            [
+              {
+                "text": "Laryngospasm",
+                "bold": true
+              },
+              {
+                "text": " (the vocal cords have closed by reflex)"
+              }
+            ],
+            "A crowing noise on breathing in, then silence while the chest still pulls",
+            "Jaw thrust and steady pressure with 100% oxygen, then a small dose of propofol, then suxamethonium"
           ]
         },
         {
-          "id": "r-water-in-the",
+          "id": "r-pulmonary-oedema-fluid",
           "cells": [
-            "Water in the lung",
-            "Pink froth after a blocked airway",
-            "CPAP, oxygen"
+            [
+              {
+                "text": "Pulmonary oedema",
+                "bold": true
+              },
+              {
+                "text": " (fluid in the lungs) after a blocked airway"
+              }
+            ],
+            "Pink froth, minutes after biting the tube or after laryngospasm",
+            "CPAP and oxygen"
           ]
         },
         {
-          "id": "r-wheeze-burst-lung",
+          "id": "r-less-common-bronchospasm",
           "cells": [
-            "Wheeze, burst lung, clot, aspiration, too much fluid",
-            "Listen, look by ultrasound",
-            "Treat it"
+            [
+              {
+                "text": "Less common",
+                "bold": true
+              },
+              {
+                "text": ": bronchospasm, pneumothorax (air round the lung), pulmonary embolism, aspiration, too much fluid"
+              }
+            ],
+            "Wheeze, or one silent side, or low pressure",
+            "Listen, look with ultrasound, and treat what you find"
           ]
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-rr-weak",
+      "content": [
+        {
+          "text": "How to tell weakness from sleepiness.",
+          "bold": true
+        },
+        {
+          "text": " A patient with leftover relaxant is awake but cannot lift the arms smoothly, and the eyes show fear. The danger is in the throat: its muscles recover later than the diaphragm, so the patient can breathe through a tube and still block or aspirate once it is out. Bedside tests miss this. Many people can lift the head for 5 seconds at a ratio of 0.6. So put the nerve stimulator on the wrist and "
+        },
+        {
+          "text": "measure",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-rr-tofpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "96334b6434381d586d9f60234d0bea7ae848bb64a43d71cd5632149ff95c7acf",
+        "width": 782,
+        "height": 590
+      },
+      "alt": "Line drawing of two hands, palm up. Two stimulating electrodes lie over the ulnar nerve at the wrist. In the left drawing the sensing electrodes lie on the base and joint of the thumb; in the right drawing on the little finger side.",
+      "caption": [
+        {
+          "text": "Where the electrodes go. "
+        },
+        {
+          "text": "Two stimulating electrodes (1) sit over the ulnar nerve at the wrist, on the little finger side.",
+          "bold": true
+        },
+        {
+          "text": " The sensor (2, 3) reads the thumb muscle (left) or the little finger muscle (right). The thumb is the usual site, and a ratio of 0.9 or more there means it is safe."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Electrode sites for train-of-four at the wrist and hand",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12609800/",
+        "licence": "agreement",
+        "credit": "Drawing: J Clin Med 2025;14(21):7462, illustration courtesy of Senzime AB, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      },
+      "longDescription": "Line drawing of two hands, palm up. Two stimulating electrodes lie over the ulnar nerve at the wrist. In the left drawing the sensing electrodes lie on the base and joint of the thumb; in the right drawing on the little finger side."
     },
     {
       "type": "text",
@@ -352,31 +649,14 @@
           "bold": true
         },
         {
-          "text": " After any general anaesthetic the lung is smaller and parts of it are shut. Oxygen by mask lifts the saturation and hides slow breathing: a man on 6 L may read 97% with a carbon dioxide of 80. So "
+          "text": " Extra oxygen lifts the saturation even when hardly any fresh air is moving, so it hides slow breathing. A patient on 6 L a minute may read 97% while carbon dioxide has climbed to 80 mmHg (normal 35 to 45), which itself causes sleep. So "
         },
         {
-          "text": "count the breaths, look at the chest, and ask him to talk",
+          "text": "count the breaths for a full half minute, watch the chest, and ask the patient to talk",
           "bold": true
         },
         {
-          "text": ". If saturation falls on oxygen, act in this order: airway open, is he breathing, sit him up, listen on both sides, then film, gas or ultrasound."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-rr-npo",
-      "content": [
-        {
-          "text": "Water in the lung from a blocked airway",
-          "bold": true
-        },
-        {
-          "text": ": a strong young man bites his tube on waking or goes into spasm, pulls hard, then froths. CPAP, oxygen, tube if needed; furosemide seldom matters. Mostly gone in 24 to 48 hours. "
-        },
-        {
-          "text": "A bite block prevents it.",
-          "bold": true
+          "text": ". A patient who gets more and more sleepy on oxygen needs a blood gas."
         }
       ]
     },
@@ -386,19 +666,67 @@
       "questionId": "q-rr-hypq"
     },
     {
+      "type": "text",
+      "id": "b-rr-npo",
+      "content": [
+        {
+          "text": "Pulmonary oedema from a blocked airway",
+          "bold": true
+        },
+        {
+          "text": " (negative-pressure pulmonary oedema). A strong young patient bites the tube on waking, or the larynx goes into spasm. The patient pulls hard against the closed airway. The strong suction inside the chest draws fluid out of the small vessels into the air sacs, and froth follows. Give CPAP and oxygen, and put the tube back if the patient tires. Furosemide seldom matters, because there is no overload of fluid. It is mostly gone in 24 to 48 hours. "
+        },
+        {
+          "text": "A bite block, left in until the tube is out, prevents it.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-rr-npopic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "2e97b6c39eadef48836042bb8d826d9dca4079d937d2bb01717613f1bde480d3",
+        "width": 750,
+        "height": 682
+      },
+      "alt": "Frontal chest X-ray of a teenager. Patchy, ill-defined white shadows spread through both lungs, most in the central and lower zones. The heart is of normal size and there is no fluid at the bases.",
+      "caption": [
+        {
+          "text": "Negative-pressure pulmonary oedema after extubation in a 17-year-old. Look for "
+        },
+        {
+          "text": "patchy white shadows in both lungs with a heart of normal size",
+          "bold": true
+        },
+        {
+          "text": ": the fluid was sucked in, the heart has not failed. The film was clear about 20 hours later."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "X-ray: negative-pressure pulmonary oedema after extubation",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13482065/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2026;18(7):e112936, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "trap",
       "id": "b-rr-neck",
       "title": "The swollen neck after thyroid or carotid surgery",
       "content": [
         {
-          "text": "Voice changes, neck tight, he cannot swallow or lie down. Stridor and falling saturation come "
+          "text": "Bleeding under the closed wound presses on the veins that drain the larynx, so the larynx itself swells. The early signs are a changed voice, a tight neck, trouble swallowing and refusal to lie down. Stridor (noise on breathing in) and falling saturation come "
         },
         {
           "text": "last",
           "bold": true
         },
         {
-          "text": ". Sit him up, oxygen, call the surgeon and the best airway hand. If the airway is in danger, "
+          "text": ". Sit the patient up, give oxygen, and call the surgeon and the most experienced airway doctor. If the airway is in danger, do "
         },
         {
           "text": "SCOOP",
@@ -419,48 +747,79 @@
           "bold": true
         },
         {
-          "text": "ut sutures, "
+          "text": "ut the sutures, "
         },
         {
           "text": "o",
           "bold": true
         },
         {
-          "text": "pen skin, "
+          "text": "pen the skin, "
         },
         {
           "text": "o",
           "bold": true
         },
         {
-          "text": "pen muscles, "
+          "text": "pen the muscle layers, "
         },
         {
           "text": "p",
           "bold": true
         },
         {
-          "text": "ack. Do this "
+          "text": "ack the wound. Do this "
         },
         {
           "text": "before",
           "bold": true
         },
         {
-          "text": " the tube, not after the scan. The box lies at every such bed. After a carotid the artery itself may bleed: press, and go to theatre."
+          "text": " trying to intubate, because letting the clot out makes the larynx easier to pass, and do not send the patient for a scan first. The box with the tools lies at every such bed. After carotid surgery the artery itself may bleed: press on it and go to theatre."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-rr-neckpic",
+      "kind": "photo",
+      "asset": {
+        "sha256": "daa483c049435401f6f2208a0357a5064fbe0876ab11602a9d79799e5768c4b4",
+        "width": 601,
+        "height": 652
+      },
+      "alt": "Close view of the front of a man's neck, from the chin down. The neck bulges above a transverse wound. Dark clot pushes out between the sutures, and the skin round it is purple. Gauze is held below.",
+      "caption": [
+        {
+          "text": "Bleeding after thyroid surgery. Look for the "
+        },
+        {
+          "text": "bulge, the tight purple skin and the clot in the wound line",
+          "bold": true
+        },
+        {
+          "text": ". In many patients the skin stays closed and you see only a full, tense neck. Do not wait for blood to appear."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Neck haematoma after thyroid surgery",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12580173/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Front Surg 2025;12:1682888, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "pearl",
       "id": "b-rr-strid",
       "content": [
         {
-          "text": "Noisy breath in after a tube",
+          "text": "Noisy breathing in after a tube",
           "bold": true
         },
         {
-          "text": ", mostly in small children and after long or repeated tries: sit up, humid oxygen, adrenaline by nebuliser, dexamethasone. Then watch for some hours, because adrenaline wears off. Noise after neck surgery is a clot until you have looked."
+          "text": " comes from swelling just below the vocal cords. It is mostly seen in small children, whose airway is narrow, and after long or repeated attempts at intubation. Sit the patient up, give humid oxygen, adrenaline by nebuliser and dexamethasone. Then watch for some hours, because the adrenaline wears off before the swelling goes. After neck surgery, noisy breathing is a clot until you have looked."
         }
       ]
     },
@@ -474,49 +833,97 @@
       "id": "h-rr-circ",
       "level": 1,
       "text": "Heart and pressure",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-rr-circwhy",
+      "content": [
+        {
+          "text": "A low pressure after surgery has the same causes as in theatre, but there is one that you must not miss: "
+        },
+        {
+          "text": "bleeding",
+          "bold": true
+        },
+        {
+          "text": ". Drugs and a spinal open the vessels, so the hands are warm. Bleeding empties them, so the body closes the skin vessels and the hands are cold. So "
+        },
+        {
+          "text": "touch the hands",
+          "bold": true
+        },
+        {
+          "text": " before you read the chart."
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-rr-bp",
-      "caption": "Pressure",
+      "caption": "Four groups of causes for a low and for a high pressure",
       "rowHeaders": true,
       "columns": [
-        "Low",
-        "High"
+        "Think of",
+        "When the pressure is low",
+        "When the pressure is high"
       ],
       "rows": [
         {
-          "id": "r-bleeding-until-shown",
+          "id": "r-first-thought",
           "cells": [
             [
               {
-                "text": "Bleeding until shown otherwise",
+                "text": "First thought",
                 "bold": true
               }
             ],
-            "Pain, full bladder, shivering"
+            [
+              {
+                "text": "Bleeding, until shown otherwise",
+                "bold": true
+              }
+            ],
+            "Pain, a full bladder, or shivering"
           ]
         },
         {
-          "id": "r-spinal-volatile-drugs",
+          "id": "r-drugs-and-gases",
           "cells": [
-            "Spinal, volatile, drugs",
-            "Low oxygen, high carbon dioxide"
+            [
+              {
+                "text": "Drugs and gases",
+                "bold": true
+              }
+            ],
+            "A spinal, the last of the vapour, or opioid and other drugs that open vessels",
+            "Low oxygen or high carbon dioxide: check the breathing before you treat the number"
           ]
         },
         {
-          "id": "r-heart-infarct-rhythm",
+          "id": "r-heart",
           "cells": [
-            "Heart: infarct, rhythm",
-            "Morning tablet not taken"
+            [
+              {
+                "text": "Heart",
+                "bold": true
+              }
+            ],
+            "A heart attack, or a slow or very fast rhythm",
+            "The usual morning tablet was not taken"
           ]
         },
         {
-          "id": "r-allergy-sepsis-burst",
+          "id": "r-other",
           "cells": [
-            "Allergy, sepsis, burst lung, clot",
-            "Treat the cause first; if it stays dangerously high, labetalol 5 to 10 mg steps (not in asthma)"
+            [
+              {
+                "text": "Other",
+                "bold": true
+              }
+            ],
+            "Allergy, sepsis, air round the lung, a clot in the lung",
+            "Treat the cause first. If the pressure stays dangerously high, give labetalol in steps of 5 to 10 mg (not in asthma)"
           ]
         }
       ]
@@ -537,32 +944,82 @@
       "style": "number",
       "items": [
         {
-          "id": "i-legs-up-oxygen",
-          "text": "Legs up, oxygen, hand on the pulse; look at wound, drains, belly and thighs"
-        },
-        {
-          "id": "i-250-to-500",
-          "text": "250 to 500 mL of balanced fluid, and look again"
-        },
-        {
-          "id": "i-phenylephrine-50-to",
+          "id": "i-lift-the-legs",
           "text": [
             {
-              "text": "Phenylephrine 50 to 100 micrograms or ephedrine 6 mg",
+              "text": "Lift the legs",
               "bold": true
             },
             {
-              "text": " to hold him while you search, not in place of searching"
+              "text": ", give oxygen and feel the pulse. Repeat the reading. Look at the wound and the drains, then at the belly and the thighs, where blood hides"
             }
           ]
         },
         {
-          "id": "i-ecg-blood-gas",
-          "text": "ECG; blood gas with haemoglobin and lactate; echo if it does not answer"
+          "id": "i-give-250-to",
+          "text": [
+            {
+              "text": "Give "
+            },
+            {
+              "text": "250 to 500 mL of balanced fluid",
+              "bold": true
+            },
+            {
+              "text": " (such as Ringer's lactate) quickly, and look again at pulse and pressure"
+            }
+          ]
         },
         {
-          "id": "i-second-dip-after",
-          "text": "Second dip after fluid: call the surgeon, not for more fluid"
+          "id": "i-give-phenylephrine-50",
+          "text": [
+            {
+              "text": "Give "
+            },
+            {
+              "text": "phenylephrine 50 to 100 micrograms, or ephedrine 6 mg if the pulse is slow",
+              "bold": true
+            },
+            {
+              "text": ". This keeps blood flowing to the heart and brain while you search. It does not replace the search"
+            }
+          ]
+        },
+        {
+          "id": "i-do-an-ecg",
+          "text": "Do an ECG. Send a blood gas with haemoglobin and lactate (it rises when tissues lack blood). If the pressure does not answer, look at the heart with ultrasound"
+        },
+        {
+          "id": "i-does-it-fall",
+          "text": [
+            {
+              "text": "Does it fall a second time after fluid?",
+              "bold": true
+            },
+            {
+              "text": " Call the surgeon, not for more fluid"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rr-hb",
+      "content": [
+        {
+          "text": "Do not be calmed by a normal haemoglobin or an empty drain.",
+          "bold": true
+        },
+        {
+          "text": " In the first hour whole blood is lost, so the concentration of what remains has not changed. It falls only when fluid has thinned the blood. A drain can be blocked by clot. The best early signs are a fast pulse, cold hands and a "
+        },
+        {
+          "text": "narrow pulse pressure",
+          "bold": true
+        },
+        {
+          "text": " (a small gap between the upper and lower number), because the heart pushes out less with each beat."
         }
       ]
     },
@@ -571,21 +1028,21 @@
       "id": "b-rr-heart",
       "content": [
         {
-          "text": "A troponin rise from poor blood flow in the first days ("
+          "text": "A rise of troponin (a protein that leaks from injured heart muscle) caused by poor blood flow in the first 30 days is called "
         },
         {
-          "text": "MINS",
+          "text": "MINS: myocardial injury after non-cardiac surgery",
           "bold": true
         },
         {
-          "text": ", up to 30) is found in about "
+          "text": ". It is found in about "
         },
         {
           "text": "1 of 6",
           "bold": true
         },
         {
-          "text": " when looked for, and over 90% feel nothing. It is not harmless: 8 to 9% die within 30 days against about 1% without. In those at risk measure before, at 24 and at 48 hours. Then ECG, look for the cause (bleeding, low pressure, sepsis, clot); aspirin and statin once bleeding is settled, and a physician's visit."
+          "text": " when looked for, and over 90% feel nothing, because opioids hide the pain. It is not harmless: 8 to 9% die within 30 days against about 1% without it. In patients at risk, measure troponin before surgery and at 24 and 48 hours. If it rises, do an ECG and look for the cause: bleeding, low pressure, sepsis, a clot. Give aspirin and a statin once bleeding is settled, and ask a physician to see the patient."
         }
       ]
     },
@@ -598,21 +1055,26 @@
       "type": "heading",
       "id": "h-rr-wake",
       "level": 1,
-      "text": "Slow to wake, cold, sick",
-      "minutes": 7
+      "text": "Slow to wake, in pain, cold or restless",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-rr-wakewhy",
+      "content": "Most slow wakers are slow because of drugs. The job is to find the few in whom waiting does harm: low sugar, high carbon dioxide, paralysis while awake, and a stroke. So work through quick bedside tests in a fixed order, and leave the scanner for last."
     },
     {
       "type": "algorithm",
       "id": "b-rr-slow",
-      "title": "He does not wake up",
+      "title": "The patient does not wake up",
       "nodes": [
         {
           "id": "n-a",
-          "text": "Airway, breath, carbon dioxide, pulse in order?",
+          "text": "Is the airway open, and are breathing, carbon dioxide and pulse in order?",
           "branches": [
             {
               "label": "No",
-              "outcome": "Mend this first"
+              "outcome": "Mend this first. High carbon dioxide alone keeps a patient asleep"
             },
             {
               "label": "Yes",
@@ -622,11 +1084,11 @@
         },
         {
           "id": "n-b",
-          "text": "Sugar and temperature?",
+          "text": "Finger-prick sugar and temperature: is either wrong?",
           "branches": [
             {
               "label": "Wrong",
-              "outcome": "Glucose or warmth"
+              "outcome": "Give glucose, or warm the patient"
             },
             {
               "label": "Right",
@@ -636,11 +1098,11 @@
         },
         {
           "id": "n-c",
-          "text": "Twitch monitor: ratio under 0.9?",
+          "text": "Nerve stimulator at the wrist: is the train-of-four ratio under 0.9?",
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Keep asleep, reverse"
+              "outcome": "The patient may be awake and paralysed. Give a little propofol to keep them asleep, reverse the relaxant, then wake them"
             },
             {
               "label": "No",
@@ -650,15 +1112,15 @@
         },
         {
           "id": "n-d",
-          "text": "Pinpoint pupils, or benzodiazepine?",
+          "text": "Are the pupils pinpoint, or was a benzodiazepine given?",
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Naloxone 40 to 100 micrograms, or flumazenil 200 micrograms, in steps"
+              "outcome": "Naloxone 40 to 100 micrograms, or flumazenil 200 micrograms, repeated in steps"
             },
             {
               "label": "No",
-              "outcome": "Gas and sodium, then **CT for stroke or bleed**; think of fits without jerks"
+              "outcome": "Blood gas and sodium. Test both arms and legs for a weak side. Then **CT of the head for a stroke or bleed**, and think of a seizure without jerking"
             }
           ]
         }
@@ -673,7 +1135,14 @@
           "bold": true
         },
         {
-          "text": " is scored at rest and on a cough. Morphine 2 to 3 mg or fentanyl 25 micrograms IV every 5 minutes, watching him after each step, until he can breathe deeply. Pain that outgrows the operation is a sign: tight plaster, compartment, full bladder, bleeding, infarct. A block or a check of the epidural beats a tenth dose of opioid. Do not send him while the dose is still going up."
+          "text": " is scored from 0 to 10 at rest and again on a cough, because a patient who cannot cough will get a chest infection. Give morphine 2 to 3 mg or fentanyl 25 micrograms into the vein every 5 minutes, and look at the patient after each step, until a deep breath is possible. Small steps let you see each effect before you add the next. "
+        },
+        {
+          "text": "Pain that is greater than the operation explains is a warning",
+          "bold": true
+        },
+        {
+          "text": ": a tight plaster, swelling inside a muscle compartment, a full bladder, bleeding or a heart attack. A nerve block, or checking why the epidural has failed, beats a tenth dose of opioid. Do not send the patient away while the dose is still going up."
         }
       ]
     },
@@ -682,21 +1151,28 @@
       "id": "b-rr-serot",
       "content": [
         {
-          "text": "Do not forget: "
+          "text": "Three rare causes of confusion or slow waking are missed because nobody thinks of them. "
         },
         {
-          "text": "serotonin syndrome",
+          "text": "Serotonin syndrome",
           "bold": true
         },
         {
-          "text": " (clonus, sweat; tramadol, pethidine, methylene blue with an antidepressant), "
+          "text": ": jerking ankles (clonus), sweating and agitation after tramadol, pethidine or methylene blue in a patient on an antidepressant. "
         },
         {
-          "text": "anticholinergic",
+          "text": "Anticholinergic syndrome",
           "bold": true
         },
         {
-          "text": " confusion (dry, red, wide pupils: physostigmine 0.5 to 1 mg slowly), local anaesthetic, spread of a block to the brainstem."
+          "text": ": dry, red, confused, with wide pupils, after atropine or similar drugs; it answers to physostigmine 0.5 to 1 mg given slowly. "
+        },
+        {
+          "text": "Local anaesthetic",
+          "bold": true
+        },
+        {
+          "text": " that has reached the blood, or spread from a block to the brainstem."
         }
       ]
     },
@@ -706,28 +1182,40 @@
       "questionId": "q-rr-wakeq"
     },
     {
+      "type": "text",
+      "id": "b-rr-cold",
+      "content": [
+        {
+          "text": "Why patients shiver.",
+          "bold": true
+        },
+        {
+          "text": " Anaesthesia opens the skin vessels and switches off the reflex that keeps us warm, so most patients cool in theatre. When the reflex comes back on waking, the body shivers to make heat. This raises oxygen use severalfold, which a diseased heart may not manage. Warm first, with a forced-air blanket. The drug only stops the shaking."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-rr-small",
-      "caption": "Cold, sick, restless",
+      "caption": "Shivering, vomiting, restlessness, bladder and sore throat",
       "rowHeaders": true,
       "columns": [
         "Trouble",
-        "Do"
+        "What is going on",
+        "What to do"
       ],
       "rows": [
         {
-          "id": "r-shivering-oxygen-use",
+          "id": "r-shivering",
           "cells": [
             [
               {
                 "text": "Shivering",
                 "bold": true
-              },
-              {
-                "text": ": oxygen use up severalfold"
               }
             ],
-            "Warm air, oxygen; pethidine 12.5 to 25 mg (never with an MAO inhibitor) or tramadol 0.5 mg/kg"
+            "The patient is cold, and oxygen use rises severalfold",
+            "Warm air blanket and oxygen. Then pethidine 12.5 to 25 mg (never with a monoamine oxidase inhibitor, an old antidepressant) or tramadol 0.5 mg/kg"
           ]
         },
         {
@@ -739,16 +1227,17 @@
                 "bold": true
               }
             ],
+            "The prevention given in theatre was not enough",
             [
               {
-                "text": "A drug of "
+                "text": "Look for low pressure and low oxygen first. Then a drug from "
               },
               {
                 "text": "another group",
                 "bold": true
               },
               {
-                "text": " than the one given; ondansetron 4 mg if none"
+                "text": " than the one already given; ondansetron 4 mg if none was given"
               }
             ]
           ]
@@ -756,16 +1245,25 @@
         {
           "id": "r-restless",
           "cells": [
-            "Restless",
             [
               {
-                "text": "Low oxygen, relaxant, pain, bladder",
+                "text": "Restless",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Often a cause that can be put right: "
+              },
+              {
+                "text": "low oxygen, leftover relaxant, pain, a full bladder",
                 "bold": true
               },
               {
-                "text": ", sugar; only then drugs"
+                "text": " or low sugar"
               }
-            ]
+            ],
+            "Look for each of these in this order. Only then think of a sedative"
           ]
         },
         {
@@ -777,14 +1275,21 @@
                 "bold": true
               }
             ],
-            "Scan: over about 500 mL, empty once"
+            "A spinal, opioids and pelvic surgery stop the bladder emptying",
+            "Scan it. If it holds over about 500 mL, empty it once with a catheter"
           ]
         },
         {
           "id": "r-sore-throat",
           "cells": [
-            "Sore throat",
-            "Usually gone in 2 days; fever, neck pain or air under the skin: think of a tear"
+            [
+              {
+                "text": "Sore throat",
+                "bold": true
+              }
+            ],
+            "The tube or the mask has rubbed the lining",
+            "Explain that it usually goes in 2 days. Fever, neck pain or air under the skin suggest a tear in the throat: call for help"
           ]
         }
       ]
@@ -794,14 +1299,14 @@
       "id": "b-rr-india",
       "content": [
         {
-          "text": "In many smaller Indian hospitals the \"recovery room\" is a corridor with one oximeter, and the most dangerous hour of the day has the fewest eyes. Least standard: "
+          "text": "In many smaller Indian hospitals the \"recovery room\" is a corridor with one oximeter, and the most dangerous hour of the day has the fewest eyes. The least standard to insist on: "
         },
         {
-          "text": "one trained nurse for each unconscious patient, oxygen, suction, saturation and pressure, and a doctor within call",
+          "text": "one trained nurse for each unconscious patient, oxygen, suction, a saturation and a pressure reading, and a doctor within call",
           "bold": true
         },
         {
-          "text": ". If there is no such place, let him wake up in theatre before the next case comes in."
+          "text": ". If there is no such place, let the patient wake up in theatre before the next case comes in."
         }
       ],
       "sources": [
@@ -818,32 +1323,36 @@
       "id": "b-rr-sum",
       "points": [
         {
-          "id": "p-hands-first-then",
-          "text": "Hands first, then words; flush the lines."
+          "id": "p-hands-on-the",
+          "text": "Hands on the patient first, then words. Flush every cannula before leaving theatre."
+        },
+        {
+          "id": "p-oxygen-hides-slow",
+          "text": "Oxygen hides slow breathing: count the breaths."
         },
         {
           "id": "p-awake-weak-and",
-          "text": "Awake, weak and jerky: relaxant left over. Only a ratio of 0.9 clears him."
+          "text": "Awake, weak and jerky means relaxant left over. Only a measured ratio of 0.9 clears the patient."
         },
         {
-          "id": "p-after-naloxone-he",
-          "text": "After naloxone he stays with you."
+          "id": "p-after-naloxone-the",
+          "text": "After naloxone the patient stays with you, because the opioid outlasts it."
         },
         {
-          "id": "p-swollen-neck-open",
-          "text": "Swollen neck: open it at the bed."
+          "id": "p-a-swollen-neck",
+          "text": "A swollen neck after thyroid surgery: open it at the bed, before the tube."
         },
         {
           "id": "p-fast-pulse-and",
-          "text": "Fast pulse and cold hands: bleeding, whatever the drain says."
+          "text": "Fast pulse and cold hands are bleeding, whatever the drain and the haemoglobin say."
         },
         {
           "id": "p-not-awake-airway",
           "text": "Not awake: airway, sugar, warmth, ratio, pupils, then CT."
         },
         {
-          "id": "p-leaves-at-9",
-          "text": "Leaves at 9 of 10, comfortable, dry and warm."
+          "id": "p-the-patient-leaves",
+          "text": "The patient leaves with 9 of 10 points, comfortable, dry and warm."
         }
       ]
     }
@@ -851,41 +1360,41 @@
   "questions": [
     {
       "id": "q-rr-dischq",
-      "stem": "A heavy man with sleep apnoea scores 10 of 10. Twenty minutes ago he got naloxone 80 micrograms for a rate of 6 after morphine. The ward is asking for him. What do you do?",
+      "stem": "A heavy man with sleep apnoea scores 10 of 10 on the Aldrete score. Twenty minutes ago he was given naloxone 80 micrograms, because he was breathing only 6 times a minute after morphine. The ward is asking for him. What do you do?",
       "options": [
         {
           "key": "A",
-          "text": "Send him: 10 of 10"
+          "text": "Send him: he has 10 of 10"
         },
         {
           "key": "B",
-          "text": "Keep him: naloxone lasts 30 to 90 minutes and morphine longer"
+          "text": "Keep him: naloxone lasts 30 to 90 minutes and morphine lasts longer"
         },
         {
           "key": "C",
-          "text": "Another 400 micrograms, then the ward"
+          "text": "Give another 400 micrograms of naloxone and send him"
         },
         {
           "key": "D",
-          "text": "Send him with a face mask at 10 L"
+          "text": "Send him with oxygen by face mask at 10 L a minute"
         }
       ],
       "correct": "B",
       "explanation": {
         "whyYourPickFeltRight": {
           "A": "The score is full.",
-          "C": "It covers the journey.",
-          "D": "Oxygen makes it safe."
+          "C": "It should cover the journey.",
+          "D": "Oxygen seems to make it safe."
         },
-        "whyRight": "Watch for at least another 1 to 2 hours, and then choose a bed with oximetry and his CPAP.",
+        "whyRight": "Naloxone (the drug that blocks opioids) leaves the body before the morphine does. Watch him for at least another 1 to 2 hours, and then choose a bed with continuous oximetry and his own CPAP machine.",
         "memoryCues": [
           "Naloxone goes first, morphine stays."
         ],
         "allOptions": {
-          "A": "It was taken while naloxone still worked.",
+          "A": "It was taken while naloxone was still working.",
           "B": "Correct: he may stop breathing again on the ward.",
           "C": "It takes away all pain relief and wears off just the same.",
-          "D": "Oxygen hides slow breathing until late."
+          "D": "Oxygen hides slow breathing until very late."
         },
         "references": [
           {
@@ -898,46 +1407,47 @@
         "discharge"
       ],
       "teaches": [
-        "b-rr-aldrete"
+        "b-rr-aldrete",
+        "b-rr-out"
       ]
     },
     {
       "id": "q-rr-hypq",
-      "stem": "Ten minutes after a gall bladder operation a woman is awake, anxious, jerks her arms, breathes shallow and fast: saturation 89% on 6 L. She got rocuronium and neostigmine. What fits?",
+      "stem": "Ten minutes after a gall bladder operation a woman is awake and anxious. Her arms jerk when she moves them, and her breaths are shallow and fast. Saturation is 89% on 6 L of oxygen. She was given rocuronium, and neostigmine at the end. What fits best?",
       "options": [
         {
           "key": "A",
-          "text": "Fear: midazolam 2 mg"
+          "text": "Fear: give midazolam 2 mg"
         },
         {
           "key": "B",
-          "text": "Opioid: naloxone"
+          "text": "Opioid: give naloxone"
         },
         {
           "key": "C",
-          "text": "Lung clot: heparin"
+          "text": "A clot in the lung: give heparin"
         },
         {
           "key": "D",
-          "text": "Relaxant left over: help her breathe, measure the ratio, sugammadex"
+          "text": "Relaxant left over: help her breathe, measure the ratio and give sugammadex"
         }
       ],
       "correct": "D",
       "explanation": {
         "whyYourPickFeltRight": {
           "A": "She looks anxious.",
-          "B": "She breathes badly.",
-          "C": "Low oxygen after surgery."
+          "B": "She is breathing badly.",
+          "C": "Low oxygen after surgery raises the thought."
         },
-        "whyRight": "Many can lift the head for 5 seconds at a ratio of 0.6: only a number clears her. More neostigmine on top of a full dose adds little.",
+        "whyRight": "Many can lift the head for 5 seconds at a ratio of 0.6, so only a measured number clears her. More neostigmine on top of a full dose adds little. Sugammadex works here because the relaxant was rocuronium.",
         "memoryCues": [
           "Fish out of water: relaxant."
         ],
         "allOptions": {
           "A": "It would take away her last strength.",
-          "B": "Opioid makes breath slow, and the patient calm.",
-          "C": "It is far less likely at ten minutes, and does not make her jerk.",
-          "D": "Correct: awake, weak, jerky and frightened is the picture."
+          "B": "Opioid makes breathing slow and the patient calm.",
+          "C": "It is far less likely at ten minutes, and it does not make her jerk.",
+          "D": "Correct: awake, weak, jerky and frightened is the typical picture."
         },
         "references": [
           {
@@ -951,12 +1461,12 @@
       ],
       "teaches": [
         "b-rr-hypo",
-        "b-rr-flush"
+        "b-rr-weak"
       ]
     },
     {
       "id": "q-rr-neckq",
-      "stem": "Two hours after removal of the thyroid a woman sits bolt upright. The neck is tense, her voice is hoarse and she makes a noise breathing in. Saturation 96% on oxygen. The surgeon is 15 minutes away. What now?",
+      "stem": "Two hours after removal of the thyroid a woman sits bolt upright. Her neck is tense, her voice is hoarse and she makes a noise breathing in. Saturation is 96% on oxygen. The surgeon is 15 minutes away. What do you do now?",
       "options": [
         {
           "key": "A",
@@ -968,29 +1478,29 @@
         },
         {
           "key": "C",
-          "text": "Open the wound here down to the trachea, then intubate with a videolaryngoscope and a small tube"
+          "text": "Open the wound here, down to the trachea, then intubate with a videolaryngoscope and a small tube"
         },
         {
           "key": "D",
-          "text": "Induce now with propofol and rocuronium"
+          "text": "Give propofol and rocuronium now, and intubate"
         }
       ],
       "correct": "C",
       "explanation": {
         "whyYourPickFeltRight": {
-          "A": "It shows the clot.",
+          "A": "It would show the clot.",
           "B": "Both help swelling of the cords.",
-          "D": "She needs a tube."
+          "D": "She does need a tube."
         },
-        "whyRight": "Anyone trained may open it: do not wait for the surgeon. 96% is no comfort on oxygen.",
+        "whyRight": "Anyone trained may open the wound: do not wait for the surgeon. A saturation of 96% on oxygen is no comfort, because it falls last.",
         "memoryCues": [
           "Tight neck: open it."
         ],
         "allOptions": {
           "A": "Lying flat in the scanner can kill her.",
-          "B": "The cause is a clot under pressure, and noise is a late sign.",
+          "B": "The cause is a clot under pressure, and noisy breathing is already a late sign.",
           "C": "Correct: letting the pressure out lets the veins of the larynx drain.",
-          "D": "The swollen larynx may not be passable; open the neck first."
+          "D": "The swollen larynx may be impossible to pass. Open the neck first."
         },
         "references": [
           {
@@ -1008,40 +1518,40 @@
     },
     {
       "id": "q-rr-bleedq",
-      "stem": "Forty minutes after a hysterectomy: pulse 124, pressure 98/70, hands cold, pain in the shoulder tip, drain empty. Haemoglobin is 11.2. What do you think?",
+      "stem": "Forty minutes after a hysterectomy a woman has a pulse of 124, a pressure of 98/70 and cold hands. She has pain at the tip of the shoulder. The drain is empty and haemoglobin is 11.2 g/dL. What do you think?",
       "options": [
         {
           "key": "A",
-          "text": "Bleeding in the belly: call the surgeon, ultrasound, cross-match, theatre warned"
+          "text": "She is bleeding into the belly: call the surgeon, do an ultrasound, cross-match blood and warn theatre"
         },
         {
           "key": "B",
-          "text": "Pain: more morphine"
+          "text": "She is in pain: give more morphine"
         },
         {
           "key": "C",
-          "text": "All well: haemoglobin is good"
+          "text": "All is well, because the haemoglobin is good"
         },
         {
           "key": "D",
-          "text": "Spinal still working"
+          "text": "The spinal is still working"
         }
       ],
       "correct": "A",
       "explanation": {
         "whyYourPickFeltRight": {
-          "B": "Pain speeds the pulse.",
+          "B": "Pain does speed the pulse.",
           "C": "11.2 is near normal.",
-          "D": "Pressure is low."
+          "D": "The pressure is low."
         },
-        "whyRight": "The gap between 98 and 70 is only 28: small stroke volume. After laparoscopy gas can hurt the shoulder too, but it does not make cold hands.",
+        "whyRight": "The gap between 98 and 70 is only 28 mmHg, which means little blood with each beat. After laparoscopy, gas can also hurt the shoulder, but gas does not make cold hands.",
         "memoryCues": [
           "Empty drain is no comfort."
         ],
         "allOptions": {
-          "A": "Correct: blood under the diaphragm hurts in the shoulder; drains clot.",
-          "B": "Cold hands do not come from the wound.",
-          "C": "It has not fallen yet, for no fluid has thinned it.",
+          "A": "Correct: blood under the diaphragm hurts in the shoulder, and drains block with clot.",
+          "B": "Pain from the wound does not make the hands cold.",
+          "C": "It has not fallen yet, because no fluid has thinned the blood.",
           "D": "Then the hands would be warm."
         },
         "references": [
@@ -1055,12 +1565,13 @@
         "bleeding"
       ],
       "teaches": [
-        "b-rr-bp"
+        "b-rr-bp",
+        "b-rr-hb"
       ]
     },
     {
       "id": "q-rr-wakeq",
-      "stem": "A man of 63 with diabetes does not wake 40 minutes after a hernia repair. Breath, pressure and saturation are good, ratio 0.98. What is the next test?",
+      "stem": "A man of 63 with diabetes does not wake 40 minutes after a hernia repair. Breathing, pressure and saturation are good, and the train-of-four ratio is 0.98. What is the next test?",
       "options": [
         {
           "key": "A",
@@ -1072,7 +1583,7 @@
         },
         {
           "key": "C",
-          "text": "Sugar by finger prick"
+          "text": "Blood sugar by finger prick"
         },
         {
           "key": "D",
@@ -1084,17 +1595,17 @@
         "whyYourPickFeltRight": {
           "A": "A stroke is possible.",
           "B": "Opioid is a common cause.",
-          "D": "Old people wake slowly."
+          "D": "Old people do wake slowly."
         },
-        "whyRight": "Next: pupils, gas with sodium, arms and legs on both sides.",
+        "whyRight": "If the sugar is normal, look at the pupils, take a blood gas with sodium, and test the arms and legs on both sides.",
         "memoryCues": [
           "Sleepy: sugar first."
         ],
         "allOptions": {
-          "A": "It comes when the quick tests are normal.",
-          "B": "Breath is normal; sugar first.",
+          "A": "It comes when the quick bedside tests are normal.",
+          "B": "His breathing is normal. Check the sugar first.",
           "C": "Correct: it takes ten seconds, and low sugar destroys the brain.",
-          "D": "You may lose brain during it."
+          "D": "The brain may be damaged during that hour."
         },
         "references": [
           {
@@ -1112,7 +1623,7 @@
     },
     {
       "id": "q-rr-agitq",
-      "stem": "An old man after hip surgery under spinal shouts, pulls at his lines and tries to climb out. Saturation 97%, sugar 118, pressure 186/96. He keeps grabbing his lower belly. What now?",
+      "stem": "An old man after hip surgery under spinal shouts, pulls at his lines and tries to climb out of bed. Saturation is 97%, sugar 118 mg/dL and pressure 186/96. He keeps grabbing his lower belly. What now?",
       "options": [
         {
           "key": "A",
@@ -1138,13 +1649,13 @@
           "B": "He may hurt himself.",
           "C": "186 looks dangerous."
         },
-        "whyRight": "Pain comes next. Bring his glasses, hearing aid and a relative to the bed.",
+        "whyRight": "Look for pain next. Bring his glasses, his hearing aid and a relative to the bed: an old patient who can see and hear is less frightened.",
         "memoryCues": [
           "Restless: oxygen, pain, bladder."
         ],
         "allOptions": {
-          "A": "It treats the noise and leaves the cause; the dose is far too big for an old man.",
-          "B": "It feeds delirium and may stop his breath.",
+          "A": "It treats the noise and leaves the cause, and the dose is far too big for an old man.",
+          "B": "It feeds delirium and may stop his breathing.",
           "C": "The pressure is a sign, not the disease.",
           "D": "Correct: a spinal numbs the bladder, and a litre of urine explains it all."
         },
@@ -1168,14 +1679,14 @@
     {
       "id": "c-what-must-be",
       "front": "What must be said about the airway at handover?",
-      "back": "Easy or hard, how it was done, and the ratio.",
+      "back": "Whether it was easy or hard, how it was done, and the train-of-four ratio at the end.",
       "sourceBlockId": "b-rr-hand",
       "kind": "manual"
     },
     {
       "id": "c-why-flush-the",
       "front": "Why flush the cannula?",
-      "back": "Relaxant or opioid may wait in the dead space.",
+      "back": "Relaxant or opioid may wait in its dead space and be pushed in later on the ward.",
       "sourceBlockId": "b-rr-flush",
       "kind": "manual"
     },
@@ -1196,7 +1707,7 @@
     {
       "id": "c-awake-weak-jerky",
       "front": "Awake, weak, jerky after surgery?",
-      "back": "Relaxant left over.",
+      "back": "Muscle relaxant left over: measure the train-of-four ratio.",
       "sourceBlockId": "b-rr-hypo",
       "kind": "manual"
     },
@@ -1210,7 +1721,7 @@
     {
       "id": "c-pink-froth-after",
       "front": "Pink froth after biting the tube?",
-      "back": "Lung water from a blocked airway: CPAP.",
+      "back": "Pulmonary oedema from a blocked airway: CPAP and oxygen.",
       "sourceBlockId": "b-rr-npo",
       "kind": "manual"
     },
@@ -1224,7 +1735,7 @@
     {
       "id": "c-what-is-mins",
       "front": "What is MINS, and how common?",
-      "back": "Heart injury after surgery, mostly silent, about 1 in 6.",
+      "back": "Myocardial injury after non-cardiac surgery: mostly silent, about 1 in 6.",
       "sourceBlockId": "b-rr-heart",
       "kind": "manual"
     },
@@ -1238,21 +1749,21 @@
     {
       "id": "c-first-quick-test",
       "front": "First quick test when he does not wake?",
-      "back": "Blood sugar.",
+      "back": "Blood sugar, once airway, breathing and pulse are in order.",
       "sourceBlockId": "b-rr-slow",
       "kind": "manual"
     },
     {
       "id": "c-drug-that-stops",
       "front": "Drug that stops shivering?",
-      "back": "Pethidine 12.5 to 25 mg.",
+      "back": "Pethidine 12.5 to 25 mg, after warming.",
       "sourceBlockId": "b-rr-small",
       "kind": "manual"
     },
     {
       "id": "c-how-do-you",
       "front": "How do you choose the next drug for vomiting?",
-      "back": "From another group.",
+      "back": "From another group than the one already given.",
       "sourceBlockId": "b-rr-small",
       "kind": "manual"
     }

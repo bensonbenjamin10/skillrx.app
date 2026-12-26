@@ -6,23 +6,23 @@
     "title": "Preventing aspiration and vomiting: the adjunct drugs",
     "chapter": 17,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 21
+        "minutes": 31
       },
       {
         "segment": "practice",
-        "minutes": 18
+        "minutes": 26
       },
       {
         "segment": "pg",
-        "minutes": 20
+        "minutes": 29
       },
       {
         "segment": "mbbs",
-        "minutes": 13
+        "minutes": 20
       }
     ],
     "aliases": [
@@ -53,8 +53,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T02:40:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:25:00+05:30"
   },
   "warmup": [
     "q-aj-riskq",
@@ -70,17 +69,26 @@
     },
     {
       "type": "text",
+      "id": "b-aj-start",
+      "content": "This note is about two problems of the same organ: stomach contents that come up while the patient sleeps, and vomiting when the patient wakes. You will meet the second one every day. After reading you should be able to choose the few patients who need a drug for the stomach, score the risk of vomiting before you start, give the right two or three drugs, and know what to do when vomiting comes anyway."
+    },
+    {
+      "type": "text",
       "id": "b-aj-aspwhy",
       "content": [
         {
-          "text": "Aspiration is rare in planned surgery and common enough in emergencies to plan for. Harm rises with "
+          "text": "Aspiration",
+          "bold": true
+        },
+        {
+          "text": " (stomach contents in the lungs) is rare in planned surgery and common enough in emergencies to plan for. Acid burns the lung, and solid pieces block it. Harm rises with "
         },
         {
           "text": "volume and acidity",
           "bold": true
         },
         {
-          "text": ", and with solid matter. Drugs can raise the pH or help the stomach empty. No trial shows that they save lives. None of them makes a full stomach empty, and none replaces "
+          "text": ", and with solid matter. So a drug can help in two ways: raise the pH, or help the stomach to empty. No trial shows that they save lives. None of them makes a full stomach empty, and none replaces "
         },
         {
           "text": "fasting, a cuffed tube and a plan",
@@ -90,6 +98,37 @@
           "text": ". The old danger line of 25 mL of gastric juice with a pH under 2.5 is a rough marker, not a proven cut-off."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-aj-aspct",
+      "kind": "scan",
+      "asset": {
+        "sha256": "5f87384dcc827d02af22475ebfd8b1d0f703996969af0c38d785a5410d8263a0",
+        "width": 709,
+        "height": 707
+      },
+      "alt": "Four CT slices of the chest and upper abdomen, marked A to D. White patches lie in the right lung in A and B and at the back of both lung bases in C. In D the stomach is wide and holds air above fluid.",
+      "caption": [
+        {
+          "text": "What these drugs try to prevent. "
+        },
+        {
+          "text": "White patches show where the fluid ran",
+          "bold": true
+        },
+        {
+          "text": ", mostly the right lung and the lung at the back. Slice D shows a stomach still full of fluid, although this patient had fasted for a long time: the clock is not proof."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "CT: aspiration pneumonitis with a full stomach",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13437945/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Clin Case Rep 2026;14(8):e73296, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "text",
@@ -108,47 +147,103 @@
       "items": [
         {
           "id": "i-not-fasted-or",
-          "text": "Not fasted, or an emergency with pain, injury or opioids on board: the stomach stops emptying"
+          "text": [
+            {
+              "text": "Not fasted, or an emergency",
+              "bold": true
+            },
+            {
+              "text": " with pain, injury or opioids: the stomach stops emptying at that moment, so food from hours before is still there"
+            }
+          ]
         },
         {
           "id": "i-bowel-obstruction-or",
-          "text": "Bowel obstruction, or gastric outlet block"
+          "text": [
+            {
+              "text": "Bowel obstruction",
+              "bold": true
+            },
+            {
+              "text": ", or a blocked outlet of the stomach: fluid collects above the block"
+            }
+          ]
         },
         {
           "id": "i-late-pregnancy-and",
-          "text": "Late pregnancy and labour"
+          "text": [
+            {
+              "text": "Late pregnancy and labour",
+              "bold": true
+            },
+            {
+              "text": ": the womb pushes the stomach up, and hormones relax the valve above it"
+            }
+          ]
         },
         {
           "id": "i-severe-reflux-hiatus",
-          "text": "Severe reflux, hiatus hernia, earlier oesophageal surgery"
+          "text": [
+            {
+              "text": "Severe reflux, hiatus hernia, earlier surgery on the oesophagus",
+              "bold": true
+            },
+            {
+              "text": ": the valve does not hold"
+            }
+          ]
         },
         {
-          "id": "i-slow-stomach-long",
-          "text": "Slow stomach: long-standing diabetes, GLP-1 agonists, kidney failure"
+          "id": "i-a-slow-stomach",
+          "text": [
+            {
+              "text": "A slow stomach",
+              "bold": true
+            },
+            {
+              "text": ": long-standing diabetes, GLP-1 agonists (injections for sugar and weight), kidney failure"
+            }
+          ]
         },
         {
-          "id": "i-drowsy-or-weak",
-          "text": "Drowsy or weak-throated patients who cannot guard the airway"
+          "id": "i-drowsy-patients-or",
+          "text": [
+            {
+              "text": "Drowsy patients, or those with a weak throat",
+              "bold": true
+            },
+            {
+              "text": ": they cannot guard the airway themselves"
+            }
+          ]
         }
       ]
     },
     {
       "type": "table",
       "id": "b-aj-aspdrugs",
-      "caption": "What each drug does",
+      "caption": "What each drug does. The key column is the fourth: only citrate acts on acid that is already there",
       "rowHeaders": true,
       "columns": [
         "Drug",
         "Dose",
         "Works in",
-        "Acid already there?",
-        "Volume"
+        "Acid already in the stomach",
+        "Volume in the stomach"
       ],
       "rows": [
         {
-          "id": "r-sodium-citrate",
+          "id": "r-sodium-citrate-an",
           "cells": [
-            "Sodium citrate",
+            [
+              {
+                "text": "Sodium citrate",
+                "bold": true
+              },
+              {
+                "text": " (an antacid drink)"
+              }
+            ],
             "30 mL of 0.3 M by mouth",
             "Minutes",
             [
@@ -157,37 +252,61 @@
                 "bold": true
               }
             ],
-            "Goes up"
+            "Goes up a little"
           ]
         },
         {
           "id": "r-famotidine-h2-blocker",
           "cells": [
-            "Famotidine (H2 blocker)",
+            [
+              {
+                "text": "Famotidine",
+                "bold": true
+              },
+              {
+                "text": " (H2 blocker: blocks the histamine signal to make acid)"
+              }
+            ],
             "20 mg IV",
             "Full effect by 30 min (IV); 1 to 3 h by mouth",
             "No change",
-            "Less new"
+            "Less new juice is made"
           ]
         },
         {
-          "id": "r-pantoprazole-ppi",
+          "id": "r-pantoprazole-proton-pump",
           "cells": [
-            "Pantoprazole (PPI)",
+            [
+              {
+                "text": "Pantoprazole",
+                "bold": true
+              },
+              {
+                "text": " (proton pump inhibitor, PPI: stops the acid pump)"
+              }
+            ],
             "40 mg IV",
             "Begins in 15 to 30 min; allow longer",
             "No change",
-            "Less new"
+            "Less new juice is made"
           ]
         },
         {
-          "id": "r-metoclopramide",
+          "id": "r-metoclopramide-prokinetic-makes",
           "cells": [
-            "Metoclopramide",
+            [
+              {
+                "text": "Metoclopramide",
+                "bold": true
+              },
+              {
+                "text": " (prokinetic: makes the stomach squeeze)"
+              }
+            ],
             "10 mg IV over 1 to 2 min",
             "1 to 3 min",
             "No change",
-            "Empties"
+            "Moves on into the bowel"
           ]
         }
       ]
@@ -204,7 +323,7 @@
           "bold": true
         },
         {
-          "text": ". Give them to patients at real risk: late pregnancy, severe reflux, slow stomach, emergency surgery. Ranitidine was withdrawn in the US and Europe after an impurity (NDMA) was found in it."
+          "text": ". Give them to patients at real risk: late pregnancy, severe reflux, a slow stomach, emergency surgery. If there is time, give an H2 blocker or PPI early, so that less acid is made, and citrate just before induction for the acid that is left. Ranitidine was withdrawn in the US and Europe after an impurity (NDMA) was found in it."
         }
       ]
     },
@@ -212,7 +331,7 @@
       "type": "trap",
       "id": "b-aj-metoblock",
       "title": "Metoclopramide in a blocked bowel",
-      "content": "It pushes against the block and can cause pain or rupture. Leave it out too in Parkinson's disease, phaeochromocytoma, epilepsy and anyone who has had a dystonic reaction. Pushed fast it brings cramps and sudden panic."
+      "content": "Metoclopramide makes the bowel squeeze. Against a block this can cause pain or rupture. Leave it out too in Parkinson's disease, phaeochromocytoma (a tumour that releases adrenaline), epilepsy and anyone who has had a dystonic reaction (sudden twisting spasm of neck, eyes or jaw). Pushed fast it brings cramps and sudden panic."
     },
     {
       "type": "question",
@@ -279,7 +398,15 @@
     {
       "type": "text",
       "id": "b-aj-ponvwhy",
-      "content": "About one in three patients feel sick after a general anaesthetic without prevention, and up to four in five of those at high risk. Patients fear it as much as pain. It delays discharge, strains wounds and raises pressure in the eye and skull."
+      "content": [
+        {
+          "text": "PONV",
+          "bold": true
+        },
+        {
+          "text": " means postoperative nausea and vomiting. About one in three patients feel sick after a general anaesthetic without prevention, and up to four in five of those at high risk. Patients fear it as much as pain. It delays discharge, strains wounds, raises pressure in the eye and skull, and in a drowsy patient it can end in the lungs."
+        }
+      ]
     },
     {
       "type": "text",
@@ -290,46 +417,120 @@
           "bold": true
         },
         {
-          "text": " The vomiting centre in the brainstem listens to four inputs: the "
+          "text": " The "
         },
         {
-          "text": "chemoreceptor trigger zone",
+          "text": "vomiting centre",
           "bold": true
         },
         {
-          "text": ", outside the blood-brain barrier, which tastes drugs in the blood (dopamine, 5-HT3, NK1, opioid receptors); the "
+          "text": " in the brainstem listens to four inputs. Each uses its own chemical messengers, and each drug blocks one or two of them."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-aj-pathb",
+      "caption": "Four inputs to the vomiting centre, and what blocks them",
+      "rowHeaders": true,
+      "columns": [
+        "Input",
+        "What sets it off",
+        "Receptors",
+        "Drugs that block it"
+      ],
+      "rows": [
+        {
+          "id": "r-chemoreceptor-trigger-zone",
+          "cells": [
+            [
+              {
+                "text": "Chemoreceptor trigger zone",
+                "bold": true
+              },
+              {
+                "text": ": a spot in the brainstem outside the blood-brain barrier, so it tastes the blood"
+              }
+            ],
+            "Opioids, vapours, toxins",
+            "Dopamine, 5-HT3 (serotonin), NK1 (substance P), opioid",
+            "Droperidol, metoclopramide, ondansetron, aprepitant"
+          ]
         },
         {
-          "text": "gut",
+          "id": "r-gut-through-the",
+          "cells": [
+            [
+              {
+                "text": "Gut",
+                "bold": true
+              },
+              {
+                "text": ", through the vagus nerve"
+              }
+            ],
+            "Surgery on the bowel, gas, blood in the stomach",
+            "5-HT3",
+            "Ondansetron"
+          ]
+        },
+        {
+          "id": "r-inner-ear",
+          "cells": [
+            [
+              {
+                "text": "Inner ear",
+                "bold": true
+              }
+            ],
+            "Movement on the trolley, ear surgery",
+            "Histamine H1, muscarinic",
+            "Promethazine, hyoscine"
+          ]
+        },
+        {
+          "id": "r-higher-centres-of",
+          "cells": [
+            [
+              {
+                "text": "Higher centres",
+                "bold": true
+              },
+              {
+                "text": " of the brain"
+              }
+            ],
+            "Fear, smell, pain",
+            "Several",
+            "Calm, pain relief"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-aj-add",
+      "content": [
+        {
+          "text": "Because each antiemetic closes only one or two of these doors, "
+        },
+        {
+          "text": "drugs from different classes add up, and a second dose of the same class adds almost nothing",
           "bold": true
         },
         {
-          "text": ", through the vagus (5-HT3); the "
-        },
-        {
-          "text": "inner ear",
-          "bold": true
-        },
-        {
-          "text": " (histamine H1, muscarinic), which is why movement on the trolley sets it off; and "
-        },
-        {
-          "text": "higher centres",
-          "bold": true
-        },
-        {
-          "text": " (fear, smell, pain). Each antiemetic blocks only one or two of these, so drugs from different classes add up."
+          "text": ". This one idea explains every rule that follows."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-aj-apfel",
-      "caption": "**Apfel score**: one point each",
+      "caption": "**Apfel score** (one point for each item in the list below): how likely is it?",
       "rowHeaders": true,
       "columns": [
         "Points",
-        "Risk of vomiting or nausea in 24 h"
+        "Risk of nausea or vomiting in 24 hours"
       ],
       "rows": [
         {
@@ -404,7 +605,15 @@
         },
         {
           "id": "i-history-of-vomiting",
-          "text": "History of vomiting after surgery, or of motion sickness"
+          "text": [
+            {
+              "text": "History",
+              "bold": true
+            },
+            {
+              "text": " of vomiting after surgery, or of motion sickness"
+            }
+          ]
         },
         {
           "id": "i-opioids-after-the",
@@ -421,9 +630,53 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-aj-apfelhow-lead",
+      "content": [
+        {
+          "text": "How to use it, with one patient:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-aj-apfelhow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-a-woman-of",
+          "text": "A woman of 32 who does not smoke is listed for laparoscopy. She was once sick after an operation. That is already three points"
+        },
+        {
+          "id": "i-will-she-need",
+          "text": "Will she need morphine or tramadol tomorrow? If yes, four points: about 80%, so four in five such women will be sick if you do nothing"
+        },
+        {
+          "id": "i-you-cannot-change",
+          "text": [
+            {
+              "text": "You cannot change the first three points. You "
+            },
+            {
+              "text": "can",
+              "bold": true
+            },
+            {
+              "text": " change the fourth: plan paracetamol, an NSAID and local anaesthetic in the wound"
+            }
+          ]
+        },
+        {
+          "id": "i-write-the-score",
+          "text": "Write the score on the chart, so that recovery knows what to expect"
+        }
+      ]
+    },
+    {
       "type": "pearl",
       "id": "b-aj-more",
-      "content": "Also count age under 50, laparoscopic, bariatric, gynaecological and gall bladder surgery, long operations, volatile agents and nitrous oxide."
+      "content": "The score leaves out some risks. Also count age under 50, laparoscopic, bariatric, gynaecological and gall bladder surgery, long operations, volatile agents and nitrous oxide."
     },
     {
       "type": "table",
@@ -523,7 +776,7 @@
           "bold": true
         },
         {
-          "text": ". With 0, 1, 2, 3 or 4 points, about 9, 10, 30, 55 or 70% vomit. Tonsil surgery adds risk too."
+          "text": ". (POVOC stands for postoperative vomiting in children. Small children cannot tell you about nausea, so only vomiting is counted.) With 0, 1, 2, 3 or 4 points, about 9, 10, 30, 55 or 70% vomit. Tonsil surgery adds risk too."
         }
       ]
     },
@@ -556,23 +809,76 @@
       "items": [
         {
           "id": "i-regional-anaesthesia-when",
-          "text": "Regional anaesthesia when it fits"
+          "text": [
+            {
+              "text": "Regional anaesthesia",
+              "bold": true
+            },
+            {
+              "text": " when it fits: no vapour, and little opioid"
+            }
+          ]
         },
         {
           "id": "i-propofol-infusion-in",
-          "text": "Propofol infusion in place of a volatile agent; no nitrous oxide in long cases"
+          "text": [
+            {
+              "text": "Propofol infusion",
+              "bold": true
+            },
+            {
+              "text": " in place of a volatile agent (a vapour). Vapours are the main cause of early vomiting, and propofol itself prevents it. Leave out nitrous oxide in long cases"
+            }
+          ]
         },
         {
           "id": "i-less-opioid-paracetamol",
-          "text": "Less opioid: paracetamol, NSAID, blocks"
+          "text": [
+            {
+              "text": "Less opioid",
+              "bold": true
+            },
+            {
+              "text": ": paracetamol, an NSAID, nerve blocks"
+            }
+          ]
         },
         {
           "id": "i-sugammadex-where-you",
-          "text": "Sugammadex where you can, rather than a large dose of neostigmine"
+          "text": [
+            {
+              "text": "Sugammadex",
+              "bold": true
+            },
+            {
+              "text": " where you can, rather than a large dose of neostigmine"
+            }
+          ]
         },
         {
-          "id": "i-enough-fluid-no",
-          "text": "Enough fluid; no long thirst before surgery"
+          "id": "i-enough-fluid-and",
+          "text": [
+            {
+              "text": "Enough fluid",
+              "bold": true
+            },
+            {
+              "text": ", and no long thirst before surgery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aj-when",
+      "content": [
+        {
+          "text": "Timing follows the drug.",
+          "bold": true
+        },
+        {
+          "text": " Dexamethasone works slowly and lasts a day, so it goes in early, just after induction. Ondansetron works fast and wears off in hours, so it goes in near the end. Aprepitant is a tablet and must be swallowed before the patient comes to theatre."
         }
       ]
     },
@@ -594,7 +900,7 @@
             "Steroid",
             "Dexamethasone 4 to 8 mg IV",
             "After induction",
-            "Sugar for a day; itching in the perineum if pushed awake"
+            "Raised sugar for a day. Pushed fast into an awake patient it causes sudden itching or burning in the perineum"
           ]
         },
         {
@@ -603,7 +909,7 @@
             "5-HT3 blocker",
             "Ondansetron 4 mg IV",
             "End of surgery",
-            "Headache, constipation, long QT"
+            "Headache, constipation, a long QT interval on the ECG (a risk of dangerous rhythm)"
           ]
         },
         {
@@ -620,8 +926,8 @@
           "cells": [
             "Dopamine blocker",
             "Droperidol 0.625 mg IV",
-            "End",
-            "Long QT; not in Parkinson's"
+            "End of surgery",
+            "Long QT: the US label asks for an ECG first. Not in Parkinson's disease"
           ]
         },
         {
@@ -651,7 +957,7 @@
       "nodes": [
         {
           "id": "n-c",
-          "text": "Count the risk factors",
+          "text": "Count the adult risk factors: sex, smoking, history, opioid, then age and type of surgery",
           "branches": [
             {
               "label": "None",
@@ -666,6 +972,26 @@
               "outcome": "Three or four measures, propofol infusion among them"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-aj-oneday",
+      "content": [
+        {
+          "text": "What this looks like on one list.",
+          "bold": true
+        },
+        {
+          "text": " A man of 60 who smokes has a hernia repair with local anaesthetic in the wound: no risk factor, so one cheap drug, dexamethasone, is enough. A woman of 60 who does not smoke has a breast operation: two factors, so dexamethasone after induction and ondansetron before the end. Her sister, who was sick for a day after her last operation and will need opioid tablets, has four: run propofol instead of the vapour, give both drugs, and add a third class such as droperidol if the QT is normal. The plan is made "
+        },
+        {
+          "text": "before induction",
+          "bold": true
+        },
+        {
+          "text": ", because the choice between propofol and a vapour comes first."
         }
       ]
     },
@@ -738,7 +1064,18 @@
     {
       "type": "pearl",
       "id": "b-aj-qt",
-      "content": "Long QT, low potassium or magnesium: avoid stacking ondansetron, droperidol and haloperidol. Dexamethasone, propofol and an NK1 blocker do not lengthen QT."
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "QT interval",
+          "bold": true
+        },
+        {
+          "text": " on the ECG shows how long the heart takes to recharge. When it is long, a fatal rhythm can start. If the QT is long, or potassium or magnesium is low, avoid stacking ondansetron, droperidol and haloperidol. Dexamethasone, propofol and an NK1 blocker do not lengthen QT."
+        }
+      ]
     },
     {
       "type": "question",
@@ -761,7 +1098,14 @@
           "bold": true
         },
         {
-          "text": " Metoclopramide, droperidol and haloperidol block dopamine: restlessness, stiff neck and rolled-up eyes, worst in the young. Treat with an anticholinergic, such as promethazine or diphenhydramine. Ondansetron with other serotonin drugs (tramadol, SSRIs, linezolid) can add to "
+          "text": " Metoclopramide, droperidol and haloperidol block dopamine: restlessness, stiff neck and rolled-up eyes ("
+        },
+        {
+          "text": "acute dystonia",
+          "bold": true
+        },
+        {
+          "text": "), worst in the young. It frightens everyone and looks like a seizure, but the patient is awake. Treat with an anticholinergic, such as promethazine or diphenhydramine. Ondansetron with other serotonin drugs (tramadol, SSRIs, linezolid) can add to "
         },
         {
           "text": "serotonin syndrome",
@@ -779,24 +1123,86 @@
     },
     {
       "type": "text",
+      "id": "b-aj-resclook-lead",
+      "content": [
+        {
+          "text": "The patient vomits in recovery: what to do first:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-aj-resclook",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-protect-the-airway",
+          "text": [
+            {
+              "text": "Protect the airway",
+              "bold": true
+            },
+            {
+              "text": ": turn the patient on the side, head down if drowsy, and suck the mouth clear"
+            }
+          ]
+        },
+        {
+          "id": "i-look-for-a",
+          "text": [
+            {
+              "text": "Look for a cause",
+              "bold": true
+            },
+            {
+              "text": ": low pressure, low oxygen, pain, opioid, a blocked bowel or stomach, blood in the throat. Treating low pressure often stops the nausea"
+            }
+          ]
+        },
+        {
+          "id": "i-read-the-chart",
+          "text": [
+            {
+              "text": "Read the chart",
+              "bold": true
+            },
+            {
+              "text": ": which classes has the patient had, and at what time?"
+            }
+          ]
+        },
+        {
+          "id": "i-give-a-class",
+          "text": [
+            {
+              "text": "Give a class they have not had",
+              "bold": true
+            },
+            {
+              "text": ", and write it down for the ward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-aj-resc",
       "content": [
         {
-          "text": "First look for a cause: low pressure, hypoxia, pain, opioid, blocked bowel, blood in the throat. Then treat with a "
-        },
-        {
-          "text": "class the patient has not had",
+          "text": "Why another class?",
           "bold": true
         },
         {
-          "text": ". Repeating the same class within "
+          "text": " The receptors of the first drug are already blocked. Repeating the same class within "
         },
         {
           "text": "6 hours",
           "bold": true
         },
         {
-          "text": " gives no benefit. After 6 hours, repeat a short-acting drug only if you have nothing else. Do not repeat dexamethasone, aprepitant or palonosetron in recovery. A small dose of propofol, 20 mg, helps for a short time where the patient is watched. Sniffing an alcohol swab is quick and works a little."
+          "text": " gives no benefit. After 6 hours, repeat a short-acting drug only if you have nothing else. Do not repeat dexamethasone, aprepitant or palonosetron in recovery, because one dose lasts a day or longer. A small dose of propofol, 20 mg, helps for a short time where the patient is watched. Sniffing an alcohol swab is quick and works a little."
         }
       ]
     },
@@ -837,7 +1243,7 @@
           "bold": true
         },
         {
-          "text": " treats central anticholinergic syndrome."
+          "text": " treats central anticholinergic syndrome (confusion, dry skin and wide pupils after atropine-like drugs)."
         }
       ],
       "segments": [
@@ -1247,6 +1653,13 @@
       "front": "When is metoclopramide harmful?",
       "back": "Blocked bowel, Parkinson's disease, phaeochromocytoma.",
       "sourceBlockId": "b-aj-metoblock",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-combine-antiemetics",
+      "front": "Why combine antiemetics from different classes?",
+      "back": "Each blocks only one or two inputs to the vomiting centre, so their effects add up.",
+      "sourceBlockId": "b-aj-add",
       "kind": "manual"
     },
     {

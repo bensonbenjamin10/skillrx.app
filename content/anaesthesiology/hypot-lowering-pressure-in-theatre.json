@@ -6,23 +6,23 @@
     "title": "Lowering blood pressure in theatre, on purpose and in crisis",
     "chapter": 15,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 18
+        "minutes": 33
       },
       {
         "segment": "practice",
-        "minutes": 15
+        "minutes": 28
       },
       {
         "segment": "pg",
-        "minutes": 17
+        "minutes": 31
       },
       {
         "segment": "mbbs",
-        "minutes": 13
+        "minutes": 23
       }
     ],
     "aliases": [
@@ -51,8 +51,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T02:20:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:21:57+05:30"
   },
   "warmup": [
     "q-hy-cause",
@@ -64,70 +63,220 @@
       "id": "h-hy-why",
       "level": 1,
       "text": "High pressure under anaesthesia: find the reason",
-      "minutes": 4
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hy-start",
+      "content": "A pressure of 190 flashes on the monitor and someone asks you to bring it down. That is the common case. The rarer one is a surgeon who asks for a low pressure so that the field stays dry. This note teaches both: how to find the reason for a high pressure, which drug fits which patient, how to set up the infusion, and how low you may safely go."
     },
     {
       "type": "text",
       "id": "b-hy-first",
       "content": [
         {
-          "text": "Sudden high pressure in theatre is usually a message, not a disease. Most often the patient is "
+          "text": "Sudden high pressure in theatre is usually a "
+        },
+        {
+          "text": "message, not a disease",
+          "bold": true
+        },
+        {
+          "text": ". Most often the patient is "
         },
         {
           "text": "too light or in pain",
           "bold": true
         },
         {
-          "text": ". Treat the message first; a dilator given to a light patient hides awareness."
+          "text": ": the body answers the knife with noradrenaline, vessels tighten and the heart beats faster. Treat the message first. A drug that opens vessels, given to a light patient, makes the number look good and hides awareness."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hy-harm",
+      "content": [
+        {
+          "text": "Why does it matter?",
+          "bold": true
+        },
+        {
+          "text": " A high pressure makes the heart work harder and use more oxygen, makes wounds and fresh vessel joins bleed, and can burst a weak vessel in the brain or tear the aorta further. A fit patient tolerates 170 for some minutes while you find the cause. A patient with an aneurysm, a recent brain operation, an aortic tear or severe pre-eclampsia does not, and there you treat within minutes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hy-check-lead",
+      "content": [
+        {
+          "text": "The first minute: do this in the same order every time:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hy-check",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-repeat-the-reading",
+          "text": [
+            {
+              "text": "Repeat the reading.",
+              "bold": true
+            },
+            {
+              "text": " Is the cuff the right size and is nobody leaning on it? Is the arterial transducer at the level of the heart? A transducer that has dropped to the floor reads far too high"
+            }
+          ]
+        },
+        {
+          "id": "i-look-at-the",
+          "text": [
+            {
+              "text": "Look at the vapour or the propofol line.",
+              "bold": true
+            },
+            {
+              "text": " Is the vaporiser empty, or the cannula out of the vein?"
+            }
+          ]
+        },
+        {
+          "id": "i-look-at-carbon",
+          "text": [
+            {
+              "text": "Look at carbon dioxide and saturation.",
+              "bold": true
+            },
+            {
+              "text": " Both a high carbon dioxide and a low oxygen drive the pressure up"
+            }
+          ]
+        },
+        {
+          "id": "i-look-over-the",
+          "text": [
+            {
+              "text": "Look over the drape.",
+              "bold": true
+            },
+            {
+              "text": " What did the surgeon just do: a new cut, a clamp, a tourniquet, an adrenaline swab?"
+            }
+          ]
+        },
+        {
+          "id": "i-look-at-the-2",
+          "text": [
+            {
+              "text": "Look at the last syringe.",
+              "bold": true
+            },
+            {
+              "text": " Was it the one you meant to give?"
+            }
+          ]
+        },
+        {
+          "id": "i-deepen-the-anaesthetic",
+          "text": "Deepen the anaesthetic or give an opioid if the patient may be light, then check again after two minutes"
         }
       ]
     },
     {
       "type": "table",
       "id": "b-hy-causes",
-      "caption": "Go through the list",
+      "caption": "The causes, group by group",
       "rowHeaders": true,
       "columns": [
         "Group",
-        "Look for"
+        "What to look for"
       ],
       "rows": [
         {
           "id": "r-anaesthetic",
           "cells": [
             "Anaesthetic",
-            "Light, empty vaporiser, tissued propofol line, laryngoscopy"
+            "Light anaesthesia, an empty vaporiser, propofol running into the tissue, the moment of laryngoscopy"
           ]
         },
         {
           "id": "r-gas-exchange",
           "cells": [
             "Gas exchange",
-            "High carbon dioxide, low oxygen"
+            "High carbon dioxide or low oxygen"
           ]
         },
         {
           "id": "r-surgical",
           "cells": [
             "Surgical",
-            "Tourniquet pain, aortic clamp, touching an adrenal mass, adrenaline absorbed from a pack"
+            "Tourniquet pain, a clamp on the aorta, touching an adrenal mass, adrenaline absorbed from a pack"
           ]
         },
         {
           "id": "r-patient",
           "cells": [
             "Patient",
-            "Missed tablets, full bladder, raised pressure in the skull, pre-eclampsia"
+            "Missed blood pressure tablets, a full bladder, raised pressure in the skull, pre-eclampsia"
           ]
         },
         {
           "id": "r-measurement-and-drug",
           "cells": [
             "Measurement and drug error",
-            "Transducer on the floor, cuff too small, wrong syringe"
+            "Transducer below the heart, a cuff that is too small, the wrong syringe"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-hy-surgefig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "274200d3d338b128ea53e4012b2771cfe034d270bf00fba4d545a38c7971c96f",
+        "width": 750,
+        "height": 422
+      },
+      "alt": "An anaesthetic chart over 290 minutes. The red systolic pressure line runs near 100, then jumps to about 260 at 75 minutes, just after the mark for pneumoperitoneum. Below, rows show phentolamine and nicardipine starting at that moment, and noradrenaline from about 195 minutes.",
+      "caption": [
+        {
+          "text": "A phaeochromocytoma during keyhole surgery. The pressure (red) shoots from about 100 to 260 as gas fills the belly, before the surgeon has even touched the tumour. The chart below shows the answer: small doses of "
+        },
+        {
+          "text": "phentolamine",
+          "bold": true
+        },
+        {
+          "text": ", then a "
+        },
+        {
+          "text": "nicardipine",
+          "bold": true
+        },
+        {
+          "text": " infusion. Later the flow of adrenaline from the tumour drops, and now the patient needs noradrenaline."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Intraoperative pressures and drugs during phaeochromocytoma surgery (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13004649/",
+        "licence": "cc-by-4.0",
+        "credit": "Chart: Cureus 2026;18(2):e103864, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "An anaesthetic chart over 290 minutes. The red systolic pressure line runs near 100, then jumps to about 260 at 75 minutes, just after the mark for pneumoperitoneum. Below, rows show phentolamine and nicardipine starting at that moment, and noradrenaline from about 195 minutes."
+    },
+    {
+      "type": "question",
+      "id": "b-q-hy-cause",
+      "questionId": "q-hy-cause"
     },
     {
       "type": "pearl",
@@ -141,14 +290,29 @@
           "bold": true
         },
         {
-          "text": " pulse in a head injury is the brain asking for blood. Bringing the pressure down can finish the brain. Lower the skull pressure instead."
+          "text": " pulse in a head injury is the brain asking for blood. The swollen brain squeezes its own vessels, and the body raises the pressure to push blood in (the Cushing reflex). Bringing the pressure down can finish the brain. Lower the skull pressure instead."
         }
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-hy-cause",
-      "questionId": "q-hy-cause"
+      "type": "text",
+      "id": "b-hy-wake",
+      "content": [
+        {
+          "text": "High pressure at the end of the case.",
+          "bold": true
+        },
+        {
+          "text": " At waking, the tube, pain, a full bladder and shivering all act together. Give the painkiller before the patient wakes, empty the bladder, and consider "
+        },
+        {
+          "text": "esmolol",
+          "bold": true
+        },
+        {
+          "text": " or a small dose of labetalol for the minutes around taking the tube out. This matters most after surgery on the brain, the neck or the carotid artery, where a surge can cause a bleed."
+        }
+      ]
     },
     {
       "type": "question",
@@ -159,8 +323,31 @@
       "type": "heading",
       "id": "h-hy-drugs",
       "level": 1,
-      "text": "The drugs",
-      "minutes": 6
+      "text": "The drugs and how to give them",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hy-how",
+      "content": [
+        {
+          "text": "Pressure is flow times resistance, so there are two ways to lower it: "
+        },
+        {
+          "text": "open the vessels",
+          "bold": true
+        },
+        {
+          "text": " (nitroglycerine, nitroprusside, nicardipine, clevidipine, hydralazine) or "
+        },
+        {
+          "text": "slow and soften the heart",
+          "bold": true
+        },
+        {
+          "text": " (esmolol), and labetalol does both. In theatre choose a drug that acts within minutes and wears off within minutes, so that a mistake is short."
+        }
+      ]
     },
     {
       "type": "table",
@@ -170,8 +357,8 @@
       "columns": [
         "Drug",
         "Dose IV",
-        "Main action",
-        "Remember"
+        "What it opens or slows",
+        "What to remember"
       ],
       "rows": [
         {
@@ -180,7 +367,7 @@
             "Nitroglycerine",
             "5 micrograms/min, up by 5 every 3 to 5 min; larger steps above 20",
             "Mostly veins",
-            "Helps the ischaemic heart; tolerance after a day; sticks to PVC tubing"
+            "Helps the ischaemic heart. The effect fades after a day. The drug sticks to PVC tubing"
           ]
         },
         {
@@ -188,8 +375,8 @@
           "cells": [
             "Nitroprusside",
             "From 0.3 micrograms/kg/min",
-            "Arteries and veins, in seconds",
-            "Cyanide; most to 2 micrograms/kg/min; protect from light; arterial line"
+            "Arteries and veins, within seconds",
+            "It releases cyanide. Most patients need up to 2 micrograms/kg/min. Protect it from light, and use an arterial line"
           ]
         },
         {
@@ -206,7 +393,7 @@
               }
             ],
             "Arteries",
-            "Smooth; may irritate the vein"
+            "A smooth fall. It may irritate the vein"
           ]
         },
         {
@@ -215,7 +402,7 @@
             "Clevidipine",
             "1 to 2 mg/h, doubled to effect",
             "Arteries",
-            "Gone in minutes; usual top 16 mg/h; lipid emulsion, not in egg or soya allergy"
+            "Gone in minutes. The usual top rate is 16 mg/h. It comes in a lipid emulsion, so not in egg or soya allergy"
           ]
         },
         {
@@ -223,8 +410,8 @@
           "cells": [
             "Labetalol",
             "5 to 20 mg steps",
-            "Alpha and beta",
-            "No reflex fast pulse; not in asthma"
+            "Alpha and beta receptors",
+            "No reflex fast pulse. Not in asthma"
           ]
         },
         {
@@ -232,8 +419,8 @@
           "cells": [
             "Esmolol",
             "500 micrograms/kg, then 50 to 150 micrograms/kg/min",
-            "Beta-1",
-            "Best when pulse is fast"
+            "Beta-1 in the heart",
+            "Best when the pulse is fast"
           ]
         },
         {
@@ -242,8 +429,71 @@
             "Hydralazine",
             "5 mg, then 5 to 10 mg every 20 to 40 min, up to 20 mg",
             "Arteries",
-            "Peak may take 10 to 80 min, so doses stack; fast pulse"
+            "The peak may take 10 to 80 min, so a second dose given too soon adds to the first. It brings a fast pulse"
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hy-setup-lead",
+      "content": [
+        {
+          "text": "Starting a nitroglycerine infusion, step by step:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hy-setup",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-make-up-50",
+          "text": [
+            {
+              "text": "Make up "
+            },
+            {
+              "text": "50 mg to 50 mL, which is 1 mg/mL",
+              "bold": true
+            },
+            {
+              "text": " (1,000 micrograms/mL), in a labelled syringe pump"
+            }
+          ]
+        },
+        {
+          "id": "i-work-out-the",
+          "text": [
+            {
+              "text": "Work out the first rate: 5 micrograms a minute is 300 micrograms an hour, which is "
+            },
+            {
+              "text": "0.3 mL/h",
+              "bold": true
+            },
+            {
+              "text": ". A step of 5 micrograms a minute is another 0.3 mL/h"
+            }
+          ]
+        },
+        {
+          "id": "i-connect-it-close",
+          "text": "Connect it close to the vein, on a line that nobody flushes. At 0.3 mL/h the drug would take a long time to travel down a long, empty tube"
+        },
+        {
+          "id": "i-set-the-cuff",
+          "text": "Set the cuff to every minute, or better, put in an arterial line first"
+        },
+        {
+          "id": "i-say-your-target",
+          "text": "Say your target aloud: \"mean of 75, not below 65\". Raise the rate every 3 to 5 minutes until you reach it"
+        },
+        {
+          "id": "i-keep-phenylephrine-at",
+          "text": "Keep phenylephrine at hand. If the pressure drops too far, stop the pump first"
         }
       ]
     },
@@ -309,16 +559,56 @@
       "id": "b-hy-reflex",
       "content": [
         {
-          "text": "Pure dilators cause a "
+          "text": "Two side effects of every pure dilator.",
+          "bold": true
+        },
+        {
+          "text": " First, the body feels the pressure fall and answers with a "
         },
         {
           "text": "reflex fast pulse",
           "bold": true
         },
         {
-          "text": " and can worsen the match of breath and blood in the lung, so saturation may drop. All direct dilators raise brain blood volume: do not use them in a tight skull until the dura is open."
+          "text": ", which can harm a narrowed coronary artery. Second, vessels also open in parts of the lung that are poorly ventilated, so blood passes without picking up oxygen and saturation may drop. All direct dilators also widen brain vessels and raise the blood volume inside the skull: do not use them in a tight skull until the dura is open."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-hy-dissfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "746e36073f3bde481d4048ebf9d5e03642e8453b89e8311ede5627dd36b9d1ed",
+        "width": 800,
+        "height": 381
+      },
+      "alt": "Axial contrast CT of the chest at the level of the pulmonary artery. Red arrows point to a thin dark flap crossing the contrast-filled ascending aorta in front and a second flap in the descending aorta beside the spine.",
+      "caption": [
+        {
+          "text": "Aortic dissection: the inner wall has torn, and a thin flap (arrows) now divides the vessel into two channels. Every strong heartbeat pushes the tear further. That is why you "
+        },
+        {
+          "text": "slow the heart first",
+          "bold": true
+        },
+        {
+          "text": " and open the vessels second. This one involves the ascending aorta (type A), which needs an operation at once."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "CT angiogram: Stanford type A aortic dissection extending from the ascending to the descending aorta (Figure 7)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7075513/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Cureus 2020;12(2):e6986, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-hy-aortaq",
+      "questionId": "q-hy-aortaq"
     },
     {
       "type": "text",
@@ -329,28 +619,28 @@
           "bold": true
         },
         {
-          "text": " releases nitric oxide and "
+          "text": " releases nitric oxide, which opens vessels, and "
         },
         {
           "text": "cyanide",
           "bold": true
         },
         {
-          "text": ". Above 2 micrograms/kg/min cyanide builds up faster than the body clears it, and the top rate of 10 may run for at most "
+          "text": ", which stops cells from using oxygen. Above 2 micrograms/kg/min cyanide builds up faster than the body clears it, and the top rate of 10 may run for at most "
         },
         {
           "text": "10 minutes",
           "bold": true
         },
         {
-          "text": ". Signs: the dose has to keep rising, metabolic acidosis with raised lactate, and "
+          "text": ". The signs are: the dose has to keep rising; metabolic acidosis with raised lactate; and "
         },
         {
           "text": "venous blood that looks arterial",
           "bold": true
         },
         {
-          "text": ", because cells cannot use oxygen. The oximeter stays normal. In kidney failure the breakdown product, "
+          "text": ", because the cells leave the oxygen in it. The oximeter stays normal. In kidney failure the breakdown product, "
         },
         {
           "text": "thiocyanate",
@@ -360,11 +650,6 @@
           "text": ", builds up over days: confusion, ringing ears, fits."
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-hy-aortaq",
-      "questionId": "q-hy-aortaq"
     },
     {
       "type": "pearl",
@@ -378,7 +663,7 @@
           "bold": true
         },
         {
-          "text": " (70 mg/kg in a child), or sodium nitrite 300 mg slowly followed by sodium thiosulphate 12.5 g. Nitrite makes methaemoglobin and lowers pressure."
+          "text": " (70 mg/kg in a child). It binds cyanide to make a form of vitamin B12, and turns the urine red. The other choice is sodium nitrite 300 mg slowly followed by sodium thiosulphate 12.5 g. Nitrite makes methaemoglobin, which carries no oxygen, and it lowers pressure."
         }
       ]
     },
@@ -388,36 +673,51 @@
       "questionId": "q-hy-cyan"
     },
     {
+      "type": "heading",
+      "id": "h-hy-special",
+      "level": 1,
+      "text": "Two patients who need a plan",
+      "minutes": 3
+    },
+    {
       "type": "text",
       "id": "b-hy-preec",
       "content": [
         {
-          "text": "Severe pre-eclampsia.",
+          "text": "Severe pre-eclampsia",
           "bold": true
         },
         {
-          "text": " A pressure of "
+          "text": " is high pressure with organ damage in the second half of pregnancy. A pressure of "
         },
         {
           "text": "160/110 mmHg",
           "bold": true
         },
         {
-          "text": " or more that lasts 15 minutes needs treatment within 30 to 60 minutes. Give labetalol 20 mg IV, then 40, then 80 mg at 10-minute intervals (300 mg in all), or hydralazine as in the table, or nifedipine 10 mg by mouth. Avoid labetalol in asthma. Treat "
+          "text": " or more that lasts 15 minutes needs treatment within 30 to 60 minutes, because it can cause a bleed in the mother's brain. Give labetalol 20 mg IV, then 40, then 80 mg at 10-minute intervals (300 mg in all), or hydralazine as in the table, or nifedipine 10 mg by mouth. Avoid labetalol in asthma. Treat "
         },
         {
           "text": "before",
           "bold": true
         },
         {
-          "text": " a general anaesthetic: the surge at laryngoscopy can cause a bleed in the brain. Do not drop the pressure suddenly: the placenta depends on it."
+          "text": " a general anaesthetic: laryngoscopy sends the pressure higher still. Do not drop it suddenly, because the placenta has no reserve and depends on the mother's pressure."
         }
       ]
     },
     {
       "type": "pearl",
       "id": "b-hy-stenosis",
-      "content": "Severe aortic stenosis is a trap for dilators. The narrow valve fixes the flow, so when vessels open, pressure and coronary flow collapse. Treat pain and depth, and go in very small steps."
+      "content": [
+        {
+          "text": "Severe aortic stenosis is a trap for dilators.",
+          "bold": true
+        },
+        {
+          "text": " The narrow valve fixes how much blood can leave the heart. When the vessels open, the heart cannot pump more to fill them, so pressure and coronary flow collapse. Treat pain and depth first, and go in very small steps."
+        }
+      ]
     },
     {
       "type": "question",
@@ -428,38 +728,91 @@
       "type": "heading",
       "id": "h-hy-delib",
       "level": 1,
-      "text": "Deliberate hypotension: the limits",
-      "minutes": 5
+      "text": "Deliberate hypotension: how low, and how",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hy-whylow",
+      "content": "In some operations a little blood ruins the view: sinus surgery through a scope, the middle ear, the spine. A slightly lower pressure makes small vessels ooze less. The price is less blood for the brain, heart and kidneys. Your job is to agree on a number with the surgeon and to refuse to go below it."
     },
     {
       "type": "text",
       "id": "b-hy-target",
       "content": [
         {
-          "text": "A slightly lower pressure gives a drier field in sinus, middle ear, spine and hip surgery. In a fit patient a mean pressure "
+          "text": "In a fit patient a mean pressure "
         },
         {
           "text": "not below 60 to 65 mmHg",
           "bold": true
         },
         {
-          "text": ", or within about 20 to 30% of the usual value, for as short a time as possible, is a common limit. Older texts allow 50 to 65. POQI (2024) advises "
+          "text": ", or within about 20 to 30% of the usual value, for as short a time as possible, is a common limit. Older texts allow 50 to 65. POQI, an expert group on care around surgery, advises "
         },
         {
           "text": "60 mmHg or more",
           "bold": true
         },
         {
-          "text": " in patients at risk, because time below that goes with kidney and heart injury."
+          "text": " in patients at risk (2024), because time below that goes with kidney and heart injury."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-hy-auto",
+      "content": [
+        {
+          "text": "Where the limit comes from.",
+          "bold": true
+        },
+        {
+          "text": " Brain and kidney keep their blood flow steady over a range of pressures by widening or narrowing their own vessels: "
+        },
+        {
+          "text": "autoregulation",
+          "bold": true
+        },
+        {
+          "text": ". Below the lower limit the vessels are fully open and can do no more, so flow falls with the pressure. In a person with long-standing hypertension the whole range has moved "
+        },
+        {
+          "text": "upwards",
+          "bold": true
+        },
+        {
+          "text": ". A mean of 65 may be safe for a healthy woman of 25 and too low for a man of 60 whose usual mean is 110."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-hy-autofig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "081924869c8985b58a1bf46152efb193ad057dbdf28fc51d9a3a7e0fe0105d73",
+        "width": 669,
+        "height": 470
+      },
+      "alt": "A graph of renal blood flow against perfusion pressure. A blue dashed line rises, then stays flat over a wide range. A yellow dotted line has no flat part and rises steadily. A red U-shaped line shows the risk of harm, highest at low pressures.",
+      "caption": "Blood flow to the kidney against pressure. In health (blue, dashed) the flow stays flat until the lower limit, then falls. When this control is lost, by illness or disease (yellow, dotted), flow simply follows the pressure. The red line is the risk of harm: it climbs steeply on the left, at low pressure.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Renal blood flow, loss of autoregulation and risk of harm against pressure (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12331573/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Ann Intensive Care 2025;15:115, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "A graph of renal blood flow against perfusion pressure. A blue dashed line rises, then stays flat over a wide range. A yellow dotted line has no flat part and rises steadily. A red U-shaped line shows the risk of harm, highest at low pressures."
     },
     {
       "type": "text",
       "id": "b-hy-nots-lead",
       "content": [
         {
-          "text": "Do not do it in:",
+          "text": "Do not do it in a patient with:",
           "bold": true
         }
       ]
@@ -471,19 +824,32 @@
       "items": [
         {
           "id": "i-narrowed-coronary-or",
-          "text": "Narrowed coronary or carotid arteries, previous stroke"
+          "text": "Narrowed coronary or carotid arteries, or a previous stroke: flow beyond the narrowing depends on the pressure"
         },
         {
           "id": "i-poorly-treated-hypertension",
-          "text": "Poorly treated hypertension, kidney or liver disease"
+          "text": "Poorly treated hypertension, or kidney or liver disease"
         },
         {
           "id": "i-severe-anaemia-low",
-          "text": "Severe anaemia, low volume, pregnancy"
+          "text": "Severe anaemia, low blood volume or pregnancy: less oxygen reaches the tissues already"
         },
         {
           "id": "i-raised-pressure-in",
           "text": "Raised pressure in the skull"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hy-first2",
+      "content": [
+        {
+          "text": "Before any dilator for a dry field:",
+          "bold": true
+        },
+        {
+          "text": " head up 10 to 15 degrees so that veins empty, a remifentanil and propofol technique, a slow pulse, a warm patient, no straining on the tube, and tranexamic acid, which keeps clots from dissolving. These do most of the work. A fast pulse with a low pressure still bleeds."
         }
       ]
     },
@@ -493,16 +859,55 @@
       "title": "Sitting up, with the cuff on the arm",
       "content": [
         {
-          "text": "In the beach-chair position the brain lies 10 to 30 cm above the arm. Pressure falls by about "
+          "text": "In the beach-chair position the brain lies 10 to 30 cm above the arm. Blood has to climb that height, and pressure falls by about "
         },
         {
           "text": "0.75 mmHg for each cm",
           "bold": true
         },
         {
-          "text": ". A mean of 65 at the arm may be 45 at the brain. Zero the transducer at the ear, or allow for the height. Strokes in healthy patients have followed."
+          "text": ". A mean of 65 at the arm may be 45 at the brain. Zero the transducer at the ear, or allow for the height. A cuff on the calf misleads even more. Strokes in healthy patients have followed."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-hy-beachfig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "6fa7e76dae9fda2449d2efd2252f3b35ce0f2ad95d24895381c24652f169583c",
+        "width": 778,
+        "height": 258
+      },
+      "alt": "Two drawings of a patient reclining with the back raised steeply. On the left the legs lie flat. On the right the legs are raised on a blue block with the hips and knees bent.",
+      "caption": [
+        {
+          "text": "The beach-chair position for shoulder surgery. Measure with your eye from the "
+        },
+        {
+          "text": "arm",
+          "bold": true
+        },
+        {
+          "text": ", where the cuff sits, up to the "
+        },
+        {
+          "text": "ear",
+          "bold": true
+        },
+        {
+          "text": ", which is level with the base of the brain: multiply that height in cm by 0.75 and take it off the mean. Blood also pools in the legs."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Beach-chair position without and with leg elevation (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487133/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: BMC Anesthesiol 2025;25:472, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Two drawings of a patient reclining with the back raised steeply. On the left the legs lie flat. On the right the legs are raised on a blue block with the hips and knees bent."
     },
     {
       "type": "text",
@@ -520,12 +925,20 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-arterial-line-levelled",
-          "text": "Arterial line, levelled at the ear if the head is up"
+          "id": "i-the-arterial-line",
+          "text": "The arterial line, levelled at the ear if the head is up"
         },
         {
-          "id": "i-ecg-carbon-dioxide",
-          "text": "ECG, carbon dioxide (keep it normal: a low value narrows brain vessels), urine and lactate in long cases"
+          "id": "i-the-ecg-for",
+          "text": "The ECG for a change in the ST segment, the sign of a hungry heart"
+        },
+        {
+          "id": "i-carbon-dioxide-keep",
+          "text": "Carbon dioxide: keep it normal, because a low value narrows brain vessels"
+        },
+        {
+          "id": "i-urine-and-lactate",
+          "text": "Urine and lactate in long cases"
         },
         {
           "id": "i-blood-loss-with",
@@ -549,11 +962,6 @@
       ]
     },
     {
-      "type": "pearl",
-      "id": "b-hy-first2",
-      "content": "Before any dilator for a dry field: head up 10 to 15 degrees, a remifentanil and propofol technique, a slow pulse, warm patient, no straining, and tranexamic acid. These do most of the work."
-    },
-    {
       "type": "question",
       "id": "b-q-hy-beachq",
       "questionId": "q-hy-beachq"
@@ -572,7 +980,11 @@
       "points": [
         {
           "id": "p-high-pressure-in",
-          "text": "High pressure in theatre: check depth, pain, carbon dioxide and the transducer first."
+          "text": "High pressure in theatre: check the reading, depth, pain and carbon dioxide first. Then treat."
+        },
+        {
+          "id": "p-head-injury-with",
+          "text": "Head injury with a high pressure and a slow pulse: treat the skull, not the pressure."
         },
         {
           "id": "p-dissection-beta-blocker",
@@ -991,6 +1403,20 @@
       "front": "Pressure fall per cm of height?",
       "back": "About 0.75 mmHg.",
       "sourceBlockId": "b-hy-beach",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-does-a",
+      "front": "Why does a patient with long-standing hypertension need a higher pressure?",
+      "back": "The range in which brain and kidney keep their flow steady has moved upwards.",
+      "sourceBlockId": "b-hy-auto",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nitroglycerine-1-mg",
+      "front": "Nitroglycerine 1 mg/mL: pump rate for 5 micrograms/min?",
+      "back": "0.3 mL/h.",
+      "sourceBlockId": "b-hy-setup",
       "kind": "manual"
     }
   ]

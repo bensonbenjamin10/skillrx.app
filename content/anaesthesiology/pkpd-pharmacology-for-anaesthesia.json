@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 23
+        "minutes": 35
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 30
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 33
       },
       {
         "segment": "mbbs",
-        "minutes": 13
+        "minutes": 22
       }
     ],
     "aliases": [
@@ -49,8 +49,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T02:50:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T21:10:00+05:30"
   },
   "warmup": [
     "q-pk-loadq",
@@ -66,6 +65,29 @@
     },
     {
       "type": "text",
+      "id": "b-pk-intro",
+      "content": [
+        {
+          "text": "Every dose you give answers four questions: how much, how fast, how long, and in whom less? This note gives you the few ideas behind the answers. "
+        },
+        {
+          "text": "Pharmacokinetics",
+          "bold": true
+        },
+        {
+          "text": " is what the body does to the drug: where it goes and how it leaves. "
+        },
+        {
+          "text": "Pharmacodynamics",
+          "bold": true
+        },
+        {
+          "text": " is what the drug does to the body. After it you should be able to work out a first dose and an infusion, say why a patient wakes late, and cut a dose before it does harm."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-pk-vd",
       "content": [
         {
@@ -73,7 +95,7 @@
           "bold": true
         },
         {
-          "text": " is the volume the drug seems to fill: dose divided by plasma level. A drug that dives into fat has a huge volume, larger than the body itself. A drug that is charged, such as a muscle relaxant, stays in the extracellular water, about 0.2 L/kg."
+          "text": " is the volume the drug seems to fill: dose divided by plasma level. Give 100 mg, find 1 mg in each litre of plasma, and the drug behaves as if it were spread through 100 litres. No such space exists. The number tells you how much has left the blood for the tissues. A drug that dives into fat has a huge volume, larger than the body itself. A drug that is charged, such as a muscle relaxant, cannot enter fat and stays in the extracellular water, about 0.2 L/kg."
         }
       ]
     },
@@ -86,14 +108,14 @@
           "bold": true
         },
         {
-          "text": " is the volume of plasma cleaned each minute. It sets the rate at which you must run an infusion. "
+          "text": " is the volume of plasma cleaned of drug each minute, mostly by the liver and kidney. It sets the rate at which you must run an infusion: to hold a level, put in what is taken out. "
         },
         {
           "text": "Half-life",
           "bold": true
         },
         {
-          "text": " is the result of both: it is long when the volume is large or the clearance is small (t½ = 0.693 × Vd ÷ clearance)."
+          "text": ", the time for the level to halve, is the result of both. It is long when the volume is large or the clearance is small (t½ = 0.693 × Vd ÷ clearance)."
         }
       ]
     },
@@ -105,24 +127,67 @@
       "columns": [
         "You want",
         "Formula",
-        "Depends on"
+        "What it depends on"
       ],
       "rows": [
         {
-          "id": "r-a-level-now",
+          "id": "r-a-working-level",
           "cells": [
-            "A level now: loading dose",
-            "Target level × Vd",
-            "Volume"
+            [
+              {
+                "text": "A working level now: the "
+              },
+              {
+                "text": "loading dose",
+                "bold": true
+              }
+            ],
+            "Target level × volume of distribution",
+            "How large the tank is"
           ]
         },
         {
-          "id": "r-a-level-kept",
+          "id": "r-the-level-kept",
           "cells": [
-            "A level kept: maintenance rate",
+            [
+              {
+                "text": "The level kept there: the "
+              },
+              {
+                "text": "maintenance rate",
+                "bold": true
+              }
+            ],
             "Target level × clearance",
-            "Clearance"
+            "How big the leak is"
           ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pk-sums",
+      "content": [
+        {
+          "text": "An example.",
+          "bold": true
+        },
+        {
+          "text": " A drug should reach 2 mg/L. Its volume is 30 L and its clearance 6 L an hour. Loading dose: 2 × 30 = "
+        },
+        {
+          "text": "60 mg",
+          "bold": true
+        },
+        {
+          "text": ". Maintenance: 2 × 6 = "
+        },
+        {
+          "text": "12 mg an hour",
+          "bold": true
+        },
+        {
+          "text": ". Filling the tank takes the volume; replacing the leak takes the clearance."
         }
       ]
     },
@@ -138,7 +203,7 @@
           "bold": true
         },
         {
-          "text": " to reach its steady level. That is why a drug with a long half-life started at the maintenance rate seems not to work."
+          "text": " to reach its steady level. That is why a drug with a long half-life started at the maintenance rate seems not to work. The same is true after you change the rate: wait before you judge."
         }
       ]
     },
@@ -146,24 +211,6 @@
       "type": "question",
       "id": "b-q-pk-loadq",
       "questionId": "q-pk-loadq"
-    },
-    {
-      "type": "pearl",
-      "id": "b-pk-rec",
-      "content": [
-        {
-          "text": "How fast a receptor speaks.",
-          "bold": true
-        },
-        {
-          "text": " Ion channels act in milliseconds (nicotinic, GABA-A, NMDA). G-protein receptors take seconds (opioid, adrenergic, muscarinic). Steroid receptors inside the cell work through genes and take hours: this is why dexamethasone goes in early."
-        }
-      ],
-      "segments": [
-        "resident",
-        "practice",
-        "pg"
-      ]
     },
     {
       "type": "text",
@@ -174,7 +221,7 @@
           "bold": true
         },
         {
-          "text": " crosses into the brain or the nerve. Weak bases (local anaesthetics, opioids) are more charged in acid. That is why lignocaine works poorly in an abscess, and why a local anaesthetic that crosses the placenta gets trapped in an acidotic baby: "
+          "text": " of a drug crosses into the brain or the nerve, because cell membranes are made of fat. Weak bases (local anaesthetics, opioids) are more charged in acid. That is why lignocaine works poorly in an abscess, where the pus is acid, and why a local anaesthetic that crosses the placenta gets trapped in an acidotic baby: it becomes charged there and cannot come back. This is "
         },
         {
           "text": "ion trapping",
@@ -194,7 +241,7 @@
           "bold": true
         },
         {
-          "text": " Acidic drugs (thiopentone, propofol, warfarin) ride mostly on "
+          "text": " Much of a drug in the blood rides on proteins, and only the free part works. Acidic drugs (thiopentone, propofol, warfarin) ride mostly on "
         },
         {
           "text": "albumin",
@@ -213,6 +260,18 @@
       ]
     },
     {
+      "type": "heading",
+      "id": "h-pk-out",
+      "level": 1,
+      "text": "How the drug leaves, and by which door it came in",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pk-outt",
+      "content": "Once a drug has done its work, something must remove it. If that organ fails, the next dose piles up on the last. So for each drug you use, know its exit."
+    },
+    {
       "type": "text",
       "id": "b-pk-liver",
       "content": [
@@ -224,16 +283,58 @@
           "bold": true
         },
         {
-          "text": " drugs (propofol, lignocaine, morphine, fentanyl) clearance follows "
+          "text": " drugs (propofol, lignocaine, morphine, fentanyl) the liver takes out nearly all that arrives, so clearance follows "
         },
         {
           "text": "liver blood flow",
           "bold": true
         },
         {
-          "text": ". For low-extraction drugs (diazepam, warfarin, alfentanil) it follows enzyme activity and protein binding. Remifentanil, esmolol and suxamethonium escape all this: esterases in blood and tissue break them down."
+          "text": ": it falls in shock and heart failure. For low-extraction drugs (diazepam, warfarin, alfentanil) the enzymes are the bottleneck, so clearance follows enzyme activity and protein binding. Remifentanil, esmolol and suxamethonium escape all this: esterases, enzymes in blood and tissue, break them down."
         }
       ]
+    },
+    {
+      "type": "table",
+      "id": "b-pk-exit",
+      "caption": "Which organ failure changes which drug",
+      "rowHeaders": true,
+      "columns": [
+        "Failing organ",
+        "Drugs that pile up",
+        "What you can use instead"
+      ],
+      "rows": [
+        {
+          "id": "r-kidney",
+          "cells": [
+            "Kidney",
+            "Morphine and pethidine (active products), pancuronium, gabapentin",
+            "Fentanyl in small doses, remifentanil, cisatracurium"
+          ]
+        },
+        {
+          "id": "r-liver",
+          "cells": [
+            "Liver",
+            "Midazolam, most opioids, vecuronium",
+            "Remifentanil, cisatracurium, small doses with longer gaps"
+          ]
+        },
+        {
+          "id": "r-low-cardiac-output",
+          "cells": [
+            "Low cardiac output",
+            "Lignocaine, propofol, fentanyl",
+            "The same drugs, less and slower"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pk-flowq",
+      "questionId": "q-pk-flowq"
     },
     {
       "type": "text",
@@ -244,14 +345,14 @@
           "bold": true
         },
         {
-          "text": " A swallowed drug meets the gut wall and the liver before it reaches the blood. Only about "
+          "text": " A swallowed drug meets the gut wall and the liver before it reaches the rest of the body. Only about "
         },
         {
           "text": "20 to 40% of oral morphine",
           "bold": true
         },
         {
-          "text": " gets through, so the oral dose is about three times the IV dose. Glyceryl trinitrate is almost all lost, so it goes under the tongue. The spray, patch and lung routes skip the liver; the rectum skips only part of it."
+          "text": " gets through, so the oral dose is about three times the IV dose. Glyceryl trinitrate is almost all lost, so it goes under the tongue, where the veins bypass the liver. The spray, patch and lung routes skip the liver; the rectum skips only part of it."
         }
       ]
     },
@@ -271,7 +372,7 @@
           "bold": true
         },
         {
-          "text": ": a constant share each hour. When the enzyme is full, a constant amount leaves: "
+          "text": ": a constant share each hour, so a high level falls fast and a low one slowly. When the enzyme is full, a constant amount leaves: "
         },
         {
           "text": "zero order",
@@ -296,27 +397,42 @@
     },
     {
       "type": "question",
-      "id": "b-q-pk-flowq",
-      "questionId": "q-pk-flowq"
-    },
-    {
-      "type": "question",
       "id": "b-q-pk-firstq",
       "questionId": "q-pk-firstq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-pk-cyp",
+      "content": [
+        {
+          "text": "Other medicines change yours.",
+          "bold": true
+        },
+        {
+          "text": " Rifampicin, phenytoin and carbamazepine switch on liver enzymes: midazolam and many opioids fade fast, and patients on long phenytoin need more vecuronium and rocuronium. Clarithromycin, azole antifungals and ritonavir block the enzyme CYP3A4: midazolam, fentanyl and alfentanil last longer. In India, ask about "
+        },
+        {
+          "text": "tuberculosis treatment",
+          "bold": true
+        },
+        {
+          "text": ", because most courses contain rifampicin."
+        }
+      ]
     },
     {
       "type": "heading",
       "id": "h-pk-comp",
       "level": 1,
       "text": "Compartments and time",
-      "minutes": 5
+      "minutes": 7
     },
     {
       "type": "text",
       "id": "b-pk-three",
       "content": [
         {
-          "text": "Think of three tanks joined by pipes: blood and organs with high flow, then muscle, then fat. After one dose the level falls fast as the drug leaves for the muscle ("
+          "text": "Why does a patient wake minutes after propofol, when the liver has hardly begun? Think of three tanks joined by pipes: blood and organs with high flow, then muscle, then fat. After one dose the level falls fast as the drug leaves for the muscle ("
         },
         {
           "text": "redistribution",
@@ -328,14 +444,83 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-pk-f-tanks",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "908c66ba8477b6dc4dd81ef03eab5bd299db61ed5660ba64b482188e48a9b9d6",
+        "width": 709,
+        "height": 184
+      },
+      "alt": "Three box diagrams. One compartment: a dose enters box V and leaves by clearance, CL. Two compartments: box V1 also exchanges with box V2. Three compartments: central box V1 exchanges with V2 on one side and V3 on the other, and the drug leaves only from V1.",
+      "caption": [
+        {
+          "text": "The right-hand model fits most anaesthetic drugs. The dose goes into the central tank ("
+        },
+        {
+          "text": "V1",
+          "bold": true
+        },
+        {
+          "text": ": blood and well-supplied organs), moves both ways to muscle ("
+        },
+        {
+          "text": "V2",
+          "bold": true
+        },
+        {
+          "text": ") and fat ("
+        },
+        {
+          "text": "V3",
+          "bold": true
+        },
+        {
+          "text": "), and leaves the body "
+        },
+        {
+          "text": "only from V1",
+          "bold": true
+        },
+        {
+          "text": " (CL, clearance). So drug stored in V2 and V3 must come back to the blood before it can go."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "One-, two- and three-compartment models",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10947261/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Paediatr Anaesth 2023;33(10):781-92, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Three box diagrams. One compartment: a dose enters box V and leaves by clearance, CL. Two compartments: box V1 also exchanges with box V2. Three compartments: central box V1 exchanges with V2 on one side and V3 on the other, and the drug leaves only from V1."
+    },
+    {
+      "type": "text",
+      "id": "b-pk-cshtt",
+      "content": [
+        {
+          "text": "This is why the ordinary half-life is a poor guide in theatre. The useful number is the "
+        },
+        {
+          "text": "context-sensitive half-time",
+          "bold": true
+        },
+        {
+          "text": ": the time for the plasma level to halve after you stop an infusion that has run for a given time. The \"context\" is the length of the infusion."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-pk-csht",
       "caption": "Rough context-sensitive half-times",
       "rowHeaders": true,
       "columns": [
         "Drug",
-        "After about 2 h",
-        "After 8 h"
+        "After about 2 h of infusion",
+        "After 8 h of infusion"
       ],
       "rows": [
         {
@@ -343,7 +528,7 @@
           "cells": [
             "Remifentanil",
             "3 to 5 min",
-            "3 to 5 min"
+            "3 to 5 min: esterases clear it as fast as it returns"
           ]
         },
         {
@@ -351,7 +536,7 @@
           "cells": [
             "Propofol",
             "Under 25 min",
-            "Under 40 min"
+            "Under 40 min: fat gives it back slowly, and the liver keeps up"
           ]
         },
         {
@@ -359,10 +544,68 @@
           "cells": [
             "Fentanyl",
             "Already climbing fast",
-            "3 to 5 hours"
+            "3 to 5 hours: the stores are full and clearance is slower than their return"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-pk-f-csht",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "888923a700f16aecb12b623c0090c9daafe42b81d79280200deebfc1b3f2bbc2",
+        "width": 778,
+        "height": 480
+      },
+      "alt": "Three graphs for propofol. A: effect-site concentration falls from 4 to 2 micrograms per mL in 14 minutes after a 3 hour infusion is stopped. B: half-time against infusion duration climbs from about 6 minutes to 14 at 3 hours and levels off near 20 minutes at 24 hours. C: a family of curves for falls of 10 to 90 percent; those for 70 percent and more climb steeply.",
+      "caption": [
+        {
+          "text": "Propofol. "
+        },
+        {
+          "text": "A:",
+          "bold": true
+        },
+        {
+          "text": " stopped after 3 hours, the level halves in 14 minutes. "
+        },
+        {
+          "text": "B:",
+          "bold": true
+        },
+        {
+          "text": " the same reading for every length of infusion; it rises early, then flattens near 20 minutes. "
+        },
+        {
+          "text": "C:",
+          "bold": true
+        },
+        {
+          "text": " if the level must fall by much more than half before the patient wakes, the time climbs steeply. So a patient who was kept "
+        },
+        {
+          "text": "too deep",
+          "bold": true
+        },
+        {
+          "text": " wakes late even with propofol."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Context-sensitive half-time of propofol",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12998346/",
+        "licence": "cc-by-4.0",
+        "credit": "Graph: J Intensive Care 2026;14:31, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Three graphs for propofol. A: effect-site concentration falls from 4 to 2 micrograms per mL in 14 minutes after a 3 hour infusion is stopped. B: half-time against infusion duration climbs from about 6 minutes to 14 at 3 hours and levels off near 20 minutes at 24 hours. C: a family of curves for falls of 10 to 90 percent; those for 70 percent and more climb steeply."
+    },
+    {
+      "type": "question",
+      "id": "b-q-pk-cshtq",
+      "questionId": "q-pk-cshtq"
     },
     {
       "type": "text",
@@ -394,27 +637,66 @@
           "bold": true
         },
         {
-          "text": " is about 2 minutes for propofol, 1.5 for remifentanil and 3 to 5 for fentanyl. Give fentanyl a few minutes before laryngoscopy, and wait for one dose to act before giving the next."
+          "text": ", the place where the drug acts, is about 2 minutes for propofol, 1.5 for remifentanil and 3 to 5 for fentanyl. Give fentanyl a few minutes before laryngoscopy, and wait for one dose to act before giving the next."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-pk-f-lag",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "80a30e210e9be261a40814c2e867c328105e81027547ccfeba2467c312433ca9",
+        "width": 795,
+        "height": 447
+      },
+      "alt": "Line graph over six hours after midazolam by mouth in a child, simulated. In black, midazolam alone: the solid blood level peaks at about half an hour, the dotted brain level at over an hour, and the dashed effect follows the brain level. In red, midazolam with ritonavir: all curves are about three times higher and last much longer.",
+      "caption": [
+        {
+          "text": "Look first at the "
+        },
+        {
+          "text": "black",
+          "bold": true
+        },
+        {
+          "text": " lines, midazolam alone, by mouth. The solid line (blood) peaks at half an hour; the short-dashed line (brain) peaks later, and the effect goes with the brain, not with the blood. Now the "
+        },
+        {
+          "text": "red",
+          "bold": true
+        },
+        {
+          "text": " lines: ritonavir blocks the enzyme CYP3A4, and the same dose gives a much higher level and an effect that is still strong at six hours."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Blood level, brain level and effect of midazolam, with and without ritonavir",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9181587/",
+        "licence": "cc-by-4.0",
+        "credit": "Graph: J Clin Med 2022;11(11):3009, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Line graph over six hours after midazolam by mouth in a child, simulated. In black, midazolam alone: the solid blood level peaks at about half an hour, the dotted brain level at over an hour, and the dashed effect follows the brain level. In red, midazolam with ritonavir: all curves are about three times higher and last much longer."
     },
     {
       "type": "trap",
       "id": "b-pk-stack",
       "title": "The second dose given too early",
-      "content": "In an old man with a slow circulation, nothing happens 40 seconds after propofol. A second dose follows. Two minutes later his pressure is 50. Nothing was wrong with the drug: the first dose was still on its way."
-    },
-    {
-      "type": "question",
-      "id": "b-q-pk-cshtq",
-      "questionId": "q-pk-cshtq"
+      "content": "In an old man with a slow circulation, nothing happens 40 seconds after propofol. A second dose follows. Two minutes later his mean pressure is 50. Nothing was wrong with the drug: the first dose was still on its way."
     },
     {
       "type": "heading",
       "id": "h-pk-effect",
       "level": 1,
       "text": "What the drug does to the body",
-      "minutes": 5
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-pk-effectt",
+      "content": "You now know how much drug reaches the receptor. What happens there depends on how well it fits, how many receptors are left, and what else is acting on them."
     },
     {
       "type": "text",
@@ -432,10 +714,10 @@
     {
       "type": "table",
       "id": "b-pk-curve",
-      "caption": "Reading a dose-response curve",
+      "caption": "Reading a dose-response curve, with dose along the bottom and effect up the side",
       "columns": [
         "Word",
-        "Means"
+        "What it means"
       ],
       "rows": [
         {
@@ -447,7 +729,7 @@
                 "bold": true
               }
             ],
-            "How far left the curve sits: the dose needed. ED50 is its number"
+            "How far left the curve sits: the dose needed. ED50, the dose that works in half of patients, is its number"
           ]
         },
         {
@@ -471,7 +753,7 @@
                 "bold": true
               }
             ],
-            "The space between help and harm: LD50 ÷ ED50"
+            "The space between help and harm: LD50, the dose that kills half of test animals, divided by ED50. A small number means a dangerous drug"
           ]
         },
         {
@@ -486,7 +768,7 @@
                 "text": " (relaxants)"
               }
             ],
-            "Dose that cuts twitch height by 95% in the average patient"
+            "The dose that cuts twitch height by 95% in the average patient"
           ]
         },
         {
@@ -498,7 +780,7 @@
                 "bold": true
               }
             ],
-            "Curve moves right, same height: more agonist wins"
+            "The curve moves right but keeps its height: enough agonist still wins. Atracurium against acetylcholine is an example"
           ]
         },
         {
@@ -510,9 +792,27 @@
                 "bold": true
               }
             ],
-            "Curve gets lower: more agonist does not help"
+            "The curve gets lower: more agonist does not help"
           ]
         }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pk-rec",
+      "content": [
+        {
+          "text": "How fast a receptor speaks.",
+          "bold": true
+        },
+        {
+          "text": " Ion channels act in milliseconds (nicotinic, GABA-A, NMDA). G-protein receptors take seconds (opioid, adrenergic, muscarinic). Steroid receptors inside the cell work through genes and take hours: this is why dexamethasone against vomiting goes in at induction, not at the end."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
       ]
     },
     {
@@ -541,6 +841,11 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-pk-effq",
+      "questionId": "q-pk-effq"
+    },
+    {
       "type": "text",
       "id": "b-pk-inter",
       "content": [
@@ -563,27 +868,7 @@
           "bold": true
         },
         {
-          "text": ". Use synergy on purpose, and cut the doses."
-        }
-      ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-pk-cyp",
-      "content": [
-        {
-          "text": "Other medicines change yours.",
-          "bold": true
-        },
-        {
-          "text": " Rifampicin, phenytoin and carbamazepine switch on liver enzymes: midazolam and many opioids fade fast, and patients on long phenytoin need more vecuronium and rocuronium. Clarithromycin, azole antifungals and ritonavir block CYP3A4: midazolam, fentanyl and alfentanil last longer. In India, ask about "
-        },
-        {
-          "text": "tuberculosis treatment",
-          "bold": true
-        },
-        {
-          "text": "."
+          "text": ": half and half make one. Use synergy on purpose, and cut the doses."
         }
       ]
     },
@@ -593,28 +878,28 @@
       "caption": "Who needs what",
       "columns": [
         "Patient",
-        "Change"
+        "What is different, and what you change"
       ],
       "rows": [
         {
           "id": "r-old-age",
           "cells": [
             "Old age",
-            "Smaller central volume, slower clearance, more sensitive brain: less, slower"
+            "Smaller central volume, so a higher first level; slower clearance; a more sensitive brain. Give less, and slower"
           ]
         },
         {
           "id": "r-newborn",
           "cells": [
             "Newborn",
-            "More body water, less binding, immature liver and kidney: water-soluble drugs need more for the first dose, longer gaps after"
+            "More body water, less binding, immature liver and kidney. Water-soluble drugs need more for each kilogram in the first dose, and longer gaps after it"
           ]
         },
         {
           "id": "r-obesity",
           "cells": [
             "Obesity",
-            "Lean weight for most induction drugs and opioids; actual weight for suxamethonium and sugammadex"
+            "Fat takes little part in the first minutes. Use lean weight for most induction drugs and opioids; actual weight for suxamethonium and sugammadex"
           ]
         },
         {
@@ -623,13 +908,15 @@
             "Low albumin",
             "More free drug: smaller first dose"
           ]
+        },
+        {
+          "id": "r-shock",
+          "cells": [
+            "Shock",
+            "Less blood for the drug to mix with, and most of it goes to brain and heart. Give a small part of the usual dose, and wait"
+          ]
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-pk-effq",
-      "questionId": "q-pk-effq"
     },
     {
       "type": "text",
@@ -685,13 +972,18 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-pk-oldq",
+      "questionId": "q-pk-oldq"
+    },
+    {
       "type": "table",
       "id": "b-pk-toler",
       "caption": "When the same dose does less",
       "rowHeaders": true,
       "columns": [
         "Word",
-        "Speed",
+        "How fast it comes",
         "Example"
       ],
       "rows": [
@@ -700,7 +992,7 @@
           "cells": [
             "Tachyphylaxis",
             "Minutes to hours",
-            "Ephedrine: the nerve's noradrenaline store runs down"
+            "Ephedrine: the nerve's store of noradrenaline runs down"
           ]
         },
         {
@@ -712,17 +1004,17 @@
           ]
         },
         {
-          "id": "r-down-regulation",
+          "id": "r-down-regulation-fewer",
           "cells": [
-            "Down-regulation",
+            "Down-regulation: fewer receptors",
             "Days",
             "Fewer beta receptors after long salbutamol use"
           ]
         },
         {
-          "id": "r-up-regulation",
+          "id": "r-up-regulation-more",
           "cells": [
-            "Up-regulation",
+            "Up-regulation: more receptors",
             "Days",
             "More beta receptors on a beta blocker: stopping suddenly is dangerous"
           ]
@@ -748,21 +1040,14 @@
           "bold": true
         },
         {
-          "text": " very fast: codeine turns into too much morphine, so it is barred under 12 years, and under 18 after tonsil surgery. "
-        },
-        {
-          "text": "CYP2D6",
-          "bold": true
-        },
-        {
-          "text": " very slow: codeine and tramadol hardly work. "
+          "text": ", the liver enzyme that turns codeine into morphine: when it is very fast, codeine gives too much morphine, so it is barred under 12 years, and under 18 after tonsil surgery; when it is very slow, codeine and tramadol hardly work. "
         },
         {
           "text": "RYR1",
           "bold": true
         },
         {
-          "text": " variants: malignant hyperthermia."
+          "text": " variants, a calcium channel in muscle: malignant hyperthermia."
         }
       ]
     },
@@ -770,11 +1055,6 @@
       "type": "question",
       "id": "b-q-pk-tolerq",
       "questionId": "q-pk-tolerq"
-    },
-    {
-      "type": "question",
-      "id": "b-q-pk-oldq",
-      "questionId": "q-pk-oldq"
     },
     {
       "type": "india",
@@ -794,6 +1074,54 @@
       "sources": [
         "US FDA: codeine and tramadol in children (2017)",
         "Codeine product information"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pk-habit-lead",
+      "content": [
+        {
+          "text": "Five questions before each injection:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pk-habit",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-what-effect-do",
+          "text": [
+            {
+              "text": "What effect do I want, and what dose gives it in "
+            },
+            {
+              "text": "this",
+              "bold": true
+            },
+            {
+              "text": " patient?"
+            }
+          ]
+        },
+        {
+          "id": "i-when-will-it",
+          "text": "When will it peak, so when may I judge it?"
+        },
+        {
+          "id": "i-which-organ-removes",
+          "text": "Which organ removes it, and does that organ work?"
+        },
+        {
+          "id": "i-what-else-is",
+          "text": "What else is on board that adds to it?"
+        },
+        {
+          "id": "i-what-will-i",
+          "text": "What will I do if it is too much, and is that drug to hand?"
+        }
       ]
     },
     {
@@ -1100,59 +1428,6 @@
       ]
     },
     {
-      "id": "q-pk-tolerq",
-      "stem": "After a spinal, ephedrine 6 mg raises the pressure well. The fourth dose does almost nothing. The heart rate is 105. What is the best next step?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Give ephedrine 30 mg at once"
-        },
-        {
-          "key": "B",
-          "text": "Wait: it has not reached the effect site"
-        },
-        {
-          "key": "C",
-          "text": "Give naloxone"
-        },
-        {
-          "key": "D",
-          "text": "Change to phenylephrine"
-        }
-      ],
-      "correct": "D",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "The dose looks too small.",
-          "B": "The brain lags the blood.",
-          "C": "It reverses other drugs."
-        },
-        "whyRight": "Look for bleeding too: a drug that stops working may be hiding an empty circulation.",
-        "memoryCues": [
-          "Indirect drug fades; direct drug holds."
-        ],
-        "allOptions": {
-          "A": "The store it releases is nearly empty, and the heart rate would climb.",
-          "B": "The earlier doses worked within minutes; this is a fading effect.",
-          "C": "No opioid is the cause.",
-          "D": "Correct: it acts on the receptor itself and does not need the nerve's store."
-        },
-        "references": [
-          {
-            "source": "Ephedrine product information"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "tachyphylaxis"
-      ],
-      "teaches": [
-        "b-pk-toler",
-        "b-pk-curve"
-      ]
-    },
-    {
       "id": "q-pk-oldq",
       "stem": "You induce an 84-year-old with propofol. How should you give it?",
       "options": [
@@ -1204,6 +1479,59 @@
         "b-pk-ke0",
         "b-pk-special",
         "b-pk-stack"
+      ]
+    },
+    {
+      "id": "q-pk-tolerq",
+      "stem": "After a spinal, ephedrine 6 mg raises the pressure well. The fourth dose does almost nothing. The heart rate is 105. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give ephedrine 30 mg at once"
+        },
+        {
+          "key": "B",
+          "text": "Wait: it has not reached the effect site"
+        },
+        {
+          "key": "C",
+          "text": "Give naloxone"
+        },
+        {
+          "key": "D",
+          "text": "Change to phenylephrine"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The dose looks too small.",
+          "B": "The brain lags the blood.",
+          "C": "It reverses other drugs."
+        },
+        "whyRight": "Look for bleeding too: a drug that stops working may be hiding an empty circulation.",
+        "memoryCues": [
+          "Indirect drug fades; direct drug holds."
+        ],
+        "allOptions": {
+          "A": "The store it releases is nearly empty, and the heart rate would climb.",
+          "B": "The earlier doses worked within minutes; this is a fading effect.",
+          "C": "No opioid is the cause.",
+          "D": "Correct: it acts on the receptor itself and does not need the nerve's store."
+        },
+        "references": [
+          {
+            "source": "Ephedrine product information"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tachyphylaxis"
+      ],
+      "teaches": [
+        "b-pk-toler",
+        "b-pk-curve"
       ]
     }
   ],
@@ -1290,6 +1618,13 @@
       "front": "Why levobupivacaine rather than bupivacaine?",
       "back": "A single mirror form, less harmful to the heart.",
       "sourceBlockId": "b-pk-isomer",
+      "kind": "manual"
+    },
+    {
+      "id": "c-target-2-mg",
+      "front": "Target 2 mg/L, volume 30 L, clearance 6 L/h: loading dose and rate?",
+      "back": "60 mg, then 12 mg an hour.",
+      "sourceBlockId": "b-pk-sums",
       "kind": "manual"
     }
   ]

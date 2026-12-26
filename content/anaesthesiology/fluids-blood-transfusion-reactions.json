@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 38
       },
       {
         "segment": "practice",
-        "minutes": 18
+        "minutes": 32
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 36
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 26
       }
     ],
     "aliases": [
@@ -56,8 +56,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T14:00:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:10:00+05:30"
   },
   "warmup": [
     "q-bl-tacoq",
@@ -72,24 +71,42 @@
       "minutes": 6
     },
     {
+      "type": "text",
+      "id": "b-bl-intro",
+      "content": "On your first list you will hang a bag of fluid for every patient, and before long you will hang blood. Both are drugs, with a dose, a reason and side effects. After reading this you will be able to choose a fluid and say why, test whether more fluid will help, order the right blood product, check a unit so that it goes into the right patient, act in the first minute of a reaction, and read a clotting trace during heavy bleeding."
+    },
+    {
+      "type": "text",
+      "id": "b-bl-where",
+      "content": [
+        {
+          "text": "Where does the fluid go?",
+          "bold": true
+        },
+        {
+          "text": " Salt solutions pass freely out of the vessels into the space between the cells, so an hour or so after a litre has gone in, only about a fifth to a third of it is still in the blood. Water without salt (5% glucose, once the sugar is used) spreads into the cells too, and almost none stays. Large molecules such as albumin stay longer, but less so in a sick patient, whose vessels leak."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-bl-fluids",
       "caption": "What is in the bag (mmol/L)",
       "rowHeaders": true,
       "columns": [
         "Fluid",
-        "Na",
-        "Cl",
-        "Remember"
+        "Sodium",
+        "Chloride",
+        "What to remember"
       ],
       "rows": [
         {
-          "id": "r-plasma",
+          "id": "r-plasma-for-comparison",
           "cells": [
-            "Plasma",
+            "Plasma, for comparison",
             "140",
             "103",
-            "K 4"
+            "Potassium 4"
           ]
         },
         {
@@ -105,14 +122,14 @@
             "154",
             [
               {
-                "text": "Acidosis in large volumes. Right in "
+                "text": "The extra chloride makes the blood acid in large volumes. It is right in "
               },
               {
                 "text": "head injury",
                 "bold": true
               },
               {
-                "text": " and after vomiting"
+                "text": " and after much vomiting"
               }
             ]
           ]
@@ -128,7 +145,7 @@
             ],
             "130 to 131",
             "109 to 112",
-            "K 4 to 5, calcium 2, lactate 28; slightly dilute"
+            "Potassium 4 to 5, calcium 2, lactate 28, which the liver turns into bicarbonate. Slightly dilute, so it can swell an injured brain"
           ]
         },
         {
@@ -137,7 +154,7 @@
             "Plasma-Lyte",
             "140",
             "98",
-            "K 5"
+            "Potassium 5"
           ]
         },
         {
@@ -146,7 +163,7 @@
             "5% glucose",
             "0",
             "0",
-            "Water: no use for lost blood"
+            "It is water with sugar: no use for lost blood"
           ]
         },
         {
@@ -155,7 +172,7 @@
             "Albumin 4 to 5%",
             "130 to 160",
             "varies",
-            "Cirrhosis, or after much crystalloid in sepsis. Not in head injury"
+            "For cirrhosis, or after much crystalloid in sepsis. Not in head injury"
           ]
         },
         {
@@ -171,11 +188,11 @@
             "154",
             [
               {
-                "text": "Kidney failure, deaths: do not use in sepsis",
+                "text": "Causes kidney failure and deaths: do not use it in sepsis",
                 "bold": true
               },
               {
-                "text": "; suspended in Europe in 2022"
+                "text": ". Suspended in Europe in 2022"
               }
             ]
           ]
@@ -187,38 +204,18 @@
       "id": "b-bl-choice",
       "content": [
         {
-          "text": "Balanced solutions first.",
+          "text": "Balanced solutions first",
           "bold": true
         },
         {
-          "text": " Big trials (SMART, BaSICS, PLUS) show a small gain at most over saline, clearest in sepsis; the sepsis guideline of 2026 suggests them, but "
+          "text": " (Ringer's lactate, Plasma-Lyte), because their salts are close to those of plasma. Big trials (SMART, BaSICS, PLUS) show a small gain at most over saline, clearest in sepsis; the sepsis guideline of 2026 suggests them, but "
         },
         {
           "text": "saline in head injury",
           "bold": true
         },
         {
-          "text": ". Colloid stays in the vessels only a little better: about 1.3 to 1.4 times as much crystalloid does the same work, not 3 times as was taught. Gelatin has no proven gain either."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-bl-resp",
-      "content": [
-        {
-          "text": "Will fluid help?",
-          "bold": true
-        },
-        {
-          "text": " Only about half of patients with low pressure answer. Raise the legs passively: stroke volume or output up by 10% or more within a minute means yes. Pulse pressure variation over 13% means yes, "
-        },
-        {
-          "text": "if",
-          "bold": true
-        },
-        {
-          "text": " he is ventilated at 8 mL/kg, with a regular rhythm and a closed chest. Central venous pressure tells little."
+          "text": ". Colloids (albumin, starch, gelatin) stay in the vessels only a little better: about 1.3 to 1.4 times as much crystalloid does the same work, not 3 times as was taught. Gelatin has no proven gain either."
         }
       ]
     },
@@ -231,7 +228,85 @@
           "bold": true
         },
         {
-          "text": " Old recipes (4 mL/kg/h for the \"third space\") drown patients. Give maintenance of about 1 to 3 mL/kg/h, replace what is lost, and test before each bolus of 250 mL. Running him dry is no better: in RELIEF a zero balance brought more kidney injury."
+          "text": " Old recipes (4 mL/kg/h for the \"third space\") drown patients. Give maintenance of about 1 to 3 mL/kg/h, replace what is lost, and test before each bolus of 250 mL. Running the patient dry is no better: in the RELIEF trial a zero balance brought more kidney injury."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bl-resp",
+      "content": [
+        {
+          "text": "Will fluid help?",
+          "bold": true
+        },
+        {
+          "text": " Fluid only helps if a fuller heart pumps more. About half of patients with low pressure do not respond, and in them the fluid ends up in lungs and bowel. "
+        },
+        {
+          "text": "Passive leg raising",
+          "bold": true
+        },
+        {
+          "text": " shows it without giving anything: stroke volume or cardiac output up by 10% or more within a minute means yes. "
+        },
+        {
+          "text": "Pulse pressure variation",
+          "bold": true
+        },
+        {
+          "text": ", the swing of the arterial trace with each ventilator breath, means yes when it is over 13%, but only "
+        },
+        {
+          "text": "if",
+          "bold": true
+        },
+        {
+          "text": " the patient is ventilated at 8 mL/kg, with a regular rhythm and a closed chest. Central venous pressure tells little."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bl-plr-lead",
+      "content": [
+        {
+          "text": "How to do the leg raise:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bl-plr",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-start-with-the",
+          "text": "Start with the patient half sitting, at 45 degrees. Measure stroke volume, or the flow in the aorta with an echo probe"
+        },
+        {
+          "id": "i-tilt-the-whole",
+          "text": [
+            {
+              "text": "Tilt the "
+            },
+            {
+              "text": "whole bed",
+              "bold": true
+            },
+            {
+              "text": ", so that the trunk goes flat and the legs come up to 45 degrees. Do not lift the legs by hand: pain and effort raise the output on their own"
+            }
+          ]
+        },
+        {
+          "id": "i-measure-again-within",
+          "text": "Measure again within the first minute, before the effect fades"
+        },
+        {
+          "id": "i-put-the-bed",
+          "text": "Put the bed back. If flow rose by 10% or more, give 250 mL and look again. If not, use a vasopressor and look for another cause"
         }
       ]
     },
@@ -248,14 +323,19 @@
       "minutes": 9
     },
     {
+      "type": "text",
+      "id": "b-bl-whenw",
+      "content": "Donated blood is split into parts, and each part mends one thing: red cells carry oxygen, plasma holds clotting factors, platelets plug holes, and cryoprecipitate is concentrated fibrinogen. Give the part that is missing."
+    },
+    {
       "type": "table",
       "id": "b-bl-trig",
       "caption": "Product and trigger",
       "rowHeaders": true,
       "columns": [
         "Product",
-        "Give at",
-        "One dose does"
+        "Give it when",
+        "What one dose does"
       ],
       "rows": [
         {
@@ -269,21 +349,24 @@
             ],
             [
               {
-                "text": "Under 7 g/dL",
+                "text": "Haemoglobin "
+              },
+              {
+                "text": "under 7 g/dL",
                 "bold": true
               },
               {
-                "text": "; 7.5 heart surgery; 8 heart disease or bone surgery; "
+                "text": "; 7.5 in heart surgery; 8 with heart disease or bone surgery; "
               },
               {
-                "text": "under 10 in an acute infarct",
+                "text": "under 10 in an acute heart attack",
                 "bold": true
               },
               {
                 "text": " (AABB 2025, weak advice)"
               }
             ],
-            "1 unit: up by 1 g/dL"
+            "1 unit raises it by about 1 g/dL"
           ]
         },
         {
@@ -297,14 +380,14 @@
             ],
             [
               {
-                "text": "Under 10,000 always, and for a line at a site you can press (UK: 20,000); 20,000 for a lumbar puncture (UK: 40,000); under 50,000 for major surgery; "
+                "text": "Under 10,000 always, and for a line at a site you can press (UK: 20,000); under 20,000 for a lumbar puncture (UK: 40,000); under 50,000 for major surgery; "
               },
               {
-                "text": "100,000 for brain or back of the eye",
+                "text": "under 100,000 for the brain or the back of the eye",
                 "bold": true
               }
             ],
-            "Up by 20,000 to 40,000"
+            "Raises them by 20,000 to 40,000"
           ]
         },
         {
@@ -340,16 +423,16 @@
                 "bold": true
               }
             ],
-            "Bleeding with fibrinogen under 1.5 g/L; under 2 in birth",
-            "10 units: up by about 1 g/L. Trauma: 15 to 20. Or fibrinogen 3 to 4 g"
+            "Bleeding with fibrinogen under 1.5 g/L; under 2 in childbirth",
+            "10 units raise it by about 1 g/L. In trauma 15 to 20 units, or fibrinogen 3 to 4 g"
           ]
         },
         {
-          "id": "r-prothrombin-complex",
+          "id": "r-prothrombin-complex-factors",
           "cells": [
-            "Prothrombin complex",
+            "Prothrombin complex (factors II, VII, IX and X in a small volume)",
             "Warfarin and serious bleeding",
-            "25 to 50 units/kg with vitamin K 5 to 10 mg IV"
+            "25 to 50 units/kg, with vitamin K 5 to 10 mg IV"
           ]
         }
       ]
@@ -366,14 +449,14 @@
           "bold": true
         },
         {
-          "text": " patient, not for one who is bleeding fast. Give "
+          "text": " patient, not for one who is bleeding fast, whose haemoglobin lags behind the loss. Give "
         },
         {
           "text": "one unit, then look again",
           "bold": true
         },
         {
-          "text": ". Too much blood brings overload and infection; a sick heart, chest pain or a rising lactate lowers your bar."
+          "text": ". Too much blood brings overload and infection. A sick heart, chest pain or a rising lactate means that you transfuse earlier."
         }
       ]
     },
@@ -382,18 +465,18 @@
       "id": "b-bl-abl",
       "content": [
         {
-          "text": "How much may he lose?",
+          "text": "How much may this patient lose?",
           "bold": true
         },
         {
-          "text": " Blood volume × (start Hct − lowest Hct) ÷ start Hct. Volume: 70 mL/kg in a man, 65 in a woman, 80 in a baby. Example: 60 kg woman, 3,900 mL, 36 to 24: "
+          "text": " Allowable loss = blood volume × (start Hct − lowest Hct) ÷ start Hct. Hct is the haematocrit, the share of blood that is red cells. Blood volume: 70 mL/kg in a man, 65 in a woman, 80 in a baby. Example: a woman of 60 kg has 3,900 mL. From 36% down to 24% she may lose "
         },
         {
           "text": "1,300 mL",
           "bold": true
         },
         {
-          "text": "."
+          "text": ". Work it out before a big case, and say the number to your surgeon."
         }
       ]
     },
@@ -402,7 +485,7 @@
       "id": "b-bl-pbm-lead",
       "content": [
         {
-          "text": "Before you need it:",
+          "text": "Before you need blood:",
           "bold": true
         }
       ]
@@ -414,7 +497,7 @@
       "items": [
         {
           "id": "i-find-anaemia-weeks",
-          "text": "Find anaemia weeks ahead. Ferritin under 30 means empty stores, under 100 with inflammation still suggests it. Iron by vein if surgery is under 6 weeks away"
+          "text": "Find anaemia weeks ahead. Ferritin (the iron store) under 30 means empty; under 100 with inflammation still suggests it. Give iron by vein if surgery is under 6 weeks away"
         },
         {
           "id": "i-tranexamic-acid-1",
@@ -427,15 +510,20 @@
               "bold": true
             },
             {
-              "text": " too: it gives back red cells only; care with pus, bowel content or tumour"
+              "text": " too, which washes the patient's own spilled blood and gives back red cells only; take care with pus, bowel content or tumour"
             }
           ]
         },
         {
-          "id": "i-warmth-small-sample",
-          "text": "Warmth, small sample tubes, blood thinners stopped in time"
+          "id": "i-keep-the-patient",
+          "text": "Keep the patient warm, use small sample tubes, and stop blood thinners in time"
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bl-trigq",
+      "questionId": "q-bl-trigq"
     },
     {
       "type": "table",
@@ -443,9 +531,9 @@
       "caption": "Who can receive what",
       "rowHeaders": true,
       "columns": [
-        "Patient",
-        "Red cells",
-        "Plasma"
+        "Patient's group",
+        "Red cells from",
+        "Plasma from"
       ],
       "rows": [
         {
@@ -453,30 +541,30 @@
           "cells": [
             "O",
             "O",
-            "Any"
+            "Any group"
           ]
         },
         {
           "id": "r-a",
           "cells": [
             "A",
-            "A, O",
-            "A, AB"
+            "A or O",
+            "A or AB"
           ]
         },
         {
           "id": "r-b",
           "cells": [
             "B",
-            "B, O",
-            "B, AB"
+            "B or O",
+            "B or AB"
           ]
         },
         {
           "id": "r-ab",
           "cells": [
             "AB",
-            "Any",
+            "Any group",
             "AB"
           ]
         },
@@ -500,13 +588,26 @@
     },
     {
       "type": "pearl",
+      "id": "b-bl-abow",
+      "content": [
+        {
+          "text": "Why red cells and plasma go opposite ways.",
+          "bold": true
+        },
+        {
+          "text": " People of group O have anti-A and anti-B in their plasma, and nothing on their red cells. So O cells offend nobody, but O plasma attacks everyone else. The Rh rule protects later babies: a woman who makes anti-D can harm her next Rh-positive child."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
       "id": "b-bl-cross",
       "content": [
         {
           "text": "Group-specific blood takes about 15 minutes, a full cross-match about 45. Without a cross-match the danger is an antibody from an earlier transfusion or pregnancy: small, and smaller than bleeding to death. "
         },
         {
-          "text": "Wait only if he can.",
+          "text": "Wait only if the patient can.",
           "bold": true
         },
         {
@@ -517,14 +618,73 @@
           "bold": true
         },
         {
-          "text": " the O blood goes in. Everyday checks: start within 30 minutes of leaving the fridge, finish within 4 hours, filter set, no calcium or glucose in the line."
+          "text": " the O blood goes in, because afterwards the group is hard to read."
         }
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-bl-trigq",
-      "questionId": "q-bl-trigq"
+      "type": "text",
+      "id": "b-bl-check-lead",
+      "content": [
+        {
+          "text": "Giving a unit, step by step:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bl-check",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ask-the-patient",
+          "text": [
+            {
+              "text": "Ask the patient to "
+            },
+            {
+              "text": "say",
+              "bold": true
+            },
+            {
+              "text": " name and date of birth. If asleep, read the wrist band. Never use the bed number or the file alone"
+            }
+          ]
+        },
+        {
+          "id": "i-two-people-at",
+          "text": "Two people, at the bed, read aloud: name, hospital number, blood group, unit number, expiry date. Band, form and bag must all agree"
+        },
+        {
+          "id": "i-look-at-the",
+          "text": "Look at the bag: no leak, no clots, no odd colour"
+        },
+        {
+          "id": "i-record-pulse-pressure",
+          "text": "Record pulse, pressure, temperature and breathing rate before the start"
+        },
+        {
+          "id": "i-use-a-set",
+          "text": "Use a set with a filter. No calcium, glucose or drug in the same line"
+        },
+        {
+          "id": "i-start-within-30",
+          "text": "Start within 30 minutes of leaving the fridge, and finish within 4 hours"
+        },
+        {
+          "id": "i-stay-for-the",
+          "text": [
+            {
+              "text": "Stay for the first 15 minutes",
+              "bold": true
+            },
+            {
+              "text": " and record the observations again: the worst reactions begin then"
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "heading",
@@ -534,151 +694,9 @@
       "minutes": 9
     },
     {
-      "type": "table",
-      "id": "b-bl-rx",
-      "caption": "What is happening?",
-      "rowHeaders": true,
-      "columns": [
-        "Reaction",
-        "When, how",
-        "Do"
-      ],
-      "rows": [
-        {
-          "id": "r-wrong-blood-abo",
-          "cells": [
-            [
-              {
-                "text": "Wrong blood (ABO)",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "Minutes; fever, loin pain; asleep: "
-              },
-              {
-                "text": "low pressure, red urine, oozing",
-                "bold": true
-              }
-            ],
-            "Stop, new line, check name, fluid to keep urine flowing, noradrenaline"
-          ]
-        },
-        {
-          "id": "r-allergy",
-          "cells": [
-            "Allergy",
-            "Minutes; hives. Collapse, wheeze: think of IgA lack",
-            "Hives alone: antihistamine, go on slowly. Collapse: adrenaline"
-          ]
-        },
-        {
-          "id": "r-bacteria",
-          "cells": [
-            "Bacteria",
-            [
-              {
-                "text": "Platelets",
-                "bold": true
-              },
-              {
-                "text": " above all; rigor, over 39 °C, shock"
-              }
-            ],
-            "Stop, cultures of patient and bag, antibiotic"
-          ]
-        },
-        {
-          "id": "r-taco-too-much",
-          "cells": [
-            [
-              {
-                "text": "TACO",
-                "bold": true
-              },
-              {
-                "text": " (too much)"
-              }
-            ],
-            [
-              {
-                "text": "Within 12 h, "
-              },
-              {
-                "text": "high pressure",
-                "bold": true
-              },
-              {
-                "text": ", full veins, high BNP"
-              }
-            ],
-            "Stop, sit up, oxygen, furosemide"
-          ]
-        },
-        {
-          "id": "r-trali-donor-antibodies",
-          "cells": [
-            [
-              {
-                "text": "TRALI",
-                "bold": true
-              },
-              {
-                "text": " (donor antibodies)"
-              }
-            ],
-            [
-              {
-                "text": "Within 6 h, "
-              },
-              {
-                "text": "low pressure",
-                "bold": true
-              },
-              {
-                "text": ", fever, white lungs, normal heart"
-              }
-            ],
-            "Oxygen, gentle ventilation; no diuretic; tell the blood centre"
-          ]
-        },
-        {
-          "id": "r-fever-only",
-          "cells": [
-            "Fever only",
-            "Rise of 1 °C or more, otherwise well",
-            "Stop, check for the others, paracetamol"
-          ]
-        },
-        {
-          "id": "r-late-haemolysis",
-          "cells": [
-            "Late haemolysis",
-            "Day 3 to 14: haemoglobin falls again, yellow",
-            "Direct antiglobulin (Coombs) test"
-          ]
-        },
-        {
-          "id": "r-graft-against-host",
-          "cells": [
-            "Graft against host",
-            "Rash, diarrhoea, empty marrow after 1 to 2 weeks; nearly always fatal",
-            [
-              {
-                "text": "Prevent: "
-              },
-              {
-                "text": "irradiated",
-                "bold": true
-              },
-              {
-                "text": " blood in weak immunity or from a relative"
-              }
-            ]
-          ]
-        }
-      ]
+      "type": "text",
+      "id": "b-bl-reactw",
+      "content": "You will meet a fever or a rash with blood often, and a dangerous reaction rarely. They start alike. So the first steps are always the same, and you sort out the cause afterwards."
     },
     {
       "type": "text",
@@ -709,7 +727,7 @@
         },
         {
           "id": "i-airway-oxygen-pressure",
-          "text": "Airway, oxygen, pressure; adrenaline if he collapses with wheeze or swelling"
+          "text": "Airway, oxygen, pressure; adrenaline if the patient collapses with wheeze or swelling"
         },
         {
           "id": "i-check-bag-tag",
@@ -725,17 +743,203 @@
         },
         {
           "id": "i-ring-the-blood",
-          "text": "Ring the blood centre. Send the bag with its set, a new group and cross-match, direct antiglobulin test, blood count, clotting, bilirubin, potassium, creatinine, first urine"
+          "text": "Ring the blood centre. Send the bag with its set, a new group and cross-match, a direct antiglobulin test, blood count, clotting, bilirubin, potassium, creatinine and the first urine"
         },
         {
           "id": "i-fever-over-39",
-          "text": "Fever over 39 °C or shock: blood cultures and antibiotic. Breathless: chest film, echo, BNP"
+          "text": "Fever over 39 °C or shock: blood cultures and antibiotic. Breathless: chest film, echo, and BNP (a hormone from a stretched heart)"
         },
         {
           "id": "i-write-it-down",
           "text": "Write it down and report it"
         }
       ]
+    },
+    {
+      "type": "table",
+      "id": "b-bl-rx",
+      "caption": "What is happening?",
+      "rowHeaders": true,
+      "columns": [
+        "Reaction",
+        "When and how it shows",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-wrong-blood-abo",
+          "cells": [
+            [
+              {
+                "text": "Wrong blood (ABO)",
+                "bold": true
+              },
+              {
+                "text": ": the patient's antibodies burst the donor cells"
+              }
+            ],
+            [
+              {
+                "text": "Within minutes: fever, pain in the loins. Asleep you see only "
+              },
+              {
+                "text": "low pressure, red urine and oozing",
+                "bold": true
+              }
+            ],
+            "Stop, new line, check the name, fluid to keep urine flowing, noradrenaline"
+          ]
+        },
+        {
+          "id": "r-allergy-to-proteins",
+          "cells": [
+            "Allergy to proteins in plasma",
+            "Within minutes: hives. If collapse or wheeze, think of a lack of IgA",
+            "Hives alone: antihistamine, then go on slowly. Collapse: adrenaline"
+          ]
+        },
+        {
+          "id": "r-bacteria-in-the",
+          "cells": [
+            "Bacteria in the bag",
+            [
+              {
+                "text": "Platelets",
+                "bold": true
+              },
+              {
+                "text": " above all, as they are kept at room temperature; shaking chills, over 39 °C, shock"
+              }
+            ],
+            "Stop, cultures of patient and bag, antibiotic"
+          ]
+        },
+        {
+          "id": "r-taco-transfusion-associated",
+          "cells": [
+            [
+              {
+                "text": "TACO",
+                "bold": true
+              },
+              {
+                "text": ", transfusion-associated circulatory overload: too much, too fast"
+              }
+            ],
+            [
+              {
+                "text": "Within 12 h: breathless, "
+              },
+              {
+                "text": "high pressure",
+                "bold": true
+              },
+              {
+                "text": ", full neck veins, high BNP"
+              }
+            ],
+            "Stop, sit up, oxygen, furosemide"
+          ]
+        },
+        {
+          "id": "r-trali-transfusion-related",
+          "cells": [
+            [
+              {
+                "text": "TRALI",
+                "bold": true
+              },
+              {
+                "text": ", transfusion-related acute lung injury: donor antibodies make lung vessels leak"
+              }
+            ],
+            [
+              {
+                "text": "Within 6 h: breathless, "
+              },
+              {
+                "text": "low pressure",
+                "bold": true
+              },
+              {
+                "text": ", fever, white lungs, normal heart"
+              }
+            ],
+            "Oxygen, gentle ventilation, no diuretic; tell the blood centre"
+          ]
+        },
+        {
+          "id": "r-fever-only",
+          "cells": [
+            "Fever only",
+            "A rise of 1 °C or more, otherwise well",
+            "Stop, check for the others, paracetamol"
+          ]
+        },
+        {
+          "id": "r-late-haemolysis-an",
+          "cells": [
+            "Late haemolysis: an old antibody wakes up",
+            "Day 3 to 14: haemoglobin falls again, yellow eyes",
+            "Direct antiglobulin (Coombs) test, which finds antibody on red cells"
+          ]
+        },
+        {
+          "id": "r-graft-against-host",
+          "cells": [
+            "Graft against host: donor white cells attack the patient",
+            "Rash, diarrhoea, empty marrow after 1 to 2 weeks; nearly always fatal",
+            [
+              {
+                "text": "Prevent it: "
+              },
+              {
+                "text": "irradiated",
+                "bold": true
+              },
+              {
+                "text": " blood in weak immunity, or when the donor is a relative"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-bl-f1",
+      "kind": "scan",
+      "asset": {
+        "sha256": "37d4d5c3933295c59800954c92a0d6e0f50e0fb6be1b5941cadeb17fe59a27d7",
+        "width": 1600,
+        "height": 1757
+      },
+      "alt": "A frontal chest X-ray of an intubated patient with a nasogastric tube. Both lungs show patchy and confluent white shadowing, worse in the upper and middle zones, while the heart is not enlarged and the costophrenic angles are clear.",
+      "caption": [
+        {
+          "text": "White lungs after plasma, probably TRALI. "
+        },
+        {
+          "text": "Look at the heart and the lower corners: the heart is not big and there is no fluid in the corners.",
+          "bold": true
+        },
+        {
+          "text": " In TACO you would expect a large heart, wide upper vessels and often fluid. The film alone cannot settle it: add the pressure, the neck veins and an echo."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest radiograph with bilateral infiltrates after transfusion, possible TRALI (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13627637/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: JA Clin Rep 2026;12:32, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-bl-abq",
+      "questionId": "q-bl-abq"
     },
     {
       "type": "trap",
@@ -750,14 +954,9 @@
           "bold": true
         },
         {
-          "text": ". Label the tube at the bed. Two people read name, number, group and expiry aloud against the wrist band for every unit, also in theatre at 3 am."
+          "text": ". Label the tube at the bed, after asking the name, and never from memory at the desk. Do the two-person check for every unit, also in theatre at 3 am, when everyone is sure and the patient cannot speak."
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-bl-abq",
-      "questionId": "q-bl-abq"
     },
     {
       "type": "question",
@@ -778,6 +977,11 @@
     },
     {
       "type": "text",
+      "id": "b-bl-massw",
+      "content": "When a patient loses blood faster than the laboratory can answer, you replace whole blood by recipe first, and change to exact treatment as soon as a test tells you what is missing."
+    },
+    {
+      "type": "text",
       "id": "b-bl-massive",
       "content": [
         {
@@ -785,21 +989,21 @@
           "bold": true
         },
         {
-          "text": ": a blood volume in a day, half in 3 hours, or 4 units in an hour and still bleeding. Start near "
+          "text": ": a whole blood volume in a day, half in 3 hours, or 4 units in an hour and still bleeding. Say it aloud, and send one person for blood and one to the telephone. Start near "
         },
         {
           "text": "1:1:1",
           "bold": true
         },
         {
-          "text": " (red cells, plasma, platelets) until tests lead. Tranexamic acid within 3 hours. Aim at platelets over 50,000, fibrinogen over 1.5 g/L, PT under 1.5 times normal. Watch four: "
+          "text": " (red cells, plasma, platelets) until tests lead. Tranexamic acid within 3 hours. Aim at platelets over 50,000, fibrinogen over 1.5 g/L, PT under 1.5 times normal. Watch four things: "
         },
         {
           "text": "cold, low calcium, high potassium, clotting",
           "bold": true
         },
         {
-          "text": ". Keep ionised calcium over 1.1 mmol/L. Later bicarbonate rises, as citrate is burned."
+          "text": ". Use a warmer from the first bag. Citrate, which keeps the bag from clotting, binds the patient's calcium, so keep ionised calcium over 1.1 mmol/L. Later bicarbonate rises, as the liver turns citrate into it."
         }
       ]
     },
@@ -810,47 +1014,208 @@
       "rowHeaders": true,
       "columns": [
         "Change",
-        "Meaning"
+        "What it means for you"
       ],
       "rows": [
         {
-          "id": "r-potassium-up-to",
+          "id": "r-potassium-leaks-out",
           "cells": [
-            "Potassium up (to about 50 mmol/L in the fluid of an old bag)",
-            "Danger in babies and fast central lines"
+            "Potassium leaks out (to about 50 mmol/L in the fluid of an old bag)",
+            "Dangerous in babies, and when run fast through a central line"
           ]
         },
         {
           "id": "r-2-3-dpg",
           "cells": [
-            "2,3-DPG down",
-            "Holds oxygen tighter for some hours to a day"
+            "2,3-DPG, which helps red cells let go of oxygen, falls",
+            "The cells hold oxygen tighter for some hours to a day"
           ]
         },
         {
-          "id": "r-ph-down-citrate",
+          "id": "r-ph-falls-and",
           "cells": [
-            "pH down, citrate added",
-            "Low calcium"
+            "pH falls, and citrate has been added",
+            "Calcium falls with fast transfusion"
           ]
         },
         {
-          "id": "r-no-working-platelets",
+          "id": "r-packed-cells-hold",
           "cells": [
-            "No working platelets, no fibrinogen or clotting factors in packed cells",
-            "Red cells alone dilute clotting"
+            "Packed cells hold no working platelets, fibrinogen or clotting factors",
+            "Red cells alone dilute the clotting"
           ]
         }
       ]
     },
     {
+      "type": "text",
+      "id": "b-bl-visco",
+      "content": [
+        {
+          "text": "Clotting traces.",
+          "bold": true
+        },
+        {
+          "text": " ROTEM and TEG watch a drop of whole blood clot at the bedside. A pin stands in a cup, one of them turns gently, and as the clot stiffens the movement is damped. The machine draws this as a shape that starts as a line and opens like a tulip. The laboratory's PT stops when a clot begins; the trace goes on and shows how strong the clot is and whether it lasts."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-bl-f2",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "946cc47ce87fc66d9004027f3ef02d5504cece64b537f11528740954d5461508",
+        "width": 1600,
+        "height": 1100
+      },
+      "alt": "A clotting trace drawn as a shape that opens from a line, widens and narrows again. The upper half is labelled for ROTEM with clotting time, clot formation time, A5, A10, maximum clot firmness and lysis index; the lower half for TEG with reaction time, K time, maximum amplitude and LY30. A table below lists what each part depends on.",
+      "caption": [
+        {
+          "text": "One trace, read from left to right. "
+        },
+        {
+          "text": "The line is the wait for a clot (clotting factors), the opening is its growth, the width is its strength (platelets and fibrinogen), the tail is whether it lasts.",
+          "bold": true
+        },
+        {
+          "text": " The upper half shows the ROTEM names, the lower half the TEG names for the same things."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Diagram: ROTEM and TEG trace, parameters and what they show (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706474/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: J Clin Med 2026;15(20):8048, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "A clotting trace drawn as a shape that opens from a line, widens and narrows again. The upper half is labelled for ROTEM with clotting time, clot formation time, A5, A10, maximum clot firmness and lysis index; the lower half for TEG with reaction time, K time, maximum amplitude and LY30. A table below lists what each part depends on."
+    },
+    {
+      "type": "table",
+      "id": "b-bl-rotem",
+      "caption": "Reading ROTEM in a bleeding patient (limits differ a little between machines and hospitals)",
+      "rowHeaders": true,
+      "columns": [
+        "What you see",
+        "What is missing",
+        "What you give"
+      ],
+      "rows": [
+        {
+          "id": "r-the-thin-tulip",
+          "cells": [
+            [
+              {
+                "text": "The thin tulip in "
+              },
+              {
+                "text": "FIBTEM",
+                "bold": true
+              },
+              {
+                "text": ", the test with platelets switched off: under about 7 to 10 mm at 10 minutes"
+              }
+            ],
+            "Fibrinogen",
+            [
+              {
+                "text": "Fibrinogen or cryoprecipitate, "
+              },
+              {
+                "text": "first",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-extem-the-general",
+          "cells": [
+            [
+              {
+                "text": "EXTEM",
+                "bold": true
+              },
+              {
+                "text": ", the general test, thin (under 40 mm at 10 minutes) while FIBTEM is good"
+              }
+            ],
+            "Platelets",
+            "Platelets"
+          ]
+        },
+        {
+          "id": "r-a-long-line",
+          "cells": [
+            "A long line at the start: EXTEM clotting time over 80 seconds, with fibrinogen already corrected",
+            "Clotting factors",
+            "Plasma or prothrombin complex"
+          ]
+        },
+        {
+          "id": "r-the-tulip-closes",
+          "cells": [
+            "The tulip closes again early: more than 15% lost within the hour",
+            "The clot is being dissolved",
+            "Tranexamic acid, if still within the time limit"
+          ]
+        },
+        {
+          "id": "r-a-normal-tulip",
+          "cells": [
+            "A normal tulip, and still bleeding",
+            "Nothing in the blood",
+            "The surgeon: there is a hole in a vessel"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-bl-f3",
+      "kind": "scan",
+      "asset": {
+        "sha256": "bcf567c8c5580171eedc8b5f226fb1148b8fae004f4d81b7273fb50e3306c255",
+        "width": 750,
+        "height": 753
+      },
+      "alt": "Two views of one ROTEM trace. In the upper view, over 55 minutes, the blue shape opens to about 50 mm and just begins to narrow. In the lower view, over two hours, the shape narrows after 60 minutes and closes to a thin line by about 90 minutes.",
+      "caption": [
+        {
+          "text": "A clot that dissolves (hyperfibrinolysis). "
+        },
+        {
+          "text": "The upper and lower pictures are the same test: at 30 minutes it looks healthy, by 90 minutes nothing is left.",
+          "bold": true
+        },
+        {
+          "text": " So do not switch the test off early in a patient who still oozes. In severe trauma the shape can close within minutes."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Trace: ROTEM EXTEM showing hyperfibrinolysis (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12457924/",
+        "licence": "cc-by-4.0",
+        "credit": "Trace: Cureus 2025;17(8):e90922, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-bl-rotemq",
+      "questionId": "q-bl-rotemq"
+    },
+    {
       "type": "algorithm",
       "id": "b-bl-alg",
-      "title": "He bleeds and bleeds",
+      "title": "The patient bleeds and goes on bleeding",
       "nodes": [
         {
           "id": "n-a",
-          "text": "Can the surgeon see it?",
+          "text": "Can the surgeon see the source?",
           "branches": [
             {
               "label": "Yes",
@@ -864,7 +1229,7 @@
         },
         {
           "id": "n-b",
-          "text": "Warm, calcium right? Test (ROTEM or laboratory)",
+          "text": "Are temperature and calcium right? Then test (ROTEM or laboratory)",
           "branches": [
             {
               "label": "Fibrinogen low",
@@ -876,7 +1241,7 @@
             },
             {
               "label": "PT long",
-              "outcome": "Plasma, or complex if on warfarin"
+              "outcome": "Plasma, or prothrombin complex if on warfarin"
             },
             {
               "label": "All normal",
@@ -896,11 +1261,11 @@
       "id": "b-bl-jw",
       "content": [
         {
-          "text": "He refuses blood",
+          "text": "A patient who refuses blood",
           "bold": true
         },
         {
-          "text": " (Jehovah's Witness): ask alone, in private, which products he does take (albumin, cell salvage in a closed loop, fibrinogen), write it down, plan iron and erythropoietin. An informed adult's refusal is respected, also when he is dying. For a child in danger of death, act in the child's interest: seniors, hospital management and legal advice early."
+          "text": " (often a Jehovah's Witness): ask alone, in private, which products are acceptable (albumin, cell salvage in a closed loop, fibrinogen), write it down, and plan iron and erythropoietin. An informed adult's refusal is respected, also when the patient is dying. For a child in danger of death, act in the child's interest: seniors, hospital management and legal advice early."
         }
       ]
     },
@@ -944,32 +1309,36 @@
       "id": "b-bl-sum",
       "points": [
         {
-          "id": "p-balanced-first-saline",
-          "text": "Balanced first; saline for head injury; no starch."
+          "id": "p-balanced-fluid-first",
+          "text": "Balanced fluid first; saline for head injury; no starch."
         },
         {
           "id": "p-will-fluid-help",
-          "text": "Will fluid help? Raise the legs and look at flow."
+          "text": "Will fluid help? Raise the legs with the bed and look at flow."
         },
         {
           "id": "p-red-cells-under",
-          "text": "Red cells under 7, 8 with heart disease, 10 in an infarct; one at a time."
+          "text": "Red cells under 7, 8 with heart disease, 10 in an acute heart attack; one unit at a time."
         },
         {
           "id": "p-platelets-50-000",
           "text": "Platelets 50,000 for major surgery, 100,000 for the brain."
         },
         {
+          "id": "p-two-people-at",
+          "text": "Two people, at the bed, aloud. Stay for 15 minutes."
+        },
+        {
           "id": "p-red-urine-or",
-          "text": "Red urine or collapse: stop, check the name."
+          "text": "Red urine or collapse: stop the unit, check the name."
         },
         {
           "id": "p-taco-high-pressure",
-          "text": "TACO high pressure, furosemide; TRALI low pressure, no diuretic."
+          "text": "TACO: high pressure, furosemide. TRALI: low pressure, no diuretic."
         },
         {
-          "id": "p-fast-blood-warm",
-          "text": "Fast blood: warm, calcium, potassium, fibrinogen."
+          "id": "p-fast-blood-watch",
+          "text": "Fast blood: watch temperature, calcium, potassium and fibrinogen. Thin FIBTEM means fibrinogen first."
         }
       ]
     }
@@ -1263,6 +1632,59 @@
       ]
     },
     {
+      "id": "q-bl-rotemq",
+      "stem": "A woman still oozes after eight units of red cells and six of plasma. ROTEM: EXTEM clotting time 68 seconds, EXTEM 34 mm at 10 minutes, FIBTEM 15 mm at 10 minutes, no lysis at an hour. She is warm and her calcium is normal. What do you give?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fibrinogen"
+        },
+        {
+          "key": "B",
+          "text": "More plasma"
+        },
+        {
+          "key": "C",
+          "text": "Platelets"
+        },
+        {
+          "key": "D",
+          "text": "Tranexamic acid again"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the usual first thing to run out.",
+          "B": "She has lost clotting factors.",
+          "D": "She oozes."
+        },
+        "whyRight": "Compare the two tulips: EXTEM is platelets plus fibrinogen, FIBTEM is fibrinogen alone. The difference is the platelets.",
+        "memoryCues": [
+          "Fat FIBTEM, thin EXTEM: platelets."
+        ],
+        "allOptions": {
+          "A": "FIBTEM is 15 mm, so there is enough.",
+          "B": "The clotting time is normal.",
+          "C": "Correct: the clot is weak although fibrinogen is good, so the platelets are what is missing.",
+          "D": "The clot is not dissolving."
+        },
+        "references": [
+          {
+            "source": "European guideline on bleeding after trauma, sixth edition (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "viscoelastic"
+      ],
+      "teaches": [
+        "b-bl-rotem",
+        "b-bl-visco"
+      ]
+    },
+    {
       "id": "q-bl-massq",
       "stem": "After nine units of red cells and six of plasma a man still oozes. Temperature 36.2 °C, ionised calcium 1.15, platelets 92,000, PT 1.3 times normal, fibrinogen 0.9 g/L. What next?",
       "options": [
@@ -1413,6 +1835,20 @@
       "front": "Fibrinogen target in bleeding?",
       "back": "Over 1.5 g/L; over 2 in birth.",
       "sourceBlockId": "b-bl-massive",
+      "kind": "manual"
+    },
+    {
+      "id": "c-a-thin-fibtem",
+      "front": "A thin FIBTEM trace means what is missing?",
+      "back": "Fibrinogen.",
+      "sourceBlockId": "b-bl-rotem",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-does-the",
+      "front": "What does the width of a ROTEM trace show?",
+      "back": "The strength of the clot: platelets and fibrinogen.",
+      "sourceBlockId": "b-bl-visco",
       "kind": "manual"
     }
   ]

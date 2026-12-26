@@ -1,11 +1,16 @@
 # Media plan: Before the anaesthetic (Morgan & Mikhail 7e, chapter 18)
 
-- `h-po-visit`: none. Classes and findings are tables.
-- `h-po-cardiac`: none. The decision is an algorithm, the waits a table.
-- `h-po-fasting`: none. Times and guidance are tables.
-- `h-po-drugs`: none. The drug list is a table.
+- `h-po-visit`: none: classes and findings are tables. The airway examination is pictured in the airway note.
+- `h-po-cardiac`: none: the decision is an algorithm, the waits a table.
+- `h-po-fasting`: gastric ultrasound, empty antrum (`b-po-usempty`) and solid food (`b-po-ussolid`).
+- `h-po-drugs`: none: the drug list is a table.
 
-No picture was imported: none was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+|---|---|---|---|---|
+| gastric-ultrasound-empty-antrum | https://pmc-oa-opendata.s3.amazonaws.com/PMC12254052.1/cureus-0017-00000085791-i02.jpg | Gastric ultrasound: empty antrum in three patients | Ultrasound: Cureus 2025;17(6):e85791, CC BY 4.0, via PMC | fc0b3c6f2a6203703a94382d1e5d819baa3e85be4ef71ca008058815825e13ab |
+| gastric-ultrasound-solid-antrum | https://pmc-oa-opendata.s3.amazonaws.com/PMC12254052.1/cureus-0017-00000085791-i04.jpg | Gastric ultrasound: solid food in the antrum | Ultrasound: Cureus 2025;17(6):e85791, CC BY 4.0, via PMC | 73830e054d0db034314a7bec454d8d4e5317bd4d201ab2f74afcc6118ab9d9af |
 
 ## Coverage map
 
@@ -14,6 +19,7 @@ No picture was imported: none was placed.
 - Fasting in adults and children, slow stomachs, GLP-1 agonists -> `h-po-fasting`
 - Long-term drugs, anticoagulants, steroids, premedication, smoking, sleep apnoea -> `h-po-drugs`
 - Airway examination -> airway note. Spinal timing with anticoagulants -> neuraxial complications note
+- Added: order of the visit, reasons for each history question, why fast, what a stent needs time for, METs and DASI, how to scan the stomach -> `h-po-visit`, `h-po-cardiac`, `h-po-fasting`, `h-po-drugs`
 - Active lesson -> left out: the algorithm carries the decision
 
 ## Verify
@@ -30,3 +36,7 @@ Review, 25 Dec 2026 (second agent).
   - Confirmed: Metoclopramide 10 mg and sodium citrate 30 mL. Norfolk and Norwich obstetric antacid guideline: citrate 30 mL; both doses used in PMC12439861 (2025, case report).
   - Confirmed: Midazolam 1 to 2 mg IV. UK product information, emc 13192: premedication 1 to 2 mg IV, repeated; first dose 0.5 mg in the old or ill.
   - Confirmed: Herbal medicine 2 weeks. American Society of Anesthesiologists patient leaflet on supplements: at least two weeks.
+- Deepened for beginners, 26 Dec 2026 (new facts):
+  - Gastric ultrasound: empty antrum looks like a target, clear fluid black, more than 1.5 mL/kg or any solid is full, right side down (PMC12254052).
+  - DASI has 12 items (PMC13675856, PMC12993019). Clinical Frailty Scale 1 to 9; 5 is help with finances, transport, heavy housework (PMC13707131, PMC13546642).
+  - The scans come from a semaglutide study.

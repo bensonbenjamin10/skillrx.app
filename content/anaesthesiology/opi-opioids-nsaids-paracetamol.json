@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 36
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 30
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 34
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 23
       }
     ],
     "aliases": [
@@ -53,8 +53,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T01:55:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T19:30:00+05:30"
   },
   "warmup": [
     "q-op-slowq",
@@ -66,7 +65,12 @@
       "id": "h-op-act",
       "level": 1,
       "text": "What opioids do, wanted and unwanted",
-      "minutes": 6
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-op-intro",
+      "content": "You will give an opioid in almost every anaesthetic, and prescribe one for the night after. The same drug that makes surgery bearable can stop a patient breathing in a quiet ward. This note explains how opioids act, how to choose and dose one, how to see respiratory depression early and treat it, and how to build pain relief so that the opioid is the last brick and not the first."
     },
     {
       "type": "text",
@@ -80,14 +84,14 @@
           "bold": true
         },
         {
-          "text": ", a G-protein receptor in the brain, spinal cord and gut. They close calcium channels before the synapse and open potassium channels after it, so the pain signal is damped. They dull the suffering of pain more than they stop its detection. They do "
+          "text": ", a G-protein receptor in the brain, spinal cord and gut. They close calcium channels before the synapse, so less transmitter is released, and open potassium channels after it, so the next cell is harder to fire. The pain signal is damped at both ends. They dull the suffering of pain more than they stop its detection: patients say \"it is still there, but I do not mind\". They do "
         },
         {
           "text": "not",
           "bold": true
         },
         {
-          "text": " produce reliable sleep or amnesia, even at huge doses."
+          "text": " produce reliable sleep or amnesia, even at huge doses, so an opioid never replaces the vapour or propofol."
         }
       ]
     },
@@ -96,7 +100,7 @@
       "id": "b-op-effects-lead",
       "content": [
         {
-          "text": "Expect these from every full agonist:",
+          "text": "Expect these from every full agonist, a drug that can switch the receptor fully on:",
           "bold": true
         }
       ]
@@ -107,60 +111,184 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-breathing-slower-rate",
+          "id": "i-breathing-the-brainstem",
           "text": [
             {
-              "text": "Breathing",
+              "text": "Breathing:",
               "bold": true
             },
             {
-              "text": ": slower rate, weaker response to carbon dioxide. This is what kills"
+              "text": " the brainstem answers less to carbon dioxide, so breaths become slower and later stop. This is what kills"
             }
           ]
         },
         {
           "id": "i-small-pupils-nausea",
-          "text": "Small pupils; nausea; itch"
-        },
-        {
-          "id": "i-slow-pulse-by",
-          "text": "Slow pulse, by the vagus, except pethidine, which can speed it"
-        },
-        {
-          "id": "i-slow-gut-held",
-          "text": "Slow gut, held urine, spasm at the sphincter of Oddi"
-        },
-        {
-          "id": "i-stiff-chest-after",
           "text": [
             {
-              "text": "Stiff chest",
+              "text": "Small pupils, nausea and itch",
               "bold": true
-            },
-            {
-              "text": " after a fast large bolus of a fentanyl-type drug: the patient cannot be ventilated until a relaxant is given"
             }
           ]
         },
         {
-          "id": "i-tolerance-to-nearly",
-          "text": "Tolerance to nearly everything except small pupils and constipation"
+          "id": "i-a-slow-pulse",
+          "text": [
+            {
+              "text": "A slow pulse",
+              "bold": true
+            },
+            {
+              "text": ", through the vagus nerve, except with pethidine, which can speed it"
+            }
+          ]
+        },
+        {
+          "id": "i-smooth-muscle-held",
+          "text": [
+            {
+              "text": "Smooth muscle held tight:",
+              "bold": true
+            },
+            {
+              "text": " slow gut, held urine, spasm of the sphincter of Oddi where bile enters the bowel"
+            }
+          ]
+        },
+        {
+          "id": "i-a-stiff-chest",
+          "text": [
+            {
+              "text": "A stiff chest",
+              "bold": true
+            },
+            {
+              "text": " after a fast large bolus of a fentanyl-type drug: the patient cannot be ventilated until a relaxant is given. Give fentanyl slowly and it hardly ever happens"
+            }
+          ]
+        },
+        {
+          "id": "i-tolerance-the-need",
+          "text": [
+            {
+              "text": "Tolerance",
+              "bold": true
+            },
+            {
+              "text": ", the need for more over time, to nearly everything except small pupils and constipation"
+            }
+          ]
         }
       ]
     },
     {
-      "type": "pearl",
+      "type": "text",
       "id": "b-op-co2",
       "content": [
         {
-          "text": "Carbon dioxide is the early signal and saturation the late one. A patient on "
+          "text": "Carbon dioxide is the early signal and saturation the late one.",
+          "bold": true
+        },
+        {
+          "text": " On room air, slow breathing soon lowers the saturation. A patient on "
         },
         {
           "text": "oxygen",
           "bold": true
         },
         {
-          "text": " can keep a saturation of 97% while carbon dioxide climbs to dangerous levels. Watch the sedation level and the breathing rate."
+          "text": " can keep a saturation of 97% while carbon dioxide climbs to dangerous levels, because a few breaths of rich gas are enough to fill haemoglobin but not to wash out carbon dioxide. High carbon dioxide makes the patient sleepier, and sleep slows breathing further. So watch the sedation level and count the breathing rate for a full minute."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-op-f-oird",
+      "kind": "scan",
+      "asset": {
+        "sha256": "a2883abf7b71c27f5a0789c93b8fc0ce634971e6abaa7b2ecd16ab5fb3e50f5d",
+        "width": 689,
+        "height": 483
+      },
+      "alt": "Four pairs of monitor traces from patients after surgery. In each pair the upper trace shows exhaled carbon dioxide and the lower one saturation in red and heart rate in green. In A the breaths stop for long gaps and the saturation falls in waves. In B the breaths also stop, but the saturation stays near the top. In C the breaths are few and wide apart and the saturation is normal.",
+      "caption": [
+        {
+          "text": "Each blue spike is a breath. "
+        },
+        {
+          "text": "A, the usual picture:",
+          "bold": true
+        },
+        {
+          "text": " the breaths stop, and the red saturation line dips soon after. "
+        },
+        {
+          "text": "B, on added oxygen:",
+          "bold": true
+        },
+        {
+          "text": " the breaths stop too, but the saturation hardly moves, so nobody is warned. "
+        },
+        {
+          "text": "C, on oxygen:",
+          "bold": true
+        },
+        {
+          "text": " very slow breathing with a normal saturation. This is why sedation and breathing rate come first."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Breathing and saturation in opioid respiratory depression",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11734825/",
+        "licence": "agreement",
+        "credit": "Traces: Biomol Biomed 2024;25(2):327-37, CC BY 4.0 (panel A reprinted), via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-op-sed",
+      "caption": "How sleepy is too sleepy? Look before each dose",
+      "rowHeaders": true,
+      "columns": [
+        "What you see",
+        "What it means",
+        "What you do"
+      ],
+      "rows": [
+        {
+          "id": "r-awake-or-asleep",
+          "cells": [
+            "Awake, or asleep but wakes easily to your voice and talks sensibly",
+            "Safe",
+            "You may give the next dose if there is pain"
+          ]
+        },
+        {
+          "id": "r-drowsy-and-drifts",
+          "cells": [
+            "Drowsy, and drifts off while talking to you",
+            [
+              {
+                "text": "Too much opioid",
+                "bold": true
+              },
+              {
+                "text": ", even if the saturation is normal"
+              }
+            ],
+            "Give no more opioid. Stay, support the breathing, and call for help if the rate is falling"
+          ]
+        },
+        {
+          "id": "r-hardly-wakes-or",
+          "cells": [
+            "Hardly wakes, or does not wake, to a shake",
+            "An emergency",
+            "Open the airway, ventilate, give naloxone"
+          ]
         }
       ]
     },
@@ -174,7 +302,37 @@
       "id": "h-op-drugs",
       "level": 1,
       "text": "Choosing the opioid",
-      "minutes": 7
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-op-drugst",
+      "content": [
+        {
+          "text": "All full mu agonists give the same relief if you give an equal dose. You choose by "
+        },
+        {
+          "text": "how fast",
+          "bold": true
+        },
+        {
+          "text": " the drug starts, "
+        },
+        {
+          "text": "how long",
+          "bold": true
+        },
+        {
+          "text": " it lasts, and "
+        },
+        {
+          "text": "what organ",
+          "bold": true
+        },
+        {
+          "text": " gets rid of it."
+        }
+      ]
     },
     {
       "type": "table",
@@ -184,7 +342,7 @@
       "columns": [
         "Drug",
         "Rough equal dose IV",
-        "Peak",
+        "Peak effect",
         "What marks it out"
       ],
       "rows": [
@@ -194,7 +352,7 @@
             "Morphine",
             "10 mg",
             "15 to 20 min",
-            "Active metabolite (M6G) builds up in kidney failure; releases histamine"
+            "Dissolves poorly in fat, so it is slow to enter the brain and slow to leave. Its active product, morphine-6-glucuronide (M6G), builds up in kidney failure. It releases histamine"
           ]
         },
         {
@@ -203,7 +361,7 @@
             "Fentanyl",
             "100 micrograms",
             "3 to 5 min",
-            "One dose is short by redistribution; long infusions pile up"
+            "Dissolves well in fat. One dose is short because the drug moves to muscle; long infusions pile up"
           ]
         },
         {
@@ -212,7 +370,7 @@
             "Remifentanil",
             "Infusion only",
             "1 to 2 min",
-            "Gone in minutes: broken down by plasma and tissue esterases"
+            "Gone in minutes: broken down by esterases, enzymes in blood and tissue"
           ]
         },
         {
@@ -230,7 +388,7 @@
             "Pethidine",
             "75 mg",
             "5 to 15 min",
-            "Norpethidine causes fits; deadly with MAO inhibitors, even 14 days after the last dose; helps shivering"
+            "Its product norpethidine causes fits. Deadly with monoamine oxidase (MAO) inhibitors, even 14 days after the last dose. Helps shivering"
           ]
         },
         {
@@ -239,7 +397,7 @@
             "Tramadol",
             "100 mg",
             "Slower",
-            "Weak mu action plus serotonin and noradrenaline; fits, serotonin syndrome"
+            "Weak mu action, plus more serotonin and noradrenaline. It can cause fits and serotonin syndrome"
           ]
         }
       ]
@@ -276,14 +434,14 @@
           "bold": true
         },
         {
-          "text": " pain relief behind, so give a longer-acting drug before you stop it. High doses can leave the patient more sensitive to pain afterwards. The vial contains "
+          "text": " pain relief behind, so give a longer-acting drug before you stop it. High doses can leave the patient more sensitive to pain afterwards. It slows the pulse, so have atropine ready. The vial contains "
         },
         {
           "text": "glycine",
           "bold": true
         },
         {
-          "text": ": never put it in the spine. Never give it as a quick bolus to an unprotected airway."
+          "text": ", which harms the spinal cord: never put it in the spine. Never give it as a quick bolus to an unprotected airway."
         }
       ]
     },
@@ -296,7 +454,7 @@
           "bold": true
         },
         {
-          "text": " Avoid morphine and pethidine: their active products pile up for days. Fentanyl in small doses, remifentanil and buprenorphine are safer. "
+          "text": " Avoid morphine and pethidine: their active products leave by the kidney and pile up for days. Fentanyl in small doses, remifentanil and buprenorphine are safer. "
         },
         {
           "text": "Liver failure",
@@ -313,6 +471,41 @@
       ]
     },
     {
+      "type": "pearl",
+      "id": "b-op-kids",
+      "content": [
+        {
+          "text": "Tramadol and codeine are not for children under 12",
+          "bold": true
+        },
+        {
+          "text": ", nor under 18 after tonsillectomy. The liver has to turn them into the active drug. Some children do this very fast and stop breathing; others hardly do it and get no relief."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-op-remiq",
+      "questionId": "q-op-remiq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-op-renalq",
+      "questionId": "q-op-renalq"
+    },
+    {
+      "type": "heading",
+      "id": "h-op-using",
+      "level": 1,
+      "text": "Giving it safely",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-op-usingt",
+      "content": "The right dose of an opioid is the one that works in this patient, and nobody can tell it beforehand: needs differ several-fold between two people of the same size. So you start small, look, and repeat."
+    },
+    {
       "type": "table",
       "id": "b-op-dose",
       "caption": "Starting doses for a healthy adult",
@@ -324,25 +517,25 @@
       ],
       "rows": [
         {
-          "id": "r-fentanyl-induction",
+          "id": "r-fentanyl-at-induction",
           "cells": [
-            "Fentanyl, induction",
-            "1 to 2 micrograms/kg IV",
+            "Fentanyl, at induction",
+            "1 to 2 micrograms/kg IV, 3 to 5 minutes before laryngoscopy",
             "Halve in the old"
           ]
         },
         {
-          "id": "r-morphine-recovery-room",
+          "id": "r-morphine-in-the",
           "cells": [
-            "Morphine, recovery room",
+            "Morphine, in the recovery room",
             "2 to 3 mg IV every 5 min until comfortable",
-            "Stop if sleepy or breathing under 10"
+            "Stop if the patient is sleepy or breathes under 10 a minute"
           ]
         },
         {
           "id": "r-morphine-pump-set",
           "cells": [
-            "Morphine pump, set by the patient",
+            "Morphine pump, set off by the patient (PCA)",
             "1 mg, lockout 6 min",
             "No background rate in a patient new to opioids"
           ]
@@ -366,33 +559,84 @@
       ]
     },
     {
-      "type": "pearl",
-      "id": "b-op-kids",
+      "type": "text",
+      "id": "b-op-titrate-lead",
       "content": [
         {
-          "text": "Tramadol and codeine are not for children under 12",
+          "text": "Bringing pain under control in recovery:",
           "bold": true
-        },
-        {
-          "text": ", nor under 18 after tonsillectomy. Some children turn them into the active drug very fast and stop breathing."
         }
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-op-remiq",
-      "questionId": "q-op-remiq"
+      "type": "list",
+      "id": "b-op-titrate",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ask-the-patient",
+          "text": [
+            {
+              "text": "Ask the patient to score the pain from 0 to 10, at rest "
+            },
+            {
+              "text": "and",
+              "bold": true
+            },
+            {
+              "text": " when they cough or move. The second number decides whether they can breathe deeply and walk"
+            }
+          ]
+        },
+        {
+          "id": "i-look-for-another",
+          "text": "Look for another cause first: a full bladder, a tight plaster, a bleeding wound"
+        },
+        {
+          "id": "i-check-that-the",
+          "text": "Check that the pulse, pressure and breathing rate are safe and that the patient is awake"
+        },
+        {
+          "id": "i-give-morphine-2",
+          "text": "Give morphine 2 to 3 mg, wait 5 minutes, ask again, look at the sedation, and repeat. Small steps find the right dose in a patient whose need you cannot know"
+        },
+        {
+          "id": "i-remember-the-delay",
+          "text": [
+            {
+              "text": "Remember the delay.",
+              "bold": true
+            },
+            {
+              "text": " Morphine peaks at 15 to 20 minutes, so the patient will be sleepier a quarter of an hour after your last dose. Watch for at least that long before the ward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-op-pca",
+      "content": [
+        {
+          "text": "Patient-controlled analgesia (PCA)",
+          "bold": true
+        },
+        {
+          "text": " is a locked pump that gives a small dose when the patient presses a button, then refuses for some minutes. It is safe because a sleepy patient stops pressing. That safety is lost if anyone else presses, so tell the family. Put it on its own drip or use a one-way valve, or the drug can back up in the tubing and arrive all at once."
+        }
+      ]
     },
     {
       "type": "text",
       "id": "b-op-partial",
       "content": [
         {
-          "text": "Partial agonists.",
+          "text": "Partial agonists",
           "bold": true
         },
         {
-          "text": " Buprenorphine holds the mu receptor very tightly and lets go slowly. "
+          "text": " switch the receptor on only part of the way. Buprenorphine holds the mu receptor very tightly and lets go slowly. "
         },
         {
           "text": "Continue",
@@ -417,28 +661,28 @@
           "bold": true
         },
         {
-          "text": " Fentanyl is fat-soluble: fast, short, and acts near the injection. Morphine is water-soluble: slow, lasts up to 24 hours, and drifts up towards the brain, so breathing can fail "
+          "text": " A tiny dose beside the spinal cord relieves pain without numbing the legs. Fentanyl is fat-soluble: it is fast, short, and acts near the injection. Morphine is water-soluble: it is slow, lasts up to 24 hours, and drifts up with the spinal fluid towards the brain, so breathing can fail "
         },
         {
           "text": "late",
           "bold": true
         },
         {
-          "text": ". Itch is the commonest complaint. Use preservative-free morphine only."
+          "text": ", hours after the patient has left you. Itch is the commonest complaint. Use preservative-free morphine only."
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-op-renalq",
-      "questionId": "q-op-renalq"
     },
     {
       "type": "heading",
       "id": "h-op-rescue",
       "level": 1,
       "text": "Rescue and monitoring",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-op-rescuet",
+      "content": "Death from opioids is slow and preventable. It takes hours, there is a sleepy phase before it, and the treatment works in minutes. What fails is that nobody looks, or that someone sees a good saturation and leaves."
     },
     {
       "type": "text",
@@ -471,6 +715,18 @@
             },
             {
               "text": ": 40 to 100 micrograms IV every 2 to 3 minutes (product labels say 100 to 200), until breathing is safe and pain relief is still there"
+            }
+          ]
+        },
+        {
+          "id": "i-to-make-small",
+          "text": [
+            {
+              "text": "To make small steps possible:",
+              "bold": true
+            },
+            {
+              "text": " dilute one 400 microgram ampoule to 10 mL with saline. Each mL then holds 40 micrograms"
             }
           ]
         },
@@ -529,25 +785,105 @@
       "items": [
         {
           "id": "i-sleep-apnoea-known",
-          "text": "Sleep apnoea, known or likely; obesity"
+          "text": [
+            {
+              "text": "Sleep apnoea",
+              "bold": true
+            },
+            {
+              "text": ", known or likely, and obesity: the throat already closes in sleep"
+            }
+          ]
         },
         {
           "id": "i-age-60-or",
-          "text": "Age 60 or over, male sex, heart failure"
+          "text": [
+            {
+              "text": "Age 60 or over",
+              "bold": true
+            },
+            {
+              "text": ", male sex, heart failure"
+            }
+          ]
         },
         {
           "id": "i-first-time-with",
-          "text": "First time with opioids, or a very high regular dose"
+          "text": [
+            {
+              "text": "First time with opioids",
+              "bold": true
+            },
+            {
+              "text": ", or a very high regular dose"
+            }
+          ]
         },
         {
-          "id": "i-benzodiazepines-gabapentin-or",
-          "text": "Benzodiazepines, gabapentin or pregabalin, antihistamines on top"
+          "id": "i-other-sedatives-on",
+          "text": [
+            {
+              "text": "Other sedatives on top:",
+              "bold": true
+            },
+            {
+              "text": " benzodiazepines, gabapentin or pregabalin, antihistamines"
+            }
+          ]
         },
         {
           "id": "i-morphine-in-the",
-          "text": "Morphine in the spine: watch for 24 hours"
+          "text": [
+            {
+              "text": "Morphine in the spine:",
+              "bold": true
+            },
+            {
+              "text": " watch for 24 hours"
+            }
+          ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-op-f-co2",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "eed75c574cc99b095120d5faa3ff21557ef16ab19d3267f0ea1da19e65b97f11",
+        "width": 721,
+        "height": 848
+      },
+      "alt": "Six graphs of breathing against end-tidal carbon dioxide in volunteers given placebo, midazolam, oxycodone, or both drugs. In the top left graph, minute ventilation rises with carbon dioxide in all groups; the placebo line is highest at normal levels and the line for both drugs together is lowest.",
+      "caption": [
+        {
+          "text": "Look at the top left graph. As carbon dioxide rises (to the right) a healthy person breathes more. "
+        },
+        {
+          "text": "Oxycodone",
+          "bold": true
+        },
+        {
+          "text": " pushes the line down, and "
+        },
+        {
+          "text": "oxycodone with midazolam",
+          "bold": true
+        },
+        {
+          "text": " is lowest of all: at the same carbon dioxide the person breathes least. This is why a sedative on top of an opioid is dangerous. (5.3 kPa is 40 mmHg.)"
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Carbon dioxide response with an opioid, a benzodiazepine, or both",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11947576/",
+        "licence": "agreement",
+        "credit": "Graphs: Br J Anaesth 2025;134(4):1170-80, CC BY-NC-ND, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      },
+      "longDescription": "Six graphs of breathing against end-tidal carbon dioxide in volunteers given placebo, midazolam, oxycodone, or both drugs. In the top left graph, minute ventilation rises with carbon dioxide in all groups; the placebo line is highest at normal levels and the line for both drugs together is lowest."
     },
     {
       "type": "question",
@@ -559,7 +895,27 @@
       "id": "h-op-non",
       "level": 1,
       "text": "The non-opioid base",
-      "minutes": 6
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-op-multi",
+      "content": [
+        {
+          "text": "Multimodal analgesia",
+          "bold": true
+        },
+        {
+          "text": " means several drugs that act at different points: a block stops the signal in the nerve, an NSAID quietens the wound, paracetamol works in the brain and cord, and the opioid covers what is left. Each dose can then be small, and so are its side effects. Start the base before the patient wakes, and give it "
+        },
+        {
+          "text": "by the clock",
+          "bold": true
+        },
+        {
+          "text": ", not \"if needed\"."
+        }
+      ]
     },
     {
       "type": "text",
@@ -591,7 +947,7 @@
           "bold": true
         },
         {
-          "text": " and never over 3 g. Keep to 3 g a day or less in malnutrition, dehydration, heavy drinking or liver disease. Give it by the clock."
+          "text": " and never over 3 g. In overdose the liver runs out of glutathione, the substance that neutralises a poisonous product, and the liver cells die. So keep to 3 g a day or less in malnutrition, dehydration, heavy drinking or liver disease. Check the chart for tablets that also contain it."
         }
       ]
     },
@@ -600,18 +956,59 @@
       "id": "b-op-nsaid",
       "content": [
         {
-          "text": "NSAIDs",
+          "text": "Non-steroidal anti-inflammatory drugs (NSAIDs)",
           "bold": true
         },
         {
-          "text": " block cyclo-oxygenase and cut opioid need by about a third. Ketorolac 15 to 30 mg IV every 6 hours (120 mg a day at most), for "
+          "text": " block cyclo-oxygenase, the enzyme that makes prostaglandins, and cut opioid need by about a third. Prostaglandins cause pain and swelling in a wound. They also protect the stomach lining and keep blood flowing to a stressed kidney, and a related product makes platelets stick. That one sentence explains every side effect."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-op-nsaidb",
+      "caption": "The two you will write up most",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Limits"
+      ],
+      "rows": [
+        {
+          "id": "r-ketorolac",
+          "cells": [
+            "Ketorolac",
+            "15 to 30 mg IV every 6 hours, 120 mg a day at most. From age 65, under 50 kg or with a mildly raised creatinine: 15 mg, and at most 60 mg a day",
+            [
+              {
+                "text": "No more than 5 days",
+                "bold": true
+              },
+              {
+                "text": " by all routes together. Not at all in advanced kidney disease, in labour or around coronary bypass"
+              }
+            ]
+          ]
         },
         {
-          "text": "no more than 5 days",
-          "bold": true
-        },
-        {
-          "text": " by all routes together. Use 15 mg, and at most 60 mg a day, from age 65, under 50 kg or with a mildly raised creatinine; do not give it at all in advanced kidney disease, in labour or around coronary bypass. COX-2 selective drugs such as parecoxib spare platelets and stomach but not the kidney, and are avoided after coronary bypass."
+          "id": "r-cox-2-selective",
+          "cells": [
+            "COX-2 selective drugs such as parecoxib",
+            "As the product label",
+            [
+              {
+                "text": "They spare platelets and stomach but "
+              },
+              {
+                "text": "not the kidney",
+                "bold": true
+              },
+              {
+                "text": ", and are avoided after coronary bypass"
+              }
+            ]
+          ]
         }
       ]
     },
@@ -632,25 +1029,71 @@
       "items": [
         {
           "id": "i-kidney-impairment-dehydration",
-          "text": "Kidney impairment, dehydration, or an ACE inhibitor with a diuretic on board"
+          "text": [
+            {
+              "text": "Kidney impairment",
+              "bold": true
+            },
+            {
+              "text": ", dehydration, or an ACE inhibitor with a diuretic on board"
+            }
+          ]
         },
         {
           "id": "i-active-or-recent",
-          "text": "Active or recent peptic ulcer; high bleeding risk"
+          "text": [
+            {
+              "text": "Active or recent "
+            },
+            {
+              "text": "peptic ulcer",
+              "bold": true
+            },
+            {
+              "text": "; high "
+            },
+            {
+              "text": "bleeding",
+              "bold": true
+            },
+            {
+              "text": " risk"
+            }
+          ]
         },
         {
           "id": "i-heart-failure-recent",
-          "text": "Heart failure, recent heart attack, coronary bypass"
+          "text": [
+            {
+              "text": "Heart failure",
+              "bold": true
+            },
+            {
+              "text": ", recent heart attack, coronary bypass"
+            }
+          ]
         },
         {
           "id": "i-asthma-that-has",
-          "text": "Asthma that has flared with aspirin"
+          "text": [
+            {
+              "text": "Asthma",
+              "bold": true
+            },
+            {
+              "text": " that has flared with aspirin"
+            }
+          ]
         },
         {
           "id": "i-pregnancy-avoid-from",
           "text": [
             {
-              "text": "Pregnancy: avoid from "
+              "text": "Pregnancy:",
+              "bold": true
+            },
+            {
+              "text": " avoid from "
             },
             {
               "text": "20 weeks",
@@ -720,6 +1163,11 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-op-nsaidq",
+      "questionId": "q-op-nsaidq"
+    },
+    {
       "type": "text",
       "id": "b-op-adj",
       "content": [
@@ -743,11 +1191,6 @@
         "practice",
         "pg"
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-op-nsaidq",
-      "questionId": "q-op-nsaidq"
     },
     {
       "type": "india",
@@ -782,6 +1225,44 @@
       "questionId": "q-op-paraq"
     },
     {
+      "type": "text",
+      "id": "b-op-sero",
+      "content": [
+        {
+          "text": "Serotonin syndrome",
+          "bold": true
+        },
+        {
+          "text": " is a poisoning by too much serotonin, usually from two drugs that raise it: tramadol, pethidine, fentanyl or methylene blue with an antidepressant of the SSRI type or an MAO inhibitor. Within hours the patient is agitated, sweating and fast, with brisk reflexes and "
+        },
+        {
+          "text": "clonus",
+          "bold": true
+        },
+        {
+          "text": ", a rhythmic jerking of the ankle when you push the foot up and hold it. Ask about antidepressants before you write tramadol."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-op-home",
+      "content": [
+        {
+          "text": "Going home with an opioid.",
+          "bold": true
+        },
+        {
+          "text": " Write the smallest useful amount, for days and not weeks, with a date to stop. Add a laxative. Tell the patient to take the base drugs first, not to drive while drowsy, and to return the rest."
+        }
+      ]
+    },
+    {
       "type": "question",
       "id": "b-q-op-tramq",
       "questionId": "q-op-tramq"
@@ -796,7 +1277,7 @@
         },
         {
           "id": "p-sedation-level-warns",
-          "text": "Sedation level warns before saturation does, above all on oxygen."
+          "text": "Sedation level warns before saturation does, above all on oxygen. Drifting off in mid-sentence means stop."
         },
         {
           "id": "p-morphine-and-pethidine",
@@ -813,6 +1294,10 @@
         {
           "id": "p-start-with-paracetamol",
           "text": "Start with paracetamol, an NSAID if safe, and a block. Opioids fill the gap."
+        },
+        {
+          "id": "p-under-50-kg",
+          "text": "Under 50 kg paracetamol is 15 mg/kg."
         }
       ]
     }
@@ -1297,6 +1782,13 @@
       "front": "Are gabapentinoids still routine before surgery?",
       "back": "No: little benefit, more sedation and slow breathing.",
       "sourceBlockId": "b-op-adj",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-must-nobody",
+      "front": "Why must nobody but the patient press the PCA button?",
+      "back": "A sleepy patient stops pressing. That is the safety of the pump, and another person's finger removes it.",
+      "sourceBlockId": "b-op-pca",
       "kind": "manual"
     }
   ]

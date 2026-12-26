@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 24
+        "minutes": 38
       },
       {
         "segment": "practice",
-        "minutes": 20
+        "minutes": 32
       },
       {
         "segment": "pg",
-        "minutes": 23
+        "minutes": 36
       },
       {
         "segment": "mbbs",
-        "minutes": 17
+        "minutes": 26
       }
     ],
     "aliases": [
@@ -56,8 +56,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T13:00:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-cp-npq",
@@ -69,21 +68,26 @@
       "id": "h-cp-what",
       "level": 1,
       "text": "What kind of pain",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cp-start",
+      "content": "Theatre teaches you pain that has a cause and ends in days. In the pain clinic, and when a ward calls you about a patient with cancer, you meet pain that has lasted for months. The same drugs often fail there, because the pain works in a different way. After this note you should be able to sort pain into its kind, start the right first drug, begin morphine safely in cancer, and spot the few causes that cannot wait."
     },
     {
       "type": "table",
       "id": "b-cp-type",
-      "caption": "Three kinds",
+      "caption": "Three kinds of pain, and why the name matters",
       "rowHeaders": true,
       "columns": [
         "Kind",
-        "Words",
+        "Words the patient uses",
         "Example"
       ],
       "rows": [
         {
-          "id": "r-tissue-nociceptive",
+          "id": "r-tissue-pain-nociceptive",
           "cells": [
             [
               {
@@ -91,15 +95,15 @@
                 "bold": true
               },
               {
-                "text": " (nociceptive)"
+                "text": " pain (nociceptive): a healthy nerve reports damage"
               }
             ],
-            "Aches, throbs, worse with movement",
-            "Arthritis, bone deposit"
+            "Aching or throbbing, worse with movement",
+            "Arthritis, a cancer deposit in bone. Paracetamol, NSAID and opioid help"
           ]
         },
         {
-          "id": "r-nerve-neuropathic",
+          "id": "r-nerve-pain-neuropathic",
           "cells": [
             [
               {
@@ -107,11 +111,11 @@
                 "bold": true
               },
               {
-                "text": " (neuropathic)"
+                "text": " pain (neuropathic): the nerve itself is damaged and fires alone"
               }
             ],
-            "Burns, shoots, pins; a light touch hurts",
-            "Diabetes, shingles, root"
+            "Burning, shooting, pins and needles; a light touch hurts",
+            "Diabetes, shingles, a pressed nerve root. It needs its own drugs"
           ]
         },
         {
@@ -123,11 +127,11 @@
                 "bold": true
               },
               {
-                "text": " (nociplastic)"
+                "text": " (nociplastic): no damage is found, but the volume is too high"
               }
             ],
-            "Everywhere, tired, bad sleep",
-            "Fibromyalgia"
+            "Pain everywhere, tiredness, bad sleep",
+            "Fibromyalgia. Exercise and sleep help more than pain killers"
           ]
         }
       ]
@@ -137,23 +141,56 @@
       "id": "b-cp-path",
       "content": [
         {
-          "text": "Pain signals enter the back horn of the cord, cross, and climb in the "
+          "text": "The road of pain.",
+          "bold": true
+        },
+        {
+          "text": " Pain signals enter the back horn of the spinal cord, cross to the other side, and climb in the "
         },
         {
           "text": "spinothalamic tract",
           "bold": true
         },
         {
-          "text": ". The cord can "
+          "text": " to the thalamus and cortex. The cord is not a simple cable. If signals keep coming it can "
         },
         {
           "text": "wind up",
           "bold": true
         },
         {
-          "text": ": NMDA receptors open and small signals grow. Paths from the brainstem damp it with noradrenaline, serotonin and the body's own opioids. That is where duloxetine and amitriptyline work."
+          "text": ": NMDA receptors (the ones that ketamine blocks) open, and small signals grow. Other paths run down from the brainstem and damp the signal with noradrenaline, serotonin and the body's own opioids. That is where duloxetine and amitriptyline work."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-cp-img-path",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "b6550b7e8e82b9fbfbfc3d26f2f32e27d3effa029eabb54d7b5fe0a026947690",
+        "width": 780,
+        "height": 580
+      },
+      "alt": "Drawing of sections through brain, midbrain, medulla and spinal cord. Brown lines carry pain from a peripheral nerve into the dorsal horn, across the cord and up to the thalamus and cortex. Blue lines run down from the cortex, hypothalamus and amygdala through the periaqueductal grey and medulla to the dorsal horn.",
+      "caption": [
+        {
+          "text": "Two roads for pain.",
+          "bold": true
+        },
+        {
+          "text": " The brown road goes up: it enters the back of the cord, crosses to the other side and climbs to the thalamus and cortex. The blue road comes down from the brain to the same place in the cord and turns the signal down. Amitriptyline and duloxetine strengthen the blue road. (The pink names mark sites of one receptor that was studied in the source; you can ignore the colour.)"
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ascending and descending pain pathways",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8618735/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Pharmaceuticals (Basel) 2021;14(11):1185, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Drawing of sections through brain, midbrain, medulla and spinal cord. Brown lines carry pain from a peripheral nerve into the dorsal horn, across the cord and up to the thalamus and cortex. Blue lines run down from the cortex, hypothalamus and amygdala through the periaqueductal grey and medulla to the dorsal horn."
     },
     {
       "type": "pearl",
@@ -164,17 +201,17 @@
           "bold": true
         },
         {
-          "text": ": a feather hurts. "
+          "text": ": something that should not hurt does, such as a feather or a sleeve. "
         },
         {
           "text": "Hyperalgesia",
           "bold": true
         },
         {
-          "text": ": a pin hurts too much. "
+          "text": ": a pin hurts far more than it should. "
         },
         {
-          "text": "Lasting pain",
+          "text": "Lasting (chronic) pain",
           "bold": true
         },
         {
@@ -198,14 +235,88 @@
           "bold": true
         },
         {
-          "text": " mind, and it is what the patient says it is (IASP, 2020). Ask three things, each 0 to 10: average pain, joy of life, daily activity. A 30% fall is worth having. For nerve pain use "
-        },
+          "text": " mind, and it is what the patient says it is (IASP, the international pain society, 2020). Ask three things, each from 0 to 10: average pain, how much it spoils the joy of life, and how much it stops daily activity. A 30% fall is worth having. Ask about sleep, mood, work and fear of movement: they predict the course better than the scan."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-exam-lead",
+      "content": [
         {
-          "text": "DN4",
+          "text": "Ten minutes with a patient in lasting pain:",
           "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cp-exam",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-show-me-with",
+          "text": "\"Show me with one finger where it is.\" Draw it on a body chart. A nerve pain follows the area of one nerve or root"
         },
         {
-          "text": ": 4 or more of 10 points. Ask about sleep, mood, work and fear of movement: they predict the course better than the scan."
+          "id": "i-ask-what-it",
+          "text": [
+            {
+              "text": "Ask what it feels like, what brings it on, what has been tried, at which "
+            },
+            {
+              "text": "dose",
+              "bold": true
+            },
+            {
+              "text": " and for how long. Many drugs \"failed\" at a dose too small to work"
+            }
+          ]
+        },
+        {
+          "id": "i-test-the-painful",
+          "text": [
+            {
+              "text": "Test the painful area and the same place on the other side with "
+            },
+            {
+              "text": "cotton wool, a pin and something cold",
+              "bold": true
+            },
+            {
+              "text": ". Less feeling than on the good side, together with pain on light touch, points to a nerve"
+            }
+          ]
+        },
+        {
+          "id": "i-add-up-a",
+          "text": [
+            {
+              "text": "Add up a score. "
+            },
+            {
+              "text": "DN4",
+              "bold": true
+            },
+            {
+              "text": " is ten simple yes-or-no items (such as burning, tingling, numbness, pain on brushing); "
+            },
+            {
+              "text": "4 or more of 10",
+              "bold": true
+            },
+            {
+              "text": " points to nerve pain"
+            }
+          ]
+        },
+        {
+          "id": "i-look-for-swelling",
+          "text": "Look for swelling, colour and sweat, and test power and reflexes"
+        },
+        {
+          "id": "i-agree-on-one",
+          "text": "Agree on one goal that can be seen: \"walk to the temple\", \"sleep five hours\""
         }
       ]
     },
@@ -218,7 +329,7 @@
           "bold": true
         },
         {
-          "text": " Tolerance: the same dose does less. Dependence: sickness when it stops. Addiction: craving, and use in spite of harm. Opioid hyperalgesia: more drug, more pain, all over the body; the answer is less opioid."
+          "text": " Tolerance: the same dose does less. Dependence: the patient is ill when the drug stops suddenly; this happens to everybody after weeks of opioid. Addiction: craving, and use in spite of harm. Opioid hyperalgesia: more drug brings more pain, all over the body, and the answer is less opioid."
         }
       ]
     },
@@ -238,27 +349,27 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-legs-weak-saddle",
+          "id": "i-weak-legs-a",
           "text": [
             {
-              "text": "Legs weak, saddle numb, bladder silent: "
+              "text": "Weak legs, a numb saddle area, or a bladder that does not empty: "
             },
             {
               "text": "cauda equina",
               "bold": true
             },
             {
-              "text": ", scan today"
+              "text": " syndrome (the lowest nerve roots are pressed), scan today"
             }
           ]
         },
         {
-          "id": "i-cancer-fever-needle",
-          "text": "Cancer, fever, needle drug use, weight loss, steroids"
+          "id": "i-known-cancer-fever",
+          "text": "Known cancer, fever, needle drug use, weight loss, or steroid treatment: think of a deposit or an infection"
         },
         {
           "id": "i-pain-at-night",
-          "text": "Pain at night that never eases; age over 50 with a new pain"
+          "text": "Pain at night that never eases, or a new pain over the age of 50"
         }
       ]
     },
@@ -267,18 +378,23 @@
       "id": "h-cp-nerve",
       "level": 1,
       "text": "Nerve pain",
-      "minutes": 8
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-cp-nwhy",
+      "content": "A damaged nerve sends signals without any injury. Paracetamol and an NSAID work at the site of injury, so they do little here. The drugs that help either quiet the nerve's channels (gabapentin, pregabalin, carbamazepine) or strengthen the brake from the brainstem (amitriptyline, duloxetine)."
     },
     {
       "type": "table",
       "id": "b-cp-drug",
-      "caption": "Drugs",
+      "caption": "Drugs for nerve pain",
       "rowHeaders": true,
       "columns": [
         "Line",
         "Drug",
         "Dose",
-        "Watch"
+        "What to watch for"
       ],
       "rows": [
         {
@@ -289,10 +405,13 @@
               {
                 "text": "Amitriptyline",
                 "bold": true
+              },
+              {
+                "text": " (a tricyclic)"
               }
             ],
             "10 mg at night, up to 75",
-            "Dry mouth, heart, the old"
+            "Dry mouth, drowsiness, blocked urine; heart rhythm; confusion in the old"
           ]
         },
         {
@@ -303,10 +422,13 @@
               {
                 "text": "Duloxetine",
                 "bold": true
+              },
+              {
+                "text": " (raises serotonin and noradrenaline)"
               }
             ],
             "30 mg, then 60",
-            "Nausea, pressure"
+            "Nausea, a rise in blood pressure"
           ]
         },
         {
@@ -317,10 +439,10 @@
             "100 to 300 mg at night, up to 1,800 to 3,600 a day",
             [
               {
-                "text": "Kidney; sleepy; "
+                "text": "Lower the dose in kidney disease; sleepiness; "
               },
               {
-                "text": "with opioid stops breath",
+                "text": "with an opioid it can stop the breathing",
                 "bold": true
               }
             ]
@@ -332,7 +454,7 @@
             "First",
             "Pregabalin",
             "75 mg twice, up to 600 a day",
-            "Swelling, misuse"
+            "Swollen legs, weight gain, misuse; kidney dose as above"
           ]
         },
         {
@@ -341,7 +463,7 @@
             "Second",
             "Capsaicin 8% patch, lignocaine 5% patch",
             "On the skin",
-            "Small area only; weak help"
+            "For a small area only; the effect is weak"
           ]
         },
         {
@@ -360,14 +482,18 @@
       "id": "b-cp-nnt",
       "content": [
         {
-          "text": "Tell him the truth: half the pain goes in about "
+          "text": "How well do they work? Tell the patient the truth.",
+          "bold": true
+        },
+        {
+          "text": " Half the pain goes in about "
         },
         {
           "text": "1 of 5",
           "bold": true
         },
         {
-          "text": " people on a tricyclic, 1 of 7 on duloxetine and 1 of 9 on gabapentin or pregabalin (numbers needed to treat 4.6, 7.4 and 8.9; NeuPSIG 2025). Try one for 4 to 6 weeks at a full dose, stop it if it does nothing, then the next, or two that differ."
+          "text": " people on a tricyclic, 1 of 7 on duloxetine and 1 of 9 on gabapentin or pregabalin (numbers needed to treat 4.6, 7.4 and 8.9; NeuPSIG, the nerve pain group of the IASP, 2025). So try one for 4 to 6 weeks at a full dose. If it does nothing, stop it and try the next, or use two that work in different ways."
         }
       ]
     },
@@ -379,7 +505,7 @@
       "columns": [
         "Illness",
         "Clue",
-        "First"
+        "What to do first"
       ],
       "rows": [
         {
@@ -391,7 +517,7 @@
                 "bold": true
               }
             ],
-            "Electric shocks in the cheek for seconds, set off by washing",
+            "Electric shocks in the cheek that last seconds, set off by washing, shaving or chewing",
             [
               {
                 "text": "Carbamazepine",
@@ -404,23 +530,23 @@
           ]
         },
         {
-          "id": "r-after-shingles",
+          "id": "r-after-shingles-post",
           "cells": [
-            "After shingles",
-            "Band on one side, over 3 months",
-            "Drugs above; vaccine prevents"
+            "After shingles (post-herpetic neuralgia)",
+            "A band on one side of the body, where the rash was, for over 3 months",
+            "The drugs in the table above; vaccination prevents it"
           ]
         },
         {
           "id": "r-diabetes",
           "cells": [
             "Diabetes",
-            "Both feet, burning at night",
-            "Duloxetine, pregabalin"
+            "Both feet, burning at night, with a numb \"sock\"",
+            "Duloxetine or pregabalin, and good sugar control"
           ]
         },
         {
-          "id": "r-phantom-limb",
+          "id": "r-phantom-limb-pain",
           "cells": [
             [
               {
@@ -428,23 +554,26 @@
                 "bold": true
               },
               {
-                "text": " limb"
+                "text": " limb pain"
               }
             ],
-            "Pain in the lost part",
-            "Mirror, drugs above"
+            "Pain in the part that has been amputated",
+            "Mirror therapy, and the drugs above"
           ]
         },
         {
-          "id": "r-crps",
+          "id": "r-crps-complex-regional",
           "cells": [
             [
               {
                 "text": "CRPS",
                 "bold": true
+              },
+              {
+                "text": " (complex regional pain syndrome)"
               }
             ],
-            "Weeks after a wrist fracture: swollen, hot or cold, sweaty, a sheet hurts",
+            "Weeks after a wrist fracture: swollen, hot or cold, sweaty, and a bed sheet hurts",
             [
               {
                 "text": "Move it",
@@ -464,30 +593,64 @@
           "bold": true
         },
         {
-          "text": " MRI for everyone: a vessel on the nerve, a tumour or multiple sclerosis (young, both sides, numb face). Before carbamazepine: blood count, sodium, liver. The gene "
+          "text": " Order an MRI for everyone: it may show a vessel on the nerve, a tumour, or multiple sclerosis (think of it in the young, when both sides hurt, or when the face is numb). Before carbamazepine check blood count, sodium and liver. The gene "
         },
         {
           "text": "HLA-B*15:02",
           "bold": true
         },
         {
-          "text": " raises the risk of Stevens-Johnson syndrome. It is found almost only in people of Asian descent: most in South-East Asia and Taiwan, and in about 2 to 4 of 100 Indians, more in some groups. The label asks for a test before the first tablet in groups at risk; "
+          "text": " raises the risk of Stevens-Johnson syndrome, in which the skin and the mouth blister and peel. It is found almost only in people of Asian descent: most in South-East Asia and Taiwan, and in about 2 to 4 of 100 Indians, more in some groups. The label asks for a test before the first tablet in groups at risk; "
         },
         {
           "text": "a carrier does not get the drug",
           "bold": true
         },
         {
-          "text": ". Anyone with a rash or fever stops the same day. When drugs fail or make him dull: "
+          "text": ". Anyone with a rash or fever stops the same day. When drugs fail or make the patient dull: "
         },
         {
           "text": "microvascular decompression",
           "bold": true
         },
         {
-          "text": " if a vessel presses, or heat, balloon or glycerol at the ganglion, or focused radiation."
+          "text": " (an operation that lifts the vessel off the nerve), or heat, balloon or glycerol at the ganglion, or focused radiation."
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-npq",
+      "questionId": "q-cp-npq"
+    },
+    {
+      "type": "image",
+      "id": "b-cp-img-tn",
+      "kind": "scan",
+      "asset": {
+        "sha256": "bc4f4ceedd0478d22a2d75fa04d18450c1df3409eebff4081641ddfd6fdfcff2",
+        "width": 750,
+        "height": 523
+      },
+      "alt": "Six numbered axial scans at the level of the pons from patients with trigeminal neuralgia. In panels A, B and E arrowheads show a vessel touching the trigeminal nerve as it leaves the brain stem. In panel F a bright tumour lies beside the nerve.",
+      "caption": [
+        {
+          "text": "What the MRI is looking for in trigeminal neuralgia.",
+          "bold": true
+        },
+        {
+          "text": " In B the yellow arrowheads mark the nerve as it leaves the pons, and the red one an artery pressing on it. In A and E the vessel is a vein. In F the cause is a tumour, which nobody would have guessed from the pain alone. In C and D nothing presses on the nerve."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "MRI in trigeminal neuralgia: vessel, tumour or nothing",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10081972/",
+        "licence": "agreement",
+        "credit": "Image: Cureus 2023;15(3):e35913, CC BY 3.0, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      }
     },
     {
       "type": "trap",
@@ -502,21 +665,44 @@
           "bold": true
         },
         {
-          "text": " a splint and rest make it worse. Use the "
+          "text": " the nerves to vessels, sweat glands and skin go on overreacting after an injury. A splint and rest make it worse. Use the "
         },
         {
           "text": "Budapest",
           "bold": true
         },
         {
-          "text": " rule: pain beyond the injury, a complaint in 3 of 4 groups and a sign in 2 of 4 (feeling; colour or heat; sweat or swelling; movement, hair or nails), and no better explanation. Type 2 has a proven nerve injury. Hand therapy and mirror work from week one, with pain relief to allow it. A short steroid course early rests on small trials. A stellate block serves only to let him move."
+          "text": " rule: pain beyond the injury, a complaint in 3 of 4 groups and a sign in 2 of 4 (feeling; colour or heat; sweat or swelling; movement, hair or nails), and no better explanation. Type 2 has a proven nerve injury. Start hand therapy and mirror work in week one, with pain relief to allow it. A short steroid course early rests on small trials. A stellate ganglion block (numbing the sympathetic nerves to the arm, in the neck) serves only to let the patient move."
         }
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-cp-npq",
-      "questionId": "q-cp-npq"
+      "type": "image",
+      "id": "b-cp-img-crps",
+      "kind": "photo",
+      "asset": {
+        "sha256": "9a92619e5dd4b5674d0becc52cba1b9375652a781192661a5f6733a133749cd2",
+        "width": 741,
+        "height": 532
+      },
+      "alt": "A: photograph of two hands, the right one swollen. B: X-ray of both hands with patchy loss of bone density on the right. C to F: bone scan images with more tracer around the joints of the right hand, wrist, elbow and shoulder.",
+      "caption": [
+        {
+          "text": "Complex regional pain syndrome of the right hand.",
+          "bold": true
+        },
+        {
+          "text": " Compare the two sides: the right hand (on the right of A) is swollen, with little hair on the skin, its bones look patchy and thin near the joints (B), and the bone scan is darker around every joint of the limb (D and F). The diagnosis is made at the bedside; scans only support it."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Complex regional pain syndrome: hand, X-ray and bone scan",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8369268/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Mediterr J Rheumatol 2021;32(2):174-5, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "question",
@@ -533,14 +719,19 @@
       "id": "h-cp-canc",
       "level": 1,
       "text": "Cancer pain",
-      "minutes": 7
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-cp-cancw",
+      "content": "Most pain in cancer can be controlled with drugs that every hospital can stock. It is still badly treated, mostly from fear of morphine. Given by mouth, in small steps, for pain, morphine is safe, and it rarely leads to addiction in a person with cancer."
     },
     {
       "type": "text",
       "id": "b-cp-who-lead",
       "content": [
         {
-          "text": "WHO's rules:",
+          "text": "The rules of the World Health Organization:",
           "bold": true
         }
       ]
@@ -561,7 +752,7 @@
               "bold": true
             },
             {
-              "text": ", for the person, with care for detail"
+              "text": ", for the person, with care for detail. By the clock means that the next dose comes before the pain does"
             }
           ]
         },
@@ -576,13 +767,13 @@
               "bold": true
             },
             {
-              "text": " for severe pain"
+              "text": " for severe pain. You do not have to climb a ladder of weaker drugs first"
             }
           ]
         },
         {
           "id": "i-add-paracetamol-or",
-          "text": "Add paracetamol or NSAID, steroid for pressure on nerve or brain, radiation for bone"
+          "text": "Add paracetamol or an NSAID, a steroid for pressure on nerve or brain, and radiation for bone"
         }
       ]
     },
@@ -602,14 +793,14 @@
       "style": "number",
       "items": [
         {
-          "id": "i-5-mg-by",
-          "text": "5 mg by mouth every 4 hours (2.5 mg if old or kidneys weak)"
+          "id": "i-give-5-mg",
+          "text": "Give 5 mg by mouth every 4 hours (2.5 mg if old or the kidneys are weak)"
         },
         {
-          "id": "i-extra-dose-for",
+          "id": "i-write-up-an",
           "text": [
             {
-              "text": "Extra dose for breakthrough: "
+              "text": "Write up an extra dose for pain that breaks through: "
             },
             {
               "text": "a tenth to a sixth of the day's total",
@@ -618,24 +809,27 @@
           ]
         },
         {
-          "id": "i-add-up-after",
-          "text": "Add up after a day or two; change to slow-release twice a day"
+          "id": "i-add-up-all",
+          "text": "Add up all doses after a day or two; that sum is the new daily dose. Change it to a slow-release tablet twice a day"
         },
         {
-          "id": "i-laxative-from-day",
+          "id": "i-give-a-laxative",
           "text": [
             {
-              "text": "Laxative from day one",
+              "text": "Give a "
+            },
+            {
+              "text": "laxative from day one",
               "bold": true
             },
             {
-              "text": "; something for sickness in week one"
+              "text": ", and something for sickness in week one"
             }
           ]
         },
         {
-          "id": "i-kidney-failure-fentanyl",
-          "text": "Kidney failure: fentanyl, buprenorphine or methadone by experts"
+          "id": "i-in-kidney-failure",
+          "text": "In kidney failure the breakdown products of morphine build up. Use fentanyl, buprenorphine or methadone, with expert help"
         }
       ]
     },
@@ -648,14 +842,14 @@
           "bold": true
         },
         {
-          "text": " Constipation never fades: senna or bisacodyl, with a softener. Sickness fades in a week. Sleepy, jerking limbs, seeing things: too much, or kidneys failing; give fluid, cut the dose or change the drug. Morphine by the clock, raised by pain, does not shorten life."
+          "text": " Constipation never fades: give senna or bisacodyl, with a softener. Sickness fades in a week. A patient who is very sleepy, has jerking limbs or sees things has had too much, or the kidneys are failing: give fluid, cut the dose or change the drug. Morphine by the clock, raised by pain, does not shorten life."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-cp-conv",
-      "caption": "Equal to 30 mg of morphine by mouth",
+      "caption": "Doses that equal 30 mg of morphine by mouth in a day",
       "rowHeaders": true,
       "columns": [
         "Drug",
@@ -702,28 +896,67 @@
     },
     {
       "type": "text",
-      "id": "b-cp-switch",
+      "id": "b-cp-switch-lead",
       "content": [
         {
-          "text": "Changing the opioid",
+          "text": "Changing the opioid, in three steps:",
           "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cp-switch",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-add-up-all",
+          "text": [
+            {
+              "text": "Add up",
+              "bold": true
+            },
+            {
+              "text": " all the opioid of the last 24 hours, extra doses too. "
+            },
+            {
+              "text": "Convert",
+              "bold": true
+            },
+            {
+              "text": " it with the table"
+            }
+          ]
         },
         {
-          "text": ": work out the equal dose, then give "
+          "id": "i-give-half-to",
+          "text": [
+            {
+              "text": "Give "
+            },
+            {
+              "text": "half to two-thirds",
+              "bold": true
+            },
+            {
+              "text": " of the result: tolerance to one opioid does not carry over in full to the next. Write up an extra dose, and look again after a day"
+            }
+          ]
         },
         {
-          "text": "half to two-thirds of it",
-          "bold": true
-        },
-        {
-          "text": ": tolerance does not carry over in full. A "
-        },
-        {
-          "text": "patch is for steady pain in someone already on opioids",
-          "bold": true
-        },
-        {
-          "text": ", never for a first dose or for pain after surgery. Heat (fever, hot bottle) speeds it. Methadone is not on simple tables: long, stretches QT, specialists only."
+          "id": "i-a-patch-is",
+          "text": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "patch is for steady pain in someone already on opioids",
+              "bold": true
+            },
+            {
+              "text": ", never for a first dose or for pain after surgery. Heat (fever, a hot bottle) speeds it. Methadone is not on simple tables: it lasts long and stretches the QT interval, so leave it to specialists"
+            }
+          ]
         }
       ]
     },
@@ -735,7 +968,7 @@
     {
       "type": "table",
       "id": "b-cp-block",
-      "caption": "Blocks that help",
+      "caption": "Blocks that help when tablets do not",
       "rowHeaders": true,
       "columns": [
         "Pain",
@@ -757,7 +990,7 @@
                 "bold": true
               },
               {
-                "text": " (T12 to L1) with alcohol, early and not last. Low pressure on standing and loose stools for days; paraplegia in fewer than 1 in 100"
+                "text": " (at T12 to L1) with alcohol, early and not as a last resort. Low pressure on standing and loose stools for days are expected; paraplegia follows in fewer than 1 in 100"
               }
             ]
           ]
@@ -782,26 +1015,55 @@
             "Face, arm (CRPS)",
             [
               {
-                "text": "Stellate, at C6. A "
+                "text": "Stellate ganglion, at C6. A "
               },
               {
                 "text": "warm hand",
                 "bold": true
               },
               {
-                "text": " shows that the arm is served; Horner's sign alone shows only the head. Risks: vertebral artery, hoarse voice, phrenic nerve, lung"
+                "text": " shows that the arm is served; Horner's sign alone (small pupil, drooping lid) shows only the head. Risks: vertebral artery, hoarse voice, phrenic nerve, lung"
               }
             ]
           ]
         },
         {
-          "id": "r-widespread-drugs-fail",
+          "id": "r-widespread-pain-when",
           "cells": [
-            "Widespread, drugs fail",
-            "Morphine pump into the CSF"
+            "Widespread pain, when drugs fail",
+            "A pump that gives morphine into the spinal fluid"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-cp-img-coel",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "340d0c6893fdf1afb4a7bdb8c71b0b1b1936a5fc2ab19712e3c1666e9d238338",
+        "width": 767,
+        "height": 268
+      },
+      "alt": "Two drawings. A: cross-section at L1 with the patient face down, two needles passing on each side of the vertebra towards the aorta, with the coeliac plexus in front of it. B: side view with one needle at L1, the splanchnic nerves running down to the coeliac plexus, and grey shading where the injected drug spreads.",
+      "caption": [
+        {
+          "text": "Coeliac plexus block from the back.",
+          "bold": true
+        },
+        {
+          "text": " A: the patient lies face down, and a needle passes on each side of the L1 vertebra towards the aorta (red). The plexus (yellow) lies in front of it. B: the same from the side, with the spread of the drug in grey. Look at what the needles pass on the way: kidney, aorta, and the vessels that feed the cord."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Coeliac plexus block: needle path at L1",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12678238/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Front Neurosci 2025;19:1589809, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Two drawings. A: cross-section at L1 with the patient face down, two needles passing on each side of the vertebra towards the aorta, with the coeliac plexus in front of it. B: side view with one needle at L1, the splanchnic nerves running down to the coeliac plexus, and grey shading where the injected drug spreads."
     },
     {
       "type": "question",
@@ -818,7 +1080,7 @@
       "id": "h-cp-back",
       "level": 1,
       "text": "Back pain and opioids",
-      "minutes": 3
+      "minutes": 4
     },
     {
       "type": "text",
@@ -829,7 +1091,7 @@
           "bold": true
         },
         {
-          "text": ": stay active, exercise, NSAID for days, heat. No bed rest, no early scan. A root pain down the leg mostly settles within 6 to 12 weeks."
+          "text": " is the commonest lasting pain you will see. Most of it comes from joints, discs and muscles, and no scan can name the exact place. Advise the patient to stay active, exercise, take an NSAID for days, and use heat. No bed rest, no early scan. A root pain that runs down the leg mostly settles within 6 to 12 weeks."
         }
       ]
     },
@@ -838,7 +1100,7 @@
       "id": "b-cp-esi",
       "content": [
         {
-          "text": "Needles for the back, old vs new.",
+          "text": "Needles for the back, old and new advice.",
           "bold": true
         },
         {
@@ -870,7 +1132,7 @@
           "bold": true
         },
         {
-          "text": " use only steroid "
+          "text": " use only a steroid "
         },
         {
           "text": "without particles",
@@ -890,16 +1152,21 @@
           "bold": true
         },
         {
-          "text": ": a named diagnosis, exercise that grows step by step, sleep, cognitive therapy, back to work. NICE (2021) advises exercise, therapy or an antidepressant for primary chronic pain, and "
+          "text": ": a named diagnosis, exercise that grows step by step, sleep, cognitive therapy (learning to change the thoughts and habits that feed pain), and going back to work. NICE, the UK guideline body (2021), advises exercise, therapy or an antidepressant for primary chronic pain, and "
         },
         {
           "text": "not",
           "bold": true
         },
         {
-          "text": " paracetamol, NSAID, gabapentinoid or opioid. Spinal cord stimulator: for a few with nerve pain of the leg after back surgery, by a team, when the rest has failed."
+          "text": " paracetamol, NSAID, gabapentinoid or opioid. A spinal cord stimulator helps a few with nerve pain of the leg after back surgery, chosen by a team, when the rest has failed."
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-lbpq",
+      "questionId": "q-cp-lbpq"
     },
     {
       "type": "pearl",
@@ -910,14 +1177,9 @@
           "bold": true
         },
         {
-          "text": ": poor help, real harm. If at all: a goal in function, the lowest dose, extra care from 50 mg of morphine a day on, no benzodiazepine beside it. Never stop suddenly: after a year or more, about 10% less each month, or slower."
+          "text": " give poor help and do real harm. If they are used at all: set a goal in function, give the lowest dose, take extra care from 50 mg of morphine a day on, and give no benzodiazepine beside it. Never stop suddenly: after a year or more, take away about 10% each month, or go slower."
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-cp-lbpq",
-      "questionId": "q-cp-lbpq"
     },
     {
       "type": "algorithm",

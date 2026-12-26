@@ -1,11 +1,22 @@
 # Media plan: Kidneys: protecting them, and anaesthesia when they have failed (Morgan & Mikhail 7e, chapters 30 and 31)
 
 - `h-ki-phys`: none. Diuretics are compared in a table.
-- `h-ki-aki`: none. The day 1 decision is an algorithm.
-- `h-ki-ckd`: none. Drugs and potassium levels are tables.
+- `h-ki-aki`: none. The decision is an algorithm; KDIGO stages are a table.
+- `h-ki-ckd`: photograph of a used fistula after `b-ki-body`; ECG with broad QRS after `b-ki-ktx`.
 - `h-ki-tx`: none.
 
-No picture was placed.
+## Pictures to import
+
+| Library id | File | Title | Credit | sha256 |
+|---|---|---|---|---|
+| dialysis-fistula-aneurysm-arm | https://pmc-oa-opendata.s3.amazonaws.com/PMC12662195.1/cureus-0017-00000095673-i01.jpg | Arm with a brachiocephalic dialysis fistula and aneurysms of its vein (Figure 1) | Photo: Cureus 2025;17(10):e95673, CC BY 4.0, via PMC | b967396b10305c0743daeb0eee485002c1b9e6d61ff70fc6db6f5bffdbe91068 |
+| hyperkalaemia-broad-qrs-ecg | https://pmc-oa-opendata.s3.amazonaws.com/PMC11060113.1/cureus-0016-00000057321-i02.jpg | ECG in severe hyperkalaemia: broad QRS complexes without P waves (Figure 2) | ECG: Cureus 2024;16(3):e57321, CC BY 4.0, via PMC | 27ce92c4f310fd3624f5e255a7161602ff03402942a167fe554a270ad2c9220e |
+
+Every picture was looked at. `license_code` is "CC BY" for each in the PMC open-data JSON. No faces, hospital names or patient numbers.
+
+## Drawings wanted
+
+- Nephron with one glomerulus: wide vessel in (prostaglandins, blocked by NSAID), tight vessel out (angiotensin, blocked by ACE inhibitor), and the five diuretic sites. After `b-ki-tools`.
 
 ## Coverage map
 
@@ -15,6 +26,7 @@ No picture was placed.
 - Transplant, fistula surgery, rising creatinine, dialysis in India -> `h-ki-tx`
 - Suxamethonium in kidney failure -> also the muscle relaxant note; opioids -> the analgesics note
 - Active lesson -> left out: the algorithm carries the decision
+- Beginner pass, 26 Dec 2026. Added: why the two drug groups harm a dry kidney, creatinine lag, when dialysis is needed today, care of the fistula in theatre step by step. The day 1 algorithm moved from the last section to `h-ki-aki`.
 
 ## Verify
 
@@ -30,3 +42,7 @@ No picture was placed.
   - Confirmed: Dialysis heparin gone after 4 to 6 h. ASRA rule for IV heparin, 4 to 6 h with a normal aPTT (note neurax-complications); American Family Physician 2002 gives up to 2.5 h, so the note is on the safe side.
   - Corrected: Belly pressure over 20 mmHg stops the kidneys. Elevated intra-abdominal pressure review 2022, PMC9082714 (oliguria at 15 to 20, anuria at 30 mmHg). Change: now: urine falls from 15 to 20 mmHg and stops near 30.
 - STILL OPEN: Potassium over 6: planned surgery waits (no guideline gives 6 as a limit; safe to keep: it is stricter than the Edinburgh 6.5 and is marked as common practice).
+- Beginner pass, 26 Dec 2026 (writer, not yet reviewed):
+  - Confirmed: when to dialyse, potassium 6.5 mmol/L or more and pH 7.15 or less (PMC13200139, narrative review 2026).
+  - Confirmed: ECG case, potassium 8.5 mmol/L, QRS 216 ms, 103 ms after treatment (PMC11060113).
+  - Standard teaching, no source read: feel the thrill before and after; bruit; no cuff on the arm.

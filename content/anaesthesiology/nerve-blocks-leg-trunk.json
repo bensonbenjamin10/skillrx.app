@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 20
+        "minutes": 34
       },
       {
         "segment": "practice",
-        "minutes": 17
+        "minutes": 29
       },
       {
         "segment": "pg",
-        "minutes": 18
+        "minutes": 31
       },
       {
         "segment": "mbbs",
-        "minutes": 11
+        "minutes": 20
       }
     ],
     "aliases": [
@@ -52,8 +52,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T12:45:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-lg-fallq",
@@ -68,9 +67,38 @@
       "minutes": 4
     },
     {
+      "type": "text",
+      "id": "b-lg-start",
+      "content": [
+        {
+          "text": "You will meet these blocks in three places: the old person with a broken hip in casualty, the knee replacement who must walk the same day, and the belly or chest wound that hurts with every cough. The needle skill and the safety stop are in the note \"Nerve blocks: safety first, then the arm\"; here you learn "
+        },
+        {
+          "text": "which",
+          "bold": true
+        },
+        {
+          "text": " block. After reading you should be able to match a cut to its nerves, find the femoral nerve on ultrasound, and say what the block will not cover."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lg-two",
+      "content": [
+        {
+          "text": "Two nerves run the leg.",
+          "bold": true
+        },
+        {
+          "text": " The femoral nerve comes from the lumbar plexus and enters the thigh at the front, beside the artery. The sciatic nerve comes from the sacral plexus and runs down the back. Almost everything follows from this: the front of the thigh and the knee belong mostly to the femoral, and nearly all of the leg below the knee belongs to the sciatic."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-lg-nerve",
-      "caption": "Who does what",
+      "caption": "What each nerve feels and moves",
       "rowHeaders": true,
       "columns": [
         "Nerve",
@@ -90,7 +118,7 @@
             "L2 to L4",
             [
               {
-                "text": "Front of thigh, inner shin (saphenous); "
+                "text": "Skin of the front of the thigh, and of the inner shin through its saphenous branch. It "
               },
               {
                 "text": "straightens the knee",
@@ -104,15 +132,15 @@
           "cells": [
             "Obturator",
             "L2 to L4",
-            "Pulls the thigh in; part of the knee joint and inner thigh"
+            "Pulls the thighs together; feels part of the knee joint and the inner thigh"
           ]
         },
         {
-          "id": "r-lateral-cutaneous-of",
+          "id": "r-lateral-cutaneous-nerve",
           "cells": [
-            "Lateral cutaneous of thigh",
+            "Lateral cutaneous nerve of the thigh",
             "L2, L3",
-            "Outer thigh, skin only"
+            "Skin of the outer thigh only; it moves nothing"
           ]
         },
         {
@@ -125,10 +153,40 @@
               }
             ],
             "L4 to S3",
-            "Back of thigh; all below the knee but the inner strip"
+            "Back of the thigh, and everything below the knee except the inner strip"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-lg-img-skin",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "81a613b4739f00980608b593a6b9e8ffc8d5c0e59a6e579a2fbc30bfa066498d",
+        "width": 750,
+        "height": 569
+      },
+      "alt": "Coloured drawing of the leg below the knee, front and back. The saphenous nerve, orange, covers the inner side down to the inner ankle. The superficial peroneal covers the front and top of the foot, the deep peroneal a small patch between the first two toes, the sural the back and outer edge, and the tibial with its plantar branches the heel and sole.",
+      "caption": [
+        {
+          "text": "Skin below the knee.",
+          "bold": true
+        },
+        {
+          "text": " Only the orange strip on the inner side belongs to the saphenous nerve, a branch of the femoral. Every other colour is a branch of the sciatic. So two injections, popliteal and saphenous, numb the whole foot and ankle."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Skin nerves of the leg below the knee",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8903815/",
+        "licence": "agreement",
+        "credit": "Image: Cureus 2022;14(2):e21953, CC BY 3.0, via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      },
+      "longDescription": "Coloured drawing of the leg below the knee, front and back. The saphenous nerve, orange, covers the inner side down to the inner ankle. The superficial peroneal covers the front and top of the foot, the deep peroneal a small patch between the first two toes, the sural the back and outer edge, and the tibial with its plantar branches the heel and sole."
     },
     {
       "type": "text",
@@ -142,21 +200,21 @@
           "bold": true
         },
         {
-          "text": " splits above the knee: "
+          "text": " splits above the knee into two. The "
         },
         {
           "text": "tibial",
           "bold": true
         },
         {
-          "text": " (sole, toes down) and "
+          "text": " nerve feels the sole and points the toes down. The "
         },
         {
           "text": "common peroneal",
           "bold": true
         },
         {
-          "text": " (top of the foot, toes up). Loss of the second is foot drop: it lies bare round the neck of the fibula, where plaster and leg supports press."
+          "text": " nerve feels the top of the foot and lifts the toes up. Loss of the second is foot drop. It is easily hurt because it lies bare round the neck of the fibula, just under the skin, where plaster and leg supports press."
         }
       ]
     },
@@ -167,7 +225,7 @@
       "rowHeaders": true,
       "columns": [
         "Nerve",
-        "Where",
+        "Where to find it",
         "Skin"
       ],
       "rows": [
@@ -184,7 +242,7 @@
           "cells": [
             "Deep peroneal",
             "Front of the ankle, beside the artery",
-            "Web between first and second toes"
+            "The web between the first and second toes"
           ]
         },
         {
@@ -199,7 +257,7 @@
           "id": "r-sural",
           "cells": [
             "Sural",
-            "Between the outer bone and the Achilles tendon",
+            "Between the outer ankle bone and the Achilles tendon",
             "Outer edge of the foot"
           ]
         },
@@ -207,7 +265,7 @@
           "id": "r-saphenous",
           "cells": [
             "Saphenous",
-            "In front of the inner bone, beside the vein",
+            "In front of the inner ankle bone, beside the vein",
             "Inner ankle"
           ]
         }
@@ -223,18 +281,34 @@
       "id": "h-lg-leg",
       "level": 1,
       "text": "Blocks of the leg",
-      "minutes": 7
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-lg-legwhy",
+      "content": [
+        {
+          "text": "For the leg the best block is not the one that numbs most. It is the one that numbs the wound and "
+        },
+        {
+          "text": "leaves enough strength to stand",
+          "bold": true
+        },
+        {
+          "text": ". Look at the last column first."
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-lg-blocks",
-      "caption": "Which block",
+      "caption": "Which block for which operation",
       "rowHeaders": true,
       "columns": [
         "Block",
-        "For",
+        "Use it for",
         "Volume",
-        "Point"
+        "What to remember"
       ],
       "rows": [
         {
@@ -246,60 +320,66 @@
                 "bold": true
               }
             ],
-            "Broken thigh, knee",
+            "Broken thigh bone, knee",
             "15 to 20 mL",
             [
               {
-                "text": "Thigh weak: he falls",
+                "text": "The thigh is weak and the patient falls",
                 "bold": true
               }
             ]
           ]
         },
         {
-          "id": "r-fascia-iliaca",
+          "id": "r-fascia-iliaca-drug",
           "cells": [
             [
               {
                 "text": "Fascia iliaca",
                 "bold": true
+              },
+              {
+                "text": " (drug under the fascia that covers the nerve)"
               }
             ],
             "Hip fracture",
             "30 to 40 mL, dilute",
-            "Plane, away from vessels"
+            "The needle stays away from the vessels, so it is a good first block"
           ]
         },
         {
-          "id": "r-peng",
+          "id": "r-peng-pericapsular-beside",
           "cells": [
-            "PENG",
+            "PENG (pericapsular: beside the hip joint)",
             "Hip",
             "20 mL",
-            "Joint only, not the skin; little weakness, but too much drug reaches the femoral nerve"
+            "Numbs the joint only, not the skin. Little weakness, but too much drug reaches the femoral nerve"
           ]
         },
         {
-          "id": "r-adductor-canal",
+          "id": "r-adductor-canal-the",
           "cells": [
             [
               {
                 "text": "Adductor canal",
                 "bold": true
+              },
+              {
+                "text": " (the saphenous nerve in mid-thigh)"
               }
             ],
             "Knee replacement",
             "10 to 20 mL",
-            "Walks the same day"
+            "The patient can walk the same day"
           ]
         },
         {
-          "id": "r-ipack",
+          "id": "r-ipack-between-the",
           "cells": [
-            "iPACK",
+            "iPACK (between the artery and the back of the knee joint)",
             "Back of the knee",
             "10 to 20 mL",
-            "With the canal block, where the surgeon does not infiltrate"
+            "Add it to the canal block where the surgeon does not infiltrate"
           ]
         },
         {
@@ -313,7 +393,7 @@
             ],
             "Foot, ankle",
             "20 mL",
-            "Add saphenous for the inner ankle"
+            "Add the saphenous nerve for the inner ankle"
           ]
         },
         {
@@ -322,35 +402,130 @@
             "Ankle (five nerves)",
             "Forefoot",
             "15 to 25 mL",
-            "Patient walks in a boot"
+            "The patient can walk in a boot"
           ]
         }
       ]
     },
     {
       "type": "text",
-      "id": "b-lg-how",
+      "id": "b-lg-femhow-lead",
       "content": [
         {
-          "text": "Finding them.",
+          "text": "The femoral nerve block, step by step:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-lg-femhow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-the-patient-lies",
+          "text": "The patient lies flat, with the leg turned out a little. Do the \"stop\" for the side"
+        },
+        {
+          "id": "i-put-the-linear",
+          "text": [
+            {
+              "text": "Put the linear probe across the groin crease. Find the "
+            },
+            {
+              "text": "round, beating artery",
+              "bold": true
+            },
+            {
+              "text": ". The vein lies on its inner side and closes when you press"
+            }
+          ]
+        },
+        {
+          "id": "i-look-on-the",
+          "text": [
+            {
+              "text": "Look on the "
+            },
+            {
+              "text": "outer",
+              "bold": true
+            },
+            {
+              "text": " side of the artery, for a bright flat triangle. A bright line passes over it: the fascia iliaca. If you see two arteries, you are too low: slide up"
+            }
+          ]
+        },
+        {
+          "id": "i-bring-the-needle",
+          "text": [
+            {
+              "text": "Bring the needle in from the outer side, in line with the beam, until it passes "
+            },
+            {
+              "text": "under",
+              "bold": true
+            },
+            {
+              "text": " the fascia iliaca. You often feel a pop"
+            }
+          ]
+        },
+        {
+          "id": "i-draw-back-and",
+          "text": "Draw back, and inject 1 to 2 mL. The drug must lift the fascia and float the nerve. If it spreads above the line or into the muscle, move the tip"
+        },
+        {
+          "id": "i-test-cold-on",
+          "text": "Test: cold on the front of the thigh, and \"straighten your knee\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-lg-img-fem",
+      "kind": "scan",
+      "asset": {
+        "sha256": "4f240f1a761df47df173cdfeaf7dd80003cd76179d43c44d29744649bb3fad46",
+        "width": 714,
+        "height": 642
+      },
+      "alt": "Ultrasound at the groin crease. From outer to inner side: the femoral nerve FN, the round femoral artery FA and the femoral vein FV. Dashed lines mark the fascia lata FL and the deeper fascia iliaca FI, which passes over the nerve. A yellow arrow shows the needle coming from the outer side.",
+      "caption": [
+        {
+          "text": "Femoral view.",
           "bold": true
         },
         {
-          "text": " Femoral: just below the groin crease, a bright triangle "
-        },
-        {
-          "text": "outside",
-          "bold": true
-        },
-        {
-          "text": " the artery and "
+          "text": " Start from the round, beating artery (FA). The nerve (FN) lies just to its outer side, and the vein (FV) to its inner side. The dashed line FI is the fascia iliaca: the nerve lies "
         },
         {
           "text": "under",
           "bold": true
         },
         {
-          "text": " the fascia iliaca (vein, artery, nerve from inside out). Adductor canal: middle of the thigh, beside the artery under the sartorius muscle. Popliteal: where tibial and peroneal parts join, 5 to 10 cm above the crease. Fascia iliaca above the groin: drug must lift the fascia off the iliacus muscle."
+          "text": " it and the vessels lie over it. The needle has to go through both dashed lines. If the drug spreads above FI, it does not reach the nerve."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound: femoral nerve block",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12986372/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: J Clin Med 2026;15(5):1957, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-lg-how",
+      "content": [
+        {
+          "text": "Finding the others.",
+          "bold": true
+        },
+        {
+          "text": " Adductor canal: middle of the thigh, beside the artery under the sartorius muscle. Popliteal: where the tibial and peroneal parts join, 5 to 10 cm above the crease behind the knee. Fascia iliaca above the groin: the drug must lift the fascia off the iliacus muscle."
         }
       ],
       "segments": [
@@ -358,6 +533,67 @@
         "practice",
         "pg"
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-lg-img-acb",
+      "kind": "scan",
+      "asset": {
+        "sha256": "9fa6a4379cedb9647d807aa4132ac8d7bc0d524b0dad185d4dfab1e5057878b8",
+        "width": 684,
+        "height": 804
+      },
+      "alt": "Ultrasound at the middle of the thigh. The sartorius muscle SM forms a roof over the femoral artery FA and vein FV. The saphenous nerve SN lies on the outer side of the artery. A yellow arrow shows the needle passing from the outer side under the muscle.",
+      "caption": [
+        {
+          "text": "Adductor canal view.",
+          "bold": true
+        },
+        {
+          "text": " The flat sartorius muscle (SM) is the roof. Under it lies the artery (FA), and the saphenous nerve (SN) beside it on the outer side. The needle passes under the roof and the drug fills the space beside the artery."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound: adductor canal block",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12986372/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: J Clin Med 2026;15(5):1957, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "image",
+      "id": "b-lg-img-pop",
+      "kind": "scan",
+      "asset": {
+        "sha256": "61b8e5f8323aa478cabba847f6a5ff01f8be4b47a182f08661061e493831ee7b",
+        "width": 708,
+        "height": 633
+      },
+      "alt": "Ultrasound behind the lower thigh. Two bright honeycomb circles side by side, the common peroneal nerve CPN and the tibial nerve TN, lie above the popliteal vein PV and artery PA. The femur is a bright line at the bottom. A yellow arrow shows the needle from the outer side.",
+      "caption": [
+        {
+          "text": "Popliteal view.",
+          "bold": true
+        },
+        {
+          "text": " The two parts of the sciatic nerve, common peroneal (CPN) and tibial (TN), lie side by side like a pair of glasses, nearer to the skin than the vessels (PV, PA). Slide the probe up until the two become one, and place the drug there. Ask the patient to move the foot: the nerves see-saw, which proves what they are."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound: popliteal sciatic nerve block",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12986372/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: J Clin Med 2026;15(5):1957, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-lg-ankq",
+      "questionId": "q-lg-ankq"
     },
     {
       "type": "pearl",
@@ -368,7 +604,7 @@
           "bold": true
         },
         {
-          "text": " (psoas) block takes femoral, obturator and the outer thigh nerve in one shot. It is deep, near the spine and the kidney: spread to the epidural space, a big hidden bleed, toxicity. Most units have replaced it with the blocks in this table."
+          "text": " (psoas) block takes the femoral, the obturator and the outer thigh nerve in one injection. It is deep, near the spine and the kidney: the drug can spread to the epidural space, a bleed can be large and hidden, and toxicity is a real risk. Most units have replaced it with the blocks in the table above."
         }
       ],
       "segments": [
@@ -382,39 +618,34 @@
       "title": "The patient who fell on the first night",
       "content": [
         {
-          "text": "After a femoral block the knee gives way. "
+          "text": "After a femoral block the knee gives way, because the muscle that holds it straight is asleep. The patient feels no pain and tries to walk to the toilet. "
         },
         {
           "text": "Nobody stands alone",
           "bold": true
         },
         {
-          "text": " until he lifts the straight leg: sign on the bed, brace, two helpers. Choose the adductor canal for the knee, and tell him in his own language."
+          "text": " until they can lift the straight leg: a sign on the bed, a brace, two helpers. Choose the adductor canal for the knee, and tell patients in their own language."
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-lg-ankq",
-      "questionId": "q-lg-ankq"
-    },
-    {
-      "type": "question",
-      "id": "b-q-lg-fallq",
-      "questionId": "q-lg-fallq"
     },
     {
       "type": "text",
       "id": "b-lg-hip",
       "content": [
         {
-          "text": "Broken hip",
+          "text": "Broken hip.",
           "bold": true
         },
         {
-          "text": ": block on arrival, before X-ray and spinal. Give paracetamol with it. It spares morphine in people who become confused. The fall in pain when he moves is the sign that it worked; allow 20 to 30 minutes."
+          "text": " Do the block on arrival, before the X-ray and before the patient has to sit for the spinal. Give paracetamol with it. It spares morphine in people who become confused by it. The sign that it worked is less pain when the leg is moved, not a numb patch of skin; allow 20 to 30 minutes."
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-lg-fallq",
+      "questionId": "q-lg-fallq"
     },
     {
       "type": "question",
@@ -429,29 +660,55 @@
       "minutes": 7
     },
     {
+      "type": "text",
+      "id": "b-lg-planes",
+      "content": [
+        {
+          "text": "The nerves of the chest and belly wall run round the body like hoops, "
+        },
+        {
+          "text": "between two layers of muscle",
+          "bold": true
+        },
+        {
+          "text": ". You do not have to see the nerve. You put a large volume of dilute drug into the layer and let it spread, which is called a "
+        },
+        {
+          "text": "fascial plane block",
+          "bold": true
+        },
+        {
+          "text": ". It is simple and mostly safe, but it depends on volume, and it numbs the wall and not the organs inside."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-lg-tr",
-      "caption": "Which block",
+      "caption": "Which trunk block for which cut",
       "rowHeaders": true,
       "columns": [
         "Block",
-        "For",
-        "Point"
+        "Use it for",
+        "What to remember"
       ],
       "rows": [
         {
-          "id": "r-tap",
+          "id": "r-tap-transversus-abdominis",
           "cells": [
             [
               {
                 "text": "TAP",
                 "bold": true
+              },
+              {
+                "text": " (transversus abdominis plane)"
               }
             ],
-            "Cut below the navel; under the ribs for one above",
+            "A cut below the navel; done just under the ribs for one above",
             [
               {
-                "text": "Wall only, not the gut",
+                "text": "Numbs the wall only, not the gut",
                 "bold": true
               },
               {
@@ -464,8 +721,8 @@
           "id": "r-rectus-sheath",
           "cells": [
             "Rectus sheath",
-            "Midline cut",
-            "Both sides"
+            "A midline cut",
+            "Needed on both sides"
           ]
         },
         {
@@ -473,33 +730,39 @@
           "cells": [
             "Quadratus lumborum",
             "Caesarean without spinal morphine, hip",
-            "Deep: blood thinner rules"
+            "Deep, so the blood thinner rules for a spinal apply"
           ]
         },
         {
-          "id": "r-paravertebral",
+          "id": "r-paravertebral-beside-the",
           "cells": [
             [
               {
                 "text": "Paravertebral",
                 "bold": true
+              },
+              {
+                "text": " (beside the spine)"
               }
             ],
             "Breast, chest",
-            "Pneumothorax; may reach the epidural space"
+            "Can cause a pneumothorax, and may reach the epidural space"
           ]
         },
         {
-          "id": "r-erector-spinae",
+          "id": "r-erector-spinae-under",
           "cells": [
             [
               {
                 "text": "Erector spinae",
                 "bold": true
+              },
+              {
+                "text": " (under the long back muscle)"
               }
             ],
             "Ribs, spine, breast",
-            "Easy, needle stops on bone; spread to the front not reliable"
+            "Easy, because the needle stops on bone; spread to the front of the chest is not reliable"
           ]
         },
         {
@@ -507,15 +770,15 @@
           "cells": [
             "Serratus",
             "Side of the chest, ribs",
-            "Front and side of the ribs, not the back"
+            "Covers the front and side of the ribs, not the back"
           ]
         },
         {
-          "id": "r-pecs-2",
+          "id": "r-pecs-2-between",
           "cells": [
-            "PECS 2",
+            "PECS 2 (between the pectoral muscles)",
             "Breast with armpit",
-            "Two shots between the muscles"
+            "Two injections, one in each layer"
           ]
         },
         {
@@ -525,8 +788,11 @@
             "One to three ribs",
             [
               {
-                "text": "Highest blood level of all blocks",
+                "text": "Gives the highest blood level of all blocks",
                 "bold": true
+              },
+              {
+                "text": ", because the space is full of vessels"
               }
             ]
           ]
@@ -535,21 +801,11 @@
     },
     {
       "type": "text",
-      "id": "b-lg-neck",
+      "id": "b-lg-taphow-lead",
       "content": [
         {
-          "text": "Neck.",
+          "text": "The TAP block, step by step:",
           "bold": true
-        },
-        {
-          "text": " Superficial cervical plexus: 5 to 10 mL under the skin along the back edge of the sternomastoid, at its middle. It serves the front and side of the neck, the ear lobe and the skin over the collarbone: for carotid surgery awake, thyroid, a broken collarbone (with an interscalene). The "
-        },
-        {
-          "text": "deep",
-          "bold": true
-        },
-        {
-          "text": " block adds only risk: vertebral artery, spinal space, phrenic nerve."
         }
       ],
       "segments": [
@@ -557,6 +813,88 @@
         "practice",
         "pg"
       ]
+    },
+    {
+      "type": "list",
+      "id": "b-lg-taphow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-the-patient-lies",
+          "text": "The patient lies flat, often still asleep at the end of surgery. Put the linear probe across the side of the belly, between the lowest rib and the hip bone"
+        },
+        {
+          "id": "i-count-three-muscles",
+          "text": [
+            {
+              "text": "Count "
+            },
+            {
+              "text": "three muscles",
+              "bold": true
+            },
+            {
+              "text": " under the fat. Below the third is a bright line, the peritoneum, and moving bowel: do not go there"
+            }
+          ]
+        },
+        {
+          "id": "i-bring-the-needle",
+          "text": "Bring the needle in from the front, in line with the beam. You feel two pops as it leaves the first and second muscle"
+        },
+        {
+          "id": "i-inject-1-ml",
+          "text": [
+            {
+              "text": "Inject 1 mL. The right place opens like a "
+            },
+            {
+              "text": "lens between the second and third muscle",
+              "bold": true
+            },
+            {
+              "text": ". If the muscle itself swells, move the tip"
+            }
+          ]
+        },
+        {
+          "id": "i-give-15-to",
+          "text": "Give 15 to 20 mL, then do the other side. Count both sides in one dose"
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-lg-img-tap",
+      "kind": "scan",
+      "asset": {
+        "sha256": "2e07c4d24903d3f92ff329a01f37937c04bc3e8acb2ea4b519f5af038f039867",
+        "width": 892,
+        "height": 708
+      },
+      "alt": "Ultrasound of the side of the belly. Three muscle layers under the fat, marked external oblique EOM, internal oblique IOM and transversus abdominis TAM. White arrows follow a needle passing down through the outer two layers.",
+      "caption": [
+        {
+          "text": "TAP view: three layers like a sandwich.",
+          "bold": true
+        },
+        {
+          "text": " Under the fat come the external oblique (EOM), the internal oblique (IOM, usually the thickest) and the transversus (TAM). The arrows follow the needle to the line between the second and third layers. When the drug is in the right place, this line opens like a lens and the transversus is pushed down."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound: transversus abdominis plane block",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13749789/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: BMC Anesthesiol 2026;26:668, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "pearl",
@@ -572,6 +910,59 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-lg-tapq",
+      "questionId": "q-lg-tapq"
+    },
+    {
+      "type": "text",
+      "id": "b-lg-esp",
+      "content": [
+        {
+          "text": "The erector spinae plane block",
+          "bold": true
+        },
+        {
+          "text": " is the one to learn first for broken ribs. With the probe along the back, a few centimetres from the midline, find the square bright edge of a transverse process; a rib is rounder, with the bright moving line of the lung close by. Take the needle down until it touches the bone, draw back, and inject 20 mL or so, within the limit. The muscle lifts off the bone, and the drug runs up and down over several levels."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-lg-img-esp",
+      "kind": "scan",
+      "asset": {
+        "sha256": "90785812f592d7aad44ecf26611a28694e8cc53df5dc2147a571dca4a7c2b1b0",
+        "width": 1600,
+        "height": 659
+      },
+      "alt": "Left: a gloved hand holds a probe lengthwise beside the spine of a patient's back, with a needle entering at its upper end. Right: ultrasound showing trapezius, rhomboid and erector spinae muscles above the bright transverse process TP. A dashed line shows the needle reaching the bone and a blue line shows drug lifting the muscle off it.",
+      "caption": [
+        {
+          "text": "Erector spinae plane block.",
+          "bold": true
+        },
+        {
+          "text": " Left: the probe lies along the back, about 3 cm from the midline. Right: three muscles, then the bright edge of the transverse process (TP) with a black shadow. The needle stops "
+        },
+        {
+          "text": "on this bone",
+          "bold": true
+        },
+        {
+          "text": ", which protects the lung. The blue line is the drug lifting the muscle off the bone."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Erector spinae plane block: probe position and view",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13494406/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: BJA Educ 2026;26(9):373-81, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "text",
       "id": "b-lg-pvb",
       "content": [
@@ -580,7 +971,7 @@
           "bold": true
         },
         {
-          "text": ": the wedge beside the spine, where the nerve leaves. One shot of 15 to 20 mL covers about four segments; or 4 to 5 mL at each. It numbs one side, front and back, with less fall in pressure than an epidural. Dangers: pneumothorax, a vessel, spread to the other side or into the dura."
+          "text": ": the wedge beside the spine, where the nerve leaves. One injection of 15 to 20 mL covers about four segments; or give 4 to 5 mL at each. It numbs one side, front and back, with less fall in pressure than an epidural. Dangers: pneumothorax, a vessel, spread to the other side or into the dura."
         }
       ],
       "segments": [
@@ -598,7 +989,7 @@
           "bold": true
         },
         {
-          "text": ": ilioinguinal and iliohypogastric nerves lie in the same plane as TAP, beside the hip bone, 8 to 10 mL. With infiltration by the surgeon this is enough for an awake repair. Warn him: the drug may reach the femoral nerve, so test the leg before he stands."
+          "text": ": the ilioinguinal and iliohypogastric nerves lie in the same plane as the TAP, beside the hip bone; give 8 to 10 mL. With infiltration by the surgeon this is enough for an awake repair. Warn the patient: the drug may reach the femoral nerve, so test the leg before they stand."
         }
       ]
     },
@@ -606,6 +997,31 @@
       "type": "question",
       "id": "b-q-lg-pvbq",
       "questionId": "q-lg-pvbq"
+    },
+    {
+      "type": "text",
+      "id": "b-lg-neck",
+      "content": [
+        {
+          "text": "Neck.",
+          "bold": true
+        },
+        {
+          "text": " Superficial cervical plexus: 5 to 10 mL under the skin along the back edge of the sternomastoid muscle, at its middle. It serves the front and side of the neck, the ear lobe and the skin over the collarbone. Use it for carotid surgery awake, thyroid surgery, or a broken collarbone (with an interscalene). The "
+        },
+        {
+          "text": "deep",
+          "bold": true
+        },
+        {
+          "text": " block adds only risk: vertebral artery, spinal space, phrenic nerve."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
     },
     {
       "type": "heading",
@@ -626,14 +1042,27 @@
           "bold": true
         },
         {
-          "text": ": both sides add up fast. Ropivacaine 0.2%, 20 mL a side = 80 mg; 0.5% would be 200 mg, too much below 67 kg. After birth, in the old and with a weak liver use less. The blood level may peak within minutes or after half an hour: watch for at least 30 to 45 minutes."
+          "text": ", and both sides add up fast. Work backwards: take the limit in milligrams, divide it by the volume you need, and choose the strength. Ropivacaine 0.2%, 20 mL a side = 80 mg. The same volume of 0.5% would be 200 mg, too much below 67 kg. After birth, in the old and with a weak liver use less. The blood level may peak within minutes or after half an hour: watch for at least 30 to 45 minutes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-lg-thin",
+      "content": [
+        {
+          "text": "On a blood thinner.",
+          "bold": true
+        },
+        {
+          "text": " Ask whether you could press on a bleeding vessel. Lumbar plexus, paravertebral and quadratus lumborum: no, so keep the same waiting times as for a spinal (ASRA 2025); a clot there may hold litres. Femoral, fascia iliaca, adductor canal, popliteal and ankle: yes, you can press. Erector spinae, serratus, TAP and rectus sheath lie between; many go ahead with ultrasound when the gain is large."
         }
       ]
     },
     {
       "type": "question",
-      "id": "b-q-lg-tapq",
-      "questionId": "q-lg-tapq"
+      "id": "b-q-lg-doseq",
+      "questionId": "q-lg-doseq"
     },
     {
       "type": "text",
@@ -655,48 +1084,30 @@
       "style": "bullet",
       "items": [
         {
-          "id": "i-name-on-the",
-          "text": "Name on the chart who is called, day and night"
+          "id": "i-write-on-the",
+          "text": "Write on the chart the name of the person to call, day and night"
         },
         {
-          "id": "i-heel-knee-and",
-          "text": "Heel, knee and elbow padded: he cannot feel a sore"
+          "id": "i-pad-the-heel",
+          "text": "Pad the heel, knee and elbow: the patient cannot feel a sore"
         },
         {
           "id": "i-leg-do-not",
-          "text": "Leg: \"do not stand alone\" on bed and wrist"
+          "text": "Leg: \"do not stand alone\" on the bed and on the wrist"
         },
         {
           "id": "i-new-weakness-or",
-          "text": "New weakness or growing need for drug: think of plaster, compartment, clot"
+          "text": "New weakness or growing need for drug: think of a tight plaster, compartment syndrome (pressure building in the muscle) or a clot"
         },
         {
-          "id": "i-out-by-day",
-          "text": "Out by day 3 to 4, or at the first sign of infection"
+          "id": "i-take-it-out",
+          "text": "Take it out by day 3 to 4, or at the first sign of infection"
         }
       ],
       "segments": [
         "resident",
         "practice"
       ]
-    },
-    {
-      "type": "text",
-      "id": "b-lg-thin",
-      "content": [
-        {
-          "text": "On a blood thinner.",
-          "bold": true
-        },
-        {
-          "text": " Lumbar plexus, paravertebral and quadratus lumborum: same waiting times as a spinal (ASRA 2025), because a clot there cannot be pressed and may hold litres. Femoral, fascia iliaca, adductor canal, popliteal and ankle: you can press. Erector spinae, serratus, TAP and rectus sheath lie between; many go ahead with ultrasound when the gain is large."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-lg-doseq",
-      "questionId": "q-lg-doseq"
     },
     {
       "type": "algorithm",
@@ -971,6 +1382,58 @@
       ]
     },
     {
+      "id": "q-lg-tapq",
+      "stem": "After an open bowel operation both TAP blocks work: the wound does not feel cold. He still has a deep cramping pain. What explains it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The dose was too low"
+        },
+        {
+          "key": "B",
+          "text": "He is drug-seeking"
+        },
+        {
+          "key": "C",
+          "text": "TAP numbs the wall; the pain of the gut runs with other nerves"
+        },
+        {
+          "key": "D",
+          "text": "It is a leak for sure"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More would help.",
+          "B": "He asks again and again.",
+          "D": "Deep pain worries."
+        },
+        "whyRight": "Paracetamol, an NSAID if allowed, small opioid doses. New or rising pain after day 2: look for a leak.",
+        "memoryCues": [
+          "TAP: wall, not gut."
+        ],
+        "allOptions": {
+          "A": "The skin is numb: the block works.",
+          "B": "The pain has a cause that the block does not reach.",
+          "C": "Correct: he needs a system drug, or an epidural or spinal morphine from the start.",
+          "D": "Possible, so examine him, but the pattern is usual on day 0."
+        },
+        "references": [
+          {
+            "source": "PROSPECT: procedure-specific pain management"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tap"
+      ],
+      "teaches": [
+        "b-lg-tr"
+      ]
+    },
+    {
       "id": "q-lg-pvbq",
       "stem": "A woman has a left paravertebral block at T4 before breast surgery, 20 mL. Ten minutes later both hands tingle, pressure is 74/40, pulse 52, and she says that breathing feels heavy. The lungs slide on both sides. What happened?",
       "options": [
@@ -1021,58 +1484,6 @@
       "teaches": [
         "b-lg-tr",
         "b-lg-pvb"
-      ]
-    },
-    {
-      "id": "q-lg-tapq",
-      "stem": "After an open bowel operation both TAP blocks work: the wound does not feel cold. He still has a deep cramping pain. What explains it?",
-      "options": [
-        {
-          "key": "A",
-          "text": "The dose was too low"
-        },
-        {
-          "key": "B",
-          "text": "He is drug-seeking"
-        },
-        {
-          "key": "C",
-          "text": "TAP numbs the wall; the pain of the gut runs with other nerves"
-        },
-        {
-          "key": "D",
-          "text": "It is a leak for sure"
-        }
-      ],
-      "correct": "C",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "More would help.",
-          "B": "He asks again and again.",
-          "D": "Deep pain worries."
-        },
-        "whyRight": "Paracetamol, an NSAID if allowed, small opioid doses. New or rising pain after day 2: look for a leak.",
-        "memoryCues": [
-          "TAP: wall, not gut."
-        ],
-        "allOptions": {
-          "A": "The skin is numb: the block works.",
-          "B": "The pain has a cause that the block does not reach.",
-          "C": "Correct: he needs a system drug, or an epidural or spinal morphine from the start.",
-          "D": "Possible, so examine him, but the pattern is usual on day 0."
-        },
-        "references": [
-          {
-            "source": "PROSPECT: procedure-specific pain management"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "tap"
-      ],
-      "teaches": [
-        "b-lg-tr"
       ]
     },
     {
@@ -1257,6 +1668,13 @@
       "front": "mg in 40 mL of ropivacaine 0.25%?",
       "back": "100 mg.",
       "sourceBlockId": "b-lg-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-femoral-nerve-on",
+      "front": "Femoral nerve on ultrasound: which side of the artery, and which fascia lies over it?",
+      "back": "The outer side, under the fascia iliaca.",
+      "sourceBlockId": "b-lg-femhow",
       "kind": "manual"
     }
   ]

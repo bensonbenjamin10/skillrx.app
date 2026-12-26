@@ -6,23 +6,23 @@
     "title": "Nerve blocks: safety first, then the arm",
     "chapter": 46,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 23
+        "minutes": 39
       },
       {
         "segment": "practice",
-        "minutes": 20
+        "minutes": 33
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 37
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 26
       }
     ],
     "aliases": [
@@ -54,8 +54,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T12:30:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T18:30:00+05:30"
   },
   "warmup": [
     "q-bk-phrq",
@@ -67,14 +66,39 @@
       "id": "h-bk-safe",
       "level": 1,
       "text": "Before the needle",
-      "minutes": 7
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-bk-start",
+      "content": "A nerve block places local anaesthetic around a nerve, so that one limb sleeps while the patient stays awake, or wakes from a general anaesthetic without pain. You will see blocks for hand, shoulder and wrist surgery from your first month. After this note you should be able to choose a block for the arm, name its danger, find the nerve on ultrasound, notice the warning signs during the injection, and test the arm before the surgeon starts."
+    },
+    {
+      "type": "text",
+      "id": "b-bk-why",
+      "content": [
+        {
+          "text": "Is it worth it?",
+          "bold": true
+        },
+        {
+          "text": " A block gives the best relief on movement, less opioid, less vomiting, a clear head and an early way home. It has a price. It can fail, so have a second plan and say so. The limb sleeps for hours, and a nerve, a vessel or the lung can be hurt. Tell the patient all of this "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " any sedation. Keep sedation light: a patient who can say \"that hurts\" is your best monitor."
+        }
+      ]
     },
     {
       "type": "text",
       "id": "b-bk-prep-lead",
       "content": [
         {
-          "text": "Prep, Stop, Block:",
+          "text": "Prep, Stop, Block: the routine that prevents a block on the wrong side:",
           "bold": true
         }
       ]
@@ -85,14 +109,14 @@
       "style": "number",
       "items": [
         {
-          "id": "i-prep-consent-mark",
+          "id": "i-prep-consent-surgical",
           "text": [
             {
               "text": "Prep",
               "bold": true
             },
             {
-              "text": ": consent, mark, drip, monitor, lipid emulsion in the room, clean skin and probe. The helper holds the tray with the syringe, out of your reach"
+              "text": ": consent, surgical mark, drip, monitor and oxygen on, lipid emulsion in the room, clean skin, and a sterile cover on the probe. The helper holds the tray with the syringe, out of your reach"
             }
           ]
         },
@@ -111,7 +135,7 @@
               "bold": true
             },
             {
-              "text": ", both of you look at the surgical mark and say the side aloud; the helper checks the consent form. Then the helper hands you the tray"
+              "text": ", both of you look at the surgical mark and say the side aloud, and the helper checks the consent form. Then the helper hands you the tray"
             }
           ]
         },
@@ -123,7 +147,7 @@
               "bold": true
             },
             {
-              "text": ": at once. A delay, a turn of the patient or a second block means a new stop. See the tip, aspirate, 3 to 5 mL parts"
+              "text": ": at once. A delay, a turn of the patient or a second block means a new stop, because these are the moments when the wrong side is blocked"
             }
           ]
         }
@@ -131,88 +155,153 @@
     },
     {
       "type": "text",
-      "id": "b-bk-why",
+      "id": "b-bk-no-lead",
       "content": [
         {
-          "text": "Is it worth it?",
+          "text": "When not to do the block:",
           "bold": true
-        },
-        {
-          "text": " A block gives the best relief on movement, less opioid, less vomiting, a clear head and an early way home. The price: it can fail (have a plan B and say so), the limb sleeps for hours, and nerve, vessel or lung can be hurt. Tell him all of this "
-        },
-        {
-          "text": "before",
-          "bold": true
-        },
-        {
-          "text": " he is sedated. Light sedation only: he must be able to say \"that hurts\"."
         }
       ]
     },
     {
-      "type": "table",
-      "id": "b-bk-warn",
-      "caption": "What each warning means",
-      "rowHeaders": true,
-      "columns": [
-        "You notice",
-        "Do"
-      ],
-      "rows": [
+      "type": "list",
+      "id": "b-bk-no",
+      "style": "bullet",
+      "items": [
         {
-          "id": "r-pain-on-injection",
-          "cells": [
-            "Pain on injection, strong push needed",
-            "Stop, draw back: tip may be in the nerve"
+          "id": "i-the-patient-says",
+          "text": "The patient says no, the skin is infected, or there is a true allergy"
+        },
+        {
+          "id": "i-blood-thinners-asra",
+          "text": [
+            {
+              "text": "Blood thinners",
+              "bold": true
+            },
+            {
+              "text": " (ASRA 2025, the American guideline). For deep blocks (lumbar plexus, paravertebral, deep neck) keep the "
+            },
+            {
+              "text": "same times as for a spinal",
+              "bold": true
+            },
+            {
+              "text": ", because you cannot press on a vessel there. For surface blocks judge by whether you can press, how many vessels lie there and what a clot would do. An axillary block may go ahead; an infraclavicular is hard to press, so choose another"
+            }
           ]
         },
         {
-          "id": "r-twitch-at-under",
-          "cells": [
-            "Twitch at under 0.2 mA",
-            "Draw back"
+          "id": "i-the-nerve-is",
+          "text": "The nerve is already damaged: this is not a ban, but examine and write it down first"
+        },
+        {
+          "id": "i-an-adult-who",
+          "text": "An adult who is asleep: avoid the interscalene block, because the patient cannot warn you and the cord is near. In children a block under anaesthesia is normal practice"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-bk-hand",
+      "level": 1,
+      "text": "Finding the nerve and injecting safely",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-bk-us",
+      "content": [
+        {
+          "text": "Why ultrasound?",
+          "bold": true
+        },
+        {
+          "text": " It shows the nerve, the vessel beside it, the needle and the drug spreading, all while you work. Fluid and blood look black. Bone is a bright line with a black shadow. Muscle is dark with fine bright streaks. Nerves above the clavicle are black round dots; below it they look like a honeycomb, because there is more tissue between the bundles. Tilt the probe a little: a nerve flashes bright and dull as the angle changes."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bk-inplane-lead",
+      "content": [
+        {
+          "text": "The basic skill: needle in line with the beam:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bk-inplane",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-set-the-screen",
+          "text": "Set the screen straight in front of you, with the patient between you and it. Use the fast (linear) probe for the arm, with gel and a sterile cover"
+        },
+        {
+          "id": "i-find-the-artery",
+          "text": [
+            {
+              "text": "Find the artery first",
+              "bold": true
+            },
+            {
+              "text": ": it is round, black and beats. Then look for the nerves beside it. Press lightly, or the veins close and you will not see them"
+            }
           ]
         },
         {
-          "id": "r-nothing-spreads-on",
-          "cells": [
-            "Nothing spreads on the screen",
-            [
-              {
-                "text": "In a vessel",
-                "bold": true
-              },
-              {
-                "text": ": stop"
-              }
-            ]
+          "id": "i-put-the-target",
+          "text": "Put the target in the middle of the screen, and switch on colour to look for vessels in the needle's way"
+        },
+        {
+          "id": "i-numb-the-skin",
+          "text": [
+            {
+              "text": "Numb the skin 1 to 2 cm away from the end of the probe. Enter flat, and "
+            },
+            {
+              "text": "exactly under the long middle line of the probe",
+              "bold": true
+            }
           ]
         },
         {
-          "id": "r-blood",
-          "cells": [
-            "Blood",
-            "Move, start again"
+          "id": "i-do-not-move",
+          "text": [
+            {
+              "text": "Do not move the needle forward unless you see its "
+            },
+            {
+              "text": "tip",
+              "bold": true
+            },
+            {
+              "text": ". If it is lost, stop, and slide or tilt the probe until it comes back. Move one hand at a time"
+            }
           ]
         },
         {
-          "id": "r-ringing-ears-metal",
-          "cells": [
-            "Ringing ears, metal taste, chatter",
-            "Stop: toxicity"
-          ]
+          "id": "i-stop-beside-the",
+          "text": "Stop beside the nerve, not in it. Draw back, and inject 1 mL. You should see a black pool open at the tip. If you do not see it, stop"
+        },
+        {
+          "id": "i-go-on-in",
+          "text": "Go on in 3 to 5 mL parts, drawing back each time and asking, \"Any pain? Any ringing in the ears?\" Aim for a ring of fluid around the nerve"
         }
       ]
     },
     {
       "type": "table",
       "id": "b-bk-find",
-      "caption": "Finding the nerve",
+      "caption": "Three tools that help",
       "rowHeaders": true,
       "columns": [
         "Tool",
-        "Set it",
-        "What to see"
+        "How to set it",
+        "What you want to see"
       ],
       "rows": [
         {
@@ -224,37 +313,98 @@
                 "bold": true
               }
             ],
-            "Fast (linear) probe for the arm; slow (curved) one for deep nerves",
-            "Above the collarbone: black round dots. Below it: a honeycomb. Needle along the beam, whole shaft and tip in view"
+            "Fast (linear) probe for the arm; slow (curved) probe for deep nerves",
+            "The whole shaft and the tip of the needle, and drug spreading round the nerve"
           ]
         },
         {
-          "id": "r-nerve-stimulator",
+          "id": "r-nerve-stimulator-small",
           "cells": [
             [
               {
                 "text": "Nerve stimulator",
                 "bold": true
+              },
+              {
+                "text": " (small shocks through the needle make the muscle twitch)"
               }
             ],
             "Start at 1 mA, 0.1 ms, 2 Hz",
-            "Right twitch still there at 0.3 to 0.5 mA. Gone after the first mL"
+            "The right twitch is still there at 0.3 to 0.5 mA, and disappears after the first mL"
           ]
         },
         {
-          "id": "r-pressure-at-the",
+          "id": "r-pressure-gauge-on",
           "cells": [
             [
               {
-                "text": "Pressure",
+                "text": "Pressure gauge",
                 "bold": true
               },
               {
-                "text": " at the syringe"
+                "text": " on the syringe"
               }
             ],
             "Stop above 15 psi",
-            "High pressure can mean a tip inside a bundle"
+            "Low pressure. High pressure can mean a tip inside a nerve bundle"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bk-warn",
+      "caption": "What each warning during the injection means",
+      "rowHeaders": true,
+      "columns": [
+        "You notice",
+        "What it means and what to do"
+      ],
+      "rows": [
+        {
+          "id": "r-pain-on-injection",
+          "cells": [
+            "Pain on injection, or a strong push is needed",
+            "The tip may be inside the nerve: stop and draw back"
+          ]
+        },
+        {
+          "id": "r-a-twitch-at",
+          "cells": [
+            "A twitch at under 0.2 mA",
+            "The tip is too close, perhaps in the nerve: draw back"
+          ]
+        },
+        {
+          "id": "r-nothing-spreads-on",
+          "cells": [
+            "Nothing spreads on the screen",
+            [
+              {
+                "text": "The drug is going somewhere you cannot see, most likely "
+              },
+              {
+                "text": "into a vessel",
+                "bold": true
+              },
+              {
+                "text": ": stop"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-blood-in-the",
+          "cells": [
+            "Blood in the syringe",
+            "You are in a vessel: move the needle and start again"
+          ]
+        },
+        {
+          "id": "r-ringing-ears-a",
+          "cells": [
+            "Ringing ears, a metal taste, sudden chatter",
+            "Early toxicity: stop, give oxygen, call for help and the lipid"
           ]
         }
       ]
@@ -278,20 +428,20 @@
           "bold": true
         },
         {
-          "text": ", so no pain, no hard push and small parts still count."
+          "text": ", so the simple rules still count: no pain, no hard push, small parts."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-bk-drug",
-      "caption": "Which drug, how long",
+      "caption": "Which drug, how long, how much",
       "rowHeaders": true,
       "columns": [
         "Drug",
-        "Starts",
+        "Starts in",
         "Lasts",
-        "Most"
+        "Most you may give"
       ],
       "rows": [
         {
@@ -338,11 +488,16 @@
       ]
     },
     {
+      "type": "question",
+      "id": "b-q-bk-thinq",
+      "questionId": "q-bk-thinq"
+    },
+    {
       "type": "text",
       "id": "b-bk-add",
       "content": [
         {
-          "text": "What makes it last?",
+          "text": "What makes a block last?",
           "bold": true
         },
         {
@@ -353,7 +508,7 @@
           "bold": true
         },
         {
-          "text": " adds about 6 hours, nearly as much as beside the nerve, where it has no licence. It also makes the pain that follows milder. Dexmedetomidine beside the nerve adds about 4 hours, at the price of a slow pulse, low pressure and sleep. Adrenaline helps lignocaine most. Mixing a fast and a long drug saves minutes and loses hours; "
+          "text": " adds about 6 hours, nearly as much as beside the nerve, where it has no licence. It also makes the pain that follows milder. Dexmedetomidine beside the nerve adds about 4 hours, at the price of a slow pulse, low pressure and sleep. Adrenaline helps lignocaine most. Mixing a fast and a long drug saves minutes and loses hours, and "
         },
         {
           "text": "their toxicity adds up",
@@ -365,69 +520,39 @@
       ]
     },
     {
-      "type": "text",
-      "id": "b-bk-no-lead",
-      "content": [
-        {
-          "text": "When not:",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "id": "b-bk-no",
-      "style": "bullet",
-      "items": [
-        {
-          "id": "i-he-says-no",
-          "text": "He says no; infected skin; allergy"
-        },
-        {
-          "id": "i-blood-thinners-asra",
-          "text": [
-            {
-              "text": "Blood thinners",
-              "bold": true
-            },
-            {
-              "text": " (ASRA 2025): deep blocks (lumbar plexus, paravertebral, deep neck) keep the "
-            },
-            {
-              "text": "same times as a spinal",
-              "bold": true
-            },
-            {
-              "text": ". Surface blocks: judge by whether you can press, how many vessels lie there and what a clot would do. Axillary may go ahead; infraclavicular is hard to press, so choose another"
-            }
-          ]
-        },
-        {
-          "id": "i-nerve-already-damaged",
-          "text": "Nerve already damaged: examine and write it down first"
-        },
-        {
-          "id": "i-asleep-adult-avoid",
-          "text": "Asleep adult: avoid interscalene. Children: asleep is normal"
-        }
-      ]
-    },
-    {
       "type": "question",
       "id": "b-q-bk-maxq",
       "questionId": "q-bk-maxq"
     },
     {
-      "type": "question",
-      "id": "b-q-bk-thinq",
-      "questionId": "q-bk-thinq"
-    },
-    {
       "type": "heading",
       "id": "h-bk-arm",
       "level": 1,
-      "text": "The arm",
-      "minutes": 9
+      "text": "The arm: four places to block one plexus",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-bk-road",
+      "content": [
+        {
+          "text": "The nerves of the arm leave the neck as five "
+        },
+        {
+          "text": "roots",
+          "bold": true
+        },
+        {
+          "text": " and run as one bundle, the "
+        },
+        {
+          "text": "brachial plexus",
+          "bold": true
+        },
+        {
+          "text": ", under the clavicle to the armpit. Along the road they join and split. You can block the bundle at four places. The higher the place, the better it covers the shoulder and the nearer it is to the lung and the phrenic nerve. The lower the place, the better it covers the hand and the safer it is."
+        }
+      ]
     },
     {
       "type": "mnemonic",
@@ -446,14 +571,14 @@
           "bold": true
         },
         {
-          "text": "runks between the scalenes, "
+          "text": "runks between the scalene muscles, "
         },
         {
           "text": "D",
           "bold": true
         },
         {
-          "text": "ivisions behind the collarbone, "
+          "text": "ivisions behind the clavicle, "
         },
         {
           "text": "C",
@@ -472,87 +597,172 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-bk-img-plexus",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "4e09a7909a27a22fb74e771c1193755e2ba2b545c9e07a6853f1cba604d59f45",
+        "width": 788,
+        "height": 571
+      },
+      "alt": "Drawing of the right brachial plexus from the front. Five roots leave the spine from C5 to T1, pass between the anterior and middle scalene muscles, form three trunks, cross the first rib with the subclavian artery, divide behind the clavicle, form three cords round the axillary artery and end as branches.",
+      "caption": [
+        {
+          "text": "The road of the brachial plexus.",
+          "bold": true
+        },
+        {
+          "text": " Start at the neck on the right of the picture and follow the yellow nerves. Between the pink scalene muscles is the place for the interscalene block. Over the first rib, beside the red artery, is the supraclavicular block. Below the clavicle, around the artery, are the infraclavicular and then the axillary block."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Brachial plexus from roots to branches",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13053797/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Phys Imaging Radiat Oncol 2026;38:100952, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Drawing of the right brachial plexus from the front. Five roots leave the spine from C5 to T1, pass between the anterior and middle scalene muscles, form three trunks, cross the first rib with the subclavian artery, divide behind the clavicle, form three cords round the axillary artery and end as branches."
+    },
+    {
       "type": "table",
       "id": "b-bk-four",
-      "caption": "Four doors to the plexus",
+      "caption": "Four places to block the plexus",
       "rowHeaders": true,
       "columns": [
         "Block",
-        "For",
-        "Misses",
-        "Price"
+        "Use it for",
+        "What it misses",
+        "Main danger"
       ],
       "rows": [
         {
-          "id": "r-interscalene",
+          "id": "r-interscalene-side-of",
           "cells": [
             [
               {
                 "text": "Interscalene",
                 "bold": true
+              },
+              {
+                "text": " (side of the neck)"
               }
             ],
             "Shoulder",
-            "Little finger side (C8, T1)",
+            "The little finger side (C8, T1), because the drug stays high",
             [
               {
-                "text": "Phrenic nerve",
+                "text": "The "
+              },
+              {
+                "text": "phrenic nerve",
                 "bold": true
               },
               {
-                "text": " nearly always; Horner, hoarse voice"
+                "text": " is nearly always blocked too; also a drooping eyelid (Horner's syndrome) and a hoarse voice"
               }
             ]
           ]
         },
         {
-          "id": "r-supraclavicular",
+          "id": "r-supraclavicular-above-the",
           "cells": [
             [
               {
                 "text": "Supraclavicular",
                 "bold": true
+              },
+              {
+                "text": " (above the clavicle)"
               }
             ],
-            "Arm below the shoulder: \"spinal of the arm\"",
+            "All of the arm below the shoulder: the \"spinal of the arm\"",
             "Sometimes the ulnar side",
-            "Lung; phrenic in up to half or more"
+            "The lung is close; the phrenic nerve goes in up to half or more"
           ]
         },
         {
-          "id": "r-infraclavicular",
+          "id": "r-infraclavicular-below-the",
           "cells": [
             [
               {
                 "text": "Infraclavicular",
                 "bold": true
+              },
+              {
+                "text": " (below the clavicle)"
               }
             ],
-            "Elbow to hand; best place for a catheter",
+            "Elbow to hand; the best place for a catheter",
             "Little",
-            "Deep vessel, hard to press"
+            "A deep vessel, hard to press on"
           ]
         },
         {
-          "id": "r-axillary",
+          "id": "r-axillary-armpit",
           "cells": [
             [
               {
                 "text": "Axillary",
                 "bold": true
+              },
+              {
+                "text": " (armpit)"
               }
             ],
-            "Forearm, hand",
+            "Forearm and hand",
             [
               {
-                "text": "Musculocutaneous: a separate shot",
+                "text": "The musculocutaneous nerve, which needs its own injection",
                 "bold": true
               }
             ],
-            "Vessel; safest for the lung"
+            "A vessel; it is the safest for the lung"
           ]
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-bk-phren",
+      "content": [
+        {
+          "text": "Why does the phrenic nerve matter so much?",
+          "bold": true
+        },
+        {
+          "text": " It drives the diaphragm. It lies on the front of the anterior scalene muscle, very close to the plexus, so drug spreads to it. Half of the diaphragm then stops for hours. A healthy patient loses about a quarter of the breath and may feel a little short of air. A patient with severe lung disease, or whose other side is already weak, may not manage. Never block both sides."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-bk-img-phren",
+      "kind": "scan",
+      "asset": {
+        "sha256": "39d3dac6940195d18f2e483a9bfd3d111f12e57d512f0ad6fdfbdeb4af4470f1",
+        "width": 750,
+        "height": 199
+      },
+      "alt": "Three chest X-rays of one patient. A, before: the left diaphragm at its normal level, blue arrow. B, after the block: the left diaphragm is much higher, red arrow. C, the next day: it is back at its normal level, blue arrow.",
+      "caption": [
+        {
+          "text": "The phrenic nerve after an interscalene block.",
+          "bold": true
+        },
+        {
+          "text": " A is before, B just after the operation, and C the next day. In B the left half of the diaphragm has risen (red arrow), because its nerve is asleep, and the lung above it is small. It came back by itself. A healthy patient may notice nothing; one with bad lungs may need help to breathe."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest X-rays: raised diaphragm after interscalene block",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11151183/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Cureus 2024;16(5):e59717, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "table",
@@ -561,7 +771,7 @@
       "rowHeaders": true,
       "columns": [
         "Block",
-        "On the screen",
+        "What you see on the screen",
         "Volume"
       ],
       "rows": [
@@ -569,7 +779,7 @@
           "id": "r-interscalene",
           "cells": [
             "Interscalene",
-            "Three dark dots between the front and middle scalene muscles, level with C6",
+            "Three dark dots between the front and middle scalene muscles, level with C6, on the outer side of the great vessels",
             "5 to 10 mL"
           ]
         },
@@ -577,7 +787,7 @@
           "id": "r-supraclavicular",
           "cells": [
             "Supraclavicular",
-            "A bunch of grapes beside the subclavian artery, on the first rib. See rib and lung before you move",
+            "A bunch of grapes beside the subclavian artery, on the first rib. Find rib and lung before you move the needle",
             "20 to 25 mL"
           ]
         },
@@ -585,7 +795,7 @@
           "id": "r-infraclavicular",
           "cells": [
             "Infraclavicular",
-            "Three cords round the artery under the small chest muscle; aim behind the artery",
+            "Three cords round the artery under the pectoralis minor muscle; aim behind the artery",
             "25 to 30 mL"
           ]
         },
@@ -593,7 +803,7 @@
           "id": "r-axillary",
           "cells": [
             "Axillary",
-            "Median, ulnar and radial round the artery; musculocutaneous out in the muscle",
+            "Median, ulnar and radial nerves round the artery; the musculocutaneous out in the muscle",
             "15 to 20 mL, and 5 mL for the last one"
           ]
         }
@@ -605,15 +815,170 @@
       ]
     },
     {
-      "type": "pearl",
-      "id": "b-bk-faint",
-      "content": [
+      "type": "image",
+      "id": "b-bk-img-isb",
+      "kind": "scan",
+      "asset": {
+        "sha256": "48bc2990d1ceec41c248c333cb925c585d8a5b405938a9aa5e288a137c19be7a",
+        "width": 685,
+        "height": 396
+      },
+      "alt": "Ultrasound of the side of the neck. Green circles mark the roots C5, C6 and C7 in the groove between the middle scalene muscle on the left and the anterior scalene muscle on the right. A grey line shows the needle coming from the left. A small photograph shows the probe on the neck.",
+      "caption": [
         {
-          "text": "The faint in the chair.",
+          "text": "Interscalene view.",
           "bold": true
         },
         {
-          "text": " Interscalene block, sitting for a shoulder: suddenly a slow pulse and a very low pressure in an awake man. Legs up, lay him flat, ephedrine or atropine, small doses of adrenaline if it goes on. Fill him before you sit him up."
+          "text": " The roots lie one above the other in the groove between the two scalene muscles (MSM and ASM), like a set of traffic lights. The needle comes from the outer side, in line with the beam, and stops "
+        },
+        {
+          "text": "beside",
+          "bold": true
+        },
+        {
+          "text": " C5 and C6. The phrenic nerve lies on the front of the anterior scalene (ASM), only a little further on, which is why it is so often blocked."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound: interscalene block with needle path",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13111579/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Langenbecks Arch Surg 2026;411(1):119, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "image",
+      "id": "b-bk-img-scb",
+      "kind": "scan",
+      "asset": {
+        "sha256": "661e7768f89cb7c5a2bc714e368248ede9953a3c9e4cbc89e57022aa27a0b4d8",
+        "width": 685,
+        "height": 424
+      },
+      "alt": "Ultrasound above the clavicle. The brachial plexus is outlined in yellow beside the red subclavian artery marked SA. Both lie on the first rib, shaded brown, with pleura and lung shaded purple below and to the right. Grey lines show two needle paths from the left.",
+      "caption": [
+        {
+          "text": "Supraclavicular view.",
+          "bold": true
+        },
+        {
+          "text": " The bunch of grapes (yellow outline) lies on the outer side of the subclavian artery (SA). Under it are two bright lines: the "
+        },
+        {
+          "text": "first rib",
+          "bold": true
+        },
+        {
+          "text": ", with a black shadow, stops a needle; the "
+        },
+        {
+          "text": "pleura",
+          "bold": true
+        },
+        {
+          "text": " (purple) does not. Keep the whole needle in view, and keep it above the rib."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound: supraclavicular block, first rib and lung",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13111579/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: Langenbecks Arch Surg 2026;411(1):119, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "image",
+      "id": "b-bk-img-axb",
+      "kind": "scan",
+      "asset": {
+        "sha256": "bacb57e07fa2debed7e4fb5c5c61201fc9f75678e5bd58179fe4f14d4b8c7b4c",
+        "width": 768,
+        "height": 539
+      },
+      "alt": "Ultrasound across the armpit. The axillary artery marked AxA is a dark circle with the median nerve M, ulnar nerve U and radial nerve R around it. A white arrow marks the musculocutaneous nerve in the bright line between biceps B and coracobrachialis CB. Small veins are marked V.",
+      "caption": [
+        {
+          "text": "Axillary view.",
+          "bold": true
+        },
+        {
+          "text": " Three nerves sit round the artery (AxA): median (M), ulnar (U) and radial (R). The fourth, the musculocutaneous (arrow), lies apart, in the bright line between biceps (B) and coracobrachialis (CB). That is why it needs its own injection. The small dark spaces marked V are veins: press lightly, or they close and you do not see them."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound: nerves around the axillary artery",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11951253/",
+        "licence": "cc-by-4.0",
+        "credit": "Image: BJR Open 2025;7(1):tzaf003, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-bk-axhow-lead",
+      "content": [
+        {
+          "text": "The axillary block, a good first block:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bk-axhow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-the-patient-lies",
+          "text": "The patient lies flat with the arm out at 90 degrees and the elbow bent. Do the \"stop\""
+        },
+        {
+          "id": "i-put-the-linear",
+          "text": "Put the linear probe across the arm, high in the armpit. Find the artery, then the veins that close with pressure"
+        },
+        {
+          "id": "i-look-for-the",
+          "text": [
+            {
+              "text": "Look for the "
+            },
+            {
+              "text": "four nerves",
+              "bold": true
+            },
+            {
+              "text": ". Follow each one down the arm if you are not sure: the median stays with the artery, the ulnar moves away towards the skin, the radial dives behind the bone"
+            }
+          ]
+        },
+        {
+          "id": "i-bring-the-needle",
+          "text": "Bring the needle in from the outer (upper) side, in line with the beam. Put drug behind the artery first, near the radial nerve, so that air or fluid does not hide it. Then go to the median and the ulnar"
+        },
+        {
+          "id": "i-on-the-way",
+          "text": [
+            {
+              "text": "On the way out block the "
+            },
+            {
+              "text": "musculocutaneous",
+              "bold": true
+            },
+            {
+              "text": " nerve, between biceps and coracobrachialis"
+            }
+          ]
+        },
+        {
+          "id": "i-if-the-inner",
+          "text": "If the inner upper arm needs to be numb, add a line of drug under the skin of the armpit"
         }
       ]
     },
@@ -625,11 +990,11 @@
           "text": "The skin of the inner upper arm ("
         },
         {
-          "text": "intercostobrachial, T2",
+          "text": "intercostobrachial nerve, T2",
           "bold": true
         },
         {
-          "text": ") belongs to no plexus block. A line of local anaesthetic under the skin of the armpit covers it: useful for a tourniquet."
+          "text": ") belongs to no plexus block, because it comes from the chest and not from the neck. A line of local anaesthetic under the skin of the armpit covers it. This is useful for a tourniquet."
         }
       ]
     },
@@ -637,6 +1002,69 @@
       "type": "question",
       "id": "b-q-bk-phrq",
       "questionId": "q-bk-phrq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-bk-faint",
+      "content": [
+        {
+          "text": "The faint in the chair.",
+          "bold": true
+        },
+        {
+          "text": " An awake patient sits up for shoulder surgery with an interscalene block, and suddenly has a slow pulse and a very low pressure. Blood has pooled in the legs, and the vagus nerve slows an empty heart. Lay the patient flat, raise the legs, and give ephedrine or atropine, with small doses of adrenaline if it goes on. Give fluid before you sit the next one up."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bk-test",
+      "caption": "Is each nerve asleep?",
+      "rowHeaders": true,
+      "columns": [
+        "Nerve",
+        "Ask the patient to",
+        "Skin to test"
+      ],
+      "rows": [
+        {
+          "id": "r-musculocutaneous",
+          "cells": [
+            "Musculocutaneous",
+            "Bend the elbow",
+            "Outer forearm"
+          ]
+        },
+        {
+          "id": "r-radial",
+          "cells": [
+            "Radial",
+            "Straighten the elbow or lift the wrist",
+            "Back of the hand"
+          ]
+        },
+        {
+          "id": "r-median",
+          "cells": [
+            "Median",
+            "Bring the thumb to the fingers",
+            "Palm side of the thumb and first two fingers"
+          ]
+        },
+        {
+          "id": "r-ulnar",
+          "cells": [
+            "Ulnar",
+            "Spread the fingers",
+            "Little finger"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bk-cuffq",
+      "questionId": "q-bk-cuffq"
     },
     {
       "type": "text",
@@ -670,66 +1098,39 @@
         },
         {
           "id": "i-one-nerve-missing",
-          "text": "One nerve missing: a small rescue shot lower down, with what is left of the dose"
+          "text": "One nerve missing: give a small rescue injection lower down, with what is left of the dose"
         },
         {
           "id": "i-nothing-works-do",
-          "text": "Nothing works: do not repeat the whole dose. General anaesthesia, or stop if it can wait"
+          "text": "Nothing works: do not repeat the whole dose. Give a general anaesthetic, or stop if the operation can wait"
         },
         {
-          "id": "i-block-works-but",
-          "text": "Block works but he is tired or stiff: a little sedation, oxygen, watch the breathing"
+          "id": "i-the-block-works",
+          "text": "The block works but the patient is tired or stiff: a little sedation, with oxygen and a watch on the breathing"
         },
         {
-          "id": "i-long-cuff-time",
-          "text": "Long cuff time or work above the elbow: plan general anaesthesia with the block from the start"
+          "id": "i-a-long-cuff",
+          "text": "A long cuff time, or work above the elbow: plan general anaesthesia with the block from the start"
         }
       ]
     },
     {
-      "type": "table",
-      "id": "b-bk-test",
-      "caption": "Which nerve is missing?",
-      "rowHeaders": true,
-      "columns": [
-        "Nerve",
-        "Ask him to",
-        "Skin"
-      ],
-      "rows": [
+      "type": "pearl",
+      "id": "b-bk-distal",
+      "content": [
         {
-          "id": "r-musculocutaneous",
-          "cells": [
-            "Musculocutaneous",
-            "Bend the elbow",
-            "Outer forearm"
-          ]
+          "text": "One nerve is missing, or only the hand needs it.",
+          "bold": true
         },
         {
-          "id": "r-radial",
-          "cells": [
-            "Radial",
-            "Straighten elbow or wrist",
-            "Back of the hand"
-          ]
-        },
-        {
-          "id": "r-median",
-          "cells": [
-            "Median",
-            "Bring thumb to fingers",
-            "Palm, first three fingers"
-          ]
-        },
-        {
-          "id": "r-ulnar",
-          "cells": [
-            "Ulnar",
-            "Spread the fingers",
-            "Little finger"
-          ]
+          "text": " Median, ulnar and radial can each be blocked in the forearm with 3 to 5 mL. The arm keeps its strength. Never inject into the groove behind the elbow: the ulnar nerve is trapped there between bone and ligament, and pressure harms it."
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bk-axq",
+      "questionId": "q-bk-axq"
     },
     {
       "type": "pearl",
@@ -750,130 +1151,13 @@
           "text": " (about 40 mL at 70 kg; 30 mL at 50 kg). Never bupivacaine. "
         },
         {
-          "text": "Cuff stays up for at least 20 minutes",
+          "text": "The cuff stays up for at least 20 minutes",
           "bold": true
         },
         {
           "text": ", even if surgery took five, and not beyond about 45. Not in sickle cell disease or a crushed arm. The steps are in the note on local anaesthetics."
         }
       ]
-    },
-    {
-      "type": "pearl",
-      "id": "b-bk-distal",
-      "content": [
-        {
-          "text": "One nerve is missing, or only the hand needs it",
-          "bold": true
-        },
-        {
-          "text": ": median, ulnar and radial can each be blocked in the forearm with 3 to 5 mL. The arm keeps its strength. Never inject into the groove behind the elbow: the ulnar nerve is trapped there."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-bk-axq",
-      "questionId": "q-bk-axq"
-    },
-    {
-      "type": "question",
-      "id": "b-q-bk-cuffq",
-      "questionId": "q-bk-cuffq"
-    },
-    {
-      "type": "heading",
-      "id": "h-bk-after",
-      "level": 1,
-      "text": "Trouble afterwards",
-      "minutes": 4
-    },
-    {
-      "type": "text",
-      "id": "b-bk-nerve",
-      "content": [
-        {
-          "text": "Nerve trouble",
-          "bold": true
-        },
-        {
-          "text": ": tingling for days in up to 1 in 10; still there after a year in "
-        },
-        {
-          "text": "2 to 4 of 10,000",
-          "bold": true
-        },
-        {
-          "text": ". Most come from the surgery, the tourniquet or the position. A nerve already sick (diabetes, chemotherapy, a tight canal) is hurt more easily: less drug, no adrenaline. Growing weakness, severe pain or loss after the block had already worn off: examine now, call the surgeon, scan. Nerve tests at 3 weeks, when they turn positive; an early one shows what was there before."
-        }
-      ]
-    },
-    {
-      "type": "trap",
-      "id": "b-bk-pneu",
-      "title": "Breathless after an arm block",
-      "content": [
-        {
-          "text": "Think in this order: phrenic nerve (at once, sits up better), "
-        },
-        {
-          "text": "pneumothorax",
-          "bold": true
-        },
-        {
-          "text": " (can come after hours, chest pain), high spinal (both arms weak, low pressure), toxicity. Ultrasound of the chest tells the first two apart in a minute."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-bk-cath",
-      "content": [
-        {
-          "text": "Catheter",
-          "bold": true
-        },
-        {
-          "text": " for two or three days of pain: ropivacaine 0.2% at 4 to 8 mL/h. Count its mg into the day's total. Each day: pain, power, skin, leak, and is it still needed? Red, tender or fever: take it out."
-        }
-      ],
-      "segments": [
-        "resident",
-        "practice"
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-bk-pneuq",
-      "questionId": "q-bk-pneuq"
-    },
-    {
-      "type": "text",
-      "id": "b-bk-home",
-      "content": [
-        {
-          "text": "He goes home with a sleeping arm: "
-        },
-        {
-          "text": "sling, no heat, no stove, no driving",
-          "bold": true
-        },
-        {
-          "text": ". Tablets start "
-        },
-        {
-          "text": "before",
-          "bold": true
-        },
-        {
-          "text": " the block fades: pain rebounds hard at 12 to 24 hours."
-        }
-      ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-bk-nerveq",
-      "questionId": "q-bk-nerveq"
     },
     {
       "type": "algorithm",
@@ -896,7 +1180,7 @@
         },
         {
           "id": "n-b",
-          "text": "Weak lungs or other phrenic lost?",
+          "text": "Weak lungs, or the other phrenic nerve already lost?",
           "branches": [
             {
               "label": "No",
@@ -923,6 +1207,129 @@
           ]
         }
       ]
+    },
+    {
+      "type": "heading",
+      "id": "h-bk-after",
+      "level": 1,
+      "text": "Trouble afterwards",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-bk-afterw",
+      "content": "The block ends hours after you have gone home, so the trouble is met by someone else. Tell the patient and the ward in writing what is normal, what is not, and whom to call."
+    },
+    {
+      "type": "text",
+      "id": "b-bk-nerve",
+      "content": [
+        {
+          "text": "Nerve trouble.",
+          "bold": true
+        },
+        {
+          "text": " Tingling for days happens in up to 1 in 10; it is still there after a year in "
+        },
+        {
+          "text": "2 to 4 of 10,000",
+          "bold": true
+        },
+        {
+          "text": ". Most cases come from the surgery, the tourniquet or the position, and not from the needle. A nerve already sick (diabetes, chemotherapy, a tight canal) is hurt more easily: use less drug and no adrenaline. Growing weakness, severe pain, or loss after the block had already worn off means examine now, call the surgeon, scan. Nerve conduction tests turn positive at about 3 weeks; an early one shows only what was there before."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-bk-pneu",
+      "title": "Breathless after an arm block",
+      "content": [
+        {
+          "text": "Think in this order. "
+        },
+        {
+          "text": "Phrenic nerve",
+          "bold": true
+        },
+        {
+          "text": ": at once, and better when sitting up. "
+        },
+        {
+          "text": "Pneumothorax",
+          "bold": true
+        },
+        {
+          "text": " (air around the lung): can come after hours, with chest pain. "
+        },
+        {
+          "text": "High spinal",
+          "bold": true
+        },
+        {
+          "text": ": both arms weak, low pressure. "
+        },
+        {
+          "text": "Toxicity",
+          "bold": true
+        },
+        {
+          "text": ". Ultrasound of the chest tells the first two apart in a minute."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bk-cath",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "catheter",
+          "bold": true
+        },
+        {
+          "text": " beside the nerve gives two or three days of relief: ropivacaine 0.2% at 4 to 8 mL/h. Count its milligrams into the day's total. Each day check pain, power, skin and leaks, and ask whether it is still needed. If the site is red or tender, or there is fever, take it out."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bk-pneuq",
+      "questionId": "q-bk-pneuq"
+    },
+    {
+      "type": "text",
+      "id": "b-bk-home",
+      "content": [
+        {
+          "text": "The patient goes home with a sleeping arm that feels no burn and no pressure: "
+        },
+        {
+          "text": "sling, no heat, no stove, no driving",
+          "bold": true
+        },
+        {
+          "text": ". Tablets start "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " the block fades, because pain comes back hard at 12 to 24 hours. This is called rebound pain."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bk-nerveq",
+      "questionId": "q-bk-nerveq"
     },
     {
       "type": "india",
@@ -980,59 +1387,6 @@
   ],
   "questions": [
     {
-      "id": "q-bk-maxq",
-      "stem": "A woman of 50 kg is to get two blocks for elbow and hand surgery. You have 0.5% bupivacaine. How much in all?",
-      "options": [
-        {
-          "key": "A",
-          "text": "40 mL"
-        },
-        {
-          "key": "B",
-          "text": "30 mL"
-        },
-        {
-          "key": "C",
-          "text": "20 mL"
-        },
-        {
-          "key": "D",
-          "text": "10 mL in each, then again after an hour"
-        }
-      ],
-      "correct": "C",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "It is a usual volume for two blocks.",
-          "B": "It is 150 mg, the figure in the book.",
-          "D": "Small parts are safer."
-        },
-        "whyRight": "Need more volume? Dilute to 0.25% and use 40 mL.",
-        "memoryCues": [
-          "Percent times ten is mg per mL."
-        ],
-        "allOptions": {
-          "A": "It is 200 mg: twice her limit.",
-          "B": "That is the ceiling for a big adult; hers is 2 mg/kg.",
-          "C": "Correct: 2 mg × 50 = 100 mg = 20 mL of 5 mg/mL.",
-          "D": "The second lot comes on top of the first."
-        },
-        "references": [
-          {
-            "source": "ASRA: local anaesthetic toxicity (2020)"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "dose"
-      ],
-      "teaches": [
-        "b-bk-drug",
-        "b-bk-add"
-      ]
-    },
-    {
       "id": "q-bk-thinq",
       "stem": "A man on apixaban 5 mg twice a day, last tablet this morning, has cut the tendons of his hand. The surgeon will not wait. He has eaten. Which block do you choose?",
       "options": [
@@ -1082,6 +1436,58 @@
       ],
       "teaches": [
         "b-bk-no"
+      ]
+    },
+    {
+      "id": "q-bk-maxq",
+      "stem": "A woman of 50 kg is to get two blocks for elbow and hand surgery. You have 0.5% bupivacaine. How much in all?",
+      "options": [
+        {
+          "key": "A",
+          "text": "40 mL"
+        },
+        {
+          "key": "B",
+          "text": "30 mL"
+        },
+        {
+          "key": "C",
+          "text": "20 mL"
+        },
+        {
+          "key": "D",
+          "text": "10 mL in each, then again after an hour"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is a usual volume for two blocks.",
+          "B": "It is 150 mg, the figure in the book.",
+          "D": "Small parts are safer."
+        },
+        "whyRight": "Need more volume? Dilute to 0.25% and use 40 mL.",
+        "memoryCues": [
+          "Percent times ten is mg per mL."
+        ],
+        "allOptions": {
+          "A": "It is 200 mg: twice her limit.",
+          "B": "That is the ceiling for a big adult; hers is 2 mg/kg.",
+          "C": "Correct: 2 mg × 50 = 100 mg = 20 mL of 5 mg/mL.",
+          "D": "The second lot comes on top of the first."
+        },
+        "references": [
+          {
+            "source": "ASRA: local anaesthetic toxicity (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dose"
+      ],
+      "teaches": [
+        "b-bk-drug"
       ]
     },
     {
@@ -1136,6 +1542,59 @@
         "phrenic"
       ],
       "teaches": [
+        "b-bk-four"
+      ]
+    },
+    {
+      "id": "q-bk-cuffq",
+      "stem": "A good axillary block with all four nerves asleep, for a tendon repair. After 15 minutes the hand feels nothing, but he complains of a sharp, tight pain at the inner upper arm under the cuff. What was forgotten?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The musculocutaneous nerve"
+        },
+        {
+          "key": "B",
+          "text": "More drug at the median nerve"
+        },
+        {
+          "key": "C",
+          "text": "He is having a toxic reaction"
+        },
+        {
+          "key": "D",
+          "text": "The intercostobrachial nerve, T2"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the one that is often missed.",
+          "B": "It lies close by.",
+          "C": "He is restless."
+        },
+        "whyRight": "Do it before the drapes go on. After an hour or so the deep ache of the cuff comes through any skin block: a little ketamine or fentanyl, or a general anaesthetic.",
+        "memoryCues": [
+          "Inner upper arm: T2."
+        ],
+        "allOptions": {
+          "A": "It is asleep, and it serves the outer forearm.",
+          "B": "It gives no skin to the upper arm.",
+          "C": "He names one place, and his mind is clear.",
+          "D": "Correct: it lies outside the plexus: 5 mL under the skin across the armpit serves it."
+        },
+        "references": [
+          {
+            "source": "RA-UK: Plan A blocks (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tourniquet"
+      ],
+      "teaches": [
+        "b-bk-costo",
         "b-bk-four"
       ]
     },
@@ -1200,59 +1659,6 @@
       ],
       "teaches": [
         "b-bk-test",
-        "b-bk-four"
-      ]
-    },
-    {
-      "id": "q-bk-cuffq",
-      "stem": "A good axillary block with all four nerves asleep, for a tendon repair. After 15 minutes the hand feels nothing, but he complains of a sharp, tight pain at the inner upper arm under the cuff. What was forgotten?",
-      "options": [
-        {
-          "key": "A",
-          "text": "The musculocutaneous nerve"
-        },
-        {
-          "key": "B",
-          "text": "More drug at the median nerve"
-        },
-        {
-          "key": "C",
-          "text": "He is having a toxic reaction"
-        },
-        {
-          "key": "D",
-          "text": "The intercostobrachial nerve, T2"
-        }
-      ],
-      "correct": "D",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "It is the one that is often missed.",
-          "B": "It lies close by.",
-          "C": "He is restless."
-        },
-        "whyRight": "Do it before the drapes go on. After an hour or so the deep ache of the cuff comes through any skin block: a little ketamine or fentanyl, or a general anaesthetic.",
-        "memoryCues": [
-          "Inner upper arm: T2."
-        ],
-        "allOptions": {
-          "A": "It is asleep, and it serves the outer forearm.",
-          "B": "It gives no skin to the upper arm.",
-          "C": "He names one place, and his mind is clear.",
-          "D": "Correct: it lies outside the plexus: 5 mL under the skin across the armpit serves it."
-        },
-        "references": [
-          {
-            "source": "RA-UK: Plan A blocks (2019)"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "tourniquet"
-      ],
-      "teaches": [
-        "b-bk-costo",
         "b-bk-four"
       ]
     },
@@ -1447,6 +1853,20 @@
       "front": "Best simple way to make a block last?",
       "back": "Dexamethasone IV.",
       "sourceBlockId": "b-bk-add",
+      "kind": "manual"
+    },
+    {
+      "id": "c-you-lose-the",
+      "front": "You lose the needle tip on the screen. What do you do?",
+      "back": "Stop the needle, and move the probe until the tip comes back.",
+      "sourceBlockId": "b-bk-inplane",
+      "kind": "manual"
+    },
+    {
+      "id": "c-drug-goes-in",
+      "front": "Drug goes in but nothing spreads on the ultrasound. Where is it going?",
+      "back": "Probably into a vessel: stop.",
+      "sourceBlockId": "b-bk-warn",
       "kind": "manual"
     }
   ]

@@ -6,23 +6,23 @@
     "title": "Lungs under anaesthesia: volumes, shunt, dead space and blood gases",
     "chapter": 23,
     "order": 1,
-    "highYield": true,
+    "highYield": false,
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 39
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 33
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 37
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 27
       }
     ],
     "aliases": [
@@ -51,8 +51,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T06:15:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:28:53+05:30"
   },
   "warmup": [
     "q-rp-frcq",
@@ -67,57 +66,168 @@
       "minutes": 6
     },
     {
+      "type": "text",
+      "id": "b-rp-start",
+      "content": [
+        {
+          "text": "You will use this note every time an oximeter alarm sounds. An anaesthetic makes the lungs smaller, lets parts of them collapse and takes away the drive to breathe, so a healthy patient can turn blue within minutes. After reading, you should be able to say "
+        },
+        {
+          "text": "why",
+          "bold": true
+        },
+        {
+          "text": " the oxygen is low, tell a collapsed lung from a failing circulation, read the airway pressure, and set a ventilator that does no harm."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-volwhy",
+      "content": [
+        {
+          "text": "Start with the volumes, because one of them is the only oxygen a patient has between the last breath and the first breath through your tube. A "
+        },
+        {
+          "text": "volume",
+          "bold": true
+        },
+        {
+          "text": " is one block of gas in the lung; a "
+        },
+        {
+          "text": "capacity",
+          "bold": true
+        },
+        {
+          "text": " is two or more blocks added together. A spirometer (a machine that measures breathed gas) can show all of them except the gas that never leaves the lung."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-rp-vols",
-      "caption": "A 70 kg man, standing",
+      "caption": "Lung volumes in a 70 kg man, standing",
       "rowHeaders": true,
       "columns": [
         "Volume",
-        "About",
+        "About how much",
         "Why you care"
       ],
       "rows": [
         {
-          "id": "r-tidal-volume",
+          "id": "r-tidal-volume-one",
           "cells": [
-            "Tidal volume",
+            [
+              {
+                "text": "Tidal volume",
+                "bold": true
+              },
+              {
+                "text": ": one quiet breath"
+              }
+            ],
             "0.5 L",
-            "A third of it is dead space"
+            "A third of it only fills the airways and never meets blood"
           ]
         },
         {
-          "id": "r-residual-volume",
+          "id": "r-residual-volume-gas",
           "cells": [
-            "Residual volume",
+            [
+              {
+                "text": "Residual volume",
+                "bold": true
+              },
+              {
+                "text": ": gas left after the hardest breath out"
+              }
+            ],
             "1.2 L",
-            "Cannot be breathed out; large in COPD"
+            "It cannot be breathed out. It is large in chronic obstructive pulmonary disease (COPD), where gas is trapped"
           ]
         },
         {
           "id": "r-functional-residual-capacity",
           "cells": [
-            "Functional residual capacity",
+            [
+              {
+                "text": "Functional residual capacity",
+                "bold": true
+              },
+              {
+                "text": ": gas left after a quiet breath out"
+              }
+            ],
             "2.5 L",
-            "The oxygen store"
+            "It is the oxygen store when breathing stops"
           ]
         },
         {
-          "id": "r-vital-capacity",
+          "id": "r-vital-capacity-the",
           "cells": [
-            "Vital capacity",
+            [
+              {
+                "text": "Vital capacity",
+                "bold": true
+              },
+              {
+                "text": ": the biggest breath in to the biggest breath out"
+              }
+            ],
             "4.5 L",
-            "Under 15 mL/kg the cough is weak"
+            "Below 15 mL/kg the cough is too weak to clear sputum"
           ]
         },
         {
           "id": "r-total-lung-capacity",
           "cells": [
-            "Total lung capacity",
+            [
+              {
+                "text": "Total lung capacity",
+                "bold": true
+              },
+              {
+                "text": ": everything at full breath in"
+              }
+            ],
             "6 L",
-            "Small in stiff lungs"
+            "It is small in stiff lungs, such as fibrosis"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-rp-volfig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "61cbb426a2d68214c3b978ee3d0e71f1d6bdc087e56527e1fe51081712e4118e",
+        "width": 711,
+        "height": 290
+      },
+      "alt": "Wave of quiet breathing with one maximal breath in and out, and shaded bars showing the lung volumes and capacities",
+      "caption": [
+        {
+          "text": "Find the bottom of the quiet breaths: everything below that line is the "
+        },
+        {
+          "text": "functional residual capacity (FRC)",
+          "bold": true
+        },
+        {
+          "text": ", made of the expiratory reserve volume (ERV) and the residual volume (RV). TV is the tidal volume, IRV the inspiratory reserve volume, IC the inspiratory capacity, VC the vital capacity and TLC the total lung capacity."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Spirometer trace with the lung volumes and capacities",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8521879/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Front Digit Health 2020;2:559483, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Wave of quiet breathing with one maximal breath in and out, and shaded bars showing the lung volumes and capacities"
     },
     {
       "type": "text",
@@ -128,14 +238,47 @@
           "bold": true
         },
         {
-          "text": " (FRC) is the gas left at the end of a quiet breath: about 30 mL/kg, or 2.5 L. It is the oxygen store during apnoea. Lying down takes off up to a litre, and induction another "
+          "text": " (FRC) is the gas left at the end of a quiet breath: about 30 mL/kg, or 2.5 L. The lung pulls inwards like a balloon and the chest wall springs outwards; FRC is the point where the two pulls balance. Lying down takes off up to a litre, because the belly pushes the diaphragm up. Induction takes another "
         },
         {
           "text": "15 to 20%",
           "bold": true
         },
         {
-          "text": ", as the diaphragm moves up and the chest wall loses tone."
+          "text": ", because the muscles that held the chest wall out lose their tone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-store",
+      "content": [
+        {
+          "text": "Why FRC decides how long you have.",
+          "bold": true
+        },
+        {
+          "text": " An adult uses about 250 mL of oxygen a minute. With air in the lungs, 2 L of FRC holds only about 270 mL of oxygen, enough for a minute. Fill the same 2 L with oxygen and it holds about 1,800 mL. That is the whole purpose of preoxygenation: it swaps nitrogen for oxygen in the store."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-cc",
+      "content": [
+        {
+          "text": "Closing capacity",
+          "bold": true
+        },
+        {
+          "text": " is the lung volume at which the small airways at the bases begin to shut. They have no cartilage and stay open only because the lung around them is stretched. When closing capacity is above FRC, airways shut in every quiet breath and blood passes unaerated lung. This happens lying down from about the mid-40s, standing from the mid-60s, and earlier in smokers, babies, the obese and in pregnancy. So an old patient lying flat can be short of oxygen before you have given any drug: "
+        },
+        {
+          "text": "sit them up",
+          "bold": true
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -151,67 +294,7 @@
           "bold": true
         },
         {
-          "text": ". Oxygen by nose during laryngoscopy adds time."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-rp-cc",
-      "content": [
-        {
-          "text": "Closing capacity",
-          "bold": true
-        },
-        {
-          "text": " is the lung volume at which small airways begin to close. When it is above FRC, airways shut in every quiet breath and blood passes unaerated lung. This happens lying down from about the mid-40s, standing from the mid-60s, and earlier in smokers, babies, the obese and in pregnancy."
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-rp-apnoea",
-      "caption": "How long until saturation is 90%, after full preoxygenation",
-      "rowHeaders": true,
-      "columns": [
-        "Patient",
-        "About"
-      ],
-      "rows": [
-        {
-          "id": "r-healthy-adult",
-          "cells": [
-            "Healthy adult",
-            "8 min"
-          ]
-        },
-        {
-          "id": "r-child-of-2",
-          "cells": [
-            "Child of 2 to 5 years",
-            "Under 3 min"
-          ]
-        },
-        {
-          "id": "r-infant",
-          "cells": [
-            "Infant",
-            "About 1.5 min"
-          ]
-        },
-        {
-          "id": "r-moderately-ill-adult",
-          "cells": [
-            "Moderately ill adult",
-            "5 min"
-          ]
-        },
-        {
-          "id": "r-very-obese",
-          "cells": [
-            "Very obese",
-            "2 to 3 min"
-          ]
+          "text": ". A mask that leaks lets air in, so the end-tidal oxygen stays low: fix the seal rather than wait longer. Oxygen by nose during laryngoscopy adds time."
         }
       ]
     },
@@ -221,11 +304,80 @@
       "questionId": "q-rp-frcq"
     },
     {
+      "type": "table",
+      "id": "b-rp-apnoea",
+      "caption": "How long until saturation is 90%, after full preoxygenation",
+      "rowHeaders": true,
+      "columns": [
+        "Patient",
+        "About how long",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-healthy-adult",
+          "cells": [
+            "Healthy adult",
+            "8 min",
+            "A full store and ordinary oxygen use"
+          ]
+        },
+        {
+          "id": "r-child-of-2",
+          "cells": [
+            "Child of 2 to 5 years",
+            "Under 3 min",
+            "Oxygen use for each kilogram is about twice that of an adult"
+          ]
+        },
+        {
+          "id": "r-infant",
+          "cells": [
+            "Infant",
+            "About 1.5 min",
+            "High oxygen use, a soft chest wall and early airway closure"
+          ]
+        },
+        {
+          "id": "r-moderately-ill-adult",
+          "cells": [
+            "Moderately ill adult",
+            "5 min",
+            "Fever or sepsis raises oxygen use, and sick lungs hold less"
+          ]
+        },
+        {
+          "id": "r-very-obese-adult",
+          "cells": [
+            "Very obese adult",
+            "2 to 3 min",
+            "The belly squeezes FRC to a fraction of normal"
+          ]
+        }
+      ]
+    },
+    {
       "type": "heading",
       "id": "h-rp-hyp",
       "level": 1,
       "text": "Why saturation falls",
       "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-rp-hypwhy",
+      "content": [
+        {
+          "text": "A low saturation has only five causes, and each has its own cure. Two questions sort them. Does oxygen correct it easily? And is there a gap between the oxygen in the alveoli (the air sacs, written PAO2) and the oxygen in arterial blood (PaO2)? This is the "
+        },
+        {
+          "text": "alveolar to arterial, or A-a, gap",
+          "bold": true
+        },
+        {
+          "text": ". In the table V is ventilation, the gas that reaches a part of the lung, and Q is the blood that flows past it."
+        }
+      ]
     },
     {
       "type": "table",
@@ -242,32 +394,56 @@
         {
           "id": "r-low-inspired-oxygen",
           "cells": [
-            "Low inspired oxygen",
+            [
+              {
+                "text": "Low inspired oxygen",
+                "bold": true
+              },
+              {
+                "text": ": too little goes in"
+              }
+            ],
             "Normal",
             "Yes",
-            "Empty cylinder, crossed pipe"
+            "An empty cylinder or crossed gas pipes"
           ]
         },
         {
-          "id": "r-under-breathing",
+          "id": "r-under-breathing-hypoventilation",
           "cells": [
-            "Under-breathing",
+            [
+              {
+                "text": "Under-breathing",
+                "bold": true
+              },
+              {
+                "text": " (hypoventilation)"
+              }
+            ],
             "Normal",
             "Yes",
-            "Opioid, weak muscles"
+            "Too much opioid, or relaxant that has not worn off"
           ]
         },
         {
           "id": "r-low-v-q",
           "cells": [
-            "Low V/Q",
+            [
+              {
+                "text": "Low V/Q",
+                "bold": true
+              },
+              {
+                "text": ": blood passes lung that gets too little gas"
+              }
+            ],
             "Raised",
             "Yes",
-            "Asthma, COPD, secretions"
+            "Asthma, COPD, secretions in the airways"
           ]
         },
         {
-          "id": "r-shunt-v-q",
+          "id": "r-shunt-blood-passes",
           "cells": [
             [
               {
@@ -275,7 +451,7 @@
                 "bold": true
               },
               {
-                "text": " (V/Q zero)"
+                "text": ": blood passes lung that gets no gas at all (V/Q zero)"
               }
             ],
             "Raised",
@@ -285,16 +461,24 @@
                 "bold": true
               }
             ],
-            "Collapsed lung, tube in one bronchus"
+            "A collapsed lung base, or a tube that has gone down one bronchus"
           ]
         },
         {
-          "id": "r-diffusion-limit",
+          "id": "r-diffusion-limit-oxygen",
           "cells": [
-            "Diffusion limit",
+            [
+              {
+                "text": "Diffusion limit",
+                "bold": true
+              },
+              {
+                "text": ": oxygen crosses a thick wall too slowly"
+              }
+            ],
             "Raised",
             "Yes",
-            "Rare: severe fibrosis"
+            "Rare in theatre: severe fibrosis"
           ]
         }
       ]
@@ -308,14 +492,14 @@
           "bold": true
         },
         {
-          "text": ": PAO2 = FiO2 × (barometric pressure − 47) − PaCO2 ÷ 0.8. In room air at sea level: 0.21 × 713 − 40 ÷ 0.8 = "
+          "text": ": PAO2 = FiO2 × (barometric pressure − 47) − PaCO2 ÷ 0.8. FiO2 is the fraction of oxygen breathed in, and 47 mmHg is the water vapour added in the airways. In room air at sea level: 0.21 × 713 − 40 ÷ 0.8 = "
         },
         {
           "text": "about 100 mmHg",
           "bold": true
         },
         {
-          "text": ". The normal A-a gap is under 10 to 15 mmHg in the young and grows with age."
+          "text": ". The last term tells you why under-breathing lowers oxygen: carbon dioxide that is not breathed out takes up room in the alveolus. The normal A-a gap is under 10 to 15 mmHg in the young and grows with age."
         }
       ]
     },
@@ -331,7 +515,7 @@
           "bold": true
         },
         {
-          "text": ". On 40% oxygen expect about 200. If you get 80, something is wrong in the lung."
+          "text": ". On 40% oxygen expect about 200. If you get 80, something is wrong in the lung, even though the oximeter still reads 95%."
         }
       ]
     },
@@ -342,52 +526,14 @@
     },
     {
       "type": "text",
-      "id": "b-rp-hpv",
+      "id": "b-rp-shunt",
       "content": [
         {
-          "text": "Hypoxic pulmonary vasoconstriction",
+          "text": "Picture a shunt.",
           "bold": true
         },
         {
-          "text": ": lung vessels narrow where alveolar oxygen is low, and send blood to better places. It is the opposite of what other vessels do. Volatile agents over 1 MAC, nitroglycerine, milrinone and high left atrial pressure weaken it. Propofol leaves it alone."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-rp-vq",
-      "content": [
-        {
-          "text": "Gravity.",
-          "bold": true
-        },
-        {
-          "text": " Both blood and gas go more to the lower lung, but blood more so. So the top has a high V/Q (dead space side) and the bottom a low one (shunt side). Paralysis reverses the gas: the ventilator sends it to the upper, less perfused part, and matching gets worse."
-        }
-      ],
-      "segments": [
-        "resident",
-        "practice",
-        "pg"
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-rp-dead",
-      "content": [
-        {
-          "text": "Dead space",
-          "bold": true
-        },
-        {
-          "text": " is ventilated but gets no blood: about 2 mL/kg, a third of each breath. It rises with embolism, low output, high PEEP, old age and a big mask or connector. Bohr: dead space share = (PaCO2 − expired CO2) ÷ PaCO2. The sign is a "
-        },
-        {
-          "text": "growing gap",
-          "bold": true
-        },
-        {
-          "text": " from arterial to end-tidal carbon dioxide (normally 2 to 5 mmHg under anaesthesia)."
+          "text": " Two streams of blood meet in the left atrium. One comes from good lung with a saturation of 100%. The other comes through collapsed lung and is still venous, at 75%. If half the blood takes each path, the mixture is about 87%. Giving 100% oxygen cannot help the blue stream, because no gas reaches it, and the good stream is already full."
         }
       ]
     },
@@ -404,7 +550,86 @@
           "bold": true
         },
         {
-          "text": ": check the tube, suck out, recruit, then PEEP."
+          "text": ": check the depth of the tube, suck out secretions, recruit (a slow, held breath that reopens collapsed lung), then add PEEP (positive end-expiratory pressure) to keep it open."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-hpv",
+      "content": [
+        {
+          "text": "Hypoxic pulmonary vasoconstriction",
+          "bold": true
+        },
+        {
+          "text": ": lung vessels narrow where alveolar oxygen is low, and send blood to better places. Other vessels in the body widen when oxygen is low; the lung does the opposite, because its job is to pick oxygen up. This reflex protects you in collapse and on one lung. Volatile agents over 1 MAC (the dose that stops half of patients moving at the cut), nitroglycerine, milrinone and high left atrial pressure weaken it. Propofol leaves it alone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rp-vq",
+      "content": [
+        {
+          "text": "Gravity.",
+          "bold": true
+        },
+        {
+          "text": " Both blood and gas go more to the lower lung, but blood more so. So the top has a high V/Q (towards dead space) and the bottom a low one (towards shunt). Paralysis reverses the gas: without the pull of the diaphragm, the ventilator sends gas to the upper, less perfused part, and matching gets worse."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp-shuntq",
+      "questionId": "q-rp-shuntq"
+    },
+    {
+      "type": "text",
+      "id": "b-rp-dead",
+      "content": [
+        {
+          "text": "Dead space",
+          "bold": true
+        },
+        {
+          "text": " is the opposite of shunt: gas reaches it, but blood does not. The normal part is the airways, about 2 mL/kg, a third of each breath. It rises with embolism, low cardiac output, high PEEP, old age and a big mask or connector. Dead-space gas carries no carbon dioxide, so it dilutes the gas you measure at the mouth. The sign is a "
+        },
+        {
+          "text": "growing gap",
+          "bold": true
+        },
+        {
+          "text": " from arterial to end-tidal carbon dioxide (normally 2 to 5 mmHg under anaesthesia). Bohr put a number on it: dead space share = (PaCO2 − expired CO2) ÷ PaCO2."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rp-pair",
+      "content": [
+        {
+          "text": "Keep the pair apart. "
+        },
+        {
+          "text": "Shunt: blood without gas",
+          "bold": true
+        },
+        {
+          "text": ", so oxygen falls and carbon dioxide is nearly normal. "
+        },
+        {
+          "text": "Dead space: gas without blood",
+          "bold": true
+        },
+        {
+          "text": ", so end-tidal carbon dioxide falls while arterial carbon dioxide rises."
         }
       ]
     },
@@ -414,16 +639,65 @@
       "questionId": "q-rp-deadq"
     },
     {
-      "type": "question",
-      "id": "b-q-rp-shuntq",
-      "questionId": "q-rp-shuntq"
+      "type": "algorithm",
+      "id": "b-rp-low",
+      "title": "Low saturation in theatre",
+      "nodes": [
+        {
+          "id": "n-a",
+          "text": "Bag by hand on 100% oxygen. Is the bag easy to press?",
+          "branches": [
+            {
+              "label": "No, it is stiff",
+              "outcome": "Think of the tube, the circuit, bronchospasm and pneumothorax: go through the high airway pressure drill"
+            },
+            {
+              "label": "Yes",
+              "to": "n-b"
+            }
+          ]
+        },
+        {
+          "id": "n-b",
+          "text": "Is there a normal carbon dioxide trace?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "The tube is out, the circuit is disconnected, or there is no circulation: feel a pulse"
+            },
+            {
+              "label": "Yes",
+              "to": "n-c"
+            }
+          ]
+        },
+        {
+          "id": "n-c",
+          "text": "Do both sides of the chest move and sound the same?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "The tube is probably in one bronchus: pull it back under vision, usually by 1 to 2 cm"
+            },
+            {
+              "label": "Yes",
+              "outcome": "Suck out, recruit, then add PEEP. Then think of aspiration, lung oedema and embolism"
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "heading",
       "id": "h-rp-carry",
       "level": 1,
       "text": "Carrying the gases",
-      "minutes": 4
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-rp-carrywhy",
+      "content": "Oxygen in the lung is of no use until blood carries it to the tissues. Two numbers on your monitor, the saturation and the haemoglobin, tell you how much is on board. The curve that links saturation to pressure explains why a patient looks safe at 92% and is in trouble a minute later."
     },
     {
       "type": "text",
@@ -433,11 +707,11 @@
           "text": "The "
         },
         {
-          "text": "oxygen curve",
+          "text": "oxygen dissociation curve",
           "bold": true
         },
         {
-          "text": " is S-shaped. Learn three points: saturation 50% at "
+          "text": " is S-shaped, because each oxygen molecule that binds makes the next bind more easily. Learn three points: saturation 50% at "
         },
         {
           "text": "27 mmHg",
@@ -451,9 +725,86 @@
           "bold": true
         },
         {
-          "text": ". Below 60 it drops like a cliff."
+          "text": ". Above 60 the curve is flat, so a fall in PaO2 hardly shows. Below 60 it drops like a cliff."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-rp-curvefig",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "ca98267730a5db8c7cde9584f5d587a58ab3d21707095df7791cb37c8f8163e2",
+        "width": 750,
+        "height": 596
+      },
+      "alt": "Graph of oxygen saturation against oxygen pressure: an S-shaped blue curve for adult blood and a red curve for newborn blood lying to its left",
+      "caption": [
+        {
+          "text": "Follow the blue adult curve: 50% at 27 mmHg, 75% at 40, 90% at 60. "
+        },
+        {
+          "text": "To the right of 60 it is flat, to the left it falls steeply.",
+          "bold": true
+        },
+        {
+          "text": " The red curve of the newborn lies to the left: foetal haemoglobin holds oxygen more tightly. The arrows show what moves the curve each way."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Oxygen dissociation curve: adult and newborn blood",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8145233/",
+        "licence": "cc-by-4.0",
+        "credit": "Graph: Children (Basel) 2021;8(5):361, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Graph of oxygen saturation against oxygen pressure: an S-shaped blue curve for adult blood and a red curve for newborn blood lying to its left"
+    },
+    {
+      "type": "table",
+      "id": "b-rp-shift",
+      "caption": "What moves the curve",
+      "rowHeaders": true,
+      "columns": [
+        "Right: gives oxygen to tissue more easily",
+        "Left: holds on to oxygen"
+      ],
+      "rows": [
+        {
+          "id": "r-acid-blood-and",
+          "cells": [
+            "Acid blood and high carbon dioxide, as in working muscle",
+            "Alkaline blood and low carbon dioxide, as when you ventilate too much"
+          ]
+        },
+        {
+          "id": "r-fever",
+          "cells": [
+            "Fever",
+            "Cold"
+          ]
+        },
+        {
+          "id": "r-high-2-3",
+          "cells": [
+            "High 2,3-DPG (a substance in red cells that loosens oxygen): anaemia, altitude",
+            "Low 2,3-DPG: stored blood"
+          ]
+        },
+        {
+          "id": "r-sickle-haemoglobin",
+          "cells": [
+            "Sickle haemoglobin",
+            "Foetal haemoglobin, carbon monoxide, methaemoglobin"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp-curveq",
+      "questionId": "q-rp-curveq"
     },
     {
       "type": "text",
@@ -471,67 +822,14 @@
           "bold": true
         },
         {
-          "text": "."
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-rp-drive",
-      "content": [
+          "text": ". Multiply content by cardiac output and you have "
+        },
         {
-          "text": "Drive.",
+          "text": "oxygen delivery",
           "bold": true
         },
         {
-          "text": " Carbon dioxide sets breathing through the brainstem; low oxygen drives it through the carotid bodies, mainly under 60 mmHg. Opioids lower the slope and move it to the right. Volatile agents blunt the answer to "
-        },
-        {
-          "text": "low oxygen at as little as 0.1 MAC",
-          "bold": true
-        },
-        {
-          "text": ", so a patient in recovery may not fight for air."
-        }
-      ]
-    },
-    {
-      "type": "table",
-      "id": "b-rp-shift",
-      "caption": "What moves the curve",
-      "rowHeaders": true,
-      "columns": [
-        "Right: gives oxygen to tissue",
-        "Left: holds on to oxygen"
-      ],
-      "rows": [
-        {
-          "id": "r-acid-high-carbon",
-          "cells": [
-            "Acid, high carbon dioxide",
-            "Alkali, low carbon dioxide"
-          ]
-        },
-        {
-          "id": "r-fever",
-          "cells": [
-            "Fever",
-            "Cold"
-          ]
-        },
-        {
-          "id": "r-high-2-3",
-          "cells": [
-            "High 2,3-DPG: anaemia, altitude",
-            "Low 2,3-DPG: stored blood"
-          ]
-        },
-        {
-          "id": "r-sickle-haemoglobin",
-          "cells": [
-            "Sickle haemoglobin",
-            "Foetal haemoglobin, carbon monoxide, methaemoglobin"
-          ]
+          "text": ", normally about 1,000 mL a minute. So a pale patient with a weak heart may be in more danger at 99% than a fit one at 90%."
         }
       ]
     },
@@ -559,9 +857,24 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-rp-curveq",
-      "questionId": "q-rp-curveq"
+      "type": "text",
+      "id": "b-rp-drive",
+      "content": [
+        {
+          "text": "Drive.",
+          "bold": true
+        },
+        {
+          "text": " Carbon dioxide sets breathing through the brainstem; low oxygen drives it through the carotid bodies, mainly under 60 mmHg. Opioids make the brainstem answer carbon dioxide later and more weakly: breathing is slow, and carbon dioxide has to climb before it starts. Volatile agents blunt the answer to "
+        },
+        {
+          "text": "low oxygen at as little as 0.1 MAC",
+          "bold": true
+        },
+        {
+          "text": ", a trace that is still there in recovery. So a patient there may not fight for air: watch the rate and the saturation, not the face."
+        }
+      ]
     },
     {
       "type": "heading",
@@ -572,6 +885,11 @@
     },
     {
       "type": "text",
+      "id": "b-rp-mechwhy",
+      "content": "The ventilator shows pressure all day long. Read well, it tells you whether the trouble is in the pipes or in the lung, and whether your settings are safe."
+    },
+    {
+      "type": "text",
       "id": "b-rp-comp",
       "content": [
         {
@@ -579,28 +897,42 @@
           "bold": true
         },
         {
-          "text": " = change in volume ÷ change in pressure. A high "
+          "text": " = change in volume ÷ change in pressure: how easily the lung stretches. "
+        },
+        {
+          "text": "Peak",
+          "bold": true
+        },
+        {
+          "text": " pressure is the highest pressure while gas flows. "
+        },
+        {
+          "text": "Plateau",
+          "bold": true
+        },
+        {
+          "text": " is the pressure when you stop the flow for a moment at full breath in, so it shows the lung alone. A high "
         },
         {
           "text": "peak",
           "bold": true
         },
         {
-          "text": " pressure with a normal "
+          "text": " with a normal "
         },
         {
           "text": "plateau",
           "bold": true
         },
         {
-          "text": " means resistance: spasm, kink, plug. When "
+          "text": " means resistance: spasm, a kink or a plug. When "
         },
         {
           "text": "both",
           "bold": true
         },
         {
-          "text": " are high the lung or chest is stiff: collapse, oedema, one-lung position, pneumothorax, pneumoperitoneum."
+          "text": " are high the lung or chest is stiff: collapse, oedema, a tube in one lung, pneumothorax, or gas in the belly."
         }
       ]
     },
@@ -613,9 +945,47 @@
           "bold": true
         },
         {
-          "text": " appears within minutes in about nine out of ten anaesthetised patients: from squeezing by the weight of the lung, from absorption of 100% oxygen, and from loss of surfactant. It is the main reason for the shunt of 5 to 10% during anaesthesia."
+          "text": " (atelectasis) appears within minutes in about nine out of ten anaesthetised patients. There are three reasons. The heart and belly squeeze the lower lung. Pure oxygen behind a closed airway is absorbed into the blood and nothing is left to hold the alveolus open, while nitrogen would have stayed. And surfactant, the film that keeps alveoli from sticking shut, works less well. Collapse is the main reason for the shunt of 5 to 10% during anaesthesia."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-rp-atelfig",
+      "kind": "scan",
+      "asset": {
+        "sha256": "67fca4755e30778cbe00bdfa90fb22f77969dccc68cacb8d114f5a334ae2c6f4",
+        "width": 669,
+        "height": 517
+      },
+      "alt": "CT of the chest in two planes, the upper row plain and the lower row with the collapsed lung along the back marked in red",
+      "caption": [
+        {
+          "text": "The patient lay on the back. The upper scans show grey bands along the back of both lungs; the lower ones mark the same areas in "
+        },
+        {
+          "text": "red",
+          "bold": true
+        },
+        {
+          "text": ". This is collapse after surgery: it lies in the "
+        },
+        {
+          "text": "lowest",
+          "bold": true
+        },
+        {
+          "text": " part of the lung, where most of the blood goes, so the blood passes without oxygen."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "CT: collapse of the dependent lung after surgery",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10408131/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: BMC Anesthesiol 2023;23:265, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "question",
@@ -651,86 +1021,114 @@
       "style": "number",
       "items": [
         {
-          "id": "i-tidal-volume-6",
+          "id": "i-set-the-tidal",
           "text": [
             {
-              "text": "Tidal volume "
+              "text": "Set the tidal volume at "
             },
             {
               "text": "6 to 8 mL/kg of predicted body weight",
               "bold": true
             },
             {
-              "text": ": by height, not by scale"
+              "text": ": by height, not by scale. A bigger breath stretches and tears the alveoli"
             }
           ]
         },
         {
-          "id": "i-peep-about-5",
-          "text": "PEEP about 5 cmH2O to start, then set it to the patient: often more in the obese and at laparoscopy. High or tailored PEEP for everyone has not cut lung complications in large trials (PROBESE, DESIGNATION)"
+          "id": "i-set-peep-at",
+          "text": "Set PEEP at about 5 cmH2O to start, then fit it to the patient: often more in the obese and at laparoscopy. High or tailored PEEP for everyone has not cut lung complications in large trials (PROBESE, DESIGNATION)"
         },
         {
-          "id": "i-driving-pressure-plateau",
-          "text": "Driving pressure (plateau minus PEEP) under about 13 to 15; plateau under 30 cmH2O"
+          "id": "i-keep-the-driving",
+          "text": "Keep the driving pressure (plateau minus PEEP, the stretch of each breath) under about 13 to 15, and the plateau under 30 cmH2O"
         },
         {
-          "id": "i-inspired-oxygen-as",
-          "text": "Inspired oxygen as low as keeps saturation at 94% or more"
+          "id": "i-give-the-lowest",
+          "text": "Give the lowest inspired oxygen that keeps saturation at 94% or more"
         },
         {
-          "id": "i-recruit-by-slow",
-          "text": "Recruit by slow steps of the ventilator after a disconnection, if pressure allows"
+          "id": "i-recruit-after-a",
+          "text": "Recruit after a disconnection or when collapse is likely, if the blood pressure allows"
         },
         {
-          "id": "i-head-up-awake",
-          "text": "Head up, awake, reversed, and out of bed the same day"
+          "id": "i-at-the-end",
+          "text": "At the end: head up, awake, relaxant reversed, and out of bed the same day"
         }
       ]
     },
     {
-      "type": "algorithm",
-      "id": "b-rp-low",
-      "title": "Low saturation in theatre",
-      "nodes": [
+      "type": "text",
+      "id": "b-rp-recruit-lead",
+      "content": [
         {
-          "id": "n-a",
-          "text": "Bag by hand on 100% oxygen. Is the bag easy to press?",
-          "branches": [
+          "text": "How to recruit a collapsed lung:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rp-recruit",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-check-first-the",
+          "text": [
             {
-              "label": "No, stiff",
-              "outcome": "Tube, circuit, spasm, pneumothorax: go through the high-pressure drill"
+              "text": "Check first",
+              "bold": true
             },
             {
-              "label": "Yes",
-              "to": "n-b"
+              "text": ": the tube is not in one bronchus, there is no pneumothorax, and the mean pressure is above 65 mmHg with fluid running if the patient is dry"
             }
           ]
         },
         {
-          "id": "n-b",
-          "text": "Is there a normal carbon dioxide trace?",
-          "branches": [
+          "id": "i-use-the-ventilator",
+          "text": [
             {
-              "label": "No",
-              "outcome": "Tube out, disconnected, or no circulation"
+              "text": "Use the ventilator",
+              "bold": true
             },
             {
-              "label": "Yes",
-              "to": "n-c"
+              "text": ", not the bag. Raise PEEP by steps of about 5 cmH2O, a few breaths at each step, or use the machine's own held breath of 30 cmH2O for 30 seconds"
             }
           ]
         },
         {
-          "id": "n-c",
-          "text": "Both lungs moving?",
-          "branches": [
+          "id": "i-watch-the-pressure",
+          "text": [
             {
-              "label": "No",
-              "outcome": "Tube in one bronchus: pull back under vision"
+              "text": "Watch the pressure trace and the pulse.",
+              "bold": true
             },
             {
-              "label": "Yes",
-              "outcome": "Suck out, recruit, then PEEP. Think of aspiration, oedema, embolism"
+              "text": " A high chest pressure stops blood returning to the heart. If the blood pressure falls sharply, let go at once"
+            }
+          ]
+        },
+        {
+          "id": "i-come-down-to",
+          "text": [
+            {
+              "text": "Come down to a PEEP that holds the lung open",
+              "bold": true
+            },
+            {
+              "text": ", usually higher than before. Without it the lung shuts again within minutes"
+            }
+          ]
+        },
+        {
+          "id": "i-it-worked-if",
+          "text": [
+            {
+              "text": "It worked if",
+              "bold": true
+            },
+            {
+              "text": " saturation rises on the same oxygen and the plateau pressure falls for the same breath"
             }
           ]
         }
@@ -745,7 +1143,7 @@
           "bold": true
         },
         {
-          "text": ": 50 kg for a man or 45.5 kg for a woman, plus 0.91 kg for each cm above 152.4. A man of 170 cm: 66 kg, so 400 to 530 mL. A woman of 155 cm: 48 kg, so 290 to 380 mL."
+          "text": ": 50 kg for a man or 45.5 kg for a woman, plus 0.91 kg for each cm above 152.4. A man of 170 cm: 66 kg, so 400 to 530 mL. A woman of 155 cm: 48 kg, so 290 to 380 mL. Height sets the size of the lungs; fat does not."
         }
       ]
     },
@@ -758,7 +1156,7 @@
           "bold": true
         },
         {
-          "text": " Gas in the belly and head down cut FRC and compliance, and push the carina up. On the side, the lower lung gets the blood and the upper gets the gas. Prone, with the belly free, FRC and matching usually improve."
+          "text": " Gas in the belly and head down cut FRC and compliance, and push the carina (where the windpipe divides) up onto the tip of the tube. On the side, the lower lung gets the blood and the upper gets the gas. Prone, with the belly hanging free, FRC and matching usually improve."
         }
       ]
     },
@@ -796,7 +1194,7 @@
         },
         {
           "id": "p-no-a-a",
-          "text": "No A-a gap: under-breathing or low inspired oxygen. A gap: lung."
+          "text": "No A-a gap: under-breathing or low inspired oxygen. A gap: the lung is at fault."
         },
         {
           "id": "p-shunt-does-not",
@@ -929,58 +1327,6 @@
       ]
     },
     {
-      "id": "q-rp-deadq",
-      "stem": "Halfway through a hip fixation the end-tidal carbon dioxide drops from 36 to 20 mmHg. Ventilation has not changed. Arterial carbon dioxide is 48 mmHg. What does this say?",
-      "options": [
-        {
-          "key": "A",
-          "text": "She is being ventilated too much"
-        },
-        {
-          "key": "B",
-          "text": "The tube is in one bronchus"
-        },
-        {
-          "key": "C",
-          "text": "Much of the lung is ventilated but gets no blood: think of embolism or a sudden fall in output"
-        },
-        {
-          "key": "D",
-          "text": "She is getting too light"
-        }
-      ],
-      "correct": "C",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "A low end-tidal number usually means that.",
-          "B": "It is a common mishap.",
-          "D": "Something has changed fast."
-        },
-        "whyRight": "Check the pulse and pressure at once: a falling end-tidal value is often the first sign of a failing circulation.",
-        "memoryCues": [
-          "Wide gap: air without blood."
-        ],
-        "allOptions": {
-          "A": "Then the arterial value would be low as well.",
-          "B": "That is shunt: it lowers oxygen and hardly opens this gap.",
-          "C": "Correct: a gap of 28 mmHg is dead space.",
-          "D": "A light patient makes more carbon dioxide, not less."
-        },
-        "references": [
-          {
-            "source": "Morgan & Mikhail 7e"
-          }
-        ]
-      },
-      "difficulty": "medium",
-      "tags": [
-        "dead space"
-      ],
-      "teaches": [
-        "b-rp-dead"
-      ]
-    },
-    {
       "id": "q-rp-shuntq",
       "stem": "After the table is tilted head down for laparoscopy, saturation falls from 98 to 89%. Oxygen is raised from 40 to 100% and it reaches only 91%. Pressure and pulse are normal. What comes next?",
       "options": [
@@ -1031,6 +1377,58 @@
       "teaches": [
         "b-rp-shuntox",
         "b-rp-causes"
+      ]
+    },
+    {
+      "id": "q-rp-deadq",
+      "stem": "Halfway through a hip fixation the end-tidal carbon dioxide drops from 36 to 20 mmHg. Ventilation has not changed. Arterial carbon dioxide is 48 mmHg. What does this say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She is being ventilated too much"
+        },
+        {
+          "key": "B",
+          "text": "The tube is in one bronchus"
+        },
+        {
+          "key": "C",
+          "text": "Much of the lung is ventilated but gets no blood: think of embolism or a sudden fall in output"
+        },
+        {
+          "key": "D",
+          "text": "She is getting too light"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A low end-tidal number usually means that.",
+          "B": "It is a common mishap.",
+          "D": "Something has changed fast."
+        },
+        "whyRight": "Check the pulse and pressure at once: a falling end-tidal value is often the first sign of a failing circulation.",
+        "memoryCues": [
+          "Wide gap: air without blood."
+        ],
+        "allOptions": {
+          "A": "Then the arterial value would be low as well.",
+          "B": "That is shunt: it lowers oxygen and hardly opens this gap.",
+          "C": "Correct: a gap of 28 mmHg is dead space.",
+          "D": "A light patient makes more carbon dioxide, not less."
+        },
+        "references": [
+          {
+            "source": "Morgan & Mikhail 7e"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dead space"
+      ],
+      "teaches": [
+        "b-rp-dead"
       ]
     },
     {
@@ -1273,6 +1671,20 @@
       "front": "Tidal volume for lung protection?",
       "back": "6 to 8 mL/kg of predicted weight.",
       "sourceBlockId": "b-rp-protect",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-does-preoxygenation",
+      "front": "Why does preoxygenation buy time?",
+      "back": "It swaps the nitrogen in the FRC for oxygen: about 1,800 mL instead of 270 mL in 2 L.",
+      "sourceBlockId": "b-rp-store",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-must-follow",
+      "front": "What must follow a recruitment breath?",
+      "back": "Enough PEEP to hold the lung open, or it shuts again.",
+      "sourceBlockId": "b-rp-recruit",
       "kind": "manual"
     }
   ]
