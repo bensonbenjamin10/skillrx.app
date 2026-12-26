@@ -45,9 +45,9 @@ export function DeleteAccountScreen() {
       const plan = deletion.plan;
       leaveSetToDelete({ dueOn: end.dueOn, planStrip: setPlanStrip(plan), store: plan?.store ?? null });
       router.replace('/account-set-to-delete');
-      void signOut().catch(() => undefined);
+      void signOut({ accountGone: true }).catch(() => undefined);
     } else if (end.kind === 'duties') setDuties(true);
-    else if (end.kind === 'gone') void signOut().catch(() => undefined);
+    else if (end.kind === 'gone') void signOut({ accountGone: true }).catch(() => undefined);
     else setProblem(end.message);
   };
 

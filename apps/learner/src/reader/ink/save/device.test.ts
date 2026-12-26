@@ -125,11 +125,12 @@ describe('the ink queue on the device (review H1, M1, L4)', () => {
 });
 
 describe('whose ink stays when the doctor changes (review M2)', () => {
-  it('her session ending keeps it; her own sign-in keeps it; another doctor signing in deletes the others; signing out deletes all', async () => {
+  it('her session ending keeps it; her own sign-in keeps it; another doctor signing in deletes the others; signing out keeps what waits; her account going deletes all', async () => {
     expect(whoseInk({ kind: 'ended' }, A)).toEqual({ stop: true, forget: null });
     expect(whoseInk({ kind: 'signedIn', doctorId: A }, null)).toEqual({ stop: true, forget: 'others' });
     expect(whoseInk({ kind: 'signedIn', doctorId: A }, A)).toEqual({ stop: false, forget: 'others' });
-    expect(whoseInk({ kind: 'asked' }, A)).toEqual({ stop: true, forget: 'all' });
+    expect(whoseInk({ kind: 'asked' }, A)).toEqual({ stop: true, forget: null });
+    expect(whoseInk({ kind: 'asked', accountGone: true }, A)).toEqual({ stop: true, forget: 'all' });
 
     const { disk, files } = fakeDisk();
     const shelf = createShelf(disk);
