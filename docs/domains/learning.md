@@ -1308,7 +1308,7 @@ on the device until the server answers; and shows the server's verdict and the e
 offered once `misses` on a question reaches two.
 
 **Listen in the reader** (R1-161, app part 1 of R1-25; boards Listen*, D-50; `apps/learner/src/reader/listen/`). Off
-unless the build sets `EXPO_PUBLIC_LISTEN=1` (staging; production once R1-162 merges and P2b's gate passes). The reader bar's Listen
+unless the build sets `EXPO_PUBLIC_LISTEN=1` (the web app on Railway, and the `preview` and `production` store profiles in `eas.json`, all on the staging server). The reader bar's Listen
 (Listen · Contents · Aa) starts at the first sentence of the first block whose top is in the reading area, never at a
 section the doctor scrolled past; a section in view that is not recorded passes on to the next recorded one ("This part
 isn't recorded yet" when none is). It reads content's manifest (`GET /v1/topics/:slug/listen`, again when the note's
