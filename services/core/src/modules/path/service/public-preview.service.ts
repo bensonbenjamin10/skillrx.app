@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { INDIA_TIME_ZONE, indiaToday, readingDate, type PublicPathPreview, type PublicPreviewOptions, type PublicPreviewParams } from '@skillrx/contracts';
+import { INDIA_TIME_ZONE, indiaToday, readingDate, type OnboardingOptions, type PublicPathPreview, type PublicPreviewOptions, type PublicPreviewParams } from '@skillrx/contracts';
 import { AppError } from '../../../platform/errors';
 import { CatalogueService } from '../../curriculum';
 import { plan, type MapTopic, type Plan } from '../domain/planner';
@@ -127,10 +127,14 @@ export class PublicPreviewService {
   private options(counts: ReadonlyMap<string, number>): PublicPreviewOptions {
     const o = this.catalogue.options();
     const p = this.catalogue.pickers();
+    const stagesAndExams = ({ segments, exams }: Pick<OnboardingOptions, 'segments' | 'exams'>) => ({
+      segments: segments.map(({ id, title, subtitle, hasSpecialty, hasResidencyYear, examIds }) => ({ id, title, subtitle, hasSpecialty, hasResidencyYear, examIds })),
+      exams: exams.map(({ id, name, calendar, announcedDate }) => ({ id, name, calendar, announcedDate, when: examWhen(calendar, announcedDate), country: p.countries.get(id) ?? '' })),
+    });
     return {
-      segments: o.segments.map(({ id, title, subtitle, hasSpecialty, hasResidencyYear, examIds }) => ({ id, title, subtitle, hasSpecialty, hasResidencyYear, examIds })),
+      ...stagesAndExams(o),
+      closed: stagesAndExams(this.catalogue.closed()),
       specialties: o.specialties.map(({ id, name, degree }) => ({ id, name, short: this.catalogue.subject(id), degree, group: p.specialties.get(id)!.group, names: [...p.specialties.get(id)!.names], notes: counts.get(id) ?? 0 })),
-      exams: o.exams.map(({ id, name, calendar, announcedDate }) => ({ id, name, calendar, announcedDate, when: examWhen(calendar, announcedDate), country: p.countries.get(id) ?? '' })),
       dailyMinutes: o.dailyMinutes,
     };
   }

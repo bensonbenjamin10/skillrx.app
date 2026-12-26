@@ -26,6 +26,7 @@ export class ProfileService {
     const c = this.catalogue;
     this.view = {
       segment: (id) => c.segment(id),
+      stageOpen: (id) => c.stageOpen(id),
       specialtyExists: (id) => c.specialty(id) !== null,
       examName: (id) => c.exam(id)?.name ?? null,
       usualDate: (examId, today, year) => c.usualDate(examId, today, year),

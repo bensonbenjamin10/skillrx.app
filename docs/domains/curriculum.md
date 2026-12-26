@@ -20,6 +20,10 @@ When the console starts editing curricula (R1-02) it moves behind a repository; 
 | `resident` Resident (year 1–3) | yes | Exit exam (MD/MS university), NEET SS |
 | `practice` Clinical practice | yes | USMLE Step 3, PLAB 2, AMC clinical, NEET SS |
 
+**Open and closed stages** (ADR-0050). `STAGES_OPEN` lists the stages a doctor can choose; unset, `resident,practice`. `options()`
+gives only the open stages and their exams; `closed()` gives the rest, to name a goal already saved; `stageOpen(id)` is what path
+asks before a save. `segment(id)` and `exam(id)` still know every stage and exam.
+
 Specialties (pilot): General Medicine (MD, Harrison's 21e), General Surgery (MS, Bailey & Love 28e), Obstetrics &
 Gynaecology (MS, Williams Obstetrics 26e), Radiation Oncology (MD, Perez & Brady 8e; ADR-0031, book `perez-brady-8e`,
 short label "PB8"), Anaesthesiology (MD, Morgan & Mikhail 7e), Paediatrics (MD, Nelson 22e) and Orthopaedics (MS,
@@ -34,7 +38,7 @@ May/Nov; NEET SS Dec; Exit exam May; PLAB 1 Feb/May/Aug/Nov. USMLE, PLAB 2 and A
 
 | Route | Auth | Does |
 | --- | --- | --- |
-| `GET /v1/onboarding/options` | bearer | Stages (with their exams), specialties, exams (`calendar`, `status: usual|announced`, `announcedDate`), daily times `[15, 30, 45, 60]`. |
+| `GET /v1/onboarding/options` | bearer | The open stages (with their exams), specialties, exams (`calendar`, `status: usual|announced`, `announcedDate`), daily times `[15, 30, 45, 60]`. |
 
 ## Invariants
 

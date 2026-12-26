@@ -56,6 +56,10 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 - **A stored id the catalogue no longer has is unset, never an error.** An unknown stage clears the answers that hang
   off it (the doctor resumes at the stage step); an unknown exam or specialty reads as unanswered (and an unknown
   exam's Rx-set date with it).
+- **A closed stage takes no one new** (ADR-0050): a save, a switch preview or a public plan that moves to it is
+  `VALIDATION_FAILED` "The PG aspirant stage isn't open yet." A finished doctor already on it keeps the goal and may change its
+  exam, date and time; an unfinished one resumes at the stage step. The public preview's `options.closed` names the closed
+  stages and their exams; the app offers a doctor only the open ones and their own (`apps/learner/src/pickers/stages.ts`).
 - `complete: true` needs every answer; it sets `completed_at` once. Later saves (the switch) keep it, so a
   finished doctor goes home on every app start; an unfinished one resumes at `step`.
 - **A finished goal is never half-made.** On a finished profile every save, with or without `complete`, is checked as
@@ -1269,7 +1273,7 @@ and when they finish.
   try waits up to 15 s, the retry fills the rest). A try that fails fast with NETWORK is not reported early: those are
   exactly the drops on a weak line that the next try recovers, the offline flash this change removed.
 - Change my goal (ADR-0042 point 8; `src/switch`): Today's stage chip ("Resident ▾") and Me open a full screen over the
-  page they are on, in the opening's look: the four stages as tiles, the opening's pickers, the daily time as four chips.
+  page they are on, in the opening's look: the open stages as tiles (and her own, if it has closed), the opening's pickers, the daily time as four chips.
   The catalogue comes from the public preview's options. Each change asks the server's preview, and the yellow box over
   the button shows "Weeks left" and "Notes done by", the old value struck through only where it differs (the old finish
   is Today's `finishBy`), and that finished notes, cards and answers stay. While a preview loads, the last one stays,

@@ -27,6 +27,9 @@ export function StageScreen() {
   const sheet = useOpenLayout().mode === 'sheet';
   const options = plan.state === 'ready' ? plan.plan.options : (plan.last?.options ?? null);
 
+  // Answers kept from before a stage closed (ADR-0050): it is no longer among the choices, so she is asked again.
+  const chosen = !!draft.segment && (!options || options.segments.some((x) => x.id === draft.segment));
+
   const pick = (id: NonNullable<StartDraft['segment']>) => {
     if (id === draft.segment) return;
     const s = options?.segments.find((x) => x.id === id);
@@ -34,16 +37,16 @@ export function StageScreen() {
     setStartDraft({ segment: id, specialtyId: null, residencyYear: s?.hasResidencyYear ? 1 : null, examId: null, date: null });
   };
   // On a phone the brand and the way to an account take that line.
-  const say = sheet ? null : { line: draft.segment ? AFTER_STAGE[draft.segment] : FIRST_LINE };
+  const say = sheet ? null : { line: chosen && draft.segment ? AFTER_STAGE[draft.segment] : FIRST_LINE };
   return (
     <StartFrame
-      mood={MOOD.stage(!!draft.segment)}
+      mood={MOOD.stage(chosen)}
       say={say}
       account={account}
       step={1}
       footer={
         <>
-          <Button label="Continue" disabled={!draft.segment} onPress={() => router.navigate('/start/exam')} />
+          <Button label="Continue" disabled={!chosen} onPress={() => router.navigate('/start/exam')} />
           <Text style={styles.small}>Free to start. No card needed.</Text>
         </>
       }

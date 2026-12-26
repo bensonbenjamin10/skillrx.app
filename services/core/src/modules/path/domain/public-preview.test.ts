@@ -13,6 +13,7 @@ const SEGS = {
 const NAMES: Record<string, string> = { 'mbbs-prof': 'MBBS university exam', 'neet-pg': 'NEET PG', 'ini-cet': 'INI-CET', 'exit-exam': 'Exit exam', 'neet-ss': 'NEET SS', plab2: 'PLAB 2' };
 const cat: CatalogueView = {
   segment: (id: SegmentId) => SEGS[id] ?? null,
+  stageOpen: () => true,
   specialtyExists: (id) => ['general-medicine', 'general-surgery'].includes(id),
   examName: (id) => NAMES[id] ?? null,
   usualDate: (examId, _today, year) => (!NAMES[examId] ? null : examId === 'exit-exam' ? (year === 1 ? '2028-05-15' : '2027-05-15') : '2027-08-15'),

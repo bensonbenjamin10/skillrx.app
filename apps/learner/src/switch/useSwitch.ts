@@ -1,6 +1,7 @@
 import type { GoalChange, PathProfile, PublicPreviewOptions, SwitchBody, SwitchPreviewResponse } from '@skillrx/contracts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { onboardingError } from '../onboarding/errors';
+import { choicesFor, withClosed } from '../pickers/stages';
 import { useSession } from '../session/context';
 import { stillNeeds, type Preview } from './model';
 
@@ -9,6 +10,8 @@ export type { Preview } from './model';
 export interface SwitchData {
   /** The catalogue as the opening's pickers show it: shelves, other names, live notes, countries. */
   options: PublicPreviewOptions;
+  /** The catalogue with the closed stages in it (ADR-0050), to name an earlier goal. */
+  names: PublicPreviewOptions;
   /** The goal as saved: what Cancel leaves untouched. */
   saved: PathProfile;
   /** The day the saved plan's last note is laid on. */
@@ -61,11 +64,12 @@ export function useSwitch(open: boolean, initial?: SwitchBody) {
     setLastGood(null);
     setSaveError(null);
     Promise.all([client.publicSite.pathPreview(), client.path.getProfile(), client.path.goalHistory(), client.path.today()])
-      .then(([{ options }, { profile }, { changes }, { today }]) => {
+      .then(([{ options: all }, { profile }, { changes }, { today }]) => {
         if (!live) return;
         if (!profile) setLoad({ state: 'error', message: 'Finish setting up your path first.' });
         else {
-          setLoad({ state: 'ready', data: { options, saved: profile, finishBy: today?.finishBy ?? null, earlier: changes[0] ?? null } });
+          const options = choicesFor(all, profile.segment);
+          setLoad({ state: 'ready', data: { options, names: withClosed(all), saved: profile, finishBy: today?.finishBy ?? null, earlier: changes[0] ?? null } });
           // Opened with a change already made (her answers from the opening, ADR-0034 §4): previewed at once.
           if (initial) {
             setPatch(initial);

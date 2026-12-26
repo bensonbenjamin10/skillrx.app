@@ -57,7 +57,7 @@ export function ChangeGoal({ initial, list, onList, onSaving, onClose, onSwitche
     );
   }
 
-  const { options, saved, finishBy, earlier } = s.load.data;
+  const { options, names, saved, finishBy, earlier } = s.load.data;
   const shown = shownGoal(p, preview, s.lastGood?.profile ?? null, saved);
   const needs = stillNeeds(options.segments, p);
   const segment = options.segments.find((x) => x.id === (p.segment ?? saved.segment));
@@ -132,7 +132,7 @@ export function ChangeGoal({ initial, list, onList, onSaving, onClose, onSwitche
       <PickLabel>Time on a usual day</PickLabel>
       <MinuteRow options={options.dailyMinutes} value={p.dailyMinutes ?? saved.dailyMinutes} onChange={(m) => s.change(withMinutes(p, m))} />
       {short && summary ? <View style={styles.inline}>{summary}</View> : null}
-      {earlier ? <Text style={styles.earlier}>{earlierLine(options, earlier)}</Text> : null}
+      {earlier ? <Text style={styles.earlier}>{earlierLine(names, earlier)}</Text> : null}
     </OpenFrame>
   );
 }

@@ -1,3 +1,4 @@
+import { SegmentId } from '@skillrx/contracts';
 import { z } from 'zod';
 
 /** An on/off switch: exactly "true" or "false"; unset is off. */
@@ -241,6 +242,12 @@ const Env = z.object({
     }
     return wanted;
   }),
+  /**
+   * The stages a doctor can choose, comma-separated (mbbs, pg, resident, practice; ADR-0050). A stage left out is closed:
+   * it is not offered and no one can move into it; a doctor already on it keeps their plan. `resident` must be open: the
+   * website's first plan is a resident's.
+   */
+  STAGES_OPEN: z.string().default('').transform((s) => (s.trim() ? s.split(',').map((x) => x.trim()).filter(Boolean) : ['resident', 'practice'])).pipe(z.array(SegmentId).refine((s) => s.includes('resident'), 'STAGES_OPEN must include resident')),
   /** The WhatsApp sender for reminders: `whatsapp:+<number>`, `+<number>` or a Messaging Service SID (MG…). */
   TWILIO_WHATSAPP_FROM: z.string().optional(),
   /** The approved WhatsApp reminder template's Content SID (HX…), docs/domains/messaging.md. */

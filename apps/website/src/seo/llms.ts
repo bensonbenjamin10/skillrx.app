@@ -20,7 +20,7 @@ export function llmsText({ siteUrl, appUrl, freeMinutes, live }: LlmsFacts): str
   return [
     '# SkillRx',
     '',
-    '> SkillRx is a learning companion for doctors in India: MBBS students, PG aspirants, residents and practising doctors. It turns the textbook of a specialty into short notes, spreads them over the days left to the exam, and asks a question right where each point is made. Rx, its AI tutor, answers from those notes.',
+    '> SkillRx is a learning companion for residents and practising doctors in India. It turns the textbook of a specialty into short notes, spreads them over the days left to the exam, and asks a question right where each point is made. Rx, its AI tutor, answers from those notes.',
     '',
     '- Paced to your date: your path re-plans when you fall behind or move your exam.',
     '- Notes first: each note says where Indian practice parts from the textbook, and Rx answers from the notes.',
