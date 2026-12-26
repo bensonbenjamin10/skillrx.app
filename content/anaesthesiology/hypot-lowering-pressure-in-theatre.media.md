@@ -21,4 +21,6 @@ No picture was imported: none was placed.
 - Corrected: nitroglycerine start to 5 micrograms/min (was 0.5 to 5 micrograms/kg/min); hydralazine interval; arm to brain height; lower limit now names POQI.
 - Removed: claims about how hard drugs are to find in India.
 - Added: algorithm, pre-eclampsia, aortic stenosis, thiocyanate, monitoring, two questions, three cards.
-- UNCHECKED: hydroxocobalamin 70 mg/kg in a child; ACC and AHA 2022 dissection figures taken from the medicine note, not read again.
+- Sources for the open facts, 26 Dec 2026:
+- Confirmed: Hydroxocobalamin 70 mg/kg in a child. US label (used outside the US); PMC8177957, 2021 (5 g at most).
+- Confirmed: Dissection: beta blocker first, systolic under 120, pulse 60 to 80. ACC and AHA 2022 guideline table, PMC9860464.

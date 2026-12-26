@@ -23,5 +23,9 @@ No picture was placed.
 - Checked by arithmetic: 4 x 70 x 40 = 11,200 mL; half over 5 h = 1,120 mL/h; at 2 mL, 560 mL/h.
 - Corrected: Parkland as the only rule (2 mL is the current start); blood loss "3% of volume for each 1%" removed; mean "over 80" is 80 or more; needle site; section 162 as a duty to treat without payment, now the 2025 scheme; soot or face burn alone as a reason for a tube.
 - Added: tension pneumothorax, cyanide and septic laparotomy questions, neck and cord, blood thinner reversal.
-- UNCHECKED: a quarter of patients with poor clotting on arrival; damage control surgery 60 to 90 minutes; tests every 30 minutes; more relaxant needed "from the first week".
+- Checked in sources, 26 Dec 2026:
+  - A quarter clot poorly on arrival: confirmed. PMC12142034 (2025), PMC11236159 (2024).
+  - Damage control surgery 60 to 90 minutes: confirmed. PMC6694503: the aim is 60 to 90 min. One centre in practice took a median of 157 min (J Endovasc Resusc Trauma Manag 2019).
+  - Tests every 30 minutes: confirmed. Bleeding diathesis in elective and orthopaedic trauma, 2025, PMC11774194.
+  - More relaxant from the first week: confirmed. Acute and perioperative care of the burn-injured patient, 2015, PMC4844008: about 3 to 7 days after the burn.
 - Clash outside this set: content/surgery/spinetrauma-neck-spine-injury.json avoids suxamethonium from 48 hours after cord injury; these notes use 24 hours.

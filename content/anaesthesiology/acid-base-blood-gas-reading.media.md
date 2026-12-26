@@ -23,4 +23,4 @@ No picture was placed.
 - Confirmed: compensation rules, gap, albumin and delta ratio agree with content/medicine/acidbase-gaps-winters-calcium.json. Oxygen gap agrees with the respiratory physiology note.
 - Checked by arithmetic (Henderson equation): every gas in the note fits its own pH, PaCO2 and bicarbonate.
 - Corrected: the saline case had a pH that did not fit; "lung acidosis" is now respiratory acidosis; references that did not match the question; a day's wage for a gas (no source) removed.
-- UNCHECKED: venous carbon dioxide some 5 mmHg higher; sample limit of 30 minutes; ketoacidosis limits (UK advice against, 2024 consensus under pH 7.0) not re-read today.
+- Confirmed 26 Dec 2026: venous carbon dioxide about 5 mmHg higher (PMC12151744; one series of peripheral samples 7, PMC10663424); analyse within 30 minutes (PMC7295962); ketoacidosis: UK advice against bicarbonate (JBDS adult guideline, copy on mkuh.nhs.uk, an earlier edition than 2023), 2024 consensus under pH 7.0 (PMC11343900).

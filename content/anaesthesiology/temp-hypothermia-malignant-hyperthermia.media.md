@@ -23,4 +23,7 @@ Review, 25 Dec 2026 (second agent).
 - Corrected: the India claim that case reports describe families who found the drug too late (the reports do not say so; all five patients survived); machine flush time; relapse figure; jaw spasm "a good share".
 - Added: PROTECT, babies, other causes of heat, two questions.
 - Differs from the surgery anaesthesia note only in the repeat interval: 5 minutes here (QRH), about 10 there (European and Japanese guidance). The note says both.
-- UNCHECKED: pethidine 12.5 to 25 mg for shivering; size of heat loss by route; methylene blue warning by FDA (2011), cited from memory.
+- Checked in sources, 26 Dec 2026:
+  - Pethidine 12.5 to 25 mg for shivering: confirmed. Systematic review, PMID 11812718: 25 mg, number needed to treat 1.3 at 5 min; 12.5 mg used in a trial (2025, PMC12351510).
+  - Heat loss by route: confirmed. Overview for perianaesthesia nurses, 2022, PMC9015883: radiation most, then convection.
+  - Methylene blue warning by FDA: confirmed. FDA drug safety communication, 26 July 2011 (fda.gov).
