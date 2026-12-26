@@ -1,0 +1,1713 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "hf-myocarditis-cardiomyopathy",
+    "title": "Heart failure, myocarditis, heart muscle and pericardial disease",
+    "chapter": 491,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 29
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "CCF in children",
+      "Congestive cardiac failure",
+      "Ross classification",
+      "Viral myocarditis",
+      "Dilated cardiomyopathy",
+      "HCM",
+      "Hypocalcaemic cardiomyopathy",
+      "ALCAPA",
+      "Pericardial effusion",
+      "Cardiac tamponade",
+      "PAH in children",
+      "Heart transplant"
+    ],
+    "alsoCovers": [
+      488,
+      489,
+      490,
+      492,
+      482
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "IAP Standard Treatment Guidelines 2022: heart failure",
+      "IAP Standard Treatment Guidelines 2022: myocarditis",
+      "AHA: diagnosis and management of myocarditis in children (2021)",
+      "ESC: myocarditis and pericarditis (2025)",
+      "7th World Symposium on Pulmonary Hypertension: children (2024)",
+      "NTEP: paediatric tuberculosis guideline (2022)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-hf-fluidq",
+    "q-hf-calcium"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hf-see",
+      "level": 1,
+      "text": "A heart that cannot keep up",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hf-what",
+      "content": [
+        {
+          "text": "In adults a failing heart is usually a weak pump. In children it is as often "
+        },
+        {
+          "text": "a good pump with too much to do",
+          "bold": true
+        },
+        {
+          "text": ": a large shunt, a leaking valve, severe anaemia. Ask two questions. Is it failure? And what is the cause, because many causes can be cured."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hf-age",
+      "caption": "The likely cause changes with age",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-w1",
+          "cells": [
+            [
+              {
+                "text": "First week",
+                "bold": true
+              }
+            ],
+            "Duct-dependent left heart, asphyxia, sepsis, SVT, heart block"
+          ]
+        },
+        {
+          "id": "r-w6",
+          "cells": [
+            [
+              {
+                "text": "2 weeks to 3 months",
+                "bold": true
+              }
+            ],
+            "Large VSD, PDA or AVSD; coarctation; ALCAPA (left coronary artery arising from the lung artery)"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "Infant",
+            [
+              {
+                "text": "Myocarditis, "
+              },
+              {
+                "text": "low calcium from rickets",
+                "bold": true
+              },
+              {
+                "text": ", SVT, metabolic or storage disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-child",
+          "cells": [
+            "Older child, India",
+            [
+              {
+                "text": "Rheumatic fever",
+                "bold": true
+              },
+              {
+                "text": ", myocarditis, severe anaemia, dilated cardiomyopathy, endocarditis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-any",
+          "cells": [
+            "Any age",
+            "High blood pressure, scorpion sting, cancer drugs, thyroid disease, iron overload"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hf-ross",
+      "caption": "How bad? Modified Ross class (IAP)",
+      "rowHeaders": true,
+      "columns": [
+        "Class",
+        "Infant",
+        "Older child"
+      ],
+      "rows": [
+        {
+          "id": "r-c1",
+          "cells": [
+            "I",
+            "No symptoms",
+            "No symptoms"
+          ]
+        },
+        {
+          "id": "r-c2",
+          "cells": [
+            "II",
+            "Mild fast breathing or sweating with feeds, grows",
+            "Breathless on effort"
+          ]
+        },
+        {
+          "id": "r-c3",
+          "cells": [
+            "III",
+            [
+              {
+                "text": "Marked sweating, long feeds, "
+              },
+              {
+                "text": "poor growth",
+                "bold": true
+              }
+            ],
+            "Breathless on little effort"
+          ]
+        },
+        {
+          "id": "r-c4",
+          "cells": [
+            "IV",
+            [
+              {
+                "text": "Fast breathing, grunt, sweating "
+              },
+              {
+                "text": "at rest",
+                "bold": true
+              }
+            ],
+            "Symptoms at rest"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hf-tests",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "ECG, first",
+              "bold": true
+            },
+            {
+              "text": ": SVT, heart block, long QT of low calcium, or "
+            },
+            {
+              "text": "deep Q waves in I and aVL (ALCAPA)",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Film: heart above 60% of the chest width in a newborn, above 55% in infancy, above 50% later."
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Echo",
+              "bold": true
+            },
+            {
+              "text": " in everyone, soon. It names the cause."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Calcium",
+              "bold": true
+            },
+            {
+              "text": ", glucose, haemoglobin, potassium, creatinine, lactate, thyroid. BNP helps to separate heart from lung. Troponin for myocarditis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hf-liver",
+      "content": [
+        {
+          "text": "In an infant the liver tells you what neck veins tell you in an adult.",
+          "bold": true
+        },
+        {
+          "text": " Fast pulse, fast breathing, large liver and large heart make the diagnosis. Swelling is seen on the eyelids, not the ankles. Crackles are late. Many are first called bronchiolitis, or \"a feeding problem\"."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hf-alcapa",
+      "questionId": "q-hf-alcapa"
+    },
+    {
+      "type": "heading",
+      "id": "h-hf-treat",
+      "level": 1,
+      "text": "Treat the failure, hunt the cause",
+      "minutes": 7
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hf-steps",
+      "title": "A child in heart failure",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Sit up, oxygen if low, ECG, vein. Is he in shock: cold, drowsy, weak pulse?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-n2"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Under 4 weeks old, or weak femoral pulses?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Prostaglandin E1 0.05 to 0.1 mcg/kg/min now, and an echo. Watch for apnoea"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Is the ECG a fast fixed rhythm or heart block?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat the rhythm first"
+            },
+            {
+              "label": "No",
+              "outcome": "Adrenaline 0.05 to 0.1 mcg/kg/min. Early breathing support. **No large bolus**: 5 to 10 mL/kg slowly, and only if he looks dry. Feel the liver before and after. Transfer"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Wet lungs, large liver, or swelling?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Furosemide 1 mg/kg IV, then by mouth. Echo the same day"
+            },
+            {
+              "label": "No",
+              "outcome": "Echo soon. Start the drugs below by cause"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hf-drugs",
+      "caption": "Drugs and limits",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Care"
+      ],
+      "rows": [
+        {
+          "id": "r-fur",
+          "cells": [
+            [
+              {
+                "text": "Furosemide",
+                "bold": true
+              }
+            ],
+            "1 mg/kg a dose, 2 to 3 times a day (IAP range 1 to 2 mg/kg every 6 to 12 hours)",
+            "At most 40 mg a dose. Sodium, potassium"
+          ]
+        },
+        {
+          "id": "r-spi",
+          "cells": [
+            "Spironolactone",
+            "0.5 to 1.5 mg/kg every 12 hours",
+            "At most 100 mg a day. Potassium can rise with enalapril"
+          ]
+        },
+        {
+          "id": "r-ena",
+          "cells": [
+            [
+              {
+                "text": "Enalapril",
+                "bold": true
+              },
+              {
+                "text": ", for a weak ventricle or leaking valve"
+              }
+            ],
+            "Start 0.1 mg/kg/day, up to 0.5 mg/kg/day, in 2 doses",
+            [
+              {
+                "text": "At most 20 mg a day. "
+              },
+              {
+                "text": "Never in outflow obstruction",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-car",
+          "cells": [
+            [
+              {
+                "text": "Carvedilol",
+                "bold": true
+              },
+              {
+                "text": ", once stable and dry"
+              }
+            ],
+            "0.05 mg/kg twice a day, doubled every 2 weeks to 0.4 mg/kg",
+            "At most 25 mg a dose. Not in acute failure or asthma"
+          ]
+        },
+        {
+          "id": "r-dig",
+          "cells": [
+            "Digoxin, an add-on",
+            "10 mcg/kg/day by mouth, in 2 doses",
+            [
+              {
+                "text": "At most 250 mcg a day. "
+              },
+              {
+                "text": "Not in myocarditis, outflow obstruction or diphtheria.",
+                "bold": true
+              },
+              {
+                "text": " Less in kidney disease; older children need less per kg"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mil",
+          "cells": [
+            "Milrinone, BP normal",
+            [
+              {
+                "text": "0.25 to 0.75 mcg/kg/min, "
+              },
+              {
+                "text": "no loading dose",
+                "bold": true
+              }
+            ],
+            "Can drop the pressure"
+          ]
+        },
+        {
+          "id": "r-dob",
+          "cells": [
+            "Dobutamine",
+            "5 to 20 mcg/kg/min",
+            "Fast rhythms"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hf-digtox",
+      "style": "bullet",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "items": [
+        {
+          "id": "i-tox",
+          "text": [
+            {
+              "text": "Digoxin poisoning:",
+              "bold": true
+            },
+            {
+              "text": " vomiting, poor feeding, a slow pulse, long PR or block, ectopic beats. Low potassium and kidney failure bring it on. Stop the drug, send a level and potassium, watch the ECG. Digoxin antibody for a dangerous rhythm. The level to aim for is 0.5 to 0.9 ng/mL, taken 6 to 8 hours after a dose."
+            }
+          ]
+        },
+        {
+          "id": "i-arni",
+          "text": [
+            {
+              "text": "Sacubitril with valsartan",
+              "bold": true
+            },
+            {
+              "text": " is an option from 1 year in a weak left ventricle, started by a cardiologist. Never within 36 hours of enalapril: the face and airway can swell."
+            }
+          ]
+        },
+        {
+          "id": "i-arb",
+          "text": [
+            {
+              "text": "Losartan 0.75 to 1.4 mg/kg/day if enalapril causes cough (IAP)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hf-care",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Calories: 120 to 150 kcal/kg/day.",
+              "bold": true
+            },
+            {
+              "text": " Thicken feeds with oil or MCT. Tube feed if tired."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Salt: no added salt. Strict fluid limits only when wet or sodium is low."
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Iron if deficient. Packed cells if haemoglobin is 7 g/dL or less: "
+            },
+            {
+              "text": "5 mL/kg slowly",
+              "bold": true
+            },
+            {
+              "text": ", with furosemide."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "All vaccines, with influenza and pneumococcal."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hf-bolus",
+      "title": "Where people go wrong: a bolus for the grey infant",
+      "content": [
+        {
+          "text": "He is cold with a fast pulse, so 20 mL/kg feels right. "
+        },
+        {
+          "text": "Feel the liver first.",
+          "bold": true
+        },
+        {
+          "text": " If it is large, or the heart looks big, the pump is failing and fluid will drown him. The other trap is oxygen and furosemide for a month without an echo, while a curable cause does its damage."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hf-fluidq",
+      "questionId": "q-hf-fluidq"
+    },
+    {
+      "type": "heading",
+      "id": "h-hf-muscle",
+      "level": 1,
+      "text": "When the muscle is the problem",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-hf-myo",
+      "content": [
+        {
+          "text": "Myocarditis",
+          "bold": true
+        },
+        {
+          "text": " is an inflamed heart muscle, mostly after a virus: enterovirus, adenovirus, parvovirus B19, influenza, SARS-CoV-2. In India add "
+        },
+        {
+          "text": "diphtheria, dengue, scrub typhus",
+          "bold": true
+        },
+        {
+          "text": " and scorpion venom. Infants and teenagers have it most. Infants do worse."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hf-myodx",
+      "caption": "How it shows, and the proof",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Look for"
+      ],
+      "rows": [
+        {
+          "id": "r-mask",
+          "cells": [
+            [
+              {
+                "text": "It wears masks",
+                "bold": true
+              }
+            ],
+            "Vomiting and belly pain, \"wheeze\", tiredness, a faint. The pulse is faster than the fever explains"
+          ]
+        },
+        {
+          "id": "r-teen",
+          "cells": [
+            "Teenager",
+            "Chest pain and ST changes, like an infarct"
+          ]
+        },
+        {
+          "id": "r-ecg",
+          "cells": [
+            "ECG",
+            [
+              {
+                "text": "Low voltage, flat or inverted T waves, ectopics, "
+              },
+              {
+                "text": "new heart block",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-trop",
+          "cells": [
+            "Troponin",
+            "Usually raised. A normal value makes it unlikely. Height does not match severity"
+          ]
+        },
+        {
+          "id": "r-echo",
+          "cells": [
+            "Echo",
+            "Weak ventricle, may not be large yet; thick wet wall; effusion"
+          ]
+        },
+        {
+          "id": "r-mri",
+          "cells": [
+            "MRI",
+            "Best test without a needle, once stable. Biopsy only in selected centres"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hf-myorx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Bed rest and monitoring, since rhythm can change in minutes. "
+            },
+            {
+              "text": "Move him early to a unit with intensive care, and ECMO if possible.",
+              "bold": true
+            },
+            {
+              "text": " Most who survive the first days recover."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Failure drugs as above. Avoid sedating him on the ward: induction can stop the heart."
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Immunoglobulin 2 g/kg over 8 to 24 hours",
+              "bold": true
+            },
+            {
+              "text": ": used in severe disease, though proof is weak. IAP leaves it out in mild cases. Steroids: unproven for all, given in some types."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "Diphtheria: antitoxin early. MIS-C after COVID-19: immunoglobulin 2 g/kg (at most 100 g) with methylprednisolone 1 to 2 mg/kg/day."
+        },
+        {
+          "id": "i-e",
+          "text": "No sport for 3 to 6 months (AHA). ESC 2025 allows an earlier, tested return after at least 1 month. Clear with ECG, echo and Holter."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hf-cmp",
+      "caption": "Cardiomyopathies",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Heart",
+        "Clues",
+        "Management"
+      ],
+      "rows": [
+        {
+          "id": "r-dcm",
+          "cells": [
+            [
+              {
+                "text": "Dilated",
+                "bold": true
+              }
+            ],
+            "Large and weak",
+            "Often no cause; after myocarditis, genes, muscle disease, anthracyclines",
+            "Failure drugs, treat the cause, transplant if it fails"
+          ]
+        },
+        {
+          "id": "r-hcm",
+          "cells": [
+            [
+              {
+                "text": "Hypertrophic",
+                "bold": true
+              }
+            ],
+            "Thick, stiff, may block outflow",
+            [
+              {
+                "text": "Family history, Noonan, Pompe; "
+              },
+              {
+                "text": "murmur louder on standing",
+                "bold": true
+              },
+              {
+                "text": "; faints on effort"
+              }
+            ],
+            [
+              {
+                "text": "Beta-blocker. "
+              },
+              {
+                "text": "No digoxin, diuretic excess, enalapril or nitrates.",
+                "bold": true
+              },
+              {
+                "text": " Weigh a defibrillator. Screen the family"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rcm",
+          "cells": [
+            "Restrictive",
+            "Stiff, huge atria",
+            "Swollen belly; endomyocardial fibrosis, once common in Kerala",
+            "Poor outlook, early transplant referral"
+          ]
+        },
+        {
+          "id": "r-oth",
+          "cells": [
+            "Arrhythmic, non-compaction",
+            "Fatty or spongy muscle",
+            "Teenager with ventricular rhythm",
+            "Cardiology"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hf-cure",
+      "caption": "A \"dilated cardiomyopathy\" you can cure",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Clue",
+        "Cure"
+      ],
+      "rows": [
+        {
+          "id": "r-ca",
+          "cells": [
+            [
+              {
+                "text": "Low calcium, rickets",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Dark or covered, breastfed infant; fits; "
+              },
+              {
+                "text": "long QT",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "10% calcium gluconate "
+              },
+              {
+                "text": "2 mL/kg, at most 20 mL",
+                "bold": true
+              },
+              {
+                "text": ", slowly with ECG, then vitamin D and calcium"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-svt",
+          "cells": [
+            "Endless fast rhythm",
+            "Rate fixed, odd P waves",
+            "Control the rate: function returns in weeks"
+          ]
+        },
+        {
+          "id": "r-alc",
+          "cells": [
+            "ALCAPA",
+            "Q in I and aVL",
+            "Surgery"
+          ]
+        },
+        {
+          "id": "r-coa",
+          "cells": [
+            "Coarctation, high pressure",
+            "Weak femoral pulses",
+            "Repair"
+          ]
+        },
+        {
+          "id": "r-car",
+          "cells": [
+            "Carnitine lack",
+            "Low sugar, weak muscles, affected sibling",
+            "Levocarnitine 100 mg/kg/day in 2 to 3 doses, at most 3 g a day"
+          ]
+        },
+        {
+          "id": "r-thi",
+          "cells": [
+            "Thiamine lack (beriberi)",
+            "Breastfed infant of a mother on polished rice; hoarse cry",
+            "Thiamine 25 mg IV slowly. He turns round in hours"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hf-anth",
+      "content": [
+        {
+          "text": "After childhood cancer",
+          "bold": true
+        },
+        {
+          "text": ", anthracyclines can weaken the heart years later. Risk is high from a total doxorubicin dose of "
+        },
+        {
+          "text": "250 mg/m2",
+          "bold": true
+        },
+        {
+          "text": ", or less with chest radiation. Echo for life, and before pregnancy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hf-calcium",
+      "questionId": "q-hf-calcium"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hf-hcmq",
+      "questionId": "q-hf-hcmq"
+    },
+    {
+      "type": "heading",
+      "id": "h-hf-around",
+      "level": 1,
+      "text": "Sac, tumour, lung vessels, new heart",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-hf-peri",
+      "caption": "Pericardium",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Signs",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-acute",
+          "cells": [
+            [
+              {
+                "text": "Pericarditis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Sharp pain, "
+              },
+              {
+                "text": "worse lying, better leaning forward",
+                "bold": true
+              },
+              {
+                "text": "; rub; ST raised in most leads"
+              }
+            ],
+            "Usually viral: ibuprofen 10 mg/kg three times a day (at most 600 mg a dose), with colchicine at a dose set by the cardiologist. Rest"
+          ]
+        },
+        {
+          "id": "r-tb",
+          "cells": [
+            [
+              {
+                "text": "TB",
+                "bold": true
+              },
+              {
+                "text": ", common here"
+              }
+            ],
+            "Weeks of fever, large effusion",
+            "TB drugs for the site, with prednisolone 1 to 2 mg/kg a day, at most 60 mg"
+          ]
+        },
+        {
+          "id": "r-pus",
+          "cells": [
+            "Pus",
+            "Toxic child, staph infection elsewhere",
+            [
+              {
+                "text": "Drain",
+                "bold": true
+              },
+              {
+                "text": " and IV antibiotics; tablets will not do"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tamp",
+          "cells": [
+            [
+              {
+                "text": "Tamponade",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Low BP, full neck veins, quiet heart, "
+              },
+              {
+                "text": "pulse fades on breathing in",
+                "bold": true
+              },
+              {
+                "text": "; small ECG complexes"
+              }
+            ],
+            [
+              {
+                "text": "Needle under echo now. Small fluid bolus on the way. "
+              },
+              {
+                "text": "No diuretic, no early intubation",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-con",
+          "cells": [
+            "Constriction",
+            "Big liver and belly fluid, small quiet heart, after TB",
+            "Surgery"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-hf-case",
+      "title": "Fluid that hides",
+      "presentation": "A 9-year-old has had fever and weight loss for a month. He is breathless and sits forward. Pulse 140, BP 84/70. Neck veins are full and the heart sounds are faint. The film shows a flask-shaped heart with clear lungs.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What is happening?",
+          "reveal": "Tamponade. Low BP with a narrow pulse pressure, full veins and a quiet heart. Clear lungs argue against a failing left ventricle."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "The resident offers furosemide. Your answer?",
+          "reveal": "No. The heart can fill only while venous pressure is high. A diuretic can stop it."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "300 mL of straw-coloured fluid is drained. What do you send?",
+          "reveal": "Cells, protein, culture, a rapid TB molecular test, adenosine deaminase and cytology. TB is likely. Lymphoma can look the same."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hf-tum",
+      "content": [
+        {
+          "text": "Heart tumours",
+          "bold": true
+        },
+        {
+          "text": " are rare, and most are benign. "
+        },
+        {
+          "text": "Rhabdomyoma",
+          "bold": true
+        },
+        {
+          "text": " is the commonest: several lumps in a baby. Look for "
+        },
+        {
+          "text": "tuberous sclerosis",
+          "bold": true
+        },
+        {
+          "text": ". Most shrink on their own, so operate only for block or a dangerous rhythm. Everolimus is an option. Fibroma is single. Myxoma, in older children, blocks the mitral valve and throws clots: remove it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hf-tampq",
+      "questionId": "q-hf-tampq"
+    },
+    {
+      "type": "table",
+      "id": "b-hf-ph",
+      "caption": "High pressure in the lung vessels",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Point"
+      ],
+      "rows": [
+        {
+          "id": "r-def",
+          "cells": [
+            "Definition",
+            [
+              {
+                "text": "Mean pulmonary artery pressure "
+              },
+              {
+                "text": "above 20 mmHg",
+                "bold": true
+              },
+              {
+                "text": " by catheter, after 3 months of age; resistance above 3 units x m2 when the arteries are the cause"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-who",
+          "cells": [
+            "Causes in children",
+            "Shunts, chronic lung disease, and no known cause. Also left heart, altitude"
+          ]
+        },
+        {
+          "id": "r-sign",
+          "cells": [
+            "Signs",
+            [
+              {
+                "text": "Breathless, "
+              },
+              {
+                "text": "faints on effort",
+                "bold": true
+              },
+              {
+                "text": ", loud second sound, right ventricle on ECG"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-test",
+          "cells": [
+            "Before treating",
+            "Echo, then catheter in an expert unit"
+          ]
+        },
+        {
+          "id": "r-rx",
+          "cells": [
+            "Drugs, specialist only",
+            [
+              {
+                "text": "Sildenafil by mouth three times a day: "
+              },
+              {
+                "text": "10 mg at 8 to 20 kg, 20 mg above 20 kg",
+                "bold": true
+              },
+              {
+                "text": ". Bosentan 2 mg/kg twice a day, at most 125 mg a dose; liver tests monthly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            "Avoid",
+            "High sildenafil doses, sudden stopping, pregnancy, dehydration"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hf-tx",
+      "content": [
+        {
+          "text": "Transplant",
+          "bold": true
+        },
+        {
+          "text": " is for end-stage failure despite full treatment. Donor hearts for small children are few. In a large registry about 9 in 10 are alive at 1 year and a little over 8 in 10 at 5 years. The price is lifelong immune suppression: rejection, infection, lymphoma and coronary narrowing. No live vaccines after it, so finish them before. Ventricular assist devices are a bridge."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hf-phq",
+      "questionId": "q-hf-phq"
+    },
+    {
+      "type": "india",
+      "id": "b-hf-india",
+      "content": [
+        {
+          "text": "The cheap cures come first in India: "
+        },
+        {
+          "text": "vitamin D drops for every infant, penicillin for rheumatic fever, diphtheria vaccine, and treatment of anaemia",
+          "bold": true
+        },
+        {
+          "text": ". RBSK teams and the district early intervention centre refer children with heart disease for free care. Donor hearts are shared through "
+        },
+        {
+          "text": "NOTTO",
+          "bold": true
+        },
+        {
+          "text": " and its state bodies. Refer early, while the child can still travel."
+        }
+      ],
+      "sources": [
+        "IAP Standard Treatment Guidelines 2022: heart failure",
+        "MoHFW: RBSK operational guidelines",
+        "National Organ and Tissue Transplant Organisation"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-hf-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Fast pulse, fast breathing, large liver, large heart: heart failure. ECG first, then echo."
+        },
+        {
+          "id": "p-b",
+          "text": "Large liver in shock: inotrope, not a bolus."
+        },
+        {
+          "id": "p-c",
+          "text": "Furosemide 1 mg/kg. Enalapril up to 0.5 mg/kg/day, never in outflow obstruction. Beta-blocker only when stable."
+        },
+        {
+          "id": "p-d",
+          "text": "Never accept \"dilated cardiomyopathy\" until calcium, rhythm, coronaries and femoral pulses are checked."
+        },
+        {
+          "id": "p-e",
+          "text": "Myocarditis: early transfer. Immunoglobulin 2 g/kg is weakly supported."
+        },
+        {
+          "id": "p-f",
+          "text": "Tamponade: needle, never a diuretic."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hf-alcapa",
+      "stem": "A 3-month-old sweats, goes pale and screams during feeds. The heart is large. Echo shows a dilated, weak left ventricle with a mitral leak. The ECG has deep Q waves and inverted T in I and aVL. What must be excluded?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reflux, with a trial of medicine"
+        },
+        {
+          "key": "B",
+          "text": "Viral myocarditis, so treat and wait"
+        },
+        {
+          "key": "C",
+          "text": "A large VSD"
+        },
+        {
+          "key": "D",
+          "text": "Left coronary artery arising from the pulmonary artery"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Crying with feeds is usually reflux",
+          "B": "It is the common label for a weak left ventricle",
+          "C": "Sweating with feeds fits a shunt"
+        },
+        "whyRight": "As lung pressure falls after birth, the misplaced artery loses its flow and the left ventricle infarcts. Look at the coronary origins in every infant with \"dilated cardiomyopathy\". Early re-implantation often restores function.",
+        "memoryCues": [
+          "Weak heart with Q in I and aVL: find the left coronary."
+        ],
+        "allOptions": {
+          "A": "Reflux does not enlarge the heart",
+          "B": "Infarct-like Q waves in I and aVL point to a coronary problem",
+          "C": "Echo shows a weak ventricle, not a flood",
+          "D": "The heart muscle is starved, and surgery can rescue it"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: heart failure"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "ALCAPA",
+        "ECG"
+      ],
+      "teaches": [
+        "b-hf-tests",
+        "b-hf-age"
+      ]
+    },
+    {
+      "id": "q-hf-fluidq",
+      "stem": "An 8-month-old with a cold for 4 days is grey and drowsy. Pulse 190 in sinus rhythm, BP 62/38, liver 5 cm, heart large on the film. What is the best first support?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adrenaline infusion at 0.05 to 0.1 mcg/kg/min, gentle breathing support, and transfer"
+        },
+        {
+          "key": "B",
+          "text": "Normal saline 20 mL/kg fast"
+        },
+        {
+          "key": "C",
+          "text": "Milrinone with a loading dose"
+        },
+        {
+          "key": "D",
+          "text": "Carvedilol"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is the reflex for shock",
+          "C": "It is the main drug for a weak heart",
+          "D": "Beta-blockers help a weak heart"
+        },
+        "whyRight": "Low pressure with a large liver is cardiogenic shock. Support pressure and breathing first. Add milrinone or dobutamine once the pressure holds.",
+        "memoryCues": [
+          "Big liver and low pressure: inotrope, not bolus."
+        ],
+        "allOptions": {
+          "A": "A failing pump with low pressure needs an inotrope that also lifts pressure",
+          "B": "The liver is already full. It will push fluid into the lungs",
+          "C": "It widens the vessels, and his pressure is already low",
+          "D": "Only when stable. Now it removes the drive that keeps him alive"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: myocarditis"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: heart failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acute heart failure"
+      ],
+      "teaches": [
+        "b-hf-steps",
+        "b-hf-drugs"
+      ]
+    },
+    {
+      "id": "q-hf-calcium",
+      "stem": "A 5-month-old, exclusively breastfed, never given vitamin D, has failure with a dilated weak heart. He had a fit yesterday. QTc is 510 ms. Which test and treatment matter most now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Viral PCR and immunoglobulin"
+        },
+        {
+          "key": "B",
+          "text": "Calcium: give 10% calcium gluconate 2 mL/kg slowly with ECG, then vitamin D and calcium"
+        },
+        {
+          "key": "C",
+          "text": "Genetic panel and list for transplant"
+        },
+        {
+          "key": "D",
+          "text": "Phenytoin load"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Myocarditis is common at this age",
+          "C": "Many dilated hearts are genetic",
+          "D": "He had a fit"
+        },
+        "whyRight": "Heart muscle needs calcium to contract. In a series from north India all such children survived, and function returned to normal over months. Give failure drugs meanwhile, and treat the mother too.",
+        "memoryCues": [
+          "Weak heart plus fits plus long QT: calcium."
+        ],
+        "allOptions": {
+          "A": "The fit and the long QT need an answer first",
+          "B": "Rickets can stop the heart, and this heart recovers",
+          "C": "Never before ruling out a curable cause",
+          "D": "The fit is from low calcium, and phenytoin can harm this heart"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: heart failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypocalcaemia",
+        "dilated cardiomyopathy"
+      ],
+      "teaches": [
+        "b-hf-cure",
+        "b-hf-cmp"
+      ]
+    },
+    {
+      "id": "q-hf-hcmq",
+      "stem": "A 14-year-old faints while playing football. A harsh systolic murmur gets louder when he stands. His uncle died suddenly at 30. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Innocent murmur and a simple faint"
+        },
+        {
+          "key": "B",
+          "text": "Digoxin and furosemide"
+        },
+        {
+          "key": "C",
+          "text": "Stop sport, ECG and echo now, beta-blocker, and test his close family"
+        },
+        {
+          "key": "D",
+          "text": "Extra fluid and salt, review in 3 months"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Both are common at his age",
+          "B": "A heart problem suggests failure drugs",
+          "D": "It is the advice for simple faints"
+        },
+        "whyRight": "Standing empties the ventricle, so the thick walls come closer and the murmur grows. Squatting softens it.",
+        "memoryCues": [
+          "Louder on standing: think thick heart."
+        ],
+        "allOptions": {
+          "A": "A murmur louder on standing and a faint on effort are never innocent",
+          "B": "Both make the outflow block worse",
+          "C": "Hypertrophic cardiomyopathy until disproved",
+          "D": "He may not live to the review"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: heart failure"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "HCM"
+      ],
+      "teaches": [
+        "b-hf-cmp",
+        "b-hf-drugs"
+      ]
+    },
+    {
+      "id": "q-hf-tampq",
+      "stem": "A 7-year-old has a large pericardial effusion. BP and pulse are normal and he is comfortable. He has had fever for 5 weeks, and his father takes TB treatment. What is the plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Furosemide until the shadow is smaller"
+        },
+        {
+          "key": "B",
+          "text": "Ibuprofen and colchicine, review in a month"
+        },
+        {
+          "key": "C",
+          "text": "Open surgery today to strip the sac"
+        },
+        {
+          "key": "D",
+          "text": "Drain and test the fluid under echo, start TB drugs with prednisolone, watch for tamponade"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is a collection of fluid",
+          "B": "They treat viral pericarditis",
+          "C": "Constriction is a real late risk"
+        },
+        "whyRight": "Effusions that build over weeks can be large with few signs, then tip over quickly. Steroids calm the sac. The aim is to prevent constriction.",
+        "memoryCues": [
+          "Slow big effusion in India: think TB."
+        ],
+        "allOptions": {
+          "A": "Diuretics do not clear it, and lower the filling of the heart",
+          "B": "Five weeks of fever with a contact at home is TB until disproved",
+          "C": "It is for a thick sac later, not a fresh effusion",
+          "D": "Confirms the cause, and treats before the sac scars"
+        },
+        "references": [
+          {
+            "source": "NTEP: paediatric tuberculosis guideline (2022)"
+          },
+          {
+            "source": "ESC: myocarditis and pericarditis (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pericardium",
+        "tuberculosis"
+      ],
+      "teaches": [
+        "b-hf-peri",
+        "b-hf-case"
+      ]
+    },
+    {
+      "id": "q-hf-phq",
+      "stem": "An 11-year-old girl is breathless on stairs and has fainted twice while running. Chest is clear. The second heart sound is loud. The ECG shows a large right ventricle. She was given an inhaler. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Echo now, then referral for a catheter study"
+        },
+        {
+          "key": "B",
+          "text": "A stronger inhaler"
+        },
+        {
+          "key": "C",
+          "text": "Start sildenafil at once in the clinic"
+        },
+        {
+          "key": "D",
+          "text": "Reassure her: girls faint"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Breathless on effort is often asthma",
+          "C": "It is the drug people know",
+          "D": "Simple faints are common"
+        },
+        "whyRight": "The narrowed lung vessels cannot take the extra flow of running, so output falls. Most children wait months behind a label of asthma or epilepsy.",
+        "memoryCues": [
+          "Loud second sound and a faint on the stairs."
+        ],
+        "allOptions": {
+          "A": "Effort fainting with a loud second sound is pulmonary hypertension until disproved",
+          "B": "There is no wheeze, and asthma does not enlarge the right ventricle",
+          "C": "First find the cause: a hidden shunt or left heart disease changes the treatment",
+          "D": "Not in the middle of a run"
+        },
+        "references": [
+          {
+            "source": "7th World Symposium on Pulmonary Hypertension: children (2024)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pulmonary hypertension",
+        "syncope"
+      ],
+      "teaches": [
+        "b-hf-ph"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hf-1",
+      "front": "Four signs of heart failure in an infant?",
+      "back": "Fast pulse, fast breathing, large liver, large heart.",
+      "sourceBlockId": "b-hf-liver",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hf-2",
+      "front": "Ross class with poor growth and long sweaty feeds?",
+      "back": "Class III.",
+      "sourceBlockId": "b-hf-ross",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hf-3",
+      "front": "Deep Q waves in I and aVL in an infant with a weak heart?",
+      "back": "ALCAPA: left coronary from the pulmonary artery.",
+      "sourceBlockId": "b-hf-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hf-4",
+      "front": "Enalapril dose and limit?",
+      "back": "0.1 rising to 0.5 mg/kg/day in 2 doses, at most 20 mg a day.",
+      "sourceBlockId": "b-hf-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hf-5",
+      "front": "Milrinone rate?",
+      "back": "0.25 to 0.75 mcg/kg/min, no loading dose.",
+      "sourceBlockId": "b-hf-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hf-6",
+      "front": "Calories for an infant in failure?",
+      "back": "120 to 150 kcal/kg/day.",
+      "sourceBlockId": "b-hf-care",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hf-7",
+      "front": "Clue to myocarditis at the bedside?",
+      "back": "A pulse faster than the fever explains, often with vomiting or a large liver.",
+      "sourceBlockId": "b-hf-myodx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hf-8",
+      "front": "Immunoglobulin in severe myocarditis?",
+      "back": "2 g/kg over 8 to 24 hours. Proof is weak.",
+      "sourceBlockId": "b-hf-myorx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hf-9",
+      "front": "Murmur louder on standing?",
+      "back": "Hypertrophic cardiomyopathy.",
+      "sourceBlockId": "b-hf-cmp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hf-10",
+      "front": "Curable weak heart with fits and a long QT?",
+      "back": "Low calcium from rickets.",
+      "sourceBlockId": "b-hf-cure",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hf-11",
+      "front": "Doxorubicin total that means high risk?",
+      "back": "250 mg/m2.",
+      "sourceBlockId": "b-hf-anth",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hf-12",
+      "front": "Drug to avoid in tamponade?",
+      "back": "A diuretic.",
+      "sourceBlockId": "b-hf-peri",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hf-13",
+      "front": "Several heart lumps in a baby: which disease?",
+      "back": "Tuberous sclerosis, with rhabdomyomas.",
+      "sourceBlockId": "b-hf-tum",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hf-14",
+      "front": "Pulmonary hypertension by catheter?",
+      "back": "Mean pulmonary artery pressure above 20 mmHg.",
+      "sourceBlockId": "b-hf-ph",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hf-15",
+      "front": "Sildenafil for 15 kg and for 30 kg?",
+      "back": "10 mg and 20 mg, three times a day.",
+      "sourceBlockId": "b-hf-ph",
+      "kind": "manual"
+    }
+  ]
+}
