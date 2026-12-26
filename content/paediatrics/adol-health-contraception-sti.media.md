@@ -37,3 +37,12 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Naloxone 10 microgram/kg, at most 400 microgram, as the first dose: Perth Children's Hospital monograph (resuscitation) and Kinderformularium (overdose), which says to start as low as possible in long-term opioid users. Both are now in the note.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-implant-arm-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC12385276.1/diagnostics-15-02106-g003.jpg | Contraceptive implant on X-ray of the left arm (Figure 3) | X-ray: Diagnostics (Basel) 2025;15(16):2106, CC BY 4.0, via PMC | dd5091e82967ba14c4d59fa420dd20fc2374e4182e5805e188594fda0097109c | after `b-ahc-meth`: What to do when an implant cannot be felt |
+| paed-gonorrhoea-gram | in library | Gonorrhoea: Gram-negative intracellular diplococci in neutrophils, male urethral swab (Figure 1) | Micrograph: Pathogens 2020;9(2):91, CC BY 4.0, via PMC | f0430f048a3eb133febd673f71dbd45419bb5bbfd94354742ba72e39d8f0e431 | after `b-ahc-stirx`: Organism looks the same at any age |

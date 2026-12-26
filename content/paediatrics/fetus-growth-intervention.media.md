@@ -30,3 +30,13 @@ Reviewer (26 Dec 2026):
 - Added: `b-fet-liquor`. Lines for low and high liquor (2 cm or 5 cm; 8 cm or 24 cm) are UNCHECKED, standard teaching.
 - UNCHECKED, standard teaching: order in which biophysical items are lost; fetal sleep of 20 to 40 minutes; response to sound and voice; phenytoin, tobacco and ACE inhibitor effects.
 - AHA 2014 and ESC statements are still background only, not opened.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-fgr-doppler-stages | https://pmc-oa-opendata.s3.amazonaws.com/PMC12984162.1/diagnostics-16-00806-g002.jpg | Doppler changes in fetal growth restriction, three vessels (Figure 2) | Doppler: Diagnostics (Basel) 2026;16(5):806, CC BY 4.0, via PMC | b4672ce90bcfb31e22ee7d2db3a02058c2cc86fff452f5ea75b58f0a27f93437 | after `b-fet-dop`: All the Doppler stages side by side |
+| paed-iut-ascites-before-after | https://pmc-oa-opendata.s3.amazonaws.com/PMC12734964.1/life-15-01875-g003.jpg | Fetal ascites before and after transfusion in the womb (Figure 3) | Ultrasound: Life (Basel) 2025;15(12):1875, CC BY 4.0, via PMC | b5bea5e06ee07ed2739d235d71d05ee62c6db41090fbd6e0f4691cf19eb2b043 | after `b-fet-ops`: What a fetal transfusion can reverse |
+| paed-mmc-repair-posterior-fossa | https://pmc-oa-opendata.s3.amazonaws.com/PMC13731810.1/cureus-0018-00000117452-i02.webp | Fetal posterior fossa before and after open repair of spina bifida (Figure 2) | Ultrasound: Cureus 2026;18(10):e117452, CC BY 4.0, via PMC | bd44bc35fcb770eb7298bcca80ee2f3dfd74a0231fa81eb318adea3e52f28fbc | after `b-fet-ops`: The hindbrain sign of spina bifida, and what repair before birth can change |

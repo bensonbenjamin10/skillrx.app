@@ -30,3 +30,11 @@ Settled after the review (26 Dec 2026), so no longer UNCHECKED: azithromycin lim
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Ceftriaxone at most 2 g a day: Kinderformularium (Dutch paediatric formulary), Perth Children's Hospital monograph. Cefixime 8 mg/kg/day, adult dose 400 mg a day: US label 2026. Metronidazole for Giardia: Perth Children's Hospital monograph gives 10 mg/kg a dose, at most 400 mg, so the note's 250 mg limit is lower and safe.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-ors-sglt-mechanism | https://pmc-oa-opendata.s3.amazonaws.com/PMC13047308.1/JPEN-50-339-g001.jpg | Sodium and glucose absorbed together from oral rehydration solution (Figure 1) | Diagram: JPEN J Parenter Enteral Nutr 2026;50(3):339-351, CC BY 4.0, via PMC | e745e20b41ff964163de6c9d893da37ef19e11b965c52bd78e8bb184648bb945 | after `b-age-ors`: The mechanism that explains the ORS recipe |

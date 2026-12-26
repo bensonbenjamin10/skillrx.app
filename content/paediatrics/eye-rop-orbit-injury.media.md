@@ -35,3 +35,14 @@ Reviewer (26 Dec 2026):
 - Corrected: AIOS guideline "(2026)" to "(posted March 2026)". The PDF prints no year; it cites 2024 work and an approval running to 28 February 2025. It gives laser "ideally within 2 to 3 days"; the note keeps the stricter 48 hours of the Indian operational guidelines (PMC7001189).
 - Added: prevention of ROP (saturation 91 to 95%, agrees with `nlbw-preterm-feeding-kmc`) and the Chandler groups.
 - UNCHECKED: pH recheck at 10 to 30 minutes; open globe repair within 24 hours (standard teaching; PMC12877705 describes the practice).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-ero-zones | https://pmc-oa-opendata.s3.amazonaws.com/PMC10504188.1/40348_2023_163_Fig2_HTML.jpg | Zones and stages 1 to 3 of retinopathy of prematurity (Figure 2) | Diagram: Mol Cell Pediatr 2023;10:12, CC BY 4.0, via PMC | 9e8dbd4fa4f77ae91b90e73599ec69f8199a37b539cea4fa1d3b629bb15ac325 | after `b-ero-class`: Read zone and stage on an ROP report |
+| paed-ero-arop | https://pmc-oa-opendata.s3.amazonaws.com/PMC11852721.1/biomedicines-13-00400-g003.jpg | Aggressive retinopathy of prematurity with plus disease (Figure 3) | Fundus photograph: Biomedicines 2025;13(2):400, CC BY 4.0, via PMC | ebae49439fe96ecaa56a713b2e8e0d4a0f131d238a0d2e8437aed5b49ef5b963 | after `b-ero-treat`: Recognise aggressive ROP |
+| paed-ero-haab | https://pmc-oa-opendata.s3.amazonaws.com/PMC11817387.1/diagnostics-15-00308-g002.jpg | Haab striae of the cornea on slit lamp (Figure 2) | Slit-lamp photograph: Diagnostics (Basel) 2025;15(3):308, CC BY 4.0, via PMC | 47d1c70385bbd09cae8830ce51a84e0e8b4d2b2694b391ccb774416e1c55bd24 | after `b-ero-glaudx`: Recognise Haab striae |
+| paed-ero-cellulitis | https://pmc-oa-opendata.s3.amazonaws.com/PMC12021302.1/cureus-0017-00000081179-i01.jpg | CT and MRI of orbital cellulitis from sinusitis (Figure 1) | CT and MRI: Cureus 2025;17(3):e81179, CC BY 4.0, via PMC | 87d99f9d0e96af13eda7c657a25f99e90790e3154613606c4ffc8642333aec9b | after `b-ero-cell`: Tell orbital from preseptal disease on CT |

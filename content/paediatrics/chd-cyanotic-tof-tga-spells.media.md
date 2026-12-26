@@ -32,3 +32,14 @@ Reviewer (26 Dec 2026):
 - Corrected: late transposition row "after 1 to 2 months" to "at 1 to 6 months" (PMC6716301). Caption "Not blue at all" changed, since lung arteriovenous malformation in that table is blue.
 - Added: methaemoglobinaemia (`b-chdc-methb`); methylene blue 1 to 2 mg/kg IV (PMC13853622), over 5 minutes (PMC13062840).
 - UNCHECKED (standard teaching): hyperoxia lower limit of 100 mmHg; lung share of fetal output 10 to 20%; time of duct closure; stroke mostly under 2 years and abscess over 2 years; oximeter near 85% and G6PD warning in methaemoglobinaemia.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-fallot-four-features-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC13801274.1/children-13-01533-g002.webp | The four features of unrepaired tetralogy of Fallot (Figure 2) | Diagram: Children 2026;13(11):1533, CC BY 4.0, via PMC | dbb07cc24f7cb25049ffc6db735540a7a8d9e5f2d47c11de635e9da7ef3b3292 | after `b-chdc-tofwhat`: Four parts, and the path of the blue blood |
+| paed-fallot-boot-shaped-heart-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC4548070.1/CRIPE2015-128409.001.jpg | Chest X-ray: boot-shaped heart of Fallot in a 4-year-old (Figure 1) | X-ray: Case Rep Pediatr 2015;2015:128409, CC BY 3.0, via PMC | a0c2766adfc1606a2f64d21b7f388fb90c71545a31ca7b26e3d7f257236ff489 | after `b-chdc-toffind`: Upturned apex, hollow pulmonary bay, dark lungs |
+| paed-transposition-parallel-circuits-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC13571778.1/cureus-0018-00000114544-i04.webp | Parallel circulations and mixing sites in transposition (Figure 4) | Diagram: Cureus 2026;18(8):e114544, CC BY 4.0, via PMC | 080eb5aab474dc4a4eb87e81aa87a950d03188b6a547da80009edd6586fcf934 | after `b-chdc-tga`: Two closed circuits: life depends on mixing |
+| paed-tapvc-supracardiac-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC10637365.1/cureus-0015-00000046852-i01.jpg | Chest X-ray: supracardiac TAPVC with a wide upper mediastinum (Figure 1) | X-ray: Cureus 2023;15(10):e46852, CC BY 3.0, via PMC | 56062545a5bd5fc9d2181a8482421c3e859cf230ff6952c3016f009f8f40cd7a | after `b-chdc-rest`: A wide top above the heart hints at supracardiac TAPVC |

@@ -30,3 +30,12 @@ Reviewer (26 Dec 2026):
 - Added: late hydrocortisone (STOP-BPD, combined outcome 71% against 74%), PMC12291945; no clear pooled gain from early hydrocortisone, PMC13038240.
 - Added: `b-bpd-vent`, breaths of 10 to 12 mL/kg, 0.6 s or more, slow rate in established severe BPD, PMC13051108 (experience, not trials).
 - UNCHECKED, standard teaching: NICHD 2001 grades, old and new BPD, side effects of long diuretic use, time to leave oxygen, later outlook, sildenafil harm in pulmonary vein narrowing or left heart failure, antenatal steroid and BPD, tracheostomy timing.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-bpd-course-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC12127374.1/fped-13-1504180-g001.jpg | Chest films of one preterm baby from RDS to severe BPD, 26 to 56 weeks (Figure 1) | X-ray: Front Pediatr 2025;13:1504180, CC BY 4.0, via PMC | fdb7710327cc289712450a94ce89e5e3aeca9112cdf1ec0530adcae7b660e830 | after `b-bpd-look`: How the film changes as RDS becomes BPD |
+| paed-bpd-xray-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC8921108.1/247_2021_5250_Fig3_HTML.jpg | BPD on chest film and CT in the same baby (Figure 3) | X-ray and CT: Pediatr Radiol 2022;52(4):643-60, CC BY 4.0, via PMC | 8ea1f0dcb793e20518c48f0160c747a036db9dc8e928402ebce95d309800d149 | after `b-bpd-vent`: A plain film can hide cysts and trapped air |

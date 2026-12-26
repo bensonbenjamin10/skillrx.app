@@ -36,3 +36,14 @@ Reviewer (26 Dec 2026):
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Griseofulvin for 6 to 8 weeks, at most 1 g a day: Perth Children's Hospital monograph (US label and Kinderformularium (Dutch paediatric formulary): 4 to 6 weeks). Itraconazole 200 mg a day: Kinderformularium (Dutch paediatric formulary).
 - Griseofulvin 20 to 25 mg/kg/day in the note is above Perth and the Dutch formulary (both 10 to 20). Sources differ; the 1 g limit is the same.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-tinea-capitis-siblings | https://pmc-oa-opendata.s3.amazonaws.com/PMC10988543.1/cureus-0016-00000055485-i01.jpg | Kerion-type scalp ringworm in three siblings (Figure 1) | Photograph: Cureus 2024;16(3):e55485, CC BY 4.0, via PMC | c90bf9a47022d9772ed579b1c4b1371ad293cdb8b00ceec2d5983cfb5668375e | after `b-fun-tinea`: Scaly, crusted bald patches, and a reason to check siblings |
+| paed-koh-hyphae | https://pmc-oa-opendata.s3.amazonaws.com/PMC11074617.1/gr2.jpg | KOH mount of skin scales with branched septate hyphae and arthroconidia (Figure 2) | Micrograph: An Bras Dermatol 2024;99(3):475-9, CC BY 4.0, via PMC | bba5c1249f82dbe00dbc91ecbdbfd220b80da114cbe4e8e67a46f6bd8b175404 | after `b-fun-koh`: What a positive KOH mount looks like |
+| paed-mucor-koh | in library | KOH mount, tissue section, culture and sporangia of Mucorales (Figure 2) | Micrograph: Clin Case Rep 2026;14(10):e73683, CC BY 4.0, via PMC | 51414718f29be3a2c4856968e6381a45e64151db448c6103ff4b86169430e75f | after `b-fun-host`: Broad ribbon threads mean Mucorales |
+| paed-crypto-india-ink | in library | India ink mount of cerebrospinal fluid showing a budding, capsulated Cryptococcus neoformans yeast (Figure 3) | Micrograph: Front Med (Lausanne) 2026;13:1970390, CC BY 4.0, via PMC | 1e96a4d88bc3f95d8ec5ad80438c7d4c0bdd51634ca685c811dad58f3d1ecf19 | after `b-fun-csf`: The clear halo of Cryptococcus in CSF |

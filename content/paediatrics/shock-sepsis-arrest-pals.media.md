@@ -45,3 +45,14 @@ Settled after the review (26 Dec 2026), so no longer UNCHECKED: hydrocortisone 5
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Ice to the face for 15 to 30 seconds: Royal Children's Hospital Melbourne.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-meningococcal-purpura | in library | Non-blanching petechiae and purpura on the leg and arm in suspected invasive meningococcal disease (Figure 1) | Photographs: Clin Case Rep 2026;14(7):e73144, CC BY 4.0, via PMC | 6d603b7ca7a72f8cddef10ecd7f5b4220aa032ee29440282d435b637818d3ef8 | after `b-sh-phoenix`: The rash that should start antibiotics within minutes |
+| paed-vf-strip | in library | Ventricular fibrillation recorded by emergency medical services (Figure 1) | ECG: Cureus 2026;18(7):e112463, CC BY 4.0, via PMC | 9f20e6be1c3ff7e1bb3eeebbd29667dc8dd1dc5ffdd0c7302da9a507104a4d76 | after `b-sh-arr`: Tell a shockable rhythm from the rest |
+| paed-infant-compression-techniques | https://pmc-oa-opendata.s3.amazonaws.com/PMC11940949.1/children-12-00346-g001.jpg | Three infant chest compression techniques on a manikin (Figure 1) | Photographs: Children (Basel) 2025;12(3):346, CC BY 4.0, via PMC | 8038b8cbab9b3321978a3ab3c8c8da6f63769767d63fba46079dd44673437d60 | after `b-sh-cprq`: Hand position for infant compressions |
+| paed-svt-newborn-ecg | https://pmc-oa-opendata.s3.amazonaws.com/PMC13788927.1/cureus-0018-00000118364-i01.webp | ECG of supraventricular tachycardia in a newborn, over 300 a minute (Figure 1) | ECG: Cureus 2026;18(10):e118364, CC BY 4.0, via PMC | 4e69317e390304e7e11d6c0152f2c5e04b706a98d152edd79fbecac2e8b80629 | after `b-sh-svt`: Fixed rate, narrow QRS, absent P |

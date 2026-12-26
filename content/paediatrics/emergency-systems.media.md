@@ -23,3 +23,11 @@ Reviewer (26 Dec 2026):
 - Confirmed: B-type 1,500 L and D-type 7,000 L: PATH and USAID RISE oxygen cylinder procedure for India, read. Carrying twice the need agrees with respfail-ards-oxygen. All sums, doses and question keys checked.
 - Added: weight rule (3 x age) + 7 at 6 to 12 years (surgery note on the injured child; it runs high in a thin child).
 - UNCHECKED: 102 "mostly for mothers and babies" and 112 as the single number (use differs by state); family presence does no harm (standard teaching).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-intraosseous-misplaced | https://pmc-oa-opendata.s3.amazonaws.com/PMC13038734.1/63_2025_1295_Fig3_HTML.jpg | Misplaced intraosseous needles in infant legs, 3D CT (Figure 3) | CT: Med Klin Intensivmed Notfmed 2026;121(3):201-207, CC BY 4.0, via PMC | f520bf6c28594e6c79c85284cdf3e326343161828cbb7238833017b1e094ad3e | after `b-emy-kit`: Bone needles are on the kit list; shows why drill is needed |

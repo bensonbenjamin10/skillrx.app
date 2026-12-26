@@ -33,3 +33,14 @@ Reviewer (26 Dec 2026):
 - Added: `b-dyc-lab` (stool tests), malnutrition line in `b-dyc-cholrx`, card c-dyc-16.
 - Confirmed: fulminant C. difficile, vancomycin 10 mg/kg max 500 mg, IV metronidazole 10 mg/kg max 500 mg (IDSA/SHEA 2017 table read).
 - UNCHECKED: Yersinia ceftriaxone dose; when to drain an amoebic abscess; Shigella species order and quinolone resistance in India; oocyst sizes and culture media (standard teaching).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-cholera-toxin | https://pmc-oa-opendata.s3.amazonaws.com/PMC7711912.1/vaccines-08-00606-g001.jpg | Cholera toxin mechanism of action in the gut cell (Figure 1) | Diagram: Vaccines (Basel) 2020;8(4):606, CC BY 4.0, via PMC | 894cda3df325965e5e961af8c32c19db19d1c8cfef8c47f8c3aa5837eb481400 | after `b-dyc-chol`: Explains painless rice-water stool without blood |
+| paed-cryptosporidium-oocyst | https://pmc-oa-opendata.s3.amazonaws.com/PMC9293268.1/cureus-0014-00000026927-i05.jpg | Cryptosporidium oocysts on modified Ziehl-Neelsen stain (Figure 5) | Smear: Cureus 2022;14(7):e26927, CC BY 3.0, via PMC | 103e6f6694d4af13433904d7f266e2a52dcc49972ae7fb3741dce8e9b3b03c1f | after `b-dyc-prot`: Ask for the special stain |
+| paed-amoebic-liver-abscess-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12554546.1/fped-13-1634486-g002.jpg | CT: amoebic liver abscess in the right lobe in a young child (Figure 2) | CT: Front Pediatr 2025;13:1634486, CC BY 4.0, via PMC | 89d03d784b72743668752b4cff7ad374ef2b6dc2d9a879b9b2f3f3ba5b26fb75 | after `b-dyc-liver`: What a single right-lobe abscess looks like in a child |
+| paed-cdiff-pseudomembranes | in library | Colonoscopy: pseudomembranes in C. difficile colitis (Figure 3) | Endoscopy: Cureus 2023;15(1):e34285, CC BY 4.0, via PMC | 55cbf45be7ef74fb30b9c4d95d266e7427991dbebff626822da4d24819f73bad | after `b-dyc-cdi`: What the toxin does to the bowel |

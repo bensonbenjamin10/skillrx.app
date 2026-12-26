@@ -35,3 +35,13 @@ Reviewer (26 Dec 2026):
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Limits confirmed by Perth Children's Hospital monograph: amoxicillin 1 g a dose, linezolid 600 mg, azithromycin 500 mg, doxycycline 100 mg.
 - Corrected: linezolid 8-hourly now only under 12 years; from 12 years 600 mg 12-hourly (Perth monograph; US label 2026). The note gave no age limit.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-lobar-consolidation-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC12468505.1/children-12-01248-g003.jpg | Chest X-ray: right upper lobe consolidation in a child (Figure 3) | X-ray: Children 2025;12(9):1248, CC BY 4.0, via PMC | e181a4c96701f61f5ff416f8335c01da070549233d57048caa8d7dae8e176ae8 | after `b-cap-tests`: Recognise a lobar shadow and keep necrosis in mind |
+| paed-septated-effusion-xray-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC12837357.1/13052_2025_2168_Fig1_HTML.jpg | Septated pleural effusion in a 5-year-old, X-ray and ultrasound (Figure 1) | Scans: Ital J Pediatr 2025;52(1):11, CC BY 4.0, via PMC | 559dd144f6081ab2c21b58dbb9aab60f949a67deb9a810395b7c0d01bfef50a5 | after `b-cap-stage`: Strands on ultrasound mark the fibrin stage |
+| paed-necrotising-pneumonia-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12468505.1/children-12-01248-g004.jpg | CT chest: necrotising pneumonia with cavities and effusion in a child (Figure 4) | CT: Children 2025;12(9):1248, CC BY 4.0, via PMC | 99a3216445b6660f20752d79edb08833c34acc440f3ee8a7d3da15634b6ac48f | after `b-cap-abscess`: Holes inside a solid lobe mean necrosis |

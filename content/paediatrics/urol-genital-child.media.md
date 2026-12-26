@@ -30,3 +30,12 @@ Reviewer (26 Dec 2026):
 - Corrected: newborn torsion, EAU advises fixing the other side early but not as an emergency (was "exploration of both sides"). Urethral injury: suprapubic tube only if the urethra is torn (EAU allows a catheter in a straddle injury).
 - Added: beta-hCG and the AFP caution in infants; test for gonorrhoea and chlamydia in a sexually active teenager; 17-hydroxyprogesterone from day 3; `b-ugc-grade` (AAST kidney grades).
 - UNCHECKED, standard teaching: zip, hair-thread and bleeding advice; day 3 for 17-hydroxyprogesterone; AAST grades 1 and 3 to 5 (grade 2 confirmed, PMC13688607). Phenylephrine dose still not given. "Few survive past 24 hours" agrees with EAU (absent or atrophied in all with a full twist over 24 hours).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-neonatal-torsion-doppler | https://pmc-oa-opendata.s3.amazonaws.com/PMC13574465.1/medi-105-e50720-g001.webp | Doppler ultrasound of testicular torsion in a newborn (Figure 1) | Ultrasound: Medicine (Baltimore) 2026;105(37):e50720, CC BY 4.0, via PMC | 49c7054ccf85a8633cb8cf21412017fd682c0ea4100ac06df69d4d695c411f84 | after `b-ugc-neonat`: No flow inside, flow around |
+| paed-renal-laceration-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC9279456.1/PAMJ-41-347-g002.jpg | CT of a grade IV kidney laceration in a 2-year-old boy (Figure 2) | CT: Pan Afr Med J 2022;41:347, CC BY 4.0, via PMC | 0705dd037d1b2e6be25d4fa04f22c027384f6d2e41d0e30de22054dfa7375ebb | after `b-ugc-grade`: A deep kidney tear, managed without surgery |

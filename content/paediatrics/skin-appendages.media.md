@@ -31,3 +31,13 @@ Reviewer (26 Dec 2026):
 - UNCHECKED, standard teaching: bad outlook signs and "often within a year" in alopecia areata; aluminium chloride 20% at night; fingernails replaced in 4 to 6 months; whitlow heals in 2 to 3 weeks; twenty-nail dystrophy better over years.
 - Prednisolone in kerion: a trial (Hussain 1999) found no added gain; a 2025 review (PMC11855983) still lists it as an add-on. The note says so without a dose.
 - UNCHECKED: licence of ritlecitinib and baricitinib in Indian teenagers, so the note says "some countries".
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-alopecia-areata-child | https://pmc-oa-opendata.s3.amazonaws.com/PMC11676300.1/life-14-01604-g008.jpg | Alopecia areata in a dark-skinned child, with dermoscopy (Figure 8) | Photo and dermoscopy: Life (Basel) 2024;14(12):1604, CC BY 4.0, via PMC | 923455da3c49479e5f9c8162f7b7befc97106548fb701c194999ecfac3fa2b28 | after `b-hsn-patch`: The smooth patch, against the scaly one |
+| paed-tinea-capitis-three-forms | https://pmc-oa-opendata.s3.amazonaws.com/PMC12229872.1/fcimb-15-1590315-g001.jpg | Three forms of tinea capitis: kerion, grey patch and black dot (Figure 1) | Photos: Front Cell Infect Microbiol 2025;15:1590315, CC BY 4.0, via PMC | 5a6f72b39aa50b388ded04755f31b42b75a0338beb0f65a5b0e64a5ae1e78b60 | after `b-hsn-tcrx`: Kerion is a fungus, not an abscess |
+| paed-onychomadesis-hfmd | https://pmc-oa-opendata.s3.amazonaws.com/PMC7175396.1/gr1.jpg | Beau lines and onychomadesis after hand, foot and mouth disease, age 3 (Figure 1) | Photo: An Bras Dermatol 2020;95(2):266-8, CC BY 4.0, via PMC | c47521352be48fe78158853d6b9fbd89e791403c1e27856f21957b735a39882f | after `b-hsn-nails`: Links shed nails to a recent viral illness |

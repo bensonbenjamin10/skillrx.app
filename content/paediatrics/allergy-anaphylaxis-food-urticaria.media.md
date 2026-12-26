@@ -39,3 +39,12 @@ Reviewer (26 Dec 2026):
 - Prednisolone maximum of 40 mg/day in urticaria: no guideline states it; it is below the 60 mg single-dose maximum of the Royal Children's Hospital Melbourne (page read). Kept as the cautious figure, UNCHECKED.
 - Added: prick test wheal 3 mm (PMC13687787), eczema criteria (PMC13387542, PMC13642631), egg allergy and vaccines (PMC13860918), rhinitis over 4 weeks (IAP STG 2022); exercise with food, UNCHECKED standard teaching.
 - UNCHECKED: Indian auto-injector supply in late 2026 (CDSCO committee minutes of October 2024 could not be opened); auto-injector weights are label weights, and WAO 2020 uses 0.15 mg at 1 to 5 years and 0.3 mg at 6 to 12 years; serum sickness taper of 1 to 2 weeks and its 40 mg maximum; thigh peak at about 8 minutes; antihistamine stopped about a week before a prick test (one 2025 study used 5 days, PMC12419380); fifty stings; FPIES outgrown by 3 to 5 years; one fingertip for two palms.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-thigh-im-depth | https://pmc-oa-opendata.s3.amazonaws.com/PMC13580752.1/PAI-37-e70475-g006.webp | Ultrasound and drawing of skin, fat, muscle and femur at the outer thigh (Figure 1) | Ultrasound: Pediatr Allergy Immunol 2026;37(9):e70475, CC BY 4.0, via PMC | 229313cbda68dff8602450424c21307ba97d23d9b9cf05298092b6fd6b59f23b | after `b-alg-dose`: Where intramuscular adrenaline goes, and how deep |
+| paed-acute-urticaria-legs | https://pmc-oa-opendata.s3.amazonaws.com/PMC12821518.1/pediatrrep-18-00002-g002.jpg | Widespread acute urticaria on the legs of a child (Figure 2) | Photo: Pediatr Rep 2026;18(1):2, CC BY 4.0, via PMC | f952bbd153db5de4b308426370333c6699e233a451b34090bed1abf64ed6db98 | after `b-alg-wheal`: What wheals look like, in a child with an infection |

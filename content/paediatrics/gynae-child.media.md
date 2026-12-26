@@ -34,3 +34,14 @@ Reviewer (26 Dec 2026):
 - Added: periods that stop and premenstrual syndrome (`b-gch-amen`; functional hypothalamic amenorrhoea, PMC13706801); breast infection in a teenager.
 - Reworded: type I is "most often" described in India.
 - UNCHECKED: ibuprofen 400 mg from about 40 kg (10 mg/kg); newborn mastitis care; timing of breast surgery; DMPA caution in girls who cannot walk; Menstrual Hygiene Scheme details; whether the Supreme Court has ruled.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-haematocolpos-usg | https://pmc-oa-opendata.s3.amazonaws.com/PMC13071141.1/CCR3-14-e72482-g003.jpg | Haematocolpos from imperforate hymen, ultrasound (Figure 2) | Ultrasound: Clin Case Rep 2026;14(4):e72482, CC BY 4.0, via PMC | d52d4d1cc50869e3358a8772b0b8ad09411376280ffded7207054ceb84f6509e | after `b-gch-lab`: Shows the belly mass without any genital photograph |
+| paed-double-uterus-usg | https://pmc-oa-opendata.s3.amazonaws.com/PMC12702527.1/cureus-0017-00000096788-i02.jpg | Two uterine cavities on ultrasound in an adolescent (Figure 2) | Ultrasound: Cureus 2025;17(11):e96788, CC BY 4.0, via PMC | 1683331c675e17f4e7c85afb14acd7e59ae10a0953f3436becd30e909f6c30e2 | after `b-gch-mull`: Matches the blocked half vagina text |
+| paed-ovarian-torsion-usg | https://pmc-oa-opendata.s3.amazonaws.com/PMC13332182.1/cureus-0018-00000110206-i01.jpg | Ovarian torsion in a premenarchal girl, ultrasound (Figure 1) | Ultrasound: Cureus 2026;18(6):e110206, CC BY 4.0, via PMC | 862ad33dafa794e0ad2250168ba0d29816bfe733933574b126be103f5aaab55c | after `b-gch-neo`: The emergency in this block |
+| paed-fibroadenoma-usg | in library | Breast ultrasound of a myxoid fibroadenoma (Figure 1) | Ultrasound: Cureus 2026;18(7):e112353, CC BY 4.0, via PMC | 5131ca71d900603f33c224b597cf3ca23020a8c7fa1247bac0d9fce4115e6d26 | after `b-gch-br`: Teen lump row; scan, not a photograph |

@@ -29,3 +29,13 @@ Reviewer (26 Dec 2026):
 - Corrected: pleurodesis "second time on the same side" to after a second recurrence, or the first attack with diseased lungs (IAP). Algorithm target at 5 minutes now 94% with emergency signs, to match the table. Head box: WHO advises prongs instead. IAP pneumonia threshold of 92% added, to match `cap-pneumonia-empyema`. Harms of prone position added from PROSpect.
 - Added: `b-rsp-tube` (when to intubate, tube size PMC12936448 and PMC12788742, depth). Re-expansion oedema (IAP).
 - UNCHECKED (standard teaching): no transfusion at 7 g/dL or more when stable; high flow failing at 50 to 60% oxygen; saturation 75 to 85% in blue heart disease; night ventilation lengthens life in Duchenne disease; tube depth of 3 times the size.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-bubble-cpap-bottle-circuit | https://pmc-oa-opendata.s3.amazonaws.com/PMC10208650.1/jogh-13-04040-F1.jpg | Low-cost bubble CPAP: water bottle and nasal prong circuit (Figure 1) | Photo: J Glob Health 2023;13:04040, CC BY 4.0, via PMC | ea1341ecd1f2bbba641f8509ed2e371e53c387901773daec75713959ca979805 | after `b-rsp-hfnc`: The pressure is the depth of the tube under water |
+| paed-paediatric-ards-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13135679.1/cureus-0018-00000106357-i02.jpg | Chest X-ray: acute respiratory distress syndrome in a 5-year-old (Figure 2) | X-ray: Cureus 2026;18(4):e106357, CC BY 4.0, via PMC | 757b7b377385bf67de75bc651a0682f2bb61a115a2b1035b874f6fcf62e69d8e | after `b-rsp-pard`: White lungs on both sides in a ventilated child |
+| paed-pneumothorax-shift-toddler-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC7294853.1/cureus-0012-00000008161-i03.jpg | Chest X-ray: left pneumothorax with mediastinal shift in a toddler (Figure 3) | X-ray: Cureus 2020;12(5):e8161, CC BY 3.0, via PMC | de7e4e846825b47a2dd5aea0e4a32b181bbcc5d0148895f3aa3054bdc6c0e351 | after `b-rsp-air`: Find the lung edge, then see which way the heart moves |

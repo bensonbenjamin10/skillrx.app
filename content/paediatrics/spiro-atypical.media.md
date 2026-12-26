@@ -36,3 +36,14 @@ Reviewer (26 Dec 2026):
 - Corrected (CDC chlamydia page): newborn eye, azithromycin 20 mg/kg for 3 days is an IAP dose; CDC lists it for pneumonia only and says eye data are few. Teenage genital chlamydia: doxycycline first, azithromycin second (was the other way round). Trichomonas: teenage boys 2 g once (CDC, recalled).
 - Added: late signs of congenital syphilis (`b-spi-late`); later Lyme disease row (CDC pages: palsy and meningitis 14 to 21 days, arthritis 28 days, ceftriaxone 50 to 75 mg/kg, at most 2 g; heart block row recalled, same course); SAFE plan for trachoma.
 - UNCHECKED: psittacosis for 10 to 14 days in children (used in adult series, PMC13719482; the CDC page gives no length and prefers a macrolide where a tetracycline is unsuitable). Adult ceiling of 4 million units a dose. Pneumonia in up to 1 in 5 exposed babies, raised eosinophils, half with earlier conjunctivitis. Fasciola repeat dose at 24 hours (MSF) against 12 hours (US label). Test of cure at 3 weeks. Steroid drops for syphilitic keratitis (standard teaching).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-syphilis-palms-soles | in library | Secondary syphilis rash on forearms, palms and soles (Figure 1) | Photo: Cureus 2026;18(4):e106619, CC BY 4.0, via PMC | 7f57b82636eb57532ca30684b41de14783d8d732fc19418d9315c26473e62168 | after `b-spi-stage`: Palms and soles must be looked at |
+| paed-yaws-primary | https://pmc-oa-opendata.s3.amazonaws.com/PMC3510082.1/pntd.0001837.g001.jpg | Primary lesion of yaws on the lower limb (Figure 1) | Photo: PLoS Negl Trop Dis 2012;6(11):e1837, CC BY 4.0, via PMC | 3a334af6bd00bb93f73666a7174ede4e93a8b54ec42e9c59eb80a473162fc71a | after `b-spi-yaws`: The primary sore on a limb |
+| paed-relapsing-fever-film | https://pmc-oa-opendata.s3.amazonaws.com/PMC4858251.1/pntd.0004522.g001.jpg | Borrelia recurrentis on a stained thin blood film (Figure 1) | Smear: PLoS Negl Trop Dis 2016;10(5):e0004522, CC BY 4.0, via PMC | da17e7ea5fa55f6fc4928919e4f90aa437ee2a8e2b9e833acd22f652a3d057c6 | after `b-spi-bites`: Spirals on a film sent for malaria |
+| paed-paragonimus-egg | https://pmc-oa-opendata.s3.amazonaws.com/PMC10103015.1/cureus-0015-00000036169-i04.jpg | Egg of Paragonimus, the lung fluke (Figure 4) | Micrograph: Cureus 2023;15(3):e36169, CC BY 3.0, via PMC | 915b0b227d3a69e10a44829b8649992e60f7928943e42700aeaeb9c1951b9f65 | after `b-spi-fluke`: The test that separates lung fluke from TB |

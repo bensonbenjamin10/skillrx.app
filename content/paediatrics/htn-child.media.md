@@ -33,3 +33,13 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Amlodipine 5 mg a day at 1 to 5 years, 10 mg from 6 years: AAP 2017 table, as printed by American Family Physician 2018. Kinderformularium (Dutch paediatric formulary) allows 20 mg.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-coarctation-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12225938.1/cureus-0017-00000085253-i02.jpg | CT angiogram: coarctation of the aorta in a hypertensive child (Figure 2) | CT: Cureus 2025;17(6):e85253, CC BY 4.0, via PMC | f74b635cd5fcfb5e29cb25b9af5db37349a06a49189c3e7236cf50bf2778fb43 | after `b-htn-clues`: Why femoral pulses come first in a hypertensive child |
+| paed-mid-aortic-syndrome-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13294414.1/43044_2026_758_Fig1_HTML.jpg | CT angiogram: mid-aortic syndrome in a child (Figure 1) | CT: Egypt Heart J 2026;78:50, CC BY 4.0, via PMC | 3c4c03559b3a4556f33cb32710376730e0e4024dd7ae2cadda15b50b74738236 | after `b-htn-tests`: The narrowing may lie below the arch, where a routine echo can miss it |
+| paed-pres-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC13613123.1/fneur-17-1944274-g004.webp | MRI: posterior reversible encephalopathy syndrome in children (Figure 4) | MRI: Front Neurol 2026;17:1944274, CC BY 4.0, via PMC | 20e84281e7009d805bcc0e6338342426c1395591902e3510e56f8e29b07f40cd | after `b-htn-agn`: Recognise the posterior swelling behind a fit with high pressure |

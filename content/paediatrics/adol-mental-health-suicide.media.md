@@ -41,3 +41,13 @@ Reviewer (26 Dec 2026):
 - Added: `b-amh-bip` (mania, schizophrenia), `b-amh-toxic` (dystonia, neuroleptic malignant syndrome, serotonin syndrome). No method of self-harm is described anywhere in the note.
 - UNCHECKED: DSM-5 times for OCD, PTSD, bulimia, oppositional defiant disorder, mania and schizophrenia; 2 to 6 weeks to benefit; `b-amh-toxic` (standard teaching).
 - IAP uses low, moderate and high risk to set the urgency of referral, while NICE advises against such labels for deciding care. The algorithm keeps the IAP times without the labels, and sends any doubt to same-day review.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-anorexia-bradycardia | https://pmc-oa-opendata.s3.amazonaws.com/PMC11634563.1/cureus-0016-00000073458-i01.jpg | ECG: severe sinus bradycardia in anorexia nervosa, age 19 (Figure 1) | ECG: Cureus 2024;16(11):e73458, CC BY 4.0, via PMC | 779f6aafb26cc1b5a8632bfae76937c25a374125dc0ca47d943a407730ebb20b | after `b-amh-admit`: The ECG that decides admission |
+| paed-vomiting-tooth-erosion | https://pmc-oa-opendata.s3.amazonaws.com/PMC11462646.1/40337_2024_1117_Fig1_HTML.jpg | Severe dental erosion after years of self-induced vomiting, adult (Figure 1) | Photo: J Eat Disord 2024;12:158, CC BY 4.0, via PMC | 8c4210dde4d2d13829ab6cf380751e893d19329bf79a3df72d435f4eb437fead | after `b-amh-eat`: A mouth sign of hidden vomiting |
+| paed-extreme-delta-brush | https://pmc-oa-opendata.s3.amazonaws.com/PMC10111700.1/12888_2023_4750_Fig1_HTML.jpg | EEG with extreme delta brush in anti-NMDA receptor encephalitis (Figure 1) | EEG: BMC Psychiatry 2023;23:256, CC BY 4.0, via PMC | 7e61ab15927a929655bf0417cc2cddfdd529b7ccbcd16af47cd9bbfee2fa7380 | after `b-amh-aie`: The EEG clue that psychosis is encephalitis |

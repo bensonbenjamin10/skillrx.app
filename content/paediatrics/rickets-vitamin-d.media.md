@@ -34,3 +34,14 @@ Reviewer (26 Dec 2026):
 - Added: upper limits of calcium by age (IAP 2021); tumour-induced osteomalacia (named in IAP STG 2022).
 - Confirmed: early loss of milk teeth, pyridoxine-responsive fits and high calcium in the infant form (PMC11927361, PMC6958520).
 - UNCHECKED (plain teaching): ages of normal bowing and knock knees; calcitriol "for a few days" in hypocalcaemic fits; drop strengths sold in India; ALP lower limit 140 IU/L; tooth loss "before 5 years".
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-rickets-wrist | in library | Lateral wrist radiograph in nutritional rickets: metaphyseal cupping and fraying (Figure 3) | Radiograph: Cureus 2026;18(10):e118677, CC BY 4.0, via PMC | 5ad1428435f03903d466b1cbc241be31d6e9db5519449a0f3fbc21178ad338e0 | after `b-rk-tests`: Cupping, splaying and fraying on the one film to ask for |
+| paed-rickets-rosary | https://pmc-oa-opendata.s3.amazonaws.com/PMC12805410.1/cureus-0017-00000099346-i03.jpg | Chest X-ray: rachitic rosary in an 8-month-old with low calcium fits (Figure 3) | Radiograph: Cureus 2025;17(12):e99346, CC BY 4.0, via PMC | 571853130f99465a562712184d41cc6d13e51ae3598273f062f375c118c0111d | after `b-rk-signs`: The rosary on X-ray, in a baby who presented with fits |
+| paed-trousseau-toddler | https://pmc-oa-opendata.s3.amazonaws.com/PMC13811499.1/cureus-0018-00000118677-i01.webp | Trousseau sign: carpal spasm in a toddler with vitamin D deficiency rickets (Figure 1) | Photo: Cureus 2026;18(10):e118677, CC BY 4.0, via PMC | b2cc62d8df85635ef0757545e542395e8375851d7079cee27073c44cf61a47d9 | after `b-rk-fit`: Tetany as the first sign of rickets |
+| paed-rickets-nutritional-xlh | https://pmc-oa-opendata.s3.amazonaws.com/PMC13654777.1/fendo-17-1899612-g001.webp | X-rays: two children with nutritional rickets and one with X-linked hypophosphataemia (Figure 1) | Radiographs: Front Endocrinol (Lausanne) 2026;17:1899612, CC BY 4.0, via PMC | 5f5e5a32e4607779c962350827a47a06eddeee990d13717df09c3c97fb39332c | after `b-rk-types`: Films cannot separate nutritional from inherited rickets |

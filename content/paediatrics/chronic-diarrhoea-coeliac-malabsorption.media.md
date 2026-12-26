@@ -36,3 +36,12 @@ Reviewer (26 Dec 2026):
 - UNCHECKED: HLA in about a third of healthy people; list of safe and unsafe Indian foods; diet C kept with a specialist; stepwise 5-day review for breastfed babies.
 
 Clash to settle: the Medicine note `malabs-coeliac` says DGP antibodies add sensitivity under 2 years. ESPGHAN 2020 advises against DGP as a first test at any age. This note follows ESPGHAN.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-coeliac-biopsy-endoscopy | https://pmc-oa-opendata.s3.amazonaws.com/PMC13395500.1/ac9-13-e02249-g001.jpg | Duodenal biopsy and endoscopy in a child with coeliac disease, Marsh 3b (Figure 1) | Histology and endoscopy: ACG Case Rep J 2026;13(7):e02249, CC BY 4.0, via PMC | b406a3bb0c378d47d6a75d4a8b4a625aa0089a3521c3f8842ea1e8f08402d79e | after `b-cdia-coel`: What the biopsy and the endoscopist look for |
+| paed-lymphangiectasia-scope | https://pmc-oa-opendata.s3.amazonaws.com/PMC8130167.1/12876_2021_1813_Fig2_HTML.jpg | White spots of dilated lacteals in the duodenum in intestinal lymphangiectasia (Figure 2) | Endoscopy: BMC Gastroenterol 2021;21:225, CC BY 4.0, via PMC | 57cc4d6793c7d66bed0190c86a96ffd86eddf33ce4ddf1bcdb3c8c2dbcaf9ac8 | after `b-cdia-absorb`: White-spotted duodenum in a swollen child |

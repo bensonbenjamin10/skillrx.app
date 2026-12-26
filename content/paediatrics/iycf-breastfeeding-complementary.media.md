@@ -37,3 +37,12 @@ Reviewer (26 Dec 2026):
 - Corrected: "no reason to delay egg, fish or nut paste" stood under WHO 2023, which does not discuss allergy; it is now labelled as allergy guidance.
 - Added: prolactin and oxytocin reflexes; mother's extra needs (600 kcal and 17 g, then 520 kcal and 13 g: NIN 2020) and lactational amenorrhoea; herpes sores on the breast (PMC13706221).
 - UNCHECKED (plain teaching): colostrum and transitional days; stomach 30 mL/kg; 6 wet nappies, 20 to 30 g a day, stool colour (the first two match `nbexam-normal-newborn-care`); choking foods under 4 to 5 years; 8 to 10 tries; mastitis at 24 hours and no hard massage; PKU and maple syrup urine disease; metoclopramide side effects; 1,000 kcal plus 100 a year; egg and nut allergy timing.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-oxytocin-letdown | https://pmc-oa-opendata.s3.amazonaws.com/PMC7406087.1/pone.0235806.g002.jpg | Oxytocin pathways switched on by breastfeeding (Figure 2) | Diagram: PLoS One 2020;15(8):e0235806, CC BY 4.0, via PMC | e58e7a5fa0022adc95d4f3563b320394e1492008d915bc68413ecd5ca4c0bf2f | after `b-iy-reflex`: The let-down reflex from brain to breast |
+| paed-suck-cycle-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC5693509.1/12884_2017_1574_Fig2_HTML.jpg | Ultrasound of one sucking cycle at the breast in a preterm baby (Figure 2) | Ultrasound: BMC Pregnancy Childbirth 2017;17:386, CC BY 4.0, via PMC | 86b4514d63b95c5be494e52e1439d8e8cc9aa8db012d86b034bb9b6b4cbace52 | after `b-iy-position`: Why a deep mouthful of breast matters: the tongue, not the lips, draws the milk |

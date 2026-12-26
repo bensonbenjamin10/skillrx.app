@@ -33,3 +33,14 @@ Reviewer (26 Dec 2026):
 - Added to the India block: five diseases joined the rare-disease policy in December 2026 (Ministry release as reported by DD India, 23 December 2026; the release itself was not opened). Lysinuric protein intolerance is in Group 2.
 - Added: `b-iem-nh3` (micrograms/dL to micromol/L), `b-iem-normal` (non-ketotic hyperglycinaemia and others with normal first tests), `b-iem-alb` (albinism). These two are no longer left out of the coverage map.
 - UNCHECKED: normal ammonia by age (100, 180 and 200 in a newborn; 50 and 100 later); protein restart at 0.5 g/kg/day; dextrose at 8 mg/kg/min; PKU treatment within 10 days and the US target for life (standard teaching).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-urea-cycle | https://pmc-oa-opendata.s3.amazonaws.com/PMC13587337.1/13023_2026_4466_Fig1_HTML.webp | The urea cycle and its enzymes (Figure 1) | Diagram: Orphanet J Rare Dis 2026;21:320, CC BY 4.0, via PMC | dab74fc1edc57f5609b81355722ddc9f4acd87a4df7ebb7e9e02c47a74afb454 | after `b-iem-nh3`: Where ammonia goes, and which enzyme each disorder lacks |
+| paed-alkaptonuria-urine | https://pmc-oa-opendata.s3.amazonaws.com/PMC12675957.1/cureus-0017-00000096028-i05.jpg | Urine in alkaptonuria, fresh and after 24 hours in air (Figure 5) | Photo: Cureus 2025;17(11):e96028, CC BY 4.0, via PMC | 3ec41dee3d3f2fd12f6b384020d652051b88e3e3fb96070be1ab8e6b3443feef | after `b-iem-aa`: The bedside test: let the urine stand |
+| paed-homocystinuria-lens | https://pmc-oa-opendata.s3.amazonaws.com/PMC8120774.1/12886_2021_1974_Fig1_HTML.jpg | Dislocated lenses in a boy with cystathionine beta-synthase deficiency (Figure 1) | Photo: BMC Ophthalmol 2021;21:212, CC BY 4.0, via PMC | d9f163923da0924ddea9ef966c612ecde47146e236e751d437677ccd017d6c58 | after `b-iem-hcu`: A dislocated lens, and why it can be an eye emergency |
+| paed-leigh-putamen-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC9157758.1/fped-10-812408-g001.jpg | Brain MRI in Leigh syndrome: both putamina affected (Figure 1) | MRI: Front Pediatr 2022;10:812408, CC BY 4.0, via PMC | dfabdf29607e845adf51f6f3c9ffaf8b3fdc2a9786894718ba07a69b04e43999 | after `b-iem-mito`: The matching deep grey matter lesions of Leigh syndrome |

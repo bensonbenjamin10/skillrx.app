@@ -33,3 +33,12 @@ Reviewer (26 Dec 2026):
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Amikacin 15 mg/kg once a day at term, 15 to 16 mg/kg every 36 to 48 hours in small preterm babies: Kinderformularium (Dutch paediatric formulary). Cefotaxime 12-hourly in week 1: Kinderformularium (Dutch paediatric formulary). Dopamine and dobutamine 5 to 10 microgram/kg/min: inside the Kinderformularium (Dutch paediatric formulary) range of 2 to 20.
 - Corrected: amikacin after week 1. Old: every 36 hours in very preterm babies. New: every 36 to 48 hours until day 14 (Kinderformularium: 48 hours under 1,200 g, 36 hours at 1,200 to 2,800 g, to day 14).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-gbs-gram-camp | https://pmc-oa-opendata.s3.amazonaws.com/PMC12360271.1/cureus-0017-00000088300-i02.jpg | Group B streptococcus: Gram stain, blood agar, CAMP and bacitracin tests (Figure 2) | Micrograph and plates: Cureus 2025;17(7):e88300, CC BY 4.0, via PMC | 0b5409398984ff9dd7c20fc0b21a04b4635790357435f208ef343bedf6de98f0 | after `b-nsep-types`: Laboratory identity of group B streptococcus, an exam favourite |
+| paed-neonatal-ventriculitis-us | https://pmc-oa-opendata.s3.amazonaws.com/PMC7666663.1/431_2020_3723_Fig1_HTML.jpg | Head ultrasound: neonatal ventriculitis against meningitis (Figure 1) | Ultrasound: Eur J Pediatr 2020;179(12):1969-1977, CC BY 4.0, via PMC | 0afda4e00262fb49c7a2f92f9eae4e2b6336ec7b550d6e32af78274bd7c0546a | after `b-nsep-mentx`: Signs of ventriculitis on bedside head ultrasound |

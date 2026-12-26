@@ -31,3 +31,14 @@ Reviewer (26 Dec 2026):
 
 Morphine dose lowered, 26 Dec 2026, on Benson's yes (over 1 year, same as the Anaesthesiology note):
 - IV morphine over 1 year of age. Old: 0.05 to 0.1 mg/kg, at most 5 mg. New: 25 to 50 microgram/kg, at most 2 mg a dose, every 15 minutes if needed, at most 5 doses in an hour. Perth Children's Hospital monograph: 25 to 50 microgram/kg, 1 to 2 mg above 40 kg, at most 5 doses in 60 minutes. Royal Children's Hospital Melbourne: 2 mg at most, as recorded in the Anaesthesiology note. This replaces any older morphine line above.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-malrotation-contrast | https://pmc-oa-opendata.s3.amazonaws.com/PMC12962794.1/10-1055-a-2803-3478_28078398.jpg | Contrast study in a newborn with malrotation and a swirling duodenum (Figure 2) | X-ray: AJP Rep 2026;16(1):e50-3, CC BY 4.0, via PMC | d76034e4dc9d408bfd90fe9344a754849c7800f7aabf625e7cce45810737b1f7 | after `b-sab-malrot`: Where the duodenum should not be |
+| paed-pyloric-stenosis-us | https://pmc-oa-opendata.s3.amazonaws.com/PMC12776224.1/cureus-0017-00000098606-i03.jpg | Longitudinal ultrasound of infantile hypertrophic pyloric stenosis (Figure 3) | Ultrasound: Cureus 2025;17(12):e98606, CC BY 4.0, via PMC | 4004280a53e5736a2568928b5af6c4498a3e6124ed38122efcd37866b37a7b7c | after `b-sab-ihps`: Where to measure the muscle and the canal |
+| paed-intussusception-target | https://pmc-oa-opendata.s3.amazonaws.com/PMC6172666.1/bjgpopen-1-629-g002.jpg | Ultrasound target sign of intussusception in an infant (Figure 2) | Ultrasound: BJGP Open 2017;1(1):bjgpopen17X100629, CC BY 4.0, via PMC | df858d86c4b6d0fc4e1cae21d5197ba697783e833c72db3324a05b68924f64aa | after `b-sab-intus`: The target sign on ultrasound |
+| paed-button-battery-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13618726.1/3086-3910-rrcp-52-04-e20260312-gf1.webp | Button battery in the oesophagus: double ring and step-off signs (Figure 1) | X-ray: Respir Res Clin Pract 2026;52(4):e20260312, CC BY 4.0, via PMC | b5bcd69f91fd6cb861bb4a8d1ab127d20fdadc83e5e4e53686506ac91f5fb099 | after `b-sab-coin`: Battery or coin: double ring and step |

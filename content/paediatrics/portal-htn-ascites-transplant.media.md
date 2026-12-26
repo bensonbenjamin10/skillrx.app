@@ -31,3 +31,13 @@ Reviewer (26 Dec 2026):
 - Corrected: peritoneal dialysis fluid "half or more" to "more than half" neutrophils (PMC11815527). PELD: creatinine added in the 2023 US version (PMC12922923).
 - Added: gradient of 5 and 10 to 12 mmHg (PMC13566686, PMC10546370); `b-pha-fam`, results, reasons not to transplant and lung artery pressure (PMC11612893, PMC13039249).
 - UNCHECKED: epigastric hernia and peritoneal bands, Doppler-first rule after transplant, 130 to 150% energy, list of reasons not to transplant other than lung pressure. EASL 2018 and Baveno VI not reopened.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-ascites-abdominal-veins | https://pmc-oa-opendata.s3.amazonaws.com/PMC13490714.1/CCR3-14-e73343-g001.webp | Swollen abdomen with visible veins in a one-year-old with chronic liver disease (Figure 1) | Photograph: Clin Case Rep 2026;14(8):e73343, CC BY 4.0, via PMC | dca1720d69ad2533fc55c27f212035e904f094bd447f776ff2acbae04fd845de | after `b-pha-what`: The belly of late portal hypertension at a glance |
+| paed-cavernoma-venography | https://pmc-oa-opendata.s3.amazonaws.com/PMC12119733.1/247_2025_6218_Fig1_HTML.jpg | Venography of a cavernoma in a boy with extrahepatic portal vein obstruction (Figure 1) | Venography: Pediatr Radiol 2025;55(6):1308-12, CC BY 4.0, via PMC | 6eb95dc2976065eec9b2d6340035465302e9bbfb58a551e819e91686ad20a90c | after `b-pha-ehpvo`: What a cavernoma is, and why the branches in the liver matter |
+| paed-varices-grade2 | in library | Endoscopy showing grade 2 varices in the lower third of the oesophagus (Figure 1) | Endoscopy: JPGN Rep 2026 (online ahead of print), doi 10.1002/jpr3.70315, CC BY 4.0, via PMC | b1e862c55776218725e076e85ebeecefd36f147b170ab9974cadcb6abaab4412 | after `b-pha-prev`: What is graded before banding is decided |

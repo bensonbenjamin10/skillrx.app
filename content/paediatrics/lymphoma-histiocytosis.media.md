@@ -40,3 +40,14 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Vinblastine 6 mg/m2 and prednisolone to 40 mg/m2/day: LCH-IV plan, in the SIOP Europe application to WHO, 2023. No limit in mg found in it, nor for the HLH drugs, so none is stated.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-hodgkin-mixed-cellularity | in library | Classical Hodgkin lymphoma, mixed cellularity: H&E, PAX5, EBER, CD30 and CD15 (Figure 1) | Histology: Cancers (Basel) 2021;13(17):4366, CC BY 4.0, via PMC | 189da33e93c0186c0ddd59afd89c8d4d48dd3ffa0dffa942c6c0b6c88ad66c73 | after `b-lym-hlwhat`: Why a whole node, not a needle sample, is needed |
+| paed-tcell-mediastinal-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13539339.1/cureus-0018-00000113920-i02.webp | Chest CT: mediastinal mass, bronchial compression and pericardial effusion in T-ALL (Figure 2) | Scan: Cureus 2026;18(8):e113920, CC BY 4.0, via PMC | 39f9fe7e0afedb35e10d5b6257bd4c65782a05a123b6bb07132ccbc380b17855 | after `b-lym-chest`: Shows the airway and heart at risk from a chest mass |
+| paed-burkitt-intussusception | https://pmc-oa-opendata.s3.amazonaws.com/PMC12590034.1/gr1.jpg | Ultrasound target sign: ileocolic intussusception led by Burkitt lymphoma (Figure 1) | Ultrasound: Int J Surg Case Rep 2025;136:112088, CC BY 4.0, via PMC | 679d1717057cec3918b60e333f20c5c5b1451a624bf78a75f1bb2e8e0eb9fff6 | after `b-lym-case`: A target sign at the wrong age needs a search for lymphoma |
+| paed-lch-skull-ct-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC10643349.1/381_2023_6108_Fig1_HTML.jpg | CT and MRI of Langerhans cell histiocytosis of the left parietal bone (Figure 1) | Scan: Childs Nerv Syst 2023;39(11):3057-64, CC BY 4.0, via PMC | 7e589d1adfabb81d3187adcf526fbca1bca9a4d5365b6a72d1eb061ea72a7a33 | after `b-lym-lchtab`: A tender skull lump with a hole in the bone |

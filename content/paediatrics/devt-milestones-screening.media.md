@@ -33,3 +33,12 @@ Reviewer (26 Dec 2026):
 - Corrected: palmar grasp gone by 3 to 4 months to fades from 3, gone by 6; Moro gone by 4 to 6 to gone by 6 (StatPearls, Primitive Reflexes).
 - Added: reflex table, clear speech pearl.
 - UNCHECKED (standard teaching): block towers of 2, 3, 6 and 9, copying a cross at 4, red flag ages, early handedness, toe walking, tonic neck reflex to 6 months (StatPearls says 3), plantar grasp and parachute ages, theory stages.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-primitive-reflexes | https://pmc-oa-opendata.s3.amazonaws.com/PMC12731998.1/children-12-01616-g0A1.jpg | Drawings of the Moro, tonic labyrinthine and tonic neck reflexes (Figure A1) | Drawing: Children (Basel) 2025;12(12):1616, CC BY 4.0, via PMC | c8ba754b6e44ebb48e896b55dca4c371a0b43d53f5de292a68008277094749fd | after `b-dms-reflex`: Recognise the Moro and the fencing pose at the bedside |
+| paed-gross-motor-positions | https://pmc-oa-opendata.s3.amazonaws.com/PMC11430484.1/children-11-01071-g001.jpg | Developmental positions of the first year, lying to squatting, in four stages (Figure 1) | Drawing: Children (Basel) 2024;11(9):1071, CC BY 4.0, via PMC | db778fdb6c9f2c06fbe933b28363a4046cc98bf2f2b1f1faf427248497556ce9 | after `b-dms-y1`: The order of gross motor positions in the first year |

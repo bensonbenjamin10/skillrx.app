@@ -32,3 +32,13 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Diazepam for spasm at most 40 mg a day: Kinderformularium (Dutch paediatric formulary). Baclofen from 3 months, at most 40 mg under 8 years and 60 mg from 8: Kinderformularium (Dutch paediatric formulary). Both fit the note. No limit in mg found for trihexyphenidyl; the US label has no child dose.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-cpm-kernicterus | https://pmc-oa-opendata.s3.amazonaws.com/PMC10007770.1/12883_2023_3125_Fig1_HTML.jpg | MRI of bilirubin brain injury at 8 days and 3 months, with a normal control (Figure 1) | MRI: BMC Neurol 2023;23:104, CC BY 4.0, via PMC | 572ea65e34221ab67031e53a5b5d7acc9ba78fb9189d2d7be86c95f7d985eadf | after `b-cpm-types`: Link the MRI to the cause of dyskinetic CP |
+| paed-cpm-hip | in library | Pelvic radiograph: how to measure migration percentage in cerebral palsy (Figure 1) | Radiograph: J Clin Med 2026;15(6):2259, CC BY 4.0, via PMC | d51868398a6ec10b4b0e0452b7e92cf31f92e98be98af7d69aff607f77da43e8 | after `b-cpm-hip`: Measure hip migration on the X-ray |
+| paed-cpm-mld | https://pmc-oa-opendata.s3.amazonaws.com/PMC13862592.1/247_2026_6796_Fig5_HTML.webp | MRI, spectroscopy and gall bladder ultrasound in metachromatic leukodystrophy (Figure 5) | MRI and ultrasound: Pediatr Radiol 2026;56(13):2900-2919, CC BY 4.0, via PMC | 4e8f134915104852232c7a82ec7baf2d63a2b7f6660056e2693455fdfa6ce795 | after `b-cpm-names`: Spot a disease that mimics CP |

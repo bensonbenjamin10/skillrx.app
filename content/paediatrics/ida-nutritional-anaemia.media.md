@@ -32,3 +32,12 @@ Reviewer (26 Dec 2026):
 - Corrected: ferritin with infection, 30 for all ages to 30 with WHO's 70 from 5 years (PMC13466916 restates 70 for adults; the child limit from 5 years is recalled). Folic acid in infants: 50 mcg may be enough (IAP 2022). Lead question cited the IAP anaemia paper; now the WHO lead guideline.
 - Added: stages of iron lack and time course of the response (`b-nan-time`), rare B12 causes (`b-nan-b12rare`, causes from IAP STG 2022), SAMPADA 42% at 12 to 59 months (All India Radio News, November 2026; the ICMR report itself was not opened).
 - UNCHECKED (standard teaching): times of yolk sac, liver and marrow blood formation; HbF share at birth; Hb below 9 at term needs a cause; days of the early response to iron; transcobalamin deficiency with a normal B12 level; lead sources in India; packed cells over 3 hours in place of IAP's 4.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-ida-film | in library | Peripheral smear with pencil cells in microcytic hypochromic anaemia (Figure 1) | Smear: Cureus 2024;16(10):e71595, CC BY 4.0, via PMC | 8bbea0e2b01af312d0ef2f7661b2b33972fe31ecea8a5630b97b22dd1cb7b062 | after `b-nan-lab`: Small, pale, uneven cells and a pencil cell |
+| paed-b12-film | https://pmc-oa-opendata.s3.amazonaws.com/PMC13508813.1/fnut-13-1898533-g002.webp | Blood film in vitamin B12 deficiency: hypersegmented neutrophil, macrocytes (Figure 2) | Blood film: Front Nutr 2026;13:1898533, CC BY 4.0, via PMC | acc6a3e14d46e1e5a9c31f5e7a1ce8c0a3c19906489ff1d6dee3cda97959f49d | after `b-nan-b12see`: The film that points to B12 or folate |

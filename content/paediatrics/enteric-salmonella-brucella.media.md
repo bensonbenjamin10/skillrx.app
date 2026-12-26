@@ -29,3 +29,12 @@ Reviewer (26 Dec 2026):
 - Corrected: zinc for every well child -> up to 5 years.
 - Added: Widal cut-off 1:160 and carrier treatment lengths (IAP).
 - UNCHECKED: 10 to 14 days for non-typhoidal blood infection (no agreed length; studies used 8 days to 6 weeks); co-trimoxazole max 320 mg trimethoprim a day; meropenem max 1 g a dose; fever settling in 4 to 7 days; Brucella titre 1:160; Brucella relapse mostly in the first 6 months.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-typhoid-perforation-child | https://pmc-oa-opendata.s3.amazonaws.com/PMC12056435.1/cureus-0017-00000081813-i02.jpg | Perforation of the distal ileum in a child with typhoid and ascaris (Figure 2) | Photo: Cureus 2025;17(4):e81813, CC BY 4.0, via PMC | 2ce9d6322f0fd38bdde7b3560f355901f34f7620cedb0b1f383ffc1b01a68097 | after `b-ent-comp`: Why a rigid, painful abdomen in typhoid needs a surgeon at once |
+| paed-brucella-gram | https://pmc-oa-opendata.s3.amazonaws.com/PMC13434850.1/fmed-13-1890270-g002.jpg | Brucella: colonies on blood agar and Gram stain (Figure 2) | Micrograph: Front Med 2026;13:1890270, CC BY 4.0, via PMC | 7aac1fca7e9962d18be2fb513e757078ea3486394a49131449e07c88f28e7d9c | after `b-ent-bructx`: What the laboratory sees, and why to warn them |

@@ -42,3 +42,13 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Trachoma: azithromycin 20 mg/kg, at most 1 g: PMC6352373 (mass treatment programme).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-eyc-vernal | https://pmc-oa-opendata.s3.amazonaws.com/PMC10971875.1/life-14-00361-g001.jpg | Limbal vernal keratoconjunctivitis on slit lamp (Figure 1) | Slit-lamp photograph: Life (Basel) 2024;14(3):361, CC BY 4.0, via PMC | ae82aaeda9f6fb4dc79ffa2f12d1c470f69a777df94a9557f95c99843848a093 | after `b-eyc-conj`: Recognise the limbal form of vernal disease |
+| paed-eyc-dendrite | in library | Slit-lamp photographs with fluorescein of HSV dendritic epithelial defects healing with antiviral therapy (Figure 4) | Slit-lamp photographs: J Clin Med 2026;15(22):8964, CC BY 4.0, via PMC | 02e1942e4b4990c63e345725dd28b4718cada061f123811f39f15afcecdd3fed | after `b-eyc-corn`: Recognise the dendritic ulcer |
+| paed-eyc-cataract | https://pmc-oa-opendata.s3.amazonaws.com/PMC6915918.1/12881_2019_933_Fig2_HTML.jpg | Four forms of congenital cataract in four families (Figure 2) | Slit-lamp photographs: BMC Med Genet 2019;20:196, CC BY 4.0, via PMC | 13b9726746b641c6bc6d8cc9258c0931b9655cf6926e11c30e6c4744f23ba5c6 | after `b-eyc-lens`: Recognise congenital cataract |

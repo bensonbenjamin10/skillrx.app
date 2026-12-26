@@ -37,3 +37,13 @@ Reviewer (26 Dec 2026):
 - Isolation: day 4 of rash (CDC), with the IAP day 5 now named. MMR and chickenpox vaccines, ages and HIV limit agree with imm-schedule-catchup-aefi.
 - Added: waiting times after immunoglobulin of 6, 5 and 8 months (CDC best practice table 3-6); ward isolation days 8 to 21 or 28; rubella, home for 7 days.
 - UNCHECKED: start of the third vitamin A dose at 2 weeks; rubella 7 days, ward isolation from day 8, mumps timing, salicylic acid for 12 weeks, SSPE 7 to 10 years (standard teaching); mpox 3 to 21 days (the IAP text says 10 to 14).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-measles-rash-trunk | https://pmc-oa-opendata.s3.amazonaws.com/PMC13772259.1/12890_2026_4568_Fig3_HTML.webp | Maculopapular rash of measles in an infant (Figure 3) | Photo: BMC Pulm Med 2026;26:566, CC BY 4.0, via PMC | 3c49df0e26013ac25c5de49894dfc00d0321674338815ab6c452f83e817a096d | after `b-mrv-course`: Recognise the measles exanthem |
+| paed-varicella-trunk-child | https://pmc-oa-opendata.s3.amazonaws.com/PMC12995557.1/PAMJ-52-169-g001.jpg | Generalised vesicular rash of chickenpox in a child (Figure 1) | Photo: Pan Afr Med J 2025;52:169, CC BY 4.0, via PMC | ef866740ad06d9f1ef6b292062f5ed57fb7c7161f38d466951715ee04801e05d | after `b-mrv-vzcourse`: Lesions at different stages together mean chickenpox |
+| paed-molluscum-healing | https://pmc-oa-opendata.s3.amazonaws.com/PMC12412773.1/cureus-0017-00000089489-i01.jpg | Molluscum contagiosum: one lesion followed for 52 days (Figure 1) | Photo: Cureus 2025;17(8):e89489, CC BY 4.0, via PMC | 0fa69211fa863012f7c8e0cda2b1bc5b7d9f76fe556d33a8999c69bc90432142 | after `b-mrv-skin`: Recognise molluscum, and its red phase before healing |

@@ -35,3 +35,13 @@ Reviewer (26 Dec 2026):
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Enalapril 20 mg a day in heart failure: Kinderformularium (Dutch paediatric formulary). Digoxin: Perth Children's Hospital monograph starts at 125 microgram twice a day at most, which is 250 microgram a day.
 - Enalapril dose: the Dutch heart failure range is 0.15 to 0.3 mg/kg/day; the note's upper 0.5 is the IAP figure.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-large-vsd-cardiomegaly-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC8926061.1/fped-10-825298-g0003.jpg | Infant with a large VSD: chest X-ray with cardiomegaly; cranial scan (Figure 3) | Scans: Front Pediatr 2022;10:825298, CC BY 4.0, via PMC | 5b755bf7b40cc21ac34f84eee3881bea5228a0f1a6ff6331cd1f7589d582e565 | after `b-chda-lesions`: A big shunt gives a big heart and congested lungs |
+| paed-coarctation-infant-3d-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12303967.1/fped-13-1541643-g003.jpg | 3D CT angiogram: coarctation of the aorta in a 1-month-old (Figure 3) | CT: Front Pediatr 2025;13:1541643, CC BY 4.0, via PMC | 2b039e6a63bf85fdb7a5a49c72a669c5b93bed37175e7444587a5be7f39255af | after `b-chda-ob`: Where the aorta narrows, and why the legs lose their pulse |
+| paed-preterm-pda-echo | https://pmc-oa-opendata.s3.amazonaws.com/PMC13114828.1/children-13-00518-g001.jpg | Echo of a haemodynamically significant PDA in a preterm infant (Figure 1) | Echo: Children 2026;13(4):518, CC BY 4.0, via PMC | ba0d6d92f9f8305b10b7cb89f15b17d30b50ea0d253d926fa7a1768be7fa14c5 | after `b-chda-preterm`: How the duct is measured and its flow is seen |

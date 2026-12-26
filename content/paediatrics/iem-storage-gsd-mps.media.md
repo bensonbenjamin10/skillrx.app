@@ -33,3 +33,14 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Allopurinol in glycogen storage disease: Kinderformularium (Dutch paediatric formulary) gives 10 to 20 mg/kg/day, at most 600 mg, so 300 mg is a cautious limit.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-ist-cherry | https://pmc-oa-opendata.s3.amazonaws.com/PMC12955078.1/gr1.jpg | Cherry-red spots in both eyes of a child with Tay-Sachs disease (Figure 1) | Fundus photographs: Am J Ophthalmol Case Rep 2026;42:102548, CC BY 4.0, via PMC | 8063c95440605f6a78b62d25c352760a4d9b1a2b4f43b17a658b91737ffb0223 | after `b-ist-cherry`: Recognise the cherry-red spot |
+| paed-ist-gaucher | in library | Bone marrow aspirate and biopsy in Gaucher disease: clustered Gaucher cells with wrinkled-paper cytoplasm (Figure 1) | Micrograph: Cureus 2026;18(1):e101435, CC BY 4.0, via PMC | 6a72a7eaa756a3f6e510aced851288bfc22f099e777cc6076cbd98a4afbed78e | after `b-ist-gaucher`: Recognise the Gaucher cell on a marrow film |
+| paed-ist-ald | https://pmc-oa-opendata.s3.amazonaws.com/PMC13862592.1/247_2026_6796_Fig1_HTML.webp | Patterns of white matter change on MRI in X-linked adrenoleukodystrophy (Figure 1) | MRI: Pediatr Radiol 2026;56(13):2900-2919, CC BY 4.0, via PMC | 6f2502a3868a40fb7c1436760d639882b54b1f98ec954ad58b81e7b47de2e91f | after `b-ist-white`: Recognise the MRI pattern of adrenoleukodystrophy |
+| paed-ist-spine | https://pmc-oa-opendata.s3.amazonaws.com/PMC8485863.1/jbsr-105-1-2611-g1.jpg | Gibbus with beaked vertebrae in mucopolysaccharidosis type VI (Figure 1) | Radiograph and MRI: J Belg Soc Radiol 2021;105(1):54, CC BY 4.0, via PMC | 53f49df2de9cabf3925e1ca23ab7dc803e784b3ffa0bd407f2eab83f2efdde72 | after `b-ist-mpst`: Recognise the MPS spine |

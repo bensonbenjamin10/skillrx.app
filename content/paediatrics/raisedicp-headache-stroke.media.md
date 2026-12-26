@@ -33,3 +33,13 @@ Reviewer (26 Dec 2026):
 - Added: `b-rhs-status`, hospital treatment of a prolonged migraine: metoclopramide 0.15 mg/kg max 10 mg, ketorolac 0.5 mg/kg max 30 mg (Canadian Paediatric Society; PMC12283287).
 - UNCHECKED: THOTA Form 10 itself (official copies refused), so "shall increase in children and infants" rests on the MOHAN page. GCS fall of 2 as a trigger.
 - Not used: the IAP traumatic brain injury STG prints 3% saline 1 to 3 mL/kg with "maximum 25 mL", probably a misprint for 250 mL.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-rhs-aura | in library | Airy's 1870 drawings of an expanding migraine fortification spectrum (Figure 1) | Drawing: Vision (Basel) 2021;5(4):54, CC BY 4.0, via PMC | c1f1432878174f8f7f8160694aa5975d43b133d488e1b1a58835ee9426201563 | after `b-rhs-types`: Recognise a migraine aura from a drawing |
+| paed-rhs-moyamoya | https://pmc-oa-opendata.s3.amazonaws.com/PMC8864689.1/rb-55-01-0031-g01.jpg | Moyamoya disease on MR angiography, vessel wall MRI and catheter angiography (Figure 1) | MRI and angiography: Radiol Bras 2022;55(1):31-37, CC BY 4.0, via PMC | 9880947b2ab1cdb2b95003b7470745d9aa1c0cdfe4af4ba5935d48ced7eb3393 | after `b-rhs-cause`: Recognise the puff of smoke |
+| paed-rhs-fca | https://pmc-oa-opendata.s3.amazonaws.com/PMC11586082.1/cureus-0016-00000072390-i03.jpg | MR angiogram of a narrowed middle cerebral artery after chickenpox (Figure 3) | MR angiography: Cureus 2024;16(10):e72390, CC BY 4.0, via PMC | 42f91db96f10fe39dc20f8e04efaffa50d70a3833d926ada7a5046c63292f168 | after `b-rhs-vasc`: Recognise arteriopathy after chickenpox |

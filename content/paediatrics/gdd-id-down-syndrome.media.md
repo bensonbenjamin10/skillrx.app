@@ -32,3 +32,13 @@ Reviewer (26 Dec 2026):
 - Corrected: a premutation mother's risk was given for sons only. Now any child.
 - Added: care of every child with delay (Indian Pediatr 2022;59:401, sections 5 to 7), screening in pregnancy (Indian Pediatr 2023;60:298, table I).
 - UNCHECKED (standard teaching): 1 in 800 births, large shunt repair by about 6 months (IAP says only "no delay"), adult outlook by grade, dementia from the 40s, features of the other chromosome conditions, stopping protein for 24 hours in a metabolic attack, Niramaya details.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-karyotype-trisomy21 | in library | Postnatal karyotype showing trisomy 21 (Figure 2) | Karyotype: F S Rep 2026;7(5):425-429, CC BY 4.0, via PMC | 80091fa7d92b6730136dcb5c8accedbad93f405931d1db048df6622d18883b06 | after `b-gdd-recur`: Read the karyotype, since it sets the recurrence risk |
+| paed-tam-smear | https://pmc-oa-opendata.s3.amazonaws.com/PMC10407260.1/gr1.jpg | Blood film and flow cytometry of transient abnormal myelopoiesis in Down syndrome (Figure 1) | Micrograph: Leuk Res Rep 2023;20:100381, CC BY 4.0, via PMC | b8fa75b2358c031e086580c081c79fafa88f1c20fd873ce7c923610754af8673 | after `b-gdd-tam`: What the newborn film in Down syndrome is looking for |
+| paed-down-neck-slip | https://pmc-oa-opendata.s3.amazonaws.com/PMC11420997.1/cureus-0016-00000067713-i01.jpg | Lateral neck X-ray: atlanto-occipital subluxation in a girl with Down syndrome (Figure 1) | Radiograph: Cureus 2024;16(8):e67713, CC BY 4.0, via PMC | 9dd01fbaf3faa77d4d01a56b3fc9d8ff63f9a98fabff8e4e7440df0175919e6f | after `b-gdd-neck`: Look at both upper neck joints on the film |

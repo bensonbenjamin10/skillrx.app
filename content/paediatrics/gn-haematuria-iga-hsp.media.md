@@ -28,3 +28,14 @@ Reviewer (26 Dec 2026):
 - Added: `b-gnh-tissue`, what the biopsy shows (humps, double contours, lupus, linear IgG, membranous, basket weave). Standard teaching.
 - Confirmed: IAP 2022 acute glomerulonephritis and HSP texts for every biopsy, C3, latent period and steroid line; IgA nephropathy protein thresholds, prednisolone max 60 mg, methylprednisolone 500 mg/m2 max 1 g (PMC11666671). Nephritis in 40 to 50% of children with IgA vasculitis (Europe PMC review). Calcium:creatinine 0.2 (PMC13570696). Skin latent period 3 to 6 weeks in a Europe PMC review, so "2 to 4 (up to 6)" covers both. Furosemide, amlodipine, labetalol, enalapril and calcium gluconate agree with htn-child and fluid-maintenance-electrolytes.
 - UNCHECKED: methylprednisolone 500 mg/m2 for rapidly progressive nephritis other than IgA disease (IAP gives no dose; 10 to 30 mg/kg, max 1 g, is the usual alternative). Alport: gene test before biopsy, X-linked commonest severe form. Ibuprofen 10 mg/kg, max 400 mg. G6PD retest after some weeks. All are standard teaching.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-urine-red-cell-shape | https://pmc-oa-opendata.s3.amazonaws.com/PMC9580432.1/467_2022_5746_Fig2_HTML.jpg | Urine microscopy: acanthocytes, and isomorphic red cells with leucocytes (Fig. 2) | Micrograph: Pediatr Nephrol 2022;38(8):2549-62, CC BY 4.0, via PMC | 45247a5b672380eca30cb52db1b80555195df638322bfffe22716b27b4348634 | after `b-gnh-site`: Glomerular or not, down the microscope |
+| paed-haematuria-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC9580432.1/467_2022_5746_Fig3_HTML.jpg | Ultrasound findings in childhood haematuria (Fig. 3) | Ultrasound: Pediatr Nephrol 2022;38(8):2549-62, CC BY 4.0, via PMC | 6c8388677995d568a42b4deb804234720dc77243870d2edbde4befd5b522abc7 | after `b-gnh-below`: Structural causes on one page |
+| paed-iga-nephropathy-biopsy | https://pmc-oa-opendata.s3.amazonaws.com/PMC12450911.1/fmed-12-1567332-g002.jpg | Kidney biopsy of a child with IgA nephropathy (Figure 2) | Biopsy: Front Med 2025;12:1567332, CC BY 4.0, via PMC | 9f71668bad308e166be1fbd318b67a1bb97a9b8bb9c0ddd6f02e47e195deaf09 | after `b-gnh-igan`: The finding that proves IgA nephropathy |
+| paed-iga-vasculitis-legs | in library | Palpable purpura on the legs of a child with IgA vasculitis (Figure 1) | Photograph: Cureus 2026;18(10):e118640, CC BY 4.0, via PMC | 188043638004af80b7ce50aeaf0a51597d7a7f56dec50399033ce0ae95dbe6df | after `b-gnh-hspdx`: The rash that makes the diagnosis |

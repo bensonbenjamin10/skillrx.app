@@ -34,3 +34,13 @@ UNCHECKED (standard teaching, not opened):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Glucagon in the newborn at most 1 mg: Royal Hospital for Women, Sydney (November 2025), which gives 200 microgram/kg. The 300 microgram/kg in the note is above that figure; the limit is the same.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-hypoglycaemia-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC13268704.2/247_2026_6626_Fig24_HTML.webp | Brain injury from low glucose in a newborn, diffusion MRI (Figure 24) | MRI: Pediatr Radiol 2026;56(10):2120-44, CC BY 4.0, via PMC | 0d3fd61c72a220df3dc23f9bdc636d575423eb3ae2426f1d6112c0acf01e41fa | after `b-nme-refr`: Where low glucose injures the brain, and why vision needs follow-up |
+| paed-idm-septal-hypertrophy | https://pmc-oa-opendata.s3.amazonaws.com/PMC12316595.1/41372_2025_2317_Fig2_HTML.jpg | Septal hypertrophy with outflow obstruction in the baby of a diabetic mother (Figure 2) | X-ray and echo: J Perinatol 2025;45(7):888-99, CC BY 4.0, via PMC | 53635a690bfc7146a3708563c3eac984ab9d6d365f85051d322f6f39c04b3e58 | after `b-nme-prob`: The thick septum and the outflow block it can cause |
+| paed-caudal-regression-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC7694368.1/children-07-00211-g002.jpg | Absent sacrum in caudal regression syndrome, newborn films (Figure 2) | X-ray: Children (Basel) 2020;7(11):211, CC BY 4.0, via PMC | f54589fb408d1280f2829ca85aeeb9867764702e6c2fcef86bbdcb9e0300f7a5 | after `b-nme-malf`: Recognise an absent sacrum on a newborn film |

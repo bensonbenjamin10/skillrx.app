@@ -32,3 +32,13 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Promethazine 0.5 mg/kg, at most 25 mg a dose, from 2 years: Kinderformularium (Dutch paediatric formulary) (as a sedative or antihistamine; no child dose is printed for dystonia).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-ncm-nf1 | https://pmc-oa-opendata.s3.amazonaws.com/PMC13577860.1/gr1.webp | Cafe-au-lait macules, Lisch nodules and plexiform neurofibroma in NF1 (Figure 1) | Photographs: Radiol Case Rep 2026;21(12):5933-5937, CC BY 4.0, via PMC | cf7ae2ad4d53b114b03a6c7ff86e42cdc867da45b40858e1596e2c29cd5948c0 | after `b-ncm-main`: Recognise NF1 on brown skin |
+| paed-ncm-hyps | https://pmc-oa-opendata.s3.amazonaws.com/PMC12821474.1/cureus-0017-00000099822-i01.jpg | EEG showing hypsarrhythmia in an infant with Aicardi syndrome (Figure 1) | EEG: Cureus 2025;17(12):e99822, CC BY 4.0, via PMC | 4f6c8dd7e70cbb61c0302c93dfea7bd15e7e4aba35cf5eb2e4cd8f0e4793db34 | after `b-ncm-spasm`: Recognise hypsarrhythmia |
+| paed-ncm-mogad | https://pmc-oa-opendata.s3.amazonaws.com/PMC11893387.1/fimmu-16-1551379-g002.jpg | MRI of relapsing MOG antibody disease with ADEM and optic neuritis (Figure 2) | MRI: Front Immunol 2025;16:1551379, CC BY 4.0, via PMC | e8cc6cff973afb39cbd87482f558644f9eaf94aef3a6b09dd9a80e8cd4464ca9 | after `b-ncm-four`: Recognise ADEM and MOGAD on MRI |

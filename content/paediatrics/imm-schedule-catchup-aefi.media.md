@@ -45,3 +45,12 @@ UNCHECKED (standard teaching, source not opened):
 - Td, Td and booster from 7 years; 2 weeks before splenectomy.
 
 Settled after the review (26 Dec 2026), so no longer UNCHECKED: HBIG 0.5 mL within 12 hours of birth (KASL guideline, PMC13430407); live vaccines 4 weeks after high-dose steroid stops (PMC13150914, PMC13407813).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-bcg-lymphadenitis | https://pmc-oa-opendata.s3.amazonaws.com/PMC11056047.1/12981_2024_614_Fig1_HTML.jpg | BCG lymphadenitis of the right armpit in an infant with HIV (Figure 1) | Photograph: AIDS Res Ther 2024;21(1):25, CC BY 4.0, via PMC | 4303181429964862b7293af0d384bd1fad5462bcb10e6d3a189f76eeb8ba35d5 | after `b-imm-nodecase`: What a complicated BCG node looks like, against the harmless small one |
+| paed-vaccine-storage-limits | https://pmc-oa-opendata.s3.amazonaws.com/PMC13084896.1/bmjmed-5-1-g002.jpg | Storage limits of unopened vaccine vials in fridge and freezer (Figure 2) | Diagram: BMJ Med 2026;5(1):e001835, CC BY 4.0, via PMC | 1f41a87a7884ae215dad3dc011fc42c385284e100da8d742d1bd9aca4cfac37f | after `b-imm-store`: Which vaccines may be frozen and which live only in the refrigerator |

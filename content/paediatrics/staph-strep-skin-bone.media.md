@@ -30,3 +30,13 @@ Reviewer (26 Dec 2026):
 - Corrected: glomerulonephritis after skin infection "3 to 6 weeks" to "mostly 2 to 4 weeks (IAP), at times up to 6" (CDC says up to 3). Toxic shock "cloxacillin or vancomycin" to both together until cultures return, as MRSA is common.
 - Added: pyomyositis treatment, staph food poisoning (CDC), ampicillin with gentamicin until group B strep is proved, no co-trimoxazole under 2 months.
 - UNCHECKED: ampicillin 50 mg/kg 6-hourly for Enterococcus outside the heart; S. aureus in blood at least 2 weeks from the first clean culture; pyomyositis 2 to 3 weeks (IDSA 2014, recalled). The IDSA skin guideline is the 2014 edition.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-d-test-mrsa | https://pmc-oa-opendata.s3.amazonaws.com/PMC7787115.1/fsoa-07-361-g1.jpg | Positive D-test: inducible clindamycin resistance in MRSA (Figure 1) | Culture plate: Future Sci OA 2020;7(1):FSO361, CC BY 4.0, via PMC | b69972839aced65fd09c49ca6b2bbe07041f93f87896049a69a5c1d9c9d6555e | after `b-stp-skinrx`: Why erythromycin resistance matters before using clindamycin |
+| paed-septic-hip-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC13788005.1/cureus-0018-00000118338-i01.webp | Hip ultrasound: joint effusion in presumed Kingella septic arthritis (Figure 1) | Ultrasound: Cureus 2026;18(10):e118338, CC BY 4.0, via PMC | 53866b7daafe63fdc3b894c29ec128f8fd219b76c63a684356643a2d1060fa53 | after `b-stp-kocher`: What a hip effusion looks like, and what it cannot tell you |
+| paed-infant-humerus-osteomyelitis | https://pmc-oa-opendata.s3.amazonaws.com/PMC13135002.1/247_2026_6564_Fig6_HTML.jpg | Osteomyelitis and septic arthritis of the shoulder at 1 month, X-ray and MRI (Figure 6) | X-ray and MRI: Pediatr Radiol 2026;56(5):1018-1032, CC BY 4.0, via PMC | f3aa8949621ba288c19d200a96ead66c468dfdecffe5adbabffb538dfe73057f | after `b-stp-nbcase`: The baby who does not move an arm |

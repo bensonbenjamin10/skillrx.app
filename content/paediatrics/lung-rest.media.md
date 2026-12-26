@@ -27,3 +27,13 @@ Reviewer (26 Dec 2026):
 - Added: the 10 mL/kg/day step (PMC13824066) is not universal; the 2022 consensus rests the gut above 20 mL/kg/day after 2 to 7 days of feed change. Rows for sirolimus and trametinib (PMC13415930, PMC13605849) and achondroplasia.
 - Confirmed: octreotide 1 to 4 mcg/kg/h, bowel rest 7 to 14 days, intervention after 2 to 4 weeks (PMC13824066); up to 10 mcg/kg/h (UNC protocol). Milky when spun, pus clears (PMC12284682). Early-onset scoliosis, deaths and cor pulmonale (PMC12842268).
 - UNCHECKED: spirometry from 5 to 6 years; no live vaccine while lymphocytes are low; achondroplasia sleep study and MRI (plain teaching); UDID certificate for a lasting chest deformity.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-noonan-lymphatics | https://pmc-oa-opendata.s3.amazonaws.com/PMC9249771.1/41598_2022_13806_Fig1_HTML.jpg | MR lymphangiography, Noonan syndrome with chylothorax (Figure 1) | MRI: Sci Rep 2022;12:11164, CC BY 4.0, via PMC | 9d800461eb7588b1c7bf942646525d8eb353aed53fcc962eace8986f769b5d64 | after `b-lngr-cause`: Explains faulty lymph vessels in the newborn row |
+| paed-chylothorax-newborn | https://pmc-oa-opendata.s3.amazonaws.com/PMC13703455.1/children-13-01422-g001.webp | Left chylothorax in a newborn after surgery, X-ray and ultrasound (Figure 1) | X-ray and ultrasound: Children (Basel) 2026;13(10):1422, CC BY 4.0, via PMC | fae513903c8626d7d79e8217f219edda7070cac1fadd77ca1ad883cb617ee7e7 | after `b-lngr-side`: X-ray and ultrasound of the main topic |
+| paed-jeune-chest | https://pmc-oa-opendata.s3.amazonaws.com/PMC13276319.1/gr2.jpg | Newborn chest X-ray in Jeune syndrome (Figure 2) | X-ray: Radiol Case Rep 2026;21(9):3819-3822, CC BY 4.0, via PMC | 1b5b0340f8f48bff61f07a1808dacd686d62e2f46fe5dd4a863412f4e55183c7 | after `b-lngr-types`: Rare shape best learnt by sight |

@@ -30,3 +30,13 @@ Reviewer (26 Dec 2026):
 - Confirmed: furosemide 0.1 to 0.5 mg/kg (WHO 2012, in the medicine note); caesarean birth does not prevent newborn chikungunya (PMC12998554).
 - Added: severe dengue definition (IAP STG 2022) and the old haemorrhagic fever grades; doses of 3% saline and mannitol, same as men-encephalitis-acute; paracetamol 1 g maximum on the card.
 - UNCHECKED: paracetamol at most 1 g a dose; furosemide at most 20 mg; newborn chikungunya onset on days 3 to 7 and breastfeeding; children's joint pain settling in 1 to 3 weeks; mannitol upper figure 0.5 g/kg; yellow fever vaccine from 9 months; Ebola 21 days (all standard teaching).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-dengue-leak-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC10537978.1/40249_2023_1141_Fig4_HTML.jpg | Bedside ultrasound: signs of plasma leakage in suspected dengue (Figure 4) | Ultrasound: Infect Dis Poverty 2023;12:90, CC BY 4.0, via PMC | 2d0d17aa49361f843bf855e74fb02e75e639ea85856b3e5a737606c97de39559 | after `b-dcj-leak`: See the leak that the haematocrit suggests |
+| paed-dengue-recovery-rash | in library | Dengue convalescent rash, white islands in a sea of red, on the hand and legs (Figure 1) | Photo: IDCases 2024;38:e02072, CC BY 4.0, via PMC | 885576a6bdf33f3c15eef4ea2669bdda260877a1fbdb4863cc13b85687fe4809 | after `b-dcj-phase`: Recognise the rash of the recovery phase |
+| paed-je-thalamus-mri | in library | MRI in Japanese encephalitis, bilateral thalamic T2 hyperintensity and restricted diffusion (Figure 4) | MRI: Pract Neurol 2026;26(5):e004299, CC BY 4.0, via PMC | 6415fc8eb25a6dc7a4b8c063f75fd108003170054fb3f8efbc1b619213cab647 | after `b-dcj-jewhat`: Thalamic change on MRI points to JE |

@@ -33,3 +33,13 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Prednisolone 1 mg/kg/day in anti-factor H disease: Indian guideline (Indian Pediatr 2020;57:744), which prints no limit in mg. 60 mg stays an adult limit.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-hyperkalaemia-ecg | https://pmc-oa-opendata.s3.amazonaws.com/PMC11439484.1/cureus-0016-00000068246-i02.jpg | ECG with peaked T waves at a potassium of 7.3 mmol/L (Figure 2) | ECG: Cureus 2024;16(8):e68246, CC BY 4.0, via PMC | f92450a7a51f1b0ba5a8c050264c54ae7a87c71d2ea8928a36e200c0076faad8 | after `b-akc-k`: The ECG that starts treatment |
+| paed-schistocytes | in library | Peripheral blood smear showing schistocytes, including helmet cells (Figure 1) | Smear: Cureus 2026;18(8):e115520, CC BY 4.0, via PMC | da6846d040e461cfaf30a1c12d99d98b487e0fa786824e6a4ecbf456710f03a7 | after `b-akc-husdef`: Broken red cells on the film |
+| paed-hus-kidney-biopsy | https://pmc-oa-opendata.s3.amazonaws.com/PMC11180531.1/cureus-0016-00000060502-i02.jpg | Kidney biopsy: thrombotic microangiopathy in a child with atypical HUS (Figure 2) | Biopsy: Cureus 2024;16(5):e60502, CC BY 4.0, via PMC | d371624a598a48ce52888fe61839b0a4612cfb49cf64c473acc05a18f7694e76 | after `b-akc-hustype`: Clot in the small vessels, the cause of the kidney failure |

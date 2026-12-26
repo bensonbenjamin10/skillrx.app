@@ -33,3 +33,14 @@ Reviewer (26 Dec 2026):
 - Corrected: prednisolone course now has the half-dose step of 2 to 3 weeks (IAP flowchart); treatment table caption no longer gives IAP as source for valproate and naproxen, which it does not list.
 - Added: gentamicin and ceftriaxone doses for enterococcus, first cover when the germ is unknown, transplant valve disease in the dental list, echo criteria for silent carditis (mitral figures: PMC13122888).
 - UNCHECKED: aspirin at most 4 g a day; furosemide at most 40 mg a dose; echo figures for the aortic leak (Jones 2015, standard teaching); first cover of cloxacillin with ceftriaxone (standard practice, follows adult ESC advice); penicillin within 9 days; balloon valvotomy conditions; review at 12 months.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-rheumatic-nodules-hand | https://pmc-oa-opendata.s3.amazonaws.com/PMC10151002.1/cureus-0015-00000036967-i02.jpg | Subcutaneous nodules over finger joints in acute rheumatic fever (Figure 2) | Photo: Cureus 2023;15(3):e36967, CC BY 3.0, via PMC | af81ec3d9a8bf173ad26df6051a3ae4f3938f1e787c934d5bfe997fcb61c5620 | after `b-rhd-major`: Nodules are easy to miss: feel for them |
+| paed-rheumatic-mitral-jet-echo | in library | Mitral regurgitation jet on colour Doppler in early-onset rheumatic carditis (Figure 3) | Echo: Cureus 2026;18(2):e102784, CC BY 4.0, via PMC | 3221789fb58f452381daac8b15963c9caeb6d38ec4ca3e05c22c3cd2e8ea8f75 | after `b-rhd-echo`: What a pathological mitral jet looks like |
+| paed-janeway-lesion-adolescent | https://pmc-oa-opendata.s3.amazonaws.com/PMC9181776.1/jcm-11-03217-g001.jpg | Janeway lesion on the finger of a 15-year-old with endocarditis (Figure 1) | Photo: J Clin Med 2022;11(11):3217, CC BY 4.0, via PMC | 3a6b0b7acd1a439cbd07b07eb556794a4d96cc6283f18e3140d48b33a9307bb4 | after `b-rhd-iesigns`: Look at the hands of a child with long fever |
+| paed-aortic-vegetation-child-echo | https://pmc-oa-opendata.s3.amazonaws.com/PMC9181776.1/jcm-11-03217-g004.jpg | Echo: aortic valve vegetation in a 13-year-old with a bicuspid valve (Figure 4) | Echo: J Clin Med 2022;11(11):3217, CC BY 4.0, via PMC | 9c992dae31d838b0f38915fc4c7ebcf0bfd92bff78cf24e3d3249ee95afad8c1 | after `b-rhd-duke`: The vegetation is a major imaging criterion |

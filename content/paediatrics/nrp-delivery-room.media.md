@@ -44,3 +44,13 @@ UNCHECKED (plain standard teaching, no source opened):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Blades 00, 0 and 1, tubes 2.5, 3.0 and 3.5 mm, suction 100 mmHg: Royal Hospital for Women, Sydney. Pressure rarely above 40 cm H2O: Resuscitation Council UK 2025. Mask sizes stay standard teaching.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-mrsopa-steps | https://pmc-oa-opendata.s3.amazonaws.com/PMC13022702.1/gr1.jpg | MR SOPA: six steps to correct mask ventilation (Figure 1) | Diagram: Resusc Plus 2026;29:101288, CC BY 4.0, via PMC | 7ccda3b29fb3d56f4113467fd36e83b51a18e4f25d0f9dd23c964b4c8080168c | after `b-nrp-sopa`: Hand and head position for each letter of MR SOPA |
+| paed-umbilical-vein-route | https://pmc-oa-opendata.s3.amazonaws.com/PMC8841780.1/fped-09-774705-g0001.jpg | Correct position of an umbilical venous catheter (Figure 1) | Diagram: Front Pediatr 2022;9:774705, CC BY 4.0, via PMC | d258ce1569fce7bcfa06fbfdd0609cde470d8652edf2c23d703e4434ce5cd745 | after `b-nrp-steps`: Anatomy of the umbilical vein route; emergency depth (2 to 4 cm, until blood flows) should be stated in the note text |
+| paed-hie-diffusion-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC8947468.1/diagnostics-12-00645-g001.jpg | Diffusion MRI in severe hypoxic-ischaemic encephalopathy, day 5 (Figure 1) | MRI: Diagnostics (Basel) 2022;12(3):645, CC BY 4.0, via PMC | 997e8b3653bf28a1af434005f1b8d952707e6365a6ac41b1f82973c7180a5e46 | after `b-nrp-sarnat`: Where a severe lack of oxygen injures the term brain, and which sequence shows it |

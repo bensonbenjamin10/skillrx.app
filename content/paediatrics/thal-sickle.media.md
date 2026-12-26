@@ -35,3 +35,14 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Paracetamol 1 g and ibuprofen 400 mg a dose: Kinderformularium (Dutch paediatric formulary). Corrected: morphine IV. Old: first dose up to 10 mg in a large adolescent, repeated every 15 to 30 minutes with no repeat dose given. New: 0.1 mg/kg, at most 5 mg, then 0.025 to 0.05 mg/kg (1 to 2 mg from 40 kg) every 15 minutes, at most 5 doses in 60 minutes. Perth Children's Hospital monograph: IV loading dose 50 to 100 microgram/kg, 2.5 to 5 mg, and IV bolus doses.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-thalassaemia-skull-hand | https://pmc-oa-opendata.s3.amazonaws.com/PMC10230447.1/cureus-0015-00000038372-i04.jpg | Skull and hand X-rays of a 5-year-old boy with beta-thalassaemia (Figure 4) | X-ray: Cureus 2023;15(5):e38372, CC BY 4.0, via PMC | a89d79e6a5518baf388df89be7b0c86140377e0d4a05ba49c992fe67edeca61a | after `b-ths-face`: The bones of too little transfusion |
+| paed-sickle-film | in library | Peripheral blood smear with sickled red cells in sickle cell disease (Figure 1) | Smear: Cureus 2026;18(6):e110547, CC BY 4.0, via PMC | 469e599c36b991e55f775abfbf73d1bf9c992a66883b57d89d1e4a32a0c99a02 | after `b-ths-types`: Sickled cells on the film |
+| paed-sickle-h-vertebrae | https://pmc-oa-opendata.s3.amazonaws.com/PMC13605530.1/children-13-01143-g003.webp | H-shaped vertebrae in a 14-year-old with sickle cell disease (Figure 3) | X-ray: Children (Basel) 2026;13(9):1143, CC BY 4.0, via PMC | af81f0fd5741d735e795de8ffce45524e4f3e61efcb7d26eb5d90e2e71bd982e | after `b-ths-late`: Bone infarction in the spine |
+| paed-silent-infarct-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC11455693.1/11910_2024_1372_Fig2_HTML.jpg | FLAIR MRI: silent cerebral infarct in sickle cell anaemia (Fig. 2) | MRI: Curr Neurol Neurosci Rep 2024;24(11):537-46, CC BY 4.0, via PMC | 4c15382f8707b602eb331b92a4d8408d7203d19ab8b41f59a5e29d7b501170ca | after `b-ths-late`: Stroke without weakness |

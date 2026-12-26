@@ -36,3 +36,14 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Co-amoxiclav 875 mg twice a day and azithromycin 500 mg: Perth Children's Hospital monograph.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-clubbing-child-hand | in library | Clubbing of the fingers (Figure 1) | Photo: JPGN Rep 2022;3(3):e234, CC BY 4.0, via PMC | e7e4cac5485552fb443af0b5e2f19170888b98e05769a20f9af7776b4fb7314b | after `b-cfb-pointers`: Clubbing in a child with a wet cough is a red flag |
+| paed-cf-bronchiectasis-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13088845.1/13023_2026_4290_Fig2_HTML.jpg | Chest CT of two children with cystic fibrosis: bronchiectasis (Fig. 2) | CT: Orphanet J Rare Dis 2026;21(1):156, CC BY 4.0, via PMC | 71359d7269d09f8a6d3a0da856f309a9e400cd792aff76a064de47af0f94724e | after `b-cfb-be`: What wide, thick-walled bronchi look like |
+| paed-kartagener-dextrocardia-xray | in library | Chest radiograph showing dextrocardia in Kartagener syndrome (Figure 1) | X-ray: Cureus 2025;17(8):e89960, CC BY 4.0, via PMC | c869eff262703dca4763dbbc29415fd0473d385e6bab196c9ade42dd463d45c4 | after `b-cfb-pcd`: Check the side marker, then the heart |
+| paed-pcd-cilia-electron-microscopy | https://pmc-oa-opendata.s3.amazonaws.com/PMC12984594.1/diagnostics-16-00704-g001.jpg | Electron microscopy of cilia: four defects of primary ciliary dyskinesia (Figure 1) | Electron micrograph: Diagnostics 2026;16(5):704, CC BY 4.0, via PMC | 3dc20a1dff95516809ad5b0575e3f03b4e226fd36e3073a7745b5d80f0a0095d | after `b-cfb-pcdtest`: See the arms and the central pair that PCD lacks |

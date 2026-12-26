@@ -47,3 +47,14 @@ Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 
 Morphine dose lowered, 26 Dec 2026, on Benson's yes (over 1 year, same as the Anaesthesiology note):
 - IV morphine over 1 year of age. Old: 0.05 to 0.1 mg/kg, at most 5 mg. New: 25 to 50 microgram/kg, at most 2 mg a dose, every 15 minutes if needed, at most 5 doses in an hour. Perth Children's Hospital monograph: 25 to 50 microgram/kg, 1 to 2 mg above 40 kg, at most 5 doses in 60 minutes. Royal Children's Hospital Melbourne: 2 mg at most, as recorded in the Anaesthesiology note. This replaces any older morphine line above.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-buckle-greenstick-wrist | https://pmc-oa-opendata.s3.amazonaws.com/PMC11666698.1/68_2023_2391_Fig1_HTML.jpg | Greenstick and torus (buckle) fractures of the distal radius in children (Fig. 1) | Radiographs: Eur J Trauma Emerg Surg 2024;50(6):2663-71, CC BY 4.0, via PMC | 8fd63cdb60d91d8b2cf6da6d1e6825068688b248d0a250d38cfeaf0e40ea6fb0 | after `b-ofs-types`: The two soft-bone breaks side by side |
+| paed-salter-harris-iv-ulna | https://pmc-oa-opendata.s3.amazonaws.com/PMC13198920.1/cureus-0018-00000107637-i01.jpg | Salter-Harris IV fracture of the distal ulna in a 14-year-old (Figure 1) | Radiographs: Cureus 2026;18(4):e107637, CC BY 4.0, via PMC | 55887ec4244c545590929c02b3a47bfa3720c036f5a405c899b0cf140af369cc | after `b-ofs-sh`: A growth plate break in the bone that is easy to skip |
+| paed-supracondylar-gartland-3 | https://pmc-oa-opendata.s3.amazonaws.com/PMC13318381.1/cureus-0018-00000109999-i01.jpg | Displaced supracondylar fracture of the humerus, Gartland III, in a 4-year-old (Figure 1) | Radiographs: Cureus 2026;18(5):e109999, CC BY 4.0, via PMC | 05ba53800bebcb47974fabbecdc30608d89dd13dc7e7b5407a89e6e6f98d135c | after `b-ofs-upper`: Why the pulse and three nerves come before the film |
+| paed-elbow-fat-pads | https://pmc-oa-opendata.s3.amazonaws.com/PMC11947353.1/13244_2025_1948_Fig2_HTML.jpg | Raised front and back fat pads at the elbow of a 3-year-old after a fall (Fig. 2) | Radiograph: Insights Imaging 2025;16:73, CC BY 4.0, via PMC | 660cdbe8ace23091b799dc55f8ccf64406a27ff046b3fcb3f3079b6640665bd6 | after `b-ofs-steps`: The clue when no fracture line is seen |

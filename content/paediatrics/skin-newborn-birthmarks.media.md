@@ -42,3 +42,14 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - PHACE: lowest dose that works, 3 times a day: PMC6990697. No starting figure is stated. Tacrolimus 0.03% from 2 years: US label 2026.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-dermal-melanocytosis-back | https://pmc-oa-opendata.s3.amazonaws.com/PMC12532667.1/414_2025_3582_Fig1_HTML.jpg | Dermal melanocytosis on the back of a 2-year-old with dark skin (Fig. 1) | Photo: Int J Legal Med 2025;139(6):3103-5, CC BY 4.0, via PMC | 924465c5eb1142b5a264804dbfe2580c065f7881e2023d2ca5c48afa273a68de | after `b-skb-bruise`: Tells a harmless blue patch from a bruise in dark skin |
+| paed-eb-newborn-foot | https://pmc-oa-opendata.s3.amazonaws.com/PMC10686001.1/omad124f1.jpg | Epidermolysis bullosa in a neonate: ruptured blister on the foot and ankle (Figure 1) | Photo: Oxf Med Case Reports 2023;2023(11):omad124, CC BY 4.0, via PMC | de4b49e937a99e617bd68ef80838b9b243e5bdc176a49f391ffc3290f4b562f7 | after `b-skb-eb`: Shows what fragile skin looks like at the pressure points |
+| paed-faun-tail-tuft | https://pmc-oa-opendata.s3.amazonaws.com/PMC10657727.1/cureus-0015-00000047396-i01.jpg | Faun tail: a tuft of hair over the lower spine in closed spinal dysraphism (Figure 1) | Photo: Cureus 2023;15(10):e47396, CC BY 3.0, via PMC | f54a5568831329b2f97a3a604494cae2ba04c8f57404abf507d954ae8dccd289 | after `b-skb-miss`: A midline skin mark that means scan the spine |
+| paed-haemangioma-propranolol | https://pmc-oa-opendata.s3.amazonaws.com/PMC12757338.1/fphar-16-1706048-g003.jpg | Infantile haemangioma of the forearm before and during propranolol (Figure 3) | Photos: Front Pharmacol 2025;16:1706048, CC BY 4.0, via PMC | 081dee8d5d4a20da0f5486b833ee8ede266f11779a774c86a16bcced43d31af5 | after `b-skb-prop`: Shows a superficial haemangioma and the response to expect |

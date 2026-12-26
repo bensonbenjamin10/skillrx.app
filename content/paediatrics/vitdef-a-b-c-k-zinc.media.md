@@ -43,3 +43,14 @@ Reviewer (26 Dec 2026):
 - Confirmed: riboflavin 5 to 10 mg a day sits in the MSD Manual range of 5 to 30 mg a day (not a child-specific figure).
 - Confirmed: thiamine 25 mg IV, 25 mg IM once or twice a day, 10 mg by mouth (MSF); folic acid by age, B12 doses, B12 first (IAP STG 2022); vitamin E 50 to 400 IU (IAP STG 2022); fluoride 1.5 mg/L (PMC13793537). 1 + 8 x 2 = 17 lakh IU.
 - UNCHECKED (plain teaching): syrup strength 1 lakh IU per mL; surgery for biliary atresia before 60 days (matches `njaun-jaundice-exchange`); pain relief from vitamin C in 1 to 3 days; plasma 10 to 15 mL/kg has no guideline opened in this review.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-bitot-spot | in library | Bitot spot on the bulbar conjunctiva in vitamin A deficiency (Figure 1) | Photo: Cureus 2023;15(8):e42961, CC BY 4.0, via PMC | c237f56a390b9fd10b0825580a4741ee3045c6d2373a5db2e01f54a933ac729e | after `b-vd-xero`: The sign that sends a child for vitamin A today |
+| paed-keratomalacia | https://pmc-oa-opendata.s3.amazonaws.com/PMC10734353.1/cureus-0015-00000049172-i02.jpg | Keratomalacia with a perforated cornea in a boy of 7 with vitamin A deficiency (Figure 2) | Photo: Cureus 2023;15(11):e49172, CC BY 4.0, via PMC | 504b86ed4064763c2029f8c6d12a1b7969327a6e6a2a88206ba9913d8d551376 | after `b-vd-eye`: What a missed dry eye becomes |
+| paed-scurvy-knee | https://pmc-oa-opendata.s3.amazonaws.com/PMC2952912.1/IJPED2010-717518.001.jpg | Knee X-ray in childhood scurvy: white line of Frankel and Pelkan spurs (Figure 1) | Radiograph: Int J Pediatr 2010;2010:717518, CC BY 3.0, via PMC | c8aa1781268eaec0eb2c48b60b6ee5916f7c8892416b65aa79ae444d26d8acc0 | after `b-vd-c`: The knee film that makes the diagnosis |
+| paed-acrodermatitis-legs | https://pmc-oa-opendata.s3.amazonaws.com/PMC11545764.1/cureus-0016-00000071134-i01.jpg | Acrodermatitis enteropathica: scaly plaques on the legs of a 2-year-old (Figure 1) | Photo: Cureus 2024;16(10):e71134, CC BY 4.0, via PMC | b6defb092ac8176445350e4e0390c4a0af850b9fa1b6bbd7918a790c429f51a1 | after `b-vd-ae`: A rash after weaning that is mistaken for ringworm or psoriasis |

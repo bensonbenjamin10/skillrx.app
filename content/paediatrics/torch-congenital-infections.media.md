@@ -30,3 +30,14 @@ Reviewer (26 Dec 2026):
 UNCHECKED (standard teaching, not opened):
 - Folinic acid for 1 week after the end; 6-week watch after recurrent maternal herpes; rubella isolation of 7 days; chikungunya watch of 7 days; rare rubella harm after 18 weeks; NACO text itself.
 - IAP prints benzylpenicillin every 12 hours for the whole 10 to 14 days; NACO and CDC change to every 8 hours after day 7. The note follows NACO.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-ccmv-ct-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC12534527.1/cureus-0017-00000092581-i04.jpg | Congenital CMV: CT and MRI of the brain at 51 days (Figure 4) | CT and MRI: Cureus 2025;17(9):e92581, CC BY 4.0, via PMC | 85ff7845fd51c3d4553a7a46200640ef72a2586928dc48a24049dcdd0424a036 | after `b-tor-cmv`: CMV calcium hugs the ventricles |
+| paed-rubella-cataract | https://pmc-oa-opendata.s3.amazonaws.com/PMC10284667.1/cureus-0015-00000039355-i01.jpg | Bilateral total cataract in congenital rubella syndrome (Figure 1) | Photo and ultrasound: Cureus 2023;15(5):e39355, CC BY 3.0, via PMC | 3c08a91bac12580e856cd1bdb259625b0e86c8c2e724ff2bf772d69fc9dedca2 | after `b-tor-rub`: The white pupil of rubella cataract, and the cost of late surgery |
+| paed-syphilis-periostitis-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC12676640.1/ajtmh.25-0344f1.jpg | Periostitis and metaphyseal bands in congenital syphilis, left arm film (Figure 1) | X-ray: Am J Trop Med Hyg 2025;113(6):1165-6, CC BY 4.0, via PMC | 39fb547db2b9192fdf9d42389d6a39cc6fb878867e2872379e6a5449bd2e0a3e | after `b-tor-sypsign`: The bone changes behind pseudoparalysis |
+| paed-toxoplasmosis-ct | in library | Congenital toxoplasmosis: brain calcification and ventriculomegaly on CT (Figure 1) | CT: Biomedica 2026;46(4):525-9, CC BY 4.0, via PMC | 6721cf5a15875e629a8a1e9a726227ae1069ccdeffc39798afdc165fa3743b02 | after `b-tor-tox`: Scattered calcium, to set beside the CMV picture |

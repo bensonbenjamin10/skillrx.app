@@ -31,3 +31,14 @@ Reviewer (26 Dec 2026):
 - Confirmed: heterophile test often falsely negative in young children (PMC12595630 says under 5 years; the note keeps under 4).
 - Corrected: IV aciclovir 20 mg/kg "at 1 to 2 months" to "under 3 months", to match the Perth monograph.
 - UNCHECKED: spleen palpable in about half; no contact sport for 3 to 4 weeks (IAP says avoid, with no length). IV aciclovir for every infant under 1 year with eczema herpeticum and fever (cautious practice). Age limit of 2 to 3 years for warts acquired at birth. HTLV-1 rare in India (0.18% of donors in one series cited in PMC13735630).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-herpetic-whitlow | https://pmc-oa-opendata.s3.amazonaws.com/PMC8245730.1/gr1.jpg | Herpetic whitlow of the fingers in a child with AIDS (Figure 1) | Photograph: An Bras Dermatol 2021;96(4):477-81, CC BY 4.0, via PMC | 0de1c2f0c376f9c95cc1222761ab5ba037771bc9db340a7a04f699561bce82d9 | after `b-vhe-forms`: Recognise a whitlow by blisters and a pale edge, before anyone cuts it |
+| paed-atypical-lymphocyte | https://pmc-oa-opendata.s3.amazonaws.com/PMC8489653.1/cureus-0013-00000017706-i01.jpg | Blood film with a reactive lymphocyte in EBV infectious mononucleosis (Figure 1) | Micrograph: Cureus 2021;13(9):e17706, CC BY 3.0, via PMC | 3bdd239de514a13af2ee58079f77cf26b754df3d047909373fbba5c46846d9a8 | after `b-vhe-tests`: What an atypical lymphocyte looks like |
+| paed-misc-rash | https://pmc-oa-opendata.s3.amazonaws.com/PMC10149839.1/fped-11-1167828-g001.jpg | Maculopapular rash on the legs in MIS-C (Figure 1) | Photograph: Front Pediatr 2023;11:1167828, CC BY 4.0, via PMC | b1f7d18b14c9ca873fefd4b860fbb0a2381cd156230f186183594d9101728bbc | after `b-vhe-misc`: The rash is a clue, not a proof; look at the whole child |
+| paed-sspe-eeg | https://pmc-oa-opendata.s3.amazonaws.com/PMC12936750.1/gr1.jpg | EEG with periodic slow complexes in subacute sclerosing panencephalitis (Figure 1) | EEG: IDCases 2026;43:e02528, CC BY 4.0, via PMC | bb62b86678441d35d95ccc06d1da063af5a037640fdb2e71640a8da698783f1f | after `b-vhe-sspe`: The periodic EEG pattern that names SSPE |

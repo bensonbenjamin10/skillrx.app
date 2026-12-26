@@ -46,3 +46,12 @@ UNCHECKED (standard teaching, source not opened):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Corrected: F-100 under 6 months. Old: not undiluted. New: breast milk first, then formula or F-75; diluted F-100 only without oedema (WHO 2023, part b); no full strength if unstable, dehydrated, swollen or with diarrhoea (part c). Halving the feed and furosemide 1 mg/kg are still UNCHECKED.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-kwashiorkor-legs | https://pmc-oa-opendata.s3.amazonaws.com/PMC9853421.1/fped-10-1083155-g002.jpg | Oedema and peeling rash of the legs in kwashiorkor (Figure 2) | Photograph: Front Pediatr 2022;10:1083155, CC BY 4.0, via PMC | dbe79d64e6cbc596f68ed5d55d9a9edee4aba82324c2ccf908ae98f8d93395ad | after `b-sam-kinds`: Oedema of both feet plus dermatosis at a glance |
+| paed-kwashiorkor-weight-chart | https://pmc-oa-opendata.s3.amazonaws.com/PMC9853421.1/fped-10-1083155-g003.jpg | Weight chart of an infant with kwashiorkor, with albumin values (Figure 3) | Chart: Front Pediatr 2022;10:1083155, CC BY 4.0, via PMC | 27ca1db46a987094733c20307934c203f0c4e938e83270c5764f8895fc6ba0a5 | after `b-sam-def`: Why a normal weight does not exclude SAM when there is oedema |

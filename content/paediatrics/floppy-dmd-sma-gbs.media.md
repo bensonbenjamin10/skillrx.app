@@ -35,3 +35,14 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Acetazolamide 1 g a day: Kinderformularium prints 1 to 1.5 g for epilepsy and eye pressure, and nothing for periodic paralysis, so this limit is still UNCHECKED.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-fdg-smn | https://pmc-oa-opendata.s3.amazonaws.com/PMC11353366.1/genes-15-00999-g001.jpg | SMN1 and SMN2 genes in a healthy person and in spinal muscular atrophy (Figure 1) | Diagram: Genes (Basel) 2024;15(8):999, CC BY 4.0, via PMC | d50b276ced28b029db38e0e2afa6acfcd379e8bd58f54cca4248ba5960c2c4a2 | after `b-fdg-smatype`: Understand SMN1 loss and SMN2 copy number |
+| paed-fdg-calves | in library | Bilateral calf pseudohypertrophy in Duchenne muscular dystrophy (Figure 1) | Photo: Cureus 2026;18(10):e117664, CC BY 4.0, via PMC | 4df9a43edc73a5fa5bdbecd0bba9f51f6da0913a74b001d16fcd33e67fa934ab | after `b-fdg-dmdsee`: Recognise calf pseudohypertrophy |
+| paed-fdg-gowers | in library | Part of the Gowers sign in a boy with Duchenne muscular dystrophy (Figure 3) | Photo: Clin Case Rep 2020;8(12):2654-2660, CC BY 4.0, via PMC | 343df65f6f89fc51e5018e854a1d1893f24f8410310342102d6b53b7f98a3936 | after `b-fdg-alt`: Recognise the Gowers sign |
+| paed-fdg-roots | in library | Spinal MRI showing enhancement of the cauda equina nerve roots in Guillain-Barré syndrome (Figure 1) | MRI: Cureus 2026;18(7):e113362, CC BY 4.0, via PMC | 379705484fa834673ad31637f722bc626ffbf923bffef11b6f0fb710e707991e | after `b-fdg-gbs`: Recognise root enhancement in GBS |

@@ -26,3 +26,12 @@ Reviewer (26 Dec 2026):
 - Corrected: "under 20 kg, or under 6 years" to "and" (NACO Table 3.2.5). Telling the child "from 6, name by 10 to 12" to NACO steps 4 to 6, 7 to 11 and 12 years. "Rifampicin halves dolutegravir" to "lowers". Question `q-hcx-pro` no longer says 15 mg for all 12 weeks: nevirapine rises to 20 mg and zidovudine to 4 mg/kg at 6 weeks. No lopinavir syrup before 14 days added (NACO).
 - Added: `b-hcx-stage` (WHO stages), `b-hcx-tpt` (isoniazid, NACO 2021 and `tb-child-ntep`), `b-hcx-lip`.
 - UNCHECKED: whether NACO now supplies dolutegravir 10 mg under 20 kg. No NACO letter found; the note tells the reader to ask the ART centre. Also recalled, standard teaching: half of untreated infected infants die by 2 years; PCP peak 3 to 6 months; at most 4 g piperacillin and 2 g cefepime; antibacterial cover in PCP; stage examples; interstitial pneumonitis picture; immunoglobulin after measles contact.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-oral-thrush | https://pmc-oa-opendata.s3.amazonaws.com/PMC7151112.1/jof-06-00015-g001.jpg | Oral candidiasis: curdy plaques, and plaques on the palate in HIV (Figure 1) | Photo: J Fungi 2020;6(1):15, CC BY 4.0, via PMC | a5ce0180765ca1e7829e1a704f28d843a6b65ffb1331b637d4a5f8314f77037b | after `b-hcx-suspect`: Know thrush by eye, a trigger for an HIV test |
+| paed-pcp-infant-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC7102488.1/CRIPE2020-5740304.001.jpg | Chest X-ray of an infant with Pneumocystis pneumonia, ground-glass haze (Figure 1) | X-ray: Case Rep Pediatr 2020;2020:5740304, CC BY 4.0, via PMC | 93382ee3da7bc07f1aca3578fdfda5cef93c96f36e949be79dc1384abec33691 | after `b-hcx-pcp`: Hazy lungs in a blue baby with a clear chest |

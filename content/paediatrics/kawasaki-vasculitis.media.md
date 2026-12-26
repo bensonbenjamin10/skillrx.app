@@ -29,3 +29,13 @@ Reviewer (26 Dec 2026):
 - Corrected: IVIG now has its ceiling in the dose; enoxaparin has its maximum and young-infant dose; PAN "no nephritis" to no glomerulonephritis; cyclophosphamide maximum 1.2 g (PMC11740589).
 - Added: block `b-kwd-ivigsafe` (haemolysis and blood group, lean weight: AHA 2024, PMC7146618).
 - UNCHECKED: JAK inhibitors in interferonopathies (specialist use, no dose given).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-kawasaki-peeling | in library | Periungual desquamation in an infant with Kawasaki disease (Figure 3) | Photograph: Front Pediatr 2026;14:1865309, CC BY 4.0, via PMC | e02b4b637bef4a355c90acabb89f9fa42f68d2b5708d44411e6d9ac922d28d23 | after `b-kwd-signs`: The late hand sign, and why not to wait for it |
+| paed-kawasaki-aneurysm-echo | https://pmc-oa-opendata.s3.amazonaws.com/PMC12914461.1/ytag028f1.jpg | Echocardiogram: coronary aneurysms and a blocked circumflex in an infant (Figure 1) | Echocardiogram: Eur Heart J Case Rep 2026;10(2):ytag028, CC BY 4.0, via PMC | 44de8e557eb5b9b3f0cd464bbc6c6c25d06ac74852968ffa08900a0619fdcda8 | after `b-kwd-z`: What missed Kawasaki disease does to the coronaries, on the view used to measure them |
+| paed-takayasu-mra | https://pmc-oa-opendata.s3.amazonaws.com/PMC13850337.1/gr2.webp | MR angiography and wall imaging of the aorta in Takayasu arteritis, aged 16 (Figure 2) | MRI: J Cardiovasc Magn Reson 2026;28(2):102854, CC BY 4.0, via PMC | 1fb8b016967f003cdaf6f172d057a348a81c9c4aa3d1e74028d74fec4cd9d29e | after `b-kwd-taka`: A thick, enhancing aortic wall is the disease itself |

@@ -29,3 +29,12 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Amoxicillin 1 g a dose: Perth Children's Hospital monograph.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-pkpd-curve | https://pmc-oa-opendata.s3.amazonaws.com/PMC10740758.1/antibiotics-12-01747-g001.jpg | Pharmacodynamic targets: time above MIC, peak and AUC (Figure 1) | Diagram: Antibiotics (Basel) 2023;12(12):1747, CC BY 4.0, via PMC | dd7b6775c25a94192461443bad41961a57983a00bf5bfa524cf82470a16cb29a | after `b-abs-kill`: Makes time, peak and exposure visible on one curve |
+| paed-handrub-missed-areas | https://pmc-oa-opendata.s3.amazonaws.com/PMC7937362.1/13756_2021_917_Fig2_HTML.jpg | Hand surface missed by volume of alcohol handrub, with an example (Figure 2) | Chart: Antimicrob Resist Infect Control 2021;10:49, CC BY 4.0, via PMC | fcd552039ea7af768d89a72fa01f42714d7634ac0ac685a8d7a612b3ff20327c | after `b-abs-hands`: Use enough rub, and mind the thumbs and fingertips |

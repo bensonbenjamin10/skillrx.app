@@ -36,3 +36,13 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Rifampicin 10 mg/kg/day, at most 600 mg, for itch: Perth Children's Hospital monograph. Cholestyramine 0.25 to 0.5 g/kg/day: IAP STG 2022; Kinderformularium (Dutch paediatric formulary) allows 16 g a day under 6 years, so 8 g is a cautious limit.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-triangular-cord-us | https://pmc-oa-opendata.s3.amazonaws.com/PMC10136369.1/cureus-0015-00000037911-i02.jpg | Triangular cord sign in biliary atresia, and its absence in neonatal hepatitis (Figure 2) | Ultrasound: Cureus 2023;15(4):e37911, CC BY 3.0, via PMC | 0cdfbbbaa1d470d79774bd14391f18eb3232a01042339248ca4f68fc19abe978 | after `b-cle-clue`: Where to look for the cord |
+| paed-todani-types | https://pmc-oa-opendata.s3.amazonaws.com/PMC7540385.1/LIV-40-2469-g001.jpg | Todani classification of choledochal malformations (Figure 1) | Diagram: Liver Int 2020;40(10):2469-75, CC BY 4.0, via PMC | 8cb261ff43cadd830ebda82ecb830d8f29a3b7d8801938949f590cc00a8b9dcc | after `b-cle-cyst`: Fixes the five types in memory |
+| paed-kayser-fleischer | https://pmc-oa-opendata.s3.amazonaws.com/PMC11363881.1/cureus-0016-00000065847-i02.jpg | Kayser-Fleischer ring in a boy with Wilson disease (Figure 2) | Photograph: Cureus 2024;16(7):e65847, CC BY 4.0, via PMC | 264d114cf3b51762c1d50bff32c51be6255571638b95f2bbfd96b5f8d867a350 | after `b-cle-wilson`: The eye sign to ask for on a slit lamp |

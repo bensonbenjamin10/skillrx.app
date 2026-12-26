@@ -36,3 +36,13 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Prednisolone 2 mg/kg/day: Kinderformularium (Dutch paediatric formulary), with no limit printed. 60 mg stays the usual limit, UNCHECKED.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-g6pd-bite-blister-film | in library | Peripheral blood smear in G6PD deficiency with bite and blister cells (Figure 1) | Smear: Cureus 2026;18(11):e119528, CC BY 4.0, via PMC | 802804adadc97617cd76da58ef03434e591ef87794bac739bd3fc88ca521a79d | after `b-hgs-film`: Bite and blister cells point to oxidant haemolysis |
+| paed-spherocytosis-family-film | https://pmc-oa-opendata.s3.amazonaws.com/PMC12875594.1/fgene-17-1659838-g002.jpg | Blood films in hereditary spherocytosis: affected child, father and affected mother (Figure 2) | Smear: Front Genet 2026;17:1659838, CC BY 4.0, via PMC | 4fae90aa45f17a4f016edfd241157af7e68bbdb6edb66da749e313fc0292ac1d | after `b-hgs-hsdx`: Spherocytes in a child, with a parent's normal film beside them |
+| paed-cold-agglutinin-film | in library | Peripheral blood smear with red cell agglutination in cold agglutinin syndrome (Figure 1) | Smear: Clin Case Rep 2025;13(10):e71061, CC BY 4.0, via PMC | ed52b8715da38e8f0f639adb62c5a1d41667e2afd0efe7abc76529c7d222a317 | after `b-hgs-aiha`: Clumped red cells suggest a cold antibody |

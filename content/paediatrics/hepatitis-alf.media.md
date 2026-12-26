@@ -29,3 +29,13 @@ Reviewer (26 Dec 2026):
 - Corrected: references dated "2013, updated 2024" -> 2013 only, since every figure comes from 2013; the note tells the reader an update exists. Acetylcysteine reactions: "flushing and wheeze: stop" -> flushing or itch slow the drip, wheeze, swelling or low pressure stop it for an hour (IAP). Weak immunity after hepatitis A contact: immunoglobulin alone -> vaccine and immunoglobulin (PMC8631741). Liver failure definition now carries the 8-week limit.
 - Added: no proven benefit of lactulose; paracetamol 1 g maximum a dose; IAP 90 mg/kg a day; nomogram for a single timed dose only.
 - UNCHECKED: the 2024 ISPGHAN update (PMID 39212863), abstract only: check sodium, listing and acetylcysteine without paracetamol against its full text. Incubation times; carnitine in valproate injury (dose left out); school after a week; pyogenic abscess 4 to 6 weeks and ceftriaxone 100 mg/kg/day in children. An ISPGHAN autoimmune hepatitis guideline (2025, PMID 41264209) exists and was not read.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-paracetamol-napqi | https://pmc-oa-opendata.s3.amazonaws.com/PMC9879315.1/nihms-1866665-f0001.jpg | How a normal dose and an overdose of paracetamol are handled by the liver (Figure 1) | Diagram: Livers 2023;3(1):33-53, CC BY 4.0, via PMC | f1af3b2c1bada3194c3534f053f1dcd3f50182ce1d5e75960dbaf335699ec9b1 | after `b-hal-para`: Why the liver fails, and why glutathione matters |
+| paed-autoimmune-hepatitis-biopsy | https://pmc-oa-opendata.s3.amazonaws.com/PMC10885090.1/pediatrrep-16-00011-g001.jpg | Liver biopsy with interface hepatitis and plasma cells in autoimmune hepatitis (Figure 1) | Histology: Pediatr Rep 2024;16(1):110-3, CC BY 4.0, via PMC | ac9880f5228d36a134bb7fcf060df514262f59251b266c653c1b067526355f53 | after `b-hal-aih`: What the report means by interface hepatitis |
+| paed-liver-abscess-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12975233.1/medi-105-e47847-g002.jpg | CT of a multilocular Klebsiella pneumoniae liver abscess in a girl (Figure 2) | CT: Medicine (Baltimore) 2026;105(10):e47847, CC BY 4.0, via PMC | 67a1fc24bb08c49a47e3857eb4eadc879377dc9bec9a665bb6d48a232326392a | after `b-hal-abscess`: A pyogenic abscess is often a cluster of pockets |

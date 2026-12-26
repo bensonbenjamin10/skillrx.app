@@ -33,3 +33,14 @@ Reviewer (26 Dec 2026):
 - Corrected: late first tooth "13 to 18 months" to "18 months (some texts say 13)" (GPnotebook: 18 months). Nystatin 7 to 14 days to 10 to 14 days (IAP; same as the fungal note). Gum pearls named Bohn nodules.
 - Added: herpangina and hand, foot and mouth disease row in `b-orl-sores`.
 - UNCHECKED, standard teaching: other eruption ages; thumb sucking to 4 years; orthodontic check at 7 years; causes of early tooth loss; National Oral Health Programme wording; RBSK list; 7 days of antibiotic after replanting (writer read IADT and AAPD, not opened again).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-severe-ecc | https://pmc-oa-opendata.s3.amazonaws.com/PMC13115513.1/children-13-00489-g002.jpg | Severe early childhood caries of the upper front teeth (Figure 2) | Photograph: Children (Basel) 2026;13(4):489, CC BY 4.0, via PMC | ead344c00ac7dc5fefa7f953c6214063a43fc9686d29b9f79c5300ba3d72e395 | after `b-orl-caries`: What late decay looks like |
+| paed-avulsed-incisor-milk | https://pmc-oa-opendata.s3.amazonaws.com/PMC10276759.1/cureus-0015-00000039198-i01.jpg | Avulsed permanent incisor: empty socket, X-ray, tooth in milk, saline rinse (Figure 1) | Photograph: Cureus 2023;15(5):e39198, CC BY 4.0, via PMC | bd6f5463862f9a2dc2de33e6912bf2e770c8b532ac19f2f80d18b047867c698b | after `b-orl-avul`: Milk, and a rinse without scrubbing |
+| paed-replanted-incisor-splint | https://pmc-oa-opendata.s3.amazonaws.com/PMC13091927.1/cureus-0018-00000105530-i02.jpg | Flexible splint after replanting an avulsed incisor in an 8-year-old (Figure 2) | Photograph: Cureus 2026;18(3):e105530, CC BY 4.0, via PMC | b4369d56484eafd548bf981303962326b5e4f7457a4882064d3ed3e91918513d | after `b-orl-scrub`: What the dentist does after replanting |
+| paed-herpetic-gingivostomatitis | https://pmc-oa-opendata.s3.amazonaws.com/PMC13419891.1/cureus-0018-00000111757-i01.jpg | Primary herpetic gingivostomatitis in an 8-year-old (Figure 1) | Photograph: Cureus 2026;18(6):e111757, CC BY 4.0, via PMC | 1538fcb586bf57bdad47bca32641bff5625e595bacf551f38ee42e516f15fab9 | after `b-orl-sores`: Herpes against thrush and aphthae |

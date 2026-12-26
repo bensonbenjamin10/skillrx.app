@@ -35,3 +35,14 @@ Reviewer (26 Dec 2026):
 - Corrected: card on the ball-valve film ("clearer on breathing out" to "stands out most in expiration"); "death spells" to "blue, near-fatal spells".
 - Added: flexible laryngoscopy when a warning sign is present; planned delivery for laryngeal atresia; glycopyrrolate from 3 years (licensed age, recalled).
 - UNCHECKED: ages at which papillomatosis shows; no whole nuts before 5 years (other bodies say 4); the two-week antibiotic course in the case; pushing a stuck object into one bronchus; glycopyrrolate lower age; planned delivery in atresia: standard teaching.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-foreign-body-air-trapping-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC7078452.1/gr1.jpg | Chest X-ray: hyperlucent left lung after foreign body aspiration (Fig. 1) | X-ray: Int J Surg Case Rep 2020;68:203-207, CC BY 4.0, via PMC | 98c429554428fc1e16c34d1519e8d7f0d9fcdf6539e9adf41b184aba72f1a0f4 | after `b-fbs-films`: One lung too black and too large: ball-valve air trapping |
+| paed-button-battery-stridor-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC10998317.1/12887_2024_4730_Fig3_HTML.jpg | Chest X-ray: button battery with halo sign in a toddler with stridor (Fig. 3) | X-ray: BMC Pediatr 2024;24(1):246, CC BY 4.0, via PMC | c956013bfb9ec31254a51855bd7207c56ff4a51c393c4e7ff26cb75c6ae2fa09 | after `b-fbs-batt`: Two rings mean battery, not coin |
+| paed-laryngomalacia-curled-epiglottis | https://pmc-oa-opendata.s3.amazonaws.com/PMC12122112.1/10-1055-s-0044-1801317-i231583-2.jpg | Laryngoscopy: type II laryngomalacia with a curled epiglottis (Fig. 2) | Endoscopy: Int Arch Otorhinolaryngol 2025;29(2):1-12, CC BY 4.0, via PMC | 5b7bb9954c9eed261a6d17998a12fa3894ce7249e450fb14a67cfcb70338f349 | after `b-fbs-lm`: See why the baby has stridor on breathing in |
+| paed-double-aortic-arch-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13688599.1/cureus-0018-00000116703-i01.webp | CT angiogram: double aortic arch around the trachea in an infant (Figure 1) | CT: Cureus 2026;18(9):e116703, CC BY 4.0, via PMC | dca22624b285a8b839fd11245648ffcd4174857c6d00ab4d45d1e50c4ead6054 | after `b-fbs-anom`: A ring of vessel around the windpipe |

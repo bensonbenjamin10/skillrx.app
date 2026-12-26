@@ -30,3 +30,13 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Spironolactone: Kinderformularium (Dutch paediatric formulary) allows 200 mg a day, so 100 mg is cautious.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-glomerular-filter | https://pmc-oa-opendata.s3.amazonaws.com/PMC13515232.1/medsci-14-00448-g001.webp | The three layers of the glomerular filter (Figure 1) | Diagram: Med Sci (Basel) 2026;14(4):448, CC BY 4.0, via PMC | 2a187927c1b0f400c343a9e8dc971d024def501364f79b533c7ed9242122bdc5 | after `b-nsy-what`: Where the albumin leaks |
+| paed-nephrotic-embolus | https://pmc-oa-opendata.s3.amazonaws.com/PMC12931568.1/cureus-0018-00000102260-i01.jpg | CT of pulmonary embolism in a child with steroid-resistant nephrotic syndrome (Figure 1) | CT: Cureus 2026;18(1):e102260, CC BY 4.0, via PMC | 0be3049c7ebf2bd33c4eebee509d9e2cffcde4eec4909903d1be9617acaba739 | after `b-nsy-bad`: Clot is a nephrotic emergency |
+| paed-foot-process-effacement | https://pmc-oa-opendata.s3.amazonaws.com/PMC12593657.1/gr1.jpg | Electron microscopy: podocyte foot processes flattened and, for contrast, preserved (Figure 1) | Micrograph: Kidney Med 2025;7(11):101114, CC BY 4.0, via PMC | bf6dc24e74d97b53b892ec8cee5092035fc6facd7288d7ef2eab0bd2490682b0 | after `b-nsy-histo`: What flattened foot processes look like |

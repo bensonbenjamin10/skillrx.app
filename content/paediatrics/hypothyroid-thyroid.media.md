@@ -37,3 +37,13 @@ Reviewer (26 Dec 2026):
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Newborn methimazole: 0.2 to 1 mg/kg/day in published use, 0.4 mg/kg/day advised for a term baby (Pediatrics 2016); propranolol 2 mg/kg/day (same paper; Scottish endocrine group). The 40 mg a dose limit for propranolol is still UNCHECKED.
 - Newborn methimazole 0.5 mg/kg/day in 2 to 3 doses: Kinderformularium. It fits the note.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-sublingual-thyroid-scan | https://pmc-oa-opendata.s3.amazonaws.com/PMC13342014.1/11845_2026_4280_Fig1_HTML.jpg | Technetium scan of a sublingual thyroid in a newborn (Figure 1) | Scan: Ir J Med Sci 2026;195(3):1303-6, CC BY 4.0, via PMC | 98077f4c1aa44ba201a1af5e62a7f60c8b1c7e9aa7810ae3125d10a9a3ecddfd | after `b-thy-causes`: Dysgenesis on a scan: uptake under the tongue, empty neck |
+| paed-vwg-pituitary-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC12832811.1/fped-13-1736671-g003.jpg | Pituitary MRI before and after levothyroxine in Van Wyk-Grumbach syndrome (Figure 3) | MRI: Front Pediatr 2026;13:1736671, CC BY 4.0, via PMC | 6c9ab3b0795b7d1024e0e882fd0cd3abe7f607b63b0386c3d377b1767ef3984e | after `b-thy-vwg`: A big pituitary that needs thyroxine, not surgery |
+| paed-graves-doppler-scan | https://pmc-oa-opendata.s3.amazonaws.com/PMC13595247.1/luag271f1.webp | Graves disease in a 12-year-old: Doppler, technetium scan and course (Figure 1) | Imaging: JCEM Case Rep 2026;4(10):luag271, CC BY 4.0, via PMC | 64a98d55e19542f44b39d2092199738915e3d80d9fdad1e6ff0ac7571f4eae64 | after `b-thy-graves`: Diffuse flow and even uptake in Graves disease, and why to check the count first |

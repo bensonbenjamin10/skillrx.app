@@ -48,3 +48,13 @@ Settled after the review (26 Dec 2026), so no longer UNCHECKED: phenytoin limit 
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Aciclovir 10 mg/kg 8-hourly from 3 months, 20 mg/kg under 3 months: Kinderformularium (Dutch paediatric formulary). Perth Children's Hospital monograph gives 20 mg/kg to 12 years. So do IAP and the US label (3 months to 12 years). UCSF uses 15 mg/kg. The note now puts 20 mg/kg first.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-ncse-eeg | https://pmc-oa-opendata.s3.amazonaws.com/PMC9364176.1/10.1177_2329048X221119575-fig1.jpg | EEG of nonconvulsive status epilepticus in a 16-year-old (Figure 1) | EEG: Child Neurol Open 2022;9:2329048X221119575, CC BY 4.0, via PMC | 4f962f92cd6fbb55e6e2e869a6e2bd1a01b67e58d2e70a691a608110437f6a51 | after `b-fs-silent`: What silent status looks like on EEG |
+| paed-long-qt-types-ecg | https://pmc-oa-opendata.s3.amazonaws.com/PMC3864249.1/fped-01-00039-g002.jpg | ECGs of long QT syndrome types 1, 2 and 3 (Figure 2) | ECG: Front Pediatr 2013;1:39, CC BY 3.0, via PMC | 614ab3476fd54ef4e6dc027be6f18b1189aa1a6e2ee29c1b29e53308b30bb708 | after `b-fs-ecg`: The ECG that separates a heart rhythm problem from epilepsy |
+| paed-neurocysticercosis-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13545700.1/cureus-0018-00000114048-i01.webp | CT of neurocysticercosis before and after albendazole, boy of 9 (Figure 1) | CT: Cureus 2026;18(8):e114048, CC BY 4.0, via PMC | be9e46611d6b1f44236f937168f8d6c1d117c7afdd482b011c9e164c5b7f75da | after `b-fs-india`: The commonest scan finding behind a focal fit in a well Indian child |

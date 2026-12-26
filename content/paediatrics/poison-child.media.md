@@ -51,3 +51,13 @@ UNCHECKED:
 
 Dose check, later on 26 Dec 2026:
 - Added: first naloxone dose at most 0.4 mg (Perth Children's Hospital monograph; Kinderformularium).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-pinpoint-pupils-op | in library | Bilateral pinpoint pupils in organophosphate poisoning, with EEG (Figure 1) | Photo: Cureus 2025;17(12):e99323, CC BY 4.0, via PMC | 17f95e0365539d32286b2e66e8b21c1e02a923677c6d99d7b282bef0211acc17 | after `b-poi-toxi`: The one eye sign that splits two toxidromes |
+| paed-tricyclic-wide-qrs | in library | ECG in severe amitriptyline poisoning, wide-complex tachycardia with QRS over 160 ms (Figure 1) | ECG: Int J Emerg Med 2026;19:4, CC BY 4.0, via PMC | 39ce5279cf57ebef298ad83c8d21d9fd431b259ebdca40dc646a7261661bb0a0 | after `b-poi-anti`: The ECG that triggers bicarbonate |
+| paed-lead-basophilic-stippling | https://pmc-oa-opendata.s3.amazonaws.com/PMC11227049.1/EDM23-0066fig1.jpg | Coarse basophilic stippling and nucleated red cells in lead poisoning (Figure 1) | Blood smear: Endocrinol Diabetes Metab Case Rep 2024;2024(2):23-0066, CC BY 4.0, via PMC | 2a12ff0f586655b77b9d1f163325e84b536d5a264b80763ce4102ad97391c686 | after `b-poi-lead`: The smear clue, and a source to ask about |

@@ -37,3 +37,13 @@ Reviewer (26 Dec 2026):
 - Corrected: oral tranexamic acid maximum 1 g to 1.5 g a dose (RCH Melbourne, Perth Children's Hospital, Glasgow); IV stays 1 g. Desmopressin maximum 30 to 20 micrograms, some units 30 (RCH; PMC12887782; PMC13835241). Paracetamol maximum 1 g added.
 - Added: factor VIII in a cryoprecipitate bag, 70 to 80 units in 30 to 40 mL (WFH chapter 5); anaphylaxis with factor IX inhibitors (PMC13134844); inherited low platelets, `b-bih-born` (Wiskott-Aldrich: PMC13173696).
 - UNCHECKED: plasma when PT or APTT is over 1.5 times normal; whether every named state funds prevention today; Bernard-Soulier, MYH9 and absent-radii clues (standard teaching).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-itp-shins | https://pmc-oa-opendata.s3.amazonaws.com/PMC13723296.1/cureus-0018-00000117319-i02.webp | Purpura and ecchymosis on both shins in childhood immune thrombocytopenia (Figure 2) | Photo: Cureus 2026;18(10):e117319, CC BY 4.0, via PMC | 08a4fe5215d5f069247a7a9b383ac8215b8f572bb1538f02c87cb8057f9b6163 | after `b-bih-itpwhat`: The skin pattern of a low platelet count in a toddler |
+| paed-haemophilia-knee-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC13036204.1/fped-14-1752234-g002.jpg | Ultrasound of a knee effusion with internal echoes in a boy with haemophilia A (Figure 2) | Ultrasound: Front Pediatr 2026;14:1752234, CC BY 4.0, via PMC | b7f76000f9fbcbb9e83115b910ff23151c55b5f3b398b3c75fb1b25a821a030c | after `b-bih-haewhat`: A joint bleed can pose as arthritis |
+| paed-late-vkdb-subdural-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC9969226.1/cureus-0015-00000034297-i01.jpg | Head CT in late vitamin K deficiency: subdural haematoma with mass effect (Figure 1) | Scan: Cureus 2023;15(1):e34297, CC BY 3.0, via PMC | 4d7fe47a213e54ac42f054965269c3014e3ae10a7c1b58e14984d23d73bd032d | after `b-bih-case`: What a missed vitamin K dose can do weeks later |

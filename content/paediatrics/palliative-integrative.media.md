@@ -31,3 +31,12 @@ Reviewer (26 Dec 2026):
 - Added: signs of too much morphine (jerking: APPM; the rest standard teaching).
 - Removed: "fewer nights in intensive care". Replaced by easier symptoms and less intense care near the end (PMC13818249).
 - UNCHECKED (standard teaching): ages at which children understand death; rise of at most 50% a day in morphine (a WHO annex says it for oxycodone at home, NBK138353); phone at 2 weeks and meeting at 6 to 8 weeks.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-lead-remedy | https://pmc-oa-opendata.s3.amazonaws.com/PMC12611801.1/fped-13-1692561-g002.jpg | Lead poisoning from a traditional powder: powder, X-ray, blood lead (Figure 2) | Photo, X-ray and graph: Front Pediatr 2025;13:1692561, CC BY 4.0, via PMC | 8b4c49d62411cc7ac9cb7f8ec99516b834c03b04f4cef1ac8fee661c9a4bbdc3 | after `b-pci-cams`: Direct proof for the metal remedy row |
+| paed-lipoid-pneumonia | https://pmc-oa-opendata.s3.amazonaws.com/PMC13642700.1/fped-14-1929480-g001.webp | Lipoid pneumonia after paraffin oil aspiration, chest CT (Figure 1) | CT: Front Pediatr 2026;14:1929480, CC BY 4.0, via PMC | e7a05f7c18fd18149acddf7789d7fcad61b29a30fad56faad385f00eada80cae | after `b-pci-stop`: Harm from oil drops, named in the table above |

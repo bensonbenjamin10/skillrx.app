@@ -33,3 +33,13 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Co-trimoxazole prevention: Perth Children's Hospital monograph gives at most 160 mg trimethoprim a dose in children on cancer treatment.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-all-lymphoblasts | in library | Bone marrow aspirate packed with lymphoblasts in ALL (Figure 4) | Aspirate: Front Oncol 2026;16:1910421, CC BY 4.0, via PMC | 966c6c7989357ae9aa42ac5b6e76097a9574ce5c38359f892e83adbc42fdfaa6 | after `b-leu-lab`: What ALL blasts look like |
+| paed-aml-auer-rod-child | https://pmc-oa-opendata.s3.amazonaws.com/PMC13491528.1/cureus-0018-00000113080-i02.webp | Marrow smear with myeloblasts and Auer rods in a child with AML (Figure 2) | Smear: Cureus 2026;18(7):e113080, CC BY 4.0, via PMC | 095583ffb7f54edb1634ff43f3fa238480547e25d8c62575a82fb9da596c90c4 | after `b-leu-lab`: The Auer rod separates AML from ALL |
+| paed-tall-mediastinal-cxr | in library | Chest X-ray with mediastinal widening in T-cell ALL (Figure 1) | Radiograph: Cureus 2026;18(8):e113920, CC BY 4.0, via PMC | aa47fb28d8c46aa5c7c422703e334d721a9ea083c04bc396a5450f07ac9ee755 | after `b-leu-chest`: The chest mass that must be seen before sedation or steroid |

@@ -39,3 +39,12 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Paracetamol at most 1 g a dose: Perth Children's Hospital monograph.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-eardrums-aom-ome-normal | in library | Tympanic membrane images: acute otitis media, otitis media with effusion and a normal drum (Figure 1) | Survey images: Eur J Gen Pract 2026;32(1):2726138, CC BY 4.0, via PMC | 64b29393b8835d63a8034a4d056c5c09b3473eb11a366bcce5f3e373d5bdbce9 | after `b-uri-aom`: Bulging is the sign that decides |
+| paed-orbital-subperiosteal-abscess-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13793451.1/12348_2026_639_Fig1_HTML.webp | CT: large orbital subperiosteal abscess from sinusitis in a child (Fig. 1) | CT: J Ophthalmic Inflamm Infect 2026;16(1):73, CC BY 4.0, via PMC | b623ca0408d4d3aba5f5f174e07688b323fd26781859957f3bcb7c4ef11808dc | after `b-uri-orbit`: Pus between sinus and eye: the abscess that threatens sight |

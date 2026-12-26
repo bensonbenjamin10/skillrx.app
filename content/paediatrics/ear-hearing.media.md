@@ -34,3 +34,14 @@ Reviewer (26 Dec 2026):
 - Corrected: "a full test by 9 months" for every risk, to 3 months for the risks marked so (CMV, ECMO, meningitis). Oil or lignocaine for an insect only if the drum is whole.
 - Added: what a hearing child does by age, visual reinforcement audiometry, Mondini and Michel ears, positional vertigo.
 - UNCHECKED: profound 80 to 94 dB (WHO grades). Conductive loss at most about 60 dB. Reconstruction as late as 10 years. Audiogram 6 to 8 weeks after a torn drum. Haematoma drained within a day or two. Hearing milestones by age. All standard teaching.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-hea-eva | https://pmc-oa-opendata.s3.amazonaws.com/PMC8542699.1/fneur-12-717035-g0001.jpg | Enlarged vestibular aqueducts on CT and MRI (Figure 1) | CT and MRI: Front Neurol 2021;12:717035, CC BY 4.0, via PMC | 8c0acdd5a748b4585837e74e0c33f78b52df1e87f46b2b40993cd11c47c28e72 | after `b-hea-synd`: Recognise enlarged vestibular aqueducts |
+| paed-hea-microtia | https://pmc-oa-opendata.s3.amazonaws.com/PMC13250337.1/rjag448f4.jpg | Microtia with an open ear canal in an infant (Figure 4) | Photograph: J Surg Case Rep 2026;2026(6):rjag448, CC BY 4.0, via PMC | a9a8a28f92c4759895f65a4ab76d943291d7501bf4db8752d78c507997c2d9e9 | after `b-hea-malf`: Recognise microtia and check the canal |
+| paed-hea-clay | https://pmc-oa-opendata.s3.amazonaws.com/PMC11207020.1/pediatrrep-16-00042-g001.jpg | Modelling clay in the ear canal on otoscopy (Figure 1) | Otoscopy photograph: Pediatr Rep 2024;16(2):504-518, CC BY 4.0, via PMC | c199d029ebcbefa20370df88e61f0410cdbfb12c488ece76ac342b12543b06ae | after `b-hea-fb`: Recognise a foreign body and avoid washing |
+| paed-hea-cholesteatoma | https://pmc-oa-opendata.s3.amazonaws.com/PMC12439742.1/cureus-0017-00000090298-i02.jpg | Congenital cholesteatoma behind an intact eardrum (Figure 2) | Otoscopy photograph: Cureus 2025;17(8):e90298, CC BY 4.0, via PMC | 063a767bd421f2013ea27b5905fa38e588de3cb681e1bfb1c016b8b3145f32f4 | after `b-hea-tum`: Recognise a white mass behind the drum |

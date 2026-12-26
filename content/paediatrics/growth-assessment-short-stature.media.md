@@ -32,3 +32,14 @@ Reviewer (26 Dec 2026):
 - Added: priming dose, recheck of thyroid and cortisol after starting, one low newborn level is not proof (same guideline). Penis under 2.5 cm in a term boy: PMC8255866. An Indian series has a neonatal range of 1.7 to 2.7 cm (PMC6844165), so 1.6 cm in the case is low on both.
 - Added: weight medians (WHO tables, both sexes) and head medians (WHO table, girls), read. Laron syndrome and mecasermin: PMC12819849.
 - UNCHECKED (standard teaching): height gain by age, peak speeds in puberty (a South Indian series has lower means, 7.2 and 5.8 cm, PMC10799202), boys' heads about 1 cm larger, 1 in 10 small babies staying short.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-who-iap-growth-chart | https://pmc-oa-opendata.s3.amazonaws.com/PMC11162538.1/cureus-0016-00000060018-i03.jpg | Height and weight of a boy of 4 years on a WHO and IAP chart (Figure 3) | Chart: Cureus 2024;16(5):e60018, CC BY 4.0, via PMC | 51cf0bfac3225e2a9ba8e2232da7e1fda97a6c0ba8a470f0889360c56abc64ea | after `b-gro-charts`: How to plot and read the chart used in India |
+| paed-turner-fourth-metacarpal | https://pmc-oa-opendata.s3.amazonaws.com/PMC13265703.1/gr3.jpg | Short fourth metacarpal in Turner syndrome, left hand film (Figure 3) | X-ray: J Pediatr Clin Pract 2026;21:200215, CC BY 4.0, via PMC | 596daa4eb7785d1ab0d4dac5899a4e99a851c4e593a9578db6fde11b174afd4d | after `b-gro-girl`: A small sign that should lead to a karyotype |
+| paed-bone-age-methods | https://pmc-oa-opendata.s3.amazonaws.com/PMC13107765.1/12880_2026_2350_Fig1_HTML.jpg | Bone age from a left hand film, read by two methods (Figure 1) | X-ray: BMC Med Imaging 2026;26:210, CC BY 4.0, via PMC | 40c14078946a132b1e8854c183947968c6e37d9e97ddddc3023a419faa0e65e9 | after `b-gro-first`: What a bone age film is and how it is read |
+| paed-pituitary-stalk-interruption-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC11728660.1/gr1.jpg | Ectopic posterior pituitary with no visible stalk, MRI (Figure 1) | MRI: Radiol Case Rep 2025;20(3):1422-4, CC BY 4.0, via PMC | 4c3cf086a64e239e0e96f954415b84c4c97b90685ed001e353b5eb0f0df40f9d | after `b-gro-hypo`: The MRI finding behind many cases of hypopituitarism in childhood |

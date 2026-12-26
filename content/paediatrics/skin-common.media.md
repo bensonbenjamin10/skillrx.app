@@ -40,3 +40,14 @@ Reviewer (26 Dec 2026):
 - UNCHECKED: dapsone maximum 100 mg a day (agrees with hiv-exposed-infected-child; adult doses reach 150 mg). Doxycycline for at most 3 to 4 months (standard acne teaching; ICMR gives only a minimum of 4 to 6 weeks).
 - UNCHECKED, standard teaching: urine flow 1 mL/kg an hour in SJS; aromatic drug cross-reaction; lichen striatus 6 to 12 months; erythema multiforme 2 to 4 weeks; clobetasol 2 to 3 weeks; urea creams from about 2 years; Netherton syndrome and tacrolimus.
 - Over-the-counter steroid mixtures as the commonest avoidable skin harm in India: a judgement, no figure given.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-scabies-infant-dark-skin | https://pmc-oa-opendata.s3.amazonaws.com/PMC11676300.1/life-14-01604-g003.jpg | Scabies in an infant with dark skin, and the burrow on dermoscopy (Figure 3) | Photo and dermoscopy: Life (Basel) 2024;14(12):1604, CC BY 4.0, via PMC | 1f906a368caa092fdb46c4e18f2b822f4b55dbd52900e840a7357fd3be676c9e | after `b-skc-scab`: Infant scabies is widespread; the dermoscope proves it |
+| paed-psoriasis-child-back | https://pmc-oa-opendata.s3.amazonaws.com/PMC11676300.1/life-14-01604-g007.jpg | Plaque psoriasis on the back of a child with skin of colour (Figure 7) | Photo and dermoscopy: Life (Basel) 2024;14(12):1604, CC BY 4.0, via PMC | 02402e2747604fead2fff50b47564e66e146344a1f0887f4ebc37dbea5b4544b | after `b-skc-psor`: The sharp-edged plaque that is not tinea or eczema |
+| paed-sjs-child-targets | https://pmc-oa-opendata.s3.amazonaws.com/PMC13235694.1/cureus-0018-00000108300-i01.jpg | Target-like lesions on palm, sole and arm in a child with Stevens-Johnson syndrome (Figure 1) | Photos: Cureus 2026;18(5):e108300, CC BY 4.0, via PMC | e587ccce715809e3fe3dff41724b26358f837947b97fd59f91929d32bc68af98 | after `b-skc-emsjs`: Rings and dusky patches that need a mucosal check |
+| paed-erythema-nodosum-child | https://pmc-oa-opendata.s3.amazonaws.com/PMC10943322.1/gr2.jpg | Erythema nodosum on both shins of a child (Figure 2) | Photo: An Bras Dermatol 2023;99(2):312-5, CC BY 4.0, via PMC | 8a5a3a0c1c16a9964b296e7de8b61061c2b7fdc2f4e895483c52430ad9eb7057 | after `b-skc-derm`: Smooth tender shin lumps and the search for a cause |

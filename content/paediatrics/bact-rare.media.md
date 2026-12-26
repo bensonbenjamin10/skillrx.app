@@ -30,3 +30,14 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Legionella: azithromycin 10 mg/kg, at most 500 mg a dose: Perth Children's Hospital monograph, which lists Legionella. Leprosy reaction: 1 mg/kg/day at most in a child, adult start 40 mg: National Leprosy Eradication Programme DPMR guideline.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-ecthyma-gangrenosum | https://pmc-oa-opendata.s3.amazonaws.com/PMC11814207.1/fped-13-1449357-g001.jpg | Ecthyma gangrenosum on a child's hand in Pseudomonas septicaemia (Figure 1) | Photo: Front Pediatr 2025;13:1449357, CC BY 4.0, via PMC | bbb3920f5ca6e39d7e8db42acdb99cf4f5b1471e5a394d36015963888916c02e | after `b-brr-gneg`: A small black sore that means bloodstream infection |
+| paed-melioidosis-liver-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12765033.1/cureus-0017-00000098488-i02.jpg | Contrast CT: multiple liver abscesses in childhood melioidosis (Figure 2) | CT: Cureus 2025;17(12):e98488, CC BY 4.0, via PMC | 1562275370c18efb8598215387aa5b45e06736f04f6f8a8c9ee2a0174ba63e32 | after `b-brr-doses`: Multiple abscesses as the clue to melioidosis |
+| paed-nocardia-acid-fast | https://pmc-oa-opendata.s3.amazonaws.com/PMC10896460.1/cureus-0016-00000053035-i04.jpg | Nocardia in sputum, modified acid-fast stain (Figure 4) | Smear: Cureus 2024;16(1):e53035, CC BY 4.0, via PMC | 96524ecf758ef28e78690c48a4f83d924e3683be97ac4d8365e7a6fa5f7189d5 | after `b-brr-acid`: Tells Nocardia from Actinomyces |
+| paed-child-leprosy-nerve | https://pmc-oa-opendata.s3.amazonaws.com/PMC13651317.1/ajtmh.26-0211f1.webp | Leprosy in a child: pale numb patch and enlarged radial cutaneous nerve (Figure 1) | Photo: Am J Trop Med Hyg 2026;115(4):655-656, CC BY 4.0, via PMC | 218fb7621f1d6bfc635a203dd92cf4350b7c195ceeba0c7da133d09ac615c941 | after `b-brr-lep`: Patch and thick nerve in one picture |

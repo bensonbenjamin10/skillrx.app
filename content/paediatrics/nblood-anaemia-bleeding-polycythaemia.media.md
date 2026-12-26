@@ -29,3 +29,13 @@ Reviewer (26 Dec 2026):
 - Added: ampoule row, `b-nbl-fetal`, platelet aim when an alloimmune baby bleeds.
 UNCHECKED (standard teaching, not opened):
 - Haemoglobin 14 to 20 g/dL at birth and the 13 g/dL line; normal count after 20% loss; Apt test steps; hourly scalp checks for 6 to 8 hours; transfusion over 3 to 4 hours; TOP and ETTNO as summarised; middle cerebral artery 1.5 times the median; alpha thalassaemia carrier with a normal HPLC; the "under 30 weeks" limit of the red cell table.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-vkdb-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC11305608.1/cureus-0016-00000064098-i01.jpg | Brain bleeding in vitamin K deficiency, CT of a newborn (Figure 1) | CT: Cureus 2024;16(7):e64098, CC BY 4.0, via PMC | 08a52ab2f9e703b3ed921516a7afcb03f38cb4683e6bc6de933e8aff89f17624 | after `b-nbl-vk`: The worst result of a missed vitamin K dose |
+| paed-scalp-swelling-layers | in library | Subgaleal swelling, cephalhaematoma and caput succedaneum by layer, schematic (Figure 6) | Diagram: JAAD Case Rep 2024;56:99-103, CC BY 4.0, via PMC | 5e342ce2563d359074899cc5e71be9ae2c4d6fddd9d086fe37bc5b0cdfb66563 | after `b-nbl-sites`: Why only the subgaleal bleed can empty the circulation |
+| paed-hydrops-ultrasound | in library | Fetal hydrops from syphilis on ultrasound, before and after treatment (Figure 1) | Scan: J Clin Med 2025;14(11):3671, CC BY 4.0, via PMC | 6c18397c526536e404efebcb26d60adfa262af5e8a4976bac351fbd4f5386d3a | after `b-nbl-hyd`: What hydrops looks like, in a cause that can be treated |

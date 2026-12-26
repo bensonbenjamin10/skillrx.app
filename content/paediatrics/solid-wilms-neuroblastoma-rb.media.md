@@ -32,3 +32,14 @@ Reviewer (26 Dec 2026):
 - Added: `b-sld-otherkid` (clear cell sarcoma, rhabdoid tumour, mesoblastic nephroma, renal cell carcinoma; first two agree with wilms-staging-cog) and `b-sld-rbgroup` (groups A to E, agree with rb-eye-classification-genetics).
 - UNCHECKED: high-risk neuroblastoma "about half to two thirds live 5 years"; ages of mesoblastic nephroma and clear cell sarcoma (standard teaching).
 - UNCHECKED: dexamethasone dose in cord compression, so none is stated.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-wilms-claw-ct | in library | Wilms tumour with IVC thrombus, liver and lung metastases, CT (Figure 1) | Scan: Cureus 2025;17(8):e91176, CC BY 4.0, via PMC | e0ca3d9101e3c479a6eeb00f5639eb88ead79a52fb9634ff67bf164140e69274 | after `b-sld-compare`: The claw sign and the places to look for spread |
+| paed-neuroblastoma-mibg-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12125153.1/11604_2025_1732_Fig14_HTML.jpg | MIBG scan and CT of stage IV neuroblastoma in a 5-year-old (Figure 14) | Scan: Jpn J Radiol 2025;43(6):903-26, CC BY 4.0, via PMC | 723a975daf6ebd447f2e28eebfabf9caad763b41581b02fea4fee6f764875659 | after `b-sld-nbtests`: Calcium in the mass and MIBG spread to bone |
+| paed-retinoblastoma-fundus | https://pmc-oa-opendata.s3.amazonaws.com/PMC10818191.1/gr2.jpg | Fundus photographs of six eyes with retinoblastoma at presentation (Figure 2) | Photo: Am J Ophthalmol Case Rep 2023;33:101988, CC BY 4.0, via PMC | 4e7a1389ac2af82d24299eef67be480e8cc5eb8920979c63f6a9d12a48905775 | after `b-sld-rbgroup`: What lies behind a white pupil |
+| paed-ewing-femur-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13369217.1/256_2026_5238_Fig1_HTML.jpg | Femur X-rays in Ewing sarcoma: permeative lesion, onion-skin reaction, Codman triangle (Fig. 1) | Radiograph: Skeletal Radiol 2026;55(9):2195-217, CC BY 4.0, via PMC | 09f6a2ff22cabc8fcba9e4bc386c4a95fca10243a183336b37fe2a976f7c9346 | after `b-sld-bone`: The X-ray of a bone cancer that is taken for infection |

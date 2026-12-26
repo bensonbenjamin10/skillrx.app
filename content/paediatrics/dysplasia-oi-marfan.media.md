@@ -34,3 +34,14 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Atenolol to 4 mg/kg/day, at most 250 mg, in Marfan syndrome: Kinderformularium (Dutch paediatric formulary). 100 mg stays the usual ceiling.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-achondroplasia-newborn-films | https://pmc-oa-opendata.s3.amazonaws.com/PMC13584173.1/cureus-0018-00000114690-i01.webp | Achondroplasia in a newborn: pelvis, spine, skull and hand (Figure 1) | Radiographs: Cureus 2026;18(8):e114690, CC BY 4.0, via PMC | a4c8d3dc0433fa39561c34307b8e0fc1b43090be2298834a33c31e60e04d40b3 | after `b-dys-achon`: The set of films that names the disease at birth |
+| paed-oi-type-3-newborn | https://pmc-oa-opendata.s3.amazonaws.com/PMC12753989.1/fped-13-1737710-g003.jpg | Severe osteogenesis imperfecta, type III, in a 9-day-old (Figure 3) | Radiographs: Front Pediatr 2025;13:1737710, CC BY 4.0, via PMC | 96ae39396390e22e91fa1a988b00c4f2a4003b31839ff2b527e9ce0ec73abc66 | after `b-dys-types`: What brittle bone looks like on the first film |
+| paed-marfan-thumb-wrist-signs | https://pmc-oa-opendata.s3.amazonaws.com/PMC13062581.1/cureus-0018-00000104956-i01.jpg | Long fingers, thumb sign and wrist sign in Marfan syndrome (Figure 1) | Photos: Cureus 2026;18(3):e104956, CC BY 4.0, via PMC | c909f813869c8224556d9afa5ec53ff5cb4586428f6daa940a685422dadfabd5 | after `b-dys-score`: How to do the two signs that score most |
+| paed-ectopia-lentis-child | https://pmc-oa-opendata.s3.amazonaws.com/PMC10680347.1/12886_2023_3230_Fig3_HTML.jpg | Lens displaced to the temporal side in a 5-year-old, pupil dilated (Fig. 3) | Photo: BMC Ophthalmol 2023;23:485, CC BY 4.0, via PMC | 7200d986e126e943243b323bf134b60b1a5711371ad9b11475030f61b5350375 | after `b-dys-ghent`: The eye sign that counts in the Ghent rules |

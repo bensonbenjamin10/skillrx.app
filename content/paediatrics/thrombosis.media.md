@@ -24,3 +24,13 @@ Reviewer (26 Dec 2026):
 - Corrected or added to doses: enoxaparin 1 to 1.5 mg/kg from 3 months to 1 year by level; heparin 18 units/kg/h from 15 years and at most 1,250 units/h to start (PMC12235321).
 - Added: heparin-induced thrombocytopenia (`b-thr-hit`, PMC13609126); alteplase (`b-thr-lyse`, doses PMC12235321); arterial clot and post-thrombotic syndrome (`b-thr-art`, 20 to 40% after leg clots, PMC13586823).
 - UNCHECKED: timing of platelet fall in heparin-induced thrombocytopenia (5 to 10 days, by half; adult criteria). Thrombolysis contraindications, heparin for an arterial clot, and stockings: standard teaching. Whether children's strengths of DOACs are sold in India today. Indian pattern of childhood brain sinus clots (no series opened).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-infant-sinus-thrombosis-ctv | https://pmc-oa-opendata.s3.amazonaws.com/PMC13571409.1/gr3.webp | CT venogram: filling defect in the dural sinuses of an infant with pertussis (Figure 3) | Scan: Hematol Transfus Cell Ther 2026;48(4):106511, CC BY 4.0, via PMC | 27fd8729aea22ea17b488c153d045978f889539c99afbba7ade12d07a723390f | after `b-thr-sites`: How to read a filling defect on a CT venogram |
+| paed-neonatal-renal-vein-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC4616589.1/medi-94-e1197-g001.jpg | CT of neonatal renal vein thrombosis: enlarged, non-enhancing left kidney (Figure 1) | Scan: Medicine (Baltimore) 2015;94(31):e1197, CC BY 4.0, via PMC | fff00ebb381fb2ba26f4ced07f0fed579bba6fb883f6b933ff767cfc58ac80e1 | after `b-thr-first`: The swollen, silent kidney behind the classic newborn triad |
+| paed-neonatal-purpura-fulminans | https://pmc-oa-opendata.s3.amazonaws.com/PMC12651415.1/children-12-01546-g001.jpg | Purpura fulminans on the flank of an extremely preterm infant, days 5 to 14 (Figure 1) | Photo: Children (Basel) 2025;12(11):1546, CC BY 4.0, via PMC | d13ddde0c8fe07e0325ddcc8766eca62454e156b97f5d6e6f13262da14af88d3 | after `b-thr-pf`: Recognise purpura that turns black in a newborn |

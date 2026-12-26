@@ -37,3 +37,12 @@ Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 Morphine dose lowered, 26 Dec 2026, on Benson's yes (over 1 year, same as the Anaesthesiology note):
 - IV morphine over 1 year of age. Old: 0.05 to 0.1 mg/kg, at most 5 mg. New: 25 to 50 microgram/kg, at most 2 mg a dose, every 15 minutes if needed, at most 5 doses in an hour. Perth Children's Hospital monograph: 25 to 50 microgram/kg, 1 to 2 mg above 40 kg, at most 5 doses in 60 minutes. Royal Children's Hospital Melbourne: 2 mg at most, as recorded in the Anaesthesiology note. This replaces any older morphine line above.
 - IV morphine at 1 to 12 months. Old: 0.05 mg/kg (50 microgram/kg). New: 10 to 25 microgram/kg, on Benson's yes, same as the Anaesthesiology note. Perth: 25 at 6 to 12 months; Melbourne: 10 to 20 under 12 months, as recorded there.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-capnography-waveforms | https://pmc-oa-opendata.s3.amazonaws.com/PMC11024230.1/fped-12-1396846-g001.jpg | Capnography waveforms: normal, water, high resistance, dislodged tube (Figure 1) | Diagram: Front Pediatr 2024;12:1396846, CC BY 4.0, via PMC | ee38ca50b1e8946c9297f98f218f0225e50f368395593549382b065969c02a24 | after `b-spa-spo2`: Shows the flat line the trap describes |
+| paed-gastric-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC9240217.1/fped-10-903944-g0002.jpg | Gastric ultrasound: empty, fluid-filled and solid-filled stomach (Figure 2) | Ultrasound: Front Pediatr 2022;10:903944, CC BY 4.0, via PMC | fcd47722d05f8c21e043b4b483a46a1fdec32a347fca3183391e1c036b7ba287 | after `b-spa-fast`: Makes the fasting table visible |

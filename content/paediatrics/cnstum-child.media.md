@@ -31,3 +31,13 @@ Reviewer (26 Dec 2026):
 - Corrected: intubate at GCS "under 8" to "8 or less" (same pathway).
 - Added: chemotherapy first under about 3 years in medulloblastoma, already in the question on that tumour.
 - UNCHECKED: dexamethasone 0.2 mg/kg/day, max 8 mg/day, rests on one UK series (PMC9463277); no national guideline found.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-medulloblastoma-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC13453439.1/gr1.jpg | Sagittal T1 MRI with contrast: medulloblastoma obstructing the fourth ventricle (Figure 1) | MRI: Acad Pathol 2026;13(4):100283, CC BY 4.0, via PMC | 8a28da0b216d49c3f09fd3c7ce4aeeba62d15d7af188401bc2fac1d07c4a7f6c | after `b-bto-place`: Links the midline mass to hydrocephalus |
+| paed-dipg-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC11940218.1/cancers-17-00931-g002.jpg | MRI of diffuse intrinsic pontine glioma before and after trial CAR T-cell therapy (Figure 2) | MRI: Cancers (Basel) 2025;17(6):931, CC BY 4.0, via PMC | 67e7da760f27f41108fd44f8250be63a27a2fe602833ade6f76dbe745c60647b | after `b-bto-dipg`: The swollen pons that makes the diagnosis |
+| paed-craniopharyngioma-ct-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC13510043.1/biomedicines-14-01808-g004.webp | CT and MRI of adamantinomatous craniopharyngioma in a 7-year-old (Figure 4) | Scan: Biomedicines 2026;14(8):1808, CC BY 4.0, via PMC | bf9e78809214806bc793038e05d1bbf45dc48314dffab9b414c08e6e2b309cee | after `b-bto-others`: Calcium plus cysts above the sella |

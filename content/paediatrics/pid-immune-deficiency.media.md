@@ -35,3 +35,12 @@ Reviewer (26 Dec 2026):
 - Confirmed: ICMR registry, 676 patients, delay 16 months, combined defects most frequent (PMC13104740).
 - Added: secondary causes of weak immunity; TREC newborn screening (PMC13797532); X-linked lymphoproliferative disease (PMC13494751); reactions to blood in IgA deficiency and washed cells (PMC13802340, PMC10210752).
 - UNCHECKED (standard teaching): B cells under 2% in XLA; neutrophil and eosinophil cut-offs; autoimmune neutropenia clearing by about 5 years; counts twice a week for 6 weeks in cyclic neutropenia; transient low IgG mending by 2 to 4 years; cord separation later than 3 to 4 weeks. Fluconazole has no maximum stated because the dose is for an infant.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-scid-absent-thymus | https://pmc-oa-opendata.s3.amazonaws.com/PMC13120896.1/fimmu-17-1776191-g004.jpg | Chest X-ray: absent thymic shadow in X-linked SCID beside a normal infant (Figure 4) | Radiograph: Front Immunol 2026;17:1776191, CC BY 4.0, via PMC | d5fcdf0c1880379ced2790166dbf9722b4bc9424d05edcc87f16a2c1180e9fa3 | after `b-pid-scid`: A clue to SCID on a film every sick baby gets |
+| paed-cgd-dhr-histogram | https://pmc-oa-opendata.s3.amazonaws.com/PMC11239527.1/fped-12-1384550-g004.jpg | DHR flow cytometry: respiratory burst in a healthy control and a patient with CGD (Figure 4) | Flow cytometry: Front Pediatr 2024;12:1384550, CC BY 4.0, via PMC | a8c023a7a3478ce9ce2137a6fef0ab7149160c094b098f8573485ea67d64823e | after `b-pid-phag`: How to read a DHR report |

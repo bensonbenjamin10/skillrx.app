@@ -31,3 +31,13 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Artesunate mixing (1 mL bicarbonate, then 5 mL saline IV or 2 mL IM): Perth Children's Hospital monograph.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-malaria-thick-thin-film | in library | Thin and thick blood films of Plasmodium falciparum (Figure 1) | Films: Cureus 2024;16(11):e74279, CC BY 4.0, via PMC | 48ddc9f33d021ed7342d4f212183078dd04d942b9f9336fc97c003250e3ddb41 | after `b-mal-tests`: What each film is for |
+| paed-vivax-schizont-film | https://pmc-oa-opendata.s3.amazonaws.com/PMC13392909.1/cureus-0018-00000111347-i02.jpg | Blood film: Plasmodium vivax schizonts (Figure 2) | Film: Cureus 2026;18(6):e111347, CC BY 4.0, via PMC | de8a785a9613f110871affe339c00b2934699eb78b135fd592cae716133e2794 | after `b-mal-species`: Tell vivax from falciparum on the film |
+| paed-ld-bodies-marrow | in library | Leishman-Donovan bodies within macrophages on a bone marrow smear, Giemsa (Figure 1) | Smear: Front Med (Lausanne) 2025;12:1693178, CC BY 4.0, via PMC | 4e883c88be80af23eefdac5ec7c9378173b1b12eef6d38785509030a66b22d6c | after `b-mal-kaladx`: Recognise LD bodies in marrow |

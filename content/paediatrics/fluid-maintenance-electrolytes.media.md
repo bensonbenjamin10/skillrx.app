@@ -28,3 +28,12 @@ Settled after the review (26 Dec 2026), so no longer UNCHECKED: KCl no faster th
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Stomach losses: saline with potassium chloride 20 mmol/L: Royal Children's Hospital Melbourne, January 2026. Ceiling: NICE NG29 (rarely over 2,500 mL in males, 2,000 mL in females). Still UNCHECKED: 12% more fluid for each degree of fever.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-hypokalaemia-u-wave | in library | Hypokalaemia ECG with flattened T waves and prominent U waves (Figure 1) | ECG: Clin Case Rep 2026;14(3):e72272, CC BY 4.0, via PMC | e275c34a664a615b1de375717062a917015dc53e21470889302b44fc70d84e8d | after `b-fl-klow`: U wave and flat T, the ECG change that moves treatment to IV potassium |
+| paed-hyperkalaemia-peaked-t | in library | Hyperkalaemia ECG with bradycardia and peaked T waves (Figure 1) | ECG: Cureus 2026;18(9):e116978, CC BY 4.0, via PMC | 172f065e0cda93a925462eafbc70645e1bf6ba1ef166e9b500be4648bad92172 | after `b-fl-ecg`: The first ECG sign of high potassium |

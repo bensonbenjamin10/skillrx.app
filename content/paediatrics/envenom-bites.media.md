@@ -41,3 +41,13 @@ UNCHECKED:
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Atropine 0.05 mg/kg then neostigmine 0.04 mg/kg in a child; adult doses 0.6 mg and 1.5 mg: Government of India snake bite guideline (NCDC). It prints no child limit, so the adult dose is the ceiling. Prazosin 30 microgram/kg every 3 hours: Indian Pediatrics 2015, no limit printed; the adult 0.5 mg stays as the ceiling, UNCHECKED.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-krait-fang-marks-back | https://pmc-oa-opendata.s3.amazonaws.com/PMC9630055.1/cureus-0014-00000029849-i02.jpg | Fang marks of a krait bite on the back of a 12-year-old (Figure 2) | Photo: Cureus 2022;14(10):e29849, CC BY 3.0, via PMC | 3c320f0bf26782fadfa9ebea3324c17161f8b8209815129512e211748aec8802 | after `b-env-krait`: How little a deadly bite can show |
+| paed-snakebite-hand-swelling | in library | Swelling and blistering of the hand at a snakebite site (Figure 1) | Photo: Cureus 2026;18(9):e115910, CC BY 4.0, via PMC | 66917170d9d89baa43d4ee70394de9b4b14abdf2d94a5df99dc3ece0653166eb | after `b-env-asvwhen`: Swelling that counts as envenoming |
+| paed-indian-red-scorpion | https://pmc-oa-opendata.s3.amazonaws.com/PMC13535146.1/MBO3-15-e70373-g005.webp | Indian red scorpion, Hottentotta tamulus: male, female and body parts (Figure 1) | Photos: Microbiologyopen 2026;15(5):e70373, CC BY 4.0, via PMC | 62c7785af9b8a3c8fdb9dff99e3451d80db7f98eabb6746216ba53847b6d98c9 | after `b-env-scorp`: Puts a face to the sting that hurts the heart |

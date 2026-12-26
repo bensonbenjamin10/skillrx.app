@@ -31,3 +31,12 @@ Reviewer (26 Dec 2026):
 - Added: length of treatment for a line infection (IDSA 2009, PMC4039170; Candida 14 days and the short S. aureus course recalled), periodic fever (standard teaching).
 - UNCHECKED: ibuprofen from 6 months and 400 mg maximum; stopping antibiotics at 36 to 48 hours; drug fever gone within about 72 hours; hub scrub of 15 seconds; order of FUO causes in India (no figure given).
 - Admitting all babies up to 28 days is a cautious choice for India: IAP starts its flowchart at 29 days; AAP lets some go home at 22 to 28 days.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-infant-meningitis-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC12702518.1/cureus-0017-00000096850-i01.jpg | Head ultrasound: widened echogenic sulci in infant meningitis (Figure 1) | Ultrasound: Cureus 2025;17(11):e96850, CC BY 4.0, via PMC | d4d89db6580050dd2fdcc25590bb500c22f80de3540309a0e1402bb8359a72ac | after `b-fvr-why`: Meningitis can hide behind fever alone in a young infant |
+| paed-fuo-pet-colitis | https://pmc-oa-opendata.s3.amazonaws.com/PMC7188721.1/259_2020_4707_Fig3_HTML.jpg | FDG-PET/CT: colitis as the cause of unexplained fever in a child (Figure 3) | PET/CT: Eur J Nucl Med Mol Imaging 2020;47(6):1596-1604, CC BY 4.0, via PMC | 640cac418f42552c4ac6ce62015dbd1c5c97425b67147438d872fb06ab4b7425 | after `b-fvr-workup`: Long fever with weight loss: think of the bowel |

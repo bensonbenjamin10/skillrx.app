@@ -30,3 +30,13 @@ Reviewer (26 Dec 2026):
 - Corrected: helmet start, 4 to 8 months to 4 to 6 months, little gain after 12 (PMC13542393, PMC11190809).
 - Added: `b-chn-antenatal` (lemon and banana signs, PMC13532143; alpha-fetoprotein at 15 to 20 weeks, 2.5 MoM, PMC13206102); vein of Galen malformation in the newborn causes.
 - UNCHECKED (standard teaching): ETV success by age and cause (age matters most, PMC8556790; no figure given); head growth rates; minutes of tummy time; walking as an adult by level; closure by 72 hours at the latest.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-chn-sagittal | https://pmc-oa-opendata.s3.amazonaws.com/PMC13156180.1/381_2026_7289_Fig4_HTML.jpg | 3D CT of sagittal synostosis before and after surgery (Figure 4) | 3D CT: Childs Nerv Syst 2026;42(1):211, CC BY 4.0, via PMC | b58f01fc8412b02d28dc323af8b0bb8abafbe5211eecf9876a766bf5b00df828 | after `b-chn-synos`: Recognise the skull of sagittal synostosis |
+| paed-chn-etv | https://pmc-oa-opendata.s3.amazonaws.com/PMC13108065.1/reports-09-00122-g003.jpg | MRI of aqueduct stenosis before and after endoscopic third ventriculostomy (Figure 3) | MRI: Reports (MDPI) 2026;9(2):122, CC BY 4.0, via PMC | 50a522233602735e978acfd809ab3b2c34f34d3dd160b6480575eee0175092ab | after `b-chn-treat`: See obstructive hydrocephalus and a working ETV |
+| paed-chn-banana | https://pmc-oa-opendata.s3.amazonaws.com/PMC5496971.1/381_2017_3442_Fig7_HTML.jpg | Banana sign compared with a normal cerebellum on fetal ultrasound (Figure 7) | Ultrasound: Childs Nerv Syst 2017;33(7):1125-1141, CC BY 4.0, via PMC | 18d16f2da6cb135ef1e15f5f1361c1ce8284befe5509786a08b81842ef7d6743 | after `b-chn-antenatal`: Recognise the antenatal sign of open spina bifida |

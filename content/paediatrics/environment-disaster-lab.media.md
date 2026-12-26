@@ -40,3 +40,12 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Anthrax: ciprofloxacin 15 mg/kg 12-hourly, at most 500 mg, and doxycycline 2.2 mg/kg 12-hourly, at most 100 mg: CDC 2023 (PMC10651316).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-age-reference-intervals | https://pmc-oa-opendata.s3.amazonaws.com/PMC13819035.1/cureus-0018-00000118895-i02.webp | Reference intervals by age for six blood tests (Figure 2) | Graph: Cureus 2026;18(10):e118895, CC BY 4.0, via PMC | f374777b7a529c5540dab035de94bff9f2c93243c7db2061c259eb9c49f01b3a | after `b-edl-norm`: Shows why adult ranges mislead |
+| paed-lead-lines-knees | https://pmc-oa-opendata.s3.amazonaws.com/PMC11385717.1/cureus-0016-00000066574-i02.jpg | Lead lines at the knees of a child (Figure 2) | X-ray: Cureus 2024;16(8):e66574, CC BY 4.0, via PMC | e60d6d4353a8ca9c1df06a4bd5a03a3a86c68742db6c00bfbb7de9530552cf55 | after `b-edl-expo`: X-ray sign for the lead row |

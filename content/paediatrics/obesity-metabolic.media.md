@@ -33,3 +33,12 @@ Reviewer (26 Dec 2026):
 - UNCHECKED: Indian licence of semaglutide 2.4 mg from 12 years above 60 kg (trade press, May 2026, only).
 - UNCHECKED, standard teaching: Prader-Willi methylation yield, hip turning out on flexion, ACE inhibitor step, 5 to 10% loss improves glucose and liver.
 - The IAP 2023 text prints the IDF signs for HDL and diastolic pressure the wrong way round; corrected here from PMC12942617.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-scfe-klein-line | https://pmc-oa-opendata.s3.amazonaws.com/PMC11437747.1/gr1.jpg | Pelvic X-ray: early slip of the right upper femoral epiphysis with Klein lines (Figure 1) | Radiograph: Int J Surg Case Rep 2024;123:110264, CC BY 4.0, via PMC | 11e8db92e66cf8d180269efaa3118920743b0165b8d63287328486b6b4d762af | after `b-obm-knee`: Klein line on the film you must not misread |
+| paed-blount-tibia | https://pmc-oa-opendata.s3.amazonaws.com/PMC9482215.1/PAMJ-42-161-g002.jpg | Standing X-ray of the legs: Blount disease in a boy of 4 (Figure 2) | Radiograph: Pan Afr Med J 2022;42:161, CC BY 4.0, via PMC | 1ebbd8613d65ad6f6e3fd7b52e890caf9497142c1d58c28da39bc0b704ec1f45 | after `b-obm-comp`: Tell Blount disease from bow legs and rickets |

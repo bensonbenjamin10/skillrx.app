@@ -32,3 +32,12 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Azithromycin 10 mg/kg, at most 500 mg: Perth Children's Hospital monograph.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-malaria-two-species | in library | Peripheral smear with gametocytes of P. vivax and P. falciparum (Figure 2) | Smear: Cureus 2026;18(7):e113330, CC BY 4.0, via PMC | 4f82ff5d494a30a3c9c615d46961afd25301c3e8ff47ca80f2a2eb4ab364a0e0 | after `b-trav-steps`: Tell vivax from falciparum on the film, and look for both |
+| paed-schistosoma-egg | https://pmc-oa-opendata.s3.amazonaws.com/PMC13209931.1/pathogens-15-00536-g003.jpg | Egg of Schistosoma haematobium with a terminal spine in urine (Figure 3) | Micrograph: Pathogens 2026;15(5):536, CC BY 4.0, via PMC | 70e6e23c5bc3b999af264bd93e07828391748b3d34a2d3e4767766a92c942e4f | after `b-trav-clock`: The terminal spine names S. haematobium |

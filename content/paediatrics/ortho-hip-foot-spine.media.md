@@ -39,3 +39,14 @@ Reviewer (26 Dec 2026):
 - Corrected: disc infection case now adds vancomycin 15 mg/kg 6-hourly, at most 1 g a dose, when very ill or MRSA is likely, and 4 to 6 weeks in all (as in staph-strep-skin-bone).
 - Added: Blount disease (angle 16 degrees or more, 9 or less normal, brace to 3 years: PMC8303124); femoral nerve palsy in the harness (PMC6090187); Herring group C in Perthes disease (PMC13700256); Cobb angle and Risser 0 to 2 (PMC13695457).
 - UNCHECKED, standard teaching: Blount operation by about 4 years; Pavlik review every 1 to 2 weeks and stop at 3 to 4 weeks (agrees with the surgery note); ankle gap of 8 to 10 cm; Kohler disease 4 to 7 years; growth ends at 14 and 16 years; trigger thumb release after 2 to 3 years; left curve and boy as reasons for MRI. Ibuprofen at most 400 mg a dose agrees with DOSES.md.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-ddh-graf-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC13144667.1/cureus-0018-00000106492-i02.jpg | Graf hip ultrasound in a 2-month-old: dislocated right hip, normal left hip (Figure 2) | Ultrasound: Cureus 2026;18(4):e106492, CC BY 4.0, via PMC | 9b460de828c78322e4f0f2bea7d5f3560a430f106517207e2ecf7d7d240bb9e1 | after `b-ohf-ddh`: Lets the reader see a dislocated and a normal hip together |
+| paed-perthes-left-hip | https://pmc-oa-opendata.s3.amazonaws.com/PMC10250837.1/cureus-0015-00000038808-i01.jpg | Perthes disease of the left hip in a 3-year-old, front and frog-leg views (Figure 1) | Radiographs: Cureus 2023;15(5):e38808, CC BY 4.0, via PMC | b500d6ff32c7ce935dee8e22b2284c2b8a2e60bf08b381c0fd97042c322263a9 | after `b-ohf-perscfe`: The flat head, compared with the other side |
+| paed-scfe-klein-line | in library | Pelvic radiographs: signs of a slipped left capital femoral epiphysis (Figure 1) | Radiographs: Cureus 2020;12(4):e7718, CC BY 3.0, via PMC | 2cca1a944533028fc7047057acf3ab95e00d85132b8b75a9d4cd0dd1530282b2 | after `b-ohf-knee`: The slip that a knee film misses |
+| paed-clubfoot-newborn | https://pmc-oa-opendata.s3.amazonaws.com/PMC13207745.1/jcm-15-03924-g001.jpg | Clubfoot on both sides in a newborn (Figure 1) | Photo: J Clin Med 2026;15(10):3924, CC BY 4.0, via PMC | c10df7c25417448d34dc04a7afb71d9fa93320e05b37a4c9703558276e4c29fd | after `b-ohf-feet`: The four parts of the deformity in one picture |

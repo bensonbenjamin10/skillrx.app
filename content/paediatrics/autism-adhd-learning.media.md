@@ -33,3 +33,12 @@ Reviewer (26 Dec 2026):
 - Corrected: learning disability certificate now gives both routes (NIMHANS or NIEPID), start at 8 years, temporary until 18; autism retest "at 6" to "between 6 and 7 years" (Gazette). The Gazette text says 3 standard deviations, its flow chart 3 standards (classes): both are stated. The rules agree with the global delay and Down syndrome note.
 - Added: `b-asd-types`, `b-asd-heartest` (test ages: PMC13863463).
 - UNCHECKED: when to refer for stammering; strangers following most speech by 4 years; IAP learning disorder STG could not be reopened as text at review (scanned file).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-joint-attention-gaze | https://pmc-oa-opendata.s3.amazonaws.com/PMC5417526.1/pone.0175912.g002.jpg | Eye-tracking heat maps of two children watching a teacher point (Figure 2) | Eye tracking: PLoS One 2017;12(5):e0175912, CC BY 4.0, via PMC | 36dda2636ffedebd7b75a01b2ca56a53b1cafd6f7b0edcc19dbf0f19ccfc41ad | after `b-asd-signs`: What failing to follow a point looks like |
+| paed-bera-threshold | https://pmc-oa-opendata.s3.amazonaws.com/PMC12935565.1/CCR3-14-e72143-g007.jpg | Brainstem response traces with raised thresholds in a boy of 4 with speech delay (Figure 6) | Trace: Clin Case Rep 2026;14(3):e72143, CC BY 4.0, via PMC | 6f7a50201851941faf18b39388b29f50dfaf74ee5b764402ac9e7df8f3200c3f | after `b-asd-heartest`: How to read a BERA, and why every late talker needs a hearing test |

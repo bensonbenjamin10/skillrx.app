@@ -30,3 +30,13 @@ Reviewer (26 Dec 2026):
 - Corrected: "the plan can be cut short" to skipping the day 14 muscle dose and giving day 28 (NCDC 2015). Rats: house rats only; ask about wild rodents (NCDC 2015, IAP).
 - Added: reflex row, brain fluorescent antibody and Negri bodies, choice in penicillin allergy (IDSA, recalled).
 - UNCHECKED: the full text of the 2019 rabies guideline and the 2026 Indian surveillance guideline (sites refuse access); "count to 20" check; repeating an oral polio dose given in severe diarrhoea; type 2 as the usual vaccine-derived virus. No maximum dose is stated for rabies immunoglobulin, because IAP gives none.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-afm-cord-mri | in library | MRI: anterior horn T2 lesions of the cervical cord in EV-D68 acute flaccid myelitis (Figure 1) | MRI: BMC Infect Dis 2020;20:125, CC BY 4.0, via PMC | fe7c644c1d2af265e96c055b72012f7b30f1957a9177203fb1c3eecbc37a641a | after `b-plr-entero`: Anterior horn damage explains a limp limb with normal feeling |
+| paed-eva71-brain-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC10100469.1/12887_2023_3980_Fig1_HTML.jpg | MRI in severe enterovirus A71 infection: midbrain, pons and cortex (Figure 1) | MRI: BMC Pediatr 2023;23:172, CC BY 4.0, via PMC | 764f20429720be2071d29a26c79c6e2f6b23e2dba5cea7fafdff92694c641a07 | after `b-plr-hfmd`: Why jerks and a fast pulse in HFMD need an ICU |
+| paed-rabies-negri | in library | Rabies brain histology with Negri bodies (Figure 2) | Histology: Pathogens 2026;15(7):715, CC BY 4.0, via PMC | b6b18c2f7e595e54796fea054160a9cc02e6124f22fa0590abc9cb33c63e7f21 | after `b-plr-rabies`: Exam picture of rabies, and its limits |

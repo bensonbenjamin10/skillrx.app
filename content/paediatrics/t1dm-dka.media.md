@@ -33,3 +33,12 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - ISPAD 2026 full text (December 2026) is open to subscribers only. Its abstract fits the note (hyperosmolar state from venous pH above 7.30). Doses stand on ISPAD 2022 and ICMR.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-acanthosis-neck | in library | Severe acanthosis nigricans of the neck (Figure 1) | Photo: Oxf Med Case Reports 2026;2026(10):omag199, CC BY 4.0, via PMC | f51e735b8344337ed4ec4b5f895b33aed0105d3e448a70730c48a2843a06f697 | after `b-dka-types`: The neck sign that helps tell type 2 from type 1 |
+| paed-dka-cerebral-oedema-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13654779.1/fendo-17-1921269-g001.webp | CT of cerebral oedema in a child with diabetic ketoacidosis (Figure 1) | CT: Front Endocrinol 2026;17:1921269, CC BY 4.0, via PMC | 0bff4f65d30f32a35c9003b9e65a77df68eb5b0dd1450d884fb795ee0173b4f5 | after `b-dka-brain`: Lost sulci and slit ventricles on CT |

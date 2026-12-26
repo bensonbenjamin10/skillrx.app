@@ -28,3 +28,13 @@ Reviewer (26 Dec 2026):
 - Added: Zargar table (`b-oer-zargar`), trial result in `b-oer-steroid`.
 - Corrected: the midgut question cited an endoscopy guideline; now the book by title.
 - UNCHECKED (standard teaching): muscle types and narrow points; embryology weeks; lactase near term; triple A syndrome; bleach 3 to 6%; paraoesophageal film sign; stricture risk by grade in words; contrast swallow at about 3 weeks; review visit without symptoms.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-hiatus-hernia-contrast | https://pmc-oa-opendata.s3.amazonaws.com/PMC13264595.1/383_2026_6480_Fig2_HTML.webp | Contrast study of a large mixed (type III) hiatus hernia in a child (Fig. 2) | X-ray: Pediatr Surg Int 2026;42(1):252, CC BY 4.0, via PMC | 5b48098571734b541128cfd948bb93b1eddbd7f89bc072ee0971d46dd02e1fac | after `b-oer-hiatus`: Stomach above the diaphragm |
+| paed-zargar-endoscopy | https://pmc-oa-opendata.s3.amazonaws.com/PMC13261175.1/fphys-17-1807937-g002.webp | Endoscopy: Zargar grades 0 to IIIb in children after corrosive ingestion (Figure 2) | Endoscopy: Front Physiol 2026;17:1807937, CC BY 4.0, via PMC | 3b06c8049069999d74b6210886d58e1a06943834421e363c946033c1a6ac1c63 | after `b-oer-zargar`: Each grade beside its picture |
+| paed-button-battery-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC12731419.1/children-12-01678-g003.jpg | Chest X-rays, front and side, of a button battery in the upper oesophagus (Figure 3) | X-ray: Children (Basel) 2025;12(12):1678, CC BY 4.0, via PMC | c31af83f9db938c9dc0198f3de4c4d9d23af76c461a113694e1c87ff8985aab7 | after `b-oer-battery`: Battery, not coin |

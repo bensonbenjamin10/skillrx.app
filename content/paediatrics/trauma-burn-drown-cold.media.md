@@ -38,3 +38,14 @@ Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 
 Morphine dose lowered, 26 Dec 2026, on Benson's yes (over 1 year, same as the Anaesthesiology note):
 - IV morphine over 1 year of age. Old: 0.05 to 0.1 mg/kg, at most 5 mg. New: 25 to 50 microgram/kg, at most 2 mg a dose, every 15 minutes if needed, at most 5 doses in an hour. Perth Children's Hospital monograph: 25 to 50 microgram/kg, 1 to 2 mg above 40 kg, at most 5 doses in 60 minutes. Royal Children's Hospital Melbourne: 2 mg at most, as recorded in the Anaesthesiology note. This replaces any older morphine line above.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-fast-morison-positive | https://pmc-oa-opendata.s3.amazonaws.com/PMC12699813.1/13063_2025_9137_Fig1_HTML.jpg | Positive FAST: blood between the liver and the right kidney (Fig. 1) | Ultrasound: Trials 2025;26:564, CC BY 4.0, via PMC | 3b34f4b305e650f6be923eb8ba923a0a9b2bae23c5be5c31c26c4ee7b2cd6d0f | after `b-tbd-belly`: The one view to know at the bedside |
+| paed-burn-depth-zones | https://pmc-oa-opendata.s3.amazonaws.com/PMC9563909.1/cells-11-03073-g001.jpg | Burn depth in four grades, and the three zones of a burn (Figure 1) | Diagram: Cells 2022;11(19):3073, CC BY 4.0, via PMC | d47314580906a47de913d918f20e9d836b62bd4da0157e2d7decfa550015aa73 | after `b-tbd-depth`: Ties the look of a burn to its depth |
+| paed-drowning-lungs-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12964328.1/cureus-0018-00000102778-i01.jpg | Lungs after drowning in a 6-year-old, before and after prone positioning (Figure 1) | Radiographs and CT: Cureus 2026;18(2):e102778, CC BY 4.0, via PMC | 1a12173eeb10c04168f05a19934b0ded0fc5c49ccb60995360213b4c3ebe375f | after `b-tbd-drownwhat`: Shows the collapse behind the low oxygen |
+| paed-hape-child-chest-films | https://pmc-oa-opendata.s3.amazonaws.com/PMC11036292.1/pediatrrep-16-00023-g001.jpg | High-altitude lung oedema in a 3-year-old: arrival, day 2 and day 5 (Figure 1) | Radiographs: Pediatr Rep 2024;16(2):271-7, CC BY 4.0, via PMC | 267ff3d7d49573870d2ee5e15550116fb19827b69efe58faa4fa488c869be3d9 | after `b-tbd-alt`: It looks like pneumonia, but clears in days |

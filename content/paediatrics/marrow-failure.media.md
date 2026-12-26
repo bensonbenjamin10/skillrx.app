@@ -31,3 +31,14 @@ Reviewer (26 Dec 2026):
 - Corrected: bleeding a cyanotic child only after fluid and once iron lack is dealt with, if symptoms stay (PMC12492695; agrees with chd-cyanotic-tof-tga-spells).
 - Added: a row on aplastic anaemia that is not severe (standard teaching).
 - UNCHECKED: survival about 9 in 10 after sibling transplant; red cells below 7 g/dL in aplastic anaemia (the line used in transfusion-spleen-nodes); care of aplastic anaemia that is not severe.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-aplastic-trephine | in library | Bone marrow trephine with marked hypocellularity and fatty replacement in aplastic anaemia (Figure 1) | Histology: Reports (MDPI) 2026;9(3):287, CC BY 4.0, via PMC | 90bad637009ee0d25b056c4cfa872d3b51dfdc921f1eb90ac8d2b05872113cef | after `b-mfl-aawhat`: Shows why the trephine, not the aspirate, proves an empty marrow |
+| paed-fanconi-bifid-thumb | https://pmc-oa-opendata.s3.amazonaws.com/PMC11283913.1/cureus-0016-00000063381-i02.jpg | Bifid right thumb in Fanconi anaemia (Figure 2) | Photo: Cureus 2024;16(6):e63381, CC BY 4.0, via PMC | 55d3052c11aade0862383dfbdcaefcd7671dd144cff413ac401b6bb403725e47 | after `b-mfl-inhtab`: A sign on the hand that leads to the breakage test |
+| paed-fanconi-breakage | https://pmc-oa-opendata.s3.amazonaws.com/PMC8363957.1/PAMJ-39-72-g001.jpg | Chromosome breaks and radial figures in Fanconi anaemia (Figure 1) | Cytogenetics: Pan Afr Med J 2021;39:72, CC BY 4.0, via PMC | 4d559e38f9071d6e535796c9f8812db61b5c29694092839d6c6ee446f2c3f19f | after `b-mfl-facare`: What the laboratory sees in the breakage test |
+| paed-parvovirus-pronormoblast | in library | Giant pronormoblast in parvovirus B19 pure red cell aplasia (Figure 2) | Smear: Cureus 2026;18(6):e111355, CC BY 4.0, via PMC | e7b5ef5306bda8ef59ebe3c075579efbdf2a2a3abe745b7ee602fa8852f2c4d9 | after `b-mfl-other`: The marrow clue to a parvovirus red cell arrest |

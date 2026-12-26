@@ -32,3 +32,14 @@ Reviewer (26 Dec 2026):
 - Corrected: aciclovir lower dose "3 months to 12 years" to "3 months to 11 years, 10 mg/kg from 12 years", with a 750 mg cap that some units use. Naegleria azole "posaconazole, or fluconazole; by protocol" to CDC posaconazole 6 to 10 mg/kg, at most 300 mg, twice on day 1 then daily. Amphotericin into the CSF added (CDC). Hib rifampicin under 1 month 10 mg/kg added (RCH).
 - Added: `b-men-alt` (rifampicin and ceftriaxone for contacts, RCH), `b-men-comp` (complications, adrenal bleed).
 - UNCHECKED: mannitol 0.5 g/kg upper figure and running time (one paediatric series used 0.5 to 1 g/kg, PMC8888221). HSV PCR negative in the first 3 days (standard teaching, same as the medicine note).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-meningococcal-purpura-brown-skin | https://pmc-oa-opendata.s3.amazonaws.com/PMC13356594.1/cureus-0018-00000110715-i03.jpg | Purpura on the legs of a toddler with meningococcal sepsis (Figure 3) | Photo: Cureus 2026;18(6):e110715, CC BY 4.0, via PMC | c6f79558f88577c00ae02fb24c7b81845fe060a4deddabc20fdb1578159f6fc2 | after `b-men-rash`: How purpura looks on brown skin |
+| paed-brain-abscess-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC11994831.1/cureus-0017-00000080591-i01.jpg | MRI: ring-enhancing left temporal brain abscess in a child (Figure 1) | MRI: Cureus 2025;17(3):e80591, CC BY 4.0, via PMC | 61f8916eacdc724bd9799e3cc6c26270d7e16aabe8880a4a0ccaf3189de88dbd | after `b-men-abs`: Recognise the ring, even without fever |
+| paed-subdural-empyema-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC12452293.1/pediatrrep-17-00094-g004.jpg | MRI: subdural empyema after Salmonella meningitis in an infant (Figure 4) | MRI: Pediatr Rep 2025;17(5):94, CC BY 4.0, via PMC | 7efdc9c4fb493d9efab70d1538a31f21a9a840a16f2424853454d636a0bbb907 | after `b-men-comp`: A complication to look for when a baby does not improve |
+| paed-hsv-encephalitis-mri | in library | FLAIR MRI in HSV encephalitis, right mesial temporal and insular high signal (Figure 1) | MRI: Radiol Case Rep 2026;21(12):6422-7, CC BY 4.0, via PMC | b6a6def580ae4eb268226249fe5df3fc2d262d7cc367221c8d9cfbb451b121cd | after `b-men-enc`: Recognise the temporal lobe pattern of HSV |

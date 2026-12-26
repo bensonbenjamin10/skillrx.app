@@ -28,3 +28,12 @@ Reviewer (26 Dec 2026):
 - Corrected: retinopathy treatment "within 2 to 3 days" to "within 48 hours" (RBSK ROP guidelines; the Canadian Paediatric Society says 48 to 72 hours), aggressive disease as soon as possible. The 6-hour wait before feeds (ICMR): it applies to weight under the 3rd centile OR absent cord flow under 35 weeks, and to any baby with long resuscitation, encephalopathy or 5-minute Apgar below 7; the note had joined them as one group.
 - Added: multivitamin until 6 months, and iron with vitamin D for babies of 35 to 36 weeks (ICMR); eye checks a week or less apart for stage 3 or any stage in zone I (IAP).
 - UNCHECKED: KMC sessions of at least 1 hour; no apnoea for 5 to 7 days before going home; table of the mother's illnesses; free care under JSSK.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-kmc-components | https://pmc-oa-opendata.s3.amazonaws.com/PMC13864624.1/fmed-13-2008774-g001.webp | Core parts of kangaroo mother care and its benefits (Figure 1) | Diagram: Front Med (Lausanne) 2026;13:2008774, CC BY 4.0, via PMC | ac7cc43d95267ae62f547f03f1a8d35fd8e332f98d0f253238c1f887807506ba | after `b-nlbw-kmc`: The three parts of KMC in one picture |
+| paed-rop-smartphone-fundus | https://pmc-oa-opendata.s3.amazonaws.com/PMC10214799.1/PJMS-39-638-g001.jpg | Retinopathy of prematurity seen with a smartphone and 28D lens (Figure 1) | Photo: Pak J Med Sci 2023;39(3):638-43, CC BY 3.0, via PMC | 992b62262234f267d0de1dab033a24ac0f108c0148cbb40f47a6229d9e2778c3 | after `b-nlbw-rop`: The steps of retinopathy that screening looks for |

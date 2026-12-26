@@ -28,3 +28,13 @@ Reviewer (26 Dec 2026):
 - Corrected: ehrlichiosis course "7 to 10 days" to "until 3 days after the fever goes, at least 5 to 7 days", anaplasmosis 10 days if Lyme disease is possible (CDC 2016). Suspect list now says fever for 5 days or more, as its card did.
 - Added: INTREST figures (33, 47, 48%; deaths 13, 11, 12%); co-trimoxazole dose under 8 years and 18 months for adult Q fever endocarditis (CDC).
 - UNCHECKED: each IV drug run over at least 1 hour (standard teaching from product labels).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-scrub-eschar | in library | Scrub typhus eschar in the popliteal fossa (Figure 2) | Photo: Emerg Infect Dis 2026;32(12):2028-30, CC BY 4.0, via PMC | 743e8605b18d64d1b9721cc55778a27933c1e5694c3c79d59804c6d65e5c249c | after `b-ric-eschar`: The single most useful sign, and how small it is |
+| paed-spotted-fever-limbs | https://pmc-oa-opendata.s3.amazonaws.com/PMC4169373.1/pntd.0003179.g003.jpg | Spotted fever rickettsiosis: discrete rash on forearms, palms, legs and feet (Figure 3) | Photo: PLoS Negl Trop Dis 2014;8(9):e3179, CC BY 4.0, via PMC | 5fabef335a540b4e3c57a3639e8ba5008c6b8f9e26bc4aa889186e8069fa7734 | after `b-ric-compare`: Limb rash with palms separates spotted fever from scrub typhus |
+| paed-spotted-fever-soles | https://pmc-oa-opendata.s3.amazonaws.com/PMC4169373.1/pntd.0003179.g006.jpg | Spotted fever rickettsiosis: vasculitic rash on toes and soles (Figure 6) | Photo: PLoS Negl Trop Dis 2014;8(9):e3179, CC BY 4.0, via PMC | 2db7eed977524b7950e98753bb59731c0c9ac4886eb77dcf683efccfef9ea03d | after `b-ric-severe`: Dusky toes and soles warn of gangrene |

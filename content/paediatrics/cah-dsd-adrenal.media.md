@@ -37,3 +37,13 @@ Reviewer (26 Dec 2026):
 - Overnight dexamethasone in a small child: sources differ (10 mcg/kg Scottish group, 15 mcg/kg PMC13096934, 1 mg British protocol), so no figure is given.
 - Added: block `b-cad-prader` (Prader stages; when to treat non-classic disease).
 - UNCHECKED: tripling until 24 hours after the fever; peak cortisol of 14 to 15 with new assays beyond the 14 to 18 range in PMC6456929; low-dose steroid in remediable aldosteronism; wording of the Prader stages.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-cah-uterus-us | https://pmc-oa-opendata.s3.amazonaws.com/PMC12968897.1/cureus-0018-00000103140-i02.jpg | Pelvic ultrasound: uterus behind the bladder in an infant with CAH (Figure 2) | Ultrasound: Cureus 2026;18(2):e103140, CC BY 4.0, via PMC | 871f696d422c6e1752b05297ffcb728c54765daf7f96de36a1490b818106e750 | after `b-cad-uterus`: The one scan that answers 'is there a uterus?' |
+| paed-adrenoleukodystrophy-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC11550647.1/gr3.jpg | Brain MRI of cerebral adrenoleukodystrophy in a boy of 7 years (Figure 3) | MRI: Radiol Case Rep 2025;20(1):414-8, CC BY 4.0, via PMC | b47ca9da34812915d671aaceb227ace574e49aa310bb27b3fd01d2d190836f5e | after `b-cad-dark`: The brain pattern that joins Addison disease to a failing gait |
+| paed-adrenocortical-tumour-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12671536.1/cureus-0017-00000095946-i01.jpg | CT of a left adrenocortical carcinoma in a 4-year-old (Figure 1) | CT: Cureus 2025;17(11):e95946, CC BY 4.0, via PMC | 737cde1d0e8df42fce65af9c57f642c8cccf86b209ac96a0f52e0816838245f0 | after `b-cad-tum`: What fast virilisation in a small child can hide |

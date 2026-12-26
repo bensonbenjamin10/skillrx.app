@@ -29,3 +29,13 @@ Reviewer (26 Dec 2026):
 - 4R: the 2022 guideline limited it to selected places at 0 to 14 years; the August 2025 letter is later and is followed.
 - 3HR: not among the NTEP 2022 regimens; the MSF factsheet calls it an expert group recommendation. Left out here. The medicine note needs a check.
 - UNCHECKED: WHO advice to delay BCG; ALT stopping limits; risk by age beyond infancy; stool NAAT in India since October 2024.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-tb-hilar-node-cxr | https://pmc-oa-opendata.s3.amazonaws.com/PMC9131565.1/12887_2022_3347_Fig1_HTML.jpg | Chest X-rays: right hilar node in childhood TB, with normal films (Figure 1) | X-ray: BMC Pediatr 2022;22:307, CC BY 4.0, via PMC | bdd01150ed4f5f847361de2ec18ddcc9b43e0399fe77c82ba4f25a4531d5794a | after `b-tbc-forms`: Find the hilar node, the commonest X-ray sign of childhood TB |
+| paed-miliary-tb-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC10983680.1/12887_2023_4427_Fig3_HTML.jpg | Chest CT: miliary tuberculosis in a 12-year-old (Figure 3) | CT: BMC Pediatr 2024;24:223, CC BY 4.0, via PMC | 92b4457d50de443c665d475ae8d300183f8d2d9ace9fbd0202f484abf84b6435 | after `b-tbc-testlimits`: Recognise the miliary pattern, then look at the brain |
+| paed-tb-meningitis-scan | https://pmc-oa-opendata.s3.amazonaws.com/PMC10891234.1/381_2023_6205_Fig1_HTML.jpg | MRI and CT: basal enhancement and infarct in TB meningitis (Figure 1) | MRI and CT: Childs Nerv Syst 2024;40(3):695-705, CC BY 4.0, via PMC | 9235f64db9fe81efcc2858a8871c5c9c100e38601a1bb6c9531494cda2c7eb6e | after `b-tbc-tbm`: The scan triad of TB meningitis: basal exudate, infarct, hydrocephalus |

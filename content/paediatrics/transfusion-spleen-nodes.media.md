@@ -34,3 +34,13 @@ Reviewer (26 Dec 2026):
 - Corrected: cryoprecipitate "1 unit per 5 to 10 kg" to about 1 single unit (15 to 25 mL, PMC12994111) per 5 kg, since 1 per 10 kg falls below 5 mL/kg. Vitamin K "1 mg IV" to 1 mg in a baby, 5 to 10 mg in an older child (as in hepatitis-alf). Penicillin V now 62.5 mg under 1 year, then 125 mg, with the step up at 2 (ICMR), 3 (US) or after 5 years (IAP), as in thal-sickle.
 - Added: storage and matching table (`b-tsn-store`, storage as in medicine/transfusion-components); massive bleeding (`b-tsn-mass`: PMC10940419; tranexamic acid PMC13877160, PMC13844526); malaria risk without a spleen.
 - UNCHECKED: furosemide first dose at most 40 mg in overload (agrees with the nephrotic note). One adult bag about 280 mL (Indian bags vary). Graft-versus-host disease 2 days to 6 weeks. First lumbar puncture in leukaemia at 50,000 (unit practice). Five mandatory tests in India (the Rules were not opened). Rh and ABO matching rules, and malaria risk without a spleen: standard teaching.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-howell-jolly-film | in library | Peripheral blood smear with Howell-Jolly bodies (Figure 1) | Smear: Int J Hematol 2025;122(6):885-92, CC BY 4.0, via PMC | 37322e760bd40c2a40716f55389a5aa5dc7408ff9cbeabe7a80e5c1408cf077c | after `b-tsn-asplen`: The film clue to a missing or non-working spleen |
+| paed-tb-node-sinus-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC8523381.1/12519_2021_453_Fig3_HTML.jpg | Ultrasound of cervical tuberculous lymphadenitis with abscess and sinus in a child (Figure 3) | Ultrasound: World J Pediatr 2021;17(5):544-50, CC BY 4.0, via PMC | 36d67c90115b876fc08a490cb635e18fbbc8a4dc8c265498de39e17a34046782 | after `b-tsn-lump`: How a tuberculous node softens and tracks to the skin |
+| paed-lymphatic-malformation-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC13282129.1/rjag490f2.jpg | Axial T2 MRI of a macrocystic lymphatic malformation of the neck in a child (Figure 2) | MRI: J Surg Case Rep 2026;2026(6):rjag490, CC BY 4.0, via PMC | 9d00bca0136b651a79a335a03edbea67cf549c3d8dd62522c39a2e555e9a2509 | after `b-tsn-lymph`: Tells a cystic lymphatic mass from a solid node |

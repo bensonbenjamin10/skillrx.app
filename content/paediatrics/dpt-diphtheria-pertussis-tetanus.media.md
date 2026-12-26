@@ -33,3 +33,13 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Co-trimoxazole at most 160 mg trimethoprim a dose: Perth Children's Hospital monograph. A children's trial loaded magnesium 100 mg/kg, then 40 mg/kg an hour (PMID 30460880, abstract), above the WHO 75 mg/kg. The 30-minute run time is still not found in print.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-diphtheria-membrane | https://pmc-oa-opendata.s3.amazonaws.com/PMC13819038.1/cureus-0018-00000118897-i01.webp | Diphtheria: grey-white tonsillar membrane in four patients (Figure 1) | Photo: Cureus 2026;18(10):e118897, CC BY 4.0, via PMC | 2968f7f6f9b7438cb3e879b992a624d1c0876722ac9395589a1fdb36fd0c450b | after `b-dpt-pic`: The membrane in its early and thick forms |
+| paed-pertussis-malignant-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC12335740.1/cureus-0017-00000087648-i01.jpg | Chest X-ray in malignant pertussis: perihilar infiltrates, hyperinflation (Figure 1) | X-ray: Cureus 2025;17(7):e87648, CC BY 4.0, via PMC | fde82b543f41f212dff6954f94f4687d52249e2d9a382b4d5920b6db50e700b6 | after `b-dpt-pcomp`: What the film shows in severe infant pertussis |
+| paed-tetanus-botulinum-toxin | https://pmc-oa-opendata.s3.amazonaws.com/PMC9095541.1/204_2022_3271_Fig1_HTML.jpg | How tetanus and botulinum toxins enter and travel in nerve cells (Figure 1) | Diagram: Arch Toxicol 2022;96(6):1521-1539, CC BY 4.0, via PMC | d52c315cd2692df1d54d02681af93de6c0bbdccc3dd8ea89f2932ccf9307f881 | after `b-dpt-bot`: Why tetanus locks and botulism limps |

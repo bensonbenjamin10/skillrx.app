@@ -32,3 +32,13 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Added limits: indomethacin 150 mg a day (Kinderformularium (Dutch paediatric formulary), from its pain dose), and amiloride seldom over 10 mg a day (US adult label). No child limit is printed for amiloride.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-rta-rickets-wrist | https://pmc-oa-opendata.s3.amazonaws.com/PMC12444725.1/cureus-0017-00000090337-i02.jpg | Hand and wrist X-ray: rickets in a child with distal renal tubular acidosis (Figure 2) | X-ray: Cureus 2025;17(8):e90337, CC BY 4.0, via PMC | 68d3b39b2b40051952213c4dfd6760f1d452b25552b94e44e0274def368f4f7c | after `b-trn-clues`: Rickets that vitamin D does not heal |
+| paed-rta-nephrocalcinosis | https://pmc-oa-opendata.s3.amazonaws.com/PMC12444725.1/cureus-0017-00000090337-i03.jpg | Ultrasound: medullary nephrocalcinosis in distal renal tubular acidosis (Figure 3) | Ultrasound: Cureus 2025;17(8):e90337, CC BY 4.0, via PMC | 26859525baf18534ac1dcbe45a6d7cce7ab90d822c4528597e30de2fe1a9a801 | after `b-trn-types`: Points to distal, not proximal, RTA |
+| paed-cystinosis-cornea | https://pmc-oa-opendata.s3.amazonaws.com/PMC12727779.1/467_2025_6790_Fig3_HTML.jpg | Slit lamp view of corneal cystine crystals in a 3-year-old (Fig. 3) | Photograph: Pediatr Nephrol 2025;41(2):277-96, CC BY 4.0, via PMC | 2085a5f8aac24bbd591a205bb68a0441d470a62ea9b211f5968cbe1d63d4d374 | after `b-trn-cyst`: The eye sign of cystinosis |

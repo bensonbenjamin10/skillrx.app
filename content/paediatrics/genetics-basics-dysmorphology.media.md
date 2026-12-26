@@ -34,3 +34,13 @@ Reviewer (26 Dec 2026):
 - Added: `b-gbd-hardy` (carrier rate from disease rate; sum re-worked: 2/3 x 1/50 x 1/4 = 1/300). `b-gbd-prenatal` (CVS from 11 weeks, amniocentesis from 15: PMC13408827, PMC13704424).
 - UNCHECKED (standard teaching): the other gene to syndrome pairs; blood tube types and 2 to 3 mL of blood; NIPT from 10 weeks; CVS upper limit of 14 weeks.
 - Folic acid 5 mg a day agrees with preconc-preconception-care and fetus-growth-intervention.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-gbd-xlinked | https://pmc-oa-opendata.s3.amazonaws.com/PMC12266215.1/gr2.jpg | X-linked dominant and X-linked recessive inheritance (Figure 2) | Diagram: Indian Pacing Electrophysiol J 2025;25(3):177-184, CC BY 4.0, via PMC | a5b31cbd9b053093319f115d500fc864310cd3ece4986f2ba5fcc751e89412e4 | after `b-gbd-patterns`: Tell X-linked patterns apart from the family tree |
+| paed-gbd-autosomal | https://pmc-oa-opendata.s3.amazonaws.com/PMC12266215.1/gr1.jpg | Autosomal dominant and autosomal recessive inheritance (Figure 1) | Diagram: Indian Pacing Electrophysiol J 2025;25(3):177-184, CC BY 4.0, via PMC | fff428e6646476ca45a211ce88fdbfdfd1c4b25fde4fa8b085c904343b71f1d5 | after `b-gbd-cousins`: Explain 1 in 2 and 1 in 4 risks to a couple |
+| paed-gbd-mito | https://pmc-oa-opendata.s3.amazonaws.com/PMC12266215.1/gr3.jpg | Mitochondrial inheritance through the maternal line (Figure 3) | Diagram: Indian Pacing Electrophysiol J 2025;25(3):177-184, CC BY 4.0, via PMC | 89cd1ce7dec75b6831fddd0b7eeeb6a1dfd3d9849c1ea165b5df27375c746632 | after `b-gbd-odd`: Recognise maternal inheritance on a tree |

@@ -32,3 +32,14 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Flecainide 300 mg a day in SVT: European product text quoted by Kinderformularium (Dutch paediatric formulary). For ventricular rhythms it and Perth Children's Hospital monograph allow 400 mg.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-svt-infant-ecg | https://pmc-oa-opendata.s3.amazonaws.com/PMC11661656.1/cureus-0016-00000075913-i01.jpg | ECG: supraventricular tachycardia in a 1-month-old infant (Figure 1) | ECG: Cureus 2024;16(12):e75913, CC BY 4.0, via PMC | 87d5a35c034a402c30a636c130ed61b7731502a60497571bc6bfe4487f6b54cc | after `b-arr-sinus`: Tell SVT from sinus tachycardia in an infant |
+| paed-wpw-newborn-ecg | https://pmc-oa-opendata.s3.amazonaws.com/PMC11384896.1/ytae442f2.jpg | ECG: Wolff-Parkinson-White pattern in a newborn (Figure 2) | ECG: Eur Heart J Case Rep 2024;8(9):ytae442, CC BY 4.0, via PMC | 07d438e02c10368540792524efae1012c2a862db6e62da2be645409bd7cbe4c7 | after `b-arr-kinds`: Recognise pre-excitation on the resting ECG |
+| paed-long-qt-torsades | https://pmc-oa-opendata.s3.amazonaws.com/PMC13409968.1/jcdd-13-00332-g001.jpg | ECG: long QT and torsades de pointes in a child (Figure 1) | ECG: J Cardiovasc Dev Dis 2026;13(7):332, CC BY 4.0, via PMC | 31e0d4b055b24b43cd72d076fb57c2bca88fb04c2a55206bd12634f4f619996e | after `b-arr-genes`: Link a long QT on the ECG to the rhythm that causes collapse |
+| paed-av-block-strips | https://pmc-oa-opendata.s3.amazonaws.com/PMC12827079.1/fendo-16-1680344-g001.jpg | ECG strips: Mobitz I, complete and first-degree AV block (Figure 1) | ECG: Front Endocrinol 2026;16:1680344, CC BY 4.0, via PMC | 201138f9a0782de69b3cd29f9d2885f5dfc5ce7baed5dbc2397245c675743141 | after `b-arr-block`: Compare the grades of AV block side by side |

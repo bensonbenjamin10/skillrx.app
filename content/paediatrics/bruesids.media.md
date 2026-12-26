@@ -30,3 +30,13 @@ Reviewer (26 Dec 2026):
 - Corrected: "needs a report to the police" to the usual Indian practice: brought dead or no clear cause is registered as medico-legal, police told at once, police decide on the autopsy, samples with their agreement (BNSS 2023 section 194, doubt about the cause; AIIMS Rishikesh medico-legal procedure). Pleuropulmonary blastoma "under 6 years" to "under about 7" (PMC13709585).
 - Added: dummy, bronchogenic cyst, sequestration types.
 - UNCHECKED: state rules on reporting and sampling differ; triple-risk model, room sharing for at least 6 months, bleeding side down, bird and hay exposures (standard teaching).
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-lobar-overinflation | https://pmc-oa-opendata.s3.amazonaws.com/PMC6383536.1/rb-52-01-0062-g01.jpg | Congenital lobar emphysema, chest X-ray and CT (Figure 1) | X-ray and CT: Radiol Bras 2019;52(1):62-63, CC BY 4.0, via PMC | 32b464ea25be54853f150adef7b62a8f1f2d61b3df8c04370db3d1980771bcad | after `b-brs-born`: The dangerous look-alike in the table |
+| paed-plastic-bronchitis-casts | https://pmc-oa-opendata.s3.amazonaws.com/PMC13212312.1/fped-14-1814321-g001.jpg | Bronchial casts in plastic bronchitis (Figure 1) | Photo: Front Pediatr 2026;14:1814321, CC BY 4.0, via PMC | 8ece6f2f19607f177618725a0520f7d639455e578272117eed64374b3a4e1fbc | after `b-brs-child`: Shows what rubbery casts look like |
+| paed-iron-laden-macrophages | https://pmc-oa-opendata.s3.amazonaws.com/PMC13481497.1/fped-14-1878174-g001.jpg | Iron-laden macrophages in lavage and gastric aspirate (Figure 1) | Micrograph: Front Pediatr 2026;14:1878174, CC BY 4.0, via PMC | 13e5a2c2331b233a5597d019090c86d2395c8dc5d0461d82f5ff237011f19c42 | after `b-brs-iph`: The test finding named in the block |

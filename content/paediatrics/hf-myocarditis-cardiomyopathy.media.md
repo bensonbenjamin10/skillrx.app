@@ -34,3 +34,13 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Bosentan 125 mg twice a day over 40 kg: US label 2025 and Perth Children's Hospital monograph. Levocarnitine 3 g a day: US label 2024. Ibuprofen 600 mg a dose: Kinderformularium prints it for joint disease from 12 years, and 400 mg under 12. In pericarditis it is still UNCHECKED.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-hf-cardiomegaly | https://pmc-oa-opendata.s3.amazonaws.com/PMC13817635.1/cureus-0018-00000118840-i05.webp | Chest X-ray: severe cardiomegaly in an infant with ALCAPA (Figure 5) | X-ray: Cureus 2026;18(10):e118840, CC BY 4.0, via PMC | b3a0f2ca2008ed30f2c8ceaaa3444ebb1fe6e14f6be92726f5aa76629ccaed48 | after `b-hf-tests`: Recognise gross cardiomegaly in a crying infant |
+| paed-alcapa-ecg | https://pmc-oa-opendata.s3.amazonaws.com/PMC13817635.1/cureus-0018-00000118840-i03.webp | ECG in ALCAPA: deep Q waves in I and aVL (Figure 3) | ECG: Cureus 2026;18(10):e118840, CC BY 4.0, via PMC | 98929263b0148af303d586d403446989b6302fd0c9e1088953d9550ac3d65647 | after `b-hf-cure`: Spot the infarct pattern that marks a curable cardiomyopathy |
+| paed-pericardial-effusion-echo | https://pmc-oa-opendata.s3.amazonaws.com/PMC10613319.1/cureus-0015-00000046172-i04.jpg | Echocardiogram: large pericardial effusion in a child (Figure 4) | Echo: Cureus 2023;15(9):e46172, CC BY 4.0, via PMC | da28962cfc837ef608d532a1ac7861b708d36fb42e3f8d3189066ef01767987e | after `b-hf-peri`: Recognise pericardial fluid on echo |

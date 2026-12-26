@@ -35,3 +35,13 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Co-trimoxazole at night, at most 80 mg trimethoprim: Perth Children's Hospital monograph.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-vur-mcu-dmsa | https://pmc-oa-opendata.s3.amazonaws.com/PMC13605191.1/children-13-01205-g001.webp | MCU of bilateral high-grade reflux, with DMSA scan showing scars (Figure 1) | Scan: Children (Basel) 2026;13(9):1205, CC BY 4.0, via PMC | fac91bae5ac1173307ebd84ca23309aab6c3080fda9d763b0ae113177c85f16c | after `b-uvp-grade`: High-grade reflux and the scars it goes with |
+| paed-puv-mcu-signs | https://pmc-oa-opendata.s3.amazonaws.com/PMC10853084.1/330_2023_10126_Fig1_HTML.jpg | Direct and indirect signs of posterior urethral valves on MCU (Fig. 1) | X-ray: Eur Radiol 2023;34(2):780-7, CC BY 4.0, via PMC | 21d374504034ff0c61091f7a177aa50792b46d1393f2cd911575ca62f6c8d394 | after `b-uvp-puv`: What to look for on the voiding film |
+| paed-mcdk-ureterocele-us | https://pmc-oa-opendata.s3.amazonaws.com/PMC12711117.1/1806-9282-ramb-71-12-e20251175-gf01.jpg | Ultrasound of a multicystic dysplastic kidney, and a ureterocele (Figure 1) | Ultrasound: Rev Assoc Med Bras 2025;71(12):e20251175, CC BY 4.0, via PMC | 2fd4fbe572f63c5f511f1e4440a6fe104026f49ee13942f74db72d7abf92ab8a | after `b-uvp-dys`: Cysts that do not join, against hydronephrosis |

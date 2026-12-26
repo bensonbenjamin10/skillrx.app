@@ -34,3 +34,13 @@ Reviewer (26 Dec 2026):
 - Confirmed: 3 hours of watching after adrenaline (Royal Children's Hospital Melbourne).
 - Added: Westley score (PMC12104051; the moderate to severe line differs between papers) and bronchiolitis obliterans.
 - UNCHECKED: season of RSV in India (IAP-ACVIP says it is not uniform); peak on days 3 to 5 and cough for 3 weeks; rhinovirus as leading trigger after the first year. Licence of the RSV vaccine in pregnancy after the ACVIP paper.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-croup-steeple-sign-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC6884517.1/41598_2019_54140_Fig2_HTML.jpg | Neck X-ray in croup: steeple-shaped narrowing below the cords (Figure 2) | X-ray: Sci Rep 2019;9(1):17893, CC BY 4.0, via PMC | cadce9377e1e7204d59c1adccb77f1af9484f06772709928030f62fb5d0a7d98 | after `b-bce-croupdx`: Know the steeple sign, and its limits |
+| paed-epiglottitis-thumb-sign-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC12906715.1/cureus-0018-00000101680-i01.jpg | Lateral neck X-ray: thumb sign of epiglottitis in a 10-year-old (Figure 1) | X-ray: Cureus 2026;18(1):e101680, CC BY 4.0, via PMC | 19a0e8b12ff274da4471c6c9520be2679d3546d8225fbe54cc48d7a650245c33 | after `b-bce-epi`: The swollen epiglottis looks like a thumb |
+| paed-retropharyngeal-abscess-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC8849527.1/cureus-0014-00000021336-i01.jpg | Lateral neck X-ray: retropharyngeal swelling in a 21-month-old (Figure 1) | X-ray: Cureus 2022;14(1):e21336, CC BY 3.0, via PMC | cc829c86cfe182fd8e6635051a379fa95d14b55216bbc4d68f21e80a0ba27db0 | after `b-bce-rpa`: Measure the space in front of the spine |

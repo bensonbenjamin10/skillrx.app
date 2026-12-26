@@ -39,3 +39,13 @@ Removed: the claim that ASHA visits formally include a jaundice check in dayligh
 
 UNCHECKED (plain standard teaching, no source opened):
 - Late anaemia plan (haemoglobin every 1 to 2 weeks for 2 to 3 months, folic acid); 5 mL/kg portions over 1 to 2 hours; G6PD repeat timed at 3 months; bilirubin halved by exchange.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-phototherapy-home-bangladesh | https://pmc-oa-opendata.s3.amazonaws.com/PMC10868082.1/12887_2024_4584_Fig2_HTML.jpg | Health worker monitoring phototherapy at home in Bangladesh (Figure 2) | Photograph: BMC Pediatr 2024;24(1):123, CC BY 4.0, via PMC | c22df1ae5aaa478ce8ce8fd9b148050a836dc767660b931e6cb2b01108189384 | after `b-nj-how`: Skin exposure and white cloth around the light |
+| paed-bilirubin-mri-acute | https://pmc-oa-opendata.s3.amazonaws.com/PMC10570546.1/fped-11-1192126-g002.jpg | Bright globus pallidus on T1 MRI in acute bilirubin encephalopathy (Figure 2) | MRI: Front Pediatr 2023;11:1192126, CC BY 4.0, via PMC | 468212727b69e72bbdd5fbc38296c15cc00ace509d04c8e1a0d5f7b91e01fa41 | after `b-nj-abe`: Early MRI target of bilirubin |
+| paed-kernicterus-mri-6-months | https://pmc-oa-opendata.s3.amazonaws.com/PMC12191066.1/brainsci-15-00539-g002.jpg | MRI of chronic bilirubin encephalopathy at 6 months (Figure 2) | MRI: Brain Sci 2025;15(6):539, CC BY 4.0, via PMC | aec32aaef7f9522f78a2526d8c63e5f67e0993ab3798a2639a3143b1f59c2a63 | after `b-nj-kern`: The lasting scar, and the shift from T1 to T2 |

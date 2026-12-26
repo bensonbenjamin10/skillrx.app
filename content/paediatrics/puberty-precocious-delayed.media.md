@@ -37,3 +37,13 @@ Reviewer (26 Dec 2026):
 - Corrected: POCSO wording from "a girl under 18 with signs" to any child, on suspicion, as in urol-genital-child.
 - Added: Tanner stage table `b-pbt-tanner`.
 - UNCHECKED: bone age of 12 to 13 at the start of delayed puberty; breast disc over 4 cm as a reason to test; drug list for gynaecomastia; US leuprolide label steps; wording of the Tanner stages; the POCSO Act was not opened.
+
+## Pictures to import
+
+Added 26 Dec 2026 (this replaces "none" in the section lines above).
+
+| Library id | S3 file | Title | Credit | sha256 | Where and why |
+|---|---|---|---|---|---|
+| paed-bone-age-ahead-behind | https://pmc-oa-opendata.s3.amazonaws.com/PMC13661431.1/fmed-13-1962869-g002.webp | Left hand X-rays with bone age ahead of and behind true age (Figure 2) | X-ray: Front Med 2026;13:1962869, CC BY 4.0, via PMC | 078ac5ed7f121c793fa04f2d56dc85f324ffb7c1dd577d7cb6be352a74024c9c | after `b-pbt-kinds`: Advanced and delayed bone age side by side |
+| paed-hypothalamic-hamartoma-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC12507540.1/fendo-16-1598734-g001.jpg | MRI of a hypothalamic hamartoma in an infant with precocious puberty (Figure 1) | MRI: Front Endocrinol 2025;16:1598734, CC BY 4.0, via PMC | 1582fceb454f38913658c3aecdb7c6bcbad62162e27a40b85ef7ddd1f131ae99 | after `b-pbt-algo`: The brain cause to look for in very early central puberty |
+| paed-kallmann-olfactory-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC13864400.1/fendo-17-2029435-g001.webp | MRI: absent olfactory bulbs in Kallmann syndrome (Figure 1) | MRI: Front Endocrinol 2026;17:2029435, CC BY 4.0, via PMC | bd28fbfa5ad20c46c32cb4ae9290fcf8d357ab93a8215ab7be63f767e9d07709 | after `b-pbt-kall`: Where to look on MRI for the olfactory bulbs |
