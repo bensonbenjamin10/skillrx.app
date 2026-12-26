@@ -62,7 +62,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:30:00+05:30"
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-abs-review",
@@ -341,6 +342,104 @@
         {
           "text": "."
         }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-abs-resist",
+      "caption": "Resistant germs: what the report means",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "What happens",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-esbl",
+          "cells": [
+            [
+              {
+                "text": "ESBL",
+                "bold": true
+              },
+              {
+                "text": ": E. coli, Klebsiella"
+              }
+            ],
+            "Breaks ceftriaxone and cefotaxime",
+            [
+              {
+                "text": "Meropenem",
+                "bold": true
+              },
+              {
+                "text": " if severe. A simple bladder infection may need only nitrofurantoin, by culture"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ampc",
+          "cells": [
+            [
+              {
+                "text": "AmpC",
+                "bold": true
+              },
+              {
+                "text": ": Enterobacter, Citrobacter freundii"
+              }
+            ],
+            "May turn resistant to ceftriaxone during treatment",
+            "Cefepime or meropenem, by culture"
+          ]
+        },
+        {
+          "id": "r-cre",
+          "cells": [
+            [
+              {
+                "text": "Carbapenemase",
+                "bold": true
+              },
+              {
+                "text": ": NDM, OXA-48"
+              }
+            ],
+            "Meropenem may fail",
+            "Specialist help. Ceftazidime-avibactam for OXA-48, with aztreonam added for NDM; colistin if nothing else"
+          ]
+        },
+        {
+          "id": "r-mrsa",
+          "cells": [
+            [
+              {
+                "text": "MRSA",
+                "bold": true
+              },
+              {
+                "text": ": altered binding protein"
+              }
+            ],
+            "Cloxacillin and nearly all other beta-lactams fail",
+            "Vancomycin if ill; linezolid is a reserve"
+          ]
+        },
+        {
+          "id": "r-pneu",
+          "cells": [
+            "Pneumococcus with raised penicillin MIC",
+            "More drug overcomes it, outside meningitis",
+            "High-dose amoxicillin. In meningitis, ceftriaxone with vancomycin"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
       ]
     },
     {
@@ -725,6 +824,68 @@
       ]
     },
     {
+      "type": "list",
+      "id": "b-abs-team",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "A hospital stewardship team",
+              "bold": true
+            },
+            {
+              "text": " is a clinician, a microbiologist, a pharmacist and an infection control nurse, with backing from the head of the hospital."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Two steps change practice most: "
+            },
+            {
+              "text": "review with feedback",
+              "bold": true
+            },
+            {
+              "text": " to the prescriber at 48 to 72 hours, and "
+            },
+            {
+              "text": "approval before use",
+              "bold": true
+            },
+            {
+              "text": " for reserve drugs."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": "Write the local guide from the yearly antibiogram. Track days of therapy per 1,000 patient days, and the share of Access drugs."
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Prevention has a short list.",
+              "bold": true
+            },
+            {
+              "text": " Before surgery that needs it: one dose within 60 minutes before the cut, stopped by 24 hours. Also rheumatic fever, close contacts of meningococcus, and co-trimoxazole in HIV."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
       "type": "case",
       "id": "b-abs-case",
       "title": "\"Doctor, meropenem is not working\"",
@@ -774,14 +935,14 @@
           "bold": true
         },
         {
-          "text": " needs a prescription and a pharmacy register for listed drugs, which include third-generation cephalosporins and carbapenems. The "
+          "text": " needs a prescription and a separate pharmacy register for listed drugs. These include third- and fourth-generation cephalosporins, carbapenems, newer fluoroquinolones and TB drugs. The "
         },
         {
           "text": "red line",
           "bold": true
         },
         {
-          "text": " on a strip marks a prescription-only drug. The second National Action Plan on AMR began in November 2025. In your clinic, start by auditing one thing: how many colds left with an antibiotic."
+          "text": " on a strip marks a prescription-only drug. The second National Action Plan on AMR, for 2025 to 2029, was launched in November 2025. In your clinic, start by auditing one thing: how many colds left with an antibiotic."
         }
       ],
       "sources": [
@@ -1350,7 +1511,7 @@
         },
         "references": [
           {
-            "source": "WHO guidelines on hand hygiene in health care (2009)"
+            "source": "CDC: guideline for isolation precautions (2007)"
           },
           {
             "source": "UKHSA: public health exclusion periods in children's settings (2026)"
@@ -1464,6 +1625,13 @@
       "front": "Back to school after mumps?",
       "back": "5 days after the swelling began.",
       "sourceBlockId": "b-abs-school",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abs-15",
+      "sourceBlockId": "b-abs-resist",
+      "front": "Severe infection with an ESBL Klebsiella: which drug class?",
+      "back": "A carbapenem. ESBL breaks ceftriaxone and cefotaxime.",
       "kind": "manual"
     }
   ]

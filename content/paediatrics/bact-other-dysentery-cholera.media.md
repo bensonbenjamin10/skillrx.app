@@ -26,7 +26,10 @@ Confirmed while building:
 - Metronidazole 30 to 50 mg/kg/day in children: PMC6326239. Diloxanide 20 mg/kg/day: PMC13720626. Yersinia and deferoxamine: PMC12114158.
 - Cholera vaccine 2 doses for special situations: IAP-ACVIP 2025 figure read.
 
-UNCHECKED until the review below:
-- Cyclospora on the same co-trimoxazole dose, and its limit of 160 mg trimethoprim; Yersinia ceftriaxone dose; paromomycin days; metronidazole for Balantidium.
-- Cholera vaccine gap of 2 weeks in India (from our medicine note); vancomycin fulminant maximum of 500 mg in a child; when to drain an amoebic abscess.
-- Shigella species order in India, and quinolone resistance (from our medicine note).
+Reviewer (26 Dec 2026):
+- Agrees with `age-dehydration-ors-zinc` line by line for dysentery, cholera, amoebic colitis and zinc. SAM with cholera agrees with our malnutrition note.
+- Confirmed: Cyclospora co-trimoxazole, trimethoprim 8 to 10 mg/kg/day in 2 doses for 7 to 10 days (CDC page); 160 mg a dose is the CDC adult dose, used as the ceiling. Paromomycin 25 to 35 mg/kg/day for 7 days: PMC13286190, PMC6055529. Cholera vaccine 2 doses at least 14 days apart from 1 year: PMC9759785. Yersinia third-generation cephalosporin: PMC7044152.
+- Corrected: Balantidium metronidazole "as for amoebic colitis" (30 mg/kg/day) to 35 to 50 mg/kg/day in 3 doses for 5 days, with tetracycline from 8 years (CDC page; the 750 mg limit is the adult dose). "First choice for blood" reworded.
+- Added: `b-dyc-lab` (stool tests), malnutrition line in `b-dyc-cholrx`, card c-dyc-16.
+- Confirmed: fulminant C. difficile, vancomycin 10 mg/kg max 500 mg, IV metronidazole 10 mg/kg max 500 mg (IDSA/SHEA 2017 table read).
+- UNCHECKED: Yersinia ceftriaxone dose; when to drain an amoebic abscess; Shigella species order and quinolone resistance in India; oocyst sizes and culture media (standard teaching).

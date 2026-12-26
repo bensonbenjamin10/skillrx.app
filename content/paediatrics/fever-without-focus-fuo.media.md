@@ -25,8 +25,9 @@ Confirmed while building:
 - Doxycycline dose and 48-hour rule: IAP STG 2022 rickettsial disease. Ibuprofen 10 mg/kg: PMC12357452.
 - Newborn doses, ceftriaxone, piperacillin-tazobactam, aciclovir and vancomycin follow DOSES.md and the notes on newborn sepsis, shock, meningitis and HIV.
 
-UNCHECKED until the review below:
-- Ceftriaxone 50 mg/kg once a day at 29 days to 3 months (recalled from AAP 2021); neutrophil limit of 5,200 is confirmed, its use without procalcitonin is recalled.
-- Ibuprofen from 6 months and 400 mg maximum; stopping antibiotics at 36 to 48 hours; drug fever gone within about 72 hours; when to remove a line or dialysis catheter (IDSA 2009, ISPD, recalled); hub scrub of 15 seconds.
-- The order of FUO causes in India: general teaching, no single Indian figure is given.
-- Decision to admit all babies up to 28 days in India: IAP starts its outpatient flowchart at 29 days; AAP allows some at 22 to 28 days to go home.
+Reviewer (26 Dec 2026):
+- Confirmed: ceftriaxone 50 mg/kg once a day over 28 days, 50 mg/kg 12-hourly if CSF is abnormal, none up to 28 days (Children's Hospital of Philadelphia pathway); neutrophil limit 5,200 when there is no procalcitonin (PMC12409484); line removal for severe sepsis, S. aureus, Pseudomonas, fungi, or cultures positive after 72 hours of treatment, same rules in children, 2-hour gap (IDSA 2009, PMC4039170); dialysis catheter out if fluid is not clear after 5 days (ISPD 2016, PMC5033625).
+- Corrected: first-week row had no meningitis drug: cefotaxime 50 mg/kg every 12 hours added (note `nsepsis-meningitis`). Table now warns against ceftriaxone up to 28 days.
+- Added: length of treatment for a line infection (IDSA 2009, PMC4039170; Candida 14 days and the short S. aureus course recalled), periodic fever (standard teaching).
+- UNCHECKED: ibuprofen from 6 months and 400 mg maximum; stopping antibiotics at 36 to 48 hours; drug fever gone within about 72 hours; hub scrub of 15 seconds; order of FUO causes in India (no figure given).
+- Admitting all babies up to 28 days is a cautious choice for India: IAP starts its flowchart at 29 days; AAP lets some go home at 22 to 28 days.

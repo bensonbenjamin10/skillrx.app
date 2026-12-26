@@ -65,7 +65,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:30:00+05:30"
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-dyc-metro",
@@ -143,7 +144,7 @@
               }
             ],
             "High fever, cramps, tenesmus, fits",
-            "First choice for blood at any age over 1 year"
+            "The first thought for any visible blood, above all at 1 to 4 years"
           ]
         },
         {
@@ -252,6 +253,107 @@
         {
           "text": " goes on for weeks with weight loss. Feel the belly, and ask how long, before you write cefixime."
         }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dyc-lab",
+      "caption": "Name the germ you suspect: the usual stool test may miss it",
+      "rowHeaders": true,
+      "columns": [
+        "Sample or test",
+        "Germ",
+        "What you ask for"
+      ],
+      "rows": [
+        {
+          "id": "r-cul",
+          "cells": [
+            "Fresh stool or rectal swab, plated soon",
+            [
+              {
+                "text": "Shigella",
+                "bold": true
+              },
+              {
+                "text": ", Salmonella"
+              }
+            ],
+            "Culture on XLD or MacConkey agar, with sensitivity"
+          ]
+        },
+        {
+          "id": "r-stec",
+          "cells": [
+            "Toxin or gene test",
+            [
+              {
+                "text": "Shiga toxin E. coli",
+                "bold": true
+              }
+            ],
+            "Toxin test on every suspect. Sorbitol MacConkey agar finds only O157"
+          ]
+        },
+        {
+          "id": "r-vib",
+          "cells": [
+            "Cary-Blair medium",
+            [
+              {
+                "text": "Vibrio cholerae",
+                "bold": true
+              }
+            ],
+            "TCBS agar: yellow colonies. Darting motility under the microscope"
+          ]
+        },
+        {
+          "id": "r-cam",
+          "cells": [
+            "Culture at 42 C in low oxygen",
+            [
+              {
+                "text": "Campylobacter",
+                "bold": true
+              }
+            ],
+            "Curved, gull-wing rods"
+          ]
+        },
+        {
+          "id": "r-aci",
+          "cells": [
+            "Modified acid-fast stain",
+            [
+              {
+                "text": "Cryptosporidium",
+                "bold": true
+              },
+              {
+                "text": " 4 to 6 micron, Cyclospora 8 to 10, Cystoisospora larger and oval"
+              }
+            ],
+            "Ask by name. Antigen tests exist for Cryptosporidium and Giardia"
+          ]
+        },
+        {
+          "id": "r-cd",
+          "cells": [
+            "Two-step test",
+            [
+              {
+                "text": "C. difficile",
+                "bold": true
+              }
+            ],
+            "GDH or gene test, then toxin. Loose stool only"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
       ]
     },
     {
@@ -616,7 +718,7 @@
               }
             ],
             "Ringer lactate 100 mL/kg if severe: 6 hours under 1 year, 3 hours from 1 year",
-            "Then match losses: ORS 10 mL/kg or more for each stool"
+            "Then match losses: ORS 10 mL/kg or more for each stool. In severe malnutrition use low-osmolarity ORS, never ReSoMal, and the slower malnutrition plan for the drip"
           ]
         },
         {
@@ -811,7 +913,7 @@
           "cells": [
             "Balantidium",
             "Dysentery; contact with pigs",
-            "Metronidazole, as for amoebic colitis; doxycycline is an alternative"
+            "Metronidazole 35 to 50 mg/kg/day in 3 doses (at most 750 mg a dose) for 5 days. From 8 years tetracycline 40 mg/kg/day in 4 doses (at most 2 g a day) for 10 days is the other choice"
           ]
         }
       ]
@@ -1550,6 +1652,13 @@
       "front": "Vancomycin for C. difficile in a child?",
       "back": "10 mg/kg by mouth four times a day, at most 125 mg a dose, 10 days.",
       "sourceBlockId": "b-dyc-cdirx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dyc-16",
+      "sourceBlockId": "b-dyc-lab",
+      "front": "Medium to carry a stool for cholera, and the plate?",
+      "back": "Cary-Blair to carry; TCBS to grow (yellow colonies).",
       "kind": "manual"
     }
   ]

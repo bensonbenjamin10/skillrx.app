@@ -22,7 +22,8 @@ Confirmed while building:
 - Azithromycin in cat scratch: PMC13850887. Nocardia trimethoprim 10 to 15 mg/kg/day: PMC13885963. Actinomyces 2 to 6 weeks then 6 to 12 months: PMC11899630. Lemierre 3 to 6 weeks: PMC13219549. Tularaemia gentamicin: PMC13024352, PMC12499366 (CDC 2025).
 - Pseudomonas doses match our cystic fibrosis and fever notes. Legionella picture: IAP STG 2022 chapter 49 read.
 
-UNCHECKED until the review below:
-- Chancroid azithromycin 20 mg/kg in a child (CDC gives the adult dose only). Legionella azithromycin maximum in a child. Aeromonas drug choice.
-- Listeria 14 and 21 days (one series used 21). Penicillin dose for Actinomyces is left out, as sources differ.
-- POCSO reporting duty (section 19) recalled, Act not opened.
+Reviewer (26 Dec 2026):
+- Confirmed: chancroid in a child, azithromycin 20 mg/kg (max 1 g) once or ceftriaxone 50 mg/kg IM (max 250 mg) once (5-Minute Pediatric Consult page read). Listeria 14 days for blood, 21 for meningitis: PMC13414594. POCSO section 19(1): text of the Act read. Azithromycin 10 mg/kg, max 500 mg, is the usual limit for atypical pneumonia (UC Davis guide) and 500 mg is the adult Legionella dose (Bugs and Drugs).
+- Corrected: tularaemia gentamicin 5 to 6 to 5 to 7.5 mg/kg once a day, ciprofloxacin added (CDC page, 2025). Chancroid ceftriaxone given its dose. Legionella course length added.
+- Added: `b-brr-types` (leprosy reactions; steroid dose as in our medicine leprosy note), over 45 kg gonococcus line, Parinaud syndrome, early newborn listeriosis, card c-brr-12.
+- UNCHECKED: no source gives a Legionella-specific azithromycin maximum in children; Aeromonas drug choice (standard teaching); prednisolone limit of 40 mg in a child (adult starting dose). Penicillin dose for Actinomyces stays left out.

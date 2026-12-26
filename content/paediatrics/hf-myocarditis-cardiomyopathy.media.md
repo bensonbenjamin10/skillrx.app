@@ -24,10 +24,10 @@ Confirmed while building:
 - Low calcium cardiomyopathy series with no deaths: PMC10369324. Calcium dose: DOSES.md.
 - Exercise after myocarditis, ESC 2025 at least 1 month: PMC12733785, PMC13012598. MIS-C doses and 100 g limit: PMC12816553.
 - Pulmonary hypertension definition: PMC11525338. Sildenafil 10 mg (8 to 20 kg) and 20 mg, bosentan 4 mg/kg/day: PMC13619026 (European licence; the US regulator warned against high doses).
-- Anthracycline 250 mg/m2: PMC13876474. Transplant survival about 90% at 5 and 70% at 10 years: PMC13131168.
+- Anthracycline 250 mg/m2: PMC13876474.
 
-UNCHECKED until the review below:
-- Heart size limits on the film (60, 55, 50%); ibuprofen limit of 600 mg a dose; levocarnitine limit of 3 g a day; bosentan limit of 125 mg; carvedilol limit from IAP (adult 25 mg twice a day).
-- 5 mL/kg packed cells in failure; no loading dose of milrinone (unit practice varies); no live vaccines after transplant (some centres now give them to selected children).
-- RBSK free care wording: the operational guideline was not opened.
-- Colchicine dose is left out on purpose: no paediatric source could be opened.
+Reviewer (26 Dec 2026):
+- Confirmed: drug table against IAP Ch-034 and Ch-076 and against `chd-approach-acyanotic`; carvedilol PMC5105230, adult limit 25 mg twice a day in IAP; pulmonary hypertension definition PMC11525338, PMC12263513; ibuprofen 30 mg/kg/day in 3 doses PMC12075326; levocarnitine 100 mg/kg/day PMC12777878.
+- Corrected: transplant survival "90% at 5 years and 70% at 10" to about 9 in 10 at 1 year and a little over 8 in 10 at 5 years (PMC10281816: 92% at 1 year; the 90.5% at 5 years is only for those who lived past the first year). 10-year figure removed. PMC13131168 is a single-centre series (96% at 5 and 10 years) and does not support the old figure.
+- Added: prostaglandin dose in the algorithm; digoxin less per kg in older children; `b-hf-digtox` (digoxin poisoning, level 0.5 to 0.9 ng/mL PMC12270045; IAP prints nmol/L; sacubitril with valsartan from 1 year PMC12681002, PMC13136529, 36-hour gap PMC10716201; losartan IAP).
+- UNCHECKED (standard teaching): heart size limits on the film; levocarnitine 3 g and bosentan 125 mg limits; ibuprofen 600 mg a dose; 5 mL/kg packed cells; no milrinone loading dose (practice varies); no live vaccines after transplant; RBSK wording.

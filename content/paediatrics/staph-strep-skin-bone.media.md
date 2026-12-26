@@ -24,8 +24,9 @@ Confirmed while building:
 - Newborn bone infection 4 to 6 weeks (PMC13297178). Kocher signs with CRP over 20, and their weakness in Kingella (PMC12566418). Penicillin for group B strep after day 7 (PMC9780763).
 - Strep throat, cloxacillin, vancomycin and ceftriaxone doses agree with DOSES.md, the rheumatic fever note and the sore throat note.
 
-UNCHECKED until the review below:
-- Penicillin G for group B strep in the first week (50,000 units/kg 12-hourly; meningitis 1.5 lakh units/kg 8-hourly), from AAP 2019 as recalled.
-- Kocher percentages of the first study. Ampicillin 50 mg/kg 6-hourly for Enterococcus. S. aureus in blood: 2 weeks from the first clean culture; when to do an echo.
-- Decolonisation for 5 days; glomerulonephritis 3 to 6 weeks after skin infection.
-- IDSA skin guideline is the 2014 edition; no newer full edition was found.
+Reviewer (26 Dec 2026):
+- Confirmed: penicillin G for group B strep, 50,000 units/kg 12-hourly to day 7 then 8-hourly; meningitis 1.5 lakh units/kg 8-hourly to day 7 then 1.25 lakh 6-hourly; 10 and 14 days (AAP 2019, Table 1; UCSF 2025 dose card agrees). The table now gives the day of the change.
+- Confirmed: Kocher under 0.2, 3, 40, 93.1 and 99.6% (PubMed 10608376); when to do an echo (PMC13649274); 5-day decolonisation (PMC13295813).
+- Corrected: glomerulonephritis after skin infection "3 to 6 weeks" to "mostly 2 to 4 weeks (IAP), at times up to 6" (CDC says up to 3). Toxic shock "cloxacillin or vancomycin" to both together until cultures return, as MRSA is common.
+- Added: pyomyositis treatment, staph food poisoning (CDC), ampicillin with gentamicin until group B strep is proved, no co-trimoxazole under 2 months.
+- UNCHECKED: ampicillin 50 mg/kg 6-hourly for Enterococcus outside the heart; S. aureus in blood at least 2 weeks from the first clean culture; pyomyositis 2 to 3 weeks (IDSA 2014, recalled). The IDSA skin guideline is the 2014 edition.

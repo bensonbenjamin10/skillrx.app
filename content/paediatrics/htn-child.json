@@ -57,7 +57,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:30:00+05:30"
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-htn-stage",
@@ -435,7 +436,7 @@
           "bold": true
         },
         {
-          "text": " hypertension, common after coarctation repair and in kidney disease: treat it. Home readings help follow-up but do not make the diagnosis."
+          "text": " hypertension, common after coarctation repair and in kidney disease: treat it. From 13 years the monitor is high at a mean of 125/75 over 24 hours, 130/80 awake or 110/65 asleep. Home readings help follow-up but do not make the diagnosis."
         }
       ]
     },
@@ -744,6 +745,95 @@
       ]
     },
     {
+      "type": "table",
+      "id": "b-htn-gene",
+      "caption": "Single-gene hypertension: a strong family history, early stroke, or an odd potassium with a low renin",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Aldosterone and potassium",
+        "What works"
+      ],
+      "rows": [
+        {
+          "id": "r-lid",
+          "cells": [
+            "Liddle syndrome",
+            "Both low",
+            [
+              {
+                "text": "Amiloride",
+                "bold": true
+              },
+              {
+                "text": ". Spironolactone does nothing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gra",
+          "cells": [
+            "Glucocorticoid-remediable aldosteronism",
+            "Aldosterone high; potassium often normal",
+            [
+              {
+                "text": "Low-dose steroid",
+                "bold": true
+              },
+              {
+                "text": ". Brain haemorrhage in young relatives is the clue"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ame",
+          "cells": [
+            "Apparent mineralocorticoid excess",
+            "Both low; small, thirsty child",
+            "Spironolactone, low salt"
+          ]
+        },
+        {
+          "id": "r-cah",
+          "cells": [
+            "Adrenal hyperplasia: 11-beta or 17-alpha hydroxylase",
+            "Both low; early virilisation (11-beta), or no puberty (17-alpha)",
+            "Hydrocortisone"
+          ]
+        },
+        {
+          "id": "r-gor",
+          "cells": [
+            "Gordon syndrome",
+            [
+              {
+                "text": "Potassium "
+              },
+              {
+                "text": "high",
+                "bold": true
+              },
+              {
+                "text": ", with acidosis"
+              }
+            ],
+            [
+              {
+                "text": "Thiazide",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
       "type": "question",
       "id": "b-q-htn-taka",
       "questionId": "q-htn-taka"
@@ -910,7 +1000,7 @@
           "cells": [
             "Hydrochlorothiazide, usually second",
             "0.5 to 1 mg/kg once a day",
-            "3 mg/kg; 50 mg (AAP 37.5 mg)",
+            "2 mg/kg; 37.5 mg (IAP prints 3 mg/kg; 50 mg)",
             "Low potassium"
           ]
         }
@@ -1164,7 +1254,7 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Add furosemide 1 to 2 mg/kg IV, at most 40 mg to start. Dialysis if no urine comes"
+              "outcome": "Add furosemide 1 to 2 mg/kg IV, at most 40 mg to start. Dialysis if no urine comes. The rest of the fall takes 24 to 72 hours here too"
             },
             {
               "label": "No",
@@ -1493,7 +1583,7 @@
         },
         "references": [
           {
-            "source": "IAP Standard Treatment Guidelines 2022: hypertension"
+            "source": "Renovascular hypertension in children, Indian Pediatrics 2005;42:47"
           }
         ]
       },

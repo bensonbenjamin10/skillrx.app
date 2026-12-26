@@ -23,6 +23,9 @@ Confirmed while building:
 - Syncope frequency (17%), POTS rise of 40, water 30 to 50 mL/kg/day, midodrine: PMC11502568.
 - AAP four questions: Harvard Health summary of the 2021 statement read for all four.
 
-UNCHECKED until the review below:
-- Propranolol limit of 40 mg a dose and flecainide limit of 300 mg a day (adult practice); QTc limits of 440 and 460 ms; the list of QT drugs; fever adding 10 beats per degree.
-- IV amiodarone barred in WPW with atrial fibrillation: agrees with the Medicine note `svt-paroxysmal`, not reopened for children.
+Reviewer (26 Dec 2026):
+- Confirmed: AHA 2025 tachyarrhythmia algorithm read: QRS 0.09 s, shock 0.5 to 1 then 2 J/kg, adenosine 0.1 (at most 6 mg) then 0.2 mg/kg (at most 12 mg), expert advice before drugs in wide QRS. Agrees with `shock-sepsis-arrest-pals`. Amiodarone and magnesium PMC13277418 (AHA algorithm no longer names amiodarone). Pacing PMC8577100. Midodrine PMC11502568. Propranolol in long QT 2 to 4 mg/kg/day PMC13522997. Propranolol and flecainide in SVT: IAP Ch-036.
+- Propranolol limit: 40 mg every 8 hours is within the UK limit of 160 mg a day (NHS Scotland monograph). The US label (PDR) stops at 60 mg a day: added.
+- Corrected: stable, regular, monomorphic wide QRS may have adenosine with a cardiologist (AHA 2025), which was missing.
+- Added: `b-arr-lqtypes` (LQT1 to 3 triggers, deafness, defibrillator); second-degree block; shock for flutter (IAP).
+- UNCHECKED (standard teaching): flecainide limit of 300 mg a day; QTc limits of 440 and 460 ms; the QT drug list; fever adding 10 beats per degree; IV amiodarone barred in WPW with atrial fibrillation; LQT type triggers and defibrillator indications; a daily maximum for propranolol in long QT is not stated.

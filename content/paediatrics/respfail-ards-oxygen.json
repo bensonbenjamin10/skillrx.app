@@ -65,7 +65,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:30:00+05:30"
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-rsp-tire",
@@ -341,7 +342,7 @@
         },
         {
           "id": "n-n4",
-          "text": "Oxygen by the fastest device to hand. Look again at 5 minutes. SpO2 90% or more, and effort easing?",
+          "text": "Oxygen by the fastest device to hand. Look again at 5 minutes. Is SpO2 90% or more (94% if there are emergency signs), and effort easing?",
           "branches": [
             {
               "label": "Yes",
@@ -413,7 +414,7 @@
                 "bold": true
               }
             ],
-            "92 to 96%"
+            "92 to 96%. IAP starts below 92% in pneumonia"
           ]
         },
         {
@@ -548,7 +549,7 @@
             "Head box",
             "3 to 7",
             "21 to 100%",
-            "Young infant. Wastes oxygen"
+            "Wastes oxygen. WHO advises prongs instead"
           ]
         },
         {
@@ -614,6 +615,65 @@
         {
           "id": "i-doc",
           "text": "Bubble CPAP lowered deaths in Bangladesh, where doctors supervised it. In high-risk children in Malawi, without that cover, deaths rose. The staff matter as much as the device."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rsp-tube",
+      "style": "bullet",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "items": [
+        {
+          "id": "i-when",
+          "text": [
+            {
+              "text": "Intubate for:",
+              "bold": true
+            },
+            {
+              "text": " apnoea or gasping, coma with an unsafe airway, shock that does not respond, or failure on CPAP or high flow. Do not wait for a blood gas."
+            }
+          ]
+        },
+        {
+          "id": "i-size",
+          "text": [
+            {
+              "text": "Tube size from 2 years:",
+              "bold": true
+            },
+            {
+              "text": " cuffed = age/4 + 3.5 mm; uncuffed = age/4 + 4 mm. Have half a size smaller and larger ready."
+            }
+          ]
+        },
+        {
+          "id": "i-deep",
+          "text": [
+            {
+              "text": "Depth at the lips in cm is about 3 times the tube size. "
+            },
+            {
+              "text": "Prove it with exhaled carbon dioxide",
+              "bold": true
+            },
+            {
+              "text": ", then listen on both sides and take a film."
+            }
+          ]
+        },
+        {
+          "id": "i-prep",
+          "text": [
+            {
+              "text": "Give oxygen first and correct shock first, since sedation can drop the pressure."
+            }
+          ]
         }
       ]
     },
@@ -996,7 +1056,7 @@
                 "bold": true
               },
               {
-                "text": ": the PROSpect trial (424 children, 2026) found no more ventilator-free days"
+                "text": ": the PROSpect trial (424 children, 2026) found no more ventilator-free days. Prone children had more blocked tubes and pressure sores"
               }
             ]
           ]
@@ -1225,13 +1285,13 @@
         },
         {
           "id": "i-drain",
-          "text": "Drain (10 F pigtail) if aspiration fails, if it returns within 7 days, or if the lungs are diseased."
+          "text": "Drain (10 F pigtail) if aspiration fails, if it returns within 7 days, or if the lungs are diseased. New cough and breathlessness after a drain suggest oedema of the re-opened lung."
         },
         {
           "id": "i-later",
           "text": [
             {
-              "text": "Second time on the same side: pleurodesis. No flying until cleared, no smoking, "
+              "text": "Pleurodesis after a second recurrence, or the first attack if the lungs are diseased. No flying until cleared, no smoking, "
             },
             {
               "text": "no scuba diving ever",

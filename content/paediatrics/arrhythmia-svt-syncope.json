@@ -59,7 +59,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:30:00+05:30"
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-arr-infant",
@@ -315,7 +316,7 @@
               }
             ],
             "Fetus, newborn; after heart surgery",
-            "Saw-tooth, often 2 to 1. Adenosine unmasks it"
+            "Saw-tooth, often 2 to 1. Adenosine unmasks it; a synchronised shock ends it"
           ]
         },
         {
@@ -393,7 +394,7 @@
             },
             {
               "label": "Wide",
-              "outcome": "Treat as **ventricular tachycardia**. Call cardiology. See the table of wide rhythms"
+              "outcome": "Treat as **ventricular tachycardia**. Call cardiology before any drug. See the table of wide rhythms"
             }
           ]
         },
@@ -563,7 +564,7 @@
                 "bold": true
               }
             ],
-            "1 mg/kg a dose every 8 hours (IAP), at most 40 mg a dose",
+            "1 mg/kg a dose every 8 hours (IAP), at most 40 mg a dose. The American label stops at 60 mg a day",
             "Feed often: it can drop the sugar. Not in asthma. Usually stopped after 6 to 12 months"
           ]
         },
@@ -741,7 +742,7 @@
           "cells": [
             "SVT with a wide QRS",
             "Known bundle branch block",
-            "If unsure, treat as ventricular"
+            "If stable, regular and all beats alike, adenosine may be tried with a cardiologist (AHA 2025). If unsure, treat as ventricular"
           ]
         }
       ]
@@ -837,6 +838,64 @@
       ]
     },
     {
+      "type": "list",
+      "id": "b-arr-lqtypes",
+      "style": "bullet",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "items": [
+        {
+          "id": "i-one",
+          "text": [
+            {
+              "text": "LQT1:",
+              "bold": true
+            },
+            {
+              "text": " effort, above all swimming. "
+            },
+            {
+              "text": "LQT2:",
+              "bold": true
+            },
+            {
+              "text": " sudden noise or fright. "
+            },
+            {
+              "text": "LQT3:",
+              "bold": true
+            },
+            {
+              "text": " rest and sleep."
+            }
+          ]
+        },
+        {
+          "id": "i-deaf",
+          "text": [
+            {
+              "text": "Long QT with deafness from birth",
+              "bold": true
+            },
+            {
+              "text": " is Jervell and Lange-Nielsen syndrome (recessive). Do an ECG in every child born deaf. Without deafness it is Romano-Ward (dominant)."
+            }
+          ]
+        },
+        {
+          "id": "i-icd",
+          "text": [
+            {
+              "text": "A defibrillator is for a child who survived cardiac arrest, or who still faints on a full dose of beta-blocker."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "pearl",
       "id": "b-arr-qt",
       "content": [
@@ -872,7 +931,7 @@
         },
         {
           "id": "i-first",
-          "text": "Long PR alone: rheumatic fever, digoxin. Watch."
+          "text": "First degree, a long PR alone: rheumatic fever, digoxin. Watch. Second degree: PR lengthens until a beat drops (Mobitz I, often harmless in sleep), or beats drop without warning (Mobitz II, refer)."
         },
         {
           "id": "i-third",

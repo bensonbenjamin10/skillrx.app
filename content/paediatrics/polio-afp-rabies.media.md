@@ -24,9 +24,9 @@ Confirmed while building:
 - Bite antibiotic 22.5 mg/kg twice a day, at most 875 mg: Royal Children's Hospital Melbourne page read (5 days there; 3 to 5 days in IDSA 2014, as in the medicine bites note).
 - IVIG 0.4 g/kg for 5 days, no steroid: IAP STG 2022 Guillain-Barre syndrome. Hand, foot and mouth course: IAP STG 2022.
 
-UNCHECKED until the review below:
-- The Government of India pages for the 2019 rabies guideline and the July 2026 vaccine-preventable disease surveillance guideline would not open. The 2015 edition was read. Someone should check that neither changes a schedule or the AFP steps.
-- Rows of the AFP comparison table (standard WHO teaching table, recalled), and the "count to 20" breathing check.
-- Repeating an oral polio dose given in severe diarrhoea; household rule for oral polio vaccine; type 2 as the usual vaccine-derived virus.
-- Admission signs in hand, foot and mouth disease (WHO 2011, recalled; same as the medicine note).
-- No fixed maximum dose is stated for rabies immunoglobulin, because IAP gives none.
+Reviewer (26 Dec 2026):
+- Confirmed: national rabies plan (NCDC expert group minutes, 8 January 2019): skin 2-2-2-0-2, muscle 5 doses, days 0 and 3 after a past course with no antibody, wound wash only within 3 months, human 20 and horse 40 IU/kg. NCDC 2015: antibody up to day 7, delayed loose stitches, 10 days for dogs and cats only. Jerks, fast pulse and fast breathing as warning signs in hand, foot and mouth disease: PMC6443074. Polio and rabies vaccine lines agree with `imm-schedule-catchup-aefi`.
+- Corrected in the AFP table (GPEI global AFP guidance 2024, Table 1.2): polio to full weakness 3 to 5 days to 1 to 3 days; Guillain-Barre "up to 4 weeks" to hours to 10 days, at times 4 weeks; myelitis and nerve injury to hours to 4 days; polio bladder "brief trouble" to normal; fever in nerve injury "no" to often; fever in myelitis "sometimes" to rarely.
+- Corrected: "the plan can be cut short" to skipping the day 14 muscle dose and giving day 28 (NCDC 2015). Rats: house rats only; ask about wild rodents (NCDC 2015, IAP).
+- Added: reflex row, brain fluorescent antibody and Negri bodies, choice in penicillin allergy (IDSA, recalled).
+- UNCHECKED: the full text of the 2019 rabies guideline and the 2026 Indian surveillance guideline (sites refuse access); "count to 20" check; repeating an oral polio dose given in severe diarrhoea; type 2 as the usual vaccine-derived virus. No maximum dose is stated for rabies immunoglobulin, because IAP gives none.

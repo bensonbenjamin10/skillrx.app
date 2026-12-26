@@ -68,7 +68,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:30:00+05:30"
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-brr-melio",
@@ -185,7 +186,7 @@
                 "bold": true
               },
               {
-                "text": " Co-trimoxazole; remove the line"
+                "text": " Co-trimoxazole, with a second active drug if severe; remove the line"
               }
             ]
           ]
@@ -295,7 +296,7 @@
                 "bold": true
               }
             ],
-            "Newborn sepsis or meningitis; mother had a \"flu\". Rarely an older child with weak immunity. The report may say \"diphtheroids\"",
+            "Newborn: early sepsis, sometimes with a rash of small pale nodules, or meningitis after the first week; mother had a \"flu\". Rarely an older child with weak immunity. The report may say \"diphtheroids\"",
             [
               {
                 "text": "Ampicillin",
@@ -412,7 +413,7 @@
                 "bold": true
               },
               {
-                "text": "; levofloxacin with a specialist. Beta-lactams fail"
+                "text": "; levofloxacin with a specialist. 7 to 10 days, 14 to 21 if severe or immune-weak. Beta-lactams fail"
               }
             ]
           ]
@@ -442,7 +443,7 @@
                 "text": " (cat scratch)"
               }
             ],
-            "Kitten; papule, then one tender node 1 to 3 weeks later. Long fever with spots in liver and spleen",
+            "Kitten; papule, then one tender node 1 to 3 weeks later. Red eye with a node before the ear (Parinaud). Long fever with spots in liver and spleen",
             "Well child: watch. Large node: azithromycin 10 mg/kg day 1 (at most 500 mg), then 5 mg/kg (at most 250 mg) days 2 to 5"
           ]
         },
@@ -496,7 +497,7 @@
               }
             ],
             "Not known in India. Tick or rabbit contact abroad: ulcer with a big node",
-            "Gentamicin 5 to 6 mg/kg/day, 10 days"
+            "Gentamicin 5 to 7.5 mg/kg once a day for 10 days, with levels; or ciprofloxacin 15 mg/kg twice a day (at most 750 mg a dose), 10 days"
           ]
         }
       ]
@@ -608,6 +609,80 @@
       ]
     },
     {
+      "type": "table",
+      "id": "b-brr-types",
+      "caption": "Two leprosy reactions",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Type 1 (reversal)",
+        "Type 2 (erythema nodosum leprosum)"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "Who",
+            "Borderline disease",
+            "Lepromatous end, many bacilli; rare in children"
+          ]
+        },
+        {
+          "id": "r-how",
+          "cells": [
+            "Why",
+            "Rising cell immunity",
+            "Immune complexes"
+          ]
+        },
+        {
+          "id": "r-see",
+          "cells": [
+            "What you see",
+            "Old patches swell and redden; painful nerves; little fever",
+            "New tender nodules, fever, iritis, orchitis, joint pain"
+          ]
+        },
+        {
+          "id": "r-rx",
+          "cells": [
+            "Treatment",
+            [
+              {
+                "text": "Prednisolone",
+                "bold": true
+              },
+              {
+                "text": " 0.5 to 1 mg/kg/day, at most 40 mg, tapered over 12 weeks or more"
+              }
+            ],
+            [
+              {
+                "text": "Prednisolone if severe. Clofazimine or thalidomide if it returns, by a specialist. "
+              },
+              {
+                "text": "Never thalidomide where pregnancy is possible",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-both",
+          "cells": [
+            "In both",
+            "Go on with the three drugs, and rest the limb",
+            "Go on with the three drugs, and check the eyes"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
       "type": "pearl",
       "id": "b-brr-react",
       "content": [
@@ -684,6 +759,14 @@
           ]
         },
         {
+          "id": "r-over",
+          "cells": [
+            "Gonococcus, over 45 kg",
+            "As above",
+            "Ceftriaxone 500 mg IM once. Treat chlamydia too unless it is excluded"
+          ]
+        },
+        {
           "id": "r-dis",
           "cells": [
             "Gonococcal arthritis or blood infection",
@@ -704,7 +787,7 @@
               }
             ],
             "Painful soft genital ulcer, tender groin nodes. In some tropical countries it causes leg ulcers with no sexual contact",
-            "Azithromycin 20 mg/kg once, at most 1 g. Ceftriaxone is the other choice"
+            "Azithromycin 20 mg/kg by mouth once, at most 1 g. Or ceftriaxone 50 mg/kg IM once, at most 250 mg"
           ]
         }
       ]
@@ -1062,6 +1145,13 @@
       "front": "Newborn gonococcal eye infection?",
       "back": "Ceftriaxone 25 to 50 mg/kg once, at most 250 mg.",
       "sourceBlockId": "b-brr-sti",
+      "kind": "manual"
+    },
+    {
+      "id": "c-brr-12",
+      "sourceBlockId": "b-brr-types",
+      "front": "New tender nodules with fever and a red eye in lepromatous leprosy?",
+      "back": "Type 2 reaction (ENL). Go on with the leprosy drugs.",
       "kind": "manual"
     }
   ]

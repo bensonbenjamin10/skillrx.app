@@ -23,6 +23,8 @@ Confirmed while building:
 - Q fever doses: CDC clinical guidance page read. INTREST: abstract facts agree with the medicine note.
 - Agrees with DOSES.md and the notes on encephalitis, dengue, shock and fever without focus.
 
-UNCHECKED until the review below:
-- IV doxycycline with IV azithromycin in children is by extension from INTREST (15 years and over).
-- Sulfa drugs worsening spotted fever; ehrlichiosis course 7 to 10 days; persistent Q fever drugs; phase I and II antibody pattern (standard teaching).
+Reviewer (26 Dec 2026):
+- Confirmed: doxycycline, azithromycin and chloramphenicol doses and limits (IAP STG 2022 read again); INTREST enrolled from 15 years and excluded children (PMC7614458), so two drugs in a child stay an extension, as the note says; sulfa drugs linked to worse spotted fever and no antibiotic after a tick bite (CDC MMWR 2016, RR-2); phase II antibody in acute and phase I in persistent Q fever (CDC MMWR 2013, RR-3).
+- Corrected: ehrlichiosis course "7 to 10 days" to "until 3 days after the fever goes, at least 5 to 7 days", anaplasmosis 10 days if Lyme disease is possible (CDC 2016). Suspect list now says fever for 5 days or more, as its card did.
+- Added: INTREST figures (33, 47, 48%; deaths 13, 11, 12%); co-trimoxazole dose under 8 years and 18 months for adult Q fever endocarditis (CDC).
+- UNCHECKED: each IV drug run over at least 1 hour (standard teaching from product labels).
