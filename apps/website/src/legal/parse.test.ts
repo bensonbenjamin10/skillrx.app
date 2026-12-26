@@ -8,7 +8,7 @@ const page = (body: string) => `<html><head><meta name="robots" content="noindex
 
 describe('reading the app’s legal pages', () => {
   it('reads both live pages whole: title, version line, every section with text', () => {
-    for (const f of ['privacy.html', 'terms-2026-12-10.html']) {
+    for (const f of ['privacy.html', 'terms-2026-12-10.html', 'terms-2026-12-26.html']) {
       const d = parseLegal(app(f));
       expect(d, f).not.toBeNull();
       const h2 = (app(f).match(/<h2>/g) ?? []).length;

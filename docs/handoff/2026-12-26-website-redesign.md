@@ -5,7 +5,7 @@
 - **Design:** https://claude.ai/artifact/1A3xCngPTkUSVTn2cbuMHk, approved by Benson 26 Dec 2026, 1:01 am IST ("Build it as
   shown"). Private: Benson must set its sharing before anyone else can open it. Its source, pictures and the pen film are in
   the shared files folder, `skillrx/design/website-2026-12-26-paper/`; the longer note is `skillrx/notes/website-redesign.md`.
-- **The pen section is built but hidden** until the pen is on for doctors (R1-171, Benson's test on a tablet).
+- **The pen section is shown** (`SKILLRX_PEN=on`) since Benson tested the pen and switched it on, 26 Dec 2026 (R1-171).
 
 ## Done
 
@@ -25,7 +25,7 @@
 
 ## Next, all Benson's
 
-1. Test the pen on a tablet and switch it on for doctors; then set `SKILLRX_PEN=on` on the website service.
+1. A new store build: writing with the pen reaches a tablet only with an app built after 26 Dec 2026.
 2. Decide launch prices: the site shows whatever `/v1/public/plans` says.
 3. www.skillrx.app shows a certificate error; skillrx.app itself is fine.
 4. The privacy text still describes the typed demo and its cookie (true of the API route, unused by the site): settle it when

@@ -23,4 +23,7 @@ No picture was imported: none was placed.
 - Corrected: neostigmine now 0.04 mg/kg at minimal block and less above 0.6 (was 0.04 to 0.05 for all); repeat paralysis after sugammadex; a single twitch now has a dose; pyridostigmine dose and time.
 - Removed: Indian makers and price trend.
 - Added: advice with no quantitative monitor, special patients, adrenaline for anaphylaxis, two questions, one card.
-- UNCHECKED: slower sugammadex in old age and poor cardiac output; peak time of edrophonium; that sugammadex is often kept for rescue in India.
+- Checked in sources, 26 Dec 2026:
+  - Slower sugammadex in old age and poor output: confirmed. Sugammadex SmPC (medicines.org.uk 15254): 2.2 min at 18 to 64, 3.6 min from 75; longer with cardiovascular disease and oedema.
+  - Edrophonium 1 to 2 min: confirmed. Textbook extract, Cholinesterase inhibitors: edrophonium (brainkart.com): onset 1 to 2 min, the most rapid of the group. It says onset, not peak.
+  - Often kept for rescue in India: softened. Sugammadex versus neostigmine, 2026, PMC13222128: high cost is the main barrier in Indian setups; nothing seen on rescue use. Change: now "its high price limits its use".

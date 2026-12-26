@@ -22,4 +22,7 @@ No picture was placed.
 - Confirmed: head-down tilt 25 to 45 degrees (PMC9146028); glaucoma, visual loss, gas under the skin (PMC13634019); pleural injury with supracostal entry (PMC12790831, PMC13686713); sepsis 1.4 to 4.4% after PCNL (PMC13598759); obturator block (PMC10896273); PROSPECT 2021 for prostatectomy, TAP block (abstract).
 - Confirmed: sterile water as irrigant in an Indian centre, Pune (PMC2721519, 2007). "Many Indian centres" was not supported and was removed.
 - Corrected: legs down "every 2 hours" and risk "after 3 to 4 hours"; "sodium under 120 with symptoms" (symptoms decide, not the number); undocking "under 60 seconds", "under 2 L of fluid" and "head up for 30 to 60 minutes" removed; perforation question cited the wrong EAU guideline.
-- UNCHECKED: spinal and general anaesthesia equal for death and heart events after TURP; watch for 6 hours after PCNL.
+- Sources for the open facts, 26 Dec 2026:
+- Corrected: Spinal and general equal for death after TURP. Neuraxial vs general anesthesia, Urology 2021, matched US data: 30-day death odds 0.55 (0.33 to 0.92) with neuraxial, https://researchconnect.buffalo.edu/en/publications/neuraxial-vs-general-anesthesia-30-day-mortality-outcomes-followi/. Change: now says fewer deaths with a spinal in one large matched series, not a trial.
+- Confirmed: Heart events equal. PMC9869224, 2023 (adjusted odds 1.14, 0.83 to 1.58).
+- Reworded: Watch for the first 6 hours after PCNL. only a definition of early infection as within 6 h was found (PMC6492395). Change: number removed: watch closely in the hours after and go on watching on the ward.

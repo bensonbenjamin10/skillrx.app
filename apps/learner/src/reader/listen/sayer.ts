@@ -18,6 +18,7 @@ export function createSayer(createPlayer: CreateAudioPlayer, url: (path: string)
   let timer: ReturnType<typeof setTimeout> | null = null;
   let gen = 0;
   let speaking = false;
+  let away = false;
   const listeners = new Set<() => void>();
   const talk = (on: boolean) => {
     if (speaking === on) return;
@@ -37,32 +38,29 @@ export function createSayer(createPlayer: CreateAudioPlayer, url: (path: string)
     }
   };
   const events = {
-    time: (sec: number) => void (done && sec * 1000 >= end && finish()),
-    ended: finish,
-    failed: finish,
-    refused: finish,
+    time: (sec: number) => void (speaking && sec * 1000 >= end && finish()),
+    ended: () => void (speaking && finish()),
+    failed: () => void (speaking && finish()),
+    refused: () => void (speaking && finish()),
     playing: () => {},
   };
 
   return {
     async say(clip: ClipSpan, rate: number): Promise<void> {
       finish();
+      if (away) return;
       const mine = ++gen;
-      let u: string;
-      try {
-        u = await url(clip.path);
-      } catch {
-        return;
-      }
-      if (mine !== gen) return;
-      await new Promise<void>((resolve) => {
-        done = resolve;
+      // `done` stands from the start, so a cut before the URL is here lets the caller go on at once, not later.
+      const over = new Promise<void>((resolve) => void (done = resolve));
+      void url(clip.path).then((u) => {
+        if (mine !== gen) return;
         talk(true);
         end = clip.span[1];
         player ??= createPlayer(events);
         player.load(u, clip.span[0] / 1000, rate, true);
         timer = setTimeout(finish, (clip.span[1] - clip.span[0]) / Math.max(0.25, rate) + SLACK_MS);
-      });
+      }, () => mine === gen && finish());
+      await over;
     },
     /** Inside the doctor's tap: makes the player, so the platform lets it play a clip later (iOS Safari; review M3). */
     prime() {
@@ -78,6 +76,11 @@ export function createSayer(createPlayer: CreateAudioPlayer, url: (path: string)
     cut() {
       gen++;
       finish();
+    },
+    /** The app went out of sight (`true`: the clip stops, and none starts) or is back (R1-325). */
+    setAway(on: boolean) {
+      away = on;
+      if (on) this.cut();
     },
     release() {
       this.cut();

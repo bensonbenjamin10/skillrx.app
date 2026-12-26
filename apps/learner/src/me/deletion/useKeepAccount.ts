@@ -37,7 +37,7 @@ export function useKeepAccount() {
       await client.account.keepAccount();
     } catch (e) {
       setKeeping(false);
-      if (e instanceof ApiCallError && e.code === 'ACCOUNT_DELETED') void signOut().catch(() => undefined);
+      if (e instanceof ApiCallError && e.code === 'ACCOUNT_DELETED') void signOut({ accountGone: true }).catch(() => undefined);
       else setProblem(KEEP_FAILED);
       return;
     }
@@ -53,7 +53,7 @@ export function useKeepAccount() {
 
   const leave = () => {
     setLeaving(true);
-    void signOut().catch(() => setLeaving(false));
+    void signOut({ accountGone: true }).catch(() => setLeaving(false));
   };
 
   return { request: keeping && request === null ? last.current : request, readFailed, retryRead, keep, keeping, problem, leave, leaving };

@@ -4,7 +4,8 @@ import type { AudioEvents, AudioPlayer } from './port';
 /**
  * The phone's and tablet's Listen player: expo-video's player (already in the app for the note's videos) with no view,
  * which plays an MP3's sound alone. It never mixes with another app's sound (board ListenStates2: "it never talks over
- * another app"). Playing with the screen locked needs the background audio mode and a new build: a later part.
+ * another app"). Listen pauses it when the screen locks
+ * (`useQuietWhenAway`): playing on needs the background audio mode and lock screen controls, a later part.
  */
 export function createAudioPlayer(events: AudioEvents): AudioPlayer {
   const player = createVideoPlayer(null);

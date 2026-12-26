@@ -22,4 +22,9 @@ No picture was imported: none was placed.
 - Corrected: ropivacaine 0.2% at 1.25 mL/kg would pass its 2 mg/kg limit, so the separate limit is now given; caesarean spinal dose now 10 to 12 mg, as in the obstetric anaesthesia note; epidural onset 15 to 30 minutes, as in the surgery note.
 - Removed: "wrong in half of patients" for judging the level; "most surgery" and "one anaesthetist for two tables" in India.
 - Added: failed spinal, spinal in children, combined technique, two questions (wrong drug, caudal dose).
-- UNCHECKED: 12.5 to 15 mg for lower abdominal surgery; saddle block 5 to 7.5 mg; repeat after a failed spinal; a set figure for bupivacaine in babies under 6 months (none given); breathing slowing 6 to 18 hours after spinal morphine.
+- Sources for the open facts, 26 Dec 2026:
+  - Corrected: 12.5 to 15 mg for lower abdominal surgery. US label, bupivacaine spinal (12 mg); trials used 15 mg (PMC11798388, 2025). Change: now 12 to 15 mg (2.4 to 3 mL).
+  - Confirmed: Saddle block 5 to 7.5 mg. US label (7.5 mg perineal); PMC11798388 (5 mg perianal).
+  - Confirmed: Repeat after a failed spinal. Failed spinal for caesarean 2018, PMC6144559 (wait 20 minutes, full dose if no effect at all; less if partial).
+  - Corrected: Breathing slows 6 to 18 h after spinal morphine. PMC3324739, 2012 and PMC3395154, 2012 (6 to 12 h); PMC8930253, 2022 (2 to 24 h). Change: now mostly 6 to 12 hours, reported up to 24; 24-hour watch unchanged.
+- STILL OPEN: Bupivacaine figure for babies under 6 months (none given in the note, which only says to use less; safe).

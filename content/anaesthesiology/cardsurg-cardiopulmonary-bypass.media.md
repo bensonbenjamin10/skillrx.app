@@ -24,4 +24,4 @@ No picture was placed.
 - Agrees with the surgery note on heart surgery: 400 mL/h for 2 hours or 300 for 3 hours. Methylene blue agrees with the autonomic note.
 - Corrected: "STS and SCA: practice guidelines" named no real document and was replaced; the bleeding trigger; adrenaline dose given; cardioplegia interval; flow range.
 - Removed: "ten years younger than in Europe" and "common in India" (no source seen).
-- UNCHECKED: systolic 90 to 100 mmHg at cannulation; clotting time every 30 minutes; platelet fall by half at 5 to 10 days; glucose under 180 mg/dL; 18 to 20 °C; one patient in three with atrial fibrillation (one series 24%).
+- Confirmed 26 Dec 2026: systolic under 100 mmHg at cannulation (EACTS/EACTAIC/EBCP 2024, PMC11826095), 80 to 100 in one protocol (PMC13506911); clotting time at least every 30 minutes (PMC9209891); platelets down by over 50%, 5 to 10 days (US heparin label); glucose 140 to 180 mg/dL (PMC13711536); circulatory arrest at 18 to 20 °C (PMC5940289); atrial fibrillation 25% after grafts, 30% after valves, 40 to 50% after both (PMC6837869).
