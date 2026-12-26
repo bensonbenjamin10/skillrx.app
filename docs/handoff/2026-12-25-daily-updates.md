@@ -83,3 +83,5 @@ they show on Today only to doctors who study those, so not on the admin account,
 - By 10:25 am the same day Benson had signed off all three Neon drafts and the meningioma and liver SBRT corrections (amniocentesis on 25 Dec): 11 updates are live and none wait.
   Next for this feature: no sign-offs owed; `react-native-svg` and `expo-asset` go in the next
   store build, and the films' music is still to be heard on a real iPhone. After it come live and recorded classes, then topic discussions.
+- 26 Dec, 11:50 am: Benson wants up to 10 strong updates in each of the seven specialties, counting those live (first said 10 to 15). R1-320 (ADR-0048): a
+  catch-up over the past year, started by `UPDATES_CATCH_UP` on core. Order: one specialty first, its drafts read against their papers, then the other six.

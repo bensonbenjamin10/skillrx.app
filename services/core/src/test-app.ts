@@ -48,6 +48,7 @@ export async function buildTestApp(
     UPDATES_ENGINE_ENABLED: false,
     UPDATES_LOAD_SHIPPED: false, // tests call UpdatesReviewService.loadShipped() themselves
     UPDATES_SPECIALTIES: ['general-medicine'],
+    UPDATES_CATCH_UP: new Map(),
     REMINDERS_ENABLED: false, // the scheduler's timer stays off in tests; they call RemindersService.tick(now)
     ...env,
   };

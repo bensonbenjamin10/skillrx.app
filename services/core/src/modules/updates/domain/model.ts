@@ -62,6 +62,6 @@ export interface FoundItem {
 export interface StoredFind extends FoundItem {
   id: string;
   specialtyId: string;
-  state: 'new' | 'chosen' | 'skipped' | 'written' | 'failed';
+  state: 'new' | 'planned' | 'chosen' | 'skipped' | 'written' | 'failed';
   text: string | null;
 }

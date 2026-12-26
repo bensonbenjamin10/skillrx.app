@@ -41,6 +41,8 @@ export interface Articles {
   byId(id: string): Promise<StoredUpdate | null>;
   bySlug(slug: string): Promise<StoredUpdate | null>;
   /** Newest change first. */
+  /** The titles of a specialty's updates, live or waiting: without their pages, so it may be asked often. */
+  titles(specialtyId: string): Promise<string[]>;
   list(max: number): Promise<StoredUpdate[]>;
   /**
    * New by slug, or in place of the draft that waits (sent back or not). With `over`, only when the row is still as the

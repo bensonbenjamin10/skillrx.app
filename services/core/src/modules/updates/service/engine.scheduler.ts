@@ -3,6 +3,7 @@ import { ENV, type Env } from '../../../config/env';
 import { log } from '../../../platform/log';
 import { pgCode } from '../../../platform/pg-code';
 import { runWithTrace } from '../../../platform/trace';
+import { UpdatesCatchUpService } from './catch-up.service';
 import { UpdatesEngineService } from './engine.service';
 import { UpdatesReviewService } from './review.service';
 
@@ -19,11 +20,12 @@ const FIRST_TICK_MS = 60_000;
 export class UpdatesEngineScheduler implements OnApplicationBootstrap, OnApplicationShutdown {
   private first: NodeJS.Timeout | null = null;
   private timer: NodeJS.Timeout | null = null;
-  private running: Promise<unknown> | null = null;
+  private readonly running = new Set<string>();
   private loaded = false;
 
   constructor(
     @Inject(UpdatesEngineService) private readonly engine: UpdatesEngineService,
+    @Inject(UpdatesCatchUpService) private readonly catchUp: UpdatesCatchUpService,
     @Inject(UpdatesReviewService) private readonly review: UpdatesReviewService,
     @Inject(ENV) private readonly env: Env,
   ) {}
@@ -36,13 +38,16 @@ export class UpdatesEngineScheduler implements OnApplicationBootstrap, OnApplica
     this.timer.unref();
   }
 
+  /** The catch-up may take hours: it has a turn of its own, so that the morning's run never waits for it. */
   private fire(): void {
-    if (this.running) return;
-    this.running = runWithTrace('updates-engine', () => this.tick())
-      .catch((e: unknown) => runWithTrace('updates-engine', () => log.error('UPDATES_ENGINE_FAILED', e instanceof Error ? e.name : 'unknown', { pg: pgCode(e) })))
-      .finally(() => {
-        this.running = null;
-      });
+    void this.once('updates-engine', () => this.tick()).then(() => this.once('updates-catch-up', () => this.catchUp.tick()));
+  }
+
+  private async once(name: string, work: () => Promise<void>): Promise<void> {
+    if (this.running.has(name)) return;
+    this.running.add(name);
+    await runWithTrace(name, () => work().catch((e: unknown) => log.error('UPDATES_ENGINE_FAILED', e instanceof Error ? e.name : 'unknown', { pg: pgCode(e) })));
+    this.running.delete(name);
   }
 
   private async tick(): Promise<void> {
