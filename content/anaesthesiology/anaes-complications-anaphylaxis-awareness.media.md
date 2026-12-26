@@ -25,4 +25,4 @@ Review, 25 Dec 2026 (second agent).
 - Agrees with the surgery anaesthesia note on adrenaline, fluid, tryptase, naloxone, nerve injuries and gas embolism.
 - Corrected: "in half it began within 5 minutes" (not confirmed) replaced by the abstract's wording; oedema "within the hour"; India advice on tryptase transport (no source) removed.
 - Added: gas embolism, delayed waking, theatre fire, risks to staff, three questions.
-- UNCHECKED: NAP7 1 in 3,000 and compressions below 50 mmHg (RCoA pages refused access; standard figures, the second is in the QRH); awareness 1 to 2 in 1,000 on direct questioning; safe after 2 hours without signs after aspiration; oxygen below 30% near a spark; glucagon 1 mg.
+- Confirmed 26 Dec 2026: NAP7 1 in 3,000 (University of Bristol release, 17 Nov 2023); compressions under 50 mmHg and glucagon 1 mg (RCUK perioperative anaphylaxis PDF; QRH 3-1, NHS Scotland copy); awareness 1 to 2 in 1,000 (PMC4748940); no signs within 2 hours after aspiration, no later lung trouble in 40 of 40 (Warner, reported by APSF); oxygen 30% or less near a spark (APSF, open oxygen delivery; PMC10046716).

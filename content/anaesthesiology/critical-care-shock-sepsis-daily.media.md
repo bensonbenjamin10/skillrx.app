@@ -20,4 +20,4 @@
 - Confirmed: Harish Rana v. Union of India, 11 March 2026 (SCC Online; Oxford Human Rights Hub). Common Cause 2018 and the 2023 order as in the reviewed medicine note `palliative-end-of-life`.
 - Agrees with the reviewed medicine notes on shock, sepsis and intensive care for doses, 0.25 threshold, dexmedetomidine over propofol (SCCM 2025), glucose, feeding and prophylaxis.
 - Corrected: source control 6 to 12 h, now 6; temperature for brain-stem tests 35 to 36, now 36; milrinone from 0.125.
-- UNCHECKED: pH 7.15 as a trigger for dialysis (usual teaching).
+- Confirmed 26 Dec 2026: pH under 7.15 as a trigger for dialysis (trial criteria, PMC6915917; 7.15 or less, PMC2811906).

@@ -20,4 +20,6 @@
 - Arithmetic redone: predicted weight 155 cm 48 kg, 160 cm 52 kg; ratio 90; ROX 3.2; cylinder 7,000 L at 60 L/min 117 min; at 50% oxygen 22 L/min, about 5 h.
 - Corrected: severe ARDS is 100 or less; mask ventilation from pH 7.35 or less; the mask question cited an ARDS guideline.
 - Added: third ECMO criterion, steroid dose, when to stop prone sessions, lung injury, oxygen harm.
-- UNCHECKED: cuff leak of 110 mL (common cut-off; guidelines give no single value); D-type cylinder content of about 7,000 L (Indian trade size).
+- Sources for the open facts, 26 Dec 2026:
+  - Confirmed: Cuff leak 110 mL. PMC12258314, 2025 (under 110 mL or 10% of tidal volume); PMC10926042, 2024.
+  - Confirmed: D-type cylinder about 7,000 L. PATH and USAID RISE, SOP on oxygen cylinder, 2022.
