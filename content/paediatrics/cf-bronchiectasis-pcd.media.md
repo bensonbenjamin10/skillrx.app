@@ -1,0 +1,35 @@
+# Media plan: The wet cough that never leaves: cystic fibrosis, PCD, bronchiectasis and the failing pancreas
+
+- `h-cfb-wet`: none in this set. An algorithm carries the decision.
+- `h-cfb-cf`: none in this set. Ages, sweat test, care and complications are tables.
+- `h-cfb-other`: none in this set. A CT of the signet ring sign is in the adult bronchiectasis note.
+- `h-cfb-panc`: none. Tests and doses are tables.
+
+## Coverage map
+
+- Cystic fibrosis (454): `h-cfb-cf`, `b-cfb-tbcase`, `b-cfb-india`
+- Bronchiectasis (452): `h-cfb-wet`, `b-cfb-be`, `b-cfb-becare`
+- Primary ciliary dyskinesia (455): `b-cfb-pcd` to `b-cfb-pcdcare`
+- Disorders of the exocrine pancreas (397): `b-cfb-pi`
+- Treatment of pancreatic insufficiency (398): `b-cfb-pert`, `b-q-cfb-pertq`
+- Pancreatic function tests (396): `b-cfb-tests`
+- Embryology, anatomy and physiology of the pancreas (395): `b-cfb-embryo`
+- Left out: pancreatitis, cysts and tumours (their note in PLAN.md); lung transplant detail (medicine notes)
+
+## Verify
+
+Confirmed while building (26 Dec 2026):
+- Protracted bacterial bronchitis: criteria, 2 weeks, 4 weeks if no cure, more than 3 episodes a year (IAP STG 2022, read). Co-amoxiclav 45 mg/kg/day (PMC7159066, PMC7172658).
+- Sweat chloride 60 or more, 30 to 59, below 30: same as `medicine/cf-sweat-cftr`. F508del 19 to 56% in Indian series (PMC6813676).
+- Indian infants: 56 with CF, 41% died, median age at death 5 months, oedema, anaemia and low albumin (PMC12452779).
+- Dornase 2.5 mg daily, 7% saline 4 mL twice a day (PMC11576056). Salt one eighth and one quarter teaspoon, vitamin D (PMC9544449).
+- Glucose tolerance test yearly from 10 years (PMC12957650). Tobramycin 300 mg twice a day in 28-day courses (PMC13664065); 10 mg/kg IV once a day as the usual start (PMC12406653).
+- Enzyme starting doses and limits (PMC9862205, PMC10615098, PMC11866322). Faecal elastase below 200, not changed by enzymes (PMC13091941).
+- Bronchiectasis in children: ratio 0.8 (PMC9125040), azithromycin 10 mg/kg three times a week, no dornase, minimum tests (PMC8753694), 6 months of macrolide for more than 1 admission or 3 or more flares (PMC8287136), 14 days for a flare (PMC12517041).
+- PCD: nitric oxide 77 nL/min, from 5 years, CF excluded, ATS and ERS difference (PMC13047416). BESTCILIA 55% fewer flares (PMC13550063).
+
+UNCHECKED until the review below:
+- Maximum doses: ceftazidime 2 g, tobramycin 660 mg, ciprofloxacin 750 mg, co-amoxiclav 875 mg of amoxicillin, azithromycin 500 mg.
+- Azithromycin 250 or 500 mg by 40 kg in CF (the weight band was found only in an adult bronchiectasis guideline); ciprofloxacin 20 mg/kg twice a day.
+- Modulators from 2 years (US licence), taken from the medicine note.
+- Insufficiency in about 85%, over 90% loss before fat in stool, 72-hour fat 7%, and the rare syndromes: standard teaching.

@@ -1,0 +1,1546 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "obesity-metabolic",
+    "title": "The heavy child: find the cause, screen for harm, treat the family",
+    "chapter": 65,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "practice",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "Childhood obesity",
+      "BMI chart",
+      "Metabolic syndrome in children",
+      "Acanthosis nigricans",
+      "Fatty liver in children",
+      "Prader-Willi obesity",
+      "5-2-1-0 rule",
+      "Semaglutide in teenagers",
+      "Bariatric surgery in adolescents",
+      "Severe obesity class 2 and 3",
+      "MC4R",
+      "Weight loss in a child"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "IAP revised guidelines on evaluation, prevention and management of childhood obesity (2023)",
+      "IAP Standard Treatment Guidelines 2022: childhood obesity",
+      "WHO guidelines on the integrated management of obesity in adolescents (2026)",
+      "AAP clinical practice guideline: children and adolescents with obesity (2023)",
+      "ISPAD 2024: type 2 diabetes in children and adolescents",
+      "AAP: high blood pressure in children and adolescents (2017)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30"
+  },
+  "warmup": [
+    "q-obm-tshq",
+    "q-obm-drugq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-obm-dx",
+      "level": 1,
+      "text": "Is it obesity, and is there a disease behind it?",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-obm-def",
+      "content": [
+        {
+          "text": "Obesity is a "
+        },
+        {
+          "text": "chronic disease of excess or badly placed fat that harms health",
+          "bold": true
+        },
+        {
+          "text": ", not a failure of will. Over 9 in 10 children have simple (exogenous) obesity: genes that favour storage, in a world of cheap energy, screens and little play. With one obese parent the child's chance is about 40%, and with two about 80% (IAP)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-obm-cut",
+      "caption": "Which chart, which line (IAP 2023)",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Tool",
+        "Overweight",
+        "Obesity"
+      ],
+      "rows": [
+        {
+          "id": "r-u5",
+          "cells": [
+            "Under 5 years",
+            "WHO weight for length or height",
+            "+2 SD to below +3 SD",
+            [
+              {
+                "text": "+3 SD or more",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o5",
+          "cells": [
+            "5 to 18 years",
+            "BMI on the IAP 2015 chart",
+            [
+              {
+                "text": "Line that meets adult BMI "
+              },
+              {
+                "text": "23",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Line that meets adult BMI "
+              },
+              {
+                "text": "27",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c2",
+          "cells": [
+            "Class 2 (severe)",
+            "IAP extended BMI chart",
+            "Not used",
+            "120% of the obesity line, or BMI 35 or more"
+          ]
+        },
+        {
+          "id": "r-c3",
+          "cells": [
+            "Class 3 (severe)",
+            "IAP extended BMI chart",
+            "Not used",
+            "140% of the obesity line, or BMI 40 or more"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-obm-tall",
+      "content": [
+        {
+          "text": "One look at height sorts most children. In simple obesity the child is "
+        },
+        {
+          "text": "tall for age",
+          "bold": true
+        },
+        {
+          "text": ", bright and grows well, with puberty on time or early. A "
+        },
+        {
+          "text": "short",
+          "bold": true
+        },
+        {
+          "text": " heavy child, or one whose height is slowing, has a hormone or genetic cause until you have looked."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-obm-cause",
+      "caption": "Clues to a disease behind the weight",
+      "rowHeaders": true,
+      "columns": [
+        "Clue",
+        "Think of",
+        "Test"
+      ],
+      "rows": [
+        {
+          "id": "r-hypo",
+          "cells": [
+            "Short, slow, constipated, dry skin",
+            "Hypothyroidism",
+            "Free T4 and TSH"
+          ]
+        },
+        {
+          "id": "r-cush",
+          "cells": [
+            "Short, round red face, wide purple stretch marks, high BP",
+            "Cushing syndrome; most often steroid medicine",
+            "Drug history. Late-night cortisol or dexamethasone test"
+          ]
+        },
+        {
+          "id": "r-php",
+          "cells": [
+            "Short, round face, short fourth finger bone, low calcium",
+            "Pseudohypoparathyroidism",
+            "Calcium, phosphate, parathyroid hormone"
+          ]
+        },
+        {
+          "id": "r-pws",
+          "cells": [
+            [
+              {
+                "text": "Floppy, poor feeder as a baby; endless hunger after 2 years",
+                "bold": true
+              },
+              {
+                "text": "; small hands, feet and genitals"
+              }
+            ],
+            "Prader-Willi syndrome",
+            "DNA methylation of 15q11-q13"
+          ]
+        },
+        {
+          "id": "r-bbs",
+          "cells": [
+            "Extra fingers, night blindness, kidney defects, slow learning",
+            "Bardet-Biedl syndrome",
+            "Gene panel"
+          ]
+        },
+        {
+          "id": "r-mono",
+          "cells": [
+            "Severe before 5 years, steals food, parents related",
+            "MC4R, leptin or leptin receptor defect",
+            "Gene panel"
+          ]
+        },
+        {
+          "id": "r-hyp",
+          "cells": [
+            "Headache, vomiting, poor vision, or after brain surgery",
+            "Tumour or damage near the hypothalamus",
+            "MRI"
+          ]
+        },
+        {
+          "id": "r-drug",
+          "cells": [
+            "Fast gain after a new tablet",
+            "Steroid, risperidone, olanzapine, valproate",
+            "Ask if it can be changed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-obm-tsh",
+      "title": "Where people go wrong: a TSH of 7 in a tall heavy child",
+      "content": [
+        {
+          "text": "Fat raises TSH a little: leptin drives the signal from the brain. With a "
+        },
+        {
+          "text": "normal free T4",
+          "bold": true
+        },
+        {
+          "text": " it is a result of the weight and falls as weight falls. Thyroxine will not slim him. IAP advises "
+        },
+        {
+          "text": "no routine hormone tests",
+          "bold": true
+        },
+        {
+          "text": " unless the child is short or has other clues. Do not send insulin levels either: they change nothing."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-obm-waist",
+      "content": [
+        {
+          "text": "BMI misses belly fat, and Indian children carry more of it at the same BMI. Measure the "
+        },
+        {
+          "text": "waist",
+          "bold": true
+        },
+        {
+          "text": " at the top of the hip bone, at the end of a normal breath out. IAP uses the "
+        },
+        {
+          "text": "70th centile",
+          "bold": true
+        },
+        {
+          "text": " on Indian charts as the line for risk. Western definitions use the 90th."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-obm-tshq",
+      "questionId": "q-obm-tshq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-obm-pwsq",
+      "questionId": "q-obm-pwsq"
+    },
+    {
+      "type": "heading",
+      "id": "h-obm-harm",
+      "level": 1,
+      "text": "What the weight is doing to him",
+      "minutes": 7
+    },
+    {
+      "type": "list",
+      "id": "b-obm-who",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Every obese child of 10 years or more.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Obese at 2 to 10 years with a family history (obesity, diabetes, high BP, high lipids, early heart disease), or a waist above the 70th centile."
+        },
+        {
+          "id": "i-c",
+          "text": "Overweight at 10 years or more with the same risks."
+        },
+        {
+          "id": "i-d",
+          "text": "Check BP in every child from 3 years."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-obm-tests",
+      "caption": "The screen, and its lines",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Watch",
+        "Abnormal"
+      ],
+      "rows": [
+        {
+          "id": "r-glu",
+          "cells": [
+            "Fasting glucose, mg/dL",
+            "100 to 125",
+            "126 or more"
+          ]
+        },
+        {
+          "id": "r-ogtt",
+          "cells": [
+            "2 hours after glucose 1.75 g/kg (at most 75 g)",
+            "140 to 199",
+            "200 or more"
+          ]
+        },
+        {
+          "id": "r-ldl",
+          "cells": [
+            "LDL cholesterol, mg/dL",
+            "110 to 129",
+            "130 or more"
+          ]
+        },
+        {
+          "id": "r-tg",
+          "cells": [
+            "Triglycerides, mg/dL",
+            "75 to 99 (to 9 years); 90 to 129 (10 to 19)",
+            "100 or more; 130 or more"
+          ]
+        },
+        {
+          "id": "r-hdl",
+          "cells": [
+            "HDL cholesterol, mg/dL",
+            "40 to 45",
+            "Under 40"
+          ]
+        },
+        {
+          "id": "r-alt",
+          "cells": [
+            "ALT, U/L",
+            "Above 25 in boys, 22 in girls",
+            "Over twice that and lasting: look for other liver disease. Above 80: scan and refer"
+          ]
+        },
+        {
+          "id": "r-bp",
+          "cells": [
+            "BP under 13 years",
+            "90th centile to below the 95th",
+            "95th centile or more. From 13 years: 130/80 or more"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-obm-t2",
+      "content": [
+        {
+          "text": "With no symptoms, one abnormal glucose is not diabetes: confirm it with a second test or on a second day. Thick dark velvet skin on the neck ("
+        },
+        {
+          "text": "acanthosis nigricans",
+          "bold": true
+        },
+        {
+          "text": ") is a sign that insulin is working badly. In an obese teenager with thirst or weight loss check glucose and ketones "
+        },
+        {
+          "text": "the same day",
+          "bold": true
+        },
+        {
+          "text": ": type 2 diabetes can start with ketoacidosis, and type 1 also occurs in heavy children."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-obm-comp",
+      "caption": "Harm you find by asking",
+      "rowHeaders": true,
+      "columns": [
+        "Ask or look",
+        "It may be",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-hip",
+          "cells": [
+            [
+              {
+                "text": "Limp, hip, thigh or knee pain",
+                "bold": true
+              }
+            ],
+            "Slipped upper femoral epiphysis",
+            "No weight-bearing. Films of both hips, front and frog-leg. Surgeon the same day"
+          ]
+        },
+        {
+          "id": "r-snore",
+          "cells": [
+            "Snoring with pauses, sleepy by day, bed-wetting",
+            "Obstructive sleep apnoea",
+            "Sleep study; tonsils; weight"
+          ]
+        },
+        {
+          "id": "r-head",
+          "cells": [
+            "Morning headache, blurred or double vision",
+            "Raised pressure in the skull (idiopathic)",
+            "Look at the discs today. Vision can be lost"
+          ]
+        },
+        {
+          "id": "r-bowed",
+          "cells": [
+            "Bowed leg in a heavy child",
+            "Blount disease",
+            "Standing films, orthopaedics"
+          ]
+        },
+        {
+          "id": "r-pcos",
+          "cells": [
+            "Irregular periods, hair on the face, acne",
+            "Polycystic ovary syndrome",
+            "Hormone tests. Do not diagnose by scan alone, nor soon after the first period"
+          ]
+        },
+        {
+          "id": "r-gall",
+          "cells": [
+            "Pain under the right ribs, after fast loss too",
+            "Gallstones",
+            "Ultrasound"
+          ]
+        },
+        {
+          "id": "r-mood",
+          "cells": [
+            "School refusal, teasing, binge eating, low mood",
+            "Depression, bullying, eating disorder",
+            "Ask alone. Treat as part of the disease"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-obm-dmq",
+      "questionId": "q-obm-dmq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-obm-knee",
+      "content": [
+        {
+          "text": "Knee pain in a heavy teenager is a hip problem until the hip is examined.",
+          "bold": true
+        },
+        {
+          "text": " The hip nerve supply is shared with the knee. If the hip turns outwards as you bend it, stop walking him and get the films."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-obm-ms",
+      "content": [
+        {
+          "text": "Metabolic syndrome",
+          "bold": true
+        },
+        {
+          "text": " has no agreed definition in children. The IDF one, for 10 to 16 years, is a large waist (90th centile or more) with "
+        },
+        {
+          "text": "two or more",
+          "bold": true
+        },
+        {
+          "text": " of: triglycerides 150 mg/dL or more, HDL under 40, fasting glucose 100 or more, BP 130 systolic or 85 diastolic or more. It is not used under 10 years. IAP suggests the 70th waist centile for screening here. The label matters less than treating each part."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-obm-hipq",
+      "questionId": "q-obm-hipq"
+    },
+    {
+      "type": "case",
+      "id": "b-obm-case",
+      "title": "\"He is just healthy, doctor\"",
+      "presentation": "An 11-year-old boy comes for a cough. Weight 56 kg, height 140 cm. His neck is dark and he snores. The grandmother is proud of his size.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "Work out his BMI.",
+          "reveal": "56 ÷ (1.4 × 1.4) = 28.6 kg/m2. That is above the obesity line for his age, even before you measure the waist."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "How do you open the talk?",
+          "reveal": "Ask permission: \"May we talk about his growth?\" Say \"weight above the healthy range\", never \"fat\". Show the chart to the whole family."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What do you check today?",
+          "reveal": "Height line, waist, BP with a large enough cuff, tonsils, hips, liver, puberty, mood. Then glucose, lipids and ALT."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "ALT is 64 U/L. What next?",
+          "reveal": "Fatty liver is likely. Repeat in a few months. If it stays over twice normal, test for hepatitis B and C, Wilson disease and autoimmune hepatitis."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-obm-treat",
+      "level": 1,
+      "text": "Treatment that a family can keep up",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-obm-goal",
+      "content": [
+        {
+          "text": "For most growing children the target is to "
+        },
+        {
+          "text": "hold the weight steady while height catches up",
+          "bold": true
+        },
+        {
+          "text": ", not to lose. Diet cuts are not usual before 6 years. In severe obesity aim for slow loss: IAP 2022 warns against more than 1.5 kg a month, while IAP 2023 allows up to 1 kg a week in older children under close watch. A fall of 5 to 10% already improves glucose and liver."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-obm-life",
+      "caption": "The plan, one change at a time",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "Target",
+        "Make it work at home"
+      ],
+      "rows": [
+        {
+          "id": "r-food",
+          "cells": [
+            "Food",
+            "Regular meals, half the plate vegetables and fruit",
+            "No sweet drinks, juice or packet snacks. Smaller plate, no screen at meals. Never use food as a prize"
+          ]
+        },
+        {
+          "id": "r-move",
+          "cells": [
+            "Movement",
+            [
+              {
+                "text": "60 minutes a day",
+                "bold": true
+              },
+              {
+                "text": ", with muscle work 3 days a week"
+              }
+            ],
+            "Play counts. Start with swimming or cycling if he is very heavy"
+          ]
+        },
+        {
+          "id": "r-screen",
+          "cells": [
+            "Screens",
+            "None before 2 years; 1 hour at 2 to 5; under 2 hours at 5 to 10; then as little for fun as possible",
+            "Same rule for parents. No phone in the bedroom"
+          ]
+        },
+        {
+          "id": "r-sleep",
+          "cells": [
+            "Sleep, a night",
+            "11 hours to 5 years; 10 hours to 10 years; 9 hours after",
+            "Fixed bedtime"
+          ]
+        },
+        {
+          "id": "r-who",
+          "cells": [
+            "People",
+            [
+              {
+                "text": "The whole family",
+                "bold": true
+              },
+              {
+                "text": ", not one child"
+              }
+            ],
+            "Buy and cook the same food for all"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-obm-dose",
+      "content": [
+        {
+          "text": "Contact time is the dose. Programmes with "
+        },
+        {
+          "text": "26 hours or more",
+          "bold": true
+        },
+        {
+          "text": " of face-to-face family sessions over 3 to 12 months work best (AAP). Few Indian clinics can give that, so book a visit every 2 to 4 weeks, set one or two goals the child picks, and plot the BMI in front of him."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-obm-steps",
+      "title": "Stepping up care (IAP 2023, WHO 2026)",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "BMI above the overweight or obesity line. Short, very early, endlessly hungry, odd features or brain signs?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Look for a cause first. Refer"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Family lifestyle plan for 6 months. Is BMI steady or falling?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Go on, with a visit every 1 to 3 months"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Team care: dietitian, activity, psychology, treatment of each complication, for 6 months more. Better?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Go on"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "How old, and how severe?",
+          "branches": [
+            {
+              "label": "Under 10 years",
+              "outcome": "More support. No weight-loss medicine and no surgery (WHO)"
+            },
+            {
+              "label": "10 to 11 years",
+              "outcome": "Specialist only. IAP starts medicines at 12"
+            },
+            {
+              "label": "12 years or more, class 3, or class 2 with a serious complication",
+              "outcome": "Add a medicine to the plan. Consider surgery if 6 months of both fail"
+            },
+            {
+              "label": "12 years or more, below that",
+              "outcome": "Continue team care. Treat each complication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-obm-drugs",
+      "caption": "Medicines from 12 years, always with the lifestyle plan",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose and maximum",
+        "Effect",
+        "Watch"
+      ],
+      "rows": [
+        {
+          "id": "r-sema",
+          "cells": [
+            [
+              {
+                "text": "Semaglutide",
+                "bold": true
+              },
+              {
+                "text": " under the skin, weekly"
+              }
+            ],
+            [
+              {
+                "text": "0.25 mg, up every 4 weeks (0.5, 1, 1.7) to at most "
+              },
+              {
+                "text": "2.4 mg a week",
+                "bold": true
+              }
+            ],
+            "BMI down 16% at 68 weeks, against a 0.6% rise (STEP TEENS)",
+            "Vomiting, gallstones, pancreatitis"
+          ]
+        },
+        {
+          "id": "r-lira",
+          "cells": [
+            "Liraglutide under the skin, daily",
+            [
+              {
+                "text": "0.6 mg, up by 0.6 each week to at most "
+              },
+              {
+                "text": "3 mg a day",
+                "bold": true
+              }
+            ],
+            "BMI down about 4 to 5%",
+            "As above"
+          ]
+        },
+        {
+          "id": "r-orli",
+          "cells": [
+            "Orlistat by mouth",
+            "120 mg with each main meal, at most 3 times a day",
+            "Small",
+            "Oily stools. Give a multivitamin at bedtime"
+          ]
+        },
+        {
+          "id": "r-met",
+          "cells": [
+            "Metformin: for type 2 diabetes from 10 years, not a slimming drug",
+            "500 mg once a day, up slowly to at most 2,000 mg a day",
+            "Under 5% of weight",
+            "Stomach upset, low B12"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-obm-glp",
+      "content": [
+        {
+          "text": "Before a GLP-1 medicine (semaglutide, liraglutide) ask about "
+        },
+        {
+          "text": "medullary thyroid cancer or MEN2",
+          "bold": true
+        },
+        {
+          "text": " in the family: either rules it out. Check that the girl is not pregnant and has contraception; semaglutide is stopped 2 months before a planned pregnancy. Stop the drug if BMI has not fallen by 5% after 12 weeks on the full dose. Weight returns after stopping, so talk about years, not weeks. Read the current Indian label for the age and weight limits before you prescribe."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-obm-drugq",
+      "questionId": "q-obm-drugq"
+    },
+    {
+      "type": "text",
+      "id": "b-obm-t2rx",
+      "content": [
+        {
+          "text": "Treat what you find. "
+        },
+        {
+          "text": "Type 2 diabetes:",
+          "bold": true
+        },
+        {
+          "text": " metformin at once; if HbA1c is "
+        },
+        {
+          "text": "8.5% or more",
+          "bold": true
+        },
+        {
+          "text": ", add basal insulin; if there are ketones, treat as ketoacidosis first. "
+        },
+        {
+          "text": "Fatty liver:",
+          "bold": true
+        },
+        {
+          "text": " no drug is proven in children, so weight and sweet drinks are the treatment. "
+        },
+        {
+          "text": "High BP:",
+          "bold": true
+        },
+        {
+          "text": " lifestyle first, then an ACE inhibitor if it stays high, with contraception for girls. "
+        },
+        {
+          "text": "LDL 130 or more after 6 months of diet:",
+          "bold": true
+        },
+        {
+          "text": " ask a specialist about a statin."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-obm-surg",
+      "content": [
+        {
+          "text": "Surgery",
+          "bold": true
+        },
+        {
+          "text": " (sleeve or bypass) is for teenagers over 12 with class 3 obesity, or class 2 with a serious complication, after 6 months of good lifestyle and medicine care have failed. IAP 2023 no longer asks for growth to be finished; the 2022 IAP text did. WHO allows it only under strict conditions. Lifelong iron, B12, vitamin D and calcium follow, and psychology comes before."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-obm-goalq",
+      "questionId": "q-obm-goalq"
+    },
+    {
+      "type": "heading",
+      "id": "h-obm-prev",
+      "level": 1,
+      "text": "Prevent it, from the womb on",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-obm-early",
+      "content": [
+        {
+          "text": "Prevention begins with the mother's weight and glucose before and during pregnancy. Then: only breast milk for 6 months, home food from 6 months, "
+        },
+        {
+          "text": "no added sugar before 2 years",
+          "bold": true
+        },
+        {
+          "text": ", no bottle, and no forced feeding. A small-for-dates baby who gains weight fast is at special risk. A plump toddler is not a prize: plot weight for length at each vaccine visit, and BMI once a year from 5."
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-obm-5210",
+      "mnemonic": "5-2-1-0",
+      "expansion": [
+        {
+          "text": "5",
+          "bold": true
+        },
+        {
+          "text": " servings of fruit and vegetables, under "
+        },
+        {
+          "text": "2",
+          "bold": true
+        },
+        {
+          "text": " hours of screen for fun, "
+        },
+        {
+          "text": "1",
+          "bold": true
+        },
+        {
+          "text": " hour of active play, "
+        },
+        {
+          "text": "0",
+          "bold": true
+        },
+        {
+          "text": " sweet drinks, every day."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-obm-blame",
+      "title": "Where people go wrong: talking to the child, not the home",
+      "content": [
+        {
+          "text": "A lecture about will power makes a child eat in secret and miss his next visit. Do not weigh him in front of others. Speak to the parents about what is bought, cooked and watched at home. "
+        },
+        {
+          "text": "Praise what he did, not what he lost.",
+          "bold": true
+        },
+        {
+          "text": " Ask about bullying, and screen for low mood each time."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-obm-prevq",
+      "questionId": "q-obm-prevq"
+    },
+    {
+      "type": "india",
+      "id": "b-obm-india",
+      "content": [
+        {
+          "text": "India now has two burdens in one street, and often in one home: a thin toddler and a heavy teenager. In NFHS-5, "
+        },
+        {
+          "text": "3.4% of children under 5",
+          "bold": true
+        },
+        {
+          "text": " were overweight, up from 2.1%. Pooled Indian studies put overweight and obesity together near "
+        },
+        {
+          "text": "19%",
+          "bold": true
+        },
+        {
+          "text": " in school-age children, higher in cities and richer homes. About a third of Indian children studied had fatty liver. Use the IAP 2015 charts and lines 23 and 27: Western lines of 25 and 30 miss children at real risk. Schools can help most: a daily games period and no sweet drinks in the canteen."
+        }
+      ],
+      "sources": [
+        "IAP revised guidelines on childhood obesity (2023)",
+        "NFHS-5 (2019 to 2021)",
+        "Meta-analysis of fatty liver in India (2022)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-obm-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Under 5: WHO weight for height, +3 SD. From 5: IAP BMI line 27 for obesity, 23 for overweight."
+        },
+        {
+          "id": "p-b",
+          "text": "Tall and heavy is simple. Short and heavy needs tests."
+        },
+        {
+          "id": "p-c",
+          "text": "Screen every obese child from 10 years: BP, glucose, lipids, ALT. Ask about hips, sleep, headache and mood."
+        },
+        {
+          "id": "p-d",
+          "text": "Hold weight while height grows. Treat the whole family."
+        },
+        {
+          "id": "p-e",
+          "text": "Under 10 years: no weight-loss medicine or surgery. From 12: medicine for class 3, or class 2 with a serious complication."
+        },
+        {
+          "id": "p-f",
+          "text": "No GLP-1 medicine if there is MEN2 or medullary thyroid cancer in the family."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-obm-tshq",
+      "stem": "A 10-year-old boy is above the IAP obesity line. His height is on the 90th centile and his growth is steady. TSH is 7.2 mIU/L with a normal free T4. What is the right step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start thyroxine and review weight in 3 months"
+        },
+        {
+          "key": "B",
+          "text": "No thyroxine. Start family lifestyle care, and repeat the test later"
+        },
+        {
+          "key": "C",
+          "text": "MRI of the pituitary"
+        },
+        {
+          "key": "D",
+          "text": "Morning cortisol and a dexamethasone test"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A high TSH suggests a cause you can fix",
+          "C": "A hormone result is abnormal",
+          "D": "Cushing syndrome causes obesity"
+        },
+        "whyRight": "Height separates the two groups. Hormone disease makes a child heavy and short.",
+        "memoryCues": [
+          "Tall and heavy: food and genes. Short and heavy: hormones."
+        ],
+        "allOptions": {
+          "A": "He is tall and free T4 is normal. The TSH is raised by the fat",
+          "B": "A mild rise with normal free T4 is an effect of obesity",
+          "C": "A pituitary fault gives low free T4 with a low or normal TSH, and poor growth",
+          "D": "It stops growth. A tall child does not have it"
+        },
+        "references": [
+          {
+            "source": "IAP revised guidelines on evaluation, prevention and management of childhood obesity (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "thyroid",
+        "evaluation"
+      ],
+      "teaches": [
+        "b-obm-tall",
+        "b-obm-tsh"
+      ]
+    },
+    {
+      "id": "q-obm-pwsq",
+      "stem": "A 4-year-old girl was floppy and tube-fed as a newborn. Now she eats without stopping and hides food. She is short, with small hands and feet. Which test makes the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum leptin"
+        },
+        {
+          "key": "B",
+          "text": "Free T4 and TSH"
+        },
+        {
+          "key": "C",
+          "text": "Standard karyotype"
+        },
+        {
+          "key": "D",
+          "text": "Methylation test of 15q11-q13"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Endless hunger suggests a lack of leptin",
+          "B": "She is short and heavy",
+          "C": "It is the usual first genetic test"
+        },
+        "whyRight": "The father's copy of this region is missing or silent. Methylation shows that, whatever the mechanism.",
+        "memoryCues": [
+          "Floppy first, hungry later."
+        ],
+        "allOptions": {
+          "A": "Leptin defects do not make a floppy newborn who feeds poorly",
+          "B": "Low thyroid does not make a child hunt for food",
+          "C": "It misses most cases, which are small deletions or two maternal copies",
+          "D": "It picks up almost all cases of Prader-Willi syndrome"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: childhood obesity"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "syndromes"
+      ],
+      "teaches": [
+        "b-obm-cause",
+        "b-obm-tall"
+      ]
+    },
+    {
+      "id": "q-obm-dmq",
+      "stem": "An 11-year-old boy with obesity has no symptoms. His fasting glucose is 128 mg/dL and his urine has no ketones. What do you do next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tell the family he has diabetes and start insulin"
+        },
+        {
+          "key": "B",
+          "text": "Call it prediabetes and see him in a year"
+        },
+        {
+          "key": "C",
+          "text": "Repeat it, or do an oral glucose tolerance test, within days"
+        },
+        {
+          "key": "D",
+          "text": "Send a fasting insulin level"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "128 is over the line of 126",
+          "B": "It is only just over the line",
+          "D": "It seems to test for insulin resistance"
+        },
+        "whyRight": "Laboratory error and a missed fast are common. If a second test agrees, start metformin with the family plan and look at eyes, kidneys, BP and lipids.",
+        "memoryCues": [
+          "No symptoms: two tests."
+        ],
+        "allOptions": {
+          "A": "With no symptoms one value is not enough, and well children with no ketones rarely need insulin first",
+          "B": "Prediabetes is 100 to 125. This value needs an answer now",
+          "C": "Two abnormal results make the diagnosis in a child without symptoms",
+          "D": "It varies widely between laboratories and changes nothing"
+        },
+        "references": [
+          {
+            "source": "ISPAD 2024: type 2 diabetes in children and adolescents"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diabetes screening"
+      ],
+      "teaches": [
+        "b-obm-tests",
+        "b-obm-t2"
+      ]
+    },
+    {
+      "id": "q-obm-hipq",
+      "stem": "A 13-year-old boy above the class 2 line has had left knee pain for 3 weeks and a limp. The knee is normal. The left hip turns outwards when flexed. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop weight-bearing, film both hips including a frog-leg view, and call the surgeon today"
+        },
+        {
+          "key": "B",
+          "text": "Knee MRI next week"
+        },
+        {
+          "key": "C",
+          "text": "Ibuprofen, rest from games and review in 2 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Start swimming to lose weight, then review"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The pain is in the knee",
+          "C": "Most teenage knee pain is strain",
+          "D": "Weight is the cause in the long run"
+        },
+        "whyRight": "Growth-plate shear under heavy load lets the femoral neck slip. Early pinning of a small slip gives the best hip.",
+        "memoryCues": [
+          "Sore knee, normal knee: examine the hip."
+        ],
+        "allOptions": {
+          "A": "The slip can become complete with one step, and the hip head can die",
+          "B": "The knee is normal. Delay risks a full slip",
+          "C": "Turning out on flexion is a sign of a slip, not a strain",
+          "D": "It leaves an unstable hip in use. Exercise plans start after the hip is fixed"
+        },
+        "references": [
+          {
+            "source": "IAP revised guidelines on evaluation, prevention and management of childhood obesity (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SCFE"
+      ],
+      "teaches": [
+        "b-obm-comp",
+        "b-obm-knee"
+      ]
+    },
+    {
+      "id": "q-obm-drugq",
+      "stem": "A 15-year-old girl with class 3 obesity and sleep apnoea has followed a full team plan for 7 months with no fall in BMI. Her aunt had medullary thyroid cancer from MEN2. Which medicine plan is safest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Semaglutide 0.25 mg weekly, rising to 2.4 mg"
+        },
+        {
+          "key": "B",
+          "text": "Liraglutide 0.6 mg daily, rising to 3 mg"
+        },
+        {
+          "key": "C",
+          "text": "Orlistat 120 mg with meals and a bedtime multivitamin, and assessment for surgery"
+        },
+        {
+          "key": "D",
+          "text": "Nothing but diet until she is 18"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It has the largest effect in teenagers",
+          "B": "It is a different drug with a shorter action",
+          "D": "Medicines feel risky at 15"
+        },
+        "whyRight": "The drug must fit the girl. GLP-1 medicines caused thyroid C-cell tumours in rodents, so people at genetic risk avoid them.",
+        "memoryCues": [
+          "MEN2 in the family: no GLP-1."
+        ],
+        "allOptions": {
+          "A": "Family MEN2 is a contraindication",
+          "B": "It belongs to the same class, with the same warning",
+          "C": "It is licensed abroad from 12 years and avoids the thyroid risk. Class 3 with a complication also meets the line for surgery",
+          "D": "She has severe disease with a complication, and 7 months of good care have failed"
+        },
+        "references": [
+          {
+            "source": "IAP revised guidelines on evaluation, prevention and management of childhood obesity (2023)"
+          },
+          {
+            "source": "WHO guidelines on the integrated management of obesity in adolescents (2026)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "pharmacotherapy"
+      ],
+      "teaches": [
+        "b-obm-drugs",
+        "b-obm-steps"
+      ]
+    },
+    {
+      "id": "q-obm-goalq",
+      "stem": "A 7-year-old girl is just above the IAP obesity line. She is well, tall, and all tests are normal. The parents want her \"10 kg lighter by Diwali\". What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 1,000 kcal diet for 3 months"
+        },
+        {
+          "key": "B",
+          "text": "Hold her weight steady with family changes, and let height bring the BMI down"
+        },
+        {
+          "key": "C",
+          "text": "Orlistat 60 mg with meals"
+        },
+        {
+          "key": "D",
+          "text": "Wait, as she will outgrow it"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fast loss pleases everyone",
+          "C": "A small dose sounds safe",
+          "D": "Some plump babies do slim down"
+        },
+        "whyRight": "She will grow 5 to 6 cm a year. If weight stays level for a year or two, she can move below the line with no loss at all.",
+        "memoryCues": [
+          "Let the height do the work."
+        ],
+        "allOptions": {
+          "A": "It risks poor growth, gallstones and a troubled relation with food",
+          "B": "In a growing child a steady weight is progress",
+          "C": "No weight-loss medicine is advised under 10 years, nor by IAP under 12",
+          "D": "Obesity at 7 often lasts into adult life, and it is easiest to turn now"
+        },
+        "references": [
+          {
+            "source": "IAP revised guidelines on evaluation, prevention and management of childhood obesity (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "lifestyle"
+      ],
+      "teaches": [
+        "b-obm-goal",
+        "b-obm-life"
+      ]
+    },
+    {
+      "id": "q-obm-prevq",
+      "stem": "A mother brings her 8-month-old, born small at term and now gaining very fast. She gives formula by bottle with sugar added, and packet juice, \"to make up\". What is the best advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Go on until he reaches the 50th centile"
+        },
+        {
+          "key": "B",
+          "text": "Dilute the formula to cut the calories"
+        },
+        {
+          "key": "C",
+          "text": "Start orlistat syrup"
+        },
+        {
+          "key": "D",
+          "text": "Stop sugar, juice and the bottle. Give breast milk if she can, home food, and feed to his hunger"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Catch-up sounds healthy",
+          "B": "It lowers energy quickly",
+          "C": "A medicine feels like action"
+        },
+        "whyRight": "Added sugar has no place before 2 years. Responsive feeding lets a baby stop when he is full.",
+        "memoryCues": [
+          "No sugar before two."
+        ],
+        "allOptions": {
+          "A": "Fast fat gain after a small birth raises the risk of obesity and diabetes",
+          "B": "It is unsafe: he loses protein and salt as well, and may fit from low sodium",
+          "C": "No weight-loss medicine has a place at this age",
+          "D": "It removes empty calories and lets his own appetite guide him"
+        },
+        "references": [
+          {
+            "source": "IAP revised guidelines on evaluation, prevention and management of childhood obesity (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "prevention"
+      ],
+      "teaches": [
+        "b-obm-early",
+        "b-obm-5210"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-obm-1",
+      "front": "IAP lines for overweight and obesity from 5 to 18 years?",
+      "back": "BMI lines that meet adult 23 and 27 on the IAP 2015 chart.",
+      "sourceBlockId": "b-obm-cut",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obm-2",
+      "front": "Obesity under 5 years?",
+      "back": "WHO weight for length or height of +3 SD or more.",
+      "sourceBlockId": "b-obm-cut",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obm-5",
+      "front": "One sign that separates simple obesity from hormone disease?",
+      "back": "Height: tall in simple obesity, short in hormone disease.",
+      "sourceBlockId": "b-obm-tall",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obm-6",
+      "front": "Floppy newborn, then endless hunger after 2 years?",
+      "back": "Prader-Willi syndrome: methylation test of 15q11-q13.",
+      "sourceBlockId": "b-obm-cause",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obm-7",
+      "front": "Mildly raised TSH, normal free T4, tall heavy child?",
+      "back": "An effect of the weight. No thyroxine.",
+      "sourceBlockId": "b-obm-tsh",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obm-8",
+      "front": "Who needs a full screen for complications?",
+      "back": "Every obese child from 10 years; younger if there is family history or a large waist.",
+      "sourceBlockId": "b-obm-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obm-9",
+      "front": "Heavy teenager with knee pain and a limp?",
+      "back": "Slipped upper femoral epiphysis: no weight-bearing, frog-leg films, surgeon today.",
+      "sourceBlockId": "b-obm-comp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obm-10",
+      "front": "Goal in most growing obese children?",
+      "back": "Hold the weight steady while height catches up.",
+      "sourceBlockId": "b-obm-goal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obm-11",
+      "front": "Semaglutide in a teenager: start and maximum?",
+      "back": "0.25 mg a week, up every 4 weeks to 2.4 mg a week.",
+      "sourceBlockId": "b-obm-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obm-12",
+      "front": "Family history that rules out a GLP-1 medicine?",
+      "back": "Medullary thyroid cancer or MEN2.",
+      "sourceBlockId": "b-obm-glp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obm-13",
+      "front": "Metformin in type 2 diabetes from 10 years: maximum?",
+      "back": "2,000 mg a day.",
+      "sourceBlockId": "b-obm-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obm-14",
+      "front": "Who can be offered surgery?",
+      "back": "Over 12 years: class 3, or class 2 with a serious complication, after 6 months of full care fail.",
+      "sourceBlockId": "b-obm-surg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-obm-15",
+      "front": "What is 5-2-1-0?",
+      "back": "5 fruit and vegetables, under 2 hours of screen, 1 hour of play, 0 sweet drinks.",
+      "sourceBlockId": "b-obm-5210",
+      "kind": "manual"
+    }
+  ]
+}

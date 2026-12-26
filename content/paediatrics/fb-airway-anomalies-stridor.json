@@ -1,0 +1,1556 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "fb-airway-anomalies-stridor",
+    "title": "Choking, inhaled foreign body and the baby with long-standing stridor",
+    "chapter": 435,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "Foreign body aspiration",
+      "Inhaled peanut",
+      "Choking child",
+      "Back blows",
+      "Heimlich manoeuvre",
+      "Noisy breathing baby",
+      "Laryngomalacia",
+      "Tracheomalacia",
+      "Subglottic haemangioma",
+      "Vascular ring",
+      "Laryngeal papilloma",
+      "Kerosene aspiration"
+    ],
+    "alsoCovers": [
+      434,
+      436,
+      437,
+      438,
+      446,
+      447
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "AHA and AAP: paediatric basic life support (2025)",
+      "IAP Standard Treatment Guidelines 2022: management of cough",
+      "IAP Standard Treatment Guidelines 2022: CPR and BLS in office practice",
+      "ERS statement on tracheomalacia and bronchomalacia in children (2019)",
+      "Myer-Cotton grading of subglottic stenosis"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30"
+  },
+  "warmup": [
+    "q-fbs-choke",
+    "q-fbs-film"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-fbs-fb",
+      "level": 1,
+      "text": "Something went down the wrong way",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-fbs-who",
+      "content": [
+        {
+          "text": "Think "
+        },
+        {
+          "text": "toddler, nut, right main bronchus",
+          "bold": true
+        },
+        {
+          "text": ". Most inhaled objects lodge in children of 1 to 3 years, who have no molars to grind food, run while eating and explore by mouth. In a series of 269 objects removed at one Indian centre, 64% were peanuts, and half sat in the right main bronchus. School children inhale pen caps and whistles."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fbs-phases",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-1",
+          "text": [
+            {
+              "text": "Choking",
+              "bold": true
+            },
+            {
+              "text": ": sudden cough, gagging, blue colour, sometimes stridor. It lasts seconds to minutes."
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "text": [
+            {
+              "text": "Silence",
+              "bold": true
+            },
+            {
+              "text": ": the object lodges, the cough reflex tires, and all seem relieved. It lasts hours to weeks."
+            }
+          ]
+        },
+        {
+          "id": "i-3",
+          "text": [
+            {
+              "text": "Complications",
+              "bold": true
+            },
+            {
+              "text": ": fever, wheeze, haemoptysis, pneumonia in the same place, collapse, bronchiectasis. The choking is forgotten unless you ask."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-fbs-chokealgo",
+      "title": "The child is choking now",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Can he cough, cry or speak?",
+          "branches": [
+            {
+              "label": "Yes, good cough",
+              "outcome": "Let him cough. Stay beside him. No blows, no fingers in the mouth. Go to hospital"
+            },
+            {
+              "label": "No sound, weak cough, turning blue",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Call for help. Is he awake?",
+          "branches": [
+            {
+              "label": "Awake, under 1 year",
+              "outcome": "Face down on your forearm, head low: 5 back blows, then face up: 5 chest thrusts with the heel of one hand. Repeat until it is out or he goes limp"
+            },
+            {
+              "label": "Awake, 1 year or over",
+              "outcome": "5 back blows, then 5 abdominal thrusts. Repeat until it is out or he goes limp"
+            },
+            {
+              "label": "Limp",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Start CPR with compressions, 30:2 alone or 15:2 with two rescuers. Open the mouth before each set of breaths. Can you see the object?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Take it out, then go on as the breathing and pulse require"
+            },
+            {
+              "label": "No",
+              "outcome": "Do not sweep blindly. Go on with CPR until a skilled hand with a laryngoscope and Magill forceps arrives"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fbs-sweep",
+      "title": "Where people go wrong: the finger in the mouth",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "blind finger sweep",
+          "bold": true
+        },
+        {
+          "text": " pushes the object deeper. Do not hold a baby upside down by the feet, and give "
+        },
+        {
+          "text": "no abdominal thrusts under 1 year",
+          "bold": true
+        },
+        {
+          "text": ", since they can tear the liver. After abdominal thrusts an older child needs a check for belly injury."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fbs-exam",
+      "content": [
+        {
+          "text": "The classic triad of cough, wheeze on one side and less air entry on one side is often incomplete",
+          "bold": true
+        },
+        {
+          "text": ", and a normal examination does not exclude an object. Ask by name: \"Was he eating peanuts, chana or supari? Did he choke even once?\" Suspect it when wheeze begins in one minute in a well child, when \"asthma\" does not answer to salbutamol, or when pneumonia returns to the same lobe."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fbs-choke",
+      "questionId": "q-fbs-choke"
+    },
+    {
+      "type": "table",
+      "id": "b-fbs-films",
+      "caption": "What the film shows",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-nor",
+          "cells": [
+            [
+              {
+                "text": "Normal",
+                "bold": true
+              }
+            ],
+            "In about 1 in 6 to 2 in 5 children with a proven object. Most food is not seen on a film"
+          ]
+        },
+        {
+          "id": "r-air",
+          "cells": [
+            [
+              {
+                "text": "One lung too black and large",
+                "bold": true
+              },
+              {
+                "text": ", worse on breathing out"
+              }
+            ],
+            "Ball valve: air enters and cannot leave"
+          ]
+        },
+        {
+          "id": "r-col",
+          "cells": [
+            "One lung or lobe small and white",
+            "Complete block: air is absorbed"
+          ]
+        },
+        {
+          "id": "r-see",
+          "cells": [
+            "The object itself",
+            "About 1 in 10. Coins, pins, batteries"
+          ]
+        },
+        {
+          "id": "r-neck",
+          "cells": [
+            "Neck film",
+            "Object in the larynx or windpipe"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-fbs-suspect",
+      "title": "Suspected object, child breathing",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Severe distress, stridor at rest, or falling oxygen?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Oxygen, keep him upright with a parent, no needles or films that upset him. Theatre now with senior anaesthetist and bronchoscopist"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Good choking story, or one-sided signs, or an abnormal film?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Nil by mouth. Rigid bronchoscopy within hours, by a skilled team. Transfer if you have none"
+            },
+            {
+              "label": "No, only a doubtful story",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "CT of the airway, where quick and without deep sedation, or flexible bronchoscopy",
+          "branches": [
+            {
+              "label": "Object, or still in doubt",
+              "outcome": "Rigid bronchoscopy"
+            },
+            {
+              "label": "Clearly normal and child well",
+              "outcome": "Home with advice. See again in 2 to 3 days"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fbs-scope",
+      "content": [
+        {
+          "text": "Rigid bronchoscopy under general anaesthesia",
+          "bold": true
+        },
+        {
+          "text": " both proves and removes it, and the child is ventilated through the scope. Plan aloud with the anaesthetist before induction. If the object is lost in the windpipe and blocks it, "
+        },
+        {
+          "text": "push it down into one bronchus",
+          "bold": true
+        },
+        {
+          "text": ", ventilate the other lung, and try again. Look again at both sides after removal: a second piece is common. Afterwards expect swelling after a long stay of a nut, and watch for stridor, air leak and infection. Chest physiotherapy or bronchodilators in place of removal may shift the object and kill."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fbs-batt",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "button battery",
+          "bold": true
+        },
+        {
+          "text": " burns tissue within about 2 hours, in the nose, the gullet or the airway. A double ring or halo on the film gives it away. It goes to theatre at once, whatever the hour."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fbs-film",
+      "questionId": "q-fbs-film"
+    },
+    {
+      "type": "heading",
+      "id": "h-fbs-baby",
+      "level": 1,
+      "text": "The baby with noisy breathing",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-fbs-level",
+      "caption": "Listen to the timing: where is the narrowing?",
+      "rowHeaders": true,
+      "columns": [
+        "Sound",
+        "Level",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-insp",
+          "cells": [
+            [
+              {
+                "text": "Stridor breathing in",
+                "bold": true
+              }
+            ],
+            "Larynx, above or at the cords",
+            "Laryngomalacia, cord palsy, web, cyst"
+          ]
+        },
+        {
+          "id": "r-both",
+          "cells": [
+            [
+              {
+                "text": "Stridor in and out",
+                "bold": true
+              }
+            ],
+            "Just below the cords, or a fixed windpipe",
+            "Subglottic stenosis, haemangioma, complete rings"
+          ]
+        },
+        {
+          "id": "r-exp",
+          "cells": [
+            [
+              {
+                "text": "Noise breathing out",
+                "bold": true
+              },
+              {
+                "text": ", barking or brassy cough"
+              }
+            ],
+            "Windpipe in the chest",
+            "Tracheomalacia, vascular ring"
+          ]
+        },
+        {
+          "id": "r-voice",
+          "cells": [
+            [
+              {
+                "text": "Hoarse or weak cry",
+                "bold": true
+              }
+            ],
+            "Cords",
+            "Palsy, web, papilloma"
+          ]
+        },
+        {
+          "id": "r-snore",
+          "cells": [
+            "Snore, blocked nose",
+            "Nose and throat",
+            "Choanal block, large tongue, small jaw, adenoids"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fbs-lm",
+      "content": [
+        {
+          "text": "Laryngomalacia is the commonest cause of stridor in infants.",
+          "bold": true
+        },
+        {
+          "text": " Floppy tissue above the cords is sucked in. It begins in the first weeks, is "
+        },
+        {
+          "text": "worse on the back, when crying or feeding, and better on the tummy when awake",
+          "bold": true
+        },
+        {
+          "text": ". The cry is normal. It peaks at about 6 months and settles by 12 to 24 months. Nine in ten need only reassurance, upright feeds and a check of weight. For sleep the baby still lies on the back."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fbs-red",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Poor weight gain, choking feeds, or apnoea and blue spells"
+        },
+        {
+          "id": "i-b",
+          "text": "Chest indrawing at rest, or low oxygen"
+        },
+        {
+          "id": "i-c",
+          "text": "Stridor on breathing out, or a hoarse, weak or absent cry"
+        },
+        {
+          "id": "i-d",
+          "text": "Previous intubation, chest or heart surgery"
+        },
+        {
+          "id": "i-e",
+          "text": "Onset at birth, or worsening after 6 months"
+        },
+        {
+          "id": "i-f",
+          "text": [
+            {
+              "text": "A skin haemangioma, above all over the "
+            },
+            {
+              "text": "beard area",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-g",
+          "text": "\"Croup\" before 6 months, or again and again"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fbs-lmsev",
+      "content": [
+        {
+          "text": "Severe laryngomalacia (about 5 to 20% of those referred) is treated by "
+        },
+        {
+          "text": "supraglottoplasty",
+          "bold": true
+        },
+        {
+          "text": ": the short folds are divided and the loose tissue trimmed through the mouth. Acid suppression is often added, but the proof is weak: use it for real reflux, not for the noise. Children with a syndrome or a neurological disorder do less well, and some need a tracheostomy."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fbs-lmq",
+      "questionId": "q-fbs-lmq"
+    },
+    {
+      "type": "table",
+      "id": "b-fbs-anom",
+      "caption": "Other narrow airways",
+      "rowHeaders": true,
+      "columns": [
+        "Condition",
+        "Clue",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-cord",
+          "cells": [
+            [
+              {
+                "text": "Vocal cord palsy",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "One side: weak cry, choking on feeds, often after heart or oesophageal surgery. Both sides: loud stridor, "
+              },
+              {
+                "text": "near-normal cry",
+                "bold": true
+              }
+            ],
+            "MRI of brain and brainstem if both sides. Many recover. Both sides may need a tracheostomy"
+          ]
+        },
+        {
+          "id": "r-web",
+          "cells": [
+            "Laryngeal web, atresia",
+            [
+              {
+                "text": "Weak cry from birth. Web in front of the cords: test for "
+              },
+              {
+                "text": "22q11 deletion",
+                "bold": true
+              }
+            ],
+            "Division, or tracheostomy at birth for atresia"
+          ]
+        },
+        {
+          "id": "r-haem",
+          "cells": [
+            [
+              {
+                "text": "Subglottic haemangioma",
+                "bold": true
+              }
+            ],
+            "Well at birth, \"croup\" at 1 to 3 months that returns when steroid stops. Skin mark in half",
+            [
+              {
+                "text": "Propranolol",
+                "bold": true
+              },
+              {
+                "text": " 1 mg/kg/day, raised to 2 to 3 mg/kg/day in 2 doses, given with feeds. Watch heart rate, pressure and glucose"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cleft",
+          "cells": [
+            "Laryngeal cleft",
+            "Coughs and chokes on thin feeds",
+            "Endoscopy with a probe. Thickened feeds, then repair"
+          ]
+        },
+        {
+          "id": "r-ring",
+          "cells": [
+            [
+              {
+                "text": "Vascular ring",
+                "bold": true
+              }
+            ],
+            "Barking cough, noise breathing out, neck held back, trouble with solids",
+            "CT angiogram. Divide the ring"
+          ]
+        },
+        {
+          "id": "r-rings",
+          "cells": [
+            "Complete tracheal rings",
+            "Washing-machine noise, fixed. Often with a pulmonary artery sling",
+            "Specialist centre: slide tracheoplasty. A tube may cause sudden block"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fbs-sgs",
+      "content": [
+        {
+          "text": "Subglottic stenosis.",
+          "bold": true
+        },
+        {
+          "text": " The cricoid is the only complete ring, so swelling there has nowhere to go. A few are born with it. Most follow "
+        },
+        {
+          "text": "intubation",
+          "bold": true
+        },
+        {
+          "text": " with a tube that was too big, too long in place or moving. Suspect it in a preterm graduate who fails extubation or has \"croup\" with each cold. Prevent it: the right tube, a leak below 20 to 25 cmH2O, good fixing and early extubation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fbs-cotton",
+      "caption": "Myer-Cotton grade",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "Block of the lumen",
+        "Usual plan"
+      ],
+      "rows": [
+        {
+          "id": "r-1",
+          "cells": [
+            [
+              {
+                "text": "I",
+                "bold": true
+              }
+            ],
+            "Up to 50%",
+            "Watch, treat reflux and colds"
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            [
+              {
+                "text": "II",
+                "bold": true
+              }
+            ],
+            "51 to 70%",
+            "Endoscopic balloon or cuts with steroid"
+          ]
+        },
+        {
+          "id": "r-3",
+          "cells": [
+            [
+              {
+                "text": "III",
+                "bold": true
+              }
+            ],
+            "71 to 99%",
+            "Endoscopic try, then rib graft reconstruction or resection. Often a tracheostomy first"
+          ]
+        },
+        {
+          "id": "r-4",
+          "cells": [
+            [
+              {
+                "text": "IV",
+                "bold": true
+              }
+            ],
+            "No lumen",
+            "Tracheostomy, then resection or reconstruction"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fbs-tm",
+      "content": [
+        {
+          "text": "Tracheomalacia and bronchomalacia",
+          "bold": true
+        },
+        {
+          "text": ": the wall collapses on breathing out, more than half the lumen at bronchoscopy with the child breathing. It is common after "
+        },
+        {
+          "text": "oesophageal atresia",
+          "bold": true
+        },
+        {
+          "text": " repair, with vascular rings, and after long ventilation. The child has a brassy cough, \"wheeze\" that salbutamol does not help or makes worse, and wet coughs that linger. Most outgrow it by 2 to 3 years. Help with clearing mucus and early antibiotics for a wet cough. Death spells need CPAP, aortopexy or tracheopexy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fbs-haemq",
+      "questionId": "q-fbs-haemq"
+    },
+    {
+      "type": "text",
+      "id": "b-fbs-tumour",
+      "content": [
+        {
+          "text": "Growths.",
+          "bold": true
+        },
+        {
+          "text": " Recurrent respiratory papillomatosis comes from "
+        },
+        {
+          "text": "HPV 6 and 11",
+          "bold": true
+        },
+        {
+          "text": ", usually passed on at birth, and shows as a hoarse voice at 2 to 5 years, then stridor. Remove the growths and spare the cords. They return, so many operations follow. Avoid a tracheostomy if you can, since it may seed the lower airway. Bevacizumab helps severe disease, and HPV vaccine prevents it. Vocal nodules from shouting are far commoner and need voice therapy. Bronchial tumours are rare: a carcinoid shows as haemoptysis or as pneumonia that returns to one lobe."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-fbs-asp",
+      "level": 1,
+      "text": "Food, fluid and kerosene in the lungs",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-fbs-acute",
+      "caption": "Acute aspiration",
+      "rowHeaders": true,
+      "columns": [
+        "What went in",
+        "What happens",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-acid",
+          "cells": [
+            [
+              {
+                "text": "Stomach contents",
+                "bold": true
+              }
+            ],
+            "Cough, wheeze and low oxygen within hours. Chemical injury first, infection perhaps after 1 to 3 days",
+            [
+              {
+                "text": "Suction, oxygen, CPAP or ventilation. No steroid. "
+              },
+              {
+                "text": "No antibiotic at once",
+                "bold": true
+              },
+              {
+                "text": " in a well child with a clear event"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oil",
+          "cells": [
+            [
+              {
+                "text": "Kerosene",
+                "bold": true
+              },
+              {
+                "text": ", thinner"
+              }
+            ],
+            "Cough and choking soon, fever, patches by 6 to 12 hours. Drowsiness from low oxygen",
+            [
+              {
+                "text": "No vomiting, no stomach wash, no charcoal.",
+                "bold": true
+              },
+              {
+                "text": " Remove soaked clothes. Oxygen. No routine steroid or antibiotic. Watch at least 6 hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            [
+              {
+                "text": "Infected",
+                "bold": true
+              },
+              {
+                "text": ": fever, new patch, foul sputum after a delay"
+              }
+            ],
+            "Mouth germs with anaerobes",
+            "Ampicillin-sulbactam IV, or co-amoxiclav by mouth"
+          ]
+        },
+        {
+          "id": "r-pow",
+          "cells": [
+            "Talc",
+            "Severe airway swelling, sometimes hours later",
+            "Admit. Never use powder on a baby"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fbs-abx",
+      "caption": "Doses for this section",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Limit"
+      ],
+      "rows": [
+        {
+          "id": "r-amp",
+          "cells": [
+            "Ampicillin-sulbactam IV",
+            "150 mg/kg/day of ampicillin, in 3 doses",
+            "2 g ampicillin with 1 g sulbactam a dose"
+          ]
+        },
+        {
+          "id": "r-gly",
+          "cells": [
+            "Glycopyrrolate by mouth, for drooling",
+            "Start 0.02 mg/kg three times a day, raise every 5 to 7 days",
+            "0.1 mg/kg a dose, and 1.5 to 3 mg a dose by weight"
+          ]
+        },
+        {
+          "id": "r-pro",
+          "cells": [
+            "Propranolol by mouth",
+            "1 mg/kg/day, up to 3 mg/kg/day in 2 doses",
+            "Hold it if the baby is not feeding or is wheezing"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fbs-kero",
+      "questionId": "q-fbs-kero"
+    },
+    {
+      "type": "text",
+      "id": "b-fbs-chronic",
+      "content": [
+        {
+          "text": "Aspiration again and again",
+          "bold": true
+        },
+        {
+          "text": " hides behind \"recurrent pneumonia\" or \"difficult asthma\". Three routes: swallowing goes wrong (cerebral palsy, cleft, laryngeal cleft), reflux comes up, or there is an abnormal path ("
+        },
+        {
+          "text": "H-type fistula",
+          "bold": true
+        },
+        {
+          "text": ", which coughs with every drink). It is often "
+        },
+        {
+          "text": "silent",
+          "bold": true
+        },
+        {
+          "text": ", with no cough, above all in children with a brain disorder. Clues are a wet voice after feeds, long meals, and patches in the upper lobes of a baby and lower lobes of an older child."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fbs-chronplan",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-see",
+          "text": [
+            {
+              "text": "Watch a feed yourself.",
+              "bold": true
+            },
+            {
+              "text": " Then a video swallow study, or endoscopy of the swallow."
+            }
+          ]
+        },
+        {
+          "id": "i-tof",
+          "text": "H-type fistula: contrast by a tube pulled up the gullet, with bronchoscopy. A normal swallow film does not exclude it."
+        },
+        {
+          "id": "i-feed",
+          "text": "Upright, slow, thickened feeds. A speech and feeding therapist. No thickener in a preterm baby without specialist advice."
+        },
+        {
+          "id": "i-tube",
+          "text": "Nasogastric tube for weeks, gastrostomy for longer. With severe reflux, add fundoplication or feed into the jejunum."
+        },
+        {
+          "id": "i-spit",
+          "text": "Drooling: position, glycopyrrolate, botulinum toxin to the glands, and surgery last."
+        },
+        {
+          "id": "i-teeth",
+          "text": "Clean teeth twice a day. A dirty mouth makes each aspiration worse."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-fbs-lobe",
+      "title": "Third pneumonia, same place",
+      "presentation": "A 4-year-old has her third right lower lobe pneumonia in 8 months. She is well between, with a cough that never quite goes. Tuberculosis tests are negative.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What does \"same place\" tell you?",
+          "reveal": "Something local: an inhaled object, a narrowed or squeezed bronchus, a malformation or a node."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "Which question was never asked?",
+          "reveal": "\"Did she ever choke?\" The grandmother recalls a coughing fit with roasted chana nine months ago."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What next?",
+          "reveal": "CT of the chest, then bronchoscopy. A swollen piece of chana comes out, set in red tissue."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "And after that?",
+          "reveal": "Two weeks of antibiotic by culture, airway clearance, and a film at 6 to 8 weeks. If the wet cough stays, look for bronchiectasis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fbs-aspq",
+      "questionId": "q-fbs-aspq"
+    },
+    {
+      "type": "heading",
+      "id": "h-fbs-prev",
+      "level": 1,
+      "text": "Prevent the next one",
+      "minutes": 3
+    },
+    {
+      "type": "list",
+      "id": "b-fbs-home",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-nut",
+          "text": [
+            {
+              "text": "No whole nuts, chana, popcorn, hard sweets or supari before 5 years.",
+              "bold": true
+            },
+            {
+              "text": " Give nut powder or paste instead."
+            }
+          ]
+        },
+        {
+          "id": "i-cut",
+          "text": "Cut grapes lengthwise into four. Cook carrots until soft. Take out seeds of sitaphal, tamarind and ber."
+        },
+        {
+          "id": "i-sit",
+          "text": "Eat sitting down, not while running, laughing or crying. Never force food into a crying child."
+        },
+        {
+          "id": "i-toy",
+          "text": "No toy part that fits through a toilet-roll tube. Tape battery covers. No beads, no safety pins on bangles."
+        },
+        {
+          "id": "i-oil",
+          "text": "No oil drops in the nose, no force-feeding of ghee, no kerosene in drink bottles."
+        },
+        {
+          "id": "i-learn",
+          "text": "Learn back blows and thrusts."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-fbs-india",
+      "content": [
+        {
+          "text": "Indian series put "
+        },
+        {
+          "text": "peanuts first",
+          "bold": true
+        },
+        {
+          "text": ", then other nuts and seeds, among them custard apple seed, betel nut and tamarind seed, along with whistles and pen nibs. Many children arrive days late, treated for asthma or pneumonia. IAP's advice is to draw out the sudden start of a toddler's cough with direct questions, for it settles the diagnosis. Few district hospitals have a rigid bronchoscope, so know your nearest centre, call before you send, and send an attendant who can manage an airway. Ambulance: 108 or 112."
+        }
+      ],
+      "sources": [
+        "IAP Standard Treatment Guidelines 2022: management of cough",
+        "IAP Standard Treatment Guidelines 2022: CPR and BLS in office practice"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-fbs-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Good cough: let him cough. Silent: back blows, with chest thrusts under 1 year and abdominal thrusts from 1 year. Limp: CPR."
+        },
+        {
+          "id": "p-b",
+          "text": "A choking story is enough for bronchoscopy. A normal film excludes nothing."
+        },
+        {
+          "id": "p-c",
+          "text": "Noise in: larynx. In and out: below the cords. Out: windpipe in the chest."
+        },
+        {
+          "id": "p-d",
+          "text": "Laryngomalacia in a thriving baby needs time. Poor weight, apnoea, odd cry or noise both ways needs a scope."
+        },
+        {
+          "id": "p-e",
+          "text": "\"Croup\" under 6 months or again and again: look for haemangioma or stenosis."
+        },
+        {
+          "id": "p-f",
+          "text": "Kerosene: no wash, no vomiting. Watch the lungs."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-fbs-choke",
+      "stem": "A 9-month-old is choking on a piece of coconut. She is awake, makes no sound and is turning blue. By the 2025 guideline, what do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 back blows, then 5 abdominal thrusts"
+        },
+        {
+          "key": "B",
+          "text": "5 back blows, then 5 chest thrusts with the heel of one hand, and repeat"
+        },
+        {
+          "key": "C",
+          "text": "Sweep the mouth with a finger"
+        },
+        {
+          "key": "D",
+          "text": "Let her cough"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "That is the sequence for a child of 1 year or over",
+          "C": "It is quick, and the object must be close",
+          "D": "That is right when a child has a strong cough"
+        },
+        "whyRight": "A silent, blue, awake infant has a complete block. Back blows and chest thrusts raise the pressure behind the object.",
+        "memoryCues": [
+          "Infant: back and chest. Child: back and belly."
+        ],
+        "allOptions": {
+          "A": "Under 1 year abdominal thrusts can injure the liver",
+          "B": "The infant sequence, using the 2025 hand position",
+          "C": "Unseen, it goes deeper",
+          "D": "She makes no sound, so no air is moving"
+        },
+        "references": [
+          {
+            "source": "AHA and AAP: paediatric basic life support (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "choking",
+        "BLS"
+      ],
+      "teaches": [
+        "b-fbs-chokealgo",
+        "b-fbs-sweep"
+      ]
+    },
+    {
+      "id": "q-fbs-film",
+      "stem": "A 2-year-old choked on groundnuts at a wedding yesterday and coughed for 10 minutes. He is now playing. Air entry is slightly less on the right. The chest film is normal. What is the plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure, since the film is normal"
+        },
+        {
+          "key": "B",
+          "text": "Salbutamol and steroid for a week"
+        },
+        {
+          "key": "C",
+          "text": "Physiotherapy to help him cough it out"
+        },
+        {
+          "key": "D",
+          "text": "Keep him nil by mouth and arrange rigid bronchoscopy"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A normal film feels like proof",
+          "B": "Unequal air entry can be asthma",
+          "C": "It seems a gentle first step"
+        },
+        "whyRight": "He is in the silent phase. The history decides, not the film. Delay brings swelling, pneumonia and bronchiectasis.",
+        "memoryCues": [
+          "Choked plus one-sided equals bronchoscopy."
+        ],
+        "allOptions": {
+          "A": "Nuts do not show, and the film is normal in many proven cases",
+          "B": "Asthma does not begin with choking on a nut",
+          "C": "A loose nut can block the windpipe",
+          "D": "A clear choking story with a one-sided sign is enough"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: management of cough"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "foreign body",
+        "bronchoscopy"
+      ],
+      "teaches": [
+        "b-fbs-films",
+        "b-fbs-suspect"
+      ]
+    },
+    {
+      "id": "q-fbs-lmq",
+      "stem": "A 6-week-old has had noisy breathing in since 2 weeks of age, louder when she lies on her back or cries. The cry is clear. She feeds well and is gaining 30 g a day. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Explain, check weight and feeds regularly, and list the warning signs for the parents"
+        },
+        {
+          "key": "B",
+          "text": "Dexamethasone for croup"
+        },
+        {
+          "key": "C",
+          "text": "Supraglottoplasty"
+        },
+        {
+          "key": "D",
+          "text": "CT of the neck and chest"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Stridor is often croup",
+          "C": "It treats the cause",
+          "D": "A scan looks thorough"
+        },
+        "whyRight": "Stridor on breathing in, changing with position, with a clear cry and good growth, is laryngomalacia. If any part does not fit, look with an endoscope.",
+        "memoryCues": [
+          "Thriving and better on her tummy: wait."
+        ],
+        "allOptions": {
+          "A": "Typical mild laryngomalacia in a thriving baby",
+          "B": "Croup is rare at this age, and follows a cold",
+          "C": "It is for poor growth, apnoea or severe effort",
+          "D": "It adds radiation, and misses a moving problem"
+        },
+        "references": [
+          {
+            "source": "Nelson Textbook of Pediatrics 22e, Congenital anomalies of the larynx, trachea and bronchi"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "laryngomalacia"
+      ],
+      "teaches": [
+        "b-fbs-lm",
+        "b-fbs-red"
+      ]
+    },
+    {
+      "id": "q-fbs-haemq",
+      "stem": "A 10-week-old, well at birth, has had \"croup\" three times. Each time stridor, in and out, improves on dexamethasone and returns a few days later. She has a red raised patch on the chin. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A longer course of oral steroid at home"
+        },
+        {
+          "key": "B",
+          "text": "Tracheostomy"
+        },
+        {
+          "key": "C",
+          "text": "Admit, confirm by airway endoscopy, and start propranolol with monitoring"
+        },
+        {
+          "key": "D",
+          "text": "Reassure as laryngomalacia"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Steroid has worked each time",
+          "B": "The airway is at risk",
+          "D": "It is the commonest cause at this age"
+        },
+        "whyRight": "Haemangiomas grow in the first months. \"Croup\" under 6 months that comes back is a structural problem until proved otherwise.",
+        "memoryCues": [
+          "Beard mark plus stridor: look below the cords."
+        ],
+        "allOptions": {
+          "A": "It shrinks the lesion for a while, with harm, and delays the diagnosis",
+          "B": "Most now avoid it with medicine",
+          "C": "Beard-area haemangioma with stridor in and out points below the cords",
+          "D": "That gives noise on breathing in alone, and does not answer to steroid"
+        },
+        "references": [
+          {
+            "source": "Nelson Textbook of Pediatrics 22e, Congenital anomalies of the larynx, trachea and bronchi"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "subglottic haemangioma"
+      ],
+      "teaches": [
+        "b-fbs-anom",
+        "b-fbs-red"
+      ]
+    },
+    {
+      "id": "q-fbs-kero",
+      "stem": "A 20-month-old drank a mouthful of kerosene from a soft-drink bottle an hour ago. He coughed at once. He is alert, with a rate of 38 and SpO2 of 97%. The family wants his stomach washed. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stomach wash with a tube"
+        },
+        {
+          "key": "B",
+          "text": "Remove his clothes, wash the skin, give oxygen if needed and observe for at least 6 hours"
+        },
+        {
+          "key": "C",
+          "text": "Induce vomiting with salt water"
+        },
+        {
+          "key": "D",
+          "text": "Prednisolone and an antibiotic to prevent pneumonia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Washing out poison is an old habit",
+          "C": "It empties the stomach",
+          "D": "Pneumonitis is likely"
+        },
+        "whyRight": "Kerosene is thin and spreads over the airways. It harms little from the stomach. Leave it there and watch the breathing.",
+        "memoryCues": [
+          "Kerosene: do not bring it back up."
+        ],
+        "allOptions": {
+          "A": "It raises the risk of kerosene reaching the lungs",
+          "B": "The danger is in the lungs, and it shows within hours",
+          "C": "He may aspirate again, and salt can cause fatal high sodium",
+          "D": "Neither prevents it"
+        },
+        "references": [
+          {
+            "source": "Nelson Textbook of Pediatrics 22e, Acute aspiration"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "kerosene",
+        "aspiration"
+      ],
+      "teaches": [
+        "b-fbs-acute"
+      ]
+    },
+    {
+      "id": "q-fbs-aspq",
+      "stem": "A 7-year-old with severe cerebral palsy has had four pneumonias this year. Meals take an hour, his voice is wet after drinks, and he never coughs while eating. Which test helps most?",
+      "options": [
+        {
+          "key": "A",
+          "text": "None for swallowing, since he does not cough"
+        },
+        {
+          "key": "B",
+          "text": "A barium film of the stomach"
+        },
+        {
+          "key": "C",
+          "text": "Sweat chloride"
+        },
+        {
+          "key": "D",
+          "text": "A watched feed, then a video swallow study"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "No cough suggests a safe swallow",
+          "B": "Reflux is common in him",
+          "C": "Recurrent pneumonia can be cystic fibrosis"
+        },
+        "whyRight": "Long meals and a wet voice point to an unsafe swallow. The study shows which textures are safe, and if a gastrostomy is needed.",
+        "memoryCues": [
+          "Wet voice, silent lungs, watch the feed."
+        ],
+        "allOptions": {
+          "A": "Aspiration is often silent in brain disorders",
+          "B": "It does not show what happens at the larynx",
+          "C": "His feeding story points elsewhere",
+          "D": "It shows aspiration at each thickness, and guides feeding"
+        },
+        "references": [
+          {
+            "source": "Nelson Textbook of Pediatrics 22e, Chronic recurrent aspiration"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "recurrent aspiration"
+      ],
+      "teaches": [
+        "b-fbs-chronic",
+        "b-fbs-chronplan"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-fbs-1",
+      "front": "Most common inhaled object and site in Indian children?",
+      "back": "A peanut, in the right main bronchus.",
+      "sourceBlockId": "b-fbs-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fbs-2",
+      "front": "The dangerous quiet phase after choking?",
+      "back": "The second, silent phase. The object is lodged and the cough fades.",
+      "sourceBlockId": "b-fbs-phases",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fbs-3",
+      "front": "Choking infant, awake and silent?",
+      "back": "5 back blows, then 5 chest thrusts with the heel of one hand. Repeat.",
+      "sourceBlockId": "b-fbs-chokealgo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fbs-4",
+      "front": "Choking child of 1 year or over, awake and silent?",
+      "back": "5 back blows, then 5 abdominal thrusts. Repeat.",
+      "sourceBlockId": "b-fbs-chokealgo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fbs-5",
+      "front": "Ball-valve effect on the film?",
+      "back": "One lung over-inflated and black, clearer on breathing out.",
+      "sourceBlockId": "b-fbs-films",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fbs-6",
+      "front": "Object stuck in the windpipe during removal?",
+      "back": "Push it into one bronchus, ventilate the other lung, and try again.",
+      "sourceBlockId": "b-fbs-scope",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fbs-7",
+      "front": "Laryngomalacia: natural course?",
+      "back": "Starts in the first weeks, peaks near 6 months, settles by 12 to 24 months.",
+      "sourceBlockId": "b-fbs-lm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fbs-8",
+      "front": "Stridor both in and out?",
+      "back": "A fixed narrowing, often below the cords.",
+      "sourceBlockId": "b-fbs-level",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fbs-9",
+      "front": "Drug for subglottic haemangioma?",
+      "back": "Propranolol 1 mg/kg/day, raised to 2 to 3 mg/kg/day in 2 doses, with feeds.",
+      "sourceBlockId": "b-fbs-anom",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fbs-10",
+      "front": "Cry in palsy of both vocal cords?",
+      "back": "Near normal, with loud stridor.",
+      "sourceBlockId": "b-fbs-anom",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fbs-11",
+      "front": "Myer-Cotton grade III?",
+      "back": "71 to 99% of the lumen blocked.",
+      "sourceBlockId": "b-fbs-cotton",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fbs-12",
+      "front": "Malacia: which drug may worsen the wheeze?",
+      "back": "Salbutamol.",
+      "sourceBlockId": "b-fbs-tm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fbs-13",
+      "front": "Cause of recurrent respiratory papillomatosis?",
+      "back": "HPV 6 and 11.",
+      "sourceBlockId": "b-fbs-tumour",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fbs-14",
+      "front": "Three things not to do after swallowed kerosene?",
+      "back": "Vomiting, stomach wash and charcoal.",
+      "sourceBlockId": "b-fbs-acute",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fbs-15",
+      "front": "Cough with every drink since birth, normal swallow film?",
+      "back": "H-type tracheo-oesophageal fistula. Do a pull-back tube study and bronchoscopy.",
+      "sourceBlockId": "b-fbs-chronic",
+      "kind": "manual"
+    }
+  ]
+}
