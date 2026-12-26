@@ -1,25 +1,10 @@
-.header {
-  position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line);
-}
-.bar { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.header { position: sticky; top: 0; z-index: 5; background: var(--sand); }
+.bar { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 @media (min-width: 600px) { .bar { height: 76px; } }
 .nav { display: flex; align-items: center; gap: 4px; }
-@media (min-width: 720px) { .nav { gap: 20px; } }
-@media (min-width: 1024px) { .nav { gap: 32px; } }
-.link, .current, .signIn {
-  display: none; height: 44px; align-items: center; white-space: nowrap; text-decoration: none; font-size: 15px;
-}
-@media (min-width: 720px) { .link, .current, .signIn { display: flex; } }
-.link { font-weight: 500; color: var(--text); }
-.link:hover { color: var(--ink); }
-.current { font-weight: 600; color: var(--teal-text); box-shadow: inset 0 -2px 0 var(--teal); }
-.current:hover { color: var(--teal-text); }
-.signIn { font-weight: 600; color: var(--ink); }
-.signIn:hover { color: var(--teal-text); }
-/* Ink, not teal: teal is the one call to act in each view, and the hero's is "Start tonight's dose" (brand board v1). */
-.start {
-  height: 44px; padding: 0 16px; border-radius: 10px; background: var(--ink); color: var(--surface);
-  font-size: 15px; font-weight: 600; display: flex; align-items: center; white-space: nowrap; text-decoration: none;
-}
-@media (min-width: 600px) { .start { padding: 0 20px; } }
-.start:hover { background: var(--text); color: var(--surface); }
+.link, .current { display: none; min-height: 46px; align-items: center; padding-inline: 8px; border-radius: 9px; white-space: nowrap; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--ink); }
+@media (min-width: 1024px) { .link, .current { display: flex; } }
+@media (min-width: 1280px) { .link, .current { font-size: 16px; padding-inline: 10px; } }
+.link:hover, .current { background: var(--sand-press); color: var(--ink); }
+.start { composes: btn from './kit.module.css'; min-height: 44px; padding-inline: 14px; white-space: nowrap; }
+@media (min-width: 600px) { .start { margin-left: 8px; padding-inline: 20px; } }

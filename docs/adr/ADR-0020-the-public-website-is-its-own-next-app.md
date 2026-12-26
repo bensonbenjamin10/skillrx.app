@@ -5,6 +5,7 @@
   suggestions", 21:19 IST)
 - **Amended in part:** §2's "no credential" by [ADR-0021](ADR-0021-the-website-demo-spends-model-calls-under-a-daily-cap.md),
   13 Dec 2026: the site's server holds one secret, sent only to the Ask Rx demo route.
+- **Amended in part:** §3's live demo and the home page by [ADR-0047](ADR-0047-notes-by-name-and-updates-are-public.md) §6, 26 Dec 2026.
 - **Date:** 2026-12-13
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Related:** [`docs/website/website-plan-v2.md`](../website/website-plan-v2.md) §7 and §8 (checked in 14 Dec 2026); canvas "SkillRx website mockup"

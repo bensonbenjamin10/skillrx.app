@@ -14,7 +14,7 @@ ul, ol { padding: 0; list-style: none; }
 a { color: var(--teal); }
 a:hover { color: var(--teal-text); }
 button { font: inherit; }
-:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 ::selection { background: var(--selection); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -26,5 +26,5 @@ button { font: inherit; }
 }
 .skip:focus { top: 12px; color: var(--surface); }
 main:focus { outline: none; }
-/* On the dark sections the teal ring is too faint: the ring turns mint there. */
-[data-tone="ink"] :focus-visible { outline-color: var(--mint); }
+/* On the dark sections the ink ring cannot be seen: it takes the highlighter's yellow there. */
+[data-tone="ink"] :focus-visible { outline-color: var(--highlight); }

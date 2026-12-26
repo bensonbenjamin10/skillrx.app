@@ -1,5 +1,7 @@
-import { COMPANY, SUPPORT_EMAIL } from '@skillrx/contracts';
+import { COMPANY, type PublicUpdate, SUPPORT_EMAIL } from '@skillrx/contracts';
+import { sitePaths } from '../config';
 import type { FaqAnswer } from '../data/faq';
+import { HOME_META } from './metadata';
 
 /**
  * Structured data (schema.org JSON-LD) for search engines and AI answer engines. Facts only, each one already shown on
@@ -8,8 +10,7 @@ import type { FaqAnswer } from '../data/faq';
  */
 export type JsonLdObject = { '@context': 'https://schema.org'; '@type': string } & Record<string, unknown>;
 
-const DESCRIPTION =
-  'SkillRx lays the standard textbook of your specialty across the days you have left, one short note a night. Rx reads it with you.';
+const DESCRIPTION = HOME_META.description;
 
 export function organization(siteUrl: string): JsonLdObject {
   return {
@@ -48,6 +49,24 @@ export function faqPage(items: readonly FaqAnswer[]): JsonLdObject {
       name: q.question,
       acceptedAnswer: { '@type': 'Answer', text: q.answer },
     })),
+  };
+}
+
+/** A daily update as search engines read it. The doctor who checked it is not named (D-61). */
+export function articleOf(siteUrl: string, u: PublicUpdate): JsonLdObject {
+  const publisher = { '@id': `${siteUrl}/#organization` };
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: u.title,
+    description: u.summary,
+    url: `${siteUrl}${sitePaths.updates}/${u.slug}`,
+    datePublished: u.publishedAt,
+    dateModified: u.corrections[0]?.at ?? u.publishedAt,
+    inLanguage: 'en-IN',
+    author: publisher,
+    publisher,
+    citation: { '@type': 'CreativeWork', name: u.source.title, url: u.source.url, datePublished: u.source.publishedOn },
   };
 }
 
