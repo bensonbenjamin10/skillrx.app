@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 46
+        "minutes": 44
       },
       {
         "segment": "practice",
-        "minutes": 39
+        "minutes": 38
       },
       {
         "segment": "pg",
-        "minutes": 43
+        "minutes": 42
       },
       {
         "segment": "mbbs",
-        "minutes": 30
+        "minutes": 29
       }
     ],
     "aliases": [
@@ -52,7 +52,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T18:30:00+05:30"
+    "draftedAt": "2026-12-26T18:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-cm-zeroq",
@@ -389,7 +390,18 @@
         },
         {
           "id": "i-clean-the-skin",
-          "text": "Clean the skin, wear sterile gloves, and put a small bleb of plain lignocaine in the skin if the patient is awake. Without adrenaline"
+          "text": [
+            {
+              "text": "Clean the skin and wear sterile gloves. If the patient is awake, put a small bleb of lignocaine "
+            },
+            {
+              "text": "without adrenaline",
+              "bold": true
+            },
+            {
+              "text": " in the skin"
+            }
+          ]
         },
         {
           "id": "i-hold-a-20",
@@ -945,14 +957,21 @@
               "bold": true
             },
             {
-              "text": ", with lignocaine in the skin, go in just above the probe and draw back on the syringe all the way. Watch the "
+              "text": ", with lignocaine in the skin, go in just on the "
+            },
+            {
+              "text": "head side",
+              "bold": true
+            },
+            {
+              "text": " of the probe, point towards the feet, and draw back on the syringe all the way. Watch the "
             },
             {
               "text": "tip",
               "bold": true
             },
             {
-              "text": ", not the shaft. Dark blood should come freely"
+              "text": ", not the shaft. Dark blood should come freely, but colour alone is not proof"
             }
           ]
         },
@@ -1201,66 +1220,6 @@
           ]
         }
       ]
-    },
-    {
-      "type": "image",
-      "id": "b-cm-cvpwpic",
-      "kind": "diagram",
-      "asset": {
-        "sha256": "a72ede87ed1419f1d9c2e8a1137a35b34c1441b66af62cbc1380489481bc565f",
-        "width": 678,
-        "height": 862
-      },
-      "alt": "A chart of pressure traces under an ECG. Normal central venous, right ventricular, pulmonary artery, wedge and arterial waves are at the top left. Fifteen lettered panels follow, among them H atrial fibrillation with no A wave, I AV dissociation with tall cannon A waves, J tricuspid insufficiency with large V waves, and O tamponade with a flat Y descent.",
-      "caption": [
-        {
-          "text": "Zoom in and start at the top left with the blue "
-        },
-        {
-          "text": "CVP",
-          "bold": true
-        },
-        {
-          "text": " trace: a and c, then the x fall, then v, then the y fall. Then find "
-        },
-        {
-          "text": "H",
-          "bold": true
-        },
-        {
-          "text": " (no a wave in atrial fibrillation), "
-        },
-        {
-          "text": "I",
-          "bold": true
-        },
-        {
-          "text": " (cannon waves, CA), "
-        },
-        {
-          "text": "J",
-          "bold": true
-        },
-        {
-          "text": " (tall v of tricuspid regurgitation) and "
-        },
-        {
-          "text": "O",
-          "bold": true
-        },
-        {
-          "text": " (tamponade, y fall almost gone). The traces of the pulmonary artery can wait until you need them."
-        }
-      ],
-      "source": {
-        "origin": "open-licence",
-        "title": "Normal and abnormal pressure waves of the right heart (Figure 2)",
-        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8894225/",
-        "licence": "cc-by-4.0",
-        "credit": "Traces: J Clin Monit Comput 2022;36(1):5-15, CC BY 4.0, via PMC",
-        "retrievedAt": "2026-12-26"
-      },
-      "longDescription": "A chart of pressure traces under an ECG. Normal central venous, right ventricular, pulmonary artery, wedge and arterial waves are at the top left. Fifteen lettered panels follow, among them H atrial fibrillation with no A wave, I AV dissociation with tall cannon A waves, J tricuspid insufficiency with large V waves, and O tamponade with a flat Y descent."
     },
     {
       "type": "question",
@@ -1861,7 +1820,7 @@
     },
     {
       "id": "q-cm-dilq",
-      "stem": "A 7 French catheter has just gone in at the neck. The blood is bright and pushes up the line, and the transducer shows 118/64 mmHg. The patient is stable. What next?",
+      "stem": "A 7 French catheter (about 2.3 mm wide) has just gone in at the neck. The blood is bright and pushes up the line, and the transducer shows 118/64 mmHg. The patient is stable. What next?",
       "options": [
         {
           "key": "A",

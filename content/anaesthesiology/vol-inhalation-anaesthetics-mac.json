@@ -10,11 +10,11 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 44
+        "minutes": 43
       },
       {
         "segment": "practice",
-        "minutes": 37
+        "minutes": 36
       },
       {
         "segment": "pg",
@@ -49,7 +49,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T18:30:00+05:30"
+    "draftedAt": "2026-12-26T18:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-vl-mask",
@@ -105,7 +106,7 @@
           "bold": true
         },
         {
-          "text": ", the concentration at the end of a breath out, is your window on the brain. The speed of induction is the speed at which the alveolar concentration (FA) climbs towards the inspired concentration (FI). Whatever carries gas away from the alveolus slows that climb."
+          "text": ", the concentration at the end of a breath out, is your window on the brain. The speed of induction is the speed at which the alveolar concentration (FA) climbs towards the inspired concentration (FI). Whatever carries gas away from the alveolus slows that climb. Drawn as a curve, FA/FI jumps in the first minute or two, while breathing fills the lungs. Then it bends over and creeps up, because blood keeps taking vapour away. The less soluble the gas, the higher the bend."
         }
       ]
     },
@@ -138,45 +139,6 @@
           "text": " value is what is left in the alveolus after blood has taken some away. Dose by the end-tidal value, never by the dial."
         }
       ]
-    },
-    {
-      "type": "image",
-      "id": "b-vl-f-wash",
-      "kind": "diagram",
-      "asset": {
-        "sha256": "3188caa61e1d2295c5a274113256049620c48f4cee37d5576e68e5f8b0adf23b",
-        "width": 753,
-        "height": 279
-      },
-      "alt": "Two line graphs of FA/FI against time in minutes for sevoflurane. On the left, wash-in: both curves jump to 0.4 in the first minute and then climb slowly to about 0.8 at 15 minutes, the salbutamol curve above the control curve. On the right, after the vapour is stopped, both curves fall together to about 0.2 at 15 minutes.",
-      "caption": [
-        {
-          "text": "Read the round dots, the patients without a study drug. "
-        },
-        {
-          "text": "Left:",
-          "bold": true
-        },
-        {
-          "text": " in the first minute breathing fills the lungs and FA/FI jumps to 0.4; then blood carries vapour away and the climb slows. After 15 minutes the alveolus is still only at 0.8 of what goes in. "
-        },
-        {
-          "text": "Right:",
-          "bold": true
-        },
-        {
-          "text": " waking is the same journey backwards."
-        }
-      ],
-      "source": {
-        "origin": "open-licence",
-        "title": "Sevoflurane wash-in and elimination: FA/FI curves",
-        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8136676/",
-        "licence": "cc-by-4.0",
-        "credit": "Graph: PLoS One 2021;16(5):e0251795, CC BY 4.0, via PMC",
-        "retrievedAt": "2026-12-26"
-      },
-      "longDescription": "Two line graphs of FA/FI against time in minutes for sevoflurane. On the left, wash-in: both curves jump to 0.4 in the first minute and then climb slowly to about 0.8 at 15 minutes, the salbutamol curve above the control curve. On the right, after the vapour is stopped, both curves fall together to about 0.2 at 15 minutes."
     },
     {
       "type": "table",
@@ -345,14 +307,14 @@
           "bold": true
         },
         {
-          "text": " is brain and other well-supplied organs, "
+          "text": " (VRG, the vessel-rich group) is brain and other well-supplied organs, "
         },
         {
           "text": "orange",
           "bold": true
         },
         {
-          "text": " muscle, "
+          "text": " (MUS) muscle, "
         },
         {
           "text": "yellow",
@@ -670,7 +632,7 @@
           "bold": true
         },
         {
-          "text": " Look in this order: is the vaporiser empty, is it seated properly on its bar, is there a leak or a disconnection, has someone raised the fresh gas flow? Until it is solved, give a bolus of propofol so that the patient stays asleep."
+          "text": " Look in this order: is the vaporiser empty, is it seated properly on its bar, is there a leak or a disconnection, has someone turned the fresh gas flow down, or pressed the oxygen flush? Until it is solved, give a bolus of propofol so that the patient stays asleep."
         }
       ]
     },
@@ -924,11 +886,6 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-vl-mask",
-      "questionId": "q-vl-mask"
-    },
-    {
       "type": "pearl",
       "id": "b-vl-agit",
       "content": [
@@ -1028,6 +985,11 @@
           ]
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vl-mask",
+      "questionId": "q-vl-mask"
     },
     {
       "type": "text",

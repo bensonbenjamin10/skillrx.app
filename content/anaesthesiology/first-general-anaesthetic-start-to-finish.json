@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 29
+        "minutes": 32
       },
       {
         "segment": "practice",
-        "minutes": 25
+        "minutes": 27
       },
       {
         "segment": "pg",
-        "minutes": 28
+        "minutes": 30
       },
       {
         "segment": "mbbs",
-        "minutes": 20
+        "minutes": 22
       }
     ],
     "aliases": [
@@ -49,7 +49,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T16:30:00+05:30"
+    "draftedAt": "2026-12-26T16:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-ga-orderq",
@@ -115,7 +116,7 @@
                 "bold": true
               }
             ],
-            "An opioid such as fentanyl, paracetamol, an NSAID, local anaesthetic",
+            "An opioid such as fentanyl, paracetamol, an NSAID (an anti-inflammatory drug such as diclofenac), local anaesthetic",
             "Pulse and pressure climb with the cut, and the patient wakes in pain"
           ]
         },
@@ -129,7 +130,7 @@
               }
             ],
             "A muscle relaxant, when the tube or the surgeon needs it",
-            "Coughing on the tube, a tight abdomen"
+            "The patient coughs on the tube, and the abdomen is too tight to operate in"
           ]
         },
         {
@@ -145,7 +146,7 @@
               }
             ],
             "You",
-            "Everything else you did is wasted"
+            "The patient is harmed however well the other three were done. Air, oxygen and blood flow come first, always"
           ]
         }
       ]
@@ -467,11 +468,11 @@
           "text": "These doses are for the fit. In an old, frail, dehydrated or bleeding patient, "
         },
         {
-          "text": "halve the sleep drug and give it slowly",
+          "text": "start with half the sleep drug and give it slowly",
           "bold": true
         },
         {
-          "text": ". Their circulation is slow, so wait a full minute before you decide that they need more."
+          "text": ". Their circulation is slow, so the drug takes longer to reach the brain: wait a full minute before you decide that they need more."
         }
       ]
     },
@@ -496,7 +497,7 @@
         },
         {
           "id": "i-ask-again-about",
-          "text": "Ask again about allergy, last food and drink, loose teeth and previous anaesthetics"
+          "text": "Ask again about allergy, loose teeth, previous anaesthetics, and the last food and drink. For a planned operation that means 6 hours without food and 2 without clear fluids, because an asleep patient cannot guard the lungs from vomit"
         },
         {
           "id": "i-open-the-mouth",
@@ -505,6 +506,10 @@
         {
           "id": "i-put-in-a",
           "text": "Put in a cannula, 18 gauge or larger, and see that the fluid runs freely"
+        },
+        {
+          "id": "i-give-the-antibiotic",
+          "text": "Give the antibiotic, if one is ordered, within the 60 minutes before the cut"
         },
         {
           "id": "i-attach-the-monitors",
@@ -517,7 +522,7 @@
               "bold": true
             },
             {
-              "text": ". Later you will want to know what was normal for this patient"
+              "text": ", so that later you know what was normal for this patient"
             }
           ]
         },
@@ -610,7 +615,7 @@
               "bold": true
             },
             {
-              "text": " with the mask and bag. Look for the chest rising and for a carbon dioxide trace"
+              "text": " with the mask and bag. Look for the chest rising and for a carbon dioxide trace. The next note teaches how to hold the mask and pass the tube"
             }
           ]
         },
@@ -651,6 +656,9 @@
             {
               "text": "carbon dioxide with every breath, for at least seven breaths",
               "bold": true
+            },
+            {
+              "text": ". No carbon dioxide means that the tube is in the wrong place: take it out and go back to the mask"
             }
           ]
         },
@@ -786,7 +794,7 @@
               "bold": true
             },
             {
-              "text": ": end-tidal vapour at 0.7 MAC or more, corrected for age, or a processed EEG of 40 to 60"
+              "text": ": end-tidal vapour at 0.7 MAC or more, corrected for age. For sevoflurane 1 MAC is about 2% at 40 years and falls with age. With a propofol infusion there is no such number, so use a processed EEG (a brain-wave monitor) and aim for 40 to 60"
             }
           ]
         },
@@ -803,14 +811,14 @@
           ]
         },
         {
-          "id": "i-patient-temperature-eyes",
+          "id": "i-patient-temperature-with",
           "text": [
             {
               "text": "Patient",
               "bold": true
             },
             {
-              "text": ": temperature, eyes closed, arms padded and not stretched beyond 90 degrees, drip running"
+              "text": ": temperature, with a warm-air blanket on, because anaesthetised patients lose heat from the first minutes; eyes closed, arms padded and not stretched beyond 90 degrees, drip running"
             }
           ]
         },
@@ -861,7 +869,7 @@
           "bold": true
         },
         {
-          "text": " (4): saturation. "
+          "text": " (4): saturation; the blue figure below it (6) is the central venous pressure, which a routine case does not have. "
         },
         {
           "text": "Red",
@@ -896,7 +904,7 @@
           "bold": true
         },
         {
-          "text": " Give paracetamol 1 g (15 mg/kg under 50 kg), an NSAID if kidneys, stomach and bleeding risk allow, and ask the surgeon to put local anaesthetic into the wound. Add a longer opioid such as morphine in small doses if the surgery is painful. Dexamethasone 4 to 8 mg after induction and ondansetron 4 mg near the end prevent vomiting."
+          "text": " Give paracetamol 1 g (15 mg/kg under 50 kg) and an NSAID if kidneys, stomach and bleeding risk allow. Ask the surgeon to put local anaesthetic into the wound. Add a longer opioid such as morphine in small doses if the surgery is painful. Dexamethasone 4 to 8 mg after induction and ondansetron 4 mg near the end prevent vomiting."
         }
       ]
     },
@@ -911,7 +919,7 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "100% oxygen, ventilate by hand, call for help, then follow the tube from the patient to the machine"
+              "outcome": "100% oxygen, ventilate by hand, call for help, **feel a pulse** (the trace also goes flat in cardiac arrest), then follow the tube from the patient to the machine"
             },
             {
               "label": "No",
@@ -996,11 +1004,14 @@
               "bold": true
             },
             {
-              "text": " by the monitor. With four twitches back and a ratio of 0.4 or more, neostigmine 0.04 mg/kg (2.4 mg for 60 kg) with glycopyrrolate 0.2 mg for each mg. After rocuronium, sugammadex 2 mg/kg from two twitches. Wait for a measured ratio of "
+              "text": " by the monitor. The ratio compares the fourth twitch with the first. With four twitches back and a ratio of 0.4 to 0.6, give neostigmine 0.04 mg/kg (2.4 mg for 60 kg) with glycopyrrolate 0.2 mg for each mg; it needs about 10 minutes. After rocuronium you may give sugammadex 2 mg/kg instead, once two twitches are back. Keep the patient asleep until the measured ratio is "
             },
             {
               "text": "0.9 or more",
               "bold": true
+            },
+            {
+              "text": ", because waking up weak is terrifying"
             }
           ]
         },
@@ -1013,10 +1024,10 @@
           "text": "Turn off the vapour, give 100% oxygen at a high flow, and let carbon dioxide rise a little so that breathing starts"
         },
         {
-          "id": "i-sit-the-patient",
+          "id": "i-put-a-roll",
           "text": [
             {
-              "text": "Sit the patient up. Wait until they breathe regularly, open their eyes and "
+              "text": "Put a roll of gauze between the back teeth, so that the patient cannot bite the tube shut. Sit the patient up. Wait until they breathe regularly, open their eyes and "
             },
             {
               "text": "do what you ask",
@@ -1026,7 +1037,18 @@
         },
         {
           "id": "i-let-the-cuff",
-          "text": "Let the cuff down and take the tube out as they breathe out or at the top of a breath. Put the mask on at once and see the carbon dioxide trace"
+          "text": [
+            {
+              "text": "Let the cuff down and take the tube out at the "
+            },
+            {
+              "text": "top of a breath in",
+              "bold": true
+            },
+            {
+              "text": ", so that the next thing the patient does is breathe or cough out, which clears the larynx. Put the mask on at once and see the carbon dioxide trace"
+            }
+          ]
         },
         {
           "id": "i-stay-until-they",
@@ -1047,7 +1069,7 @@
           "bold": true
         },
         {
-          "text": ". Take the tube out when the patient is truly awake. If you are not sure, wait two more minutes. Nobody has been harmed by those two minutes."
+          "text": ". Take the tube out when the patient is truly awake. If you are not sure, leave it in and wait. If the larynx does close, call for help, hold the mask on tightly with 100% oxygen and steady pressure, and deepen the anaesthetic with a small dose of propofol."
         }
       ]
     },
@@ -1086,7 +1108,7 @@
           "bold": true
         },
         {
-          "text": " on which patients you will not induce alone, and on the number to call. Pulse oximetry and expired carbon dioxide monitoring are mandatory under the Indian Society of Anaesthesiologists' standards. If your table has no capnograph, ask for one before you ask for anything else."
+          "text": " on which patients you will not induce alone, and on the number to call. The Indian Society of Anaesthesiologists makes pulse oximetry and the measuring of expired carbon dioxide mandatory. If your table has no capnograph, ask for one before you ask for anything else."
         }
       ],
       "sources": [
@@ -1489,7 +1511,7 @@
     {
       "id": "c-how-do-you",
       "front": "How do you change the induction dose in a frail patient?",
-      "back": "Halve it, give it slowly, and wait a full minute.",
+      "back": "Start with half, give it slowly, and wait a full minute.",
       "sourceBlockId": "b-ga-less",
       "kind": "manual"
     },

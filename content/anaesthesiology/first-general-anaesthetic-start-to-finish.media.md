@@ -18,14 +18,25 @@
 
 ## Coverage map
 
-- Four jobs, phases, words -> `h-ga-what`
-- Room, drug tray, sign in -> `h-ga-ready`
+- Four jobs, balanced anaesthesia, three phases, words (capnograph, PEEP, MAC, train-of-four) -> `h-ga-what`
+- Room set-up, suction, drug tray for 60 kg, dose in the frail, sign in, fasting, antibiotic time -> `h-ga-ready`
 - Induction, ventilator settings, first fall in pressure -> `h-ga-in`
-- Five-minute scan, pain plan, change on the monitor -> `h-ga-keep`
-- Waking, extubation, handover, India -> `h-ga-out`
+- Five-minute scan, depth, warming, pain and vomiting plan, change on the monitor, calling for help -> `h-ga-keep`
+- Reversal by the monitor, extubation steps, laryngospasm, handover, India -> `h-ga-out`
+- Left to other notes: machine check, airway skills, difficult airway, rapid sequence, each drug in depth
 
 ## Verify
 
-- Depth and pictures pass, 26 Dec 2026 (writer; waits for its reviewer):
-  - 26 Dec 2026: only a picture was added; no text was changed or checked in this pass.
+- Depth and pictures pass, 26 Dec 2026 (writer):
   - Arithmetic: 4.3 kPa is 32 mmHg.
+- Review of the deepened text, 26 Dec 2026 (second agent, not the writer). Every picture downloaded, hash and size matched, licence read, looked at.
+  - First fact check of the whole note. All doses agree with `DOSES.md` (fentanyl as in the opioid note).
+  - Confirmed: end-tidal oxygen 90%, 20 degrees head up, seven breaths of sustained carbon dioxide, no carbon dioxide means wrong place (AIDAA 2025, PMC12643155, quoting PUMA 2022).
+  - Confirmed: fasting 6 h food, 2 h clear fluid; dexamethasone 4 to 8 mg, ondansetron 4 mg; mean pressure 60 to 65 (`DOSES.md`, cardiovascular physiology note).
+  - Confirmed: bite block for an awake extubation (AIDAA extubation guideline 2025, PMC12643154).
+  - Corrected: neostigmine 0.04 mg/kg was given for any ratio of 0.4 or more; now 0.4 to 0.6 only (`DOSES.md`). Keep the patient asleep until the ratio is 0.9.
+  - Corrected: tube out "as they breathe out or at the top of a breath" contradicted itself; now at the top of a breath in.
+  - Corrected: a lost carbon dioxide trace now also means "feel a pulse".
+  - Removed: "Nobody has been harmed by those two minutes". Added what to do if the larynx closes.
+  - Added: fasting times, antibiotic within 60 minutes, warming, bite roll, sevoflurane 1 MAC about 2% at 40 years (agrees with the machine note; age fall in `DOSES.md`).
+  - UNCHECKED, standard teaching: fentanyl peak 3 to 5 minutes; propofol wears off in 5 to 10 minutes; rocuronium 0.6 mg/kg lasts 30 to 45 minutes; pressure every 2 to 3 minutes for the first ten; first settings of 12 breaths and PEEP 5; extubation at the top of a breath; half the induction dose in the frail.

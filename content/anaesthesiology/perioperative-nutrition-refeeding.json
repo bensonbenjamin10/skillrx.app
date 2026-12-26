@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 24
+        "minutes": 26
       },
       {
         "segment": "practice",
-        "minutes": 20
-      },
-      {
-        "segment": "pg",
         "minutes": 22
       },
       {
+        "segment": "pg",
+        "minutes": 25
+      },
+      {
         "segment": "mbbs",
-        "minutes": 16
+        "minutes": 18
       }
     ],
     "aliases": [
@@ -52,7 +52,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T18:30:00+05:30"
+    "draftedAt": "2026-12-26T18:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-nu-refq",
@@ -80,7 +81,7 @@
           "bold": true
         },
         {
-          "text": " A healthy person who fasts burns fat and spares muscle. In illness the stress hormones break down "
+          "text": " After the first days of fasting a healthy person burns mostly fat and spares muscle. In illness the stress hormones break down "
         },
         {
           "text": "muscle",
@@ -392,8 +393,20 @@
       "style": "number",
       "items": [
         {
+          "id": "i-first-ask-what",
+          "text": [
+            {
+              "text": "First ask what could go wrong.",
+              "bold": true
+            },
+            {
+              "text": " Do not pass it through the nose if the base of the skull or the face may be broken. Ask a senior first if the patient has bleeding varices (swollen veins in the oesophagus), a blocked, torn or operated oesophagus or stomach, or a serious bleeding tendency"
+            }
+          ]
+        },
+        {
           "id": "i-explain-it-sit",
-          "text": "Explain it, sit the patient up, and ask which nostril is clearer. Do not pass it through the nose if the base of the skull may be broken"
+          "text": "Explain it, sit the patient up, and ask which nostril is clearer"
         },
         {
           "id": "i-measure-from-the",
@@ -403,22 +416,34 @@
               "bold": true
             },
             {
-              "text": ": from the tip of the nose to the earlobe, then to the lower end of the breastbone. Note the mark"
+              "text": ": from the tip of the nose to the earlobe, then to the lower end of the breastbone. Note the mark. It reaches only about the lower end of the oesophagus, so most units pass the tube 5 to 10 cm further"
             }
           ]
         },
         {
-          "id": "i-lubricate-and-pass",
+          "id": "i-wet-the-tip",
           "text": [
             {
-              "text": "Lubricate, and pass it straight "
+              "text": "Wet the tip, and pass it straight "
             },
             {
               "text": "back along the floor of the nose",
               "bold": true
             },
             {
-              "text": ", not upwards. At the throat ask the patient to bend the chin down and swallow; push on with each swallow"
+              "text": ", not upwards. At the throat ask the patient to bend the chin down and swallow, with small sips of water only if swallowing is safe. Move the tube on with each swallow. Leave the neck straight if it may be injured"
+            }
+          ]
+        },
+        {
+          "id": "i-never-push-against",
+          "text": [
+            {
+              "text": "Never push against resistance.",
+              "bold": true
+            },
+            {
+              "text": " Pull back a little, turn the tube and try again, or use the other nostril"
             }
           ]
         },
@@ -426,17 +451,36 @@
           "id": "i-stop-and-pull",
           "text": [
             {
-              "text": "Stop and pull back",
+              "text": "Stop and pull the tube back into the throat",
               "bold": true
             },
             {
-              "text": " if there is coughing, a change of voice or falling saturation. In an unconscious patient lift the jaw forward, or look with a laryngoscope"
+              "text": " if there is coughing, a change of voice or falling saturation, and let the patient recover. A drowsy patient may give no such sign. In an unconscious patient lift the jaw forward, or look with a laryngoscope"
             }
           ]
         },
         {
-          "id": "i-at-the-mark",
-          "text": "At the mark, look into the mouth: it should not be coiled there. Tape it, and take out no guide wire until its place is proved"
+          "id": "i-then-look-into",
+          "text": "Then look into the mouth: the tube should not be coiled there. Tape it"
+        },
+        {
+          "id": "i-put-nothing-down",
+          "text": [
+            {
+              "text": "Put nothing down it, not even water, until its place is proved.",
+              "bold": true
+            },
+            {
+              "text": " Water can flood a lung, and it can spoil the pH test. Leave the guide wire in until then, if the tube has one. Once the wire is out, "
+            },
+            {
+              "text": "never push it back in",
+              "bold": true
+            },
+            {
+              "text": " while the tube is in the patient: it can pierce the oesophagus or the lung"
+            }
+          ]
         }
       ]
     },
@@ -452,7 +496,7 @@
           "bold": true
         },
         {
-          "text": " if there is none or the pH is higher (acid blockers raise it). In a ventilated patient many units take the film every time. Air heard over the belly proves nothing, because sound travels from the lung too. Mark the tube at the nose and look at the mark before each feed."
+          "text": " if there is none or the pH is higher (acid blockers raise it). In a ventilated patient many units take the film every time. Air heard over the belly proves nothing, because sound travels from the lung too. Mark the tube at the nose, look at the mark before each feed, and prove the place again if the mark has moved or after vomiting, retching or hard coughing."
         }
       ]
     },
@@ -735,7 +779,7 @@
         },
         {
           "id": "p-prove-the-tube",
-          "text": "Prove the tube's position by a pH of 5.5 or less, or an X-ray. Never by the sound of air."
+          "text": "Prove the tube's position by a pH of 5.5 or less, or an X-ray, never by the sound of air. Until then put nothing down it."
         },
         {
           "id": "p-thiamine-before-sugar",
@@ -1092,9 +1136,9 @@
       "kind": "manual"
     },
     {
-      "id": "c-how-do-you-2",
-      "front": "How do you measure a stomach tube before you pass it?",
-      "back": "Tip of the nose to the earlobe, then to the lower end of the breastbone.",
+      "id": "c-what-may-go",
+      "front": "What may go down a new stomach tube before its place is proved?",
+      "back": "Nothing, not even water.",
       "sourceBlockId": "b-nu-tube",
       "kind": "manual"
     }

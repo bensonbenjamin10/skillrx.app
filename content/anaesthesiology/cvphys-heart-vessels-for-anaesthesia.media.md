@@ -41,6 +41,9 @@
 - Confirmed: Autoregulation 60 to 150 mmHg. PMC13899267; PMC13863311 (also says the limit varies).
 - STILL OPEN: Ejection fraction 55 to 70% (not looked up in a source for this range; kept: common teaching, nobody acts on the edge of the range).
 - Second check, 26 Dec 2026: Systemic resistance: "up to about 1,500 in some healthy adults" added. MSD Manual gives 1,130 with a standard deviation of 178, and the formula with mean 90, venous 5 and output 5 gives 1,360.
-- Depth and pictures pass, 26 Dec 2026 (writer; waits for its reviewer):
+- Depth and pictures pass, 26 Dec 2026 (writer):
   - Arithmetic: with output unchanged, resistance down by a third takes a mean of 90 to about 60 mmHg.
   - No dose, limit or answer key was changed.
+- Review of the deepened text, 26 Dec 2026 (second agent, not the writer). Every picture downloaded, hash and size matched, licence read, looked at.
+  - Worked again: delivery about 1,000 mL/min, 1.2 mL of dissolved oxygen, mean of 60 after a third less resistance.
+  - Corrected: "his heart is full enough" in the worked example (induction drugs also widen veins); "a block above T4 takes the pulse" now "slows the pulse".

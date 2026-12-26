@@ -42,9 +42,12 @@ Every picture was looked at. `license_code` is "CC BY" for each in the PMC open-
 - Confirmed: Steroids over the counter for joint pain in India. Glucocorticoid misuse in North Bihar, Tropical Doctor 2012, https://www.cmcendovellore.org/wp-content/uploads/2020/10/2-2012-Glucocorticoid-misuse-in-a-rural-and-semi-urban-community-of-North-Bihar.pdf.
 - Corrected: Enoxaparin 40 mg twice a day from BMI 40. Dosage of Anticoagulants in Obesity, Semin Thromb Hemost 2020, https://thieme-connect.de/products/ejournals/html/10.1055/s-0040-1718405 (advised for bariatric surgery only). Change: now only after weight-loss surgery; other surgery by the local rule.
 - STILL OPEN: Steroids hidden in "joint powders" in India (steroid found in an unlabelled powder in Malaysia (PMC4267039, 2009); no Indian report read; kept: it only prompts a question to the patient).
-- Beginner pass, 26 Dec 2026 (writer, not yet reviewed):
+- Beginner pass, 26 Dec 2026 (writer; reviewed, see below):
   - Confirmed: SCOOP, oxygen, head up, smaller tube (PMC9291554, DAS, BAETS and ENT UK 2021).
   - Confirmed: ketones 3.0 mmol/L or more with pH under 7.3 or bicarbonate under 18 (PMC13760167, 2026).
   - Confirmed: goitre case, 7 mm trachea, sizes 5, 5.5 and 6 prepared, size 6 (8.2 mm outside) passed (PMC13773634); size 7 is 9.6 mm outside (PMC13559257, PMC10209198); trouble lying flat as a warning (PMC13811076).
   - Confirmed: phaeochromocytoma chart, 258 mmHg after the gas went in, about 150 on nicardipine, sudden fall during handling (PMC13004649). The team suspected leakage of tumour content.
   - Confirmed: Trousseau sign after 3 minutes with the cuff inflated (PMC10710766).
+- Review of the beginner pass, 26 Dec 2026 (third agent, not the writer). Every picture downloaded, sha256, size and licence checked, and looked at.
+  - Numbers listed as missing (4, 6 and 8 h) are present as "every 4, 6 and 8 hours"; the storm doses did not change.
+  - Confirmed: SCOOP steps, both muscle layers (PMC9291554). The calcium question moved, because the caption right above gave its answer.

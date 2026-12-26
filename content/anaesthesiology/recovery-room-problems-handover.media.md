@@ -1,7 +1,7 @@
 # Media plan: The recovery room: the first hour after surgery (Morgan & Mikhail 7e, chapter 56)
 
 - `h-rr-in`: none: handover is a list and the score a table.
-- `h-rr-lung`: electrode sites at the wrist (`b-rr-tofpic`); chest X-ray of negative-pressure oedema (`b-rr-npopic`); neck haematoma (`b-rr-neckpic`).
+- `h-rr-lung`: electrode sites at the wrist (`b-rr-tofpic`); chest X-ray of negative-pressure oedema (`b-rr-npopic`).
 - `h-rr-circ`: none: causes are a table.
 - `h-rr-wake`: none: the decision is an algorithm.
 
@@ -11,7 +11,10 @@
 |---|---|---|---|---|
 | tof-electrodes-wrist-hand | https://pmc-oa-opendata.s3.amazonaws.com/PMC12609800.1/jcm-14-07462-g002.jpg | Electrode sites for train-of-four at the wrist and hand | Drawing: J Clin Med 2025;14(21):7462, illustration courtesy of Senzime AB, via PMC | 96334b6434381d586d9f60234d0bea7ae848bb64a43d71cd5632149ff95c7acf |
 | negative-pressure-oedema-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13482065.1/cureus-0018-00000112936-i01.jpg | X-ray: negative-pressure pulmonary oedema after extubation | X-ray: Cureus 2026;18(7):e112936, CC BY 4.0, via PMC | 2e97b6c39eadef48836042bb8d826d9dca4079d937d2bb01717613f1bde480d3 |
-| thyroidectomy-neck-haematoma-photo | https://pmc-oa-opendata.s3.amazonaws.com/PMC12580173.1/fsurg-12-1682888-g001.jpg | Neck haematoma after thyroid surgery | Photo: Front Surg 2025;12:1682888, CC BY 4.0, via PMC | daa483c049435401f6f2208a0357a5064fbe0876ab11602a9d79799e5768c4b4 |
+
+## Drawings wanted
+
+- Neck haematoma after thyroid surgery: front and side view. Labels: tense swelling, transverse wound, clot under the muscles, compressed veins, swollen larynx, trachea; layers to open (skin, muscles). After `b-rr-neck`.
 
 ## Coverage map
 
@@ -36,4 +39,7 @@
   - Throat muscles need a ratio over 0.9 while the diaphragm is adequate at 0.7 (PMC11566562, PMC11024486).
   - Shivering: oxygen use up two- to fourfold or more (PMC12843433, PMC13477116).
   - Extra oxygen masks hypoventilation (PMC8193886).
-  - The electrode drawing is "courtesy of Senzime AB" inside a CC BY paper, so LEGAL-PENDING. The neck photograph shows mouth and chin, not the eyes.
+  - The electrode drawing is "courtesy of Senzime AB" inside a CC BY paper, so LEGAL-PENDING.
+- Review of the deepened text and pictures, 26 Dec 2026 (second agent). All pictures downloaded, sha256, size and licence checked, and looked at.
+  - Removed: neck haematoma photograph (PMC12580173). It shows the lower half of the face with mouth, chin and jaw, so the patient could be recognised. PMC12186709 shows a face too.
+  - Confirmed: film clear about 20 hours after the event (PMC13482065); electrode sites (PMC12609800).

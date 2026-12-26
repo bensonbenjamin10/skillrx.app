@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 44
+        "minutes": 46
       },
       {
         "segment": "practice",
-        "minutes": 37
+        "minutes": 39
       },
       {
         "segment": "pg",
-        "minutes": 42
+        "minutes": 43
       },
       {
         "segment": "mbbs",
-        "minutes": 28
+        "minutes": 30
       }
     ],
     "aliases": [
@@ -54,7 +54,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T16:29:00+05:30"
+    "draftedAt": "2026-12-26T16:29:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-ns-vaeq",
@@ -259,7 +260,7 @@
           "bold": true
         },
         {
-          "text": " numbs six nerves on each side: supraorbital and supratrochlear above the eyebrow, zygomaticotemporal at the temple, auriculotemporal in front of the ear, and the lesser and greater occipital nerves behind. It is given just under the skin, one side after the other. The scalp is full of vessels, so aspirate, add up the total dose for both sides, and stay under the limit for the drug. Before the auriculotemporal nerve is injected, feel for the superficial temporal artery beside it."
+          "text": " numbs six nerves on each side: supraorbital and supratrochlear above the eyebrow, zygomaticotemporal at the temple, auriculotemporal in front of the ear, and the lesser and greater occipital nerves behind. It is given just under the skin, one side after the other. The scalp is full of vessels, so aspirate, add up the total dose for both sides, and stay under the limit (bupivacaine 2 mg/kg, ropivacaine 3 mg/kg). Before the auriculotemporal nerve is injected, feel for the superficial temporal artery beside it."
         }
       ],
       "segments": [
@@ -320,7 +321,7 @@
           "bold": true
         },
         {
-          "text": " with labetalol, esmolol or nicardipine. Suck out the mouth while the patient is still deep, change to 100% oxygen, and remove the tube without coughing under a trace of remifentanil, or after lignocaine. Then ask for four things: open your eyes, tell me your name, squeeze my hands, lift your legs. Write down the time."
+          "text": " with labetalol, esmolol or nicardipine. Suck out the mouth while the patient is still deep, change to 100% oxygen, and reverse the relaxant to a measured ratio of 0.9 or more. A trace of remifentanil, or lignocaine, stops the cough while the patient wakes. Take the tube out only when the patient breathes well, opens the eyes and squeezes your hand when asked. Then complete the examination: name, both arms, both legs, pupils. Write down the time."
         }
       ]
     },
@@ -366,18 +367,7 @@
         "height": 482
       },
       "alt": "An electronic anaesthesia record. A ring and a curved arrow mark end-tidal carbon dioxide values of 28, 19 and 11 mmHg in successive columns. Below, the blood pressure lines fall steeply, and a second ring marks a pressure of 78 over 58.",
-      "caption": [
-        {
-          "text": "Air embolism on a real chart, five minutes after the skull was opened for a head injury. The patient was "
-        },
-        {
-          "text": "not",
-          "bold": true
-        },
-        {
-          "text": " sitting. End-tidal carbon dioxide falls first, 28, then 19, then 11 (ring). The blood pressure follows (straight arrow). The heart stopped about three minutes after the first drop. This is the time you have, so act on the carbon dioxide and do not wait for the pressure."
-        }
-      ],
+      "caption": "Air embolism on a real chart, five minutes after the skull was opened for a head injury. This was a side-of-the-skull operation, not one on the back of the head: any open skull above the heart is at risk. End-tidal carbon dioxide falls first, 28, then 19, then 11 (ring). The blood pressure follows (straight arrow). The heart stopped about three minutes after the first drop. This is the time you have, so act on the carbon dioxide and do not wait for the pressure.",
       "source": {
         "origin": "open-licence",
         "title": "Anaesthesia record during intraoperative air embolism (Figure 3)",
@@ -537,7 +527,7 @@
           "bold": true
         },
         {
-          "text": " After sitting surgery the brain sinks and air takes its place. A little is normal. If it is under pressure the patient wakes slowly or becomes silent and drowsy hours later, with no bleeding to explain it. Nitrous oxide makes it worse. The treatment is 100% oxygen, lying flat and a call to the surgeon, who may let the air out through a small hole."
+          "text": " After sitting surgery the brain sinks and air takes its place. A little is normal. If it is under pressure the patient wakes slowly or becomes silent and drowsy hours later, with no bleeding to explain it. Nitrous oxide makes it worse. Give 100% oxygen, which helps the body to absorb the air, and call the surgeon, who may let the air out through a small hole. Ask the surgeon whether the patient should lie flat or head up."
         }
       ]
     },
@@ -560,7 +550,7 @@
           "bold": true
         },
         {
-          "text": " (arrow). In a drowsy patient this picture means air under tension."
+          "text": " (arrow). In a drowsy patient think of air under tension."
         }
       ],
       "source": {
@@ -688,7 +678,7 @@
               "bold": true
             },
             {
-              "text": ": the burst of adrenaline causes ECG changes, a raised troponin and a stunned heart, which often recovers. Do an echo before you blame the arteries"
+              "text": ": the burst of adrenaline causes ECG changes, a raised troponin and a stunned heart, which often recovers. Do an echo before you blame the coronary arteries"
             }
           ]
         },
@@ -1099,15 +1089,27 @@
       "items": [
         {
           "id": "i-before-the-turn",
-          "text": "Before the turn: tube taped well, eyes taped, lines long enough. Disconnect what you can, but keep the carbon dioxide trace until the last moment"
+          "text": "Before the turn: tube taped well and its depth noted, eyes taped, lines long enough, pressure steady with a vasopressor in reach. Give 100% oxygen. Take off what you can, but keep the carbon dioxide trace until the last moment"
         },
         {
-          "id": "i-you-hold-the",
-          "text": "You hold the head and the tube, and you give the count. Four or more people turn the patient in one movement, with the neck in line"
+          "id": "i-broken-or-unstable",
+          "text": [
+            {
+              "text": "Broken or unstable neck?",
+              "bold": true
+            },
+            {
+              "text": " Ask the surgeon to lead: he holds the head and neck in line, in a collar or head pins, and nobody bends or turns them"
+            }
+          ]
         },
         {
-          "id": "i-reconnect-look-for",
-          "text": "Reconnect, look for carbon dioxide, listen to both sides, and check the pressure at once"
+          "id": "i-in-all-others",
+          "text": "In all others you hold the head and the tube, and you give the count. Disconnect the circuit, then enough people for the patient's weight, at least four, turn the body in one movement with the neck in line"
+        },
+        {
+          "id": "i-reconnect-at-once",
+          "text": "Reconnect at once and look for carbon dioxide. Then listen to both sides, because the tube may have moved, and check the pressure, which often drops"
         },
         {
           "id": "i-belly-hanging-free",
@@ -1130,8 +1132,19 @@
           "text": "Arms bent forwards at 90 degrees or less, elbows padded; breasts and genitals free"
         },
         {
-          "id": "i-know-where-a",
-          "text": "Know where a trolley stands, in case the patient must be turned back for an arrest"
+          "id": "i-keep-a-trolley",
+          "text": [
+            {
+              "text": "Keep a trolley just outside, in case the patient must be turned back. If the heart stops, do not wait for it: start compressions on the "
+            },
+            {
+              "text": "middle of the back, between the shoulder blades",
+              "bold": true
+            },
+            {
+              "text": ", while the team prepares the turn"
+            }
+          ]
         }
       ]
     },

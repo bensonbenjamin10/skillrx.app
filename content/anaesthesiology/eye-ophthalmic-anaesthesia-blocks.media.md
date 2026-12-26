@@ -27,7 +27,7 @@
 
 ## Verify
 
-- Second writing pass, 26 Dec 2026 (depth and pictures; not yet reviewed):
+- Second writing pass, 26 Dec 2026 (depth and pictures; reviewed, see below):
   - Confirmed: sub-Tenon cut in the lower inner quadrant about 5 mm from the limbus, blunt curved cannula (PMC5141624, 2016; PMC10228847, 2023; PMC13302358, 2026 gives 5 to 7 mm).
   - Standard teaching, no open source read: waiting 5 to 10 minutes and testing movement; gentle pressure after the block.
   - The reflex diagram spells "ophthalmic" and "arrhythmias" wrongly; the path itself is right.
@@ -45,3 +45,8 @@
 - Confirmed: Lignocaine 1 to 1.5 mg/kg before extubation. OpenAnesthesia, ocular trauma, https://www.openanesthesia.org/keywords/ocular-trauma/ (1 to 2 mg/kg); PMC13195052, 2026 (1.5 mg/kg).
 - Reworded: Deaths after a beta blocker for phenylephrine. Phenylephrine toxicity and labetalol use, https://www.cambridge.org/core/product/0B2D90E814F1E911413D38DE0C3DB116/core-reader (labetalol given in all three cases that arrested; a child of 4 died after topical phenylephrine). Change: question rule now says exactly that; the advice is the same.
 - Second check, 26 Dec 2026: "On a raw surface" taken out: the source only says topical phenylephrine.
+- Review of the second writing pass, 26 Dec 2026 (another agent than the writer):
+  - Corrected: time to lasting loss of sight "about 90 minutes" is now 60 to 90 (PMC12513446, 2025; other papers say 60 to 100 or 120, PMC13037910, PMC13691131).
+  - Added: what lateral canthotomy is, in `ey-blockx`, because a question asked for it and the note had not explained it. The caption of the CT gave the answer away and was changed; the two block questions changed places.
+  - Confirmed: lower inner cut 5 to 7 mm from the limbus, blunt cannula along the globe without resistance (PMC13302358, 2026; PMC12771858, 2025).
+  - Three pictures looked at. The green and red arrows in the CT are now in the alt text.

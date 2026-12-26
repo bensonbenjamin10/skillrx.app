@@ -8,7 +8,7 @@
 
 | Library id | File | Title | Credit | sha256 |
 |---|---|---|---|---|
-| eeg-anaesthesia-stages-burst-suppression | https://pmc-oa-opendata.s3.amazonaws.com/PMC10557275.1/12871_2023_2297_Fig1_HTML.jpg | EEG strips: light, surgical and too deep anaesthesia | Trace: BMC Anesthesiol 2023;23:337, CC BY 4.0, via PMC | c33bda3d6c0b8a240ea9f2fa06a65a87b5ee62de3865a08932a3ddaac2fd6d71 |
+| eeg-anaesthesia-stages-burst-suppression | https://pmc-oa-opendata.s3.amazonaws.com/PMC10557275.1/12871_2023_2297_Fig1_HTML.jpg | EEG strips: awake, light, surgical and too deep anaesthesia | Trace: BMC Anesthesiol 2023;23:337, CC BY 4.0, via PMC | c33bda3d6c0b8a240ea9f2fa06a65a87b5ee62de3865a08932a3ddaac2fd6d71 |
 
 ## Coverage map
 
@@ -32,5 +32,9 @@
   - Confirmed: Quetiapine small dose in Parkinson disease. Parkinson's Foundation, Safe and contraindicated medications (2026): consider quetiapine, avoid haloperidol; PMC5706782: 12.5 to 25 mg, with caution in parkinsonism.
 - Deepened for beginners, 26 Dec 2026 (new facts):
   - Confirmed: 4AT items and points (PMC10976736, PMC7435102; 4 or more, PMC13025903).
-  - Confirmed: the EEG strips come from a trial in patients of 60 and over that kept propofol at levels C to D (PMC10557275). The paper gives no legend for each letter; the wording for D and E is read from the traces.
+  - Confirmed: the EEG strips come from a trial in patients of 60 and over that kept propofol at levels C to D (PMC10557275). Letters explained in its table 1.
   - Standard teaching, no source opened: Mini-Cog steps, fourfold rise of heart output in the young.
+- Beginner review, 26 Dec 2026 (second agent, not the writer). Every picture downloaded, hash and size matched, licence code read, looked at:
+  - Corrected: EEG caption. The paper's table 1 gives A awake, B light, C light to moderate, D moderate, E profound with burst suppression (PMC10557275); the caption had called A an anaesthetic. Title changed to match.
+  - Corrected: 4AT change item needs the change to be still there in the last 24 hours (PMC8522056).
+  - Standard teaching, no source opened: firm false teeth left in for the mask and taken out before the tube.

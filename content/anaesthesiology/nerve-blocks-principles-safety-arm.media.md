@@ -44,9 +44,17 @@
   - Confirmed: Catheter 4 to 8 mL/h of ropivacaine 0.2%. NYSORA (5 mL/h); PMC13777169, 2026 (5 to 10 mL/h).
 - STILL OPEN: Exact ASRA 2025 wording on surface blocks (full text is behind a login; safe to keep: agrees with the review above).
 
-## Deepened and illustrated, 26 Dec 2026 (writer; needs a new review)
+## Deepened and illustrated, 26 Dec 2026 (writer; reviewed below)
 
 - Loss of about a quarter of the breath after a phrenic block: vital capacity falls 20 to 30% (PMC13495384, PMC7136300; 28 to 62% of patients fell more than 25% in PMC13232923).
 - Positions of the four nerves at the axilla: PMC11951253 (Figure 7), PMC3119420.
 - UNCHECKED (technique, standard teaching): skin entry 1 to 2 cm from the probe; radial side first in the axillary block.
 - No dose, volume or answer was changed. The question on the 50 kg woman no longer claims to teach the block on additives, because it now follows it.
+
+### Review of the deepened text, 26 Dec 2026 (another agent)
+
+- Confirmed: axillary block, needle in line from the anterior (upper) side towards the back of the artery, drug behind the artery first so that the deep nerve is not pushed away and hidden (NYSORA, ultrasound-guided axillary brachial plexus block). The reason in the note was corrected.
+- Corrected: interscalene caption. The source passes the needle between C5 and C6 (PMC13111579, Fig 6); the note tells a beginner to stop beside the roots.
+- Added: clean and numb the skin, small parts, in the axillary steps.
+- All five pictures seen: hash, size and CC BY licence match. The X-ray strip is small (750 x 199) but its arrows can be read.
+- UNCHECKED (standard teaching): skin entry 1 to 2 cm from the probe.

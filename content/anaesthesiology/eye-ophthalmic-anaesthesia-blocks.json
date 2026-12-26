@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 27
+        "minutes": 28
       },
       {
         "segment": "practice",
-        "minutes": 23
+        "minutes": 24
       },
       {
         "segment": "pg",
-        "minutes": 26
+        "minutes": 27
       },
       {
         "segment": "mbbs",
-        "minutes": 19
+        "minutes": 20
       }
     ],
     "aliases": [
@@ -54,7 +54,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T16:28:00+05:30"
+    "draftedAt": "2026-12-26T16:28:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-ey-openq",
@@ -376,10 +377,10 @@
       "style": "number",
       "items": [
         {
-          "id": "i-check-name-and",
+          "id": "i-not-in-an",
           "text": [
             {
-              "text": "Check name and "
+              "text": "Not in an open or infected eye. Check name and "
             },
             {
               "text": "side",
@@ -504,7 +505,14 @@
               "bold": true
             },
             {
-              "text": " (retrobulbar haemorrhage): a tense, pushed-out eye, and sight fades"
+              "text": " (retrobulbar haemorrhage): a tense, pushed-out eye, and sight fades. The blood is trapped in a box of bone and squeezes the nerve and its artery. Sight can be lost for good within 60 to 90 minutes. The eye surgeon opens the box by cutting the outer corner of the lids and its tendon ("
+            },
+            {
+              "text": "lateral canthotomy and cantholysis",
+              "bold": true
+            },
+            {
+              "text": ")"
             }
           ]
         },
@@ -543,7 +551,7 @@
               "bold": true
             },
             {
-              "text": " along the nerve sheath, within minutes: drowsy, cannot swallow, stops breathing"
+              "text": " along the nerve sheath, within minutes: drowsy, cannot swallow, stops breathing. Support the breathing and the circulation until the drug wears off"
             }
           ]
         },
@@ -562,7 +570,7 @@
         "width": 795,
         "height": 765
       },
-      "alt": "Axial CT through both orbits. On the left side of the picture the eyeball is pushed forward by a grey collection marked with asterisks, and its back wall is pulled into a point, marked with yellow arrows. A red guitar pick is drawn in the corner for comparison.",
+      "alt": "Axial CT through both orbits. On the left side of the picture the eyeball is pushed forward by a grey collection marked with asterisks, and its back wall is pulled into a point, marked with yellow arrows. Green arrows mark fractures and a red double arrow the swollen lid. A red guitar pick is drawn in the corner for comparison.",
       "caption": [
         {
           "text": "Blood behind the eye. This one followed a fall, but a bleed after a needle block does the same. The clot (asterisks) pushes the eyeball forward, and the optic nerve holds it back, so the back of the eyeball is pulled to a point like a "
@@ -572,7 +580,7 @@
           "bold": true
         },
         {
-          "text": ". Sight can be lost for good after about 90 minutes. You should never need this scan first: the hard, bulging eye makes the diagnosis."
+          "text": ". This patient had fractures too (green arrows). After a block, do not wait for a scan like this one."
         }
       ],
       "source": {
@@ -586,13 +594,13 @@
     },
     {
       "type": "question",
-      "id": "b-q-ey-bleedq",
-      "questionId": "q-ey-bleedq"
+      "id": "b-q-ey-brainq",
+      "questionId": "q-ey-brainq"
     },
     {
       "type": "question",
-      "id": "b-q-ey-brainq",
-      "questionId": "q-ey-brainq"
+      "id": "b-q-ey-bleedq",
+      "questionId": "q-ey-bleedq"
     },
     {
       "type": "heading",
@@ -899,58 +907,6 @@
       ]
     },
     {
-      "id": "q-ey-bleedq",
-      "stem": "One minute after a peribulbar block the eye is pushed forward, hard as a stone and black round the lids. He sees only light, and the pupil no longer reacts. What saves the sight?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Press on the eye for 20 minutes and go on"
-        },
-        {
-          "key": "B",
-          "text": "CT of the orbit"
-        },
-        {
-          "key": "C",
-          "text": "Call the eye surgeon to cut the outer corner of the lids and its tendon now"
-        },
-        {
-          "key": "D",
-          "text": "Acetazolamide and look again in an hour"
-        }
-      ],
-      "correct": "C",
-      "explanation": {
-        "whyYourPickFeltRight": {
-          "A": "Gentle pressure stops small bleeds.",
-          "B": "It shows the blood.",
-          "D": "It lowers eye pressure."
-        },
-        "whyRight": "Sight can be lost for good after about 90 minutes. Record vision before and after. Postpone the operation.",
-        "memoryCues": [
-          "Hard, bulging, blind: cut the corner."
-        ],
-        "allOptions": {
-          "A": "Pressure in the orbit already cuts off the artery to the retina.",
-          "B": "The diagnosis is made by hand and eye, and minutes count.",
-          "C": "Correct: it opens the box and lets blood back to the nerve.",
-          "D": "Useful as an extra, too slow alone."
-        },
-        "references": [
-          {
-            "source": "Royal College of Anaesthetists and Royal College of Ophthalmologists: local anaesthesia for ophthalmic surgery (2012)"
-          }
-        ]
-      },
-      "difficulty": "hard",
-      "tags": [
-        "retrobulbar-haemorrhage"
-      ],
-      "teaches": [
-        "b-ey-blockx"
-      ]
-    },
-    {
       "id": "q-ey-brainq",
       "stem": "Five minutes after a retrobulbar block a woman of 70 becomes drowsy, cannot swallow, then stops breathing. Pulse 104, pressure 168/92. What do you do?",
       "options": [
@@ -1001,6 +957,58 @@
       "teaches": [
         "b-ey-blockx",
         "b-ey-blocks"
+      ]
+    },
+    {
+      "id": "q-ey-bleedq",
+      "stem": "One minute after a peribulbar block the eye is pushed forward, hard as a stone and black round the lids. He sees only light, and the pupil no longer reacts. What saves the sight?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Press on the eye for 20 minutes and go on"
+        },
+        {
+          "key": "B",
+          "text": "CT of the orbit"
+        },
+        {
+          "key": "C",
+          "text": "Call the eye surgeon to cut the outer corner of the lids and its tendon now"
+        },
+        {
+          "key": "D",
+          "text": "Acetazolamide and look again in an hour"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Gentle pressure stops small bleeds.",
+          "B": "It shows the blood.",
+          "D": "It lowers eye pressure."
+        },
+        "whyRight": "Sight can be lost for good within 60 to 90 minutes. Record vision before and after. Postpone the operation.",
+        "memoryCues": [
+          "Hard, bulging, blind: cut the corner."
+        ],
+        "allOptions": {
+          "A": "Pressure in the orbit already cuts off the artery to the retina.",
+          "B": "The diagnosis is made by hand and eye, and minutes count.",
+          "C": "Correct: it opens the box and lets blood back to the nerve.",
+          "D": "Useful as an extra, too slow alone."
+        },
+        "references": [
+          {
+            "source": "Royal College of Anaesthetists and Royal College of Ophthalmologists: local anaesthesia for ophthalmic surgery (2012)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "retrobulbar-haemorrhage"
+      ],
+      "teaches": [
+        "b-ey-blockx"
       ]
     },
     {

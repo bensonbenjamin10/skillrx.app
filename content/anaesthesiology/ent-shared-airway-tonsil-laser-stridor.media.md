@@ -30,7 +30,7 @@
 
 ## Verify
 
-- Second writing pass, 26 Dec 2026 (depth and pictures; not yet reviewed):
+- Second writing pass, 26 Dec 2026 (depth and pictures; reviewed, see below):
   - Confirmed and new: croup, nebulised adrenaline 1 mg/mL, 0.5 mL/kg up to 5 mL (PMC13553941, 2026; PMC8109687, 2021; PMC13642681, 2026).
   - Confirmed: most airway foreign bodies are not seen on a film, and a normal film does not exclude one (PMC11207020, 2024).
   - Confirmed: blocked inner tube is taken out first (PMC5469676, 2017).
@@ -47,3 +47,8 @@
 - Confirmed: Halve the opioid in sleep apnoea. Society of Anesthesia and Sleep Medicine 2018, PMC6135479 (half the morphine when lowest saturation under 85%; it notes that other studies disagree).
 - Confirmed: Croup 6 months to 3 years. PMC13553941, 2026.
 - Confirmed: Mean 60 to 70 for ear surgery. PMC13445806, 2026 (60 to 70 mmHg used).
+- Review of the second writing pass, 26 Dec 2026 (another agent than the writer):
+  - Confirmed: nebulised adrenaline 1 mg/mL, 0.5 mL/kg, 5 mL at most (PMC13553941, PMC13642681, both 2026; NICE 0.4 to 0.5 mL/kg, quoted in PMC12230069, 2025). Now says "by nebuliser only", with a worked 8 kg child. Watching for at least 3 hours agrees with the croup note in Paediatrics.
+  - Corrected: after an airway fire, ventilate only when the fire is out, first with air (agrees with the theatre safety note).
+  - Reworded: "crying doubles the flow", a number without a source.
+  - Three pictures looked at. The tracheostomy flange carries a few printed letters, not readable as a maker's name.

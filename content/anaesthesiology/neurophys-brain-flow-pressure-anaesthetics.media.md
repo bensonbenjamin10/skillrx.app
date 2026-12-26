@@ -28,7 +28,7 @@
 
 ## Verify
 
-- Second writing pass, 26 Dec 2026 (depth and pictures; not yet reviewed):
+- Second writing pass, 26 Dec 2026 (depth and pictures; reviewed, see below):
   - Confirmed: P2 above P1 means lost compliance (PMC11604689, 2024; PMC11341783, 2024).
   - Confirmed: mannitol crystals in the cold, inspect before use (US label, Osmitrol). The 150 mL example is arithmetic: 0.5 g/kg, 60 kg, 20%.
   - Standard teaching, no open source read: closing the ventricular drain before the patient is moved, zero at the ear canal afterwards.
@@ -43,3 +43,8 @@
   - Confirmed: Flow thresholds 20, 15 and 10. PMC13720517, 2026 (EEG abnormal near 20, lost at 15 to 17); PMC10517431, 2023 (dead tissue under 10).
   - Confirmed: Lignocaine 1 to 1.5 mg/kg before the laryngoscope. PMC12888679, 2026 (1.5 mg/kg IV held skull pressure during suction); PMC13179069, 2026 (1.5 mg/kg at induction). Direct proof for laryngoscopy in head injury not seen.
   - Confirmed: CRASH, SAFE and BEST-TRIP results (craniectomy is not in the note). Abstracts read: Lancet 2005 (PMID 15936423), NEJM 2007 (17761591), NEJM 2012 (23234472).
+- Review of the second writing pass, 26 Dec 2026 (another agent than the writer):
+  - Confirmed: ventricular drain is levelled and zeroed again after every change of position, bed height or transport, and the number is not true while fluid drains (PMC13840713, 2026); close it for a change of position, open or closed for a journey is decided for each patient (PMC12866605, 2026); wrong height drains too much or too little (PMC13277701, 2026).
+  - Added: hang the chamber at the ordered height and open the drain again; watch the patient while it is closed; what to do if pressure climbs.
+  - Removed: "extra oxygen does not harm flow" (high oxygen narrows brain vessels a little).
+  - All three pictures looked at, sha256 and licence checked.

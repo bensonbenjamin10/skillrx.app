@@ -32,13 +32,13 @@
 
 ## Verify
 
-- Second writing pass, 26 Dec 2026 (depth and pictures; not yet reviewed):
+- Second writing pass, 26 Dec 2026 (depth and pictures; reviewed, see below):
   - Confirmed: six scalp nerves on each side (PMC13432998, 2026; PMC11603626, 2024).
   - Confirmed: pin insertion raises pressure, scalp block blunts it (PMC12941866, 2026).
   - Confirmed: cold saline first, then small boluses of propofol for a fit while mapping (PMC13893361, 2026).
   - Confirmed: late ischaemia 3 to 14 days (PMC11772537, 2024); the note keeps day 4 to 14.
   - Confirmed: trapped air after the semi-sitting position, twist-drill release, Mount Fuji sign (PMC7550361, 2020).
-  - Standard teaching, no open source read: Glasgow Coma Scale items; 100% oxygen and lying flat for trapped air; steps of turning prone.
+  - Standard teaching, no open source read: Glasgow Coma Scale items; steps of turning prone.
   - No dose, limit or answer key was changed.
 - Review, 26 Dec 2026 (second agent, not the writer).
 - Confirmed by reading the guideline: AHA and ASA 2023 (short-acting drugs, avoid severe low and high pressure and swings, no number; enteral nimodipine; adenosine may be considered); ESO, EANS and ESMINT 2026 (PMC13151661: very high pressure only, slowly; treat within 24 h); AHA and ASA stroke 2026 (at or under 180/105 during and for 24 h; under 140 harmful after successful opening).
@@ -52,3 +52,11 @@
   - Confirmed: A quarter of people have a hole between the atria. PMC13513322, 2026 (20 to 25%).
   - Confirmed: Protamine 1 mg for 100 units. US label, protamine sulfate.
   - Confirmed: CRASH-3 doses and window. Lancet 2019, PMC6853170 (1 g over 10 min, 1 g over 8 h, within 3 h).
+- Review of the second writing pass, 26 Dec 2026 (another agent than the writer):
+  - Corrected: the waking steps let the tube out before the patient obeyed. Now reversal to 0.9, awake and obeying first, as in "Your first general anaesthetic".
+  - Corrected: turning prone. The surgeon leads when the neck is unstable; 100% oxygen before the circuit comes off; tube depth and both sides checked after the turn (PMC13077800, 2026 for the team log-roll with the neck in line). The number of people is standard teaching, UNCHECKED.
+  - Added and confirmed: compressions on the back when the heart stops in the prone position (PMC9438830, 2022, quoting the American and British councils).
+  - Corrected: "the patient was not sitting" in the air embolism caption; the source does not state the position (PMC5373014). Its five and three minutes were confirmed.
+  - Trapped air: oxygen helps it to be absorbed (PMC13592138, 2026). Lying flat was a firm order; sources differ, so the surgeon is asked.
+  - Confirmed: coma scale stimuli, nail, shoulder muscle, above the eye socket (PMC12714156, 2025).
+  - Scalp block limits taken from DOSES.md. All four pictures looked at.

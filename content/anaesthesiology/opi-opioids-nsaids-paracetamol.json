@@ -14,7 +14,7 @@
       },
       {
         "segment": "practice",
-        "minutes": 30
+        "minutes": 31
       },
       {
         "segment": "pg",
@@ -53,7 +53,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T19:30:00+05:30"
+    "draftedAt": "2026-12-26T19:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-op-slowq",
@@ -182,72 +183,6 @@
       ]
     },
     {
-      "type": "text",
-      "id": "b-op-co2",
-      "content": [
-        {
-          "text": "Carbon dioxide is the early signal and saturation the late one.",
-          "bold": true
-        },
-        {
-          "text": " On room air, slow breathing soon lowers the saturation. A patient on "
-        },
-        {
-          "text": "oxygen",
-          "bold": true
-        },
-        {
-          "text": " can keep a saturation of 97% while carbon dioxide climbs to dangerous levels, because a few breaths of rich gas are enough to fill haemoglobin but not to wash out carbon dioxide. High carbon dioxide makes the patient sleepier, and sleep slows breathing further. So watch the sedation level and count the breathing rate for a full minute."
-        }
-      ]
-    },
-    {
-      "type": "image",
-      "id": "b-op-f-oird",
-      "kind": "scan",
-      "asset": {
-        "sha256": "a2883abf7b71c27f5a0789c93b8fc0ce634971e6abaa7b2ecd16ab5fb3e50f5d",
-        "width": 689,
-        "height": 483
-      },
-      "alt": "Four pairs of monitor traces from patients after surgery. In each pair the upper trace shows exhaled carbon dioxide and the lower one saturation in red and heart rate in green. In A the breaths stop for long gaps and the saturation falls in waves. In B the breaths also stop, but the saturation stays near the top. In C the breaths are few and wide apart and the saturation is normal.",
-      "caption": [
-        {
-          "text": "Each blue spike is a breath. "
-        },
-        {
-          "text": "A, the usual picture:",
-          "bold": true
-        },
-        {
-          "text": " the breaths stop, and the red saturation line dips soon after. "
-        },
-        {
-          "text": "B, on added oxygen:",
-          "bold": true
-        },
-        {
-          "text": " the breaths stop too, but the saturation hardly moves, so nobody is warned. "
-        },
-        {
-          "text": "C, on oxygen:",
-          "bold": true
-        },
-        {
-          "text": " very slow breathing with a normal saturation. This is why sedation and breathing rate come first."
-        }
-      ],
-      "source": {
-        "origin": "open-licence",
-        "title": "Breathing and saturation in opioid respiratory depression",
-        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11734825/",
-        "licence": "agreement",
-        "credit": "Traces: Biomol Biomed 2024;25(2):327-37, CC BY 4.0 (panel A reprinted), via PMC",
-        "retrievedAt": "2026-12-26",
-        "agreement": "LEGAL-PENDING"
-      }
-    },
-    {
       "type": "table",
       "id": "b-op-sed",
       "caption": "How sleepy is too sleepy? Look before each dose",
@@ -291,6 +226,79 @@
           ]
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-op-co2",
+      "content": [
+        {
+          "text": "Carbon dioxide is the early signal and saturation the late one.",
+          "bold": true
+        },
+        {
+          "text": " On room air, slow breathing soon lowers the saturation. A patient on "
+        },
+        {
+          "text": "oxygen",
+          "bold": true
+        },
+        {
+          "text": " can keep a saturation of 97% while carbon dioxide climbs to dangerous levels, because a few breaths of rich gas are enough to fill haemoglobin but not to wash out carbon dioxide. High carbon dioxide makes the patient sleepier, and sleep slows breathing further. So watch the sedation level and count the breathing rate for a full minute."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-op-f-oird",
+      "kind": "scan",
+      "asset": {
+        "sha256": "a2883abf7b71c27f5a0789c93b8fc0ce634971e6abaa7b2ecd16ab5fb3e50f5d",
+        "width": 689,
+        "height": 483
+      },
+      "alt": "Four pairs of monitor traces from patients after surgery. In each pair the upper trace shows exhaled carbon dioxide and the lower one saturation in red and heart rate in green. In A the breaths stop for long gaps and the saturation falls in waves. In B the breaths also stop, but the saturation stays near the top. In C the breaths are few and wide apart and the saturation is normal. In D the breaths are regular but the saturation stays near 87 percent.",
+      "caption": [
+        {
+          "text": "Each blue spike is a breath. "
+        },
+        {
+          "text": "A, the usual picture:",
+          "bold": true
+        },
+        {
+          "text": " the breaths stop, and the red saturation line dips soon after. "
+        },
+        {
+          "text": "B, on added oxygen:",
+          "bold": true
+        },
+        {
+          "text": " the breaths stop too, but the saturation hardly moves, so nobody is warned. "
+        },
+        {
+          "text": "C, on oxygen:",
+          "bold": true
+        },
+        {
+          "text": " very slow breathing with a normal saturation. "
+        },
+        {
+          "text": "D is a different problem:",
+          "bold": true
+        },
+        {
+          "text": " normal breaths but a low saturation, which points to the lungs, such as collapse or pneumonia. This is why sedation and breathing rate come first."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Breathing and saturation in opioid respiratory depression",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11734825/",
+        "licence": "agreement",
+        "credit": "Traces: Biomol Biomed 2024;25(2):327-37, CC BY 4.0 (panel A reprinted), via PMC",
+        "retrievedAt": "2026-12-26",
+        "agreement": "LEGAL-PENDING"
+      }
     },
     {
       "type": "question",
@@ -598,7 +606,7 @@
         },
         {
           "id": "i-give-morphine-2",
-          "text": "Give morphine 2 to 3 mg, wait 5 minutes, ask again, look at the sedation, and repeat. Small steps find the right dose in a patient whose need you cannot know"
+          "text": "Give morphine 2 to 3 mg, wait 5 minutes, ask again, look at the sedation, and repeat. Small steps find the right dose in a patient whose need you cannot know. In an old or frail patient make the steps smaller"
         },
         {
           "id": "i-remember-the-delay",
@@ -1352,6 +1360,7 @@
         "respiratory-depression"
       ],
       "teaches": [
+        "b-op-sed",
         "b-op-effects"
       ]
     },

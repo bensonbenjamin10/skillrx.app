@@ -40,8 +40,11 @@
   - Volatile limits for evoked potentials: confirmed. Neurophysiological monitoring during surgery on the central nervous system, 2015, PMC13524422: 0.5 MAC for motor, up to 0.8 MAC for sensory signals. Low-dose volatile still weakens motor signals (2025, PMC12326568).
   - Neurophysiology society reference: confirmed. Macdonald, Intraoperative motor evoked potential monitoring: a position statement by the American Society of Neurophysiological Monitoring, Clin Neurophysiol 2013, PMID 24055297.
   - Ketamine 0.5 mg/kg raises the index: confirmed. Effect of ketamine on the bispectral index during propofol and remifentanil, 2025, PMC12063679: over 60 at 4.4 min after about 0.57 mg/kg, peak at 16 min.
-- Depth and pictures pass, 26 Dec 2026 (writer; waits for its reviewer):
+- Depth and pictures pass, 26 Dec 2026 (writer):
   - Confirmed: the eye fails to see fade above a ratio of 0.4 (PMC13124264).
   - Confirmed: cold causes coagulopathy, wound infection and slow waking (PMC13477116).
   - Arithmetic: 35 to 45 mmHg is 4.7 to 6.0 kPa.
   - No dose, limit or answer key was changed.
+- Review of the deepened text, 26 Dec 2026 (second agent, not the writer). Every picture downloaded, hash and size matched, licence read, looked at.
+  - New text agrees with the checked text; both sets of capnograms agree with the captions in their paper (PMC11024230).
+  - Added: plain meaning of train-of-four, PaO2, co-oximetry and G6PD at first use. No dose, limit or answer key changed.

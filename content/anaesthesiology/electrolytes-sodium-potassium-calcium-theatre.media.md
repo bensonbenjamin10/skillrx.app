@@ -39,8 +39,12 @@ Every picture was looked at. `license_code` is "CC BY" for each in the PMC open-
 - Confirmed: Put off planned surgery under 130 or over 150. Wagner, The positives and negatives of preoperative electrolyte disturbances, SAJAA 2021, https://wiredspace.wits.ac.za/server/api/core/bitstreams/3bdb234f-d2ec-4f07-ae71-50636ee5f1fd/content (over 150 postpone; above 130 generally safe; it would consider cancelling under 120).
 - Confirmed: Low sodium lowers the MAC. StatPearls, minimum alveolar concentration, https://statpearls.com/point-of-care/25177.
 - Confirmed: 1 mmol/L fall in potassium is 200 to 400 mmol. Hypokalemia-induced cardiac arrest, 2023, PMC10023261.
-- Beginner pass, 26 Dec 2026 (writer, not yet reviewed):
+- Beginner pass, 26 Dec 2026 (writer; reviewed, see below):
   - Potassium drip steps use the limits already confirmed (10 and 20 mmol an hour, 40 mmol in a litre); 20 mmol in 500 mL over 2 hours is the same by arithmetic.
   - Confirmed: chloride holds about three times the calcium of gluconate (PMC13081568, PMC8150383).
   - ECG cases: potassium 1.7 mmol/L (PMC9872846); sinus rhythm, P waves lost, sine wave at 21:07, 21:10, 21:11 (PMC13526521, times read from the figure).
   - Standard teaching, no source read: 40% of calcium on albumin.
+- Review of the beginner pass, 26 Dec 2026 (third agent, not the writer). Every picture downloaded, sha256, size and licence checked, and looked at.
+  - Numbers listed as missing (10 mmol/h, 40 mmol/L, 2%) are present as "10 mmol an hour", "40 mmol in a litre" and "98% inside".
+  - Confirmed: about 40% of calcium is bound to albumin (PMC13733236, PMC13703762, 2026).
+  - The torsades question moved, because its answer stood in the block right above.

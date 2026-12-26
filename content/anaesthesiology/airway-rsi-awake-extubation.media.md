@@ -38,3 +38,6 @@
   - The aspiration films are from a case report in which steroids were given; the note keeps "no routine steroid".
   - The oedema films are of a patient after tracheostomy; the caption says so.
   - Worked figure: 9 mg/kg for a lean 50 kg is 450 mg, 45 sprays of 10 mg (arithmetic).
+- Review of the deepened text and pictures, 26 Dec 2026 (second agent). All pictures downloaded, sha256, size and licence checked, and looked at.
+  - Corrected: alt text of the scope picture (the cords form a V with its point below). The arrow marks the glottic opening, as in the paper (PMC13816498).
+  - Changed: CPAP, AIDAA and Ludwig's angina explained; oesophagus instead of gullet.

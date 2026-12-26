@@ -40,9 +40,16 @@
   - Corrected: Midazolam 1 to 2 mg for a fit. International Pain and Spine Intervention Society emergency protocol 2026, PMC13276539 (2 to 5 mg IV). Change: now 2 to 5 mg IV in small steps.
 - STILL OPEN: Durations of action (chloroprocaine up to 60 min seen in the US label; the ranges for lignocaine, prilocaine and plexus bupivacaine not seen; safe to keep: common teaching, not a dose or limit).
 
-## Deepened and illustrated, 26 Dec 2026 (writer; needs a new review)
+## Deepened and illustrated, 26 Dec 2026 (writer; reviewed below)
 
 - Fits come first because the brain's inhibitory pathways are blocked first: PMC13719066, PMC11682024, PMC11244727.
 - Bier block numb "within about 10 minutes": sensory onset 4 to 7 minutes in PMC3988948, PMC3966418, PMC3836598.
 - Lignocaine spinals leave pain in the buttocks and legs that starts within the first 24 hours (transient neurologic symptoms): PMC5994870, PMC2678701. The words "for a day or two" are standard teaching.
 - UNCHECKED (standard teaching, no dose): most reactions to the dentist's injection are adrenaline or a faint.
+
+### Review of the deepened text, 26 Dec 2026 (another agent)
+
+- Second review, new text read line by line against the checked text: no dose, limit or time changed. Bier block order (upper cuff first, lower cuff over numb skin later) agrees with the text checked on 25 Dec.
+- Corrected: the methaemoglobinaemia question and card now point to `b-la-methb`.
+- Both pictures seen: hash, size and CC BY licence match.
+- UNCHECKED (harmless): dentist's injection sentence; skin wheal timing.

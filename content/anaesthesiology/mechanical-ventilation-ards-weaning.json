@@ -10,11 +10,11 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 34
+        "minutes": 35
       },
       {
         "segment": "practice",
-        "minutes": 29
+        "minutes": 30
       },
       {
         "segment": "pg",
@@ -22,7 +22,7 @@
       },
       {
         "segment": "mbbs",
-        "minutes": 24
+        "minutes": 25
       }
     ],
     "aliases": [
@@ -54,7 +54,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T16:32:41+05:30"
+    "draftedAt": "2026-12-26T16:32:41+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-mv-ardsq",
@@ -204,7 +205,7 @@
               "bold": true
             },
             {
-              "text": ": 10 to 12 cmH₂O in, 4 to 5 out. Raise the upper number in steps until the breath is 6 to 8 mL/kg and the rate falls"
+              "text": ": 10 to 12 cmH₂O during the breath in (the machine calls it IPAP), 4 to 5 during the breath out (EPAP). Raise the upper number in steps until the breath is 6 to 8 mL/kg and the rate falls"
             }
           ]
         },
@@ -793,7 +794,7 @@
           "bold": true
         },
         {
-          "text": ": with one silent side and a falling pressure, open the chest first, in the 4th or 5th space just in front of the mid-armpit line."
+          "text": ": with one silent side and a falling pressure, open the chest first with a finger or a needle, in the 4th or 5th space just in front of the mid-armpit line."
         }
       ],
       "source": {
@@ -849,10 +850,10 @@
         "width": 714,
         "height": 561
       },
-      "alt": "Three ventilator curves: airway pressure, flow with three small bumps circled, and pressure in the gullet with three arrows",
+      "alt": "Three ventilator curves: airway pressure, flow with three small bumps circled, and pressure in the oesophagus with three arrows",
       "caption": [
         {
-          "text": "He pulls and gets nothing. The lowest curve is the pressure in the gullet, which falls each time the patient tries to breathe. At the three "
+          "text": "He pulls and gets nothing. The lowest curve is the pressure in the oesophagus, which falls each time the patient tries to breathe. At the three "
         },
         {
           "text": "arrows",
@@ -892,7 +893,7 @@
           "bold": true
         },
         {
-          "text": " It collapses lung, narrows vessels, and hides a lung that is getting worse: a saturation of 100% on FiO₂ 0.8 can be a PaO₂ of 90 or 400. Once he is settled bring FiO₂ down first, to 0.6 or less, and then PEEP."
+          "text": " It collapses lung, narrows vessels, and hides a lung that is getting worse: a saturation of 100% on FiO₂ 0.8 can be a PaO₂ of 120 or 400. Once he is settled bring FiO₂ down first, to 0.6 or less, and then PEEP."
         }
       ]
     },
@@ -948,10 +949,10 @@
         "width": 754,
         "height": 865
       },
-      "alt": "Chest X-ray with patchy white shadowing through both lungs, a normal-sized heart and monitoring leads",
+      "alt": "Chest X-ray with patchy white shadowing through both lungs that hides the edge of the heart, a curved spine, a breathing tube and monitoring leads",
       "caption": [
         {
-          "text": "Severe ARDS on the day of admission, in a patient with tuberculosis. Look for "
+          "text": "Severe ARDS on the day of admission, in a patient with tuberculosis; her spine is curved, which is not part of ARDS. Look for "
         },
         {
           "text": "patchy white shadow in both lungs",
@@ -1008,8 +1009,11 @@
               "text": "Set PEEP higher in moderate and severe disease; "
             },
             {
-              "text": "no long squeezes to open the lung",
+              "text": "no long, high-pressure squeezes to open the lung",
               "bold": true
+            },
+            {
+              "text": ": in ARDS they do harm. The short held breath used in theatre is a different thing"
             }
           ]
         },
@@ -1031,7 +1035,7 @@
         },
         {
           "id": "i-steroid-suggested-by",
-          "text": "Steroid: suggested by ATS and SCCM (2024), such as dexamethasone 20 mg a day for 5 days, then 10 mg for 5. Never started after day 14"
+          "text": "Steroid: suggested by the American Thoracic Society and the Society of Critical Care Medicine (2024), such as dexamethasone 20 mg a day for 5 days, then 10 mg for 5. Never started after day 14"
         },
         {
           "id": "i-ecmo-a-pump",
@@ -1119,8 +1123,16 @@
           ]
         },
         {
-          "id": "i-back-to-the",
-          "text": "Back to the old way when the ratio stays at 150 or more on his back for 4 hours, PEEP 10 or less, FiO₂ 0.6 or less"
+          "id": "i-stop-the-prone",
+          "text": [
+            {
+              "text": "Stop the prone sessions",
+              "bold": true
+            },
+            {
+              "text": " when the ratio stays at 150 or more on his back for 4 hours, PEEP 10 or less, FiO₂ 0.6 or less"
+            }
+          ]
         }
       ]
     },
@@ -1651,6 +1663,7 @@
         "auto-peep"
       ],
       "teaches": [
+        "b-mv-stack",
         "b-mv-peak"
       ]
     },

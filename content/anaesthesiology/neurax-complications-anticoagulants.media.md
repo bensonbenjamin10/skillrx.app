@@ -38,9 +38,15 @@
   - Corrected: Prasugrel and ticagrelor restart at about 24 hours. PMC13200797, 2026 (table of ASRA 2025: at once if no loading dose, 6 h after catheter removal with one); OpenAnesthesia and NYSORA (ASRA 2018) agree. Change: row now says at once; 6 hours with a loading dose; no catheter.
   - Confirmed: High-dose enoxaparin: 24 h after the needle, 48 to 72 after high-risk surgery. OpenAnesthesia part 1 (ASRA 2018: 24 h, and 48 h after high-risk surgery); PMC13200797 (24 to 72 h by bleeding risk; 4 h or more after the catheter is out).
 
-## Deepened and illustrated, 26 Dec 2026 (writer; needs a new review)
+## Deepened and illustrated, 26 Dec 2026 (writer; reviewed below)
 
 - Modified Bromage score 0 to 3: PMC2911613, PMC3862143.
 - Taking the catheter out on the side needs less force than sitting; flex, change position, never force: PMC5292835, PMC2892593.
 - Blood patch under sterile conditions for both the back and the blood: PMC9331680. Rest and no lifting afterwards: advice differs between units (PMC10958270, PMC13714896 on spontaneous leaks), so no time is given.
 - No waiting time was changed.
+
+### Review of the deepened text, 26 Dec 2026 (another agent)
+
+- Second review: every waiting time compared with the checked text; none changed. Bromage score and catheter removal steps read and agreed.
+- Corrected: the haematoma caption no longer claims that a narrowed cord can be seen; the source states T3 to T6 with cord compression.
+- All three pictures seen: hash, size and CC BY licence match.

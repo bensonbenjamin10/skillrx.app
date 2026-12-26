@@ -38,8 +38,17 @@
   - Confirmed: Cuff leak 110 mL. PMC12258314, 2025 (under 110 mL or 10% of tidal volume); PMC10926042, 2024.
   - Confirmed: D-type cylinder about 7,000 L. PATH and USAID RISE, SOP on oxygen cylinder, 2022.
 
-## Deepened and illustrated, 26 Dec 2026 (writer; needs a new review)
+## Deepened and illustrated, 26 Dec 2026 (writer)
 
 - Inspiratory hold of 0.5 seconds or more: seen in use, PMC13890853.
 - Chest opened in the 4th or 5th space in front of the mid-armpit line: agrees with the trauma note.
 - The film series in PMC13265084 was left out: its labels and its legend contradict each other.
+
+## Second review, 26 Dec 2026 (claude-opus-5-6, not the writer)
+
+- Pictures: every file downloaded again, checksum, size and CC BY licence match, looked at beside its legend: kept.
+- Every calculation redone and right (ROX 3.2, predicted weights, ratio 90, driving pressure 24, cylinder times).
+- Corrected: saturation of 100% on FiO2 0.8 went with "PaO2 90"; now 120 (at 90 the saturation is about 97%).
+- Corrected: alt text of the ARDS film claimed a normal-sized heart, which cannot be seen; it now names the hidden heart border and the curved spine.
+- Clarified: the advice against recruitment is for prolonged manoeuvres in ARDS (ATS 2024, PMC10870893), not the short breath in theatre.
+- Clarified: chest opened with a finger or a needle, as in the trauma note.

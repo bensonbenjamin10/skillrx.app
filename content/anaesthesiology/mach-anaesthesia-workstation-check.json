@@ -18,7 +18,7 @@
       },
       {
         "segment": "pg",
-        "minutes": 33
+        "minutes": 34
       },
       {
         "segment": "mbbs",
@@ -52,7 +52,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T18:30:00+05:30"
+    "draftedAt": "2026-12-26T18:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-mw-crossq",
@@ -332,8 +333,8 @@
                 "bold": true
               }
             ],
-            "Everything above: it is the only one that tests what the patient really gets",
-            "Nothing, if it is calibrated and its alarm is switched on. That is your job"
+            "It finds every fault above, because it is the only one that tests what the patient really gets",
+            "It only warns: you must act. It is silent if it is not calibrated or its alarm is off, and both are your job"
           ]
         }
       ]
@@ -350,7 +351,7 @@
       "alt": "Four drawings of three flowmeter tubes side by side, each with a leak at the top of one tube shown by an arrow. In the two upper drawings, marked unsafe, oxygen is the first or the middle tube. In the two lower drawings, marked safe, oxygen is the last tube, nearest the outlet on the right.",
       "caption": [
         {
-          "text": "Gas flows to the right, and one tube has a leak. When oxygen is upstream (top row) the leak lets "
+          "text": "Gas flows to the right, and one tube has a leak. When oxygen is not the last tube (top row) the leak lets "
         },
         {
           "text": "oxygen",
@@ -500,7 +501,7 @@
       ],
       "source": {
         "origin": "open-licence",
-        "title": "Splitting of the fresh gas in a variable-bypass vaporiser (Figure 6)",
+        "title": "Splitting of the fresh gas in a variable-bypass vaporiser (Figure 2)",
         "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3821262/",
         "licence": "agreement",
         "credit": "Drawing: Indian J Anaesth 2013;57(5):455-63, CC BY-NC-SA, via PMC",
@@ -561,7 +562,7 @@
         },
         {
           "id": "i-only-one-can",
-          "text": "Only one can be on at a time, or the second is filled with the first agent. The interlock should stop it: test it"
+          "text": "Only one can be on at a time. With two on, the patient gets both vapours together, and the first agent also gets into the second vaporiser. The interlock should stop it: test it"
         },
         {
           "id": "i-an-empty-one",

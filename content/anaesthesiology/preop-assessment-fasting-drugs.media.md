@@ -40,3 +40,6 @@ Review, 25 Dec 2026 (second agent).
   - Gastric ultrasound: empty antrum looks like a target, clear fluid black, more than 1.5 mL/kg or any solid is full, right side down (PMC12254052).
   - DASI has 12 items (PMC13675856, PMC12993019). Clinical Frailty Scale 1 to 9; 5 is help with finances, transport, heavy housework (PMC13707131, PMC13546642).
   - The scans come from a semaglutide study.
+- Review of the deepened text and pictures, 26 Dec 2026 (second agent). All pictures downloaded, sha256, size and licence checked, and looked at.
+  - Confirmed: pacemaker inhibition and wrong shocks from diathermy, external defibrillation ready (PMC13266869). Scan captions agree with the paper (PMC12254052).
+  - Changed: P2Y12 row now names each drug with its time; aspirin with a stent reads as in the stent block; INR, CPAP, ESAIC, ASA explained.

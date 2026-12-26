@@ -52,7 +52,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T16:24:33+05:30"
+    "draftedAt": "2026-12-26T16:24:33+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-ca-peaq",
@@ -243,6 +244,23 @@
       ]
     },
     {
+      "type": "trap",
+      "id": "b-ca-flat",
+      "title": "\"There is no trace because he is in arrest\"",
+      "content": [
+        {
+          "text": "Good compressions carry some carbon dioxide to the lungs. So a "
+        },
+        {
+          "text": "flat carbon dioxide trace in arrest means the tube is in the oesophagus",
+          "bold": true
+        },
+        {
+          "text": " (the food pipe) until proven otherwise. Take it out or prove it by sight at once."
+        }
+      ]
+    },
+    {
       "type": "pearl",
       "id": "b-ca-co2",
       "content": [
@@ -271,7 +289,7 @@
         "width": 5504,
         "height": 3500
       },
-      "alt": "Four box plots of end-tidal carbon dioxide over the last 20 minutes of resuscitation. In the green plots of patients without return of circulation, the boxes start near 30 mmHg and slowly fall to about 20. In the blue and orange plots, for return of circulation and survivors, they rise from about 30 to 50 or more at the end.",
+      "alt": "Four box plots of end-tidal carbon dioxide over the last 20 minutes of resuscitation. In the green plots of patients without return of circulation, the boxes start near 30 mmHg and slowly fall to about 20. In the blue and orange plots, for return of circulation and survivors, they start between 30 and 45 and end at 50 or more.",
       "caption": [
         {
           "text": "End-tidal carbon dioxide in the last 20 minutes of real arrests. Top left, the heart did not restart: values drift "
@@ -299,24 +317,7 @@
         "credit": "Chart: JAMA Netw Open 2024;7(7):e2419274, CC BY 4.0, via PMC",
         "retrievedAt": "2026-12-26"
       },
-      "longDescription": "Four box plots of end-tidal carbon dioxide over the last 20 minutes of resuscitation. In the green plots of patients without return of circulation, the boxes start near 30 mmHg and slowly fall to about 20. In the blue and orange plots, for return of circulation and survivors, they rise from about 30 to 50 or more at the end."
-    },
-    {
-      "type": "trap",
-      "id": "b-ca-flat",
-      "title": "\"There is no trace because he is in arrest\"",
-      "content": [
-        {
-          "text": "Good compressions carry some carbon dioxide to the lungs. So a "
-        },
-        {
-          "text": "flat trace in arrest means the tube is in the gullet",
-          "bold": true
-        },
-        {
-          "text": " until proven otherwise. Take it out or prove it by sight at once."
-        }
-      ]
+      "longDescription": "Four box plots of end-tidal carbon dioxide over the last 20 minutes of resuscitation. In the green plots of patients without return of circulation, the boxes start near 30 mmHg and slowly fall to about 20. In the blue and orange plots, for return of circulation and survivors, they start between 30 and 45 and end at 50 or more."
     },
     {
       "type": "question",
@@ -609,7 +610,7 @@
           "bold": true
         },
         {
-          "text": ", often with low potassium or magnesium or a drug such as ondansetron or haloperidol. No pulse: shock it like VF. Then stop the drug, and give magnesium 2 g IV and potassium. Do not give amiodarone, which makes the QT longer still."
+          "text": ", often with low potassium or magnesium or a drug such as ondansetron or haloperidol. No pulse: shock it like VF. Then stop the drug, and give magnesium 2 g IV, and potassium if it is low. Do not give amiodarone, which makes the QT longer still."
         }
       ],
       "source": {
@@ -686,7 +687,11 @@
                 "bold": true
               },
               {
-                "text": ": calcium chloride 10%, 10 mL, and bicarbonate 50 mmol by another line. Low potassium: 20 mmol over 2 to 3 min"
+                "text": ": calcium chloride 10%, 10 mL, and bicarbonate 50 mmol by another line. Low potassium: 20 mmol over 2 to 3 min, "
+              },
+              {
+                "text": "only while the heart has stopped",
+                "bold": true
               }
             ],
             [
@@ -770,6 +775,41 @@
         },
         {
           "text": " give calcium or bicarbonate without a reason: high potassium, an overdose of a calcium blocker, or tricyclic poisoning."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ca-alg",
+      "title": "He does not answer and does not breathe normally",
+      "nodes": [
+        {
+          "id": "n-a",
+          "text": "Call, CPR, pads. Rhythm?",
+          "branches": [
+            {
+              "label": "VF or VT",
+              "outcome": "Shock, CPR 2 minutes, adrenaline and amiodarone after the 3rd"
+            },
+            {
+              "label": "PEA or asystole: adrenaline now, CPR 2 minutes",
+              "to": "n-b"
+            }
+          ]
+        },
+        {
+          "id": "n-b",
+          "text": "Hs and Ts",
+          "branches": [
+            {
+              "label": "Found",
+              "outcome": "Treat it with CPR going on"
+            },
+            {
+              "label": "Not found",
+              "outcome": "Echo, gas, potassium, look at the drugs"
+            }
+          ]
         }
       ]
     },
@@ -863,16 +903,24 @@
           ]
         },
         {
+          "id": "i-start-compressions-at",
+          "text": [
+            {
+              "text": "Start compressions at once.",
+              "bold": true
+            },
+            {
+              "text": " Have the table put flat and low enough for straight arms while someone pushes"
+            }
+          ]
+        },
+        {
           "id": "i-give-100-oxygen",
           "text": "Give 100% oxygen, turn the volatile off, let the gas out of the belly. The surgeon stops pulling and presses on what bleeds"
         },
         {
           "id": "i-look-at-four",
           "text": "Look at four things: the tube, the carbon dioxide trace, the blood loss, and the last drug given"
-        },
-        {
-          "id": "i-put-the-table",
-          "text": "Put the table flat and low enough for straight arms, and start compressions"
         }
       ]
     },
@@ -972,14 +1020,14 @@
       "alt": "An electronic anaesthetic chart from 08:00 to 10:00. Black dots for the pulse run steadily near 60, drop to zero at 09:00 where an arrow points, jump to about 135, and then settle near 75.",
       "caption": [
         {
-          "text": "An anaesthetic chart of a healthy woman of 44. The pulse (black dots) runs near 60, then falls to "
+          "text": "An anaesthetic chart of a woman of 44 having a planned operation. The pulse (black dots) runs near 60, then falls to "
         },
         {
           "text": "zero",
           "bold": true
         },
         {
-          "text": " (arrow) moments after gas is let into the belly. The gas was let out and compressions given, and the heart came back after one round. Quick action turned an arrest into one bad minute on the chart."
+          "text": " (arrow) moments after gas is let into the belly. She was given atropine, the gas was let out and compressions were started. The heart came back after one round. Quick action turned an arrest into one bad minute on the chart."
         }
       ],
       "source": {
@@ -991,11 +1039,6 @@
         "retrievedAt": "2026-12-26"
       },
       "longDescription": "An electronic anaesthetic chart from 08:00 to 10:00. Black dots for the pulse run steadily near 60, drop to zero at 09:00 where an arrow points, jump to about 135, and then settle near 75."
-    },
-    {
-      "type": "question",
-      "id": "b-q-ca-bradq",
-      "questionId": "q-ca-bradq"
     },
     {
       "type": "table",
@@ -1068,6 +1111,11 @@
           ]
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ca-bradq",
+      "questionId": "q-ca-bradq"
     },
     {
       "type": "question",
@@ -1393,41 +1441,6 @@
       "questionId": "q-ca-childq"
     },
     {
-      "type": "algorithm",
-      "id": "b-ca-alg",
-      "title": "He does not answer and does not breathe normally",
-      "nodes": [
-        {
-          "id": "n-a",
-          "text": "Call, CPR, pads. Rhythm?",
-          "branches": [
-            {
-              "label": "VF or VT",
-              "outcome": "Shock, CPR 2 minutes, adrenaline and amiodarone after the 3rd"
-            },
-            {
-              "label": "PEA or asystole: adrenaline now, CPR 2 minutes",
-              "to": "n-b"
-            }
-          ]
-        },
-        {
-          "id": "n-b",
-          "text": "Hs and Ts",
-          "branches": [
-            {
-              "label": "Found",
-              "outcome": "Treat it with CPR going on"
-            },
-            {
-              "label": "Not found",
-              "outcome": "Echo, gas, potassium, look at the drugs"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "type": "india",
       "id": "b-ca-india",
       "content": [
@@ -1475,8 +1488,8 @@
           "text": "Theatre: CPR under 50 systolic; small steps of adrenaline; release gas; look at tube and blood loss."
         },
         {
-          "id": "p-flat-trace-gullet",
-          "text": "Flat trace: gullet."
+          "id": "p-flat-trace-the",
+          "text": "Flat trace: the tube is in the oesophagus until proven otherwise."
         },
         {
           "id": "p-after-oxygen-94",
@@ -1524,7 +1537,7 @@
         ],
         "allOptions": {
           "A": "Compressions give enough flow for a small trace.",
-          "B": "Correct: a flat trace is a gullet tube until proven otherwise.",
+          "B": "Correct: a flat trace means a tube in the oesophagus until proven otherwise.",
           "C": "Check it in seconds; two minutes without oxygen cost his brain.",
           "D": "Sounds from the stomach travel, and have misled many good doctors."
         },
@@ -1875,7 +1888,7 @@
     {
       "id": "c-a-flat-trace",
       "front": "A flat trace during good CPR?",
-      "back": "The tube is in the gullet until proven otherwise.",
+      "back": "The tube is in the oesophagus until proven otherwise.",
       "sourceBlockId": "b-ca-flat",
       "kind": "manual"
     },

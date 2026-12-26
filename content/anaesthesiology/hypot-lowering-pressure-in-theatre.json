@@ -10,15 +10,15 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 33
+        "minutes": 34
       },
       {
         "segment": "practice",
-        "minutes": 28
+        "minutes": 29
       },
       {
         "segment": "pg",
-        "minutes": 31
+        "minutes": 32
       },
       {
         "segment": "mbbs",
@@ -51,7 +51,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T16:21:57+05:30"
+    "draftedAt": "2026-12-26T16:21:57+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-hy-cause",
@@ -215,7 +216,7 @@
           "id": "r-surgical",
           "cells": [
             "Surgical",
-            "Tourniquet pain, a clamp on the aorta, touching an adrenal mass, adrenaline absorbed from a pack"
+            "Tourniquet pain (it begins 30 to 60 minutes after the cuff goes up), a clamp on the aorta, touching an adrenal mass, adrenaline absorbed from a pack"
           ]
         },
         {
@@ -246,7 +247,7 @@
       "alt": "An anaesthetic chart over 290 minutes. The red systolic pressure line runs near 100, then jumps to about 260 at 75 minutes, just after the mark for pneumoperitoneum. Below, rows show phentolamine and nicardipine starting at that moment, and noradrenaline from about 195 minutes.",
       "caption": [
         {
-          "text": "A phaeochromocytoma during keyhole surgery. The pressure (red) shoots from about 100 to 260 as gas fills the belly, before the surgeon has even touched the tumour. The chart below shows the answer: small doses of "
+          "text": "A phaeochromocytoma during keyhole surgery. The pressure (red) shoots from about 100 to 260 just after gas filled the belly and a small dose of ephedrine was given, before the surgeon had touched the tumour. Ephedrine releases stored noradrenaline, so avoid it here. The chart below shows the answer: small doses of "
         },
         {
           "text": "phentolamine",
@@ -260,7 +261,7 @@
           "bold": true
         },
         {
-          "text": " infusion. Later the flow of adrenaline from the tumour drops, and now the patient needs noradrenaline."
+          "text": " infusion. Later the flow of hormone from the tumour drops, and now the patient needs noradrenaline."
         }
       ],
       "source": {
@@ -480,8 +481,16 @@
           ]
         },
         {
-          "id": "i-connect-it-close",
-          "text": "Connect it close to the vein, on a line that nobody flushes. At 0.3 mL/h the drug would take a long time to travel down a long, empty tube"
+          "id": "i-fill-the-tubing",
+          "text": [
+            {
+              "text": "Fill the tubing with the drug",
+              "bold": true
+            },
+            {
+              "text": " up to its tip, so that no air is left, and connect it close to the vein on a line that nobody flushes. At 0.3 mL/h the drug would otherwise take a long time to reach the patient"
+            }
+          ]
         },
         {
           "id": "i-set-the-cuff",
@@ -593,7 +602,21 @@
           "bold": true
         },
         {
-          "text": " and open the vessels second. This one involves the ascending aorta (type A), which needs an operation at once."
+          "text": " and open the vessels second. This one involves the ascending aorta ("
+        },
+        {
+          "text": "type A",
+          "bold": true
+        },
+        {
+          "text": "), which needs an operation at once. "
+        },
+        {
+          "text": "Type B",
+          "bold": true
+        },
+        {
+          "text": " spares the ascending aorta and is often treated with drugs first."
         }
       ],
       "source": {

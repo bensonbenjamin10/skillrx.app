@@ -42,7 +42,11 @@ Every picture was looked at. `license_code` is "CC BY" for each in the PMC open-
   - Confirmed: Dialysis heparin gone after 4 to 6 h. ASRA rule for IV heparin, 4 to 6 h with a normal aPTT (note neurax-complications); American Family Physician 2002 gives up to 2.5 h, so the note is on the safe side.
   - Corrected: Belly pressure over 20 mmHg stops the kidneys. Elevated intra-abdominal pressure review 2022, PMC9082714 (oliguria at 15 to 20, anuria at 30 mmHg). Change: now: urine falls from 15 to 20 mmHg and stops near 30.
 - STILL OPEN: Potassium over 6: planned surgery waits (no guideline gives 6 as a limit; safe to keep: it is stricter than the Edinburgh 6.5 and is marked as common practice).
-- Beginner pass, 26 Dec 2026 (writer, not yet reviewed):
+- Beginner pass, 26 Dec 2026 (writer; reviewed, see below):
   - Confirmed: when to dialyse, potassium 6.5 mmol/L or more and pH 7.15 or less (PMC13200139, narrative review 2026).
   - Confirmed: ECG case, potassium 8.5 mmol/L, QRS 216 ms, 103 ms after treatment (PMC11060113).
   - Standard teaching, no source read: feel the thrill before and after; bruit; no cuff on the arm.
+- Review of the beginner pass, 26 Dec 2026 (third agent, not the writer). Every picture downloaded, sha256, size and licence checked, and looked at.
+  - Numbers listed as missing were all present as words ("hours", "minutes"). Added: "within 7 days" for stage 1 creatinine (KDIGO 2012); sugar for at least 6 hours after insulin (agrees with the electrolyte note).
+  - ECG alt text and caption now name the pause seen in V1 to V3.
+  - Still standard teaching, no source read: thrill, bruit and cuff rules for the fistula arm.

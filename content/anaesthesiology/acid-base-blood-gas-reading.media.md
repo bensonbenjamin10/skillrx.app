@@ -34,7 +34,14 @@
 - Corrected: the saline case had a pH that did not fit; "lung acidosis" is now respiratory acidosis; references that did not match the question; a day's wage for a gas (no source) removed.
 - Confirmed 26 Dec 2026: venous carbon dioxide about 5 mmHg higher (PMC12151744; one series of peripheral samples 7, PMC10663424); analyse within 30 minutes (PMC7295962); ketoacidosis: UK advice against bicarbonate (JBDS adult guideline, copy on mkuh.nhs.uk, an earlier edition than 2023), 2024 consensus under pH 7.0 (PMC11343900).
 
-## Deepened and illustrated, 26 Dec 2026 (writer; needs a new review)
+## Deepened and illustrated, 26 Dec 2026 (writer)
 
 - Radial puncture at about 45 degrees with a 22 gauge needle: PMC13123114. Pressing for 5 minutes: compression of 5 minutes or more is the standard in PMC13625380 (arterial access).
 - New or old (PaCO2 60: bicarbonate 26 against 31 to 32) and the minute volume example (6 × 60 ÷ 45 = 8 L): arithmetic from the rules in the note.
+
+## Second review, 26 Dec 2026 (claude-opus-5-6, not the writer)
+
+- Pictures: every file downloaded again, checksum, size and CC BY licence match, looked at beside its legend: kept.
+- Every gas checked with the Henderson equation, with Winters, gap and delta ratio: all fit.
+- Clarified: the worked gas now explains the delta ratio where it is used; the sampling line now says ulnar pulse.
+- Confirmed again in the full text: 22 gauge at 45 degrees, PMC13123114; compression for 5 minutes, PMC13625380 (after a radial cannula).

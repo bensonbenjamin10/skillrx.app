@@ -29,6 +29,8 @@
 
 ## Verify
 
+- Review of the deepened text, 26 Dec 2026 (second agent, not the writer). All pictures opened, sha256, size and licence checked; both agree with alt and caption.
+- Sums redone: 4 mg in 50 mL is 80 micrograms/mL; 6 micrograms/min is 360/h, 4.5 mL/h; 18 mL/h is 24 micrograms/min, 0.4 micrograms/kg/min at 60 kg. Phenylephrine 100, ephedrine 3 mg and adrenaline 10 micrograms per mL are right.
 - New, 26 Dec 2026. Confirmed: glycopyrrolate acts within a minute IV and blocks the vagus for 2 to 3 hours (US label); phenylephrine bolus effect gone by 5 minutes, ephedrine lasts longer (PMC12558648); ephedrine to be diluted before a bolus (US label).
 - Arithmetic, not a source: phenylephrine 10 mg in 100 mL is 100 micrograms/mL; ephedrine 30 mg in 10 mL is 3 mg/mL; adrenaline 1 mg in 100 mL is 10 micrograms/mL; noradrenaline 4 mg base in 50 mL is 80 micrograms/mL, so 4.5 mL/h is 0.1 and 18 mL/h is 0.4 micrograms/kg/min at 60 kg.
 - Standard teaching, no single source read: never flush a vasopressor line, change syringes without a gap, transplanted nerves only partly regrow.

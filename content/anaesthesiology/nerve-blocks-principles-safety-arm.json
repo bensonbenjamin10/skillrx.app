@@ -10,11 +10,11 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 39
+        "minutes": 40
       },
       {
         "segment": "practice",
-        "minutes": 33
+        "minutes": 34
       },
       {
         "segment": "pg",
@@ -22,7 +22,7 @@
       },
       {
         "segment": "mbbs",
-        "minutes": 26
+        "minutes": 27
       }
     ],
     "aliases": [
@@ -54,7 +54,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T18:30:00+05:30"
+    "draftedAt": "2026-12-26T18:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-bk-phrq",
@@ -823,21 +824,21 @@
         "width": 685,
         "height": 396
       },
-      "alt": "Ultrasound of the side of the neck. Green circles mark the roots C5, C6 and C7 in the groove between the middle scalene muscle on the left and the anterior scalene muscle on the right. A grey line shows the needle coming from the left. A small photograph shows the probe on the neck.",
+      "alt": "Ultrasound of the side of the neck. Green circles mark the roots C5, C6 (two circles) and C7 in the groove between the middle scalene muscle on the left and the anterior scalene muscle on the right. A grey line shows the needle coming from the left. A small photograph shows the probe on the neck.",
       "caption": [
         {
           "text": "Interscalene view.",
           "bold": true
         },
         {
-          "text": " The roots lie one above the other in the groove between the two scalene muscles (MSM and ASM), like a set of traffic lights. The needle comes from the outer side, in line with the beam, and stops "
+          "text": " The roots lie one above the other in the groove between the two scalene muscles (MSM and ASM), like a set of traffic lights. C6 is marked twice because it has split in two. The needle comes from the outer side, in line with the beam. Here an expert has passed it between C5 and C6 (the blue dots are the drug); as a beginner stop "
         },
         {
           "text": "beside",
           "bold": true
         },
         {
-          "text": " C5 and C6. The phrenic nerve lies on the front of the anterior scalene (ASM), only a little further on, which is why it is so often blocked."
+          "text": " the roots, not between them. \"Cephalic\" and \"caudal\" on the picture only mean nearer the skin and deeper. The phrenic nerve lies on the front of the anterior scalene (ASM), only a little further on, which is why it is so often blocked."
         }
       ],
       "source": {
@@ -936,7 +937,7 @@
       "items": [
         {
           "id": "i-the-patient-lies",
-          "text": "The patient lies flat with the arm out at 90 degrees and the elbow bent. Do the \"stop\""
+          "text": "The patient lies flat with the arm out at 90 degrees and the elbow bent. Clean the armpit. Do the \"stop\", then numb the skin"
         },
         {
           "id": "i-put-the-linear",
@@ -959,7 +960,18 @@
         },
         {
           "id": "i-bring-the-needle",
-          "text": "Bring the needle in from the outer (upper) side, in line with the beam. Put drug behind the artery first, near the radial nerve, so that air or fluid does not hide it. Then go to the median and the ulnar"
+          "text": [
+            {
+              "text": "Bring the needle in from the outer (upper) side, in line with the beam. Put drug "
+            },
+            {
+              "text": "behind",
+              "bold": true
+            },
+            {
+              "text": " the artery first, near the radial nerve: drug placed in front would push the deep nerve down and hide it. Then go to the median and the ulnar. Every time, see the tip, draw back, and give 3 to 5 mL at most before you look again"
+            }
+          ]
         },
         {
           "id": "i-on-the-way",

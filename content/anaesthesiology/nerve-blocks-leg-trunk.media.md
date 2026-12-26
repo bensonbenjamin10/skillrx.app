@@ -45,9 +45,16 @@ LEGAL-PENDING: the source states CC BY 3.0, which is not on our list.
   - Confirmed: Catheter out by day 3 to 4. PMC13046522, 2026 (children: more infection after 3 days, advises not longer).
 - STILL OPEN: Which blocks ASRA 2025 itself names as deep (full text is behind a login; safe to keep: the list is the cautious one).
 
-## Deepened and illustrated, 26 Dec 2026 (writer; needs a new review)
+## Deepened and illustrated, 26 Dec 2026 (writer; reviewed below)
 
 - Erector spinae block: square transverse process against round rib, stop on bone, drug under the muscle: PMC11412688, PMC6190410, PMC13494406.
 - Femoral, adductor and popliteal views: PMC12986372.
 - UNCHECKED (technique, standard teaching): two arteries on the screen means that the probe is too low for a femoral block.
 - No dose, volume or answer was changed.
+
+### Review of the deepened text, 26 Dec 2026 (another agent)
+
+- Confirmed: two arteries mean that the probe is too low for a femoral block; move it proximally until only the femoral artery is seen (NYSORA, ultrasound-guided femoral nerve block; PMC6598560).
+- Corrected captions: the TAP needle tip is still in the internal oblique; the yellow patch behind the knee is the posterior femoral cutaneous nerve, not the sciatic; the erector spinae probe is marked 2 cm from the midline.
+- Added: clean and numb the skin, small parts, in the femoral steps.
+- All six pictures seen: hash and size match. Skin map stays LEGAL-PENDING (CC BY 3.0).

@@ -2,7 +2,7 @@
 
 - `h-cm-basic`: none. Short prose.
 - `h-cm-art`: transducer level (`b-cm-transpic`), needle tip steps (`b-cm-dntppic`), wave shapes (`b-cm-artwpic`).
-- `h-cm-cvp`: vein and artery on ultrasound (`b-cm-ijvpic`), venous waves (`b-cm-cvpwpic`).
+- `h-cm-cvp`: vein and artery on ultrasound (`b-cm-ijvpic`).
 - `h-cm-out`: pulse pressure variation (`b-cm-ppvpic`).
 
 ## Pictures to import
@@ -13,13 +13,12 @@
 | radial-artery-ultrasound-needle-tip-steps | https://pmc-oa-opendata.s3.amazonaws.com/PMC8121362.1/pone.0251712.g002.jpg | Following the needle tip into the radial artery with ultrasound (Figure 2) | Scan and drawing: PLoS One 2021;16(5):e0251712, CC BY 4.0, via PMC | c2a6ce7c96211df66d1d8e144b02931fe230116e492a606261682f4cf4f50e99 |
 | arterial-waveform-damping-trace | https://pmc-oa-opendata.s3.amazonaws.com/PMC12733910.1/jcm-14-08616-g003.jpg | Normal, overdamped and underdamped arterial waves (Figure 3) | Trace: J Clin Med 2025;14(24):8616, CC BY 4.0, via PMC | 8939bca9023f2d90746bceac5f72d311a67097ad55c0620c10ea2a4b59dd72e5 |
 | internal-jugular-carotid-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC13665494.1/healthcare-14-03272-g001.webp | Ultrasound of the internal jugular vein beside the carotid artery (Figure 1) | Scan: Healthcare (Basel) 2026;14:3272, CC BY 4.0, via PMC | d333b032808e3452e5affdf48e0be569bcd1dad7040e21a7c5b9d749f56a5f1f |
-| central-venous-pulmonary-artery-waveforms | https://pmc-oa-opendata.s3.amazonaws.com/PMC8894225.1/10877_2021_662_Fig2_HTML.jpg | Normal and abnormal pressure waves of the right heart (Figure 2) | Traces: J Clin Monit Comput 2022;36(1):5-15, CC BY 4.0, via PMC | a72ede87ed1419f1d9c2e8a1137a35b34c1441b66af62cbc1380489481bc565f |
 | pulse-pressure-variation-starling-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC12696276.1/13613_2025_1608_Fig8_HTML.jpg | Pulse pressure variation and the heart curve (Figure 8) | Diagram: Ann Intensive Care 2025;15:192, CC BY 4.0, via PMC | a388be405f7aa7d0830bafda9d50a1308287b54d962b091aff527b95d4a2b0db |
 
 ## Drawings wanted
 
 - The guidewire step of a central line: wire in the vein on ultrasound in cross-section and in long section, after `b-cm-cvpsafe`. PMC13280465 Fig 2 shows it but is 600 px.
-- Large redraw of the normal venous wave under an ECG (a, c, x, v, y), after `b-cm-waves`: the PMC chart is dense on a phone.
+- Normal venous wave under an ECG (a, c, x, v, y), with atrial fibrillation, cannon a waves, tricuspid regurgitation and tamponade below it, after `b-cm-waves`.
 
 ## Coverage map
 
@@ -45,7 +44,7 @@
 - Confirmed: Mixed venous saturation 65 to 75%. OpenAnesthesia, mixed venous oxygen, https://www.openanesthesia.org/cv_physiology_mixed_venous_oxygen/ (StatPearls and Edwards say 60 to 80%).
 - Confirmed: Cuff bladder 40% and 80%. Measuring blood pressure accurately, 2026, PMC13107338.
 - Confirmed: Leg raise moves about 300 mL. PMC12941753, 2026; PMC11706070, 2024.
-- Depth and pictures pass, 26 Dec 2026 (writer; waits for its reviewer):
+- Depth and pictures pass, 26 Dec 2026 (writer):
   - Confirmed: 20 gauge, entry at 30 to 45 degrees, lowered to about 15 degrees, 2 mm further (PMC13493603; 45 degrees with ultrasound, PMC13343293).
   - Confirmed: pressure bag 300 mmHg gives 3 to 6 mL/h (PMC12982938).
   - Confirmed: right internal jugular depth about height divided by 10 (PMC12375420, PMC11617712; right in only 48 to 74%, so the note calls it a first guess).
@@ -54,3 +53,6 @@
   - Confirmed: remove supine or head down with breath held, airtight dressing for 24 to 48 h (PMC13853728).
   - UNCHECKED, common teaching: two or three tries before asking someone else; small head turn.
   - No dose, limit or answer key was changed.
+- Review of the deepened text, 26 Dec 2026 (second agent, not the writer). Every picture downloaded, hash and size matched, licence read, looked at.
+  - Arterial and central line steps read against the sources above; needle direction made clear (head side of the probe, towards the feet), and colour of blood is not proof.
+  - Removed: the chart of right heart waves (PMC8894225 Fig 2): 20 panels at 678 px, not readable on a phone, with misprints. Its place is under Drawings wanted.

@@ -18,7 +18,7 @@
       },
       {
         "segment": "pg",
-        "minutes": 34
+        "minutes": 35
       },
       {
         "segment": "mbbs",
@@ -54,7 +54,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T16:30:52+05:30"
+    "draftedAt": "2026-12-26T16:30:52+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-rd-spasmq",
@@ -232,6 +233,22 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-rd-spirow",
+      "content": [
+        {
+          "text": "FEV1 is the volume blown out in the first second, and FVC, the forced vital capacity, is the whole breath out. The "
+        },
+        {
+          "text": "ratio",
+          "bold": true
+        },
+        {
+          "text": " tells you the type of disease, and the FEV1 as a percentage of the predicted value tells you how bad it is."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-rd-spiro",
       "caption": "Reading spirometry in one look",
@@ -276,22 +293,6 @@
             "Low",
             "Lung fibrosis, scoliosis, big belly, weak muscles"
           ]
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "id": "b-rd-spirow",
-      "content": [
-        {
-          "text": "FEV1 is the volume blown out in the first second, and FVC, the forced vital capacity, is the whole breath out. The "
-        },
-        {
-          "text": "ratio",
-          "bold": true
-        },
-        {
-          "text": " tells you the type of disease, and the FEV1 as a percentage of the predicted value tells you how bad it is."
         }
       ]
     },
@@ -459,7 +460,7 @@
           "cells": [
             "Pain relief",
             "Fentanyl, paracetamol, nerve blocks",
-            "An NSAID if aspirin has ever set off asthma"
+            "An anti-inflammatory painkiller (NSAID) if aspirin or one of its relatives has ever set off asthma"
           ]
         },
         {
@@ -524,7 +525,7 @@
           "bold": true
         },
         {
-          "text": " to sugammadex: the rise is slow and the top slants up, the shark fin of narrowed airways. For a moment there is almost no wave, because almost no gas is leaving. In a patient like this ask at once about pressure and rash."
+          "text": " to sugammadex: the rise is slow and the top slants up, the shark fin of narrowed airways. For a moment there is almost no wave, because almost no gas is leaving. When you see this, look at once at the blood pressure and the skin: with low pressure or a rash, treat anaphylaxis."
         }
       ],
       "source": {
@@ -578,7 +579,7 @@
               "bold": true
             },
             {
-              "text": " (low pressure, rash)"
+              "text": " (low pressure, rash): then adrenaline comes first"
             }
           ]
         },
@@ -1010,7 +1011,7 @@
           "bold": true
         },
         {
-          "text": ", because it raises the pressure that feeds the coronary arteries. Give little fluid (steps of 250 mL, 500 mL at most), keep PEEP low and avoid high carbon dioxide, which tightens the lung vessels. Big fluid loads burst what is already stretched."
+          "text": ", because it raises the pressure that feeds the coronary arteries. Give little fluid (steps of 250 mL, 500 mL at most), keep PEEP low and avoid high carbon dioxide, which tightens the lung vessels. A big fluid load stretches the failing ventricle further, and it then pumps less."
         }
       ]
     },
@@ -1305,7 +1306,7 @@
         },
         {
           "key": "D",
-          "text": "More PEEP and faster breaths"
+          "text": "More pressure at the end of each breath, and faster breaths"
         }
       ],
       "correct": "B",

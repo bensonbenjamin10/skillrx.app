@@ -37,8 +37,14 @@ LEGAL-PENDING: the source states CC BY 3.0, which is not on our list.
 - Corrected: opioid switch to half to two-thirds of the equal dose, as in the painkiller note; Horner's sign does not prove an arm block; epidural steroid advice; "one licence" is one recognition.
 - Confirmed 26 Dec 2026: rescue 10 to 20% of the day's dose (PMC13654685), ESMO 10 to 15% (PMC9828877); morphine 5 mg every 4 hours (PMC12146575); taper 10% a month or slower (CDC 2022, quoted in PMC12188434); short early steroid in CRPS, weak evidence (PMC13499940, PMC12413907); neurological harm 1%, lasting paraplegia 0.15% (PMC10250686); pain at 3 months in 10 to 15% (PMC12878368); NICE NG193 recommendations 1.2.1 to 1.2.10 (nice.org.uk, read).
 
-## Deepened and illustrated, 26 Dec 2026 (writer; needs a new review)
+## Deepened and illustrated, 26 Dec 2026 (writer; reviewed below)
 
 - No dose, conversion, cut-off or answer was changed. New text explains facts already verified above.
 - DN4 as ten yes-or-no items with 4 or more pointing to nerve pain: agrees with the earlier note text.
 - UNCHECKED (standard teaching): "it rarely leads to addiction in a person with cancer".
+
+### Review of the deepened text, 26 Dec 2026 (another agent)
+
+- Corrected: "it rarely leads to addiction in a person with cancer" is not supported. A systematic review found opioid use disorder in 8% (1 to 20%), with very mixed studies (PMC8954099); another found misuse from 5.7% upwards (PMC11405894). The note now says that it happens in some, without a number, and what to do.
+- Corrected: panel D of the trigeminal picture is a CT.
+- All four pictures seen: hash and size match. The coeliac drawing: its authors declare that no generative AI was used (PMC12678238). Trigeminal picture stays LEGAL-PENDING (CC BY 3.0).

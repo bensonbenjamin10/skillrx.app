@@ -41,3 +41,7 @@
   - Confirmed: common type about 84 to 85% (PMC11362424). Gap 3 mm in extension and 6 mm in flexion (PMC12734091, figure 2; the paper excludes children, so the neck is an adult's).
   - Confirmed: closing under pressure can cause abdominal compartment syndrome with respiratory distress; staged closure with a silo (PMC11941308, PMC7765881).
   - Standard physiology and technique, no source opened: transition of the circulation, bevel turned away from the fistula, stomach emptied on the back and both sides.
+- Beginner review, 26 Dec 2026 (second agent, not the writer). Every picture downloaded, hash and size matched, licence code read, looked at:
+  - Every dose, target and limit compared with the text before the deepening: none changed.
+  - Captions made exact: feeding tube seen as a double line in the neck (the film was photographed, so it is a little hazy; no better open film was found); stomach tube bowed to the right in the hernia, heart to the right as in the paper (dextrocardia); the neck films are an adult's.
+  - Standard technique, no source opened: bevel away from the fistula, tube into the right lung and drawn back.

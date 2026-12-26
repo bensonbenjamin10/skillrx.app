@@ -41,9 +41,14 @@
   - Confirmed: UK limit of 28 weeks for NSAIDs. MHRA Drug Safety Update, June 2023: contraindicated after 28 weeks.
 - Second check, 26 Dec 2026: Magnesium and relaxants: "halve the repeat dose" changed to a smaller repeat dose with a monitor, to match the relaxant note. No source gives half (PMID 7734259; PMC9995428).
 - Deepened for beginners, 26 Dec 2026 (new facts):
-  - Confirmed: magnesium 4 to 7 mEq/L in treatment, knee jerks lost at 8 to 10, breathing at about 13 (PMC3570392, PMC9962022); converted to mmol/L by halving. Urine under 25 mL/h: as in the obstetrics eclampsia note.
+  - Confirmed: magnesium 4 to 7 mEq/L in treatment, knee jerks lost at 8 to 10 (PMC3570392, PMC9962022); converted to mmol/L by halving. Breathing level corrected below. Urine under 25 mL/h: as in the obstetrics eclampsia note.
   - Confirmed: category 1 is an immediate threat to the life of woman or fetus (PMC13860154, PMC13803185). Confirmed: aim for birth within 30 minutes in most category 1 cases (PMC13860154, quoting current guidance).
   - Confirmed: uterus moved by hand 3 to 4 cm from the midline, table not tilted during CPR (PMC13155802).
   - The tilt study found no change in cardiac output after a spinal with or without tilt in healthy women (PMC8996426); the value of 15 degrees is also questioned in PMC12548758. The caption says so.
   - Standard physiology, no source opened: uterus takes about a tenth of the heart output; uterine flow follows maternal pressure.
   - The displacement drawing is "used with permission" and carries the illustrator's copyright line inside a CC BY paper, so LEGAL-PENDING. The full note covers two book chapters (40 and 41), hence its length.
+- Beginner review, 26 Dec 2026 (second agent, not the writer). Every picture downloaded, hash and size matched, licence code read, looked at:
+  - Corrected (safety): magnesium table put weak breathing at 13 mEq/L. Sources put the danger from 10 mEq/L, 5 mmol/L (PMC13885215, PMC13009017, PMC10141482, PMC8451518) and loss of knee jerks from 7 to 10 (PMC10141482, PMC11432638). Table now uses the lower, safer levels.
+  - Added: what to do for a fit; 4 g as already in the note, 2 g more as in the obstetrics eclampsia note.
+  - Shortened: repeats between text, tables and captions. The three pictures are right; alt of the ultrasound now names A (vaginal) and B (abdominal).
+  - Standard teaching, no source opened: antacid first, drape before induction, bladder emptied in haemorrhage.

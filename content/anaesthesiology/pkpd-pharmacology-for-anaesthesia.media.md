@@ -29,6 +29,10 @@ Deepened and illustrated 26 Dec 2026.
 
 ## Verify
 
+- Review of the deepened note, 26 Dec 2026 (second agent).
+  - All 3 pictures checked against the block (sha256, size, licence CC BY) and looked at.
+  - Corrected: alt text of the midazolam graph (the levels are about three times higher, the effect is not); links of the lignocaine and buprenorphine questions to their teaching blocks. The lignocaine question no longer sits under the table that answers it.
+  - Confirmed: the midazolam graph is a simulation in a child, 0.5 mg/kg by mouth (PMC9181587, Fig 3).
 - Deepening pass, 26 Dec 2026 (writer). No dose, limit or answer key was changed.
   - Section `h-pk-out` (how the drug leaves) is new; blocks moved into it keep their ids.
   - Propofol half-times in the caption read off PMC12998346, Fig 2 (Marsh model): 14 min after 3 h, about 20 after 24 h. This also supports the table (under 25 after 2 h, under 40 after 8 h).

@@ -18,7 +18,7 @@
       },
       {
         "segment": "pg",
-        "minutes": 31
+        "minutes": 32
       },
       {
         "segment": "mbbs",
@@ -52,7 +52,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T16:30:00+05:30"
+    "draftedAt": "2026-12-26T16:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-ol-delq",
@@ -287,7 +288,7 @@
         },
         {
           "id": "i-sit-him-up",
-          "text": "Sit him up a little on pillows; many have a bent back and cannot lie flat. Hold the mask on well: hollow cheeks leak, and false teeth may stay in until he sleeps"
+          "text": "Sit him up a little on pillows; many have a bent back and cannot lie flat. Hold the mask on well: hollow cheeks leak, and firm false teeth help the seal: leave them in for the mask and take them out before the tube"
         },
         {
           "id": "i-have-phenylephrine-or",
@@ -765,7 +766,7 @@
               "bold": true
             },
             {
-              "text": " Watch him. Clearly sleepy or agitated scores 4; awake, or awake within 10 seconds of a gentle call, 0"
+              "text": " Watch him. Clearly sleepy or agitated scores 4. Fully awake, or awake within 10 seconds of a gentle call and then normal, scores 0"
             }
           ]
         },
@@ -777,7 +778,7 @@
               "bold": true
             },
             {
-              "text": ": age, date of birth, place, year. One mistake scores 1; two or more 2"
+              "text": ": age, date of birth, place, year. One mistake scores 1; two or more, or no answers possible, 2"
             }
           ]
         },
@@ -801,7 +802,7 @@
               "bold": true
             },
             {
-              "text": " Ask nurse or family: did this start suddenly, or does it come and go, within two weeks? Yes scores 4"
+              "text": " Ask nurse or family: did this start suddenly, or does it come and go, within the last two weeks, and is it still there in the last 24 hours? Yes scores 4"
             }
           ]
         },
@@ -949,7 +950,7 @@
         },
         {
           "id": "i-avoid-very-deep",
-          "text": "Avoid very deep anaesthesia, low pressure and low sodium. ESAIC suggests an EEG monitor to keep out of burst suppression; trials disagree"
+          "text": "Avoid very deep anaesthesia, low pressure and low sodium. ESAIC suggests an EEG (brain-wave) monitor to avoid burst suppression, the flat pattern of too much drug; trials disagree"
         },
         {
           "id": "i-dexmedetomidine-fewer-cases",
@@ -966,50 +967,57 @@
         "width": 669,
         "height": 331
       },
-      "alt": "Five brain-wave (EEG) strips, A to E, with a scale of one second. A and B are nearly flat with fast small waves. C shows regular small fast waves. D shows the same small waves riding on large slow ones. E is almost flat, with three short groups of waves.",
+      "alt": "Five brain-wave (EEG) strips, A to E, with a scale of one second. A and B are low and irregular, with a few sharper bumps in A. C shows regular small waves. D shows the same small waves riding on large slow ones. E is almost flat, with three short groups of waves.",
       "caption": [
         {
-          "text": "The EEG as an anaesthetic deepens, from "
+          "text": "From awake to too deep. "
         },
         {
           "text": "A",
           "bold": true
         },
         {
-          "text": " to "
+          "text": ": awake. "
         },
         {
-          "text": "E",
+          "text": "B",
           "bold": true
         },
         {
-          "text": ". In "
+          "text": " and "
+        },
+        {
+          "text": "C",
+          "bold": true
+        },
+        {
+          "text": ": light, then light to moderate. "
         },
         {
           "text": "D",
           "bold": true
         },
         {
-          "text": " small regular waves ride on large slow ones: this is surgical anaesthesia. In "
+          "text": ": small regular waves ride on large slow ones, the level for surgery. "
         },
         {
           "text": "E",
           "bold": true
         },
         {
-          "text": " the line is flat, with short bursts: "
+          "text": ": a flat line with short bursts, called "
         },
         {
           "text": "burst suppression",
           "bold": true
         },
         {
-          "text": ", too deep for almost every operation. Old brains reach E at doses that suit the young. If you see it, turn the drug down and check the pressure."
+          "text": ": too deep for almost every operation. Old brains reach E at doses that suit the young. If you see it, turn the drug down and check the pressure."
         }
       ],
       "source": {
         "origin": "open-licence",
-        "title": "EEG strips: light, surgical and too deep anaesthesia",
+        "title": "EEG strips: awake, light, surgical and too deep anaesthesia",
         "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557275/",
         "licence": "cc-by-4.0",
         "credit": "Trace: BMC Anesthesiol 2023;23:337, CC BY 4.0, via PMC",

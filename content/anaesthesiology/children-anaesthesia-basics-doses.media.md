@@ -41,7 +41,12 @@
 - Deepened for beginners, 26 Dec 2026 (new facts):
   - Confirmed: windpipe 4 to 6 cm in infants (PMC8820258); tube tip 0.5 cm down in flexion, 0.9 cm up in extension (PMC9498351).
   - Confirmed: two tries at laryngoscopy, two at a laryngeal mask, neutral head with a shoulder roll, straight blade lifts the epiglottis (AIDAA children 2025, PMC12643152).
-  - Confirmed: glottis is the narrowest part on imaging, a slit in section (PMC10284523); the ring cartilage cannot stretch, as the note already said.
+  - Confirmed: glottis is the narrowest part on imaging, narrow from side to side (PMC10284523); the ring cartilage cannot stretch, as the note already said.
   - Confirmed: bone needle 1 to 2 cm below the tibial tuberosity, inner flat surface (PMC12440465, PMC12488527).
   - Confirmed: caudal needle 22 to 24 G at 30 to 45 degrees (PMC11566559), then flattened and 2 to 3 mm further (PMC8289659); test dose signs, T wave and pulse up by 10 (PMC3657927).
   - The caudal ultrasound is from a girl of 14 treated for coccyx pain: the caption gives her age.
+- Beginner review, 26 Dec 2026 (second agent, not the writer). Every picture downloaded, hash and size matched, licence code read, looked at:
+  - Every child dose, tube size and limit compared with the text before the deepening: none changed.
+  - Corrected: sugammadex. Labels of copies start at 2 years, the original US label now covers birth to 2 years (openFDA). Caudal test: the jump in pulse needs adrenaline in the mixture; T wave does not. Nasal dexmedetomidine "hardly affects" breathing, not "does not". Tube that slips out goes back under vision.
+  - Corrected: caption of the airway CT. The lower cut (e) is at the start of the windpipe, not at the ring cartilage (PMC8916633, table and text: trachea, figure 1E).
+  - Head position drawing: 0.9 cm up and 0.5 cm down confirmed in PMC9498351 (children, mean height 124 cm).

@@ -34,6 +34,10 @@ Deepened and illustrated 26 Dec 2026.
 
 ## Verify
 
+- Review of the deepened note, 26 Dec 2026 (second agent).
+  - All 4 pictures checked (sha256, size, licence) and looked at.
+  - Corrected: junction caption had sugammadex on the wrong side of panel C; photograph caption now names the second extra sensor; the electrode fault table says that the ulnar nerve moves the little finger too.
+  - Facts of the stimulator section read as sound: nerve on the thumb side of flexor carpi ulnaris, negative lead near the hand, top-up doses.
 - Deepening pass, 26 Dec 2026 (writer). No dose, limit or answer key was changed.
   - Section `h-nm-stim` (placing and using a nerve stimulator) is new.
   - Electrodes over the ulnar nerve on the thumb side of flexor carpi ulnaris, first 1 to 2 cm above the crease, second 2 to 3 cm further: PMC12955037, PMC4418369, PMC4754261, PMC12340696; 3 to 6 cm apart also accepted, negative lead nearer the hand, thumb free: PMC11566562.

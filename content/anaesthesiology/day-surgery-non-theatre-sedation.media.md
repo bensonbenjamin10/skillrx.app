@@ -36,3 +36,6 @@
   - Confirmed: pull of the magnet greatest near the mouth of the bore (PMC11782421, figure 1).
   - Confirmed: opioid with a sedative slows breathing more than either alone (PMC13703528); hyperventilation may lengthen the ECT seizure (PMC12471483); children under MRI may cool or warm, so measure (PMC11913975).
   - Standard teaching, no source opened: deepest sedation when the stimulus stops.
+- Beginner review, 26 Dec 2026 (second agent, not the writer). Every picture downloaded, hash and size matched, licence code read, looked at:
+  - Doses, scores and limits compared with the text before the deepening: none changed.
+  - Alt and caption of the carbon dioxide traces made exact: the waves in A shrink to half or less, and B sinks in ripples before it is flat. Apnoea as no wave for 10 seconds (PMC5561208).

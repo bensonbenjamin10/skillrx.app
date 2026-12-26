@@ -1,6 +1,6 @@
 # Media plan: Myasthenia, dystrophy and other muscle disease (Morgan & Mikhail 7e, chapter 29)
 
-- `h-nd-mg`: photo of drooping lids (eyes only); chest CT of a thymoma.
+- `h-nd-mg`: chest CT of a thymoma.
 - `h-nd-weak`: none. The bedside test of breathing is a list. Snakebite photos found show whole faces and were not used.
 - `h-nd-dys`: photo of large calves from behind.
 
@@ -8,12 +8,12 @@
 
 | Library id | File | Title | Credit | sha256 |
 | --- | --- | --- | --- | --- |
-| myasthenia-ptosis-eyes | https://pmc-oa-opendata.s3.amazonaws.com/PMC10895900.1/cureus-0016-00000053044-i01.jpg | Ptosis in myasthenia gravis before the ice test (Figure 1) | Photo: Cureus 2024;16(1):e53044, CC BY 4.0, via PMC | 56c4590381833ddeb7d3208faf2eb80973c77f20508df14b92b77ed3eb93bffb |
 | thymoma-anterior-mediastinum-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13430944.1/cureus-0018-00000112033-i01.jpg | Chest CT: thymoma in the anterior mediastinum (Figure 1) | Scan: Cureus 2026;18(7):e112033, CC BY 4.0, via PMC | f3f1c1c4add0990ee40b68bb891e34274a44d05712ed46c1df2ed01c5e5711e4 |
 | duchenne-calf-from-behind | https://pmc-oa-opendata.s3.amazonaws.com/PMC12831191.1/cureus-0017-00000100053-i03.jpg | Calf pseudohypertrophy in Duchenne dystrophy (Figure 3) | Photo: Cureus 2025;17(12):e100053, CC BY 4.0, via PMC | cd08191bfb8272a53042b5d9d0f052303b14036e0d418c9376ecdf246d3fd691 |
 
 ## Drawings wanted
 
+- After `nd-mg1`: one pair of eyes, drawn, before and after two minutes of ice: lid low, then lifted. Labels: before, after, ice, 2 minutes.
 - After `nd-nmj`: one synapse in three panels, normal, myasthenia (few receptors) and Lambert-Eaton (blocked calcium channels). Labels: calcium channel, acetylcholine, receptor, cholinesterase, and the place where rocuronium, suxamethonium, neostigmine and sugammadex act.
 
 ## Coverage map
@@ -28,7 +28,7 @@
 
 ## Verify
 
-- Second writing pass, 26 Dec 2026 (depth and pictures; not yet reviewed):
+- Second writing pass, 26 Dec 2026 (depth and pictures; reviewed, see below):
   - Confirmed: ice test, about 2 minutes (PMC11398977, 2024; PMC11645178, 2024; 2 to 5 minutes in PMC2984327).
   - Confirmed: a single-breath count of 21 or less goes with a vital capacity under 20 mL/kg (PMC13805882, 2026; PMC10990392, 2024).
   - Confirmed: krait bites at night, painless, floor sleepers, belly pain (PMC9278408, 2022; PMC12828855, 2025).
@@ -44,3 +44,7 @@
   - Confirmed: Thymoma 10 to 15%. OpenAnesthesia, Myasthenia gravis: 15% show thymoma; PMC3726100: 15%. The lower end of 10 was not seen.
   - Confirmed: Vital capacity 15 to 20 mL/kg as the line for support. Cooper Hospital, Respiratory failure in myasthenia crisis (2017): consider a tube below 15 to 20 mL/kg; PMC13442902 (2026): under 15 mL/kg.
 - Second check, 26 Dec 2026: Rocuronium step of 0.1 to 0.2 ED95 seen again in PMC11623016; mg/kg now comes first and ED95 is explained.
+- Review of the second writing pass, 26 Dec 2026 (another agent than the writer):
+  - Removed: the photo of drooping lids (PMC10895900). It shows both eyes and brows of a real person, and is only 220 px high. The ice test moved into `nd-mg1`.
+  - Corrected: the sip of water is no longer offered to a patient with a wet or nasal voice, and is given sitting up with suction ready (standard teaching).
+  - Two pictures looked at and kept. Machine wash-out with charcoal filters: standard teaching, UNCHECKED.

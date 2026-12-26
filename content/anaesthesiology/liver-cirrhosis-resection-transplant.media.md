@@ -43,9 +43,12 @@ Every picture was looked at. `license_code` is "CC BY" for each in the PMC open-
   - Corrected: Go ahead when enzymes are under twice normal. University of Washington perioperative medicine sheet 2016 (go ahead without symptoms under 3 times normal; look further above it). Change: now two to three times normal.
   - Confirmed: Isoflurane and sevoflurane hardly change liver flow. PMC4558465, 2015 (less effect on liver blood flow than other volatile agents).
   - Confirmed: Tube in acute liver failure when he cannot be roused properly. Intensive care of severe acute liver failure 2015, PMC7121699 (grade III or IV, or GCS under 8).
-- Beginner pass, 26 Dec 2026 (writer, not yet reviewed):
+- Beginner pass, 26 Dec 2026 (writer; reviewed, see below):
   - Confirmed: Child-Pugh points agree with content/medicine/cirrhosis.json (reviewed); albumin limits 2.8 and 3.5 (PMC13846682).
   - Confirmed: 69 of 106 cirrhotic patients with poor routine clotting tests (65.1%) had a normal trace (PMC11546942, 2024).
   - Hernia picture: man of 45 with cirrhosis, the hernia ruptured (PMC10589406).
   - Standard teaching, no source read: how to test for the flap; vitamin K needs bile.
   - `b-lv-childp` was a list and is now a table; `b-lv-tests` was a text. Ids kept.
+- Review of the beginner pass, 26 Dec 2026 (third agent, not the writer). Every picture downloaded, sha256, size and licence checked, and looked at.
+  - Child-Pugh points checked line by line. Varices alt text now says what is visible; the trace caption warns that normal ranges differ between test types (R of 12 to 26 minutes belongs to this test).
+  - The risk question moved, because the algorithm right above gave its answer.

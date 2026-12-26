@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | anaesthesia-machine-pressure-zones-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC3821264.1/IJA-57-472-g001.jpg | High, intermediate and low pressure systems of the anaesthesia machine (Figure 1) | Drawing: Indian J Anaesth 2013;57(5):472-80, CC BY-NC-SA, via PMC | 26a8718665505beea051c4eda6fb80de97ea95c3cf092b25d72f5ccda2115a20 |
 | flowmeter-sequence-oxygen-last-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC3821264.1/IJA-57-472-g007.jpg | Unsafe and safe order of flowmeter tubes (Figure 7) | Drawing: Indian J Anaesth 2013;57(5):472-80, CC BY-NC-SA, via PMC | de45cf91dfe5711ce50f762b4efec5ae142d4d6f2051295adf2a4ad57603e91b |
-| vaporiser-variable-bypass-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC3821262.1/IJA-57-455-g006.jpg | Splitting of the fresh gas in a variable-bypass vaporiser (Figure 6) | Drawing: Indian J Anaesth 2013;57(5):455-63, CC BY-NC-SA, via PMC | dda60ee29ca9f2699f0db8c651848dba7fc1d16a69fb4031610d34c3600016cc |
+| vaporiser-variable-bypass-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC3821262.1/IJA-57-455-g006.jpg | Splitting of the fresh gas in a variable-bypass vaporiser (Figure 2) | Drawing: Indian J Anaesth 2013;57(5):455-63, CC BY-NC-SA, via PMC | dda60ee29ca9f2699f0db8c651848dba7fc1d16a69fb4031610d34c3600016cc |
 
 ## Drawings wanted
 
@@ -38,7 +38,11 @@
   - Confirmed: Oxygen flush 35 to 75 L/min. PMC3695256, 2013; University of Florida Virtual Anesthesia Machine.
   - Confirmed: Hypoxic guard about 25%. University of Detroit Mercy, Anesthesia Gas Machine (25% with nitrous oxide).
   - Confirmed: Leak test 30 cmH2O for 10 seconds. PMC9373492, 2021.
-- Depth and pictures pass, 26 Dec 2026 (writer; waits for its reviewer):
+- Depth and pictures pass, 26 Dec 2026 (writer):
   - Confirmed: desflurane vaporiser is heated and pressurised (PMC3821263: sump at 39 °C).
   - Arithmetic: sevoflurane 160 of 760 mmHg is about 21%.
   - No dose, limit or answer key was changed.
+- Review of the deepened text, 26 Dec 2026 (second agent, not the writer). Every picture downloaded, hash and size matched, licence read, looked at.
+  - New text agrees with the checked text; vapour pressures, 21% saturated sevoflurane and cylinder sums worked again.
+  - Corrected: the analyser row said it can miss "nothing"; it only warns. Flowmeter caption: "not the last tube", since the second drawing has oxygen in the middle.
+  - Added: two vaporisers on together give both vapours.

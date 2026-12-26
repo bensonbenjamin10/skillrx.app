@@ -33,6 +33,9 @@
 
 ## Verify
 
+- Review of the deepened text, 26 Dec 2026 (second agent, not the writer). All pictures opened, sha256, size and licence checked; all five kept. The Doppler picture has a small round probe marker with a P, not a readable brand name.
+- Corrected: the tamponade chart caption said the pressure "held" after intubation; it dipped to the low 90s and saturation dipped to about 84 (PMC13740473, Figure 2).
+- Terms added: MAC, DOAC, SGLT2 inhibitor, PEEP, VF.
 - New, 26 Dec 2026. Confirmed: troponin at 24 and 48 hours in high-risk patients (ESC 2022, in PMC13800500; PMC13882753); drainage under local anaesthesia before induction raised the pressure (PMC13740473, case); monopolar diathermy noise sensed by a pacemaker (PMC8705781); ST depression in lead II before cardiogenic shock (PMC8907374, case).
 - Standard teaching, no single source read: watch leads II and V5; ST depression of 1 mm; ephedrine before phenylephrine in regurgitation; loop shapes.
 - No dose, wait or cut-off changed.

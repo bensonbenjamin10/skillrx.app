@@ -15,7 +15,7 @@
 
 ## Drawings wanted
 
-- Spirometry: three volume and time curves (normal, obstructive, restrictive) with FEV1 and FVC marked. After `b-rd-spirow`.
+- Spirometry: three volume and time curves (normal, obstructive, restrictive) with FEV1 and FVC marked. After `b-rd-spiro`.
 
 ## Coverage map
 
@@ -42,8 +42,18 @@
   - 3 months after a clot: confirmed. Peri-procedural holding of DOACs, 2024, PMC11000626: ideally delay until at least 3 months of anticoagulation.
   - Lignocaine 1 to 1.5 mg/kg at extubation: confirmed. Extubation techniques, narrative review (J Oral Maxillofac Anesth): 0.5 to 2 mg/kg IV reduces cough; 1.5 mg/kg before extubation in a trial (2026, PMC13195052).
 
-## Deepened and illustrated, 26 Dec 2026 (writer; needs a new review)
+## Deepened and illustrated, 26 Dec 2026 (writer)
 
 - Inhaler with a spacer in the inspiratory limb before the Y-piece, pressed at the start of inspiration: confirmed, consensus statement PMC10338422.
 - FEV1 ÷ FVC under 0.7 for obstruction: GOLD COPD report, standard cut-off, not opened again.
 - Forced breath out over about 6 seconds as a sign of narrow airways: standard bedside teaching, UNCHECKED.
+
+## Second review, 26 Dec 2026 (claude-opus-5-6, not the writer)
+
+- Pictures: every file downloaded again, checksum, size and CC BY licence match, looked at beside its legend: kept.
+- ARISCAT sum redone: 3 + 8 + 15 + 23 = 49.
+- Added: in spasm with low pressure or a rash, adrenaline comes first (agrees with the question and the anaphylaxis note).
+- Corrected: "fluid bursts what is already stretched" in embolism; now the ventricle stretches further and pumps less.
+- Moved: FEV1 and FVC are explained before the table that uses them.
+- Confirmed again in the full text: spacer before the Y-piece, puff at the start of inspiration, PMC10338422.
+- UNCHECKED, standard teaching: forced breath out over about 6 seconds.

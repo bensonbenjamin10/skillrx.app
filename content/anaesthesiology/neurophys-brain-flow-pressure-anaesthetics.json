@@ -10,15 +10,15 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 38
+        "minutes": 39
       },
       {
         "segment": "practice",
-        "minutes": 33
+        "minutes": 34
       },
       {
         "segment": "pg",
-        "minutes": 37
+        "minutes": 38
       },
       {
         "segment": "mbbs",
@@ -51,7 +51,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T16:29:00+05:30"
+    "draftedAt": "2026-12-26T16:29:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-nb-cppq",
@@ -336,7 +337,7 @@
           "cells": [
             "Oxygen",
             "Flow rises steeply once arterial oxygen (PaO2) is under 50 to 60 mmHg",
-            "Above that it has little effect, so extra oxygen does not harm flow"
+            "Above that it has little effect"
           ]
         },
         {
@@ -422,7 +423,7 @@
       "items": [
         {
           "id": "i-ask-the-surgeon",
-          "text": "Ask the surgeon at which height the drain must hang, and whether it is open or closed for the journey"
+          "text": "Ask the surgeon at which height above the ear canal the drip chamber must hang, and whether the drain is open or closed for the journey"
         },
         {
           "id": "i-close-it-before",
@@ -438,7 +439,26 @@
         },
         {
           "id": "i-after-every-change",
-          "text": "After every change of position, set the zero again at the ear canal, then open it"
+          "text": [
+            {
+              "text": "After every change of position, set the zero again at the ear canal, hang the chamber at the ordered height, and "
+            },
+            {
+              "text": "open the drain again",
+              "bold": true
+            },
+            {
+              "text": ". Fluid goes on being made, so a drain that is forgotten closed lets the pressure climb"
+            }
+          ]
+        },
+        {
+          "id": "i-read-the-pressure",
+          "text": "Read the pressure with the drain closed for a moment: while fluid is running out, the number is not the true one"
+        },
+        {
+          "id": "i-while-it-is",
+          "text": "While it is closed, watch the pressure, the pupils and how awake the patient is. If the pressure climbs over the surgeon's limit, open it at the right height and tell the surgeon"
         },
         {
           "id": "i-look-at-the",
@@ -457,7 +477,7 @@
         },
         {
           "id": "i-no-wave-and",
-          "text": "No wave and no flow: look for a closed tap or a kink, and tell the surgeon. Do not flush it yourself"
+          "text": "No wave and no flow: look for a closed tap or a kink. If you find none, the drain may be blocked: tell the surgeon at once. Do not flush it yourself"
         }
       ],
       "segments": [
@@ -535,7 +555,7 @@
           "cells": [
             "Volatile agents (sevoflurane, isoflurane, desflurane)",
             "Falls",
-            "Rises above about 1 MAC (the dose at which half of patients do not move)",
+            "Rises above about 1 MAC (the dose at which half of patients do not move to a cut)",
             "Same at low dose, or up at high dose"
           ]
         },
@@ -1581,7 +1601,7 @@
     {
       "id": "c-what-do-you",
       "front": "What do you do with a ventricular drain before you move the patient?",
-      "back": "Close it, move, set the zero again at the ear canal, then open it.",
+      "back": "Close it, move, set the zero at the ear canal and the chamber at the ordered height, then open it again.",
       "sourceBlockId": "b-nb-evd",
       "kind": "manual"
     }

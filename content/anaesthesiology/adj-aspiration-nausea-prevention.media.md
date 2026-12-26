@@ -38,3 +38,6 @@
   - Droperidol: the US label asks for a 12-lead ECG first (openFDA).
   - CT: a patient who had fasted for long and still aspirated (PMC13437945).
   - Not used: the pathway figure in PMC13613633 looks AI-made; PMC13014343 has its arrows the wrong way round.
+- Review of the deepened text and pictures, 26 Dec 2026 (second agent). All pictures downloaded, sha256, size and licence checked, and looked at.
+  - Confirmed: the CT patient had fasted 15 hours; slice D shows a distended stomach with an air-fluid level (PMC13437945).
+  - No text changed.

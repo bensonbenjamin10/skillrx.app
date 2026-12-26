@@ -27,7 +27,7 @@
 
 ## Verify
 
-- Second writing pass, 26 Dec 2026 (depth and pictures; not yet reviewed):
+- Second writing pass, 26 Dec 2026 (depth and pictures; reviewed, see below):
   - Confirmed: vagal phase of 10 to 15 seconds, then the sympathetic phase (PMC9361056, 2022; PMC5444214, 2017).
   - Confirmed: cuff on the lower leg before suxamethonium to time the fit, bite block after the fasciculations (PMC7428102, 2020).
   - Confirmed: the jaw muscles are stimulated directly by the current (PMC4444586, 2015; PMC13523428, 2026).
@@ -40,3 +40,7 @@
   - Corrected: Alcohol withdrawal at 6 to 72 h. PMC12969929, 2026 (starts at 6 to 8 h, peaks near 72); PMC9857445, 2023 (delirium tremens at 48 to 96 h). Change: now 6 to 96 h.
   - Confirmed: Clozapine restart after 48 h missed. US label (two days missed: about 25% of the dose; longer: start again).
   - Confirmed: Spinal in multiple sclerosis is debated. PMC8439398, 2021 (concern over spinal); PMC13245442, 2026 (no link between neuraxial block and relapse).
+- Review of the second writing pass, 26 Dec 2026 (another agent than the writer):
+  - Corrected: the caption told the reader to keep a finger on the pulse from the current onwards. Now ECG and oximeter, and nobody touches the patient during the current. Heart rate peak "about 150" is now 140 to 160 (PMC3695879).
+  - Confirmed: ankle cuff goes up after induction and before the relaxant, above systolic pressure (PMC13523428, 2026). Added: let it down afterwards.
+  - Picture looked at, sha256 and licence checked.

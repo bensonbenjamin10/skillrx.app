@@ -41,7 +41,11 @@ Every picture was looked at. `license_code` is "CC BY" for each in the PMC open-
 - Corrected: Spinal and general equal for death after TURP. Neuraxial vs general anesthesia, Urology 2021, matched US data: 30-day death odds 0.55 (0.33 to 0.92) with neuraxial, https://researchconnect.buffalo.edu/en/publications/neuraxial-vs-general-anesthesia-30-day-mortality-outcomes-followi/. Change: now says fewer deaths with a spinal in one large matched series, not a trial.
 - Confirmed: Heart events equal. PMC9869224, 2023 (adjusted odds 1.14, 0.83 to 1.58).
 - Reworded: Watch for the first 6 hours after PCNL. only a definition of early infection as within 6 h was found (PMC6492395). Change: number removed: watch closely in the hours after and go on watching on the ward.
-- Beginner pass, 26 Dec 2026 (writer, not yet reviewed):
+- Beginner pass, 26 Dec 2026 (writer; reviewed, see below):
   - Confirmed: usual pressure 12 to 15 mmHg; for a slow pulse let the gas out, then atropine (PMC13615560, 2026).
   - Confirmed: gas embolism, stop the procedure and the gas (PMC12104621, 2025, office hysteroscopy); fall in end-tidal carbon dioxide in case reports (PMC12211142).
   - Positioning drawing: friction pad, chest strap, thigh to trunk 170 degrees, knee 90 to 120 degrees (PMC11460411). Rejected: a robot rendering that looks like a maker's picture (PMC12173331), a lithotomy photograph with exposed patient (PMC13581908).
+- Review of the beginner pass, 26 Dec 2026 (third agent, not the writer). Every picture downloaded, sha256, size and licence checked, and looked at.
+  - Confirmed: both legs moved together, to protect the pelvis (Association of Anaesthetists ergonomics guideline 2021, PMC9292255).
+  - Gas embolism: added let the gas out, call for help, chest compressions without a pulse (PMC13135115, case 2026), and nitrous oxide off (standard teaching, no source read).
+  - The bladder tear question moved, because the caption right above gave its answer.

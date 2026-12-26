@@ -14,7 +14,7 @@
       },
       {
         "segment": "practice",
-        "minutes": 33
+        "minutes": 34
       },
       {
         "segment": "pg",
@@ -51,7 +51,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T16:28:53+05:30"
+    "draftedAt": "2026-12-26T16:28:53+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-rp-frcq",
@@ -368,7 +369,7 @@
       "id": "b-rp-hypwhy",
       "content": [
         {
-          "text": "A low saturation has only five causes, and each has its own cure. Two questions sort them. Does oxygen correct it easily? And is there a gap between the oxygen in the alveoli (the air sacs, written PAO2) and the oxygen in arterial blood (PaO2)? This is the "
+          "text": "Low oxygen in arterial blood has five causes, and each has its own cure. Two questions sort them. Does oxygen correct it easily? And is there a gap between the oxygen in the alveoli (the air sacs, written PAO2) and the oxygen in arterial blood (PaO2)? That difference is the "
         },
         {
           "text": "alveolar to arterial, or A-a, gap",
@@ -563,7 +564,7 @@
           "bold": true
         },
         {
-          "text": ": lung vessels narrow where alveolar oxygen is low, and send blood to better places. Other vessels in the body widen when oxygen is low; the lung does the opposite, because its job is to pick oxygen up. This reflex protects you in collapse and on one lung. Volatile agents over 1 MAC (the dose that stops half of patients moving at the cut), nitroglycerine, milrinone and high left atrial pressure weaken it. Propofol leaves it alone."
+          "text": ": lung vessels narrow where alveolar oxygen is low, and send blood to better places. Other vessels in the body widen when oxygen is low; the lung does the opposite, because its job is to pick oxygen up. This reflex protects you in collapse and on one lung. Volatile agents over 1 MAC (minimum alveolar concentration, the dose that stops half of patients moving at the cut), nitroglycerine, milrinone and high left atrial pressure weaken it. Propofol leaves it alone."
         }
       ]
     },
@@ -606,7 +607,7 @@
           "bold": true
         },
         {
-          "text": " from arterial to end-tidal carbon dioxide (normally 2 to 5 mmHg under anaesthesia). Bohr put a number on it: dead space share = (PaCO2 − expired CO2) ÷ PaCO2."
+          "text": " from arterial to end-tidal carbon dioxide (normally 2 to 5 mmHg under anaesthesia). Bohr put a number on it: dead space share = (PaCO2 − mixed expired CO2) ÷ PaCO2, where \"mixed\" means the average of the whole breath out, not the end-tidal value."
         }
       ]
     },
@@ -632,11 +633,6 @@
           "text": ", so end-tidal carbon dioxide falls while arterial carbon dioxide rises."
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-rp-deadq",
-      "questionId": "q-rp-deadq"
     },
     {
       "type": "algorithm",
@@ -686,6 +682,11 @@
           ]
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rp-deadq",
+      "questionId": "q-rp-deadq"
     },
     {
       "type": "heading",
@@ -911,7 +912,7 @@
           "bold": true
         },
         {
-          "text": " is the pressure when you stop the flow for a moment at full breath in, so it shows the lung alone. A high "
+          "text": " is the pressure when you stop the flow for a moment at full breath in, so it shows only the stretch of the lung and chest wall, without the resistance of the tubes. A high "
         },
         {
           "text": "peak",
@@ -1080,7 +1081,7 @@
               "bold": true
             },
             {
-              "text": ": the tube is not in one bronchus, there is no pneumothorax, and the mean pressure is above 65 mmHg with fluid running if the patient is dry"
+              "text": ": the tube is not in one bronchus, there is no pneumothorax or large bulla (a thin-walled air space that can burst), and the mean pressure is above 65 mmHg with fluid running if the patient is dry. Ask a senior first if the right heart is failing or the pressure in the head is raised"
             }
           ]
         },
@@ -1584,7 +1585,8 @@
         "ventilation"
       ],
       "teaches": [
-        "b-rp-protect"
+        "b-rp-protect",
+        "b-rp-pbw"
       ]
     }
   ],

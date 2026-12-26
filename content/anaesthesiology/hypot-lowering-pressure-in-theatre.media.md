@@ -29,9 +29,15 @@
 
 ## Verify
 
+- Review of the deepened text, 26 Dec 2026 (second agent, not the writer). All pictures opened, sha256, size and licence checked; all four kept.
+- Corrected: the phaeochromocytoma caption left out that 2 mg of ephedrine was given just before the surge (PMC13004649).
+- Corrected: pump step said "long, empty tube"; it now says to fill the tubing with drug, so that no air is left.
+- Confirmed: nitroglycerine 1 mg/mL for infusion, 50 mg in 50 mL (UK product information, emc 6296 and 100623). The US label dilutes to 400 micrograms/mL at most. Sums redone: 5 micrograms/min is 0.3 mg/h, 0.3 mL/h; 24 cm times 0.75 is 18 mmHg.
+- Confirmed: esmolol around extubation after craniotomy (PMC4894164). Nicardipine did better than esmolol after craniotomy in one trial (PMID 25296247). Labetalol there stays UNCHECKED, standard teaching.
+- Added: when tourniquet pain begins; type B dissection explained.
 - New, 26 Dec 2026. Confirmed: surge at gas filling treated with phentolamine and nicardipine, later noradrenaline (PMC13004649, case report); renal flow follows pressure when autoregulation is lost (PMC12331573).
 - Arithmetic, not a source: nitroglycerine 50 mg in 50 mL is 1 mg/mL, so 5 micrograms/min is 0.3 mL/h.
-- Confirmed: autoregulation range moves right in chronic hypertension (PMC13898641); hydroxocobalamin turns urine red (US label). UNCHECKED, standard teaching: esmolol or labetalol around extubation.
+- Confirmed: autoregulation range moves right in chronic hypertension (PMC13898641); hydroxocobalamin turns urine red (US label).
 - No dose or limit changed. New section `h-hy-special` holds blocks that were in `h-hy-drugs`.
 - Review, 25 Dec 2026 (second agent). Confirmed: nitroprusside 0.3 start, 2 and 10 micrograms/kg/min limits, 10 minutes, thiocyanate in kidney failure; hydroxocobalamin 5 g over 15 minutes; sodium nitrite 10 mL (300 mg) and thiosulphate 12.5 g; nicardipine, clevidipine, labetalol steps, hydralazine peak 10 to 80 min (US labels); tourniquet hypertension 30 to 60 min (PMC3421924); 60 mmHg in at-risk patients (POQI 2024, PMID 38839472); 50 to 65 or 20 to 30% (OpenAnesthesia); 0.77 mmHg per cm, 10 to 30 cm, strokes (APSF 2007); drugs listed in India (NLEM 2022, read).
 - Agrees with the pre-eclampsia note (labetalol 20, 40, 80; hydralazine 5 to 10 every 20 to 40 min, 20 mg; nifedipine 10 mg) and the aortic dissection note (pulse about 60).

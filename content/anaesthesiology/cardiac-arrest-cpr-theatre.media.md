@@ -23,7 +23,7 @@
 ## Coverage map
 
 - Recognition, roles, why compressions must not stop, technique, ventilation, access, capnography -> `h-ca-basic`
-- Rhythms, giving a safe shock, both paths, drugs, torsades, reversible causes, echo, UK and US differences -> `h-ca-als`
+- Rhythms, giving a safe shock, both paths, drugs, algorithm, torsades, reversible causes, echo, UK and US differences -> `h-ca-als`
 - Perioperative arrest: NAP7, how it shows, first 20 seconds, adrenaline steps, prone, reflex asystole, heart surgery, pregnancy, injury, allergy, potassium, high spinal -> `h-ca-or`
 - Care after return of circulation, temperature, prognosis -> `h-ca-post`
 - Children, stopping, family and debrief, India -> `h-ca-young`
@@ -31,6 +31,10 @@
 
 ## Verify
 
+- Review of the deepened text, 26 Dec 2026 (second agent, not the writer). All pictures opened, sha256, size and licence checked; all five kept.
+- Corrected: the first 20 seconds in theatre put compressions last; they now come straight after the call. Potassium in torsades only if it is low; the 20 mmol bolus over 2 to 3 min only while the heart has stopped.
+- Corrected: the asystole chart caption: atropine was given first, and the patient was not simply "healthy" (PMC13615560).
+- The flat trace trap, the gas filling question and the algorithm were moved, so that no answer sits just above its question. Child sums redone: 12 kg, 120 micrograms, 1.2 mL, 48 J.
 - New, 26 Dec 2026. Confirmed on resus.org.uk (2025, adult advanced life support, read): open oxygen at least 1 m from the chest, closed circuit may stay on; charge during compressions; fine VF is shocked; no manual compressions during a shock; no decision on one low carbon dioxide value; a large right ventricle alone does not prove a lung clot; no routine calcium or bicarbonate.
 - Confirmed: magnesium 2 g IV in torsades (reviewed medicine note `arrest-resuscitation`; PMC12687037 gives 1 to 2 g over 15 minutes); pulse to zero at gas filling, back after gas out and one round of CPR (PMC13615560, case; atropine 1 mg was given first); carbon dioxide rises before return of circulation (PMC11227078).
 - Changed: the echo line listed a "swollen right heart" as a finding to act on; it now carries the 2025 caution above.

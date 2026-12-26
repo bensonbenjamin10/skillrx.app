@@ -46,7 +46,7 @@
   - Corrected: Breathing slows 6 to 18 h after spinal morphine. PMC3324739, 2012 and PMC3395154, 2012 (6 to 12 h); PMC8930253, 2022 (2 to 24 h). Change: now mostly 6 to 12 hours, reported up to 24; 24-hour watch unchanged.
 - STILL OPEN: Bupivacaine figure for babies under 6 months (none given in the note, which only says to use less; safe).
 
-## Deepened and illustrated, 26 Dec 2026 (writer; needs a new review)
+## Deepened and illustrated, 26 Dec 2026 (writer; reviewed below)
 
 - Hitting bone (deeper: more to the head; shallower: to the feet; same depth: off the midline; withdraw to under the skin first): PMC4124787, text and Figure 2.
 - Paramedian entry 1 cm to the side and 1 cm below the upper spinous process, 10 to 15 degrees: PMC11034702, PMC13885862, PMC12296660, PMC12753128.
@@ -55,3 +55,13 @@
 - Caudal landmarks and 45 degrees: PMC5346404, PMC3531002.
 - UNCHECKED (standard teaching): blood pressure every 1 to 2 minutes for 15 minutes; an epidural needs about ten times the dose of a spinal.
 - The wrong-ampoule warning moved from `b-nx-adj` to its own trap `b-nx-txawarn`; the question on it now points there. No dose or answer was changed.
+
+### Review of the deepened text, 26 Dec 2026 (another agent)
+
+- Removed: "about ten times the dose of a spinal" (no source). It now says a much larger volume and dose.
+- Added: gown, drape and 0.5% chlorhexidine in alcohol (0.5% used for neuraxial block in PMC10683467; the Association of Anaesthetists guideline page lists the subject, its full text was not read). Caudal: only 2 to 3 mm beyond the pop (ASRA, How I do it: caudal block, 2026), because the sac can end a few millimetres from the puncture in small infants (PMC3531002).
+- Added, plain anatomy: thoracic epidurals only with a senior; do not push the introducer to the hilt in a thin patient (standard teaching).
+- Confirmed: bone rules, paramedian, loss of resistance, catheter length and caudal position against the sources named above.
+- Corrected: caption of the transverse ultrasound (how to mark the skin).
+- All five pictures seen: hash, size and CC BY licence match.
+- UNCHECKED (standard teaching): pressure every 1 to 2 minutes for 15 minutes.

@@ -28,6 +28,9 @@
 
 ## Verify
 
+- Review of the deepened text, 26 Dec 2026 (second agent, not the writer). All pictures opened, sha256, size and licence checked; both kept; the balloon pump figure stays LEGAL-PENDING.
+- Corrected: the text took "the cannulas" out before protamine in one place and left them in at another. Venous cannula out, protamine, aortic cannula out after a third to a half of the dose without a reaction (PMC7139054).
+- Added: heparin works through antithrombin (tested by a question, not explained before). The protamine question moved away from the table that holds its answer.
 - New, 26 Dec 2026. Confirmed: checklist before bypass and before weaning, step-down with echo guidance (EACTS/EACTAIC/EBCP 2024, PMC11826094); pacing at 80 to 90 a minute off bypass (PMC12133208, PMC3383545); clot next to the right atrium missed on chest-wall echo (PMC13339243, PMC8050179).
 - Standard teaching, no single source read: aorta cannulated before the right atrium; ventilation held for the saw; painful moments; order of handover.
 - Balloon pump figure: the article is CC BY 4.0 but the figure is "adapted from Gillespie et al", so it is LEGAL-PENDING.

@@ -49,7 +49,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T21:10:00+05:30"
+    "draftedAt": "2026-12-26T21:10:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-pk-loadq",
@@ -332,11 +333,6 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-pk-flowq",
-      "questionId": "q-pk-flowq"
-    },
-    {
       "type": "text",
       "id": "b-pk-first",
       "content": [
@@ -355,6 +351,11 @@
           "text": " gets through, so the oral dose is about three times the IV dose. Glyceryl trinitrate is almost all lost, so it goes under the tongue, where the veins bypass the liver. The spray, patch and lung routes skip the liver; the rectum skips only part of it."
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pk-flowq",
+      "questionId": "q-pk-flowq"
     },
     {
       "type": "text",
@@ -650,7 +651,7 @@
         "width": 795,
         "height": 447
       },
-      "alt": "Line graph over six hours after midazolam by mouth in a child, simulated. In black, midazolam alone: the solid blood level peaks at about half an hour, the dotted brain level at over an hour, and the dashed effect follows the brain level. In red, midazolam with ritonavir: all curves are about three times higher and last much longer.",
+      "alt": "Line graph over six hours after midazolam by mouth in a child, simulated. In black, midazolam alone: the solid blood level peaks at about half an hour, the dotted brain level at over an hour, and the dashed effect follows the brain level. In red, midazolam with ritonavir: the blood and brain levels are about three times higher, and the effect rises to a plateau that lasts for hours.",
       "caption": [
         {
           "text": "Look first at the "
@@ -678,7 +679,7 @@
         "credit": "Graph: J Clin Med 2022;11(11):3009, CC BY 4.0, via PMC",
         "retrievedAt": "2026-12-26"
       },
-      "longDescription": "Line graph over six hours after midazolam by mouth in a child, simulated. In black, midazolam alone: the solid blood level peaks at about half an hour, the dotted brain level at over an hour, and the dashed effect follows the brain level. In red, midazolam with ritonavir: all curves are about three times higher and last much longer."
+      "longDescription": "Line graph over six hours after midazolam by mouth in a child, simulated. In black, midazolam alone: the solid blood level peaks at about half an hour, the dotted brain level at over an hour, and the dashed effect follows the brain level. In red, midazolam with ritonavir: the blood and brain levels are about three times higher, and the effect rises to a plateau that lasts for hours."
     },
     {
       "type": "trap",
@@ -1266,7 +1267,8 @@
         "liver"
       ],
       "teaches": [
-        "b-pk-cl"
+        "b-pk-liver",
+        "b-pk-exit"
       ]
     },
     {
@@ -1424,7 +1426,7 @@
       ],
       "teaches": [
         "b-pk-curve",
-        "b-pk-inter"
+        "b-pk-types"
       ]
     },
     {

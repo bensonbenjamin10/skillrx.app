@@ -30,6 +30,10 @@ Deepened and illustrated 26 Dec 2026.
 
 ## Verify
 
+- Review of the deepened note, 26 Dec 2026 (second agent).
+  - Both pictures checked (sha256, size, licence) and looked at.
+  - Corrected: the traces have a panel D (normal breathing, low saturation: a lung problem), which the caption had left out (PMC11734825, Fig 1). The sedation table now comes before the carbon dioxide text, because the sedation question sat straight under its answer.
+  - Added: smaller morphine steps in the old or frail (habit, no number; in line with "halve in the old").
 - Deepening pass, 26 Dec 2026 (writer). No dose, limit or answer key was changed.
   - Section `h-op-using` is new: it splits the old drug section so that no section makes more than 5 cards.
   - `b-op-co2` was a pearl and is now a text block, same id.

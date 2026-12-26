@@ -29,6 +29,10 @@ Deepened and illustrated 26 Dec 2026.
 
 ## Verify
 
+- Review of the deepened note, 26 Dec 2026 (second agent).
+  - Picture checked (sha256, size, CC BY-NC) and looked at. It plots data from several studies, as the caption says.
+  - No fact corrected. Read as sound: the propofol steps, midazolam titration, 60 kg at 6 mg/kg/h is 36 mL/h of 1%.
+  - Confirmed and added: thiopentone 2.5% solution, test dose 25 to 75 mg (1 to 3 mL), and pain with it means a needle outside the vein or in an artery (UK product information, emc 665).
 - Deepening pass, 26 Dec 2026 (writer). No dose, limit or answer key was changed.
   - Section `h-iv-one` is new: it splits the old drug section so that no section makes more than 5 cards.
   - US labels, 26 Dec 2026: ketamine slowly over 60 s, works within 30 s, lasts 5 to 10 min IV and 12 to 25 min IM after 3 to 4 min; etomidate myoclonus, pain on injection, fewer movements after fentanyl; propofol with at most 20 mg lignocaine to 200 mg, just before use; midazolam over at least 2 min, then 2 min more.
@@ -36,7 +40,6 @@ Deepened and illustrated 26 Dec 2026.
   - Anti-syphon valve, one-way valve, lines joined close to the patient: PMC10034929.
   - Infusion syndrome and fatty acid oxidation: PMC13751070, PMC13114626.
   - Propofol level halves in 14 min after 3 h: PMC12998346, Fig 2.
-  - UNCHECKED: thiopentone made up to 2.5%, seen only in papers (PMC12647321, PMC11100648), no label; "small test dose" is given without a volume.
 - Review, 25 Dec 2026 (second agent). Confirmed: propofol child 2.5 to 3.5 mg/kg, 12-hour discard, contraindicated after anaphylaxis to egg or soya, infusion syndrome signs; ketamine IV and IM doses and pressure warning; etomidate 0.3 mg/kg and cortisol 6 to 8 hours; flumazenil; remimazolam 5 mg, 2.5 mg, 2 minutes apart (US labels); thiopentone adult 4 to 6 mg/kg (emc 665) and about 200 to 300 mg for 70 kg (HPRA PA2288/005/001), so 3 to 5 stands; child 5 to 6; arterial injection: needle in, papaverine or lignocaine, block, anticoagulant (same two documents); no link between egg or soya allergy and propofol (PMID 26675952, 36617591); RSI trial, 2,365 adults, deaths 28.1 v 29.1%, collapse 22.1 v 17.0% (PMID 41369227); ketamine and pressure in the skull (PMID 36825892, 35637760); ketamine, propofol, thiopentone at primary level, no etomidate among anaesthetics (NLEM India 2022, read).
 - Corrected: "most teams avoid etomidate in sepsis" removed, and its question rewritten after the RSI trial; egg and soya advice now gives the label.
 - Added: patient table, algorithm, ketamine cautions, doses for children, two questions, two cards.

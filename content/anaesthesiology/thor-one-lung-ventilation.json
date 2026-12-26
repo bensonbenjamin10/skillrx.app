@@ -10,7 +10,7 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 38
+        "minutes": 39
       },
       {
         "segment": "practice",
@@ -18,7 +18,7 @@
       },
       {
         "segment": "pg",
-        "minutes": 36
+        "minutes": 37
       },
       {
         "segment": "mbbs",
@@ -51,7 +51,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T16:31:48+05:30"
+    "draftedAt": "2026-12-26T16:31:48+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-tl-hypoxq",
@@ -362,7 +363,7 @@
               "bold": true
             },
             {
-              "text": ": surgery on the lung, gullet or aorta, and all keyhole chest surgery. Now the commonest reason"
+              "text": ": surgery on the lung, oesophagus or aorta, and all keyhole chest surgery. Now the commonest reason"
             }
           ]
         }
@@ -498,7 +499,7 @@
           "bold": true
         },
         {
-          "text": " tube is used for most operations on either side. The right upper lobe comes off only about 2 cm below the carina, so the cuff of a right-sided tube easily blocks it; the left main bronchus is about 5 cm long and forgives small errors. Use a right-sided one when the left main bronchus is cut, narrowed or stretched. Size: about 35 to 37 French in women, 39 to 41 in men; go a size down in short people."
+          "text": " tube is used for most operations on either side. The right upper lobe comes off only about 2 cm below the carina, so the cuff of a right-sided tube easily blocks it; the left main bronchus is about 5 cm long and forgives small errors. Use a right-sided one when the left main bronchus is cut, narrowed or stretched. Size: about 35 to 37 French in women, 39 to 41 in men; go a size down in short people. French is the outside width in thirds of a millimetre, so 39 French is 13 mm wide."
         }
       ]
     },
@@ -674,7 +675,7 @@
       "alt": "Three bronchoscope views at the carina with the blue cuff on the left side of each picture",
       "caption": [
         {
-          "text": "The view down the tracheal side. "
+          "text": "The view down the tracheal side; the shiny wall of the tube fills the left of each picture. "
         },
         {
           "text": "A, right place",
@@ -708,11 +709,6 @@
       }
     },
     {
-      "type": "question",
-      "id": "b-q-tl-checkq",
-      "questionId": "q-tl-checkq"
-    },
-    {
       "type": "text",
       "id": "b-tl-xray",
       "content": [
@@ -734,7 +730,7 @@
         "width": 750,
         "height": 693
       },
-      "alt": "Chest X-ray with a tube running down the windpipe and into the left main bronchus, marked by a red arrow; the right lung is white, the left aerated with patches",
+      "alt": "Chest X-ray with a tube running down the windpipe and into the left main bronchus, marked by a red arrow; the right lung is mostly white, the left aerated with patches",
       "caption": [
         {
           "text": "A man with tuberculosis and an air leak on the right. The "
@@ -755,6 +751,11 @@
         "credit": "X-ray: Cureus 2025;17(1):e76756, CC BY 4.0, via PMC",
         "retrievedAt": "2026-12-26"
       }
+    },
+    {
+      "type": "question",
+      "id": "b-q-tl-checkq",
+      "questionId": "q-tl-checkq"
     },
     {
       "type": "heading",
@@ -800,7 +801,7 @@
           "bold": true
         },
         {
-          "text": " on the collapsed side: volatile agent above 1 MAC (the dose that stops half of patients moving at the cut), nitroglycerine and nitroprusside, low carbon dioxide, a cold patient, and high pressure in the lower lung. Trials show little difference in oxygen between propofol and volatile agent at 1 MAC or less."
+          "text": " on the collapsed side: volatile agent above 1 MAC (minimum alveolar concentration, the dose that stops half of patients moving at the cut), nitroglycerine and nitroprusside, low carbon dioxide, a cold patient, and high pressure in the lower lung. Trials show little difference in oxygen between propofol and volatile agent at 1 MAC or less."
         }
       ]
     },
@@ -965,7 +966,7 @@
             },
             {
               "label": "Yes",
-              "outcome": "Oxygen by thin catheter or 2 to 5 cmH2O CPAP to the upper lung; then breaths now and again; in pneumonectomy, early clamping of the artery"
+              "outcome": "Oxygen by thin catheter, or CPAP (a steady pressure, no breaths) of 2 to 5 cmH2O, to the upper lung; then breaths now and again; in pneumonectomy, early clamping of the artery"
             }
           ]
         }
@@ -985,7 +986,7 @@
           "bold": true
         },
         {
-          "text": " A tube that has moved is the commonest cause and the only one that gets worse if you turn up the pressure. A low output sends poorly filled blood to the lungs, so the shunt does more harm. Oxygen to the upper lung works well, because it gives the shunted blood something to pick up, but it blows up the lung in the surgeon's way: ask first."
+          "text": " A tube that has moved is the commonest cause, and no change of pressure or oxygen will mend it. A low output sends poorly filled blood to the lungs, so the shunt does more harm. Oxygen to the upper lung works well, because it gives the shunted blood something to pick up, but it blows up the lung in the surgeon's way: ask first."
         }
       ]
     },
@@ -1047,7 +1048,7 @@
           "bold": true
         },
         {
-          "text": " with paracetamol and an NSAID or COX-2 drug. Paravertebral block gives like relief with less low pressure than an epidural."
+          "text": " with paracetamol and an anti-inflammatory painkiller (an NSAID or a COX-2 drug). Paravertebral block gives like relief with less low pressure than an epidural."
         }
       ]
     },
@@ -1440,7 +1441,7 @@
         },
         {
           "key": "C",
-          "text": "In the gullet"
+          "text": "In the oesophagus"
         },
         {
           "key": "D",
@@ -1459,9 +1460,9 @@
           "No carina, no air: too high."
         ],
         "allOptions": {
-          "A": "Then the left lung would still be moving by one of the two sides, and you would see no blue cuff at the carina.",
+          "A": "Then both openings lie in the left bronchus: with the bronchial side clamped the left lung would still move, and the scope would show bronchus, not windpipe.",
           "B": "The tracheal opening would still reach the left lung.",
-          "C": "You are looking at windpipe rings.",
+          "C": "The wall you see is windpipe, and a tube in the oesophagus gives no carbon dioxide trace.",
           "D": "Correct: both lungs are fed only by the bronchial side."
         },
         "references": [
@@ -1475,6 +1476,7 @@
         "double-lumen"
       ],
       "teaches": [
+        "b-tl-check",
         "b-tl-left"
       ]
     },

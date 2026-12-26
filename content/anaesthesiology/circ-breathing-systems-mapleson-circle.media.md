@@ -11,7 +11,7 @@
 |---|---|---|---|---|
 | bain-mapleson-d-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC3821268.1/IJA-57-507-g005.jpg | Bain's coaxial form of the Mapleson D system (Figure 5) | Drawing: Indian J Anaesth 2013;57(5):507-15, CC BY-NC-SA, via PMC | b476ef2e39bbdeecf8a01ea00533c332983922ed3042f5b3d2ee2ac884664c2f |
 | circle-system-arrangement-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC3821269.1/IJA-57-516-g001.jpg | Arrangement of a circle breathing system (Figure 1) | Drawing: Indian J Anaesth 2013;57(5):516-24, CC BY-NC-SA, via PMC | 408f6fdbdfbc9505eb16ec63fa226dc0fd38cac7c960e9666168b4b487ba7d52 |
-| circle-one-way-valve-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC3821269.1/IJA-57-516-g004.jpg | How a one-way valve of the circle works (Figure 4) | Drawing: Indian J Anaesth 2013;57(5):516-24, CC BY-NC-SA, via PMC | b5400d15f690e0937ae9c6c28fb4241cac74380a748931eb3d8adb08ca34a9e3 |
+| circle-one-way-valve-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC3821269.1/IJA-57-516-g004.jpg | How a one-way valve of the circle works (Figure 2) | Drawing: Indian J Anaesth 2013;57(5):516-24, CC BY-NC-SA, via PMC | b5400d15f690e0937ae9c6c28fb4241cac74380a748931eb3d8adb08ca34a9e3 |
 
 ## Drawings wanted
 
@@ -35,6 +35,9 @@
 - Confirmed 26 Dec 2026: T-piece 2 to 3 times minute volume, at least 3 L/min (WFSA Update in Anaesthesia 24-2, read).
 - Corrected 26 Dec 2026: B and C, controlled breathing, now "full oxygen flow"; no source gave 2 times minute volume (WFSA and PMC3821268 say only high flow).
 - STILL OPEN: self-inflating bag 40 to 60% without a reservoir: seen only on a general website (biologyinsights.com), not in a standard source. Safe to keep: it only tells the reader to use the reservoir.
-- Depth and pictures pass, 26 Dec 2026 (writer; waits for its reviewer):
+- Depth and pictures pass, 26 Dec 2026 (writer):
   - Arithmetic: 70 to 100 mL/kg/min for 60 kg is 4.2 to 6 L/min.
   - No dose, limit or answer key was changed.
+- Review of the deepened text, 26 Dec 2026 (second agent, not the writer). Every picture downloaded, hash and size matched, licence read, looked at.
+  - New text agrees with the checked text. No dose or limit changed.
+  - Corrected: valve caption said "gas from the right side lifts it" while the drawing shows gas from the left and below; now below and above. The red cross in the drawing marks the blocked way.

@@ -28,6 +28,11 @@ Deepened and illustrated 26 Dec 2026.
 
 ## Verify
 
+- Review of the deepened note, 26 Dec 2026 (second agent).
+  - All 4 pictures checked (sha256, size, licence) and looked at.
+  - Corrected: neostigmine graph, spread of the ratio at 10 minutes is about 70 to over 95%, not 65 to 100% (the 58% bar belongs to the first twitch). Study doses: neostigmine 50 micrograms/kg, sugammadex 2 mg/kg (PMC4891535).
+  - The question on 0.7 no longer sits straight under the line that gives its dose.
+  - Neostigmine DOUBT settled: the US label allows 0.07 mg/kg or 5 mg; the note keeps the lower ASA 2023 ceiling of 0.05 mg/kg.
 - Deepening pass, 26 Dec 2026 (writer). No dose, limit or answer key was changed.
   - US labels, 26 Dec 2026: neostigmine over at least 1 min; sugammadex 100 mg/mL, single bolus over about 10 s.
   - Recovery figures in the captions are read off the graphs (PMC4891535).

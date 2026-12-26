@@ -45,8 +45,17 @@
   - PROBESE: confirmed. PMC13303039 (2026): high PEEP with recruitment did not cut lung complications.
 - Second check, 26 Dec 2026: Apnoea times seen again (PMID 7954992: 160 and 97 seconds); child and infant are now two rows.
 
-## Deepened and illustrated, 26 Dec 2026 (writer; needs a new review)
+## Deepened and illustrated, 26 Dec 2026 (writer)
 
 - Recruitment at 30 cmH2O for 30 seconds: confirmed, PMC12632041 (preset inflation on the anaesthesia machine, no marked fall in pressure).
 - Mixing example (half the flow at 75%, half at 100% gives about 87%) and oxygen store (2 L at an alveolar fraction of 0.13 and 0.9): arithmetic.
 - Oxygen use about 250 mL a minute, delivery about 1,000 mL a minute, infant use about twice the adult for each kg: standard physiology, not looked up.
+
+## Second review, 26 Dec 2026 (claude-opus-5-6, not the writer)
+
+- Pictures: every file downloaded again, checksum, size and CC BY licence match, looked at beside its legend: kept.
+- Every calculation redone and right (oxygen store, alveolar oxygen, shunt mixture, oxygen content, tidal volumes).
+- Corrected: Bohr needs mixed expired, not end-tidal, carbon dioxide; plateau shows lung and chest wall, not "the lung alone".
+- Added: before recruiting, look for a large bulla; ask a senior if the right heart fails or the pressure in the head is raised (standard teaching, UNCHECKED).
+- Moved: question on dead space no longer stands under the line that gave its answer.
+- Confirmed again in the full text: held breath of 30 cmH2O for 30 seconds, PMC12632041.

@@ -34,9 +34,16 @@
 - Corrected: source control 6 to 12 h, now 6; temperature for brain-stem tests 35 to 36, now 36; milrinone from 0.125.
 - Confirmed 26 Dec 2026: pH under 7.15 as a trigger for dialysis (trial criteria, PMC6915917; 7.15 or less, PMC2811906).
 
-## Deepened and illustrated, 26 Dec 2026 (writer; needs a new review)
+## Deepened and illustrated, 26 Dec 2026 (writer)
 
 - Leg raising: trunk at 45 degrees, tilt, measure within a minute: PMC13891398; about 300 mL of blood moved: PMC12905917.
 - Noradrenaline 4 mg in 50 mL is 80 micrograms/mL; 4.5 mL/h at 60 kg for 0.1 microgram/kg/min: arithmetic, same as the autonomic drugs note.
 - SOFA scores six organs: PMC13519888.
 - The effusion in PMC13355908 had right atrial collapse; the caption says that it means tamponade when pressure is low and neck veins full.
+
+## Second review, 26 Dec 2026 (claude-opus-5-6, not the writer)
+
+- Pictures: every file downloaded again, checksum, size and CC BY licence match, looked at beside its legend: kept. The effusion scan shows a probe model code and the letters "CB", taken as a machine preset.
+- Noradrenaline rate redone: 4.5 mL/h, same as the autonomic drugs note. Added "of base" and "read the label": strengths differ between units.
+- Added to the brain-stem tests: head turn only if the neck is safe (standard teaching); the apnoea test is read from a blood gas (PMC2772257).
+- Confirmed again in the full text: about 300 mL of blood moved by leg raising, PMC12905917; use of a mechanical bed, PMC13891398.

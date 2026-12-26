@@ -42,3 +42,7 @@ Review, 25 Dec 2026 (second agent).
   - Forearm in supination, arm under 90 degrees (PMC13609988).
   - Laryngeal swelling: skin tests were positive to rocuronium and midazolam (PMC13818786). Corneal abrasion after general anaesthesia, symptoms gone by day 7 (PMC11578649).
   - The nerve photograph is from surgery for a cyst, not for a position injury; the caption says so.
+- Review of the deepened text and pictures, 26 Dec 2026 (second agent). All pictures downloaded, sha256, size and licence checked, and looked at.
+  - Changed: order of tests when a patient does not wake is now the same as in the recovery room note (glucose and temperature, train-of-four, drugs, blood gas and sodium, CT). Laryngospasm propofol 0.25 to 0.5 mg/kg as in DOSES.md.
+  - Corrected: picture C of the larynx was taken later on day 1 (PMC13818786).
+  - For a decision: the corneal abrasion picture shows one eye with its lashes and brow under blue light. Kept, because the person cannot be recognised.

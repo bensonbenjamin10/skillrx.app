@@ -36,9 +36,13 @@ Every picture was looked at. `license_code` is "CC BY" for each in the PMC open-
   - Confirmed: 70% of need, protein 1.3 g/kg, 48 h restriction. ESPEN intensive care guideline 2023, full text read (Clin Nutr 2023;42:1671, edepot.wur.nl/637160), recommendations on early low energy feeding, 25 and 59.
   - Confirmed: Feed stopped only shortly before theatre with a cuffed tube in place. UTHealth Houston pre-operative protocol: stop when called for theatre; PMID 38029630 (2024, abstract): under 6 h against longer, same rate of aspiration.
   - Confirmed: Tube feed at 10 to 20 mL/h. PMC7035530 (2020): trophic feeding 10 to 20 mL/h once vasopressors are stable or falling.
-- Beginner pass, 26 Dec 2026 (writer, not yet reviewed):
+- Beginner pass, 26 Dec 2026 (writer; reviewed, see below):
   - Confirmed: nose, earlobe, xiphoid measurement in use (PMC13858962, JIPMER 2026; PMC13757115). It can be a little short, so position is always proved.
   - Confirmed: a skull base fracture is a contraindication to a tube through the nose (PMC12396971, 2025).
   - Confirmed: standard feed of 1 kcal/mL (PMC13363418, PMC12364390). 40 g of protein in a litre is an example, and the note says to read the bag.
   - Checked by arithmetic: 25 x 60 = 1,500; 1,500 / 24 = 62.5; 1.5 L x 40 = 60 g; 72 - 60 = 12.
   - Standard teaching, no source read: the steps for passing the tube.
+- Review of the beginner pass, 26 Dec 2026 (third agent, not the writer). Every picture downloaded, sha256, size and licence checked, and looked at.
+  - Added to the stomach tube steps, because leaving them out could harm: nothing down the tube, not even water, before its place is proved; a guide wire is never pushed back in; never push against resistance; ask first with varices, oesophageal disease or bleeding tendency; swallow water only if safe; straight neck if it may be injured; check again after vomiting or hard coughing; tube goes 5 to 10 cm past the measured mark. Confirmed: Ashford and St Peter's NHS policy, Nasogastric and orogastric feeding tubes (Oct 2023, sections 6.3 and 6.6, appendix); Sherwood Forest NHS policy v3.0 (2024); NHS Scotland guideline 496 v5.
+  - Reworded: a healthy faster spares muscle only after the first days.
+  - Standard teaching, no source read: straight neck in suspected neck injury; laryngoscope or jaw lift in an unconscious patient.

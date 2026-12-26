@@ -1,6 +1,6 @@
 # Media plan: The airway: assessment, oxygenation, tools and the failed intubation plan (Morgan & Mikhail 7e, chapter 19, note 1)
 
-- `h-aw-assess`: Mallampati classes (`b-aw-mallpic`); feeling the cricothyroid membrane (`b-aw-ctmpic`).
+- `h-aw-assess`: feeling the cricothyroid membrane (`b-aw-ctmpic`).
 - `h-aw-oxy`: laryngoscope, videolaryngoscope, stylet and bougie (`b-aw-toolpic`); supraglottic airways (`b-aw-sgapic`); Cormack and Lehane grades (`b-aw-clpic`).
 - `h-aw-confirm`: capnography traces (`b-aw-capnopic`).
 - `h-aw-fail`: cricothyroidotomy in three steps (`b-aw-fonapic`). Plans A to D are an algorithm. The DAS and PUMA charts are not to be copied.
@@ -9,7 +9,6 @@
 
 | Library id | File | Title | Credit | sha256 |
 |---|---|---|---|---|
-| mallampati-classes-drawing | https://pmc-oa-opendata.s3.amazonaws.com/PMC10469716.1/ARP2023-2193403.001.jpg | The four Mallampati classes | Drawing: Anesthesiol Res Pract 2023;2023:2193403, CC BY 4.0, via PMC | 911f2133ddd3e3c581816f3e0dd0509c85c550986c5ed1e5c9eb007b20ff3af7 |
 | cricothyroid-membrane-palpation | https://pmc-oa-opendata.s3.amazonaws.com/PMC9103161.1/jcm-11-02316-g003.jpg | Feeling for the cricothyroid membrane | Photo: J Clin Med 2022;11(9):2316, CC BY 4.0, via PMC | 142f1a6dcb7b6c58a3456dbd61daf81b759459c4c4bdaed44f0bc58845ea3367 |
 | laryngoscope-bougie-stylet-drawing | https://pmc-oa-opendata.s3.amazonaws.com/PMC12264701.1/rccm.202411-2165CIf2.jpg | Laryngoscope, videolaryngoscope, stylet and bougie | Drawing: Am J Respir Crit Care Med 2025;211:1156-64, laryngoscopes adapted from NEJM, via PMC | 0a9a05e3191396536c0af7fcb30349216e792fe77f2b194ffbc44222a57710c8 |
 | supraglottic-airways-second-generation | https://pmc-oa-opendata.s3.amazonaws.com/PMC11424386.1/cureus-0016-00000067863-i01.jpg | Second-generation supraglottic airways | Photo: Cureus 2024;16(8):e67863, CC BY 4.0, via PMC | 1720f07388349d39e7edae389dd87b71d622bff51db5e8e544c65b449cae58ce |
@@ -19,6 +18,7 @@
 
 ## Drawings wanted
 
+- The four Mallampati classes, open mouth from the front, at least 1200 px wide. Labels: hard palate, soft palate, uvula, pillars, tongue. After `b-aw-tests`.
 - Front-of-neck anatomy, side by side front view and midline section. Labels: hyoid bone, thyroid cartilage, Adam's apple, cricothyroid membrane, cricoid cartilage, thyroid isthmus, trachea, sternal notch, vocal cords. After `b-aw-fonawhy`.
 
 ## Coverage map
@@ -45,5 +45,10 @@
   - Modified Cormack and Lehane 2a and 2b (PMC12020663). Bougie and stylet as drawn (PMC12264701).
   - Standard teaching, no open source read: gas in the stomach gives a few fading carbon dioxide waves (the fading trace is shown in PMC13815989); bougie length 60 to 70 cm.
   - Segment limit removed from the Cormack and Lehane block, because its picture and a question need it.
-  - The Mallampati drawing is 630 px wide, 10 px under the 640 px rule; it is the best open one found. The tool drawing is adapted from an NEJM figure "reprinted with permission", so LEGAL-PENDING.
+  - The tool drawing is adapted from an NEJM figure "reprinted with permission", so LEGAL-PENDING.
   - Not used: pictures in PMC12295989 (bougie, scope) and PMC13212266 (Mallampati) look AI-made; PMC10324522 (laryngeal handshake) shows a face.
+- Review of the deepened text and pictures, 26 Dec 2026 (second agent). All pictures downloaded, sha256, size and licence checked, and looked at.
+  - Removed: Mallampati drawing (PMC10469716), 630 px, under the limit. No open replacement of the right size without a face was found.
+  - Confirmed: capnography traces as captioned, b1 remove the tube, b2 leave it (PMC13815989); vertical skin cut in DAS 2025 (PMC13042194); one introducer is 70 cm (PMC8022074).
+  - Changed: grade 3 caption separates 3a from 3b; the neck drawing shows a short cut, so the caption gives 8 to 10 cm.
+  - For Legal: the tube in the tool drawing carries a tiny mirrored maker's name, not readable at phone size (PMC12264701).
