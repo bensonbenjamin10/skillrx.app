@@ -1,4 +1,4 @@
-# Paediatrics notes: status, 25 Dec 2026
+# Paediatrics notes: status, 26 Dec 2026
 
 - **What:** notes for Nelson Textbook of Pediatrics 22e (`content/paediatrics`), written without the book, on Benson's request of
   25 Dec 2026 to do the departments with the most seats next. The coordinator chose the book; Benson may change it.
@@ -7,21 +7,14 @@
 - **Second set, 26 Dec 2026 IST:** 30 more notes (newborn, growth and nutrition, chest and heart, infections), written by ten agents and reviewed by ten others.
   With the first 8 that is 38 notes over 157 of the 770 chapters. Unconfirmed facts for these 30 are in each note's `.media.md`, under Reviewer.
   Benson chose on 26 Dec 2026 to have the other 91 written too.
+- **All 129 notes** are written, each reviewed by a different agent, and merged (PRs 292, 297, 308, 311, 312, 315).
 - **Plan:** 129 notes in 10 waves cover all 770 chapters. Plan, brief, dose sheet and tools are in the project's shared files,
   `content/chapter-maps/paediatrics-run/` (`PLAN.md`, `BRIEF.md`, `DOSES.md`, `build.py`).
-- **Before the notes can be loaded:** the Paediatrics specialty (R1-299, PR 291) must be merged and deployed. Then the book is
-  created with `pagesVerified: false`, and Benson presses the contents import on SkillRx's own card.
-- **Nothing is live.** The book was added on staging on 26 Dec 2026; the contents import waits for Benson's button. Benson reads the notes and publishes.
-
-<!-- run-state -->
-## Where the run stands (updated with each save)
-
-- Reviewed: 129 of 129.
-- Written, review still to do (0): none.
-- Still to write (0): none.
-- To carry on: read `WRITER.md`, `REVIEWER.md`, `BRIEF.md`, `DOSES.md` and `PLAN.md` in the shared folder `content/chapter-maps/paediatrics-run/`. Give a writer
-  agent three notes, then a different agent the review. Save to the branch after each group; open a pull request when a batch is reviewed.
-<!-- /run-state -->
+- **On staging (26 Dec 2026, 10:33 IST), on Benson's choice "By SQL, then load all 129 as drafts":** the book (`pagesVerified: false`), its 33 parts, 63 sections
+  and 770 chapters by SQL (one transaction, checked against the reviewed file, one audit row, trace id `sql-contents-import-20261226-np22`), and
+  all 129 notes as drafts. Production was not touched.
+- **Nothing is live. Next:** Benson reads the notes and publishes (`publish_topics`, up to 50 a card, so three cards). A later correction needs its
+  merge, a redeploy of `core`, then `replace_topic_draft` or `load_topic_drafts` with the note's slug.
 
 ## Facts still not confirmed against a source (doses first)
 
