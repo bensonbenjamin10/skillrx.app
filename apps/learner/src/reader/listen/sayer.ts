@@ -18,6 +18,7 @@ export function createSayer(createPlayer: CreateAudioPlayer, url: (path: string)
   let timer: ReturnType<typeof setTimeout> | null = null;
   let gen = 0;
   let speaking = false;
+  let away = false;
   const listeners = new Set<() => void>();
   const talk = (on: boolean) => {
     if (speaking === on) return;
@@ -47,6 +48,7 @@ export function createSayer(createPlayer: CreateAudioPlayer, url: (path: string)
   return {
     async say(clip: ClipSpan, rate: number): Promise<void> {
       finish();
+      if (away) return;
       const mine = ++gen;
       let u: string;
       try {
@@ -78,6 +80,11 @@ export function createSayer(createPlayer: CreateAudioPlayer, url: (path: string)
     cut() {
       gen++;
       finish();
+    },
+    /** The app went out of sight (`true`: the clip stops, and none starts) or is back (R1-325). */
+    setAway(on: boolean) {
+      away = on;
+      if (on) this.cut();
     },
     release() {
       this.cut();

@@ -62,6 +62,8 @@ export function createListenEngine(deps: EngineDeps) {
   let player: AudioPlayer | null = null;
   /** A refused file is tried once more with a new pass before the doctor is told (review L3). */
   let triedFresh = false;
+  /** The app is out of sight on a phone or tablet: nothing plays until the doctor is back and presses play (R1-325). */
+  let away = false;
   let timer: ReturnType<typeof setTimeout> | null = null;
   const released = new Set<string>();
   const stateListeners = new Set<() => void>();
@@ -157,6 +159,11 @@ export function createListenEngine(deps: EngineDeps) {
       if (on) {
         switching = false;
         triedFresh = false;
+        // A file still loading when she left: its sound is stopped as it starts.
+        if (away && state.phase !== 'off') {
+          player?.pause();
+          return set({ phase: 'paused', held: state.held });
+        }
       }
       if (switching) return;
       if (on && (state.phase === 'loading' || state.phase === 'paused')) set({ phase: 'playing', held: null });
@@ -199,21 +206,30 @@ export function createListenEngine(deps: EngineDeps) {
     }
     if (overtaken(mine)) return;
     loaded = i;
-    const play = !h && state.phase !== 'paused';
+    const play = !h && !away && state.phase !== 'paused';
     ensurePlayer().load(url, cursor.ms / 1000, state.rate, play);
     if (play) return;
     switching = false;
     if (h) wait(h);
+    else if (state.phase !== 'paused') set({ phase: 'paused', held: null });
   }
 
   /** Play: after a hold, the doctor goes on (a check skipped, or the reveal heard). */
   function resume() {
-    if (state.phase !== 'paused') return;
+    if (state.phase !== 'paused' || away) return;
     if (waiting && state.held) release(waiting.t, waiting.h);
     waiting = null;
     set({ phase: 'playing', held: null });
     if (loaded !== cursor.track) return void playTrack(cursor.track, cursor.ms);
     player?.play();
+  }
+
+  function pause() {
+    if (state.phase !== 'playing') return;
+    clearTimer();
+    waiting = null;
+    player?.pause();
+    set({ phase: 'paused', held: null });
   }
 
   function stop() {
@@ -329,12 +345,11 @@ export function createListenEngine(deps: EngineDeps) {
       manifest = null;
       void begin(ids, inView);
     },
-    pause() {
-      if (state.phase !== 'playing') return;
-      clearTimer();
-      waiting = null;
-      player?.pause();
-      set({ phase: 'paused', held: null });
+    pause,
+    /** The app went out of sight (`true`: the voice pauses, and nothing starts it) or is back (it waits for play). */
+    setAway(on: boolean) {
+      away = on;
+      if (on) pause();
     },
     resume,
     /**
