@@ -39,3 +39,6 @@ Reviewer (26 Dec 2026):
 - Corrected: cefotaxime in place of ceftriaxone also in marked jaundice. Newborn herpes: 14 or 21 days added (agrees with torch-congenital-infections). Vitamin A by age and three doses (DOSES.md for the amounts).
 - Added: palsies of eye movement, the causes of a white pupil, trachoma (India free of it as a public health problem, 8 October 2024, agrees with `spiro-atypical`), phlycten, pyloric stenosis warning with macrolides.
 - UNCHECKED: amblyopia in 2 to 3 of 100 children. Squint abnormal after 4 months. Drops for 5 to 7 days. Massage 5 to 10 strokes, 3 or 4 times a day. Saline washes every hour. Trachoma azithromycin 20 mg/kg, at most 1 g (standard WHO dose, page not opened). Vitamin A days 1, 2 and 14 (standard WHO schedule). All standard teaching.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Trachoma: azithromycin 20 mg/kg, at most 1 g: PMC6352373 (mass treatment programme).

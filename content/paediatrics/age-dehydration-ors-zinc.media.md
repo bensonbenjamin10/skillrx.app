@@ -27,3 +27,6 @@ Reviewer (25 Dec 2026):
 - UNCHECKED (standard teaching): maximum doses of cefixime 400 mg, ceftriaxone 2 g, azithromycin 500 then 250 mg, metronidazole for Giardia 250 mg. Lactose-free trial after 7 to 10 days.
 
 Settled after the review (26 Dec 2026), so no longer UNCHECKED: azithromycin limit of 500 mg a day at 10 mg/kg (PMC9686137).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Ceftriaxone at most 2 g a day: Kinderformularium (Dutch paediatric formulary), Perth Children's Hospital monograph. Cefixime 8 mg/kg/day, adult dose 400 mg a day: US label 2026. Metronidazole for Giardia: Perth Children's Hospital monograph gives 10 mg/kg a dose, at most 400 mg, so the note's 250 mg limit is lower and safe.

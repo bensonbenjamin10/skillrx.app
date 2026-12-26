@@ -37,3 +37,6 @@ Reviewer (26 Dec 2026):
 - Corrected: benign phosphatase rise "2 to 4 months" to "within some months", with a repeat test (4 to 6 months in PMC11404655).
 - Added: radioactive dust in `b-edl-decon` (clothing off, wash: PMC13369915).
 - UNCHECKED (standard teaching): white count 30,000 on day 1; phosphatase two to three times adult; newborn potassium; TSH surge; 24-hour watch after a lung irritant; 15-minute eye rinse; 80 to 100 mL/kg blood in a preterm baby; vomiting and lymphocyte fall as signs of a large radiation dose. The background equivalents are adult-size estimates. The child table of CDC 2023 for anthrax did not open: doses stand on PMC4479255.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Anthrax: ciprofloxacin 15 mg/kg 12-hourly, at most 500 mg, and doxycycline 2.2 mg/kg 12-hourly, at most 100 mg: CDC 2023 (PMC10651316).

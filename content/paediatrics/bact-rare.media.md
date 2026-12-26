@@ -27,3 +27,6 @@ Reviewer (26 Dec 2026):
 - Corrected: tularaemia gentamicin 5 to 6 to 5 to 7.5 mg/kg once a day, ciprofloxacin added (CDC page, 2025). Chancroid ceftriaxone given its dose. Legionella course length added.
 - Added: `b-brr-types` (leprosy reactions; steroid dose as in our medicine leprosy note), over 45 kg gonococcus line, Parinaud syndrome, early newborn listeriosis, card c-brr-12.
 - UNCHECKED: no source gives a Legionella-specific azithromycin maximum in children; Aeromonas drug choice (standard teaching); prednisolone limit of 40 mg in a child (adult starting dose). Penicillin dose for Actinomyces stays left out.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Legionella: azithromycin 10 mg/kg, at most 500 mg a dose: Perth Children's Hospital monograph, which lists Legionella. Leprosy reaction: 1 mg/kg/day at most in a child, adult start 40 mg: National Leprosy Eradication Programme DPMR guideline.

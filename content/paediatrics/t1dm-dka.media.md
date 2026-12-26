@@ -30,3 +30,6 @@ Reviewer (26 Dec 2026):
 - Sodium correction 1.6 and potassium 0.5 mmol/kg an hour agree with fluid-maintenance-electrolytes.
 - Added: block `b-dka-stages` (PMC13714164, PMC13466525).
 - UNCHECKED: ISPAD 2026 fluid rates, severity bands and brain-swelling doses; osmolality 320 (some print 330); self-injection from about 8 years; glucagon packs sold in India.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- ISPAD 2026 full text (December 2026) is open to subscribers only. Its abstract fits the note (hyperosmolar state from venous pH above 7.30). Doses stand on ISPAD 2022 and ICMR.

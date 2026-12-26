@@ -30,3 +30,6 @@ Reviewer (26 Dec 2026):
 - Added: `b-dpt-pcomp` (IAP Ch 113), `b-dpt-grade` (Ablett, World J Emerg Surg 2011), `b-dpt-gradep`.
 - Kept: benzathine by 30 kg (IAP), not 6 years (CDC, medicine note).
 - UNCHECKED: magnesium over 30 minutes (recalled from the adult trial). White count over 30,000 (same as `pertussis-whooping-cough`). Co-trimoxazole at most 160 mg trimethoprim a dose. Bed rest and ECG for 2 weeks. Same-day notification. First symptom to first spasm under 48 hours as a sign of severe disease.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Co-trimoxazole at most 160 mg trimethoprim a dose: Perth Children's Hospital monograph. A children's trial loaded magnesium 100 mg/kg, then 40 mg/kg an hour (PMID 30460880, abstract), above the WHO 75 mg/kg. The 30-minute run time is still not found in print.

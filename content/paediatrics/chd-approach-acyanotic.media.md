@@ -31,3 +31,7 @@ Reviewer (26 Dec 2026):
 - Corrected: digoxin 10 mcg/kg/day now says preterm babies and older children need less (order set: 5 mcg/kg/day in both).
 - Added: Nadas criteria (`b-chda-nadas`; components in Paediatr Indones 2023;63:267, threshold from a teaching page); natural history of VSD (`b-chda-vsdfate`; PMC6716301).
 - UNCHECKED: enalapril 20 mg a day and digoxin 250 mcg a day as maxima in heart failure; oxygen target 92 to 95% in a large shunt; recurrence 2 to 5%; one quarter need help in year one; ages for ECG and heart size on X-ray. Amoxicillin 2 g and azithromycin 500 mg match the AHA adult dose.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Enalapril 20 mg a day in heart failure: Kinderformularium (Dutch paediatric formulary). Digoxin: Perth Children's Hospital monograph starts at 125 microgram twice a day at most, which is 250 microgram a day.
+- Enalapril dose: the Dutch heart failure range is 0.15 to 0.3 mg/kg/day; the note's upper 0.5 is the IAP figure.

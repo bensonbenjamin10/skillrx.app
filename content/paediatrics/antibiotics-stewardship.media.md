@@ -26,3 +26,6 @@ Reviewer (26 Dec 2026):
 - Corrected: wording of both in `b-abs-india`; reference of `q-abs-iso` was a hand hygiene guideline, now the CDC isolation precautions guideline (2007).
 - Added: `b-abs-resist` (resistance patterns), `b-abs-team` (stewardship team, prevention), card c-abs-15.
 - Standard teaching, UNCHECKED: blood culture volumes (published tables differ by weight); hand rub 20 to 30 and hand wash 40 to 60 seconds; infusion over 3 to 4 hours; co-trimoxazole not before 6 weeks (US sources say 2 months); ceftriaxone with calcium; Gram-negative newborn meningitis 21 days or more; ICMR 2024 resistance (no figure given); drug choice for each resistance pattern; amoxicillin limit of 1 g a dose (same as our pneumonia note; some US guides allow 4 g a day).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Amoxicillin 1 g a dose: Perth Children's Hospital monograph.
