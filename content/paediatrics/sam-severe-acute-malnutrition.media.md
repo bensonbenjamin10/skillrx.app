@@ -1,9 +1,9 @@
 # Media plan: Severe acute malnutrition: finding it, the first week, and the way back
 
-- `h-sam-find`: none. Skin and oedema signs are taught in words: pictures of these children would show faces or bodies of identifiable children.
-- `h-sam-stab`: none. Skin and oedema signs are taught in words: pictures of these children would show faces or bodies of identifiable children.
-- `h-sam-feed`: none. Skin and oedema signs are taught in words: pictures of these children would show faces or bodies of identifiable children.
-- `h-sam-home`: none. Skin and oedema signs are taught in words: pictures of these children would show faces or bodies of identifiable children.
+- `h-sam-find`: "Who has it, and who needs a bed": weight chart (`b-sam-weightchart-img`) after `b-sam-def`; kwashiorkor legs (`b-sam-kwash-img`) after `b-sam-kinds`. No pictures of whole children: they would be identifiable.
+- `h-sam-stab`: "The first week: stop the deaths": none.
+- `h-sam-feed`: "Feeding: slow, then fast": none; one drawing wanted.
+- `h-sam-home`: "Going home, and staying well": none.
 
 ## Coverage map
 
@@ -55,3 +55,27 @@ Added 26 Dec 2026 (this replaces "none" in the section lines above).
 |---|---|---|---|---|---|
 | paed-kwashiorkor-legs | https://pmc-oa-opendata.s3.amazonaws.com/PMC9853421.1/fped-10-1083155-g002.jpg | Oedema and peeling rash of the legs in kwashiorkor (Figure 2) | Photograph: Front Pediatr 2022;10:1083155, CC BY 4.0, via PMC | dbe79d64e6cbc596f68ed5d55d9a9edee4aba82324c2ccf908ae98f8d93395ad | after `b-sam-kinds`: Oedema of both feet plus dermatosis at a glance |
 | paed-kwashiorkor-weight-chart | https://pmc-oa-opendata.s3.amazonaws.com/PMC9853421.1/fped-10-1083155-g003.jpg | Weight chart of an infant with kwashiorkor, with albumin values (Figure 3) | Chart: Front Pediatr 2022;10:1083155, CC BY 4.0, via PMC | 27ca1db46a987094733c20307934c203f0c4e938e83270c5764f8895fc6ba0a5 | after `b-sam-def`: Why a normal weight does not exclude SAM when there is oedema |
+
+## Drawings wanted
+
+- Length for a nasogastric tube in a small child: nose tip to ear lobe to the point midway between the lower end of the breastbone and the umbilicus, tube marked at the nose. After `b-sam-tubesteps`.
+- Arm tape: bent elbow, midpoint between shoulder tip and elbow tip, tape snug on the hanging arm. After `b-sam-measure`.
+
+## Deepened 26 Dec 2026
+
+- Opening: `b-sam-intro`.
+- Find: how to measure (`b-sam-measure`), press and grade oedema (`b-sam-press`), history and danger signs (`b-sam-hist`), appetite test amounts.
+- First week: why sugar, heat and infection are treated together (`b-sam-stablead`), iron explained (`b-sam-microlead`), eyes and skin (`b-sam-eyeskin`), tests (`b-sam-tests`).
+- Feeding: why F-75 comes first, kitchen recipes, feeding tube steps, change-over, what to do when the child does not improve; question `q-sam-stuck`, card `c-sam-14`; a chart step in the case.
+- Home: ward discharge set apart from programme discharge, words for the mother, return signs.
+
+New facts and sources:
+- Arm midpoint, tape snug, oedema pressed about 10 seconds, grades +, ++, +++; length lying under 2 years; tube when under 80% of feeds is taken 2 or 3 times; feed drips in; room 25 to 30 C; eye drops 1% four times a day, atropine 1%, very weak permanganate 10 to 15 minutes; pulse and breathing during rehydration; tests: MoHFW Participant Manual, Facility Based Care of SAM, 2013. The manual prints "1%" for the permanganate, which does not fit its "slightly purple" colour, so the note gives the colour only.
+- Appetite test 15, 25 and 33 g, nothing eaten for 2 hours, up to an hour; recipes (300 mL milk, 100 g sugar, 20 mL oil; 900 mL, 75 g, 20 g; water up to 1 litre); rewarming checks every 30 minutes with a heater: MoHFW Operational Guidelines on Facility Based Management of Children with SAM, 2011.
+- Tube 6 to 10 French, nose to ear to midway between xiphisternum and umbilicus, pH 1 to 5, no listening test, head slightly forward, X-ray if in doubt: Royal Children's Hospital Melbourne guideline on nasogastric tubes.
+- Failure: day 4, day 10, 5 g/kg/day for 3 days; follow-up at 7 days, every 2 weeks, monthly; no diuretic for oedema; danger signs: IAP STG 2022 (its text prints "5 g/day"; read as 5 g/kg/day, as in its discharge list).
+- Transfusion limits moved into the text from `q-sam-iron`; same numbers.
+
+Numbers that changed form: adrenaline 0.1 mcg to 0.1 microgram. No dose or limit changed. New arithmetic: 500 g / 7 days / 6.25 kg = 11 g/kg/day.
+
+UNCHECKED (non-care): why one child swells and another wastes (note gives the usual contributors only).

@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 26
+        "minutes": 38
       },
       {
         "segment": "practice",
-        "minutes": 22
+        "minutes": 30
       },
       {
         "segment": "pg",
-        "minutes": 26
+        "minutes": 38
       },
       {
         "segment": "mbbs",
-        "minutes": 20
+        "minutes": 29
       }
     ],
     "aliases": [
@@ -64,25 +64,52 @@
   ],
   "blocks": [
     {
+      "type": "text",
+      "id": "b-nj-intro",
+      "content": [
+        {
+          "text": "A nurse rings: a two-day-old looks yellow, and should she worry? You will take this call on most nights in the newborn ward. Most of these babies need only milk and a second look. A few need blue light within the hour, and a very few need their blood exchanged to save the brain. After reading you should be able to tell them apart, order the light properly, and know when to call for blood."
+        }
+      ]
+    },
+    {
       "type": "heading",
       "id": "h-nj-tell",
       "level": 1,
       "text": "Normal or not?",
-      "minutes": 7
+      "minutes": 9
     },
     {
       "type": "text",
       "id": "b-nj-why",
       "content": [
         {
-          "text": "A newborn makes about twice as much bilirubin for each kilogram as an adult: more red cells, and they live shorter. The liver enzyme that joins it to sugar (UGT1A1) is slow for the first week, and the gut sends some back. So more than half of term babies turn yellow. The danger is the "
+          "text": "Bilirubin is the yellow waste left when old red cells are broken down. A newborn makes about twice as much for each kilogram as an adult, because he has more red cells and they live shorter. The liver must join it to a sugar before it can leave in the bile, and the enzyme that does this (UGT1A1) is slow for the first week. The gut then undoes part of the work: it splits the pair again and takes bilirubin back into the blood, all the more if little milk is moving through. So more than half of term babies turn yellow."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nj-danger",
+      "content": [
+        {
+          "text": "The danger is the "
         },
         {
           "text": "unjoined, fat-soluble bilirubin",
           "bold": true
         },
         {
-          "text": " that is not held by albumin: it enters the brain."
+          "text": " (also called indirect or unconjugated). In blood it rides on albumin, which keeps it out of the brain. When there is more than the albumin can hold, the free part crosses into the brain and poisons nerve cells. That is why low albumin, and illness such as sepsis that loosens its hold, make the same level more dangerous. The joined form, called direct or conjugated, does not harm the brain, but it means that the liver or bile ducts are in trouble."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nj-two",
+      "content": [
+        {
+          "text": "So ask two questions of every yellow baby. Is this the ordinary jaundice of the first week? If not, is he breaking down blood, unwell, or blocked in the liver?"
         }
       ]
     },
@@ -115,14 +142,14 @@
           "cells": [
             "Peaks",
             "Days 3 to 5 (later in preterm babies)",
-            "Still rising fast"
+            "Still rising fast at any age"
           ]
         },
         {
           "id": "r-rate",
           "cells": [
             "Rises",
-            "Slowly",
+            "Slowly, over days",
             [
               {
                 "text": "0.3 mg/dL an hour or more in the first 24 hours; 0.2 or more later",
@@ -139,14 +166,14 @@
           "cells": [
             "Gone by",
             "2 weeks at term, 3 weeks if preterm",
-            "Later than that"
+            "Still yellow after that"
           ]
         },
         {
           "id": "r-direct",
           "cells": [
-            "Direct part",
-            "Low",
+            "Direct bilirubin",
+            "Low, with yellow stools and pale urine",
             [
               {
                 "text": "Above 1 mg/dL, or dark urine and "
@@ -162,16 +189,25 @@
           "id": "r-baby",
           "cells": [
             "Baby",
-            "Well, feeding",
+            "Well, feeding and waking for feeds",
             "Sleepy, not feeding, pale, large liver or spleen"
           ]
         }
       ]
     },
     {
+      "type": "text",
+      "id": "b-nj-rate",
+      "content": [
+        {
+          "text": "The rate of rise needs only two samples. A baby with 9 mg/dL at 18 hours and 12 mg/dL at 24 hours has gained 3 in 6 hours, or 0.5 mg/dL an hour. No slow liver does that: red cells are being destroyed, and the next level will be higher still."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-nj-cause",
-      "caption": "Think by the clock",
+      "caption": "The age in hours points to the cause",
       "rowHeaders": true,
       "columns": [
         "Age",
@@ -189,11 +225,14 @@
             ],
             [
               {
+                "text": "Haemolysis (red cells breaking down) from "
+              },
+              {
                 "text": "Rh, ABO",
                 "bold": true
               },
               {
-                "text": " and minor group haemolysis, G6PD deficiency, infection"
+                "text": " or minor blood group antibodies, or from lack of the red cell enzyme G6PD (glucose-6-phosphate dehydrogenase). Also infection caught before birth"
               }
             ]
           ]
@@ -202,14 +241,14 @@
           "id": "r-d2",
           "cells": [
             "Days 2 to 3",
-            "Physiological, poor feeding, bruising or cephalhaematoma, polycythaemia, G6PD deficiency"
+            "Physiological jaundice and poor feeding. Also extra red cells to clear: bruising, cephalhaematoma (a bleed under the skull's lining) or polycythaemia (too many red cells). G6PD deficiency"
           ]
         },
         {
           "id": "r-d4",
           "cells": [
             "Days 4 to 14",
-            "Sepsis, urine infection, breast milk jaundice, galactosaemia"
+            "Sepsis, urine infection, breast milk jaundice, and galactosaemia (he cannot handle milk sugar, and is ill with vomiting and a large liver)"
           ]
         },
         {
@@ -218,17 +257,26 @@
             "Over 2 weeks",
             [
               {
-                "text": "Breast milk, hypothyroidism; "
+                "text": "Breast milk jaundice or hypothyroidism if the bilirubin is indirect; "
               },
               {
                 "text": "biliary atresia",
                 "bold": true
               },
               {
-                "text": " if direct"
+                "text": " (closed bile ducts) if it is direct"
               }
             ]
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nj-breastwhy",
+      "content": [
+        {
+          "text": "Two kinds of jaundice are linked with breastfeeding, and they need opposite advice. In the first the baby is short of milk. In the second the milk is plentiful and he is well."
         }
       ]
     },
@@ -255,8 +303,8 @@
           "id": "r-why",
           "cells": [
             "Why",
-            "Low intake, more bilirubin taken back from the gut",
-            "A substance in the milk; often a UGT1A1 variant"
+            "Low intake, so stools are few and more bilirubin is taken back from the gut",
+            "A substance in the milk, often in a baby with a mild UGT1A1 variant"
           ]
         },
         {
@@ -264,16 +312,29 @@
           "cells": [
             "Baby",
             "Weight loss over 10%, few wet nappies",
-            "Thriving"
+            "Thriving, with yellow stools and good weight gain"
           ]
         },
         {
           "id": "r-do",
           "cells": [
-            "Do",
-            "Feed 8 to 12 times a day, fix the latch",
-            "Carry on. Check the direct part once"
+            "What to do",
+            "Feed 8 to 12 times a day, watch a feed and correct the latch",
+            "Carry on breastfeeding. Check the direct bilirubin once"
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nj-look",
+      "content": [
+        {
+          "text": "How to examine.",
+          "bold": true
+        },
+        {
+          "text": " Undress the baby in daylight or white light. Press the skin with a finger for a second and look at the colour of the pale patch it leaves: forehead, chest, thighs, shins, then palms and soles. Then look for the cause and the harm. Is he pale, bruised or swollen on the scalp? Is the liver or spleen large? Does he wake, suck strongly, and have normal tone? Weigh him, compare with the birth weight, and look at the nappy yourself."
         }
       ]
     },
@@ -290,7 +351,7 @@
           "bold": true
         },
         {
-          "text": ", under yellow light, and during phototherapy. Use the zones only to pick babies for a test. "
+          "text": ", under yellow light, and during phototherapy, which bleaches the skin while the blood level stays high. Use the zones only to pick babies for a test. "
         },
         {
           "text": "Palms or soles yellow, or yellow on day 1: measure now and start light while you wait.",
@@ -308,68 +369,99 @@
       "id": "h-nj-check",
       "level": 1,
       "text": "Tests, and the baby at more risk",
-      "minutes": 5
+      "minutes": 8
     },
     {
-      "type": "table",
+      "type": "text",
+      "id": "b-nj-testwhy",
+      "content": [
+        {
+          "text": "The tests answer three questions: how high is it, why is it high, and is it direct or indirect? Write the "
+        },
+        {
+          "text": "age in hours",
+          "bold": true
+        },
+        {
+          "text": " on every form. A level of 12 mg/dL needs treatment at 20 hours and is ordinary at 96, so a result without the hour cannot be read."
+        }
+      ]
+    },
+    {
+      "type": "list",
       "id": "b-nj-tests",
-      "caption": "What to send",
-      "rowHeaders": true,
-      "columns": [
-        "Who",
-        "Tests"
-      ],
-      "rows": [
+      "style": "bullet",
+      "items": [
         {
           "id": "r-all",
-          "cells": [
-            "Every yellow baby",
-            "Total bilirubin by blood or skin meter. Confirm by blood if the meter is within 3 mg/dL of the treatment line, or is 15 or more"
+          "text": [
+            {
+              "text": "Every yellow baby: total bilirubin",
+              "bold": true
+            },
+            {
+              "text": ", by blood or by a skin meter (a probe pressed on the forehead or chest that reads the colour under the skin). Confirm by blood if the meter is within 3 mg/dL of the treatment line, or is 15 or more. Do not trust the meter during phototherapy."
+            }
           ]
         },
         {
           "id": "r-tx",
-          "cells": [
-            "Needs treatment",
-            [
-              {
-                "text": "Add direct bilirubin, blood groups of mother and baby, "
-              },
-              {
-                "text": "direct antiglobulin test",
-                "bold": true
-              },
-              {
-                "text": ", haemoglobin, smear, reticulocytes, "
-              },
-              {
-                "text": "G6PD",
-                "bold": true
-              }
-            ]
+          "text": [
+            {
+              "text": "A baby who needs treatment:",
+              "bold": true
+            },
+            {
+              "text": " add direct bilirubin, blood groups of mother and baby, the "
+            },
+            {
+              "text": "direct antiglobulin test",
+              "bold": true
+            },
+            {
+              "text": " (DAT, or direct Coombs: it finds the mother's antibody stuck to the baby's red cells), haemoglobin, a blood smear, reticulocytes (young red cells, high in haemolysis) and "
+            },
+            {
+              "text": "G6PD",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
           ]
         },
         {
           "id": "r-ill",
-          "cells": [
-            "Unwell",
-            "Add cultures, glucose, urine"
+          "text": [
+            {
+              "text": "An unwell baby:",
+              "bold": true
+            },
+            {
+              "text": " add blood culture, glucose and urine. Sepsis both raises the bilirubin and makes it more harmful."
+            }
           ]
         },
         {
           "id": "r-late",
-          "cells": [
-            "Over 2 weeks at term, 3 weeks preterm",
-            [
-              {
-                "text": "Total and direct bilirubin",
-                "bold": true
-              },
-              {
-                "text": ", thyroid tests, urine; look at the stool colour yourself"
-              }
-            ]
+          "text": [
+            {
+              "text": "Yellow beyond 2 weeks at term, or 3 weeks preterm: total and direct bilirubin",
+              "bold": true
+            },
+            {
+              "text": ", thyroid tests and urine. Look at the stool colour yourself: a pale, clay-like stool means that no bile is reaching the gut."
+            }
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nj-riskwhy",
+      "content": [
+        {
+          "text": "Some babies are hurt at a lower level than others, because their barrier to the brain is weaker or their albumin holds less. Gestation is already built into the charts of the AAP (American Academy of Pediatrics, 2022). If any of the other four is present, use its lower chart, the one for babies with risk factors."
         }
       ]
     },
@@ -380,23 +472,41 @@
       "items": [
         {
           "id": "i-a",
-          "text": "Under 38 weeks. The risk rises as gestation falls"
+          "text": "Born before 38 weeks. The risk rises as gestation falls."
         },
         {
           "id": "i-b",
-          "text": "Albumin below 3 g/dL"
+          "text": "Albumin below 3 g/dL, so there is less to hold the bilirubin."
         },
         {
           "id": "i-c",
-          "text": "Immune haemolysis, G6PD deficiency, or other haemolysis"
+          "text": "Haemolysis from antibodies, G6PD deficiency or another cause."
         },
         {
           "id": "i-d",
-          "text": "Sepsis"
+          "text": "Sepsis, proven or suspected."
         },
         {
           "id": "i-e",
-          "text": "Unstable in the last 24 hours"
+          "text": "Unstable in the last 24 hours, for example needing breathing support or having had a serious fall in blood pressure."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nj-rise",
+      "questionId": "q-nj-rise"
+    },
+    {
+      "type": "text",
+      "id": "b-nj-rhwhy",
+      "content": [
+        {
+          "text": "Haemolytic disease of the newborn",
+          "bold": true
+        },
+        {
+          "text": " starts in the mother. Her IgG antibodies cross the placenta and coat the baby's red cells, and his spleen destroys them. Before birth the placenta clears the bilirubin, so the danger to the fetus is anaemia. In the worst case it leads to heart failure and swelling of the whole body (hydrops). After birth the placenta is gone, and the bilirubin climbs within hours. So if the mother is Rh negative or group O, know the baby's group, and for an Rh negative mother send cord blood at birth."
         }
       ]
     },
@@ -450,7 +560,7 @@
           "id": "r-sev",
           "cells": [
             "Severity",
-            "Can be severe: hydrops, anaemia, early jaundice; worse each time",
+            "Can be severe, with hydrops, anaemia and early jaundice. It is worse in each later pregnancy",
             "Mostly jaundice on day 1; anaemia is mild"
           ]
         },
@@ -459,18 +569,21 @@
           "cells": [
             "Direct antiglobulin test",
             "Strongly positive",
-            "Weak or negative"
+            "Weakly positive or negative"
           ]
         },
         {
           "id": "r-smear",
           "cells": [
             "Smear",
-            "Nucleated red cells",
+            "Nucleated red cells, pushed out early by a hard-pressed marrow",
             [
               {
                 "text": "Spherocytes",
                 "bold": true
+              },
+              {
+                "text": " (small, round, dense red cells)"
               }
             ]
           ]
@@ -485,7 +598,7 @@
                 "bold": true
               },
               {
-                "text": " at 28 weeks and within "
+                "text": " (into the muscle) at 28 weeks and within "
               },
               {
                 "text": "72 hours",
@@ -495,7 +608,7 @@
                 "text": " of birth, if she is not already sensitised"
               }
             ],
-            "None"
+            "None is available"
           ]
         }
       ]
@@ -531,7 +644,7 @@
       "id": "h-nj-treat",
       "level": 1,
       "text": "Light, then blood",
-      "minutes": 9
+      "minutes": 14
     },
     {
       "type": "text",
@@ -552,7 +665,7 @@
           "bold": true
         },
         {
-          "text": " and risk factors. No single number fits all. AAP 2022 (35 weeks and over) raised its lines a little above the 2004 ones. NICE has a chart for each week of gestation. Under 35 weeks, use a preterm chart: the lines are lower. Choose one chart for your unit and use it every time."
+          "text": " and risk factors. No single number fits all, because the brain of a young or early baby is less protected. AAP 2022 (35 weeks and over) raised its lines a little above the 2004 ones. NICE, the British guideline body, has a chart for each week of gestation. Under 35 weeks, use a preterm chart: the lines are lower. Choose one chart for your unit and use it every time. Plot the level, then note two distances: how far from the light line, and how far from the exchange line."
         }
       ]
     },
@@ -603,111 +716,185 @@
     },
     {
       "type": "table",
-      "id": "b-nj-how",
-      "caption": "Phototherapy done well",
-      "rowHeaders": true,
+      "id": "b-nj-next",
+      "caption": "Below the light line and going home: when to test again (AAP 2022, on its own chart)",
       "columns": [
-        "Point",
-        "Do"
+        "Distance below the phototherapy line",
+        "What to do next"
       ],
       "rows": [
         {
-          "id": "r-what",
+          "id": "r-a",
           "cells": [
-            "How it works",
-            "Blue-green light (460 to 490 nm) turns bilirubin into forms that pass in bile and urine without the liver"
+            "Less than 2 mg/dL",
+            "Repeat in 4 to 24 hours. Under 24 hours old, keep him in hospital and consider light"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "2 to 3.4 mg/dL",
+            "Repeat in 4 to 24 hours"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "3.5 to 5.4 mg/dL",
+            "Repeat in 1 to 2 days"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "5.5 to 6.9 mg/dL",
+            "See him in 2 days, and test if he looks yellow or feeds poorly"
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            "7 mg/dL or more",
+            "See him in 3 days, and test if he looks yellow or feeds poorly"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nj-lightwhy",
+      "content": [
+        {
+          "text": "Why light works.",
+          "bold": true
+        },
+        {
+          "text": " Blue-green light passes into the skin and changes the shape of the bilirubin there. The new forms dissolve in water, so they leave in bile and urine without waiting for the slow liver enzyme. It follows that three things decide the effect: the strength of the light, the amount of bare skin, and how well milk and stool are moving. Dim lamps and a wrapped baby are the usual reasons for a level that does not fall."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nj-how",
+      "style": "number",
+      "items": [
+        {
+          "id": "r-what",
+          "text": [
+            {
+              "text": "The lamp.",
+              "bold": true
+            },
+            {
+              "text": " Use blue-green light at 460 to 490 nm. Ordinary white tube lights and window light are not a substitute."
+            }
           ]
         },
         {
           "id": "r-dose",
-          "cells": [
-            "Dose",
-            [
-              {
-                "text": "30 microwatt/cm2/nm or more",
-                "bold": true
-              },
-              {
-                "text": ". Measure it. LED lamps at the distance the maker states"
-              }
-            ]
+          "text": [
+            {
+              "text": "The strength: 30 microwatt/cm2/nm or more.",
+              "bold": true
+            },
+            {
+              "text": " Measure it at the baby's skin with a light meter. Set LED (light-emitting diode) lamps at the distance the maker states, because the strength falls quickly as the lamp moves away."
+            }
           ]
         },
         {
           "id": "r-skin",
-          "cells": [
-            "Skin",
-            [
-              {
-                "text": "Bare except a small nappy and "
-              },
-              {
-                "text": "eye shield",
-                "bold": true
-              },
-              {
-                "text": ". Sides covered with white cloth. Second light below if close to exchange"
-              }
-            ]
+          "text": [
+            {
+              "text": "The skin.",
+              "bold": true
+            },
+            {
+              "text": " Lay him bare except for a small nappy and an "
+            },
+            {
+              "text": "eye shield",
+              "bold": true
+            },
+            {
+              "text": ", which must not slip over the nose. Cover the sides with white cloth to throw light back, without blocking the air round the lamp. Put a second light below if he is close to the exchange line."
+            }
           ]
         },
         {
           "id": "r-feed",
-          "cells": [
-            "Feeding",
-            "Go on breastfeeding, with breaks of up to 30 minutes. No breaks for feeds when the level is near the exchange line: give expressed milk under the light. No routine drip, no water"
+          "text": [
+            {
+              "text": "Feeding.",
+              "bold": true
+            },
+            {
+              "text": " Go on breastfeeding, with breaks of up to 30 minutes. If the level is near the exchange line there are no breaks for feeds: give expressed milk under the light. No routine drip, and no water."
+            }
           ]
         },
         {
           "id": "r-check",
-          "cells": [
-            "Check",
-            "Level at 4 to 6 hours if high or haemolysing, otherwise within 12 hours. Watch temperature, weight and urine"
+          "text": [
+            {
+              "text": "Checks.",
+              "bold": true
+            },
+            {
+              "text": " Repeat the level at 4 to 6 hours if it is high or he is haemolysing, otherwise within 12 hours. Watch the temperature (he can overheat or chill), the weight and the urine. Take the eye shield off at feeds and look at the eyes."
+            }
           ]
         },
         {
           "id": "r-stop",
-          "cells": [
-            "Stop",
-            [
-              {
-                "text": "2 mg/dL or more below the line at which it was started.",
-                "bold": true
-              },
-              {
-                "text": " Check for rebound the next day; after 6 to 12 hours if haemolysis or if started within 48 hours of birth"
-              }
-            ]
+          "text": [
+            {
+              "text": "Stopping.",
+              "bold": true
+            },
+            {
+              "text": " Stop at "
+            },
+            {
+              "text": "2 mg/dL or more below the line at which it was started.",
+              "bold": true
+            },
+            {
+              "text": " Check for rebound the next day, by blood; after 6 to 12 hours if he was haemolysing or if light was started within 48 hours of birth."
+            }
           ]
         },
         {
           "id": "r-not",
-          "cells": [
-            "Do not use it for",
-            "Direct jaundice with liver disease; congenital porphyria"
+          "text": [
+            {
+              "text": "Do not use it",
+              "bold": true
+            },
+            {
+              "text": " for direct jaundice with liver disease, where it turns the skin bronze, or in congenital porphyria, where light burns the skin."
+            }
           ]
         }
       ]
     },
     {
-      "type": "image",
-      "id": "b-nj-photo-img",
-      "kind": "photo",
-      "asset": {
-        "sha256": "c22df1ae5aaa478ce8ce8fd9b148050a836dc767660b931e6cb2b01108189384",
-        "width": 744,
-        "height": 668
-      },
-      "alt": "A newborn lies in a clear cot on a phototherapy unit that shines strong blue light from below. The baby wears only a small nappy; the face cannot be made out. White cloth hangs over and around the cot. A health worker in a red headscarf sits beside it with a tablet.",
-      "caption": "Phototherapy at a home in rural Bangladesh. The points to copy: the baby is bare but for a nappy, and white cloth hung round the cot throws light back on to the skin.",
-      "source": {
-        "origin": "open-licence",
-        "title": "Health worker monitoring phototherapy at home in Bangladesh (Figure 2)",
-        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10868082/",
-        "licence": "cc-by-4.0",
-        "credit": "Photograph: BMC Pediatr 2024;24(1):123, CC BY 4.0, via PMC",
-        "retrievedAt": "2026-12-26"
-      }
+      "type": "text",
+      "id": "b-nj-order",
+      "content": [
+        {
+          "text": "A night order might read:",
+          "bold": true
+        },
+        {
+          "text": " \"Phototherapy without a break except for feeds, eye shield on. Breastfeed every 2 to 3 hours. Temperature with each feed, weight daily, count wet nappies and stools. Total bilirubin at 2 a.m. Call me if he will not feed, is sleepy, has a high cry or arches.\" Tell the mother that the light is not an X-ray, that loose green stools are the bilirubin leaving, and that her milk is part of the treatment."
+        }
+      ]
     },
     {
       "type": "algorithm",
@@ -738,7 +925,7 @@
             },
             {
               "label": "Within 2 mg/dL",
-              "outcome": "Emergency: newborn ICU, intensive light, drip, blood cross-matched, level every 2 hours. IVIG if immune haemolysis"
+              "outcome": "Emergency: newborn ICU, intensive light, drip, blood cross-matched, level every 2 hours. IVIG (pooled antibody, by vein) if immune haemolysis"
             },
             {
               "label": "More than 2 mg/dL below",
@@ -754,79 +941,104 @@
       "questionId": "q-nj-photo"
     },
     {
-      "type": "table",
-      "id": "b-nj-ebt",
-      "caption": "Exchange transfusion",
-      "rowHeaders": true,
-      "columns": [
-        "Point",
-        "Detail"
+      "type": "text",
+      "id": "b-nj-ebtwhy",
+      "content": [
+        {
+          "text": "Exchange transfusion",
+          "bold": true
+        },
+        {
+          "text": " takes out the baby's blood in small parts and puts donor blood in. It does what light cannot: it removes the coated red cells before they break, along with the antibody and the bilirubin. It is done only in a unit that is used to it, with a consultant present. If you are not in such a unit, your work is to "
+        },
+        {
+          "text": "refer early",
+          "bold": true
+        },
+        {
+          "text": ", under light on the way if you can, with the notes and a sample of the mother's blood for the cross-match."
+        }
       ],
-      "rows": [
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nj-ebt",
+      "style": "bullet",
+      "items": [
         {
           "id": "r-vol",
-          "cells": [
-            "Volume",
-            [
-              {
-                "text": "Twice the blood volume: about 160 mL/kg at term, 180 mL/kg preterm.",
-                "bold": true
-              },
-              {
-                "text": " Replaces about 85% of the cells and halves the bilirubin"
-              }
-            ]
+          "text": [
+            {
+              "text": "Volume: twice the blood volume, about 160 mL/kg at term and 180 mL/kg preterm.",
+              "bold": true
+            },
+            {
+              "text": " This replaces about 85% of the cells and halves the bilirubin."
+            }
           ]
         },
         {
           "id": "r-rh",
-          "cells": [
-            "Blood for Rh disease",
-            [
-              {
-                "text": "O negative",
-                "bold": true
-              },
-              {
-                "text": " cells, or the baby's ABO group and Rh negative, cross-matched with the mother"
-              }
-            ]
+          "text": [
+            {
+              "text": "Blood for Rh disease: O negative",
+              "bold": true
+            },
+            {
+              "text": " cells, or the baby's ABO group and Rh negative, cross-matched with the mother. Her antibody must find nothing to attack."
+            }
           ]
         },
         {
           "id": "r-abo",
-          "cells": [
-            "Blood for ABO disease",
-            [
-              {
-                "text": "O cells, of the baby's Rh type",
-                "bold": true
-              },
-              {
-                "text": ", in AB plasma"
-              }
-            ]
+          "text": [
+            {
+              "text": "Blood for ABO disease: O cells, of the baby's Rh type",
+              "bold": true
+            },
+            {
+              "text": ", in AB plasma, which holds no anti-A or anti-B."
+            }
           ]
         },
         {
           "id": "r-age",
-          "cells": [
-            "Quality",
-            "Under 5 days old, irradiated if possible, warmed, haematocrit 50 to 60%"
+          "text": [
+            {
+              "text": "Quality.",
+              "bold": true
+            },
+            {
+              "text": " Under 5 days old, because potassium leaks from stored cells. Irradiated if possible, warmed, with a haematocrit (the share of red cells) of 50 to 60%."
+            }
           ]
         },
         {
           "id": "r-how",
-          "cells": [
-            "How",
-            "Umbilical vein, 5 mL/kg at a time in and out, over 1 to 2 hours, fully monitored"
+          "text": [
+            {
+              "text": "Method.",
+              "bold": true
+            },
+            {
+              "text": " Through the umbilical vein, 5 mL/kg at a time in and out, over 1 to 2 hours, fully monitored."
+            }
           ]
         },
         {
           "id": "r-risk",
-          "cells": [
-            "Risks",
-            "Low calcium, low glucose, high potassium, low platelets, infection, clot in the portal vein, gut necrosis, death"
+          "text": [
+            {
+              "text": "Risks.",
+              "bold": true
+            },
+            {
+              "text": " Low calcium (the citrate in donor blood binds it), low glucose, high potassium, low platelets, infection, a clot in the portal vein, gut necrosis, and death."
+            }
           ]
         }
       ],
@@ -836,47 +1048,103 @@
       ]
     },
     {
-      "type": "table",
-      "id": "b-nj-ivig",
-      "caption": "Immune haemolysis: extra steps",
-      "rowHeaders": true,
-      "columns": [
-        "Item",
-        "Detail"
+      "type": "list",
+      "id": "b-nj-ebtrole",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-1",
+          "text": [
+            {
+              "text": "Before.",
+              "bold": true
+            },
+            {
+              "text": " Confirm the consent, the blood group and the bag with a second person. Keep him under light, warm, with nothing by mouth and the stomach emptied. Have a separate vein for glucose, and a bag and mask that work."
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "text": [
+            {
+              "text": "First blood out.",
+              "bold": true
+            },
+            {
+              "text": " Send bilirubin, blood count, calcium, electrolytes, glucose, and any test of the cause (G6PD, blood group, DAT). Afterwards his cells are the donor's, and those tests mislead."
+            }
+          ]
+        },
+        {
+          "id": "i-3",
+          "text": [
+            {
+              "text": "During.",
+              "bold": true
+            },
+            {
+              "text": " One person does the exchange. Another calls out and writes down each volume in and out, with the heart rate, saturation and temperature. Stop if the heart slows, the rhythm changes or the baby jerks: think of low calcium and check it."
+            }
+          ]
+        },
+        {
+          "id": "i-4",
+          "text": [
+            {
+              "text": "After.",
+              "bold": true
+            },
+            {
+              "text": " Go on with intensive light, because bilirubin moves back from the tissues into the blood. Repeat bilirubin after about 2 hours, with calcium, glucose, potassium and platelets. Give no milk for at least 4 hours, then watch for a swollen belly or blood in the stool."
+            }
+          ]
+        }
       ],
-      "rows": [
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nj-ivig",
+      "style": "bullet",
+      "items": [
         {
           "id": "r-ivig",
-          "cells": [
-            [
-              {
-                "text": "IVIG",
-                "bold": true
-              }
-            ],
-            "0.5 to 1 g/kg over 2 hours, may repeat after 12 hours. For immune haemolysis within 2 mg/dL of exchange despite full light. The benefit is uncertain, and it is linked with necrotising enterocolitis"
+          "text": [
+            {
+              "text": "IVIG",
+              "bold": true
+            },
+            {
+              "text": " (intravenous immunoglobulin) slows the destruction of coated red cells in the spleen. Give 0.5 to 1 g/kg over 2 hours; it may be repeated after 12 hours. It is for immune haemolysis within 2 mg/dL of the exchange line despite full light. The benefit is uncertain, and it is linked with necrotising enterocolitis (death of part of the bowel)."
+            }
           ]
         },
         {
           "id": "r-cord",
-          "cells": [
-            "Severe Rh disease at birth",
-            "Pale or swollen baby, low cord haemoglobin: early exchange corrects anaemia as well as bilirubin"
+          "text": [
+            {
+              "text": "Severe Rh disease at birth.",
+              "bold": true
+            },
+            {
+              "text": " The baby is pale or swollen, with a low haemoglobin in cord blood. Early exchange corrects the anaemia as well as the bilirubin, without overloading a failing heart."
+            }
           ]
         },
         {
           "id": "r-late",
-          "cells": [
-            "Weeks later",
-            [
-              {
-                "text": "Late anaemia",
-                "bold": true
-              },
-              {
-                "text": ": check haemoglobin every 1 to 2 weeks for 2 to 3 months; give folic acid"
-              }
-            ]
+          "text": [
+            {
+              "text": "Late anaemia, weeks later.",
+              "bold": true
+            },
+            {
+              "text": " The mother's antibody lives on in his blood after the jaundice has gone. Check haemoglobin every 1 to 2 weeks for 2 to 3 months, and give folic acid. Warn the parents about pallor and tiring at feeds."
+            }
           ]
         }
       ],
@@ -895,12 +1163,21 @@
       "id": "h-nj-brain",
       "level": 1,
       "text": "The harm we are preventing",
-      "minutes": 5
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-nj-brainwhy",
+      "content": [
+        {
+          "text": "Bilirubin settles in the deep grey matter and the hearing pathway. The first signs are soft ones, a sleepy baby who sucks badly, and they are easy to put down to a long night. They are also the stage at which treatment still works. So for every yellow baby ask three things and write down the answers: does he wake, does he suck, and is his tone normal?"
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-nj-abe",
-      "caption": "Acute bilirubin encephalopathy",
+      "caption": "Acute bilirubin encephalopathy: the three stages",
       "rowHeaders": true,
       "columns": [
         "Stage",
@@ -912,8 +1189,8 @@
           "id": "r-a",
           "cells": [
             "Early",
-            "Sleepy, floppy, poor suck",
-            "Often, with exchange"
+            "Sleepy, a little floppy, poor suck",
+            "Often, if exchange is done at once"
           ]
         },
         {
@@ -932,14 +1209,14 @@
                 "text": ", fever"
               }
             ],
-            "Sometimes"
+            "Sometimes, with an urgent exchange"
           ]
         },
         {
           "id": "r-c",
           "cells": [
             "Late",
-            "Cannot feed, stops breathing, fits, coma",
+            "Cannot feed, stops breathing, has fits (seizures), then coma",
             "Rarely"
           ]
         }
@@ -974,21 +1251,21 @@
           "bold": true
         },
         {
-          "text": " is the lasting damage, in the globus pallidus, subthalamic nucleus and hearing pathway. The child has "
+          "text": " is the lasting damage, in the globus pallidus and subthalamic nucleus (deep nuclei that steady movement) and the hearing pathway. The child has "
         },
         {
           "text": "writhing movements, deafness, no upward gaze, and stained teeth",
           "bold": true
         },
         {
-          "text": ". Intelligence is often spared. Deafness, or auditory neuropathy, can come alone. Every baby who needed exchange, or reached the exchange line, needs a "
+          "text": ". Intelligence is often spared, and hidden behind the rest. On MRI the early damage is bright on T1 and the late scar is bright on T2, as the scans here show. Deafness can come alone. In auditory neuropathy the ear works but the nerve does not carry the sound, so a simple ear-echo test (otoacoustic emissions) can pass. Every baby who needed exchange, reached the exchange line, or had brain signs needs a "
         },
         {
           "text": "BERA",
           "bold": true
         },
         {
-          "text": " hearing test and follow-up of development."
+          "text": " (brainstem evoked response audiometry, which tests the nerve) before 6 months of age, and follow-up of development and speech."
         }
       ]
     },
@@ -1021,17 +1298,37 @@
         {
           "id": "s-s1",
           "prompt": "How urgent is this?",
-          "reveal": "An emergency. Arching is the middle stage. He needs exchange without waiting for a chart."
+          "reveal": "An emergency. Arching is the middle stage of bilirubin encephalopathy. He needs exchange without waiting for a chart."
         },
         {
           "id": "s-s2",
           "prompt": "What do you do before the blood arrives?",
-          "reveal": "Intensive light from above and below, bilirubin, groups, antiglobulin test, glucose, sodium. Fluids for the weight loss. Cultures and antibiotics if sepsis is possible."
+          "reveal": "Start intensive light from above and below. Send bilirubin, blood groups, antiglobulin test, glucose and sodium. Give fluids for the weight loss. Take cultures and start antibiotics if sepsis is possible. Call the consultant and the blood bank now, or the nearest unit that does exchanges."
         },
         {
           "id": "s-s3",
           "prompt": "Where was it missed?",
           "reveal": "Early discharge under 38 weeks with poor feeding, and no visit within 24 hours of going home."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nj-discharge",
+      "content": [
+        {
+          "text": "Before any baby goes home",
+          "bold": true
+        },
+        {
+          "text": ", look at him in good light, measure if in doubt, watch one feed, and fix a date for review. IAP (Indian Academy of Pediatrics) asks for a check within 48 hours of discharge for every baby. It asks for "
+        },
+        {
+          "text": "within 24 hours",
+          "bold": true
+        },
+        {
+          "text": " if he was born before 38 weeks, the mother is Rh negative or group O, feeding is not settled, he has a cephalhaematoma or G6PD deficiency, or an earlier child was jaundiced."
         }
       ]
     },
@@ -1047,7 +1344,7 @@
           "bold": true
         },
         {
-          "text": " ASHA home visits on days 3 and 7 are a chance to look for jaundice in daylight. Turmeric, sunlight, water and glucose feeds do not treat jaundice."
+          "text": " Home visits by the ASHA (the village health worker) on days 3 and 7 are a chance to look for jaundice in daylight. Turmeric, sunlight, water and glucose feeds do not treat jaundice."
         }
       ],
       "sources": [
@@ -1074,11 +1371,11 @@
         },
         {
           "id": "p-c",
-          "text": "Light: 30 microwatt/cm2/nm, bare skin, keep feeding. Stop 2 mg/dL below the starting line."
+          "text": "Light: 30 microwatt/cm2/nm, bare skin, keep feeding. Stop at 2 mg/dL below the starting line."
         },
         {
           "id": "p-d",
-          "text": "Within 2 mg/dL of exchange, or arching: emergency."
+          "text": "Within 2 mg/dL of the exchange line, or arching: this is an emergency."
         },
         {
           "id": "p-e",
@@ -1086,7 +1383,7 @@
         },
         {
           "id": "p-f",
-          "text": "Over 2 weeks: check the direct part and the stool colour."
+          "text": "Yellow beyond 2 weeks: check the direct bilirubin and the stool colour."
         }
       ]
     }
@@ -1418,6 +1715,60 @@
         "b-nj-kern",
         "b-nj-abe"
       ]
+    },
+    {
+      "id": "q-nj-rise",
+      "stem": "A term baby has a bilirubin of 7 mg/dL at 14 hours and 10 mg/dL at 20 hours. He feeds well and looks pink. What does this tell you?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Physiological jaundice, since both levels are low"
+        },
+        {
+          "key": "B",
+          "text": "Too little milk"
+        },
+        {
+          "key": "C",
+          "text": "Bilirubin is rising at 0.5 mg/dL an hour, so he is haemolysing until proved otherwise"
+        },
+        {
+          "key": "D",
+          "text": "Biliary atresia"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Seven and ten sound small",
+          "B": "It is a common cause of jaundice",
+          "D": "It is the jaundice nobody wants to miss"
+        },
+        "whyRight": "Two levels give a rate. Above 0.3 mg/dL an hour in the first 24 hours, blood is being broken down faster than any newborn liver can clear. Start light, send the groups, antiglobulin test, smear and G6PD, and repeat the level in 4 to 6 hours.",
+        "memoryCues": [
+          "Two levels make a slope."
+        ],
+        "allOptions": {
+          "A": "Jaundice before 24 hours is never physiological, and the speed matters more than the number",
+          "B": "That comes on days 2 to 5, with weight loss, and rises more slowly",
+          "C": "3 mg/dL in 6 hours is well above the limit of 0.3 an hour for the first day",
+          "D": "It shows as direct jaundice with pale stools, after the first weeks"
+        },
+        "references": [
+          {
+            "source": "AAP: hyperbilirubinemia in the newborn 35 or more weeks (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "haemolysis",
+        "rate of rise"
+      ],
+      "teaches": [
+        "b-nj-rate",
+        "b-nj-phys"
+      ]
     }
   ],
   "cards": [
@@ -1510,6 +1861,13 @@
       "front": "Four signs of kernicterus?",
       "back": "Writhing movements, deafness, no upward gaze, stained teeth.",
       "sourceBlockId": "b-nj-kern",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nj-14",
+      "front": "Which babies need a jaundice check within 24 hours of going home?",
+      "back": "Under 38 weeks, mother Rh negative or group O, feeding not settled, cephalhaematoma, G6PD deficiency, or a jaundiced sibling.",
+      "sourceBlockId": "b-nj-discharge",
       "kind": "manual"
     }
   ]

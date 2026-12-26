@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 27
+        "minutes": 40
       },
       {
         "segment": "practice",
-        "minutes": 24
+        "minutes": 36
       },
       {
         "segment": "pg",
-        "minutes": 27
+        "minutes": 40
       },
       {
         "segment": "mbbs",
-        "minutes": 20
+        "minutes": 32
       }
     ],
     "aliases": [
@@ -65,11 +65,20 @@
   ],
   "blocks": [
     {
+      "type": "text",
+      "id": "b-fs-intro",
+      "content": [
+        {
+          "text": "A seizure is a burst of uncontrolled firing in the brain, and parents often call it a fit. You will meet one on almost every night in casualty. Usually it is over before the child arrives, and the work is to find out why it happened and to calm a frightened family. Sometimes it is still going, and then every minute counts. After reading you can treat a fitting child by the clock, sort a harmless febrile seizure from a brain infection, and recognise the events that only look like epilepsy."
+        }
+      ]
+    },
+    {
       "type": "heading",
       "id": "h-fs-now",
       "level": 1,
       "text": "The child who is fitting now",
-      "minutes": 10
+      "minutes": 15
     },
     {
       "type": "text",
@@ -83,25 +92,114 @@
           "bold": true
         },
         {
-          "text": " probably will not. That is the first time point (t1) in the 2015 definition of status epilepticus: treat now. The second (t2) is "
+          "text": " probably will not. That is the first time point (t1) in the 2015 definition of "
+        },
+        {
+          "text": "status epilepticus",
+          "bold": true
+        },
+        {
+          "text": ", a seizure that does not stop: treat now. The second (t2) is "
         },
         {
           "text": "30 minutes",
           "bold": true
         },
         {
-          "text": ": beyond it, brain injury becomes likely. The longer a fit runs, the fewer GABA receptors stay on the cell surface, so benzodiazepines work less with every minute."
+          "text": ": beyond it, brain injury becomes likely. Status also means repeated seizures with no waking in between, so a child who arrives fitting is treated as status."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fs-why5",
+      "content": [
+        {
+          "text": "Why the clock matters.",
+          "bold": true
+        },
+        {
+          "text": " GABA is the brain's main calming signal, and benzodiazepines work by strengthening it at receptors on the cell surface. The longer a seizure runs, the more of these receptors are pulled inside the cell, so the drug has less to act on with every minute. So an early full dose works better than a late large one."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fs-first5",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-1",
+          "text": [
+            {
+              "text": "Look at the clock",
+              "bold": true
+            },
+            {
+              "text": " and say the time aloud. Ask when it started."
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "text": [
+            {
+              "text": "Turn him on his side, away from the wall. Suck out what you can see. Put "
+            },
+            {
+              "text": "nothing",
+              "bold": true
+            },
+            {
+              "text": " between the teeth."
+            }
+          ]
+        },
+        {
+          "id": "i-3",
+          "text": "Give oxygen by face mask. Watch the chest and the saturation. If breathing is poor, lift the jaw and give breaths with bag and mask."
+        },
+        {
+          "id": "i-4",
+          "text": [
+            {
+              "text": "Check the glucose",
+              "bold": true
+            },
+            {
+              "text": " from a finger prick now. It is the one cause you can cure in a minute."
+            }
+          ]
+        },
+        {
+          "id": "i-5",
+          "text": "One person tries for a vein, and takes blood for sodium, calcium, magnesium, blood count and, with fever, a culture. Another weighs the child, or estimates the weight, and draws up the first drug."
+        },
+        {
+          "id": "i-6",
+          "text": [
+            {
+              "text": "Ask the parent four things: known epilepsy and its drugs, fever, a blow to the head or a possible poison, and any drug already given at home. "
+            },
+            {
+              "text": "A dose given at home counts",
+              "bold": true
+            },
+            {
+              "text": " as one of the two."
+            }
+          ]
         }
       ]
     },
     {
       "type": "algorithm",
       "id": "b-fs-algo",
-      "title": "By the clock",
+      "title": "The seizing child, by the clock",
       "nodes": [
         {
           "id": "n-n1",
-          "text": "**0 to 5 minutes.** Turn on the side, clear the mouth, oxygen. Note the time. Glucose. Vein, and blood for sodium and calcium. Glucose below 60 mg/dL?",
+          "text": "**0 to 5 minutes.** Do the six steps above. Is the glucose below 60 mg/dL?",
           "branches": [
             {
               "label": "Yes",
@@ -119,7 +217,7 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Look for the cause. Watch breathing"
+              "outcome": "Look for the cause. Watch his breathing until he is awake"
             },
             {
               "label": "No: repeat once, drawing up the second drug",
@@ -133,7 +231,7 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Keep on that drug; look for the cause"
+              "outcome": "Continue that drug as regular doses; look for the cause"
             },
             {
               "label": "No",
@@ -143,7 +241,7 @@
         },
         {
           "id": "n-n4",
-          "text": "**40 minutes: refractory.** Intensive care, intubate, EEG",
+          "text": "**40 minutes: refractory status** (two groups of drugs have failed). Call intensive care and anaesthesia: he needs a breathing tube and an EEG (electroencephalogram, the tracing of brain waves)",
           "branches": [
             {
               "label": "Next",
@@ -156,18 +254,18 @@
     {
       "type": "table",
       "id": "b-fs-benzo",
-      "caption": "First drug: benzodiazepine",
+      "caption": "First drug: a benzodiazepine, one full dose at 5 minutes",
       "rowHeaders": true,
       "columns": [
         "Drug and route",
-        "Dose",
-        "Most"
+        "Dose for each kg",
+        "Largest single dose"
       ],
       "rows": [
         {
           "id": "r-lor",
           "cells": [
-            "Lorazepam IV",
+            "Lorazepam IV, the first choice if a cannula is already in",
             "0.1 mg/kg",
             "4 mg"
           ]
@@ -179,6 +277,9 @@
               {
                 "text": "Midazolam in the nose or cheek",
                 "bold": true
+              },
+              {
+                "text": ", when there is no vein"
               }
             ],
             "0.2 mg/kg in the nose, half in each nostril; 0.3 mg/kg in the cheek",
@@ -188,7 +289,7 @@
         {
           "id": "r-mim",
           "cells": [
-            "Midazolam IM",
+            "Midazolam IM (into the muscle of the outer thigh), when there is no vein",
             "0.2 mg/kg",
             "10 mg"
           ]
@@ -196,7 +297,7 @@
         {
           "id": "r-dia",
           "cells": [
-            "Diazepam IV",
+            "Diazepam IV, slowly, if there is no lorazepam",
             "0.2 to 0.3 mg/kg",
             "10 mg"
           ]
@@ -204,9 +305,90 @@
         {
           "id": "r-diar",
           "cells": [
-            "Diazepam rectal",
+            "Diazepam rectal, if there is nothing else",
             "0.5 mg/kg",
             "20 mg"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fs-nose",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-1",
+          "text": [
+            {
+              "text": "Read the strength first.",
+              "bold": true
+            },
+            {
+              "text": " Injection vials come as 1 mg/mL and 5 mg/mL. For nose, cheek or muscle use the "
+            },
+            {
+              "text": "5 mg/mL",
+              "bold": true
+            },
+            {
+              "text": " one, undiluted, so that the volume is small. A nasal spray states the milligrams in each puff; brands differ."
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "text": [
+            {
+              "text": "Work it out.",
+              "bold": true
+            },
+            {
+              "text": " A child of 12 kg needs 0.2 x 12 = 2.4 mg in the nose, which is 0.48 mL."
+            }
+          ]
+        },
+        {
+          "id": "i-3",
+          "text": [
+            {
+              "text": "Nose:",
+              "bold": true
+            },
+            {
+              "text": " wipe away mucus. Put an atomiser, or a syringe "
+            },
+            {
+              "text": "without a needle",
+              "bold": true
+            },
+            {
+              "text": ", just inside the nostril and push briskly. Half goes in each side, at most 1 mL a nostril. A blocked or bleeding nose absorbs badly, so use the cheek or the thigh."
+            }
+          ]
+        },
+        {
+          "id": "i-4",
+          "text": [
+            {
+              "text": "Cheek:",
+              "bold": true
+            },
+            {
+              "text": " with him on his side, part the lips and trickle the dose between the lower gum and the cheek nearest the ground. Do not open the jaw. Swallowed drug works slowly."
+            }
+          ]
+        },
+        {
+          "id": "i-5",
+          "text": [
+            {
+              "text": "Afterwards",
+              "bold": true
+            },
+            {
+              "text": " write the time, count the breaths, and keep the bag and mask in your hand. Slow, shallow breathing is the main danger, above all after a second dose."
+            }
           ]
         }
       ]
@@ -230,20 +412,43 @@
           "bold": true
         },
         {
-          "text": ". Half doses given in turn use up the time and stop the breathing just the same. After two full doses, change the drug."
+          "text": ". Half doses given in turn use up the time, and they stop the breathing just the same. After two full doses, change the drug. "
+        },
+        {
+          "text": "Call your senior when you give the second one",
+          "bold": true
+        },
+        {
+          "text": ", not when it has failed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fs-secondlead",
+      "content": [
+        {
+          "text": "A benzodiazepine wears off, and it may fail. The second drug works in another way and lasts for hours. Draw it up while you wait for the second benzodiazepine to work, so that it is running "
+        },
+        {
+          "text": "by 20 minutes",
+          "bold": true
+        },
+        {
+          "text": ". Never give phenytoin into muscle."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-fs-secondt",
-      "caption": "Second drug",
+      "caption": "Second drug: choose one and give the full dose",
       "rowHeaders": true,
       "columns": [
         "Drug",
         "Dose",
-        "Watch",
-        "Avoid in"
+        "What to watch",
+        "When to avoid it"
       ],
       "rows": [
         {
@@ -267,8 +472,8 @@
                 "text": " over 5 to 15 minutes, at most 4,500 mg"
               }
             ],
-            "Mood later",
-            "Lower in kidney failure"
+            "Little at the bedside. Irritable mood in the days after",
+            "No common reason to avoid it. Lower the later doses in kidney failure"
           ]
         },
         {
@@ -280,9 +485,9 @@
                 "bold": true
               }
             ],
-            "20 mg PE/kg at up to 3 mg PE/kg/min, at most 1,500 mg PE",
-            "BP, ECG",
-            "Heart block; Dravet syndrome"
+            "20 mg PE/kg at up to 3 mg PE/kg/min, at most 1,500 mg PE (PE means phenytoin equivalents, the unit on the vial)",
+            "BP and ECG during the infusion. Slow it if the pulse or BP falls",
+            "Heart block, and Dravet syndrome (a genetic epilepsy that sodium-channel drugs make worse)"
           ]
         },
         {
@@ -308,8 +513,8 @@
                 "text": ", never dextrose. At most 1,500 mg (some guides say 1,000)"
               }
             ],
-            "BP, ECG, leak into skin",
-            "As above"
+            "BP and ECG, and the cannula: a leak burns the skin and can cost a hand",
+            "The same as fosphenytoin"
           ]
         },
         {
@@ -322,11 +527,14 @@
               }
             ],
             "20 to 40 mg/kg over 10 minutes, at most 3,000 mg",
-            "Platelets, ammonia",
+            "Platelets, and ammonia if he stays drowsy",
             [
               {
-                "text": "Liver or metabolic disease, under 2 years with no diagnosis",
+                "text": "Liver or metabolic disease, and any child under 2 years with no diagnosis",
                 "bold": true
+              },
+              {
+                "text": ", because it can cause fatal liver failure"
               }
             ]
           ]
@@ -336,8 +544,8 @@
           "cells": [
             "Phenobarbitone",
             "20 mg/kg over 20 minutes, at most 1,000 mg",
-            "Breathing, BP",
-            "Where you cannot ventilate. (First choice in newborns)"
+            "Breathing and BP: it adds to the benzodiazepine",
+            "Where you cannot ventilate. (It is the first choice in newborns)"
           ]
         }
       ]
@@ -347,32 +555,49 @@
       "id": "b-fs-esett",
       "content": [
         {
-          "text": "Which second drug? In "
+          "text": "Which second drug?",
+          "bold": true
+        },
+        {
+          "text": " In the "
         },
         {
           "text": "ESETT",
           "bold": true
         },
         {
-          "text": " the three main drugs each stopped about "
+          "text": " trial (Established Status Epilepticus Treatment Trial) levetiracetam, fosphenytoin and valproate each stopped about "
         },
         {
           "text": "half",
           "bold": true
         },
         {
-          "text": " of the seizures (45 to 47% in the first report; 49 to 52% in children). So choose by safety and by what is in the cupboard. Levetiracetam needs no ECG and has few interactions."
+          "text": " of the seizures (45 to 47% in the first report; 49 to 52% in children). So choose by safety and by what is in the cupboard. Levetiracetam needs no ECG and has few interactions. A child of 12 kg needs 60 x 12 = 720 mg."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fs-whylead",
+      "content": [
+        {
+          "text": "Find the cause while you treat.",
+          "bold": true
+        },
+        {
+          "text": " Status is a symptom. Some causes keep the seizure going whatever anticonvulsant you give. Undress him: look for a rash, bruises, a full fontanelle, unequal pupils and one weak side."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-fs-why",
-      "caption": "Find the cause while you treat",
+      "caption": "Causes to look for in the first hour",
       "rowHeaders": true,
       "columns": [
         "Think of",
-        "Clue and action"
+        "The clue, and what to do"
       ],
       "rows": [
         {
@@ -381,14 +606,14 @@
             "Meningitis, encephalitis, cerebral malaria",
             [
               {
-                "text": "Fever, drowsy between fits: ceftriaxone (IAP adds vancomycin for meningitis), "
+                "text": "Fever, and drowsy between seizures: ceftriaxone (the Indian Academy of Pediatrics, IAP, adds vancomycin for meningitis), "
               },
               {
                 "text": "aciclovir",
                 "bold": true
               },
               {
-                "text": ", artesunate if the test is positive. Lumbar puncture once stable"
+                "text": ", and artesunate if the malaria test is positive. Lumbar puncture once stable"
               }
             ]
           ]
@@ -397,35 +622,35 @@
           "id": "r-met",
           "cells": [
             "Low glucose, calcium or sodium",
-            "Infant, diarrhoea, wrong formula: correct it. The fit will not stop until you do"
+            "An infant, diarrhoea, or formula mixed too weak or too strong. Correct it: the seizure will not stop until you do"
           ]
         },
         {
           "id": "r-ncc",
           "cells": [
             "Neurocysticercosis, tuberculoma",
-            "Focal, well child: CT or MRI"
+            "A focal seizure (one side or one part of the body) in a well child: CT or MRI"
           ]
         },
         {
           "id": "r-drug",
           "cells": [
             "Missed or changed medicine",
-            "Known epilepsy"
+            "Known epilepsy. Ask about missed doses, vomited doses, a new brand or a growth spurt"
           ]
         },
         {
           "id": "r-inj",
           "cells": [
             "Head injury, abuse, poisoning",
-            "Bruises, big head, odd story: CT"
+            "Bruises, a big head, a story that does not fit, or a missing medicine strip: CT, and a poison history"
           ]
         },
         {
           "id": "r-b6",
           "cells": [
             "Pyridoxine dependence",
-            "Under 2 years, no cause, not responding: pyridoxine 100 mg IV, with the airway ready"
+            "Under 2 years, with no cause found and no response to drugs: pyridoxine (vitamin B6) 100 mg IV, with the airway ready, since breathing may stop"
           ]
         }
       ],
@@ -451,14 +676,14 @@
       "title": "Where people go wrong: he stopped, so he is fine",
       "content": [
         {
-          "text": "After a long fit the shaking may stop while the brain goes on. If a child is not "
+          "text": "After a long seizure the shaking may stop while the brain goes on firing. Normal sleep after a seizure lightens steadily: he groans, pushes your hand away, then knows his mother. If a child is not "
         },
         {
           "text": "clearly waking within 30 to 60 minutes",
           "bold": true
         },
         {
-          "text": ", suspect silent status. Look for flickering eyelids, turning eyes or a fast pulse, and ask for an EEG."
+          "text": ", suspect silent (non-convulsive) status. Look for flickering eyelids, eyes turned to one side or a fast pulse, and ask for an EEG. The next picture shows what it looks like."
         }
       ]
     },
@@ -487,7 +712,7 @@
       "id": "h-fs-feb",
       "level": 1,
       "text": "Seizures with fever",
-      "minutes": 8
+      "minutes": 12
     },
     {
       "type": "text",
@@ -508,19 +733,32 @@
           "bold": true
         },
         {
-          "text": ", with fever of 38 C or more, and with no brain infection, no metabolic cause and no earlier seizure without fever. It affects 2 to 5 in 100 children. It runs in families, and may come before the parents have noticed the fever. IAP stretches the upper limit to 6 years."
+          "text": ", with fever of 38 C or more, and with no brain infection, no metabolic cause and no earlier seizure without fever. It affects 2 to 5 in 100 children. The young brain fires easily, and heat and the chemicals of inflammation make it fire more easily still. It runs in families, and may come before the parents have noticed the fever. IAP stretches the upper limit to 6 years."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fs-walk",
+      "content": [
+        {
+          "text": "The ordinary case.",
+          "bold": true
+        },
+        {
+          "text": " An 18-month-old jerked all over for 2 minutes at home. He is hot, cross and wide awake on his mother's lap. Ask what she saw first, how long it lasted, whether both sides moved, and how soon he knew her. Ask about vaccines, antibiotics already given, earlier seizures, development and the family. Then look for signs of brain infection and for the source of the fever. Examine the ears, throat, chest, skin and joints, feel the fontanelle and the neck, and watch him play."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-fs-types",
-      "caption": "Simple or complex",
+      "caption": "Simple or complex febrile seizure",
       "rowHeaders": true,
       "columns": [
         "Point",
-        "Simple",
-        "Complex (any one)"
+        "Simple (all of these)",
+        "Complex (any one of these)"
       ],
       "rows": [
         {
@@ -535,15 +773,15 @@
           "id": "r-form",
           "cells": [
             "Form",
-            "Whole body",
-            "One side, or one part"
+            "The whole body, both sides alike",
+            "One side, or one part, at the start or throughout"
           ]
         },
         {
           "id": "r-rep",
           "cells": [
             "In 24 hours",
-            "Once",
+            "Once only",
             "More than once"
           ]
         },
@@ -551,9 +789,22 @@
           "id": "r-after",
           "cells": [
             "Afterwards",
-            "Awake within an hour",
+            "Awake and himself within an hour",
             "Weakness of a limb, or slow to wake"
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fs-tests",
+      "content": [
+        {
+          "text": "Tests follow the fever.",
+          "bold": true
+        },
+        {
+          "text": " After a simple seizure, blood tests, EEG and scans add nothing. IAP asks for urine under 18 months, and calcium under 1 year. Check the glucose if he is still drowsy. After a complex one, send glucose, sodium, calcium and a blood count, and discuss an MRI and EEG with your senior. Send him home when he is fully awake, drinking, and the cause of the fever is clear. Keep him if he had a complex seizure, looks ill, or the family cannot get back quickly."
         }
       ]
     },
@@ -566,7 +817,7 @@
           "bold": true
         },
         {
-          "text": " Do it for signs of meningitis. Consider it strongly for the rest of this list."
+          "text": " This is the question that matters most tonight: meningitis can begin as a seizure with fever. Do it for signs of meningitis. Consider it strongly for the rest of this list."
         }
       ]
     },
@@ -586,7 +837,7 @@
               "bold": true
             },
             {
-              "text": ": stiff neck, bulging fontanelle, drowsy beyond an hour, a rash of purple spots."
+              "text": ": stiff neck, bulging fontanelle, drowsy beyond an hour, or a rash of purple spots that do not fade when pressed."
             }
           ]
         },
@@ -601,7 +852,7 @@
               "bold": true
             },
             {
-              "text": " against Hib and pneumococcus, or you cannot tell. The baby's neck may stay soft."
+              "text": " against Hib (Haemophilus influenzae type b) and pneumococcus, or you cannot tell. At this age the neck may stay soft in meningitis."
             }
           ]
         },
@@ -619,18 +870,51 @@
         },
         {
           "id": "i-d",
-          "text": "Febrile status, still drowsy an hour after a complex seizure, or severe malnutrition."
+          "text": "Febrile status, still drowsy an hour after a complex seizure, or severe malnutrition, which hides the signs of infection."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fs-lpnot",
+      "content": [
+        {
+          "text": "When to hold the needle.",
+          "bold": true
+        },
+        {
+          "text": " Do not puncture a child who is deeply drowsy or getting worse, or has unequal pupils, a slow pulse with high BP, a new weak side, or shock. The pressure in the head may be high, and drawing fluid from below can push the brain down. Take a blood culture, "
+        },
+        {
+          "text": "give the antibiotics now",
+          "bold": true
+        },
+        {
+          "text": ", treat the pressure and the shock, and do the puncture when he is stable. After status, or with a focal sign, IAP asks for a scan before the puncture; a normal scan does not prove that the pressure is normal. A bulging fontanelle alone does not forbid it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fs-talk",
+      "content": [
+        {
+          "text": "Now sit down with the parents.",
+          "bold": true
+        },
+        {
+          "text": " Start with their fear: \"You saw something terrifying, and I am sure you thought he would die. He is safe, and this kind of seizure does not harm the brain.\" Then answer their questions."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-fs-risk",
-      "caption": "What the parents want to know",
+      "caption": "What the parents want to know, and what you can say",
       "rowHeaders": true,
       "columns": [
-        "Question",
-        "Answer"
+        "They ask",
+        "You answer"
       ],
       "rows": [
         {
@@ -646,7 +930,7 @@
                 "bold": true
               },
               {
-                "text": ". More likely if under 18 months, a family history, low fever, or a short time from fever to fit"
+                "text": ". More likely if he was under 18 months, a parent or sibling had them, the fever was low, or it came soon after the fever began"
               }
             ]
           ]
@@ -664,7 +948,7 @@
                 "bold": true
               },
               {
-                "text": " after simple seizures, close to other children. Higher with complex seizures, slow development or epilepsy in the family"
+                "text": " after simple seizures, close to other children. The chance is higher with complex seizures, slow development or epilepsy in the family"
               }
             ]
           ]
@@ -673,7 +957,7 @@
           "id": "r-brain",
           "cells": [
             "Has it hurt the brain?",
-            "No. School results and behaviour are the same"
+            "No. After simple febrile seizures, school results and behaviour are the same as in other children"
           ]
         },
         {
@@ -686,7 +970,7 @@
                 "bold": true
               },
               {
-                "text": " Give it for comfort"
+                "text": " Give it when he is miserable, for comfort"
               }
             ]
           ]
@@ -695,7 +979,7 @@
           "id": "r-vac",
           "cells": [
             "Can vaccines go on?",
-            "Yes, on time"
+            "Yes, on time. Say so clearly, or they will be skipped"
           ]
         }
       ]
@@ -726,6 +1010,15 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-fs-homelead",
+      "content": [
+        {
+          "text": "Before they leave, teach these steps, let the mother show them back to you, and let her handle the rescue spray or syringe if you prescribe one."
+        }
+      ]
+    },
+    {
       "type": "list",
       "id": "b-fs-home",
       "style": "number",
@@ -736,7 +1029,7 @@
         },
         {
           "id": "i-b",
-          "text": "Look at the clock."
+          "text": "Look at the clock, and take a video if someone else is there."
         },
         {
           "id": "i-c",
@@ -770,7 +1063,23 @@
       "id": "h-fs-mimic",
       "level": 1,
       "text": "Not everything that shakes is a seizure",
-      "minutes": 6
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-fs-mimlead",
+      "content": [
+        {
+          "text": "A wrong label of epilepsy brings years of tablets, and the true illness goes untreated. Many mimics share one mechanism. The brain loses its blood or oxygen for some seconds, the child goes limp, and then the starved brain itself makes a few stiffenings or jerks. So jerks alone prove nothing. "
+        },
+        {
+          "text": "What came before, and how fast he woke",
+          "bold": true
+        },
+        {
+          "text": ", tell you more: a faint clears in seconds, and a convulsion leaves him confused and sleepy for minutes to hours."
+        }
+      ]
     },
     {
       "type": "table",
@@ -779,7 +1088,7 @@
       "rowHeaders": true,
       "columns": [
         "Event",
-        "Age",
+        "Usual age",
         "What gives it away"
       ],
       "rows": [
@@ -795,11 +1104,11 @@
             "6 months to 5 years",
             [
               {
-                "text": "Always a trigger",
+                "text": "There is always a trigger",
                 "bold": true
               },
               {
-                "text": ": crying, anger, a knock. Blue or pale, limp, then a few jerks. Wakes at once"
+                "text": ": crying, anger, a knock. He breathes out and does not breathe in, turns blue or pale, goes limp, then may jerk a few times. All over within 1 minute, and he wakes at once"
               }
             ]
           ]
@@ -814,7 +1123,7 @@
               }
             ],
             "School age, teenagers",
-            "Standing, heat, blood. Grey vision, slow slide, brief jerks, wakes clear in seconds"
+            "Standing for long, heat, or the sight of blood. The vision goes grey, he slides down slowly, may jerk briefly, and wakes clear in seconds"
           ]
         },
         {
@@ -826,14 +1135,17 @@
                 "bold": true
               }
             ],
-            "Any",
+            "Any age",
             [
               {
-                "text": "During exercise, a fright or swimming",
+                "text": "It comes "
+              },
+              {
+                "text": "during exercise, a fright or swimming",
                 "bold": true
               },
               {
-                "text": "; no warning; family sudden death. Needs an ECG today"
+                "text": ", with no warning. Ask about sudden deaths in the family. He needs an ECG today"
               }
             ]
           ]
@@ -842,14 +1154,17 @@
           "id": "r-rig",
           "cells": [
             "Rigors",
-            "Any",
+            "Any age",
             [
               {
-                "text": "High fever, shivering, "
+                "text": "High fever with shivering, and he "
               },
               {
                 "text": "stays awake",
                 "bold": true
+              },
+              {
+                "text": " and answers you"
               }
             ]
           ]
@@ -859,7 +1174,7 @@
           "cells": [
             "Night terrors",
             "3 to 8 years",
-            "First third of the night, screams, cannot be consoled, no memory"
+            "In the first third of the night he sits up and screams, cannot be consoled, and remembers nothing in the morning"
           ]
         },
         {
@@ -867,7 +1182,7 @@
           "cells": [
             "Sleep jerks",
             "Newborn",
-            "Only in sleep; stop on waking. Jitteriness stops when you hold the limb"
+            "Jerks only in sleep, which stop on waking. Jitteriness is different again: it stops when you hold the limb"
           ]
         },
         {
@@ -875,7 +1190,7 @@
           "cells": [
             "Arching after feeds (Sandifer)",
             "Infant",
-            "After feeds, no loss of awareness"
+            "He arches and twists the neck after feeds, with no loss of awareness"
           ]
         },
         {
@@ -883,7 +1198,7 @@
           "cells": [
             "Tics, daydreaming",
             "School age",
-            "Can be held back; stops when you touch or call"
+            "A tic can be held back for a while. A daydream stops when you touch him; an absence seizure does not"
           ]
         },
         {
@@ -891,7 +1206,7 @@
           "cells": [
             "Functional seizures",
             "Teenagers",
-            "Eyes shut tight, side-to-side head, long, stop and start. Real distress, not pretence"
+            "Eyes shut tight, side-to-side head movement, long, stopping and starting. The distress is real; it is not pretence"
           ]
         }
       ]
@@ -939,14 +1254,21 @@
       "title": "Where people go wrong: the epilepsy that was a long QT",
       "content": [
         {
-          "text": "A child who drops during sport and twitches may have a heart rhythm problem. Anticonvulsants will not help, and the next event may be the last. "
+          "text": "A child who drops during sport and twitches may have a heart rhythm problem. In "
         },
         {
-          "text": "Every first seizure without fever deserves a 12-lead ECG",
+          "text": "long QT syndrome",
           "bold": true
         },
         {
-          "text": ", with the QT measured by hand."
+          "text": " (the QT is the time the heart muscle takes to fire and reset) the heart muscle resets too slowly after each beat, and a fright or exertion can tip it into a fatal rhythm. Anticonvulsants will not help, and the next event may be the last. "
+        },
+        {
+          "text": "Every first seizure without fever deserves a 12-lead ECG.",
+          "bold": true
+        },
+        {
+          "text": " Measure the QT by hand, from the start of the QRS to the end of the T wave in lead II or V5. Divide it by the square root of the RR interval in seconds. Up to 440 ms is normal, and 460 in teenage girls. The next picture shows three patterns."
         }
       ]
     },
@@ -985,7 +1307,23 @@
       "id": "h-fs-after",
       "level": 1,
       "text": "After a first seizure without fever",
-      "minutes": 3
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-fs-afterlead",
+      "content": [
+        {
+          "text": "An "
+        },
+        {
+          "text": "unprovoked",
+          "bold": true
+        },
+        {
+          "text": " seizure is one with no fever, low glucose, injury, poison or infection to explain it. It raises the question of epilepsy, which means a lasting tendency to have seizures. Often you cannot say today. Your work is to rule out what is dangerous, estimate the chance of another, and make him safe. A child who is awake with a normal examination can have the tests as an outpatient."
+        }
+      ]
     },
     {
       "type": "list",
@@ -994,30 +1332,58 @@
       "items": [
         {
           "id": "i-a",
-          "text": "Decide first if it was a seizure. Then ask what kind, and look for earlier small ones: staring, morning jerks."
+          "text": [
+            {
+              "text": "Was it a seizure?",
+              "bold": true
+            },
+            {
+              "text": " Take the story from the person who saw it. Then ask what kind, and look for earlier small ones: staring spells, or jerks that spill the tea in the morning."
+            }
+          ]
         },
         {
           "id": "i-b",
           "text": [
             {
-              "text": "ECG for all. EEG for most. "
+              "text": "Tests.",
+              "bold": true
+            },
+            {
+              "text": " ECG for all. EEG for most, awake and asleep: a normal one does not rule epilepsy out. "
             },
             {
               "text": "MRI",
               "bold": true
             },
             {
-              "text": " (or contrast CT where MRI is far) if it was focal, the examination is abnormal, or development is slow."
+              "text": " (or contrast CT where MRI is far) if the seizure was focal, the examination is abnormal, or development is slow. Calcium in every child under 2 years."
             }
           ]
         },
         {
           "id": "i-c",
-          "text": "One unprovoked seizure returns in about 4 in 10 within 4 years; an abnormal EEG raises the risk. Treatment usually waits for a second, unless the EEG or scan shows high risk."
+          "text": [
+            {
+              "text": "Will it return?",
+              "bold": true
+            },
+            {
+              "text": " In about 4 in 10 within 4 years; an abnormal EEG raises the risk. Treatment usually waits for a second seizure, because a drug lowers the chance of another but does not change the long-term outcome. Treat after the first if the EEG or scan shows high risk."
+            }
+          ]
         },
         {
           "id": "i-d",
-          "text": "Safety: no swimming alone, showers rather than tubs, care near cooking fires and on rooftops, no cycling in traffic."
+          "text": [
+            {
+              "text": "Safety.",
+              "bold": true
+            },
+            {
+              "text": " No swimming alone, showers rather than tubs, care near cooking fires and on rooftops, no cycling in traffic. Give the same first-aid steps as for a febrile seizure."
+            }
+          ]
         }
       ]
     },
@@ -1033,7 +1399,7 @@
           "bold": true
         },
         {
-          "text": " of school age is neurocysticercosis or a small tuberculoma until a scan says otherwise. Ask about both. Epilepsy is no reason to keep a child out of school. Families may delay care for faith healing. Ask kindly, and explain with the video."
+          "text": " of school age is neurocysticercosis (the larva of the pork tapeworm in the brain) or a small tuberculoma (a lump of tuberculosis) until a scan says otherwise. Ask about headache, vomiting, tuberculosis at home and passing worm segments. In the scan that follows, look for a small ring with a dot inside. Epilepsy is no reason to keep a child out of school. Families may delay care for faith healing. Ask kindly, and explain with the video."
         }
       ],
       "sources": [
@@ -1069,7 +1435,7 @@
         {
           "id": "s-s1",
           "prompt": "Is this a febrile seizure?",
-          "reveal": "Treat it as encephalitis or meningitis. It was focal, and she has not woken."
+          "reveal": "Do not call it one. It was focal, and an hour later she has not woken. Treat it as encephalitis or meningitis."
         },
         {
           "id": "s-s2",
@@ -1079,7 +1445,7 @@
         {
           "id": "s-s3",
           "prompt": "When is the lumbar puncture?",
-          "reveal": "After the scan, if there is no swelling or shift, and she is stable. Ask for cells, protein, glucose, culture and HSV PCR."
+          "reveal": "After the scan, if there is no swelling or shift, and she is stable. Ask for cells, protein, glucose, culture and a PCR (a test for viral genes) for herpes simplex virus. Take a blood glucose at the same time to compare."
         }
       ]
     },
@@ -1089,7 +1455,7 @@
       "points": [
         {
           "id": "p-a",
-          "text": "At 5 minutes treat. Two full benzodiazepine doses at most, then a second drug by 20 minutes."
+          "text": "At 5 minutes give a full dose of a benzodiazepine. Two full doses at most, then a second drug by 20 minutes."
         },
         {
           "id": "p-b",
@@ -1534,6 +1900,13 @@
       "front": "When is a scan needed after a first seizure?",
       "back": "Focal seizure, abnormal examination, or slow development.",
       "sourceBlockId": "b-fs-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fs-14",
+      "front": "Fever and a seizure, but the child is deeply drowsy with unequal pupils. Lumbar puncture?",
+      "back": "Not now. Blood culture, antibiotics at once, treat the pressure, and puncture when stable.",
+      "sourceBlockId": "b-fs-lpnot",
       "kind": "manual"
     }
   ]

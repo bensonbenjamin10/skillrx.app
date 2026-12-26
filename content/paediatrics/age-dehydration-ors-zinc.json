@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 25
+        "minutes": 36
       },
       {
         "segment": "practice",
-        "minutes": 24
+        "minutes": 33
       },
       {
         "segment": "pg",
-        "minutes": 25
+        "minutes": 35
       },
       {
         "segment": "mbbs",
-        "minutes": 20
+        "minutes": 30
       }
     ],
     "aliases": [
@@ -68,11 +68,20 @@
   ],
   "blocks": [
     {
+      "type": "text",
+      "id": "b-age-start",
+      "content": [
+        {
+          "text": "A child with loose motions is the commonest patient of the monsoon night, and one of the easiest to save. Most need a packet of oral rehydration solution (ORS) and a calm parent. A few are minutes from cardiac arrest. After reading this you will be able to grade the dehydration in two minutes, choose and run plan A, B or C, give zinc, hold back the antibiotic, and send a family home safely."
+        }
+      ]
+    },
+    {
       "type": "heading",
       "id": "h-age-assess",
       "level": 1,
       "text": "How dry is this child?",
-      "minutes": 6
+      "minutes": 8
     },
     {
       "type": "text",
@@ -86,14 +95,23 @@
           "bold": true
         },
         {
-          "text": ", or looser than normal for that child, for less than 14 days. A breastfed baby who passes many soft stools and gains weight is well. Children die from lost water and salt, not from the germ, so the first question is never \"which bug?\" but \"how dry?\"."
+          "text": ", or stools looser than normal for that child, for less than 14 days. A breastfed baby who passes many soft stools and gains weight is well. Children die from lost water and salt, not from the germ, so the first question is never \"which bug?\" but \"how dry?\"."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-age-loss",
+      "content": [
+        {
+          "text": "Stool carries away sodium, potassium and bicarbonate along with the water, and each loss gives a sign. Lost water and sodium empty the circulation, so the hands are cold and the pulse is weak. Lost potassium makes the child floppy. Lost bicarbonate leaves acid behind, and the child breathes deep and fast to blow it off as carbon dioxide. Once the child is refilled, most of this mends by itself."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-age-kinds",
-      "caption": "Name the type, since it sets the plan",
+      "caption": "Name the type of diarrhoea, since it sets the plan",
       "rowHeaders": true,
       "columns": [
         "Type",
@@ -110,8 +128,8 @@
                 "bold": true
               }
             ],
-            "Large, no blood",
-            "Rotavirus, norovirus, E. coli; cholera"
+            "Large watery stools with no blood in them",
+            "Rotavirus, norovirus, E. coli; cholera if the stool is like rice water and the child dries out within hours"
           ]
         },
         {
@@ -123,8 +141,8 @@
                 "bold": true
               }
             ],
-            "Visible blood, fever, cramps",
-            "Shigella first"
+            "Blood you can see, with fever and cramps",
+            "Shigella first, until proved otherwise"
           ]
         },
         {
@@ -136,8 +154,8 @@
                 "bold": true
               }
             ],
-            "14 days or more",
-            "Gut damage, malnutrition, HIV"
+            "It has lasted 14 days or more",
+            "A damaged gut lining, malnutrition, HIV (the virus that weakens immunity)"
           ]
         },
         {
@@ -150,21 +168,61 @@
               }
             ],
             "Bile-stained or lone vomiting, a swollen tender belly, fast deep breathing, drowsiness out of proportion",
-            "Obstruction, appendicitis, meningitis, ketoacidosis, urine infection"
+            "Blocked bowel, appendicitis, meningitis, diabetic ketoacidosis, urine infection. Check a glucose and look again"
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-age-ask",
+      "content": [
+        {
+          "text": "Ask",
+          "bold": true
+        },
+        {
+          "text": " how many stools and how large, whether there is blood, how often and what colour the vomit is, when the child last passed urine, what fluid was given and how the ORS was mixed. "
+        },
+        {
+          "text": "Then look before you touch",
+          "bold": true
+        },
+        {
+          "text": ", while the child is on the parent's lap. Is he alert, cross or limp? Offer water by cup or spoon and watch: a thirsty child reaches for it. Feel the pulse and the hands, look at the eyes, and ask the mother if they look sunken to her. Feel the belly. "
+        },
+        {
+          "text": "Weigh him undressed",
+          "bold": true
+        },
+        {
+          "text": ", because every plan is written for each kilogram."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-age-pinch",
+      "content": [
+        {
+          "text": "The skin pinch.",
+          "bold": true
+        },
+        {
+          "text": " Lay the child flat with the arms by the sides. Use the thumb and the side of the first finger, not the fingertips, which hurt. Take a fold of belly skin beside the navel, in line with the body and without twisting. Hold it for one second, let go, and count how long it takes to go flat."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-age-signs",
-      "caption": "Grade by two signs or more (WHO)",
+      "caption": "Grade the dehydration by two signs or more (World Health Organization, WHO)",
       "rowHeaders": true,
       "columns": [
         "Sign",
-        "None",
-        "Some",
-        "Severe"
+        "No dehydration",
+        "Some dehydration",
+        "Severe dehydration"
       ],
       "rows": [
         {
@@ -218,11 +276,14 @@
           "id": "r-pinch",
           "cells": [
             "Skin pinch",
-            "Back at once",
-            "Slow, under 2 seconds",
+            "Goes back at once",
+            "Goes back slowly, under 2 seconds",
             [
               {
-                "text": "Very slow, 2 seconds or more",
+                "text": "Goes back "
+              },
+              {
+                "text": "very slowly, 2 seconds or more",
                 "bold": true
               }
             ]
@@ -231,7 +292,7 @@
         {
           "id": "r-loss",
           "cells": [
-            "Water lost",
+            "Water lost, as part of body weight",
             "Under 5%",
             "5 to 10%",
             "Over 10%"
@@ -247,7 +308,7 @@
                 "bold": true
               },
               {
-                "text": ", home"
+                "text": ": treat at home"
               }
             ],
             [
@@ -256,7 +317,7 @@
                 "bold": true
               },
               {
-                "text": ", 4 hours under watch"
+                "text": ": ORS for 4 hours under watch"
               }
             ],
             [
@@ -265,7 +326,7 @@
                 "bold": true
               },
               {
-                "text": ", IV now"
+                "text": ": IV fluid now"
               }
             ]
           ]
@@ -284,7 +345,7 @@
           "bold": true
         },
         {
-          "text": " child the skin pinch is slow and the eyes sunken with no dehydration. In the "
+          "text": " child the skin pinch is slow and the eyes sunken with no dehydration, because the fat under the skin has gone. In the "
         },
         {
           "text": "fat or high-sodium",
@@ -307,21 +368,21 @@
               "text": "Most children need "
             },
             {
-              "text": "none",
+              "text": "no test at all",
               "bold": true
             },
             {
-              "text": ". Not stool culture, not a count."
+              "text": ", neither a stool culture nor a blood count. The result would not change the plan."
             }
           ]
         },
         {
           "id": "i-elec",
-          "text": "Sodium, potassium, glucose and creatinine: severe dehydration, fits, drowsiness, doughy skin, age under 3 months, or any child on a drip."
+          "text": "Send sodium, potassium, glucose and creatinine for severe dehydration, fits, drowsiness, doughy skin, age under 3 months, or any child on a drip."
         },
         {
           "id": "i-stool",
-          "text": "Stool culture: blood in stool, suspected cholera, an outbreak, weak immunity."
+          "text": "Send a stool culture for blood in the stool, suspected cholera, an outbreak or weak immunity."
         }
       ]
     },
@@ -334,22 +395,22 @@
       "type": "heading",
       "id": "h-age-fluid",
       "level": 1,
-      "text": "Three plans",
-      "minutes": 8
+      "text": "Three plans, and how to run them",
+      "minutes": 14
     },
     {
       "type": "text",
       "id": "b-age-ors",
       "content": [
         {
-          "text": "ORS works because the gut absorbs "
+          "text": "ORS is the treatment for most children with diarrhoea, and it helps to know why. Toxins and viruses make the gut pour out salt and water, but they leave one door open: a carrier in the gut lining that absorbs "
         },
         {
           "text": "sodium and glucose together",
           "bold": true
         },
         {
-          "text": " even when toxin has turned its secretion on, and water follows. Low-osmolarity ORS holds "
+          "text": ". Water follows them in. Low-osmolarity ORS is built for that door. It holds "
         },
         {
           "text": "75 mmol/L of sodium and 75 mmol/L of glucose",
@@ -363,7 +424,7 @@
           "bold": true
         },
         {
-          "text": ". Compared with the older 311 solution it lowers stool, vomiting and the need for a drip."
+          "text": ". Compared with the older 311 solution it lowers stool, vomiting and the need for a drip. The stools go on while the gut heals, so tell the parents that ORS replaces the loss and does not plug it."
         }
       ]
     },
@@ -377,7 +438,7 @@
         "height": 492
       },
       "alt": "Drawing of a gut lining cell between the bowel space above and a blood vessel below. A drop of ORS holds glucose and sodium. Both pass together through one carrier marked SGLT into the cell. Glucose then leaves to the blood by GLUT-2, and sodium leaves by the sodium-potassium pump.",
-      "caption": "Why ORS needs both sugar and salt. Glucose and sodium enter the gut cell together on one carrier (SGLT), and the pull they create draws water in after them. Plain water, or salt alone, does not use this carrier.",
+      "caption": "Why ORS needs both sugar and salt. Follow the glucose and sodium from the ORS drop: they enter the gut cell together on one carrier (SGLT, the sodium-glucose transporter), and the pull they create draws water in after them. Plain water, or salt alone, does not use this carrier.",
       "source": {
         "origin": "open-licence",
         "title": "Sodium and glucose absorbed together from oral rehydration solution (Figure 1)",
@@ -391,7 +452,7 @@
     {
       "type": "table",
       "id": "b-age-plans",
-      "caption": "Plans A, B and C",
+      "caption": "Plans A, B and C at a glance",
       "rowHeaders": true,
       "columns": [
         "Plan",
@@ -420,7 +481,7 @@
                 "text": " at 2 to 10 years"
               }
             ],
-            "Home. Add rice water, dal water, lassi or plain water. Not fizzy drinks, juice or sweet tea"
+            "At home. Add rice water, dal water, lassi or plain water. Do not give fizzy drinks, juice or sweet tea: their sugar pulls water into the gut"
           ]
         },
         {
@@ -441,7 +502,7 @@
                 "bold": true
               }
             ],
-            "Clinic. A spoon every 1 to 2 minutes. Vomits? Wait 10 minutes, then go slower. Grade again at 4 hours"
+            "In the clinic. A spoon every 1 to 2 minutes. If the child vomits, wait 10 minutes, then go slower. Grade again at 4 hours"
           ]
         },
         {
@@ -462,8 +523,173 @@
                 "bold": true
               }
             ],
-            "Start at once. See the next table"
+            "Start at once, in a place that can watch the child. The next table gives the rates"
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-age-bwalk",
+      "content": [
+        {
+          "text": "Plan B on an ordinary night.",
+          "bold": true
+        },
+        {
+          "text": " A 14-month-old of 9 kg is cross, thirsty and has a slow pinch. He needs 75 x 9 = 675 mL over 4 hours, or about 170 mL an hour. That is roughly three teaspoons every five minutes. Measure it into a jug, show the mother the pace, and let her breastfeed whenever he asks. A baby under 6 months who is not breastfed also gets 100 to 200 mL of clean water in this time. Look in every hour. "
+        },
+        {
+          "text": "Puffy eyelids",
+          "bold": true
+        },
+        {
+          "text": " mean enough: stop the ORS. A belly that swells means go slower, and if it goes on swelling, change to a drip. At 4 hours grade him again. If no signs are left, go to plan A and food. If some are, repeat plan B. If he is worse, start plan C."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-age-drip",
+      "title": "Where people go wrong: a drip because he vomits",
+      "content": [
+        {
+          "text": "Vomiting does not rule out ORS. Small sips every minute stay down better than a cupful, and vomiting often eases as the acid clears. If vomiting blocks it, one dose of "
+        },
+        {
+          "text": "ondansetron 0.15 mg/kg by mouth, at most 8 mg",
+          "bold": true
+        },
+        {
+          "text": ", lowers the need for a drip. A stomach tube comes next, and a vein after that. Never use ondansetron to quieten green vomit or a swollen belly: that child needs a surgeon."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-age-tube",
+      "level": 2,
+      "text": "ORS by stomach tube"
+    },
+    {
+      "type": "text",
+      "id": "b-age-tubewhy",
+      "content": [
+        {
+          "text": "A tube helps the child who is awake but too tired to drink enough, and it can save the severe one when no vein can be found. It gives ORS drop by drop all night, while the mother rests. Do not use it if the bowel is blocked or still. In a drowsy child vomit can enter the lungs, so use it there only when you cannot get a vein, with the child on the side and someone watching."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-age-tubesteps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-1",
+          "text": [
+            {
+              "text": "Choose",
+              "bold": true
+            },
+            {
+              "text": " a soft tube of 6 to 8 French (the size printed on it)."
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "text": [
+            {
+              "text": "Measure",
+              "bold": true
+            },
+            {
+              "text": " from the tip of the nose to the earlobe, then to midway between the lower end of the breastbone and the navel. Mark it with tape."
+            }
+          ]
+        },
+        {
+          "id": "i-3",
+          "text": [
+            {
+              "text": "Position.",
+              "bold": true
+            },
+            {
+              "text": " Sit the child up in a helper's arms, with the head slightly forward and never tipped back."
+            }
+          ]
+        },
+        {
+          "id": "i-4",
+          "text": [
+            {
+              "text": "Pass.",
+              "bold": true
+            },
+            {
+              "text": " Wet the tube with water. Slide it straight back along the floor of the nose, not upwards. Advance as the child swallows, up to the mark."
+            }
+          ]
+        },
+        {
+          "id": "i-5",
+          "text": [
+            {
+              "text": "Stop and pull back",
+              "bold": true
+            },
+            {
+              "text": " if there is coughing, choking, blue colour or a change of voice, or if the tube curls in the mouth."
+            }
+          ]
+        },
+        {
+          "id": "i-6",
+          "text": [
+            {
+              "text": "Prove the place.",
+              "bold": true
+            },
+            {
+              "text": " Draw back fluid and test it: a pH of 5 or below means stomach. Listening for a puff of air is not proof. If in doubt take a film, or pull it out and start again."
+            }
+          ]
+        },
+        {
+          "id": "i-7",
+          "text": [
+            {
+              "text": "Run it",
+              "bold": true
+            },
+            {
+              "text": " from a drip set at the plan B rate, with the head raised. Slow down if the child vomits or the belly swells."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-age-planc",
+      "level": 2,
+      "text": "Plan C: the child who is limp"
+    },
+    {
+      "type": "text",
+      "id": "b-age-cwhy",
+      "content": [
+        {
+          "text": "This child has lost more than a tenth of the body's weight as water, and the circulation is failing. Call for help, give oxygen and check glucose. "
+        },
+        {
+          "text": "Do not wait for blood results.",
+          "bold": true
+        },
+        {
+          "text": " The fluid is Ringer lactate, because it holds sodium close to that of plasma, some potassium, and lactate that the liver turns into bicarbonate. Never use 5% dextrose alone: it leaves the vessels at once and drops the sodium. The first 30 mL/kg refills the vessels and brings back the pulse. The other 70 mL/kg refills the tissues, and goes in more slowly."
         }
       ]
     },
@@ -532,6 +758,19 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-age-cwalk",
+      "content": [
+        {
+          "text": "In practice.",
+          "bold": true
+        },
+        {
+          "text": " A 3-year-old of 12 kg gets 360 mL in the first 30 minutes, then 840 mL over 2 and a half hours. A drip opened wide through a small cannula may not reach that, so push the first part with a 20 or 50 mL syringe, or use two veins. Write the amount and the finishing time on the bottle. Feel the wrist pulse, count the breathing, and feel for the liver every 15 to 30 minutes. Faster breathing with crackles or a growing liver means slow down and call your senior. Urine, and a child asking for water, tell you that it worked."
+        }
+      ]
+    },
+    {
       "type": "algorithm",
       "id": "b-age-steps",
       "title": "Severe dehydration: the first hours",
@@ -542,7 +781,7 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Do not use plan C. Follow the SAM plan"
+              "outcome": "Do not use plan C. Follow the plan for severe acute malnutrition (SAM), which is slower and mostly by mouth"
             },
             {
               "label": "No",
@@ -552,7 +791,7 @@
         },
         {
           "id": "n-n2",
-          "text": "Can you get a vein or a bone needle now?",
+          "text": "Can you get a vein, or an intraosseous (bone marrow) needle, now?",
           "branches": [
             {
               "label": "Yes",
@@ -599,9 +838,156 @@
       ]
     },
     {
+      "type": "heading",
+      "id": "h-age-io",
+      "level": 2,
+      "text": "No vein: the needle in the bone"
+    },
+    {
+      "type": "text",
+      "id": "b-age-iowhy",
+      "content": [
+        {
+          "text": "The veins of a dry infant collapse, but the marrow space cannot. In a child in shock, allow yourself two quick tries at a vein, then go to the shin."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-age-iosteps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-1",
+          "text": [
+            {
+              "text": "Site.",
+              "bold": true
+            },
+            {
+              "text": " Bend the knee over a rolled towel. Find the tibial tuberosity, the bump below the kneecap. Go to the flat inner face of the shin, about 1 cm below the bump in a small child and 2 cm in an older one. This keeps you clear of the growth plate. Never put your other hand behind the leg."
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "text": [
+            {
+              "text": "Do not use",
+              "bold": true
+            },
+            {
+              "text": " a leg that is broken, has infected skin over the site, or has had a bone needle in the last 24 hours."
+            }
+          ]
+        },
+        {
+          "id": "i-3",
+          "text": [
+            {
+              "text": "Needle.",
+              "bold": true
+            },
+            {
+              "text": " An 18 gauge bone needle with a stylet, at least 1.5 cm long, or the paediatric needle of a drill. If the child feels pain, numb the skin."
+            }
+          ]
+        },
+        {
+          "id": "i-4",
+          "text": [
+            {
+              "text": "Push and twist",
+              "bold": true
+            },
+            {
+              "text": " at a right angle to the bone until you feel it give. Then stop. The needle now stands up by itself."
+            }
+          ]
+        },
+        {
+          "id": "i-5",
+          "text": [
+            {
+              "text": "Prove it.",
+              "bold": true
+            },
+            {
+              "text": " Take out the stylet and draw back marrow. There may be none, but a flush of 5 to 10 mL must run in easily, and the calf must stay soft."
+            }
+          ]
+        },
+        {
+          "id": "i-6",
+          "text": [
+            {
+              "text": "Give fluid by syringe,",
+              "bold": true
+            },
+            {
+              "text": " since it runs slowly by gravity. Check the calf often: swelling or tightness means a leak, so take the needle out."
+            }
+          ]
+        },
+        {
+          "id": "i-7",
+          "text": [
+            {
+              "text": "Remove it",
+              "bold": true
+            },
+            {
+              "text": " as soon as you have a vein, and within 24 hours."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-age-planc",
+      "questionId": "q-age-planc"
+    },
+    {
+      "type": "heading",
+      "id": "h-age-na",
+      "level": 2,
+      "text": "When the sodium or potassium is abnormal"
+    },
+    {
+      "type": "text",
+      "id": "b-age-nawhy",
+      "content": [
+        {
+          "text": "Most dry children have a normal sodium and need nothing special. The exceptions have a history. A child given ORS mixed too strong has "
+        },
+        {
+          "text": "high sodium",
+          "bold": true
+        },
+        {
+          "text": ": the brain has adapted, and swells if you correct it fast. A child given only water or thin drinks has "
+        },
+        {
+          "text": "low sodium",
+          "bold": true
+        },
+        {
+          "text": " and may fit. A child who has purged for days runs out of "
+        },
+        {
+          "text": "potassium",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-age-sodium",
-      "caption": "When the sodium is abnormal",
+      "caption": "What to do for an abnormal sodium or potassium",
       "rowHeaders": true,
       "columns": [
         "Finding",
@@ -623,7 +1009,7 @@
             ],
             [
               {
-                "text": "Restore the pulse first with isotonic fluid. ORS if awake. If IV, normal saline with 5% dextrose, deficit spread over "
+                "text": "Restore the pulse first with isotonic fluid (with as much sodium as plasma). ORS if awake. If IV, normal saline with 5% dextrose, deficit spread over "
               },
               {
                 "text": "48 hours",
@@ -662,16 +1048,24 @@
                 "bold": true
               },
               {
-                "text": " (at most 100 mL) over 10 minutes; repeat up to twice if still fitting"
+                "text": " (at most 100 mL) over 10 minutes; repeat up to twice if the fit goes on"
               }
             ],
-            "Then rise no faster than 8 to 10 mmol/L a day. Low but well: isotonic fluid or ORS, no 3% saline"
+            "Then let sodium rise no faster than 8 to 10 mmol/L a day. A low sodium in a child who is well needs isotonic fluid or ORS, no 3% saline"
           ]
         },
         {
           "id": "r-k",
           "cells": [
-            "Potassium low: floppy, swollen belly, no bowel sounds",
+            [
+              {
+                "text": "Low potassium",
+                "bold": true
+              },
+              {
+                "text": ": floppy, swollen belly, no bowel sounds"
+              }
+            ],
             [
               {
                 "text": "Potassium chloride 20 mmol/L in the drip "
@@ -684,34 +1078,24 @@
                 "text": "; 40 at most in a small vein"
               }
             ],
-            "Weak or ECG change: see \"Fluids and electrolytes\". Check again at 6 hours"
+            "Very weak, or a change on the ECG: see \"Fluids and electrolytes\". Check again at 6 hours"
           ]
         }
-      ],
-      "segments": [
-        "resident",
-        "pg"
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-age-planc",
-      "questionId": "q-age-planc"
-    },
-    {
-      "type": "trap",
-      "id": "b-age-drip",
-      "title": "Where people go wrong: a drip because he vomits",
+      "type": "pearl",
+      "id": "b-age-fit",
       "content": [
         {
-          "text": "Vomiting does not rule out ORS. Small sips every minute stay down better than a cupful. If vomiting blocks it, one dose of "
+          "text": "A fit in a dry child: "
         },
         {
-          "text": "ondansetron 0.15 mg/kg by mouth, at most 8 mg",
+          "text": "check glucose first",
           "bold": true
         },
         {
-          "text": ", lowers the need for a drip. A stomach tube comes next, and a vein after that."
+          "text": ", and if it is low give 10% dextrose 2 mL/kg. Then think of sodium, high or low, then of meningitis. Ask how the ORS was mixed while the sample is on its way."
         }
       ]
     },
@@ -725,12 +1109,28 @@
       "id": "h-age-more",
       "level": 1,
       "text": "Zinc, food, and the few who need an antibiotic",
-      "minutes": 7
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-age-zincopen",
+      "content": [
+        {
+          "text": "ORS saves the child today. Zinc and food decide how fast he recovers and whether he comes back in a month. Diarrhoea washes zinc out in the stool, and the gut lining needs zinc to rebuild. So every child leaves with "
+        },
+        {
+          "text": "ORS and zinc together",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-age-zinc",
-      "caption": "Zinc: which dose?",
+      "caption": "Which dose of zinc?",
       "rowHeaders": true,
       "columns": [
         "Source",
@@ -743,8 +1143,11 @@
           "cells": [
             [
               {
-                "text": "India (MoHFW, IAP)",
+                "text": "India",
                 "bold": true
+              },
+              {
+                "text": ": Ministry of Health (MoHFW) and Indian Academy of Pediatrics (IAP)"
               }
             ],
             [
@@ -763,7 +1166,7 @@
           "id": "r-who",
           "cells": [
             "WHO 2024",
-            "5 mg a day is suggested, since it works as well with less vomiting",
+            "5 mg a day is suggested, since it works as well and causes less vomiting",
             "Up to 14 days"
           ]
         }
@@ -772,7 +1175,24 @@
     {
       "type": "text",
       "id": "b-age-zincwhy",
-      "content": "After 6 months of age zinc shortens the illness by about half a day. It also lowers the risk of another in the next 2 to 3 months. Under 6 months trials show no shorter illness, but the Indian programme still gives it. Use the national dose, since the tablets are 20 mg and the programme supplies them. If a child vomits it each time, a smaller dose is reasonable and has WHO support."
+      "content": [
+        {
+          "text": "After 6 months of age zinc shortens the illness by about half a day. It also lowers the risk of another in the next 2 to 3 months. Under 6 months trials show no shorter illness, but the Indian programme still gives it. Use the national dose, since the tablets are 20 mg and the programme supplies them. Show the mother how to let a tablet melt in a spoon of breast milk or clean water, and give it after a feed. If a child vomits it each time, a smaller dose is reasonable and has WHO support."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-age-eatwhy",
+      "content": [
+        {
+          "text": "Do not rest the gut.",
+          "bold": true
+        },
+        {
+          "text": " A fed gut heals faster, and a starved child loses weight that takes weeks to regain."
+        }
+      ]
     },
     {
       "type": "list",
@@ -790,21 +1210,21 @@
               "bold": true
             },
             {
-              "text": " throughout."
+              "text": " throughout, even during plan B."
             }
           ]
         },
         {
           "id": "i-b",
-          "text": "Give the normal diet as soon as the child is no longer dry, within 4 hours. Khichdi, curd, banana, egg."
+          "text": "Give the normal diet as soon as the child is no longer dry, within 4 hours. Khichdi, curd, banana and egg all suit."
         },
         {
           "id": "i-c",
-          "text": "No diluted milk, and no lactose-free formula as a routine. Try it if watery, sour stools with a red bottom last beyond 7 to 10 days."
+          "text": "Do not dilute milk, and do not use lactose-free formula as a routine. Try it if watery, sour stools with a red bottom last beyond 7 to 10 days: the damaged lining may have run short of the enzyme that digests milk sugar."
         },
         {
           "id": "i-d",
-          "text": "One extra meal a day for 2 weeks."
+          "text": "Give one extra meal a day for 2 weeks, to catch up the lost weight."
         }
       ]
     },
@@ -814,9 +1234,31 @@
       "questionId": "q-age-zincq"
     },
     {
+      "type": "heading",
+      "id": "h-age-abx",
+      "level": 2,
+      "text": "Who needs an antibiotic"
+    },
+    {
+      "type": "text",
+      "id": "b-age-abxwhy",
+      "content": [
+        {
+          "text": "Most watery diarrhoea is viral, so an antibiotic cannot help. It breeds resistance. Visible blood is different, because Shigella invades the wall of the gut. Before you write for it, make sure that the \"dysentery\" is not "
+        },
+        {
+          "text": "intussusception",
+          "bold": true
+        },
+        {
+          "text": " (bowel telescoped into itself): spells of colic, a pale quiet child between them, and red jelly stool."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-age-abx",
-      "caption": "Antibiotics: who, and which",
+      "caption": "Antibiotics: which illness, and which drug",
       "rowHeaders": true,
       "columns": [
         "Illness",
@@ -835,7 +1277,7 @@
             ],
             [
               {
-                "text": "None",
+                "text": "No antibiotic",
                 "bold": true
               }
             ],
@@ -849,6 +1291,9 @@
               {
                 "text": "Dysentery",
                 "bold": true
+              },
+              {
+                "text": " (visible blood)"
               }
             ],
             "Cefixime 8 mg/kg once a day (at most 400 mg) for 3 days; if ill or in hospital, ceftriaxone 50 to 100 mg/kg/day IV (at most 2 g) for 3 days",
@@ -885,9 +1330,9 @@
         {
           "id": "r-amo",
           "cells": [
-            "Amoebic dysentery: trophozoites with red cells inside",
+            "Amoebic dysentery: the microscope shows trophozoites (live amoebae) with red cells inside",
             "Metronidazole 10 mg/kg/dose (at most 750 mg) three times a day: 5 days (IAP), 7 to 10 in many guides. Then a drug for the cysts",
-            "Rare in young children"
+            "Rare in young children, so do not guess"
           ]
         },
         {
@@ -910,7 +1355,7 @@
           "bold": true
         },
         {
-          "text": " They can cause ileus, drowsiness and stopped breathing. Combination syrups of an antibiotic with metronidazole have no place. The stool may stay loose for 5 to 7 days: tell the parents so on day 1."
+          "text": " They stop the bowel from moving but not the loss, which pools inside. They can cause ileus (a bowel that stops working), drowsiness and stopped breathing. Combination syrups of an antibiotic with metronidazole have no place. The stool may stay loose for 5 to 7 days: tell the parents so on day 1."
         }
       ]
     },
@@ -947,7 +1392,23 @@
       "id": "h-age-after",
       "level": 1,
       "text": "Send home safely, and prevent the next one",
-      "minutes": 4
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-age-gohome",
+      "content": [
+        {
+          "text": "A child can go home when the signs of dehydration have gone, he drinks and keeps most of it down, he has passed urine, and the parent can mix ORS and reach you again. Keep him if he is under 3 months and sick, severely malnourished, still losing more than he drinks, or if the diagnosis is in doubt. Then tell the family to "
+        },
+        {
+          "text": "come back at once",
+          "bold": true
+        },
+        {
+          "text": " for any of these."
+        }
+      ]
     },
     {
       "type": "list",
@@ -964,7 +1425,7 @@
         },
         {
           "id": "i-c",
-          "text": "Drowsiness, a fit, or fast breathing"
+          "text": "Drowsiness, a fit (seizure), or fast breathing"
         },
         {
           "id": "i-d",
@@ -972,7 +1433,7 @@
         },
         {
           "id": "i-e",
-          "text": "Fever that starts or stays; no better in 3 days"
+          "text": "Fever that starts or stays, or no improvement in 3 days"
         }
       ]
     },
@@ -992,7 +1453,7 @@
           "bold": true
         },
         {
-          "text": " of clean water, stirred, used within 24 hours. Small packets need 200 mL: read the packet. No packet? 6 level teaspoons of sugar and half a level teaspoon of salt in 1 litre. Too little water gives high sodium, and too much does not work."
+          "text": " of clean water, stirred, used within 24 hours. Small packets need 200 mL: read the packet. Use the whole packet, and measure the water with a bottle whose size you know. No packet? Use 6 level teaspoons of sugar and half a level teaspoon of salt in 1 litre. It should taste no saltier than tears. Too little water gives high sodium, and too much does not work."
         }
       ]
     },
@@ -1001,14 +1462,14 @@
       "id": "b-age-prevent",
       "content": [
         {
-          "text": "Prevention has a short list with strong effect: "
+          "text": "Diarrhoea spreads from hands, water and flies to the mouth, so prevention has a short list with strong effect: "
         },
         {
           "text": "only breast milk for 6 months, rotavirus vaccine, measles vaccine, hand washing with soap before food and after the toilet, safe stored water, and a toilet",
           "bold": true
         },
         {
-          "text": "."
+          "text": ". Check the vaccine card at this visit."
         }
       ]
     },
@@ -1055,11 +1516,11 @@
         },
         {
           "id": "p-d",
-          "text": "No antibiotic for watery stools. Treat visible blood as Shigella."
+          "text": "No antibiotic for watery stools. Treat visible blood as Shigella, once you have ruled out intussusception."
         },
         {
           "id": "p-e",
-          "text": "High sodium: correct over 48 hours. Never plan C in severe malnutrition."
+          "text": "High sodium: correct over 48 hours. Never use plan C in severe malnutrition."
         }
       ]
     }
@@ -1489,6 +1950,20 @@
       "front": "Two vaccines that lower deaths from diarrhoea?",
       "back": "Rotavirus and measles.",
       "sourceBlockId": "b-age-prevent",
+      "kind": "manual"
+    },
+    {
+      "id": "c-age-14",
+      "front": "Where does the bone needle go in the shin?",
+      "back": "Flat inner face of the tibia, 1 cm below the tuberosity in a small child, 2 cm in an older one.",
+      "sourceBlockId": "b-age-iosteps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-age-15",
+      "front": "How long a stomach tube, and how do you prove its place?",
+      "back": "Nose to earlobe to midway between breastbone and navel. Fluid drawn back with pH 5 or below.",
+      "sourceBlockId": "b-age-tubesteps",
       "kind": "manual"
     }
   ]

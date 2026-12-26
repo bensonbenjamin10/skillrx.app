@@ -1,9 +1,9 @@
 # Media plan: Acute diarrhoea and dehydration: ORS, zinc and the drip
 
-- `h-age-assess`: none. Signs, plans and rates are tables; no picture needed.
-- `h-age-fluid`: none. Signs, plans and rates are tables; no picture needed.
-- `h-age-more`: none. Signs, plans and rates are tables; no picture needed.
-- `h-age-after`: none. Signs, plans and rates are tables; no picture needed.
+- `h-age-assess`: none. Skin pinch drawing wanted, below.
+- `h-age-fluid` (with `h-age-tube`, `h-age-planc`, `h-age-io`, `h-age-na`): `b-age-sglt-img` after `b-age-ors`. Bone needle drawing wanted, below.
+- `h-age-more` (with `h-age-abx`): none. Doses are tables.
+- `h-age-after`: none. Advice in lists.
 
 ## Coverage map
 
@@ -38,3 +38,24 @@ Added 26 Dec 2026 (this replaces "none" in the section lines above).
 | Library id | S3 file | Title | Credit | sha256 | Where and why |
 |---|---|---|---|---|---|
 | paed-ors-sglt-mechanism | https://pmc-oa-opendata.s3.amazonaws.com/PMC13047308.1/JPEN-50-339-g001.jpg | Sodium and glucose absorbed together from oral rehydration solution (Figure 1) | Diagram: JPEN J Parenter Enteral Nutr 2026;50(3):339-351, CC BY 4.0, via PMC | e745e20b41ff964163de6c9d893da37ef19e11b965c52bd78e8bb184648bb945 | after `b-age-ors`: The mechanism that explains the ORS recipe |
+
+## Drawings wanted
+
+- After `b-age-pinch`: a hand lifting a fold of belly skin beside the navel, in line with the body, held with the thumb and side of the first finger; second frame, the fold standing for 2 seconds.
+- After `b-age-iosteps`: a child's shin with kneecap, tibial tuberosity, growth plate, flat inner face, and the needle at a right angle 1 cm below the tuberosity (2 cm in an older child).
+
+## Deepened 26 Dec 2026
+
+- `h-age-assess`: introduction, what each loss does, how to ask and look, how to do the skin pinch.
+- `h-age-fluid`: why ORS works, plan B for a 9 kg child, stomach tube step by step, why Ringer lactate, plan C for a 12 kg child, bone needle step by step, a fit in a dry child. `b-age-sodium` is now shown to every segment, since it holds safety points.
+- `h-age-more`: why zinc, why feed, why most need no antibiotic, intussusception as the mimic of dysentery.
+- `h-age-after`: who can go home and who stays.
+
+New facts and sources:
+- Skin pinch with thumb and first finger, one second, mother's view of the eyes, watch the child drink: IMNCI module (OpenLearn 5.2); belly skin without twisting: MSF Clinical guidelines, dehydration.
+- Tube of 6 to 8 French, puffy eyelids mean stop ORS, swollen belly means slower then IV, 100 to 200 mL of water under 6 months if not breastfed: WHO treatment of diarrhoea unit 5 (rehydrate.org) and IAP STG 2022.
+- Tube length nose, earlobe, midway xiphisternum to navel; pH 5 or below; air test not proof; stop signs: RCH Melbourne nasogastric tube guideline.
+- Bone needle 1 cm (small child) or 2 cm (older) below the tuberosity, 18 gauge, at least 1.5 cm, marrow may not draw back, not in a broken leg or infected skin: RCH Melbourne intraosseous page. Flush 5 to 10 mL, 24 hour limits: MSF cholera guideline, appendix 6. Two tries at a vein: Resuscitation Council UK (5 minutes or two attempts).
+- 10% dextrose 2 mL/kg for low glucose: DOSES.md, and the dysentery note.
+- New numbers (675, 170, 360, 840 mL) are 75 x 9, a quarter of it, and 30 and 70 x 12.
+- UNCHECKED (not care): none.

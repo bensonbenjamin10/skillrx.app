@@ -1,9 +1,9 @@
 # Media plan: Fluids and electrolytes: what to hang, how fast, and how to correct the salts
 
-- `h-fl-body`: none. Rates and doses are tables. ECG tracings of high potassium already exist in medicine notes; add one later if learners ask.
-- `h-fl-na`: none. Rates and doses are tables. ECG tracings of high potassium already exist in medicine notes; add one later if learners ask.
-- `h-fl-k`: none. Rates and doses are tables. ECG tracings of high potassium already exist in medicine notes; add one later if learners ask.
-- `h-fl-acid`: none. Rates and doses are tables. ECG tracings of high potassium already exist in medicine notes; add one later if learners ask.
+- `h-fl-body` (with `h-fl-order`): none. Rates are tables; one drawing wanted, below.
+- `h-fl-na` (with `h-fl-hyper`): none. One drawing wanted, below.
+- `h-fl-k` (with `h-fl-khigh`, `h-fl-ca`): `b-fl-uwave-img` after `b-fl-klow`; `b-fl-peakt-img` after `b-fl-ecg`.
+- `h-fl-acid`: none. Steps and a worked example in text.
 
 ## Coverage map
 
@@ -37,3 +37,30 @@ Added 26 Dec 2026 (this replaces "none" in the section lines above).
 |---|---|---|---|---|---|
 | paed-hypokalaemia-u-wave | in library | Hypokalaemia ECG with flattened T waves and prominent U waves (Figure 1) | ECG: Clin Case Rep 2026;14(3):e72272, CC BY 4.0, via PMC | e275c34a664a615b1de375717062a917015dc53e21470889302b44fc70d84e8d | after `b-fl-klow`: U wave and flat T, the ECG change that moves treatment to IV potassium |
 | paed-hyperkalaemia-peaked-t | in library | Hyperkalaemia ECG with bradycardia and peaked T waves (Figure 1) | ECG: Cureus 2026;18(9):e116978, CC BY 4.0, via PMC | 172f065e0cda93a925462eafbc70645e1bf6ba1ef166e9b500be4648bad92172 | after `b-fl-ecg`: The first ECG sign of high potassium |
+
+## Drawings wanted
+
+- After `b-fl-ordersteps`: a burette with a microdrip set, labelled bottle, clamp, burette chamber, drip chamber (60 drops to the mL), roller clamp, cannula.
+- After `b-fl-nawhy`: one brain cell in three states: water in (sodium falls fast), adapted, water out (corrected too fast), showing which way the water moves.
+
+## Deepened 26 Dec 2026
+
+- `h-fl-body`: introduction, the three jobs of a fluid, why the rule works, one order from weight to drip rate, what to watch.
+- `h-fl-na`: why the brain swells and adapts, 3% saline explained, flood of urine, high sodium as steps with a worked rate.
+- `h-fl-k`: why potassium matters, how to make up a correction, the three steps of high potassium with times, signs of low calcium. The low potassium question now follows the low potassium text.
+- `h-fl-acid`: what a gas asks, one worked gas, respiratory causes.
+- `b-fl-hyper` changed from a table to numbered steps; ids kept. `b-fl-ca` is now shown to every segment, since it holds safety points.
+
+New facts and sources:
+- Electrolytes and glucose at the start and at least every 24 hours, daily weight, input and output: NICE NG29 (1.2.3 to 1.2.5).
+- Turn the bag at least ten times, never add to a hung bag, hourly look at the site, no glucose in the first correction: Perth Children's Hospital potassium chloride monograph.
+- 3% saline 1 mL/kg raises sodium by about 1 mmol/L; a peripheral vein may be used in urgency: Perth hypertonic saline monograph.
+- Microdrip 60 and standard 20 drops to the mL, drops a minute equal mL an hour: MSF Clinical guidelines, appendix 1.
+- High sodium: repeat 1 to 2 hours after the start, then 4 to 6 hourly; 7% deficit over 48 hours; slow or stop if the fall passes 0.5 mmol/L an hour; stool losses mL for mL: RCH Melbourne hypernatraemia page.
+- Onset and duration of calcium, insulin and salbutamol: RCH Melbourne hyperkalaemia page and PMC11363364.
+- Calcium: call a senior if the child takes digoxin, no scalp or foot vein, burns if it leaks: Perth calcium monograph. Chvostek and Trousseau signs: PMC11363364.
+- 15% potassium chloride holds 2 mmol/mL: arithmetic (150 mg/mL, 74.5 mg a mmol). The text says to read the ampoule.
+- New numbers (1,100, 770, 32, 1,350, 56, 700, 350, 150 mL; gas 7.22, 34, 136) are the worked examples. 2.7 is in the ECG caption added earlier.
+- Length is about 3,700 words, above the target: the note covers chapters 73 to 76.
+- Conflict to know: Perth and RCH keep IV potassium in critical care at 0.4 mmol/kg an hour, Perth allows up to 1 (at most 20 mmol an hour) in life-threatening depletion. The note's 0.5 is unchanged.
+- UNCHECKED (not care): none new beyond standard physiology.

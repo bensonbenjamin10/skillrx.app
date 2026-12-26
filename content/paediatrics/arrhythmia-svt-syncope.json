@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 28
+        "minutes": 38
       },
       {
         "segment": "practice",
-        "minutes": 23
+        "minutes": 32
       },
       {
         "segment": "pg",
-        "minutes": 27
+        "minutes": 37
       },
       {
         "segment": "mbbs",
-        "minutes": 20
+        "minutes": 29
       }
     ],
     "aliases": [
@@ -68,11 +68,59 @@
   ],
   "blocks": [
     {
+      "type": "text",
+      "id": "b-arr-intro",
+      "content": [
+        {
+          "text": "Most fast pulses in children are fever, and most faints are harmless. A few are not, and one ECG usually finds them. You will meet these children as a baby who will not feed with a pulse too fast to count, a teenager with a racing chest, or a schoolgirl who dropped at assembly. After reading you should be able to read the strip, stop an attack safely, and pick out the faint that comes from the heart."
+        }
+      ]
+    },
+    {
       "type": "heading",
       "id": "h-arr-read",
       "level": 1,
       "text": "Read the strip in five questions",
-      "minutes": 6
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-arr-wiring",
+      "content": [
+        {
+          "text": "The beat starts in the "
+        },
+        {
+          "text": "sinus node",
+          "bold": true
+        },
+        {
+          "text": " at the top of the right atrium, spreads through the atria (the P wave), waits in the "
+        },
+        {
+          "text": "atrioventricular (AV) node",
+          "bold": true
+        },
+        {
+          "text": " (the PR interval), then runs down fast wires to both ventricles together (the "
+        },
+        {
+          "text": "QRS complex",
+          "bold": true
+        },
+        {
+          "text": ", narrow because it is quick). The T wave is the ventricles recharging. The sinus node listens to the body: its rate rises and falls with sleep, crying and fever. A rhythm that does not listen, and stays at one speed, is coming from somewhere else."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-arr-paper",
+      "content": [
+        {
+          "text": "At the usual paper speed of 25 mm a second, one small square is 0.04 s and one large square is 0.2 s. For a regular rhythm, divide 300 by the number of large squares between two QRS complexes. A gap of one square means 300 a minute, and two mean 150. Monitors miscount very fast rhythms, so print a strip and count. Then ask five questions, in this order."
+        }
+      ]
     },
     {
       "type": "list",
@@ -83,11 +131,11 @@
           "id": "i-a",
           "text": [
             {
-              "text": "Is he in shock?",
+              "text": "Is the child in shock?",
               "bold": true
             },
             {
-              "text": " Pulse, refill, alertness, BP. This decides the speed of treatment."
+              "text": " Feel the pulse, time the refill, check alertness and BP. This decides how fast you must act."
             }
           ]
         },
@@ -95,11 +143,11 @@
           "id": "i-b",
           "text": [
             {
-              "text": "Too fast or too slow",
+              "text": "Is it too fast or too slow",
               "bold": true
             },
             {
-              "text": " for age and state? Fever adds about 10 beats a minute for each degree."
+              "text": " for the age and state? Fever adds about 10 beats a minute for each degree."
             }
           ]
         },
@@ -124,11 +172,36 @@
         },
         {
           "id": "i-d",
-          "text": "Regular or not?"
+          "text": [
+            {
+              "text": "Is it regular?",
+              "bold": true
+            },
+            {
+              "text": " Mark three beats on the edge of a sheet of paper and slide it along the strip."
+            }
+          ]
         },
         {
           "id": "i-e",
-          "text": "Where are the P waves: before each QRS, after it, or lost?"
+          "text": [
+            {
+              "text": "Where are the P waves:",
+              "bold": true
+            },
+            {
+              "text": " before each QRS, just after it, or nowhere to be seen?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-arr-normalwhy",
+      "content": [
+        {
+          "text": "Some findings look alarming and are normal in a well child:"
         }
       ]
     },
@@ -141,17 +214,17 @@
           "id": "i-a",
           "text": [
             {
-              "text": "Sinus arrhythmia",
+              "text": "Sinus arrhythmia:",
               "bold": true
             },
             {
-              "text": ": faster on breathing in, slower on breathing out."
+              "text": " the pulse is faster on breathing in and slower on breathing out."
             }
           ]
         },
         {
           "id": "i-b",
-          "text": "Slow pulse of 40 to 50 in a fit sleeping teenager."
+          "text": "A slow pulse of 40 to 50 in a fit sleeping teenager."
         },
         {
           "id": "i-c",
@@ -170,14 +243,14 @@
         },
         {
           "id": "i-d",
-          "text": "Inverted T in V1 to V3, and a tall right-sided R in infancy."
+          "text": "Inverted T waves in leads V1 to V3, and a tall R wave in V1 in infancy. The right ventricle did much of the work before birth and is still thick."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-arr-sinus",
-      "caption": "Fast and narrow: sinus tachycardia or SVT?",
+      "caption": "Fast and narrow: sinus tachycardia or supraventricular tachycardia (SVT)?",
       "rowHeaders": true,
       "columns": [
         "Point",
@@ -212,11 +285,14 @@
           "id": "r-start",
           "cells": [
             "Start and stop",
-            "Gradual, with fever, pain, loss of fluid",
+            "Gradual, with fever, pain or loss of fluid",
             [
               {
                 "text": "Sudden",
                 "bold": true
+              },
+              {
+                "text": ", like a switch"
               }
             ]
           ]
@@ -225,10 +301,13 @@
           "id": "r-vary",
           "cells": [
             "Beat to beat",
-            "Changes with crying and fluids",
+            "The rate changes with crying and with fluids",
             [
               {
-                "text": "Fixed",
+                "text": "The rate stays "
+              },
+              {
+                "text": "fixed",
                 "bold": true
               }
             ]
@@ -238,16 +317,16 @@
           "id": "r-p",
           "cells": [
             "P waves",
-            "Upright in II, before each QRS",
+            "Upright in lead II, before each QRS",
             "Absent, or just after the QRS"
           ]
         },
         {
           "id": "r-rx",
           "cells": [
-            "Treat",
-            "The cause",
-            "The rhythm"
+            "What to treat",
+            "Treat the cause, not the pulse",
+            "Break the rhythm itself"
           ]
         }
       ]
@@ -273,6 +352,26 @@
       }
     },
     {
+      "type": "text",
+      "id": "b-arr-loop",
+      "content": [
+        {
+          "text": "Why is SVT so regular?",
+          "bold": true
+        },
+        {
+          "text": " In about nine of ten children it is a loop. The beat goes down one path and comes back up another, and each lap fires the ventricles once. The second path may be a strand of muscle left between atrium and ventricle (an "
+        },
+        {
+          "text": "extra pathway",
+          "bold": true
+        },
+        {
+          "text": ") or a slow lane inside the AV node itself. Nearly every loop uses the AV node, so blocking the node for a second or two breaks it. The few rhythms that come from an irritable spot do not stop this way. After the table, find the short PR and slurred start on the baby's ECG."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-arr-kinds",
       "caption": "Which SVT?",
@@ -292,20 +391,20 @@
                 "bold": true
               },
               {
-                "text": " (AVRT)"
+                "text": " (AVRT, atrioventricular re-entry tachycardia)"
               }
             ],
-            "Infants; commonest",
+            "Infants above all. The commonest kind",
             [
               {
-                "text": "P just after QRS. Between attacks, "
+                "text": "P just after the QRS. Between attacks some show the "
               },
               {
-                "text": "WPW",
+                "text": "Wolff-Parkinson-White (WPW)",
                 "bold": true
               },
               {
-                "text": ": short PR, slurred start, wide QRS"
+                "text": " pattern: short PR, slurred start and wide QRS, because the pathway wakes part of the ventricle early"
               }
             ]
           ]
@@ -319,11 +418,11 @@
                 "bold": true
               },
               {
-                "text": " (AVNRT)"
+                "text": " (AVNRT, AV nodal re-entry tachycardia)"
               }
             ],
-            "School age, teenagers",
-            "P hidden in the end of the QRS"
+            "Children of school age and teenagers",
+            "The P wave is hidden in the end of the QRS"
           ]
         },
         {
@@ -336,21 +435,21 @@
               }
             ],
             "Fetus, newborn; after heart surgery",
-            "Saw-tooth, often 2 to 1. Adenosine unmasks it; a synchronised shock ends it"
+            "Saw-tooth line, often two atrial waves to each QRS. Adenosine unmasks it but does not cure it; a synchronised shock ends it"
           ]
         },
         {
           "id": "r-eat",
           "cells": [
-            "Ectopic atrial or PJRT",
-            "Any",
+            "Ectopic atrial tachycardia (an irritable spot), or PJRT (permanent junctional reciprocating tachycardia, a slow loop)",
+            "Any age, often with a tired heart",
             [
               {
                 "text": "Never stops",
                 "bold": true
               },
               {
-                "text": ", rate may be only 160 to 200, long gap before an odd P. Weakens the heart"
+                "text": ". The rate may be only 160 to 200, with a long gap before an odd P. Weeks of it weaken the heart"
               }
             ]
           ]
@@ -358,9 +457,9 @@
         {
           "id": "r-jet",
           "cells": [
-            "Junctional (JET)",
-            "First days after heart surgery",
-            "Cool him, treat electrolytes, amiodarone"
+            "Junctional ectopic tachycardia (JET)",
+            "The first days after heart surgery",
+            "Cool the child, correct the electrolytes, give amiodarone. This is for the cardiac unit"
           ]
         }
       ],
@@ -399,7 +498,16 @@
       "id": "h-arr-svt",
       "level": 1,
       "text": "Stop the attack, then stop the next one",
-      "minutes": 8
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-arr-why",
+      "content": [
+        {
+          "text": "A short attack does an older child no harm. In a baby nobody notices, and after a day of 270 beats a minute the heart has no time to fill, the liver swells and shock follows. So the first question is never the name of the rhythm but the state of the child. Do not give a large fluid bolus: this heart is failing, not empty."
+        }
+      ]
     },
     {
       "type": "algorithm",
@@ -469,6 +577,15 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-arr-vagalwhy",
+      "content": [
+        {
+          "text": "The vagus nerve slows the AV node. Cold on the face or a hard strain fires it, as in a diving seal. Try it once, with the ECG running and adenosine being drawn up. Tell the parents first what you are about to do. If the child is in shock, skip it."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-arr-vagal",
       "caption": "Vagal moves by age",
@@ -492,18 +609,21 @@
                 "text": " Works in most"
               }
             ],
-            "Block the nose or mouth"
+            "Block the nose or mouth, or put ice straight on the skin"
           ]
         },
         {
           "id": "r-tod",
           "cells": [
             "Toddler",
-            "Massage one carotid",
+            "Ice cold cloth or bag on the face first. The Indian Academy of Pediatrics (IAP) also allows massage of one carotid artery",
             [
               {
                 "text": "Press on the eyes",
                 "bold": true
+              },
+              {
+                "text": ", which can damage them"
               }
             ]
           ]
@@ -513,8 +633,21 @@
           "cells": [
             "School age",
             "Blow hard into a 10 mL syringe for 10 to 15 seconds, then lie flat with legs raised",
-            "Let air escape"
+            "Let air escape: the child must be seen to strain"
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-arr-adenwhy",
+      "content": [
+        {
+          "text": "Adenosine",
+          "bold": true
+        },
+        {
+          "text": " blocks the AV node for a few seconds. Red cells destroy it in the blood, so it works only if it reaches the heart almost at once. Most failures are failures of the vein or the flush."
         }
       ]
     },
@@ -534,7 +667,7 @@
               "bold": true
             },
             {
-              "text": ", a three-way tap, and "
+              "text": ", a three-way tap with the drug on one port and saline on the other, and "
             },
             {
               "text": "5 mL saline pushed at once",
@@ -551,11 +684,70 @@
         },
         {
           "id": "i-c",
-          "text": "It can start wheeze in asthma. Have a defibrillator in the room."
+          "text": "It can start wheeze in asthma, and rarely atrial fibrillation. Have a defibrillator in the room."
         },
         {
           "id": "i-d",
           "text": "If 0.2 mg/kg fails, IAP allows 0.3 mg/kg, still at most 12 mg."
+        },
+        {
+          "id": "i-vol",
+          "text": "The volumes are tiny. The usual vial holds 3 mg in 1 mL, so a 5 kg baby needs 0.5 mg, which is 0.17 mL. Use a 1 mL syringe, and let a second person check it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-arr-shock",
+      "content": [
+        {
+          "text": "The synchronised shock.",
+          "bold": true
+        },
+        {
+          "text": " A shock that lands on the T wave, while the ventricles recharge, can cause ventricular fibrillation. In synchronised mode the machine waits for the next R wave."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-arr-shocksteps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-1",
+          "text": "Call the anaesthetist or your senior. Give oxygen, have a bag and mask ready, and sedate a child who is awake, if this causes no delay."
+        },
+        {
+          "id": "i-2",
+          "text": "Pads on the chest, not touching each other: below the right collar bone and in the left armpit, or front and back in a baby."
+        },
+        {
+          "id": "i-3",
+          "text": "Press SYNC. Check that a marker sits on every R wave."
+        },
+        {
+          "id": "i-4",
+          "text": "Set the energy: 0.5 to 1 J/kg. For a 5 kg baby that is 2.5 to 5 J."
+        },
+        {
+          "id": "i-5",
+          "text": [
+            {
+              "text": "Move the oxygen away, call \"stand clear\", look, then press and "
+            },
+            {
+              "text": "hold",
+              "bold": true
+            },
+            {
+              "text": " the button until it fires."
+            }
+          ]
+        },
+        {
+          "id": "i-6",
+          "text": "No change: press SYNC again, because many machines switch it off after each shock, and give 2 J/kg. If the pulse is lost, start compressions and treat as cardiac arrest."
         }
       ]
     },
@@ -585,6 +777,19 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-arr-after",
+      "content": [
+        {
+          "text": "After the rhythm breaks,",
+          "bold": true
+        },
+        {
+          "text": " repeat the 12-lead ECG, now looking for WPW, and check potassium, calcium and magnesium. Watch for a return, which is common in the first hours. Admit a first attack, a baby under 3 months, a child with heart failure and any child who needed a shock. Others can go home after at least 90 minutes of normal rhythm, with follow-up booked."
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-arr-prev",
       "caption": "Preventing attacks",
@@ -605,7 +810,7 @@
               }
             ],
             "1 mg/kg a dose every 8 hours (IAP), at most 40 mg a dose. The American label stops at 60 mg a day",
-            "Feed often: it can drop the sugar. Not in asthma. Usually stopped after 6 to 12 months"
+            "Give it with feeds, since it can drop the blood sugar. If the child is not feeding, miss the dose and call. Not in asthma. Usually stopped after 6 to 12 months"
           ]
         },
         {
@@ -628,7 +833,7 @@
           "id": "r-no",
           "cells": [
             "Digoxin, verapamil",
-            "-",
+            "No dose here: for the cardiologist",
             [
               {
                 "text": "Not in WPW",
@@ -647,6 +852,9 @@
               {
                 "text": "Catheter ablation",
                 "bold": true
+              },
+              {
+                "text": " (a wire through a vein burns or freezes the pathway)"
               }
             ],
             "Best from about 15 kg, or 5 years",
@@ -656,7 +864,7 @@
         {
           "id": "r-none",
           "cells": [
-            "Nothing",
+            "No medicine",
             "Rare, short attacks in a well child",
             "Teach the vagal move"
           ]
@@ -673,14 +881,18 @@
       "id": "b-arr-out",
       "content": [
         {
-          "text": "When SVT starts in the first year it settles by itself in most. After that only about "
+          "text": "Tell the parents:",
+          "bold": true
+        },
+        {
+          "text": " \"This is a wiring fault, not a heart attack.\" Show them how to feel or listen for the heartbeat. A baby who refuses feeds, is pale or breathes fast must be brought at once. When SVT starts in the first year it settles by itself in most. After that only about "
         },
         {
           "text": "1 in 3",
           "bold": true
         },
         {
-          "text": " outgrow it. One in five has a heart defect, such as Ebstein anomaly, so every child gets an echo."
+          "text": " outgrow it. One in five has a heart defect, such as Ebstein anomaly (a low, leaking tricuspid valve), so every child gets an echo."
         }
       ]
     },
@@ -699,7 +911,23 @@
       "id": "h-arr-danger",
       "level": 1,
       "text": "Wide, slow, and long QT",
-      "minutes": 6
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-arr-widewhy",
+      "content": [
+        {
+          "text": "A wide QRS means that the ventricles are being woken cell by cell instead of by the fast wires. The rhythm usually starts in the ventricle, pumps badly and can turn into fibrillation. A few are SVT with a faulty wire, but you cannot be sure at the bedside. Treat a wide fast rhythm as "
+        },
+        {
+          "text": "ventricular tachycardia (VT)",
+          "bold": true
+        },
+        {
+          "text": " and you will seldom harm anyone. Send potassium, calcium and magnesium, and ask about drugs and poisons."
+        }
+      ]
     },
     {
       "type": "table",
@@ -719,16 +947,22 @@
               {
                 "text": "Ventricular tachycardia",
                 "bold": true
+              },
+              {
+                "text": " (VT)"
               }
             ],
-            "Myocarditis, high potassium, surgery, long QT, tricyclic poisoning",
+            "Myocarditis (inflamed heart muscle), high potassium, heart surgery, long QT, poisoning with a tricyclic antidepressant",
             [
               {
-                "text": "Shock state: synchronised 0.5 to 1, then 2 J/kg. Stable: cardiology, "
+                "text": "In shock: synchronised 0.5 to 1, then 2 J/kg. Stable: cardiology, "
               },
               {
                 "text": "amiodarone 5 mg/kg over 20 to 60 minutes, at most 300 mg",
                 "bold": true
+              },
+              {
+                "text": ", watching the BP"
               }
             ]
           ]
@@ -738,11 +972,11 @@
           "cells": [
             [
               {
-                "text": "Torsades",
+                "text": "Torsades de pointes",
                 "bold": true
               },
               {
-                "text": ": QRS twists round the line"
+                "text": ": the QRS twists round the line"
               }
             ],
             "Long QT, low potassium or magnesium, drugs",
@@ -767,23 +1001,42 @@
         {
           "id": "r-k",
           "cells": [
-            "Wide, slow, sine wave",
+            "Wide and slow, like a sine wave",
             [
               {
                 "text": "High potassium",
                 "bold": true
+              },
+              {
+                "text": ", as in kidney failure"
               }
             ],
-            "Calcium gluconate, then bring potassium down"
+            "Calcium gluconate to steady the heart, then bring the potassium down"
           ]
         },
         {
           "id": "r-aber",
           "cells": [
             "SVT with a wide QRS",
-            "Known bundle branch block",
+            "A bundle branch block already known from an old ECG",
             "If stable, regular and all beats alike, adenosine may be tried with a cardiologist (AHA 2025). If unsure, treat as ventricular"
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-arr-genewhy",
+      "content": [
+        {
+          "text": "Some hearts are normal in shape and faulty in their electricity. In "
+        },
+        {
+          "text": "long QT syndrome",
+          "bold": true
+        },
+        {
+          "text": " the ventricles recharge too slowly. A burst of adrenaline, or a drug that slows recharging further, lets a stray beat fall in that weak period, and torsades begins. It often stops by itself, so the child faints, jerks and wakes, and is called epileptic. The tracing after the table shows both steps in one child."
         }
       ]
     },
@@ -811,7 +1064,7 @@
             "Swimming, fright, alarm clock, sleep",
             [
               {
-                "text": "QTc "
+                "text": "QTc (the QT corrected for heart rate) "
               },
               {
                 "text": "480 ms or more",
@@ -835,15 +1088,15 @@
         {
           "id": "r-cpvt",
           "cells": [
-            "CPVT",
-            "Exercise, strong emotion",
+            "CPVT (catecholaminergic polymorphic VT)",
+            "Exercise or strong emotion, through adrenaline",
             [
               {
                 "text": "Normal at rest",
                 "bold": true
               },
               {
-                "text": "; two-way ectopics on treadmill"
+                "text": "; on a treadmill, extra beats that point in alternating directions"
               }
             ],
             "Beta-blocker, no competitive sport"
@@ -852,17 +1105,17 @@
         {
           "id": "r-brug",
           "cells": [
-            "Brugada",
+            "Brugada syndrome",
             [
               {
                 "text": "Fever",
                 "bold": true
               },
               {
-                "text": ", sleep"
+                "text": ", or during sleep"
               }
             ],
-            "Coved ST in V1 to V2",
+            "ST segment raised and curved like a cove in V1 to V2",
             "Treat fever at once"
           ]
         },
@@ -870,9 +1123,9 @@
           "id": "r-wpw",
           "cells": [
             "WPW",
-            "Any",
+            "Any time, if atrial fibrillation runs down the pathway",
             "Short PR, slurred start",
-            "Risk test, ablation"
+            "A test of how fast the pathway conducts, then ablation"
           ]
         }
       ]
@@ -910,6 +1163,9 @@
         {
           "id": "i-one",
           "text": [
+            {
+              "text": "Three common types (LQT1 to LQT3) have their own triggers. "
+            },
             {
               "text": "LQT1:",
               "bold": true
@@ -960,15 +1216,31 @@
       "id": "b-arr-qt",
       "content": [
         {
-          "text": "QTc = QT in seconds / square root of the RR interval in seconds.",
+          "text": "QTc = QT in seconds / square root of the RR interval (one QRS to the next) in seconds.",
           "bold": true
         },
         {
-          "text": " Measure it yourself in II or V5, as machines err. Up to 440 ms is normal, 460 in teenage girls. Common QT drugs: "
+          "text": " Measure it yourself in lead II or V5, as machines err. Draw a line down the steepest part of the end of the T wave: the QT ends where that line meets the baseline. Leave out a small U wave. The formula reads too high when the pulse is fast, so repeat it when the child is calm. Up to 440 ms is normal, 460 in teenage girls. Common QT drugs: "
         },
         {
           "text": "ondansetron, azithromycin, ciprofloxacin, chloroquine, fluconazole, domperidone.",
           "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-arr-slowwhy",
+      "content": [
+        {
+          "text": "A child's output depends on heart rate, so a slow heart soon means a poor flow. Two very different things cause it: a heart starved of oxygen, which needs breaths, and a break in the wiring, called "
+        },
+        {
+          "text": "heart block",
+          "bold": true
+        },
+        {
+          "text": ", which may need a pacemaker. The strips after the list show three grades of block."
         }
       ]
     },
@@ -981,7 +1253,7 @@
           "id": "i-brady",
           "text": [
             {
-              "text": "Slow and in poor state is lack of oxygen until proved otherwise.",
+              "text": "A slow pulse with poor circulation is lack of oxygen until proved otherwise.",
               "bold": true
             },
             {
@@ -991,24 +1263,39 @@
         },
         {
           "id": "i-first",
-          "text": "First degree, a long PR alone: rheumatic fever, digoxin. Watch. Second degree: PR lengthens until a beat drops (Mobitz I, often harmless in sleep), or beats drop without warning (Mobitz II, refer)."
+          "text": [
+            {
+              "text": "First degree:",
+              "bold": true
+            },
+            {
+              "text": " every beat gets through late, so the PR is long. Think of rheumatic fever and digoxin, and watch. "
+            },
+            {
+              "text": "Second degree:",
+              "bold": true
+            },
+            {
+              "text": " the PR lengthens until a beat drops (Mobitz I, often harmless in sleep), or beats drop without warning (Mobitz II, refer)."
+            }
+          ]
         },
         {
           "id": "i-third",
           "text": [
             {
-              "text": "Complete block",
+              "text": "Complete block:",
               "bold": true
             },
             {
-              "text": ": P waves and QRS march separately. In a newborn, test the "
+              "text": " nothing gets through. P waves and QRS complexes march separately. In a newborn, test the "
             },
             {
               "text": "mother for anti-Ro and anti-La",
               "bold": true
             },
             {
-              "text": ", even if she is well. Later causes: surgery, myocarditis, diphtheria."
+              "text": " (antibodies seen in lupus and Sjogren syndrome, which cross the placenta and scar the wiring), even if she is well. Later causes: surgery, myocarditis, diphtheria."
             }
           ]
         },
@@ -1064,7 +1351,7 @@
       "id": "h-arr-faint",
       "level": 1,
       "text": "The child who fainted",
-      "minutes": 8
+      "minutes": 10
     },
     {
       "type": "text",
@@ -1075,7 +1362,27 @@
           "bold": true
         },
         {
-          "text": " About 1 child in 6 faints at some time, more often girls and teenagers. Most are harmless. The work is to find the few that are not, and it takes a history, an examination, a standing BP and an ECG."
+          "text": " About 1 child in 6 faints at some time, more often girls and teenagers. In the common kind, blood pools in the legs, the heart squeezes hard on a small volume, and a false reflex then slows the heart and opens the vessels. The brain goes dark, the child falls, and lying flat cures it. In a faint from the heart the output stops at once, so there is no warning. The work is to tell the two apart, and it takes a history, an examination, a standing BP and an ECG."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-arr-ask",
+      "content": [
+        {
+          "text": "Take the story from someone who saw it.",
+          "bold": true
+        },
+        {
+          "text": " What was she doing? Did she feel it coming? Slide or crash? What colour? How long before she knew where she was? Any deaths in the family? Then feel the femoral pulses, listen lying and standing, and do the "
+        },
+        {
+          "text": "standing test",
+          "bold": true
+        },
+        {
+          "text": ": pulse and BP after at least 10 minutes lying down, then within 3 minutes of standing and again at 10 minutes, with someone beside her to catch her."
         }
       ]
     },
@@ -1097,6 +1404,9 @@
               {
                 "text": "Vasovagal",
                 "bold": true
+              },
+              {
+                "text": " (the common faint)"
               }
             ],
             [
@@ -1108,7 +1418,7 @@
                 "bold": true
               }
             ],
-            "Explain, water, salt"
+            "Explain, and teach water, salt and lying down. No drug"
           ]
         },
         {
@@ -1126,6 +1436,9 @@
               {
                 "text": "POTS",
                 "bold": true
+              },
+              {
+                "text": " (postural orthostatic tachycardia syndrome)"
               }
             ],
             [
@@ -1146,9 +1459,9 @@
         {
           "id": "r-bhs",
           "cells": [
-            "Breath-holding",
+            "Breath-holding spell",
             "6 months to 5 years, always after a cry or knock",
-            "Check iron"
+            "Explain. Check for iron deficiency and treat it, which lessens the spells"
           ]
         },
         {
@@ -1183,6 +1496,19 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-arr-redwhy",
+      "content": [
+        {
+          "text": "Any one of these means a heart cause until a cardiologist says otherwise:",
+          "bold": true
+        },
+        {
+          "text": " no sport, no swimming, and an echo and referral now."
+        }
+      ]
+    },
+    {
       "type": "list",
       "id": "b-arr-red",
       "style": "bullet",
@@ -1208,7 +1534,7 @@
         },
         {
           "id": "i-c",
-          "text": "Murmur, heart surgery, or a past of Kawasaki disease."
+          "text": "Murmur, past heart surgery, or a past of Kawasaki disease, which can narrow the coronary arteries."
         },
         {
           "id": "i-d",
@@ -1216,7 +1542,7 @@
         },
         {
           "id": "i-e",
-          "text": "Girls past puberty: do a pregnancy test. All: glucose if drowsy, haemoglobin if pale."
+          "text": "Also for safety: a pregnancy test in girls past puberty, glucose if drowsy, haemoglobin if pale."
         }
       ]
     },
@@ -1267,7 +1593,7 @@
           "id": "r-salt",
           "cells": [
             "Salt",
-            "Salted food or ORS, unless BP is high"
+            "Salted food or oral rehydration solution (ORS), unless BP is high"
           ]
         },
         {
@@ -1312,7 +1638,7 @@
         },
         {
           "id": "s-s2",
-          "prompt": "An AED arrives. Can you use adult pads?",
+          "prompt": "An automated external defibrillator (AED) arrives. Can you use adult pads?",
           "reveal": "Yes. Switch on, follow it, and restart compressions right after the shock. Each minute lost lowers survival."
         },
         {
@@ -1330,7 +1656,7 @@
     {
       "type": "table",
       "id": "b-arr-scd",
-      "caption": "Four questions for every child, at entry to school, before sport and in the teens (AAP)",
+      "caption": "Four questions for every child, at entry to school, before sport and in the teens (American Academy of Pediatrics, AAP)",
       "rowHeaders": true,
       "columns": [
         "Ask",
@@ -1340,7 +1666,7 @@
         {
           "id": "r-q1",
           "cells": [
-            "Ever fainted, or had an unexplained fit, above all in exercise or at a loud noise?",
+            "Ever fainted, or had an unexplained fit (seizure), above all in exercise or at a loud noise?",
             "Long QT, CPVT, thick heart"
           ]
         },
@@ -1355,14 +1681,14 @@
           "id": "r-q3",
           "cells": [
             "Sudden death or unexplained death under 50 in the family, drowning included?",
-            "Inherited disease"
+            "An inherited disease of the heart muscle or rhythm"
           ]
         },
         {
           "id": "r-q4",
           "cells": [
             "A relative with cardiomyopathy, long QT, WPW, Brugada, or a pacemaker or defibrillator before 50?",
-            "Same"
+            "The child may carry the same gene"
           ]
         }
       ]
@@ -1372,14 +1698,14 @@
       "id": "b-arr-india",
       "content": [
         {
-          "text": "Look before you label: a child on anticonvulsants with a normal EEG needs an "
+          "text": "Look before you label: a child on anticonvulsants with a normal EEG (brain wave tracing) needs an "
         },
         {
           "text": "ECG with a measured QTc",
           "bold": true
         },
         {
-          "text": ". IV procainamide is hard to find in India, so a synchronised shock is the practical answer when a node blocker is unsafe. Schools and grounds need staff trained in CPR and an AED within reach. Refer SVT that returns to a centre that does "
+          "text": ". IV procainamide is hard to find in India, so a synchronised shock is the practical answer when a node blocker is unsafe. Schools and grounds need staff trained in cardiopulmonary resuscitation (CPR) and an AED within reach. Refer SVT that returns to a centre that does "
         },
         {
           "text": "ablation in children",
@@ -1857,6 +2183,13 @@
       "front": "First move when a faint is coming?",
       "back": "Lie down with legs up, or cross the legs and squeeze.",
       "sourceBlockId": "b-arr-vvsrx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arr-16",
+      "front": "Second synchronised shock: what must you press first?",
+      "back": "SYNC again. Many machines switch it off after each shock.",
+      "sourceBlockId": "b-arr-shocksteps",
       "kind": "manual"
     }
   ]

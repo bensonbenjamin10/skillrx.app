@@ -1,9 +1,9 @@
 # Media plan: The yellow newborn: when to worry, phototherapy and exchange
 
 - `h-nj-tell`: none. Skin colour teaches badly in a photograph and worse in darker skin, which is a point of the note.
-- `h-nj-check`: none. Skin colour teaches badly in a photograph and worse in darker skin, which is a point of the note.
-- `h-nj-treat`: none. Skin colour teaches badly in a photograph and worse in darker skin, which is a point of the note.
-- `h-nj-brain`: none. Skin colour teaches badly in a photograph and worse in darker skin, which is a point of the note.
+- `h-nj-check`: none. Tests and risk factors need no picture.
+- `h-nj-treat`: none for now. See Drawings wanted.
+- `h-nj-brain`: `b-nj-abemri-img` (early, T1), `b-nj-kernmri-img` (late, T2).
 
 ## Coverage map
 
@@ -46,6 +46,31 @@ Added 26 Dec 2026 (this replaces "none" in the section lines above).
 
 | Library id | S3 file | Title | Credit | sha256 | Where and why |
 |---|---|---|---|---|---|
-| paed-phototherapy-home-bangladesh | https://pmc-oa-opendata.s3.amazonaws.com/PMC10868082.1/12887_2024_4584_Fig2_HTML.jpg | Health worker monitoring phototherapy at home in Bangladesh (Figure 2) | Photograph: BMC Pediatr 2024;24(1):123, CC BY 4.0, via PMC | c22df1ae5aaa478ce8ce8fd9b148050a836dc767660b931e6cb2b01108189384 | after `b-nj-how`: Skin exposure and white cloth around the light |
 | paed-bilirubin-mri-acute | https://pmc-oa-opendata.s3.amazonaws.com/PMC10570546.1/fped-11-1192126-g002.jpg | Bright globus pallidus on T1 MRI in acute bilirubin encephalopathy (Figure 2) | MRI: Front Pediatr 2023;11:1192126, CC BY 4.0, via PMC | 468212727b69e72bbdd5fbc38296c15cc00ace509d04c8e1a0d5f7b91e01fa41 | after `b-nj-abe`: Early MRI target of bilirubin |
 | paed-kernicterus-mri-6-months | https://pmc-oa-opendata.s3.amazonaws.com/PMC12191066.1/brainsci-15-00539-g002.jpg | MRI of chronic bilirubin encephalopathy at 6 months (Figure 2) | MRI: Brain Sci 2025;15(6):539, CC BY 4.0, via PMC | aec32aaef7f9522f78a2526d8c63e5f67e0993ab3798a2639a3143b1f59c2a63 | after `b-nj-kern`: The lasting scar, and the shift from T1 to T2 |
+
+## Deepened 26 Dec 2026
+
+Added:
+- Opening: the night call about a yellow baby.
+- `h-nj-tell`: why newborns turn yellow, why indirect bilirubin harms, how to work out the rate of rise, how to examine.
+- `h-nj-check`: what each test answers, why each risk factor matters, how haemolytic disease arises.
+- `h-nj-treat`: when to repeat a level below the line, why light works, a written night order, what to tell the mother, the resident's part in an exchange.
+- `h-nj-brain`: three questions for every yellow baby, auditory neuropathy, checks before discharge.
+- One question (`q-nj-rise`), one card (`c-nj-14`).
+- `b-nj-tests`, `b-nj-how`, `b-nj-ebt` and `b-nj-ivig` are now lists: they compared nothing. Row ids kept as item ids.
+
+Removed: `b-nj-photo-img` (PMC10868082) and its import row. The health worker's face is fully recognisable and she wears an identity card; NOTE-STANDARD bars identifiable faces.
+
+New facts and sources:
+- Repeat level by distance below the light line (under 2, 2 to 3.4, 3.5 to 5.4, 5.5 to 6.9, 7 or more mg/dL); rebound level by blood, not by skin meter: AAFP summary of AAP 2022.
+- Skin meter not to be trusted under light: ICMR STW. Press the skin, white light: ICMR STW.
+- Review within 48 hours of discharge for all, 24 hours for risk groups; mother's blood sample with a referred baby; hearing test before 6 months: IAP STG 2022.
+- Exchange: samples from the first blood out, nothing by mouth for at least 4 hours after, bilirubin 2 hours after, rebound: Perth Children's (CAHS) neonatal exchange transfusion guideline. It takes about 2 hours for the exchange itself, which fits the note.
+- 9 to 12 mg/dL in 6 hours, 7 to 10 mg/dL in 6 hours: made-up examples, both 0.5 mg/dL an hour.
+
+UNCHECKED (plain teaching, no source opened): loose green stools under light; donor potassium rising with storage; citrate binding calcium; feeding every 2 to 3 hours (it follows from 8 to 12 feeds a day).
+
+Drawings wanted:
+- After `b-nj-how`: a bare newborn with eye shield and small nappy under a lamp, a second light below, white cloth at the sides, a light meter at the skin, and the lamp distance marked.
+- After `b-nj-nice`: bilirubin against age in hours, with the light line and the exchange line at 38 weeks (values in the table), one ordinary baby and one haemolysing baby plotted.
