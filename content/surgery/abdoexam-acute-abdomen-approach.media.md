@@ -38,3 +38,4 @@ From memory, please check:
 ## Pictures to import
 
 None.
+- 26 Dec 2026: the morphine dose now says it is for an adult.
