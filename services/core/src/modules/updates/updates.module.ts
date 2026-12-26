@@ -28,6 +28,7 @@ import { UpdatesQuestionsScheduler } from './service/questions.scheduler';
 import { UpdatesQuestionsService } from './service/questions.service';
 import { UpdatesReadingService } from './service/reading.service';
 import { UpdatesReviewService } from './service/review.service';
+import { UpdatesTouchUpService } from './service/touch-up.service';
 import { UpdatesWriterService } from './service/writer.service';
 
 /**
@@ -49,6 +50,7 @@ import { UpdatesWriterService } from './service/writer.service';
     UpdatesReviewService,
     UpdatesCheckingService,
     UpdatesWriterService,
+    UpdatesTouchUpService,
     UpdatesDraftingService,
     UpdatesEngineService,
     UpdatesCatchUpService,

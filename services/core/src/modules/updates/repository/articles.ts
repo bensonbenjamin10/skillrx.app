@@ -11,6 +11,8 @@ export interface NewDraft {
   findId: string | null;
   /** The admin; null: the engine, or an update that came with the build. */
   actorId: string | null;
+  /** Its last doubted lines were put right, or tried: not to be tried again. */
+  tidied?: boolean;
 }
 export interface SignOff {
   actorId: string;
@@ -44,6 +46,8 @@ export interface Articles {
   /** The titles of a specialty's updates, live or waiting: without their pages, so it may be asked often. */
   titles(specialtyId: string): Promise<string[]>;
   list(max: number): Promise<StoredUpdate[]>;
+  /** The engine's drafts that wait, read a second time, with lines to look at: never live, sent back, reworded by a doctor or tidied before; oldest first. */
+  untidy(): Promise<StoredUpdate[]>;
   /**
    * New by slug, or in place of the draft that waits (sent back or not). With `over`, only when the row is still as the
    * writer left it: `null`, no update by this name yet; else as `Over` says. Null: it is not, and nothing changed.
