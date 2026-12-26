@@ -175,6 +175,8 @@ private store keys, and review sign-in values server-side or in the relevant pro
   - The `production` profile still points at `https://core.skillrx.app`, which is staging. Keep those builds on the
     internal track. Staging's RevenueCat webhook is routed **Sandbox only**, so a real purchase there would not open
     access. Before a public release, point the profile at the production API and web origins.
+  - The profile also turns Listen on (`EXPO_PUBLIC_LISTEN`). A production server needs its own recordings first: see
+    "Gates before production" in [the content specification](../domains/content.md).
 
   Run EAS from `apps/learner` and verify its environment, release signing, Android application bundle output,
   and iOS distribution build. Set
