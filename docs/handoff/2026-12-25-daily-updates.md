@@ -90,4 +90,7 @@ they show on Today only to doctors who study those, so not on the admin account,
   embeddings still answer). Benson has been asked to check the account. `UPDATES_CATCH_UP` is empty meanwhile, so the day's ten tries are not used up.
   When `check_ai` answers: set it to `orthopaedics:10`, read those drafts against their papers, then `:10` for all seven.
 - 26 Dec, 1:05 pm: Benson wants Claude as the backup, Gemini preferred (R1-321, ADR-0049). `ANTHROPIC_API_KEY` is on core as `REPLACE_ME` (counts as unset)
-  for Benson to replace. Ask Rx has no backup until Benson agrees to change the privacy page (asked).
+  for Benson to replace. Benson then agreed to the same behind Ask Rx, with the privacy page and terms changed first (R1-321's
+  PR 324 changes them; R1-322 follows once they are live).
+
+**26 Dec, 1:50 pm IST.** #324 is live, privacy page and terms with it. Benson's Anthropic key is set and in use, but Anthropic answers 400 "credit balance is too low", and Google still answers 429 and 503. Benson was asked to add credit. `UPDATES_CATCH_UP` is set empty, so the day's 10 pauses are not used up; when credit is in, set it to `orthopaedics:10` on core (a deploy starts it), read the drafts, then the other six.

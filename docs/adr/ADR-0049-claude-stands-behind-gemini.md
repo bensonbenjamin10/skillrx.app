@@ -5,7 +5,7 @@
 - **Date:** 2026-12-26
 - **Deciders:** Benson (product owner); claude (architecture)
 - **Adds to:** ADR-0001 (the AI port, Gemini today), ADR-0038 (the updates engine)
-- **Related:** LEDGER R1-321, `docs/domains/ai.md`
+- **Related:** LEDGER R1-321, R1-322, `docs/domains/ai.md`
 
 ## Context
 
@@ -15,13 +15,12 @@ account should not stop the work.
 ## Decision
 
 1. **Gemini first, always.** `AiWithBackup` asks Gemini (the careful model, then the usual one) and only when that gives no reply to
-   use asks Claude, with the call's time again. What Gemini withheld for safety stays withheld.
-2. **Only the daily updates' own calls** (`updates.*`) have the backup. They hold published papers, and the
-   reviewing doctor's own words when a draft is sent back or reworded; nothing a learner typed. Our privacy page tells doctors that
-   Google receives their questions and names nobody else, so Ask Rx, recall and reminders stay with Gemini until that page says
-   otherwise, which is Benson's to decide.
-   (Decided 26 Dec 2026, 1:09 pm: "Yes, and update the privacy page". The page and terms version 2026-12-26 name Anthropic first; the
-   code follows in R1-322, only once they are live.)
+   use asks Claude. What Gemini withheld for safety stays withheld. A daily update's call gives Claude the call's whole time again; a
+   call a doctor may be waiting for gives it what is left, and under two seconds it is not asked.
+2. **Every written call has the backup**: the updates (R1-321), then Ask Rx and its demo, recall, the plan's words and reminders (R1-322; Benson,
+   26 Dec 2026, 1:09 pm: "Yes, and update the privacy page"). Doctors were told first: the privacy page and the terms of 2026-12-26 name
+   Anthropic and what it receives, and were live before any question could reach it. A new version of the terms, because by their own rule a change
+   of substance is one: a doctor accepts it at the next sign-in.
 3. **Claude Opus 5.6** (`ANTHROPIC_MODEL`), through Anthropic's SDK in `adapters/anthropic`, at medium effort. `ANTHROPIC_API_KEY` switches
    it on; unset, everything is as before.
 4. **No embeddings.** Claude has none, and vectors of two vendors cannot be compared: search keeps to Gemini.
@@ -33,5 +32,10 @@ account should not stop the work.
 - A refused key or an empty account counts as the model's trouble, not the paper's (`AI_REJECTED` is now silent), so a catch-up's
   papers keep their tries. If Claude itself is out, Gemini's own answer stands. A morning's paper still spends one of its three tries.
 - A reply that reads as JSON but not as our schema fails after the vendors are done, so the other is not asked for it.
-- `check_ai` asks Gemini only: a wrong Claude key shows as `ANTHROPIC_FAILED` in the logs when the backup is first needed.
-- Claude Opus 5.6 keeps what it is sent for 30 days; here that is published text.
+- `check_ai` names the model that answered: a Claude name there means Gemini is out. A wrong Claude key shows as `ANTHROPIC_FAILED` in the logs
+  when the backup is first needed.
+- A slow Gemini leaves a waiting doctor's call no time for a second try; one that refuses at once, as on 26 Dec, does.
+- Anthropic keeps what it is sent for up to 30 days, longer for its usage policy or the law; the privacy page says so.
+- The website demo's ceiling counts questions (ADR-0021), and one answered by Claude costs more than one by Gemini Flash.
+- Thinking counts towards a call's output limit, and some are small (the demo's 1,024, recall's 512): to be watched with a real key.
+- Only a sign-in asks a doctor to accept new terms, so one already signed in is not shown them. Benson has been told.
