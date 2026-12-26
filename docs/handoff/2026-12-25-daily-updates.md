@@ -75,3 +75,11 @@ they show on Today only to doctors who study those, so not on the admin account,
 - 26 Dec, 5:46 am: the same morning, deploys of other merges stopped the engine three times in the middle of a run (Medicine twice, Paediatrics once, its
   draft nearly done), each leaving the day locked for 30 minutes. R1-311 also makes a run say every minute that it is at work, and one silent for five minutes is taken over. Until it is live, a merge
   that deploys core between 5 and 6:30 am IST costs a specialty its morning.
+- 26 Dec, 6:50 am: R1-311 is live (PR 304). Neon left three drafts, each read against its original with no mistakes found: neuraxial or general anaesthesia
+  (Anaesthesiology), WHO's sepsis guideline for children and the CORDMILK trial (Paediatrics); Orthopaedics had nothing worth writing. Real cost with
+  Neon: about $0.90 to $2.30 an update, more than first estimated. Benson has been asked: keep Neon with lighter writing, as it is, or back to Flash.
+  Still with Benson: signing these off, and the meningioma and liver SBRT corrections.
+- 26 Dec, 10:25 am: Benson chose to keep Neon as it is, for all seven specialties. `GEMINI_CAREFUL_MODEL` stays gemini-4-neon; the writing instructions do not change.
+- By 10:25 am the same day Benson had signed off all three Neon drafts and the meningioma and liver SBRT corrections (amniocentesis on 25 Dec): 11 updates are live and none wait.
+  Next for this feature: no sign-offs owed; `react-native-svg` and `expo-asset` go in the next
+  store build, and the films' music is still to be heard on a real iPhone. After it come live and recorded classes, then topic discussions.
