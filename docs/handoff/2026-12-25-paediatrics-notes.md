@@ -9,12 +9,13 @@
   Benson chose on 26 Dec 2026 to have the other 91 written too.
 - **All 129 notes** are written, each reviewed by a different agent, and merged (PRs 292, 297, 308, 311, 312, 315).
 - **Plan:** 129 notes in 10 waves cover all 770 chapters. Plan, brief, dose sheet and tools are in the project's shared files,
-  `content/chapter-maps/paediatrics-run/` (`PLAN.md`, `BRIEF.md`, `DOSES.md`, `build.py`).
-- **On staging (26 Dec 2026, 10:33 IST), on Benson's choice "By SQL, then load all 129 as drafts":** the book (`pagesVerified: false`), its 33 parts, 63 sections
+  `content/chapter-maps/paediatrics-run/` (`PLAN.md`, `WRITER.md`, `REVIEWER.md`, `BRIEF.md`, `DOSES.md`, `build.py`).
+- **On staging (26 Dec 2026, finished 10:33 IST), on Benson's choice "By SQL, then load all 129 as drafts":** the book (`pagesVerified: false`), its 33 parts, 63 sections
   and 770 chapters by SQL (one transaction, checked against the reviewed file, one audit row, trace id `sql-contents-import-20261226-np22`), and
   all 129 notes as drafts. Production was not touched.
-- **Nothing is live. Next:** Benson reads the notes and publishes (`publish_topics`, up to 50 a card, so three cards). A later correction needs its
-  merge, a redeploy of `core`, then `replace_topic_draft` or `load_topic_drafts` with the note's slug.
+- **Nothing is live. Next:** Benson reads the notes and publishes (`publish_topics`, up to 50 a card, so three cards).
+- **To correct a note** (merge the correction first): while its draft is open, use `replace_topic_draft` with the whole document. Once it is
+  published, redeploy `core`, then use `load_topic_drafts` with its slug; that tool never overwrites an open draft.
 
 ## Facts still not confirmed against a source (doses first)
 
