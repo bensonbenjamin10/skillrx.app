@@ -1,0 +1,977 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "hypot-lowering-pressure-in-theatre",
+    "title": "Lowering blood pressure in theatre, on purpose and in crisis",
+    "chapter": 15,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 18
+      },
+      {
+        "segment": "practice",
+        "minutes": 15
+      },
+      {
+        "segment": "pg",
+        "minutes": 17
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Deliberate hypotension",
+      "Controlled hypotension",
+      "Nitroprusside",
+      "Nitroglycerine",
+      "GTN",
+      "Nicardipine",
+      "Clevidipine",
+      "Hydralazine",
+      "Intraoperative hypertension",
+      "Cyanide toxicity"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Association of Anaesthetists: Quick Reference Handbook (2023)",
+      "POQI: intraoperative blood pressure (2024)",
+      "ACC and AHA: aortic disease guideline (2022)",
+      "Drug product information"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T02:20:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-hy-cause",
+    "q-hy-cyan"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hy-why",
+      "level": 1,
+      "text": "High pressure under anaesthesia: find the reason",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-hy-first",
+      "content": [
+        {
+          "text": "Sudden high pressure in theatre is usually a message, not a disease. Most often the patient is "
+        },
+        {
+          "text": "too light or in pain",
+          "bold": true
+        },
+        {
+          "text": ". Treat the message first; a dilator given to a light patient hides awareness."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hy-causes",
+      "caption": "Go through the list",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Look for"
+      ],
+      "rows": [
+        {
+          "id": "r-anaesthetic",
+          "cells": [
+            "Anaesthetic",
+            "Light, empty vaporiser, tissued propofol line, laryngoscopy"
+          ]
+        },
+        {
+          "id": "r-gas-exchange",
+          "cells": [
+            "Gas exchange",
+            "High carbon dioxide, low oxygen"
+          ]
+        },
+        {
+          "id": "r-surgical",
+          "cells": [
+            "Surgical",
+            "Tourniquet pain, aortic clamp, touching an adrenal mass, adrenaline absorbed from a pack"
+          ]
+        },
+        {
+          "id": "r-patient",
+          "cells": [
+            "Patient",
+            "Missed tablets, full bladder, raised pressure in the skull, pre-eclampsia"
+          ]
+        },
+        {
+          "id": "r-measurement-and-drug",
+          "cells": [
+            "Measurement and drug error",
+            "Transducer on the floor, cuff too small, wrong syringe"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hy-skull",
+      "content": [
+        {
+          "text": "High pressure with a "
+        },
+        {
+          "text": "slow",
+          "bold": true
+        },
+        {
+          "text": " pulse in a head injury is the brain asking for blood. Bringing the pressure down can finish the brain. Lower the skull pressure instead."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hy-cause",
+      "questionId": "q-hy-cause"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hy-headq",
+      "questionId": "q-hy-headq"
+    },
+    {
+      "type": "heading",
+      "id": "h-hy-drugs",
+      "level": 1,
+      "text": "The drugs",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-hy-table",
+      "caption": "Fast drugs for theatre",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose IV",
+        "Main action",
+        "Remember"
+      ],
+      "rows": [
+        {
+          "id": "r-nitroglycerine",
+          "cells": [
+            "Nitroglycerine",
+            "5 micrograms/min, up by 5 every 3 to 5 min; larger steps above 20",
+            "Mostly veins",
+            "Helps the ischaemic heart; tolerance after a day; sticks to PVC tubing"
+          ]
+        },
+        {
+          "id": "r-nitroprusside",
+          "cells": [
+            "Nitroprusside",
+            "From 0.3 micrograms/kg/min",
+            "Arteries and veins, in seconds",
+            "Cyanide; most to 2 micrograms/kg/min; protect from light; arterial line"
+          ]
+        },
+        {
+          "id": "r-nicardipine",
+          "cells": [
+            "Nicardipine",
+            [
+              {
+                "text": "5 mg/h, up by 2.5 to "
+              },
+              {
+                "text": "15 mg/h",
+                "bold": true
+              }
+            ],
+            "Arteries",
+            "Smooth; may irritate the vein"
+          ]
+        },
+        {
+          "id": "r-clevidipine",
+          "cells": [
+            "Clevidipine",
+            "1 to 2 mg/h, doubled to effect",
+            "Arteries",
+            "Gone in minutes; usual top 16 mg/h; lipid emulsion, not in egg or soya allergy"
+          ]
+        },
+        {
+          "id": "r-labetalol",
+          "cells": [
+            "Labetalol",
+            "5 to 20 mg steps",
+            "Alpha and beta",
+            "No reflex fast pulse; not in asthma"
+          ]
+        },
+        {
+          "id": "r-esmolol",
+          "cells": [
+            "Esmolol",
+            "500 micrograms/kg, then 50 to 150 micrograms/kg/min",
+            "Beta-1",
+            "Best when pulse is fast"
+          ]
+        },
+        {
+          "id": "r-hydralazine",
+          "cells": [
+            "Hydralazine",
+            "5 mg, then 5 to 10 mg every 20 to 40 min, up to 20 mg",
+            "Arteries",
+            "Peak may take 10 to 80 min, so doses stack; fast pulse"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hy-choose",
+      "title": "Pressure is high and the reading is real",
+      "nodes": [
+        {
+          "id": "n-c",
+          "text": "Light, in pain, short of oxygen, high carbon dioxide, full bladder or tourniquet?",
+          "branches": [
+            {
+              "label": "Yes: treat that first",
+              "outcome": "Give a dilator only if it stays high"
+            },
+            {
+              "label": "No",
+              "to": "n-s"
+            }
+          ]
+        },
+        {
+          "id": "n-s",
+          "text": "Is one of these present?",
+          "branches": [
+            {
+              "label": "Slow pulse and head injury",
+              "outcome": "Lower the skull pressure, not the blood pressure"
+            },
+            {
+              "label": "Adrenal mass handled",
+              "outcome": "Stop the surgeon; phentolamine, nicardipine or nitroprusside; beta blocker only after"
+            },
+            {
+              "label": "Dissection",
+              "outcome": "Esmolol first, then a dilator"
+            },
+            {
+              "label": "None of these",
+              "to": "n-p"
+            }
+          ]
+        },
+        {
+          "id": "n-p",
+          "text": "Pulse?",
+          "branches": [
+            {
+              "label": "Fast, no asthma or heart failure",
+              "outcome": "Labetalol 5 to 20 mg, or esmolol"
+            },
+            {
+              "label": "Slow or normal",
+              "outcome": "Nicardipine or nitroglycerine infusion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hy-reflex",
+      "content": [
+        {
+          "text": "Pure dilators cause a "
+        },
+        {
+          "text": "reflex fast pulse",
+          "bold": true
+        },
+        {
+          "text": " and can worsen the match of breath and blood in the lung, so saturation may drop. All direct dilators raise brain blood volume: do not use them in a tight skull until the dura is open."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hy-cn",
+      "content": [
+        {
+          "text": "Nitroprusside",
+          "bold": true
+        },
+        {
+          "text": " releases nitric oxide and "
+        },
+        {
+          "text": "cyanide",
+          "bold": true
+        },
+        {
+          "text": ". Above 2 micrograms/kg/min cyanide builds up faster than the body clears it, and the top rate of 10 may run for at most "
+        },
+        {
+          "text": "10 minutes",
+          "bold": true
+        },
+        {
+          "text": ". Signs: the dose has to keep rising, metabolic acidosis with raised lactate, and "
+        },
+        {
+          "text": "venous blood that looks arterial",
+          "bold": true
+        },
+        {
+          "text": ", because cells cannot use oxygen. The oximeter stays normal. In kidney failure the breakdown product, "
+        },
+        {
+          "text": "thiocyanate",
+          "bold": true
+        },
+        {
+          "text": ", builds up over days: confusion, ringing ears, fits."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hy-aortaq",
+      "questionId": "q-hy-aortaq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-hy-antidote",
+      "content": [
+        {
+          "text": "Cyanide poisoning: stop the infusion, give 100% oxygen, then "
+        },
+        {
+          "text": "hydroxocobalamin 5 g IV over 15 minutes",
+          "bold": true
+        },
+        {
+          "text": " (70 mg/kg in a child), or sodium nitrite 300 mg slowly followed by sodium thiosulphate 12.5 g. Nitrite makes methaemoglobin and lowers pressure."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hy-cyan",
+      "questionId": "q-hy-cyan"
+    },
+    {
+      "type": "text",
+      "id": "b-hy-preec",
+      "content": [
+        {
+          "text": "Severe pre-eclampsia.",
+          "bold": true
+        },
+        {
+          "text": " A pressure of "
+        },
+        {
+          "text": "160/110 mmHg",
+          "bold": true
+        },
+        {
+          "text": " or more that lasts 15 minutes needs treatment within 30 to 60 minutes. Give labetalol 20 mg IV, then 40, then 80 mg at 10-minute intervals (300 mg in all), or hydralazine as in the table, or nifedipine 10 mg by mouth. Avoid labetalol in asthma. Treat "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " a general anaesthetic: the surge at laryngoscopy can cause a bleed in the brain. Do not drop the pressure suddenly: the placenta depends on it."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hy-stenosis",
+      "content": "Severe aortic stenosis is a trap for dilators. The narrow valve fixes the flow, so when vessels open, pressure and coronary flow collapse. Treat pain and depth, and go in very small steps."
+    },
+    {
+      "type": "question",
+      "id": "b-q-hy-preecq",
+      "questionId": "q-hy-preecq"
+    },
+    {
+      "type": "heading",
+      "id": "h-hy-delib",
+      "level": 1,
+      "text": "Deliberate hypotension: the limits",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-hy-target",
+      "content": [
+        {
+          "text": "A slightly lower pressure gives a drier field in sinus, middle ear, spine and hip surgery. In a fit patient a mean pressure "
+        },
+        {
+          "text": "not below 60 to 65 mmHg",
+          "bold": true
+        },
+        {
+          "text": ", or within about 20 to 30% of the usual value, for as short a time as possible, is a common limit. Older texts allow 50 to 65. POQI (2024) advises "
+        },
+        {
+          "text": "60 mmHg or more",
+          "bold": true
+        },
+        {
+          "text": " in patients at risk, because time below that goes with kidney and heart injury."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hy-nots",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-narrowed-coronary-or",
+          "text": "Narrowed coronary or carotid arteries, previous stroke"
+        },
+        {
+          "id": "i-poorly-treated-hypertension",
+          "text": "Poorly treated hypertension, kidney or liver disease"
+        },
+        {
+          "id": "i-severe-anaemia-low",
+          "text": "Severe anaemia, low volume, pregnancy"
+        },
+        {
+          "id": "i-raised-pressure-in",
+          "text": "Raised pressure in the skull"
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hy-beach",
+      "title": "Sitting up, with the cuff on the arm",
+      "content": [
+        {
+          "text": "In the beach-chair position the brain lies 10 to 30 cm above the arm. Pressure falls by about "
+        },
+        {
+          "text": "0.75 mmHg for each cm",
+          "bold": true
+        },
+        {
+          "text": ". A mean of 65 at the arm may be 45 at the brain. Zero the transducer at the ear, or allow for the height. Strokes in healthy patients have followed."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hy-watch",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-arterial-line-levelled",
+          "text": "Arterial line, levelled at the ear if the head is up"
+        },
+        {
+          "id": "i-ecg-carbon-dioxide",
+          "text": "ECG, carbon dioxide (keep it normal: a low value narrows brain vessels), urine and lactate in long cases"
+        },
+        {
+          "id": "i-blood-loss-with",
+          "text": "Blood loss, with a haemoglobin limit agreed beforehand"
+        },
+        {
+          "id": "i-pressure-back-to",
+          "text": [
+            {
+              "text": "Pressure back to normal "
+            },
+            {
+              "text": "before closure",
+              "bold": true
+            },
+            {
+              "text": ", so that the surgeon sees what bleeds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hy-first2",
+      "content": "Before any dilator for a dry field: head up 10 to 15 degrees, a remifentanil and propofol technique, a slow pulse, warm patient, no straining, and tranexamic acid. These do most of the work."
+    },
+    {
+      "type": "question",
+      "id": "b-q-hy-beachq",
+      "questionId": "q-hy-beachq"
+    },
+    {
+      "type": "india",
+      "id": "b-hy-india",
+      "content": "The national essential medicines list (2022) has injections of labetalol, esmolol, nitroglycerine and nitroprusside. It does not have nicardipine, clevidipine or hydralazine, so check what your theatre stocks. For cyanide it lists sodium nitrite and thiosulphate; its hydroxocobalamin is the small vitamin strength (1 mg/mL), not the 5 g antidote. Labetalol in 5 to 20 mg steps with a nitroglycerine infusion covers most needs. Run nitroglycerine through a syringe pump with low-absorbing tubing, and never by counting drops.",
+      "sources": [
+        "National List of Essential Medicines (2022)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-hy-sum",
+      "points": [
+        {
+          "id": "p-high-pressure-in",
+          "text": "High pressure in theatre: check depth, pain, carbon dioxide and the transducer first."
+        },
+        {
+          "id": "p-dissection-beta-blocker",
+          "text": "Dissection: beta blocker before dilator."
+        },
+        {
+          "id": "p-nitroprusside-over-2",
+          "text": "Nitroprusside: over 2 micrograms/kg/min builds up cyanide. Acidosis with red venous blood is the clue."
+        },
+        {
+          "id": "p-severe-pre-eclampsia",
+          "text": "Severe pre-eclampsia: treat 160/110 before induction, without a sudden fall."
+        },
+        {
+          "id": "p-keep-the-mean",
+          "text": "Keep the mean at 60 to 65 mmHg or above, higher in patients with hypertension."
+        },
+        {
+          "id": "p-head-up-take",
+          "text": "Head up: take off 0.75 mmHg for each cm between cuff and ear."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hy-cause",
+      "stem": "Seventy minutes into a tibial plating with a thigh tourniquet, pressure climbs steadily from 120 to 185 systolic. Depth by EEG, carbon dioxide and saturation are all fine. What is the best explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Phaeochromocytoma"
+        },
+        {
+          "key": "B",
+          "text": "Tourniquet pain"
+        },
+        {
+          "key": "C",
+          "text": "Malignant hyperthermia"
+        },
+        {
+          "key": "D",
+          "text": "Fluid overload"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the textbook cause.",
+          "C": "It must not be missed.",
+          "D": "Fluids run for an hour."
+        },
+        "whyRight": "Opioids help little. A dilator for a short time, or letting the tourniquet down, solves it.",
+        "memoryCues": [
+          "An hour of tourniquet, rising pressure."
+        ],
+        "allOptions": {
+          "A": "It is rare, and the slow steady climb with a tourniquet has a simple cause.",
+          "B": "Correct: it appears 30 to 60 minutes after inflation, climbs in spite of deep anaesthesia and falls when the cuff is let down.",
+          "C": "Carbon dioxide would be rising.",
+          "D": "This rarely raises pressure so much."
+        },
+        "references": [
+          {
+            "source": "Tourniquet use in orthopaedic surgery: review (2012)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypertension"
+      ],
+      "teaches": [
+        "b-hy-first",
+        "b-hy-causes"
+      ]
+    },
+    {
+      "id": "q-hy-headq",
+      "stem": "A man with an extradural haematoma is being moved to theatre. His pressure is 205/110 mmHg, pulse 46, and one pupil is now large. What do you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Labetalol 20 mg"
+        },
+        {
+          "key": "B",
+          "text": "Nitroglycerine infusion"
+        },
+        {
+          "key": "C",
+          "text": "Treat the skull pressure: head up, deepen, osmotic drug, brief hyperventilation, and get the bone open"
+        },
+        {
+          "key": "D",
+          "text": "Atropine for the pulse"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The pressure looks dangerous.",
+          "B": "It is easy to titrate.",
+          "D": "A pulse of 46 is slow."
+        },
+        "whyRight": "High pressure, slow pulse and a wide pupil mean the brain is about to herniate.",
+        "memoryCues": [
+          "Slow and high: think skull."
+        ],
+        "allOptions": {
+          "A": "It slows the pulse further and takes away the pressure that feeds the brain.",
+          "B": "It widens brain vessels and raises skull pressure.",
+          "C": "Correct: the high pressure is a reflex to keep blood flowing to the brain.",
+          "D": "The pulse is a sign, not the disease."
+        },
+        "references": [
+          {
+            "source": "Brain Trauma Foundation guideline"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "head-injury"
+      ],
+      "teaches": [
+        "b-hy-skull"
+      ]
+    },
+    {
+      "id": "q-hy-aortaq",
+      "stem": "A man with a type B aortic dissection has a pressure of 190/100 mmHg and a pulse of 110. Which order of drugs is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hydralazine first"
+        },
+        {
+          "key": "B",
+          "text": "Nitroprusside first, esmolol later"
+        },
+        {
+          "key": "C",
+          "text": "Esmolol first, then add a dilator if pressure is still high"
+        },
+        {
+          "key": "D",
+          "text": "Phenylephrine"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It lowers pressure.",
+          "B": "It is the most powerful.",
+          "D": "It slows the pulse."
+        },
+        "whyRight": "In dissection the target is a pulse of about 60 and a systolic pressure of about 100 to 120 (ACC and AHA 2022 accept a pulse of 60 to 80), reached with the beta blocker first.",
+        "memoryCues": [
+          "Slow it, then drop it."
+        ],
+        "allOptions": {
+          "A": "It makes the heart beat harder and faster, which can extend the tear.",
+          "B": "The reflex surge comes before the beta block.",
+          "C": "Correct: the rate and force of ejection must fall before the vessels open.",
+          "D": "It raises the pressure."
+        },
+        "references": [
+          {
+            "source": "ACC and AHA: aortic disease guideline (2022)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "aortic-dissection"
+      ],
+      "teaches": [
+        "b-hy-reflex",
+        "b-hy-table"
+      ]
+    },
+    {
+      "id": "q-hy-cyan",
+      "stem": "After six hours of nitroprusside, the dose has doubled twice and pressure is still high. Base excess is minus 9 and mixed venous saturation is 88%. What is happening?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cyanide toxicity: stop the drug, give 100% oxygen and an antidote"
+        },
+        {
+          "key": "B",
+          "text": "The patient needs a still higher dose"
+        },
+        {
+          "key": "C",
+          "text": "Sepsis: start noradrenaline"
+        },
+        {
+          "key": "D",
+          "text": "Methaemoglobinaemia"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Tolerance happens with nitrates.",
+          "C": "Venous saturation can be high in sepsis.",
+          "D": "Nitrates can cause it."
+        },
+        "whyRight": "Switch to nicardipine or clevidipine in any case that will run for hours.",
+        "memoryCues": [
+          "Red veins and acid blood: cyanide."
+        ],
+        "allOptions": {
+          "A": "Correct: cells cannot take up oxygen, so venous blood stays red and lactate climbs.",
+          "B": "Need for more drug with acidosis is the warning sign.",
+          "C": "His pressure is high, not low.",
+          "D": "It gives a saturation around 85% and brown blood, not acidosis with bright venous blood."
+        },
+        "references": [
+          {
+            "source": "Nitroprusside product information"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cyanide"
+      ],
+      "teaches": [
+        "b-hy-cn"
+      ]
+    },
+    {
+      "id": "q-hy-preecq",
+      "stem": "A woman with severe pre-eclampsia and asthma needs a caesarean under general anaesthesia: platelets are 38,000. Her pressure is 178/116 mmHg. What do you do before induction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Labetalol 20 mg IV"
+        },
+        {
+          "key": "B",
+          "text": "Hydralazine 5 mg IV slowly, wait for it, and blunt laryngoscopy with a short-acting opioid"
+        },
+        {
+          "key": "C",
+          "text": "Induce at once and treat afterwards"
+        },
+        {
+          "key": "D",
+          "text": "Nitroprusside until systolic is 110"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is a first-line drug in pre-eclampsia.",
+          "C": "The baby must come out.",
+          "D": "It works in seconds."
+        },
+        "whyRight": "Stay below 160/110, without a crash. Tell the baby team if you gave an opioid.",
+        "memoryCues": [
+          "Asthma: hydralazine or nifedipine."
+        ],
+        "allOptions": {
+          "A": "Beta-2 block can set off severe wheeze in asthma.",
+          "B": "Correct: it is safe in asthma and brings the pressure down before the surge.",
+          "C": "Laryngoscopy on top of 178 systolic risks a bleed in the brain.",
+          "D": "A sudden large fall starves the placenta, and cyanide reaches the baby."
+        },
+        "references": [
+          {
+            "source": "FOGSI: hypertensive disorders in pregnancy (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pre-eclampsia"
+      ],
+      "teaches": [
+        "b-hy-preec",
+        "b-hy-table"
+      ]
+    },
+    {
+      "id": "q-hy-beachq",
+      "stem": "A shoulder is repaired in the beach-chair position. The cuff on the arm shows a mean of 62 mmHg. The ear is 24 cm higher. About what is the mean at the brain?",
+      "options": [
+        {
+          "key": "A",
+          "text": "62 mmHg"
+        },
+        {
+          "key": "B",
+          "text": "80 mmHg"
+        },
+        {
+          "key": "C",
+          "text": "56 mmHg"
+        },
+        {
+          "key": "D",
+          "text": "44 mmHg"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The monitor shows one number for the body.",
+          "B": "Autoregulation protects the brain.",
+          "C": "A small correction seems enough."
+        },
+        "whyRight": "Raise the target at the arm to a mean of 80 or more in this position.",
+        "memoryCues": [
+          "Fifteen for every twenty centimetres."
+        ],
+        "allOptions": {
+          "A": "Height matters for a column of blood.",
+          "B": "It controls flow, not the pressure that arrives.",
+          "C": "24 cm takes off three times as much.",
+          "D": "Correct: 24 cm times 0.75 is 18 mmHg to take away."
+        },
+        "references": [
+          {
+            "source": "POQI: intraoperative blood pressure"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "positioning"
+      ],
+      "teaches": [
+        "b-hy-beach",
+        "b-hy-target"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-first-two-causes",
+      "front": "First two causes of a sudden pressure rise in theatre?",
+      "back": "Light anaesthesia and pain.",
+      "sourceBlockId": "b-hy-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-high-pressure-with",
+      "front": "High pressure with slow pulse in head injury?",
+      "back": "Raised skull pressure; do not simply lower the blood pressure.",
+      "sourceBlockId": "b-hy-skull",
+      "kind": "manual"
+    },
+    {
+      "id": "c-when-does-tourniquet",
+      "front": "When does tourniquet hypertension appear?",
+      "back": "30 to 60 minutes after inflation.",
+      "sourceBlockId": "b-hy-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-top-rate-of",
+      "front": "Top rate of nicardipine?",
+      "back": "15 mg an hour.",
+      "sourceBlockId": "b-hy-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-do-pure",
+      "front": "What do pure dilators do to the pulse?",
+      "back": "A reflex rise.",
+      "sourceBlockId": "b-hy-reflex",
+      "kind": "manual"
+    },
+    {
+      "id": "c-three-signs-of",
+      "front": "Three signs of cyanide from nitroprusside?",
+      "back": "Rising dose need, metabolic acidosis, bright red venous blood.",
+      "sourceBlockId": "b-hy-cn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-antidote-for-cyanide",
+      "front": "Antidote for cyanide?",
+      "back": "Hydroxocobalamin 5 g IV, or nitrite then thiosulphate.",
+      "sourceBlockId": "b-hy-antidote",
+      "kind": "manual"
+    },
+    {
+      "id": "c-labetalol-steps-in",
+      "front": "Labetalol steps in severe pre-eclampsia?",
+      "back": "20, 40, then 80 mg IV at 10-minute intervals, 300 mg in all.",
+      "sourceBlockId": "b-hy-preec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-is-a",
+      "front": "Why is a dilator dangerous in severe aortic stenosis?",
+      "back": "Flow is fixed, so pressure and coronary flow collapse.",
+      "sourceBlockId": "b-hy-stenosis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-usual-lower-limit",
+      "front": "Usual lower limit for deliberate hypotension?",
+      "back": "Mean 60 to 65 mmHg in a fit patient.",
+      "sourceBlockId": "b-hy-target",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pressure-fall-per",
+      "front": "Pressure fall per cm of height?",
+      "back": "About 0.75 mmHg.",
+      "sourceBlockId": "b-hy-beach",
+      "kind": "manual"
+    }
+  ]
+}
