@@ -34,3 +34,6 @@ Reviewer (26 Dec 2026):
 - Avoid catecholamines in solvent arrhythmia (PMC8710132).
 - Corrected: "nearly all deaths" to "most deaths". Added: doxycycline with gonorrhoea unless chlamydia is excluded (CDC 2021); pregnancy test 3 weeks after emergency contraception.
 - UNCHECKED: buprenorphine from 16 years (labelling age disputed, PMC13723373); Independent Thought 2017 (recalled); no beta-blocker with cocaine; follow-up intervals; naloxone 0.01 mg/kg start (standard teaching).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Naloxone 10 microgram/kg, at most 400 microgram, as the first dose: Perth Children's Hospital monograph. The limit is now in the note.

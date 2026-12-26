@@ -31,3 +31,6 @@ Reviewer (26 Dec 2026):
 - Confirmed: fluids at two thirds of maintenance (Royal Children's Hospital Melbourne). Lung abscess: 4 to 6 weeks (ICMR), drain if no better after 7 to 10 days (PMC5769901).
 - Added: 60 a minute under 2 months; table for malnutrition, HIV, influenza (oseltamivir doses from IAP 2022, same as the ear, nose and throat note) and measles; site for needle decompression (IAP pneumothorax 2022).
 - UNCHECKED: amoxicillin 1 g a dose, linezolid 600 mg, azithromycin 500 then 250 mg, doxycycline 100 mg as limits; repeat film rules and 4 to 6 weeks for shadows to clear; two pneumonias in a year or three ever; ceftriaxone with clindamycin as the pair for lung abscess (no guideline found that names it).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Limits confirmed by Perth Children's Hospital monograph: amoxicillin 1 g a dose, linezolid 600 mg, azithromycin 500 mg, doxycycline 100 mg.

@@ -32,3 +32,6 @@ Reviewer (26 Dec 2026):
 - Confirmed as adult nightly doses, used as the limit: nitrofurantoin 50 to 100 mg, cephalexin 125 to 250 mg (Europe PMC reviews).
 - Low-grade reflux: ISPN's recommendation is grades 3 to 5, its Table III adds infants with low-grade reflux. "Consider" is right.
 - UNCHECKED: nightly co-trimoxazole limit of 80 mg trimethoprim (one single-strength tablet; adult prophylaxis is 40 to 80 mg). A stone under 5 mm mostly passes. Standard teaching.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Co-trimoxazole at night, at most 80 mg trimethoprim: Perth Children's Hospital monograph.

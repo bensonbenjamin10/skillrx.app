@@ -36,3 +36,6 @@ Reviewer (26 Dec 2026):
 - Confirmed: ceftriaxone with clindamycin or vancomycin in orbital infection (PMC12296823); vancomycin, a third-generation cephalosporin, with or without metronidazole (PMC11349143). Metronidazole line added.
 - Added: complications of otitis media (`b-uri-aomcomp`); bleeding and pain relief after tonsillectomy (`b-uri-tonsilop`; 24-hour split, no codeine, no routine antibiotics: AAO-HNS 2019 summary in AFP).
 - UNCHECKED (standard teaching): paracetamol maximum 1 g a dose; honey dose; ages when the sinuses form; secondary tonsil bleeding around days 5 to 10; Gradenigo triad.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Paracetamol at most 1 g a dose: Perth Children's Hospital monograph.

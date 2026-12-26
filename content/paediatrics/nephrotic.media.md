@@ -27,3 +27,6 @@ Reviewer (26 Dec 2026):
 - Corrected: frequent relapse by IAP 2022, IPNA and KDIGO is 2 in the first 6 months or 3 in any 12 months (was only 3 in a year). Furosemide limit 80 mg a dose to 40 mg a dose, 80 mg a day (40 mg IV: RCH Melbourne). Response to calcineurin inhibitor 6 to 7 to 6 to 8 in 10 (ISPN 2021). Single-gene cause 2 to 3 to 1 to 3 in 10 (PMC7316686). FSGS return within days to weeks (PMC13767654).
 - Added: `b-nsy-histo`; FSGS 40 to 50% of biopsies in resistance (ISPN 2021).
 - UNCHECKED: furosemide 80 mg a day by mouth and spironolactone 100 mg limits; hydrocortisone 100 then 25 mg/m2 6-hourly; microscope findings, causes and work-up of protein without swelling, yearly recheck, referral above a ratio of 1 (standard teaching).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Spironolactone: Kinderformularium (Dutch paediatric formulary) allows 200 mg a day, so 100 mg is cautious.

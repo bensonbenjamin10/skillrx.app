@@ -33,3 +33,6 @@ Reviewer (26 Dec 2026):
 - Corrected: ceftazidime 50 mg/kg 8-hourly, "maximum 2 g" to "maximum 2 g, though some CF centres go to 3 g" (TORPEDO-CF used 3 g).
 - Added: rule out other mycobacteria before azithromycin in CF; doses for PCD; Burkholderia row (standard teaching).
 - UNCHECKED: co-amoxiclav 875 mg and azithromycin 500 mg (10 mg/kg) as maximum doses; insufficiency in about 85%; over 90% loss before fat in stool; 72-hour fat 7%; the rare syndromes; Burkholderia: standard teaching.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Co-amoxiclav 875 mg twice a day and azithromycin 500 mg: Perth Children's Hospital monograph.

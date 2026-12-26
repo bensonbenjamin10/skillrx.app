@@ -29,3 +29,6 @@ Reviewer (26 Dec 2026):
 - Corrected: MOG antibody in ADEM "about half" to "a third to a half" (PMC13832401 gives 30 to 40%). Valproate caution for girls who could become pregnant, as in rhd-arf-endocarditis. A new event after 3 months now includes NMOSD and a second ADEM.
 - Added: `b-ncm-onm`, optic neuritis and myelitis (standard teaching). Tourette definition in one line.
 - UNCHECKED: promethazine 0.5 mg/kg in a child (no open source gives the weight-based dose; the 25 mg limit is the low adult dose). NF1 yearly eye checks to 8 years. Steroid taper of 4 to 6 weeks at 1 to 2 mg/kg (max 60 mg). Availability of MOG and AQP4 cell-based tests in India.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Promethazine 0.5 mg/kg, at most 25 mg a dose, from 2 years: Kinderformularium (Dutch paediatric formulary) (as a sedative or antihistamine; no child dose is printed for dystonia).

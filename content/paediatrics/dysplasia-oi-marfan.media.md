@@ -31,3 +31,6 @@ Reviewer (26 Dec 2026):
 - Corrected: AAP 2020 "asks for both" to a sleep study for all with imaging by signs, by the study, or at late diagnosis (AAP 2020 report, read through a page summary). First bisphosphonate dose now halved: zoledronic acid 0.025 mg/kg, max 2 mg; half dose "first pamidronate cycle, 2 to 3 years" to any age; not below GFR 30; run over 45 minutes; lower plan to 5 years (GOSH protocol). The vitamin D question now says he comes from pamidronate, so 0.7 mg is right. "Too much vitamin D adds bone" to "raises calcium and harms the kidneys". Atenolol: trial ceiling 250 mg named.
 - Added: X-ray clue table (`b-dys-xray`), systemic score (`b-dys-score`), CA2 osteopetrosis, two-copy achondroplasia.
 - UNCHECKED (standard teaching): atenolol 100 mg as usual ceiling; hearing test from 5 years in OI; alkaline phosphatase again at 2 to 3 months; gene to disease table; X-ray clue table; aortic dissection steps.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Atenolol to 4 mg/kg/day, at most 250 mg, in Marfan syndrome: Kinderformularium (Dutch paediatric formulary). 100 mg stays the usual ceiling.

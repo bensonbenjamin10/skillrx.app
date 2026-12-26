@@ -32,3 +32,6 @@ Reviewer (26 Dec 2026):
 - Corrected: caspofungin 70 then 50 mg/m2 "over 1 month old" to "from 3 months"; 25 mg/m2 once a day under 3 months (PMC11672459, PMC13393635). Newborn amphotericin now named as plain (deoxycholate). Voriconazole: children of 12 to 14 years under 50 kg take the child dose, and the adult dose is written out (PMC13393635).
 - UNCHECKED: griseofulvin for 6 to 8 weeks (IAP says 6). Itraconazole 200 mg a day as the ceiling for ringworm (adult dose). Daily shampoo for 1 week in pityriasis versicolor (reviews give daily or twice weekly for 2 to 4 weeks, PMC3798354). Blood culture misses about half of deep candida.
 - "Many thousands" of mucormycosis cases in 2021: no figure given on purpose.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Griseofulvin for 6 to 8 weeks, at most 1 g a day: Perth Children's Hospital monograph (US label and Kinderformularium (Dutch paediatric formulary): 4 to 6 weeks). Itraconazole 200 mg a day: Kinderformularium (Dutch paediatric formulary).

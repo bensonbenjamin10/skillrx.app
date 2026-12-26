@@ -39,3 +39,6 @@ Reviewer (26 Dec 2026):
 - Corrected: the PHACE case started propranolol at 0.5 mg/kg a dose (1.9 mg) in a baby with a narrow carotid artery. It now says the usual start is 1.9 mg and that specialists begin below it, three times a day (PMC4995066: lowest dose, slow rise, three times a day). No exact PHACE starting dose is given, as none was found.
 - Added: neonatal lupus, sclerema, acrodermatitis enteropathica (zinc 3 mg/kg/day, agrees with `vitdef-a-b-c-k-zinc`), harlequin ichthyosis, Klippel-Trenaunay syndrome, naevus of Ota, post-kala-azar dermal leishmaniasis.
 - UNCHECKED: tacrolimus 0.03% from 2 years. Spine ultrasound before about 4 months. Epidermolysis bullosa day 1 care. Dentures from about 3 years. Most children with six or more cafe-au-lait spots later prove to have NF1. Small-child melanoma often pink (PMC12215740 and PMC9023308 support it; no share given). Low vision under the 2016 Act (Act not opened).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- PHACE: lowest dose that works, 3 times a day: PMC6990697. No starting figure is stated. Tacrolimus 0.03% from 2 years: US label 2026.

@@ -33,3 +33,6 @@ Reviewer (26 Dec 2026):
 - Added: thyroxine 8 to 10 mcg/kg at 3 to 6 months and 6 to 8 at 6 to 12 months (PMC7408157); hashitoxicosis row (IAP STG 2022); block `b-thy-iodine` (urine iodine 100 mcg/L: PMC12766105).
 - Corrected: dose question weight 3.2 to 3.4 kg, so that 50 mcg stays within 15 mcg/kg.
 - UNCHECKED: repeating thyroxine after vomiting within 30 minutes; "quarter to a half" as the starting fraction; propranolol limit of 40 mg a dose (DOSES.md); goitre in over 5% of school children as the public health line; the two cretinism pictures; papillary cancer about 9 in 10; neonatal pulse and skull closure.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Newborn methimazole: 0.2 to 1 mg/kg/day in published use, 0.4 mg/kg/day advised for a term baby (Pediatrics 2016); propranolol 2 mg/kg/day (same paper; Scottish endocrine group). The 40 mg a dose limit for propranolol is still UNCHECKED.

@@ -29,3 +29,6 @@ Reviewer (26 Dec 2026):
 - Corrected: hip films. Old: one film for all at 12 to 24 months. New: 24 months at levels II and III, 12 to 24 months at IV and V, no routine film at level I; 12-monthly at III, 6-monthly at IV and V until stable; refer above 30% (Australian Hip Surveillance Guidelines 2020), or abduction under 30 degrees or pain (AACPDM care pathway). Paracetamol now has its 1 g maximum. Baclofen 60 mg in the question is now called above the limit for a boy of 5.
 - Added: `b-cpm-gait`; `b-cpm-prevent` (magnesium sulphate RR 0.71, 60 to treat, PMC11082932; same as ptb-tocolysis-steroids-pprom); what to do in baclofen withdrawal.
 - UNCHECKED (standard teaching): maximum in mg for diazepam and trihexyphenidyl (none found); baclofen under 2 years; treatment of baclofen withdrawal; ages when infant reflexes fade (agree with devt-milestones-screening); clues and enzymes in `b-cpm-names`; the National Trust Act naming CP.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Diazepam for spasm at most 40 mg a day: Kinderformularium (Dutch paediatric formulary). Baclofen from 3 months, at most 40 mg under 8 years and 60 mg from 8: Kinderformularium (Dutch paediatric formulary). Both fit the note. No limit in mg found for trihexyphenidyl; the US label has no child dose.

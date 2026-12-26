@@ -43,3 +43,6 @@ Known differences, note unchanged: oral amoxicillin is 15 mg/kg three times a da
 UNCHECKED (standard teaching, source not opened):
 - Halving the feed in refeeding syndrome and its onset within 5 days.
 - F-100 not given undiluted under 6 months; furosemide 1 mg/kg for feed-related heart failure.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Corrected: F-100 under 6 months. Old: not undiluted. New: never at full strength if unwell, swollen or with diarrhoea. WHO 2023, recommendation part c: full strength is now accepted only in a stable baby without these. Halving the feed and furosemide 1 mg/kg are still UNCHECKED.

@@ -37,3 +37,6 @@ Reviewer (26 Dec 2026):
 - Confirmed: sodium thiosulfate 10, 15 and 20 g/m2 by weight (FDA label 2023). InPOG-HL-15-01: early 94%, 40% had radiation; advanced 81.1% and 90.8% (abstracts). Dexamethasone steps: PMC5785801. No platelets in Kasabach-Merritt unless bleeding: PMC12715115. Fluid agrees with leukaemia-all-aml.
 - UNCHECKED: no maximum dose of vinblastine, prednisolone, dexamethasone or etoposide in LCH and HLH was found (guidelines opened give none), so none is stated.
 - UNCHECKED: sacrococcygeal teratoma more often malignant after 2 months of age; AFP follow-up for 3 years (standard teaching).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Vinblastine 6 mg/m2 and prednisolone to 40 mg/m2/day: LCH-IV plan, in the SIOP Europe application to WHO, 2023. No limit in mg found in it, nor for the HLH drugs, so none is stated.

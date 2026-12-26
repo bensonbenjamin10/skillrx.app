@@ -33,3 +33,6 @@ Reviewer (26 Dec 2026):
 - Corrected: transfusion step now says faster in shock and 5 mL/kg in heart failure (as in ida-nutritional-anaemia). Stable children with immune haemolysis and Hb above 5 g/dL seldom need blood (BSH 2017).
 - Added: Evans syndrome and immune tests before treatment (BSH 2017), `b-hgs-evans`; warning on large doses of vitamin C (IAP 2022 lists it as a rare risk).
 - UNCHECKED: prednisolone maximum 60 mg a day in immune haemolysis (no paediatric source found; usual ceiling); the first 5 mL/kg of blood slowly; autoimmune lymphoproliferative syndrome line (standard teaching).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Prednisolone 2 mg/kg/day: Kinderformularium (Dutch paediatric formulary), with no limit printed. 60 mg stays the usual limit, UNCHECKED.

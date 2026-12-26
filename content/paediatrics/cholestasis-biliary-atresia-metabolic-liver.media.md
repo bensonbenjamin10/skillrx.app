@@ -33,3 +33,6 @@ Reviewer (26 Dec 2026):
 - Added: `b-cle-bili`, inherited bilirubin disorders (PMC12875353, PMC12180819, PMC12872385); citrin deficiency (PMC13510412, PMC13391237); Indian childhood cirrhosis (PMC7120643, PMC6960211); urine copper cut-offs.
 - UNCHECKED: cholestyramine limit of 8 g a day (no paediatric source opened; adults 4 to 16 g, PMC11505983); rifampicin 600 mg a day; urine copper above 100 and, in a child, 40 microgram; 1 in 10 syndromic biliary atresia; referral above 2 mg/dL; 125% energy; odevixibat supply in India; ALT after shock.
 - FISPGHAN 2025 read as an abstract; NASPGHAN and ESPGHAN 2017 not reopened.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Rifampicin 10 mg/kg/day, at most 600 mg, for itch: Perth Children's Hospital monograph. Cholestyramine 0.25 to 0.5 g/kg/day: IAP STG 2022; Kinderformularium (Dutch paediatric formulary) allows 16 g a day under 6 years, so 8 g is a cautious limit.

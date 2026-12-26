@@ -32,3 +32,6 @@ Reviewer (26 Dec 2026):
 - Corrected: Duchenne heart check "yearly from 10 years or earlier" to "at diagnosis, then every year" (2018 care considerations). Exon skipping "1 in 12" to "between 1 in 7 and 1 in 12" (exon 51 about 14%, exons 53 and 45 about 8% each, PMC13499840). Infant botulism: "antitoxin" to human botulism immunoglobulin, as in dpt-diphtheria-pertussis-tetanus. Potassium in periodic paralysis now has a ceiling of 200 mmol a day (PMC8832865 gives 200 to 250).
 - Added: `b-fdg-mgdx`, proving myasthenia: ice pack, antibodies, more than 10% decrement (Frontiers in Neurology 2020, doi 10.3389/fneur.2020.00743).
 - UNCHECKED: vital capacity 20 mL/kg as the point to intubate (standard teaching). Acetazolamide limit of 1 g a day in periodic paralysis.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Acetazolamide 1 g a day: within Kinderformularium (Dutch paediatric formulary) limits (1 to 1.5 g by use).

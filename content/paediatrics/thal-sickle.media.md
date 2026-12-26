@@ -32,3 +32,6 @@ Reviewer (26 Dec 2026):
 - Confirmed: morphine 0.1 mg/kg IV, first dose at most 5 mg: NHS Greater Glasgow and Clyde sickle protocol. Codeine and tramadol under 12 years: PMC9492592, PMC10459115. Disability Act listing: PMC13891168. Folic acid ages: ICMR workflow PDF read.
 - Added: late damage (`b-ths-late`) from IAP STG 2022 and standard teaching; Hb to 10 g/dL before an anaesthetic if below 9, exchange for high-risk surgery (`b-ths-preop`), same Glasgow protocol.
 - UNCHECKED: paracetamol 1 g and ibuprofen 400 mg limits (usual labels); morphine 10 mg first dose in a large adolescent as a sickle-specific figure; splenectomy at 200 to 220 mL/kg a year and HbA2 4% (from the medicine and obstetrics notes); chorionic villi at 11 to 13 weeks; Doppler ages and 200 cm/s (agrees with the medicine note).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Paracetamol 1 g and ibuprofen 400 mg a dose: Kinderformularium (Dutch paediatric formulary). Morphine 0.1 to 0.2 mg/kg, at most 5 to 10 mg: Perth Children's Hospital monograph.

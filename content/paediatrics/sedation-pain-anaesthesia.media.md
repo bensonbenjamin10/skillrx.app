@@ -30,3 +30,6 @@ Reviewer (26 Dec 2026):
 - Corrected: sucrose "up to 0.5 mL over 2 kg" to 0.2 to 0.5 mL preterm, 0.5 to 1 mL under 1 month, 1 to 2 mL at 1 to 18 months (Melbourne); IV paracetamol "often 7.5 mg/kg" to a firm dose with volume and daily limit; midazolam IV given a limit of 2 mg a dose (Children's Hospital of Philadelphia, 2 to 2.5 mg); flumazenil total 0.05 mg/kg or 1 mg; suxamethonium at most 150 mg; dantrolene repeat every 10 minutes, often 10 mg/kg in all (surgery anaesthesia note); fentanyl volume in the case.
 - Added: `b-spa-levels` (depth of sedation), `b-spa-after` (airway, tube size, ASA class, vomiting, delirium).
 - UNCHECKED: lipid bolus limit 100 mL; 2 hours of watching after an antidote; analgesic ketamine 0.1 to 0.3 mg/kg; trials behind "one short anaesthetic does not harm"; ages for each pain scale; ondansetron 0.1 mg/kg max 4 mg for vomiting after surgery (the gastroenteritis dose in DOSES.md is 0.15, max 8).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Lipid 1.5 mL/kg: Royal Children's Hospital Melbourne; 100 mL bolus above 70 kg: ASRA advice as printed by UCSF. Ondansetron 0.1 mg/kg, at most 4 mg, after surgery: Kinderformularium (Dutch paediatric formulary).

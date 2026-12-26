@@ -41,3 +41,6 @@ Reviewer (26 Dec 2026):
 - UNCHECKED: metronidazole 10 mg/kg 8-hourly, at most 500 mg, for soil: worked from 30 mg/kg/day, at most 1.5 g, in DOSES.md. ICMR gives 500 mg 8-hourly for adults.
 - UNCHECKED, standard teaching: healing times; toddler fracture 3 to 4 weeks; throwing shoulder 3 months off; earliest return at 1 to 2 weeks after heat stroke; no re-manipulation after about a week; muscle death at about 6 hours; second impact syndrome is rare.
 - Causes of avoidable injury in `b-ofs-india` (roofs, two-wheelers, kite string): general Indian experience, no survey opened.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Metronidazole 10 mg/kg 8-hourly, at most 500 mg: MSF tetanus guideline (at most 1.5 g a day) and Kinderformularium (Dutch paediatric formulary) (IV, at most 500 mg a dose).

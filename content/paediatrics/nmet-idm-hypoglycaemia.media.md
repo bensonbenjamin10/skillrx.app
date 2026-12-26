@@ -31,3 +31,6 @@ Reviewer (26 Dec 2026):
 UNCHECKED (standard teaching, not opened):
 - Glucagon maximum 1 mg; naloxone and withdrawal fits; phenobarbitone 20 mg/kg in withdrawal; octreotide and gut necrosis; SSRI jitteriness for 2 to 5 days; list of tubes in `b-nme-tubes`.
 - The obstetrics newborn note gives IV dextrose below 25 mg/dL (AAP and IAP line); ICMR says below 20.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Glucagon at most 1 mg: US label 2024 and Kinderformularium (Dutch paediatric formulary).
