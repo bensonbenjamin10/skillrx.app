@@ -34,6 +34,7 @@ Reviewer (25 Dec 2026), note read whole; picture downloaded, looked at, sha256 a
 9. ICMR child workflow re-read: ultrasound and karyotype in girls, 24 to 48 hours: confirmed.
 10. Added: parastomal hernia row. No lasting gain from prophylactic mesh: PMC13602437, PMC13006352. Rest of the row: UNCHECKED (standard teaching).
 11. Corrected (S23 reviewer, 25 Dec 2026): `b-he-child` advised repair before discharge in a newborn. HIP trial, under 37 weeks: serious adverse events 28% early, 18% after discharge and beyond 55 weeks; incarceration 1.3% and 4% (PMC10966421). Three 2025 meta-analyses agree on waiting (abstracts).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 64, pp 1058-1082): confirmed canal, femoral ring, Hesselbach and EHS codes, three open femoral approaches, 10 x 15 cm mesh behind, small bites and 4 to 1, suture only under 1 cm, burst abdomen at about day 6, parastomal row (common, closing the stoma best, mesh better than sutures), watchful waiting; no factual correction needed; added hidden hernia on the other side, Shouldice, darn and Desarda, obturator repair, re-siting a stoma does not help, second epigastric defect, lumbar mimics, umbilical hernia in pregnancy; book differs on infant umbilical repair (from 2 years), chronic pain (up to 20%), Lichtenstein mesh (8 x 15 cm), prophylactic stoma mesh (may help), cirrhosis (fascial suture), Spigelian site (above the arcuate line). The 20% lower limit for loss of domain is not in the book: still open.
 
 ## Pictures to import
 

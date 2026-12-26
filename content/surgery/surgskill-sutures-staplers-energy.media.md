@@ -25,3 +25,4 @@
 - UNCHECKED: polyglactin half strength at 3 weeks; 15 seconds of compression; blunt needles "halve" glove punctures (PMC6924871 confirms a reduction, not the size); drain removal volumes.
 
 No pictures.
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 7, pp 103-116; ch 4, pp 38-49): confirmed needle grip, six throws for smooth thread, cut and coag voltages, narrow pedicle rule, 7 mm sealing, trunk stitches 10 to 14 days, 0.5 cm small bites; corrected silk (strength mostly lost by 6 to 12 months, not a year or two); added stitch spacing, earthing burns, topical haemostatic agents, T-tube, suction off before removal, stromal cells; book differs on polyglactin (30% at 3 weeks, p 106), polydioxanone (50% at 4 weeks, p 106), face stitches (3 to 5 days, p 109) and drain volumes (no set volume, p 116). Still unchecked: 15 seconds of compression, blunt needles halving punctures.

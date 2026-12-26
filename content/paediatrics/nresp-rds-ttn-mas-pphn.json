@@ -1,0 +1,1640 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "nresp-rds-ttn-mas-pphn",
+    "title": "The newborn who breathes fast: RDS, wet lung, meconium, PPHN and apnoea",
+    "chapter": 126,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "Respiratory distress in newborn",
+      "RDS",
+      "HMD",
+      "Surfactant",
+      "TTN",
+      "TTNB",
+      "Wet lung",
+      "MAS",
+      "PPHN",
+      "Silverman score",
+      "CPAP in newborn",
+      "Neonatal pneumothorax"
+    ],
+    "alsoCovers": [
+      128,
+      129,
+      130,
+      125,
+      132,
+      133
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "AHA and ATS: pediatric pulmonary hypertension (2015)",
+      "ICMR Standard Treatment Workflows: respiratory distress in neonates (2022)",
+      "European Consensus Guidelines on respiratory distress syndrome (2025)",
+      "National Neonatology Forum India: surfactant and oxygen therapy guidelines",
+      "WHO: antenatal corticosteroids for preterm birth (2022)",
+      "MoHFW: Facility Based Newborn Care operational guidelines (2025)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-nrs-rdsq",
+    "q-nrs-oiq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-nrs-start",
+      "level": 1,
+      "text": "Distress in the first minutes at the bedside",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-nrs-what",
+      "content": [
+        {
+          "text": "Respiratory distress is "
+        },
+        {
+          "text": "any one",
+          "bold": true
+        },
+        {
+          "text": " of these: more than 60 breaths a minute, chest indrawing, flaring nostrils, a grunt, or blue colour. The grunt is the baby closing his own larynx to hold the lungs open. Do not wait for the film: "
+        },
+        {
+          "text": "warmth, saturation, support",
+          "bold": true
+        },
+        {
+          "text": ", then the cause."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nrs-cause",
+      "caption": "Age and story name the cause",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Who",
+        "Course",
+        "Film"
+      ],
+      "rows": [
+        {
+          "id": "r-rds",
+          "cells": [
+            [
+              {
+                "text": "RDS",
+                "bold": true
+              },
+              {
+                "text": " (too little surfactant)"
+              }
+            ],
+            "Preterm; mother with diabetes",
+            "From birth, worse over 48 to 72 hours",
+            "Small, ground-glass lungs, air bronchograms"
+          ]
+        },
+        {
+          "id": "r-ttn",
+          "cells": [
+            [
+              {
+                "text": "TTN",
+                "bold": true
+              },
+              {
+                "text": " (wet lung)"
+              }
+            ],
+            "Late preterm or term, caesarean before labour",
+            [
+              {
+                "text": "From birth, mild, "
+              },
+              {
+                "text": "gone in 1 to 3 days",
+                "bold": true
+              }
+            ],
+            "Streaks at the hila, fluid in the fissure, full lungs"
+          ]
+        },
+        {
+          "id": "r-mas",
+          "cells": [
+            [
+              {
+                "text": "MAS",
+                "bold": true
+              }
+            ],
+            "Term or post-term, stained liquor",
+            "From birth, can worsen fast",
+            "Patches with overfilled lungs"
+          ]
+        },
+        {
+          "id": "r-pneu",
+          "cells": [
+            "Pneumonia, sepsis",
+            "Long rupture, fever, foul liquor",
+            [
+              {
+                "text": "Any time; suspect if distress "
+              },
+              {
+                "text": "starts after 6 hours",
+                "bold": true
+              }
+            ],
+            "Can look exactly like RDS"
+          ]
+        },
+        {
+          "id": "r-pphn",
+          "cells": [
+            [
+              {
+                "text": "PPHN",
+                "bold": true
+              }
+            ],
+            "Term, after asphyxia, MAS, sepsis",
+            "Very blue for the amount of lung disease",
+            "Clear, dark lungs or the parent disease"
+          ]
+        },
+        {
+          "id": "r-air",
+          "cells": [
+            "Pneumothorax",
+            "MAS, CPAP, bagging",
+            [
+              {
+                "text": "Sudden",
+                "bold": true
+              },
+              {
+                "text": " fall"
+              }
+            ],
+            "Air at the edge, shifted heart"
+          ]
+        },
+        {
+          "id": "r-surg",
+          "cells": [
+            "Surgical",
+            "Sunken belly; frothing; noisy breath",
+            "From birth",
+            "Bowel in chest; coiled tube"
+          ]
+        },
+        {
+          "id": "r-cv",
+          "cells": [
+            "Heart",
+            "Blue without much distress, or grey with weak pulses",
+            "Hours to days",
+            "Large heart or odd shape"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nrs-sas",
+      "caption": "Silverman Anderson score: 0 well, 10 worst",
+      "rowHeaders": true,
+      "columns": [
+        "Sign",
+        "0",
+        "1",
+        "2"
+      ],
+      "rows": [
+        {
+          "id": "r-up",
+          "cells": [
+            "Upper chest",
+            "Moves with the belly",
+            "Lags",
+            "See-saw"
+          ]
+        },
+        {
+          "id": "r-low",
+          "cells": [
+            "Lower ribs drawn in",
+            "None",
+            "Just seen",
+            "Marked"
+          ]
+        },
+        {
+          "id": "r-xip",
+          "cells": [
+            "Xiphoid drawn in",
+            "None",
+            "Just seen",
+            "Marked"
+          ]
+        },
+        {
+          "id": "r-nar",
+          "cells": [
+            "Nostrils flare",
+            "None",
+            "Slight",
+            "Marked"
+          ]
+        },
+        {
+          "id": "r-gr",
+          "cells": [
+            "Grunt",
+            "None",
+            "With stethoscope",
+            "Heard at the bedside"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-nrs-algo",
+      "title": "Breathing support (ICMR)",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Warm the baby, position the head, oximeter on the right hand. Severe: score above 6, shock, or repeated apnoea?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Bag or intubate, ventilate, treat shock, and call the NICU"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Born before 32 weeks?",
+          "branches": [
+            {
+              "label": "Yes, and saturation under 91% or any score of 1 or more",
+              "outcome": "Early CPAP. Plan for surfactant and transfer"
+            },
+            {
+              "label": "Yes, with neither",
+              "outcome": "Watch closely, caffeine, warmth"
+            },
+            {
+              "label": "No, 32 weeks or more",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Saturation below 91%?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Watch the score and saturation every hour. CPAP if the score is 4 or more"
+            },
+            {
+              "label": "Yes",
+              "outcome": "Nasal oxygen 0.5 to 1 L/min, up to 2 L/min. CPAP if no better, or if the score is 4 or more"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nrs-target",
+      "content": [
+        {
+          "text": "Aim for a saturation of "
+        },
+        {
+          "text": "91 to 95%",
+          "bold": true
+        },
+        {
+          "text": " in any baby on oxygen, with alarms at 89 and 95%. Lower costs lives, and higher costs eyes (retinopathy). A saturation of 100% in oxygen is an "
+        },
+        {
+          "text": "error to correct",
+          "bold": true
+        },
+        {
+          "text": ", not a comfort. In room air, 100% is fine."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nrs-tests",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-film",
+          "text": [
+            {
+              "text": "Chest film if distress lasts "
+            },
+            {
+              "text": "beyond 6 hours",
+              "bold": true
+            },
+            {
+              "text": ", worsens, or puzzles you. Not for every baby."
+            }
+          ]
+        },
+        {
+          "id": "i-lus",
+          "text": "Lung ultrasound, in trained hands, shows RDS within 2 hours of birth."
+        },
+        {
+          "id": "i-blood",
+          "text": "Glucose for all. Blood gas for those on CPAP or worse. Culture and antibiotics if there are risks for sepsis: see the sepsis note."
+        },
+        {
+          "id": "i-feed",
+          "text": "Feed by breast if the rate is under 70 with no support, and by stomach tube if he is on support and stable. IV fluid is for severe distress."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nrs-satq",
+      "questionId": "q-nrs-satq"
+    },
+    {
+      "type": "heading",
+      "id": "h-nrs-rds",
+      "level": 1,
+      "text": "RDS and apnoea: the preterm lung",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-nrs-rdsp",
+      "content": [
+        {
+          "text": "Surfactant lowers surface tension so that small air sacs stay open. It is scarce before 34 weeks. Without it the lungs collapse at each breath out, blood passes through unaired lung, and leaked protein forms the "
+        },
+        {
+          "text": "hyaline membranes",
+          "bold": true
+        },
+        {
+          "text": ". It gets worse for 2 to 3 days, then a flow of urine marks recovery. High maternal insulin delays surfactant. Labour and steroids speed it up."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nrs-film",
+      "caption": "RDS on the film, and before birth",
+      "rowHeaders": true,
+      "columns": [
+        "Look at",
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "id": "r-g1",
+          "cells": [
+            "Film grade 1",
+            "Fine granules in both lungs"
+          ]
+        },
+        {
+          "id": "r-g2",
+          "cells": [
+            "Film grade 2",
+            "Granules with air bronchograms beyond the heart border"
+          ]
+        },
+        {
+          "id": "r-g3",
+          "cells": [
+            "Film grade 3",
+            "Heart and diaphragm borders blurred"
+          ]
+        },
+        {
+          "id": "r-g4",
+          "cells": [
+            "Film grade 4",
+            "White lungs, heart not seen"
+          ]
+        },
+        {
+          "id": "r-ls",
+          "cells": [
+            "Liquor tests",
+            "Lecithin to sphingomyelin ratio of 2 or more, or phosphatidylglycerol present: lungs mature. In a mother with diabetes the ratio can mislead"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nrs-steps",
+      "caption": "Four things that change the outcome in RDS",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Do",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-ans",
+          "cells": [
+            [
+              {
+                "text": "Before birth",
+                "bold": true
+              }
+            ],
+            "Steroid for the mother, 24 to 34 weeks",
+            [
+              {
+                "text": "Dexamethasone "
+              },
+              {
+                "text": "6 mg IM every 12 hours, 4 doses",
+                "bold": true
+              },
+              {
+                "text": ". Betamethasone 12 mg IM, 2 doses 24 hours apart, is the other choice. Best over 24 hours before birth, but do not hold it if birth looks sooner"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpap",
+          "cells": [
+            [
+              {
+                "text": "CPAP from birth",
+                "bold": true
+              }
+            ],
+            "6 to 8 cmH2O by prongs or mask",
+            "Start before he tires. Pass a stomach tube to let air out"
+          ]
+        },
+        {
+          "id": "r-surf",
+          "cells": [
+            [
+              {
+                "text": "Early surfactant",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "On CPAP of 6 or more needing "
+              },
+              {
+                "text": "30% oxygen or more",
+                "bold": true
+              },
+              {
+                "text": ", or on ultrasound signs; or if he needs a tube"
+              }
+            ],
+            [
+              {
+                "text": "Poractant alfa "
+              },
+              {
+                "text": "200 mg/kg (2.5 mL/kg)",
+                "bold": true
+              },
+              {
+                "text": "; beractant 100 mg/kg (4 mL/kg)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-caf",
+          "cells": [
+            [
+              {
+                "text": "Caffeine citrate",
+                "bold": true
+              }
+            ],
+            "All under 32 weeks, and before the tube comes out",
+            [
+              {
+                "text": "20 mg/kg",
+                "bold": true
+              },
+              {
+                "text": ", then 5 to 10 mg/kg once a day"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nrs-lisa",
+      "content": [
+        {
+          "text": "How to give it.",
+          "bold": true
+        },
+        {
+          "text": " In a baby who breathes, use a "
+        },
+        {
+          "text": "thin catheter",
+          "bold": true
+        },
+        {
+          "text": " through the cords while CPAP goes on (LISA). It beats intubation for the dose, and beats bagging it in. No skill in this? Intubate, give, and take the tube out soon (INSURE). Turn the oxygen down within minutes, since the lungs open fast: high settings now cause a pneumothorax. Repeat if he still needs much oxygen and nothing else explains it."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nrs-cpapuse",
+      "caption": "Running CPAP",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Answer"
+      ],
+      "rows": [
+        {
+          "id": "r-start",
+          "cells": [
+            "Start",
+            "6 cmH2O. Change by 1 at a time, up to 8, by effort, oxygen need and film"
+          ]
+        },
+        {
+          "id": "r-fail",
+          "cells": [
+            "It is failing if",
+            "He still needs more than 60 to 70% oxygen (ICMR), has repeated apnoea, shock, or a rising score. In RDS do not wait for this: surfactant is due at 30%"
+          ]
+        },
+        {
+          "id": "r-wean",
+          "cells": [
+            "Come down when",
+            "He is calm and in little oxygen. Lower the oxygen first, then the pressure"
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            "Do not use in",
+            "Diaphragmatic hernia, oesophageal atresia with fistula, blocked back of the nose, gut perforation, or a baby who does not breathe"
+          ]
+        },
+        {
+          "id": "r-harm",
+          "cells": [
+            "Watch for",
+            "Sore or cut nasal septum, blown-up belly, pneumothorax"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nrs-apnoea",
+      "caption": "Apnoea: a pause of 20 seconds, or shorter with a slow heart or blue colour",
+      "rowHeaders": true,
+      "columns": [
+        "Kind",
+        "Clue",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-prem",
+          "cells": [
+            [
+              {
+                "text": "Of prematurity",
+                "bold": true
+              }
+            ],
+            "Under 34 weeks, starts day 2 to 7, well between",
+            "Caffeine; CPAP if it goes on; head in line. Stop caffeine at about 34 weeks, then watch for 5 to 7 days"
+          ]
+        },
+        {
+          "id": "r-sec",
+          "cells": [
+            [
+              {
+                "text": "From illness",
+                "bold": true
+              }
+            ],
+            "Term baby, first day, or new after a good week",
+            "Glucose, sepsis tests, temperature, blood count, scan of the head, fits, drugs given to the mother"
+          ]
+        },
+        {
+          "id": "r-per",
+          "cells": [
+            "Periodic breathing",
+            "Pauses under 10 seconds, no colour change",
+            "Nothing"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nrs-rdsq",
+      "questionId": "q-nrs-rdsq"
+    },
+    {
+      "type": "trap",
+      "id": "b-nrs-caf",
+      "title": "Where people go wrong: the two ways to write caffeine",
+      "content": [
+        {
+          "text": "Caffeine "
+        },
+        {
+          "text": "citrate",
+          "bold": true
+        },
+        {
+          "text": " 20 mg is only 10 mg of caffeine "
+        },
+        {
+          "text": "base",
+          "bold": true
+        },
+        {
+          "text": ". Doses here are citrate. Read the label and write \"citrate\" on the chart. And never put new apnoea in a "
+        },
+        {
+          "text": "term",
+          "bold": true
+        },
+        {
+          "text": " baby down to age: it is sepsis, a fit, low glucose or a bleed until you have looked."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nrs-apq",
+      "questionId": "q-nrs-apq"
+    },
+    {
+      "type": "heading",
+      "id": "h-nrs-term",
+      "level": 1,
+      "text": "The term baby: wet lung, meconium, PPHN",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-nrs-ttn",
+      "content": [
+        {
+          "text": "TTN.",
+          "bold": true
+        },
+        {
+          "text": " Before birth the lungs hold fluid. Labour switches the lining from making fluid to taking it up. A baby born by caesarean "
+        },
+        {
+          "text": "before labour",
+          "bold": true
+        },
+        {
+          "text": " misses this. He breathes at 80 to 100 a minute, looks well, and needs little oxygen, under 40%. Support, watch and feed. Diuretics and salbutamol are not routine. It is a diagnosis made "
+        },
+        {
+          "text": "looking back",
+          "bold": true
+        },
+        {
+          "text": ": more oxygen, or no better at 24 hours, means look again for infection, RDS or heart disease. Elective caesarean from 39 weeks prevents most of it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nrs-mas",
+      "content": [
+        {
+          "text": "Meconium aspiration.",
+          "bold": true
+        },
+        {
+          "text": " Stress makes the fetus pass and gasp in meconium. It "
+        },
+        {
+          "text": "blocks",
+          "bold": true
+        },
+        {
+          "text": " small airways (some shut, some act as a one-way valve), "
+        },
+        {
+          "text": "inflames",
+          "bold": true
+        },
+        {
+          "text": " the lung, and "
+        },
+        {
+          "text": "knocks out surfactant",
+          "bold": true
+        },
+        {
+          "text": ". Of babies born through stained liquor, about 3 to 12% fall ill, and 10 to 30% of these leak air. Care: gentle CPAP or ventilation with enough time to breathe out, surfactant if severe, and early watch for PPHN. Antibiotics only if infection is likely. No steroids as routine. Milk or blood can be breathed in too: think of a gullet fistula if a baby chokes at every feed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nrs-ttnq",
+      "questionId": "q-nrs-ttnq"
+    },
+    {
+      "type": "text",
+      "id": "b-nrs-pphn",
+      "content": [
+        {
+          "text": "PPHN.",
+          "bold": true
+        },
+        {
+          "text": " The vessels in the lung do not relax after birth, so blue blood crosses the "
+        },
+        {
+          "text": "foramen ovale and duct",
+          "bold": true
+        },
+        {
+          "text": " from right to left and misses the lungs. Causes: asphyxia, MAS, sepsis, RDS, diaphragmatic hernia, and drugs that shut the duct in late pregnancy (NSAIDs). Suspect it when saturation swings with handling, or when the "
+        },
+        {
+          "text": "right hand reads 5 to 10 points or more above the foot",
+          "bold": true
+        },
+        {
+          "text": ". No gap does not exclude it, as the shunt may be at the atrium. "
+        },
+        {
+          "text": "Echo",
+          "bold": true
+        },
+        {
+          "text": " proves it, and rules out heart disease."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nrs-pphntx",
+      "caption": "PPHN: climb one step at a time",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Do",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-calm",
+          "cells": [
+            "1. Calm and correct",
+            "Warm, quiet, few hands. Fix glucose, calcium and acidosis. Treat the lung: CPAP, ventilation, surfactant",
+            "Pre-ductal saturation 91 to 95% (some units 95 to 98%), PaCO2 40 to 50 mmHg. Never overbreathe"
+          ]
+        },
+        {
+          "id": "r-bp",
+          "cells": [
+            "2. Blood pressure",
+            "Saline 10 mL/kg if dry, then noradrenaline or adrenaline",
+            "Low body pressure worsens the shunt"
+          ]
+        },
+        {
+          "id": "r-ino",
+          "cells": [
+            [
+              {
+                "text": "3. "
+              },
+              {
+                "text": "Inhaled nitric oxide",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "20 ppm",
+                "bold": true
+              },
+              {
+                "text": " when the oxygenation index is above 25, in a baby born at 34 weeks or more"
+              }
+            ],
+            "Check methaemoglobin. Wean slowly, never stop at once"
+          ]
+        },
+        {
+          "id": "r-sil",
+          "cells": [
+            "4. No nitric oxide, or no response",
+            [
+              {
+                "text": "Sildenafil",
+                "bold": true
+              },
+              {
+                "text": ": by tube 1 mg/kg every 6 hours, or IV 0.4 mg/kg over 3 hours, then 1.6 mg/kg a day"
+              }
+            ],
+            "Watch blood pressure. Milrinone if the heart is weak"
+          ]
+        },
+        {
+          "id": "r-ecmo",
+          "cells": [
+            "5. ECMO",
+            "Talk early, above 25 to 30. Index above 40 for hours",
+            "Few centres in India"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nrs-oi",
+      "content": [
+        {
+          "text": "Oxygenation index = mean airway pressure x inspired oxygen (%) / PaO2.",
+          "bold": true
+        },
+        {
+          "text": " At a mean pressure of 15 on 100% oxygen with a PaO2 of 50 mmHg it is 15 x 100 / 50 = "
+        },
+        {
+          "text": "30",
+          "bold": true
+        },
+        {
+          "text": ". Above 25 is the usual point for nitric oxide."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nrs-after",
+      "content": [
+        {
+          "text": "Term babies who come through PPHN need a "
+        },
+        {
+          "text": "hearing test",
+          "bold": true
+        },
+        {
+          "text": " (deafness can come late), and a check of development at 2 years. Some have learning or hearing problems. Tell the parents before he goes home."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nrs-oiq",
+      "questionId": "q-nrs-oiq"
+    },
+    {
+      "type": "heading",
+      "id": "h-nrs-fall",
+      "level": 1,
+      "text": "When he falls suddenly",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-nrs-leak",
+      "caption": "Air leak and bleeding",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Clue",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-ptx",
+          "cells": [
+            [
+              {
+                "text": "Pneumothorax",
+                "bold": true
+              }
+            ],
+            "Sudden blue, slow heart, one side quiet, heart sounds moved, chest glows on a cold light",
+            "Tension: needle at once. Then a chest tube"
+          ]
+        },
+        {
+          "id": "r-med",
+          "cells": [
+            "Pneumomediastinum",
+            "Muffled heart, \"sail\" sign on the film",
+            "Watch"
+          ]
+        },
+        {
+          "id": "r-pie",
+          "cells": [
+            "Interstitial emphysema",
+            "Tiny bubbles in a ventilated preterm lung",
+            "Lower the pressures; bad side down"
+          ]
+        },
+        {
+          "id": "r-per",
+          "cells": [
+            "Pneumopericardium",
+            "Sudden loss of pulse, heart ringed by air",
+            "Needle below the xiphoid"
+          ]
+        },
+        {
+          "id": "r-ph",
+          "cells": [
+            [
+              {
+                "text": "Pulmonary haemorrhage",
+                "bold": true
+              }
+            ],
+            "Fresh blood from the tube, day 1 to 4, tiny baby, often with an open duct or after surfactant",
+            [
+              {
+                "text": "Keep the tube clear, "
+              },
+              {
+                "text": "raise the PEEP",
+                "bold": true
+              },
+              {
+                "text": ", blood and plasma as needed, another surfactant dose, then treat the duct"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nrs-needle",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Do not wait for the film. Shine the light if it is in your hand."
+        },
+        {
+          "id": "i-b",
+          "text": "22 or 24 gauge cannula with a three-way tap and a 10 or 20 mL syringe."
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Second space, mid-clavicular line",
+              "bold": true
+            },
+            {
+              "text": ", just "
+            },
+            {
+              "text": "above",
+              "bold": true
+            },
+            {
+              "text": " the third rib; or the fourth or fifth space at the side, between the anterior and mid-axillary lines."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "Draw as you go in. When air comes, slide the plastic in and take out the needle."
+        },
+        {
+          "id": "i-e",
+          "text": "Empty until he pinks up. Put in a chest tube if he is on a ventilator or it fills again."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-nrs-o2wash",
+      "title": "Where people go wrong: 100% oxygen to clear a small pneumothorax",
+      "content": [
+        {
+          "text": "The old \"nitrogen washout\" did not speed healing in newborns, and it harms preterm eyes and lungs. A small leak in a baby with little distress needs only "
+        },
+        {
+          "text": "watching, and oxygen to 91 to 95%",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-nrs-dope",
+      "title": "The alarm at 3 am",
+      "presentation": "A 32-week baby on CPAP for RDS had surfactant 6 hours ago and was down to 25% oxygen. He is suddenly blue, with a heart rate of 70. The left chest is quiet.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What do you check in 20 seconds?",
+          "reveal": "Prongs in the nose, gas flowing, airway clear. In a baby with a tube: Displaced, Obstructed, Pneumothorax, Equipment (DOPE)."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "The prongs are in place. The left chest glows brightly and heart sounds are on the right. What is it?",
+          "reveal": "Tension pneumothorax on the left. The lungs opened after surfactant, and the pressure stayed."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What next?",
+          "reveal": "Needle the left second space now, then a chest tube and a film. Intubate if he does not recover."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "What could have prevented it?",
+          "reveal": "Lowering support as oxygen needs fell, and a review soon after surfactant."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nrs-ptxq",
+      "questionId": "q-nrs-ptxq"
+    },
+    {
+      "type": "india",
+      "id": "b-nrs-india",
+      "content": [
+        {
+          "text": "Who goes where.",
+          "bold": true
+        },
+        {
+          "text": " From a newborn corner or stabilisation unit to the "
+        },
+        {
+          "text": "SNCU",
+          "bold": true
+        },
+        {
+          "text": ": under 1,800 g or under 34 weeks, or distress with indrawing or grunt, or saturation not held with oxygen. From the SNCU to a "
+        },
+        {
+          "text": "NICU",
+          "bold": true
+        },
+        {
+          "text": ": under 1,000 g or under 28 weeks, or a need for ventilation. Before the ambulance: warm him, check glucose, secure the airway and vein, give the due antibiotic and write its time. Check him every 30 minutes on the road. Bubble CPAP at a district SNCU prevents many of these journeys."
+        }
+      ],
+      "sources": [
+        "ICMR Standard Treatment Workflows: neonatal transport (2022)",
+        "MoHFW: Facility Based Newborn Care operational guidelines (2025)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-nrs-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Warmth, saturation of 91 to 95%, score, then cause. Film if it lasts past 6 hours."
+        },
+        {
+          "id": "p-b",
+          "text": "RDS: steroid before birth, CPAP from birth, surfactant at 30% oxygen, caffeine under 32 weeks."
+        },
+        {
+          "id": "p-c",
+          "text": "TTN is mild and gone in 1 to 3 days. Not better at 24 hours: look again."
+        },
+        {
+          "id": "p-d",
+          "text": "MAS: gentle support, and watch for air leak and PPHN."
+        },
+        {
+          "id": "p-e",
+          "text": "PPHN: hand above foot, echo, blood pressure, nitric oxide 20 ppm above an index of 25, or sildenafil."
+        },
+        {
+          "id": "p-f",
+          "text": "Sudden collapse on one side: needle first."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-nrs-satq",
+      "stem": "A 34-week baby, 3 hours old, has a rate of 70, clear lower chest indrawing and a grunt you can hear: a score of 5. On nasal oxygen at 2 L/min his saturation is 90%. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Raise nasal oxygen to 5 L/min"
+        },
+        {
+          "key": "B",
+          "text": "Start CPAP and aim for 91 to 95%"
+        },
+        {
+          "key": "C",
+          "text": "Give 100% oxygen by hood until he is at 100%"
+        },
+        {
+          "key": "D",
+          "text": "Intubate at once"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More flow may lift the reading",
+          "C": "It clears the blue colour",
+          "D": "He is working hard"
+        },
+        "whyRight": "The grunt shows that he is trying to hold his lungs open. CPAP does this for him and saves many babies a ventilator.",
+        "memoryCues": [
+          "A grunt is a request for CPAP."
+        ],
+        "allOptions": {
+          "A": "Above 2 L/min cold dry gas hurts the nose, and the pressure it gives is unknown",
+          "B": "Score of 4 or more, and not held on nasal oxygen",
+          "C": "He still lacks pressure, and high oxygen injures his eyes",
+          "D": "His score is not above 6 and he has no shock or apnoea. CPAP comes first"
+        },
+        "references": [
+          {
+            "source": "ICMR Standard Treatment Workflows: respiratory distress in neonates (2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "oxygen",
+        "CPAP"
+      ],
+      "teaches": [
+        "b-nrs-algo",
+        "b-nrs-target"
+      ]
+    },
+    {
+      "id": "q-nrs-rdsq",
+      "stem": "A baby of 29 weeks, 1.1 kg, is 2 hours old on CPAP of 7 cmH2O. He breathes well but needs 40% oxygen for 91%. The film shows ground-glass lungs. What is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait until he needs 60% oxygen"
+        },
+        {
+          "key": "B",
+          "text": "Stop CPAP and put him in an oxygen hood"
+        },
+        {
+          "key": "C",
+          "text": "Poractant 220 mg by thin catheter while CPAP continues"
+        },
+        {
+          "key": "D",
+          "text": "Intubate, and ventilate for 3 days"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Many units once used higher limits",
+          "B": "It is gentler on the nose",
+          "D": "A tube secures the airway"
+        },
+        "whyRight": "Need for 30% oxygen or more on CPAP early in life predicts that CPAP alone will fail. Surfactant in the first 2 hours lowers deaths and air leak.",
+        "memoryCues": [
+          "Thirty per cent on CPAP: surfactant."
+        ],
+        "allOptions": {
+          "A": "Late surfactant works less well, and he will tire",
+          "B": "Without pressure his lungs collapse",
+          "C": "200 mg/kg, early, with no ventilator",
+          "D": "He breathes well. Days on a ventilator injure the lung"
+        },
+        "references": [
+          {
+            "source": "European Consensus Guidelines on respiratory distress syndrome (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "RDS",
+        "surfactant"
+      ],
+      "teaches": [
+        "b-nrs-steps",
+        "b-nrs-lisa"
+      ]
+    },
+    {
+      "id": "q-nrs-apq",
+      "stem": "A 30-week baby, day 4, has five pauses of 20 seconds with a heart rate of 80. Between them he is active and feeds are tolerated. Glucose, temperature and tests for sepsis are normal. What is the first drug?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Caffeine citrate 20 mg/kg, then 5 to 10 mg/kg a day"
+        },
+        {
+          "key": "B",
+          "text": "Phenobarbitone 20 mg/kg"
+        },
+        {
+          "key": "C",
+          "text": "Ampicillin and gentamicin for 10 days"
+        },
+        {
+          "key": "D",
+          "text": "Oxygen at 60%"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Pauses can be fits",
+          "C": "New apnoea does raise sepsis",
+          "D": "It lifts the saturation"
+        },
+        "whyRight": "The immature brainstem answers low oxygen by breathing less. Caffeine blocks adenosine, which causes this. It has a wide safety margin.",
+        "memoryCues": [
+          "Small, day 4, well between: caffeine."
+        ],
+        "allOptions": {
+          "A": "Apnoea of prematurity: it drives breathing, and it lowers lung and motor problems later",
+          "B": "He has no other sign of a fit, and it slows breathing",
+          "C": "He is well with normal tests",
+          "D": "It does not stop the pauses, and harms his eyes"
+        },
+        "references": [
+          {
+            "source": "European Consensus Guidelines on respiratory distress syndrome (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "apnoea"
+      ],
+      "teaches": [
+        "b-nrs-apnoea",
+        "b-nrs-steps"
+      ]
+    },
+    {
+      "id": "q-nrs-ttnq",
+      "stem": "A 38-week baby born by planned caesarean breathes at 84 a minute from birth, with a score of 2 and a saturation of 92% on nasal oxygen at 0.5 L/min. The film shows fluid in the right fissure. No risks for sepsis. What is the plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Furosemide 1 mg/kg"
+        },
+        {
+          "key": "B",
+          "text": "Surfactant"
+        },
+        {
+          "key": "C",
+          "text": "Antibiotics for 7 days"
+        },
+        {
+          "key": "D",
+          "text": "Go on with low-flow oxygen, feed by tube, and expect him well in 1 to 3 days"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is lung fluid",
+          "B": "He is breathing fast",
+          "C": "The film can look like infection"
+        },
+        "whyRight": "His story, mild score and film all fit. The safeguard is time: set a review at 24 hours and look again if he has not improved.",
+        "memoryCues": [
+          "Fast, pink and calm: wait and watch."
+        ],
+        "allOptions": {
+          "A": "Trials show no benefit. The fluid leaves through lymph and vessels",
+          "B": "He does not lack it, and he needs little oxygen",
+          "C": "There is no risk or red flag. Watch, and treat if this changes",
+          "D": "TTN settles with support alone"
+        },
+        "references": [
+          {
+            "source": "ICMR Standard Treatment Workflows: respiratory distress in neonates (2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "TTN"
+      ],
+      "teaches": [
+        "b-nrs-ttn",
+        "b-nrs-cause"
+      ]
+    },
+    {
+      "id": "q-nrs-oiq",
+      "stem": "A term baby with MAS is ventilated: mean airway pressure 16, oxygen 100%, PaO2 40 mmHg. The right hand reads 88%, the foot 74%. Echo shows a normal heart with right-to-left flow in the duct. BP is normal. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Overbreathe him to a PaCO2 of 25 mmHg"
+        },
+        {
+          "key": "B",
+          "text": "Inhaled nitric oxide at 20 ppm"
+        },
+        {
+          "key": "C",
+          "text": "Tolazoline"
+        },
+        {
+          "key": "D",
+          "text": "Prostaglandin E1"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Low carbon dioxide does relax lung vessels",
+          "C": "It is an old lung vessel drug",
+          "D": "He is blue, with an open duct"
+        },
+        "whyRight": "Nitric oxide acts only on vessels next to aired lung, so it improves flow without low body pressure. It cuts the need for ECMO. An index of 40 also means calling an ECMO centre, if there is one.",
+        "memoryCues": [
+          "Pressure times oxygen over PaO2. Above 25: nitric oxide."
+        ],
+        "allOptions": {
+          "A": "It cuts blood flow to the brain and is linked to deafness",
+          "B": "His index is 16 x 100 / 40 = 40",
+          "C": "It drops body pressure and causes bleeding. It has been given up",
+          "D": "His heart is normal. It would lower his blood pressure"
+        },
+        "references": [
+          {
+            "source": "AHA and ATS: pediatric pulmonary hypertension (2015)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "PPHN",
+        "oxygenation index"
+      ],
+      "teaches": [
+        "b-nrs-pphntx",
+        "b-nrs-oi"
+      ]
+    },
+    {
+      "id": "q-nrs-ptxq",
+      "stem": "A baby with MAS on a ventilator turns blue. Heart rate falls from 140 to 60 and BP is unrecordable. The right side does not move, and heart sounds are heard best on the far left. The tube is in place. First step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urgent chest film"
+        },
+        {
+          "key": "B",
+          "text": "Adrenaline IV and compressions"
+        },
+        {
+          "key": "C",
+          "text": "Needle in the right second space, mid-clavicular line"
+        },
+        {
+          "key": "D",
+          "text": "Raise the ventilator pressure"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It would prove the diagnosis",
+          "B": "The rate is 60",
+          "D": "One side is not moving"
+        },
+        "whyRight": "Trapped air shifts the heart, kinks the great veins and stops blood coming back. Taking out a few mL restores it within seconds.",
+        "memoryCues": [
+          "Sudden, silent on one side: needle first, film later."
+        ],
+        "allOptions": {
+          "A": "He may die before it is ready",
+          "B": "The heart cannot fill until the air is out",
+          "C": "Tension: air must come out now",
+          "D": "It drives more air into the chest"
+        },
+        "references": [
+          {
+            "source": "Nelson Textbook of Pediatrics 22e, Pulmonary Air Leaks (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pneumothorax"
+      ],
+      "teaches": [
+        "b-nrs-leak",
+        "b-nrs-needle"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-nrs-1",
+      "front": "Saturation target for a newborn on oxygen?",
+      "back": "91 to 95%.",
+      "sourceBlockId": "b-nrs-target",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrs-2",
+      "front": "When is a chest film needed in newborn distress?",
+      "back": "Beyond 6 hours, if worse, or if the cause is unclear.",
+      "sourceBlockId": "b-nrs-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrs-3",
+      "front": "Silverman score for CPAP at 32 weeks or more?",
+      "back": "4 or more, or no better with nasal oxygen.",
+      "sourceBlockId": "b-nrs-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrs-4",
+      "front": "Oxygen need on CPAP that calls for surfactant?",
+      "back": "30% or more, at a CPAP of 6 cmH2O or more.",
+      "sourceBlockId": "b-nrs-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrs-5",
+      "front": "Dose of poractant and of beractant?",
+      "back": "200 mg/kg (2.5 mL/kg), and 100 mg/kg (4 mL/kg).",
+      "sourceBlockId": "b-nrs-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrs-6",
+      "front": "Caffeine citrate dose?",
+      "back": "20 mg/kg, then 5 to 10 mg/kg once a day.",
+      "sourceBlockId": "b-nrs-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrs-7",
+      "front": "Antenatal dexamethasone?",
+      "back": "6 mg IM every 12 hours, 4 doses.",
+      "sourceBlockId": "b-nrs-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrs-8",
+      "front": "Which birth leads to TTN?",
+      "back": "Caesarean before labour, more so before 39 weeks.",
+      "sourceBlockId": "b-nrs-ttn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrs-9",
+      "front": "Three ways meconium harms the lung?",
+      "back": "Blocks airways, inflames, and knocks out surfactant.",
+      "sourceBlockId": "b-nrs-mas",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrs-10",
+      "front": "Bedside clue to PPHN?",
+      "back": "Right hand saturation 5 to 10 points or more above the foot.",
+      "sourceBlockId": "b-nrs-pphn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrs-11",
+      "front": "Oxygenation index?",
+      "back": "Mean airway pressure x inspired oxygen (%) / PaO2.",
+      "sourceBlockId": "b-nrs-oi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrs-12",
+      "front": "Starting dose of inhaled nitric oxide?",
+      "back": "20 ppm.",
+      "sourceBlockId": "b-nrs-pphntx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrs-13",
+      "front": "Where does the needle go in tension pneumothorax?",
+      "back": "Second space, mid-clavicular line, above the third rib.",
+      "sourceBlockId": "b-nrs-needle",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrs-14",
+      "front": "First ventilator change in pulmonary haemorrhage?",
+      "back": "Raise the PEEP.",
+      "sourceBlockId": "b-nrs-leak",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nrs-15",
+      "front": "New apnoea in a term baby?",
+      "back": "Look for sepsis, fits, low glucose or a bleed.",
+      "sourceBlockId": "b-nrs-apnoea",
+      "kind": "manual"
+    }
+  ]
+}

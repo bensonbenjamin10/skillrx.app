@@ -1,0 +1,1634 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "nbrain-hie-ivh-seizures",
+    "title": "The newborn brain: fits, bleeds and birth injury",
+    "chapter": 122,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Neonatal seizures",
+      "Neonatal convulsions",
+      "IVH",
+      "Intraventricular haemorrhage",
+      "Germinal matrix bleed",
+      "PVL",
+      "Neonatal encephalopathy",
+      "Subgaleal haemorrhage",
+      "Cephalhaematoma",
+      "Erb palsy",
+      "Neonatal stroke",
+      "Jitteriness"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ICMR standard treatment workflow: neonatal seizures (2020)",
+      "ICMR standard treatment workflow: post-asphyxial management of neonates",
+      "IAP Standard Treatment Guidelines 2022: neonatal seizure",
+      "ILAE: treatment of seizures in the neonate, guideline and consensus (2023)",
+      "Canadian consensus on cranial ultrasound in preterm brain injury (2021)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-nbrain-first",
+    "q-nbrain-scalpq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-nbrain-see",
+      "level": 1,
+      "text": "Is it a fit?",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-nbrain-what",
+      "content": [
+        {
+          "text": "The newborn brain fits easily but shows it poorly. Its wiring is unfinished, so a "
+        },
+        {
+          "text": "generalised tonic-clonic fit is not seen",
+          "bold": true
+        },
+        {
+          "text": ". Look for small, odd, repeated movements instead. Most fits are a sign of an "
+        },
+        {
+          "text": "acute brain problem",
+          "bold": true
+        },
+        {
+          "text": ", not epilepsy, so the search for a cause starts with the first dose of treatment."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nbrain-types",
+      "caption": "What a newborn fit looks like",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "What you see",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-clonic",
+          "cells": [
+            [
+              {
+                "text": "Clonic",
+                "bold": true
+              }
+            ],
+            "Slow rhythmic jerks of one limb or one side of the face",
+            "Holding the limb does not stop it. One side only: think of stroke"
+          ]
+        },
+        {
+          "id": "r-tonic",
+          "cells": [
+            [
+              {
+                "text": "Tonic",
+                "bold": true
+              }
+            ],
+            "Stiffening of a limb, or eyes held to one side",
+            "Brief stiffening of the whole body is often not a true fit"
+          ]
+        },
+        {
+          "id": "r-auto",
+          "cells": [
+            [
+              {
+                "text": "Subtle",
+                "bold": true
+              }
+            ],
+            "Staring, chewing, sucking, cycling or rowing movements, sudden changes in heart rate",
+            "Common, and easily missed. Lone apnoea is rarely a fit at term"
+          ]
+        },
+        {
+          "id": "r-myo",
+          "cells": [
+            [
+              {
+                "text": "Myoclonic",
+                "bold": true
+              }
+            ],
+            "Quick single jerks",
+            "In sleep alone: harmless. Awake and ill: severe brain disease"
+          ]
+        },
+        {
+          "id": "r-eeg",
+          "cells": [
+            [
+              {
+                "text": "EEG only",
+                "bold": true
+              }
+            ],
+            "Nothing to see",
+            "Common after asphyxia, and after phenobarbitone has stopped the movements"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nbrain-jit",
+      "caption": "Jittery, or a fit?",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Jittery",
+        "Fit"
+      ],
+      "rows": [
+        {
+          "id": "r-touch",
+          "cells": [
+            "A touch or sound sets it off",
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "id": "r-hold",
+          "cells": [
+            "Hold the limb gently",
+            [
+              {
+                "text": "Stops",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Goes on",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-eye",
+          "cells": [
+            "Eyes",
+            "Normal",
+            "Staring or pulled to one side"
+          ]
+        },
+        {
+          "id": "r-auto",
+          "cells": [
+            "Heart rate, breathing, colour",
+            "No change",
+            "May change"
+          ]
+        },
+        {
+          "id": "r-move",
+          "cells": [
+            "Movement",
+            "Fast, equal tremor",
+            "Slow jerks, with a quick and a slow phase"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nbrain-jitp",
+      "content": [
+        {
+          "text": "Even a jittery baby needs a "
+        },
+        {
+          "text": "blood glucose now",
+          "bold": true
+        },
+        {
+          "text": " and a calcium level. Low glucose causes both the tremor and the fit."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nbrain-cause",
+      "caption": "Age at the first fit points to the cause",
+      "rowHeaders": true,
+      "columns": [
+        "First fit",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-d1",
+          "cells": [
+            [
+              {
+                "text": "First 24 hours",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Hypoxic-ischaemic encephalopathy",
+                "bold": true
+              },
+              {
+                "text": " (the commonest cause), low glucose, bleed, stroke"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d3",
+          "cells": [
+            "1 to 3 days",
+            "Stroke, bleed in the preterm, low glucose or calcium, meningitis, drug withdrawal"
+          ]
+        },
+        {
+          "id": "r-d7",
+          "cells": [
+            "4 to 7 days",
+            [
+              {
+                "text": "Meningitis",
+                "bold": true
+              },
+              {
+                "text": ", low calcium, metabolic disease, KCNQ2 and other gene epilepsies"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-later",
+          "cells": [
+            "After 1 week",
+            "Meningitis, herpes, late low calcium from high-phosphate milk, brain malformation"
+          ]
+        },
+        {
+          "id": "r-never",
+          "cells": [
+            "Any age, drugs fail",
+            [
+              {
+                "text": "Pyridoxine-dependent epilepsy",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nbrain-jitq",
+      "questionId": "q-nbrain-jitq"
+    },
+    {
+      "type": "list",
+      "id": "b-nbrain-tests",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-all",
+          "text": [
+            {
+              "text": "Every baby",
+              "bold": true
+            },
+            {
+              "text": ": glucose at the bedside, sodium, ionised calcium, blood count, urea, creatinine, blood gas, cranial ultrasound."
+            }
+          ]
+        },
+        {
+          "id": "i-lp",
+          "text": [
+            {
+              "text": "Lumbar puncture",
+              "bold": true
+            },
+            {
+              "text": " if infection is possible and the baby is stable. Do not wait for it to start antibiotics. Ask for herpes PCR if there are skin blisters, liver failure or no other cause."
+            }
+          ]
+        },
+        {
+          "id": "i-meta",
+          "text": "Ammonia and lactate if he was well at birth then became drowsy, or if parents are related."
+        },
+        {
+          "id": "i-eeg",
+          "text": "EEG if you can. Amplitude EEG at the bedside picks up 70 to 80% of fits."
+        },
+        {
+          "id": "i-mri",
+          "text": "MRI when stable. For asphyxia it is most useful in the first week, once he is warm again."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nbrain-treat",
+      "level": 1,
+      "text": "Stop the fit",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-nbrain-when",
+      "content": [
+        {
+          "text": "When to treat. ",
+          "bold": true
+        },
+        {
+          "text": "Treat a fit you can see that lasts "
+        },
+        {
+          "text": "more than 3 minutes, or short ones in a row",
+          "bold": true
+        },
+        {
+          "text": ". With EEG running, treat every fit the EEG shows, seen or not (IAP)."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-nbrain-algo",
+      "title": "A newborn who is fitting: the ICMR steps",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Warm, clear the airway, give oxygen if needed, get a vein. Is glucose below 45 mg/dL?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-g1"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-g1",
+          "text": "10% dextrose 2 mL/kg IV, then an infusion at 6 mg/kg a minute. Still fitting?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-n2"
+            },
+            {
+              "label": "No",
+              "outcome": "Keep the infusion on and find out why glucose fell"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Is ionised calcium below 1.0 mmol/L, or can it not be measured?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-c1"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-c1",
+          "text": "10% calcium gluconate 2 mL/kg, diluted 1 to 1 with dextrose, IV over 10 minutes on a heart monitor. Still fitting?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-n3"
+            },
+            {
+              "label": "No",
+              "outcome": "Recheck calcium, and magnesium if it stays low"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Phenobarbitone 20 mg/kg IV over 15 minutes. Still fitting 15 minutes later?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-n4"
+            },
+            {
+              "label": "No",
+              "outcome": "Find the cause. One short fit and one dose needs no maintenance"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Phenobarbitone 10 mg/kg over 10 minutes, ready to support breathing. Still fitting after 15 minutes?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Second drug, and move to a unit with a ventilator"
+            },
+            {
+              "label": "No",
+              "outcome": "Start maintenance 24 hours after the loading dose: phenobarbitone 3 to 5 mg/kg a day"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nbrain-second",
+      "caption": "When phenobarbitone fails",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Watch"
+      ],
+      "rows": [
+        {
+          "id": "r-phe",
+          "cells": [
+            [
+              {
+                "text": "Phenytoin or fosphenytoin",
+                "bold": true
+              }
+            ],
+            "20 mg/kg (phenytoin equivalents) IV over 20 minutes",
+            "Heart rhythm and blood pressure. Avoid if the heart is damaged. Then phenytoin 5 mg/kg a day in 3 doses (IAP)"
+          ]
+        },
+        {
+          "id": "r-lev",
+          "cells": [
+            [
+              {
+                "text": "Levetiracetam",
+                "bold": true
+              }
+            ],
+            "ICMR 40 mg/kg, IAP 50 mg/kg IV, then 40 mg/kg a day in 2 doses",
+            "Weaker than phenobarbitone as a first drug. Preferred in heart disease"
+          ]
+        },
+        {
+          "id": "r-lor",
+          "cells": [
+            "Lorazepam",
+            "0.05 mg/kg IV over 2 to 5 minutes, repeat once",
+            "Breathing"
+          ]
+        },
+        {
+          "id": "r-mid",
+          "cells": [
+            "Midazolam",
+            "0.1 mg/kg IV, then 1 mcg/kg a minute, raised to 18 at most",
+            "Breathing, blood pressure"
+          ]
+        },
+        {
+          "id": "r-lid",
+          "cells": [
+            "Lidocaine",
+            "2 mg/kg, then 6 mg/kg an hour, cut by 2 every 12 hours (IAP)",
+            [
+              {
+                "text": "Specialist units, on an ECG, with a lower dose in preterm or cooled babies. "
+              },
+              {
+                "text": "Avoid after phenytoin",
+                "bold": true
+              },
+              {
+                "text": " or in heart disease"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b6",
+          "cells": [
+            [
+              {
+                "text": "Pyridoxine",
+                "bold": true
+              }
+            ],
+            "100 mg IV",
+            "Can stop breathing. Give on a monitor, with a bag ready"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nbrain-lev",
+      "content": [
+        {
+          "text": "In the NEOLEV2 trial fits stayed away for 24 hours in "
+        },
+        {
+          "text": "80% on phenobarbitone and 28% on levetiracetam",
+          "bold": true
+        },
+        {
+          "text": ". So phenobarbitone is still first, whatever the cause. The exception is a likely channel gene epilepsy, where phenytoin or carbamazepine works better."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nbrain-first",
+      "questionId": "q-nbrain-first"
+    },
+    {
+      "type": "trap",
+      "id": "b-nbrain-stop",
+      "title": "Where people go wrong: sending the baby home on phenobarbitone for months",
+      "content": [
+        {
+          "text": "Fits after an acute illness usually stop within days. "
+        },
+        {
+          "text": "ILAE 2023: stop the drugs before discharge",
+          "bold": true
+        },
+        {
+          "text": ", whatever the EEG or MRI shows, unless this is a true newborn epilepsy. ICMR is more careful: after 72 hours without a fit stop all but phenobarbitone, then stop that at one week or at discharge if examination and EEG are normal. If they are not, review monthly. In both, long treatment is the exception. It does not prevent later epilepsy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nbrain-b6q",
+      "questionId": "q-nbrain-b6q"
+    },
+    {
+      "type": "text",
+      "id": "b-nbrain-hie",
+      "content": [
+        {
+          "text": "After asphyxia",
+          "bold": true
+        },
+        {
+          "text": ", a baby of 35 weeks or more is drowsy, floppy and sucks poorly within hours. Grade him as mild, moderate or severe (Sarnat). Keep him at 36.5 to 37.5 C, glucose at 50 to 125 mg/dL and saturation at 91 to 95%. "
+        },
+        {
+          "text": "Do not give phenobarbitone to prevent fits",
+          "bold": true
+        },
+        {
+          "text": ". Cooling is only for 36 weeks or more, 1.8 kg or more, under 6 hours old, with moderate or severe encephalopathy and proof of insult, in a level 3 unit with a protocol: rectal 33 to 34 C for 72 hours. Not every drowsy baby was asphyxiated: also look for sepsis, low glucose, stroke and metabolic disease."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nbrain-ivh",
+      "level": 1,
+      "text": "The preterm brain: bleed and white matter injury",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-nbrain-why",
+      "content": [
+        {
+          "text": "Below 32 weeks the "
+        },
+        {
+          "text": "germinal matrix",
+          "bold": true
+        },
+        {
+          "text": ", beside the lateral ventricle, is full of thin vessels with little support. The preterm brain also cannot hold its blood flow steady, so each swing in blood pressure or carbon dioxide reaches them. Most bleeds happen in the "
+        },
+        {
+          "text": "first 72 hours",
+          "bold": true
+        },
+        {
+          "text": ". Many are silent. A large one brings a sudden fall in haemoglobin, a bulging fontanelle, apnoea, fits and shock."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nbrain-grade",
+      "caption": "Grading the bleed on ultrasound (Papile)",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "What you see",
+        "Outlook"
+      ],
+      "rows": [
+        {
+          "id": "r-g1",
+          "cells": [
+            [
+              {
+                "text": "I",
+                "bold": true
+              }
+            ],
+            "Blood in the germinal matrix only",
+            "Close to that of other babies born as early"
+          ]
+        },
+        {
+          "id": "r-g2",
+          "cells": [
+            [
+              {
+                "text": "II",
+                "bold": true
+              }
+            ],
+            "Blood in the ventricle, not stretched",
+            "A small added risk"
+          ]
+        },
+        {
+          "id": "r-g3",
+          "cells": [
+            [
+              {
+                "text": "III",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Ventricle filled and "
+              },
+              {
+                "text": "stretched by blood",
+                "bold": true
+              }
+            ],
+            "High risk of hydrocephalus and disability"
+          ]
+        },
+        {
+          "id": "r-g4",
+          "cells": [
+            [
+              {
+                "text": "IV",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Bleed "
+              },
+              {
+                "text": "in the brain tissue",
+                "bold": true
+              },
+              {
+                "text": " beside the ventricle, a venous infarct"
+              }
+            ],
+            "Cerebral palsy, often of one side"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nbrain-scan",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-one",
+          "text": [
+            {
+              "text": "First scan at "
+            },
+            {
+              "text": "4 to 7 days",
+              "bold": true
+            },
+            {
+              "text": ", earlier if the baby is sick."
+            }
+          ]
+        },
+        {
+          "id": "i-two",
+          "text": [
+            {
+              "text": "Again at "
+            },
+            {
+              "text": "4 to 6 weeks",
+              "bold": true
+            },
+            {
+              "text": ", to look for cysts in the white matter."
+            }
+          ]
+        },
+        {
+          "id": "i-three",
+          "text": [
+            {
+              "text": "Again near "
+            },
+            {
+              "text": "term",
+              "bold": true
+            },
+            {
+              "text": " (36 weeks or at discharge)."
+            }
+          ]
+        },
+        {
+          "id": "i-more",
+          "text": [
+            {
+              "text": "If there is a bleed: scan each week or more often, and measure the "
+            },
+            {
+              "text": "head circumference",
+              "bold": true
+            },
+            {
+              "text": " and the ventricles."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nbrain-gradeq",
+      "questionId": "q-nbrain-gradeq"
+    },
+    {
+      "type": "text",
+      "id": "b-nbrain-phvd",
+      "content": [
+        {
+          "text": "Hydrocephalus after a bleed.",
+          "bold": true
+        },
+        {
+          "text": " The ventricles widen before the head grows, so do not wait for a tense fontanelle or sunset eyes. When the ventricular index passes the 97th centile and the front horns are wider than 6 mm, call the neurosurgeon. Lumbar punctures, then a reservoir, buy time. A shunt comes later if fluid still builds up."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nbrain-prevent",
+      "caption": "What protects the preterm brain",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-before",
+          "cells": [
+            [
+              {
+                "text": "Before birth",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Birth in a centre with a NICU. "
+              },
+              {
+                "text": "Antenatal steroid",
+                "bold": true
+              },
+              {
+                "text": ". Magnesium sulphate before very preterm birth: it lowers cerebral palsy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-birth",
+          "cells": [
+            [
+              {
+                "text": "At birth",
+                "bold": true
+              }
+            ],
+            "Wait 60 seconds to clamp the cord. Keep warm. Never milk the cord below 28 weeks"
+          ]
+        },
+        {
+          "id": "r-after",
+          "cells": [
+            [
+              {
+                "text": "First 72 hours",
+                "bold": true
+              }
+            ],
+            "Head in the midline, gentle handling, no fast boluses, steady carbon dioxide, no routine bicarbonate"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nbrain-pvl",
+      "content": [
+        {
+          "text": "Periventricular leukomalacia",
+          "bold": true
+        },
+        {
+          "text": " is injury to the white matter beside the ventricles from poor flow and infection. The nerve fibres to the legs run nearest, so the result is "
+        },
+        {
+          "text": "spastic diplegia",
+          "bold": true
+        },
+        {
+          "text": ". Cysts on ultrasound appear only 2 to 6 weeks after the injury. A normal scan in week 1 does not rule it out."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nbrain-prevq",
+      "questionId": "q-nbrain-prevq"
+    },
+    {
+      "type": "heading",
+      "id": "h-nbrain-birth",
+      "level": 1,
+      "text": "Injury at birth, and stroke",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-nbrain-scalp",
+      "caption": "Three swellings on the head",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Caput",
+        "Cephalhaematoma",
+        "Subgaleal bleed"
+      ],
+      "rows": [
+        {
+          "id": "r-where",
+          "cells": [
+            "Where",
+            "Skin and tissue above the bone",
+            "Under the periosteum",
+            [
+              {
+                "text": "Under the scalp muscle layer",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-suture",
+          "cells": [
+            "Crosses sutures",
+            "Yes",
+            [
+              {
+                "text": "No",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Yes",
+                "bold": true
+              },
+              {
+                "text": ", can reach the neck and ears"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-time",
+          "cells": [
+            "Timing",
+            "At birth, gone in days",
+            "Appears over hours, lasts weeks",
+            [
+              {
+                "text": "Grows fast",
+                "bold": true
+              },
+              {
+                "text": ", over hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-risk",
+          "cells": [
+            "Risk",
+            "None",
+            "Jaundice",
+            [
+              {
+                "text": "Shock and death",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nbrain-sub",
+      "content": [
+        {
+          "text": "After a vacuum birth, a boggy scalp that spreads and a rising heart rate mean a "
+        },
+        {
+          "text": "subgaleal bleed",
+          "bold": true
+        },
+        {
+          "text": ". The space can hold most of a baby's blood. Give volume and blood early, check clotting, give vitamin K, and measure the head every hour. Do not drain it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nbrain-nerve",
+      "caption": "Nerve and bone injury",
+      "rowHeaders": true,
+      "columns": [
+        "Injury",
+        "Clue",
+        "Plan"
+      ],
+      "rows": [
+        {
+          "id": "r-erb",
+          "cells": [
+            [
+              {
+                "text": "Erb palsy",
+                "bold": true
+              },
+              {
+                "text": " (C5, C6)"
+              }
+            ],
+            "Arm turned in, elbow straight, wrist bent: the waiter's tip. Grasp present",
+            [
+              {
+                "text": "Rest the arm at first, then gentle movement from 1 to 2 weeks. "
+              },
+              {
+                "text": "No biceps by 3 months: refer to a nerve surgeon",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-klu",
+          "cells": [
+            "Klumpke (C8, T1)",
+            "No grasp. Small pupil and droopy lid",
+            "Worse outlook. Refer early"
+          ]
+        },
+        {
+          "id": "r-phr",
+          "cells": [
+            "Phrenic nerve",
+            "Breathing distress with an arm palsy",
+            "Ultrasound of the diaphragm"
+          ]
+        },
+        {
+          "id": "r-fac",
+          "cells": [
+            "Facial nerve",
+            "Eye stays open, mouth pulls to the good side on crying",
+            "Protect the eye. Most recover in weeks"
+          ]
+        },
+        {
+          "id": "r-cla",
+          "cells": [
+            [
+              {
+                "text": "Clavicle fracture",
+                "bold": true
+              }
+            ],
+            "Crackle, lopsided Moro reflex",
+            "Heals alone, with gentle handling"
+          ]
+        },
+        {
+          "id": "r-spi",
+          "cells": [
+            "Spinal cord",
+            "Floppy limbs, alert face",
+            "Keep the neck still. MRI"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nbrain-scalpq",
+      "questionId": "q-nbrain-scalpq"
+    },
+    {
+      "type": "case",
+      "id": "b-nbrain-stroke",
+      "title": "One arm keeps jerking",
+      "presentation": "A term baby girl feeds well. At 30 hours her right arm jerks at one beat a second for 3 minutes, and again an hour later. She is alert between fits.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What is most likely?",
+          "reveal": [
+            {
+              "text": "Arterial stroke",
+              "bold": true
+            },
+            {
+              "text": " on the left side. One-sided clonic fits in an alert term baby point to it. A drowsy baby would suggest asphyxia or infection."
+            }
+          ]
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you do first?",
+          "reveal": "Glucose, calcium, phenobarbitone 20 mg/kg. Then cultures, and antibiotics until meningitis is ruled out."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "Which scan?",
+          "reveal": "MRI with diffusion. Ultrasound can miss a stroke of the surface."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "What do you tell the family?",
+          "reveal": "Blood thinners are not usually needed. She needs follow-up of hand use: a hand preference before 1 year is a warning sign."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-nbrain-india",
+      "content": [
+        {
+          "text": "Refer from the SNCU to a NICU for fits that resist treatment, and for asphyxia that may qualify for cooling. Every newborn who had fits needs "
+        },
+        {
+          "text": "development and hearing follow-up",
+          "bold": true
+        },
+        {
+          "text": ", through the District Early Intervention Centre under RBSK. The HELIX trial in India, Sri Lanka and Bangladesh found more deaths with cooling, so do not start it outside a full unit."
+        }
+      ],
+      "sources": [
+        "ICMR standard treatment workflows: neonatal transport, neonatal seizures",
+        "HELIX trial, Lancet Global Health 2021"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-nbrain-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Fits are subtle at this age. Holding the limb stops jitteriness, not a fit."
+        },
+        {
+          "id": "p-b",
+          "text": "Glucose, calcium, then phenobarbitone 20 mg/kg, and 10 mg/kg more if needed."
+        },
+        {
+          "id": "p-c",
+          "text": "Fits resist two drugs and no cause is found: try pyridoxine."
+        },
+        {
+          "id": "p-d",
+          "text": "Stop fit drugs early, usually before discharge."
+        },
+        {
+          "id": "p-e",
+          "text": "Most preterm bleeds come in 72 hours. Scan at 4 to 7 days, 4 to 6 weeks and near term."
+        },
+        {
+          "id": "p-f",
+          "text": "A boggy scalp that crosses sutures in a pale baby is a subgaleal bleed."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-nbrain-jitq",
+      "stem": "A 1-day-old term baby has fast, equal trembling of all limbs when unwrapped. It stops when you hold his arm. He is alert, with normal eyes. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Phenobarbitone 20 mg/kg IV"
+        },
+        {
+          "key": "B",
+          "text": "Reassure the mother and do nothing more"
+        },
+        {
+          "key": "C",
+          "text": "Check blood glucose and calcium, and feed him"
+        },
+        {
+          "key": "D",
+          "text": "EEG and MRI today"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Shaking limbs look like a fit",
+          "B": "Most jittery babies are well",
+          "D": "They give a firm answer"
+        },
+        "whyRight": "Jitteriness is set off by touch and stops when the limb is held. A fit does neither.",
+        "memoryCues": [
+          "Hold it. Stops? Sugar, not phenobarbitone."
+        ],
+        "allOptions": {
+          "A": "It stops when held and his eyes are normal. This is jitteriness",
+          "B": "Low glucose and low calcium must be ruled out first",
+          "C": "Treatable causes come first, and no fit drug is needed",
+          "D": "The bedside test has answered it. Test further only if signs change"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: neonatal seizure"
+          },
+          {
+            "source": "ICMR standard treatment workflow: neonatal seizures (2020)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "jitteriness"
+      ],
+      "teaches": [
+        "b-nbrain-jit",
+        "b-nbrain-jitp"
+      ]
+    },
+    {
+      "id": "q-nbrain-first",
+      "stem": "A 3 kg term baby, asphyxiated at birth, has clonic jerks of the left arm at 14 hours. Glucose is 78 mg/dL and ionised calcium 1.2 mmol/L. What is the first drug?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Levetiracetam 120 mg IV"
+        },
+        {
+          "key": "B",
+          "text": "Phenobarbitone 60 mg IV over 15 minutes"
+        },
+        {
+          "key": "C",
+          "text": "Lorazepam 0.3 mg IV"
+        },
+        {
+          "key": "D",
+          "text": "Calcium gluconate 6 mL IV"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is kinder to breathing",
+          "C": "It is first in older children",
+          "D": "It is on the ICMR pathway"
+        },
+        "whyRight": "Glucose, calcium, then phenobarbitone. Asphyxia is the commonest cause of fits on day 1.",
+        "memoryCues": [
+          "Sugar, calcium, pheno."
+        ],
+        "allOptions": {
+          "A": "It controlled far fewer fits in the direct trial",
+          "B": "20 mg/kg, after glucose and calcium are known to be normal",
+          "C": "In newborns it comes after phenobarbitone and phenytoin, at 0.05 mg/kg",
+          "D": "His calcium is normal"
+        },
+        "references": [
+          {
+            "source": "ICMR standard treatment workflow: neonatal seizures (2020)"
+          },
+          {
+            "source": "ILAE: treatment of seizures in the neonate, guideline and consensus (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "neonatal seizures",
+        "phenobarbitone"
+      ],
+      "teaches": [
+        "b-nbrain-algo",
+        "b-nbrain-cause"
+      ]
+    },
+    {
+      "id": "q-nbrain-b6q",
+      "stem": "A 4-day-old, well at birth, has fits every hour despite phenobarbitone 30 mg/kg, phenytoin and midazolam. Glucose, calcium, CSF and MRI are normal. His sister died of fits at 2 weeks. What do you try next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "More phenobarbitone, to 80 mg/kg"
+        },
+        {
+          "key": "B",
+          "text": "Valproate"
+        },
+        {
+          "key": "C",
+          "text": "Wait for the gene report"
+        },
+        {
+          "key": "D",
+          "text": "Pyridoxine 100 mg IV on a monitor, with the EEG running if possible"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A higher level may work",
+          "B": "It treats many epilepsies",
+          "C": "It gives proof"
+        },
+        "whyRight": "The ILAE advises a trial of pyridoxine when fits resist the second drug and no cause is found. If unclear, go on by mouth until tests return.",
+        "memoryCues": [
+          "Drugs fail, scan clean: think B6."
+        ],
+        "allOptions": {
+          "A": "It adds coma and low blood pressure, and misses the cause",
+          "B": "It is avoided in newborns: risk of liver failure, above all in metabolic disease",
+          "C": "It takes weeks. The treatment is safe to try today",
+          "D": "Fits that resist drugs with no cause, and a sibling death, suggest vitamin B6 dependence"
+        },
+        "references": [
+          {
+            "source": "ILAE: treatment of seizures in the neonate, guideline and consensus (2023)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "pyridoxine"
+      ],
+      "teaches": [
+        "b-nbrain-second",
+        "b-nbrain-cause"
+      ]
+    },
+    {
+      "id": "q-nbrain-gradeq",
+      "stem": "A 27-week baby has a scan on day 4. Both lateral ventricles are filled and widened with clot. The brain tissue around them looks normal. Which grade, and what is the next danger?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Grade III; the ventricles may go on enlarging over the next 1 to 3 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Grade II; none, so no more scans"
+        },
+        {
+          "key": "C",
+          "text": "Grade IV; bleeding into the other side"
+        },
+        {
+          "key": "D",
+          "text": "Grade I; low glucose"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Blood inside the ventricle is grade II",
+          "C": "It looks severe",
+          "D": "Early bleeds are often mild"
+        },
+        "whyRight": "The step from II to III is stretching. Hydrocephalus usually shows 7 to 10 days after the bleed.",
+        "memoryCues": [
+          "Matrix, inside, stretched, out."
+        ],
+        "allOptions": {
+          "A": "Blood that stretches the ventricle is grade III, and it blocks the flow of spinal fluid",
+          "B": "Only if the ventricle is not stretched",
+          "C": "Grade IV needs blood in the brain tissue",
+          "D": "Grade I stays in the germinal matrix"
+        },
+        "references": [
+          {
+            "source": "Canadian consensus on cranial ultrasound in preterm brain injury (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "IVH"
+      ],
+      "teaches": [
+        "b-nbrain-grade",
+        "b-nbrain-why"
+      ]
+    },
+    {
+      "id": "q-nbrain-prevq",
+      "stem": "A mother at 28 weeks is in labour in a district hospital. The baby is alive and the mother is stable. Which step does most to lower the risk of a brain bleed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Phenobarbitone for the newborn from birth"
+        },
+        {
+          "key": "B",
+          "text": "A quick bolus of saline at birth"
+        },
+        {
+          "key": "C",
+          "text": "Antenatal steroid now, and transfer before birth if it is safe"
+        },
+        {
+          "key": "D",
+          "text": "A caesarean for every baby under 32 weeks"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It calms the baby and steadies the pressure",
+          "B": "It supports a small circulation",
+          "D": "It avoids pressure on the head"
+        },
+        "whyRight": "The best place and time to protect a preterm brain is inside the mother. The baby should travel in the womb.",
+        "memoryCues": [
+          "Steroid, transfer, sixty seconds."
+        ],
+        "allOptions": {
+          "A": "Trials showed no benefit, and more need for a ventilator",
+          "B": "Fast volume is a cause of bleeding",
+          "C": "Steroids lower deaths, brain bleeds and lung disease",
+          "D": "Not shown to protect the brain as a routine"
+        },
+        "references": [
+          {
+            "source": "WHO recommendations on antenatal corticosteroids for improving preterm birth outcomes (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "IVH prevention"
+      ],
+      "teaches": [
+        "b-nbrain-prevent",
+        "b-nbrain-why"
+      ]
+    },
+    {
+      "id": "q-nbrain-scalpq",
+      "stem": "Four hours after a vacuum birth a baby is pale, with a heart rate of 185. A soft swelling crosses the sutures and pushes the ears forward. What is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Caput; it will settle by tomorrow"
+        },
+        {
+          "key": "B",
+          "text": "Subgaleal bleed; give blood and move him to intensive care"
+        },
+        {
+          "key": "C",
+          "text": "Cephalhaematoma; watch for jaundice"
+        },
+        {
+          "key": "D",
+          "text": "Skull fracture; request an X-ray first"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Caput also crosses the sutures",
+          "C": "It is the commonest bleed of the scalp",
+          "D": "Vacuum can cause one"
+        },
+        "whyRight": "Early signs are only a fast heart and a growing head. Haemoglobin may look normal in the first hours.",
+        "memoryCues": [
+          "Boggy, spreading, pale: blood now."
+        ],
+        "allOptions": {
+          "A": "Caput is largest at birth, and does not make a baby pale",
+          "B": "Spreading, boggy and pale after a vacuum",
+          "C": "It stops at the edge of the bone",
+          "D": "Imaging must not delay treatment of shock"
+        },
+        "references": [
+          {
+            "source": "ICMR standard treatment workflow: neonatal emergency triage assessment and management (2020)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "subgaleal haemorrhage"
+      ],
+      "teaches": [
+        "b-nbrain-scalp",
+        "b-nbrain-sub"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-nbrain-1",
+      "front": "Which fit is not seen in a newborn?",
+      "back": "Generalised tonic-clonic. The wiring is not ready.",
+      "sourceBlockId": "b-nbrain-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nbrain-2",
+      "front": "Bedside test: jittery or a fit?",
+      "back": "Hold the limb. Jitteriness stops, a fit goes on.",
+      "sourceBlockId": "b-nbrain-jit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nbrain-3",
+      "front": "Commonest cause of fits in the first 24 hours?",
+      "back": "Hypoxic-ischaemic encephalopathy.",
+      "sourceBlockId": "b-nbrain-cause",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nbrain-4",
+      "front": "First three treatments, in order?",
+      "back": "Dextrose if glucose is below 45, calcium if low or unknown, phenobarbitone.",
+      "sourceBlockId": "b-nbrain-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nbrain-5",
+      "front": "Phenobarbitone doses?",
+      "back": "20 mg/kg IV over 15 minutes, then 10 mg/kg once.",
+      "sourceBlockId": "b-nbrain-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nbrain-6",
+      "front": "Calcium dose for a newborn fit?",
+      "back": "10% calcium gluconate 2 mL/kg, diluted 1 to 1, over 10 minutes with a monitor.",
+      "sourceBlockId": "b-nbrain-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nbrain-7",
+      "front": "NEOLEV2: free of fits for 24 hours?",
+      "back": "Phenobarbitone 80%, levetiracetam 28%.",
+      "sourceBlockId": "b-nbrain-lev",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nbrain-8",
+      "front": "Drug to avoid after phenytoin?",
+      "back": "Lidocaine. Both act on the heart: risk of dangerous rhythms.",
+      "sourceBlockId": "b-nbrain-second",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nbrain-9",
+      "front": "What turns grade II into grade III?",
+      "back": "Blood stretches the ventricle.",
+      "sourceBlockId": "b-nbrain-grade",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nbrain-10",
+      "front": "Three scans for a baby under 32 weeks?",
+      "back": "4 to 7 days, 4 to 6 weeks, near term.",
+      "sourceBlockId": "b-nbrain-scan",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nbrain-11",
+      "front": "Cerebral palsy after periventricular leukomalacia?",
+      "back": "Spastic diplegia. Leg fibres run nearest the ventricle.",
+      "sourceBlockId": "b-nbrain-pvl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nbrain-12",
+      "front": "Scalp swelling that does not cross sutures?",
+      "back": "Cephalhaematoma.",
+      "sourceBlockId": "b-nbrain-scalp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nbrain-13",
+      "front": "Pale baby with a spreading boggy scalp after vacuum?",
+      "back": "Subgaleal bleed. Blood and intensive care.",
+      "sourceBlockId": "b-nbrain-sub",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nbrain-14",
+      "front": "When does Erb palsy need a surgeon?",
+      "back": "No biceps movement by 3 months.",
+      "sourceBlockId": "b-nbrain-nerve",
+      "kind": "manual"
+    }
+  ]
+}

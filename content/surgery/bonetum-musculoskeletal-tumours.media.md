@@ -30,6 +30,8 @@ Review (different agent, 25 Dec 2026):
 - Added: Campanacci grades; denosumab jaw necrosis and low calcium.
 - UNCHECKED: treatment choices for the smaller benign lesions; Campanacci and denosumab harm lines (standard teaching, no source opened).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 42, pp 579-594): confirmed imaging before biopsy, longitudinal excisable track, tissue for culture and histology, Enneking stages and margins, Mirels items, soft tissue warning signs, embolising kidney deposits, chondrosarcoma surgery, conservative care of a fractured simple cyst, thermocoagulation of osteoid osteoma, curettage of giant cell tumour; corrected nothing; added tourniquet rule, survival after limb salvage, solitary kidney or breast deposit, osteoblastoma, eosinophilic granuloma, Ollier and Maffucci risk; book differs on metastases near the joint (prefers replacement), note kept with replacement named for a badly destroyed trochanteric region. Still open: Campanacci grades and denosumab harms (not in the book).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

@@ -15,6 +15,8 @@ interface Props {
   /** The button can buy: a plan chosen, with a price this app can charge. */
   canPress: boolean;
   onBuy: () => void;
+  /** Try again after a payment or a restore that did not go through. */
+  onRetry: () => void;
   /** False while the store's prices are not there (the store not reached), and wherever no plan button is drawn. */
   showButton: boolean;
   /**
@@ -33,12 +35,12 @@ interface Props {
  * it, in the order the boards draw them. Nothing to restore and a failed restore keep the button below their notice;
  * a plan the store found replaces it while the server confirms.
  */
-export function PlansAction({ subscribe, os, label, canPress, onBuy, showButton, held, foot, outlined }: Props) {
+export function PlansAction({ subscribe, os, label, canPress, onBuy, onRetry, showButton, held, foot, outlined }: Props) {
   const { phase } = subscribe;
   const parts = sheetParts(phase);
   return (
     <>
-      {parts.notice ? <CheckoutNotice phase={phase} os={os} onRetry={subscribe.retry} onRestore={subscribe.restore} /> : null}
+      {parts.notice ? <CheckoutNotice phase={phase} os={os} onRetry={onRetry} onRestore={subscribe.restore} /> : null}
       {held ? <Text style={styles.held}>{held}</Text> : null}
       {parts.button && showButton && !held ? <Button label={label} variant={outlined ? 'secondary' : 'primary'} colors={outlined ? QUIET : undefined} busy={phase.kind === 'busy'} disabled={!canPress || parts.buttonDisabled} onPress={onBuy} /> : null}
       {parts.payLines && foot ? <PlansFoot {...foot} /> : null}

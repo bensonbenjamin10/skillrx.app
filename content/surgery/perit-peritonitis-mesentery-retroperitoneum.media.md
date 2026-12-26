@@ -43,6 +43,7 @@ Checked by the reviewer (Claude, 25 Dec 2026):
 - UNCHECKED: ICMR's preference for a beta-lactam with inhibitor in community infection; COLOPEC and STRASS were confirmed by the builder only.
 
 - Fact check 25 Dec 2026: confirmed ICMR choice for community infection: cefoperazone-sulbactam, or piperacillin-tazobactam; a carbapenem if severe (ICMR 2019, Table 5.1).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 65, pp 1083-1105): confirmed 250 neutrophils, tuberculous fluid (protein above 25 g/L, lymphocytes, ADA useful, smear weak), compartment syndrome above 20 mmHg (ch 64, p 1081), chylolymphatic and enterogenous cyst surgery, chyle causes and diet, cocoon, HIPEC for pseudomyxoma, psoas abscess, causes of retroperitoneal fibrosis; no factual correction needed; added mesenteric planes, first drug in spontaneous peritonitis, bile leak, cyst types, groin pointing of a psoas abscess, signs that a sarcoma cannot be removed; book differs on abscess size for drainage (above 5 cm) and HIPEC (41 to 42 °C for 90 minutes). Drain out at 20 mL a day, COLOPEC and STRASS are not in the book: still open. Review: drainage from about 3 cm kept (most societies, PMC10488020), with antibiotics first accepted at 3 to 5 cm (WSES, PMC6615185).
 
 ## Pictures to import
 

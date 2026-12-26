@@ -53,6 +53,8 @@ Reviewed 25 Dec 2026 by a different agent (sources: Europe PMC, facs.org):
 
 - Fact check 25 Dec 2026: confirmed heparin for 4 weeks after cancer surgery (ITAC 2022 guideline, grade 1A, PMC9236567).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 72, pp 1277-1287): confirmed CEA 192, choice of Beger, Frey or duct drainage, no routine stent before surgery, adjuvant modified FOLFIRINOX for 6 months; corrected nothing; added hereditary cancer risk, lymphoma, ampullary adenoma, operative risk, node dissection, bypass at laparotomy, order of stents; book differs on cyst growth and size rules, arterial contact (kept the note's guidelines). Not in the book chapter: duct width of 7 mm, enzyme dose, Ki-67 cut-offs, 4 weeks of heparin.
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

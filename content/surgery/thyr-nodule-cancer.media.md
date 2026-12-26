@@ -53,6 +53,8 @@ These lines replace the UNCHECKED lines above where they differ. A PMCID is the 
 
 - Fact check 25 Dec 2026: confirmed stop breastfeeding at least 3 months before radioiodine and avoid pregnancy for 6 months after (PMC13705834); RET timing, M918T in the first year, C634 at or before 5 years (PMC13574233, PMC7531599).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 55, pp 853-871): confirmed follicular adenoma and carcinoma cannot be told apart on cytology, papillary about 80%, lobectomy for a single low-risk cancer, contrast CT not to be withheld, no routine radioiodine or TSH suppression in low risk, level VI clearance in medullary cancer, RET timing for 918 and 634; corrected nothing; added cysts, cold nodules, occult nodes, post-dose scan, radiation under 5 years; book differs on AJCC groups at 55 or over, RET codon 804, lymphoma treatment, risk in multinodular glands (note kept).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

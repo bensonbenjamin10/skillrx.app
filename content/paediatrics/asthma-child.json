@@ -1,0 +1,1811 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "asthma-child",
+    "title": "Asthma in children: name it, control it, and treat the attack",
+    "chapter": 185,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "Asthma in children",
+      "Wheezy child",
+      "Preschool wheeze",
+      "Viral wheeze",
+      "Under-5 wheeze",
+      "Status asthmaticus",
+      "Acute severe asthma",
+      "Inhalers and spacers",
+      "PRAM score",
+      "MART in children",
+      "Allergic bronchitis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "GINA: global strategy for asthma management and prevention (2026)",
+      "IAP Standard Treatment Guidelines 2022: bronchial asthma",
+      "IAP Standard Treatment Guidelines 2022: under-5 wheeze"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-ast-step",
+    "q-ast-attack"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ast-name",
+      "level": 1,
+      "text": "Is it asthma?",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ast-what",
+      "content": [
+        {
+          "text": "Asthma is swelling and twitchiness of the airways. The story "
+        },
+        {
+          "text": "varies",
+          "bold": true
+        },
+        {
+          "text": ": cough, wheeze, tight chest and short breath that come and go, are worse at "
+        },
+        {
+          "text": "night or early morning",
+          "bold": true
+        },
+        {
+          "text": ", and follow colds, exercise, laughter, dust or smoke. Between attacks the chest may be clear. Eczema, a runny itchy nose, or a parent with asthma adds weight."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ast-dx",
+      "caption": "Making the diagnosis (GINA 2026)",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "What you need"
+      ],
+      "rows": [
+        {
+          "id": "r-u5",
+          "cells": [
+            [
+              {
+                "text": "5 years and under",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "All three: (1) "
+              },
+              {
+                "text": "two or more wheezing episodes in the past 12 months",
+                "bold": true
+              },
+              {
+                "text": ", or one with symptoms in between; (2) "
+              },
+              {
+                "text": "no better explanation",
+                "bold": true
+              },
+              {
+                "text": "; (3) "
+              },
+              {
+                "text": "quick response",
+                "bold": true
+              },
+              {
+                "text": " to treatment: better 20 to 60 minutes after salbutamol, or over 2 to 3 months of daily inhaled steroid. One or two of three: call it suspected asthma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o6",
+          "cells": [
+            [
+              {
+                "text": "6 years and over",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Typical story "
+              },
+              {
+                "text": "and",
+                "bold": true
+              },
+              {
+                "text": " proof that airflow varies"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ast-mimic",
+      "caption": "Stop and think again if you find",
+      "rowHeaders": true,
+      "columns": [
+        "Clue",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-inf",
+          "cells": [
+            "Wheeze from birth or before 6 months",
+            "Floppy or narrow airway, vascular ring, heart disease"
+          ]
+        },
+        {
+          "id": "r-uni",
+          "cells": [
+            "One-sided wheeze, or a sudden start",
+            "Foreign body"
+          ]
+        },
+        {
+          "id": "r-wet",
+          "cells": [
+            [
+              {
+                "text": "Wet cough every day",
+                "bold": true
+              },
+              {
+                "text": " for over 4 weeks"
+              }
+            ],
+            "Protracted bacterial bronchitis, bronchiectasis, tuberculosis"
+          ]
+        },
+        {
+          "id": "r-ftt",
+          "cells": [
+            "Poor growth, clubbing, fatty stools",
+            "Cystic fibrosis, immune deficiency"
+          ]
+        },
+        {
+          "id": "r-str",
+          "cells": [
+            "Stridor, or noise on breathing in",
+            "Upper airway, or vocal cords in a teenager"
+          ]
+        },
+        {
+          "id": "r-card",
+          "cells": [
+            "Murmur, big liver",
+            "Heart failure"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ast-mapi",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Modified Asthma Predictive Index",
+              "bold": true
+            },
+            {
+              "text": ": for a child with 4 or more wheezing episodes in a year. Positive with "
+            },
+            {
+              "text": "1 major or 2 minor",
+              "bold": true
+            },
+            {
+              "text": " points."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Major: a parent with asthma, eczema, allergy (IgE) to something in the air."
+        },
+        {
+          "id": "i-c",
+          "text": "Minor: wheeze without colds, blood eosinophils above 4%, allergy (IgE) to milk, egg or peanut."
+        },
+        {
+          "id": "i-d",
+          "text": "A negative index is the useful one: asthma at school age is then unlikely."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ast-lung",
+      "caption": "Proof of variable airflow, 6 years and over",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Positive in a child"
+      ],
+      "rows": [
+        {
+          "id": "r-bdr",
+          "cells": [
+            [
+              {
+                "text": "FEV1 after salbutamol",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Rises by "
+              },
+              {
+                "text": "12% or more",
+                "bold": true
+              },
+              {
+                "text": " of predicted"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pef",
+          "cells": [
+            "Peak flow after salbutamol, if no spirometer",
+            "Rises by 15% or more"
+          ]
+        },
+        {
+          "id": "r-var",
+          "cells": [
+            "Peak flow twice a day for 2 weeks",
+            "Average daily swing above 13%"
+          ]
+        },
+        {
+          "id": "r-ics",
+          "cells": [
+            "After 4 weeks of inhaled steroid",
+            "FEV1 up by 12% or more"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ast-normal",
+      "content": [
+        {
+          "text": "A normal test on a good day does not rule out asthma. Repeat it when he has symptoms. "
+        },
+        {
+          "text": "Total IgE and chest X-ray do not diagnose asthma.",
+          "bold": true
+        },
+        {
+          "text": " FeNO above 35 ppb supports it, and never proves it alone."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ast-dx",
+      "questionId": "q-ast-dx"
+    },
+    {
+      "type": "heading",
+      "id": "h-ast-control",
+      "level": 1,
+      "text": "Control it every day",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ast-saba",
+      "content": [
+        {
+          "text": "Change in thinking:",
+          "bold": true
+        },
+        {
+          "text": " salbutamol treats the spasm and leaves the swelling. Salbutamol alone raises the risk of a bad attack. GINA 2026 says "
+        },
+        {
+          "text": "no child of 6 years or over should have a reliever without an inhaled steroid",
+          "bold": true
+        },
+        {
+          "text": ". Under 6 years, salbutamol alone is only for mild, occasional symptoms."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ast-ctrl",
+      "caption": "Four questions about the last 4 weeks",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Count a \"yes\""
+      ],
+      "rows": [
+        {
+          "id": "r-day",
+          "cells": [
+            "Daytime symptoms more than twice a week?",
+            "1"
+          ]
+        },
+        {
+          "id": "r-night",
+          "cells": [
+            "Any night waking or night cough?",
+            "1"
+          ]
+        },
+        {
+          "id": "r-rel",
+          "cells": [
+            "Salbutamol needed more than twice a week?",
+            "1"
+          ]
+        },
+        {
+          "id": "r-act",
+          "cells": [
+            "Any limit on play or sport?",
+            "1"
+          ]
+        },
+        {
+          "id": "r-sum",
+          "cells": [
+            [
+              {
+                "text": "None: well controlled. 1 to 2: partly. 3 to 4: uncontrolled",
+                "bold": true
+              }
+            ],
+            "Then ask about risk: attacks in the past year, any ICU stay, poor technique"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ast-u5",
+      "caption": "5 years and under",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Who",
+        "Daily treatment",
+        "Reliever"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            [
+              {
+                "text": "1",
+                "bold": true
+              }
+            ],
+            "Rare, mild wheeze with colds, twice a week or less",
+            "None",
+            "Salbutamol"
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            [
+              {
+                "text": "2",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Not well controlled, or "
+              },
+              {
+                "text": "one attack in a year that needed urgent care",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Low-dose inhaled steroid.",
+                "bold": true
+              },
+              {
+                "text": " IAP: budesonide 100 mcg twice a day for 3 months"
+              }
+            ],
+            "Salbutamol"
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            [
+              {
+                "text": "3",
+                "bold": true
+              }
+            ],
+            "Not controlled after 2 to 3 months",
+            "Double it: 200 mcg twice a day",
+            "Salbutamol"
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            [
+              {
+                "text": "4",
+                "bold": true
+              }
+            ],
+            "Still not controlled",
+            "Carry on and refer",
+            "Salbutamol"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ast-6to11",
+      "caption": "6 to 11 years (GINA 2026)",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Preferred treatment",
+        "Reliever"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            [
+              {
+                "text": "1",
+                "bold": true
+              }
+            ],
+            "None daily",
+            [
+              {
+                "text": "Budesonide-formoterol 100/6 mcg, 1 puff when needed",
+                "bold": true
+              },
+              {
+                "text": ", or low-dose steroid each time salbutamol is used"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            [
+              {
+                "text": "2",
+                "bold": true
+              }
+            ],
+            "Daily low-dose steroid: budesonide 100 to 200 mcg a day",
+            "Salbutamol, with or without the steroid"
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            [
+              {
+                "text": "3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "MART",
+                "bold": true
+              },
+              {
+                "text": ": budesonide-formoterol 100/6, 1 puff once a day. Or medium-dose steroid, or low-dose steroid with LABA"
+              }
+            ],
+            "MART: 1 extra puff of the same inhaler. Others: salbutamol"
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            [
+              {
+                "text": "4",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "MART: 1 puff "
+              },
+              {
+                "text": "twice",
+                "bold": true
+              },
+              {
+                "text": " a day. Or medium-dose steroid with LABA. Take expert advice"
+              }
+            ],
+            "As step 3"
+          ]
+        },
+        {
+          "id": "r-s5",
+          "cells": [
+            [
+              {
+                "text": "5",
+                "bold": true
+              }
+            ],
+            "Refer: tiotropium, omalizumab, mepolizumab or dupilumab",
+            "As advised"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ast-limit",
+      "content": [
+        {
+          "text": "MART limits in a day, all puffs counted:",
+          "bold": true
+        },
+        {
+          "text": " 8 puffs of 100/6 at 6 to 11 years, 12 puffs of 200/6 from 12 years. More than that means see a doctor today. Only formoterol can do both jobs. "
+        },
+        {
+          "text": "Never use salmeterol as a reliever.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ast-teen",
+      "content": [
+        {
+          "text": "From 12 years",
+          "bold": true
+        },
+        {
+          "text": " use adult doses: budesonide-formoterol "
+        },
+        {
+          "text": "200/6",
+          "bold": true
+        },
+        {
+          "text": ". When needed only for steps 1 and 2. Step 3: 1 puff once or twice a day, with extra puffs as needed. Steps 4 and 5: 2 puffs twice a day, with extra. A teenager should hold one inhaler, not two."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ast-before",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Technique",
+              "bold": true
+            },
+            {
+              "text": ": watch him use it. Most children make errors."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Adherence",
+              "bold": true
+            },
+            {
+              "text": ": ask without blame, and count refills."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Triggers",
+              "bold": true
+            },
+            {
+              "text": ": tobacco smoke, wood fire, mosquito coil, incense, damp walls."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Is it asthma?",
+              "bold": true
+            },
+            {
+              "text": " And is the nose, reflux, weight or worry adding to it?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ast-ex",
+      "content": [
+        {
+          "text": "Exercise is allowed and good for him.",
+          "bold": true
+        },
+        {
+          "text": " Wheeze with sport usually means poor control, so check daily treatment first. Then: a warm-up, and 1 puff of budesonide-formoterol, or salbutamol with his inhaled steroid, before sport. Count these puffs in the daily limit."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ast-down",
+      "content": [
+        {
+          "text": "Step down after "
+        },
+        {
+          "text": "2 to 3 months of good control",
+          "bold": true
+        },
+        {
+          "text": ", to the lowest dose that holds. Under 5 years, review every 3 to 6 months, as many outgrow it. "
+        },
+        {
+          "text": "Growth:",
+          "bold": true
+        },
+        {
+          "text": " inhaled steroid slows growth a little in the first 1 to 2 years. In one long study adult height was only 0.7% less. Poor control harms growth more. Measure height every year."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ast-step",
+      "questionId": "q-ast-step"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ast-check",
+      "questionId": "q-ast-check"
+    },
+    {
+      "type": "trap",
+      "id": "b-ast-mont",
+      "title": "Where people go wrong: montelukast as the easy tablet",
+      "content": [
+        {
+          "text": "Montelukast is weaker than inhaled steroid. It can cause "
+        },
+        {
+          "text": "nightmares, aggression, low mood and suicidal thoughts",
+          "bold": true
+        },
+        {
+          "text": ". Warn the parents, and stop it if behaviour changes. "
+        },
+        {
+          "text": "Oral salbutamol syrup",
+          "bold": true
+        },
+        {
+          "text": " has no place: it starts slowly and causes tremor."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ast-att",
+      "level": 1,
+      "text": "The attack",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-ast-sev",
+      "caption": "Grade it in one minute",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "Signs",
+        "PRAM score"
+      ],
+      "rows": [
+        {
+          "id": "r-mild",
+          "cells": [
+            [
+              {
+                "text": "Mild",
+                "bold": true
+              }
+            ],
+            "Talks in sentences, SpO2 94% or more, little indrawing",
+            "0 to 3"
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            [
+              {
+                "text": "Moderate",
+                "bold": true
+              }
+            ],
+            "Talks in phrases, uses neck muscles, SpO2 92 to 93%",
+            "4 to 7"
+          ]
+        },
+        {
+          "id": "r-sev",
+          "cells": [
+            [
+              {
+                "text": "Severe",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cannot speak, drink or lie down. "
+              },
+              {
+                "text": "SpO2 below 92%",
+                "bold": true
+              },
+              {
+                "text": ". Rate above 30 (above 40 at 5 years and under). Quiet chest"
+              }
+            ],
+            "8 to 12"
+          ]
+        },
+        {
+          "id": "r-life",
+          "cells": [
+            [
+              {
+                "text": "Life-threatening",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Drowsy, confused, blue, silent chest",
+                "bold": true
+              }
+            ],
+            "11 to 12"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ast-pram",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "SpO2: 95% or more 0, 92 to 94% 1, below 92% 2."
+        },
+        {
+          "id": "i-b",
+          "text": "Suprasternal indrawing 2. Scalene (neck) muscle use 2."
+        },
+        {
+          "id": "i-c",
+          "text": "Air entry: normal 0, less at the bases 1, less at apex and base 2, minimal 3."
+        },
+        {
+          "id": "i-d",
+          "text": "Wheeze: none 0, breathing out only 1, breathing in as well 2, heard without a stethoscope or silent chest 3."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ast-drugs",
+      "caption": "Drugs for the attack",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-salb",
+          "cells": [
+            [
+              {
+                "text": "Salbutamol 100 mcg a puff, by spacer",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mild 4 puffs, repeat once at 30 to 60 minutes. Moderate "
+              },
+              {
+                "text": "4 to 6 puffs",
+                "bold": true
+              },
+              {
+                "text": ", severe 4 to 6 (6 to 10 from 6 years), every 20 to 30 minutes, up to 3 times"
+              }
+            ],
+            [
+              {
+                "text": "Nebuliser 2.5 mg, or 5 mg if severe from 6 years. Shake before "
+              },
+              {
+                "text": "every",
+                "bold": true
+              },
+              {
+                "text": " puff"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ipra",
+          "cells": [
+            [
+              {
+                "text": "Ipratropium",
+                "bold": true
+              }
+            ],
+            "4 puffs of 20 mcg, or 250 mcg nebulised, with each of the first 3 doses",
+            "Moderate or severe. No use after 1 to 2 hours"
+          ]
+        },
+        {
+          "id": "r-pred",
+          "cells": [
+            [
+              {
+                "text": "Prednisolone by mouth",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "1 to 2 mg/kg once a day, 3 to 5 days.",
+                "bold": true
+              },
+              {
+                "text": " At most 20 mg under 2 years, 30 mg at 2 to 5, 40 mg at 6 to 11. From 12 years 40 to 50 mg a day"
+              }
+            ],
+            "Within the first hour. No taper"
+          ]
+        },
+        {
+          "id": "r-dex",
+          "cells": [
+            "Or dexamethasone by mouth",
+            "0.3 to 0.6 mg/kg once a day, at most 12 mg, for 1 to 2 days",
+            "Less vomiting"
+          ]
+        },
+        {
+          "id": "r-iv",
+          "cells": [
+            "IV steroid if he cannot swallow",
+            "Methylprednisolone 1 mg/kg 6-hourly, or hydrocortisone 2 to 5 mg/kg 6-hourly (at most 100 mg a dose)",
+            "No better than by mouth"
+          ]
+        },
+        {
+          "id": "r-mg",
+          "cells": [
+            [
+              {
+                "text": "Magnesium sulphate IV",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "40 to 50 mg/kg over 20 minutes, at most 2 g",
+                "bold": true
+              },
+              {
+                "text": ", once"
+              }
+            ],
+            "Severe, not better after the first hour, from 2 years. Watch BP"
+          ]
+        },
+        {
+          "id": "r-oxy",
+          "cells": [
+            [
+              {
+                "text": "Oxygen",
+                "bold": true
+              }
+            ],
+            "Give below 92%. Aim for 92 to 95% (IAP 94 to 98%)",
+            "Drive the nebuliser with oxygen if SpO2 is low"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ast-steps",
+      "title": "The first two hours",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Drowsy, blue or silent chest?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Oxygen, nebulised salbutamol with ipratropium, IV steroid and magnesium, call intensive care"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Signs of anaphylaxis too: hives, vomiting, low BP?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "IM adrenaline 0.01 mg/kg first, then treat the asthma"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Severe or moderate?",
+          "branches": [
+            {
+              "label": "No, mild",
+              "outcome": "Salbutamol 4 puffs, repeat once if needed. Start or step up inhaled steroid"
+            },
+            {
+              "label": "Yes",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Salbutamol with ipratropium, up to 3 times in the first hour, and prednisolone. Better at 1 hour?",
+          "branches": [
+            {
+              "label": "Yes, and holds for 1 to 2 hours",
+              "outcome": "Home with a plan"
+            },
+            {
+              "label": "Partly",
+              "outcome": "Salbutamol every 1 to 2 hours, watch, and admit if it does not hold"
+            },
+            {
+              "label": "No",
+              "outcome": "Magnesium IV, admit to high care"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ast-attack",
+      "questionId": "q-ast-attack"
+    },
+    {
+      "type": "text",
+      "id": "b-ast-picu",
+      "content": [
+        {
+          "text": "Failing after magnesium:",
+          "bold": true
+        },
+        {
+          "text": " move to intensive care. IV salbutamol, terbutaline or aminophylline are used there, with ECG watch and potassium checks. Aminophylline has a narrow margin, so IAP keeps it for the last line. High flow or BiPAP can buy time. A "
+        },
+        {
+          "text": "normal or rising carbon dioxide",
+          "bold": true
+        },
+        {
+          "text": " in a tired child means failure is near. For intubation, ketamine is the usual drug. Then ventilate "
+        },
+        {
+          "text": "slowly, with a long time to breathe out",
+          "bold": true
+        },
+        {
+          "text": ", and accept a high carbon dioxide. Sudden collapse on the ventilator: think tension pneumothorax."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ast-toxic",
+      "content": [
+        {
+          "text": "Fast breathing with a clear chest",
+          "bold": true
+        },
+        {
+          "text": " after many nebulisers may be salbutamol poisoning, not asthma. Lactate is high and potassium is low. More salbutamol makes it worse. Check a blood gas and potassium, and space the doses."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ast-co2",
+      "questionId": "q-ast-co2"
+    },
+    {
+      "type": "heading",
+      "id": "h-ast-live",
+      "level": 1,
+      "text": "Home, inhalers and a written plan",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-ast-device",
+      "caption": "Which device?",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Device"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "Up to 3 years",
+            [
+              {
+                "text": "Metered-dose inhaler, spacer and "
+              },
+              {
+                "text": "face mask",
+                "bold": true
+              },
+              {
+                "text": ", fitted tightly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "4 to 5 years",
+            [
+              {
+                "text": "Metered-dose inhaler and spacer with "
+              },
+              {
+                "text": "mouthpiece",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "6 years and over",
+            "The same, or a dry powder inhaler if he can suck in hard"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ast-tech",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-1",
+          "text": "Shake the inhaler before every puff."
+        },
+        {
+          "id": "i-2",
+          "text": [
+            {
+              "text": "Fit the mask or mouthpiece with no leak. Put "
+            },
+            {
+              "text": "one puff",
+              "bold": true
+            },
+            {
+              "text": " into the spacer."
+            }
+          ]
+        },
+        {
+          "id": "i-3",
+          "text": "Take 5 to 6 quiet breaths, or one slow breath held for 5 to 10 seconds."
+        },
+        {
+          "id": "i-4",
+          "text": "Wait a little, shake, and give the next puff."
+        },
+        {
+          "id": "i-5",
+          "text": "Rinse the mouth or wipe the face after a steroid. Wash the spacer monthly, and let it drip dry."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ast-plan",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "An inhaled steroid is started or stepped up.",
+              "bold": true
+            },
+            {
+              "text": " Not salbutamol alone."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Finish the oral steroid. No taper for under 2 weeks."
+        },
+        {
+          "id": "i-c",
+          "text": "A written plan: what to take daily, what to do when worse, when to come."
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Visit in "
+            },
+            {
+              "text": "2 to 5 days",
+              "bold": true
+            },
+            {
+              "text": ", and again in 2 to 3 months."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": "Refer if he needs oral steroid more than once a year."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-ast-school",
+      "title": "The boy who hides his inhaler",
+      "presentation": "An 11-year-old has his third emergency visit this year. His mother gives salbutamol syrup. She fears that inhalers are \"strong and habit forming\". He has a repeat course of prednisolone in his bag.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What do you say about the inhaler?",
+          "reveal": "It puts a tiny dose where it is needed. Tablets and syrups send far more medicine round the body. It is not habit forming."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "Which step do you start after this attack?",
+          "reveal": "Step 4: budesonide-formoterol 100/6, 1 puff twice a day and 1 when needed, 8 puffs a day at most. Refer him."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What else makes this work?",
+          "reveal": "He shows you his technique, the school gets the plan, smoke at home stops, and you see him in 2 to 5 days."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ast-home",
+      "questionId": "q-ast-home"
+    },
+    {
+      "type": "india",
+      "id": "b-ast-india",
+      "content": [
+        {
+          "text": "IAP teaches inhaled treatment as the first choice at every age, and warns about local triggers: "
+        },
+        {
+          "text": "mosquito repellents, agarbatti, firewood smoke and car exhaust",
+          "bold": true
+        },
+        {
+          "text": ". IAP 2022 rests on GINA 2021, so it still lists salbutamol with steroid as the step 1 choice at 6 to 11 years. "
+        },
+        {
+          "text": "GINA 2026 adds budesonide-formoterol when needed.",
+          "bold": true
+        },
+        {
+          "text": " Indian packs name the metered dose, 100/6 or 200/6."
+        }
+      ],
+      "sources": [
+        "IAP Standard Treatment Guidelines 2022: bronchial asthma",
+        "GINA: global strategy for asthma management and prevention (2026)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-ast-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Under 6 years: repeated wheeze, quick response, no other cause."
+        },
+        {
+          "id": "p-b",
+          "text": "From 6 years nobody gets salbutamol without an inhaled steroid."
+        },
+        {
+          "id": "p-c",
+          "text": "6 to 11 years: budesonide-formoterol 100/6, 8 puffs a day at most."
+        },
+        {
+          "id": "p-d",
+          "text": "Attack: salbutamol 4 to 6 puffs, ipratropium, prednisolone in the first hour, then magnesium 40 to 50 mg/kg."
+        },
+        {
+          "id": "p-e",
+          "text": "Sleepy, quiet chest or a \"normal\" carbon dioxide: he is failing."
+        },
+        {
+          "id": "p-f",
+          "text": "Leave with an inhaled steroid, a written plan, and a visit in 2 to 5 days."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ast-dx",
+      "stem": "A 3-year-old has had four episodes of wheeze with colds in a year. She coughs at night in between and has eczema. Each time salbutamol clears the wheeze in half an hour. She grows well. What do you tell the parents?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Asthma cannot be diagnosed before 5 years"
+        },
+        {
+          "key": "B",
+          "text": "This is asthma, and we should treat it as such"
+        },
+        {
+          "key": "C",
+          "text": "It is wheezy bronchitis, and an antibiotic will help"
+        },
+        {
+          "key": "D",
+          "text": "She needs a chest CT first"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Spirometry is not possible at this age",
+          "C": "Colds set it off",
+          "D": "It would exclude other causes"
+        },
+        "whyRight": "Naming it early leads to daily inhaled steroid and fewer attacks. Vague names lead to repeated antibiotics and syrups.",
+        "memoryCues": [
+          "Repeats, responds, nothing else fits."
+        ],
+        "allOptions": {
+          "A": "GINA now allows it on three clinical points, so treatment need not wait",
+          "B": "Repeated wheeze, a quick response and no other cause: all three are met",
+          "C": "That name hides asthma, and the triggers are viruses",
+          "D": "Nothing here points to another cause"
+        },
+        "references": [
+          {
+            "source": "GINA: global strategy for asthma management and prevention (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diagnosis",
+        "preschool wheeze"
+      ],
+      "teaches": [
+        "b-ast-dx",
+        "b-ast-mimic"
+      ]
+    },
+    {
+      "id": "q-ast-step",
+      "stem": "An 8-year-old uses salbutamol 4 days a week and wakes at night once a week. He has never had a daily medicine. His technique is good. Which plan fits GINA 2026?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Go on with salbutamol, and add a cough syrup"
+        },
+        {
+          "key": "B",
+          "text": "Montelukast alone"
+        },
+        {
+          "key": "C",
+          "text": "Salmeterol inhaler when needed"
+        },
+        {
+          "key": "D",
+          "text": "Budesonide-formoterol 100/6, 1 puff daily and 1 extra when needed"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It gives relief each time",
+          "B": "One tablet at night is easy",
+          "C": "It is a long-acting bronchodilator"
+        },
+        "whyRight": "Night waking once a week or more is a step 3 start. MART cut severe attacks compared with fixed doses. Tell him the limit of 8 puffs a day in all.",
+        "memoryCues": [
+          "One inhaler, daily and when needed, 8 at most."
+        ],
+        "allOptions": {
+          "A": "Relief hides the swelling. Salbutamol alone raises the risk of a severe attack",
+          "B": "It prevents fewer attacks than inhaled steroid, and can disturb sleep and mood",
+          "C": "It starts slowly, and a LABA alone is unsafe in asthma",
+          "D": "Waking once a week puts him at step 3, and one inhaler does both jobs"
+        },
+        "references": [
+          {
+            "source": "GINA: global strategy for asthma management and prevention (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "control",
+        "MART"
+      ],
+      "teaches": [
+        "b-ast-6to11",
+        "b-ast-saba"
+      ]
+    },
+    {
+      "id": "q-ast-check",
+      "stem": "A 4-year-old has had budesonide 100 mcg twice a day for 3 months, and still coughs at night. His mother sprays three puffs into the spacer at once, then holds it near his face. What do you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Double the budesonide"
+        },
+        {
+          "key": "B",
+          "text": "Add montelukast"
+        },
+        {
+          "key": "C",
+          "text": "Teach one puff at a time with a tight mask and 5 to 6 breaths, then see him again"
+        },
+        {
+          "key": "D",
+          "text": "Change to prednisolone syrup"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the next step on the chart",
+          "B": "Two drugs seem better than one",
+          "D": "It is easy to give"
+        },
+        "whyRight": "Poor technique, missed doses, triggers and a wrong diagnosis explain most \"failed\" treatment.",
+        "memoryCues": [
+          "Check the puff before the dose."
+        ],
+        "allOptions": {
+          "A": "Little of the first dose is reaching him, so more of it changes nothing",
+          "B": "It adds side effects, and the fault is in the delivery",
+          "C": "The dose is lost in the spacer and the air. Correct this before any step up",
+          "D": "Repeated oral steroid harms growth and bone"
+        },
+        "references": [
+          {
+            "source": "GINA: global strategy for asthma management and prevention (2026)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: under-5 wheeze"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "adherence",
+        "technique"
+      ],
+      "teaches": [
+        "b-ast-before",
+        "b-ast-u5"
+      ]
+    },
+    {
+      "id": "q-ast-attack",
+      "stem": "A 5-year-old, 18 kg, has had salbutamol with ipratropium three times and prednisolone 30 mg. At 1 hour he is awake with SpO2 of 90% and marked indrawing. PRAM is 9. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Magnesium sulphate 900 mg IV over 20 minutes, with oxygen, and high care"
+        },
+        {
+          "key": "B",
+          "text": "Nebulised magnesium"
+        },
+        {
+          "key": "C",
+          "text": "IV antibiotics"
+        },
+        {
+          "key": "D",
+          "text": "Three more hours of ipratropium with salbutamol"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It avoids a drip",
+          "C": "Fever and shadows often tempt",
+          "D": "It helped in the first hour"
+        },
+        "whyRight": "He is still severe after full first-hour care. IV magnesium relaxes airway muscle and lowers admissions. Check BP during it.",
+        "memoryCues": [
+          "Hour one fails: magnesium, once, slowly."
+        ],
+        "allOptions": {
+          "A": "50 mg/kg x 18 kg is 900 mg, below the limit of 2 g. It is the next step when the first hour fails",
+          "B": "Trials show no clear gain from the nebulised form",
+          "C": "Most attacks follow viruses. Give them only with real signs of pneumonia",
+          "D": "It adds nothing after the first 1 to 2 hours"
+        },
+        "references": [
+          {
+            "source": "GINA: global strategy for asthma management and prevention (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "acute asthma",
+        "magnesium"
+      ],
+      "teaches": [
+        "b-ast-drugs",
+        "b-ast-sev"
+      ]
+    },
+    {
+      "id": "q-ast-co2",
+      "stem": "A 10-year-old with severe asthma was breathing 48 a minute. An hour later his rate is 24, wheeze is softer, and he is sleepy. The gas shows carbon dioxide of 46 mmHg. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "He is improving. Move him to the ward"
+        },
+        {
+          "key": "B",
+          "text": "He is sedated by salbutamol"
+        },
+        {
+          "key": "C",
+          "text": "He is tiring and about to stop breathing. Call intensive care now"
+        },
+        {
+          "key": "D",
+          "text": "He needs a sedative so that he can rest"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Rate and wheeze have both fallen",
+          "B": "He has had a lot of it",
+          "D": "He looks exhausted"
+        },
+        "whyRight": "In an early attack carbon dioxide is low. \"Normal\" is a warning, and a quiet chest means little air is moving.",
+        "memoryCues": [
+          "Quiet, sleepy, normal gas: not better, but failing."
+        ],
+        "allOptions": {
+          "A": "Improvement does not bring sleepiness or a rising carbon dioxide",
+          "B": "Salbutamol causes tremor and a fast pulse, not sleep",
+          "C": "A fast-breathing child should have a low carbon dioxide. A normal or high one means he can no longer keep up",
+          "D": "Sedation can stop his breathing"
+        },
+        "references": [
+          {
+            "source": "GINA: global strategy for asthma management and prevention (2026)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: bronchial asthma"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "acute severe asthma"
+      ],
+      "teaches": [
+        "b-ast-picu",
+        "b-ast-sev"
+      ]
+    },
+    {
+      "id": "q-ast-home",
+      "stem": "A 4-year-old goes home after her second attack this year. She is well after prednisolone. Which plan is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Salbutamol four times a day for 2 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Daily low-dose budesonide by spacer, salbutamol when needed, visit in 2 to 5 days"
+        },
+        {
+          "key": "C",
+          "text": "Prednisolone for 2 more weeks, reduced slowly"
+        },
+        {
+          "key": "D",
+          "text": "Budesonide-formoterol when needed"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Regular doses seem to protect",
+          "C": "A slow taper feels safe",
+          "D": "It is the new choice for older children"
+        },
+        "whyRight": "An attack marks the child who will have another. Daily steroid lowers that risk, and a visit within days catches early relapse.",
+        "memoryCues": [
+          "No child leaves with a blue inhaler alone."
+        ],
+        "allOptions": {
+          "A": "Regular salbutamol makes the airway twitchier. Use it only when needed",
+          "B": "Two attacks in a year call for daily inhaled steroid",
+          "C": "3 to 5 days is enough, and longer courses harm growth and bone",
+          "D": "It has not been proved below 5 years"
+        },
+        "references": [
+          {
+            "source": "GINA: global strategy for asthma management and prevention (2026)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: under-5 wheeze"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "discharge"
+      ],
+      "teaches": [
+        "b-ast-plan",
+        "b-ast-device"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-ast-1",
+      "front": "Three points for asthma at 5 years and under?",
+      "back": "Repeated wheeze, no better explanation, quick response to treatment.",
+      "sourceBlockId": "b-ast-dx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ast-2",
+      "front": "FEV1 rise after salbutamol that supports asthma in a child?",
+      "back": "12% or more of predicted.",
+      "sourceBlockId": "b-ast-lung",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ast-3",
+      "front": "One-sided wheeze of sudden start?",
+      "back": "Foreign body.",
+      "sourceBlockId": "b-ast-mimic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ast-4",
+      "front": "How many \"yes\" answers mean uncontrolled?",
+      "back": "3 to 4 of 4.",
+      "sourceBlockId": "b-ast-ctrl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ast-5",
+      "front": "First daily treatment under 6 years (IAP)?",
+      "back": "Budesonide 100 mcg twice a day by spacer, for 3 months, then review.",
+      "sourceBlockId": "b-ast-u5",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ast-6",
+      "front": "Most puffs of budesonide-formoterol 100/6 in a day at 6 to 11 years?",
+      "back": "8, all puffs counted.",
+      "sourceBlockId": "b-ast-limit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ast-7",
+      "front": "Warning to give with montelukast?",
+      "back": "Nightmares, aggression, low mood, suicidal thoughts.",
+      "sourceBlockId": "b-ast-mont",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ast-8",
+      "front": "Salbutamol in a moderate attack?",
+      "back": "4 to 6 puffs by spacer every 20 to 30 minutes, up to 3 times.",
+      "sourceBlockId": "b-ast-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ast-9",
+      "front": "Prednisolone limits by age?",
+      "back": "20 mg under 2 years, 30 mg at 2 to 5, 40 mg at 6 to 11.",
+      "sourceBlockId": "b-ast-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ast-10",
+      "front": "IV magnesium sulphate in severe asthma?",
+      "back": "40 to 50 mg/kg over 20 minutes, at most 2 g, once.",
+      "sourceBlockId": "b-ast-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ast-11",
+      "front": "Clear chest, fast breathing, high lactate after nebulisers?",
+      "back": "Salbutamol toxicity.",
+      "sourceBlockId": "b-ast-toxic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ast-12",
+      "front": "Normal carbon dioxide in a tired asthmatic child?",
+      "back": "Breathing is about to fail.",
+      "sourceBlockId": "b-ast-picu",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ast-13",
+      "front": "Device at 2 years?",
+      "back": "Metered-dose inhaler with spacer and face mask.",
+      "sourceBlockId": "b-ast-device",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ast-14",
+      "front": "When to see a child after an attack?",
+      "back": "In 2 to 5 days.",
+      "sourceBlockId": "b-ast-plan",
+      "kind": "manual"
+    }
+  ]
+}

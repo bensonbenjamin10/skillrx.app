@@ -1,0 +1,28 @@
+# Media plan: Before the anaesthetic (Morgan & Mikhail 7e, chapter 18)
+
+- `h-po-visit`: none. Classes and findings are tables.
+- `h-po-cardiac`: none. The decision is an algorithm, the waits a table.
+- `h-po-fasting`: none. Times and guidance are tables.
+- `h-po-drugs`: none. The drug list is a table.
+
+No picture was imported: none was placed.
+
+## Coverage map
+
+- History, ASA class, tests by reason, findings that postpone surgery, child with a cold, frailty -> `h-po-visit`
+- RCRI, DASI, biomarkers, waits after stent, infarct and stroke -> `h-po-cardiac`
+- Fasting in adults and children, slow stomachs, GLP-1 agonists -> `h-po-fasting`
+- Long-term drugs, anticoagulants, steroids, premedication, smoking, sleep apnoea -> `h-po-drugs`
+- Airway examination -> airway note. Spinal timing with anticoagulants -> neuraxial complications note
+- Active lesson -> left out: the algorithm carries the decision
+
+## Verify
+
+Review, 25 Dec 2026 (second agent).
+- Confirmed: AHA/ACC 2024 waits of 14 days, 6, 12 and 3 months, harm within 30 days (PMC13361335, PMC13696923, Cleve Clin J Med 2025;92:213); clopidogrel 5 to 7, ticagrelor 3 to 5, prasugrel 7 to 10 days (PMC13361335, PMC13307110); biomarker groups (PMC13411747); DASI 34 (PMC13411747); BNP 92 and NT-proBNP 300 ng/L, 180/110 mmHg, ACE inhibitor 24 hours, beta blocker more than 7 days (Cleve Clin J Med 2025;92:213); ESAIC 6-4-3-1 with light breakfast at 4 hours (PMC9361399, PMC10865513); ASA 2023, UK, tea with up to a fifth milk, chewing gum (PMC13568165); GLP-1 guidance 2024 and 2025 (PMC13719080, PMC13817378, PMC12420935); 2 weeks after a severe cold (PMC9611335, PMC10032407, PMC12793997); oral midazolam 0.5 mg/kg to 20 mg (PMC12541241).
+- Agrees with the surgery notes on the high-risk patient: warfarin, DOAC, dabigatran 4 days, aspirin, steroid cover, HbA1c, Stop-or-Not. That note gives clopidogrel 5 and prasugrel 7 days, the lower ends of the ranges here.
+- Corrected: children's fatty meal (6 hours for any solid by ESAIC, not 8); UK breast milk 4 hours; GLP-1 advice now shows that societies differ; who gets a biomarker; colectomy answer now has troponin checks.
+- Removed: "stent clotting kills about a third or more" (no source).
+- Added: findings that postpone surgery, frailty, aspirin, dabigatran, sulfonylurea, herbal rows; three questions (child with a cold, GLP-1, DOAC).
+- Noted: a 2026 review (PMC13568165) reports that ESAIC still advises holding weekly GLP-1 drugs for 1 to 2 weeks. The original was not seen, so the note does not state it.
+- UNCHECKED: wait of 60 days after an infarct without a stent; metoclopramide 10 mg and sodium citrate 30 mL; midazolam 1 to 2 mg IV; herbal medicine 2 weeks.

@@ -1,0 +1,1296 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "pkpd-pharmacology-for-anaesthesia",
+    "title": "Drug movement and drug effect: the pharmacology you use daily",
+    "chapter": 7,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 23
+      },
+      {
+        "segment": "practice",
+        "minutes": 19
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Pharmacokinetics",
+      "Pharmacodynamics",
+      "Volume of distribution",
+      "Clearance",
+      "Context sensitive half time",
+      "Effect site",
+      "Loading dose",
+      "First-pass metabolism",
+      "Protein binding",
+      "Stereoisomers",
+      "Tachyphylaxis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Association of Anaesthetists and SIVA: safe practice of total intravenous anaesthesia (2018)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T02:50:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-pk-loadq",
+    "q-pk-oldq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pk-move",
+      "level": 1,
+      "text": "What the body does to the drug",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-pk-vd",
+      "content": [
+        {
+          "text": "Volume of distribution",
+          "bold": true
+        },
+        {
+          "text": " is the volume the drug seems to fill: dose divided by plasma level. A drug that dives into fat has a huge volume, larger than the body itself. A drug that is charged, such as a muscle relaxant, stays in the extracellular water, about 0.2 L/kg."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pk-cl",
+      "content": [
+        {
+          "text": "Clearance",
+          "bold": true
+        },
+        {
+          "text": " is the volume of plasma cleaned each minute. It sets the rate at which you must run an infusion. "
+        },
+        {
+          "text": "Half-life",
+          "bold": true
+        },
+        {
+          "text": " is the result of both: it is long when the volume is large or the clearance is small (t½ = 0.693 × Vd ÷ clearance)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pk-two",
+      "caption": "Two sums worth memory",
+      "rowHeaders": true,
+      "columns": [
+        "You want",
+        "Formula",
+        "Depends on"
+      ],
+      "rows": [
+        {
+          "id": "r-a-level-now",
+          "cells": [
+            "A level now: loading dose",
+            "Target level × Vd",
+            "Volume"
+          ]
+        },
+        {
+          "id": "r-a-level-kept",
+          "cells": [
+            "A level kept: maintenance rate",
+            "Target level × clearance",
+            "Clearance"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pk-steady",
+      "content": [
+        {
+          "text": "Without a loading dose, an infusion takes "
+        },
+        {
+          "text": "four to five half-lives",
+          "bold": true
+        },
+        {
+          "text": " to reach its steady level. That is why a drug with a long half-life started at the maintenance rate seems not to work."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pk-loadq",
+      "questionId": "q-pk-loadq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-pk-rec",
+      "content": [
+        {
+          "text": "How fast a receptor speaks.",
+          "bold": true
+        },
+        {
+          "text": " Ion channels act in milliseconds (nicotinic, GABA-A, NMDA). G-protein receptors take seconds (opioid, adrenergic, muscarinic). Steroid receptors inside the cell work through genes and take hours: this is why dexamethasone goes in early."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pk-ion",
+      "content": [
+        {
+          "text": "Only the uncharged, unbound part",
+          "bold": true
+        },
+        {
+          "text": " crosses into the brain or the nerve. Weak bases (local anaesthetics, opioids) are more charged in acid. That is why lignocaine works poorly in an abscess, and why a local anaesthetic that crosses the placenta gets trapped in an acidotic baby: "
+        },
+        {
+          "text": "ion trapping",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pk-bind",
+      "content": [
+        {
+          "text": "Binding.",
+          "bold": true
+        },
+        {
+          "text": " Acidic drugs (thiopentone, propofol, warfarin) ride mostly on "
+        },
+        {
+          "text": "albumin",
+          "bold": true
+        },
+        {
+          "text": ". Basic drugs (lignocaine, bupivacaine, fentanyl) ride on "
+        },
+        {
+          "text": "alpha-1 acid glycoprotein",
+          "bold": true
+        },
+        {
+          "text": ", which rises after surgery, injury and heart attack and is low in the newborn. Low binding means more free drug and a stronger first dose. It matters most for drugs that are over 90% bound."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pk-liver",
+      "content": [
+        {
+          "text": "The liver clears drugs in two ways. For "
+        },
+        {
+          "text": "high-extraction",
+          "bold": true
+        },
+        {
+          "text": " drugs (propofol, lignocaine, morphine, fentanyl) clearance follows "
+        },
+        {
+          "text": "liver blood flow",
+          "bold": true
+        },
+        {
+          "text": ". For low-extraction drugs (diazepam, warfarin, alfentanil) it follows enzyme activity and protein binding. Remifentanil, esmolol and suxamethonium escape all this: esterases in blood and tissue break them down."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pk-first",
+      "content": [
+        {
+          "text": "First pass.",
+          "bold": true
+        },
+        {
+          "text": " A swallowed drug meets the gut wall and the liver before it reaches the blood. Only about "
+        },
+        {
+          "text": "20 to 40% of oral morphine",
+          "bold": true
+        },
+        {
+          "text": " gets through, so the oral dose is about three times the IV dose. Glyceryl trinitrate is almost all lost, so it goes under the tongue. The spray, patch and lung routes skip the liver; the rectum skips only part of it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pk-elim",
+      "content": [
+        {
+          "text": "Two ways to fall.",
+          "bold": true
+        },
+        {
+          "text": " Most drugs leave by "
+        },
+        {
+          "text": "first order",
+          "bold": true
+        },
+        {
+          "text": ": a constant share each hour. When the enzyme is full, a constant amount leaves: "
+        },
+        {
+          "text": "zero order",
+          "bold": true
+        },
+        {
+          "text": ". Phenytoin, alcohol and long thiopentone infusions do this, so a small rise in dose can give a large rise in level. In the liver, phase 1 changes the molecule (cytochrome P450); phase 2 joins it to something soluble, as in glucuronide. "
+        },
+        {
+          "text": "Morphine-6-glucuronide is active",
+          "bold": true
+        },
+        {
+          "text": " and builds up in kidney failure."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pk-flowq",
+      "questionId": "q-pk-flowq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-pk-firstq",
+      "questionId": "q-pk-firstq"
+    },
+    {
+      "type": "heading",
+      "id": "h-pk-comp",
+      "level": 1,
+      "text": "Compartments and time",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pk-three",
+      "content": [
+        {
+          "text": "Think of three tanks joined by pipes: blood and organs with high flow, then muscle, then fat. After one dose the level falls fast as the drug leaves for the muscle ("
+        },
+        {
+          "text": "redistribution",
+          "bold": true
+        },
+        {
+          "text": "), and slowly later. After hours of infusion the side tanks are full and give the drug back."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pk-csht",
+      "caption": "Rough context-sensitive half-times",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "After about 2 h",
+        "After 8 h"
+      ],
+      "rows": [
+        {
+          "id": "r-remifentanil",
+          "cells": [
+            "Remifentanil",
+            "3 to 5 min",
+            "3 to 5 min"
+          ]
+        },
+        {
+          "id": "r-propofol",
+          "cells": [
+            "Propofol",
+            "Under 25 min",
+            "Under 40 min"
+          ]
+        },
+        {
+          "id": "r-fentanyl",
+          "cells": [
+            "Fentanyl",
+            "Already climbing fast",
+            "3 to 5 hours"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pk-end",
+      "content": [
+        {
+          "text": "What ends the effect?",
+          "bold": true
+        },
+        {
+          "text": " After one induction dose of propofol or thiopentone the patient wakes because the drug has moved to muscle, not because the liver has cleared it. After repeated doses or a long infusion there is nowhere left to move, so waking waits for clearance. Propofol clearance is high, so it still wakes well. Thiopentone clearance is low, so the patient sleeps for hours."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pk-ke0",
+      "content": [
+        {
+          "text": "The brain lags behind the blood. The delay to the "
+        },
+        {
+          "text": "effect site",
+          "bold": true
+        },
+        {
+          "text": " is about 2 minutes for propofol, 1.5 for remifentanil and 3 to 5 for fentanyl. Give fentanyl a few minutes before laryngoscopy, and wait for one dose to act before giving the next."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pk-stack",
+      "title": "The second dose given too early",
+      "content": "In an old man with a slow circulation, nothing happens 40 seconds after propofol. A second dose follows. Two minutes later his pressure is 50. Nothing was wrong with the drug: the first dose was still on its way."
+    },
+    {
+      "type": "question",
+      "id": "b-q-pk-cshtq",
+      "questionId": "q-pk-cshtq"
+    },
+    {
+      "type": "heading",
+      "id": "h-pk-effect",
+      "level": 1,
+      "text": "What the drug does to the body",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-pk-types",
+      "content": [
+        {
+          "text": "Agonists come in grades.",
+          "bold": true
+        },
+        {
+          "text": " A full agonist (morphine, fentanyl) can reach the top effect. A partial agonist (buprenorphine) stops short of it. An antagonist (naloxone, flumazenil) sits on the receptor and does nothing itself, so it works only while its level lasts: if it is shorter-acting than the drug it opposes, the patient can go back to sleep."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pk-curve",
+      "caption": "Reading a dose-response curve",
+      "columns": [
+        "Word",
+        "Means"
+      ],
+      "rows": [
+        {
+          "id": "r-potency",
+          "cells": [
+            [
+              {
+                "text": "Potency",
+                "bold": true
+              }
+            ],
+            "How far left the curve sits: the dose needed. ED50 is its number"
+          ]
+        },
+        {
+          "id": "r-efficacy",
+          "cells": [
+            [
+              {
+                "text": "Efficacy",
+                "bold": true
+              }
+            ],
+            "How high the curve goes: the most it can do"
+          ]
+        },
+        {
+          "id": "r-therapeutic-index",
+          "cells": [
+            [
+              {
+                "text": "Therapeutic index",
+                "bold": true
+              }
+            ],
+            "The space between help and harm: LD50 ÷ ED50"
+          ]
+        },
+        {
+          "id": "r-ed95-relaxants",
+          "cells": [
+            [
+              {
+                "text": "ED95",
+                "bold": true
+              },
+              {
+                "text": " (relaxants)"
+              }
+            ],
+            "Dose that cuts twitch height by 95% in the average patient"
+          ]
+        },
+        {
+          "id": "r-competitive-antagonist",
+          "cells": [
+            [
+              {
+                "text": "Competitive antagonist",
+                "bold": true
+              }
+            ],
+            "Curve moves right, same height: more agonist wins"
+          ]
+        },
+        {
+          "id": "r-non-competitive-antagonist",
+          "cells": [
+            [
+              {
+                "text": "Non-competitive antagonist",
+                "bold": true
+              }
+            ],
+            "Curve gets lower: more agonist does not help"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pk-spare",
+      "content": [
+        {
+          "text": "Spare receptors.",
+          "bold": true
+        },
+        {
+          "text": " A muscle relaxant must block about "
+        },
+        {
+          "text": "70 to 75%",
+          "bold": true
+        },
+        {
+          "text": " of the receptors at the nerve-muscle junction before the twitch begins to fall, and over 90% before it goes. So a patient whose twitch looks normal may still have most receptors blocked. This is why recovery is measured, not guessed."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pk-inter",
+      "content": [
+        {
+          "text": "Drugs together.",
+          "bold": true
+        },
+        {
+          "text": " An opioid with propofol is "
+        },
+        {
+          "text": "synergistic",
+          "bold": true
+        },
+        {
+          "text": ": the sum is more than the parts, for sleep, pain and for stopping the breath. Two volatile agents are only "
+        },
+        {
+          "text": "additive",
+          "bold": true
+        },
+        {
+          "text": ". Use synergy on purpose, and cut the doses."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pk-cyp",
+      "content": [
+        {
+          "text": "Other medicines change yours.",
+          "bold": true
+        },
+        {
+          "text": " Rifampicin, phenytoin and carbamazepine switch on liver enzymes: midazolam and many opioids fade fast, and patients on long phenytoin need more vecuronium and rocuronium. Clarithromycin, azole antifungals and ritonavir block CYP3A4: midazolam, fentanyl and alfentanil last longer. In India, ask about "
+        },
+        {
+          "text": "tuberculosis treatment",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pk-special",
+      "caption": "Who needs what",
+      "columns": [
+        "Patient",
+        "Change"
+      ],
+      "rows": [
+        {
+          "id": "r-old-age",
+          "cells": [
+            "Old age",
+            "Smaller central volume, slower clearance, more sensitive brain: less, slower"
+          ]
+        },
+        {
+          "id": "r-newborn",
+          "cells": [
+            "Newborn",
+            "More body water, less binding, immature liver and kidney: water-soluble drugs need more for the first dose, longer gaps after"
+          ]
+        },
+        {
+          "id": "r-obesity",
+          "cells": [
+            "Obesity",
+            "Lean weight for most induction drugs and opioids; actual weight for suxamethonium and sugammadex"
+          ]
+        },
+        {
+          "id": "r-low-albumin",
+          "cells": [
+            "Low albumin",
+            "More free drug: smaller first dose"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pk-effq",
+      "questionId": "q-pk-effq"
+    },
+    {
+      "type": "text",
+      "id": "b-pk-isomer",
+      "content": [
+        {
+          "text": "Mirror forms (isomers).",
+          "bold": true
+        },
+        {
+          "text": " Two molecules with the same atoms can be left and right hands of each other, and the receptor can tell. A "
+        },
+        {
+          "text": "racemic",
+          "bold": true
+        },
+        {
+          "text": " mix holds both in equal parts. "
+        },
+        {
+          "text": "Levobupivacaine",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "ropivacaine",
+          "bold": true
+        },
+        {
+          "text": " are single forms with less harm to the heart than racemic bupivacaine. "
+        },
+        {
+          "text": "S-ketamine",
+          "bold": true
+        },
+        {
+          "text": " is about twice as potent as the mix. "
+        },
+        {
+          "text": "Cisatracurium",
+          "bold": true
+        },
+        {
+          "text": " is one of ten isomers of atracurium and releases little histamine. Halothane, isoflurane and desflurane are mixtures; sevoflurane has no mirror form."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pk-toler",
+      "caption": "When the same dose does less",
+      "rowHeaders": true,
+      "columns": [
+        "Word",
+        "Speed",
+        "Example"
+      ],
+      "rows": [
+        {
+          "id": "r-tachyphylaxis",
+          "cells": [
+            "Tachyphylaxis",
+            "Minutes to hours",
+            "Ephedrine: the nerve's noradrenaline store runs down"
+          ]
+        },
+        {
+          "id": "r-tolerance",
+          "cells": [
+            "Tolerance",
+            "Days to weeks",
+            "Morphine, except for small pupils and constipation; nitrates within a day"
+          ]
+        },
+        {
+          "id": "r-down-regulation",
+          "cells": [
+            "Down-regulation",
+            "Days",
+            "Fewer beta receptors after long salbutamol use"
+          ]
+        },
+        {
+          "id": "r-up-regulation",
+          "cells": [
+            "Up-regulation",
+            "Days",
+            "More beta receptors on a beta blocker: stopping suddenly is dangerous"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pk-gene",
+      "content": [
+        {
+          "text": "Genes matter at the bedside. "
+        },
+        {
+          "text": "Cholinesterase deficiency",
+          "bold": true
+        },
+        {
+          "text": ": long paralysis after suxamethonium. "
+        },
+        {
+          "text": "CYP2D6",
+          "bold": true
+        },
+        {
+          "text": " very fast: codeine turns into too much morphine, so it is barred under 12 years, and under 18 after tonsil surgery. "
+        },
+        {
+          "text": "CYP2D6",
+          "bold": true
+        },
+        {
+          "text": " very slow: codeine and tramadol hardly work. "
+        },
+        {
+          "text": "RYR1",
+          "bold": true
+        },
+        {
+          "text": " variants: malignant hyperthermia."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pk-tolerq",
+      "questionId": "q-pk-tolerq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-pk-oldq",
+      "questionId": "q-pk-oldq"
+    },
+    {
+      "type": "india",
+      "id": "b-pk-india",
+      "content": [
+        {
+          "text": "Codeine cough syrups and pain tablets are still found in many Indian homes. The US label bars codeine "
+        },
+        {
+          "text": "under 12 years, and under 18 after tonsil or adenoid surgery",
+          "bold": true
+        },
+        {
+          "text": ", because very fast metabolisers have died. Use paracetamol and an NSAID instead. Ask what the child has been given at home before you add an opioid."
+        }
+      ],
+      "sources": [
+        "US FDA: codeine and tramadol in children (2017)",
+        "Codeine product information"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-pk-sum",
+      "points": [
+        {
+          "id": "p-loading-dose-follows",
+          "text": "Loading dose follows volume; maintenance follows clearance."
+        },
+        {
+          "id": "p-high-extraction-drugs",
+          "text": "High-extraction drugs follow liver blood flow."
+        },
+        {
+          "id": "p-oral-morphine-loses",
+          "text": "Oral morphine loses most of its dose on the first pass: a third by vein."
+        },
+        {
+          "id": "p-one-dose-ends",
+          "text": "One dose ends by redistribution; long infusions depend on context."
+        },
+        {
+          "id": "p-the-brain-lags",
+          "text": "The brain lags the blood by minutes: wait before repeating."
+        },
+        {
+          "id": "p-potency-is-dose",
+          "text": "Potency is dose, efficacy is ceiling."
+        },
+        {
+          "id": "p-opioid-with-hypnotic",
+          "text": "Opioid with hypnotic is synergistic."
+        },
+        {
+          "id": "p-tachyphylaxis-is-fast",
+          "text": "Tachyphylaxis is fast, tolerance is slow."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pk-loadq",
+      "stem": "A patient with kidney failure needs a drug cleared only by the kidney. Its volume of distribution is normal. How do you change the dose?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Same loading dose, lower maintenance"
+        },
+        {
+          "key": "B",
+          "text": "Lower loading dose, same maintenance"
+        },
+        {
+          "key": "C",
+          "text": "Halve both"
+        },
+        {
+          "key": "D",
+          "text": "Raise both"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Caution at the start feels right.",
+          "C": "It is a common rule of thumb.",
+          "D": "Illness might raise the need."
+        },
+        "whyRight": "Volume decides the first dose. Clearance decides the rest.",
+        "memoryCues": [
+          "Fill the tank as usual; top up less."
+        ],
+        "allOptions": {
+          "A": "Correct: the volume to fill has not changed; only the leak out is smaller.",
+          "B": "The first dose would be too weak, and the drug would then pile up.",
+          "C": "The first dose depends on volume, which is normal.",
+          "D": "The drug would reach poisonous levels."
+        },
+        "references": [
+          {
+            "source": "Morgan & Mikhail 7e, Pharmacological Principles"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pharmacokinetics"
+      ],
+      "teaches": [
+        "b-pk-two",
+        "b-pk-vd"
+      ]
+    },
+    {
+      "id": "q-pk-flowq",
+      "stem": "A man in cardiogenic shock is on a lignocaine infusion at the usual rate for ventricular tachycardia. He becomes drowsy and twitchy. Why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Shock increases the volume of distribution"
+        },
+        {
+          "key": "B",
+          "text": "Low liver blood flow cuts lignocaine clearance, so the level rises"
+        },
+        {
+          "key": "C",
+          "text": "His plasma cholinesterase is low"
+        },
+        {
+          "key": "D",
+          "text": "He is allergic to amides"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It sounds like more fluid space.",
+          "C": "It matters for some local anaesthetics.",
+          "D": "Fits can look dramatic."
+        },
+        "whyRight": "Shock, heart failure and big liver resections all call for a slower infusion.",
+        "memoryCues": [
+          "Low flow, less lignocaine."
+        ],
+        "allOptions": {
+          "A": "In shock the central volume shrinks.",
+          "B": "Correct: it is a high-extraction drug.",
+          "C": "Lignocaine is an amide, cleared by the liver.",
+          "D": "True amide allergy is rare and does not cause this."
+        },
+        "references": [
+          {
+            "source": "Lignocaine product information"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "liver"
+      ],
+      "teaches": [
+        "b-pk-cl"
+      ]
+    },
+    {
+      "id": "q-pk-firstq",
+      "stem": "A man with cancer pain is settled on oral morphine. He is now nil by mouth for surgery, and you want the same relief by the IV route. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give the same dose IV"
+        },
+        {
+          "key": "B",
+          "text": "Give about a third of the oral dose, then adjust"
+        },
+        {
+          "key": "C",
+          "text": "Give three times the oral dose"
+        },
+        {
+          "key": "D",
+          "text": "Give the same dose IM"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A milligram seems a milligram.",
+          "C": "The 3 to 1 ratio is easy to turn round.",
+          "D": "The IM route is slower."
+        },
+        "whyRight": "Watch sedation and breathing after any change of route.",
+        "memoryCues": [
+          "Mouth to vein: divide by three."
+        ],
+        "allOptions": {
+          "A": "All of an IV dose reaches the blood: about three times as much.",
+          "B": "Correct: the gut wall and liver remove most of each swallowed dose.",
+          "C": "It is a ninefold overdose.",
+          "D": "It also skips the first pass, so the dose is still too large."
+        },
+        "references": [
+          {
+            "source": "Morphine product information"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "first pass"
+      ],
+      "teaches": [
+        "b-pk-first"
+      ]
+    },
+    {
+      "id": "q-pk-cshtq",
+      "stem": "Two patients have the same fentanyl infusion rate, one for 1 hour and one for 8 hours. Why does the second take far longer to breathe well after it stops?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Her liver enzymes are worn out"
+        },
+        {
+          "key": "B",
+          "text": "Fentanyl has turned into an active form"
+        },
+        {
+          "key": "C",
+          "text": "Fat and muscle are full and feed the drug back into the blood"
+        },
+        {
+          "key": "D",
+          "text": "She has become more sensitive to opioids"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Long exposure sounds tiring.",
+          "B": "Morphine does that.",
+          "D": "Both get a deep effect."
+        },
+        "whyRight": "Stop fentanyl early in a long case, or use remifentanil and plan other pain relief.",
+        "memoryCues": [
+          "Ask how long it ran, not only how much."
+        ],
+        "allOptions": {
+          "A": "Fentanyl clearance follows liver blood flow and does not wear out.",
+          "B": "Fentanyl has no important active product.",
+          "C": "Correct: the context-sensitive half-time climbs with the length of the infusion.",
+          "D": "Long exposure causes tolerance, not sensitivity."
+        },
+        "references": [
+          {
+            "source": "Hughes and colleagues, Anesthesiology 1992"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "infusions"
+      ],
+      "teaches": [
+        "b-pk-csht",
+        "b-pk-three"
+      ]
+    },
+    {
+      "id": "q-pk-effq",
+      "stem": "In a laboratory test of opioid receptors, buprenorphine acts at a thirtieth of the dose of morphine. However much is added, it does not reach morphine's top effect. Which statement is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Buprenorphine has more efficacy"
+        },
+        {
+          "key": "B",
+          "text": "Both are equally potent"
+        },
+        {
+          "key": "C",
+          "text": "Morphine is more potent and less effective"
+        },
+        {
+          "key": "D",
+          "text": "Buprenorphine is more potent but has less efficacy"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It works at a smaller dose.",
+          "B": "Both act on the same receptor.",
+          "C": "The terms are easy to swap."
+        },
+        "whyRight": "A partial agonist can be very potent. Potency only sets the milligrams.",
+        "memoryCues": [
+          "Potency is the dose; efficacy is the ceiling."
+        ],
+        "allOptions": {
+          "A": "A smaller dose shows potency.",
+          "B": "Their doses differ thirtyfold.",
+          "C": "It is the other way round.",
+          "D": "Correct: it needs less drug and has a lower ceiling."
+        },
+        "references": [
+          {
+            "source": "Buprenorphine product information"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "dose-response"
+      ],
+      "teaches": [
+        "b-pk-curve",
+        "b-pk-inter"
+      ]
+    },
+    {
+      "id": "q-pk-tolerq",
+      "stem": "After a spinal, ephedrine 6 mg raises the pressure well. The fourth dose does almost nothing. The heart rate is 105. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give ephedrine 30 mg at once"
+        },
+        {
+          "key": "B",
+          "text": "Wait: it has not reached the effect site"
+        },
+        {
+          "key": "C",
+          "text": "Give naloxone"
+        },
+        {
+          "key": "D",
+          "text": "Change to phenylephrine"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The dose looks too small.",
+          "B": "The brain lags the blood.",
+          "C": "It reverses other drugs."
+        },
+        "whyRight": "Look for bleeding too: a drug that stops working may be hiding an empty circulation.",
+        "memoryCues": [
+          "Indirect drug fades; direct drug holds."
+        ],
+        "allOptions": {
+          "A": "The store it releases is nearly empty, and the heart rate would climb.",
+          "B": "The earlier doses worked within minutes; this is a fading effect.",
+          "C": "No opioid is the cause.",
+          "D": "Correct: it acts on the receptor itself and does not need the nerve's store."
+        },
+        "references": [
+          {
+            "source": "Ephedrine product information"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tachyphylaxis"
+      ],
+      "teaches": [
+        "b-pk-toler",
+        "b-pk-curve"
+      ]
+    },
+    {
+      "id": "q-pk-oldq",
+      "stem": "You induce an 84-year-old with propofol. How should you give it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The usual 2 mg/kg, fast"
+        },
+        {
+          "key": "B",
+          "text": "The usual dose, repeated if awake at 30 seconds"
+        },
+        {
+          "key": "C",
+          "text": "About half the dose, slowly, waiting two minutes before any more"
+        },
+        {
+          "key": "D",
+          "text": "Midazolam 0.3 mg/kg in its place"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fast onset helps the airway.",
+          "B": "He may need more.",
+          "D": "It seems gentle."
+        },
+        "whyRight": "Three reasons point the same way: less drug, slower, with patience.",
+        "memoryCues": [
+          "Old: half, slow, wait."
+        ],
+        "allOptions": {
+          "A": "The level in a small central volume shoots up and pressure crashes.",
+          "B": "The circulation is slow: the first dose has not arrived.",
+          "C": "Correct: smaller volume, greater sensitivity, longer delay.",
+          "D": "It has a long, unpredictable effect in the old."
+        },
+        "references": [
+          {
+            "source": "Propofol product information"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "elderly"
+      ],
+      "teaches": [
+        "b-pk-ke0",
+        "b-pk-special",
+        "b-pk-stack"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-what-decides-the",
+      "front": "What decides the loading dose?",
+      "back": "Volume of distribution.",
+      "sourceBlockId": "b-pk-two",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-decides-the-2",
+      "front": "What decides the maintenance rate?",
+      "back": "Clearance.",
+      "sourceBlockId": "b-pk-two",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-does-lignocaine",
+      "front": "Why does lignocaine fail in an abscess?",
+      "back": "Acid makes it charged, and it cannot enter the nerve.",
+      "sourceBlockId": "b-pk-ion",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-opioid-infusion",
+      "front": "Which opioid infusion ends in minutes however long it ran?",
+      "back": "Remifentanil: 3 to 5 minutes.",
+      "sourceBlockId": "b-pk-csht",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-long-before",
+      "front": "How long before laryngoscopy do you give fentanyl?",
+      "back": "3 to 5 minutes.",
+      "sourceBlockId": "b-pk-ke0",
+      "kind": "manual"
+    },
+    {
+      "id": "c-potency-versus-efficacy",
+      "front": "Potency versus efficacy?",
+      "back": "Potency is the dose needed; efficacy is the greatest effect.",
+      "sourceBlockId": "b-pk-curve",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-weight-for",
+      "front": "Which weight for suxamethonium in obesity?",
+      "back": "Actual body weight.",
+      "sourceBlockId": "b-pk-special",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-is-codeine",
+      "front": "Why is codeine banned in small children?",
+      "back": "Fast metabolisers turn it into too much morphine.",
+      "sourceBlockId": "b-pk-gene",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-protein-carries",
+      "front": "Which protein carries lignocaine and fentanyl?",
+      "back": "Alpha-1 acid glycoprotein.",
+      "sourceBlockId": "b-pk-bind",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oral-to-iv",
+      "front": "Oral to IV morphine: what share of the dose?",
+      "back": "About a third.",
+      "sourceBlockId": "b-pk-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-does-ephedrine",
+      "front": "Why does ephedrine fade?",
+      "back": "The noradrenaline store in the nerve runs down.",
+      "sourceBlockId": "b-pk-toler",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-levobupivacaine-rather",
+      "front": "Why levobupivacaine rather than bupivacaine?",
+      "back": "A single mirror form, less harmful to the heart.",
+      "sourceBlockId": "b-pk-isomer",
+      "kind": "manual"
+    }
+  ]
+}

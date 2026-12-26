@@ -35,6 +35,7 @@ Review, 25 Dec 2026 (second agent):
 - UNCHECKED: facial nerve repair within 72 hours, midface repair within 1 to 2 weeks (one review uses a 2-week limit: PMC12929254).
 
 - Fact check 25 Dec 2026: confirmed facial nerve repair within 72 hours (PMC9340172); midface repair delayed for swelling, up to about 14 days (PMC12929254, which finds early fixation no worse).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 31, pp 405-415): confirmed Le Fort lines, trapdoor fracture, canthotomy before CT, 2-week tooth splint, nasal review at about 1 week, opposite condyle; corrected parotid duct surface line (note and card), mandible fixation from a few days to ideally 24 to 48 hours; added faded red vision, plate numbers, naso-orbito-ethmoid signs and timing, frontal sinus 2 mm and later CT, panfacial order, human bites; book differs on closing animal bites at once (Indian rabies guideline kept). Facial nerve 72 hours and midface 1 to 2 weeks: no figure of 72 hours in the book; panfacial fixation usually at about a week.
 
 ## Pictures to import
 

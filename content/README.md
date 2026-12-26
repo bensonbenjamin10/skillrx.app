@@ -80,3 +80,10 @@ one sheet so that notes agree: `content/chapter-maps/paediatrics-run/DOSES.md` i
 `orthopaedics/` (`apley-solomon-10e`) is written the same way, without the book. Its 32 chapter names and three parts are from the
 publisher's listing, which prints no numbers; every page is the placeholder 1. A dose, limit or angle that changes care was confirmed
 in a source or left out of the note; what is standard teaching is listed in each `.media.md`. Status: `docs/handoff/2026-12-25-orthopaedics-notes.md`.
+
+## Anaesthesiology (26 Dec 2026)
+
+`anaesthesiology/` (`morgan-mikhail-7e`) is written the same way: without the book, its 59 chapters from two public listings that
+agree, every page the placeholder 1. Doses are held in one sheet so that notes agree, and a second agent checks every note. The notes
+are compiled from short text files: change the `.note`, then the JSON (`content/chapter-maps/anaes-run/` in the project's shared
+files: `src/`, `compile.py`, `BRIEF.md`, `DOSES.md`, `PLAN.md`). Facts not confirmed are marked UNCHECKED in each `.media.md`.

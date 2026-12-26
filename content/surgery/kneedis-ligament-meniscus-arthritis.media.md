@@ -29,6 +29,8 @@ Facts marked 'recalled' were written from memory and not looked up in this build
 - Pictures: both sha256, licences and captions checked; no names or numbers in the margins.
 - UNCHECKED: manipulation at 6 to 12 weeks; FIDELITY not reopened; the current NPPA ceiling. The 4-week infection window is close to the bone infection note (implant under 30 days).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 40, pp 562-567): confirmed Lachman and pivot shift, rehabilitate first and reconstruct for instability, outer-third repair, osteotomy for young one-compartment disease, femoral tunnel too far forward, total knee survival (82% beyond 20 years), partial knees revised more; corrected nothing; added fixed deformity under 15 degrees for a partial knee, protection after meniscal repair, cartilage defect options, implant constraint, tunnel error limits bending; book differs on arthroscopy for a degenerative tear (considered if conservative care fails) and full sport after ACL surgery (up to a year), note kept. Still open: manipulation at 6 to 12 weeks, FIDELITY, current NPPA ceiling (not in the book).
+
 ## Pictures to import
 | Library id | S3 file | Title | Credit | sha256 |
 | --- | --- | --- | --- | --- |

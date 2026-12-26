@@ -41,6 +41,8 @@ From memory, please check:
 
 - Fact check 25 Dec 2026: confirmed 5 or 6 Fr feeding tube, not a balloon, in valves (PMC6322183 (5 or 6 Fr), PMC8092428, https://www.baus.org.uk/_userfiles/pages/files/professionals/bsot/TJW-Posterior-urethral-valves.pdf (balloon can block the ureters)); DMSA scan at 4 to 6 months (PMC12727856 (quoting NICE), PMC6782125, PMC9404756).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 20, pp 278-284, and ch 17, pp 257-258 and 262): confirmed hypospadias 1 in 300, valves 1 in 4,000, no circumcision, reimplantation for persistent reflux; added preterm share, what to record in hypospadias, antenatal detection, Mitrofanoff channel and bladder enlargement, cloacal exstrophy; book differs on Fowler-Stephens interval, age when descent ends and kidney failure after valves (note kept).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |
