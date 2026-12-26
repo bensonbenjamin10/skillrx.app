@@ -7,6 +7,7 @@ import { AI, type AiPort } from '../src/modules/ai';
 import { type FoundItem, NEWS_FEEDS, ORIGINALS } from '../src/modules/updates';
 import { UpdatesCatchUpService } from '../src/modules/updates/service/catch-up.service';
 import { UpdatesDraftingService } from '../src/modules/updates/service/drafting.service';
+import { UpdatesTouchUpService } from '../src/modules/updates/service/touch-up.service';
 import { FINDS, type Finds } from '../src/modules/updates/repository/finds';
 import { buildTestApp } from '../src/test-app';
 
@@ -179,4 +180,46 @@ it('a morning and a catch-up never take the same paper', async () => {
   await finds.pass([a!.id], 'Not chosen that day');
   expect((await finds.planned('general-surgery')).map((f) => f.id)).toEqual([a!.id]);
   expect([...(await finds.caughtUp([a!.id, b!.id]))]).toEqual([a!.id]);
+});
+
+it('puts right the doubted lines of drafts that wait, once each, and never one a doctor has touched', async () => {
+  papers = [];
+  const touching = app.get(UpdatesTouchUpService);
+  const was = touching.touchUp;
+  const look = [{ id: 'line-1', text: 'Stop', state: 'look', why: 'Firmer than the original' }];
+  const draft = async (slug: string, by: string | null, claims: object[] = look) => {
+    const [f] = await sql`insert into updates.finds (specialty_id, source_name, url, title, snippet, published_on, state, text) values ('general-surgery', 'JAMA', ${`https://example.org/${slug}`}, ${slug}, '', ${today}, 'written', 'Words') returning id`;
+    const [a] = await sql`insert into updates.articles (slug, origin, find_id, draft, draft_hash, draft_claims, draft_reading, draft_at)
+      values (${slug}, 'engine', ${f!.id}, ${sql.json({ slug, title: slug, specialties: ['general-surgery'] })}, ${slug}, ${sql.json(claims as never)}, 'done', now()) returning id`;
+    await sql`insert into updates.events (article_id, what, actor_id, detail, trace_id, at) values (${a!.id}, 'drafted', ${by}, ${sql.json({ hash: slug, origin: 'engine' })}, 'test', now())`;
+  };
+  await draft('mended', null);
+  await draft('stubborn', null);
+  await draft('clean', null, []);
+  await draft('sent-back', null);
+  await sql`update updates.articles set sent_back_for = 'Say who it is not for' where slug = 'sent-back'`;
+  await draft('reworded', '00000000-0000-4000-8000-000000000001');
+  await draft('discarded-meanwhile', null);
+  const seen: string[] = [];
+  let up = false;
+  touching.touchUp = async (r) => {
+    const slug = r.document.slug;
+    seen.push(slug);
+    if (slug === 'discarded-meanwhile') await sql`update updates.articles set draft = null, draft_hash = null, draft_claims = null, draft_reading = null where slug = ${slug}`;
+    return slug === 'mended' && up ? { document: { ...r.document, title: 'Consider stopping' }, claims: [], tried: true } : { ...r, tried: up };
+  };
+  try {
+    await tick(); // the model is down: nothing is marked, and the rest wait
+    expect(seen).toEqual(['mended']);
+    up = true;
+    await tick();
+    await tick();
+    expect(seen.slice(1)).toEqual(['mended', 'stubborn', 'discarded-meanwhile']);
+    const rows = await sql`select slug, draft->>'title' as title, draft_claims as claims from updates.articles order by slug`;
+    expect(rows.find((r) => r.slug === 'mended')).toMatchObject({ title: 'Consider stopping', claims: [] });
+    expect(rows.find((r) => r.slug === 'stubborn')).toMatchObject({ title: 'stubborn', claims: look });
+    expect(rows.find((r) => r.slug === 'discarded-meanwhile')).toMatchObject({ title: null });
+  } finally {
+    touching.touchUp = was;
+  }
 });

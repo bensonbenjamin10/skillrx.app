@@ -9,6 +9,7 @@ import { FINDS, type Finds } from '../repository/finds';
 import { UpdatesCheckingService } from './checking.service';
 import { hashUpdate } from './hash';
 import { ORIGINALS, type Originals } from './ports';
+import { UpdatesTouchUpService } from './touch-up.service';
 import { type Reader, UpdatesWriterService } from './writer.service';
 
 /** A run that ends early for a reason an admin can read. */
@@ -49,6 +50,7 @@ export class UpdatesDraftingService {
     @Inject(UpdatesCheckingService) private readonly checking: UpdatesCheckingService,
     @Inject(CatalogueService) private readonly catalogue: CatalogueService,
     @Inject(TopicMapService) private readonly topics: TopicMapService,
+    @Inject(UpdatesTouchUpService) private readonly touching: UpdatesTouchUpService,
   ) {}
 
   /** The specialty's live notes, for an update to point to. */
@@ -90,15 +92,15 @@ export class UpdatesDraftingService {
       await this.finds.settle(find.id, { state: again ? 'written' : res.kind === 'failed' ? 'failed' : 'skipped', why: res.why, text: original });
       return res.kind === 'failed' && res.silent ? 'silent' : 'left';
     }
-    const { document } = res;
     await hold();
-    const second = await this.checking.second(document, known);
-    const claims = second ?? this.checking.first(document, known);
+    const second = await this.checking.second(res.document, known);
+    await hold();
+    const { document, claims, tried } = second ? await this.touching.touchUp({ document: res.document, claims: second }, known) : { document: res.document, claims: this.checking.first(res.document, known), tried: false };
     await hold();
     // A doctor may have acted while it was being written (discarded it, sent it back for something else, or saved one by
     // this name): theirs stands, decided under the row's lock.
     const over = again?.draft ? { hash: again.draft.hash, sentBackFor: again.draft.sentBackFor! } : null;
-    const u = await this.articles.saveDraft({ document, hash: hashUpdate(document), claims, reading: second ? 'done' : 'missing', origin: 'engine', findId: find.id, actorId: null }, now, over);
+    const u = await this.articles.saveDraft({ document, hash: hashUpdate(document), claims, reading: second ? 'done' : 'missing', origin: 'engine', findId: find.id, actorId: null, tidied: tried }, now, over);
     if (!u) {
       log.warn('UPDATE_NOT_WRITTEN', 'an update by this name was there already, or a doctor acted meanwhile', { kind: 'taken', slug: document.slug, findId: find.id });
       await this.finds.settle(find.id, { state: 'written', why: 'An update by this name was there already', text: original });

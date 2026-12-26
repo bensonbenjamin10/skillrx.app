@@ -62,7 +62,11 @@ no sign-in, cached five minutes: every live update for all subjects, newest firs
   plain picture of ours (`stockScene`), and an update where only the film's words are refused goes without a film.
 - **Models.** The words, their mending and their check are `careful` calls (`ai.md`), under five minutes each, and as long again if the usual model must step in; choosing and drawing use the usual model.
 - **Mending.** The second reader reads the words before anything is drawn, and the writer mends once what it would not sign
-  (`updates.mend`). The finished draft is then read again, and what is still doubted is for the doctor.
+  (`updates.mend`). The finished draft is then read again.
+- **Touching up.** `service/touch-up.service.ts`: what that last reading still doubts, words on the drawings too, is put right once, line by line, at
+  the places a doctor could reword (`updates.touch`), and kept only if a new reading of the whole finds less to doubt. What is left is for the doctor. A
+  draft that waits from before, or from while the model was down, is touched up by the catch-up's clock: once each (its `drafted` event says
+  `tidied`), and never one that is live, sent back or reworded by a doctor.
 - **No voice.** A film has music and words: after its title and line, a scene's sentence (`say`) flows onto the picture a few words at a
   time (`apps/learner/src/updates/film/flow.ts`), and the scene lasts as long as it takes to read (`sceneSeconds`).
 - **Sources** (`adapters/news`): WHO, ICMR, the FDA (news and cancer approvals) and named journals through PubMed (each of the seven specialties

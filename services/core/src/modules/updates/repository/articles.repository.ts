@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { changesBetween, type ClaimCheck, type SecondReading, type UpdateDocument } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { articles, events } from '@skillrx/db/schema/updates';
-import { and, arrayContains, desc, eq, gte, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
+import { and, arrayContains, asc, desc, eq, gte, inArray, isNotNull, isNull, notExists, or, sql } from 'drizzle-orm';
 import { DB } from '../../../platform/database.module';
 import { currentTraceId } from '../../../platform/trace';
 import type { Correction, LiveVersion, ReadableUpdate, StoredUpdate } from '../domain/model';
@@ -75,6 +75,19 @@ export class DrizzleArticles implements Articles {
     return rows.map(toUpdate);
   }
 
+  async untidy(): Promise<StoredUpdate[]> {
+    const settled = this.handle.db
+      .select({ id: events.id })
+      .from(events)
+      .where(and(eq(events.articleId, articles.id), or(isNotNull(events.actorId), sql`${events.detail}->>'tidied' = 'true'`)));
+    const rows = await this.handle.db
+      .select()
+      .from(articles)
+      .where(and(eq(articles.origin, 'engine'), isNotNull(articles.findId), isNotNull(articles.draft), isNull(articles.live), isNull(articles.sentBackFor), eq(articles.draftReading, 'done'), sql`${articles.draftClaims} @> '[{"state":"look"}]'::jsonb`, notExists(settled)))
+      .orderBy(asc(articles.createdAt), asc(articles.id));
+    return rows.map(toUpdate);
+  }
+
   async titles(specialtyId: string): Promise<string[]> {
     const newest = sql`coalesce(${articles.draft}, ${articles.live})`;
     const rows = await this.handle.db
@@ -100,7 +113,7 @@ export class DrizzleArticles implements Articles {
         .onConflictDoUpdate({ target: articles.slug, set, ...(over === null ? { setWhere: sql`false` } : {}) })
         .returning();
       if (!r) return null;
-      await this.note(tx, r.id, 'drafted', d.actorId, { hash: d.hash, origin: d.origin }, now);
+      await this.note(tx, r.id, 'drafted', d.actorId, { hash: d.hash, origin: d.origin, ...(d.tidied ? { tidied: true } : {}) }, now);
       return toUpdate(r);
     });
   }
