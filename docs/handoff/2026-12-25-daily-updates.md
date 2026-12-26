@@ -85,3 +85,7 @@ they show on Today only to doctors who study those, so not on the admin account,
   store build, and the films' music is still to be heard on a real iPhone. After it come live and recorded classes, then topic discussions.
 - 26 Dec, 11:50 am: Benson wants up to 10 strong updates in each of the seven specialties, counting those live (first said 10 to 15). R1-320 (ADR-0048): a
   catch-up over the past year, started by `UPDATES_CATCH_UP` on core. Order: one specialty first, its drafts read against their papers, then the other six.
+- 26 Dec, 12:35 pm: R1-320 is merged and live (PR 320). Orthopaedics' papers of the past year are gathered, but nothing is chosen or written: Google has refused
+  every Gemini call with "You exceeded your current quota, please check your plan and billing details" since about 10:30 am, on both models (Ask Rx too; search's
+  embeddings still answer). Benson has been asked to check the account. `UPDATES_CATCH_UP` is empty meanwhile, so the day's ten tries are not used up.
+  When `check_ai` answers: set it to `orthopaedics:10`, read those drafts against their papers, then `:10` for all seven.
