@@ -1,0 +1,1454 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "children-anaesthesia-basics-doses",
+    "title": "Anaesthesia for children: sizes, doses and safety",
+    "chapter": 42,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 23
+      },
+      {
+        "segment": "practice",
+        "minutes": 19
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Paediatric anaesthesia",
+      "Paediatric airway",
+      "Tube size in children",
+      "Child with a cold",
+      "Caudal block",
+      "Emergence delirium",
+      "Paediatric fluids",
+      "Laryngospasm in children",
+      "Premedication in children",
+      "Parental presence"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ESAIC and BJA: airway management in neonates and infants (2024)",
+      "ESAIC: fasting in children (2022)",
+      "ESRA and ASRA: local anaesthetic doses in children (2018)",
+      "European consensus: intraoperative fluid in children (2011)",
+      "Association of Anaesthetists: Quick Reference Handbook (2023)",
+      "Fifth consensus: postoperative nausea and vomiting (2025)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T11:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-pc-larq",
+    "q-pc-coldq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pc-diff",
+      "level": 1,
+      "text": "Not a small adult",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-pc-sys",
+      "caption": "What is different, and what follows",
+      "rowHeaders": true,
+      "columns": [
+        "Baby and small child",
+        "So"
+      ],
+      "rows": [
+        {
+          "id": "r-large-head-large",
+          "cells": [
+            "Large head, large tongue, larynx at C3 to C4",
+            "Neutral head, towel under the shoulders"
+          ]
+        },
+        {
+          "id": "r-oxygen-use-6",
+          "cells": [
+            "Oxygen use 6 to 8 mL/kg/min, small reserve",
+            [
+              {
+                "text": "Blue within a minute",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-heart-output-depends",
+          "cells": [
+            [
+              {
+                "text": "Heart output depends on "
+              },
+              {
+                "text": "rate",
+                "bold": true
+              }
+            ],
+            "A slow pulse is low oxygen until proven otherwise"
+          ]
+        },
+        {
+          "id": "r-weak-vagal-balance",
+          "cells": [
+            "Weak vagal balance",
+            "Suxamethonium, tube, eye muscle slow the heart"
+          ]
+        },
+        {
+          "id": "r-loses-heat-fast",
+          "cells": [
+            "Loses heat fast",
+            "Theatre at 24 to 26 °C or more, warm air"
+          ]
+        },
+        {
+          "id": "r-little-sugar-store",
+          "cells": [
+            "Little sugar store (newborn)",
+            "Check glucose, add it to fluid"
+          ]
+        },
+        {
+          "id": "r-mac-highest-at",
+          "cells": [
+            [
+              {
+                "text": "MAC highest at about "
+              },
+              {
+                "text": "6 months",
+                "bold": true
+              },
+              {
+                "text": " (sevoflurane: in the newborn)"
+              }
+            ],
+            "Sevoflurane 3.3% in newborns, 2.5% in children"
+          ]
+        },
+        {
+          "id": "r-ribs-lie-flat",
+          "cells": [
+            "Ribs lie flat, belly breathing",
+            "A full stomach stops the breath: pass a tube after mask breaths"
+          ]
+        },
+        {
+          "id": "r-brief-drugs-work",
+          "cells": [
+            "Brief drugs work longer in newborns: liver and kidney unripe",
+            "Longer gaps, smaller opioid doses"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pc-vital",
+      "caption": "Normal numbers",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Pulse",
+        "Breaths",
+        "Lowest systolic"
+      ],
+      "rows": [
+        {
+          "id": "r-newborn",
+          "cells": [
+            "Newborn",
+            "120 to 160",
+            "40 to 60",
+            "60"
+          ]
+        },
+        {
+          "id": "r-1-year",
+          "cells": [
+            "1 year",
+            "100 to 150",
+            "25 to 35",
+            "70"
+          ]
+        },
+        {
+          "id": "r-5-years",
+          "cells": [
+            "5 years",
+            "80 to 120",
+            "20 to 25",
+            [
+              {
+                "text": "70 + 2 × age",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-12-years",
+          "cells": [
+            "12 years",
+            "60 to 100",
+            "15 to 20",
+            "90"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pc-size",
+      "content": [
+        {
+          "text": "Weight",
+          "bold": true
+        },
+        {
+          "text": " from 1 to 10 years: (age + 4) × 2; heavier children today: 3 × age + 7. Best: weigh the child. "
+        },
+        {
+          "text": "Blood volume",
+          "bold": true
+        },
+        {
+          "text": ": 90 mL/kg newborn, 80 infant, 75 child, 70 teenager."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pc-bpq",
+      "questionId": "q-pc-bpq"
+    },
+    {
+      "type": "heading",
+      "id": "h-pc-tube",
+      "level": 1,
+      "text": "Tubes and doses",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-pc-tubes",
+      "caption": "Tube",
+      "rowHeaders": true,
+      "columns": [
+        "What",
+        "Rule",
+        "Example, 4 years"
+      ],
+      "rows": [
+        {
+          "id": "r-cuffed-from-2",
+          "cells": [
+            [
+              {
+                "text": "Cuffed",
+                "bold": true
+              },
+              {
+                "text": " (from 2 years)"
+              }
+            ],
+            "age ÷ 4 + 3.5",
+            "4.5"
+          ]
+        },
+        {
+          "id": "r-uncuffed",
+          "cells": [
+            "Uncuffed",
+            "age ÷ 4 + 4",
+            "5.0"
+          ]
+        },
+        {
+          "id": "r-depth-at-the",
+          "cells": [
+            "Depth at the lips",
+            "age ÷ 2 + 12 cm",
+            "14 cm"
+          ]
+        },
+        {
+          "id": "r-newborn-3-kg",
+          "cells": [
+            "Newborn, 3 kg",
+            "3.0 cuffed or 3.5 uncuffed; depth weight + 6 cm",
+            "9 cm"
+          ]
+        },
+        {
+          "id": "r-laryngeal-mask",
+          "cells": [
+            "Laryngeal mask",
+            [
+              {
+                "text": "Up to 5 kg: size "
+              },
+              {
+                "text": "1",
+                "bold": true
+              },
+              {
+                "text": ". 5 to 10: "
+              },
+              {
+                "text": "1.5",
+                "bold": true
+              },
+              {
+                "text": ". 10 to 20: "
+              },
+              {
+                "text": "2",
+                "bold": true
+              },
+              {
+                "text": ". 20 to 30: "
+              },
+              {
+                "text": "2.5",
+                "bold": true
+              },
+              {
+                "text": ". 30 to 50: "
+              },
+              {
+                "text": "3",
+                "bold": true
+              }
+            ],
+            "2 (16 kg)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pc-ready",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-mask-airway-laryngeal",
+          "text": "Mask, airway, laryngeal mask, tubes in three sizes, stylet, two laryngoscopes, suction that works"
+        },
+        {
+          "id": "i-suxamethonium-atropine-and",
+          "text": [
+            {
+              "text": "Suxamethonium, atropine and adrenaline drawn up",
+              "bold": true
+            },
+            {
+              "text": ", labelled in mg per mL, with his doses written on the board"
+            }
+          ]
+        },
+        {
+          "id": "i-small-volume-drip",
+          "text": "Small-volume drip set or pump; no air bubbles: the oval window may be open"
+        },
+        {
+          "id": "i-bone-needle-for",
+          "text": "Bone needle, for when two or three tries at a vein fail in an emergency"
+        },
+        {
+          "id": "i-oximeter-ecg-capnograph",
+          "text": "Oximeter, ECG, capnograph, cuff that covers two thirds of the arm, temperature probe"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pc-cuff",
+      "content": [
+        {
+          "text": "Cuffed tubes are safe above 3 kg if the "
+        },
+        {
+          "text": "cuff pressure is measured",
+          "bold": true
+        },
+        {
+          "text": ": just enough to stop the leak, under 20 cmH₂O where you can. Newer advice (ESAIC and BJA, 2024) for babies: "
+        },
+        {
+          "text": "videolaryngoscope first, a relaxant, and oxygen by the nose during the attempt",
+          "bold": true
+        },
+        {
+          "text": ". The narrowest point that cannot stretch is the ring cartilage. Leaks and repeated tubes are fewer."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pc-dose",
+      "caption": "Doses",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose"
+      ],
+      "rows": [
+        {
+          "id": "r-propofol",
+          "cells": [
+            "Propofol",
+            "2.5 to 3.5 mg/kg"
+          ]
+        },
+        {
+          "id": "r-ketamine",
+          "cells": [
+            "Ketamine",
+            "1 to 2 mg/kg IV; 5 to 10 IM to induce"
+          ]
+        },
+        {
+          "id": "r-suxamethonium",
+          "cells": [
+            "Suxamethonium",
+            [
+              {
+                "text": "2 mg/kg in infants, 1 to 1.5 in children; "
+              },
+              {
+                "text": "4 mg/kg IM",
+                "bold": true
+              },
+              {
+                "text": ". Atropine at hand"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rocuronium",
+          "cells": [
+            "Rocuronium",
+            "0.6 to 1.2 mg/kg"
+          ]
+        },
+        {
+          "id": "r-reversal",
+          "cells": [
+            "Reversal",
+            "Neostigmine 0.04 mg/kg with atropine or glycopyrrolate; sugammadex 2 to 4 mg/kg (US label from 2 years)"
+          ]
+        },
+        {
+          "id": "r-fentanyl",
+          "cells": [
+            "Fentanyl",
+            "1 to 2 micrograms/kg"
+          ]
+        },
+        {
+          "id": "r-morphine",
+          "cells": [
+            "Morphine",
+            "50 to 100 micrograms/kg; under 6 months half or less"
+          ]
+        },
+        {
+          "id": "r-paracetamol",
+          "cells": [
+            "Paracetamol",
+            "15 mg/kg every 6 h IV, at most 60 mg/kg/day. Newborn: 12.5 by the US label, 7.5 in many units"
+          ]
+        },
+        {
+          "id": "r-ibuprofen",
+          "cells": [
+            "Ibuprofen",
+            "5 to 10 mg/kg every 6 to 8 h, from 3 to 6 months"
+          ]
+        },
+        {
+          "id": "r-codeine-tramadol",
+          "cells": [
+            "Codeine, tramadol",
+            [
+              {
+                "text": "Not under 12",
+                "bold": true
+              },
+              {
+                "text": ", nor under 18 after tonsil surgery"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-atropine",
+          "cells": [
+            "Atropine",
+            "10 to 20 micrograms/kg"
+          ]
+        },
+        {
+          "id": "r-adrenaline-in-arrest",
+          "cells": [
+            "Adrenaline in arrest",
+            [
+              {
+                "text": "10 micrograms/kg",
+                "bold": true
+              },
+              {
+                "text": " (0.1 mL/kg of 1 in 10,000)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pc-sux",
+      "title": "Suxamethonium in a boy",
+      "content": [
+        {
+          "text": "A boy with "
+        },
+        {
+          "text": "muscle disease nobody has noticed",
+          "bold": true
+        },
+        {
+          "text": " can arrest from potassium. So it is for emergencies: laryngospasm, a full stomach, no drip. A child whose heart stops after it has high potassium until shown otherwise: calcium chloride 10% 0.2 mL/kg, long CPR."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pc-tubeq",
+      "questionId": "q-pc-tubeq"
+    },
+    {
+      "type": "heading",
+      "id": "h-pc-day",
+      "level": 1,
+      "text": "The day",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-pc-fast",
+      "caption": "Fasting",
+      "rowHeaders": true,
+      "columns": [
+        "What",
+        "Hours"
+      ],
+      "rows": [
+        {
+          "id": "r-clear-fluid",
+          "cells": [
+            [
+              {
+                "text": "Clear fluid",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "1",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-breast-milk",
+          "cells": [
+            "Breast milk",
+            "3"
+          ]
+        },
+        {
+          "id": "r-formula-light-breakfast",
+          "cells": [
+            "Formula, light breakfast",
+            "4 (many units: 6)"
+          ]
+        },
+        {
+          "id": "r-solid-food",
+          "cells": [
+            "Solid food",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pc-pre",
+      "caption": "A frightened child",
+      "rowHeaders": true,
+      "columns": [
+        "Way",
+        "Dose or point"
+      ],
+      "rows": [
+        {
+          "id": "r-a-calm-parent",
+          "cells": [
+            "A calm parent, a film, a game",
+            "Often as good as a drug"
+          ]
+        },
+        {
+          "id": "r-midazolam-by-mouth",
+          "cells": [
+            "Midazolam by mouth",
+            "0.25 to 0.5 mg/kg, at most 20 mg, 30 minutes before. Not with severe sleep apnoea"
+          ]
+        },
+        {
+          "id": "r-dexmedetomidine-in-the",
+          "cells": [
+            "Dexmedetomidine in the nose",
+            "1 to 2 micrograms/kg, 30 to 45 minutes before; no breathing trouble, slow pulse"
+          ]
+        },
+        {
+          "id": "r-ketamine-by-mouth",
+          "cells": [
+            "Ketamine by mouth",
+            "3 to 6 mg/kg"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pc-cold",
+      "content": [
+        {
+          "text": "The child with a cold.",
+          "bold": true
+        },
+        {
+          "text": " Clear runny nose, no fever, playing: go, with care. "
+        },
+        {
+          "text": "Fever over 38, green mucus, wheeze or wet cough, off colour: wait until at least 2 weeks after it has cleared.",
+          "bold": true
+        },
+        {
+          "text": " Risk is higher if under 1 year, born early, asthma, parents who smoke, tube, airway surgery. To lower it: salbutamol first, propofol, mask or laryngeal mask instead of a tube, senior hands."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pc-gas",
+      "content": [
+        {
+          "text": "Gas or drip?",
+          "bold": true
+        },
+        {
+          "text": " Sevoflurane up to 8% if he fears needles; keep him breathing, then a drip. Numbing cream for 45 to 60 minutes. Do not leave 8% running once you control his breathing: the heart slows and stops."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pc-coldq",
+      "questionId": "q-pc-coldq"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pc-lar",
+      "title": "Laryngospasm: no sound, chest pulls in",
+      "nodes": [
+        {
+          "id": "n-a",
+          "text": "Stop the stimulus. 100% oxygen, tight mask, **steady pressure**, jaw thrust hard behind the ear lobes. Better?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Deepen, go on"
+            },
+            {
+              "label": "No",
+              "to": "n-b"
+            }
+          ]
+        },
+        {
+          "id": "n-b",
+          "text": "Is there a drip?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Propofol 0.25 to 0.5 mg/kg; if no better, suxamethonium 0.25 to 0.5 mg/kg"
+            },
+            {
+              "label": "No",
+              "outcome": "Suxamethonium **4 mg/kg IM** with atropine 20 micrograms/kg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pc-out",
+      "content": [
+        {
+          "text": "Tube or mask out",
+          "bold": true
+        },
+        {
+          "text": ": fully awake (opens his eyes, grimaces, moves with purpose) or truly deep, never between. Suction first, a breath in as you pull, oxygen on, then turn him on his side. Most laryngospasm on waking comes from the middle zone, or from a drop of blood behind the palate."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pc-larq",
+      "questionId": "q-pc-larq"
+    },
+    {
+      "type": "heading",
+      "id": "h-pc-fluid",
+      "level": 1,
+      "text": "Fluid, pain and waking",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pc-fluids",
+      "content": [
+        {
+          "text": "Fluid in theatre",
+          "bold": true
+        },
+        {
+          "text": ": balanced salt solution, about "
+        },
+        {
+          "text": "10 mL/kg in the first hour",
+          "bold": true
+        },
+        {
+          "text": ", then by need. Add 1 to 2.5% glucose for newborns, small or starved babies. Bolus 10 mL/kg. "
+        },
+        {
+          "text": "Never low-sodium fluid (0.18 or 0.45% saline, Isolyte P)",
+          "bold": true
+        },
+        {
+          "text": ": brains swell and children die. On the ward: the "
+        },
+        {
+          "text": "4-2-1 rule",
+          "bold": true
+        },
+        {
+          "text": " (4 mL/kg/h for the first 10 kg, 2 for the next 10, 1 for the rest) with isotonic fluid and glucose. After surgery ADH is high, so give 50 to 80% of it and measure sodium."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pc-mabl",
+      "content": [
+        {
+          "text": "How much may he bleed?",
+          "bold": true
+        },
+        {
+          "text": " Blood volume × (start Hct − lowest Hct) ÷ start Hct. Example: 10 kg, 800 mL, 36 to 24: about 270 mL. "
+        },
+        {
+          "text": "Red cells 10 mL/kg raise haemoglobin by 2 to 3 g/dL.",
+          "bold": true
+        },
+        {
+          "text": " Fast old blood through a central line: potassium, so fresh or washed cells for babies."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pc-caud",
+      "content": [
+        {
+          "text": "Caudal",
+          "bold": true
+        },
+        {
+          "text": ": for surgery below the navel, up to about 20 kg. "
+        },
+        {
+          "text": "Volume sets the height",
+          "bold": true
+        },
+        {
+          "text": ": 0.5 mL/kg for the perineum, 1 mL/kg for the groin, 1.25 mL/kg higher. "
+        },
+        {
+          "text": "Dose sets the limit",
+          "bold": true
+        },
+        {
+          "text": ": bupivacaine 2.5 mg/kg, ropivacaine 2 mg/kg, less in babies. So 1 mL/kg of 0.25% bupivacaine or 0.2% ropivacaine is the ceiling; for more volume, dilute. Aspirate, small parts, watch the ECG for tall T waves. Dural sac ends at "
+        },
+        {
+          "text": "S3 to S4 in a newborn",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pc-wake",
+      "caption": "Trouble on waking",
+      "rowHeaders": true,
+      "columns": [
+        "What",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-emergence-delirium-2",
+          "cells": [
+            [
+              {
+                "text": "Emergence delirium",
+                "bold": true
+              },
+              {
+                "text": " (2 to 6 years, sevoflurane)"
+              }
+            ],
+            "Rule out pain, low oxygen, low sugar. Propofol 0.5 to 1 mg/kg at the end or dexmedetomidine 0.2 to 0.5 microgram/kg slowly makes it less likely. Most settle in half an hour"
+          ]
+        },
+        {
+          "id": "r-croup-after-a",
+          "cells": [
+            "Croup after a tube",
+            "Dexamethasone 0.5 to 0.6 mg/kg; adrenaline by nebuliser, and then watch for some hours, as it wears off"
+          ]
+        },
+        {
+          "id": "r-vomiting-from-3",
+          "cells": [
+            "Vomiting (from 3 years)",
+            "Ondansetron 0.1 mg/kg, dexamethasone 0.15 mg/kg, each 4 mg at most"
+          ]
+        },
+        {
+          "id": "r-apnoea-in-babies",
+          "cells": [
+            [
+              {
+                "text": "Apnoea",
+                "bold": true
+              },
+              {
+                "text": " in babies born early"
+              }
+            ],
+            "Below 60 weeks from conception: watch overnight. See the note on newborn emergencies"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pc-caudq",
+      "questionId": "q-pc-caudq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-pc-mablq",
+      "questionId": "q-pc-mablq"
+    },
+    {
+      "type": "text",
+      "id": "b-pc-brain",
+      "content": [
+        {
+          "text": "Parents ask: "
+        },
+        {
+          "text": "\"Does it harm his brain?\"",
+          "bold": true
+        },
+        {
+          "text": " One short anaesthetic did not (GAS, PANDA, MASK). For repeated ones, or ones over 3 hours, under 3 years of age, some studies find small differences in behaviour; cause not shown. Do not put off surgery that is needed."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pc-sodq",
+      "questionId": "q-pc-sodq"
+    },
+    {
+      "type": "india",
+      "id": "b-pc-india",
+      "content": [
+        {
+          "text": "Two of three",
+          "bold": true
+        },
+        {
+          "text": " Indian children under 5 are anaemic and about a third are underweight; many have a murmur nobody has listened to. Take haemoglobin, listen to the heart, weigh the child on the day. Dose by the "
+        },
+        {
+          "text": "real weight",
+          "bold": true
+        },
+        {
+          "text": ", not by a formula: at 5 years the formulas say 18 to 22 kg, but a thin boy may weigh 14."
+        }
+      ],
+      "sources": [
+        "National Family Health Survey 5, India (2019 to 2021)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-pc-sum",
+      "points": [
+        {
+          "id": "p-slow-pulse-in",
+          "text": "Slow pulse in a child: oxygen first."
+        },
+        {
+          "id": "p-cuffed-tube-age",
+          "text": "Cuffed tube: age ÷ 4 + 3.5; depth: age ÷ 2 + 12."
+        },
+        {
+          "id": "p-clear-fluid-until",
+          "text": "Clear fluid until 1 hour before."
+        },
+        {
+          "id": "p-fever-green-mucus",
+          "text": "Fever, green mucus or wheeze: wait until 2 weeks after it clears."
+        },
+        {
+          "id": "p-laryngospasm-with-no",
+          "text": "Laryngospasm with no vein: suxamethonium 4 mg/kg IM."
+        },
+        {
+          "id": "p-isotonic-fluid-only",
+          "text": "Isotonic fluid only."
+        },
+        {
+          "id": "p-caudal-bupivacaine-at",
+          "text": "Caudal: bupivacaine at most 2.5 mg/kg, ropivacaine 2."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pc-bpq",
+      "stem": "A boy of 4 (16 kg) fell from a roof and has a tender, swollen belly. Pulse 168, hands cold, capillary refill 5 seconds, pressure 84/52. The junior says: \"Pressure is normal, we have time.\" What do you say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Agree: his lower limit is 78"
+        },
+        {
+          "key": "B",
+          "text": "Give atropine for the pulse"
+        },
+        {
+          "key": "C",
+          "text": "Wait for the haemoglobin"
+        },
+        {
+          "key": "D",
+          "text": "He is in shock now: blood 10 mL/kg, warm, and theatre"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The sum 70 + 2 × 4 is right.",
+          "B": "A pulse of 168 looks like the problem.",
+          "C": "It tells how much he lost."
+        },
+        "whyRight": "Ask for blood at the first look. If only clear fluid is at hand, 10 mL/kg of a balanced solution, then look again.",
+        "memoryCues": [
+          "In a child, low pressure is the last sign."
+        ],
+        "allOptions": {
+          "A": "A child holds his pressure until a third of his blood has gone, then he crashes.",
+          "B": "Atropine speeds it, and the pulse is his defence.",
+          "C": "It is still normal early in a bleed.",
+          "D": "Correct: fast pulse, cold hands and slow refill come before low pressure."
+        },
+        "references": [
+          {
+            "source": "Resuscitation Council UK: paediatric life support (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "shock"
+      ],
+      "teaches": [
+        "b-pc-vital"
+      ]
+    },
+    {
+      "id": "q-pc-tubeq",
+      "stem": "You are asked to get ready a cuffed tube for a girl of 6. Which size and depth?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5.0 at 15 cm"
+        },
+        {
+          "key": "B",
+          "text": "5.5 at 15 cm"
+        },
+        {
+          "key": "C",
+          "text": "4.0 at 12 cm"
+        },
+        {
+          "key": "D",
+          "text": "6.0 at 18 cm"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "6 ÷ 4 + 4 = 5.5.",
+          "C": "Smaller seems safer.",
+          "D": "She is nearly at school age."
+        },
+        "whyRight": "Always lay out half a size up and down. Listen on both sides after fixing.",
+        "memoryCues": [
+          "Quarter of age plus 3.5; half of age plus 12."
+        ],
+        "allOptions": {
+          "A": "Correct: 6 ÷ 4 + 3.5 = 5; 6 ÷ 2 + 12 = 15.",
+          "B": "That is for a tube without a cuff.",
+          "C": "It is for a child of 2, and 12 cm would leave the cuff in the cords.",
+          "D": "It is too wide and would sit in one lung."
+        },
+        "references": [
+          {
+            "source": "ESAIC and BJA: airway management in neonates and infants (2024)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tube-size"
+      ],
+      "teaches": [
+        "b-pc-tubes",
+        "b-pc-dose"
+      ]
+    },
+    {
+      "id": "q-pc-coldq",
+      "stem": "A boy of 3 comes for a hernia repair. For two days: fever of 38.6, thick green mucus, wheeze. His father has travelled 200 km and begs you to go on. What do you say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Go on with a laryngeal mask"
+        },
+        {
+          "key": "B",
+          "text": "Go on with antibiotics"
+        },
+        {
+          "key": "C",
+          "text": "Put it off until at least 2 weeks after he is well, explain why, treat the wheeze, fix the new date now"
+        },
+        {
+          "key": "D",
+          "text": "Spinal with sedation"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is kinder to the airway.",
+          "B": "They treat the infection.",
+          "D": "It avoids the airway."
+        },
+        "whyRight": "Teach him the signs of a stuck hernia, and give him a number to call.",
+        "memoryCues": [
+          "Runny nose: think. Fever or wheeze: wait."
+        ],
+        "allOptions": {
+          "A": "It lowers the risk, but not enough with fever and wheeze.",
+          "B": "Most are viral, and the airway stays twitchy for weeks.",
+          "C": "Correct: the hernia can wait; signs in the chest multiply the risk.",
+          "D": "A crying boy of 3 needs deep sedation, with the same risk."
+        },
+        "references": [
+          {
+            "source": "APRICOT study (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "respiratory-infection"
+      ],
+      "teaches": [
+        "b-pc-cold",
+        "b-pc-pre"
+      ]
+    },
+    {
+      "id": "q-pc-larq",
+      "stem": "During gas induction, before a drip is in, a girl of 2 (12 kg) goes silent with her chest pulling in. Jaw thrust and pressure do not help. Saturation 68%, pulse 74. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Suxamethonium 48 mg IM with atropine 0.24 mg IM, going on with oxygen"
+        },
+        {
+          "key": "B",
+          "text": "Look for a vein"
+        },
+        {
+          "key": "C",
+          "text": "Turn sevoflurane up to 8%"
+        },
+        {
+          "key": "D",
+          "text": "Adrenaline 120 micrograms"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A drip gives quicker drugs.",
+          "C": "Deeper sleep loosens cords.",
+          "D": "A slow pulse."
+        },
+        "whyRight": "A bone needle is next if the pulse goes under 60: start compressions.",
+        "memoryCues": [
+          "No vein: 4 into the muscle."
+        ],
+        "allOptions": {
+          "A": "Correct: it opens the cords in about a minute without a vein.",
+          "B": "With 68% there is no time to search.",
+          "C": "No gas goes in through closed cords, and the heart is already slow.",
+          "D": "Oxygen is what she lacks; it comes if the pulse stays under 60 with oxygen."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: Quick Reference Handbook (2023)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "laryngospasm"
+      ],
+      "teaches": [
+        "b-pc-gas"
+      ]
+    },
+    {
+      "id": "q-pc-caudq",
+      "stem": "A boy of 12 kg is to have a hernia repaired. You plan a caudal with 0.25% bupivacaine. How much?",
+      "options": [
+        {
+          "key": "A",
+          "text": "6 mL"
+        },
+        {
+          "key": "B",
+          "text": "15 mL"
+        },
+        {
+          "key": "C",
+          "text": "24 mL"
+        },
+        {
+          "key": "D",
+          "text": "12 mL"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "0.5 mL/kg is a standard volume.",
+          "B": "1.25 mL/kg reaches higher.",
+          "C": "2 mL/kg gives a sure block."
+        },
+        "whyRight": "Any skin infiltration by the surgeon now goes over the limit. Agree on that before the cut.",
+        "memoryCues": [
+          "Volume for height, milligrams for safety."
+        ],
+        "allOptions": {
+          "A": "It covers the perineum, but often not the groin.",
+          "B": "It holds 37.5 mg: more than 3 mg/kg, over the limit.",
+          "C": "It holds 60 mg, twice the limit.",
+          "D": "Correct: 1 mL/kg reaches the groin, and 30 mg is 2.5 mg/kg: just at the limit."
+        },
+        "references": [
+          {
+            "source": "ESRA and ASRA: local anaesthetic doses in children (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "caudal"
+      ],
+      "teaches": [
+        "b-pc-caud"
+      ]
+    },
+    {
+      "id": "q-pc-mablq",
+      "stem": "A child of 20 kg starts with an Hct of 36% and you accept 24%. Blood volume is 75 mL/kg. How much may he lose before red cells?",
+      "options": [
+        {
+          "key": "A",
+          "text": "180 mL"
+        },
+        {
+          "key": "B",
+          "text": "About 500 mL"
+        },
+        {
+          "key": "C",
+          "text": "1,000 mL"
+        },
+        {
+          "key": "D",
+          "text": "250 mL"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "12% of 1,500 mL.",
+          "C": "Two thirds of his blood.",
+          "D": "It is a safe half."
+        },
+        "whyRight": "Weigh swabs and use small suction bottles: 100 mL is much in a baby.",
+        "memoryCues": [
+          "Volume times fall over start."
+        ],
+        "allOptions": {
+          "A": "You must divide by the starting Hct.",
+          "B": "Correct: 1,500 × (36 − 24) ÷ 36 = 500.",
+          "C": "It would leave an Hct near 12.",
+          "D": "It is for a child half his size."
+        },
+        "references": [
+          {
+            "source": "Blood loss and fluid in children during surgery: review (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "transfusion"
+      ],
+      "teaches": [
+        "b-pc-mabl",
+        "b-pc-fluids"
+      ]
+    },
+    {
+      "id": "q-pc-sodq",
+      "stem": "Eight hours after an appendicectomy a girl of 7 (22 kg) has a headache, vomits, then fits. She has been on 0.18% saline with glucose at 62 mL/h. What is the likely cause and the first step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low sugar: 10% glucose"
+        },
+        {
+          "key": "B",
+          "text": "Low sodium: 3% saline 2 mL/kg over 10 minutes, and stop the drip"
+        },
+        {
+          "key": "C",
+          "text": "Fever fit: paracetamol"
+        },
+        {
+          "key": "D",
+          "text": "Too little fluid: a bolus of the same bag"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It causes fits in children.",
+          "C": "Children fit with fever.",
+          "D": "Vomiting dries her."
+        },
+        "whyRight": "The rate was right by the 4-2-1 rule. The bag was wrong, and after surgery she needed less. Repeat the 3% saline if she still fits, and send sodium now.",
+        "memoryCues": [
+          "After surgery: salt in the bag, less in the hour."
+        ],
+        "allOptions": {
+          "A": "She has had glucose all day. Check it, but it is not the likely cause.",
+          "B": "Correct: watery fluid with high ADH after surgery makes the brain swell.",
+          "C": "She is too old for a first one, and headache with vomiting came before.",
+          "D": "More water makes the brain swell more."
+        },
+        "references": [
+          {
+            "source": "Electrolyte emergencies in children: review (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hyponatraemia"
+      ],
+      "teaches": [
+        "b-pc-fluids"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-a-slow-pulse",
+      "front": "A slow pulse in a baby means what first?",
+      "back": "Low oxygen.",
+      "sourceBlockId": "b-pc-sys",
+      "kind": "manual"
+    },
+    {
+      "id": "c-at-what-age",
+      "front": "At what age is MAC highest?",
+      "back": "About 6 months; for sevoflurane, in the newborn.",
+      "sourceBlockId": "b-pc-sys",
+      "kind": "manual"
+    },
+    {
+      "id": "c-lowest-accepted-systolic",
+      "front": "Lowest accepted systolic pressure, 1 to 10 years?",
+      "back": "70 + 2 × age.",
+      "sourceBlockId": "b-pc-vital",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cuffed-tube-size",
+      "front": "Cuffed tube size?",
+      "back": "Age ÷ 4 + 3.5.",
+      "sourceBlockId": "b-pc-tubes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-depth-at-the",
+      "front": "Depth at the lips?",
+      "back": "Age ÷ 2 + 12 cm.",
+      "sourceBlockId": "b-pc-tubes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-laryngeal-mask-for",
+      "front": "Laryngeal mask for 10 to 20 kg?",
+      "back": "Size 2.",
+      "sourceBlockId": "b-pc-tubes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adrenaline-in-a",
+      "front": "Adrenaline in a child's arrest?",
+      "back": "10 micrograms/kg.",
+      "sourceBlockId": "b-pc-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arrest-after-suxamethonium",
+      "front": "Arrest after suxamethonium in a boy: what is it?",
+      "back": "High potassium from hidden muscle disease.",
+      "sourceBlockId": "b-pc-sux",
+      "kind": "manual"
+    },
+    {
+      "id": "c-clear-fluid-before",
+      "front": "Clear fluid before surgery in children?",
+      "back": "Until 1 hour before.",
+      "sourceBlockId": "b-pc-fast",
+      "kind": "manual"
+    },
+    {
+      "id": "c-laryngospasm-without-a",
+      "front": "Laryngospasm without a drip?",
+      "back": "Suxamethonium 4 mg/kg IM.",
+      "sourceBlockId": "b-pc-lar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-fluid-is",
+      "front": "Which fluid is never used?",
+      "back": "Low-sodium fluid.",
+      "sourceBlockId": "b-pc-fluids",
+      "kind": "manual"
+    },
+    {
+      "id": "c-highest-caudal-dose",
+      "front": "Highest caudal dose of bupivacaine and ropivacaine?",
+      "back": "2.5 and 2 mg/kg.",
+      "sourceBlockId": "b-pc-caud",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-long-to",
+      "front": "How long to wait after a feverish cold with wheeze?",
+      "back": "At least 2 weeks after it clears.",
+      "sourceBlockId": "b-pc-cold",
+      "kind": "manual"
+    },
+    {
+      "id": "c-effect-of-10",
+      "front": "Effect of 10 mL/kg red cells?",
+      "back": "Haemoglobin up by 2 to 3 g/dL.",
+      "sourceBlockId": "b-pc-mabl",
+      "kind": "manual"
+    }
+  ]
+}
