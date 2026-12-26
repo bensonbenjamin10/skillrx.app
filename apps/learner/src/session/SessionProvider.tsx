@@ -105,17 +105,17 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     },
     [manager],
   );
-  const signOut = useCallback(async (why?: { accountGone: boolean }) => {
+  const signOut = useCallback(async (why?: { accountGone?: boolean; notHers?: boolean }) => {
     const atMost3s = new Promise<null>((r) => setTimeout(() => r(null), 3000));
     // Two things while she is still signed in, waiting at most 3 s, so signing out never hangs: this install's push token
     // (never asks), so the server stops sending it this doctor's reminders; and her ink not yet sent (R1-330).
     const [token] = await Promise.all([
       Promise.race([push.current().then((d) => d?.token ?? null), atMost3s]).catch(() => null),
-      why?.accountGone ? null : Promise.race([sendUnsent(), atMost3s]),
+      why?.accountGone || why?.notHers ? null : Promise.race([sendUnsent(), atMost3s]),
     ]);
     const owed = await manager.signOut(token);
     if (owed) await owedSignOut.save(owed);
-    forgetSignedOutDoctor({ kind: 'asked', ...why });
+    forgetSignedOutDoctor({ kind: 'asked', accountGone: why?.accountGone });
     // What the tabs last showed is this doctor's: gone with the session. So is a question waiting for its note to reload.
     forgetLoads();
     carry.drop();

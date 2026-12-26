@@ -53,7 +53,7 @@ export function useKeepAccount() {
 
   const leave = () => {
     setLeaving(true);
-    void signOut().catch(() => setLeaving(false));
+    void signOut({ accountGone: true }).catch(() => setLeaving(false));
   };
 
   return { request: keeping && request === null ? last.current : request, readFailed, retryRead, keep, keeping, problem, leave, leaving };
