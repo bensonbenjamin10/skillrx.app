@@ -1,7 +1,9 @@
+import { ApiCallError } from '@skillrx/api-client';
 import type { PublicPathPreview } from '@skillrx/contracts';
 import { useEffect, useState } from 'react';
 import { useSession } from '../session/context';
-import { paramsOf, type StartDraft } from './draft';
+import { isClosed } from '../pickers/stages';
+import { forgetStage, paramsOf, type StartDraft } from './draft';
 import { startError } from './errors';
 
 export type PublicPlan =
@@ -42,7 +44,16 @@ export function usePublicPlan(d: StartDraft): PublicPlan & { retry: () => void }
         else options = r;
         setPlan({ state: 'ready', plan: r, key });
       })
-      .catch((e: unknown) => {
+      .catch(async (e: unknown) => {
+        // Refused: if her stage has closed since she chose it (ADR-0050), no other try can work. Every step but the first
+        // sends her to the first question once she has no stage.
+        if (params && e instanceof ApiCallError && e.code === 'VALIDATION_FAILED') {
+          const now = await client.publicSite.pathPreview().catch(() => null);
+          if (live && now && isClosed(now.options, params.segment)) {
+            options = now;
+            return forgetStage();
+          }
+        }
         if (!live) return;
         setPlan((p) => ({ state: 'error', message: startError(e), last: p.state === 'ready' ? p.plan : p.last }));
       });

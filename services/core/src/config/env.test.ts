@@ -15,6 +15,11 @@ describe('loadEnv', () => {
     expect(() => loadEnv({ ...noAppEnv, NODE_ENV: 'production' })).toThrow(/APP_ENV/);
     expect(() => loadEnv({ ...base, NODE_ENV: 'production' })).toThrow(/APP_ENV/);
   });
+  it('STAGES_OPEN: residents and practising doctors unless it says otherwise, never without residents, only real stages', () => {
+    for (const unset of [undefined, '', ' ']) expect(loadEnv({ ...base, STAGES_OPEN: unset }).STAGES_OPEN).toEqual(['resident', 'practice']);
+    expect(loadEnv({ ...base, STAGES_OPEN: 'resident, practice,pg' }).STAGES_OPEN).toEqual(['resident', 'practice', 'pg']);
+    for (const bad of ['pg', 'resident,intern']) expect(() => loadEnv({ ...base, STAGES_OPEN: bad })).toThrow(/STAGES_OPEN/);
+  });
   it('requires Twilio in production', () => {
     expect(() => loadEnv({ ...base, APP_ENV: 'production' })).toThrow(/required in production/);
     expect(loadEnv({ ...base, ...twilio, APP_ENV: 'production' }).APP_ENV).toBe('production');

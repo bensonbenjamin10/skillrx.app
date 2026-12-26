@@ -4,6 +4,7 @@ import { AppState, Platform } from 'react-native';
 import { useSession } from '../../session/context';
 import { useTabLoad } from '../../states/useTabLoad';
 import { keepAdMeasurement } from '../ad/lastRead';
+import { withClosed } from '../../pickers/stages';
 import { roleLine } from './model';
 
 export interface MeData {
@@ -46,7 +47,7 @@ export function useMe() {
     if (doctor) keepAdMeasurement(doctor.id, me.adMeasurement ?? null);
     return {
       name: me.displayName,
-      role: options && profile ? roleLine(options.options, profile) : null,
+      role: options && profile ? roleLine(withClosed(options.options), profile) : null,
       admin: me.role === 'admin',
       finished: !!profile?.completedAt,
       plan,

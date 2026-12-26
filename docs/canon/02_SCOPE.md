@@ -2,7 +2,8 @@
 
 ## In scope
 
-- Doctors in four segments: MBBS student, PG aspirant, Resident, Clinical practice (switchable).
+- Doctors in four segments: MBBS student, PG aspirant, Resident, Clinical practice (switchable). MBBS student and
+  PG aspirant are closed to new doctors until their own plan is ready (ADR-0050).
 - Goal and exam driven paths over licensed textbook curricula. Pilot: Medicine (Harrison's), Surgery, OBGYN, Radiation Oncology
   (ADR-0031), Anaesthesiology, Paediatrics and Orthopaedics (ADR-0046) residency;
   NEET SS, USMLE, AMC, PLAB paths.

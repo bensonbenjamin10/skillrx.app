@@ -20,12 +20,23 @@ describe('AiWithBackup', () => {
     for (const code of ['AI_REJECTED', 'AI_RATE_LIMITED', 'AI_UNAVAILABLE', 'AI_NOT_CONFIGURED'] as const) expect(await new AiWithBackup(port({ ok: false, code: 'AI_BAD_OUTPUT' }), port({ ok: false, code })).generate(req('updates.write'))).toEqual({ ok: false, code: 'AI_BAD_OUTPUT' });
     expect(await new AiWithBackup(port({ ok: false, code: 'AI_RATE_LIMITED' }), port({ ok: false, code: 'AI_BAD_OUTPUT' })).generate(req('updates.write'))).toEqual({ ok: false, code: 'AI_BAD_OUTPUT' });
   });
-  it('never sends the backup what was withheld for safety, nor anything a doctor asked', async () => {
+  it('never asks the backup for what was withheld for safety', async () => {
     const backup = port(said('claude'));
-    expect(await new AiWithBackup(port({ ok: false, code: 'AI_REFUSED' }), backup).generate(req('updates.write'))).toEqual({ ok: false, code: 'AI_REFUSED' });
-    for (const purpose of ['ask.rx', 'ask.grounded', 'ask.demo', 'recall.check', 'plan.rx', 'nudge.line.reminder', 'ops.probe']) expect(await new AiWithBackup(port({ ok: false, code: 'AI_RATE_LIMITED' }), backup).generate(req(purpose))).toEqual({ ok: false, code: 'AI_RATE_LIMITED' });
-    expect(await new AiWithBackup(null, backup).generate(req('ask.rx'))).toEqual({ ok: false, code: 'AI_NOT_CONFIGURED' });
+    expect(await new AiWithBackup(port({ ok: false, code: 'AI_REFUSED' }), backup).generate(req('ask.rx'))).toEqual({ ok: false, code: 'AI_REFUSED' });
     expect(backup.generate).not.toHaveBeenCalled();
+  });
+  it('gives the backup only the time a waiting doctor has left, and an update the whole of it again', async () => {
+    const slow = (ms: number): AiPort => ({ ...port(said('x')), generate: () => new Promise((r) => setTimeout(() => r({ ok: false, code: 'AI_UNAVAILABLE' }), ms)) });
+    const backup = port(said('claude'));
+    expect(await new AiWithBackup(slow(60), backup).generate({ ...req('ask.rx'), timeoutMs: 8_000 })).toMatchObject({ model: 'claude' });
+    const left = (backup.generate.mock.calls as unknown as [AiRequest][])[0]![0].timeoutMs!;
+    expect(left).toBeGreaterThan(7_000);
+    expect(left).toBeLessThanOrEqual(7_950);
+    // Too little left to answer in: the first model's failure stands at once.
+    expect(await new AiWithBackup(slow(60), backup).generate({ ...req('ask.rx'), timeoutMs: 2_050 })).toEqual({ ok: false, code: 'AI_UNAVAILABLE' });
+    expect(backup.generate).toHaveBeenCalledOnce();
+    await new AiWithBackup(slow(60), backup).generate({ ...req('updates.write'), timeoutMs: 2_050 });
+    expect(backup.generate).toHaveBeenLastCalledWith(expect.objectContaining({ timeoutMs: 2_050 }));
   });
   it('embeds with the first model only', async () => {
     const [first, backup] = [port(said('gemini')), port(said('claude'))];

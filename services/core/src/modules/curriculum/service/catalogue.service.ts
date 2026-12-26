@@ -1,6 +1,7 @@
-import { Injectable } from '@nestjs/common';
-import type { OnboardingOptions } from '@skillrx/contracts';
+import { Inject, Injectable } from '@nestjs/common';
+import type { OnboardingOptions, SegmentId } from '@skillrx/contracts';
 import { DAILY_MINUTES } from '@skillrx/contracts';
+import { ENV, type Env } from '../../../config/env';
 import { EXAMS, PILOT_SPECIALTY_ID, SEGMENTS, SPECIALTIES, subjectName, type ExamDef, type SegmentDef, type SpecialtyDef } from '../domain/catalogue';
 import { usualDate } from '../domain/calendar';
 
@@ -10,14 +11,33 @@ import { usualDate } from '../domain/calendar';
  */
 @Injectable()
 export class CatalogueService {
+  constructor(@Inject(ENV) private readonly env: Pick<Env, 'STAGES_OPEN'>) {}
+
+  /** Whether a doctor can choose this stage now (ADR-0050). A closed one stays in the catalogue for those already on it. */
+  stageOpen(id: SegmentId): boolean {
+    return this.env.STAGES_OPEN.includes(id);
+  }
+
+  /** What a doctor can choose: the open stages and the exams they aim for. */
   options(): OnboardingOptions {
+    return this.catalogueOf(SEGMENTS.filter((s) => this.stageOpen(s.id)));
+  }
+
+  /** The closed stages, and the exams only they aim for: for the names of a goal already saved, never to be offered. */
+  closed(): Pick<OnboardingOptions, 'segments' | 'exams'> {
+    const open = new Set(this.options().exams.map((e) => e.id));
+    const { segments, exams } = this.catalogueOf(SEGMENTS.filter((s) => !this.stageOpen(s.id)));
+    return { segments, exams: exams.filter((e) => !open.has(e.id)) };
+  }
+
+  private catalogueOf(stages: readonly SegmentDef[]): OnboardingOptions {
     return {
-      segments: SEGMENTS.map((s) => ({ ...s, examIds: [...s.examIds] })),
+      segments: stages.map((s) => ({ ...s, examIds: [...s.examIds] })),
       specialties: SPECIALTIES.map(({ id, name, degree, textbook }) => ({ id, name, degree, textbook })),
-      exams: EXAMS.map((e) => ({
+      exams: EXAMS.filter((e) => stages.some((s) => s.examIds.includes(e.id))).map((e) => ({
         id: e.id,
         name: e.name,
-        segments: SEGMENTS.filter((s) => s.examIds.includes(e.id)).map((s) => s.id),
+        segments: stages.filter((s) => s.examIds.includes(e.id)).map((s) => s.id),
         calendar: e.calendar,
         status: e.announcedDate ? ('announced' as const) : ('usual' as const),
         announcedDate: e.announcedDate,

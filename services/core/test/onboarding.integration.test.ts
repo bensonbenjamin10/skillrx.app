@@ -49,10 +49,12 @@ describe('a new doctor sets up their path: name, stage, goal, daily time, start'
       expect((await call(m, p, m === 'GET' ? undefined : {}, '')).status).toBe(401);
   });
 
-  it('serves the catalogue: four stages, the pilot specialties, exams on their usual calendar', async () => {
+  it('serves the catalogue: the open stages, the pilot specialties, exams on their usual calendar', async () => {
     const r = await call('GET', '/v1/onboarding/options');
     expect(r.status).toBe(200);
-    expect(r.json.segments.map((s: Json) => s.id)).toEqual(['mbbs', 'pg', 'resident', 'practice']);
+    expect(r.json.segments.map((s: Json) => s.id)).toEqual(['resident', 'practice']);
+    // The exams only a closed stage aims for go with it (ADR-0050).
+    expect(r.json.exams.map((e: Json) => e.id)).toEqual(['neet-ss', 'exit-exam', 'usmle-step3', 'plab2', 'amc-clinical']);
     expect(r.json.specialties.map((s: Json) => s.id)).toEqual(['general-medicine', 'general-surgery', 'obgyn', 'radiation-oncology', 'anaesthesiology', 'paediatrics', 'orthopaedics']);
     expect(r.json.exams.every((e: Json) => e.status === 'usual' && e.announcedDate === null)).toBe(true);
     expect(r.json.exams.find((e: Json) => e.id === 'neet-ss').segments).toEqual(['resident', 'practice']);
@@ -133,10 +135,62 @@ describe('two first saves from two devices at once', () => {
     const s = await call('POST', '/v1/auth/verify', { phone: other, code: CODE, termsVersion: TERMS_VERSION }, '');
     const token = s.json.accessToken as string;
     const [a, b] = await Promise.all([
-      call('PUT', '/v1/path/profile', { segment: 'pg', dailyMinutes: 45 }, token),
-      call('PUT', '/v1/path/profile', { segment: 'pg', examId: 'ini-cet' }, token),
+      call('PUT', '/v1/path/profile', { segment: 'practice', dailyMinutes: 45 }, token),
+      call('PUT', '/v1/path/profile', { segment: 'practice', examId: 'plab2' }, token),
     ]);
     expect([a.status, b.status]).toEqual([200, 200]);
-    expect((await call('GET', '/v1/path/profile', undefined, token)).json.profile).toMatchObject({ segment: 'pg', dailyMinutes: 45, examId: 'ini-cet' });
+    expect((await call('GET', '/v1/path/profile', undefined, token)).json.profile).toMatchObject({ segment: 'practice', dailyMinutes: 45, examId: 'plab2' });
+  });
+});
+
+describe('MBBS student and PG aspirant are closed until their plan is ready (ADR-0050)', () => {
+  const closedTo = (stage: string) => ({ code: 'VALIDATION_FAILED', message: `The ${stage} stage isn't open yet.` });
+  const newDoctor = async (prefix: string) => {
+    const phone = `+91${prefix}${String(Date.now()).slice(-8)}`;
+    await call('POST', '/v1/auth/start', { phone }, '');
+    return (await call('POST', '/v1/auth/verify', { phone, code: CODE, termsVersion: TERMS_VERSION }, '')).json.accessToken as string;
+  };
+
+  it('no one can sign up on either, or switch to it, and nothing is saved', async () => {
+    const token = await newDoctor('95');
+    for (const [segment, title] of [['mbbs', 'MBBS student'], ['pg', 'PG aspirant']] as const) {
+      expect((await call('PUT', '/v1/path/profile', { segment, dailyMinutes: 30, complete: true }, token)).json.error).toMatchObject(closedTo(title));
+      expect((await call('GET', `/v1/public/path-preview/${segment}/-/-/-/-`, undefined, '')).json.error).toMatchObject(closedTo(title));
+    }
+    expect((await call('GET', '/v1/path/profile', undefined, token)).json).toEqual({ profile: null });
+    expect((await call('PUT', '/v1/path/profile', { segment: 'practice', complete: true }, token)).status).toBe(200);
+    expect((await call('POST', '/v1/path/switch/preview', { segment: 'pg' }, token)).json.error).toMatchObject(closedTo('PG aspirant'));
+    expect((await call('PUT', '/v1/path/profile', { segment: 'pg', complete: true }, token)).json.error).toMatchObject(closedTo('PG aspirant'));
+    expect((await call('GET', '/v1/path/profile', undefined, token)).json.profile.segment).toBe('practice');
+  });
+
+  it('a doctor already on one keeps the plan, can change its exam, date and time, and can move to an open stage', async () => {
+    const token = await newDoctor('94');
+    const id = (await call('GET', '/v1/me', undefined, token)).json.id as string;
+    await call('PUT', '/v1/path/profile', { segment: 'practice', complete: true }, token);
+    await sql`update path.profiles set segment = 'pg', specialty_id = null, exam_id = 'neet-pg' where doctor_id = ${id}`;
+    expect((await call('GET', '/v1/path/profile', undefined, token)).json.profile).toMatchObject({ segment: 'pg', examId: 'neet-pg', step: 'done' });
+    expect((await call('GET', '/v1/today', undefined, token)).json.today.exam.name).toBe('NEET PG');
+    expect((await call('PUT', '/v1/path/profile', { examId: 'ini-cet', dailyMinutes: 45, complete: true }, token)).json.profile).toMatchObject({ segment: 'pg', examId: 'ini-cet', dailyMinutes: 45 });
+    expect((await call('POST', '/v1/path/switch/preview', { segment: 'resident', residencyYear: 1 }, token)).status).toBe(200);
+    // The other closed stage stays closed to them.
+    expect((await call('PUT', '/v1/path/profile', { segment: 'mbbs', complete: true }, token)).json.error).toMatchObject(closedTo('MBBS student'));
+  });
+
+  it('a doctor who had not finished setting up on one is asked for a stage again', async () => {
+    const token = await newDoctor('93');
+    const id = (await call('GET', '/v1/me', undefined, token)).json.id as string;
+    await call('PUT', '/v1/path/profile', { segment: 'practice' }, token);
+    await sql`update path.profiles set segment = 'pg', specialty_id = null, exam_id = 'neet-pg' where doctor_id = ${id}`;
+    expect((await call('GET', '/v1/path/profile', undefined, token)).json.profile).toMatchObject({ segment: null, step: 'stage' });
+    expect((await call('PUT', '/v1/path/profile', { complete: true }, token)).json.error.message).toBe('Choose where you stand first.');
+  });
+
+  it('the public options name the closed stages apart from the choices', async () => {
+    const { options } = (await call('GET', '/v1/public/path-preview', undefined, '')).json;
+    expect(options.segments.map((s: Json) => s.id)).toEqual(['resident', 'practice']);
+    expect(options.exams.map((e: Json) => e.id)).not.toContain('neet-pg');
+    expect(options.closed.segments.map((s: Json) => s.id)).toEqual(['mbbs', 'pg']);
+    expect(options.closed.exams.map((e: Json) => e.id)).toEqual(['mbbs-prof', 'neet-pg', 'ini-cet', 'usmle-step1', 'usmle-step2ck', 'plab1', 'amc-mcq']);
   });
 });

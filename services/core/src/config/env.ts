@@ -1,3 +1,4 @@
+import { SegmentId } from '@skillrx/contracts';
 import { z } from 'zod';
 
 /** An on/off switch: exactly "true" or "false"; unset is off. */
@@ -52,8 +53,8 @@ const Env = z.object({
    */
   GEMINI_CAREFUL_MODEL: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, 'GEMINI_CAREFUL_MODEL is a model code, like gemini-4-neon').optional()),
   /**
-   * Claude (Anthropic), the backup for the daily updates' own calls (choosing, writing, checking, drawing) when Gemini gives
-   * no reply to use (ADR-0049). A doctor's questions never go to it. Unset: no backup. The model code: https://platform.claude.com/docs/en/about-claude/models
+   * Claude (Anthropic), the backup for every written call when Gemini gives no reply to use (ADR-0049); search's vectors stay
+   * with Gemini. Unset: no backup. The model code: https://platform.claude.com/docs/en/about-claude/models
    */
   ANTHROPIC_API_KEY: z.preprocess((v) => (typeof v === 'string' ? v.trim() || undefined : v), z.string().optional()),
   ANTHROPIC_MODEL: z.string().regex(/^claude-[a-z0-9-]+$/, 'ANTHROPIC_MODEL is a model code, like claude-opus-5-6').default('claude-opus-5-6'),
@@ -241,6 +242,12 @@ const Env = z.object({
     }
     return wanted;
   }),
+  /**
+   * The stages a doctor can choose, comma-separated (mbbs, pg, resident, practice; ADR-0050). A stage left out is closed:
+   * it is not offered and no one can move into it; a doctor already on it keeps their plan. `resident` must be open: the
+   * website's first plan is a resident's.
+   */
+  STAGES_OPEN: z.string().default('').transform((s) => (s.trim() ? s.split(',').map((x) => x.trim()).filter(Boolean) : ['resident', 'practice'])).pipe(z.array(SegmentId).refine((s) => s.includes('resident'), 'STAGES_OPEN must include resident')),
   /** The WhatsApp sender for reminders: `whatsapp:+<number>`, `+<number>` or a Messaging Service SID (MG…). */
   TWILIO_WHATSAPP_FROM: z.string().optional(),
   /** The approved WhatsApp reminder template's Content SID (HX…), docs/domains/messaging.md. */

@@ -79,8 +79,10 @@ function probe() {
   };
   await step('welcome', () => p.goto(WEB + '/'), true);
   // The opening (ADR-0034): stage, exam, time, her plan, then name and number; the code saves it and opens the note.
-  await p.getByRole('radio', { name: /^PG aspirant/ }).click();
+  await p.getByRole('radio', { name: /^Resident/ }).click();
   await step('stage', () => p.getByRole('button', { name: 'Continue' }).click());
+  await p.getByRole('button', { name: /specialty/i }).first().click();
+  await p.getByRole('radio', { name: /General Medicine/ }).first().click();
   await step('exam', () => p.getByRole('button', { name: 'Continue' }).click());
   await step('time', () => p.getByRole('button', { name: 'See my plan' }).click());
   await step('plan', () => p.getByRole('button', { name: 'Save my plan' }).first().click());
