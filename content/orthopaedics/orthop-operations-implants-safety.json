@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 45
+        "minutes": 58
       },
       {
         "segment": "practice",
-        "minutes": 31
+        "minutes": 40
       },
       {
         "segment": "pg",
-        "minutes": 38
+        "minutes": 47
       },
       {
         "segment": "mbbs",
-        "minutes": 21
+        "minutes": 29
       }
     ],
     "aliases": [
@@ -54,7 +54,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:19:59+05:30",
+    "draftedAt": "2026-12-26T18:40:00+05:30",
     "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
@@ -67,18 +67,23 @@
       "id": "h-opx-ready",
       "level": 1,
       "text": "Make the patient ready",
-      "minutes": 9
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-opx-intro",
+      "content": "This is what every orthopaedic operation has in common. As a new resident you prepare the patient, give the antibiotic, put on the tourniquet, hand up the right implant and make the first round that evening. After reading you should be able to do each safely, explain why an implant is made of one metal and not another, and say what bone graft, osteotomy, frame, fusion and cement are for."
     },
     {
       "type": "text",
       "id": "b-opx-plan",
       "content": [
         {
-          "text": "The operation is won before the first cut.",
+          "text": "Write down",
           "bold": true
         },
         {
-          "text": " Write down four things: why this patient needs it, what happens without it, what will be done step by step with a fallback, and what the patient expects. Template on calibrated films. Check that the implant, one size either side, the instruments, the image intensifier and blood are in the building. Look at the skin, the pulses and every nerve in the limb, and record them."
+          "text": " why this patient needs it, what happens without it, the steps with a fallback, and what the patient expects. Template: lay the outline of the implant over a film of known magnification to choose size and position. Check that the implant, one size either side, the instruments, the image intensifier (theatre X-ray) and blood are in the building. Record the skin, the pulses and every nerve in the limb; otherwise nobody can say later whether a deficit is new."
         }
       ]
     },
@@ -97,7 +102,7 @@
           "id": "r-dm",
           "cells": [
             "Diabetes",
-            "HbA1c below about 7.5 to 8%",
+            "HbA1c (average sugar over about 3 months) below about 7.5 to 8%",
             "Infection rises above this"
           ]
         },
@@ -106,23 +111,23 @@
           "cells": [
             "Smoking",
             "Stop at least 4 weeks before",
-            "Wound and chest problems; slower union"
+            "Smoking harms wound, chest and bone healing"
           ]
         },
         {
           "id": "r-inf",
           "cells": [
-            "Skin, teeth, urine symptoms",
+            "Infection of skin, teeth or urine",
             "Treat active infection first. Do not treat bacteria in urine without symptoms",
-            "Blood-borne seeding"
+            "Bacteria reach the implant through the blood"
           ]
         },
         {
           "id": "r-staph",
           "cells": [
-            "Nasal S. aureus",
-            "Screen and decolonise before joint replacement",
-            "Its own strain infects the wound"
+            "Staphylococcus aureus in the nose",
+            "Screen, and clear it before joint replacement",
+            "The patient's own strain infects the wound"
           ]
         },
         {
@@ -130,23 +135,23 @@
           "cells": [
             "Steroid injection in that joint",
             "No replacement within 3 months",
-            "More infection"
+            "It raises the risk of infection"
           ]
         },
         {
           "id": "r-mtx",
           "cells": [
-            "Rheumatoid drugs",
-            "Continue methotrexate; plan biologics with the rheumatologist",
+            "Drugs for rheumatoid arthritis",
+            "Continue methotrexate; plan biologic drugs with the rheumatologist",
             "A flare does harm too"
           ]
         },
         {
           "id": "r-anaemia",
           "cells": [
-            "Anaemia, poor nutrition",
+            "Anaemia or poor nutrition",
             "Find the cause and correct it",
-            "Transfusion and wound failure"
+            "They lead to transfusion and wounds that do not heal"
           ]
         }
       ]
@@ -239,13 +244,13 @@
               "bold": true
             },
             {
-              "text": " Otherwise it never reaches the wound."
+              "text": " With the artery shut, it cannot reach the wound."
             }
           ]
         },
         {
           "id": "i-again",
-          "text": "Repeat after 4 hours of surgery, or after blood loss above 1500 mL."
+          "text": "Repeat after 4 hours of surgery, because the level has fallen, or after blood loss above 1500 mL."
         },
         {
           "id": "i-allergy",
@@ -253,7 +258,7 @@
         },
         {
           "id": "i-stop",
-          "text": "Stop at the end of the operation, and never beyond 24 hours for a clean case."
+          "text": "Stop at the end of the operation, and never beyond 24 hours for a clean case. Longer courses only breed resistance."
         }
       ]
     },
@@ -262,11 +267,11 @@
       "id": "b-opx-clot",
       "content": [
         {
-          "text": "Blood and clots.",
+          "text": "Bleeding and clots.",
           "bold": true
         },
         {
-          "text": " Tranexamic acid 1 g IV before the incision lowers blood loss in joint replacement; topical and oral routes work too. For clots after hip surgery: enoxaparin 40 mg under the skin once daily, less if the kidneys are poor, for 4 to 5 weeks. After knee replacement a tested plan is rivaroxaban 10 mg daily for 5 days, then aspirin 75 to 81 mg daily for 9 days. For limb, pelvic and acetabular fractures, PREVENT CLOT found aspirin 81 mg twice daily no worse than enoxaparin 30 mg twice daily for death at 90 days, with slightly more clots in the calf. A patient with a previous clot or cancer needs an anticoagulant, not aspirin. Early walking counts in all."
+          "text": " Tranexamic acid slows the breakdown of clot: 1 g IV before the incision lowers blood loss in joint replacement; topical and oral routes work too. After hip surgery: enoxaparin 40 mg under the skin once daily, less if the kidneys are poor, for 4 to 5 weeks. After knee replacement a tested plan is rivaroxaban 10 mg daily for 5 days, then aspirin 75 to 81 mg daily for 9 days. For limb, pelvic and acetabular fractures, the PREVENT CLOT trial found aspirin 81 mg twice daily no worse than enoxaparin 30 mg twice daily for death at 90 days, with slightly more clots in the calf. A patient with a previous clot or cancer needs an anticoagulant, not aspirin."
         }
       ]
     },
@@ -276,14 +281,11 @@
       "title": "Where people go wrong: five days of antibiotics to be safe",
       "content": [
         {
-          "text": "The wound of an implant leaks on day 6, and the ward gives an oral antibiotic. It hides the organism and wastes the days in which the implant could be saved. "
+          "text": "The wound over an implant leaks on day 6, and the ward gives an oral antibiotic. It hides the organism and wastes the days in which the implant could be saved. "
         },
         {
           "text": "A leaking wound over metal needs a surgeon, deep samples and early debridement.",
           "bold": true
-        },
-        {
-          "text": " Long courses after a clean operation do not lower infection either. They breed resistance."
         }
       ]
     },
@@ -297,28 +299,42 @@
       "id": "h-opx-theatre",
       "level": 1,
       "text": "In theatre: the field, the cuff and the approach",
-      "minutes": 7
+      "minutes": 11
     },
     {
       "type": "text",
       "id": "b-opx-time",
       "content": [
         {
-          "text": "Three pauses: sign in, time out, sign out.",
+          "text": "Three pauses: sign in",
           "bold": true
         },
         {
-          "text": " At time out read aloud the name, side, site, implant and antibiotic, with films on view. Before you open an implant, read its "
+          "text": " before the anaesthetic, "
+        },
+        {
+          "text": "time out",
+          "bold": true
+        },
+        {
+          "text": " before the cut, "
+        },
+        {
+          "text": "sign out",
+          "bold": true
+        },
+        {
+          "text": " before leaving theatre. At time out read aloud the name, side, site, implant and antibiotic, with films on view. Before you open an implant, read its "
         },
         {
           "text": "size, side and expiry date",
           "bold": true
         },
         {
-          "text": " aloud. Alcohol-based chlorhexidine must be dry before drapes and diathermy go on: pooled alcohol burns. Clip hair, never shave. Keep the core temperature at 36 °C or more. In implant surgery limit people and door opening, and change gloves before you handle the implant."
+          "text": " aloud. Alcohol-based chlorhexidine must be dry before drapes and diathermy go on: pooled alcohol burns. Clip hair, never shave: a razor leaves small cuts. Keep the core temperature at 36 °C or more. In implant surgery limit people and door opening, and change gloves before you handle the implant. "
         },
         {
-          "text": " Sharps:",
+          "text": "Sharps:",
           "bold": true
         },
         {
@@ -339,7 +355,7 @@
               "bold": true
             },
             {
-              "text": " pad the ulnar nerve and do not leave the elbow sharply bent."
+              "text": " pad the ulnar nerve behind the medial epicondyle, and do not leave the elbow sharply bent."
             }
           ]
         },
@@ -351,7 +367,7 @@
               "bold": true
             },
             {
-              "text": " do not over-abduct the arm or let it fall back; it stretches the plexus."
+              "text": " keep the arm at less than 90 degrees of abduction, and do not let it fall back. Beyond that the brachial plexus is stretched."
             }
           ]
         },
@@ -363,7 +379,7 @@
               "bold": true
             },
             {
-              "text": " keep it off the leg holder. Pressure there gives a foot drop."
+              "text": " keep it off the leg holder. The common peroneal nerve lies on the bone there, and pressure gives a foot drop."
             }
           ]
         },
@@ -375,7 +391,7 @@
               "bold": true
             },
             {
-              "text": " pad the post well and keep traction time short. The pudendal nerve suffers."
+              "text": " pad the post between the thighs well and keep traction time short. The pudendal nerve is squeezed, which numbs the perineum."
             }
           ]
         },
@@ -387,7 +403,7 @@
               "bold": true
             },
             {
-              "text": " nothing on the eyes; abdomen free, which also lowers bleeding."
+              "text": " nothing on the eyes. Leave the abdomen free, which also lowers bleeding at the spine."
             }
           ]
         },
@@ -408,7 +424,7 @@
     {
       "type": "table",
       "id": "b-opx-cuff",
-      "caption": "The tourniquet (BOAST and shared SkillRx limits)",
+      "caption": "The tourniquet. Pressures and 2-hour limit: British Orthopaedic Association standard (BOAST)",
       "rowHeaders": true,
       "columns": [
         "Point",
@@ -419,7 +435,7 @@
           "id": "r-size",
           "cells": [
             "Cuff",
-            "Wide, over smooth padding, on the fattest part of the limb. Seal the edge so that no skin preparation runs under it"
+            "Wide, because a wide cuff works at a lower pressure. Put it on the fattest part of the limb"
           ]
         },
         {
@@ -433,6 +449,9 @@
               {
                 "text": "50 to 100 mmHg",
                 "bold": true
+              },
+              {
+                "text": ". Under 16 years, use this range for the arm or the leg"
               }
             ]
           ]
@@ -450,7 +469,7 @@
                 "bold": true
               },
               {
-                "text": ", or set from the measured occlusion pressure, which is safer"
+                "text": ", or set from the measured occlusion pressure (the lowest that stops the pulse), which is safer"
               }
             ]
           ]
@@ -468,7 +487,7 @@
                 "bold": true
               },
               {
-                "text": ". Have it called out, and record both pressure and time"
+                "text": ". If you need longer, let the cuff down for at least 30 minutes before you inflate again"
               }
             ]
           ]
@@ -479,7 +498,7 @@
             "Emptying the limb",
             [
               {
-                "text": "Wrap it from the fingers or toes up. With "
+                "text": "Wrap it with a rubber bandage from the fingers or toes up. With "
               },
               {
                 "text": "infection or tumour, only raise it",
@@ -498,6 +517,60 @@
       ]
     },
     {
+      "type": "list",
+      "id": "b-opx-cuffhow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-look",
+          "text": [
+            {
+              "text": "Putting the cuff on.",
+              "bold": true
+            },
+            {
+              "text": " Test it. Look at the skin; feel the pulses."
+            }
+          ]
+        },
+        {
+          "id": "i-pad",
+          "text": "Wrap smooth padding high on the arm or thigh. A crease under the cuff becomes a blister."
+        },
+        {
+          "id": "i-seal",
+          "text": "Lay the cuff flat with its tube away from the wound, and seal its lower edge with a waterproof drape, so that no skin preparation runs under it."
+        },
+        {
+          "id": "i-ready",
+          "text": "Is the antibiotic in? Read the systolic pressure and set the cuff from it, not from habit."
+        },
+        {
+          "id": "i-up",
+          "text": "Empty the limb, inflate, and note the time. Pale skin and no pulse mean that it works. If the wound oozes dark blood, the pressure is too low: veins fill but cannot drain."
+        },
+        {
+          "id": "i-call",
+          "text": "Have the time called out. Warn the anaesthetist before you let it down."
+        },
+        {
+          "id": "i-off",
+          "text": [
+            {
+              "text": "Take off cuff "
+            },
+            {
+              "text": "and",
+              "bold": true
+            },
+            {
+              "text": " padding, look at the skin, and check that colour and pulses return. Record pressure and time."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "text",
       "id": "b-opx-cuffharm",
       "content": [
@@ -506,7 +579,7 @@
           "bold": true
         },
         {
-          "text": " Pressure injures nerve under its edge, more than lack of blood does further down; the radial nerve is the usual victim in the arm. It also adds thigh pain and weakness, and skin burns from trapped alcohol. When it comes down, blood pressure falls as acid and potassium wash back, so warn the anaesthetist. Take it down before you close if you have worked near a large vessel. A forgotten finger tourniquet costs a finger, so clip it to the drape or use one that cannot be missed."
+          "text": " Pressure injures nerve under its edge, more than lack of blood does further down; the radial nerve is the usual victim in the arm. It also adds thigh pain and weakness, and skin burns from trapped alcohol. When it comes down, blood pressure falls as acid and potassium wash back. If you have worked near a large vessel, take it down before you close, to see any bleeding. A forgotten finger tourniquet costs a finger, so clip it to an instrument and count it."
         }
       ],
       "segments": [
@@ -514,6 +587,44 @@
         "practice",
         "pg"
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-opx-fingerimg",
+      "kind": "photo",
+      "asset": {
+        "sha256": "7ba469f476524915f0bcde591ba1cac8c538a4a9df492d80109b825804d50e2a",
+        "width": 800,
+        "height": 450
+      },
+      "alt": "Two dark photographs of an open palm. A: a thin black elastic band round the base of the index finger. B: a rolled band round the base of the index finger, held by a metal clamp that lies across the palm; a black arrow points to it.",
+      "caption": [
+        {
+          "text": "Finger tourniquets. "
+        },
+        {
+          "text": "A:",
+          "bold": true
+        },
+        {
+          "text": " a thin band is easy to miss under a dressing. "
+        },
+        {
+          "text": "B:",
+          "bold": true
+        },
+        {
+          "text": " a clamp on the band (arrow) cannot be bandaged over. Take it off, and see the fingertip turn pink, before any dressing goes on."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Finger tourniquet with and without a clamp to prevent it being forgotten (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12307036/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Rev Bras Ortop (Sao Paulo) 2025;60(3):s00451809689, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "text",
@@ -524,7 +635,7 @@
           "bold": true
         },
         {
-          "text": " goes between muscles with different nerve supplies, so that neither is paralysed. It can be made longer at both ends, and it leaves thick skin flaps with a blood supply. Use old scars where you can, and avoid narrow bridges between parallel cuts, above all in front of the knee and at the ankle. Know the nerve at risk before you cut: radial (posterior arm), posterior interosseous (neck of radius), superior gluteal (lateral hip), sciatic (posterior hip), superficial peroneal (lateral ankle)."
+          "text": " goes between muscles with different nerve supplies, so that neither is paralysed. It can be made longer at both ends, and it leaves thick skin flaps with a blood supply. Use old scars where you can. Avoid narrow bridges between parallel cuts, above all in front of the knee and at the ankle, because the skin between them dies. Know the nerve at risk before you cut: radial (posterior arm), posterior interosseous (neck of radius), superior gluteal (lateral hip), sciatic (posterior hip), superficial peroneal (lateral ankle)."
         }
       ],
       "segments": [
@@ -542,39 +653,32 @@
       "id": "h-opx-material",
       "level": 1,
       "text": "Metals, plastics, cement and bone graft",
-      "minutes": 10
+      "minutes": 13
     },
     {
       "type": "text",
       "id": "b-opx-mech",
       "content": [
         {
-          "text": "Five words the examiner wants.",
-          "bold": true
-        },
-        {
-          "text": " "
-        },
-        {
           "text": "Stress",
           "bold": true
         },
         {
-          "text": " is load per area; "
+          "text": " is load per area. "
         },
         {
-          "text": "strain",
+          "text": "Strain",
           "bold": true
         },
         {
-          "text": " is the change in length for that stress. The slope between them is the "
+          "text": " is the change in length as a share of the original length. Stress divided by strain is the "
         },
         {
           "text": "elastic modulus",
           "bold": true
         },
         {
-          "text": ", which is stiffness of the material. "
+          "text": ", the stiffness of the material. "
         },
         {
           "text": "Yield",
@@ -588,7 +692,7 @@
           "bold": true
         },
         {
-          "text": " is failure from many small loads, each below the breaking point: this is how plates and nails break. Every fracture fixation is a race between bone healing and metal fatigue. Shape matters more than material: the bending stiffness of a plate rises with the "
+          "text": " is failure from many small loads, each below the breaking point: a paper clip bent to and fro. This is how plates and nails break, so every fixation is a race between bone healing and metal fatigue. Shape matters more than material: the bending stiffness of a plate rises with the "
         },
         {
           "text": "cube of its thickness",
@@ -613,7 +717,7 @@
       "rowHeaders": true,
       "columns": [
         "Material",
-        "Stiffness (GPa)",
+        "Stiffness in gigapascals (GPa)",
         "Good for",
         "Weakness"
       ],
@@ -623,8 +727,8 @@
           "cells": [
             "Cortical bone",
             "About 7 to 30",
-            "For comparison",
-            "Weak in tension"
+            "Shown for comparison",
+            "Weak when pulled (in tension)"
           ]
         },
         {
@@ -633,7 +737,7 @@
             "Stainless steel (316L)",
             "About 200",
             "Plates, screws, wires. Cheap, tough, can be bent to fit",
-            "Corrodes in crevices; contains nickel; disturbs MRI"
+            "Corrodes in crevices, contains nickel, and spoils MRI"
           ]
         },
         {
@@ -650,10 +754,10 @@
                 "bold": true
               },
               {
-                "text": ", bone grows on to it, less MRI artefact"
+                "text": ", bone grows on to it, and it spoils MRI less"
               }
             ],
-            "Notches weaken it; wears badly, so never a bearing surface"
+            "A scratch or notch weakens it. It wears badly, so it is never a bearing surface"
           ]
         },
         {
@@ -661,8 +765,8 @@
           "cells": [
             "Cobalt-chromium",
             "About 220 to 230",
-            "Heads and femoral components: hard, resists wear",
-            "Stiffest: more stress shielding; releases ions"
+            "Heads and femoral components, because it is hard and resists wear",
+            "The stiffest metal, with more stress shielding; it releases ions"
           ]
         },
         {
@@ -670,8 +774,8 @@
           "cells": [
             "Polyethylene, highly cross-linked",
             "Very low",
-            "Sockets and tibial inserts. Wears far less than the older kind",
-            "Cross-linking lowers its toughness"
+            "Sockets and tibial inserts. It wears far less than the older kind",
+            "Cross-linking makes it more brittle"
           ]
         },
         {
@@ -679,8 +783,8 @@
           "cells": [
             "Ceramic",
             "Very high",
-            "Heads and liners; lowest wear",
-            "Brittle: may fracture. May squeak"
+            "Heads and liners, with the lowest wear",
+            "Brittle: it may fracture. It may squeak"
           ]
         }
       ]
@@ -694,21 +798,21 @@
           "bold": true
         },
         {
-          "text": " Bone needs load: a stiff stem carries the load itself, and the bone beside it thins ("
+          "text": " Bone needs load. A stiff stem carries the load itself, and the bone beside it thins: this is "
         },
         {
           "text": "stress shielding",
           "bold": true
         },
         {
-          "text": "). Do not mix metals in contact, such as a steel screw in a titanium plate: the pair corrodes. Do not bend a locking hole or bend a titanium plate back and forth. Nickel allergy is a reason to choose titanium in a patient with a strong history, though proof that it causes failure is poor."
+          "text": ". Do not mix metals in contact, such as a steel screw in a titanium plate, because the pair corrodes. Do not bend a plate at a locking hole, or the screw will no longer lock, and do not bend a titanium plate back and forth. Choose titanium in a patient with a strong history of nickel allergy, though proof that the allergy causes failure is poor."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-opx-graft",
-      "caption": "Bone graft: three jobs, and who does them",
+      "caption": "Bone graft does three jobs. It brings living cells, sends a signal to local cells, and gives a scaffold to grow along",
       "rowHeaders": true,
       "columns": [
         "Graft",
@@ -720,7 +824,7 @@
         {
           "id": "r-canc",
           "cells": [
-            "Own cancellous bone (iliac crest)",
+            "Own cancellous (spongy) bone, iliac crest",
             [
               {
                 "text": "Yes",
@@ -728,7 +832,7 @@
               }
             ],
             "Yes",
-            "Yes: fills quickly, no strength at first"
+            "Yes. It fills quickly but has no strength at first"
           ]
         },
         {
@@ -743,7 +847,7 @@
         {
           "id": "r-vasc",
           "cells": [
-            "Vascularised fibula",
+            "Fibula moved with its blood vessels",
             [
               {
                 "text": "Yes, stays alive",
@@ -751,22 +855,22 @@
               }
             ],
             "Yes",
-            "Heals like a fracture and thickens: long gaps, irradiated or infected beds"
+            "Heals like a fracture and thickens. For long gaps, irradiated or infected beds"
           ]
         },
         {
           "id": "r-allo",
           "cells": [
-            "Allograft",
+            "Allograft (donor bone)",
             "No",
             "Little",
-            "Yes; small risk of infection and slow to be replaced"
+            "Yes, but replaced slowly, with a small risk of infection"
           ]
         },
         {
           "id": "r-dbm",
           "cells": [
-            "Demineralised matrix",
+            "Demineralised bone matrix",
             "No",
             "Some",
             "Weak"
@@ -783,7 +887,7 @@
                 "bold": true
               }
             ],
-            "Needs a carrier; costly; swelling and stray bone"
+            "None of its own: it needs a carrier. It is costly, and causes swelling and stray bone"
           ]
         },
         {
@@ -792,7 +896,7 @@
             "Calcium phosphate or sulphate",
             "No",
             "No",
-            "Yes: a filler for contained holes"
+            "Yes: a filler for holes with intact walls"
           ]
         }
       ]
@@ -806,7 +910,7 @@
           "bold": true
         },
         {
-          "text": " In front, stay well behind the anterior superior spine, to protect the lateral femoral cutaneous nerve and avoid an avulsion of the spine. Take the inner table or cancellous bone between the tables and leave the rim. At the back there is more bone: stay near the posterior superior spine, off the cluneal nerves to the side, and clear of the sciatic notch, where the superior gluteal artery lies. Warn about pain at the donor site, which may outlast the pain of the main operation. Reaming the femur is another source of graft, with a risk of fracture and blood loss."
+          "text": " In front, start at least 3 cm behind the anterior superior spine. Closer in, the spine may break off and the lateral femoral cutaneous nerve is at risk. Cut down on the crest, lift the muscle off the inner side with its periosteum, open a window, and scoop out cancellous bone between the two tables. Leave the rim. Stop the bleeding. There is more bone at the back. The usual advice is to stay within 8 cm of the posterior superior spine, because the superior cluneal nerves (skin of the buttock) cross the crest further out. One branch may cross about 4.5 cm from it, so keep the cut short and close to the spine. Stay clear of the sciatic notch, where the superior gluteal artery lies. Warn that this site may hurt for longer than the main one. Reaming the femur is another source, but it can break."
         }
       ],
       "segments": [
@@ -823,21 +927,21 @@
           "bold": true
         },
         {
-          "text": " A contained hole takes cancellous graft or a ceramic. A gap through the whole shaft needs more. "
+          "text": " A hole with intact walls takes cancellous graft or a ceramic. A gap through the whole shaft needs more. "
         },
         {
           "text": "Induced membrane (Masquelet):",
           "bold": true
         },
         {
-          "text": " debride, hold the bone, fill the gap with cement; about "
+          "text": " debride, hold the bone, and fill the gap with cement. The body forms a membrane round the cement, rich in vessels. About "
         },
         {
           "text": "6 to 8 weeks",
           "bold": true
         },
         {
-          "text": " later open the membrane that has formed, take the cement out and pack in cancellous graft. Other choices are bone transport and a vascularised fibula. None of them works in an infected or unstable bed."
+          "text": " later open it, take the cement out and pack in cancellous graft. Other choices are bone transport and a vascularised fibula. None of them works in an infected or unstable bed."
         }
       ],
       "segments": [
@@ -861,7 +965,7 @@
       "id": "h-opx-osteo",
       "level": 1,
       "text": "Osteotomy, Ilizarov lengthening and fusion",
-      "minutes": 9
+      "minutes": 10
     },
     {
       "type": "text",
@@ -872,14 +976,14 @@
           "bold": true
         },
         {
-          "text": " straightens a bone, moves load to healthy cartilage or changes length and rotation. Plan it on full-length standing films. Draw the axes: where they cross is the "
+          "text": " is a planned cut in a bone. It straightens the bone, moves load to healthy cartilage, or changes length and rotation. Plan it on full-length standing films. Draw the axis of the upper part and of the lower part: where they cross is the "
         },
         {
           "text": "centre of rotation of angulation (CORA)",
           "bold": true
         },
         {
-          "text": ". Cut and hinge at that point and the bone comes straight. Cut elsewhere, and you must also shift it or you make a second deformity. An "
+          "text": ", the true apex of the bend. Cut and hinge at that point and the bone comes straight. Cut elsewhere, and you must also shift it or you make a second deformity. An "
         },
         {
           "text": "opening wedge",
@@ -900,7 +1004,7 @@
           "bold": true
         },
         {
-          "text": " corrects a large angle with little change in length. Check rotation clinically before and after. The general risks are under- or over-correction, non-union, nerve palsy and compartment syndrome."
+          "text": " (curved) cut corrects a large angle with little change in length. Check rotation clinically before and after. Warn of under- or over-correction, non-union, nerve palsy and compartment syndrome."
         }
       ]
     },
@@ -909,25 +1013,25 @@
       "id": "b-opx-ilz",
       "content": [
         {
-          "text": "Ilizarov: slow, steady stretch makes new bone.",
+          "text": "Ilizarov: slow, steady stretch makes new bone (distraction osteogenesis).",
           "bold": true
         },
         {
-          "text": " Low-energy corticotomy that spares periosteum and marrow; stable ring frame with tensioned wires; "
+          "text": " Cut the cortex gently, sparing periosteum and marrow, and hold the bone in a ring frame with tensioned wires. "
         },
         {
-          "text": "wait 5 to 7 days",
+          "text": "Wait 5 to 7 days",
           "bold": true
         },
         {
-          "text": "; then stretch "
+          "text": " for early callus. Then stretch "
         },
         {
           "text": "1 mm a day in four steps of 0.25 mm",
           "bold": true
         },
         {
-          "text": "; use the limb throughout. Then hold until it hardens, about twice as long as the stretching took. As a rule of thumb the frame stays on for 30 to 50 days per centimetre gained, and longer if healing is slow."
+          "text": ": faster tears the new tissue and the nerves, slower lets it join too soon. Use the limb throughout. Then hold until it hardens, about twice as long as the stretching took. The frame stays on for about 30 to 50 days per centimetre gained."
         }
       ]
     },
@@ -991,16 +1095,16 @@
           "id": "r-pin",
           "cells": [
             "Pin site infection (the commonest)",
-            "Red, sore, leaking pin",
-            "Clean, oral antistaphylococcal antibiotic, re-tension; remove a loose pin"
+            "The skin round a pin is red, sore and leaking",
+            "Clean it, give an oral antistaphylococcal antibiotic and re-tension the wire. Remove a loose pin"
           ]
         },
         {
           "id": "r-joint",
           "cells": [
             "Joint contracture or slipping",
-            "Equinus with tibial lengthening; knee stiff or slipping back with femoral",
-            "Splint and stretch from day 1; slow down; extend the frame across the joint"
+            "The foot points down with tibial lengthening; the knee stiffens or slips back with femoral",
+            "Splint and stretch from day 1, slow down, and extend the frame across the joint"
           ]
         },
         {
@@ -1023,24 +1127,24 @@
           "id": "r-early",
           "cells": [
             "Early union",
-            "Pain, wires bend, no gap on X-ray",
-            "Repeat the corticotomy; faster rate"
+            "Pain, bent wires, and no gap on X-ray",
+            "Repeat the cut in the cortex, then go faster"
           ]
         },
         {
           "id": "r-poor",
           "cells": [
             "Poor new bone",
-            "Thin or hourglass column",
-            "Slow, stop, or squeeze and stretch again; graft if it fails"
+            "A thin or hourglass column on X-ray",
+            "Slow down, stop, or squeeze and stretch again. Graft if that fails"
           ]
         },
         {
           "id": "r-dock",
           "cells": [
-            "Docking site fails to join",
-            "Gap or sclerosis where the ends meet",
-            "Freshen, graft and compress"
+            "The docking site does not join",
+            "A gap or dense white ends where the bones meet",
+            "Freshen the ends, graft and compress"
           ]
         }
       ]
@@ -1048,7 +1152,7 @@
     {
       "type": "table",
       "id": "b-opx-fusion",
-      "caption": "Fusion: put it where the patient can use it",
+      "caption": "Fusion (arthrodesis) trades movement for a painless, stable joint. Put it where the patient can use it",
       "rowHeaders": true,
       "columns": [
         "Joint",
@@ -1061,7 +1165,7 @@
           "cells": [
             "Shoulder",
             "About 30 degrees each of abduction, flexion and internal rotation",
-            "Hand to mouth. Needs working scapular muscles"
+            "The hand must reach the mouth. It needs working scapular muscles"
           ]
         },
         {
@@ -1069,7 +1173,7 @@
           "cells": [
             "Hip",
             "Flexion 15 to 30, adduction 5 to 10, external rotation 0 to 10 degrees",
-            "Never abducted: it wrecks the back and the knee"
+            "Never fuse it abducted: that wrecks the back and the knee"
           ]
         },
         {
@@ -1077,7 +1181,7 @@
           "cells": [
             "Knee",
             "Slightly bent, in slight valgus",
-            "A little short, so that the foot clears the ground"
+            "Leave it a little short, so that the foot clears the ground"
           ]
         },
         {
@@ -1085,7 +1189,7 @@
           "cells": [
             "Ankle",
             "Neutral flexion, heel in 0 to 5 degrees of valgus, 5 to 10 of external rotation",
-            "Not in equinus: the knee is forced back"
+            "Not with the foot pointing down: the knee is forced back"
           ]
         }
       ],
@@ -1105,32 +1209,25 @@
       "id": "h-opx-replace",
       "level": 1,
       "text": "Joint replacement principles, and what goes wrong",
-      "minutes": 10
+      "minutes": 14
     },
     {
       "type": "text",
       "id": "b-opx-fix",
       "content": [
         {
-          "text": "Two ways to hold an implant.",
+          "text": "Two ways to hold an implant. Cement",
           "bold": true
         },
         {
-          "text": " "
-        },
-        {
-          "text": "Cement",
-          "bold": true
-        },
-        {
-          "text": " (polymethyl methacrylate) is a grout, not a glue: it locks into bone and is strong in compression but weak in tension. Modern technique washes the canal with pulsed lavage, plugs it, dries it, mixes under vacuum, fills from below with a gun, and pressurises. It gives fixation on the same day, which suits thin old bone. "
+          "text": " (polymethyl methacrylate) is a grout, not a glue: it locks into the pores of bone, and is strong when pressed but weak when pulled. Wash the canal with pulsed lavage, plug it, dry it, mix under vacuum, fill from below with a gun, and pressurise. The implant is fixed the same day, which suits thin old bone. "
         },
         {
           "text": "Uncemented",
           "bold": true
         },
         {
-          "text": " implants need a tight press-fit first, and then bone grows on to or into a rough or porous surface. That needs live bone and almost no movement; too much movement gives fibrous tissue. In older patients with a hip fracture, cement gives fewer fractures round the stem."
+          "text": " implants need a tight press-fit first; then bone grows on to or into a rough or porous surface. That needs live bone and almost no movement. Too much movement gives fibrous tissue and a loose implant. In older patients with a hip fracture, cement gives fewer fractures round the stem."
         }
       ]
     },
@@ -1151,7 +1248,7 @@
             "Metal or ceramic on polyethylene",
             [
               {
-                "text": "Wear particles are eaten by macrophages, which drive osteoclasts: "
+                "text": "Wear particles are eaten by macrophages, which drive osteoclasts to remove bone: "
               },
               {
                 "text": "osteolysis",
@@ -1168,8 +1265,8 @@
           "id": "r-coc",
           "cells": [
             "Ceramic on ceramic",
-            "Squeak; rare fracture",
-            "A broken ceramic must not be replaced by a metal head: fragments grind it"
+            "It may squeak and, rarely, break",
+            "Do not replace a broken ceramic with a metal head: fragments grind it"
           ]
         },
         {
@@ -1178,25 +1275,45 @@
             "Metal on metal",
             [
               {
-                "text": "Cobalt and chromium debris: "
+                "text": "Cobalt and chromium debris cause a "
               },
               {
-                "text": "soft tissue mass, muscle loss, painful hip",
+                "text": "soft tissue mass (pseudotumour), muscle loss and a painful hip",
                 "bold": true
               }
             ],
-            "Large-head versions have been largely given up. Existing ones need follow-up"
+            "Large-head versions have been largely given up; those still in place need follow-up"
           ]
         },
         {
           "id": "r-trun",
           "cells": [
-            "Any modular head",
-            "Corrosion at the head and neck junction",
+            "Any head that fits on a separate neck",
+            "The metal corrodes at the junction of head and neck",
             "Think of it when a metal-on-plastic hip has a mass and raised cobalt"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-opx-lysisimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "01d73418a20f467e2854b1b1abc4576d5a07df32d9f6f400ba5ca836ff4dc325",
+        "width": 1600,
+        "height": 1145
+      },
+      "alt": "Front and side radiographs of a hip with a metal stem and a large metal head shell. Blue arrows point to the inner head, which sits off centre in the shell. Red arrows point to dark, ragged areas of lost bone round the top of the stem.",
+      "caption": "Wear, then osteolysis, in a bipolar half-replacement (a small head turning in a plastic-lined metal shell). The small head no longer sits in the centre of its shell (blue arrows), because the plastic between them has worn through. Round the top of the stem the bone is dark and eaten away (red arrows).",
+      "source": {
+        "origin": "open-licence",
+        "title": "Hip radiographs: eccentric head from polyethylene wear, with osteolysis round the stem (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810115/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: Cureus 2026;18(10):e118660, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "trap",
@@ -1204,7 +1321,7 @@
       "title": "Where people go wrong: trusting a normal film in a metal-on-metal hip",
       "content": [
         {
-          "text": "The film can look perfect while tissue is dying round the joint. In a painful hip exclude infection first, then measure blood "
+          "text": "In a painful hip exclude infection first, then measure blood "
         },
         {
           "text": "cobalt and chromium",
@@ -1214,6 +1331,26 @@
           "text": " and order ultrasound or metal-artefact-reduction MRI. The UK regulator uses 7 micrograms per litre (7 ppb) as a flag; other countries act at lower values. A level below it does not clear a painful hip, and a mass on imaging matters more than the number."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-opx-pseudoimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "c55418370e30e35410dfe19c7884d7b091e320b66787fdc3eb7cba357fed2cc4",
+        "width": 709,
+        "height": 389
+      },
+      "alt": "Two MRI pictures of a right hip replacement. Left, front view: a bright oval collection beside a black area of metal, measured 92 mm. Right, cross-section: bright white fluid in front of and behind the round black shadow of the hip implant, measured 54 by 35 mm.",
+      "caption": "What the film misses. Metal-artefact-reduction MRI of a hip replacement 22 years after surgery: the implant is black, and beside it lies a bright, fluid-filled pseudotumour about 9 cm long.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Metal-artefact-reduction MRI: cystic pseudotumour beside a hip replacement (Figure 5)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13325570/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Arthroplasty 2026;8:48, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "text",
@@ -1231,14 +1368,14 @@
           "bold": true
         },
         {
-          "text": "; an awake patient becomes breathless or confused. Grade 1 is a fall in systolic pressure of more than 20% or a moderate fall in saturation. Grade 2 is a fall of more than 40%, saturation below 88%, or loss of consciousness. Grade 3 is cardiac arrest. "
+          "text": " (the level in each breath out); an awake patient becomes breathless or confused. Grade 1 is a fall in systolic pressure of more than 20% or saturation below 94%. Grade 2 is a fall of more than 40%, saturation below 88%, or loss of consciousness. Grade 3 is cardiac arrest. "
         },
         {
           "text": "Prevent it:",
           "bold": true
         },
         {
-          "text": " say \"cementing now\", wash and dry the canal, vent it, do not force the pressure in a frail patient with a bad heart or lungs. "
+          "text": " say \"cementing now\", wash, dry and vent the canal, and pressurise gently in a frail patient with a bad heart or lungs. "
         },
         {
           "text": "Treat it",
@@ -1265,7 +1402,7 @@
           "cells": [
             "Hours",
             "Bleeding, compartment syndrome, nerve or vessel injury, tight cast",
-            "Split dressings, examine, return to theatre"
+            "Split every layer of dressing, examine, and return to theatre if needed"
           ]
         },
         {
@@ -1273,7 +1410,7 @@
           "cells": [
             "Days 1 to 3",
             "Fat embolism, chest infection, delirium, heart attack",
-            "Oxygen, look for the cause"
+            "Give oxygen if saturation is low, and look for the cause"
           ]
         },
         {
@@ -1281,15 +1418,15 @@
           "cells": [
             "Days 5 to weeks",
             "Wound leak, deep infection, clots, dislocation",
-            "Aspirate or explore before antibiotics; scan"
+            "Aspirate or explore before antibiotics; scan the leg or chest for clot"
           ]
         },
         {
           "id": "r-months",
           "cells": [
             "Months",
-            "Non-union, implant failure, stiffness, regional pain, bone in muscle",
-            "Exclude infection first; bone in muscle after hip surgery can be prevented in high-risk patients by a single 7 Gy dose or a short NSAID course"
+            "Non-union, implant failure, stiffness, regional pain syndrome, bone forming in muscle",
+            "Exclude infection first. In high-risk patients a single 7 Gy dose of radiation or a short NSAID (anti-inflammatory) course can prevent bone in muscle after hip surgery"
           ]
         },
         {
@@ -1304,6 +1441,52 @@
               }
             ]
           ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-opx-evening",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-pain",
+          "text": [
+            {
+              "text": "The first evening round.",
+              "bold": true
+            },
+            {
+              "text": " Ask about pain. Pain that needs more and more drug, and is worst when you stretch the fingers or toes, is "
+            },
+            {
+              "text": "compartment syndrome",
+              "bold": true
+            },
+            {
+              "text": " until you have excluded it. A block can hide it."
+            }
+          ]
+        },
+        {
+          "id": "i-nerve",
+          "text": "Test the nerves and pulses that you recorded before surgery. For a new deficit, loosen dressings and call the surgeon."
+        },
+        {
+          "id": "i-wound",
+          "text": "Look at the dressing, the drain, the pulse and blood pressure, and the urine output."
+        },
+        {
+          "id": "i-film",
+          "text": "Look at the check film yourself: implant, length, alignment, joint in place."
+        },
+        {
+          "id": "i-chart",
+          "text": "Read the chart: antibiotic stopped on time, clot prevention written with its dose and first time, usual drugs restarted."
+        },
+        {
+          "id": "i-walk",
+          "text": "Write how much weight the limb may take, and when the patient will sit and walk."
         }
       ]
     },
@@ -1326,14 +1509,14 @@
           "bold": true
         },
         {
-          "text": " The metal-on-metal ASR hip was recalled worldwide in 2010. India cancelled its import licence in 2012, about 4,700 operations had been done here, and most of those patients could not be traced. There is still no national register of everyone who carries an implant. Implants are now regulated under the "
+          "text": " The metal-on-metal ASR hip was recalled worldwide in 2010. India cancelled its import licence in 2012, about 4,700 operations had been done here, and most of those patients could not be traced. The "
         },
         {
           "text": "Medical Devices Rules 2017",
           "bold": true
         },
         {
-          "text": ", which place devices in classes A to D by risk; adverse events go to the Materiovigilance Programme. Paste the lot stickers in the notes, give the patient a copy, and enter the case in the Indian joint registry. The price of knee implants is capped by the NPPA; hip implants have no such cap."
+          "text": " place devices in classes A to D by risk; report adverse events to the Materiovigilance Programme. Give the patient a copy of the sticker, and enter the case in the Indian joint registry. The National Pharmaceutical Pricing Authority (NPPA) caps the price of knee implants; hip implants have no such cap."
         }
       ],
       "sources": [
@@ -1355,7 +1538,7 @@
         },
         {
           "id": "p-3",
-          "text": "Cuff: arm systolic plus 50 to 100, leg plus 70 to 130, under 2 hours. Infection or tumour: raise the limb, do not squeeze it."
+          "text": "Cuff: arm systolic plus 50 to 100, leg plus 70 to 130, under 2 hours. Infection or tumour: raise the limb, do not wrap it."
         },
         {
           "id": "p-4",
@@ -1363,7 +1546,7 @@
         },
         {
           "id": "p-5",
-          "text": "Living cells come only from the patient. BMP is a signal; ceramic is a scaffold."
+          "text": "Living cells come only from the patient. Bone morphogenetic protein is a signal; ceramic is a scaffold."
         },
         {
           "id": "p-6",
@@ -1371,7 +1554,7 @@
         },
         {
           "id": "p-7",
-          "text": "Polyethylene wear: osteolysis. Metal wear: soft tissue mass. Pressure falls at cementing: cement syndrome. Loose: infected until shown otherwise."
+          "text": "Polyethylene wear: osteolysis. Metal wear: soft tissue mass. Pressure falls at cementing: cement syndrome."
         }
       ]
     }

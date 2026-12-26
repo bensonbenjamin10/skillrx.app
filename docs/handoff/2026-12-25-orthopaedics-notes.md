@@ -16,6 +16,17 @@
 - **Nothing is live. Next:** Benson reads the notes and publishes (`publish_topics`, up to 50 a card, so two cards). A later correction needs its
   merge, a redeploy of `core`, then `load_topic_drafts` with the note's slug.
 
+## Second pass (from 26 Dec 2026)
+
+Benson asked for depth and pictures in all the new subjects. Every note is being rewritten for a first-year resident to the shared standard
+(`content/chapter-maps/NOTE-STANDARD.md` in the project's shared files): introduction, terms spelled out, bedside and operative skills as steps, 2 to 4
+pictures, and a source for what was from memory. Order and agent brief: `ortho-run/DEEPEN.md`; unfinished files: `ortho-run/wip2/`; proposed concepts for
+tap-to-explain links: `ortho-run/concepts/`. Drawings still wanted are listed in each `.media.md`.
+
+- **Done and reviewed (16):** ortho-dx, orthop-operations, fracture-healing, fracture-nonunion, fracture-open, polytrauma, fracture-child, elbowchild,
+  femurinj, hipinj, wristinj (2), ankleinj, tibiainj, spineinj, back-disc.
+- **Next:** the other 41, then concept links, then import the new pictures and load the new versions on staging as drafts. The drafts now on staging are the first pass.
+
 ## Still from memory
 
 Classifications, anatomy, named signs and routes for needles and portals are standard teaching, listed as such in each `.media.md`.

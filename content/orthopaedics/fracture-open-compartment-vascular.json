@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 43
+        "minutes": 56
       },
       {
         "segment": "practice",
-        "minutes": 31
+        "minutes": 42
       },
       {
         "segment": "pg",
-        "minutes": 38
+        "minutes": 46
       },
       {
         "segment": "mbbs",
-        "minutes": 23
+        "minutes": 29
       }
     ],
     "aliases": [
@@ -54,7 +54,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T01:15:00+05:30",
+    "draftedAt": "2026-12-26T12:00:00+05:30",
     "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
@@ -67,17 +67,22 @@
       "id": "h-foc-open",
       "level": 1,
       "text": "The open fracture: the first hour and the grade",
-      "minutes": 8
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-foc-intro",
+      "content": "An open wound, a torn artery and compartment syndrome (pressure that chokes the muscle) can cost a patient the limb within hours of a fracture. Fat embolism can cost the life. You will meet them in casualty and on night rounds, often before a senior arrives. After this note you should be able to give the first hour of care, measure an ankle and a compartment pressure, release a tight cast, and say who needs theatre now."
     },
     {
       "type": "text",
       "id": "b-foc-what",
       "content": [
         {
-          "text": "An open fracture is one whose blood clot meets the outside air. Any wound on the same part of the limb counts until you prove otherwise, and a small hole that keeps oozing dark, fatty blood is typical. The wound may be on the far side, or in the rectum or vagina with a broken pelvis. "
+          "text": "An open fracture is one whose blood clot meets the outside air. Germs get in and grow in dead tissue. Any wound on that part of the limb counts until you prove otherwise, often a small hole that keeps oozing dark, fatty blood. It may be on the far side, or in the rectum or vagina with a broken pelvis. "
         },
         {
-          "text": "Four things decide the result: early antibiotic, thorough debridement, a stable bone, and living cover.",
+          "text": "Four things decide the result: early antibiotic, thorough debridement (cutting away dead, dirty tissue), a stable bone, and living cover.",
           "bold": true
         }
       ]
@@ -89,13 +94,21 @@
       "items": [
         {
           "id": "i-life",
-          "text": "Life first: xABCDE. Press on bleeding; tourniquet if it pours."
+          "text": [
+            {
+              "text": "Life first.",
+              "bold": true
+            },
+            {
+              "text": " Follow xABCDE (pouring blood, airway, breathing, circulation, disability, exposure). Press on bleeding; use a tourniquet if it still pours."
+            }
+          ]
         },
         {
           "id": "i-abx",
           "text": [
             {
-              "text": "IV antibiotic at once, within 1 hour of injury.",
+              "text": "Give the IV antibiotic at once, within 1 hour of injury.",
               "bold": true
             }
           ]
@@ -104,7 +117,11 @@
           "id": "i-tet",
           "text": [
             {
-              "text": "Tetanus: this wound is tetanus-prone. Td if the last dose was 5 or more years ago. Fewer than 3 doses or unknown: Td "
+              "text": "Tetanus:",
+              "bold": true
+            },
+            {
+              "text": " this wound is tetanus-prone. Give Td (tetanus and diphtheria vaccine) if the last dose was 5 or more years ago. Fewer than 3 doses, or unknown: Td "
             },
             {
               "text": "and",
@@ -117,30 +134,62 @@
         },
         {
           "id": "i-nv",
-          "text": "Pulses, capillary refill, and each nerve by name. Write the time. Repeat after you straighten the limb."
+          "text": [
+            {
+              "text": "Examine the limb:",
+              "bold": true
+            },
+            {
+              "text": " pulses, capillary refill, and each nerve by name. Write the time. Repeat after you straighten the limb."
+            }
+          ]
         },
         {
           "id": "i-cover",
-          "text": "Take off gross dirt only. One photograph, saline gauze, film dressing, splint. No washout, swab or probing in casualty."
+          "text": [
+            {
+              "text": "Cover the wound once.",
+              "bold": true
+            },
+            {
+              "text": " Lift off gross dirt, take one photograph, lay on saline-soaked gauze, seal it with a film dressing, and splint. Do not wash, swab or probe it in casualty."
+            }
+          ]
         },
         {
           "id": "i-img",
-          "text": "Films in two views with both joints. CT of the limb with contrast if the pulse differs from the other side."
+          "text": [
+            {
+              "text": "Films",
+              "bold": true
+            },
+            {
+              "text": " in two views, with the joints above and below. If the pulse differs from the other side, ask for a CT angiogram (CT with contrast in the arteries)."
+            }
+          ]
         },
         {
           "id": "i-call",
-          "text": "Call the plastic surgeon on day 1, not when the flap is needed."
+          "text": [
+            {
+              "text": "Call the plastic surgeon on day 1",
+              "bold": true
+            },
+            {
+              "text": ", so that the first cuts do not spoil a later flap."
+            }
+          ]
         }
       ]
     },
     {
       "type": "table",
       "id": "b-foc-gust",
-      "caption": "Gustilo and Anderson, with the antibiotic. Grade in theatre, after debridement. Farm or sewage dirt, a segmental or crushed high-energy fracture and a close-range gunshot are type III whatever the length of the wound.",
+      "caption": "Gustilo and Anderson type, with the antibiotic. Grade in theatre, after debridement. Farm or sewage dirt, a segmental or crushed fracture and a close-range gunshot are always type III.",
       "rowHeaders": true,
       "columns": [
         "Type",
-        "Wound",
+        "What the wound is like",
         "IV antibiotic"
       ],
       "rows": [
@@ -148,7 +197,7 @@
           "id": "r-1",
           "cells": [
             "I",
-            "Under 1 cm, clean, simple fracture",
+            "The wound is under 1 cm and clean, over a simple fracture",
             "Cefazolin 2 g (3 g if 120 kg or more) every 8 hours"
           ]
         },
@@ -156,15 +205,15 @@
           "id": "r-2",
           "cells": [
             "II",
-            "1 to 10 cm, no extensive soft tissue damage or flap",
-            "As type I"
+            "The wound is 1 to 10 cm, with no extensive soft tissue damage or skin flap",
+            "Cefazolin alone, as for type I"
           ]
         },
         {
           "id": "r-3a",
           "cells": [
             "IIIA",
-            "High energy or over 10 cm, but bone can still be covered by local tissue",
+            "High energy or over 10 cm, but local tissue can still cover the bone",
             [
               {
                 "text": "Cefazolin "
@@ -174,7 +223,7 @@
                 "bold": true
               },
               {
-                "text": " gentamicin 5 mg/kg once a day. Or ceftriaxone 2 g a day instead if the kidneys are at risk"
+                "text": " gentamicin 5 mg/kg once a day, for Gram-negative germs. Or ceftriaxone 2 g a day instead if the kidneys are at risk"
               }
             ]
           ]
@@ -183,19 +232,50 @@
           "id": "r-3b",
           "cells": [
             "IIIB",
-            "Periosteum stripped, bone bare: needs a flap",
-            "As IIIA"
+            "The periosteum is stripped and bone lies bare, so a flap is needed",
+            "The same as type IIIA"
           ]
         },
         {
           "id": "r-3c",
           "cells": [
             "IIIC",
-            "Arterial injury that needs repair, whatever the wound size",
-            "As IIIA"
+            "An artery is injured and needs repair, whatever the wound size",
+            "The same as type IIIA"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-foc-openimg",
+      "kind": "photo",
+      "asset": {
+        "sha256": "8be0fbba9fd1ad5f459419c3826dbe95146cf92a4794cdef4ee6c3f1d0bd9b26",
+        "width": 789,
+        "height": 354
+      },
+      "alt": "Left: both legs from the front; the right leg is swollen with wounds on both sides. Middle: two side views, each with a raw red wound at mid-leg. Right: two X-rays with the tibia and fibula broken into several pieces at mid-shaft.",
+      "caption": [
+        {
+          "text": "Open tibial fracture after a motorcycle crash. Look at "
+        },
+        {
+          "text": "both",
+          "bold": true
+        },
+        {
+          "text": " sides of the leg: there are two wounds. The films show a shattered shaft: high energy, so type III."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Open fracture of the right tibia: wounds on both sides and emergency X-rays (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11554629/",
+        "licence": "cc-by-4.0",
+        "credit": "Photos and X-rays: Int J Surg Case Rep 2024;125:110539, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "text",
@@ -213,14 +293,14 @@
           "bold": true
         },
         {
-          "text": " add benzylpenicillin or metronidazole for clostridia. "
+          "text": " add benzylpenicillin or metronidazole for clostridia, the germs of gas gangrene. "
         },
         {
           "text": "Stop",
           "bold": true
         },
         {
-          "text": " 24 hours after closure in types I and II. In type III stop at 72 hours, or 24 hours after cover, whichever comes first. A longer course does not make up for poor debridement; it breeds resistance."
+          "text": " 24 hours after closure in types I and II. In type III stop at 72 hours, or 24 hours after cover, whichever comes first. A longer course only breeds resistance."
         }
       ]
     },
@@ -234,12 +314,17 @@
       "id": "h-foc-theatre",
       "level": 1,
       "text": "Debride, hold and cover",
-      "minutes": 8
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-foc-whyclean",
+      "content": "An antibiotic travels in the blood, so it cannot reach dead tissue. Surgery must remove it. How soon depends on the dirt and the blood supply. The table gives the British Orthopaedic Association standard (BOAST)."
     },
     {
       "type": "table",
       "id": "b-foc-when",
-      "caption": "How soon to theatre (BOAST 2017)",
+      "caption": "How soon to theatre (BOAST 2017). The old 6-hour rule for every wound has gone",
       "rowHeaders": true,
       "columns": [
         "Wound",
@@ -249,7 +334,7 @@
         {
           "id": "r-now",
           "cells": [
-            "Farm, water or sewage contamination, or a limb with no blood supply",
+            "Contaminated by farm soil, water or sewage, or a limb with no blood supply",
             [
               {
                 "text": "At once",
@@ -262,13 +347,13 @@
           "id": "r-12",
           "cells": [
             "Other high-energy open fractures",
-            "Within 12 hours"
+            "Within 12 hours, so that a senior team can do it"
           ]
         },
         {
           "id": "r-24",
           "cells": [
-            "All the rest",
+            "All other open fractures",
             "Within 24 hours"
           ]
         },
@@ -276,7 +361,7 @@
           "id": "r-72",
           "cells": [
             "Skin cover, for every type",
-            "Within 72 hours"
+            "Within 72 hours, before bare bone dries and dies"
           ]
         }
       ]
@@ -288,13 +373,25 @@
       "items": [
         {
           "id": "i-prep",
-          "text": "Tourniquet on but not blown up unless it bleeds, so that you can see what is alive. Scrub, then prepare. Keep alcohol out of the open wound."
+          "text": [
+            {
+              "text": "Set up.",
+              "bold": true
+            },
+            {
+              "text": " Tourniquet on the thigh, but not blown up unless it bleeds, so that you can see what is alive. Scrub the limb, then prepare the skin. Keep alcohol out of the open wound."
+            }
+          ]
         },
         {
           "id": "i-extend",
           "text": [
             {
-              "text": "Extend along "
+              "text": "Extend the wound",
+              "bold": true
+            },
+            {
+              "text": " along "
             },
             {
               "text": "fasciotomy lines",
@@ -307,30 +404,58 @@
         },
         {
           "id": "i-layers",
-          "text": "Go layer by layer from outside in: trim skin edge, cut away dead fat and fascia. Judge muscle by the four Cs: colour, contraction, consistency, capacity to bleed."
+          "text": [
+            {
+              "text": "Go layer by layer from outside in.",
+              "bold": true
+            },
+            {
+              "text": " Trim the skin edge, then cut away dead fat and fascia. Judge muscle by the four Cs: colour, contraction when pinched, consistency, and capacity to bleed."
+            }
+          ]
         },
         {
           "id": "i-bone",
           "text": [
             {
-              "text": "Deliver both bone ends. Clean the canal. "
+              "text": "Deliver both bone ends",
+              "bold": true
+            },
+            {
+              "text": " and clean the canal. "
             },
             {
               "text": "Tug test:",
               "bold": true
             },
             {
-              "text": " a piece that comes away with a gentle pull is dead; take it out, unless it is a major part of a joint. A clean gap is easier to treat than an infected dead piece."
+              "text": " a piece that comes away with a gentle pull is dead. Take it out, unless it is a major part of a joint."
             }
           ]
         },
         {
           "id": "i-wash",
-          "text": "Then plenty of plain saline at low pressure. In the FLOW trial high pressure gave no gain, and soap led to more reoperations."
+          "text": [
+            {
+              "text": "Then wash",
+              "bold": true
+            },
+            {
+              "text": " with plenty of plain saline at low pressure. In the FLOW trial high pressure gave no gain, and soap led to more reoperations."
+            }
+          ]
         },
         {
           "id": "i-again",
-          "text": "Doubtful muscle: look again at 48 hours. Change gloves, drapes and tools before you fix."
+          "text": [
+            {
+              "text": "You are done",
+              "bold": true
+            },
+            {
+              "text": " when every surface left is clean and bleeds. If muscle is doubtful, look again at 48 hours. Change gloves, drapes and tools before you fix."
+            }
+          ]
         }
       ],
       "segments": [
@@ -343,32 +468,32 @@
       "id": "b-foc-hold",
       "content": [
         {
-          "text": "Hold the bone.",
+          "text": "Hold the bone,",
           "bold": true
         },
         {
-          "text": " A nail is right for most open tibial and femoral shafts if the wound is clean and can be closed or covered. Use an external fixator when it is dirty, when cover must wait, or when the patient is too ill. BOAST allows definitive internal fixation only if definitive cover follows "
+          "text": " because movement injures the soft tissue further. A nail suits most open tibial and femoral shafts if the wound is clean and can be closed or covered. Use an external fixator (pins in the bone joined to a bar outside the skin) when it is dirty, when cover must wait, or when the patient is too ill. BOAST allows definitive internal fixation only if definitive cover follows "
         },
         {
           "text": "at once",
           "bold": true
         },
         {
-          "text": ". Fill a gap with an antibiotic cement spacer and plan bone later. An infected or missing segment is dealt with by the induced membrane or by transport. "
+          "text": ". Fill a gap with antibiotic cement; bone comes later. "
         },
         {
           "text": "Between operations",
           "bold": true
         },
         {
-          "text": " seal the wound. A vacuum dressing is a bridge and not cover: in the WOLLF trial of severe open leg fractures it gave no less infection and no better function than an ordinary dressing."
+          "text": " seal the wound. A vacuum dressing is a bridge and not cover: in the WOLLF trial it gave no less infection and no better function than an ordinary dressing."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-foc-cover",
-      "caption": "Which cover for the leg",
+      "caption": "Which cover for the leg. A flap brings its own blood supply; a free flap comes from elsewhere, with its vessels joined on",
       "rowHeaders": true,
       "columns": [
         "Site of bare bone",
@@ -379,16 +504,16 @@
         {
           "id": "r-prox",
           "cells": [
-            "Upper third",
-            "Medial gastrocnemius flap",
-            "Reaches the knee as well"
+            "Upper third of the tibia",
+            "Medial gastrocnemius muscle flap",
+            "It reaches the knee as well"
           ]
         },
         {
           "id": "r-mid",
           "cells": [
             "Middle third",
-            "Soleus flap",
+            "Soleus muscle flap",
             "Only if soleus itself was not crushed"
           ]
         },
@@ -396,14 +521,14 @@
           "id": "r-dist",
           "cells": [
             "Lower third",
-            "Free flap; fasciocutaneous or perforator flap for small defects",
-            "No spare muscle here. Plan the vessels with CT angiography"
+            "Free flap; for a small defect, a local flap of skin and fascia",
+            "No spare muscle here. Map the vessels with a CT angiogram"
           ]
         },
         {
           "id": "r-graft",
           "cells": [
-            "Healthy muscle, no bare bone or tendon",
+            "None: healthy muscle only",
             "Split skin graft",
             "A graft does not take on bare bone or metal"
           ]
@@ -419,7 +544,7 @@
           "bold": true
         },
         {
-          "text": " Save life first. Amputate early for a limb that is almost off, a dead limb, or a patient dying from it. A Mangled Extremity Severity Score of 7 or more used to mean amputation; now many such limbs are saved, so no score decides alone. It adds points for energy, ischaemia (doubled after 6 hours), shock and age. A numb sole is not a reason: in the LEAP study more than half recovered feeling by 2 years. Function at 2 and 7 years was alike after salvage and amputation. Two consultants examine, photograph and write down why, and the patient has a say if awake."
+          "text": " Save life first. Amputate early for a limb that is almost off, a dead limb, or a patient dying from it. The Mangled Extremity Severity Score (MESS) adds points for energy, ischaemia (doubled after 6 hours), shock and age. A total of 7 or more used to mean amputation, but many such limbs are now saved. A numb sole is not a reason: in the LEAP study more than half recovered feeling by 2 years, and function at 2 and 7 years was alike after salvage and amputation. Two consultants decide and write down why, with the patient if awake."
         }
       ]
     },
@@ -433,25 +558,111 @@
       "id": "h-foc-artery",
       "level": 1,
       "text": "The limb without a pulse",
-      "minutes": 7
+      "minutes": 10
     },
     {
       "type": "text",
       "id": "b-foc-artsign",
       "content": [
         {
+          "text": "Side branches (collaterals) can keep the skin pink beyond a torn artery. "
+        },
+        {
           "text": "Hard signs",
           "bold": true
         },
         {
-          "text": " are pouring or pulsing bleeding, an expanding haematoma, a thrill or bruit, and a cold limb without a pulse. They mean theatre. "
+          "text": " mean theatre: pouring or pulsing bleeding, an expanding haematoma, a thrill (felt) or bruit (heard), and a cold limb without a pulse. "
         },
         {
           "text": "Soft signs",
           "bold": true
         },
         {
-          "text": " are a weak pulse, a history of arterial bleeding, a nerve deficit nearby, or a high-risk pattern: knee dislocation, supracondylar fracture, fracture of the proximal tibia, first rib. An ankle-brachial index under 0.9 needs a CT angiogram. Good colour and refill do not exclude a torn artery: collaterals can keep the skin pink."
+          "text": " mean measure and scan: a weak pulse, a history of arterial bleeding, a nerve deficit nearby, or a high-risk injury such as knee dislocation, supracondylar fracture, or fracture of the proximal tibia or first rib."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-foc-abi",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-lie",
+          "text": [
+            {
+              "text": "Lay the patient flat.",
+              "bold": true
+            },
+            {
+              "text": " Wrap a blood pressure cuff just above the ankle of the injured leg, clear of the wound."
+            }
+          ]
+        },
+        {
+          "id": "i-find",
+          "text": [
+            {
+              "text": "Find the foot pulse",
+              "bold": true
+            },
+            {
+              "text": " with a hand-held Doppler probe and gel."
+            }
+          ]
+        },
+        {
+          "id": "i-blow",
+          "text": [
+            {
+              "text": "Inflate",
+              "bold": true
+            },
+            {
+              "text": " until the sound goes, then let down slowly. The pressure at which it returns is the ankle systolic."
+            }
+          ]
+        },
+        {
+          "id": "i-arm",
+          "text": [
+            {
+              "text": "Do the same",
+              "bold": true
+            },
+            {
+              "text": " on an uninjured arm."
+            }
+          ]
+        },
+        {
+          "id": "i-div",
+          "text": [
+            {
+              "text": "Divide ankle by arm.",
+              "bold": true
+            },
+            {
+              "text": " This is the ankle-brachial index: ankle 90 over arm 130 is 0.69. "
+            },
+            {
+              "text": "Under 0.9 needs a CT angiogram.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-false",
+          "text": [
+            {
+              "text": "Know its limits.",
+              "bold": true
+            },
+            {
+              "text": " Warm and resuscitate a cold, shocked patient, then repeat. A normal index can miss a leak into a vein or a small flap in the wall, so check the pulse every hour."
+            }
+          ]
         }
       ]
     },
@@ -462,11 +673,11 @@
       "nodes": [
         {
           "id": "n-pull",
-          "text": "Straighten and splint the limb, warm the patient, raise the pressure. Is the pulse now equal to the other side?",
+          "text": "Straighten and splint the limb, warm the patient and raise the blood pressure. Is the pulse now equal to the other side?",
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Record it. Check hourly. After a knee dislocation, measure the ankle-brachial index and scan if under 0.9."
+              "outcome": "Record it and check every hour. After a knee dislocation, also measure the ankle-brachial index."
             },
             {
               "label": "No",
@@ -484,7 +695,7 @@
             },
             {
               "label": "No",
-              "outcome": "CT angiogram at once, with the whole-body CT if that is planned. Vascular and orthopaedic consultants look at it together."
+              "outcome": "CT angiogram at once, joined to the whole-body CT if one is planned. Call the vascular and orthopaedic consultants."
             }
           ]
         },
@@ -494,15 +705,46 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Explore there. Shunt, then fix, then repair."
+              "outcome": "Explore the artery there. Put in a shunt, then stabilise the bone, then repair."
             },
             {
               "label": "No, several levels",
-              "outcome": "Angiogram on the table, then shunt, fix and repair."
+              "outcome": "Take an angiogram on the table, then shunt, stabilise and repair."
             }
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-foc-ctaimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "d7b55928d8061f31d6aacbe3a1743f4ac05f7da2eed02e0119561beed9cb2115",
+        "width": 665,
+        "height": 706
+      },
+      "alt": "Three CT angiogram pictures of the pelvis and legs. In each, a red ring marks the back of one knee, where the bright popliteal artery stops. Thin arteries appear again below the gap. The other leg's artery runs unbroken to the foot.",
+      "caption": [
+        {
+          "text": "CT angiogram after a tibial plateau fracture. Follow the artery down each leg: on the injured side it stops behind the knee (red ring) for 4 cm. "
+        },
+        {
+          "text": "The leg arteries fill again below the gap through collaterals,",
+          "bold": true
+        },
+        {
+          "text": " so a foot can look pink."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "CT angiogram: 4 cm popliteal artery occlusion after a tibial plateau fracture (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13240633/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: EFORT Open Rev 2026;11(6):676-690, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "list",
@@ -513,47 +755,87 @@
           "id": "i-prep",
           "text": [
             {
-              "text": "Prepare the whole limb and the "
+              "text": "Prepare",
+              "bold": true
+            },
+            {
+              "text": " the whole limb, and the "
             },
             {
               "text": "opposite",
               "bold": true
             },
             {
-              "text": " leg for vein."
+              "text": " leg for a vein graft."
             }
           ]
         },
         {
           "id": "i-ctrl",
-          "text": "Get control above and below the injury. No blind clamping."
+          "text": [
+            {
+              "text": "Control",
+              "bold": true
+            },
+            {
+              "text": " the artery above and below the injury. Never clamp blindly: the nerve lies beside it."
+            }
+          ]
         },
         {
           "id": "i-shunt",
           "text": [
             {
-              "text": "Clear clot, wash with heparinised saline, and put in a "
+              "text": "Restore flow.",
+              "bold": true
+            },
+            {
+              "text": " Clear the clot, wash with heparinised saline, and put in a "
             },
             {
               "text": "shunt",
               "bold": true
             },
             {
-              "text": ": blood flows again in minutes."
+              "text": ", a plastic tube that carries blood past the gap."
             }
           ]
         },
         {
           "id": "i-fix",
-          "text": "Then reduce and stabilise the bone quickly, usually with an external fixator."
+          "text": [
+            {
+              "text": "Stabilise",
+              "bold": true
+            },
+            {
+              "text": " the bone quickly, usually with an external fixator. Do it before the repair, because pulling the limb to length can tear a new graft."
+            }
+          ]
         },
         {
           "id": "i-repair",
-          "text": "Then repair: end to end if there is no tension, or a reversed vein graft. Repair large veins if the patient is fit. Cover the repair with living tissue."
+          "text": [
+            {
+              "text": "Repair",
+              "bold": true
+            },
+            {
+              "text": " end to end if there is no tension, or with a reversed vein graft (so its valves let blood through). Repair large veins if the patient is fit. Cover the repair with living tissue."
+            }
+          ]
         },
         {
           "id": "i-fasc",
-          "text": "Open the compartments, or write down who decided not to and why."
+          "text": [
+            {
+              "text": "Open the compartments,",
+              "bold": true
+            },
+            {
+              "text": " because muscle swells when blood returns, or write down who decided not to and why."
+            }
+          ]
         }
       ],
       "segments": [
@@ -567,14 +849,14 @@
       "title": "Where people go wrong: we have six hours",
       "content": [
         {
-          "text": "The 6-hour figure for warm muscle is often read as time to spare. The BOA Standard of June 2026 says there is "
+          "text": "\"Muscle lasts six hours\" is often read as time to spare. The BOA Standard of June 2026 says there is "
         },
         {
           "text": "no safe ischaemic time",
           "bold": true
         },
         {
-          "text": ": start to restore flow within 1 hour of arrival. Do not call it \"spasm\". Do not send the patient round for scans when the level is obvious. After the clamp comes off, expect potassium and acid to wash back, and warn the anaesthetist."
+          "text": ": start to restore flow within 1 hour of arrival. Do not call it \"spasm\", and do not scan when the level is obvious. When the clamp comes off, potassium and acid from starved muscle reach the heart: warn the anaesthetist first."
         }
       ]
     },
@@ -588,21 +870,25 @@
       "id": "h-foc-cs",
       "level": 1,
       "text": "Compartment syndrome",
-      "minutes": 9
+      "minutes": 15
     },
     {
       "type": "text",
       "id": "b-foc-cswhy",
       "content": [
         {
-          "text": "Swelling in a closed fascial space lifts the pressure until it nears the diastolic, and then capillaries close. Muscle and nerve die while the artery still pulses. Typical patient: a young man with a tibial shaft fracture. Also forearm and supracondylar fractures, crush, reperfusion, burns, tight casts, a long operation in the lithotomy position, bleeding on anticoagulants, and snake bite. "
+          "text": "Compartment syndrome",
+          "bold": true
+        },
+        {
+          "text": " is swelling inside a closed space of fascia. The pressure climbs until it nears the diastolic, and the capillaries close. Muscle and nerve die while the artery, at a higher pressure, still pulses. The typical patient is a young man with a tibial shaft fracture. Other causes are forearm and supracondylar fractures, crush, tight casts, blood returning to a starved limb, burns, long surgery in the lithotomy position, bleeding on anticoagulants, and snake bite. "
         },
         {
           "text": "An open fracture does not decompress the limb.",
           "bold": true
         },
         {
-          "text": " Low blood pressure makes everything worse."
+          "text": " Low blood pressure makes it worse."
         }
       ]
     },
@@ -615,28 +901,28 @@
           "bold": true
         },
         {
-          "text": " pain out of proportion, rising need for opioid, and "
+          "text": " pain out of proportion, a rising need for opioid, and "
         },
         {
           "text": "pain on passive stretch",
           "bold": true
         },
         {
-          "text": " of the muscles in that compartment. "
+          "text": ", when you gently move the toes or fingers so that the suspected muscles lengthen. "
         },
         {
           "text": "Next:",
           "bold": true
         },
         {
-          "text": " tingling, a tight, woody feel. "
+          "text": " tingling, and a tight, woody feel. "
         },
         {
           "text": "Late:",
           "bold": true
         },
         {
-          "text": " weakness, numbness. A lost pulse means arterial injury or a dead limb. In a child look for the three As: "
+          "text": " numbness and weakness. A lost pulse means arterial injury or a dead limb, so never wait for it. A child cannot describe this; look for the three As: "
         },
         {
           "text": "a",
@@ -650,7 +936,7 @@
           "bold": true
         },
         {
-          "text": "nxiety, rising need for "
+          "text": "nxiety, and a rising need for "
         },
         {
           "text": "a",
@@ -662,17 +948,96 @@
       ]
     },
     {
+      "type": "list",
+      "id": "b-foc-split",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-tell",
+          "text": [
+            {
+              "text": "Tell your senior and theatre first.",
+              "bold": true
+            },
+            {
+              "text": " Support the limb on a pillow."
+            }
+          ]
+        },
+        {
+          "id": "i-cut",
+          "text": [
+            {
+              "text": "Cut the cast along its whole length",
+              "bold": true
+            },
+            {
+              "text": " in one line, away from bony points. Press the saw in and lift it out; do not drag it."
+            }
+          ]
+        },
+        {
+          "id": "i-spread",
+          "text": [
+            {
+              "text": "Spread the edges",
+              "bold": true
+            },
+            {
+              "text": " apart. In a study of plaster casts on dogs this took off about 65% of the pressure."
+            }
+          ]
+        },
+        {
+          "id": "i-pad",
+          "text": [
+            {
+              "text": "Cut the padding and bandage",
+              "bold": true
+            },
+            {
+              "text": " down to skin along the same line. Blood-soaked wool dries hard; cutting it took off a further 10 to 20%."
+            }
+          ]
+        },
+        {
+          "id": "i-see",
+          "text": [
+            {
+              "text": "Still tight?",
+              "bold": true
+            },
+            {
+              "text": " Cut the other side and lift the front half off. A lost position can be regained; dead muscle cannot."
+            }
+          ]
+        },
+        {
+          "id": "i-time",
+          "text": [
+            {
+              "text": "Write the time and look again within 30 minutes.",
+              "bold": true
+            },
+            {
+              "text": " No relief means theatre."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "algorithm",
       "id": "b-foc-csalg",
       "title": "Suspected compartment syndrome",
       "nodes": [
         {
           "id": "n-split",
-          "text": "Release every dressing and cast down to skin. Keep the limb level with the heart (BOAST says elevate; many avoid height, as it lowers the inflow). Correct low blood pressure. Look again within 30 minutes. Has the pain settled?",
+          "text": "Release every dressing and cast down to skin. Keep the limb level with the heart (BOAST says elevate; many avoid it, as height lowers the inflow). Correct low blood pressure. Look again within 30 minutes. Has the pain settled?",
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Examine every hour and write it down."
+              "outcome": "Examine every hour and write down pain, stretch, feeling and movement."
             },
             {
               "label": "No",
@@ -682,14 +1047,14 @@
         },
         {
           "id": "n-clear",
-          "text": "Is the picture clear in an awake patient?",
+          "text": "Is the patient awake, with clear signs?",
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Immediate fasciotomy. Do not wait to measure."
+              "outcome": "Immediate fasciotomy (opening the skin and fascia). Do not wait to measure."
             },
             {
-              "label": "No, or cannot be examined",
+              "label": "No: unclear, unconscious, or numb from a block",
               "to": "n-measure"
             }
           ]
@@ -711,22 +1076,105 @@
       ]
     },
     {
+      "type": "list",
+      "id": "b-foc-measure",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-kit",
+          "text": [
+            {
+              "text": "Kit.",
+              "bold": true
+            },
+            {
+              "text": " A compartment pressure monitor, or an 18-gauge needle on a saline-filled line to an arterial transducer. Flush out bubbles, hold the transducer level with the needle, and zero it."
+            }
+          ]
+        },
+        {
+          "id": "i-lie",
+          "text": [
+            {
+              "text": "Position.",
+              "bold": true
+            },
+            {
+              "text": " Patient supine, leg flat, nothing pressing on the calf. Clean the skin."
+            }
+          ]
+        },
+        {
+          "id": "i-in",
+          "text": [
+            {
+              "text": "Go in within 5 cm of the fracture,",
+              "bold": true
+            },
+            {
+              "text": " where pressure is highest, but not into the fracture. For the deep posterior compartment slide in at about 45 degrees, close behind the inner border of the tibia."
+            }
+          ]
+        },
+        {
+          "id": "i-read",
+          "text": [
+            {
+              "text": "Read.",
+              "bold": true
+            },
+            {
+              "text": " Inject 0.5 mL of saline and wait 20 to 30 seconds for the number to settle."
+            }
+          ]
+        },
+        {
+          "id": "i-all",
+          "text": [
+            {
+              "text": "Repeat for all four compartments.",
+              "bold": true
+            },
+            {
+              "text": " A resting leg reads about 10 mmHg."
+            }
+          ]
+        },
+        {
+          "id": "i-sub",
+          "text": [
+            {
+              "text": "Subtract.",
+              "bold": true
+            },
+            {
+              "text": " Delta pressure is diastolic minus compartment pressure. With 110/65 and a reading of 40, delta is 25: fasciotomy. Common faults: a bubble, a transducer at the wrong height, the deep posterior compartment left out."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
       "type": "table",
       "id": "b-foc-comp",
-      "caption": "Compartments and the test for each",
+      "caption": "Compartments and the test for each. A muscle hurts when moved the opposite way to its own action",
       "rowHeaders": true,
       "columns": [
         "Compartment",
-        "Stretch that hurts",
-        "Nerve and numb area"
+        "Movement that hurts",
+        "Nerve, and where it goes numb"
       ],
       "rows": [
         {
           "id": "r-ant",
           "cells": [
             "Leg, anterior (hit most often)",
-            "Bend toes and ankle down",
-            "Deep peroneal: first web space"
+            "Bend the toes and ankle down",
+            "Deep peroneal: first web space of the foot"
           ]
         },
         {
@@ -750,7 +1198,7 @@
           "cells": [
             "Leg, superficial posterior",
             "Lift the foot up with the knee straight",
-            "Sural: outer foot"
+            "Sural: outer border of the foot"
           ]
         },
         {
@@ -758,13 +1206,13 @@
           "cells": [
             "Forearm, volar (the deep part suffers first)",
             "Straighten the fingers",
-            "Median and ulnar: fingers"
+            "Median and ulnar: palm side of the fingers"
           ]
         },
         {
           "id": "r-dors",
           "cells": [
-            "Forearm, dorsal and mobile wad",
+            "Forearm, dorsal and mobile wad (outer muscles)",
             "Bend the wrist and fingers",
             "Radial: back of the first web"
           ]
@@ -773,16 +1221,16 @@
           "id": "r-hand",
           "cells": [
             "Hand, ten small compartments",
-            "Knuckles straight, finger joints bent",
-            "Median and ulnar digital nerves"
+            "Hold the knuckles straight and bend the finger joints",
+            "Median and ulnar digital nerves: fingers"
           ]
         },
         {
           "id": "r-thigh",
           "cells": [
             "Thigh: anterior, posterior, medial",
-            "Bend or straighten the knee",
-            "Saphenous or sciatic territory"
+            "Bend the knee (anterior) or straighten it (posterior)",
+            "Saphenous: inner leg. Sciatic: foot"
           ]
         }
       ]
@@ -801,18 +1249,18 @@
           "id": "i-lat",
           "text": [
             {
-              "text": "Outer cut:",
+              "text": "Outer cut,",
               "bold": true
             },
             {
-              "text": " long, midway between the tibial crest and the fibula. Find the septum. Open the anterior compartment in front of it and the lateral behind it. Protect the "
+              "text": " midway between the tibial crest and the fibula, from about 5 cm below the fibular head to 5 cm above the lateral malleolus. Find the septum. Open the anterior compartment in front of it and the lateral behind it. Protect the "
             },
             {
               "text": "superficial peroneal nerve",
               "bold": true
             },
             {
-              "text": ", which comes through the fascia in the lower third."
+              "text": ", which comes through the fascia about 10 to 12 cm above the malleolus."
             }
           ]
         },
@@ -820,7 +1268,7 @@
           "id": "i-med",
           "text": [
             {
-              "text": "Inner cut:",
+              "text": "Inner cut,",
               "bold": true
             },
             {
@@ -837,19 +1285,51 @@
         },
         {
           "id": "i-long",
-          "text": "Open skin and fascia along nearly the whole length. Short cuts fail."
+          "text": [
+            {
+              "text": "Open skin and fascia along nearly the whole length.",
+              "bold": true
+            },
+            {
+              "text": " It has worked when the muscle bulges out, soft and pinker."
+            }
+          ]
         },
         {
           "id": "i-muscle",
-          "text": "Test muscle by the four Cs. Take out what is dead."
+          "text": [
+            {
+              "text": "Test the muscle",
+              "bold": true
+            },
+            {
+              "text": " by the four Cs and take out what is dead."
+            }
+          ]
         },
         {
           "id": "i-bone",
-          "text": "Stabilise the fracture. Leave wounds open."
+          "text": [
+            {
+              "text": "Stabilise the fracture",
+              "bold": true
+            },
+            {
+              "text": " and leave the wounds open: closing them raises the pressure again."
+            }
+          ]
         },
         {
           "id": "i-after",
-          "text": "Plastic surgeon told within 24 hours. Look again within 72 hours. Close, or graft the outer side."
+          "text": [
+            {
+              "text": "Afterwards",
+              "bold": true
+            },
+            {
+              "text": " tell the plastic surgeon within 24 hours and look again within 72 hours. Close, or graft the outer side."
+            }
+          ]
         }
       ],
       "segments": [
@@ -867,7 +1347,7 @@
         "height": 566
       },
       "alt": "Operation photograph of the outer side of a right leg opened through one long cut. Red swollen muscle fills the wound. A darker strip of muscle lies below the brighter red muscle. A thin blue loop is passed round a nerve at the right end of the wound, and a gloved hand holds a metal retractor.",
-      "caption": "Outer cut of a leg fasciotomy. The anterior muscle is pink and alive; the lateral muscle below it is darker and duskier. The blue loop holds the superficial peroneal nerve, the structure at risk here. Note the length of the cut.",
+      "caption": "Outer cut of a leg fasciotomy. The anterior muscle is pink and alive; the lateral muscle below it is darker and duskier. The blue loop holds the superficial peroneal nerve.",
       "source": {
         "origin": "open-licence",
         "title": "Anterolateral leg fasciotomy with the superficial peroneal nerve protected (Figure 1)",
@@ -911,7 +1391,7 @@
           "bold": true
         },
         {
-          "text": " there is no agreement on whether to open it (BOAST 2025), so write down your reasons. Untreated, it ends in clawed toes."
+          "text": " there is no agreement on whether to open it (BOAST 2025), so write down your reasons."
         }
       ],
       "segments": [
@@ -925,14 +1405,14 @@
       "title": "Where people go wrong: cutting a dead compartment open",
       "content": [
         {
-          "text": "The splint came off on day 3. The leg is hard, numb and paralysed. Fasciotomy now opens dead muscle to infection and may lead to amputation. BOAST asks for "
+          "text": "A splint comes off on day 3: the leg is hard, numb and paralysed. Fasciotomy now opens dead muscle to infection and may lead to amputation. BOAST asks for "
         },
         {
           "text": "two consultants",
           "bold": true
         },
         {
-          "text": " to decide, accepts non-operative care, and asks you to protect the kidneys: fluids, potassium, urine. The other trap is the nerve block or epidural that hides the pain: agree on the plan for watching the limb before it goes in."
+          "text": " to decide and accepts non-operative care. Protect the kidneys with fluids, and watch potassium and urine. The other trap is the nerve block or epidural that hides the pain: agree first how the limb will be watched."
         }
       ]
     },
@@ -946,32 +1426,35 @@
       "id": "h-foc-late",
       "level": 1,
       "text": "Volkmann contracture, fat embolism and gas gangrene",
-      "minutes": 8
+      "minutes": 10
     },
     {
       "type": "text",
       "id": "b-foc-volk",
       "content": [
         {
+          "text": "These three can follow when the first hours go wrong. "
+        },
+        {
           "text": "Volkmann contracture",
           "bold": true
         },
         {
-          "text": " is the scar of a missed forearm compartment syndrome. Dead muscle turns to fibrous tissue and shortens. The deep flexors, flexor digitorum profundus and flexor pollicis longus, lie next to bone and suffer first; the median nerve runs through the worst part. "
+          "text": " is the scar of a missed forearm compartment syndrome: dead muscle turns to fibrous tissue and shortens. The deep flexors (flexor digitorum profundus and flexor pollicis longus) lie next to bone and suffer first; the median nerve runs through the worst part. "
         },
         {
           "text": "Test:",
           "bold": true
         },
         {
-          "text": " with the wrist straight, the fingers are pulled into a claw. Bend the wrist and they can be straightened. The hand is wasted, with a flat palm. Splint and move the joints from the first day. Seddon advised surgery after about 3 months and Tsuge after about 6, when dead muscle can be told from living; later series found that timing made little difference."
+          "text": " with the wrist straight, the fingers are pulled into a claw. Bend the wrist and they can be straightened, because the short muscle gains slack. Splint and move the joints from the first day. Surgery is classically done after 3 to 6 months, when dead muscle can be told from living."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-foc-tsuge",
-      "caption": "Tsuge grades and treatment",
+      "caption": "Volkmann contracture: Tsuge grades and treatment",
       "rowHeaders": true,
       "columns": [
         "Grade",
@@ -983,16 +1466,16 @@
           "id": "r-mild",
           "cells": [
             "Mild",
-            "Part of the deep flexors, often ring and middle fingers. Nerve normal or nearly so",
-            "Splint and stretch. If fixed, excise the small scar or slide the muscle"
+            "Part of the deep flexors, often ring and middle fingers. Nerves normal or nearly so",
+            "Splint and stretch. If fixed, cut out the small scar or slide the muscle"
           ]
         },
         {
           "id": "r-mod",
           "cells": [
             "Moderate",
-            "All the deep flexors and thumb flexor, some superficial. Median nerve, some ulnar",
-            "Free the nerves. Slide the flexor origin down (Max Page). Tendon transfer later"
+            "All the deep flexors and thumb flexor, some superficial. Median nerve, partly ulnar",
+            "Free the nerves and slide the flexor origin down the forearm (Max Page). Tendon transfer later"
           ]
         },
         {
@@ -1000,7 +1483,7 @@
           "cells": [
             "Severe",
             "All flexors, some extensors. Stiff joints, marked nerve loss",
-            "Excise dead muscle, free or graft nerves, then a free working muscle (gracilis)"
+            "Cut out dead muscle, free or graft nerves, then bring in a free working muscle (gracilis)"
           ]
         }
       ]
@@ -1021,7 +1504,7 @@
           "bold": true
         },
         {
-          "text": ". The rash sits in the axillae, front of the chest, neck and conjunctivae, and fades within days. The chest film may be clear at first and later looks like snow. MRI of the brain shows many tiny bright spots, like a star field."
+          "text": " (pinpoint bleeding spots). The rash sits in the axillae, front of the chest, neck and conjunctivae, and fades within days. The chest film may be clear at first and later shows patchy white shadows. MRI of the brain shows many tiny bright spots."
         }
       ]
     },
@@ -1037,7 +1520,7 @@
       "alt": "Two photographs of a patient's raised arm, armpit and chest wall. a: many tiny red spots, circled in red, on the inner arm, around the armpit and on the chest next to an ECG electrode. b: the same area later, with the old positions circled and almost no spots visible.",
       "caption": [
         {
-          "text": "Petechiae in fat embolism syndrome after a tibial fracture in an adolescent. "
+          "text": "Petechiae in fat embolism syndrome after a tibial fracture. "
         },
         {
           "text": "a:",
@@ -1051,7 +1534,7 @@
           "bold": true
         },
         {
-          "text": " day 8, almost gone. They are faint and brief, so strip the patient and look in good light."
+          "text": " day 8, almost gone. Undress the patient and look in good light."
         }
       ],
       "source": {
@@ -1066,7 +1549,7 @@
     {
       "type": "table",
       "id": "b-foc-gurd",
-      "caption": "Two sets of criteria",
+      "caption": "Two sets of criteria for fat embolism syndrome",
       "rowHeaders": true,
       "columns": [
         "Set",
@@ -1091,7 +1574,7 @@
                 "bold": true
               },
               {
-                "text": " fever, fast pulse, retinal changes, jaundice, renal signs, fall in haemoglobin, fall in platelets, high ESR, fat globules in blood"
+                "text": " fever, fast pulse, retinal changes, jaundice, renal signs, a fall in haemoglobin, a fall in platelets, a high ESR (erythrocyte sedimentation rate), fat globules in blood"
               }
             ],
             "2 major, or 1 major and 4 minor"
@@ -1101,8 +1584,8 @@
           "id": "r-schon",
           "cells": [
             "Schonfeld",
-            "Petechiae 5, diffuse shadows on the chest film 4, low oxygen 3, and 1 each for fever, fast pulse, fast breathing and confusion",
-            "5 or more"
+            "Petechiae 5 points, diffuse shadows on the chest film 4, low oxygen 3, and 1 each for fever, fast pulse, fast breathing and confusion",
+            "5 points or more"
           ]
         }
       ],
@@ -1128,7 +1611,7 @@
           "bold": true
         },
         {
-          "text": " it by splinting at once and fixing early. In a cohort of 3,475 patients with long bone fractures, those fixed within 24 hours had lower odds of the syndrome. If the lungs have already failed, use an external fixator."
+          "text": " it by splinting at once and fixing early. In 3,475 patients with long bone fractures, fixation within 24 hours went with lower odds of the syndrome. If the lungs have failed, use an external fixator."
         }
       ]
     },
@@ -1141,14 +1624,14 @@
           "bold": true
         },
         {
-          "text": " (Clostridium perfringens) starts 1 to 3 days after a deep, dirty or closed-too-soon wound. "
+          "text": " (Clostridium perfringens) starts 1 to 3 days after a wound that was deep, dirty or closed too soon. "
         },
         {
           "text": "Sudden severe pain and a racing pulse",
           "bold": true
         },
         {
-          "text": " come first. Then the skin turns bronze, with blood blisters and thin, sweet-smelling discharge; crepitus is late. The patient collapses within hours. Gram stain shows large Gram-positive rods and few white cells. Cut out all dead muscle the same hour, or amputate, leave the wound open, and look again within 24 hours. Give penicillin G about 24 million units a day IV in divided doses "
+          "text": " come first. Then the skin turns bronze, with blood blisters and thin, sweet-smelling discharge; crepitus (gas crackling under the skin) is late. Gram stain shows large Gram-positive rods. Cut out all dead muscle the same hour, or amputate, leave the wound open, and look again within 24 hours. Give penicillin G about 24 million units a day IV in divided doses "
         },
         {
           "text": "plus",
@@ -1173,21 +1656,21 @@
           "bold": true
         },
         {
-          "text": " (Coimbatore, 2006) was built for type IIIA and IIIB tibial injuries, where Gustilo grades say too little. It scores skin cover, bone, and muscle, tendon and nerve from 1 to 5 each, and adds 2 points for each general risk such as shock, late arrival or sewage. A total of 14 or less favours salvage, 17 or more favours amputation, and 15 to 16 needs judgement. "
+          "text": " (Coimbatore, 2006) was built for type IIIA and IIIB tibial injuries. It scores skin cover, bone, and muscle, tendon and nerve from 1 to 5 each, and adds 2 points for each general risk such as shock, late arrival or sewage. A total of 14 or less favours salvage, 17 or more amputation, and 15 to 16 needs judgement. "
         },
         {
           "text": "Bonesetters:",
           "bold": true
         },
         {
-          "text": " a tight bamboo or cloth splint on a child's elbow or forearm is still a common road to Volkmann contracture. Take off every splint that comes in, whoever applied it. "
+          "text": " a tight bamboo or cloth splint on a child's elbow or forearm still causes Volkmann contracture. Take every such splint off. "
         },
         {
           "text": "Transfers:",
           "bold": true
         },
         {
-          "text": " give the first antibiotic dose and the splint at the first hospital, and write the time on the note."
+          "text": " give the first antibiotic dose and the splint at the first hospital, with the time on the note."
         }
       ],
       "sources": [
@@ -1206,35 +1689,35 @@
       "points": [
         {
           "id": "p1",
-          "text": "Antibiotic within 1 hour. Type III adds gentamicin, or use ceftriaxone if the kidneys are at risk. Grade in theatre."
+          "text": "Antibiotic within 1 hour. Type III adds gentamicin."
         },
         {
           "id": "p2",
-          "text": "Theatre at once if farm, water, sewage or no blood supply; 12 hours if high energy; 24 for the rest. Cover within 72."
+          "text": "Theatre at once if farm, water, sewage or no blood supply. Cover within 72 hours."
         },
         {
           "id": "p3",
-          "text": "Bare loose bone comes out. Metal goes in only when cover follows at once."
+          "text": "Loose dead bone comes out. Definitive metal goes in only when cover follows at once."
         },
         {
           "id": "p4",
-          "text": "No pulse: straighten, then CT angiogram or theatre. Shunt, fix, repair, open the compartments. No safe ischaemic time."
+          "text": "No pulse: straighten, then CT angiogram or theatre. Shunt, stabilise, repair."
         },
         {
           "id": "p5",
-          "text": "Pain on passive stretch: split to skin, then cut. Delta pressure 30 mmHg or less. A pulse proves nothing."
+          "text": "Pain on passive stretch: split to skin, then cut. Delta pressure (diastolic minus compartment) 30 mmHg or less. A pulse proves nothing."
         },
         {
           "id": "p6",
-          "text": "Leg: two cuts, four compartments. Watch the superficial peroneal nerve, and do not miss the deep posterior."
+          "text": "Leg: two cuts, four compartments. Do not miss the deep posterior."
         },
         {
           "id": "p7",
-          "text": "Found days late: two consultants, protect the kidneys, do not rush to open."
+          "text": "Found days late: two consultants decide; protect the kidneys."
         },
         {
           "id": "p8",
-          "text": "Low oxygen, confusion, petechiae on day 1 to 3: fat embolism. Sudden pain and racing pulse in a dirty wound: gas gangrene."
+          "text": "Low oxygen, confusion, petechiae on day 1 to 3: fat embolism."
         }
       ]
     }

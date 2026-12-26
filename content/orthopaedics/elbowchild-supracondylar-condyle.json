@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 28
+        "minutes": 44
       },
       {
         "segment": "practice",
-        "minutes": 20
+        "minutes": 31
       },
       {
         "segment": "pg",
-        "minutes": 26
+        "minutes": 37
       },
       {
         "segment": "mbbs",
-        "minutes": 18
+        "minutes": 27
       }
     ],
     "aliases": [
@@ -53,7 +53,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T05:10:48+05:30",
+    "draftedAt": "2026-12-26T17:40:00+05:30",
     "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
@@ -66,12 +66,28 @@
       "id": "h-ech-film",
       "level": 1,
       "text": "Reading a child's elbow film",
-      "minutes": 6
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-ech-intro",
+      "content": "A child who falls on the hand and arrives with a swollen elbow is one of the first emergencies you will be called to alone. One of these fractures can cost the hand in hours, and another can look like almost nothing on film. After reading, you should be able to read the film in a fixed order, test the hand, splint the arm, decide who needs theatre tonight, and put back a pulled elbow yourself."
     },
     {
       "type": "text",
       "id": "b-ech-why",
-      "content": "Much of a young child's elbow is cartilage, so the film shows only part of the injury. Three habits save you: know the order of the ossification centres, draw two lines, and look for fluid. Ask for a true front and a true side view. If the child will not straighten the elbow, take the front view of the humerus and of the forearm apart. Film the other elbow only when doubt remains."
+      "content": [
+        {
+          "text": "Much of a young child's elbow is cartilage, which does not show, so the film gives only part of the injury. Three habits save you: know the order of the "
+        },
+        {
+          "text": "ossification centres",
+          "bold": true
+        },
+        {
+          "text": " (the islands of bone that appear in the cartilage), draw two lines, and look for fluid. Ask for a true front view and a true side view with the elbow bent to 90 degrees. If the child will not straighten the elbow, take the front view of the humerus and of the forearm apart. Film the other elbow only when doubt remains."
+        }
+      ]
     },
     {
       "type": "table",
@@ -86,9 +102,9 @@
         {
           "id": "r-c",
           "cells": [
-            "Capitellum",
+            "Capitellum (outer, facing the radius)",
             "1 year or before",
-            "Both alignment lines aim at it"
+            "Both alignment lines aim at it, so find it first"
           ]
         },
         {
@@ -104,13 +120,13 @@
           "cells": [
             "Internal (medial) epicondyle",
             "5 to 7 years",
-            "Can be pulled off and trapped in the joint"
+            "It can be pulled off and trapped in the joint"
           ]
         },
         {
           "id": "r-t",
           "cells": [
-            "Trochlea",
+            "Trochlea (inner, facing the ulna)",
             "7 to 9 years",
             "If you see a \"trochlea\" with no medial epicondyle, it is the epicondyle in the joint"
           ]
@@ -172,36 +188,123 @@
           "id": "r-ahl",
           "cells": [
             "Anterior humeral line",
-            "Side view: down the front of the humerus",
-            "Crosses the middle third of the capitellum",
-            "Supracondylar fracture tilted back. In a child under about 4 it may cross the front third"
+            "On the side view, draw a line down the front of the humerus and carry it on",
+            "It crosses the middle third of the capitellum",
+            "The lower end has tilted back: a supracondylar fracture. In a child under about 4 it may cross the front third"
           ]
         },
         {
           "id": "r-rcl",
           "cells": [
             "Radiocapitellar line",
-            "Along the neck of the radius",
-            "Hits the capitellum in every view",
-            "Radial head is out: Monteggia"
+            "Draw a line up the middle of the neck of the radius",
+            "It hits the capitellum in every view",
+            "The radial head is out of joint. Look for a broken or bent ulna: a Monteggia injury"
           ]
         },
         {
           "id": "r-bau",
           "cells": [
             "Baumann angle",
-            "Front view: shaft line and the growth plate of the lateral condyle",
-            "About 75 degrees; compare the other side",
-            "A larger angle means varus"
+            "On the front view, measure the angle between the shaft and the growth plate of the lateral condyle",
+            "It is about 75 degrees; compare the other side",
+            "A larger angle means varus: the forearm will tilt inwards"
           ]
         },
         {
           "id": "r-fat",
           "cells": [
             "Fat pads",
-            "Side view, elbow bent",
+            "On the side view, look for dark triangles in front of and behind the lower humerus",
             "A thin front pad may show; the back pad must not",
-            "A back pad means blood in the joint: treat as a fracture and film again"
+            "A back pad means blood in the joint. Treat it as a fracture and film again"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ech-lineimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "e8c7d9d8dc0d9063aec982f1ba9747eafdb94e2da897558cf48aadd07e14165c",
+        "width": 786,
+        "height": 631
+      },
+      "alt": "Two copies of a side-view X-ray of a child's bent elbow. In (a) line a runs down the front of the humerus and through the round capitellum, and line p runs down the back. Lines b and q slope away from the bone along dark fat pads in front and behind. In (b) short bars mark how far each pad stands off the bone.",
+      "caption": "In (a), line a is the anterior humeral line, and it crosses the capitellum. The dark triangles beside lines b and q are the front and back fat pads, lifted off the bone by fluid. No fracture is visible, but a back pad after a fall is treated as one.",
+      "source": {
+        "origin": "open-licence",
+        "title": "X-ray: anterior humeral line and raised fat pads in a child's elbow (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9319871/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Children (Basel) 2022;9(7):950, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "list",
+      "id": "b-ech-order",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-o1",
+          "text": [
+            {
+              "text": "Look for fat pads.",
+              "bold": true
+            },
+            {
+              "text": " They tell you that something is broken."
+            }
+          ]
+        },
+        {
+          "id": "i-o2",
+          "text": [
+            {
+              "text": "Draw the two lines",
+              "bold": true
+            },
+            {
+              "text": " on the side view, and the radiocapitellar line again on the front view."
+            }
+          ]
+        },
+        {
+          "id": "i-o3",
+          "text": [
+            {
+              "text": "Count the centres",
+              "bold": true
+            },
+            {
+              "text": " in order, and ask if each one is in its place."
+            }
+          ]
+        },
+        {
+          "id": "i-o4",
+          "text": [
+            {
+              "text": "Trace the edges",
+              "bold": true
+            },
+            {
+              "text": " of the lower humerus, the radial neck and the olecranon. A step or a thin flake counts."
+            }
+          ]
+        },
+        {
+          "id": "i-o5",
+          "text": [
+            {
+              "text": "Look at the wrist and forearm.",
+              "bold": true
+            },
+            {
+              "text": " A second fracture there changes the risk."
+            }
           ]
         }
       ]
@@ -216,21 +319,21 @@
       "id": "h-ech-supra",
       "level": 1,
       "text": "Supracondylar fracture",
-      "minutes": 11
+      "minutes": 16
     },
     {
       "type": "text",
       "id": "b-ech-supra",
       "content": [
         {
-          "text": "This is the commonest elbow fracture of childhood, at about 5 to 8 years, after a fall on the hand with the elbow straight. The thin bone between the fossae snaps. About 98% are "
+          "text": "This is the elbow fracture that can cost a hand. It is also the commonest, at about 5 to 8 years, after a fall on the hand with the elbow straight. The olecranon is driven into its fossa and snaps the thin bone there. About 98% are "
         },
         {
           "text": "extension",
           "bold": true
         },
         {
-          "text": " type: the lower piece goes back. If it also goes inwards, which is usual, the spike threatens the "
+          "text": " type: the lower piece goes back, and the sharp end of the shaft points forwards at the vessels and nerves. If the lower piece also goes inwards, which is usual, the spike threatens the "
         },
         {
           "text": "radial",
@@ -261,7 +364,7 @@
       "rowHeaders": true,
       "columns": [
         "Gartland, as modified",
-        "Film",
+        "What the film shows",
         "Treatment"
       ],
       "rows": [
@@ -270,23 +373,23 @@
           "cells": [
             "I",
             "Undisplaced; perhaps only a back fat pad",
-            "Above-elbow cast for 3 weeks. Film at 1 week"
+            "Above-elbow cast for 3 weeks, with a film at 1 week"
           ]
         },
         {
           "id": "r-twoa",
           "cells": [
             "IIA",
-            "Tilted back on a whole back cortex; no rotation",
-            "Reduce; cast if it holds without sharp bending, otherwise wires"
+            "Tilted back on a whole back cortex, with no rotation",
+            "Reduce it. Use a cast if it holds without sharp bending, otherwise wires"
           ]
         },
         {
           "id": "r-twob",
           "cells": [
             "IIB",
-            "As IIA, with rotation or side tilt",
-            "Closed reduction and wires"
+            "As IIA, but with rotation or side tilt",
+            "Closed reduction and wires, because a cast cannot hold rotation"
           ]
         },
         {
@@ -294,18 +397,38 @@
           "cells": [
             "III",
             "No cortex in contact",
-            "Closed reduction and wires"
+            "Closed reduction and wires, with the hand watched throughout"
           ]
         },
         {
           "id": "r-four",
           "cells": [
             "IV",
-            "Loose in both directions; found under anaesthesia",
+            "Loose in both directions, usually found under anaesthesia",
             "Wires, with great care: it falls forwards when you bend the elbow"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-ech-g3img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "27a04ec4f26321aba0cc159584b6bd9a5385f6582837359f3e2250b82f94cf5b",
+        "width": 750,
+        "height": 762
+      },
+      "alt": "Side-view X-ray of a young child's elbow. The jagged lower end of the humeral shaft points forwards and down. The lower piece, marked by a white arrow, lies entirely behind the shaft with the round capitellum below it.",
+      "caption": "Gartland III supracondylar fracture in a child of 6. The lower piece (arrow) lies wholly behind the shaft and no cortex touches. The spike of the shaft points forwards, where the brachial artery and median nerve run. This child had a radial nerve palsy.",
+      "source": {
+        "origin": "open-licence",
+        "title": "X-ray: Gartland III supracondylar fracture of the humerus in a child (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11605484/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2024;16(10):e72677, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "list",
@@ -320,17 +443,17 @@
               "bold": true
             },
             {
-              "text": " colour, warmth, refill, radial pulse. Look for a wound, a tight bruise in front, and a skin pucker, which means that the bone has gone through brachialis."
+              "text": " note colour, warmth, refill and radial pulse, and compare with the other hand. Look for a wound, a tight bruise in front, and a skin pucker, which means that the bone has gone through the brachialis muscle."
             }
           ]
         },
         {
           "id": "i-median",
-          "text": "Median and its anterior interosseous branch: make a round O. This is the nerve most often hurt."
+          "text": "Median nerve and its anterior interosseous branch: make a round O with thumb and index finger. This is the nerve most often hurt."
         },
         {
           "id": "i-radial",
-          "text": "Radial: thumb up. Ulnar: cross the fingers or spread them."
+          "text": "Radial: thumb up. Ulnar: cross the fingers or spread them. A small child will do it as a game: rock (median), paper with the wrist up (radial), scissors (ulnar), OK (anterior interosseous)."
         },
         {
           "id": "i-film",
@@ -338,24 +461,110 @@
         },
         {
           "id": "i-splint",
-          "text": "Splint at 30 to 40 degrees of bend, not 90. Test again after the splint and just before theatre."
+          "text": "Splint at 30 to 40 degrees of bend, not 90, because sharp bending squeezes the artery over the swelling. Test again after the splint and just before theatre."
         },
         {
           "id": "i-time",
-          "text": "BOAST: operate on the day of injury. Night surgery is only for a missing pulse, a poorly perfused hand, an open wound or skin about to give way."
+          "text": "BOAST (the British Orthopaedic Association standard): operate on the day of injury. Night surgery is only for a missing pulse, a poorly perfused hand, an open wound or skin about to give way."
         }
       ]
     },
     {
-      "type": "text",
-      "id": "b-ech-reduce",
-      "content": [
+      "type": "list",
+      "id": "b-ech-slab",
+      "style": "number",
+      "items": [
         {
-          "text": "Reduction.",
-          "bold": true
+          "id": "i-s1",
+          "text": "Give pain relief first. Ask a helper to hold the hand and keep a gentle pull, with the elbow almost straight."
         },
         {
-          "text": " Pull steadily with the elbow slightly bent, against a pull on the upper arm. Milk the muscle off the spike if the skin is puckered. Correct sideways shift and rotation first. Then bend the elbow while your thumb pushes the olecranon forwards. Turn the palm down if the piece had gone inwards, up if it had gone outwards. Accept it when the anterior humeral line meets the capitellum, the Baumann angle matches the other side and both columns are in line. If it will not reduce, open it: through the front if nerve or artery may be caught."
+          "id": "i-s2",
+          "text": "Wrap soft padding from the upper arm to the hand. Never wrap a tight bandage or a full cast around a fresh swollen elbow."
+        },
+        {
+          "id": "i-s3",
+          "text": "Lay a plaster slab along the back of the arm with the elbow bent 30 to 40 degrees, and hold it with a loose bandage. Leave the fingers and the pulse in view."
+        },
+        {
+          "id": "i-s4",
+          "text": "Raise the arm. Check colour, refill, pulse and nerves again, and write the time. If the hand is worse, straighten the elbow and open the bandage at once."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ech-nerve",
+      "questionId": "q-ech-nerve"
+    },
+    {
+      "type": "list",
+      "id": "b-ech-reduce",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-r1",
+          "text": [
+            {
+              "text": "Pull.",
+              "bold": true
+            },
+            {
+              "text": " Under anaesthesia, with the image intensifier ready, pull steadily on the forearm with the elbow slightly bent, against a pull on the upper arm. Give it 5 to 10 minutes. Milk the muscle off the spike if the skin is puckered."
+            }
+          ]
+        },
+        {
+          "id": "i-r2",
+          "text": [
+            {
+              "text": "Front view first.",
+              "bold": true
+            },
+            {
+              "text": " Correct sideways shift and rotation."
+            }
+          ]
+        },
+        {
+          "id": "i-r3",
+          "text": [
+            {
+              "text": "Then bend.",
+              "bold": true
+            },
+            {
+              "text": " Bend the elbow while your thumb pushes the olecranon forwards. Turn the palm down if the piece had gone inwards, up if it had gone outwards. This tightens the periosteal hinge. Keep the elbow bent like this until the wires are in."
+            }
+          ]
+        },
+        {
+          "id": "i-r4",
+          "text": [
+            {
+              "text": "Accept it",
+              "bold": true
+            },
+            {
+              "text": " when the anterior humeral line meets the capitellum, the Baumann angle matches the other side, and both columns (the inner and outer pillars of bone) are in line."
+            }
+          ]
+        },
+        {
+          "id": "i-r5",
+          "text": [
+            {
+              "text": "Stop",
+              "bold": true
+            },
+            {
+              "text": " if it will not reduce, or feels as if something soft lies in the gap. Do not pull again and again. Open it: through the front if nerve or artery may be caught."
+            }
+          ]
         }
       ],
       "segments": [
@@ -372,20 +581,20 @@
           "id": "i-num",
           "text": [
             {
-              "text": "At least "
+              "text": "Use at least "
             },
             {
               "text": "two wires",
               "bold": true
             },
             {
-              "text": " that grip the far cortex above the fracture; 2 mm wires where the size of the child allows."
+              "text": " that grip the far cortex above the fracture. Take 2 mm wires where the size of the child allows, and 1.6 mm in the younger child."
             }
           ]
         },
         {
           "id": "i-lat",
-          "text": "From the outer side: spread them at the fracture, one in each column. Add a third if it still moves on screening."
+          "text": "From the outer side: start at the lateral condyle and aim up and inwards across the fracture. Spread the wires at the fracture, one in each column. Wires that are close together let the piece turn. Add a third if it still moves on screening. Do not pass one wire more than twice: each pass weakens the bone and hurts the plate."
         },
         {
           "id": "i-cross",
@@ -397,11 +606,11 @@
         },
         {
           "id": "i-after",
-          "text": "Cast or slab at well under 90 degrees of bend. Out with the wires at 3 to 4 weeks. No forced stretching; movement returns over months."
+          "text": "Use a cast or slab at well under 90 degrees of bend. Take the wires out at 3 to 4 weeks. Do no forced stretching; movement returns over months."
         },
         {
           "id": "i-abx",
-          "text": "Cefazolin 30 mg/kg, maximum 2 g, before the cut."
+          "text": "Give cefazolin 30 mg/kg, maximum 2 g, before the cut."
         }
       ],
       "segments": [
@@ -410,9 +619,17 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-ech-nerve",
-      "questionId": "q-ech-nerve"
+      "type": "text",
+      "id": "b-ech-pulsewhy",
+      "content": [
+        {
+          "text": "Why a hand can be pink with no pulse.",
+          "bold": true
+        },
+        {
+          "text": " The brachial artery may be kinked, in spasm or torn, while small vessels around the elbow still feed the hand. So the colour, warmth and refill of the hand decide what you do. The pulse alone does not."
+        }
+      ]
     },
     {
       "type": "algorithm",
@@ -492,7 +709,7 @@
           "bold": true
         },
         {
-          "text": " carries a higher chance of a trapped artery and hides the pain of compartment syndrome. Have a low threshold to explore, even if the hand is pink."
+          "text": " carries a higher chance of a trapped artery and hides the pain of compartment syndrome. Have a low threshold to explore, even if the hand is pink. Practice differs: some surgeons explore every hand that stays without a pulse after reduction, above all where nobody can watch it closely, so call your senior."
         }
       ]
     },
@@ -505,7 +722,14 @@
           "bold": true
         },
         {
-          "text": " agitation, anxiety and a growing need for analgesia. Open every layer down to skin and let the elbow straighten. If pain on moving the fingers does not settle, open the forearm. Missed, it ends as a Volkmann contracture."
+          "text": " agitation, anxiety and a growing need for analgesia. The swollen forearm muscles are choking inside their sheath. Stretch the fingers gently: great pain is a warning. Open every layer down to skin and let the elbow straighten. If the pain does not settle, open the forearm. Missed, it ends as a "
+        },
+        {
+          "text": "Volkmann contracture",
+          "bold": true
+        },
+        {
+          "text": ": dead flexor muscles that shorten and claw the hand."
         }
       ]
     },
@@ -523,32 +747,32 @@
           "id": "r-varus",
           "cells": [
             "Cubitus varus (gunstock)",
-            "Poor reduction, not growth arrest. Looks bad, works fairly well",
-            "Prevent it. Osteotomy once movement is back"
+            "The forearm tilts inwards. The cause is a poor reduction, not growth arrest. It looks bad and works fairly well",
+            "Prevent it with an exact reduction. Offer an osteotomy once movement is back"
           ]
         },
         {
           "id": "r-nerve",
           "cells": [
             "Nerve palsy",
-            "Most are bruises",
-            "Watch; refer if nothing returns by about 3 months"
+            "The nerve is usually only bruised",
+            "Watch it, and refer if nothing returns by about 3 months"
           ]
         },
         {
           "id": "r-stiff",
           "cells": [
             "Stiffness",
-            "Usual for some months",
-            "Play. No massage, no carrying of weights"
+            "Usual for some months after the cast",
+            "Let the child play. No massage, and no carrying of weights"
           ]
         },
         {
           "id": "r-pin",
           "cells": [
             "Pin site infection",
-            "Red, weeping wire",
-            "Take the wire out if healed; antibiotics"
+            "The skin is red and the wire weeps",
+            "Take the wire out if the bone has healed, and give antibiotics"
           ]
         }
       ]
@@ -563,7 +787,7 @@
       "id": "h-ech-cond",
       "level": 1,
       "text": "Condyles and epicondyles",
-      "minutes": 10
+      "minutes": 11
     },
     {
       "type": "text",
@@ -574,14 +798,14 @@
           "bold": true
         },
         {
-          "text": " Next most common, at about 6 years. The extensors pull off a piece that is mostly cartilage, so a thin flake of metaphysis on film may be a large break into the joint. Take an "
+          "text": " This is the fracture that looks small and does badly when missed. It is next most common, at about 6 years. The extensor muscles pull off a piece that is mostly cartilage, so a thin flake of metaphysis on film may be a large break into the joint. Swelling sits on the outer side. Take an "
         },
         {
           "text": "internal oblique view",
           "bold": true
         },
         {
-          "text": ": it shows the gap best. Milch I runs out beside the trochlea; Milch II, more common, enters the trochlea and lets the elbow slide sideways. Displacement and a whole joint surface matter more than Milch."
+          "text": " (arm turned inwards): it shows the gap best. The Milch types describe the line: I runs out beside the trochlea; II enters the trochlea and lets the elbow slide sideways. Displacement and a whole joint surface matter more than Milch."
         }
       ]
     },
@@ -595,7 +819,7 @@
         "height": 1232
       },
       "alt": "Eight X-rays of a child's left elbow, labelled A to H. A and B show a thin flake of bone pulled away from the outer lower humerus beside the round capitellum. C to H show the piece back in place after surgery, then healing at 6 weeks and 3 months.",
-      "caption": "Displaced lateral condyle fracture in a boy of 5. In A, find the flake of metaphysis beside the capitellum: the unseen cartilage makes the real piece much larger. C and D follow fixation; E to H show healing at 6 weeks and 3 months.",
+      "caption": "Displaced lateral condyle fracture in a boy of 5. In A, find the flake beside the capitellum: with its unseen cartilage the real piece is much larger. C and D follow fixation; E to H show healing.",
       "source": {
         "origin": "open-licence",
         "title": "X-rays: lateral condyle fracture of the humerus in a child, before and after fixation (Figure 1)",
@@ -627,7 +851,7 @@
           "id": "r-mid",
           "cells": [
             "More than 2 mm, cartilage hinge whole",
-            "Closed reduction and wires, proved by an arthrogram",
+            "Closed reduction and wires, proved by an arthrogram (dye in the joint shows the cartilage)",
             "The hinge guides the piece home"
           ]
         },
@@ -644,10 +868,11 @@
           "cells": [
             "Seen after weeks",
             "Refer. Late fixation can still work, with more stiffness and bone death as the weeks pass",
-            "Compare with the risk of non-union"
+            "Left alone, it risks non-union, a crooked elbow and a late ulnar palsy"
           ]
         }
-      ]
+      ],
+      "caption": "The Weiss grades follow the same steps: 1, under 2 mm; 2, from 2 to 4 mm with the joint cartilage whole; 3, over 4 mm with it broken."
     },
     {
       "type": "trap",
@@ -664,14 +889,14 @@
           "bold": true
         },
         {
-          "text": " Tell parents to expect a bump on the outer side. A non-union drifts into "
+          "text": " Tell parents to expect a bump on the outer side. Leave wires for about 4 to 6 weeks: this fracture heals more slowly than a supracondylar one. A non-union drifts into "
         },
         {
           "text": "valgus",
           "bold": true
         },
         {
-          "text": ", and years later the ulnar nerve fails (tardy ulnar palsy). A dent in the middle of the trochlea is the fishtail deformity. Leave wires for about 4 to 6 weeks: this fracture heals more slowly than a supracondylar one."
+          "text": " (forearm tilted outwards), and years later the stretched ulnar nerve fails (tardy ulnar palsy). A dent in the middle of the trochlea is the fishtail deformity, from lost blood supply."
         }
       ],
       "segments": [
@@ -693,7 +918,7 @@
           "bold": true
         },
         {
-          "text": " Age 9 to 14, a fall or a hard throw, and in up to half an elbow dislocation. The SCIENCE trial (Lancet 2026) compared surgery with a cast in 334 children aged 7 to 15 with displaced fractures. Arm function at a year was no better with surgery by an amount that matters, and 24 children in the surgery group went back to theatre, planned or for a complication, against 3 in the cast group. So "
+          "text": " This is the bump on the inner side where the flexor muscles and the inner ligament start. It is pulled off at 9 to 14 years by a fall or a hard throw, and in up to half with an elbow dislocation. The SCIENCE trial (Lancet 2026) compared surgery with a cast in 334 children aged 7 to 15 with displaced fractures. Arm function at a year was no better with surgery by an amount that matters, and 24 children in the surgery group went back to theatre, planned or for a complication, against 3 in the cast group. So "
         },
         {
           "text": "a cast for up to 4 weeks and early movement is now the default",
@@ -711,39 +936,39 @@
       "columns": [
         "Fracture",
         "Clue",
-        "Do"
+        "What to do"
       ],
       "rows": [
         {
           "id": "r-mc",
           "cells": [
             "Medial condyle",
-            "Child of 8 to 12; swelling on the inner side; may look like an epicondyle if the trochlea has not ossified. A back fat pad tells you the joint is broken",
-            "Treat as the lateral condyle: over 2 mm, fix"
+            "A child of 8 to 12 with swelling on the inner side. It may look like an epicondyle if the trochlea has not ossified. A back fat pad tells you that the joint is broken",
+            "Treat it like the lateral condyle: fix it if it is over 2 mm out"
           ]
         },
         {
           "id": "r-trans",
           "cells": [
             "Whole lower growth plate off (transphyseal)",
-            "Under 3 years. Radius and ulna shift together, usually inwards, but the radius still points to the capitellum",
-            "Looks like a dislocation, which is rare at this age. Ask about birth injury and abuse. Reduce gently, with wires"
+            "Under 3 years. Radius and ulna shift together, usually inwards, but the radius still points to the capitellum. It looks like a dislocation, which is rare at this age",
+            "Ask about birth injury and abuse. Reduce it gently and hold it with wires"
           ]
         },
         {
           "id": "r-tee",
           "cells": [
             "T-condylar",
-            "Adolescent; a split runs into the joint",
-            "CT, then fix as in an adult"
+            "An adolescent; a split runs down into the joint",
+            "Get a CT, then fix it as in an adult"
           ]
         },
         {
           "id": "r-lepi",
           "cells": [
             "Lateral epicondyle",
-            "Small flake, 11 years and over",
-            "Rest for 3 weeks; exclude a dislocation"
+            "A small flake at 11 years and over",
+            "Rest it for 3 weeks, and make sure the elbow was not dislocated"
           ]
         }
       ]
@@ -758,7 +983,7 @@
       "id": "h-ech-rad",
       "level": 1,
       "text": "Radial neck, pulled elbow, olecranon",
-      "minutes": 7
+      "minutes": 9
     },
     {
       "type": "text",
@@ -769,7 +994,7 @@
           "bold": true
         },
         {
-          "text": " In a child the neck breaks, not the head, after a fall on the hand that pushes the elbow into valgus, or during a dislocation. The child may point to the wrist. Tilt matters less than lost rotation. Look for a second injury: medial epicondyle, olecranon or a dislocation."
+          "text": " Here the danger is lost turning of the forearm. In a child the neck breaks, not the head, after a fall on the hand that pushes the elbow into valgus, or during a dislocation. The child may point to the wrist. Press over the radial head and turn the forearm gently: pain there gives it away. Look for a second injury: medial epicondyle, olecranon or a dislocation."
         }
       ]
     },
@@ -806,11 +1031,32 @@
         {
           "id": "r-open",
           "cells": [
-            "Will not reduce",
-            "Open last: more stiffness, bone death and fusion between radius and ulna"
+            "Will not reduce by any of these",
+            "Open it last: more stiffness, bone death and fusion between radius and ulna"
           ]
         }
-      ]
+      ],
+      "caption": "Judet's grades use the same steps: II, under 30 degrees; III, 30 to 60 degrees; IV, over 60 degrees or fully off."
+    },
+    {
+      "type": "image",
+      "id": "b-ech-neckimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "b40dd881379d17adc851931443d1630d8bde1729b60e3bf7c5051ab820d6e639",
+        "width": 744,
+        "height": 291
+      },
+      "alt": "Four X-rays of a child's left elbow, labelled A to D. In A and B the small radial head is tipped right over beside the top of the radius. In C and D it sits back on the neck, held by a thin metal nail that runs up inside the radius.",
+      "caption": "Radial neck fracture in a child of 9, before (A, B) and after (C, D) the Metaizeau technique. The head had tipped off the neck. A nail passed up from the wrist has carried it home without opening the joint.",
+      "source": {
+        "origin": "open-licence",
+        "title": "X-rays: radial neck fracture in a child before and after an elastic nail (Metaizeau) (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232163/",
+        "licence": "cc-by-4.0",
+        "credit": "X-rays: BMC Musculoskelet Disord 2025;26:624, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "list",
@@ -819,7 +1065,7 @@
       "items": [
         {
           "id": "i-in",
-          "text": "Elastic nail in through the outer side of the lower radius, above the growth plate. Spare the superficial radial nerve."
+          "text": "Put the elastic nail in through the outer side of the lower radius, above the growth plate. Spare the superficial radial nerve."
         },
         {
           "id": "i-up",
@@ -836,7 +1082,7 @@
               "bold": true
             },
             {
-              "text": ": the head rides back over the neck."
+              "text": " by 180 degrees: the head rides back over the neck."
             }
           ]
         },
@@ -856,6 +1102,31 @@
     },
     {
       "type": "text",
+      "id": "b-ech-olec",
+      "content": [
+        {
+          "text": "Olecranon.",
+          "bold": true
+        },
+        {
+          "text": " A break here often comes with a second injury such as the radial neck, so look there. Undisplaced: cast for 3 weeks with a film each week. A step in the joint or a clear gap: wires with a tension band (a loop that turns the pull of triceps into squeeze), using a strong suture in a small child. An olecranon that pulls off after a small fall, or first one side and then the other, suggests "
+        },
+        {
+          "text": "osteogenesis imperfecta",
+          "bold": true
+        },
+        {
+          "text": " (brittle bone disease)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ech-neck",
+      "questionId": "q-ech-neck"
+    },
+    {
+      "type": "text",
       "id": "b-ech-pull",
       "content": [
         {
@@ -870,43 +1141,45 @@
           "bold": true
         },
         {
-          "text": "; this works at the first try more often than turning it up and bending, and hurts less. The child reaches for a toy within minutes. No sling. If it fails twice, or there is swelling, a fall or no clear story, take a film. Tell parents to lift by the chest."
+          "text": "; this works at the first try more often than turning it up and bending, and hurts less. No sling. Tell parents to lift by the chest."
         }
       ]
     },
     {
-      "type": "text",
-      "id": "b-ech-olec",
-      "content": [
+      "type": "list",
+      "id": "b-ech-pullhow",
+      "style": "number",
+      "items": [
         {
-          "text": "Olecranon.",
-          "bold": true
+          "id": "i-p1",
+          "text": "Sit the child on the parent's lap, facing you. Feel the collar bone and the wrist first: neither should hurt."
         },
         {
-          "text": " Often comes with a second injury such as the radial neck, so look there. Undisplaced: cast for 3 weeks with a film each week. A step in the joint or a clear gap: wires with a tension band, using a strong suture in a small child. An olecranon that pulls off after a small fall, or first one side and then the other, suggests "
+          "id": "i-p2",
+          "text": "Hold the elbow in one hand, with your thumb over the radial head. Grip the lower forearm with the other."
         },
         {
-          "text": "osteogenesis imperfecta",
-          "bold": true
+          "id": "i-p3",
+          "text": "Turn the palm down firmly, as far as it goes. You often feel a click under the thumb."
         },
         {
-          "text": "."
+          "id": "i-p4",
+          "text": "It worked if the child reaches for a toy within minutes. Leave the room and look again."
+        },
+        {
+          "id": "i-p5",
+          "text": "If not, try once more, or turn the palm up and bend the elbow. If it fails twice, or there is swelling, a fall or no clear story, stop and take a film."
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-ech-neck",
-      "questionId": "q-ech-neck"
     },
     {
       "type": "india",
       "id": "b-ech-india",
-      "content": "The ICMR workflow (2020) lets a hospital without a paediatric surgeon act safely: splint the arm as it lies, treat the pain, and send on at once any open fracture or any doubt about pulse or nerve. For type III with a nerve or vessel deficit it advises open reduction. BOAST reduces closed first and opens only if the hand stays white. The aim is the same: do not leave a white hand. Late lateral condyles are common. In a series from Varanasi, fixation at 3 to 4 weeks did well in all five children; at 9 to 12 weeks only one of seven did.",
       "sources": [
         "ICMR Standard Treatment Workflow: supracondylar fracture of the humerus in children (2020)",
         "Saraf and Khare, Indian J Orthop 2011 (Varanasi)"
-      ]
+      ],
+      "content": "The ICMR workflow (2020) lets a hospital without a paediatric surgeon act safely: splint the arm as it lies, treat the pain, and send on at once any open fracture or any doubt about pulse or nerve. For type III with a nerve or vessel deficit it advises open reduction. BOAST reduces closed first and opens only if the hand stays white. Late lateral condyles are common. In a series from Varanasi, fixation at 3 to 4 weeks did well in all five children; at 9 to 12 weeks only one of seven did."
     },
     {
       "type": "question",

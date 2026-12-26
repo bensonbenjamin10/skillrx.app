@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 24
+        "minutes": 36
       },
       {
         "segment": "practice",
-        "minutes": 16
+        "minutes": 25
       },
       {
         "segment": "pg",
-        "minutes": 22
+        "minutes": 32
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 24
       }
     ],
     "aliases": [
@@ -48,12 +48,13 @@
       "NICE NG38: Fractures (non-complex)",
       "BSSH: Standards for acute scaphoid fractures",
       "SWIFFT (Lancet 2020)",
-      "Interdisciplinary consensus on imaging of scaphoid fractures (2026)"
+      "Interdisciplinary consensus on imaging of scaphoid fractures (2026)",
+      "Imaging Diagnosis and Management of Carpal Trauma and Instability (2023)"
     ]
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:51:57+05:30",
+    "draftedAt": "2026-12-26T16:36:14+05:30",
     "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
@@ -66,21 +67,26 @@
       "id": "h-sc-find",
       "level": 1,
       "text": "The scaphoid: do not miss it",
-      "minutes": 5
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-sc-intro",
+      "content": "A young man falls on his hand, the X-ray looks normal, and he goes home with a crepe bandage. A year later his scaphoid has not joined. Missing that break is a common and avoidable mistake; missing a dislocated lunate is worse. After reading this note you should be able to examine a sore wrist, ask for the right films, trace the carpal bones on a side view, and act on what you find."
     },
     {
       "type": "text",
       "id": "b-sc-blood",
       "content": [
         {
-          "text": "The scaphoid bridges the two rows of the carpus, so it breaks when the wrist is bent far back. About 80% of it is covered with cartilage. Blood enters along the back near the "
+          "text": "The carpus is eight small bones in two rows. The scaphoid, on the thumb side, bridges both rows, so it breaks when the wrist is bent far back. About 80% of it is covered with cartilage, which leaves little room for blood vessels. Blood enters along the back near the "
         },
         {
           "text": "far end",
           "bold": true
         },
         {
-          "text": " and runs backwards. A break through the waist or the proximal pole can therefore cut off the near part. About 70% of breaks are at the waist, 20% in the proximal third and 10% in the distal third. The nearer the break to the radius, the slower it heals."
+          "text": " and runs backwards. A break through the waist or the proximal pole (the end next to the radius) can therefore cut off the near part, and that bone may die. About 70% of breaks are at the waist, 20% in the proximal third and 10% in the distal third. The nearer the break to the radius, the slower it heals."
         }
       ]
     },
@@ -89,28 +95,71 @@
       "id": "b-sc-signs",
       "content": [
         {
-          "text": "The typical patient is a man between 15 and 40 who fell on the hand and calls it a sprain. Test three things: press the "
+          "text": "The typical patient is a man between 15 and 40 who fell on the hand and calls it a sprain. Test the "
         },
         {
           "text": "snuffbox",
           "bold": true
         },
         {
-          "text": " with the wrist tilted to the little finger, press the "
+          "text": ", the "
         },
         {
           "text": "tubercle",
           "bold": true
         },
         {
-          "text": " at the front, and "
+          "text": " and a "
         },
         {
           "text": "push along the thumb",
           "bold": true
         },
         {
-          "text": ". Each is sensitive but not specific. All three together, or pain when he pinches and turns the hand down, make a fracture much more likely. Swelling may be slight."
+          "text": ", and compare the other wrist. Each sign is sensitive but not specific: nearly every broken scaphoid is tender, but so are many wrists without a fracture. All three together, or pain when he pinches and turns the hand down, make a fracture much more likely. Swelling may be slight."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sc-exam",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-snuff",
+          "text": [
+            {
+              "text": "Snuffbox:",
+              "bold": true
+            },
+            {
+              "text": " lift the thumb to see the hollow between its two tendons, just beyond the radius. Tilt the wrist to the little finger, which slides the scaphoid out from under the styloid, and press with one fingertip."
+            }
+          ]
+        },
+        {
+          "id": "i-tub",
+          "text": [
+            {
+              "text": "Tubercle:",
+              "bold": true
+            },
+            {
+              "text": " bend the wrist back a little and press the bony bump at the front, at the base of the thumb muscles, on the wrist crease."
+            }
+          ]
+        },
+        {
+          "id": "i-axial",
+          "text": [
+            {
+              "text": "Push along the thumb:",
+              "bold": true
+            },
+            {
+              "text": " hold the thumb straight and push it gently towards the wrist. This squeezes the scaphoid end to end."
+            }
+          ]
         }
       ]
     },
@@ -120,46 +169,66 @@
       "rowHeaders": true,
       "columns": [
         "Image",
-        "What it adds"
+        "How it is done, and what it adds"
       ],
       "rows": [
         {
           "id": "r-pa",
           "cells": [
-            "Front view, true side view",
-            "Carpal arcs; lunate and capitate in line"
+            "Front view and true side view",
+            "The front view shows the three carpal arcs. The side view shows whether the lunate and capitate are in line"
           ]
         },
         {
           "id": "r-ud",
           "cells": [
             "Front view with the wrist tilted to the ulna",
-            "Stretches the scaphoid to full length: the best single view"
+            "The tilt stretches the scaphoid out to its full length: the best single view of the waist"
           ]
         },
         {
           "id": "r-obl",
           "cells": [
             "Two oblique views",
-            "Tubercle and proximal pole"
+            "The hand is rolled a little each way, which brings the tubercle and the proximal pole clear of the other bones"
           ]
         },
         {
           "id": "r-mri",
           "cells": [
-            "MRI",
-            "Finds the hidden break; also ligaments and bone death"
+            "MRI (magnetic resonance imaging)",
+            "Finds the break that films hide, by the water in the bruised bone. It also shows torn ligaments and dead bone"
           ]
         },
         {
           "id": "r-ct",
           "cells": [
-            "CT along the scaphoid",
-            "Displacement, humpback, union. The film cannot settle any of these"
+            "CT along the length of the scaphoid",
+            "Measures displacement and humpback (the bone folded forwards), and proves union. The film cannot settle any of these"
           ]
         }
       ],
-      "caption": "Ask for a scaphoid series. A wrist series is not enough."
+      "caption": "Write \"scaphoid series\" on the form. A wrist series is not enough."
+    },
+    {
+      "type": "image",
+      "id": "b-sc-occult",
+      "kind": "scan",
+      "asset": {
+        "sha256": "93b09678bb8f44f51a65841f2f58ff7aa96c23392f7944b043e92ceb9623e87d",
+        "width": 1500,
+        "height": 566
+      },
+      "alt": "Three images from three patients. a: front X-ray of a wrist tilted to the ulnar side, with a scaphoid that looks whole. b: CT along the scaphoid with an arrow at a thin crack entering from the back of its middle. c: MRI of a wrist in which the scaphoid is bright throughout, with an arrow at a dark line across it.",
+      "caption": "Three breaks that plain films did not show. a: the scaphoid view looks normal, yet this patient had a non-union a year later. b: CT shows a crack part of the way through the waist. c: MRI shows the dark fracture line in a scaphoid bright with bruising. A clean film does not clear a tender scaphoid.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Radiograph, CT and MRI: scaphoid fractures hidden on plain films in three patients (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13710594/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Eur Radiol 2026;36(10):7584-98, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "algorithm",
@@ -218,7 +287,7 @@
       "type": "trap",
       "id": "b-sc-normal",
       "title": "Where people go wrong: a normal film and a crepe bandage",
-      "content": "The first films miss a fair share of scaphoid breaks. NICE advises thinking of MRI as the first test after examination, because it saves weeks of needless plaster as well as missed breaks. The 2026 imaging consensus says that repeating plain films alone is no longer enough. If you have only films, treat the tender wrist as broken until you have looked again, and write down the date he must return."
+      "content": "The first films miss a fair share of scaphoid breaks. NICE, the British guideline body, advises thinking of MRI as the first test after examination, because it saves weeks of needless plaster as well as missed breaks. The 2026 imaging consensus says that repeating plain films alone is no longer enough. If you have only films, treat the tender wrist as broken until you have looked again, and write down the date he must return."
     },
     {
       "type": "question",
@@ -230,7 +299,37 @@
       "id": "h-sc-treat",
       "level": 1,
       "text": "Treating the fresh break",
-      "minutes": 6
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-sc-plan",
+      "content": [
+        {
+          "text": "Three questions choose the treatment: "
+        },
+        {
+          "text": "where",
+          "bold": true
+        },
+        {
+          "text": " is the break, "
+        },
+        {
+          "text": "how far apart",
+          "bold": true
+        },
+        {
+          "text": " are the ends, and is the bone "
+        },
+        {
+          "text": "folded",
+          "bold": true
+        },
+        {
+          "text": "? The Herbert table puts the answers in order. Most are waist breaks that have hardly moved, and they need a cast."
+        }
+      ]
     },
     {
       "type": "table",
@@ -238,76 +337,76 @@
       "rowHeaders": true,
       "columns": [
         "Herbert type",
-        "Fracture",
+        "What is broken",
         "Usual care"
       ],
       "rows": [
         {
           "id": "r-a1",
           "cells": [
-            "A1",
-            "Tubercle",
-            "Splint or cast 4 to 6 weeks, as pain needs (BSSH)"
+            "A1, stable",
+            "A flake off the tubercle, at the front end",
+            "Splint or cast for 4 to 6 weeks, as pain needs (BSSH, the British hand surgeons)"
           ]
         },
         {
           "id": "r-a2",
           "cells": [
-            "A2",
-            "Crack through the waist, one side only",
-            "Cast; heals well"
+            "A2, stable",
+            "A crack through one side of the waist only",
+            "A cast. It heals well, because the bone is still held together"
           ]
         },
         {
           "id": "r-b1",
           "cells": [
-            "B1",
-            "Oblique, distal third",
-            "Screw if displaced"
+            "B1, unstable",
+            "A slanting break of the distal third",
+            "A cast if it has not moved; a screw if it is displaced"
           ]
         },
         {
           "id": "r-b2",
           "cells": [
-            "B2",
-            "Complete waist break",
+            "B2, unstable",
+            "A break right through the waist",
             "Cast if 2 mm or less apart; screw if more, ideally within 2 weeks"
           ]
         },
         {
           "id": "r-b3",
           "cells": [
-            "B3",
-            "Proximal pole",
-            "Screw early"
+            "B3, unstable",
+            "A break of the proximal pole",
+            "A screw early, because the small piece may have lost its blood supply"
           ]
         },
         {
           "id": "r-b4",
           "cells": [
-            "B4",
-            "With a perilunate dislocation",
-            "Reduce, fix and repair at once"
+            "B4, unstable",
+            "A scaphoid break as part of a perilunate dislocation",
+            "Reduce it at once, then fix the bone and repair the ligaments"
           ]
         },
         {
           "id": "r-c",
           "cells": [
-            "C",
-            "Delayed union",
-            "CT, then screw, often with graft"
+            "C, delayed union",
+            "The break is slow to join, and its edges are widening",
+            "CT, then a screw, often with bone graft"
           ]
         },
         {
           "id": "r-d",
           "cells": [
-            "D",
-            "Non-union: fibrous (D1) or a false joint (D2)",
-            "Graft and screw"
+            "D, non-union",
+            "The gap has filled with fibrous tissue (D1) or become a false joint (D2)",
+            "Clear the gap, then bone graft and a screw"
           ]
         }
       ],
-      "caption": "Herbert and Fisher. A is stable, B is unstable. B2 to B4 are the ones that change your day."
+      "caption": "Herbert and Fisher's types."
     },
     {
       "type": "text",
@@ -318,16 +417,36 @@
           "bold": true
         },
         {
-          "text": " The usual list: a step or gap over 1 mm, an intrascaphoid angle over 35 degrees on the side view ("
+          "text": " The usual list: a step or gap over 1 mm, an intrascaphoid angle (the bend between its two halves) over 35 degrees on the side view ("
         },
         {
           "text": "humpback",
           "bold": true
         },
         {
-          "text": "), the lunate tipped back, crushing, or a break at the proximal pole. The step matters: in SWIFFT, non-union was more than twice as common when the gap was over 1 mm. That trial still included breaks up to 2 mm and found a cast a fair start. So between 1 and 2 mm, tell the patient both facts and watch closely with CT."
+          "text": "), the lunate tipped back, crushing, or a break at the proximal pole. The step matters: in the SWIFFT trial, non-union was more than twice as common when the gap was over 1 mm. That trial still included breaks up to 2 mm and found a cast a fair start. So between 1 and 2 mm, tell the patient both facts and watch closely with CT."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-sc-ctpic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "8a7a957d1c331371210abcdb0a8e53c09f9b606c1cd262d29f167273ab539879",
+        "width": 1500,
+        "height": 608
+      },
+      "alt": "Three CT slices along the length of the scaphoid, from three patients, each with an arrow at the fracture. a: a faint line at the waist, with both halves in line. b: the two halves are apart and folded, with dotted lines drawn along each half to show the angle. c: a small proximal piece next to the radius, with a gap at the back.",
+      "caption": "CT along the scaphoid answers all three questions. a: a waist break that has not moved, fit for a cast. b: over 1 mm apart and folded over 35 degrees, as the dotted lines show: a humpback, which needs reduction and fixation. c: a proximal pole break, where the small piece beside the radius depends on blood from the other side.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT along the scaphoid: stable waist, displaced humpback and proximal pole fractures (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13710594/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: Eur Radiol 2026;36(10):7584-98, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "text",
@@ -356,7 +475,15 @@
       "items": [
         {
           "id": "i-below",
-          "text": "Below the elbow, wrist near neutral or slightly extended. An above-elbow cast is not needed as routine."
+          "text": [
+            {
+              "text": "Below the elbow,",
+              "bold": true
+            },
+            {
+              "text": " from just short of it to just short of the palm crease, with the wrist near neutral or slightly extended. Every knuckle must bend. An above-elbow cast is not needed as routine."
+            }
+          ]
         },
         {
           "id": "i-thumb",
@@ -366,32 +493,45 @@
               "bold": true
             },
             {
-              "text": " in a waist break with little or no displacement. In a trial, CT bridging at 10 weeks was better without the thumb included (85% against 70%)."
+              "text": " in a waist break with little or no displacement. In a trial, bone bridging on CT at 10 weeks was better without the thumb included (85% against 70%)."
             }
           ]
         },
         {
           "id": "i-time",
-          "text": "Look for union at 6 to 8 weeks. Not joined but improving: hold on and look again at 12."
+          "text": [
+            {
+              "text": "Look for union at 6 to 8 weeks.",
+              "bold": true
+            },
+            {
+              "text": " Not joined but improving: hold on and look again at 12."
+            }
+          ]
         },
         {
           "id": "i-union",
           "text": [
             {
-              "text": "Judge by "
-            },
-            {
-              "text": "CT",
+              "text": "Judge by CT:",
               "bold": true
             },
             {
-              "text": ": bone across more than half of the break. A film that looks healed may not be."
+              "text": " bone across more than half of the break. A film that looks healed may not be."
             }
           ]
         },
         {
           "id": "i-smoke",
-          "text": "No smoking. It is one of the few risks he controls."
+          "text": [
+            {
+              "text": "No smoking.",
+              "bold": true
+            },
+            {
+              "text": " It slows bone healing, and it is one of the few risks he controls."
+            }
+          ]
         }
       ]
     },
@@ -409,11 +549,11 @@
           "id": "i-perc",
           "text": [
             {
-              "text": "Small cut or through the skin:",
+              "text": "Through the skin:",
               "bold": true
             },
             {
-              "text": " only for a break that is not displaced."
+              "text": " only for a break that is not displaced. You cannot correct what you cannot see."
             }
           ]
         },
@@ -425,7 +565,7 @@
               "bold": true
             },
             {
-              "text": " for waist breaks and any humpback. Between flexor carpi radialis and the radial artery. Tie the artery's palmar branch, and repair the radius-scaphoid-capitate ligament you cut."
+              "text": " for waist breaks and any humpback. Go between flexor carpi radialis and the radial artery. Tie the artery's palmar branch, and repair the radius-scaphoid-capitate ligament you cut, which is a sling across the scaphoid."
             }
           ]
         },
@@ -437,7 +577,7 @@
               "bold": true
             },
             {
-              "text": " for the proximal pole. Beside the dorsal tubercle. Protect extensor pollicis longus and the vessels that enter on the dorsal ridge."
+              "text": " for the proximal pole, with the wrist bent forwards. Cut beside the dorsal tubercle of the radius. Protect extensor pollicis longus, the scapholunate ligament, and the vessels that enter on the dorsal ridge."
             }
           ]
         },
@@ -445,24 +585,44 @@
           "id": "i-wire",
           "text": [
             {
-              "text": "Guide wire down the "
+              "text": "Guide wire",
+              "bold": true
+            },
+            {
+              "text": " down the "
             },
             {
               "text": "centre",
               "bold": true
             },
             {
-              "text": " of the bone in both views, headless compression screw, both ends buried."
+              "text": " of the bone in both views: a central screw holds best. Then a headless compression screw, which has no head to stand proud and squeezes the break as it turns."
             }
           ]
         },
         {
           "id": "i-len",
-          "text": "Choose a screw a few millimetres shorter than measured. A proud end destroys the joint."
+          "text": [
+            {
+              "text": "Length:",
+              "bold": true
+            },
+            {
+              "text": " 2 to 4 mm shorter than measured, with both ends buried. A proud end destroys the joint."
+            }
+          ]
         },
         {
           "id": "i-aft",
-          "text": "Splint until comfortable, no heavy load until CT shows union."
+          "text": [
+            {
+              "text": "Afterwards:",
+              "bold": true
+            },
+            {
+              "text": " splint until comfortable, and no heavy load until CT shows union."
+            }
+          ]
         }
       ],
       "segments": [
@@ -492,7 +652,7 @@
           "bold": true
         },
         {
-          "text": " the scaphoid is still partly cartilage, so breaks are rare and classically sit at the distal pole. Nearly all heal in a cast. After about 12 the pattern becomes that of an adult, with waist breaks and non-union."
+          "text": " the scaphoid is still partly cartilage, so breaks are rare and easy to miss on film. Older series found most at the distal pole; in recent ones waist breaks are about as common. Over 90% of those that have hardly moved heal in a cast. An older teenager breaks the waist, and may fail to heal it, just as an adult does."
         }
       ]
     },
@@ -506,28 +666,35 @@
       "id": "h-sc-non",
       "level": 1,
       "text": "When it does not join",
-      "minutes": 4
+      "minutes": 5
     },
     {
       "type": "text",
       "id": "b-sc-course",
       "content": [
         {
-          "text": "Non-union means no bone across the gap on CT after a proper spell in a cast, or no progress over about 3 months. It may be painless for years. The distal half flexes and the proximal half follows the lunate backwards, so the bone folds: a "
+          "text": "Non-union means no bone across the gap on CT after a proper spell in a cast, or no progress over about 3 months. It may be painless for years. The distal half bends forwards and the proximal half follows the lunate backwards, so the bone folds: a "
         },
         {
           "text": "humpback",
           "bold": true
         },
         {
-          "text": ", with the lunate tipped back (DISI). Then the joint wears in a set order, starting at the radial styloid: scaphoid non-union advanced collapse ("
+          "text": ", with the lunate tipped back ("
+        },
+        {
+          "text": "DISI",
+          "bold": true
+        },
+        {
+          "text": ", dorsal intercalated segment instability). The ends then rub, and the joint wears in a set order: first at the radial styloid, then between scaphoid and capitate, then between capitate and lunate. This is scaphoid non-union advanced collapse ("
         },
         {
           "text": "SNAC",
           "bold": true
         },
         {
-          "text": "). Offer to repair a painless non-union in a young patient while the cartilage is good."
+          "text": "). So offer to repair even a painless non-union in a young patient while the cartilage is good."
         }
       ]
     },
@@ -537,42 +704,42 @@
       "rowHeaders": true,
       "columns": [
         "What you find",
-        "Operation"
+        "Operation, and why"
       ],
       "rows": [
         {
           "id": "r-stable",
           "cells": [
-            "Waist, good shape, no gap",
-            "Screw, with cancellous graft; open or by arthroscope"
+            "Waist break, good shape, no gap",
+            "Screw with cancellous (spongy) bone graft, open or by arthroscope. Shape is right; only healing is missing"
           ]
         },
         {
           "id": "r-hump",
           "cells": [
-            "Waist, humpback or lunate tipped back",
-            "From the front: wedge of iliac crest to restore length, then a screw (Fisk-Fernandez)"
+            "Waist break with a humpback, or the lunate tipped back",
+            "From the front: a wedge of iliac crest props the bone open to its old length, then a screw (Fisk-Fernandez)"
           ]
         },
         {
           "id": "r-dead",
           "cells": [
-            "Proximal pole, no bleeding points at surgery",
-            "Graft and screw from the back; many use a graft with its own vessels"
+            "Proximal pole, with no bleeding points at surgery",
+            "Graft and screw from the back. Many surgeons use a graft with its own vessels, to bring in blood"
           ]
         },
         {
           "id": "r-small",
           "cells": [
             "Proximal fragment broken up",
-            "Rib or hamate graft in expert hands, or salvage"
+            "Nothing is left to hold a screw: a rib or hamate graft in expert hands, or salvage"
           ]
         },
         {
           "id": "r-snac",
           "cells": [
-            "Arthritis",
-            "Too late to unite it. Remove the scaphoid and fuse four corners, or remove the proximal row if the capitate head is sound"
+            "Arthritis (SNAC)",
+            "Too late to unite it. Remove the scaphoid and fuse the other four bones (four-corner fusion), or remove the proximal row if the capitate head is sound"
           ]
         }
       ]
@@ -586,7 +753,7 @@
           "bold": true
         },
         {
-          "text": " A 2023 pooled analysis of trials found no clear difference: non-union in 15% with a pedicled graft and 17.8% without. So an ordinary graft with firm fixation is a sound first choice for a waist non-union. Contrast MRI is the best scan for the blood supply, but bleeding from the bone at surgery is the final test."
+          "text": " A 2023 pooled analysis of trials found no clear difference: non-union in 15% with a pedicled graft (moved on its own vessels) and 17.8% without. So an ordinary graft with firm fixation is a sound first choice for a waist non-union. Contrast MRI is the best scan for the blood supply, but bleeding from the bone at surgery is the final test."
         }
       ],
       "segments": [
@@ -613,14 +780,14 @@
       "id": "h-sc-peri",
       "level": 1,
       "text": "Perilunate and lunate dislocation",
-      "minutes": 5
+      "minutes": 9
     },
     {
       "type": "text",
       "id": "b-sc-may",
       "content": [
         {
-          "text": "A heavy fall or a motorcycle crash bends the wrist back, tilts it to the ulna and twists the hand. The ligaments round the lunate tear in order, starting at the scaphoid. This is "
+          "text": "This injury is rarer than a scaphoid break, and far more urgent, because the median nerve lies just in front of the lunate. A heavy fall or a motorcycle crash bends the wrist back, tilts it to the ulna and twists the hand. The ligaments round the lunate tear in order, starting at the scaphoid. This is "
         },
         {
           "text": "Mayfield's",
@@ -652,37 +819,37 @@
       "columns": [
         "Mayfield stage",
         "What tears",
-        "What you see"
+        "What you see on the film"
       ],
       "rows": [
         {
           "id": "r-m1",
           "cells": [
             "I",
-            "Scaphoid from lunate",
-            "Scapholunate gap"
+            "The ligament between scaphoid and lunate",
+            "A gap between the scaphoid and the lunate on the front view"
           ]
         },
         {
           "id": "r-m2",
           "cells": [
             "II",
-            "Lunate from capitate, through a weak spot in the front capsule",
-            "Capitate behind the lunate"
+            "The link between lunate and capitate, through a weak spot in the front capsule",
+            "The capitate has slipped behind the lunate on the side view"
           ]
         },
         {
           "id": "r-m3",
           "cells": [
             "III",
-            "Lunate from triquetrum",
+            "The ligament between lunate and triquetrum",
             [
               {
                 "text": "Perilunate dislocation:",
                 "bold": true
               },
               {
-                "text": " lunate still sits on the radius, the rest of the hand lies behind"
+                "text": " the lunate still sits on the radius, and the rest of the hand lies behind it"
               }
             ]
           ]
@@ -691,14 +858,14 @@
           "id": "r-m4",
           "cells": [
             "IV",
-            "The dorsal ligament holding the lunate",
+            "The dorsal ligament, the last one holding the lunate",
             [
               {
                 "text": "Lunate dislocation:",
                 "bold": true
               },
               {
-                "text": " lunate thrown forwards into the carpal tunnel, capitate back on the radius"
+                "text": " the lunate is thrown forwards into the carpal tunnel, and the capitate drops back on to the radius"
               }
             ]
           ]
@@ -706,23 +873,76 @@
       ]
     },
     {
+      "type": "list",
+      "id": "b-sc-arcs",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-arc1",
+          "text": [
+            {
+              "text": "On the front view, trace three smooth curves ("
+            },
+            {
+              "text": "Gilula's arcs",
+              "bold": true
+            },
+            {
+              "text": "). "
+            },
+            {
+              "text": "First:",
+              "bold": true
+            },
+            {
+              "text": " the near edge of the scaphoid, lunate and triquetrum."
+            }
+          ]
+        },
+        {
+          "id": "i-arc2",
+          "text": [
+            {
+              "text": "Second:",
+              "bold": true
+            },
+            {
+              "text": " the far edge of the same three bones."
+            }
+          ]
+        },
+        {
+          "id": "i-arc3",
+          "text": [
+            {
+              "text": "Third:",
+              "bold": true
+            },
+            {
+              "text": " the near edge of the capitate and hamate. A step in any of them means a torn ligament or a fracture at that spot."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "image",
-      "id": "b-sc-lat",
+      "id": "b-sc-normlat",
       "kind": "scan",
       "asset": {
-        "sha256": "6a42376f991389f344432bd015c62d119eeb3a24fbf7fa35383dee4aeefa2935",
-        "width": 750,
-        "height": 421
+        "sha256": "3512f42d6620a75c6b85d465e1910f131b8ab862b5855fa592283a0768660c69",
+        "width": 796,
+        "height": 513
       },
-      "alt": "Front and side X-rays of a wrist, each with a red arrow at the lunate. On the front view the carpal arcs are broken and the lunate overlaps its neighbours. On the side view the crescent-shaped lunate lies in front of the end of the radius, tipped over, and the rest of the carpus sits behind it.",
-      "caption": "Pure ligament injury, no fracture. The films are shown with the fingers pointing down. A, front view: the smooth arcs are lost and the lunate overlaps its neighbours. B, side view: the lunate (arrow) has been pushed out to the palm and tipped like a spilled cup, and the capitate no longer sits in it.",
+      "alt": "Side X-ray of a normal wrist, shown twice. In the second copy the bones are coloured: ulna green, radius blue, lunate yellow, scaphoid red and capitate white. The radius, the crescent-shaped lunate and the capitate are stacked in one straight line, and the scaphoid slants forwards across them.",
+      "caption": "Learn the normal side view first. Radius (blue), lunate (yellow) and capitate (white) stand in one line: the lunate is a cup that sits in the radius and holds the capitate. The scaphoid (red) slants across to the palm side. The dark line across the lower radius and ulna is a growth plate in a young patient, not a fracture.",
       "source": {
         "origin": "open-licence",
-        "title": "Wrist radiographs: perilunate injury with palmar displacement of the lunate (Figure 4)",
-        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13426297/",
+        "title": "Side wrist radiograph, normal alignment, plain and with the bones coloured (Figure 18)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10381215/",
         "licence": "cc-by-4.0",
-        "credit": "X-ray: Cureus 2026;18(7):e113705, CC BY 4.0, via PMC",
-        "retrievedAt": "2026-12-25"
+        "credit": "X-ray: Life (Basel) 2023;13(7):1426, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
       }
     },
     {
@@ -746,6 +966,26 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-sc-lat",
+      "kind": "scan",
+      "asset": {
+        "sha256": "6a42376f991389f344432bd015c62d119eeb3a24fbf7fa35383dee4aeefa2935",
+        "width": 750,
+        "height": 421
+      },
+      "alt": "Front and side X-rays of a wrist, each with a red arrow at the lunate. On the front view the carpal arcs are broken and the lunate overlaps its neighbours. On the side view the crescent-shaped lunate lies in front of the end of the radius, tipped over, and the rest of the carpus sits behind it.",
+      "caption": "Pure ligament injury, no fracture. The films are shown with the fingers pointing down. A, front view: the smooth arcs are lost. B, side view: the lunate (arrow) has been pushed out to the palm and tipped like a spilled cup, and the capitate no longer sits in it.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Wrist radiographs: perilunate injury with palmar displacement of the lunate (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13426297/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2026;18(7):e113705, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
       "type": "list",
       "id": "b-sc-emer",
       "style": "number",
@@ -758,7 +998,7 @@
               "bold": true
             },
             {
-              "text": " Up to nearly half have acute carpal tunnel signs. Record feeling and thumb power."
+              "text": " Up to nearly half have acute carpal tunnel signs. Record feeling in the thumb, index and middle fingers, and thumb power."
             }
           ]
         },
@@ -770,21 +1010,49 @@
               "bold": true
             },
             {
-              "text": ", not on the next list. Full sedation or a block; hang the hand in finger traps until the muscles tire."
+              "text": ", not on the next list. The muscles must be loose, so give full sedation or a block. Hang the hand in finger traps, elbow bent, with a weight over the upper arm, until the muscles tire."
             }
           ]
         },
         {
           "id": "i-tav",
-          "text": "Extend the wrist and hold the lunate from the front with your thumb. Then flex the wrist, so that the capitate rides over the back lip of the lunate and drops in."
+          "text": [
+            {
+              "text": "Perilunate:",
+              "bold": true
+            },
+            {
+              "text": " keep pulling. Extend the wrist and hold the lunate from the front with your thumb. Then flex the wrist, so that the capitate rides over the back lip of the lunate and drops in. A clunk usually tells you that it is in."
+            }
+          ]
+        },
+        {
+          "id": "i-lun",
+          "text": [
+            {
+              "text": "Lunate out in front:",
+              "bold": true
+            },
+            {
+              "text": " pull, and press the lunate back into its place with your thumb. If it has turned by more than about 90 degrees, do not force it: its last blood supply may come through one short ligament at the front. Go to open reduction."
+            }
+          ]
         },
         {
           "id": "i-chk",
-          "text": "Film, test the nerve again, splint, CT."
+          "text": "Look at the film: is the cup back in the saucer? Test the nerve again, splint, then CT."
         },
         {
           "id": "i-fail",
-          "text": "Will not reduce, or the nerve is no better: open it the same day and release the carpal tunnel."
+          "text": [
+            {
+              "text": "Will not reduce, or the nerve is no better:",
+              "bold": true
+            },
+            {
+              "text": " open it the same day and release the carpal tunnel. This is common: in one series of 16, only 4 reduced closed."
+            }
+          ]
         }
       ]
     },
@@ -817,7 +1085,12 @@
       "id": "h-sc-rest",
       "level": 1,
       "text": "The other bones and the lower radio-ulnar joint",
-      "minutes": 4
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-sc-restwhy",
+      "content": "When the scaphoid is not tender, press the rest of the wrist bone by bone. The place of the pain names the injury, and plain films miss many of these, so ask for CT early."
     },
     {
       "type": "table",
@@ -833,7 +1106,7 @@
           "id": "r-triq",
           "cells": [
             "Triquetrum, dorsal chip",
-            "Second commonest carpal break; tender at the back on the ulnar side; flake on the side view",
+            "Second commonest carpal break. Tender at the back on the ulnar side, with a flake behind the wrist on the side view",
             "Splint or cast 3 to 6 weeks. Sore for months, then good"
           ]
         },
@@ -841,7 +1114,7 @@
           "id": "r-hook",
           "cells": [
             "Hook of hamate",
-            "Golf, cricket or racket player; deep pain at the heel of the hand; CT, or a carpal tunnel view",
+            "Golf, cricket or racket player with deep pain at the heel of the hand. It needs CT, or a carpal tunnel view",
             "Cast if fresh and not displaced; excise the hook if it stays painful"
           ]
         },
@@ -849,8 +1122,8 @@
           "id": "r-ham",
           "cells": [
             "Body of hamate, with the fourth and fifth metacarpals out at the back",
-            "A punch; best seen on an oblique view and CT",
-            "Reduce, pin or fix"
+            "A punch. Best seen on an oblique view and CT",
+            "Reduce the joints, then hold them with pins or fix the bone"
           ]
         },
         {
@@ -865,7 +1138,7 @@
           "id": "r-lun",
           "cells": [
             "Lunate",
-            "Rare; think of Kienböck disease first",
+            "Rare. Think first of Kienböck disease, in which the lunate loses its blood supply and collapses",
             "Cast if stable; fix if displaced"
           ]
         },
@@ -873,7 +1146,7 @@
           "id": "r-trap",
           "cells": [
             "Trapezium",
-            "Pain on pinch; often with a thumb base break",
+            "Pain on pinch, often with a break at the base of the thumb",
             "Cast, or fix if the joint is stepped"
           ]
         },
@@ -881,8 +1154,8 @@
           "id": "r-pis",
           "cells": [
             "Pisiform",
-            "A direct blow at the heel of the hand",
-            "Splint; excise if pain stays"
+            "A direct blow at the heel of the hand, on the little finger side",
+            "Splint for comfort; excise it if the pain stays"
           ]
         }
       ]
@@ -906,7 +1179,7 @@
           "bold": true
         },
         {
-          "text": " The film sign is a gap over 3 mm, and a clenched-fist view shows it when the plain film does not. A complete fresh tear does best repaired within about 6 weeks. A tear with a wrist fracture is easy to forget once the radius has been plated."
+          "text": " The film sign is a gap over 3 mm, and a clenched-fist view shows it when the plain film does not, because the grip drives the capitate between the two bones. A complete fresh tear does best repaired within about 6 weeks. A tear with a wrist fracture is easy to forget once the radius has been plated."
         }
       ]
     },
@@ -926,14 +1199,14 @@
           "bold": true
         },
         {
-          "text": ": the common type. Turn the forearm palm-up to reduce it, and hold it so in an above-elbow cast for 4 to 6 weeks. The rare "
+          "text": ": the common type. Pull, press the ulnar head forwards and turn the forearm palm-up to reduce it, and hold it so in an above-elbow cast for 4 to 6 weeks. The rare "
         },
         {
           "text": "forward",
           "bold": true
         },
         {
-          "text": " type leaves a hollow at the back; reduce it palm-down. A true side view or a CT of both wrists proves it. Pin the bones or repair the fibrocartilage if it will not stay. Always film the whole forearm and elbow: a Galeazzi fracture, or a radial head break with a torn membrane (Essex-Lopresti), hides here."
+          "text": " type leaves a hollow at the back; reduce it palm-down. A true side view or a CT of both wrists proves it. Pin the bones or repair the fibrocartilage if it will not stay. Always film the whole forearm and elbow: a Galeazzi fracture (of the radial shaft), or a radial head break with a torn membrane between the bones (Essex-Lopresti), hides here."
         }
       ]
     },
@@ -948,7 +1221,7 @@
       "points": [
         {
           "id": "p-blood",
-          "text": "Blood enters the far end of the scaphoid. The nearer the radius, the worse the healing."
+          "text": "Blood enters the far end of the scaphoid. The nearer the break to the radius, the worse the healing."
         },
         {
           "id": "p-film",
@@ -960,7 +1233,7 @@
         },
         {
           "id": "p-prox",
-          "text": "Proximal pole or displaced: screw early."
+          "text": "Proximal pole, or a displaced break: screw early."
         },
         {
           "id": "p-hump",
@@ -976,7 +1249,7 @@
         },
         {
           "id": "p-druj",
-          "text": "Ulna out at the back: palm-up to reduce and hold."
+          "text": "Ulna out at the back: turn the forearm palm-up to reduce and hold it."
         }
       ]
     }

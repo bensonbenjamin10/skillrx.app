@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 40
+        "minutes": 52
       },
       {
         "segment": "practice",
-        "minutes": 29
+        "minutes": 40
       },
       {
         "segment": "pg",
-        "minutes": 36
+        "minutes": 43
       },
       {
         "segment": "mbbs",
-        "minutes": 21
+        "minutes": 30
       }
     ],
     "aliases": [
@@ -54,7 +54,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T01:05:00+05:30",
+    "draftedAt": "2026-12-26T16:30:00+05:30",
     "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
@@ -67,18 +67,90 @@
       "id": "h-fhf-class",
       "level": 1,
       "text": "How bone breaks, and how to name it",
-      "minutes": 8
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-fhf-intro",
+      "content": "Every patient with a broken bone needs the same few decisions: what broke it, what else is hurt, does it need reducing, and what will hold it until it joins. You will make them from your first night on call. After reading this note you should be able to describe a film to your senior, say how the bone will heal, put on a safe cast, set up traction, and explain why a plate, nail or frame was chosen."
     },
     {
       "type": "text",
       "id": "b-fhf-mech",
       "content": [
         {
-          "text": "Bone is strong in compression, weaker in tension and weakest in shear. The film therefore tells you the force. It also tells you about the soft tissue: energy that breaks bone into many pieces has passed through skin, muscle and vessels first. "
+          "text": "Bone is strong in compression, weaker in tension and weakest in shear (one part sliding past the other). So the shape of the break tells you the force. Energy that shatters bone has also passed through skin, muscle and vessels. "
         },
         {
           "text": "Read the film, then look at the skin.",
           "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fhf-film",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-views",
+          "text": [
+            {
+              "text": "Is the film good enough?",
+              "bold": true
+            },
+            {
+              "text": " Two views at right angles (front and side), with the joint above and the joint below."
+            }
+          ]
+        },
+        {
+          "id": "i-where",
+          "text": [
+            {
+              "text": "Which bone, and where?",
+              "bold": true
+            },
+            {
+              "text": " Which third of the shaft, or which end? Does a line enter the joint?"
+            }
+          ]
+        },
+        {
+          "id": "i-shape",
+          "text": [
+            {
+              "text": "What shape, and how many pieces?",
+              "bold": true
+            },
+            {
+              "text": " Use the next table."
+            }
+          ]
+        },
+        {
+          "id": "i-displ",
+          "text": [
+            {
+              "text": "How does the far fragment lie?",
+              "bold": true
+            },
+            {
+              "text": " Describe the far piece against the near one: shifted, tilted, shortened, rotated."
+            }
+          ]
+        },
+        {
+          "id": "i-rest",
+          "text": [
+            {
+              "text": "What else?",
+              "bold": true
+            },
+            {
+              "text": " Gas in the soft tissue, a second fracture, a dislocated joint, or bone that was already abnormal."
+            }
+          ]
         }
       ]
     },
@@ -97,24 +169,24 @@
           "id": "r-spiral",
           "cells": [
             "Spiral",
-            "Twist",
-            "Low energy, large contact area, periosteum often intact on one side. Heals well; shortens if not held"
+            "The limb was twisted",
+            "Low energy and a large area of contact. It heals well, but shortens if it is not held"
           ]
         },
         {
           "id": "r-obl",
           "cells": [
             "Short oblique",
-            "Compression with bending",
-            "Slides. A lag screw can hold it"
+            "Compression together with bending",
+            "The ends slide past each other. A screw across the fracture can hold them"
           ]
         },
         {
           "id": "r-trans",
           "cells": [
             "Transverse",
-            "Pure bending or a direct blow (the ulna \"nightstick\" fracture)",
-            "Stable in length once hooked on, but small contact area: slower to join"
+            "Pure bending, or a direct blow (the ulna \"nightstick\" fracture)",
+            "Keeps its length once the ends are hooked on, but the small contact area joins more slowly"
           ]
         },
         {
@@ -122,31 +194,31 @@
           "cells": [
             "Butterfly wedge",
             "Bending with compression. The wedge lies on the compression side",
-            "Loses its blood supply if you strip it"
+            "The wedge dies if you strip its soft tissue"
           ]
         },
         {
           "id": "r-multi",
           "cells": [
-            "Multifragmentary or segmental",
+            "Multifragmentary (many pieces) or segmental (broken at two levels)",
             "High energy",
-            "Expect damaged soft tissue. Hold length, axis and rotation; leave the pieces alone"
+            "Damaged soft tissue. Restore length, axis and rotation; leave the pieces alone"
           ]
         },
         {
           "id": "r-avul",
           "cells": [
             "Avulsion",
-            "Pull of tendon or ligament",
-            "A small flake may mean an unstable joint"
+            "A tendon or ligament has pulled off its attachment",
+            "A small flake on the film may mean an unstable joint"
           ]
         },
         {
           "id": "r-crush",
           "cells": [
             "Crush",
-            "Compression of cancellous bone",
-            "Leaves a hole when lifted back: fill it and buttress it"
+            "Spongy (cancellous) bone has been squashed",
+            "Lifting it back leaves a hole to fill and prop up"
           ]
         }
       ]
@@ -156,11 +228,11 @@
       "id": "b-fhf-ao",
       "content": [
         {
-          "text": "AO/OTA code (2018 revision).",
+          "text": "The AO/OTA code (2018 revision)",
           "bold": true
         },
         {
-          "text": " Bone, then segment, then type. Bones: 1 humerus, 2 radius (2R) and ulna (2U), 3 femur, 4 tibia and fibula (4F), 5 spine, 6 pelvis and acetabulum, 7 hand, 8 foot. Segments: 1 proximal, 2 shaft, 3 distal; the malleoli are 44. So 32 is a femoral shaft and 2R3 a distal radius. Radius, ulna and fibula have had their own codes since 2018."
+          "text": " (AO group, Orthopaedic Trauma Association) reads bone, segment, type. Bones: 1 humerus, 2 radius (2R) and ulna (2U), 3 femur, 4 tibia and fibula (4F), 5 spine, 6 pelvis and acetabulum, 7 hand, 8 foot. Segments: 1 proximal, 2 shaft, 3 distal; the malleoli are 44. So 32 is a femoral shaft and 2R3 a distal radius. The type is a letter:"
         }
       ]
     },
@@ -181,15 +253,15 @@
           "cells": [
             "A",
             "Simple: one fracture line",
-            "Outside the joint",
-            "Simple shaft: can be compressed"
+            "The line stays outside the joint",
+            "A simple shaft can be compressed"
           ]
         },
         {
           "id": "r-b",
           "cells": [
             "B",
-            "Wedge: main fragments touch after reduction",
+            "Wedge: the main fragments touch after reduction",
             [
               {
                 "text": "Partial",
@@ -199,14 +271,14 @@
                 "text": " articular: part of the joint is still joined to the shaft"
               }
             ],
-            "Buttress the broken part"
+            "Prop up the broken part with a buttress plate"
           ]
         },
         {
           "id": "r-c",
           "cells": [
             "C",
-            "Multifragmentary: main fragments do not touch after reduction",
+            "Multifragmentary: the main fragments do not touch after reduction",
             [
               {
                 "text": "Complete",
@@ -230,7 +302,7 @@
           "bold": true
         },
         {
-          "text": " Is any piece of the joint surface still attached to the shaft? Yes is B. No is C. Type C is harder to fix and does worse."
+          "text": " Is any piece of the joint surface still attached to the shaft? Yes is B. No is C, which does worse."
         }
       ]
     },
@@ -243,7 +315,7 @@
           "bold": true
         },
         {
-          "text": " Tscherne graded the closed soft tissue injury. Grade 0: little damage, simple fracture. Grade 1: superficial abrasion or bruise from within. Grade 2: deep dirty abrasion, muscle contusion, threatened compartment syndrome. Grade 3: extensive crush, skin torn off its bed (degloving), compartment syndrome or a major vessel injury. In grades 2 and 3 bridge the joint and wait. Skin wrinkles are the sign that swelling has gone and that a plate is safer."
+          "text": " Tscherne graded the soft tissue injury under a closed fracture. Grade 0: little damage, simple fracture. Grade 1: a superficial abrasion, or a bruise from a fragment pressing from within. Grade 2: a deep dirty abrasion, bruised muscle, or a threatened compartment syndrome (pressure in a muscle compartment that stops its blood flow). Grade 3: extensive crush, skin torn off its bed (degloving), established compartment syndrome or a major vessel injury. In grades 2 and 3 an incision through swollen skin breaks down, so hold the limb in a temporary external fixator. When the skin wrinkles again, a plate is safer."
         }
       ],
       "segments": [
@@ -262,7 +334,23 @@
       "id": "h-fhf-heal",
       "level": 1,
       "text": "How fractures heal",
-      "minutes": 9
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-fhf-healwhy",
+      "content": [
+        {
+          "text": "How a bone heals depends on how much its ends move. A little movement gives "
+        },
+        {
+          "text": "callus",
+          "bold": true
+        },
+        {
+          "text": ", the collar of new bone that you see on the film. Almost none gives direct healing."
+        }
+      ]
     },
     {
       "type": "table",
@@ -281,8 +369,8 @@
           "cells": [
             "Haematoma and inflammation",
             "First days",
-            "Clot, bone ends die back, macrophages and stem cells arrive",
-            "Pain, swelling. The gap may look wider at 10 to 14 days"
+            "Blood clots, the bone ends die back a little, and repair cells arrive",
+            "Pain and swelling. The gap may look wider at 10 to 14 days, as dead bone is removed"
           ]
         },
         {
@@ -290,8 +378,8 @@
           "cells": [
             "Soft callus",
             "From about 2 weeks",
-            "Fibrous tissue and cartilage bridge the gap; woven bone from the periosteum",
-            "The bone feels sticky; film shows little"
+            "Fibrous tissue and cartilage bridge the gap; the periosteum (the bone's outer sleeve) lays down immature (woven) bone",
+            "The bone moves less when examined; the film shows little"
           ]
         },
         {
@@ -299,8 +387,8 @@
           "cells": [
             "Hard callus",
             "About 6 to 12 weeks",
-            "Cartilage turns into bone, as in a growth plate",
-            "No tenderness, bridging callus on both views"
+            "Cartilage turns into bone, as it does in a growth plate",
+            "Tenderness goes, and callus bridges the fracture on both views"
           ]
         },
         {
@@ -308,8 +396,8 @@
           "cells": [
             "Remodelling",
             "Months to years",
-            "Woven bone becomes lamellar; the canal reopens. Bone is laid down where load falls (Wolff)",
-            "Smooth contour. Rotation is not corrected"
+            "Layered (lamellar) bone replaces woven bone and the canal reopens. Bone forms where load falls (Wolff's law)",
+            "A smoother outline, but rotation is not corrected"
           ]
         }
       ]
@@ -323,7 +411,7 @@
           "bold": true
         },
         {
-          "text": " needs exact reduction, compression and almost no movement. There is no callus. Cutting cones, with osteoclasts in front and osteoblasts behind, drill across and lay new osteons. Tiny gaps, up to about 1 mm, first fill with bone and are then remodelled. It is slow, it depends on the metal for many months, and the film gives you little to judge by. "
+          "text": " needs exact reduction, compression and almost no movement. There is no callus. Instead, tiny tunnels called cutting cones, with bone-removing osteoclasts in front and bone-forming osteoblasts behind, drill straight across the fracture. Gaps of up to about 1 mm first fill with bone and are then remodelled. "
         },
         {
           "text": "Callus after a compression plate is a warning that it moves.",
@@ -340,21 +428,21 @@
           "bold": true
         },
         {
-          "text": " (Perren). Strain is movement divided by the width of the gap. Below about 2% bone forms directly. Between about 2 and 10% callus forms. Above that only fibrous and granulation tissue survive; granulation tissue is said to stand 100%, which is why it comes first. Recent work shows healing beyond these limits, so use them as a guide. The lesson: a "
+          "text": " (Perren). Strain is the movement divided by the width of the gap: 1 mm of movement in a 2 mm gap is 50%, but in a 20 mm gap only 5%. Below about 2% bone forms directly. Between about 2 and 10% callus forms. Above that only fibrous and granulation tissue survive; granulation tissue is said to stand 100%, which is why it comes first. These limits are a guide, not a law. So a "
         },
         {
           "text": "simple",
           "bold": true
         },
         {
-          "text": " fracture held loosely with a small gap has high strain and fails. The same movement shared among many pieces of a "
+          "text": " fracture held loosely has high strain and fails. The same movement shared among the many gaps of a "
         },
         {
           "text": "multifragmentary",
           "bold": true
         },
         {
-          "text": " fracture gives low strain, and heals."
+          "text": " fracture gives low strain, and it heals."
         }
       ]
     },
@@ -362,7 +450,7 @@
       "type": "trap",
       "id": "b-fhf-trapmix",
       "title": "Where people go wrong: a stiff bridge over a small gap",
-      "content": "A simple transverse fracture is plated with a long locking plate and a 3 mm gap is left. It is too stiff for callus and too wide for direct healing. Months later the plate breaks. Choose one principle. Simple pattern: close the gap and compress. Many fragments: bridge, and leave enough working length for callus."
+      "content": "A simple transverse fracture is plated with a long locking plate, and a 3 mm gap is left. It is too stiff for callus and too wide for direct healing, so months later the plate breaks. Choose one principle: close and compress a simple fracture, or bridge one in many pieces."
     },
     {
       "type": "table",
@@ -379,47 +467,47 @@
           "id": "r-blood",
           "cells": [
             "Blood supply",
-            "The strongest local factor. Weak in the distal third of the tibia, scaphoid proximal pole, femoral neck, body of the talus",
-            "Do not strip periosteum"
+            "The strongest local factor. Poor in the lower tibia, proximal pole of the scaphoid, femoral neck and body of the talus",
+            "Do not strip the periosteum from bone during surgery"
           ]
         },
         {
           "id": "r-open",
           "cells": [
             "Open injury, bone loss, infection",
-            "More non-union",
-            "Debride well, cover early, fill the gap"
+            "More fractures fail to unite",
+            "Clean well, cover early, plan how to fill the gap"
           ]
         },
         {
           "id": "r-smoke",
           "cells": [
             "Smoking and nicotine",
-            "Slower union, more infection",
-            "Stop now, and say why"
+            "Slower union and more infection",
+            "Ask the patient to stop now"
           ]
         },
         {
           "id": "r-dm",
           "cells": [
             "Diabetes, poor nutrition, low vitamin D, steroids",
-            "Slower and weaker",
-            "Treat; ask about diet"
+            "Slower healing, weaker bone",
+            "Look for them and treat them"
           ]
         },
         {
           "id": "r-nsaid",
           "cells": [
-            "NSAIDs",
-            "A short course has not been clearly shown to harm. Long use and high doses are the worry, above all in a fracture at risk",
-            "Short and low; avoid if the bone is already slow"
+            "Anti-inflammatory painkillers (NSAIDs)",
+            "A short course has not been clearly shown to harm. Long use and high doses are the worry",
+            "Low dose, short time; avoid if the bone is slow to join"
           ]
         },
         {
           "id": "r-load",
           "cells": [
             "Load",
-            "Controlled load wakes callus",
+            "Controlled load stimulates callus",
             "Let the patient bear weight as soon as the fixation allows"
           ]
         }
@@ -439,7 +527,7 @@
           "bold": true
         },
         {
-          "text": " Clinical: no tenderness, no movement, and pain-free load. Film: bridging on at least three of four cortices over two views. As a guide, an adult arm bone takes 6 to 8 weeks and a tibia or femur 12 to 16; a child takes about half as long. Low-intensity ultrasound does not help a fresh fracture: a BMJ guideline panel in 2017 recommended strongly against it."
+          "text": " Examine first: no tenderness, no movement when you stress it gently, and no pain on loading. Then count the cortices on the film, two on each view. Callus should bridge at least three of the four. As a guide, an adult arm bone takes 6 to 8 weeks and a tibia or femur 12 to 16; a child takes about half as long. Low-intensity ultrasound does not help a fresh fracture: a BMJ guideline panel in 2017 recommended strongly against it."
         }
       ]
     },
@@ -453,25 +541,101 @@
       "id": "h-fhf-cast",
       "level": 1,
       "text": "Reduction, casts and traction",
-      "minutes": 9
+      "minutes": 17
     },
     {
       "type": "text",
+      "id": "b-fhf-castwhy",
+      "content": "A good cast treats many fractures completely; a careless one can cost a limb."
+    },
+    {
+      "type": "list",
       "id": "b-fhf-reduce",
-      "content": [
+      "style": "number",
+      "items": [
         {
-          "text": "Reduce",
-          "bold": true
+          "id": "i-need",
+          "text": [
+            {
+              "text": "Decide.",
+              "bold": true
+            },
+            {
+              "text": " Reduce only if it will improve function. Joint surfaces need an exact fit; shafts need correct length, axis and rotation."
+            }
+          ]
         },
         {
-          "text": " only if it will improve function. Joint surfaces need an exact fit. Shafts need length, axis and rotation. To reduce by hand: give proper anaesthesia, pull along the limb, "
+          "id": "i-before",
+          "text": [
+            {
+              "text": "Before you touch it:",
+              "bold": true
+            },
+            {
+              "text": " record pulses, sensation and movement. Give proper pain relief: sedation, a block, or local anaesthetic into the fracture haematoma."
+            }
+          ]
         },
         {
-          "text": "unlock by increasing the deformity",
-          "bold": true
+          "id": "i-pull",
+          "text": [
+            {
+              "text": "Pull",
+              "bold": true
+            },
+            {
+              "text": " steadily along the limb for some minutes against an assistant."
+            }
+          ]
         },
         {
-          "text": ", then bring the far fragment to the near one, and mould. An intact periosteal hinge on the concave side holds the reduction if you keep it tight. Two failed attempts mean something is in the way, usually muscle or tendon: open it."
+          "id": "i-unlock",
+          "text": [
+            {
+              "text": "Unlock",
+              "bold": true
+            },
+            {
+              "text": " the ends by increasing the deformity. This slackens the intact periosteum on the concave side."
+            }
+          ]
+        },
+        {
+          "id": "i-bring",
+          "text": [
+            {
+              "text": "Bring the far fragment to the near one,",
+              "bold": true
+            },
+            {
+              "text": " then straighten. The periosteum now tightens like a hinge and holds the reduction, if your cast keeps it tight."
+            }
+          ]
+        },
+        {
+          "id": "i-worked",
+          "text": [
+            {
+              "text": "Did it work?",
+              "bold": true
+            },
+            {
+              "text": " The outline is right, the bone feels stable, the film agrees. Examine pulses and nerves again."
+            }
+          ]
+        },
+        {
+          "id": "i-stop",
+          "text": [
+            {
+              "text": "When to stop.",
+              "bold": true
+            },
+            {
+              "text": " If two good attempts fail, something is probably in the way, usually muscle or tendon. Call your senior and plan an open reduction."
+            }
+          ]
         }
       ]
     },
@@ -482,61 +646,190 @@
       "items": [
         {
           "id": "i-check",
-          "text": "Record nerves and pulses. Remove rings."
+          "text": [
+            {
+              "text": "Prepare.",
+              "bold": true
+            },
+            {
+              "text": " Remove rings. An assistant holds the limb in its final position; if you bend it after the plaster is on, the crease presses into the skin."
+            }
+          ]
         },
         {
           "id": "i-pad",
-          "text": "Stockinette, then even padding, two layers, more over the bony points: heel, malleoli, fibular neck, olecranon. Too much padding lets the bone slip."
+          "text": [
+            {
+              "text": "Pad.",
+              "bold": true
+            },
+            {
+              "text": " Stockinette (a cloth sleeve), then cotton padding, each turn covering half of the last, to give two to three even layers. Add more over the heel, malleoli, neck of the fibula and olecranon. Too much elsewhere lets the bone slip."
+            }
+          ]
         },
         {
           "id": "i-water",
-          "text": "Use tepid water. Hot water (above 50 °C) and very thick plaster burn skin as it sets. Do not lay a setting cast on a pillow."
+          "text": [
+            {
+              "text": "Wet the plaster",
+              "bold": true
+            },
+            {
+              "text": " in water at room temperature. Plaster gives out heat as it sets, and warm water adds to it: above 50 °C it can burn the skin. So can thick plaster, so use about 10 layers at most in an arm slab. Do not rest a setting cast on a pillow, which traps heat."
+            }
+          ]
         },
         {
           "id": "i-roll",
-          "text": "Roll without tension. In the first days use a backslab or split the cast to skin, because swelling is still to come."
+          "text": [
+            {
+              "text": "Roll without tension.",
+              "bold": true
+            },
+            {
+              "text": " In the first days use a backslab (a slab on one side, held by a bandage) or split the cast, because swelling is still to come."
+            }
+          ]
         },
         {
           "id": "i-mould",
           "text": [
             {
-              "text": "Mould with "
-            },
-            {
-              "text": "three points",
+              "text": "Mould with three points",
               "bold": true
             },
             {
-              "text": ": two on one side at the ends, one opposite at the fracture, on the side of the hinge. A curved plaster makes a straight bone."
+              "text": " while it is soft: two on one side at the ends, one opposite at the fracture, so that the intact hinge stays tight. Use flat hands: fingertips leave dents that cause sores. A curved plaster makes a straight bone."
             }
           ]
         },
         {
           "id": "i-pos",
-          "text": "Position: wrist neutral to slightly extended, not sharply flexed (median nerve). Hand: wrist back, knuckles bent, finger joints straight. Ankle at a right angle. Leave the knuckles and the toes free."
+          "text": [
+            {
+              "text": "Position.",
+              "bold": true
+            },
+            {
+              "text": " Wrist neutral to slightly extended, not sharply flexed, which squeezes the median nerve. For a hand slab: wrist back, knuckles bent, finger joints straight. Ankle at a right angle."
+            }
+          ]
+        },
+        {
+          "id": "i-free",
+          "text": [
+            {
+              "text": "Trim.",
+              "bold": true
+            },
+            {
+              "text": " Stop at the palm crease, so that a fist is possible. Stop a below-knee cast below the neck of the fibula, where the common peroneal nerve crosses the bone. Leave the toes visible."
+            }
+          ]
         },
         {
           "id": "i-xray",
-          "text": "Film in the cast, again at about 1 week, when most slips show, and once more at 2 weeks."
+          "text": [
+            {
+              "text": "Film",
+              "bold": true
+            },
+            {
+              "text": " in the cast, again at about 1 week, when most slips show, and once more at 2 weeks."
+            }
+          ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-fhf-mouldimg",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "9eb4f634a8bb4c6e21753902722c9efef2348ee85db8c2c70dadbd5354898ad8",
+        "width": 670,
+        "height": 790
+      },
+      "alt": "Drawing of two hands with fingers locked, pressing a forearm cast between the flat palms. Beside it a cross-section: an oval cast, arrows pressing from front and back, and the two forearm bones pushed apart.",
+      "caption": "Moulding a forearm cast. Press front and back with flat palms until it sets. The oval shape pushes the radius and ulna apart; in a round cast they roll and slip.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Drawing: moulding a forearm cast into an oval with the flat hands (Figure 7)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137532/",
+        "licence": "cc-by-4.0",
+        "credit": "Drawing: Oper Orthop Traumatol 2025;37(3-4):195-212, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "A white cast runs from the palm to below the elbow, with fingers and thumb free. Two hands meet round its middle, one flat palm on the front and one on the back. The cross-section is wider from side to side than from front to back, with a double arrow between the two bones."
     },
     {
       "type": "text",
       "id": "b-fhf-castindex",
       "content": [
         {
-          "text": "Cast index:",
+          "text": "Check your moulding: the cast index.",
           "bold": true
         },
         {
-          "text": " on the film at the fracture, the inside width of the cast on the lateral view divided by the width on the front view. A forearm cast should be oval, so a low ratio is good. An adult wrist study called above 0.7 poor moulding. It checks your work; it does not replace the next film."
+          "text": " At the level of the fracture, divide the inside width of the cast on the side view by the inside width on the front view. An oval cast gives a low number. In children the aim is 0.8 or less; an adult wrist study called above 0.7 poor moulding. It does not replace the next film."
         }
       ],
       "segments": [
         "resident",
         "practice",
         "pg"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-fhf-indeximg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "53654283d669478b71325393a7cf313a38541f5a14fdc542282e47770b98d54e",
+        "width": 669,
+        "height": 646
+      },
+      "alt": "Two X-rays of a child's wrist in a cast. a: side view, with a red line A across the inside of the cast. b: front view, with a longer red line B across the inside of the cast.",
+      "caption": "Cast index = A divided by B. Here A is clearly shorter than B, so the cast is oval. A round cast would give a number near 1.",
+      "source": {
+        "origin": "open-licence",
+        "title": "X-rays: measuring the cast index of a forearm cast in a child (Figure 6)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137532/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Oper Orthop Traumatol 2025;37(3-4):195-212, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "list",
+      "id": "b-fhf-castafter",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-advice",
+          "text": [
+            {
+              "text": "Tell the patient",
+              "bold": true
+            },
+            {
+              "text": " (and write it down): keep the limb raised and the cast dry, and move every free joint. Come back at once, day or night, for growing pain, or fingers or toes that are numb, blue, cold or will not move."
+            }
+          ]
+        },
+        {
+          "id": "i-split",
+          "text": [
+            {
+              "text": "To split a cast,",
+              "bold": true
+            },
+            {
+              "text": " cut it along its whole length, then cut every strand of padding down to skin, and spread it. In one model, splitting plaster lowered the pressure by 40 to 60%, and cutting the padding by another 10 to 20%."
+            }
+          ]
+        }
       ]
     },
     {
@@ -553,8 +846,8 @@
         {
           "id": "r-tight",
           "cells": [
-            "Tight cast, compartment syndrome",
-            "Rising pain, pain on passive stretch",
+            "Tight cast, or compartment syndrome under it",
+            "Rising pain, worse when you gently stretch the fingers or toes. The pulse may still be present",
             [
               {
                 "text": "Split every layer to skin "
@@ -564,7 +857,7 @@
                 "bold": true
               },
               {
-                "text": ". See the patient again within 30 minutes"
+                "text": ". Keep the limb level with the heart, not high. Call your senior and look again within 30 minutes: no better means fasciotomy"
               }
             ]
           ]
@@ -574,46 +867,46 @@
           "cells": [
             "Pressure sore",
             "A burning spot, then a smell. Pain that stops may mean dead skin",
-            "Cut a window, look, replace the window"
+            "Cut a window, look, and put the window back so that the skin does not bulge"
           ]
         },
         {
           "id": "r-nerve",
           "cells": [
-            "Nerve pressure",
-            "Foot drop from the fibular neck; numb thumb",
-            "Release and pad"
+            "Pressure on a nerve",
+            "Foot drop (neck of the fibula) or a numb thumb (median nerve)",
+            "Release the cast at once, then pad and re-apply"
           ]
         },
         {
           "id": "r-loose",
           "cells": [
             "Loose cast",
-            "Swelling has gone; fracture slips",
-            "Change it, film again"
+            "Swelling has gone down and the fracture slips",
+            "Change the cast and film again"
           ]
         },
         {
           "id": "r-saw",
           "cells": [
-            "Saw burn",
-            "Dragging a hot blade",
-            "Move the saw up and down, not along; cool it often"
+            "Saw burn or cut",
+            "A hot or blunt blade dragged along the skin",
+            "Hold the saw at a right angle; press in, lift out, move along. Never slide it, and let it cool"
           ]
         },
         {
           "id": "r-clot",
           "cells": [
             "Clot in the leg",
-            "Calf pain, breathlessness",
-            "Assess risk. Routine heparin did not help unselected patients (POT-CAST); a TRiP(cast) score under 7 is a safe reason to leave it out"
+            "Calf pain, a swollen leg or breathlessness",
+            "Assess the risk first. Heparin for everyone in a cast did not help (POT-CAST trial). With a TRiP(cast) risk score under 7 it can safely be left out"
           ]
         },
         {
           "id": "r-stiff",
           "cells": [
             "Stiffness",
-            "Joints that were free are not moved",
+            "Joints that were left free are not moved",
             "Exercise all free joints from day 1"
           ]
         }
@@ -622,30 +915,30 @@
     {
       "type": "table",
       "id": "b-fhf-traction",
-      "caption": "Traction: names examiners ask, and where it is still used",
+      "caption": "Traction holds length while muscle spasm settles: the names examiners ask",
       "rowHeaders": true,
       "columns": [
         "Type",
-        "For",
-        "Watch"
+        "Used for",
+        "What to watch"
       ],
       "rows": [
         {
           "id": "r-skin",
           "cells": [
-            "Skin (Buck), straight pull",
-            "Short-term comfort; a child's femur",
-            "Light loads only. Blisters in the old; foot drop from tight bandage"
+            "Skin traction (Buck): a straight pull on taped skin",
+            "Comfort before surgery; a child's femur",
+            "Light loads only. Blisters in thin skin; foot drop from a tight bandage"
           ]
         },
         {
           "id": "r-gallows",
           "cells": [
-            "Gallows (Bryant): both legs up, buttocks just clear",
-            "Femoral fracture in an infant. NICE: up to 18 months and not over 15 kg; some units stop at 10 kg",
+            "Gallows (Bryant): both legs held up, buttocks just clear of the bed",
+            "Femoral fracture in an infant. NICE (UK): up to 18 months and not over 15 kg; some units stop at 10 kg",
             [
               {
-                "text": "Circulation of "
+                "text": "The circulation of "
               },
               {
                 "text": "both",
@@ -660,41 +953,41 @@
         {
           "id": "r-thomas",
           "cells": [
-            "Thomas splint, fixed or balanced",
-            "Femoral shaft, transport",
-            "Ring sores at the groin; knee stiffness"
+            "Thomas splint: a ring at the groin and two side bars, fixed or balanced with weights",
+            "Femoral shaft; moving the patient",
+            "Ring sores at the groin; a stiff knee"
           ]
         },
         {
           "id": "r-russell",
           "cells": [
-            "Hamilton-Russell",
-            "Femur and hip: a sling under the knee adds a second pull",
-            "Sling pressing behind the knee"
+            "Hamilton-Russell: a sling under the knee adds an upward pull",
+            "Femur and hip; the two pulls add up along the femur",
+            "The sling pressing behind the knee"
           ]
         },
         {
           "id": "r-9090",
           "cells": [
-            "90-90",
-            "Child's proximal femur, where the upper piece is flexed",
-            "Pin near the growth plate"
+            "90-90: hip and knee both at a right angle",
+            "A child's proximal femur, where muscles flex the upper piece",
+            "A pin too near the growth plate"
           ]
         },
         {
           "id": "r-perkins",
           "cells": [
-            "Perkins: tibial pin, knee moving",
+            "Perkins: a tibial pin, with the knee moving early",
             "Adult femur where there is no nail",
-            "Daily length and rotation"
+            "Length and rotation, every day"
           ]
         },
         {
           "id": "r-dunlop",
           "cells": [
-            "Dunlop",
+            "Dunlop: the arm pulled out to the side, elbow part bent",
             "Swollen supracondylar fracture in a child",
-            "Pulse and fingers"
+            "Pulse and finger movement"
           ]
         }
       ],
@@ -711,6 +1004,89 @@
     },
     {
       "type": "list",
+      "id": "b-fhf-skintx",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-chk",
+          "text": [
+            {
+              "text": "Check",
+              "bold": true
+            },
+            {
+              "text": " foot movement, sensation and pulses. Not on fragile or broken skin."
+            }
+          ]
+        },
+        {
+          "id": "i-tape",
+          "text": [
+            {
+              "text": "Pad",
+              "bold": true
+            },
+            {
+              "text": " the malleoli and the neck of the fibula. Lay the tape down both sides of the leg, with about four fingers' breadth free beyond the sole so that the foot can move."
+            }
+          ]
+        },
+        {
+          "id": "i-wrap",
+          "text": [
+            {
+              "text": "Bandage",
+              "bold": true
+            },
+            {
+              "text": " from above the ankle upwards, without covering the malleoli, the Achilles tendon or the knee."
+            }
+          ]
+        },
+        {
+          "id": "i-wt",
+          "text": [
+            {
+              "text": "Hang the weight",
+              "bold": true
+            },
+            {
+              "text": " freely over a pulley, in line with the leg: no more than about 4.5 kg, less in a small patient. More shears the skin."
+            }
+          ]
+        },
+        {
+          "id": "i-foot",
+          "text": [
+            {
+              "text": "Raise the foot of the bed,",
+              "bold": true
+            },
+            {
+              "text": " so that body weight pulls back."
+            }
+          ]
+        },
+        {
+          "id": "i-day",
+          "text": [
+            {
+              "text": "Every day",
+              "bold": true
+            },
+            {
+              "text": " inspect the skin and test that the big toe lifts. Take it off for blisters or numbness."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "list",
       "id": "b-fhf-pins",
       "style": "bullet",
       "items": [
@@ -718,18 +1094,18 @@
           "id": "i-tib",
           "text": [
             {
-              "text": "Proximal tibia:",
+              "text": "Proximal tibia (the usual one):",
               "bold": true
             },
             {
-              "text": " about 2 cm behind and just below the tibial tuberosity, from the "
+              "text": " about 2 cm behind the tibial tuberosity and 1 to 2 cm below it, from the "
             },
             {
               "text": "outer side inwards",
               "bold": true
             },
             {
-              "text": ", so that you control the end near the common peroneal nerve. Not with a knee ligament injury, and not through a child's growth plate."
+              "text": ", so that you control the end near the common peroneal nerve. Do not use it if the knee ligaments may be torn, or in a child under 10, whose growth plate is close."
             }
           ]
         },
@@ -741,14 +1117,14 @@
               "bold": true
             },
             {
-              "text": " just above the level of the top of the patella and the adductor tubercle, from the  "
+              "text": " about 2 cm above the top of the patella and just above the adductor tubercle (the bony point on the inner side of the knee), from the "
             },
             {
               "text": "inner side outwards",
               "bold": true
             },
             {
-              "text": ", so that you control the side of the femoral artery in the adductor canal. Bend the knee first. Stay outside the capsule, and clear of the growth plate in a child."
+              "text": ", so that you control the side of the femoral artery. Bend the knee first. Avoid the joint and growth plate."
             }
           ]
         },
@@ -760,7 +1136,14 @@
               "bold": true
             },
             {
-              "text": " from the inner side outwards, through the tuberosity, well behind and below the posterior tibial nerve and vessels."
+              "text": " draw a line from the medial malleolus to the point of the heel, and enter two-thirds of the way along it, from the "
+            },
+            {
+              "text": "inner side outwards",
+              "bold": true
+            },
+            {
+              "text": ". This avoids the posterior tibial nerve and vessels."
             }
           ]
         },
@@ -772,13 +1155,136 @@
               "bold": true
             },
             {
-              "text": " about 3 cm beyond the tip, from the inner side outwards, so that you control the end near the ulnar nerve. A plain Steinmann pin can slide; a Denham pin has a threaded middle and grips soft bone."
+              "text": " about 3 cm beyond the tip, from the inner side outwards, so that you control the end near the ulnar nerve."
             }
           ]
         },
         {
           "id": "i-load",
-          "text": "About 10% of body weight is usually enough for an adult femur, with the foot of the bed raised as counterpull. Measure length and rotation daily and film weekly at first."
+          "text": [
+            {
+              "text": "Load:",
+              "bold": true
+            },
+            {
+              "text": " about 10% of body weight (sources give a tenth to a seventh) for an adult femur, with the foot of the bed raised. Measure length and rotation daily; film weekly at first."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-fhf-pinimg",
+      "kind": "photo",
+      "asset": {
+        "sha256": "1fd3cb02a50762521f2a605dd2dff6d9fec25ae022934a094d51d16ee8d63dd5",
+        "width": 800,
+        "height": 684
+      },
+      "alt": "Front of a knee with purple skin marks. P is on the patella and F on the head of the fibula at the outer side. Below them a black X is marked 2 cm to the outer side of the tibial tuberosity and 2 cm below it.",
+      "caption": "Mark before you drill. P is the patella, F the head of the fibula, and X the entry point for a tibial pin. The common peroneal nerve winds round the neck of the fibula just below F, so keep X well in front of it.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Photo: skin marks for a proximal tibial traction pin (Figure 16)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7515792/",
+        "licence": "cc-by-3.0",
+        "credit": "Photo: Cureus 2020;12(8):e10034, CC BY 3.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "list",
+      "id": "b-fhf-pinstep",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-mark",
+          "text": [
+            {
+              "text": "Mark,",
+              "bold": true
+            },
+            {
+              "text": " clean and drape. Put local anaesthetic into the skin and periosteum on both sides, within the dose limit for body weight."
+            }
+          ]
+        },
+        {
+          "id": "i-cut",
+          "text": [
+            {
+              "text": "Cut",
+              "bold": true
+            },
+            {
+              "text": " the skin only, then spread down to bone with artery forceps."
+            }
+          ]
+        },
+        {
+          "id": "i-centre",
+          "text": [
+            {
+              "text": "Find the centre:",
+              "bold": true
+            },
+            {
+              "text": " feel the front and back edges of the bone with the pin tip, then settle midway."
+            }
+          ]
+        },
+        {
+          "id": "i-drill",
+          "text": [
+            {
+              "text": "Drill slowly,",
+              "bold": true
+            },
+            {
+              "text": " at a right angle to the limb and parallel to the joint. When the pin tents the far skin, cut over it."
+            }
+          ]
+        },
+        {
+          "id": "i-bow",
+          "text": [
+            {
+              "text": "Fit the stirrup,",
+              "bold": true
+            },
+            {
+              "text": " cover the sharp ends, dress the holes and hang the weight."
+            }
+          ]
+        },
+        {
+          "id": "i-ok",
+          "text": [
+            {
+              "text": "Check",
+              "bold": true
+            },
+            {
+              "text": " foot movement and pulses, and film the pin. A Steinmann pin is smooth and can slide; a Denham pin has a threaded middle."
+            }
+          ]
+        },
+        {
+          "id": "i-bad",
+          "text": [
+            {
+              "text": "Take it out",
+              "bold": true
+            },
+            {
+              "text": " if it is loose, painful or discharging pus, or if a new foot drop appears."
+            }
+          ]
         }
       ],
       "segments": [
@@ -802,7 +1308,7 @@
           "bold": true
         },
         {
-          "text": " Fix when a joint surface is displaced; when the reduction cannot be got or cannot be held (forearm shafts in adults, displaced femoral neck); when the patient must be mobilised (hip, femur, several injuries); when a vessel needs repair; in most open and pathological fractures. Do not fix because the film looks untidy."
+          "text": " Fix when a joint surface is displaced; when a reduction cannot be got or held (adult forearm shafts, displaced femoral neck); when the patient must get out of bed (hip, femur, several injuries); when a vessel needs repair; and in most open or pathological fractures."
         }
       ]
     },
@@ -815,14 +1321,14 @@
           "bold": true
         },
         {
-          "text": " Absolute: no movement under normal load, by compression between fragments. Use it for joints and simple shafts; healing is direct. Relative: a little movement, by splinting across the fracture. Use it for multifragmentary shafts; healing is by callus. Nails, external fixators, casts and bridge plates are splints."
+          "text": " Absolute: the fragments are squeezed together and do not move under normal load. Use it for joints and simple shafts. Relative: the implant is a splint that allows a little movement, for shafts in many pieces. Nails, external fixators, casts and bridge plates are all splints."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-fhf-screw",
-      "caption": "Screws: numbers to know",
+      "caption": "Screws: the drill is smaller than the thread, so that the thread bites",
       "rowHeaders": true,
       "columns": [
         "Screw",
@@ -849,15 +1355,15 @@
         {
           "id": "r-65",
           "cells": [
-            "6.5 mm cancellous",
+            "6.5 mm cancellous (coarse thread for spongy bone)",
             "3.2 mm",
-            "Metaphysis; the thread must lie wholly beyond the fracture to compress"
+            "Wide ends of bones. The thread must lie wholly beyond the fracture, or it cannot compress"
           ]
         },
         {
           "id": "r-lag",
           "cells": [
-            "Any screw used as a lag screw",
+            "Any screw used as a lag screw, that is, to pull two pieces together",
             [
               {
                 "text": "Near cortex drilled to the "
@@ -870,17 +1376,17 @@
                 "text": " thread size (gliding hole), far cortex to the core size"
               }
             ],
-            "Compresses two pieces. Aim across the fracture at a right angle to it"
+            "Slides through the near piece, grips the far one, and squeezes them together. Aim at a right angle to the fracture"
           ]
         },
         {
           "id": "r-lock",
           "cells": [
             "Locking screw",
-            "Through the threaded guide",
+            "Through the threaded guide, so that it enters straight",
             [
               {
-                "text": "Head locks in the plate. It "
+                "text": "The head screws into the plate. It "
               },
               {
                 "text": "holds",
@@ -909,15 +1415,15 @@
           "id": "r-comp",
           "cells": [
             "Compression",
-            "Oval hole pushes bone as the screw head slides; prebend the plate so that the far cortex closes",
-            "Transverse radius or ulna"
+            "The screw head slides down an oval hole and pushes the bone towards the fracture. Prebend the plate so that the far cortex closes too",
+            "Transverse fracture of the radius or ulna"
           ]
         },
         {
           "id": "r-neut",
           "cells": [
             "Neutralisation (protection)",
-            "Shields a lag screw from bending and twist",
+            "A lag screw does the compressing; the plate shields it from bending and twist",
             "Lateral malleolus with a lag screw"
           ]
         },
@@ -925,35 +1431,55 @@
           "id": "r-butt",
           "cells": [
             "Buttress or antiglide",
-            "Stops a fragment sliding, by standing at its tip",
-            "Tibial plateau, volar distal radius"
+            "Stands against the tip of a fragment and stops it sliding down",
+            "Tibial plateau, volar (palm-side) lip of the distal radius"
           ]
         },
         {
           "id": "r-bridge",
           "cells": [
             "Bridge",
-            "Fixed only at both ends; pieces in the middle untouched. Long plate, few screws",
-            "Multifragmentary shaft"
+            "Fixed only at both ends; the pieces in the middle are not touched. A long plate with few screws",
+            "Shaft in many pieces"
           ]
         },
         {
           "id": "r-tens",
           "cells": [
             "Tension band",
-            "On the side that opens under load; turns pull into compression. The opposite cortex must be sound",
-            "Olecranon, patella; plate on the outer femur"
+            "On the side that opens under load, it turns pull into compression. The opposite cortex must be sound",
+            "Olecranon and patella; a plate on the outer side of the femur"
           ]
         },
         {
           "id": "r-lcp",
           "cells": [
             "Locking plate",
-            "Works as a fixator inside the skin; needs no friction on bone, so spares the periosteum",
-            "Porotic bone, short end segments"
+            "A fixator inside the skin: not pressed on to the bone, so it spares the periosteum",
+            "Weak (osteoporotic) bone, short end fragments"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-fhf-bridgeimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "b7bd712f6b3ad5e5fc40938b21a15498a745145846b0b06280e9afe5ee255bcc",
+        "width": 551,
+        "height": 692
+      },
+      "alt": "Front X-ray of a child's right femur. A long plate lies on the outer side of the shaft with screws only near its two ends. Cloudy new bone surrounds the long fracture between them.",
+      "caption": "A bridge plate 8 weeks after a femoral shaft fracture with a butterfly fragment, in a child of 8. No screw lies over the fracture, so it could move a little and form callus: the cloudy new bone.",
+      "source": {
+        "origin": "open-licence",
+        "title": "X-ray: bridge plate on a child's femoral shaft with callus at 8 weeks (Figure 9)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4960060/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Strategies Trauma Limb Reconstr 2016;11(2):87-97, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "trap",
@@ -961,14 +1487,14 @@
       "title": "Where people go wrong: lock everything",
       "content": [
         {
-          "text": "A surgeon fills every hole of a locking plate. The construct is too stiff, callus does not form, and the plate breaks over the fracture; or the bone breaks at its end. Reduce "
+          "text": "A surgeon fills every hole of a locking plate. It is now too stiff for callus, so the plate breaks, or the bone breaks at its end. Reduce "
         },
         {
           "text": "first",
           "bold": true
         },
         {
-          "text": ", because a locked screw fixes any gap in place. In a bridge, leave holes empty over the fracture, use a long plate, and spread the screws. Compress before you lock."
+          "text": ", because a locked screw fixes any gap in place. In a bridge, spread the screws and leave the holes over the fracture empty. Compress before you lock."
         }
       ]
     },
@@ -987,7 +1513,7 @@
       "id": "h-fhf-nail",
       "level": 1,
       "text": "Nails and external fixators",
-      "minutes": 7
+      "minutes": 8
     },
     {
       "type": "text",
@@ -998,14 +1524,14 @@
           "bold": true
         },
         {
-          "text": " lies near the centre of the limb, so it shares load and the patient can walk early. It is put in away from the fracture, which spares the haematoma. Locking screws at both ends control length and rotation. Stiffness rises with the fourth power of the radius. "
+          "text": " lies in the marrow canal, so it shares load with the bone and the patient can walk early. It goes in away from the fracture, which spares the haematoma. Locking screws at both ends control length and rotation. Stiffness rises with the fourth power of the radius. "
         },
         {
           "text": "Working length",
           "bold": true
         },
         {
-          "text": " is the distance between the points where the nail grips on each side: the longer it is, the more it bends and twists."
+          "text": " is the distance between the points where the nail grips on each side. The longer it is, the more it bends."
         }
       ]
     },
@@ -1016,27 +1542,27 @@
       "rowHeaders": true,
       "columns": [
         "Choice",
-        "For",
-        "Against"
+        "Reasons for",
+        "Reasons against"
       ],
       "rows": [
         {
           "id": "r-reamed",
           "cells": [
-            "Reamed nail",
+            "Reamed nail (the canal is widened first)",
             [
               {
-                "text": "Thicker, stronger, longer contact; reamings act as graft. In SPRINT, fewer reoperations, mostly fewer dynamisations, in "
+                "text": "A thicker, stronger nail; the bone dust acts as graft. In the SPRINT trial, fewer reoperations in "
               },
               {
                 "text": "closed",
                 "bold": true
               },
               {
-                "text": " tibial fractures"
+                "text": " tibial fractures, mostly fewer dynamisations (removing a locking screw so that the gap can close)"
               }
             ],
-            "Destroys the inner blood supply for weeks; heats bone; pushes marrow to the lungs"
+            "Destroys the inner blood supply for weeks, heats bone, pushes marrow fat to the lungs"
           ]
         },
         {
@@ -1055,23 +1581,23 @@
                 "text": " tibial fractures SPRINT found no clear difference"
               }
             ],
-            "Thinner nail, more broken screws"
+            "The nail is thinner, and more screws break"
           ]
         },
         {
           "id": "r-static",
           "cells": [
-            "Static locking",
-            "Holds length and rotation. The default",
-            "Rarely, holds a gap open"
+            "Static locking (screws at both ends in round holes)",
+            "Holds length and rotation. This is the default",
+            "Can occasionally hold a gap open"
           ]
         },
         {
           "id": "r-dyn",
           "cells": [
-            "Dynamic locking",
+            "Dynamic locking (a slotted hole lets the nail slide)",
             "Lets the fracture close under load in a stable transverse pattern",
-            "Shortens or twists an unstable one"
+            "An unstable fracture shortens or twists"
           ]
         }
       ]
@@ -1083,24 +1609,45 @@
       "items": [
         {
           "id": "i-entry",
-          "text": "Entry point decides the reduction. Femur: tip of the trochanter or piriformis fossa, by nail design. Tibia: in line with the canal, just medial to the lateral tibial spine, at the front edge of the plateau."
+          "text": [
+            {
+              "text": "Entry point",
+              "bold": true
+            },
+            {
+              "text": " decides the reduction, because the nail follows the hole. Femur: the tip of the greater trochanter, or the piriformis fossa just inside it, by nail design. Tibia: just medial to the lateral tibial spine on the front view, and at the front edge of the joint surface on the side view."
+            }
+          ]
         },
         {
           "id": "i-red",
-          "text": "Reduce before you ream. A nail does not reduce a fracture near the wide end of a bone: use blocking screws, a clamp or a small plate."
+          "text": [
+            {
+              "text": "Reduce before you ream.",
+              "bold": true
+            },
+            {
+              "text": " A nail does not reduce a fracture near a wide bone end: use blocking screws (beside the nail, to steer it), a clamp or a small plate."
+            }
+          ]
         },
         {
           "id": "i-heat",
-          "text": "Sharp reamers, slow passes, no tourniquet for the tibia: heat kills the canal."
+          "text": [
+            {
+              "text": "Ream gently:",
+              "bold": true
+            },
+            {
+              "text": " sharp reamers, slow passes, no tourniquet for the tibia. Heat kills bone."
+            }
+          ]
         },
         {
           "id": "i-rot",
           "text": [
             {
-              "text": "Check length and "
-            },
-            {
-              "text": "rotation",
+              "text": "Check length and rotation",
               "bold": true
             },
             {
@@ -1110,7 +1657,15 @@
         },
         {
           "id": "i-neck",
-          "text": "Femur: look at the femoral neck on live images before and after."
+          "text": [
+            {
+              "text": "Femur:",
+              "bold": true
+            },
+            {
+              "text": " look at the femoral neck on live X-ray before and after."
+            }
+          ]
         }
       ],
       "segments": [
@@ -1123,18 +1678,18 @@
       "id": "b-fhf-exfix",
       "content": [
         {
-          "text": "External fixator.",
+          "text": "An external fixator",
           "bold": true
         },
         {
-          "text": " Best for damage control, dirty wounds, swollen joints and bone transport. Two threaded pins in each main fragment, 5 or 6 mm in an adult leg. It is stiffer with thicker pins, pins spread wide in each fragment, a pin near (but outside) the zone of injury, the rod closer to bone, a second rod, and fragments that touch. "
+          "text": " holds the bone with pins through the skin joined to a rod outside. It suits damage control, dirty wounds, swollen joints and bone transport. Use two pins in each main fragment, 5 or 6 mm in an adult leg. It is stiffer with thicker pins, pins spread wide in each fragment, a pin near (but outside) the zone of injury, the rod closer to bone, a second rod, and fragments that touch. "
         },
         {
           "text": "Pin thickness counts most.",
           "bold": true
         },
         {
-          "text": " Put pins through safe corridors, where bone lies under skin, and never into a joint."
+          "text": " Put pins where bone lies under skin, away from nerves and vessels, and never into a joint."
         }
       ]
     },
@@ -1152,7 +1707,7 @@
           "bold": true
         },
         {
-          "text": " Most can stay for life. Remove it for pain, infection, prominence or growth. Do not remove a forearm plate early or for no reason: in one series 6.3% broke again after removal against 2.1% with the plate left in. Protect the limb for some weeks afterwards, because every empty hole is a weak point."
+          "text": " Most can stay for life. Remove it for pain, infection, prominence or growth. Do not remove a forearm plate early or for no reason: in one series 6.3% broke again after removal against 2.1% with the plate left in. Protect the limb for some weeks: every empty hole is a weak point."
         }
       ],
       "segments": [
@@ -1170,14 +1725,14 @@
           "bold": true
         },
         {
-          "text": " is still common in India, and tight splints and herbal wraps cause compartment syndrome, nerve palsy and gangrene. Take every layer off and look. Ask kindly, or the next patient will hide it. "
+          "text": " is still common in India. Its tight splints and wraps cause compartment syndrome, nerve palsy and gangrene. Take every layer off and look. Ask kindly, or the patient will hide it. "
         },
         {
-          "text": "Where there is no image intensifier,",
+          "text": "Where there is no image intensifier (live X-ray in theatre),",
           "bold": true
         },
         {
-          "text": " good casting, Perkins traction and open nailing remain real skills, and many fractures do well in them. Send on the ones that do not: displaced joint fractures, adult forearm shafts, and the femoral neck. Implants come under the Medical Devices Rules 2017: record the maker, size and lot, paste the sticker in the notes and give the patient a copy."
+          "text": " casting, Perkins traction and open nailing still treat many fractures well. Send on those that do badly without fixation: displaced joint fractures, adult forearm shafts and the femoral neck. Implants come under the Medical Devices Rules 2017: record the maker, size and lot, paste the sticker in the notes and give the patient a copy."
         }
       ],
       "sources": [
@@ -1191,7 +1746,7 @@
       "points": [
         {
           "id": "p1",
-          "text": "The pattern tells you the force; the force tells you about the soft tissue."
+          "text": "The pattern shows the force, and the force warns you about the soft tissue."
         },
         {
           "id": "p2",
@@ -1199,11 +1754,11 @@
         },
         {
           "id": "p3",
-          "text": "Movement gives callus; compression gives direct healing. Do not mix the two."
+          "text": "Movement gives callus; compression gives direct healing."
         },
         {
           "id": "p4",
-          "text": "Simple fracture: close and compress. Multifragmentary: bridge, long plate, few screws."
+          "text": "Simple fracture: compress. Many pieces: bridge with a long plate and few screws."
         },
         {
           "id": "p5",
@@ -1219,7 +1774,7 @@
         },
         {
           "id": "p8",
-          "text": "Nail: entry point and rotation. Ream closed tibias. Fixator: thick pins, rod near bone."
+          "text": "Nail: get the entry point and rotation right. Fixator: thick pins, rod near bone."
         }
       ]
     }
@@ -1359,7 +1914,7 @@
           "C": "New bone round a forearm suggests it.",
           "D": "The bone appears to be joining."
         },
-        "whyRight": "Compression aims at direct healing without callus. Callus here is a reaction to movement, and lucency round screws confirms it. Check CRP, examine for infection and plan stable fixation.",
+        "whyRight": "Compression aims at direct healing without callus. Callus here is a reaction to movement, and lucency round screws confirms it. Check C-reactive protein (CRP, a blood marker of inflammation), examine for infection and plan stable fixation.",
         "memoryCues": [
           "Callus under a compression plate is a complaint."
         ],

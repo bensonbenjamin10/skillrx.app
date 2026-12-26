@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 31
+        "minutes": 40
       },
       {
         "segment": "practice",
-        "minutes": 21
+        "minutes": 28
       },
       {
         "segment": "pg",
-        "minutes": 27
+        "minutes": 35
       },
       {
         "segment": "mbbs",
-        "minutes": 18
+        "minutes": 24
       }
     ],
     "aliases": [
@@ -55,7 +55,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:49:24+05:30",
+    "draftedAt": "2026-12-26T17:30:00+05:30",
     "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
@@ -68,21 +68,26 @@
       "id": "h-fmj-sub",
       "level": 1,
       "text": "The subtrochanteric fracture",
-      "minutes": 6
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-fmj-intro",
+      "content": "You meet a broken femur in casualty in a young rider after a crash, a child, an older person after a simple fall, or someone with a joint replacement. The first hour is the same: treat shock, straighten and splint the leg, check pulses and nerves, and film the whole bone with the hip and the knee. After this note you should be able to do that, name the usual operation for each region, and find the injuries that are often missed."
     },
     {
       "type": "text",
       "id": "b-fmj-subpic",
       "content": [
         {
-          "text": "This is a break from the lesser trochanter to 5 cm below it. The bone there carries the highest bending load in the body: the inner cortex is squeezed and the outer one stretched. It is hard cortical bone, so it heals slowly. Three groups get it: young people in crashes, older people who fall, and patients on a bisphosphonate or with a metastasis. "
+          "text": "A subtrochanteric fracture lies between the lesser trochanter and a point 5 cm below it. Every step squeezes the inner cortex here and stretches the outer one, and hard cortex heals slowly, so the implant carries a high load for months. It breaks in young people in crashes, older people who fall, and patients who have a metastasis or take a bisphosphonate (an osteoporosis drug that slows bone turnover). "
         },
         {
           "text": "If the injury was slight, ask why the bone broke.",
           "bold": true
         },
         {
-          "text": " A clean transverse line with a beak on the outer cortex is an atypical fracture: film the other femur."
+          "text": " A clean transverse line that starts at a beak on the outer cortex is an atypical fracture, a stress fracture linked to these drugs: film the other femur too."
         }
       ]
     },
@@ -95,16 +100,36 @@
           "bold": true
         },
         {
-          "text": " The lower piece is pulled in and up by the adductors. You cannot traction the shaft straight and expect the upper piece to follow. Bring the shaft to it, or control it directly."
+          "text": " The lower piece is pulled in and up by the adductors. Pulling on the leg moves only the lower piece. So bring the shaft to the upper piece, or push that piece down."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-fmj-sub-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "97e8875be4b272f83d7c16411b05a4d6a03c06558782a78fa8abaca437d60acb",
+        "width": 646,
+        "height": 643
+      },
+      "alt": "Four front-view radiographs of left hips in two patients. A and C show fractures just below the trochanters with the lesser trochanter split off as a separate piece; in C the shaft has moved up and outwards past the short upper piece. B and D show the same hips after surgery, with a metal nail in the canal and a screw running up into the femoral head.",
+      "caption": "Two fractures before (A, C) and after (B, D) nailing. The lesser trochanter is split off in both, so the inner support is lost and the nail carries the load. After surgery check for a central screw and no varus.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Left subtrochanteric fractures before and after nailing, two patients (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13393835/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: BMC Musculoskelet Disord 2026;27:617, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "table",
       "id": "b-fmj-russell",
       "rowHeaders": true,
       "columns": [
-        "Russell-Taylor",
+        "Russell-Taylor type",
         "What is broken",
         "What it changes"
       ],
@@ -113,36 +138,36 @@
           "id": "r-1a",
           "cells": [
             "IA",
-            "Below the lesser trochanter; piriformis fossa sound",
-            "Any locked nail"
+            "The break is below the lesser trochanter. The piriformis fossa (the pit just inside the greater trochanter) is intact",
+            "The inner side still gives support, so any locked nail will do"
           ]
         },
         {
           "id": "r-1b",
           "cells": [
             "IB",
-            "Lesser trochanter too; fossa sound",
-            "Nail with screws into the head"
+            "The lesser trochanter is broken too, but the fossa is intact",
+            "The upper piece gives little hold, so use a nail with screws up into the femoral head"
           ]
         },
         {
           "id": "r-2a",
           "cells": [
             "IIA",
-            "Line enters the piriformis fossa",
-            "Avoid a fossa entry: trochanteric nail into the head"
+            "The line runs up into the piriformis fossa; the lesser trochanter is intact",
+            "A nail through the fossa would open the fracture. Enter at the greater trochanter, with a screw into the head"
           ]
         },
         {
           "id": "r-2b",
           "cells": [
             "IIB",
-            "Fossa and lesser trochanter",
-            "As IIA; expect less support on the inner side"
+            "Both the fossa and the lesser trochanter are broken",
+            "As for IIA, but expect less support on the inner side"
           ]
         }
       ],
-      "caption": "Seinsheimer counts the pieces and the inner cortex. The point of both: is the inner side supported?",
+      "caption": "The number is about the fossa, the letter about the lesser trochanter.",
       "segments": [
         "resident",
         "practice",
@@ -156,7 +181,18 @@
       "items": [
         {
           "id": "i-pos",
-          "text": "Long cephalomedullary nail. On the side or on the fracture table; the side position lets the leg flex to meet the upper piece."
+          "text": [
+            {
+              "text": "A nail is a metal rod that sits in the marrow canal. Here use a long "
+            },
+            {
+              "text": "cephalomedullary nail",
+              "bold": true
+            },
+            {
+              "text": ", with a screw through it into the femoral head. Position the patient on the side, where the leg can be flexed to meet the upper piece, or supine on the fracture table."
+            }
+          ]
         },
         {
           "id": "i-red",
@@ -166,17 +202,17 @@
               "bold": true
             },
             {
-              "text": " Push the flexed piece down with a ball spike, or clamp it through a small cut. One or two cables are safe if you strip little."
+              "text": " The canal is wide here, so the nail does not straighten the bone; it holds whatever position it finds. Push the flexed piece down with a ball spike (a pushing rod with a pointed ball at its tip), or clamp it through a small cut. One or two cables are safe if you strip little."
             }
           ]
         },
         {
           "id": "i-ent",
-          "text": "Enter at the tip of the greater trochanter or slightly medial. A lateral entry gives varus."
+          "text": "Enter at the tip of the greater trochanter or slightly medial to it. A lateral entry tips the upper piece into varus (the angle between neck and shaft closes)."
         },
         {
           "id": "i-chk",
-          "text": "Check the inner cortex, the length, and the rotation. Varus and a gap are what break nails."
+          "text": "Before you lock, check both views: inner cortex touching, no varus, length and rotation like the other leg."
         }
       ],
       "segments": [
@@ -194,22 +230,183 @@
       "id": "h-fmj-shaft",
       "level": 1,
       "text": "The adult shaft",
-      "minutes": 10
+      "minutes": 14
     },
     {
       "type": "text",
       "id": "b-fmj-first",
       "content": [
         {
-          "text": "A broken femoral shaft means high energy in the young. Work through the primary survey first. The thigh can hold up to 1.5 litres of blood. Pull the leg straight, splint it (Thomas or a traction splint), give a femoral nerve block, and check pulses before and after. An open wound means an antibiotic within 1 hour. "
+          "text": "A broken femoral shaft in a young adult means high energy, so expect other injuries. Do the primary survey first. The thigh can hide up to 1.5 litres of blood. Give a femoral nerve or fascia iliaca block. Record pulses, movement and feeling, pull the leg straight, splint it, then record them again. An open wound needs an antibiotic within 1 hour. "
         },
         {
           "text": "Fractures of both femurs",
           "bold": true
         },
         {
-          "text": " mark a very sick patient: look for the chest, the pelvis and shock."
+          "text": " mark a very sick patient: look for chest and pelvic injury and shock."
         }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-fmj-splint",
+      "level": 2,
+      "text": "Splint and traction at the bedside"
+    },
+    {
+      "type": "text",
+      "id": "b-fmj-splintwhy",
+      "content": [
+        {
+          "text": "A splint that pulls the leg out to length eases pain. The "
+        },
+        {
+          "text": "Thomas splint",
+          "bold": true
+        },
+        {
+          "text": " is a padded ring with two long side bars: the ring pushes against the sitting bone while cords pull on the leg. Do not use a traction splint with a broken pelvis, or with an injury at the knee or ankle on that side."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fmj-thomas",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-meas",
+          "text": [
+            {
+              "text": "Measure the sound leg.",
+              "bold": true
+            },
+            {
+              "text": " Ring: the girth of the thigh plus about 5 cm. Length: the leg plus 15 to 20 cm. Tie slings across the bars to carry the leg."
+            }
+          ]
+        },
+        {
+          "id": "i-skin",
+          "text": [
+            {
+              "text": "Put on skin traction.",
+              "bold": true
+            },
+            {
+              "text": " Bandage non-adhesive tape down both sides of the leg. Pad the head of the fibula (the common peroneal nerve lies there) and keep the bandage off the ankle bones and Achilles tendon. Leave four fingers' space below the sole for the foot to move."
+            }
+          ]
+        },
+        {
+          "id": "i-ring",
+          "text": [
+            {
+              "text": "Slide the splint on",
+              "bold": true
+            },
+            {
+              "text": " while a helper pulls steadily on the foot. The ring goes up into the groin until it rests on the ischial tuberosity. Pad it."
+            }
+          ]
+        },
+        {
+          "id": "i-tie",
+          "text": [
+            {
+              "text": "Tie the cords",
+              "bold": true
+            },
+            {
+              "text": " to the far end of the splint and tighten them by twisting a stick between them. If you hang a weight from skin traction instead, suit it to the patient's size and never pass 4.5 kg."
+            }
+          ]
+        },
+        {
+          "id": "i-ok",
+          "text": [
+            {
+              "text": "It works if",
+              "bold": true
+            },
+            {
+              "text": " pain falls, the leg is nearly as long as the other, and the pulses are there. Recheck these, ankle movement and the skin under the ring often. If the foot turns cold or numb, loosen it at once."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-fmj-pin",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-when",
+          "text": [
+            {
+              "text": "Upper tibial pin:",
+              "bold": true
+            },
+            {
+              "text": " for an adult whose surgery must wait. Not under 10 years (growth plate), and not if the knee may be unstable: then use the distal femur."
+            }
+          ]
+        },
+        {
+          "id": "i-site",
+          "text": [
+            {
+              "text": "Landmark:",
+              "bold": true
+            },
+            {
+              "text": " one to two finger breadths below the tibial tubercle and two behind it, on the outer side. Give local anaesthetic down to the bone on both sides, then make a small cut."
+            }
+          ]
+        },
+        {
+          "id": "i-dir",
+          "text": [
+            {
+              "text": "Drill from the outer to the inner side.",
+              "bold": true
+            },
+            {
+              "text": " This spares the common peroneal nerve at the neck of the fibula. Keep the pin square to the leg, cut the skin where it tents, and take a film."
+            }
+          ]
+        },
+        {
+          "id": "i-wt",
+          "text": [
+            {
+              "text": "Pull",
+              "bold": true
+            },
+            {
+              "text": " with about one-tenth of body weight (6 kg for a 60 kg adult), at most one-seventh. Support the knee. Check foot lift, pin sites and heels daily."
+            }
+          ]
+        },
+        {
+          "id": "i-fem",
+          "text": [
+            {
+              "text": "A distal femoral pin goes the other way,",
+              "bold": true
+            },
+            {
+              "text": " inner to outer, to keep clear of the femoral artery. Bend the knee. Mark the level 2 cm above the patella, then go two to three finger breadths to the inner side: just above the adductor tubercle (the bony point on top of the medial condyle)."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
       ]
     },
     {
@@ -218,24 +415,44 @@
       "title": "Where people go wrong: the neck fracture above the shaft fracture",
       "content": [
         {
-          "text": "Up to 9% of shaft fractures have a femoral neck fracture on the same side, and 20 to 50% of those are found late. The neck line is steep, near the base and often not displaced. "
+          "text": "Up to 9% of shaft fractures have a femoral neck fracture on the same side, and 20 to 50% of those are found late. The neck line is steep, near the base and often not displaced. If it is missed it can slip, and the femoral head may die. "
         },
         {
           "text": "Look three times:",
           "bold": true
         },
         {
-          "text": " a thin-cut CT of the hip before surgery, a film with the hip turned in, and a live screening of the hip on the table after nailing. Examine the knee ligaments too once the bone is fixed."
+          "text": " a thin-cut CT of the hip before surgery, a film with the hip turned in (it shows the neck at full length), and live screening of the hip on the table after nailing."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-fmj-neck-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "a716b4cdacefa2f9de0ca4a84249c25a2aaa61ba10e930d5265eba4b102416b6",
+        "width": 771,
+        "height": 321
+      },
+      "alt": "Two radiographs of a right femur. A, front view of the pelvis and both upper thighs: an orange arrow marks a break across the right femoral shaft and a black arrow marks a faint dark line at the right femoral neck. B, side view: the shaft is completely broken, with the ends side by side and overlapping, and a black arrow marks the neck.",
+      "caption": "The shaft fracture (orange arrows) catches the eye. The neck fracture (black arrows) is only a faint line and has not moved.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Femoral shaft fracture with an undisplaced neck fracture on the same side (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12637190/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: Int J Surg Case Rep 2025;137:112093, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "table",
       "id": "b-fmj-winquist",
       "rowHeaders": true,
       "columns": [
-        "Winquist-Hansen",
-        "Break-up",
+        "Winquist-Hansen grade",
+        "How broken up it is",
         "What it means"
       ],
       "rows": [
@@ -243,7 +460,7 @@
           "id": "r-w0",
           "cells": [
             "0 and I",
-            "None, or a small chip",
+            "There is no loose piece, or only a small chip",
             "Stable in length and rotation once nailed"
           ]
         },
@@ -251,7 +468,7 @@
           "id": "r-w2",
           "cells": [
             "II",
-            "Butterfly; at least half the cortex still touches",
+            "A wedge (butterfly) has broken off, but at least half of the cortex still touches",
             "Stable in length"
           ]
         },
@@ -259,31 +476,38 @@
           "id": "r-w3",
           "cells": [
             "III",
-            "Less than half the cortex touches",
-            "Will shorten and rotate: lock both ends"
+            "The wedge is large: less than half of the cortex touches",
+            "The bone will shorten and rotate unless both ends of the nail are locked"
           ]
         },
         {
           "id": "r-w4",
           "cells": [
             "IV",
-            "No contact around the whole ring",
-            "As III. Plan length and rotation from the other leg"
+            "The bone is in pieces all the way round, with no contact",
+            "As for III. Take length and rotation from the other leg, as no edges are left to match"
           ]
         }
       ],
-      "caption": "Today every nail is locked at both ends, so the grade warns you about length and rotation."
+      "caption": "Locking means screws through bone and nail. Today every nail is locked at both ends, so the grade is a warning about length and rotation."
     },
     {
       "type": "text",
       "id": "b-fmj-when",
       "content": [
         {
-          "text": "When?",
+          "text": "When to nail?",
           "bold": true
         },
         {
-          "text": " Early definitive nailing, within about 36 hours, if resuscitation has worked: lactate below 4 mmol/L, pH 7.25 or more, base excess -5.5 or better. If not, or with a severe chest or head injury, put on an external fixator and go to intensive care. Change to a nail when stable, ideally within 2 weeks. Hypoxia, confusion and petechiae in the first 1 to 3 days mean fat embolism."
+          "text": " Early definitive nailing, within about 36 hours, is best if resuscitation has worked: lactate below 4 mmol/L, pH 7.25 or more, base excess -5.5 or better. If not, or with a severe chest or head injury, blood loss and the marrow that reaming pushes to the lungs can tip the patient over: put on an external fixator (pins in the bone, joined by a frame outside the leg) and go to intensive care. Change to a nail when stable, ideally within 2 weeks. Hypoxia, confusion and petechiae (pinpoint skin bleeds) in the first 1 to 3 days mean "
+        },
+        {
+          "text": "fat embolism",
+          "bold": true
+        },
+        {
+          "text": " (marrow fat in the lungs and brain): give oxygen and call intensive care."
         }
       ]
     },
@@ -297,33 +521,33 @@
       "id": "b-fmj-entry",
       "rowHeaders": true,
       "columns": [
-        "Nail",
+        "Way in",
         "Good for",
-        "Price"
+        "Drawback"
       ],
       "rows": [
         {
           "id": "r-pir",
           "cells": [
-            "From above, piriformis fossa",
-            "In line with the canal",
-            "Harder to find in a heavy patient; risk to the neck and the head vessels"
+            "From above (antegrade), through the piriformis fossa",
+            "In line with the canal, so the bone stays straight",
+            "Harder to find in a heavy patient. Can crack the neck or harm the vessels of the head"
           ]
         },
         {
           "id": "r-tro",
           "cells": [
-            "From above, greater trochanter",
-            "Easier; heavy patients",
-            "Needs a nail made for it, or it tips into varus. Hip pain and limp"
+            "From above, through the tip of the greater trochanter",
+            "Easier to reach, above all in a heavy patient",
+            "Needs a nail curved for this entry, or the bone tips into varus. Hip pain and a limp may follow"
           ]
         },
         {
           "id": "r-ret",
           "cells": [
-            "From the knee (retrograde)",
-            "Distal shaft, both femurs, broken tibia on the same side, pelvic or acetabular fracture, pregnancy, very heavy patient",
-            "Opens the knee joint. Bury the end"
+            "From the knee (retrograde), through the notch just in front of the posterior cruciate ligament",
+            "Distal shaft; both femurs; a broken tibia on the same side (floating knee); pelvic or acetabular fracture; pregnancy; a very heavy patient",
+            "It opens the knee joint. Bury the end of the nail below the cartilage"
           ]
         }
       ],
@@ -341,31 +565,31 @@
       "items": [
         {
           "id": "i-pos",
-          "text": "On his back or side; well-padded perineal post, traction for the shortest time. Pudendal nerve palsy comes from the post."
+          "text": "Give cefazolin 2 g IV within 60 minutes before the cut (3 g if 120 kg or more). On the fracture table pad the perineal post well and pull for the shortest time: its pressure causes pudendal nerve palsy (numb genitals)."
         },
         {
           "id": "i-guide",
-          "text": "Correct entry point first. Reduce, pass the guide wire to the centre of the lower end on both views."
+          "text": "Find the entry point on both views first. Reduce the fracture, then pass the guide wire to the centre of the lower end on both views, or the bone heals crooked."
         },
         {
           "id": "i-ream",
-          "text": "Ream in small steps, slowly, to a little wider than the nail. Never ream with the bone ends apart."
+          "text": "Ream (widen the canal) slowly, in small steps, to 1 to 1.5 mm wider than the nail. Never ream with the bone ends apart."
         },
         {
           "id": "i-rot",
           "text": [
             {
-              "text": "Set length and rotation from the other leg:",
+              "text": "Set length and rotation from the other leg.",
               "bold": true
             },
             {
-              "text": " match the shape of the lesser trochanter with the patella facing forwards, and the cortical thickness on each side of the fracture."
+              "text": " Before you start, save a picture of the sound hip with the patella facing forwards. A lesser trochanter that now looks different means the bone is turned. The cortex should also be equally thick on each side of the fracture."
             }
           ]
         },
         {
           "id": "i-lock",
-          "text": "Lock both ends. Off the table, compare hip rotation of both legs, test the knee, screen the femoral neck."
+          "text": "Lock both ends. Off the table, compare hip rotation, test the knee ligaments, and screen the femoral neck."
         }
       ],
       "segments": [
@@ -378,28 +602,28 @@
       "id": "b-fmj-after",
       "content": [
         {
-          "text": "Move the knee the next day. With a stout nail and good contact most patients can load as they are able. Union usually takes 12 to 24 weeks. "
+          "text": "Move the knee the next day. With a stout nail and good contact most patients can load as able. Union usually takes 12 to 24 weeks. "
         },
         {
           "text": "Malrotation",
           "bold": true
         },
         {
-          "text": " is the common hidden error: a difference over 10 degrees was found in 1 in 5 in a CT study, and 15 degrees or more usually bothers the patient. If the feet point differently, get a CT of both femurs and correct it early. "
+          "text": " is the common hidden error: a difference over 10 degrees was found in 1 in 5 in a CT study, and 15 degrees or more usually bothers the patient. If the feet point differently, get a CT of both femurs. "
         },
         {
           "text": "Non-union:",
           "bold": true
         },
         {
-          "text": " exclude infection. A thick, stable pattern does well with exchange to a wider reamed nail; a gap needs graft; poor control near the ends needs a plate added beside the nail."
+          "text": " exclude infection first. A stable pattern with much callus does well with a wider reamed nail (exchange). A gap needs graft; poor control near the ends needs a plate beside the nail."
         }
       ]
     },
     {
       "type": "india",
       "id": "b-fmj-india",
-      "content": "Many theatres still nail the femur without an image intensifier. In a 2025 review of nailing from low- and middle-income countries, including India, only 45% of studies used imaging during surgery. Non-union was 5.6%, but malunion reached about 20%. The lesson: the bone joins, the rotation suffers. Without imaging, open the fracture through a small cut, match the bone ends by eye, use a nail locked with an outside jig, and compare both legs before the patient leaves the table. Weeks of traction is a bridge to surgery, not a plan for an adult.",
+      "content": "Many theatres still nail the femur without an image intensifier (live X-ray). In a 2025 review from low- and middle-income countries, including India, only 45% of studies used imaging. About 6% did not unite. Malunion was put at 5% in one part of the review and 20% in another, so check rotation yourself. Without imaging, open the fracture through a small cut, match the ends by eye, lock with an outside jig (a frame that aims at the holes), and compare both legs on the table.",
       "sources": [
         "Nailing of adult femoral shaft fractures in low- and middle-income countries, review (2025, PMC12519559)"
       ]
@@ -414,18 +638,21 @@
       "id": "h-fmj-child",
       "level": 1,
       "text": "The child with a broken femur",
-      "minutes": 6
+      "minutes": 8
     },
     {
       "type": "text",
       "id": "b-fmj-abuse",
       "content": [
         {
-          "text": "First question: could this be abuse?",
+          "text": "A child's femur heals fast, and age guides the treatment. But first ask: "
+        },
+        {
+          "text": "could this be abuse?",
           "bold": true
         },
         {
-          "text": " AAOS (2026) says to evaluate every child under 36 months with a shaft fracture. A baby who does not walk rarely breaks a femur by accident. Undress the child, look for other marks, film the skeleton, and call the paediatrician. Other causes of a weak bone are osteogenesis imperfecta, rickets and a bone cyst."
+          "text": " AAOS (American Academy of Orthopaedic Surgeons, 2026) says to evaluate every child under 36 months with a shaft fracture. A baby who does not walk rarely breaks a femur by accident. Undress the child, look for other marks, film the skeleton, and call the paediatrician. Think also of brittle bones (osteogenesis imperfecta), rickets and a bone cyst."
         }
       ]
     },
@@ -436,15 +663,15 @@
       "columns": [
         "Age",
         "Usual choice",
-        "Watch"
+        "Watch for"
       ],
       "rows": [
         {
           "id": "r-inf",
           "cells": [
             "Up to 6 months",
-            "Pavlik harness or spica: equal results",
-            "Femoral nerve if the hip is flexed too far"
+            "Pavlik harness (straps that hold the hips bent) or hip spica (a plaster from trunk to leg): equal results",
+            "Femoral nerve palsy (no knee straightening) if the hip is flexed too far"
           ]
         },
         {
@@ -452,15 +679,15 @@
           "cells": [
             "6 months to 5 years",
             "Shortening under 2 cm: early hip spica, or traction first and then spica; AAOS accepts both. More shortening: pull it out to length before any spica",
-            "Skin, circulation, loss of position in the first weeks"
+            "Skin, circulation, and loss of position in the first weeks"
           ]
         },
         {
           "id": "r-sch",
           "cells": [
             "5 to 11 years",
-            "Two flexible nails",
-            "Over 49 kg, or a long oblique or broken-up pattern: bridge plate instead"
+            "Two flexible nails, which spare the growth plates",
+            "Over 49 kg, or a long oblique or broken-up pattern: use a bridge plate instead"
           ]
         },
         {
@@ -468,18 +695,89 @@
           "cells": [
             "11 years to maturity",
             "Rigid nail through the outer side of the greater trochanter, bridge plate or flexible nails",
-            "Never through or near the piriformis fossa: the head may die"
+            "Never enter through or near the piriformis fossa: the vessels lie beside it, and the head may die"
           ]
         }
       ],
-      "caption": "Ages are from the AAOS guideline (2026). NICE (NG38) differs: elastic nails at about 4 to 12 years, up to 50 kg; traction at 1 to 6 years, then a spica if needed. Weight and pattern can matter more than the birthday."
+      "caption": "Ages are from the AAOS guideline (2026). NICE (the UK guideline body, NG38) differs: elastic nails at about 4 to 12 years, up to 50 kg; traction at 1 to 6 years, then a spica if needed."
+    },
+    {
+      "type": "list",
+      "id": "b-fmj-spica",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-prep",
+          "text": [
+            {
+              "text": "Prepare.",
+              "bold": true
+            },
+            {
+              "text": " Under general anaesthesia, with live X-ray and a spica table, lay a folded towel on the belly under the padding and pull it out as the plaster hardens: it leaves room to breathe and eat."
+            }
+          ]
+        },
+        {
+          "id": "i-hold",
+          "text": [
+            {
+              "text": "Position.",
+              "bold": true
+            },
+            {
+              "text": " A helper holds the hip flexed about 40 degrees and abducted about 30, the knee flexed about 20, with gentle traction to correct length and rotation."
+            }
+          ]
+        },
+        {
+          "id": "i-roll",
+          "text": [
+            {
+              "text": "Pad and roll.",
+              "bold": true
+            },
+            {
+              "text": " Pad the bony points, then roll from the trunk to 3 to 4 cm above the ankle bones, thicker at the groin, where spicas crack. Leave the foot free to be checked."
+            }
+          ]
+        },
+        {
+          "id": "i-mould",
+          "text": [
+            {
+              "text": "Mould until it sets.",
+              "bold": true
+            },
+            {
+              "text": " Adductors and hip flexors pull the bone into varus and a forward bow. So press on the outer side and the front of the thigh at the fracture."
+            }
+          ]
+        },
+        {
+          "id": "i-care",
+          "text": [
+            {
+              "text": "Check",
+              "bold": true
+            },
+            {
+              "text": " colour, movement and comfort in recovery, trim tight edges, and film again in the first weeks. Most join by about 6 to 7 weeks."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
     },
     {
       "type": "text",
       "id": "b-fmj-accept",
       "content": [
         {
-          "text": "What will remodel.",
+          "text": "What will remodel?",
           "bold": true
         },
         {
@@ -490,7 +788,7 @@
           "bold": true
         },
         {
-          "text": " accept no more than 10 degrees. The broken bone grows faster for a year or two, so some overlap in a spica is no fault. Check leg lengths until that is over."
+          "text": " accept no more than 10 degrees. The broken bone grows faster for a year or two, so some overlap in a spica is no fault. Check leg lengths."
         }
       ]
     },
@@ -506,19 +804,51 @@
       "items": [
         {
           "id": "i-size",
-          "text": "Two equal nails, each about 40% of the narrowest canal, to fill 80%."
+          "text": [
+            {
+              "text": "Size:",
+              "bold": true
+            },
+            {
+              "text": " two equal elastic (titanium) nails, each about 40% of the narrowest part of the canal, to fill 80% together."
+            }
+          ]
         },
         {
           "id": "i-bend",
-          "text": "Bend both to an even curve with the peak at the fracture. Enter 2 to 3 cm above the lower growth plate, one from each side."
+          "text": [
+            {
+              "text": "Shape and entry:",
+              "bold": true
+            },
+            {
+              "text": " bend both to an even curve with the peak at the fracture. Enter 2 to 3 cm above the lower growth plate, one from each side."
+            }
+          ]
         },
         {
           "id": "i-cross",
-          "text": "They should cross above and below the fracture, not at it, and stop short of the upper growth plate."
+          "text": [
+            {
+              "text": "On the film",
+              "bold": true
+            },
+            {
+              "text": " they cross above and below the fracture, not at it, and stop short of the upper growth plate."
+            }
+          ]
         },
         {
           "id": "i-end",
-          "text": "Leave the tips flat on the bone. Long, bent ends hurt the knee and come through the skin."
+          "text": [
+            {
+              "text": "Leave the ends flat on the bone.",
+              "bold": true
+            },
+            {
+              "text": " Long, bent ends hurt the knee."
+            }
+          ]
         }
       ],
       "segments": [
@@ -530,28 +860,28 @@
       "type": "trap",
       "id": "b-fmj-gallows",
       "title": "Where people go wrong: the traction or spica that strangles",
-      "content": "Overhead (gallows or Bryant) skin traction is only for very small children (NICE: up to 18 months and 15 kg), and it can cut off the blood to either leg, the sound one too. A spica pulled tight behind a bent knee can do the same. Check colour, warmth, toe movement and pain in both feet every hour at first. Pain that grows after a cast is compartment syndrome until you have opened the cast and looked."
+      "content": "Overhead (gallows or Bryant) skin traction hangs both legs from a beam. It is only for very small children (NICE: up to 18 months and 15 kg) and can cut off the blood to either leg, the sound one too. A spica pulled tight behind a bent knee can do the same. Check colour, warmth, toe movement and pain in both feet hourly at first. Growing pain in a cast is compartment syndrome (pressure that starves the muscle) until you have opened the cast and looked."
     },
     {
       "type": "heading",
       "id": "h-fmj-distal",
       "level": 1,
       "text": "The distal femur",
-      "minutes": 6
+      "minutes": 7
     },
     {
       "type": "text",
       "id": "b-fmj-dispic",
       "content": [
         {
-          "text": "Gastrocnemius pulls the short lower piece "
+          "text": "The popliteal artery lies close behind the bone here, and the fracture often enters the knee. Gastrocnemius tips the short lower piece "
         },
         {
           "text": "backwards into extension",
           "bold": true
         },
         {
-          "text": ", so its broken edge points at the popliteal artery. Quadriceps and hamstrings shorten the leg. Feel the pulses, measure the ankle-brachial index, and get a CT angiogram if it is under 0.9. Take AP and lateral films of the whole femur, then a CT with coronal and sagittal cuts if the line comes near the joint."
+          "text": ", so its broken edge points at the artery. Feel the pulses and measure the ankle-brachial index (ankle pressure divided by arm pressure). Under 0.9, get a CT angiogram. Take front and side films of the whole femur, then a CT with coronal and sagittal cuts if the line comes near the joint."
         }
       ]
     },
@@ -560,7 +890,7 @@
       "id": "b-fmj-ao33",
       "rowHeaders": true,
       "columns": [
-        "AO/OTA",
+        "AO/OTA type (the international fracture code)",
         "Meaning",
         "Fixation"
       ],
@@ -569,24 +899,24 @@
           "id": "r-a",
           "cells": [
             "33A",
-            "Outside the joint",
-            "Retrograde nail or bridging locked plate"
+            "The fracture stays outside the joint",
+            "Retrograde nail, or a long locked plate that bridges the fracture"
           ]
         },
         {
           "id": "r-b",
           "cells": [
             "33B",
-            "One condyle or part of it, including the coronal (Hoffa) piece",
-            "Lag screws, with a buttress plate for a vertical split"
+            "One condyle or a piece of it has broken off; the rest is still joined to the shaft. Includes the coronal (Hoffa) piece",
+            "Lag screws, which squeeze the piece back, with a plate that props up a vertical split"
           ]
         },
         {
           "id": "r-c",
           "cells": [
             "33C",
-            "Joint split off the shaft; C3 is a joint in many pieces",
-            "Rebuild the joint with screws first, then bridge to the shaft"
+            "The whole joint has split off the shaft. C3 is a joint in many pieces",
+            "Rebuild the joint with screws first, then bridge it to the shaft"
           ]
         }
       ]
@@ -600,9 +930,29 @@
           "bold": true
         },
         {
-          "text": " a coronal break of the back of a condyle, more often the lateral. Plain films miss it because the other condyle hides it. It is common in high-energy fractures into the joint, so look for it on the sagittal CT. Undisplaced ones slip. Fix with countersunk lag screws at right angles to the line, front to back or, for a thin piece, back to front, and add a plate if it is thin or old."
+          "text": " the back of a condyle shears off in the coronal plane, more often the lateral condyle. Plain films miss it because the other condyle hides it. Look for it on the sagittal CT. Undisplaced ones slip under the pull of gastrocnemius. Fix with at least two lag screws at right angles to the line, sunk below the cartilage. Pass them front to back or, for a thin piece, back to front. Add a plate if the piece is thin or the fracture is old."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-fmj-hoffa-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "1e786a0c9d87a8f53bc83e45100aa4a2a6c9ec8a2d3e125450487bcbb33a0b42",
+        "width": 750,
+        "height": 596
+      },
+      "alt": "Two CT slices of a left knee. A, coronal cut: an arrow marks a gap in the lateral femoral condyle with loose pieces of bone. B, sagittal cut: the back part of the condyle has broken away from the shaft and front part along a nearly vertical line, marked by an arrow, with small fragments in the gap.",
+      "caption": "Hoffa fracture. Read the sagittal cut (B) first: the line runs from top to bottom and parts the back of the condyle from the rest (arrow).",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT of a lateral Hoffa fracture of the left knee, coronal and sagittal cuts (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10072071/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Cureus 2023;15(3):e35780, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "list",
@@ -611,23 +961,63 @@
       "items": [
         {
           "id": "i-knee",
-          "text": "Bend the knee over a roll to relax gastrocnemius. Lateral approach for simple joints; lateral parapatellar for C3."
+          "text": [
+            {
+              "text": "Bend the knee over a roll",
+              "bold": true
+            },
+            {
+              "text": " to relax gastrocnemius. Use a lateral approach for a simple joint line, and a lateral parapatellar approach for C3."
+            }
+          ]
         },
         {
           "id": "i-joint",
-          "text": "Joint first: exact, with screws kept out of the way of the plate or nail."
+          "text": [
+            {
+              "text": "Joint first.",
+              "bold": true
+            },
+            {
+              "text": " Reduce it exactly; keep the screws clear of the plate or nail."
+            }
+          ]
         },
         {
           "id": "i-shaft",
-          "text": "Then length, axis and rotation. Slide a long plate under the muscle and leave the fracture site alone."
+          "text": [
+            {
+              "text": "Then length, axis and rotation.",
+              "bold": true
+            },
+            {
+              "text": " Slide a long plate under the muscle and leave the fracture site alone to spare its blood supply."
+            }
+          ]
         },
         {
           "id": "i-stiff",
-          "text": "Do not make it too stiff: long plate, spaced screws. A gap on the inner side with a side plate alone tends to fail. Add a medial plate or a nail."
+          "text": [
+            {
+              "text": "Do not make it too stiff.",
+              "bold": true
+            },
+            {
+              "text": " Callus needs a little movement: use a long plate with spaced screws. With a gap on the inner side, an outer plate alone tends to fail: add a medial plate or a nail."
+            }
+          ]
         },
         {
           "id": "i-golf",
-          "text": "A plate set too far back pushes the condyles inwards (the golf-club deformity). Do not place it by feel."
+          "text": [
+            {
+              "text": "Do not set the plate by feel.",
+              "bold": true
+            },
+            {
+              "text": " Check it on a true side view: too far back, it pushes the condyles inwards (the golf-club deformity)."
+            }
+          ]
         }
       ],
       "segments": [
@@ -649,14 +1039,14 @@
           "bold": true
         },
         {
-          "text": " treat this like a hip fracture: nerve block, early surgery, a physician on the team, and an implant that lets the patient stand. A nail with a plate, or two plates, allows earlier full weight than one side plate. A distal femoral replacement suits a crushed joint in weak bone when the patient needs to walk now. "
+          "text": " treat this like a hip fracture: nerve block, early surgery, shared care with a physician, and an implant that lets the patient stand: a nail with a plate, or two plates, allows earlier full weight than one side plate. A distal femoral replacement suits a crushed joint in weak bone. "
         },
         {
           "text": "Complications:",
           "bold": true
         },
         {
-          "text": " stiffness first, then non-union, varus, infection and arthritis. Start knee movement within days."
+          "text": " stiffness is the commonest, then non-union, varus, infection and arthritis. Move the knee within days."
         }
       ]
     },
@@ -665,21 +1055,21 @@
       "id": "h-fmj-peri",
       "level": 1,
       "text": "Fractures around a hip or knee replacement",
-      "minutes": 5
+      "minutes": 6
     },
     {
       "type": "text",
       "id": "b-fmj-periq",
       "content": [
         {
-          "text": "Ask three questions. "
+          "text": "A simple fall can break the bone around a metal stem. Ask three questions. "
         },
         {
           "text": "Where is the break? Is the implant loose? How good is the bone?",
           "bold": true
         },
         {
-          "text": " Ask also about pain before the fall: start-up thigh pain suggests the stem was already loose. Find the old films and the implant record. Do ESR and CRP, and aspirate if you have doubt: infection loosens implants, and CRP alone rises after any fracture. A loose stem is easy to miss on a film, so test it in theatre."
+          "text": " Thigh pain on the first steps before the fall suggests that the stem was already loose. Find the old films and implant record. Do ESR and CRP (markers of inflammation) and aspirate if in doubt: infection loosens implants, and CRP alone rises after any fracture. A loose stem is easy to miss on a film, so test it in theatre."
         }
       ]
     },
@@ -688,7 +1078,7 @@
       "id": "b-fmj-vanc",
       "rowHeaders": true,
       "columns": [
-        "Vancouver",
+        "Vancouver type",
         "Where and what",
         "Treatment"
       ],
@@ -697,31 +1087,31 @@
           "id": "r-va",
           "cells": [
             "A",
-            "Greater (AG) or lesser (AL) trochanter",
-            "Usually none. Fix a widely shifted greater trochanter; treat the wear behind it"
+            "Greater (AG) or lesser (AL) trochanter only",
+            "Usually none. Fix a widely shifted greater trochanter, and treat the wear behind it"
           ]
         },
         {
           "id": "r-vb1",
           "cells": [
             "B1",
-            "Around or just below the stem; stem tight",
-            "Plate with cables above and screws past the stem below"
+            "Around or just below the stem. The stem is tight",
+            "Keep the stem. Plate the bone, with cables around the stem and screws below it"
           ]
         },
         {
           "id": "r-vb2",
           "cells": [
             "B2",
-            "As B1; stem loose, bone good",
-            "Revise to a long stem that passes the break by at least two shaft widths, and cable the pieces"
+            "As B1, but the stem is loose; the bone is good",
+            "Change to a long stem that passes the break by at least two shaft widths, and cable the pieces round it"
           ]
         },
         {
           "id": "r-vb3",
           "cells": [
             "B3",
-            "As B1; stem loose, bone poor",
+            "As B1, but the stem is loose and the bone is poor",
             "Long tapered stem, with graft or a proximal femoral replacement"
           ]
         },
@@ -730,11 +1120,31 @@
           "cells": [
             "C",
             "Well below the stem",
-            "Leave the hip. Plate, overlapping the stem"
+            "Leave the hip alone. Plate the fracture, overlapping the stem"
           ]
         }
       ],
       "caption": "B1 called wrongly is the classic error: a plate on a loose stem fails."
+    },
+    {
+      "type": "image",
+      "id": "b-fmj-vanc-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "966c9b7364a14e78bb7825ed588d0e7952e061f9d32af3df782a05b3f8ab8a0b",
+        "width": 798,
+        "height": 872
+      },
+      "alt": "Two front-view radiographs of a left femur with a total hip replacement. A: a smooth tapered cemented stem, with oblique fracture lines in the shaft around its lower part. B: after surgery, a longer stem reaches further down the shaft, with four cables wrapped round the bone.",
+      "caption": "Vancouver B2. The break runs round the lower part of a loose stem (A). In B a longer stem grips the bone below and cables hold the pieces.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Vancouver B2 fracture around a cemented stem before and after stem revision (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13238977/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: EFORT Open Rev 2026;11(6):648-59, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "table",
@@ -750,7 +1160,7 @@
           "id": "r-l1",
           "cells": [
             "Lewis-Rorabeck I",
-            "Not displaced, implant tight",
+            "The fracture has not moved and the implant is tight",
             "Brace in the very frail; many are fixed"
           ]
         },
@@ -758,20 +1168,20 @@
           "id": "r-l2",
           "cells": [
             "Lewis-Rorabeck II",
-            "Displaced, implant tight",
-            "Locked plate, or a retrograde nail if the femoral part has an open box"
+            "The fracture has moved but the implant is tight",
+            "Locked plate, or a retrograde nail if the femoral part has an open box (a gap for the nail)"
           ]
         },
         {
           "id": "r-l3",
           "cells": [
             "Lewis-Rorabeck III",
-            "Implant loose or failing",
-            "Revision, often a distal femoral replacement"
+            "The implant is loose or failing",
+            "Revise it, often with a distal femoral replacement"
           ]
         }
       ],
-      "caption": "Su adds the height: I above the flange, II starts at its upper edge, III reaches below it. The lower the break, the less bone there is to hold a nail.",
+      "caption": "Su adds the height: type I above the flange (the front lip of the femoral part), II starts at its upper edge, III reaches below it. The lower the break, the less bone holds a nail.",
       "segments": [
         "resident",
         "practice",
@@ -840,7 +1250,7 @@
           "bold": true
         },
         {
-          "text": " (interprosthetic): do not leave a short bare stretch of bone between two metal ends, because it breaks next. Span the whole femur with one long plate. Aim for early full weight. Then ask why it happened: osteoporosis, a loose implant, or falls. Treat that too."
+          "text": " (interprosthetic): do not leave a short bare stretch of bone between two metal ends, because it breaks next. Span the whole femur with one long plate. Aim for early full weight. Then treat the osteoporosis and the falls."
         }
       ],
       "segments": [
@@ -873,7 +1283,7 @@
         },
         {
           "id": "p-3",
-          "text": "Within about 36 hours if resuscitated; otherwise external fixator, then a nail within 2 weeks."
+          "text": "Nail within about 36 hours if resuscitated; otherwise external fixator first."
         },
         {
           "id": "p-4",
@@ -881,7 +1291,7 @@
         },
         {
           "id": "p-5",
-          "text": "Child: abuse work-up under 36 months; harness, spica, flexible nails, then trochanteric nail. Rotation never remodels."
+          "text": "Child: abuse work-up under 36 months; age chooses the treatment. Rotation never remodels."
         },
         {
           "id": "p-6",
@@ -1378,6 +1788,13 @@
       "sourceBlockId": "b-fmj-knee",
       "kind": "manual",
       "sourcePart": "r-l2"
+    },
+    {
+      "id": "c-fmj-15",
+      "front": "Upper tibial traction pin: site and direction",
+      "back": "One to two finger breadths below the tibial tubercle and two behind it. Outer to inner side, to spare the common peroneal nerve.",
+      "sourceBlockId": "b-fmj-pin",
+      "kind": "manual"
     }
   ]
 }
