@@ -1,0 +1,1903 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "poison-child",
+    "title": "The poisoned child: first hour, household poisons, tablets, lead and toxic foods",
+    "chapter": 94,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 29
+      },
+      {
+        "segment": "practice",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 30
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 23
+      }
+    ],
+    "aliases": [
+      "Accidental poisoning",
+      "Toxidrome",
+      "Kerosene poisoning",
+      "Organophosphate poisoning in children",
+      "OP poisoning",
+      "Iron tablet overdose",
+      "Mothball poisoning",
+      "Ratol",
+      "Lead encephalopathy",
+      "Activated charcoal",
+      "Datura",
+      "Epidemic dropsy"
+    ],
+    "alsoCovers": [
+      760,
+      761,
+      762,
+      759
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "IAP Standard Treatment Guidelines 2022: poisoning in children",
+      "IAP Standard Treatment Guidelines 2022: paracetamol poisoning",
+      "WHO guideline for clinical management of exposure to lead (2021)",
+      "Royal Children's Hospital Melbourne: acute poisoning, iron and oral hypoglycaemic guidelines",
+      "WHO Medical Product Alert 5/2025: contaminated oral liquid medicines"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-poi-opq",
+    "q-poi-ironq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-poi-hour",
+      "level": 1,
+      "text": "The first hour: treat the child, then the poison",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-poi-think",
+      "content": [
+        {
+          "text": "Think of poison in any child who is suddenly drowsy, fitting, breathless or behaving oddly",
+          "bold": true
+        },
+        {
+          "text": ", above all if he was well and out of sight an hour ago. There are two groups. The "
+        },
+        {
+          "text": "toddler",
+          "bold": true
+        },
+        {
+          "text": " explores and takes a little of one thing. The "
+        },
+        {
+          "text": "teenager",
+          "bold": true
+        },
+        {
+          "text": " means it, takes a lot of several things, and may not tell you. A baby under 1 year who cannot reach or open a bottle was given it: think of a dosing error or harm."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-poi-steps",
+      "title": "A child who may have been poisoned",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Airway, breathing, circulation. **Glucose now.** Is he fitting, in shock, or not breathing well?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Bag and mask, oxygen (not in paraquat unless SpO2 falls below about 90%), 10% dextrose 2 mL/kg if glucose is low, a benzodiazepine for fits. **Not phenytoin.** Then go on to antidotes"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Poison on skin, clothes or eyes?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Gloves on. Strip him, wash with soap and water, rinse eyes for 15 minutes. Then ask what he swallowed"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Corrosive, kerosene, thinner or oil?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "**Nothing to empty the stomach**: no vomiting, no wash, no charcoal. Watch airway and lungs"
+            },
+            {
+              "label": "No, or not known",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Within 1 hour, fully awake, and a dangerous dose of a drug that charcoal binds?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Activated charcoal 1 g/kg, at most 50 g, by mouth or tube"
+            },
+            {
+              "label": "No",
+              "outcome": "No charcoal. Use the toxidrome, ECG and blood gas to guide you"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-poi-hist",
+      "content": [
+        {
+          "text": "Ask six things:",
+          "bold": true
+        },
+        {
+          "text": " what, how much (count what is left, and assume the worst), when, which strength, any other child, and what the family has already done, such as salt water or fingers in the throat. Ask for the bottle, strip or plant. Call the National Poisons Information Centre at AIIMS, day or night: "
+        },
+        {
+          "text": "1800 116 117",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-poi-toxi",
+      "caption": "Five pictures to know at the bedside",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "Pupils and skin",
+        "Pulse, breathing, mind",
+        "Common causes"
+      ],
+      "rows": [
+        {
+          "id": "r-ach",
+          "cells": [
+            [
+              {
+                "text": "Cholinergic",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Pinpoint. "
+              },
+              {
+                "text": "Wet",
+                "bold": true
+              },
+              {
+                "text": ": sweat, tears, drool"
+              }
+            ],
+            "Slow pulse, wet noisy chest, twitching",
+            "Organophosphate, carbamate"
+          ]
+        },
+        {
+          "id": "r-anti",
+          "cells": [
+            [
+              {
+                "text": "Anticholinergic",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Wide. "
+              },
+              {
+                "text": "Hot, dry, red",
+                "bold": true
+              }
+            ],
+            "Fast pulse, plucking at the air, full bladder, quiet bowel",
+            "Datura, antihistamines, tricyclics, atropine"
+          ]
+        },
+        {
+          "id": "r-symp",
+          "cells": [
+            [
+              {
+                "text": "Stimulant",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Wide. "
+              },
+              {
+                "text": "Sweaty",
+                "bold": true
+              },
+              {
+                "text": ", hot"
+              }
+            ],
+            "Fast pulse, high pressure, agitated",
+            "Decongestants, amphetamine, cocaine"
+          ]
+        },
+        {
+          "id": "r-opi",
+          "cells": [
+            [
+              {
+                "text": "Opioid",
+                "bold": true
+              }
+            ],
+            "Pinpoint. Cool",
+            [
+              {
+                "text": "Slow, shallow breathing",
+                "bold": true
+              },
+              {
+                "text": ", coma"
+              }
+            ],
+            "Codeine, tramadol, loperamide. Clonidine looks alike"
+          ]
+        },
+        {
+          "id": "r-sed",
+          "cells": [
+            [
+              {
+                "text": "Sedative",
+                "bold": true
+              }
+            ],
+            "Normal",
+            "Drowsy, wobbly, breathing kept",
+            "Benzodiazepines, alcohol"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-poi-wash",
+      "title": "Where people go wrong: stomach wash for everyone",
+      "content": [
+        {
+          "text": "Families expect it, but "
+        },
+        {
+          "text": "routine stomach wash has never been shown to help, and it harms",
+          "bold": true
+        },
+        {
+          "text": ": pneumonia, a torn gullet, low oxygen. IAP allows it within an hour for a dangerous dose. Use it only with an airway that is safe, and never after kerosene or a corrosive. Never use syrup of ipecac, salt water or a finger. "
+        },
+        {
+          "text": "Charcoal does not bind iron, lithium, lead, alcohols, acids, alkalis or kerosene.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-poi-daturaq",
+      "questionId": "q-poi-daturaq"
+    },
+    {
+      "type": "table",
+      "id": "b-poi-anti",
+      "caption": "Antidotes and their limits",
+      "rowHeaders": true,
+      "columns": [
+        "Poison",
+        "Antidote",
+        "Dose"
+      ],
+      "rows": [
+        {
+          "id": "r-opi",
+          "cells": [
+            "Opioid",
+            [
+              {
+                "text": "Naloxone",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Start 0.01 mg/kg IV. "
+              },
+              {
+                "text": "Not breathing: 0.1 mg/kg, at most 2 mg",
+                "bold": true
+              },
+              {
+                "text": ", repeated every 3 minutes. It wears off before the drug does: watch 24 hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-para",
+          "cells": [
+            "Paracetamol",
+            [
+              {
+                "text": "Acetylcysteine",
+                "bold": true
+              }
+            ],
+            "200 mg/kg IV over 4 hours, then 100 mg/kg over 16. Count weight as 110 kg at most"
+          ]
+        },
+        {
+          "id": "r-met",
+          "cells": [
+            "Methaemoglobin",
+            [
+              {
+                "text": "Methylene blue",
+                "bold": true
+              }
+            ],
+            "1 to 2 mg/kg IV over 5 minutes. Again at 30 to 60 minutes if needed, at most 7 mg/kg in 24 hours. Not in G6PD deficiency"
+          ]
+        },
+        {
+          "id": "r-tca",
+          "cells": [
+            "Tricyclic, wide QRS",
+            [
+              {
+                "text": "Sodium bicarbonate",
+                "bold": true
+              }
+            ],
+            "1 to 2 mmol/kg IV, repeat until QRS is under 100 ms"
+          ]
+        },
+        {
+          "id": "r-sul",
+          "cells": [
+            "Sulfonylurea",
+            [
+              {
+                "text": "Dextrose, then "
+              },
+              {
+                "text": "octreotide",
+                "bold": true
+              }
+            ],
+            "1 mcg/kg IV, at most 50 mcg, then 1 mcg/kg/h, at most 25 mcg/h"
+          ]
+        },
+        {
+          "id": "r-inh",
+          "cells": [
+            "Isoniazid fits",
+            [
+              {
+                "text": "Pyridoxine",
+                "bold": true
+              }
+            ],
+            "1 g for each gram taken. Dose not known: 70 mg/kg, at most 5 g"
+          ]
+        },
+        {
+          "id": "r-ben",
+          "cells": [
+            "Benzodiazepine",
+            "Flumazenil, rarely",
+            "0.01 mg/kg, at most 0.2 mg. Never in a mixed or unknown overdose"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-poi-one",
+      "content": [
+        {
+          "text": "One tablet can kill a toddler:",
+          "bold": true
+        },
+        {
+          "text": " sulfonylurea, calcium channel blocker, beta-blocker, tricyclic, chloroquine, clonidine, opioid. Also a mouthful of camphor oil or oil of wintergreen. Admit him even if he looks well. Low sugar after a sulfonylurea may start 18 hours later, so "
+        },
+        {
+          "text": "watch for 24 hours",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-poi-more",
+      "caption": "Heart drugs, aspirin and spirits: more antidotes and their limits",
+      "rowHeaders": true,
+      "columns": [
+        "Poison",
+        "Picture",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-ccb",
+          "cells": [
+            [
+              {
+                "text": "Calcium channel blocker",
+                "bold": true
+              }
+            ],
+            "Slow pulse, low pressure, high glucose",
+            [
+              {
+                "text": "10% calcium gluconate 0.6 mL/kg IV slowly, at most 30 mL, again every 10 minutes up to 4 doses with calcium levels. Noradrenaline or adrenaline. "
+              },
+              {
+                "text": "Regular insulin 1 unit/kg, then 1 unit/kg/h, with dextrose",
+                "bold": true
+              },
+              {
+                "text": ", in intensive care: check glucose and potassium often"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bb",
+          "cells": [
+            [
+              {
+                "text": "Beta-blocker",
+                "bold": true
+              }
+            ],
+            "Slow pulse, low pressure, low glucose, wheeze",
+            "Glucagon 0.05 to 0.15 mg/kg IV slowly, at most 5 mg a dose and 10 mg in all. Adrenaline, high-dose insulin as above"
+          ]
+        },
+        {
+          "id": "r-dig",
+          "cells": [
+            [
+              {
+                "text": "Digoxin, yellow oleander",
+                "bold": true
+              }
+            ],
+            "Vomiting, slow or odd rhythm, high potassium",
+            "ECG monitor, atropine, treat potassium. Digoxin antibody if there is any stock"
+          ]
+        },
+        {
+          "id": "r-sal",
+          "cells": [
+            [
+              {
+                "text": "Salicylate",
+                "bold": true
+              },
+              {
+                "text": ", oil of wintergreen"
+              }
+            ],
+            "Fast deep breathing, ringing ears, fever, acidosis. May worsen after 6 to 12 hours",
+            [
+              {
+                "text": "Treat from 150 mg/kg. Sodium bicarbonate 2 mmol/kg slowly, then "
+              },
+              {
+                "text": "1 mmol/kg/h, at most 50 mmol/h, to keep urine pH above 7.5",
+                "bold": true
+              },
+              {
+                "text": ". Replace potassium. Early dialysis if drowsy, fitting or in kidney failure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-meth",
+          "cells": [
+            [
+              {
+                "text": "Methanol, antifreeze",
+                "bold": true
+              }
+            ],
+            "Drunk, then acidosis. Methanol: blurred sight. Glycol: kidney failure",
+            "Fomepizole 15 mg/kg IV over 30 minutes, at most 1.5 g, then 10 mg/kg every 12 hours for 4 doses. No fomepizole: ethanol, with a poison centre. Dialysis"
+          ]
+        },
+        {
+          "id": "r-cn",
+          "cells": [
+            [
+              {
+                "text": "Cyanide",
+                "bold": true
+              },
+              {
+                "text": ", house-fire smoke"
+              }
+            ],
+            "Sudden coma, high lactate, normal SpO2",
+            "100% oxygen. Hydroxocobalamin 70 mg/kg IV over 15 minutes, at most 5 g"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-poi-gaps",
+      "content": [
+        {
+          "text": "Two gaps help when the poison is unknown.",
+          "bold": true
+        },
+        {
+          "text": " A wide anion gap with acidosis: think of iron, salicylate, methanol, glycols, isoniazid or cyanide. A pulse oximeter that reads low while the blood gas oxygen is normal: "
+        },
+        {
+          "text": "methaemoglobin",
+          "bold": true
+        },
+        {
+          "text": ". Dialysis removes salicylate, methanol, glycols and lithium. It does not remove iron, digoxin or tricyclics. In a teenager who took tablets, always send a paracetamol level, 4 hours or more after the dose."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-poi-home",
+      "level": 1,
+      "text": "Poisons of the Indian home and field",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-poi-house",
+      "caption": "Household poisons",
+      "rowHeaders": true,
+      "columns": [
+        "Poison",
+        "What happens",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-ker",
+          "cells": [
+            [
+              {
+                "text": "Kerosene",
+                "bold": true
+              },
+              {
+                "text": ", thinner, petrol"
+              }
+            ],
+            "Cough and choking soon. Lung patches by 6 to 12 hours. Drowsy from low oxygen",
+            "Oxygen, strip and wash. No steroid or antibiotic as routine. Well and clear film at 6 hours: home"
+          ]
+        },
+        {
+          "id": "r-cor",
+          "cells": [
+            [
+              {
+                "text": "Toilet cleaner, drain cleaner",
+                "bold": true
+              }
+            ],
+            "Burnt lips, drooling, noisy breathing. A clean mouth does not exclude a burnt gullet",
+            "Rinse the mouth. Nil by mouth, no acid against alkali. Endoscopy, best within 24 hours"
+          ]
+        },
+        {
+          "id": "r-nap",
+          "cells": [
+            [
+              {
+                "text": "Naphthalene balls",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Blue, brown blood; then "
+              },
+              {
+                "text": "haemolysis over 1 to 5 days",
+                "bold": true
+              },
+              {
+                "text": " if G6PD is low"
+              }
+            ],
+            "Methaemoglobin, Hb daily, G6PD. Watch for a week. Warn parents about dark urine"
+          ]
+        },
+        {
+          "id": "r-cam",
+          "cells": [
+            [
+              {
+                "text": "Camphor",
+                "bold": true
+              },
+              {
+                "text": ", balms, eucalyptus oil"
+              }
+            ],
+            [
+              {
+                "text": "Fits usually within 90 minutes",
+                "bold": true
+              },
+              {
+                "text": ", then drowsy"
+              }
+            ],
+            "Benzodiazepine. Do not rub these on babies"
+          ]
+        },
+        {
+          "id": "r-pyr",
+          "cells": [
+            "Mosquito liquid, chalk, coil",
+            "Tingling, vomiting. Fits only with a large dose",
+            "Wash. Watch 6 hours. The solvent can harm the lungs"
+          ]
+        },
+        {
+          "id": "r-none",
+          "cells": [
+            "Soap, toothpaste, ink, one crayon",
+            "Usually nothing",
+            "Reassure. A liquid detergent pod is not harmless"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-poi-pest",
+      "caption": "Pesticides and rat poisons",
+      "rowHeaders": true,
+      "columns": [
+        "Poison",
+        "Picture",
+        "Key point"
+      ],
+      "rows": [
+        {
+          "id": "r-op",
+          "cells": [
+            [
+              {
+                "text": "Organophosphate",
+                "bold": true
+              }
+            ],
+            "Wet, small pupils, twitching, wet lungs",
+            "Atropine early, see below"
+          ]
+        },
+        {
+          "id": "r-alp",
+          "cells": [
+            [
+              {
+                "text": "Aluminium phosphide",
+                "bold": true
+              },
+              {
+                "text": " (grain tablet)"
+              }
+            ],
+            "Garlic smell, shock, acidosis within hours",
+            [
+              {
+                "text": "No antidote.",
+                "bold": true
+              },
+              {
+                "text": " ICU at once: vasopressor, bicarbonate, magnesium. Staff need fresh air"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-yel",
+          "cells": [
+            [
+              {
+                "text": "Yellow phosphorus",
+                "bold": true
+              },
+              {
+                "text": " (paste)"
+              }
+            ],
+            [
+              {
+                "text": "Vomits, then "
+              },
+              {
+                "text": "looks well for 2 to 3 days",
+                "bold": true
+              },
+              {
+                "text": ", then liver failure"
+              }
+            ],
+            "Never send home early. INR and liver tests daily for 5 days. Early plasma exchange and transplant centre"
+          ]
+        },
+        {
+          "id": "r-war",
+          "cells": [
+            "Superwarfarin (blue cake)",
+            "Bleeding from day 2",
+            "One lick: nothing. Large dose: INR at 48 hours, vitamin K for weeks if raised"
+          ]
+        },
+        {
+          "id": "r-pq",
+          "cells": [
+            [
+              {
+                "text": "Paraquat",
+                "bold": true
+              }
+            ],
+            "Burnt mouth, kidney, then scarred lungs",
+            "Oxygen feeds the damage: hold it until SpO2 is below about 90%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-poi-op",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Gloves. Strip, wash skin and hair. Suction, oxygen, tube early. "
+            },
+            {
+              "text": "No suxamethonium.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Atropine 0.05 mg/kg IV, at most 2 mg for the first dose. Double it every 5 minutes",
+              "bold": true
+            },
+            {
+              "text": " until the chest is clear, the pulse is good for his age and the armpits are dry."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": "Then each hour give 10 to 20% of the total that it took. If crackles return, give more."
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Pralidoxime 30 mg/kg IV over 30 minutes, at most 2 g",
+              "bold": true
+            },
+            {
+              "text": ", then 8 mg/kg/h (at most 500 mg/h). Only with atropine, and early. Proof of benefit is weak. Not for a carbamate."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": "Fits: midazolam or lorazepam."
+        },
+        {
+          "id": "i-f",
+          "text": [
+            {
+              "text": "Watch 4 days. "
+            },
+            {
+              "text": "Weak neck and shallow breathing at 24 to 96 hours is the intermediate syndrome",
+              "bold": true
+            },
+            {
+              "text": ": ventilate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-poi-calm",
+      "content": [
+        {
+          "text": "Give the first atropine "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " the oxygen mask is perfect and before any blood test. Red cell cholinesterase confirms the poison, but no one should wait for it. Relatives and staff can be poisoned through wet clothes: bag them."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-poi-opq",
+      "questionId": "q-poi-opq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-poi-yelq",
+      "questionId": "q-poi-yelq"
+    },
+    {
+      "type": "heading",
+      "id": "h-poi-metal",
+      "level": 1,
+      "text": "Iron, lead and other metals",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-poi-iron",
+      "caption": "Iron tablets: count the **elemental** iron",
+      "rowHeaders": true,
+      "columns": [
+        "Time",
+        "What you see",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-dose",
+          "cells": [
+            "Dose",
+            [
+              {
+                "text": "Under 20 mg/kg: nothing. 20 to 60: gut upset. "
+              },
+              {
+                "text": "Above 60 mg/kg: dangerous",
+                "bold": true
+              }
+            ],
+            "A programme tablet of 60 mg: ten of them make 60 mg/kg in a 10 kg child"
+          ]
+        },
+        {
+          "id": "r-p1",
+          "cells": [
+            "0 to 6 hours",
+            [
+              {
+                "text": "Vomiting, blood, loose stools. "
+              },
+              {
+                "text": "No symptom by 6 hours makes harm unlikely",
+                "bold": true
+              }
+            ],
+            "X-ray for tablets. Iron level at 4 to 6 hours, gas, glucose"
+          ]
+        },
+        {
+          "id": "r-p2",
+          "cells": [
+            [
+              {
+                "text": "6 to 24 hours",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Seems better",
+                "bold": true
+              }
+            ],
+            "Do not discharge. Look at pulse and bicarbonate"
+          ]
+        },
+        {
+          "id": "r-p3",
+          "cells": [
+            "6 to 72 hours",
+            "Shock, acidosis, coma, then liver failure",
+            [
+              {
+                "text": "Desferrioxamine 15 mg/kg/h IV, at most 80 mg/kg in 24 hours.",
+                "bold": true
+              },
+              {
+                "text": " Urine may turn pink"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-p4",
+          "cells": [
+            "2 to 8 weeks",
+            "Vomiting from a scarred stomach outlet",
+            "Contrast study, surgeon"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-poi-ironrx",
+      "content": [
+        {
+          "text": "Charcoal does not bind iron. For many tablets on the X-ray, wash the bowel with "
+        },
+        {
+          "text": "PEG solution 30 mL/kg an hour by tube",
+          "bold": true
+        },
+        {
+          "text": " until clear. Do not wait for an iron level if he is in shock, drowsy or acidotic: start desferrioxamine. Give fluid as well, since the drug drops the pressure if it runs fast."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-poi-lead",
+      "content": [
+        {
+          "text": "Lead harms quietly.",
+          "bold": true
+        },
+        {
+          "text": " No level is safe. A child absorbs more than an adult, more still if he lacks iron. Sources in India: battery recycling at home, old or bright paint, some spices, kajal and sindoor, glazed pots, and some traditional medicines. He may be only slow, restless, pale or constipated. Look for basophilic stippling and dense lines at the knee on X-ray. Test "
+        },
+        {
+          "text": "venous",
+          "bold": true
+        },
+        {
+          "text": " blood."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-poi-ironq",
+      "questionId": "q-poi-ironq"
+    },
+    {
+      "type": "table",
+      "id": "b-poi-leadrx",
+      "caption": "Lead: what the level asks for (WHO 2021, 10 years and under)",
+      "rowHeaders": true,
+      "columns": [
+        "Blood lead",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-l5",
+          "cells": [
+            [
+              {
+                "text": "5 micrograms/dL or more",
+                "bold": true
+              }
+            ],
+            "Find the source and stop it. Correct low iron and calcium. Test brothers and sisters. Repeat"
+          ]
+        },
+        {
+          "id": "r-l40",
+          "cells": [
+            "40 to 44",
+            "Oral chelation only if it stays high, or with clear symptoms"
+          ]
+        },
+        {
+          "id": "r-l45",
+          "cells": [
+            [
+              {
+                "text": "45 or more",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Succimer 10 mg/kg by mouth every 8 hours for 5 days, then every 12 hours for 14 days",
+                "bold": true
+              },
+              {
+                "text": ", at most 500 mg a dose. Away from the source"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-l70",
+          "cells": [
+            "70 or more",
+            "Admit. Check the brain signs often, during and after treatment"
+          ]
+        },
+        {
+          "id": "r-enc",
+          "cells": [
+            [
+              {
+                "text": "Vomiting, wobble, drowsy, fits",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Emergency. Dimercaprol 3 mg/kg deep IM every 4 hours first, then "
+              },
+              {
+                "text": "calcium",
+                "bold": true
+              },
+              {
+                "text": " edetate from the second dose, at most 40 mg/kg twice a day, 5 days. No lumbar puncture"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-poi-edta",
+      "title": "Where people go wrong: two salts, one name",
+      "content": [
+        {
+          "text": "Disodium edetate is not calcium edetate.",
+          "bold": true
+        },
+        {
+          "text": " The first strips calcium from the blood and has killed children. Read the vial aloud. Give dimercaprol first in lead encephalopathy, since edetate alone may worsen the swelling. Dimercaprol is made in peanut oil and can break red cells in G6PD deficiency. And no chelation helps a child who goes back to the same dust."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-poi-leadq",
+      "questionId": "q-poi-leadq"
+    },
+    {
+      "type": "table",
+      "id": "b-poi-other",
+      "caption": "Other metals and pollutants",
+      "rowHeaders": true,
+      "columns": [
+        "Source",
+        "Picture",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-hg",
+          "cells": [
+            [
+              {
+                "text": "Mercury",
+                "bold": true
+              },
+              {
+                "text": ": broken instruments, skin creams, some remedies"
+              }
+            ],
+            "Pink painful hands and feet, sweating, high pressure, low mood (acrodynia). Fish-borne: brain of the fetus",
+            "Never vacuum a spill. Urine test; blood for the fish form"
+          ]
+        },
+        {
+          "id": "r-as",
+          "cells": [
+            [
+              {
+                "text": "Arsenic",
+                "bold": true
+              },
+              {
+                "text": ": tube wells of the Ganga plain"
+              }
+            ],
+            "Acute: rice-water stools, shock. Chronic: raindrop pigment, thick palms",
+            "Limit in water 10 micrograms/L. Safe water is the treatment"
+          ]
+        },
+        {
+          "id": "r-co",
+          "cells": [
+            [
+              {
+                "text": "Carbon monoxide",
+                "bold": true
+              },
+              {
+                "text": ": coal brazier, gas geyser"
+              }
+            ],
+            [
+              {
+                "text": "Whole family with headache, then coma. "
+              },
+              {
+                "text": "SpO2 reads normal",
+                "bold": true
+              }
+            ],
+            "100% oxygen. Carboxyhaemoglobin level"
+          ]
+        },
+        {
+          "id": "r-air",
+          "cells": [
+            "Smoke, pesticides, plasticisers",
+            "Small babies, wheeze, slower learning",
+            "Clean fuel, no smoking indoors, wash fruit, no hot food in plastic"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-poi-food",
+      "level": 1,
+      "text": "Poison in food and syrup, and keeping it from happening again",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-poi-foods",
+      "caption": "Not every food poisoning is a germ",
+      "rowHeaders": true,
+      "columns": [
+        "Clue",
+        "Think of",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-syr",
+          "cells": [
+            [
+              {
+                "text": "Vomiting, then "
+              },
+              {
+                "text": "no urine",
+                "bold": true
+              },
+              {
+                "text": " days after a cough syrup"
+              }
+            ],
+            [
+              {
+                "text": "Diethylene glycol",
+                "bold": true
+              }
+            ],
+            "Keep the bottle, gas, dialyse early, fomepizole if you can get it. Tell the drug inspector"
+          ]
+        },
+        {
+          "id": "r-lit",
+          "cells": [
+            "Fit at dawn, no supper, litchi season",
+            "Litchi toxin with low glucose",
+            "10% dextrose at once. Prevent with an evening meal"
+          ]
+        },
+        {
+          "id": "r-drop",
+          "cells": [
+            "Family with swollen red legs, breathless, blurred vision",
+            [
+              {
+                "text": "Epidemic dropsy",
+                "bold": true
+              },
+              {
+                "text": ": argemone in mustard oil"
+              }
+            ],
+            "Stop the oil. Treat heart failure and glaucoma. Report"
+          ]
+        },
+        {
+          "id": "r-cas",
+          "cells": [
+            "Vomiting, coma, high liver and muscle enzymes, September to December",
+            "Cassia occidentalis beans",
+            "Support. Teach families to clear the weed"
+          ]
+        },
+        {
+          "id": "r-mus",
+          "cells": [
+            [
+              {
+                "text": "Mushrooms: sick "
+              },
+              {
+                "text": "within 2 hours",
+                "bold": true
+              },
+              {
+                "text": ", or "
+              },
+              {
+                "text": "after 6 hours",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Early: usually mild. Late: "
+              },
+              {
+                "text": "the liver type",
+                "bold": true
+              }
+            ],
+            "Late start: admit, liver tests, acetylcysteine, transplant centre"
+          ]
+        },
+        {
+          "id": "r-fish",
+          "cells": [
+            "Flushing and rash in minutes after fish. Or numb lips, then weakness",
+            "Histamine. Puffer fish or shellfish toxin",
+            "Antihistamine. Or be ready to ventilate"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-poi-case",
+      "title": "Asleep at noon",
+      "presentation": "A 2-year-old is brought deeply asleep. He was well at breakfast. His grandmother has diabetes and high blood pressure. Glucose is 34 mg/dL.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What do you give now?",
+          "reveal": "10% dextrose 2 mL/kg IV, then a dextrose drip. Check again in 15 minutes."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "He wakes, and an hour later glucose is 40. What does it tell you?",
+          "reveal": "A sulfonylurea: each dextrose push makes him release more insulin. Give octreotide 1 mcg/kg."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What else may he have taken?",
+          "reveal": "Her pressure tablets. Do an ECG, and watch pulse and pressure."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "When can he go home?",
+          "reveal": "After at least 24 hours, with normal glucose off the drip through a night, and the tablets locked away."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-poi-foodq",
+      "questionId": "q-poi-foodq"
+    },
+    {
+      "type": "list",
+      "id": "b-poi-prevent",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-lock",
+          "text": [
+            {
+              "text": "Medicines, pesticides and cleaners "
+            },
+            {
+              "text": "locked and high",
+              "bold": true
+            },
+            {
+              "text": ", in their own bottles. "
+            },
+            {
+              "text": "Never kerosene or acid in a drink bottle.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-word",
+          "text": "Do not call medicine \"toffee\". Use the syringe that came with the bottle."
+        },
+        {
+          "id": "i-teen",
+          "text": "After self-poisoning, a mental health talk on the same admission, and no pesticide at home."
+        },
+        {
+          "id": "i-harm",
+          "text": "Second poisoning, or a story that does not fit his age: think of neglect or harm."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-poi-india",
+      "content": [
+        {
+          "text": "IAP puts household chemicals and medicines first in toddlers, and pesticides and self-harm in teenagers. The health ministry advised in October 2025 that "
+        },
+        {
+          "text": "cough and cold syrups are not for children under 2, and generally not under 5",
+          "bold": true
+        },
+        {
+          "text": ", after deaths from contaminated syrup. Paraquat was banned in September 2026, but old stock remains. Poisoning is usually registered as a "
+        },
+        {
+          "text": "medico-legal case",
+          "bold": true
+        },
+        {
+          "text": ": record the time, the dose claimed, and keep vomit and container labelled."
+        }
+      ],
+      "sources": [
+        "IAP Standard Treatment Guidelines 2022: poisoning in children",
+        "WHO Medical Product Alert 5/2025: contaminated oral liquid medicines",
+        "Ministry of Agriculture and Farmers Welfare order S.O. 5234(E), 22 September 2026"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-poi-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Airway and glucose first. Then toxidrome, ECG, gas."
+        },
+        {
+          "id": "p-b",
+          "text": "No vomiting, no wash, no charcoal for kerosene or corrosives."
+        },
+        {
+          "id": "p-c",
+          "text": "Organophosphate: double atropine every 5 minutes until the chest is clear."
+        },
+        {
+          "id": "p-d",
+          "text": "Iron and yellow phosphorus have a calm gap. Do not be fooled."
+        },
+        {
+          "id": "p-e",
+          "text": "Lead: act on the source from 5, chelate from 45 micrograms/dL."
+        },
+        {
+          "id": "p-f",
+          "text": "One tablet of a sulfonylurea or heart drug: 24 hours in hospital."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-poi-daturaq",
+      "stem": "Three village children ate seeds from a thorny green fruit. One is brought in talking nonsense and picking at the sheet. Skin is hot and dry, pupils are wide, pulse is 150, and he has not passed urine. What is the cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Organophosphate on the fruit"
+        },
+        {
+          "key": "B",
+          "text": "Viral encephalitis"
+        },
+        {
+          "key": "C",
+          "text": "Datura"
+        },
+        {
+          "key": "D",
+          "text": "Opium"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Farm children often meet pesticides",
+          "B": "Fever with confusion suggests it",
+          "D": "It comes from a plant pod as well"
+        },
+        "whyRight": "Datura holds atropine, hyoscine and hyoscyamine. Cool him, empty the bladder, calm him with a benzodiazepine. Physostigmine is for severe cases, by those who know it.",
+        "memoryCues": [
+          "Dry as a bone, blind as a bat, mad as a hatter."
+        ],
+        "allOptions": {
+          "A": "That gives small pupils, a wet skin and a slow pulse",
+          "B": "Three children at once with dry skin and wide pupils points to a plant",
+          "C": "Hot, dry, red, wide-eyed and confused is atropine-like poisoning",
+          "D": "Pupils would be pinpoint, and breathing slow"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: poisoning in children"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "toxidrome",
+        "datura"
+      ],
+      "teaches": [
+        "b-poi-toxi"
+      ]
+    },
+    {
+      "id": "q-poi-opq",
+      "stem": "A boy of 4 (16 kg) drank from a pesticide bottle. After two doses of atropine his pupils are wide and his pulse is 150, but his chest is still full of crackles and he is frothing. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop atropine, since the pupils are wide"
+        },
+        {
+          "key": "B",
+          "text": "Furosemide for lung oedema"
+        },
+        {
+          "key": "C",
+          "text": "Pralidoxime alone"
+        },
+        {
+          "key": "D",
+          "text": "Double the atropine again, and again in 5 minutes, until the chest is clear"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Wide pupils are often taught as the goal",
+          "B": "Crackles and froth look like it",
+          "C": "It frees the enzyme"
+        },
+        "whyRight": "Death comes from wet lungs and weak breathing. Low oxygen can cause the fast pulse, which settles as the chest dries.",
+        "memoryCues": [
+          "Treat the chest, not the pupil."
+        ],
+        "allOptions": {
+          "A": "Pupils answer early and mislead. He is drowning in secretions",
+          "B": "This is glandular fluid. Emptying his veins makes shock worse",
+          "C": "It does not dry the chest in time",
+          "D": "The dry chest is the goal, and a fast pulse is not a reason to stop"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: poisoning in children"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "organophosphate",
+        "atropine"
+      ],
+      "teaches": [
+        "b-poi-op",
+        "b-poi-pest"
+      ]
+    },
+    {
+      "id": "q-poi-yelq",
+      "stem": "A girl of 14 ate rat-killer paste after a quarrel 2 days ago. She vomited then, and feels fine today. Liver tests were normal on day 1. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Admit, repeat INR and liver tests daily, and speak to a transplant centre"
+        },
+        {
+          "key": "B",
+          "text": "Send home, since 48 hours have passed"
+        },
+        {
+          "key": "C",
+          "text": "Vitamin K and discharge"
+        },
+        {
+          "key": "D",
+          "text": "Stomach wash now"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Most poisons show by then",
+          "C": "Rat poison often means warfarin",
+          "D": "Families ask for it"
+        },
+        "whyRight": "The toxin kills liver cells and shuts down their power supply. No antidote is proven. She also needs a talk about self-harm and someone with her.",
+        "memoryCues": [
+          "Paste, pause, liver."
+        ],
+        "allOptions": {
+          "A": "Yellow phosphorus has a calm gap before the liver fails",
+          "B": "The worst comes on day 3 or later",
+          "C": "Pastes are usually phosphorus. Vitamin K does not stop it",
+          "D": "Two days late it can only harm"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: poisoning in children"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "rodenticide",
+        "liver failure"
+      ],
+      "teaches": [
+        "b-poi-pest"
+      ]
+    },
+    {
+      "id": "q-poi-ironq",
+      "stem": "A 2-year-old took a strip of his mother's iron tablets. He vomited blood for 3 hours. At 10 hours he is quiet and has stopped vomiting. Pulse 160, bicarbonate 12 mmol/L. The iron level will take a day. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Discharge with advice, as the vomiting has stopped"
+        },
+        {
+          "key": "B",
+          "text": "Fluids and desferrioxamine 15 mg/kg/h now"
+        },
+        {
+          "key": "C",
+          "text": "Activated charcoal"
+        },
+        {
+          "key": "D",
+          "text": "Wait for the iron level"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He looks better",
+          "C": "It is used in most tablet overdoses",
+          "D": "Levels guide many poisonings"
+        },
+        "whyRight": "Iron poisons the cell's power plants. Falling bicarbonate is the best quick sign when no level is at hand.",
+        "memoryCues": [
+          "The calm at 10 hours is not recovery."
+        ],
+        "allOptions": {
+          "A": "This is the false calm. The gas shows he is poisoned",
+          "B": "Fast pulse with acidosis is severe poisoning, whatever the level says",
+          "C": "It does not bind iron",
+          "D": "After 6 hours iron has moved into cells, and the level can mislead"
+        },
+        "references": [
+          {
+            "source": "Royal Children's Hospital Melbourne: acute poisoning, iron and oral hypoglycaemic guidelines"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "iron",
+        "poisoning"
+      ],
+      "teaches": [
+        "b-poi-iron",
+        "b-poi-ironrx"
+      ]
+    },
+    {
+      "id": "q-poi-leadq",
+      "stem": "A boy of 3 lives where old batteries are melted. He has vomited for 4 days, walks unsteadily and now has a fit. Hb is 7 g/dL with stippled red cells. What is the first chelation step, once the fit is controlled?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dimercaprol by deep injection, then calcium edetate with the second dose"
+        },
+        {
+          "key": "B",
+          "text": "Oral succimer at home"
+        },
+        {
+          "key": "C",
+          "text": "Disodium edetate by drip"
+        },
+        {
+          "key": "D",
+          "text": "Lumbar puncture, then decide"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is the usual drug for a high level",
+          "C": "The name is almost the same",
+          "D": "Fits with vomiting suggest meningitis"
+        },
+        "whyRight": "Lead encephalopathy kills or leaves lasting damage. Treat before the level is back when source, stippling and brain signs fit.",
+        "memoryCues": [
+          "BAL before edetate when the brain is ill."
+        ],
+        "allOptions": {
+          "A": "The brain is affected, so the drug that enters cells goes first",
+          "B": "He is fitting and vomiting. It is for a child with no brain signs",
+          "C": "It binds calcium and can stop the heart",
+          "D": "The brain is swollen, and a needle may make it cone. Treat for infection too if in doubt"
+        },
+        "references": [
+          {
+            "source": "WHO guideline for clinical management of exposure to lead (2021)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "lead",
+        "chelation"
+      ],
+      "teaches": [
+        "b-poi-leadrx",
+        "b-poi-lead"
+      ]
+    },
+    {
+      "id": "q-poi-foodq",
+      "stem": "Two children of one village, aged 3 and 5, took the same cough syrup last week. Both vomited, and now neither has passed urine for a day. What matters most beyond dialysis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stool culture for Shigella"
+        },
+        {
+          "key": "B",
+          "text": "Throw the syrup away so that no one uses it"
+        },
+        {
+          "key": "C",
+          "text": "Keep the bottle, note its batch, and report the same day to the drug inspector and district health officer"
+        },
+        {
+          "key": "D",
+          "text": "A kidney biopsy first"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Kidney failure can follow dysentery",
+          "B": "It removes the danger",
+          "D": "The cause seems unknown"
+        },
+        "whyRight": "Diethylene glycol is an industrial solvent. It has replaced medical-grade solvent in cheap syrups and has killed children in several countries.",
+        "memoryCues": [
+          "Same syrup, no urine: save the bottle."
+        ],
+        "allOptions": {
+          "A": "There was no diarrhoea. The shared thing is the bottle",
+          "B": "It destroys the proof that stops the next batch",
+          "C": "More children may be drinking it now",
+          "D": "The story gives the cause, and time matters"
+        },
+        "references": [
+          {
+            "source": "WHO Medical Product Alert 5/2025: contaminated oral liquid medicines"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diethylene glycol",
+        "public health"
+      ],
+      "teaches": [
+        "b-poi-foods",
+        "b-poi-hist"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-poi-1",
+      "front": "Charcoal dose, and by when?",
+      "back": "1 g/kg, at most 50 g, within 1 hour, only if fully awake.",
+      "sourceBlockId": "b-poi-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poi-2",
+      "front": "Hot, dry, wide pupils, confused?",
+      "back": "Anticholinergic: datura, antihistamine, tricyclic.",
+      "sourceBlockId": "b-poi-toxi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poi-3",
+      "front": "Name four things charcoal does not bind.",
+      "back": "Iron, lead or lithium, alcohols, acids and alkalis, kerosene.",
+      "sourceBlockId": "b-poi-wash",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poi-4",
+      "front": "Naloxone when a child is not breathing?",
+      "back": "0.1 mg/kg, at most 2 mg, repeated every 3 minutes.",
+      "sourceBlockId": "b-poi-anti",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poi-15",
+      "front": "Shock after a calcium channel blocker: which drugs?",
+      "back": "IV calcium, noradrenaline or adrenaline, then insulin 1 unit/kg and 1 unit/kg/h with dextrose, in intensive care.",
+      "sourceBlockId": "b-poi-more",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poi-5",
+      "front": "First atropine dose in organophosphate poisoning?",
+      "back": "0.05 mg/kg, at most 2 mg, doubled every 5 minutes.",
+      "sourceBlockId": "b-poi-op",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poi-6",
+      "front": "When has he had enough atropine?",
+      "back": "Clear chest, good pulse, dry armpits. Not wide pupils.",
+      "sourceBlockId": "b-poi-op",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poi-7",
+      "front": "Weak neck on day 2 or 3 after organophosphate?",
+      "back": "Intermediate syndrome. Ventilate.",
+      "sourceBlockId": "b-poi-op",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poi-8",
+      "front": "Rat paste, well for 2 days: what is coming?",
+      "back": "Liver failure from yellow phosphorus.",
+      "sourceBlockId": "b-poi-pest",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poi-9",
+      "front": "Watch time after kerosene in a well child?",
+      "back": "6 hours, with a clear chest film.",
+      "sourceBlockId": "b-poi-house",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poi-10",
+      "front": "Dangerous dose of elemental iron?",
+      "back": "Above 60 mg/kg.",
+      "sourceBlockId": "b-poi-iron",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poi-11",
+      "front": "Desferrioxamine dose?",
+      "back": "15 mg/kg/h IV, at most 80 mg/kg in 24 hours.",
+      "sourceBlockId": "b-poi-iron",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poi-12",
+      "front": "Lead level for chelation up to 10 years?",
+      "back": "45 micrograms/dL or more: succimer.",
+      "sourceBlockId": "b-poi-leadrx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poi-13",
+      "front": "The right edetate for lead?",
+      "back": "Calcium disodium edetate, after the first dimercaprol dose if the brain is affected.",
+      "sourceBlockId": "b-poi-edta",
+      "kind": "manual"
+    },
+    {
+      "id": "c-poi-14",
+      "front": "Swollen legs and breathlessness in a whole family?",
+      "back": "Epidemic dropsy from argemone oil.",
+      "sourceBlockId": "b-poi-foods",
+      "kind": "manual"
+    }
+  ]
+}

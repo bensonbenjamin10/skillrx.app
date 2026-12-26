@@ -1,0 +1,1122 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "emergency-systems",
+    "title": "Ready for the sick child: triage, emergency room and safe transfer",
+    "chapter": 77,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 16
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      },
+      {
+        "segment": "pg",
+        "minutes": 16
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "ETAT",
+      "Paediatric triage",
+      "3TPR MOB",
+      "Paediatric assessment triangle",
+      "Ambulance for children",
+      "108 ambulance",
+      "Referral of sick child",
+      "Crash cart paediatric",
+      "Interfacility transport",
+      "SBAR"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "WHO: paediatric emergency triage, assessment and treatment (2016)",
+      "MoHFW and NHSRC: emergency care services at district hospitals (2023)",
+      "MoHFW: F-IMNCI modules (2023)",
+      "AHA: paediatric advanced life support (2025)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-emy-triq",
+    "q-emy-oxyq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-emy-door",
+      "level": 1,
+      "text": "At the door: who cannot wait?",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-emy-why",
+      "content": [
+        {
+          "text": "Many children who die in hospital die in the "
+        },
+        {
+          "text": "first 24 hours",
+          "bold": true
+        },
+        {
+          "text": ", some of them in the queue. The cure is cheap: one trained person looks at every child on arrival. Any trained staff member can do it in under a minute, before the registration slip and without a stethoscope."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-emy-tri",
+      "caption": "India's district hospital form for children: three colours",
+      "rowHeaders": true,
+      "columns": [
+        "Colour",
+        "See within",
+        "Any one of these"
+      ],
+      "rows": [
+        {
+          "id": "r-r",
+          "cells": [
+            [
+              {
+                "text": "Red",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No delay",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Not breathing or gasping, blocked airway, severe breathing distress, blue; capillary refill "
+              },
+              {
+                "text": "over 3 seconds",
+                "bold": true
+              },
+              {
+                "text": " with a weak fast pulse; not responding to voice; fitting; severe dehydration"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-y",
+          "cells": [
+            [
+              {
+                "text": "Yellow",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "30 minutes",
+                "bold": true
+              }
+            ],
+            "The priority signs below"
+          ]
+        },
+        {
+          "id": "r-g",
+          "cells": [
+            [
+              {
+                "text": "Green",
+                "bold": true
+              }
+            ],
+            "60 minutes",
+            "None of these"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-emy-mob",
+      "mnemonic": "3 TPR - MOB",
+      "expansion": [
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "iny baby (under 2 months), high "
+        },
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "emperature, "
+        },
+        {
+          "text": "T",
+          "bold": true
+        },
+        {
+          "text": "rauma or urgent surgery. Severe "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "allor, "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "oisoning, severe "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "ain. "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "espiratory distress, "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "estless or lethargic, urgent "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "eferral. Severe "
+        },
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": "alnutrition, "
+        },
+        {
+          "text": "O",
+          "bold": true
+        },
+        {
+          "text": "edema of both feet, major "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": "urn"
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-emy-steps",
+      "title": "Every child, on arrival",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Look and listen from arm's length: appearance, breathing, colour. Any red sign?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Shout for help. Take the child to the resuscitation bed. Treat A, B, C, then ask the story"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Hold the hand: cold? Refill over 3 seconds, weak fast pulse? Awake to voice?",
+          "branches": [
+            {
+              "label": "Bad",
+              "outcome": "Red. Oxygen, warmth, glucose. Check for severe wasting before you choose the fluid"
+            },
+            {
+              "label": "Good",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Any yellow sign, or a parent who says \"something is wrong\"?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Front of the queue. Weigh, temperature, SpO2, first pain relief, ORS. Look again every 15 to 30 minutes"
+            },
+            {
+              "label": "No",
+              "outcome": "Green. Tell the parents what should bring them back to the desk at once"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-emy-pat",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "paediatric assessment triangle",
+          "bold": true
+        },
+        {
+          "text": " (appearance, work of breathing, colour) finds the unstable child in 30 seconds, with a sensitivity above 90% in large studies. It misses the tired child in respiratory failure, whose chest has gone quiet. So count the breaths and put on the oximeter."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-emy-triq",
+      "questionId": "q-emy-triq"
+    },
+    {
+      "type": "trap",
+      "id": "b-emy-once",
+      "title": "Where people go wrong: sorting once",
+      "content": [
+        {
+          "text": "A yellow child becomes red while he waits. "
+        },
+        {
+          "text": "Look again every 15 to 30 minutes",
+          "bold": true
+        },
+        {
+          "text": ", whenever a parent asks, and before anyone leaves for X-ray. Record the time and the vital signs each time."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-emy-room",
+      "level": 1,
+      "text": "A room that is ready",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-emy-ready",
+      "content": [
+        {
+          "text": "Most sick children first reach a general hospital, not a children's one. In a 2026 review, children seen in the best-prepared emergency departments had about "
+        },
+        {
+          "text": "40% lower odds of death",
+          "bold": true
+        },
+        {
+          "text": " in hospital than those in the least prepared. What makes the difference is dull: a named doctor and nurse in charge of child readiness, weight in kg, the right sizes, and practice."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-emy-kit",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Oxygen, suction, and bag-masks in infant and child sizes.",
+              "bold": true
+            },
+            {
+              "text": " Squeeze each bag against your palm."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Airways, supraglottic devices, tubes 2.5 to 7 mm, two working laryngoscopes, capnograph."
+        },
+        {
+          "id": "i-c",
+          "text": "Bone needles, 24 and 22 gauge cannulae, 10 and 50 mL syringes for pushing fluid."
+        },
+        {
+          "id": "i-d",
+          "text": "Glucose strips, 10% dextrose, adrenaline, midazolam, ceftriaxone, Ringer lactate, blood access."
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "A length tape, or a wall chart of doses "
+            },
+            {
+              "text": "in mL for each weight",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-f",
+          "text": "Radiant warmer or hot-air blanket. Small pads for the defibrillator."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-emy-dose",
+      "caption": "Where dosing goes wrong",
+      "rowHeaders": true,
+      "columns": [
+        "Trap",
+        "Habit that stops it"
+      ],
+      "rows": [
+        {
+          "id": "r-kg",
+          "cells": [
+            "Weight guessed, or no units",
+            [
+              {
+                "text": "Weigh in "
+              },
+              {
+                "text": "kg",
+                "bold": true
+              },
+              {
+                "text": " only. No scale: length tape, or (2 x age) + 8 at 1 to 5 years and (3 x age) + 7 at 6 to 12"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ten",
+          "cells": [
+            "Tenfold error: 1 mg/mL adrenaline used for 0.1 mg/mL",
+            [
+              {
+                "text": "Say the "
+              },
+              {
+                "text": "mL",
+                "bold": true
+              },
+              {
+                "text": " aloud. Second person checks. Arrest dose is 0.1 mL/kg of "
+              },
+              {
+                "text": "1 in 10,000",
+                "bold": true
+              },
+              {
+                "text": ", at most 10 mL"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-verb",
+          "cells": [
+            "Spoken orders in noise",
+            [
+              {
+                "text": "Closed loop:",
+                "bold": true
+              },
+              {
+                "text": " the nurse repeats drug, dose, volume and route, gives it, and says \"given\""
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-glu",
+          "cells": [
+            "Glucose forgotten",
+            [
+              {
+                "text": "Write it as D in ABC"
+              },
+              {
+                "text": "D",
+                "bold": true
+              },
+              {
+                "text": ": any fit, drowsiness or shock"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-emy-team",
+      "content": [
+        {
+          "text": "One person leads and keeps the hands free. Give names to tasks: airway, chest, vein and drugs, scribe, "
+        },
+        {
+          "text": "and one person for the parents",
+          "bold": true
+        },
+        {
+          "text": ". Let a parent stay in the room if they wish. It does not harm care, and it helps those who lose a child. Afterwards talk for 5 minutes: what went well, what to change, who needs support."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-emy-doseq",
+      "questionId": "q-emy-doseq"
+    },
+    {
+      "type": "heading",
+      "id": "h-emy-move",
+      "level": 1,
+      "text": "Send, and send safely",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-emy-refer",
+      "content": [
+        {
+          "text": "The question is not \"can I go on treating?\" but "
+        },
+        {
+          "text": "\"what will this child need in 6 hours, and is it here?\"",
+          "bold": true
+        },
+        {
+          "text": " Call the receiving doctor "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " the child is on the road. Ask for advice by phone or telemedicine even if you will not send. Choose the hospital that can do the job, not the nearest."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-emy-before",
+      "caption": "Before the wheels turn",
+      "rowHeaders": true,
+      "columns": [
+        "Check",
+        "Ready means"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            [
+              {
+                "text": "Airway",
+                "bold": true
+              }
+            ],
+            "Safe for the whole journey. If you may need a tube on the road, place it now"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            [
+              {
+                "text": "Breathing",
+                "bold": true
+              }
+            ],
+            "SpO2 steady. Bag and mask in the ambulance even with a ventilator"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            [
+              {
+                "text": "Circulation",
+                "bold": true
+              }
+            ],
+            "Two working lines, first fluid and antibiotic in, vasoactive drug running if needed"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            [
+              {
+                "text": "Glucose, fits, warmth",
+                "bold": true
+              }
+            ],
+            "Checked, treated, wrapped. Cap on a baby"
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            [
+              {
+                "text": "Tubes",
+                "bold": true
+              }
+            ],
+            "Stomach emptied, everything taped twice"
+          ]
+        },
+        {
+          "id": "r-f",
+          "cells": [
+            [
+              {
+                "text": "Paper",
+                "bold": true
+              }
+            ],
+            "Times, doses, weight, results, films, phone numbers, consent"
+          ]
+        },
+        {
+          "id": "r-g",
+          "cells": [
+            [
+              {
+                "text": "People",
+                "bold": true
+              }
+            ],
+            "Someone who can ventilate a child, and a parent"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-emy-oxy",
+      "content": [
+        {
+          "text": "Work out the oxygen: flow (L/min) x journey (minutes) x 2.",
+          "bold": true
+        },
+        {
+          "text": " A full B-type cylinder holds about 1,500 L and a D-type about 7,000 L, so 10 L/min empties a B-type in two and a half hours. On the road look at chest, colour, SpO2, pulse and tubes every 15 minutes. If something changes, "
+        },
+        {
+          "text": "stop the vehicle",
+          "bold": true
+        },
+        {
+          "text": ", then act."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-emy-sbar",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-s",
+          "text": [
+            {
+              "text": "Situation:",
+              "bold": true
+            },
+            {
+              "text": " \"2-year-old, 11 kg, septic shock, needs intensive care.\""
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Background:",
+              "bold": true
+            },
+            {
+              "text": " three days of fever; no illness before."
+            }
+          ]
+        },
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Assessment:",
+              "bold": true
+            },
+            {
+              "text": " pulse 170, BP 70/40, refill 4 seconds, drowsy; 40 mL/kg and ceftriaxone given."
+            }
+          ]
+        },
+        {
+          "id": "i-r",
+          "text": [
+            {
+              "text": "Request:",
+              "bold": true
+            },
+            {
+              "text": " \"Please accept her. Shall I start adrenaline by the arm vein? We leave in 20 minutes.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-emy-oxyq",
+      "questionId": "q-emy-oxyq"
+    },
+    {
+      "type": "india",
+      "id": "b-emy-india",
+      "content": [
+        {
+          "text": "The law:",
+          "bold": true
+        },
+        {
+          "text": " in Parmanand Katara (1989) the Supreme Court held that every doctor, in public or private service, must give emergency care at once, and that no police formality may delay it. "
+        },
+        {
+          "text": "The system:",
+          "bold": true
+        },
+        {
+          "text": " dial "
+        },
+        {
+          "text": "108",
+          "bold": true
+        },
+        {
+          "text": " for an ambulance, 102 mostly for mothers and babies, "
+        },
+        {
+          "text": "112",
+          "bold": true
+        },
+        {
+          "text": " for any emergency. The national norm is one advanced ambulance for 5 lakh people and one basic for 1 lakh. In September 2024 there were 3,058 and 15,475 on the road. In a study from a southern teaching hospital, "
+        },
+        {
+          "text": "39% of children came by bus and 24% by ambulance; only 11% had been announced, 17% were cold and 7% needed CPR on arrival",
+          "bold": true
+        },
+        {
+          "text": ". A blanket and a phone call would have helped many."
+        }
+      ],
+      "sources": [
+        "Supreme Court of India, Pt. Parmanand Katara v Union of India (1989)",
+        "Lok Sabha unstarred question 4686, MoHFW (28 March 2025)",
+        "Cureus 2024, PMC11438522"
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-emy-case",
+      "title": "The night referral",
+      "presentation": "A primary health centre plans to send a 5-month-old with severe pneumonia by motorcycle, 40 km. SpO2 is 84%. He is grunting and his feet are cold. The 108 ambulance is 25 minutes away.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "Motorcycle now, or wait?",
+          "reveal": "Wait for the ambulance. Oxygen, warmth and a trained hand in 25 minutes beat a cold hour with none."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you do in those 25 minutes?",
+          "reveal": "Oxygen by nasal prongs, clear the nose, skin-to-skin or wrap, glucose test (10% dextrose 2 mL/kg if low), nothing by mouth while he grunts, first dose of ampicillin 50 mg/kg and gentamicin 7.5 mg/kg by injection, and phone the district hospital."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What goes in the note?",
+          "reveal": "Times, weight, doses, SpO2 before and on oxygen, and your phone number."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "What next day?",
+          "reveal": "Ring to learn how he did. Tell the team. That call improves the next referral."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-emy-legalq",
+      "questionId": "q-emy-legalq"
+    },
+    {
+      "type": "summary",
+      "id": "b-emy-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "One trained look at every child on arrival: red now, yellow in 30 minutes, green in 60."
+        },
+        {
+          "id": "p-b",
+          "text": "3 TPR - MOB for the priority signs. Look again while they wait."
+        },
+        {
+          "id": "p-c",
+          "text": "Weight in kg, dose in mL, order repeated back."
+        },
+        {
+          "id": "p-d",
+          "text": "Call first, stabilise, then send. Glucose, warmth, two lines."
+        },
+        {
+          "id": "p-e",
+          "text": "Oxygen for the road: flow x minutes x 2."
+        },
+        {
+          "id": "p-f",
+          "text": "Emergency care waits for neither money nor police."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-emy-triq",
+      "stem": "Four children arrive together. Whom do you take to the resuscitation bed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 6-week-old, feeding well, with a blocked nose"
+        },
+        {
+          "key": "B",
+          "text": "A 5-year-old who screams with a bent forearm"
+        },
+        {
+          "key": "C",
+          "text": "A quiet 2-year-old with diarrhoea, cold hands and a refill of 4 seconds"
+        },
+        {
+          "key": "D",
+          "text": "A 9-year-old with a fever of 39 C who is reading"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Under 2 months is a warning group",
+          "B": "Noise draws the eye",
+          "D": "High fever is on the list"
+        },
+        "whyRight": "Red is airway, breathing, circulation, coma, fits and severe dehydration. The most silent child in the hall is often the sickest.",
+        "memoryCues": [
+          "Fear the quiet one."
+        ],
+        "allOptions": {
+          "A": "That is yellow: front of the queue, not the red bed",
+          "B": "Severe pain is yellow. Give nasal fentanyl or paracetamol now",
+          "C": "Shock, and too weak to complain",
+          "D": "Yellow. He looks well"
+        },
+        "references": [
+          {
+            "source": "MoHFW and NHSRC: emergency care services at district hospitals (2023)"
+          },
+          {
+            "source": "WHO: paediatric emergency triage, assessment and treatment (2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "triage"
+      ],
+      "teaches": [
+        "b-emy-tri",
+        "b-emy-mob"
+      ]
+    },
+    {
+      "id": "q-emy-doseq",
+      "stem": "In an arrest, the leader calls \"adrenaline for this 15 kg child\". What should the nurse say back?",
+      "options": [
+        {
+          "key": "A",
+          "text": "\"Adrenaline 1 in 10,000, 1.5 mL, IV, ready to give\""
+        },
+        {
+          "key": "B",
+          "text": "\"Yes, doctor\""
+        },
+        {
+          "key": "C",
+          "text": "\"Adrenaline 1.5 mg\""
+        },
+        {
+          "key": "D",
+          "text": "\"Which weight formula did you use?\""
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is fast",
+          "C": "It sounds exact",
+          "D": "Weight matters"
+        },
+        "whyRight": "Most errors in a child are of volume. Saying mL aloud with the strength lets the whole room catch the slip.",
+        "memoryCues": [
+          "Say the mL, hear the mL."
+        ],
+        "allOptions": {
+          "A": "Drug, strength, volume and route, before it goes in",
+          "B": "Nobody now knows which strength or how much",
+          "C": "0.01 mg/kg is 0.15 mg. This is ten times too much",
+          "D": "Use the chart. Do not stop the compressions for arithmetic"
+        },
+        "references": [
+          {
+            "source": "AHA: paediatric advanced life support (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "medication safety"
+      ],
+      "teaches": [
+        "b-emy-dose"
+      ]
+    },
+    {
+      "id": "q-emy-oxyq",
+      "stem": "A baby on 5 L/min of oxygen needs a 2-hour ambulance journey. How much oxygen should be on board at the start?",
+      "options": [
+        {
+          "key": "A",
+          "text": "600 L"
+        },
+        {
+          "key": "B",
+          "text": "At least 1,200 L"
+        },
+        {
+          "key": "C",
+          "text": "300 L, since one can stop at a hospital"
+        },
+        {
+          "key": "D",
+          "text": "\"One cylinder\""
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "5 x 120 minutes",
+          "C": "It sounds practical",
+          "D": "Cylinders look alike"
+        },
+        "whyRight": "Flow in litres times minutes, times two. Then check the gauge and carry the key and a spare.",
+        "memoryCues": [
+          "Litres x minutes x 2."
+        ],
+        "allOptions": {
+          "A": "That covers a perfect journey. Traffic and a breakdown come free",
+          "B": "Need for the journey, doubled",
+          "C": "No one can count on a refill on the road",
+          "D": "Sizes and filling differ by several times. Read the gauge"
+        },
+        "references": [
+          {
+            "source": "MoHFW and NHSRC: emergency care services at district hospitals (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "oxygen",
+        "transfer"
+      ],
+      "teaches": [
+        "b-emy-oxy"
+      ]
+    },
+    {
+      "id": "q-emy-legalq",
+      "stem": "A child hit by a car is brought to a private nursing home by a stranger. There is no money and no police report. What must the doctor do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ask the stranger to pay a deposit"
+        },
+        {
+          "key": "B",
+          "text": "Send the child to the government hospital at once"
+        },
+        {
+          "key": "C",
+          "text": "Wait for the police before touching the child"
+        },
+        {
+          "key": "D",
+          "text": "Stabilise the child, then record, inform the police and arrange transfer if needed"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Hospitals need security",
+          "B": "Police cases are thought to belong there",
+          "C": "Evidence matters"
+        },
+        "whyRight": "The duty to protect life comes from Article 21 of the Constitution and binds every doctor. Then do the medico-legal record well.",
+        "memoryCues": [
+          "Life, then law."
+        ],
+        "allOptions": {
+          "A": "Emergency care may not wait for payment, and the helper must not be held",
+          "B": "An unstable child sent unseen may die on the way",
+          "C": "The Supreme Court settled this in 1989. Paper follows care",
+          "D": "Life first, for every doctor, public or private"
+        },
+        "references": [
+          {
+            "source": "MoHFW and NHSRC: emergency care services at district hospitals (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "law",
+        "emergency care"
+      ],
+      "teaches": [
+        "b-emy-india"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-emy-1",
+      "front": "Red signs in a child?",
+      "back": "Airway or breathing failing, shock, coma, fitting, severe dehydration.",
+      "sourceBlockId": "b-emy-tri",
+      "kind": "manual"
+    },
+    {
+      "id": "c-emy-2",
+      "front": "How soon must yellow and green be seen in India's form?",
+      "back": "30 minutes and 60 minutes.",
+      "sourceBlockId": "b-emy-tri",
+      "kind": "manual"
+    },
+    {
+      "id": "c-emy-3",
+      "front": "3 TPR - MOB?",
+      "back": "Tiny, Temperature, Trauma. Pallor, Poisoning, Pain. Respiratory distress, Restless, Referral. Malnutrition, Oedema, Burn.",
+      "sourceBlockId": "b-emy-mob",
+      "kind": "manual"
+    },
+    {
+      "id": "c-emy-4",
+      "front": "Three sides of the assessment triangle?",
+      "back": "Appearance, work of breathing, circulation to the skin.",
+      "sourceBlockId": "b-emy-pat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-emy-5",
+      "front": "Arrest adrenaline in mL?",
+      "back": "0.1 mL/kg of 1 in 10,000, at most 10 mL (1 mg).",
+      "sourceBlockId": "b-emy-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-emy-6",
+      "front": "Weight rule at 1 to 5 years?",
+      "back": "(2 x age) + 8 kg.",
+      "sourceBlockId": "b-emy-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-emy-7",
+      "front": "Closed loop?",
+      "back": "Repeat drug, strength, volume and route; give; say \"given\".",
+      "sourceBlockId": "b-emy-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-emy-8",
+      "front": "Oxygen to carry on a transfer?",
+      "back": "Flow x minutes x 2.",
+      "sourceBlockId": "b-emy-oxy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-emy-9",
+      "front": "SBAR?",
+      "back": "Situation, background, assessment, request.",
+      "sourceBlockId": "b-emy-sbar",
+      "kind": "manual"
+    },
+    {
+      "id": "c-emy-10",
+      "front": "Which judgment says that emergency care comes before police papers?",
+      "back": "Parmanand Katara, Supreme Court, 1989.",
+      "sourceBlockId": "b-emy-india",
+      "kind": "manual"
+    }
+  ]
+}

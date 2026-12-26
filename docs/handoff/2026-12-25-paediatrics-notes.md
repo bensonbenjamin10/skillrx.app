@@ -11,14 +11,14 @@
   `content/chapter-maps/paediatrics-run/` (`PLAN.md`, `BRIEF.md`, `DOSES.md`, `build.py`).
 - **Before the notes can be loaded:** the Paediatrics specialty (R1-299, PR 291) must be merged and deployed. Then the book is
   created with `pagesVerified: false`, and Benson presses the contents import on SkillRx's own card.
-- **Nothing is loaded or live.** Benson reads the notes and publishes.
+- **Nothing is live.** The book was added on staging on 26 Dec 2026; the contents import waits for Benson's button. Benson reads the notes and publishes.
 
 <!-- run-state -->
 ## Where the run stands (updated with each save)
 
-- Reviewed: 101 of 129.
-- Written, review still to do (10): genetics-basics-dysmorphology, neuro-cp-motor-delay, cns-malform-hydrocephalus-ntd, raisedicp-headache-stroke, neurocut-movement-demyel, floppy-dmd-sma-gbs, eye-child, eye-rop-orbit-injury, ear-hearing, skin-newborn-birthmarks.
-- Still to write (18): skin-common, skin-appendages, ortho-hip-foot-spine, ortho-fracture-sport, dysplasia-oi-marfan, rehab-disability, poison-child, envenom-bites, trauma-burn-drown-cold, sedation-pain-anaesthesia, emergency-systems, bruesids, lung-rest, adol-health-contraception-sti, gynae-child, community-screening-health, palliative-integrative, environment-disaster-lab.
+- Reviewed: 129 of 129.
+- Written, review still to do (0): none.
+- Still to write (0): none.
 - To carry on: read `WRITER.md`, `REVIEWER.md`, `BRIEF.md`, `DOSES.md` and `PLAN.md` in the shared folder `content/chapter-maps/paediatrics-run/`. Give a writer
   agent three notes, then a different agent the review. Save to the branch after each group; open a pull request when a batch is reviewed.
 <!-- /run-state -->
@@ -35,6 +35,21 @@
 - Jaundice: late anaemia plan; exchange in 5 mL/kg portions; repeat G6PD at 3 months.
 - Vaccines: 3 months after immunoglobulin; MR and varicella in HIV with
   a CD4 share below 15%; 2 weeks before splenectomy.
+
+### From the last 91 notes (doses and limits first; every note's full list is in its `.media.md`)
+
+- Heart and pressure: flecainide 300 mg/day, bosentan 125 mg, amlodipine 5 mg under 6 years.
+- Infection: DEC 300 mg/day; griseofulvin 6 to 8 weeks; leprosy reaction prednisolone 40 mg; Legionella azithromycin has no child maximum; full 2019 rabies and 2026 surveillance texts did not open.
+- Gut and liver: ISPGHAN 2024 liver failure text not opened; ceftriaxone in variceal bleeding; cholestyramine 8 g; rifampicin 600 mg for itch.
+- Kidney: prednisolone 60 mg in anti-factor H disease; amiloride and indomethacin ceilings in mg.
+- Blood and cancer: prednisolone 60 mg in immune haemolysis; no maximum doses found for the LCH and HLH drugs.
+- Immune, joints, diabetes: prednisolone 40 mg in urticaria; adrenaline auto-injector supply in India; ISPAD 2026 ketoacidosis text read as an abstract only.
+- Hormones and metabolism: newborn methimazole 0.2 mg/kg/day; allopurinol 300 mg in GSD I; ammonia normals by age.
+- Brain and nerve: promethazine 0.5 mg/kg; children's wording of brain-death Form 10.
+- Skin, bone, eye: dapsone 100 mg; PHACE starting dose of propranolol; atenolol 100 mg in Marfan syndrome (a trial allowed 250 mg).
+- Emergency: two rescue breaths in drowning (Europe asks for five; both are given); lipid emulsion 100 mL; prazosin 0.5 mg, neostigmine 1.5 mg and atropine 0.6 mg are adult doses used as the ceiling.
+- Teenagers and law: the WHO 2025 contraceptive table was read through the US version; the Supreme Court had given no ruling on genital cutting that we could find; the 2026 judgment on life support gives no rule for under-18s.
+- Community and laboratory: several laboratory normals; anthrax doses.
 
 ## Settled on 26 Dec 2026
 

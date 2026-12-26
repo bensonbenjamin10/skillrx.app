@@ -1,0 +1,43 @@
+# Media plan: Broken bones, sprains, concussion and heat
+
+- `h-ofs-bone`: none. Fracture types and growth plate types are tables; no pictures in this set.
+- `h-ofs-arm`: none. Injuries are tables, with one algorithm for the swollen elbow.
+- `h-ofs-head`: none. Concussion steps are a list; neck and heat are tables.
+- `h-ofs-sport`: none. Overuse and drugs are tables, with one case.
+
+## Coverage map
+
+- Common fractures (724): `b-ofs-why`, `b-ofs-types`, `b-ofs-sh`, `b-ofs-physis`, `b-ofs-open`, `b-ofs-comp`, `b-ofs-upper`, `b-ofs-steps`, `b-ofs-lower`
+- Prevention of injuries (727): `b-ofs-prevent`
+- Management of musculoskeletal injury (728): `b-ofs-first`, `b-ofs-lower`, `b-ofs-over`
+- Concussion (729): `b-ofs-conc`, `b-ofs-rtp`, `b-ofs-second`
+- Cervical spine injuries (730): `b-ofs-neck`
+- Heat injuries (731): `b-ofs-heat`, `b-ofs-stroke`, `b-ofs-heatprev`, `b-ofs-case`
+- Nutrition and endocrine conditions in athletes (732): `b-ofs-reds`
+- Performance-enhancing aids (733): `b-ofs-dope`
+- Specific sports and associated injuries (734): `b-ofs-over`
+- Left to other notes: slipped epiphysis, scoliosis, spondylolysis care (ortho-hip-foot-spine); bone infection (staph-strep-skin-bone); the head injury CT rule and full spine care (the trauma note); fragile bones (dysplasia-oi-marfan)
+- Left out: implant choice and surgical technique
+
+## Verify
+
+Confirmed while building:
+- Supracondylar care by type, 3 weeks at 90 degrees, films at 1 week, 24 hours of watching: ICMR STW 2020 read. Pink and white hand agree with the surgery note.
+- Open fracture: antibiotic within 1 hour, gauze and splint, no stitching, cover aimed at within 72 hours: ICMR STW 2024 read (its doses are for adults).
+- Cefazolin 50 mg/kg 8-hourly, at most 2 g, from DOSES.md. Gentamicin 7.5 mg/kg once daily, from DOSES.md.
+- Pulled elbow: IAP STG 2022 read (no film, no sling, returns in 26.7 to 39%). A 2026 series found 4.8%, lower after pronation (PMC13437855).
+- Buckle fracture: splint or bandage, no routine follow-up (NICE NG38; PMC13283460). Lateral condyle over 2 mm (PMC13839479). Monteggia missed in 16 to 50% (PMC13612755).
+- Compartment syndrome, three As (PMC13542002). Lower femoral plate arrest up to 86 to 90% when displaced (PMC13747371, PMC13297513). Wrist remodelling (PMC13833305). Elastic nails (PMC13348470).
+- Concussion: off the same day, 24 to 48 hours of relative rest, graded steps of at least 24 hours, clearance before contact (PMC11119671, PMC13604428); recovery in 2 to 4 weeks (PMC13604428).
+- PECARN 2024 neck rule, fentanyl and morphine doses: agree with the trauma and sedation notes in this set.
+- Knee: return before 9 months raises re-injury about sevenfold (PMC13778504); warm-up drills cut cruciate tears 50 to 70% (PMC13830678). Low energy availability (PMC13517320). Weekly hours no more than age (PMC13795286).
+
+Reviewer (26 Dec 2026):
+- Confirmed: gentamicin at most 400 mg a day (NHS Highland children's formulary, 7 mg/kg; other units allow more, so 400 is the careful choice). ICMR open fracture text of 2024 gives 5 mg/kg for adults. Supracondylar plan (ICMR 2020). Pulled elbow (IAP 2022).
+- Confirmed: heat stroke. The Indian programme (NPCCHH, MoHFW, March 2024) names cold-water immersion for adolescents and spraying with fans for infants and prepubertal children, target below 39 C, no antipyretics, midazolam or lorazepam for shivering, slow return over 2 to 4 weeks.
+- Confirmed: femur by age, harness to 6 months and hip plaster to 5 years (PMC11546049); nails to about 11 or 12 years (PMC12852076). Centres differ.
+- Corrected: "a small child" to "a child before puberty" for spray and fan. Creatine: from "little teenage evidence, not advised" to short studies look safe, long-term evidence is lacking, do not advise it (PMC13448229, PMC13158627). The academy's parent page urges caution and does not state an age ban.
+- Added: inner epicondyle break with a trapped chip (standard teaching, UNCHECKED).
+- UNCHECKED: metronidazole 10 mg/kg 8-hourly, at most 500 mg, for soil: worked from 30 mg/kg/day, at most 1.5 g, in DOSES.md. ICMR gives 500 mg 8-hourly for adults.
+- UNCHECKED, standard teaching: healing times; toddler fracture 3 to 4 weeks; throwing shoulder 3 months off; earliest return at 1 to 2 weeks after heat stroke; no re-manipulation after about a week; muscle death at about 6 hours; second impact syndrome is rare.
+- Causes of avoidable injury in `b-ofs-india` (roofs, two-wheelers, kite string): general Indian experience, no survey opened.
