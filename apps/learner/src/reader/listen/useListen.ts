@@ -10,6 +10,7 @@ import type { TimedSentence } from './plan';
 import { createAudioPlayer } from './player/audioPlayer';
 import { yieldsFloor } from './player/floor';
 import { createSayer, type Sayer } from './sayer';
+import { useQuietWhenAway } from './useQuietWhenAway';
 import { loadSpeedPref, saveSpeedPref } from '../prefs';
 
 /** What a failed read of the manifest means: offline; nothing recorded yet (404 while the recorder works); or a fault. */
@@ -89,6 +90,7 @@ export function useListen(slug: string, version: number, cb: ListenCallbacks) {
       listenLine.set(null);
     };
   }, [engine, sayer]);
+  useQuietWhenAway(engine, sayer);
   const state = useSyncExternalStore(engine.subscribe, engine.get, engine.get);
   const setRate = (r: number) => {
     engine.setRate(r);
