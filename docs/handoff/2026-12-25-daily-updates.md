@@ -89,3 +89,5 @@ they show on Today only to doctors who study those, so not on the admin account,
   every Gemini call with "You exceeded your current quota, please check your plan and billing details" since about 10:30 am, on both models (Ask Rx too; search's
   embeddings still answer). Benson has been asked to check the account. `UPDATES_CATCH_UP` is empty meanwhile, so the day's ten tries are not used up.
   When `check_ai` answers: set it to `orthopaedics:10`, read those drafts against their papers, then `:10` for all seven.
+- 26 Dec, 1:05 pm: Benson wants Claude as the backup, Gemini preferred (R1-321, ADR-0049). `ANTHROPIC_API_KEY` is on core as `REPLACE_ME` (counts as unset)
+  for Benson to replace. Ask Rx has no backup until Benson agrees to change the privacy page (asked).

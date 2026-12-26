@@ -26,6 +26,7 @@ export async function buildTestApp(
     NUDGE_AI_LINES: 'shadow', // the real default: lines are written and logged, the fixed words go out
     DEV_CHECKOUT: false,
     GEMINI_MODEL: 'gemini-3.8-flash',
+    ANTHROPIC_MODEL: 'claude-opus-5-6',
     GEMINI_EMBED_MODEL: 'gemini-embedding-001',
     STORAGE_S3_REGION: 'auto',
     STORAGE_S3_URL_STYLE: 'virtual-host',
