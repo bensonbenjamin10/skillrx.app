@@ -111,7 +111,7 @@ beforeAll(async () => {
   sql = postgres(url, { max: 1, onnotice: () => undefined });
   await sql`delete from identity.code_sends where ip = '127.0.0.1'`;
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
-  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [`+91936${run.slice(1)}`] }, [{ token: AI, value: fakeAi }]);
+  app = await buildTestApp({ STAGES_OPEN: ['mbbs', 'pg', 'resident', 'practice'], DATABASE_URL: url, ADMIN_PHONES: [`+91936${run.slice(1)}`] }, [{ token: AI, value: fakeAi }]);
   admin = await signIn(`+91936${run.slice(1)}`);
   await call('PATCH', '/v1/me', { displayName: 'Depth Admin' }, admin);
   await call('PUT', `${A}/books/${book}`, { title: 'Depth Textbook', edition: '1e', shortLabel: 'DP1', specialtyId: 'general-medicine' }, admin);

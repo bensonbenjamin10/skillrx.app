@@ -27,9 +27,16 @@ export type PublicPreviewParams = z.infer<typeof PublicPreviewParams>;
 export const PublicPreviewQuery = z.object({ date: z.iso.date().optional() });
 export type PublicPreviewQuery = z.infer<typeof PublicPreviewQuery>;
 
+/** `subtitle`: what the stage reads for ("Learn your specialty, exit exam, NEET SS"), as onboarding says it. */
+const PreviewStage = z.object({ id: SegmentId, title: z.string(), subtitle: z.string(), hasSpecialty: z.boolean(), hasResidencyYear: z.boolean(), examIds: z.array(z.string()).min(1) });
+/**
+ * `when`: the server's words for the exam's month ("usually held in May", "booked any time", "announced for Aug 2027").
+ * `country`: where it leads, for the exam list's groups ('': not known, from a server before the field).
+ */
+const PreviewExam = z.object({ id: z.string(), name: z.string(), calendar: ExamCalendar, announcedDate: z.iso.date().nullable(), when: z.string(), country: z.string().default('') });
+
 export const PublicPreviewOptions = z.object({
-  /** `subtitle`: what the stage reads for ("Learn your specialty, exit exam, NEET SS"), as onboarding says it. */
-  segments: z.array(z.object({ id: SegmentId, title: z.string(), subtitle: z.string(), hasSpecialty: z.boolean(), hasResidencyYear: z.boolean(), examIds: z.array(z.string()).min(1) })),
+  segments: z.array(PreviewStage),
   /**
    * `short`: the name as a subject ("Medicine"), as the plan's own lines say it. `degree`: "MD", for "MD General Medicine".
    * For the pickers (ADR-0042): `group`, the shelf it stands on; `names`, the other names a doctor may type ("OBG");
@@ -46,11 +53,12 @@ export const PublicPreviewOptions = z.object({
       notes: z.number().int().nonnegative().nullable().default(null),
     }),
   ),
+  exams: z.array(PreviewExam),
   /**
-   * `when`: the server's words for the exam's month ("usually held in May", "booked any time", "announced for Aug 2027").
-   * `country`: where it leads, for the exam list's groups ('': not known, from a server before the field).
+   * The stages closed to new choices, and the exams only they aim for (ADR-0050): the names of a goal already saved.
+   * Offered to no one but a doctor already on that stage. Absent from a server before the field.
    */
-  exams: z.array(z.object({ id: z.string(), name: z.string(), calendar: ExamCalendar, announcedDate: z.iso.date().nullable(), when: z.string(), country: z.string().default('') })),
+  closed: z.object({ segments: z.array(PreviewStage), exams: z.array(PreviewExam) }).optional(),
   dailyMinutes: z.array(DailyMinutes),
 });
 export type PublicPreviewOptions = z.infer<typeof PublicPreviewOptions>;

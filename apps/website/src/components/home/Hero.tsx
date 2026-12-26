@@ -19,8 +19,8 @@ export function Hero({ start, freeMinutes }: { start: string; freeMinutes: numbe
             <a href="#plan" className={`${kit.line} ${kit.big}`}>Plan my exam</a>
           </div>
           <p className={styles.foot}>
-            {freeMinutes ? `${freeMinutes} minutes of reading a day is free.` : 'Reading is free every day.'} No card. For MBBS students, PG
-            aspirants, residents and practising doctors.
+            {freeMinutes ? `${freeMinutes} minutes of reading a day is free.` : 'Reading is free every day.'} No card. For residents
+            and practising doctors.
           </p>
         </div>
         <NoteDesk />

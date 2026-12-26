@@ -16,7 +16,7 @@ const COURSE = [note('a', 1, 3000, 10), note('b', 2, 3000, 10)];
 const NOW = new Date('2026-12-13T10:00:00Z');
 
 function service(topics: () => Promise<MapTopic[]>) {
-  const catalogue = new CatalogueService();
+  const catalogue = new CatalogueService({ STAGES_OPEN: ['mbbs', 'pg', 'resident', 'practice'] });
   const sources = { topics, liveCounts: async () => new Map([['general-medicine', 2]]) } as unknown as PlanSources;
   // The profile service is asked only for its view of the catalogue.
   const profile = new ProfileService(null as never, null as never, catalogue, sources, null as never);

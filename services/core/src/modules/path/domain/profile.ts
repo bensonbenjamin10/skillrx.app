@@ -23,6 +23,8 @@ export const EMPTY_PROFILE: ProfileState = {
 export interface CatalogueView {
   /** null: a stage the catalogue no longer has. */
   segment(id: SegmentId): { title: string; hasSpecialty: boolean; hasResidencyYear: boolean; examIds: readonly string[] } | null;
+  /** Whether a doctor can move to this stage now (ADR-0050). */
+  stageOpen(id: SegmentId): boolean;
   specialtyExists(id: string): boolean;
   examName(id: string): string | null;
   /** null: an exam the catalogue no longer has. */
@@ -40,10 +42,11 @@ const fail = (message: string): UpdateResult => ({ ok: false, message });
 
 /**
  * A stored answer the catalogue no longer knows (a retired stage, exam or specialty) counts as unanswered, so the
- * doctor is asked again instead of the request failing. An unknown stage clears the answers that hang off it.
+ * doctor is asked again instead of the request failing. An unknown stage clears the answers that hang off it, and so does
+ * a closed one (ADR-0050) while onboarding is unfinished; a finished doctor on a closed stage keeps their goal.
  */
 export function known(s: ProfileState, cat: CatalogueView): ProfileState {
-  if (s.segment && !cat.segment(s.segment)) return { ...EMPTY_PROFILE, dailyMinutes: s.dailyMinutes, completedAt: s.completedAt, planStartedAt: s.planStartedAt };
+  if (s.segment && (!cat.segment(s.segment) || (!s.completedAt && !cat.stageOpen(s.segment)))) return { ...EMPTY_PROFILE, dailyMinutes: s.dailyMinutes, completedAt: s.completedAt, planStartedAt: s.planStartedAt };
   const r = { ...s };
   if (r.specialtyId && !cat.specialtyExists(r.specialtyId)) r.specialtyId = null;
   if (r.examId && !cat.examName(r.examId)) {
@@ -83,6 +86,7 @@ export function applyUpdate(stored: ProfileState | null, body: UpdatePathProfile
   if (body.segment !== undefined && body.segment !== s.segment) {
     const seg = cat.segment(body.segment);
     if (!seg) return fail(`Unknown stage "${body.segment}".`);
+    if (!cat.stageOpen(body.segment)) return fail(`The ${seg.title} stage isn't open yet.`);
     s.segment = body.segment;
     if (!seg.hasResidencyYear) s.residencyYear = null;
     if (!seg.hasSpecialty) s.specialtyId = null;

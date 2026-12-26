@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CatalogueService } from './catalogue.service';
 
 describe('CatalogueService with an id it does not know', () => {
-  const c = new CatalogueService();
+  const c = new CatalogueService({ STAGES_OPEN: ['mbbs', 'pg', 'resident', 'practice'] });
   it('answers null instead of throwing, so a stored answer from an older catalogue reads as unset', () => {
     expect(c.segment('intern')).toBeNull();
     expect(c.exam('retired-exam')).toBeNull();
@@ -14,7 +14,7 @@ describe('CatalogueService with an id it does not know', () => {
 });
 
 describe('CatalogueService for Radiation Oncology (ADR-0031)', () => {
-  const c = new CatalogueService();
+  const c = new CatalogueService({ STAGES_OPEN: ['mbbs', 'pg', 'resident', 'practice'] });
   it('offers it at onboarding with its textbook, and a resident in it learns on it, not on Medicine', () => {
     expect(c.options().specialties).toContainEqual({ id: 'radiation-oncology', name: 'Radiation Oncology', degree: 'MD', textbook: 'Perez & Brady 8e' });
     expect(c.textbook('radiation-oncology')).toBe('Perez & Brady 8e');
@@ -25,7 +25,7 @@ describe('CatalogueService for Radiation Oncology (ADR-0031)', () => {
 });
 
 describe('CatalogueService for the three largest departments added by ADR-0046', () => {
-  const c = new CatalogueService();
+  const c = new CatalogueService({ STAGES_OPEN: ['mbbs', 'pg', 'resident', 'practice'] });
   it.each([
     ['anaesthesiology', 'Anaesthesiology', 'MD', 'Morgan & Mikhail 7e'],
     ['paediatrics', 'Paediatrics', 'MD', 'Nelson 22e'],
