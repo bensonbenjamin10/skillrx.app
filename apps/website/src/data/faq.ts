@@ -76,7 +76,7 @@ export const PLANS_FAQ: readonly FaqItem[] = [
   {
     id: 'refund',
     question: 'Can I get a refund?',
-    // The Terms (terms-2026-12-10, "Refunds"), word for word in substance.
+    // The Terms (terms-2026-12-26, "Refunds"), word for word in substance.
     answer: () =>
       `Yes, within 7 days. A plan bought on the website is refunded in full within 7 calendar days of its start, no questions asked: write to ${SUPPORT_EMAIL} from the mobile number you signed in with. After that, only a duplicate charge, a billing error or a fault on our side that we confirm is refunded.`,
   },

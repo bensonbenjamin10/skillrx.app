@@ -51,6 +51,12 @@ const Env = z.object({
    * it). Unset: GEMINI_MODEL does those too. The Gemini 4 models need a key on a paid plan.
    */
   GEMINI_CAREFUL_MODEL: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, 'GEMINI_CAREFUL_MODEL is a model code, like gemini-4-neon').optional()),
+  /**
+   * Claude (Anthropic), the backup for the daily updates' own calls (choosing, writing, checking, drawing) when Gemini gives
+   * no reply to use (ADR-0049). A doctor's questions never go to it. Unset: no backup. The model code: https://platform.claude.com/docs/en/about-claude/models
+   */
+  ANTHROPIC_API_KEY: z.preprocess((v) => (typeof v === 'string' ? v.trim() || undefined : v), z.string().optional()),
+  ANTHROPIC_MODEL: z.string().regex(/^claude-[a-z0-9-]+$/, 'ANTHROPIC_MODEL is a model code, like claude-opus-5-6').default('claude-opus-5-6'),
   /** The embedding model for search (Gemini embeddings, 768 numbers per vector). Changing it re-embeds the index. */
   GEMINI_EMBED_MODEL: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, 'GEMINI_EMBED_MODEL is a model code, like gemini-embedding-001').default('gemini-embedding-001'),
   /**
