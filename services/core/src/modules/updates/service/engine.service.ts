@@ -145,7 +145,13 @@ export class UpdatesEngineService {
         await this.hold(runId, now);
         picked.add(c.find.id);
         await this.finds.settle(c.find.id, { state: 'chosen', why: c.why });
-        const res = await this.writeOne(runId, c.find, notes, null, now);
+        const res = await this.writeOne(runId, c.find, notes, null, now).catch(async (e: unknown) => {
+          if (e instanceof Stopped) throw e;
+          // One document's fault is not the day's: it counts as failed, and the next is written.
+          log.error('UPDATE_NOT_WRITTEN', e instanceof Error ? e.name : 'unknown', { kind: 'fault', findId: c.find.id });
+          await this.finds.settle(c.find.id, { state: 'failed', why: 'Something went wrong on our side' });
+          return 'left' as const;
+        });
         if (res === 'written') written++;
         if (res === 'unread') unread++;
         // One that could not be opened is not written: a paper that tells of it may still be chosen.
@@ -162,7 +168,7 @@ export class UpdatesEngineService {
 
   private async writeOne(runId: string, find: StoredFind, notes: ReadonlyArray<{ slug: string; title: string }>, again: StoredUpdate | null, now: Date): Promise<'written' | 'left' | 'unread'> {
     const at = find.textUrl ?? find.url;
-    const original = find.text ?? (await this.originals.read(at));
+    const original = (find.text ?? (await this.originals.read(at)))?.replaceAll('\0', ''); // Postgres refuses a NUL, and a PDF may hold one
     if (!original) {
       await this.finds.settle(find.id, { state: 'failed', why: 'The original could not be opened' });
       return 'unread';

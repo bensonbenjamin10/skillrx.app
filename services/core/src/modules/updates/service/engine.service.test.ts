@@ -5,7 +5,7 @@ import { UpdatesEngineService } from './engine.service';
 const find = (n: number): StoredFind => ({ id: `f${n}`, specialtyId: 'paediatrics', sourceName: 'WHO', url: `https://example.org/${n}`, textUrl: null, title: `Document ${n}`, snippet: '', publishedOn: '2026-12-20', india: false, state: 'new', text: null });
 
 /** An engine over five new documents, whose chooser takes the first two it is shown; `shut` are the ones no server gives us. */
-const day = async (shut: string[], answers = 9) => {
+const day = async (shut: string[], answers = 9, faulty = '') => {
   const offered: string[][] = [];
   const told: string[][] = [];
   const settled: Array<[string, string]> = [];
@@ -18,7 +18,7 @@ const day = async (shut: string[], answers = 9) => {
   const writer = {
     available: true,
     choose: async (_: string, rest: StoredFind[], titles: string[]) => (offered.push(rest.map((f) => f.id)), told.push([...titles]), offered.length > answers ? null : rest.slice(0, 2).map((f) => ({ find: f, why: 'Changes care' }))),
-    write: async (w: { find: StoredFind }) => ({ kind: 'written', document: { slug: w.find.id } }),
+    write: async (w: { find: StoredFind }) => w.find.id === faulty ? Promise.reject(new Error('fault')) : ({ kind: 'written', document: { slug: w.find.id } }),
   };
   const engine = new UpdatesEngineService(
     finds as never, { list: async () => [], saveDraft: async () => ({ slug: 's' }) } as never, { latest: async () => ({ items: [], silent: [] }) } as never,
@@ -28,7 +28,7 @@ const day = async (shut: string[], answers = 9) => {
   await engine.start('paediatrics');
   await engine.idle();
   const as = (state: string) => settled.filter(([, s]) => s === state).map(([id]) => id);
-  return { offered, told, written: as('written'), skipped: as('skipped'), end: end! };
+  return { offered, told, failed: as('failed'), written: as('written'), skipped: as('skipped'), end: end! };
 };
 
 describe('the engine’s day', () => {
@@ -51,6 +51,9 @@ describe('the engine’s day', () => {
     expect((await day(['f1', 'f2'])).written).toEqual(['f3', 'f4']);
     // Nobody passed the others over, so they are offered again tomorrow.
     expect(await day(['f1'], 1)).toMatchObject({ written: ['f2'], skipped: [], end: { state: 'done', written: 1, note: expect.stringContaining('did not answer when asked for others') } });
+  });
+  it('goes on with the next when one document goes wrong', async () => {
+    expect(await day([], 9, 'f1')).toMatchObject({ failed: ['f1'], written: ['f2'], end: { state: 'done', written: 1 } });
   });
   it('says it is still at work every minute while it waits, and not after', async () => {
     vi.useFakeTimers();
