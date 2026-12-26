@@ -13,8 +13,8 @@ const TIMEOUT_MS = 120_000;
 /** The words are written with care: the stronger model where there is one, which thinks for longer.
  * Under five minutes: a fetch gives up on its own there. */
 const WORDS = { careful: true, maxOutputTokens: 60_000, timeoutMs: 290_000 } as const;
-/** The model's own trouble, and not the document's. */
-const SILENT: ReadonlySet<string> = new Set(['AI_UNAVAILABLE', 'AI_RATE_LIMITED', 'AI_NOT_CONFIGURED']);
+/** The model's own trouble, and not the document's: a refused key or an empty account is no paper's fault. */
+const SILENT: ReadonlySet<string> = new Set(['AI_UNAVAILABLE', 'AI_RATE_LIMITED', 'AI_NOT_CONFIGURED', 'AI_REJECTED']);
 const nullable = <T extends z.ZodType>(t: T) => t.nullable();
 const FlatUpdateSchema: z.ZodType<FlatUpdate> = z.object({
   worth: z.boolean(),

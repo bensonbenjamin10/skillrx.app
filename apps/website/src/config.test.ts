@@ -29,7 +29,7 @@ describe('readConfig', () => {
       open: 'https://skillrx.app/',
       start: 'https://skillrx.app/sign-in',
       signIn: 'https://skillrx.app/sign-in',
-      terms: 'https://skillrx.app/terms/2026-12-10',
+      terms: 'https://skillrx.app/terms/2026-12-26',
       privacy: 'https://skillrx.app/privacy',
     });
   });

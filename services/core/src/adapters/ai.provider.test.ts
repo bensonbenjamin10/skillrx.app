@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadEnv } from '../config/env';
 import { aiFor } from './ai.provider';
+import { AiWithBackup } from './ai.with-backup';
 import { GeminiAdapter } from './gemini/gemini.adapter';
 
 const base = { DATABASE_URL: 'postgres://x/y', JWT_SECRET: 's'.repeat(32), APP_ENV: 'local' };
@@ -12,6 +13,13 @@ describe('aiFor', () => {
     expect(aiFor(env)).toBeInstanceOf(GeminiAdapter);
     expect(aiFor(loadEnv(base))).toBeNull();
     expect(aiFor(loadEnv({ ...base, GEMINI_API_KEY: 'REPLACE_ME' }))).toBeNull();
+  });
+  it('puts Claude behind Gemini when that key is set too, and a placeholder is no key', () => {
+    const env = loadEnv({ ...base, GEMINI_API_KEY: 'g', ANTHROPIC_API_KEY: 'a' });
+    expect(env.ANTHROPIC_MODEL).toBe('claude-opus-5-6');
+    expect(aiFor(env)).toBeInstanceOf(AiWithBackup);
+    for (const none of ['', ' ', 'REPLACE_ME']) expect(aiFor(loadEnv({ ...base, GEMINI_API_KEY: 'g', ANTHROPIC_API_KEY: none }))).toBeInstanceOf(GeminiAdapter);
+    expect(() => loadEnv({ ...base, ANTHROPIC_MODEL: 'gemini-4-neon' })).toThrow(/ANTHROPIC_MODEL/);
   });
   it('takes a model code and refuses anything else', () => {
     expect(loadEnv({ ...base, GEMINI_MODEL: 'gemini-3.6-flash' }).GEMINI_MODEL).toBe('gemini-3.6-flash');
