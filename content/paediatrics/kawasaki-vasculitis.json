@@ -1,0 +1,1561 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "kawasaki-vasculitis",
+    "title": "Kawasaki disease, vasculitis and fevers that keep coming back",
+    "chapter": 208,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 23
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "KD",
+      "Mucocutaneous lymph node syndrome",
+      "Incomplete Kawasaki",
+      "Coronary aneurysm in children",
+      "MIS-C",
+      "Takayasu arteritis in children",
+      "Polyarteritis nodosa in children",
+      "PFAPA",
+      "FMF",
+      "Periodic fever",
+      "DADA2",
+      "Blau syndrome"
+    ],
+    "alsoCovers": [
+      210,
+      202,
+      204,
+      205,
+      206,
+      209
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ICMR Standard Treatment Workflow: Kawasaki disease (July 2024)",
+      "IAP Standard Treatment Guidelines 2022: Kawasaki disease",
+      "AHA scientific statement: update on diagnosis and management of Kawasaki disease (2024)",
+      "AHA scientific statement: Kawasaki disease (2017)",
+      "Canadian Paediatric Society: Kawasaki disease",
+      "EULAR/PRINTO/PRES criteria for childhood vasculitis (2010)",
+      "EULAR recommendations: familial Mediterranean fever (2016)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-kwd-infant",
+    "q-kwd-taka"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-kwd-see",
+      "level": 1,
+      "text": "Five days of fever: look for five signs",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-kwd-what",
+      "content": [
+        {
+          "text": "Kawasaki disease is an inflammation of "
+        },
+        {
+          "text": "medium-sized arteries that likes the coronaries",
+          "bold": true
+        },
+        {
+          "text": ". Most children are under 5 years. The cause is not known. The fever and rash go away without treatment. The aneurysm does not always: without treatment 25 to 30% get one, and with timely immunoglobulin 5 to 7%. It is a leading cause of heart disease acquired in childhood."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-kwd-signs",
+      "caption": "Classic disease: fever for 5 days or more, plus 4 of 5",
+      "rowHeaders": true,
+      "columns": [
+        "Sign",
+        "What you see",
+        "What it is not"
+      ],
+      "rows": [
+        {
+          "id": "r-eye",
+          "cells": [
+            [
+              {
+                "text": "Eyes",
+                "bold": true
+              }
+            ],
+            "Both red, with a clear rim round the iris",
+            "No pus"
+          ]
+        },
+        {
+          "id": "r-mouth",
+          "cells": [
+            [
+              {
+                "text": "Mouth",
+                "bold": true
+              }
+            ],
+            "Red cracked lips, strawberry tongue, red throat",
+            "No ulcers, no patches"
+          ]
+        },
+        {
+          "id": "r-rash",
+          "cells": [
+            [
+              {
+                "text": "Rash",
+                "bold": true
+              }
+            ],
+            "Any form, often on the trunk and groin",
+            "Never blisters"
+          ]
+        },
+        {
+          "id": "r-hand",
+          "cells": [
+            [
+              {
+                "text": "Hands and feet",
+                "bold": true
+              }
+            ],
+            "Red palms, puffy backs of the hands. Peeling round the nails comes in week 2 or 3",
+            "Peeling is too late to wait for"
+          ]
+        },
+        {
+          "id": "r-node",
+          "cells": [
+            [
+              {
+                "text": "Neck node",
+                "bold": true
+              }
+            ],
+            "One side, 1.5 cm or more",
+            "The sign most often missing"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-kwd-order",
+      "content": [
+        {
+          "text": "The signs come "
+        },
+        {
+          "text": "one after another",
+          "bold": true
+        },
+        {
+          "text": " and may fade before you see them. Ask the mother for each one and look at the photographs on her phone. Three more clues are worth asking for: a baby who cannot be consoled, "
+        },
+        {
+          "text": "redness and swelling at the BCG scar",
+          "bold": true
+        },
+        {
+          "text": ", and joint pain. With 4 signs, an experienced doctor can diagnose on day 4."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-kwd-inc",
+      "title": "Incomplete Kawasaki: when signs are too few",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Fever 5 days or more with 2 or 3 signs, or an infant with 7 days of unexplained fever. CRP and ESR?",
+          "branches": [
+            {
+              "label": "CRP under 3 mg/dL and ESR under 40",
+              "outcome": "Watch. Repeat if the fever goes on. Echo if the fingers peel"
+            },
+            {
+              "label": "CRP 3 mg/dL or more, or ESR 40 or more",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Count: anaemia, platelets 4.5 lakh or more after day 7, albumin 3 g/dL or less, raised ALT, white cells 15,000 or more, urine white cells 10 or more per field",
+          "branches": [
+            {
+              "label": "3 or more",
+              "outcome": "Treat as Kawasaki, and do an echo"
+            },
+            {
+              "label": "Under 3",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Echo: coronary Z score 2.5 or more, an aneurysm, or 3 minor changes?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat"
+            },
+            {
+              "label": "No, but fever goes on",
+              "outcome": "Repeat the echo in 2 to 3 days and ask a specialist"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-kwd-mimic",
+      "caption": "It looks like something else",
+      "rowHeaders": true,
+      "columns": [
+        "Mimic",
+        "How to tell"
+      ],
+      "rows": [
+        {
+          "id": "r-mea",
+          "cells": [
+            "Measles",
+            "Cough, runny nose, Koplik spots. Rash starts behind the ears. No immunisation"
+          ]
+        },
+        {
+          "id": "r-sca",
+          "cells": [
+            "Scarlet fever",
+            "Sandpaper rash, white eyes, better a day after amoxicillin"
+          ]
+        },
+        {
+          "id": "r-ade",
+          "cells": [
+            "Adenovirus",
+            "Pus in the eyes, exudate on the tonsils"
+          ]
+        },
+        {
+          "id": "r-scr",
+          "cells": [
+            "Scrub typhus, leptospirosis",
+            "Eschar, exposure, low platelets"
+          ]
+        },
+        {
+          "id": "r-sjs",
+          "cells": [
+            "Drug reaction",
+            "New drug, blisters, raw mouth"
+          ]
+        },
+        {
+          "id": "r-jia",
+          "cells": [
+            "Systemic juvenile arthritis",
+            "Daily spikes for weeks, rash that comes and goes"
+          ]
+        },
+        {
+          "id": "r-mis",
+          "cells": [
+            "Inflammatory illness after COVID-19 (MIS-C)",
+            [
+              {
+                "text": "Older child, belly pain, shock, "
+              },
+              {
+                "text": "low platelets and lymphocytes",
+                "bold": true
+              },
+              {
+                "text": ", weak heart, COVID in the last 2 to 6 weeks. Now rare"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-kwd-infant",
+      "questionId": "q-kwd-infant"
+    },
+    {
+      "type": "heading",
+      "id": "h-kwd-treat",
+      "level": 1,
+      "text": "Save the coronaries",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-kwd-rx",
+      "caption": "First treatment",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-ivig",
+          "cells": [
+            [
+              {
+                "text": "Immunoglobulin (IVIG)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "2 g/kg once, over 10 to 12 hours, at most 100 g.",
+                "bold": true
+              },
+              {
+                "text": " Some units stop at 70 g"
+              }
+            ],
+            "Best within 10 days of the first fever. Later too, if fever or CRP is still up, or the coronaries are wide"
+          ]
+        },
+        {
+          "id": "r-asph",
+          "cells": [
+            "Aspirin, fever phase",
+            "ICMR and IAP: 80 to 100 mg/kg/day in 4 doses. AHA 2024 uses 30 to 50, or go straight to the low dose",
+            "Until 48 to 72 hours after the fever stops"
+          ]
+        },
+        {
+          "id": "r-aspl",
+          "cells": [
+            "Aspirin, after that",
+            [
+              {
+                "text": "3 to 5 mg/kg once a day",
+                "bold": true
+              }
+            ],
+            "6 to 8 weeks. Stop only if the echo is normal"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            [
+              {
+                "text": "High risk: add at the start",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Prednisolone 2 mg/kg/day (at most 60 mg) with a taper, "
+              },
+              {
+                "text": "or",
+                "bold": true
+              },
+              {
+                "text": " infliximab once"
+              }
+            ],
+            "See the next block"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-kwd-ivigsafe",
+      "content": [
+        {
+          "text": "Giving IVIG safely.",
+          "bold": true
+        },
+        {
+          "text": " Start slowly and step up. Check pulse, BP and temperature often in the first hour. Headache or shivering: slow down. Wheeze, swelling or low BP: stop, and give IM adrenaline. "
+        },
+        {
+          "text": "Haemolysis",
+          "bold": true
+        },
+        {
+          "text": " can come in the days after, more with blood group A, B or AB and after a second dose. So recheck haemoglobin if the child turns pale, yellow or passes dark urine. Severe headache with a stiff neck may be aseptic meningitis from the drug. In an obese child AHA suggests a dose by lean weight. After IVIG the ESR stays high, so follow "
+        },
+        {
+          "text": "CRP",
+          "bold": true
+        },
+        {
+          "text": ", not ESR."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-kwd-high",
+      "content": [
+        {
+          "text": "Who is high risk?",
+          "bold": true
+        },
+        {
+          "text": " AHA 2024 says a coronary "
+        },
+        {
+          "text": "Z score of 2.5 or more at the first echo, or age under 6 months",
+          "bold": true
+        },
+        {
+          "text": ". Shock and macrophage activation also need steroid. These children do better if steroid or infliximab goes in "
+        },
+        {
+          "text": "with",
+          "bold": true
+        },
+        {
+          "text": " the first immunoglobulin, not after it fails. Do not delay treatment for an echo if the criteria are met."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-kwd-resist",
+      "content": [
+        {
+          "text": "Resistant disease",
+          "bold": true
+        },
+        {
+          "text": " is fever that lasts or returns "
+        },
+        {
+          "text": "36 hours or more after the end of the infusion",
+          "bold": true
+        },
+        {
+          "text": ". It happens in 10 to 15%. Look for infection and for MAS (ferritin up, platelets and ESR down). Then choose one: a second dose of 2 g/kg, methylprednisolone 10 to 30 mg/kg/day (at most 1 g) for 3 days then oral prednisolone, or infliximab once. ICMR gives infliximab as 5 mg/kg; AHA 2024 gives 10 mg/kg over 2 hours. Test for TB first if you can do so without delay."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-kwd-highq",
+      "questionId": "q-kwd-highq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-kwd-resq",
+      "questionId": "q-kwd-resq"
+    },
+    {
+      "type": "table",
+      "id": "b-kwd-z",
+      "caption": "What the echo says, and what it means",
+      "rowHeaders": true,
+      "columns": [
+        "Coronary Z score",
+        "Name",
+        "Blood thinning"
+      ],
+      "rows": [
+        {
+          "id": "r-norm",
+          "cells": [
+            "Under 2",
+            "Normal",
+            "Low-dose aspirin 6 to 8 weeks"
+          ]
+        },
+        {
+          "id": "r-dil",
+          "cells": [
+            "2 to under 2.5",
+            "Dilated only",
+            "Same"
+          ]
+        },
+        {
+          "id": "r-small",
+          "cells": [
+            "2.5 to under 5",
+            "Small aneurysm",
+            "Aspirin until it is gone"
+          ]
+        },
+        {
+          "id": "r-med",
+          "cells": [
+            "5 to under 10, and under 8 mm",
+            "Medium",
+            "Aspirin, plus clopidogrel 0.2 to 1 mg/kg/day (at most 75 mg)"
+          ]
+        },
+        {
+          "id": "r-giant",
+          "cells": [
+            [
+              {
+                "text": "10 or more, or 8 mm or more",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Giant",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Aspirin "
+              },
+              {
+                "text": "and",
+                "bold": true
+              },
+              {
+                "text": " warfarin (INR 2 to 3) or enoxaparin 1 mg/kg every 12 hours (1.5 mg/kg under 2 months; at most 100 mg to start)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-kwd-lmwh",
+      "content": [
+        {
+          "text": "Two slips to avoid. The ICMR sheet prints enoxaparin as 1 mg/kg a "
+        },
+        {
+          "text": "day",
+          "bold": true
+        },
+        {
+          "text": ": the treatment dose is 1 mg/kg "
+        },
+        {
+          "text": "every 12 hours",
+          "bold": true
+        },
+        {
+          "text": ". And the IAP sheet writes Z scores with \"mm\" after them: a Z score has no unit."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-kwd-follow",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Echo at diagnosis, at 1 to 2 weeks and at 4 to 6 weeks. If it was abnormal, twice a week until the size stops growing."
+        },
+        {
+          "id": "i-b",
+          "text": "Normal at 6 weeks: stop aspirin. No limit on play."
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "MMR and varicella vaccines wait 11 months",
+              "bold": true
+            },
+            {
+              "text": " after immunoglobulin. Other vaccines go on."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "On long aspirin: "
+            },
+            {
+              "text": "flu vaccine every year",
+              "bold": true
+            },
+            {
+              "text": ", and no ibuprofen, since it blocks aspirin. Stop aspirin and call if flu or chickenpox comes (Reye syndrome)."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": "An aneurysm needs a heart specialist for life. Chest pain, vomiting or sudden pallor in such a child: ECG at once."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-kwd-late",
+      "title": "Where people go wrong: Kawasaki disease",
+      "content": "\"He already has scarlet fever\" and \"wait for the peeling\" are the two costly errors. Fever that goes on for 48 hours after the right antibiotic is not scarlet fever. Peeling comes after the arteries have been inflamed for 2 weeks. The third error is stopping the search once the first echo is normal: aneurysms can appear up to 6 weeks."
+    },
+    {
+      "type": "question",
+      "id": "b-q-kwd-vac",
+      "questionId": "q-kwd-vac"
+    },
+    {
+      "type": "case",
+      "id": "b-kwd-case",
+      "title": "A father with chest pain at 29",
+      "presentation": "A young man has a heart attack. The angiogram shows a clotted giant aneurysm and clean arteries elsewhere. As a toddler he had \"two weeks of fever with peeling hands\".",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What was the childhood illness?",
+          "reveal": "Kawasaki disease, not diagnosed."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What would have prevented this?",
+          "reveal": "Immunoglobulin in the first 10 days, an echo, and lifelong aspirin with an anticoagulant."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What do you tell parents of a child with an aneurysm?",
+          "reveal": "Keep a one-page record with the echo figures, never stop the tablets without the cardiologist, and plan the move to an adult clinic."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-kwd-vasc",
+      "level": 1,
+      "text": "The other vasculitides",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-kwd-size",
+      "caption": "Sort by the size of the vessel",
+      "rowHeaders": true,
+      "columns": [
+        "Vessel",
+        "Disease",
+        "Child and clue"
+      ],
+      "rows": [
+        {
+          "id": "r-big",
+          "cells": [
+            [
+              {
+                "text": "Large",
+                "bold": true
+              }
+            ],
+            "Takayasu arteritis",
+            "Teenage girl. High BP, a missing pulse, a bruit"
+          ]
+        },
+        {
+          "id": "r-med",
+          "cells": [
+            [
+              {
+                "text": "Medium",
+                "bold": true
+              }
+            ],
+            "Kawasaki disease; polyarteritis nodosa",
+            "Toddler with fever. Skin nodules, lacy rash, foot drop, testis pain"
+          ]
+        },
+        {
+          "id": "r-smi",
+          "cells": [
+            [
+              {
+                "text": "Small, immune complex",
+                "bold": true
+              }
+            ],
+            "IgA vasculitis",
+            "Purpura on the legs, normal platelets, joints, belly"
+          ]
+        },
+        {
+          "id": "r-sma",
+          "cells": [
+            [
+              {
+                "text": "Small, ANCA",
+                "bold": true
+              }
+            ],
+            "GPA, MPA, EGPA",
+            "Bleeding nose, lung nodules or blood, kidney failure in weeks. Asthma with eosinophils in EGPA"
+          ]
+        },
+        {
+          "id": "r-any",
+          "cells": [
+            "Any size",
+            "Behcet disease",
+            "Mouth and genital ulcers, eye, clots"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-kwd-taka",
+      "content": [
+        {
+          "text": "Takayasu arteritis",
+          "bold": true
+        },
+        {
+          "text": " begins with months of fever, tiredness and a high ESR, then the pulses go. In Indian children it often shows as "
+        },
+        {
+          "text": "high blood pressure",
+          "bold": true
+        },
+        {
+          "text": " from a narrow renal artery or aorta, sometimes with heart failure or a stroke. Feel all the pulses, listen over the neck and belly, and measure pressure in "
+        },
+        {
+          "text": "both arms and a leg",
+          "bold": true
+        },
+        {
+          "text": ". Use the highest. CT or MR angiography proves it. Test for TB."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-kwd-vascrx",
+      "caption": "Treating them",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Treatment",
+        "Remember"
+      ],
+      "rows": [
+        {
+          "id": "r-taka",
+          "cells": [
+            "Takayasu",
+            "Prednisolone 1 to 2 mg/kg/day, at most 60 mg, with methotrexate or mycophenolate. Severe: tocilizumab or a TNF blocker",
+            "Balloon or bypass only when the ESR is quiet"
+          ]
+        },
+        {
+          "id": "r-pan",
+          "cells": [
+            "Polyarteritis nodosa",
+            "Steroid, with cyclophosphamide or mycophenolate if organs are hit. Skin-only disease is milder",
+            [
+              {
+                "text": "No glomerulonephritis, ANCA negative.",
+                "bold": true
+              },
+              {
+                "text": " Hepatitis B test. Angiogram shows small aneurysms"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dada",
+          "cells": [
+            [
+              {
+                "text": "DADA2",
+                "bold": true
+              },
+              {
+                "text": ", a gene defect that copies it"
+              }
+            ],
+            "TNF blocker, not cyclophosphamide",
+            "Early stroke, lacy rash, low antibodies, cousin marriage. Test ADA2"
+          ]
+        },
+        {
+          "id": "r-anca",
+          "cells": [
+            "ANCA disease",
+            "Methylprednisolone 500 mg/m2 (at most 1 g) for 3 days, then rituximab 375 mg/m2 weekly for 4 (at most 1 g) or cyclophosphamide 500 to 750 mg/m2 monthly (at most 1.2 g)",
+            "Creatinine doubling is an emergency. A nose that collapses or a hoarse voice: GPA"
+          ]
+        },
+        {
+          "id": "r-iga",
+          "cells": [
+            "IgA vasculitis",
+            "Comfort. Prednisolone 1 mg/kg/day (at most 60 mg) for severe belly pain",
+            "Urine and BP for 6 months. It does not prevent nephritis"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-kwd-taka",
+      "questionId": "q-kwd-taka"
+    },
+    {
+      "type": "text",
+      "id": "b-kwd-behcet",
+      "content": [
+        {
+          "text": "Behcet disease",
+          "bold": true
+        },
+        {
+          "text": " in a child is mouth ulcers that return, plus genital ulcers, uveitis, acne-like spots, vein clots or brain signs: 3 of 6 groups suffice (paediatric criteria). It can take years for the second sign to come. Mouth ulcers with loose stools and poor growth are Crohn disease or coeliac disease first. Colchicine helps skin and mouth. Azathioprine or a TNF blocker is for eye, brain and vessels. A newborn with ulcers and a family history: think of A20 deficiency, a gene form."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-kwd-auto",
+      "level": 1,
+      "text": "Fever by the calendar, and rarer inflammation",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-kwd-period",
+      "caption": "Fevers that come back, with a well child between",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Attack",
+        "Clue",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-pfapa",
+          "cells": [
+            [
+              {
+                "text": "PFAPA",
+                "bold": true
+              },
+              {
+                "text": ", the commonest"
+              }
+            ],
+            "3 to 6 days, every 3 to 6 weeks, like a clock",
+            "Under 5 years, mouth ulcers, sore throat, neck nodes. Grows well",
+            "One dose of prednisolone 1 to 2 mg/kg (at most 60 mg) ends it. Outgrown, or tonsillectomy"
+          ]
+        },
+        {
+          "id": "r-fmf",
+          "cells": [
+            "Familial Mediterranean fever (MEFV)",
+            [
+              {
+                "text": "1 to 3 days",
+                "bold": true
+              },
+              {
+                "text": ", no fixed rhythm"
+              }
+            ],
+            "Belly, chest or one-joint pain, red patch on the shin",
+            [
+              {
+                "text": "Colchicine every day for life",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hids",
+          "cells": [
+            "Mevalonate kinase deficiency (MVK)",
+            "3 to 7 days, from infancy, after vaccines",
+            "Nodes, loose stools, rash",
+            "IL-1 blocker"
+          ]
+        },
+        {
+          "id": "r-traps",
+          "cells": [
+            "TRAPS (TNFRSF1A)",
+            "1 to 3 weeks",
+            "Moving muscle pain, puffy eyes",
+            "IL-1 blocker"
+          ]
+        },
+        {
+          "id": "r-caps",
+          "cells": [
+            "CAPS (NLRP3)",
+            "Hours, or all the time from birth",
+            "Hives with cold, deafness, meningitis with no germ",
+            "IL-1 blocker"
+          ]
+        },
+        {
+          "id": "r-neut",
+          "cells": [
+            "Cyclic neutropenia",
+            "Every 21 days",
+            "Mouth ulcers, skin infection",
+            "Counts twice a week for 6 weeks. G-CSF"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-kwd-colch",
+      "content": [
+        {
+          "text": "Colchicine by age (EULAR 2016): up to 0.5 mg a day under 5 years, 0.5 to 1 mg at 5 to 10, 1 to 1.5 mg over 10. It stops attacks and, more important, prevents "
+        },
+        {
+          "text": "amyloid in the kidney",
+          "bold": true
+        },
+        {
+          "text": ". Loose stools mean split the dose. Clarithromycin with colchicine can kill."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-kwd-pf",
+      "questionId": "q-kwd-pf"
+    },
+    {
+      "type": "table",
+      "id": "b-kwd-rare",
+      "caption": "Rare, but asked",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Clue",
+        "Next"
+      ],
+      "rows": [
+        {
+          "id": "r-ags",
+          "cells": [
+            [
+              {
+                "text": "Interferonopathy",
+                "bold": true
+              },
+              {
+                "text": ": Aicardi-Goutieres"
+              }
+            ],
+            [
+              {
+                "text": "Baby with fits, small head, brain calcium, lymphocytes in the CSF and "
+              },
+              {
+                "text": "no TORCH infection",
+                "bold": true
+              },
+              {
+                "text": ". Chilblains"
+              }
+            ],
+            "Gene test. JAK inhibitor (baricitinib)"
+          ]
+        },
+        {
+          "id": "r-savi",
+          "cells": [
+            "Interferonopathy: SAVI, CANDLE",
+            "Infant with finger ulcers and lung scarring; or fever, purple eyelids and loss of fat",
+            "Same"
+          ]
+        },
+        {
+          "id": "r-blau",
+          "cells": [
+            [
+              {
+                "text": "Blau syndrome",
+                "bold": true
+              },
+              {
+                "text": " (NOD2): sarcoid under 5 years"
+              }
+            ],
+            "Fine tan rash, boggy painless joints, uveitis",
+            "Eye check. TNF blocker"
+          ]
+        },
+        {
+          "id": "r-sarc",
+          "cells": [
+            "Sarcoidosis, teenager",
+            "Chest nodes, eye, high calcium, tired",
+            [
+              {
+                "text": "Rule out TB",
+                "bold": true
+              },
+              {
+                "text": ", then biopsy. Prednisolone"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-amy",
+          "cells": [
+            [
+              {
+                "text": "Amyloidosis (AA)",
+                "bold": true
+              }
+            ],
+            "Protein in the urine after years of JIA, FMF, TB or bronchiectasis",
+            "Biopsy with Congo red. Control the cause"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-kwd-india",
+      "content": [
+        {
+          "text": "ICMR wrote a workflow for Kawasaki disease in July 2024: "
+        },
+        {
+          "text": "any child with fever beyond 5 days should be checked for it",
+          "bold": true
+        },
+        {
+          "text": ", and those with it go to a district or tertiary hospital. A missing echo must not hold up immunoglobulin when the criteria are met. Nearly every Indian infant has a BCG scar, so look at the left arm. Cost is the usual reason for delay: 2 g/kg for a 10 kg child is 20 g, so start the scheme or social-work papers the same day."
+        }
+      ],
+      "sources": [
+        "ICMR Standard Treatment Workflow: Kawasaki disease (July 2024)",
+        "IAP Standard Treatment Guidelines 2022: Kawasaki disease"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-kwd-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Fever 5 days: eyes, mouth, rash, hands, node. Four make it classic."
+        },
+        {
+          "id": "p-b",
+          "text": "Infant with 7 days of fever: CRP, albumin, platelets, urine, echo."
+        },
+        {
+          "id": "p-c",
+          "text": "IVIG 2 g/kg within 10 days. Z 2.5 or more, or under 6 months: add steroid or infliximab at once."
+        },
+        {
+          "id": "p-d",
+          "text": "Fever 36 hours after the infusion ends is resistance."
+        },
+        {
+          "id": "p-e",
+          "text": "Live vaccines wait 11 months. Flu vaccine if on aspirin."
+        },
+        {
+          "id": "p-f",
+          "text": "High BP in a girl: feel four pulses. Clockwork fever: PFAPA."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-kwd-infant",
+      "stem": "A 4-month-old has had 8 days of fever. Two antibiotics have failed. He is very irritable and has red lips only. The BCG scar is red. CRP is 11 mg/dL, albumin 2.8, platelets 6.2 lakh, haemoglobin 8.6. Urine shows 20 white cells with no growth. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Change to a third antibiotic for urine infection"
+        },
+        {
+          "key": "B",
+          "text": "Wait for more signs"
+        },
+        {
+          "key": "C",
+          "text": "Echo today and immunoglobulin 2 g/kg"
+        },
+        {
+          "key": "D",
+          "text": "Aspirin alone"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "White cells in urine and fever suggest it",
+          "B": "He has one of five",
+          "D": "It is part of the treatment"
+        },
+        "whyRight": "An infant with 7 days of unexplained fever gets CRP, ESR and, if raised, an echo, even with no other sign.",
+        "memoryCues": [
+          "Long fever, small baby, big coronaries."
+        ],
+        "allOptions": {
+          "A": "The culture is sterile. Sterile pyuria is a sign of Kawasaki disease",
+          "B": "Infants often never show four, and they carry the highest aneurysm risk",
+          "C": "CRP over 3 with 4 laboratory findings is enough to treat",
+          "D": "Alone it does not prevent aneurysms"
+        },
+        "references": [
+          {
+            "source": "ICMR Standard Treatment Workflow: Kawasaki disease (July 2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "incomplete Kawasaki",
+        "infant"
+      ],
+      "teaches": [
+        "b-kwd-inc",
+        "b-kwd-order"
+      ]
+    },
+    {
+      "id": "q-kwd-highq",
+      "stem": "A 5-month-old with Kawasaki disease on day 6 has a left anterior descending Z score of 3.1. What is the best first treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immunoglobulin 2 g/kg with a steroid course or infliximab, and aspirin"
+        },
+        {
+          "key": "B",
+          "text": "Immunoglobulin and aspirin, adding a second drug only if fever lasts"
+        },
+        {
+          "key": "C",
+          "text": "Steroid alone, as immunoglobulin costs too much"
+        },
+        {
+          "key": "D",
+          "text": "Warfarin first"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "This is right for most children",
+          "C": "Steroid calms most vasculitis",
+          "D": "An aneurysm can clot"
+        },
+        "whyRight": "AHA 2024 moved the second drug forward for this group. Repeat the echo within days.",
+        "memoryCues": [
+          "Small baby or big Z: two drugs on day one."
+        ],
+        "allOptions": {
+          "A": "Two high-risk marks: age under 6 months, and Z of 2.5 or more",
+          "B": "He already has an aneurysm. Adding early limits its growth",
+          "C": "Alone it does not replace immunoglobulin, the drug proven to protect the coronaries",
+          "D": "Blood thinning follows size. A small aneurysm needs aspirin"
+        },
+        "references": [
+          {
+            "source": "AHA scientific statement: update on diagnosis and management of Kawasaki disease (2024)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "high risk",
+        "infliximab"
+      ],
+      "teaches": [
+        "b-kwd-high",
+        "b-kwd-rx"
+      ]
+    },
+    {
+      "id": "q-kwd-resq",
+      "stem": "A 2-year-old with classic disease had immunoglobulin 2 g/kg on day 6. The infusion ended 40 hours ago. She has 39.2 °C again and CRP is rising. Cultures are clean. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Double the aspirin"
+        },
+        {
+          "key": "B",
+          "text": "Second-line treatment now: repeat immunoglobulin, a steroid pulse or infliximab"
+        },
+        {
+          "key": "C",
+          "text": "Paracetamol, and review in a week"
+        },
+        {
+          "key": "D",
+          "text": "Meropenem"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More anti-inflammatory drug seems logical",
+          "C": "Fever can lag behind treatment",
+          "D": "Fever after a hospital drip suggests sepsis"
+        },
+        "whyRight": "Persistent fever means persistent arteritis. Repeat the echo too.",
+        "memoryCues": [
+          "36 hours after the bag is empty: act."
+        ],
+        "allOptions": {
+          "A": "Aspirin dose does not change coronary outcome",
+          "B": "Fever past 36 hours is resistance, and these children get more aneurysms",
+          "C": "Fever within 36 hours can. Beyond that each day adds risk",
+          "D": "Cultures are clean, and the disease explains it"
+        },
+        "references": [
+          {
+            "source": "ICMR Standard Treatment Workflow: Kawasaki disease (July 2024)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: Kawasaki disease"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "IVIG resistance"
+      ],
+      "teaches": [
+        "b-kwd-resist",
+        "b-kwd-rx"
+      ]
+    },
+    {
+      "id": "q-kwd-vac",
+      "stem": "A 9-month-old had immunoglobulin 2 g/kg for Kawasaki disease last month. The echo is normal. The nurse asks about his 9-month measles-rubella dose. What is best, with no measles in the area?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give it today"
+        },
+        {
+          "key": "B",
+          "text": "Never give live vaccines again"
+        },
+        {
+          "key": "C",
+          "text": "Give it with a second dose of immunoglobulin"
+        },
+        {
+          "key": "D",
+          "text": "Defer live vaccines until 11 months after the infusion, and keep the others on time"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Never miss a vaccine is a sound rule",
+          "B": "Children with vasculitis seem fragile",
+          "C": "It sounds protective"
+        },
+        "whyRight": "In a measles outbreak give it early, and repeat it after 11 months.",
+        "memoryCues": [
+          "IVIG today, MMR next year."
+        ],
+        "allOptions": {
+          "A": "Antibody from the infusion can kill the vaccine virus, so it may not take",
+          "B": "He is off all immune drugs. The vaccine is only delayed",
+          "C": "That blocks the vaccine even more",
+          "D": "Antibody has faded by then"
+        },
+        "references": [
+          {
+            "source": "Canadian Paediatric Society: Kawasaki disease"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "vaccines",
+        "aspirin"
+      ],
+      "teaches": [
+        "b-kwd-follow"
+      ]
+    },
+    {
+      "id": "q-kwd-taka",
+      "stem": "A 13-year-old girl has headaches. Blood pressure is 96/60 in the left arm. The left radial pulse is weak and a bruit is heard over the belly. ESR is 78. What is the next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Measure pressure in the right arm and a leg, then angiography of the whole aorta"
+        },
+        {
+          "key": "B",
+          "text": "Reassure, since pressure is normal"
+        },
+        {
+          "key": "C",
+          "text": "Migraine tablets and review"
+        },
+        {
+          "key": "D",
+          "text": "Start enalapril today on suspicion of renal hypertension"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "96/60 suits a teenage girl",
+          "C": "Headache in a teenage girl is often migraine",
+          "D": "Renal artery narrowing is likely"
+        },
+        "whyRight": "The arm that is easiest to measure may be the diseased one. The true pressure shows in the best limb.",
+        "memoryCues": [
+          "Four limbs before you say normal."
+        ],
+        "allOptions": {
+          "A": "The left arm reads low because its artery is narrow. She may have severe hypertension",
+          "B": "It is the pressure beyond a blocked artery",
+          "C": "Weak pulse, bruit and ESR 78 do not fit migraine",
+          "D": "An ACE inhibitor can shut down the kidneys if both arteries are narrow. Image first"
+        },
+        "references": [
+          {
+            "source": "EULAR/PRINTO/PRES criteria for childhood vasculitis (2010)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Takayasu",
+        "hypertension"
+      ],
+      "teaches": [
+        "b-kwd-taka",
+        "b-kwd-size"
+      ]
+    },
+    {
+      "id": "q-kwd-pf",
+      "stem": "A 3-year-old has had 39.5 °C for 4 days every month for a year. Each time there are mouth ulcers, a red throat and neck nodes. She is well and growing between attacks. Throat swabs are clean. What fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeated tonsillitis needing antibiotics each time"
+        },
+        {
+          "key": "B",
+          "text": "PFAPA"
+        },
+        {
+          "key": "C",
+          "text": "Familial Mediterranean fever"
+        },
+        {
+          "key": "D",
+          "text": "Leukaemia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fever with a red throat looks like it",
+          "C": "It is the best-known periodic fever",
+          "D": "Fever with nodes raises the fear"
+        },
+        "whyRight": "Ask the family to keep a fever diary for 3 months. Check a blood count in an attack and weekly between, to rule out cyclic neutropenia.",
+        "memoryCues": [
+          "Fever you can put on the calendar."
+        ],
+        "allOptions": {
+          "A": "Clean swabs and a fixed rhythm argue against it, and each course is needless",
+          "B": "Clockwork attacks, under 5 years, ulcers, throat and nodes, normal growth",
+          "C": "Its attacks last 1 to 3 days with belly or chest pain and no rhythm",
+          "D": "A year of full health between attacks makes it very unlikely"
+        },
+        "references": [
+          {
+            "source": "EULAR recommendations: familial Mediterranean fever (2016)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "periodic fever",
+        "PFAPA"
+      ],
+      "teaches": [
+        "b-kwd-period"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-kwd-1",
+      "front": "Five signs of Kawasaki disease?",
+      "back": "Red eyes without pus, red mouth, rash, red swollen hands and feet, neck node of 1.5 cm or more.",
+      "sourceBlockId": "b-kwd-signs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kwd-2",
+      "front": "An Indian clue on the arm?",
+      "back": "Redness and swelling at the BCG scar.",
+      "sourceBlockId": "b-kwd-order",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kwd-3",
+      "front": "Six laboratory findings in incomplete disease?",
+      "back": "Anaemia, platelets 4.5 lakh or more after day 7, albumin 3 or less, raised ALT, white cells 15,000 or more, sterile pyuria. Three are enough.",
+      "sourceBlockId": "b-kwd-inc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kwd-4",
+      "front": "IVIG dose and window?",
+      "back": "2 g/kg once, within 10 days of fever onset.",
+      "sourceBlockId": "b-kwd-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kwd-5",
+      "front": "High risk at the start (AHA 2024)?",
+      "back": "Coronary Z score 2.5 or more, or age under 6 months.",
+      "sourceBlockId": "b-kwd-high",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kwd-6",
+      "front": "Definition of IVIG resistance?",
+      "back": "Fever that lasts or returns 36 hours or more after the infusion ends.",
+      "sourceBlockId": "b-kwd-resist",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kwd-7",
+      "front": "Giant aneurysm?",
+      "back": "Z score 10 or more, or 8 mm or more. Aspirin plus an anticoagulant.",
+      "sourceBlockId": "b-kwd-z",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kwd-8",
+      "front": "Delay for MMR and varicella vaccine after IVIG?",
+      "back": "11 months.",
+      "sourceBlockId": "b-kwd-follow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kwd-9",
+      "front": "Which limbs for blood pressure in suspected Takayasu?",
+      "back": "Both arms and a leg. Believe the highest.",
+      "sourceBlockId": "b-kwd-taka",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kwd-10",
+      "front": "PAN-like illness with early stroke?",
+      "back": "DADA2. Treat with a TNF blocker.",
+      "sourceBlockId": "b-kwd-vascrx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kwd-11",
+      "front": "Large, medium and small vessel disease in a child?",
+      "back": "Takayasu; Kawasaki and polyarteritis nodosa; IgA vasculitis and ANCA disease.",
+      "sourceBlockId": "b-kwd-size",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kwd-12",
+      "front": "Attack length: FMF, PFAPA, TRAPS?",
+      "back": "1 to 3 days, 3 to 6 days, 1 to 3 weeks.",
+      "sourceBlockId": "b-kwd-period",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kwd-13",
+      "front": "Why colchicine for life in FMF?",
+      "back": "It prevents amyloid in the kidney, as well as attacks.",
+      "sourceBlockId": "b-kwd-colch",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kwd-14",
+      "front": "Rash, boggy joints and uveitis under 5 years?",
+      "back": "Blau syndrome (NOD2).",
+      "sourceBlockId": "b-kwd-rare",
+      "kind": "manual"
+    }
+  ]
+}

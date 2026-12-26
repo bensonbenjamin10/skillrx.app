@@ -1,0 +1,1783 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "arrhythmia-svt-syncope",
+    "title": "Fast, slow and fainting: SVT, heart block, syncope and sudden death",
+    "chapter": 484,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 23
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Supraventricular tachycardia",
+      "WPW",
+      "Wolff-Parkinson-White",
+      "Adenosine in children",
+      "Ventricular tachycardia in children",
+      "Long QT syndrome",
+      "Congenital heart block",
+      "Vasovagal syncope",
+      "Fainting",
+      "POTS",
+      "Palpitations",
+      "Sudden cardiac death in the young"
+    ],
+    "alsoCovers": [
+      485,
+      84
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "IAP Standard Treatment Guidelines 2022: supraventricular tachycardia",
+      "AHA: paediatric advanced life support (2025)",
+      "PACES expert consensus: cardiac implantable devices in children (2021)",
+      "Guideline on neurally mediated syncope in children and adolescents (2024)",
+      "AAP: sudden death in the young (2021)",
+      "ESC: ventricular arrhythmias and sudden cardiac death (2022)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-arr-infant",
+    "q-arr-faint"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-arr-read",
+      "level": 1,
+      "text": "Read the strip in five questions",
+      "minutes": 6
+    },
+    {
+      "type": "list",
+      "id": "b-arr-five",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Is he in shock?",
+              "bold": true
+            },
+            {
+              "text": " Pulse, refill, alertness, BP. This decides the speed of treatment."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Too fast or too slow",
+              "bold": true
+            },
+            {
+              "text": " for age and state? Fever adds about 10 beats a minute for each degree."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Narrow or wide?",
+              "bold": true
+            },
+            {
+              "text": " The QRS is narrow up to "
+            },
+            {
+              "text": "0.09 s",
+              "bold": true
+            },
+            {
+              "text": ", about 2 small squares."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "Regular or not?"
+        },
+        {
+          "id": "i-e",
+          "text": "Where are the P waves: before each QRS, after it, or lost?"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-arr-normal",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Sinus arrhythmia",
+              "bold": true
+            },
+            {
+              "text": ": faster on breathing in, slower on breathing out."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Slow pulse of 40 to 50 in a fit sleeping teenager."
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Single early beats, atrial or ventricular, that "
+            },
+            {
+              "text": "vanish with exercise",
+              "bold": true
+            },
+            {
+              "text": ", in a normal heart."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "Inverted T in V1 to V3, and a tall right-sided R in infancy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-arr-sinus",
+      "caption": "Fast and narrow: sinus tachycardia or SVT?",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Sinus",
+        "SVT"
+      ],
+      "rows": [
+        {
+          "id": "r-rate",
+          "cells": [
+            "Rate",
+            "Infant below 220, child below 180",
+            [
+              {
+                "text": "Infant "
+              },
+              {
+                "text": "220 or more",
+                "bold": true
+              },
+              {
+                "text": ", child "
+              },
+              {
+                "text": "180 or more",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-start",
+          "cells": [
+            "Start and stop",
+            "Gradual, with fever, pain, loss of fluid",
+            [
+              {
+                "text": "Sudden",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vary",
+          "cells": [
+            "Beat to beat",
+            "Changes with crying and fluids",
+            [
+              {
+                "text": "Fixed",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-p",
+          "cells": [
+            "P waves",
+            "Upright in II, before each QRS",
+            "Absent, or just after the QRS"
+          ]
+        },
+        {
+          "id": "r-rx",
+          "cells": [
+            "Treat",
+            "The cause",
+            "The rhythm"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-arr-kinds",
+      "caption": "Which SVT?",
+      "rowHeaders": true,
+      "columns": [
+        "Kind",
+        "Who",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r-avrt",
+          "cells": [
+            [
+              {
+                "text": "Re-entry by an extra pathway",
+                "bold": true
+              },
+              {
+                "text": " (AVRT)"
+              }
+            ],
+            "Infants; commonest",
+            [
+              {
+                "text": "P just after QRS. Between attacks, "
+              },
+              {
+                "text": "WPW",
+                "bold": true
+              },
+              {
+                "text": ": short PR, slurred start, wide QRS"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-avnrt",
+          "cells": [
+            [
+              {
+                "text": "Re-entry in the node",
+                "bold": true
+              },
+              {
+                "text": " (AVNRT)"
+              }
+            ],
+            "School age, teenagers",
+            "P hidden in the end of the QRS"
+          ]
+        },
+        {
+          "id": "r-flut",
+          "cells": [
+            [
+              {
+                "text": "Atrial flutter",
+                "bold": true
+              }
+            ],
+            "Fetus, newborn; after heart surgery",
+            "Saw-tooth, often 2 to 1. Adenosine unmasks it; a synchronised shock ends it"
+          ]
+        },
+        {
+          "id": "r-eat",
+          "cells": [
+            "Ectopic atrial or PJRT",
+            "Any",
+            [
+              {
+                "text": "Never stops",
+                "bold": true
+              },
+              {
+                "text": ", rate may be only 160 to 200, long gap before an odd P. Weakens the heart"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-jet",
+          "cells": [
+            "Junctional (JET)",
+            "First days after heart surgery",
+            "Cool him, treat electrolytes, amiodarone"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-arr-infant",
+      "questionId": "q-arr-infant"
+    },
+    {
+      "type": "heading",
+      "id": "h-arr-svt",
+      "level": 1,
+      "text": "Stop the attack, then stop the next one",
+      "minutes": 8
+    },
+    {
+      "type": "algorithm",
+      "id": "b-arr-steps",
+      "title": "Fast pulse, with a pulse",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Oxygen if low, monitor, vein, 12-lead ECG if he is stable. Is he in shock?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "**Synchronised shock 0.5 to 1 J/kg**, then 2 J/kg. Sedate if this causes no delay. Adenosine first only if the vein is already in and the QRS is narrow"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Is the QRS narrow, 0.09 s or less?",
+          "branches": [
+            {
+              "label": "Yes, and it fits SVT",
+              "to": "n-n3"
+            },
+            {
+              "label": "Yes, but sinus",
+              "outcome": "Treat fever, fluid loss, pain or the failing heart"
+            },
+            {
+              "label": "Wide",
+              "outcome": "Treat as **ventricular tachycardia**. Call cardiology before any drug. See the table of wide rhythms"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Vagal move, ECG running. Did it stop?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "ECG in sinus rhythm: look for WPW. Plan prevention"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Adenosine 0.1 mg/kg, at most 6 mg. After 2 minutes, 0.2 mg/kg, at most 12 mg. Did it stop?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "ECG in sinus rhythm: look for WPW. Plan prevention"
+            },
+            {
+              "label": "Stopped, then came back, or no change",
+              "outcome": "Check the vein, the speed and the rhythm. It may be flutter or an atrial focus. Call cardiology before another drug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-arr-vagal",
+      "caption": "Vagal moves by age",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "How",
+        "Never"
+      ],
+      "rows": [
+        {
+          "id": "r-inf",
+          "cells": [
+            "Infant",
+            [
+              {
+                "text": "Bag of ice water over the forehead and upper face, 15 seconds.",
+                "bold": true
+              },
+              {
+                "text": " Works in most"
+              }
+            ],
+            "Block the nose or mouth"
+          ]
+        },
+        {
+          "id": "r-tod",
+          "cells": [
+            "Toddler",
+            "Massage one carotid",
+            [
+              {
+                "text": "Press on the eyes",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sch",
+          "cells": [
+            "School age",
+            "Blow hard into a 10 mL syringe for 10 to 15 seconds, then lie flat with legs raised",
+            "Let air escape"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-arr-aden",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "It lasts under 10 seconds. Use a "
+            },
+            {
+              "text": "large vein near the elbow",
+              "bold": true
+            },
+            {
+              "text": ", a three-way tap, and "
+            },
+            {
+              "text": "5 mL saline pushed at once",
+              "bold": true
+            },
+            {
+              "text": " behind it."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Print the ECG as you push. A few seconds of flat line are expected. Tell the parents and the child: flushing and a tight chest pass quickly."
+        },
+        {
+          "id": "i-c",
+          "text": "It can start wheeze in asthma. Have a defibrillator in the room."
+        },
+        {
+          "id": "i-d",
+          "text": "If 0.2 mg/kg fails, IAP allows 0.3 mg/kg, still at most 12 mg."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-arr-vera",
+      "title": "Where people go wrong: verapamil in a baby, or a node blocker in WPW with fibrillation",
+      "content": [
+        {
+          "text": "IV verapamil under 1 year can stop the heart.",
+          "bold": true
+        },
+        {
+          "text": " The second danger is a "
+        },
+        {
+          "text": "fast, irregular, wide",
+          "bold": true
+        },
+        {
+          "text": " rhythm in a child with WPW. This is atrial fibrillation down the extra pathway. Adenosine, digoxin, verapamil, beta-blocker and IV amiodarone can turn it into ventricular fibrillation. "
+        },
+        {
+          "text": "Shock him, synchronised.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-arr-prev",
+      "caption": "Preventing attacks",
+      "rowHeaders": true,
+      "columns": [
+        "Option",
+        "Dose or age",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-prop",
+          "cells": [
+            [
+              {
+                "text": "Propranolol",
+                "bold": true
+              }
+            ],
+            "1 mg/kg a dose every 8 hours (IAP), at most 40 mg a dose. The American label stops at 60 mg a day",
+            "Feed often: it can drop the sugar. Not in asthma. Usually stopped after 6 to 12 months"
+          ]
+        },
+        {
+          "id": "r-flec",
+          "cells": [
+            "Flecainide",
+            "3 to 6 mg/kg/day; infants 6 to 8 (IAP), at most 300 mg a day",
+            [
+              {
+                "text": "Specialist only. "
+              },
+              {
+                "text": "Not with structural heart disease",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            "Digoxin, verapamil",
+            "-",
+            [
+              {
+                "text": "Not in WPW",
+                "bold": true
+              },
+              {
+                "text": " before a cardiologist's review"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-abl",
+          "cells": [
+            [
+              {
+                "text": "Catheter ablation",
+                "bold": true
+              }
+            ],
+            "Best from about 15 kg, or 5 years",
+            "Cures most. Offer it for repeated attacks or a risky pathway"
+          ]
+        },
+        {
+          "id": "r-none",
+          "cells": [
+            "Nothing",
+            "Rare, short attacks in a well child",
+            "Teach the vagal move"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-arr-out",
+      "content": [
+        {
+          "text": "When SVT starts in the first year it settles by itself in most. After that only about "
+        },
+        {
+          "text": "1 in 3",
+          "bold": true
+        },
+        {
+          "text": " outgrow it. One in five has a heart defect, such as Ebstein anomaly, so every child gets an echo."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-arr-adeno",
+      "questionId": "q-arr-adeno"
+    },
+    {
+      "type": "question",
+      "id": "b-q-arr-wpwq",
+      "questionId": "q-arr-wpwq"
+    },
+    {
+      "type": "heading",
+      "id": "h-arr-danger",
+      "level": 1,
+      "text": "Wide, slow, and long QT",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-arr-wide",
+      "caption": "Wide rhythms with a pulse",
+      "rowHeaders": true,
+      "columns": [
+        "Rhythm",
+        "Look for",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-vt",
+          "cells": [
+            [
+              {
+                "text": "Ventricular tachycardia",
+                "bold": true
+              }
+            ],
+            "Myocarditis, high potassium, surgery, long QT, tricyclic poisoning",
+            [
+              {
+                "text": "Shock state: synchronised 0.5 to 1, then 2 J/kg. Stable: cardiology, "
+              },
+              {
+                "text": "amiodarone 5 mg/kg over 20 to 60 minutes, at most 300 mg",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tdp",
+          "cells": [
+            [
+              {
+                "text": "Torsades",
+                "bold": true
+              },
+              {
+                "text": ": QRS twists round the line"
+              }
+            ],
+            "Long QT, low potassium or magnesium, drugs",
+            [
+              {
+                "text": "Magnesium sulphate 25 to 50 mg/kg, at most 2 g",
+                "bold": true
+              },
+              {
+                "text": ", over 10 to 20 minutes, faster if he is crashing. "
+              },
+              {
+                "text": "No amiodarone.",
+                "bold": true
+              },
+              {
+                "text": " No pulse: unsynchronised shock"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-k",
+          "cells": [
+            "Wide, slow, sine wave",
+            [
+              {
+                "text": "High potassium",
+                "bold": true
+              }
+            ],
+            "Calcium gluconate, then bring potassium down"
+          ]
+        },
+        {
+          "id": "r-aber",
+          "cells": [
+            "SVT with a wide QRS",
+            "Known bundle branch block",
+            "If stable, regular and all beats alike, adenosine may be tried with a cardiologist (AHA 2025). If unsure, treat as ventricular"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-arr-genes",
+      "caption": "Normal-looking hearts that kill",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Trigger",
+        "ECG",
+        "Care"
+      ],
+      "rows": [
+        {
+          "id": "r-lqt",
+          "cells": [
+            [
+              {
+                "text": "Long QT",
+                "bold": true
+              }
+            ],
+            "Swimming, fright, alarm clock, sleep",
+            [
+              {
+                "text": "QTc "
+              },
+              {
+                "text": "480 ms or more",
+                "bold": true
+              },
+              {
+                "text": ", or 460 or more with a faint"
+              }
+            ],
+            [
+              {
+                "text": "Propranolol 2 to 4 mg/kg/day in 3 doses",
+                "bold": true
+              },
+              {
+                "text": " or nadolol. Avoid QT drugs. Test the family"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cpvt",
+          "cells": [
+            "CPVT",
+            "Exercise, strong emotion",
+            [
+              {
+                "text": "Normal at rest",
+                "bold": true
+              },
+              {
+                "text": "; two-way ectopics on treadmill"
+              }
+            ],
+            "Beta-blocker, no competitive sport"
+          ]
+        },
+        {
+          "id": "r-brug",
+          "cells": [
+            "Brugada",
+            [
+              {
+                "text": "Fever",
+                "bold": true
+              },
+              {
+                "text": ", sleep"
+              }
+            ],
+            "Coved ST in V1 to V2",
+            "Treat fever at once"
+          ]
+        },
+        {
+          "id": "r-wpw",
+          "cells": [
+            "WPW",
+            "Any",
+            "Short PR, slurred start",
+            "Risk test, ablation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-arr-lqtypes",
+      "style": "bullet",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "items": [
+        {
+          "id": "i-one",
+          "text": [
+            {
+              "text": "LQT1:",
+              "bold": true
+            },
+            {
+              "text": " effort, above all swimming. "
+            },
+            {
+              "text": "LQT2:",
+              "bold": true
+            },
+            {
+              "text": " sudden noise or fright. "
+            },
+            {
+              "text": "LQT3:",
+              "bold": true
+            },
+            {
+              "text": " rest and sleep."
+            }
+          ]
+        },
+        {
+          "id": "i-deaf",
+          "text": [
+            {
+              "text": "Long QT with deafness from birth",
+              "bold": true
+            },
+            {
+              "text": " is Jervell and Lange-Nielsen syndrome (recessive). Do an ECG in every child born deaf. Without deafness it is Romano-Ward (dominant)."
+            }
+          ]
+        },
+        {
+          "id": "i-icd",
+          "text": [
+            {
+              "text": "A defibrillator is for a child who survived cardiac arrest, or who still faints on a full dose of beta-blocker."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-arr-qt",
+      "content": [
+        {
+          "text": "QTc = QT in seconds / square root of the RR interval in seconds.",
+          "bold": true
+        },
+        {
+          "text": " Measure it yourself in II or V5, as machines err. Up to 440 ms is normal, 460 in teenage girls. Common QT drugs: "
+        },
+        {
+          "text": "ondansetron, azithromycin, ciprofloxacin, chloroquine, fluconazole, domperidone.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-arr-block",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-brady",
+          "text": [
+            {
+              "text": "Slow and in poor state is lack of oxygen until proved otherwise.",
+              "bold": true
+            },
+            {
+              "text": " Ventilate first. Below 60 with poor circulation in spite of this: compressions and adrenaline 0.01 mg/kg."
+            }
+          ]
+        },
+        {
+          "id": "i-first",
+          "text": "First degree, a long PR alone: rheumatic fever, digoxin. Watch. Second degree: PR lengthens until a beat drops (Mobitz I, often harmless in sleep), or beats drop without warning (Mobitz II, refer)."
+        },
+        {
+          "id": "i-third",
+          "text": [
+            {
+              "text": "Complete block",
+              "bold": true
+            },
+            {
+              "text": ": P waves and QRS march separately. In a newborn, test the "
+            },
+            {
+              "text": "mother for anti-Ro and anti-La",
+              "bold": true
+            },
+            {
+              "text": ", even if she is well. Later causes: surgery, myocarditis, diphtheria."
+            }
+          ]
+        },
+        {
+          "id": "i-pace",
+          "text": [
+            {
+              "text": "Pacemaker: symptoms, failure, wide escape beats, or a mean rate of "
+            },
+            {
+              "text": "50 or less",
+              "bold": true
+            },
+            {
+              "text": " in infancy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-arr-lqt",
+      "questionId": "q-arr-lqt"
+    },
+    {
+      "type": "question",
+      "id": "b-q-arr-blockq",
+      "questionId": "q-arr-blockq"
+    },
+    {
+      "type": "heading",
+      "id": "h-arr-faint",
+      "level": 1,
+      "text": "The child who fainted",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-arr-syn",
+      "content": [
+        {
+          "text": "Syncope is a short loss of consciousness from too little blood to the brain, with fast and full recovery.",
+          "bold": true
+        },
+        {
+          "text": " About 1 child in 6 faints at some time, more often girls and teenagers. Most are harmless. The work is to find the few that are not, and it takes a history, an examination, a standing BP and an ECG."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-arr-story",
+      "caption": "The story sorts them",
+      "rowHeaders": true,
+      "columns": [
+        "Kind",
+        "Story",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-vvs",
+          "cells": [
+            [
+              {
+                "text": "Vasovagal",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Standing in assembly, heat, blood, pain. Warm, sick, dim sight, then a slow slide. "
+              },
+              {
+                "text": "Awake in a minute",
+                "bold": true
+              }
+            ],
+            "Explain, water, salt"
+          ]
+        },
+        {
+          "id": "r-oh",
+          "cells": [
+            "Low pressure on standing",
+            "After illness, fasting, bleeding. Systolic falls 20 or diastolic 10 within 3 minutes",
+            "Fluids, find the cause"
+          ]
+        },
+        {
+          "id": "r-pots",
+          "cells": [
+            [
+              {
+                "text": "POTS",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Teenager, months of dizziness and palpitations upright. Pulse rises by "
+              },
+              {
+                "text": "40 or more",
+                "bold": true
+              },
+              {
+                "text": " in 10 minutes with no fall in BP"
+              }
+            ],
+            "Water, salt, graded exercise"
+          ]
+        },
+        {
+          "id": "r-bhs",
+          "cells": [
+            "Breath-holding",
+            "6 months to 5 years, always after a cry or knock",
+            "Check iron"
+          ]
+        },
+        {
+          "id": "r-card",
+          "cells": [
+            [
+              {
+                "text": "Heart",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "On effort, lying down, in water, after a fright. No warning.",
+                "bold": true
+              },
+              {
+                "text": " Chest pain or palpitations first"
+              }
+            ],
+            "ECG and echo now. No sport"
+          ]
+        },
+        {
+          "id": "r-fit",
+          "cells": [
+            "Seizure",
+            "Stiff first, blue, bitten side of tongue, confused after",
+            "See the seizure note"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-arr-red",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Faint "
+            },
+            {
+              "text": "during",
+              "bold": true
+            },
+            {
+              "text": " exercise, not after it. Faint with injury and no warning."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Sudden death under 50, drowning without reason, or a heart muscle or rhythm disease in the family."
+        },
+        {
+          "id": "i-c",
+          "text": "Murmur, heart surgery, or a past of Kawasaki disease."
+        },
+        {
+          "id": "i-d",
+          "text": "Any abnormal ECG: long QT, WPW, block, thick ventricle, Brugada pattern."
+        },
+        {
+          "id": "i-e",
+          "text": "Girls past puberty: do a pregnancy test. All: glucose if drowsy, haemoglobin if pale."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-arr-vvsrx",
+      "caption": "Vasovagal faints: treatment",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "What to say"
+      ],
+      "rows": [
+        {
+          "id": "r-know",
+          "cells": [
+            "Know the warning",
+            [
+              {
+                "text": "Sit or "
+              },
+              {
+                "text": "lie down at once, legs up",
+                "bold": true
+              },
+              {
+                "text": ". Cross the legs and squeeze the thighs and fists"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-drink",
+          "cells": [
+            "Water",
+            [
+              {
+                "text": "30 to 50 mL/kg a day",
+                "bold": true
+              },
+              {
+                "text": ", about 1.5 L or more. Urine should be pale. Breakfast every day"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-salt",
+          "cells": [
+            "Salt",
+            "Salted food or ORS, unless BP is high"
+          ]
+        },
+        {
+          "id": "r-avoid",
+          "cells": [
+            "Avoid",
+            "Long standing, hot halls, fasting, getting up fast"
+          ]
+        },
+        {
+          "id": "r-drug",
+          "cells": [
+            "Drugs, rarely",
+            "Midodrine 1.25 to 2.5 mg once or twice a day, at most 2.5 mg three times a day. Only for repeated faints with injury, by a specialist"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-arr-faint",
+      "questionId": "q-arr-faint"
+    },
+    {
+      "type": "case",
+      "id": "b-arr-case",
+      "title": "Collapse on the pitch",
+      "presentation": "A 15-year-old drops in the middle of a cricket match. He does not respond and gasps twice.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What do you do?",
+          "reveal": [
+            {
+              "text": "Gasps are not breathing: this is cardiac arrest.",
+              "bold": true
+            },
+            {
+              "text": " Call for help and the defibrillator, start compressions at 100 to 120 a minute, 5 cm deep."
+            }
+          ]
+        },
+        {
+          "id": "s-s2",
+          "prompt": "An AED arrives. Can you use adult pads?",
+          "reveal": "Yes. Switch on, follow it, and restart compressions right after the shock. Each minute lost lowers survival."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "He survives. What do you look for?",
+          "reveal": "Thick heart muscle, coronary anomaly, myocarditis, long QT, CPVT, WPW. A blow of the ball to the chest can also do it (commotio cordis)."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "Whom else do you test?",
+          "reveal": "Parents, brothers and sisters: history, ECG and echo. Often a gene test."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-arr-scd",
+      "caption": "Four questions for every child, at entry to school, before sport and in the teens (AAP)",
+      "rowHeaders": true,
+      "columns": [
+        "Ask",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-q1",
+          "cells": [
+            "Ever fainted, or had an unexplained fit, above all in exercise or at a loud noise?",
+            "Long QT, CPVT, thick heart"
+          ]
+        },
+        {
+          "id": "r-q2",
+          "cells": [
+            "Ever had chest pain or breathlessness with exercise?",
+            "Coronary, muscle or valve disease"
+          ]
+        },
+        {
+          "id": "r-q3",
+          "cells": [
+            "Sudden death or unexplained death under 50 in the family, drowning included?",
+            "Inherited disease"
+          ]
+        },
+        {
+          "id": "r-q4",
+          "cells": [
+            "A relative with cardiomyopathy, long QT, WPW, Brugada, or a pacemaker or defibrillator before 50?",
+            "Same"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-arr-india",
+      "content": [
+        {
+          "text": "Look before you label: a child on anticonvulsants with a normal EEG needs an "
+        },
+        {
+          "text": "ECG with a measured QTc",
+          "bold": true
+        },
+        {
+          "text": ". IV procainamide is hard to find in India, so a synchronised shock is the practical answer when a node blocker is unsafe. Schools and grounds need staff trained in CPR and an AED within reach. Refer SVT that returns to a centre that does "
+        },
+        {
+          "text": "ablation in children",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ],
+      "sources": [
+        "IAP Standard Treatment Guidelines 2022: supraventricular tachycardia",
+        "AAP: sudden death in the young (2021)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-arr-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "SVT: 220 or more in an infant, 180 or more in a child, fixed, no P waves."
+        },
+        {
+          "id": "p-b",
+          "text": "Shock: 0.5 to 1 J/kg synchronised, then 2 J/kg. Stable: vagal move, then adenosine 0.1 and 0.2 mg/kg (at most 6 and 12 mg)."
+        },
+        {
+          "id": "p-c",
+          "text": "Wide QRS is ventricular until proved otherwise. Torsades: magnesium."
+        },
+        {
+          "id": "p-d",
+          "text": "No verapamil under 1 year. No node blocker in WPW with atrial fibrillation."
+        },
+        {
+          "id": "p-e",
+          "text": "A faint on effort, in water, on fright or lying down is the heart. Every faint gets one ECG."
+        },
+        {
+          "id": "p-f",
+          "text": "Vasovagal: lie down, water, salt."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-arr-infant",
+      "stem": "A 6-week-old has fed poorly for a day and is breathless. Pulse 270, fixed even when she cries. QRS is narrow, no P waves are seen. The liver is 4 cm. Refill 2 seconds, alert. What is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sinus tachycardia from sepsis"
+        },
+        {
+          "key": "B",
+          "text": "SVT with early heart failure"
+        },
+        {
+          "key": "C",
+          "text": "Bronchiolitis"
+        },
+        {
+          "key": "D",
+          "text": "Ventricular tachycardia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Sepsis is common at this age",
+          "C": "She breathes fast and feeds poorly",
+          "D": "The rate is alarming"
+        },
+        "whyRight": "An infant cannot tell you about palpitations. SVT shows itself as poor feeding, pallor and fast breathing, often after 24 hours.",
+        "memoryCues": [
+          "Fixed and over 220: SVT."
+        ],
+        "allOptions": {
+          "A": "Sinus rhythm rarely passes 220, and it varies",
+          "B": "Above 220, fixed, no P waves. Hours of this rhythm tire the heart",
+          "C": "It does not give a fixed 270",
+          "D": "The QRS is narrow"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: supraventricular tachycardia"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SVT",
+        "infant"
+      ],
+      "teaches": [
+        "b-arr-sinus",
+        "b-arr-five"
+      ]
+    },
+    {
+      "id": "q-arr-adeno",
+      "stem": "An 8-year-old of 25 kg has SVT at 210. BP is 104/66 and he is alert. Blowing into a syringe fails. A nurse pushes 2.5 mg adenosine into a small vein on the hand, then a slow flush. Nothing happens. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 mg by a large vein near the elbow, with an instant 5 mL flush and the ECG printing"
+        },
+        {
+          "key": "B",
+          "text": "Synchronised shock at once"
+        },
+        {
+          "key": "C",
+          "text": "Verapamil and propranolol together by vein"
+        },
+        {
+          "key": "D",
+          "text": "12 mg at once"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The drug has failed",
+          "C": "Both slow the node",
+          "D": "It is the largest dose"
+        },
+        "whyRight": "Red cells destroy adenosine within seconds. From a hand vein with a slow flush, little reaches the heart. Technique is the commonest cause of failure.",
+        "memoryCues": [
+          "Big vein, fast push, fast flush."
+        ],
+        "allOptions": {
+          "A": "0.2 mg/kg, given so that it reaches the heart",
+          "B": "He is not in shock. The first dose was badly given",
+          "C": "Together they can stop the heart",
+          "D": "That is the ceiling, not his dose. 0.2 mg/kg is 5 mg"
+        },
+        "references": [
+          {
+            "source": "AHA: paediatric advanced life support (2025)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: supraventricular tachycardia"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adenosine"
+      ],
+      "teaches": [
+        "b-arr-steps",
+        "b-arr-aden"
+      ]
+    },
+    {
+      "id": "q-arr-wpwq",
+      "stem": "A 15-year-old known to have WPW has a fast, irregular, wide rhythm at about 240. BP is 96/60 and he is awake but sweating. What is the safest treatment in a district hospital?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adenosine 6 mg"
+        },
+        {
+          "key": "B",
+          "text": "IV amiodarone"
+        },
+        {
+          "key": "C",
+          "text": "Sedation and a synchronised shock"
+        },
+        {
+          "key": "D",
+          "text": "IV digoxin"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It stops most fast rhythms in WPW",
+          "B": "It is used for wide rhythms",
+          "D": "It slows atrial fibrillation in adults"
+        },
+        "whyRight": "The node is a filter and the pathway is not. Irregular plus wide plus very fast means fibrillation through the pathway. After this he needs ablation soon.",
+        "memoryCues": [
+          "Fast, broad, irregular: shock."
+        ],
+        "allOptions": {
+          "A": "This one is irregular. Blocking the node sends more beats down the pathway",
+          "B": "In fibrillation with WPW it can bring on ventricular fibrillation",
+          "C": "It ends the fibrillation without touching the node",
+          "D": "It can speed the pathway, and is unsafe in WPW"
+        },
+        "references": [
+          {
+            "source": "ESC: ventricular arrhythmias and sudden cardiac death (2022)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: supraventricular tachycardia"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "WPW",
+        "atrial fibrillation"
+      ],
+      "teaches": [
+        "b-arr-vera",
+        "b-arr-prev"
+      ]
+    },
+    {
+      "id": "q-arr-lqt",
+      "stem": "A 9-year-old girl has had two \"fits\" in a year: one on diving into a pool, one when the school bell rang. She fell limp and pale, then jerked, and woke within a minute. EEG is normal. She takes valproate. What matters most?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Change valproate to levetiracetam"
+        },
+        {
+          "key": "B",
+          "text": "Reassure: simple faints"
+        },
+        {
+          "key": "C",
+          "text": "MRI of the brain"
+        },
+        {
+          "key": "D",
+          "text": "A 12-lead ECG today, with QTc measured by hand, and ECGs for the family"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fits on treatment suggest the wrong drug",
+          "B": "Pale, limp and quick to wake fits a faint",
+          "C": "Two fits deserve a scan"
+        },
+        "whyRight": "A burst of adrenaline sets off torsades. The brain loses flow and she jerks. Beta-blockers prevent most events. No swimming alone, and give the family a list of drugs to avoid.",
+        "memoryCues": [
+          "Water, bell, fright, \"fit\": measure the QT."
+        ],
+        "allOptions": {
+          "A": "The triggers are water and sudden noise, and the EEG is normal",
+          "B": "Simple faints do not strike in water or at a bell",
+          "C": "It delays the one test that can save her",
+          "D": "Long QT syndrome is often treated as epilepsy"
+        },
+        "references": [
+          {
+            "source": "AAP: sudden death in the young (2021)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "long QT"
+      ],
+      "teaches": [
+        "b-arr-genes",
+        "b-arr-qt"
+      ]
+    },
+    {
+      "id": "q-arr-blockq",
+      "stem": "A 2-day-old term girl has a pulse of 46, regular, since birth. She is pink and feeds well. The ECG shows P waves at 140 that march apart from the QRS. The mother feels well. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atropine every 4 hours"
+        },
+        {
+          "key": "B",
+          "text": "Test the mother for anti-Ro and anti-La, echo, and refer now for a pacemaker"
+        },
+        {
+          "key": "C",
+          "text": "Reassure, and review at 6 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Look for sepsis and give antibiotics"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Atropine speeds slow hearts",
+          "C": "She looks well",
+          "D": "A slow pulse can mean a sick newborn"
+        },
+        "whyRight": "Maternal antibodies cross the placenta and scar the conduction tissue, usually before birth. The mother often has no illness yet. Her next pregnancy needs fetal heart checks.",
+        "memoryCues": [
+          "Slow well newborn: test the mother."
+        ],
+        "allOptions": {
+          "A": "The block is below the reach of the vagus. It will not last",
+          "B": "A mean rate of 50 or less in a newborn needs pacing even without symptoms",
+          "C": "At this rate she can fail or die suddenly",
+          "D": "She is well, and the ECG gives the cause"
+        },
+        "references": [
+          {
+            "source": "PACES expert consensus: cardiac implantable devices in children (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "heart block",
+        "neonatal lupus"
+      ],
+      "teaches": [
+        "b-arr-block"
+      ]
+    },
+    {
+      "id": "q-arr-faint",
+      "stem": "A 13-year-old girl felt hot and sick during morning assembly, saw black, and slid to the floor. She jerked her arms twice and was awake in 30 seconds. She had skipped breakfast. Examination, standing BP and ECG are normal. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "EEG and an anticonvulsant"
+        },
+        {
+          "key": "B",
+          "text": "CT head, echo and Holter"
+        },
+        {
+          "key": "C",
+          "text": "Explain, teach her to lie down at the first warning, more water, salt and breakfast"
+        },
+        {
+          "key": "D",
+          "text": "Ban sport for a year"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She jerked",
+          "B": "Missing something serious is a fear",
+          "D": "It sounds safe"
+        },
+        "whyRight": "Trigger, warning, slow slide, fast recovery, normal ECG: no more tests are needed.",
+        "memoryCues": [
+          "Warm, sick, dim, down, awake."
+        ],
+        "allOptions": {
+          "A": "Brief jerks are common in a faint. She had warning signs and woke clear",
+          "B": "Normal ECG and a typical story: tests add cost and worry",
+          "C": "A classic vasovagal faint with a normal ECG",
+          "D": "Exercise helps. She fainted standing still"
+        },
+        "references": [
+          {
+            "source": "Guideline on neurally mediated syncope in children and adolescents (2024)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "syncope"
+      ],
+      "teaches": [
+        "b-arr-story",
+        "b-arr-red"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-arr-1",
+      "front": "Upper limit of a narrow QRS in children?",
+      "back": "0.09 seconds.",
+      "sourceBlockId": "b-arr-five",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arr-2",
+      "front": "Three signs of SVT over sinus tachycardia?",
+      "back": "220 or more (infant) or 180 or more (child), fixed rate, no normal P waves.",
+      "sourceBlockId": "b-arr-sinus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arr-3",
+      "front": "Heart rate about 170 that never stops, with a weak heart?",
+      "back": "Ectopic atrial tachycardia or PJRT.",
+      "sourceBlockId": "b-arr-kinds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arr-4",
+      "front": "Shock dose for SVT with shock?",
+      "back": "Synchronised 0.5 to 1 J/kg, then 2 J/kg.",
+      "sourceBlockId": "b-arr-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arr-5",
+      "front": "Adenosine doses and limits?",
+      "back": "0.1 mg/kg (at most 6 mg), then 0.2 mg/kg (at most 12 mg).",
+      "sourceBlockId": "b-arr-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arr-6",
+      "front": "Vagal move in an infant?",
+      "back": "Ice water bag on forehead and upper face, 15 seconds. Never press the eyes.",
+      "sourceBlockId": "b-arr-vagal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arr-7",
+      "front": "Fast, irregular, wide rhythm in WPW?",
+      "back": "Synchronised shock. No adenosine, digoxin, verapamil, beta-blocker or IV amiodarone.",
+      "sourceBlockId": "b-arr-vera",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arr-8",
+      "front": "Drug for torsades?",
+      "back": "Magnesium sulphate 25 to 50 mg/kg, at most 2 g.",
+      "sourceBlockId": "b-arr-wide",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arr-9",
+      "front": "Newborn with complete heart block: test whom?",
+      "back": "The mother, for anti-Ro and anti-La.",
+      "sourceBlockId": "b-arr-block",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arr-10",
+      "front": "Rate that calls for a pacemaker in a well infant with complete block?",
+      "back": "A mean of 50 a minute or less.",
+      "sourceBlockId": "b-arr-block",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arr-11",
+      "front": "Collapse while swimming or at an alarm?",
+      "back": "Long QT syndrome.",
+      "sourceBlockId": "b-arr-genes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arr-12",
+      "front": "Faints on exercise, normal resting ECG and echo?",
+      "back": "CPVT: do an exercise test.",
+      "sourceBlockId": "b-arr-genes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arr-13",
+      "front": "Pulse rise that defines POTS in a teenager?",
+      "back": "40 or more within 10 minutes of standing, with no fall in BP.",
+      "sourceBlockId": "b-arr-story",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arr-14",
+      "front": "Tests for every child who faints?",
+      "back": "History, examination, standing BP and a 12-lead ECG.",
+      "sourceBlockId": "b-arr-syn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-arr-15",
+      "front": "First move when a faint is coming?",
+      "back": "Lie down with legs up, or cross the legs and squeeze.",
+      "sourceBlockId": "b-arr-vvsrx",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,1630 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "haemolysis-g6pd-spherocytosis",
+    "title": "Haemolysis in a child: G6PD deficiency, spherocytosis and immune haemolysis",
+    "chapter": 512,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 23
+      }
+    ],
+    "aliases": [
+      "Haemolytic anaemia in children",
+      "G6PD deficiency",
+      "Favism",
+      "Dark urine after a drug",
+      "HS",
+      "AIHA in children",
+      "Coombs positive anaemia",
+      "Pyruvate kinase deficiency",
+      "Mothball poisoning",
+      "Aplastic crisis",
+      "Hereditary xerocytosis",
+      "PNH in children"
+    ],
+    "alsoCovers": [
+      506,
+      507,
+      508,
+      509,
+      510,
+      513,
+      514
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "IAP Standard Treatment Guidelines 2022: G6PD deficiency",
+      "CPIC guideline for G6PD and medicines (2022)",
+      "BSH: hereditary spherocytosis, 2011 update",
+      "EHA: splenectomy in hereditary haemolytic anaemias (2017)",
+      "First International Consensus on autoimmune haemolytic anaemia (2020)",
+      "WHO guidelines for malaria",
+      "National Sickle Cell Anaemia Elimination Mission, MoHFW: operational guidelines (2023)",
+      "BSH: diagnosis and management of primary autoimmune haemolytic anaemia (2017)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-hgs-normal",
+    "q-hgs-spl"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hgs-find",
+      "level": 1,
+      "text": "Pale and yellow: is it haemolysis?",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hgs-what",
+      "content": [
+        {
+          "text": "A red cell lives about 120 days, less in a newborn. In haemolysis it dies early, and the marrow works harder to keep up. If the marrow wins, the haemoglobin stays normal and "
+        },
+        {
+          "text": "only the reticulocytes and bilirubin tell you",
+          "bold": true
+        },
+        {
+          "text": ". The child who worries you is the one who falls behind fast: pale, breathless, with a racing heart."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hgs-proof",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-r",
+          "text": [
+            {
+              "text": "Reticulocytes high.",
+              "bold": true
+            },
+            {
+              "text": " If they are low, think of parvovirus, lack of folate, or the first days of an illness."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Unconjugated bilirubin and LDH high, haptoglobin low.",
+              "bold": true
+            },
+            {
+              "text": " Haptoglobin is often low in healthy young infants, so it proves little there."
+            }
+          ]
+        },
+        {
+          "id": "i-f",
+          "text": [
+            {
+              "text": "Blood film",
+              "bold": true
+            },
+            {
+              "text": ": the cheapest test, and it often names the cause."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Direct Coombs test (DAT)",
+              "bold": true
+            },
+            {
+              "text": ": is there antibody or complement on the cell?"
+            }
+          ]
+        },
+        {
+          "id": "i-u",
+          "text": [
+            {
+              "text": "Urine",
+              "bold": true
+            },
+            {
+              "text": ": yellow in slow haemolysis. Cola or red, dipstick positive with no red cells, means cells are bursting inside the vessels."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hgs-film",
+      "caption": "What the film says",
+      "rowHeaders": true,
+      "columns": [
+        "Seen",
+        "Think of",
+        "Next test"
+      ],
+      "rows": [
+        {
+          "id": "r-bite",
+          "cells": [
+            [
+              {
+                "text": "Bite and blister cells",
+                "bold": true
+              }
+            ],
+            "Oxidant damage: G6PD deficiency, naphthalene, dapsone",
+            "G6PD level now, and again after 3 months"
+          ]
+        },
+        {
+          "id": "r-sph",
+          "cells": [
+            [
+              {
+                "text": "Spherocytes",
+                "bold": true
+              }
+            ],
+            "Hereditary spherocytosis, or immune haemolysis",
+            [
+              {
+                "text": "DAT first",
+                "bold": true
+              },
+              {
+                "text": ", then EMA test"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-frag",
+          "cells": [
+            [
+              {
+                "text": "Fragments, low platelets",
+                "bold": true
+              }
+            ],
+            "Haemolytic uraemic syndrome, TTP, DIC",
+            "Creatinine, clotting, ADAMTS13"
+          ]
+        },
+        {
+          "id": "r-sick",
+          "cells": [
+            "Sickle or target cells",
+            "Sickle cell disease, thalassaemia",
+            "HPLC before any blood"
+          ]
+        },
+        {
+          "id": "r-ell",
+          "cells": [
+            "Ovals, or bizarre budding cells",
+            "Elliptocytosis, pyropoikilocytosis",
+            "Film of both parents"
+          ]
+        },
+        {
+          "id": "r-par",
+          "cells": [
+            "Parasites",
+            "Malaria",
+            "Species and count"
+          ]
+        },
+        {
+          "id": "r-agg",
+          "cells": [
+            "Clumps",
+            "Cold antibody after Mycoplasma or EBV",
+            "Keep the sample warm"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hgs-steps",
+      "title": "Child with proven haemolysis",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Is he drowsy, breathless, in shock, or is Hb falling by the hour?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Oxygen, group and cross-match, take the diagnostic samples, transfuse packed cells 10 mL/kg over 3 to 4 hours, faster in shock, 5 mL/kg if the heart is failing. Then find the cause"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Direct Coombs test?",
+          "branches": [
+            {
+              "label": "Positive",
+              "outcome": "Immune haemolysis. Steroid if IgG. Warmth if complement alone"
+            },
+            {
+              "label": "Negative",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Fragments on the film with low platelets?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Uraemic syndrome, TTP or DIC. Creatinine, blood pressure, clotting. Refer today"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Sudden, with dark urine, a day or more after a drug, mothballs, beans or fever?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat as G6PD deficiency whatever today's level says. Malaria film as well"
+            },
+            {
+              "label": "No",
+              "to": "n-n5"
+            }
+          ]
+        },
+        {
+          "id": "n-n5",
+          "text": "Long-standing, with a spleen or a family history?",
+          "branches": [
+            {
+              "label": "Spherocytes",
+              "outcome": "EMA test for hereditary spherocytosis"
+            },
+            {
+              "label": "No spherocytes",
+              "outcome": "HPLC first, then enzymes such as pyruvate kinase, then a gene panel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hgs-before",
+      "content": [
+        {
+          "text": "Take samples before the first unit",
+          "bold": true
+        },
+        {
+          "text": ": film, DAT, HPLC, G6PD, and 2 mL of EDTA blood kept in the fridge. Donor cells hide the answer for 3 months."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hgs-film1",
+      "questionId": "q-hgs-film1"
+    },
+    {
+      "type": "heading",
+      "id": "h-hgs-g6pd",
+      "level": 1,
+      "text": "G6PD deficiency",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hgs-g6why",
+      "content": [
+        {
+          "text": "G6PD makes the NADPH that protects haemoglobin from oxidants. Red cells have no other source. When an oxidant arrives, haemoglobin clumps into "
+        },
+        {
+          "text": "Heinz bodies",
+          "bold": true
+        },
+        {
+          "text": ", the spleen bites them out, and many cells burst. The gene is on the "
+        },
+        {
+          "text": "X chromosome",
+          "bold": true
+        },
+        {
+          "text": ": boys are affected most. A girl can be affected too, since one X is switched off by chance in each cell."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hgs-g6faces",
+      "caption": "Three faces",
+      "rowHeaders": true,
+      "columns": [
+        "Form",
+        "Picture",
+        "Remember"
+      ],
+      "rows": [
+        {
+          "id": "r-nb",
+          "cells": [
+            [
+              {
+                "text": "Newborn jaundice",
+                "bold": true
+              }
+            ],
+            "Day 2 to 4 or later, can rise within hours, often with little anaemia",
+            "The most dangerous form: brain damage"
+          ]
+        },
+        {
+          "id": "r-acute",
+          "cells": [
+            [
+              {
+                "text": "Acute haemolysis",
+                "bold": true
+              }
+            ],
+            "1 to 3 days after the trigger: pallor, back or belly pain, cola urine. Settles in a week or two",
+            "Well between attacks"
+          ]
+        },
+        {
+          "id": "r-chr",
+          "cells": [
+            "Chronic haemolysis (rare variants)",
+            "Lasting anaemia, jaundice, spleen",
+            "WHO class A"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hgs-g6drugs",
+      "caption": "What sets it off (CPIC 2022 for drugs)",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Examples",
+        "Advice"
+      ],
+      "rows": [
+        {
+          "id": "r-inf",
+          "cells": [
+            [
+              {
+                "text": "Infection",
+                "bold": true
+              },
+              {
+                "text": ", the commonest"
+              }
+            ],
+            "Pneumonia, hepatitis, typhoid, malaria",
+            "Watch the colour of the urine"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            [
+              {
+                "text": "Drugs to avoid",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Dapsone, rasburicase, methylene blue, daily primaquine, tafenoquine",
+                "bold": true
+              }
+            ],
+            "Test before the first dose"
+          ]
+        },
+        {
+          "id": "r-med",
+          "cells": [
+            "Drugs for caution",
+            "Nitrofurantoin; weekly primaquine",
+            "Only with a plan to check Hb"
+          ]
+        },
+        {
+          "id": "r-low",
+          "cells": [
+            [
+              {
+                "text": "Low risk at usual doses",
+                "bold": true
+              }
+            ],
+            "Co-trimoxazole, ciprofloxacin, chloroquine, aspirin up to 1 g a day, vitamin K, one single primaquine dose of 0.25 mg/kg (the Indian single dose is 0.75, so test first)",
+            "Do not hold back when they are needed. IAP 2022 still lists co-trimoxazole and quinolones as definite risk: choose another drug if one is as good"
+          ]
+        },
+        {
+          "id": "r-food",
+          "cells": [
+            "Food and home",
+            [
+              {
+                "text": "Fava beans (bakla), naphthalene balls",
+                "bold": true
+              }
+            ],
+            "Never, for life"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hgs-normal1",
+      "title": "Where people go wrong: a normal G6PD level during the attack",
+      "content": [
+        {
+          "text": "The oldest cells hold the least enzyme, and they have just been destroyed. The young cells that remain hold up to five times more. "
+        },
+        {
+          "text": "A normal result in the attack, or after a transfusion, does not clear the child.",
+          "bold": true
+        },
+        {
+          "text": " Avoid the triggers, and repeat the test after 3 months."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hgs-g6treat",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Stop the trigger.",
+              "bold": true
+            },
+            {
+              "text": " Look for infection and malaria. For swallowed mothballs, check methaemoglobin too."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Transfuse packed cells "
+            },
+            {
+              "text": "10 mL/kg over 3 to 4 hours",
+              "bold": true
+            },
+            {
+              "text": " if "
+            },
+            {
+              "text": "Hb is below 7 g/dL",
+              "bold": true
+            },
+            {
+              "text": ", or the child is in distress. At 7 to 9 g/dL, transfuse if cola urine goes on."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Hb above that and clear urine: no blood. Watch for "
+            },
+            {
+              "text": "48 hours",
+              "bold": true
+            },
+            {
+              "text": ", with Hb twice a day at first."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "Keep him well filled so that urine flows. Check creatinine and potassium."
+        },
+        {
+          "id": "i-e",
+          "text": "No steroid. No iron unless he lacks it."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hgs-metb",
+      "content": [
+        {
+          "text": "A blue child with chocolate-brown blood after mothballs or dapsone may have "
+        },
+        {
+          "text": "methaemoglobinaemia",
+          "bold": true
+        },
+        {
+          "text": ". The usual cure, methylene blue, needs NADPH to work. "
+        },
+        {
+          "text": "In G6PD deficiency it fails and adds haemolysis.",
+          "bold": true
+        },
+        {
+          "text": " Give oxygen, transfuse, and consider exchange transfusion or vitamin C with a specialist (very large doses of vitamin C can add haemolysis)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hgs-normal",
+      "questionId": "q-hgs-normal"
+    },
+    {
+      "type": "case",
+      "id": "b-hgs-case",
+      "title": "The clothes from the trunk",
+      "presentation": "A 5-day-old boy, dressed in woollens stored with naphthalene balls, is yellow to the soles and feeds poorly. Bilirubin is 26 mg/dL. Mother and baby are both O positive.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What do you do in the first 10 minutes?",
+          "reveal": "Start intensive phototherapy, plot the level on the chart for his age, look for arching or a high cry, and call for exchange blood."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "Which tests?",
+          "reveal": "Hb, film, reticulocytes, Coombs test, G6PD, and a sepsis screen."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "G6PD comes back low. What do the parents need?",
+          "reveal": "A written list of what to avoid, a card for every doctor, testing of brothers, and the naphthalene out of the house."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hgs-vivax",
+      "questionId": "q-hgs-vivax"
+    },
+    {
+      "type": "heading",
+      "id": "h-hgs-mem",
+      "level": 1,
+      "text": "Hereditary spherocytosis and other fragile cells",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hgs-hswhy",
+      "content": [
+        {
+          "text": "The red cell skin is tied to a protein net beneath it. In "
+        },
+        {
+          "text": "hereditary spherocytosis",
+          "bold": true
+        },
+        {
+          "text": " the ties are weak (ankyrin, band 3, spectrin), the cell sheds skin and becomes a ball. A ball cannot squeeze through the spleen, and dies there. About three in four families show "
+        },
+        {
+          "text": "dominant",
+          "bold": true
+        },
+        {
+          "text": " inheritance. A parent whose gallbladder came out young is a clue."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hgs-hsdx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Anaemia, jaundice that comes and goes, a spleen, and spherocytes with a "
+            },
+            {
+              "text": "negative Coombs test",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "MCHC high",
+              "bold": true
+            },
+            {
+              "text": " (above 35 g/dL) and a wide RDW: a free clue on the printout."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": "With a family history, a typical film and a high MCHC, no more tests are needed."
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "In doubt: "
+            },
+            {
+              "text": "EMA binding by flow cytometry",
+              "bold": true
+            },
+            {
+              "text": ". BSH no longer advises osmotic fragility as the routine test."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": "Newborn: jaundice on day 1 or 2, sometimes before spherocytes show. Repeat the film at a few months."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hgs-hssev",
+      "caption": "Severity decides the plan",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "Hb, reticulocytes",
+        "Folic acid",
+        "Spleen out?"
+      ],
+      "rows": [
+        {
+          "id": "r-mild",
+          "cells": [
+            [
+              {
+                "text": "Mild",
+                "bold": true
+              }
+            ],
+            "11 to 15 g/dL, 3 to 6%",
+            "Not needed",
+            "No"
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            [
+              {
+                "text": "Moderate",
+                "bold": true
+              }
+            ],
+            "8 to 12 g/dL, above 6%",
+            "Yes",
+            "Consider: poor growth, tired, many crises"
+          ]
+        },
+        {
+          "id": "r-sev",
+          "cells": [
+            [
+              {
+                "text": "Severe",
+                "bold": true
+              }
+            ],
+            "6 to 8 g/dL, above 10%, regular blood",
+            "Yes",
+            [
+              {
+                "text": "Yes, but "
+              },
+              {
+                "text": "after 6 years",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hgs-hscare",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Folic acid in moderate and severe disease: 2.5 mg a day under 1 year, 5 mg a day after that."
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Growth, spleen and Hb once a year. Ultrasound for "
+            },
+            {
+              "text": "gallstones",
+              "bold": true
+            },
+            {
+              "text": " from about 5 years, sooner with pain."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Parvovirus",
+              "bold": true
+            },
+            {
+              "text": " stops the marrow for a week or more: sudden pallor, few reticulocytes. Transfuse if Hb is below 5 g/dL or he has symptoms. Warn pregnant contacts. Check affected brothers and sisters."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "Contact sport: be careful if the spleen is large."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hgs-spleen",
+      "caption": "If the spleen must go",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "What"
+      ],
+      "rows": [
+        {
+          "id": "r-age",
+          "cells": [
+            "Age",
+            [
+              {
+                "text": "6 years or more.",
+                "bold": true
+              },
+              {
+                "text": " Never routinely before 5. Partial removal is an option in the severely ill younger child"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vac",
+          "cells": [
+            "Vaccines, at least 2 weeks before",
+            [
+              {
+                "text": "Pneumococcal, Hib, meningococcal",
+                "bold": true
+              },
+              {
+                "text": "; influenza each year"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gb",
+          "cells": [
+            "Gallbladder",
+            "Take it out at the same operation if stones cause symptoms"
+          ]
+        },
+        {
+          "id": "r-pen",
+          "cells": [
+            "Penicillin V twice a day",
+            "125 mg to 5 years, then 250 mg. For at least 5 years after surgery (IAP), longer in many centres"
+          ]
+        },
+        {
+          "id": "r-fev",
+          "cells": [
+            [
+              {
+                "text": "Fever, for life",
+                "bold": true
+              }
+            ],
+            "An emergency: ceftriaxone 50 to 100 mg/kg, at most 2 g, within the hour"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hgs-rare",
+      "caption": "The rarer ones",
+      "rowHeaders": true,
+      "columns": [
+        "Disorder",
+        "Clue",
+        "Point to remember"
+      ],
+      "rows": [
+        {
+          "id": "r-he",
+          "cells": [
+            "Hereditary elliptocytosis",
+            "Ovals on the film, usually well, dominant",
+            "No treatment"
+          ]
+        },
+        {
+          "id": "r-hpp",
+          "cells": [
+            "Pyropoikilocytosis",
+            [
+              {
+                "text": "Infant with severe haemolysis, budding cells, "
+              },
+              {
+                "text": "very low MCV",
+                "bold": true
+              }
+            ],
+            "Often milder with age; spleen removal helps"
+          ]
+        },
+        {
+          "id": "r-sto",
+          "cells": [
+            [
+              {
+                "text": "Hereditary stomatocytosis (xerocytosis)",
+                "bold": true
+              }
+            ],
+            "High MCHC, few spherocytes, iron overload",
+            [
+              {
+                "text": "Do not remove the spleen",
+                "bold": true
+              },
+              {
+                "text": ": high risk of clots"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pk",
+          "cells": [
+            [
+              {
+                "text": "Pyruvate kinase deficiency",
+                "bold": true
+              }
+            ],
+            "Recessive, newborn jaundice, dull film",
+            "Spleen removal helps in part. Reticulocytes then rise. Iron overload without transfusion"
+          ]
+        },
+        {
+          "id": "r-aca",
+          "cells": [
+            "Spiky cells (acanthocytes)",
+            "Fat malabsorption: abetalipoproteinaemia. Also liver failure",
+            "Vitamin E"
+          ]
+        },
+        {
+          "id": "r-pnh",
+          "cells": [
+            [
+              {
+                "text": "PNH",
+                "bold": true
+              },
+              {
+                "text": " (acquired, rare in children)"
+              }
+            ],
+            "Marrow failure more than dark urine; clots",
+            "Flow cytometry for missing CD55 and CD59"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hgs-crisis",
+      "questionId": "q-hgs-crisis"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hgs-spl",
+      "questionId": "q-hgs-spl"
+    },
+    {
+      "type": "heading",
+      "id": "h-hgs-imm",
+      "level": 1,
+      "text": "When the attack comes from outside",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-hgs-aiha",
+      "caption": "Immune haemolysis (Coombs positive)",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Warm",
+        "Cold"
+      ],
+      "rows": [
+        {
+          "id": "r-ab",
+          "cells": [
+            "On the cell",
+            [
+              {
+                "text": "IgG",
+                "bold": true
+              },
+              {
+                "text": ", with or without C3"
+              }
+            ],
+            [
+              {
+                "text": "C3 only",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-who",
+          "cells": [
+            "Child",
+            [
+              {
+                "text": "Any age. Look for lupus, immune deficiency, EBV, drugs such as "
+              },
+              {
+                "text": "ceftriaxone",
+                "bold": true
+              }
+            ],
+            "After Mycoplasma or EBV. Or a toddler days after a virus with red urine: Donath-Landsteiner antibody"
+          ]
+        },
+        {
+          "id": "r-tx",
+          "cells": [
+            "Treatment",
+            [
+              {
+                "text": "Prednisolone 2 mg/kg a day, at most 60 mg",
+                "bold": true
+              },
+              {
+                "text": ", until Hb is stable, then taper slowly over 3 to 6 months"
+              }
+            ],
+            [
+              {
+                "text": "Warmth",
+                "bold": true
+              },
+              {
+                "text": ", warmed blood. Steroid does little. Settles in weeks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-next",
+          "cells": [
+            "If it fails",
+            "Rituximab, by a specialist",
+            "Look for another cause"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hgs-wait",
+      "title": "Where people go wrong: waiting for a perfect match",
+      "content": [
+        {
+          "text": "In warm immune haemolysis the antibody reacts with every donor, so no unit matches. A child with Hb 3 g/dL dies while the blood bank searches. "
+        },
+        {
+          "text": "Give the least incompatible ABO-matched unit slowly, 5 mL/kg at first, and watch the urine.",
+          "bold": true
+        },
+        {
+          "text": " The blood bank first looks for other antibodies, if there is time. Start the steroid at the same time. A stable child with Hb above 5 g/dL seldom needs blood (BSH)."
+        }
+      ]
+    },
+    {
+      "id": "b-hgs-evans",
+      "type": "pearl",
+      "content": [
+        {
+          "text": "Coombs positive with low platelets as well is Evans syndrome.",
+          "bold": true
+        },
+        {
+          "text": " About half of children with immune haemolysis have an immune disorder behind it. Take immunoglobulins, lymphocyte subsets, ANA and liver tests before the first steroid or immunoglobulin dose, but do not delay treatment for the results. Large nodes and a big spleen that last suggest autoimmune lymphoproliferative syndrome."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hgs-frag",
+      "content": [
+        {
+          "text": "Fragments with low platelets",
+          "bold": true
+        },
+        {
+          "text": " are never simple anaemia. In children think first of haemolytic uraemic syndrome, after bloody diarrhoea or with anti-factor H antibody. Then DIC in sepsis, and TTP, which can be inherited. Other outside causes: malaria, burns, snake and spider venom, a leaking heart patch or valve, Wilson disease (Coombs-negative haemolysis with a sick liver at school age), and copper sulphate."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hgs-aihaq",
+      "questionId": "q-hgs-aihaq"
+    },
+    {
+      "type": "india",
+      "id": "b-hgs-india",
+      "content": [
+        {
+          "text": "G6PD deficiency is frequent in many Indian communities: about 6 to 8% in north-west India, and near 8% across tribal groups in published surveys. IAP asks for "
+        },
+        {
+          "text": "G6PD testing before antimalarial treatment with primaquine",
+          "bold": true
+        },
+        {
+          "text": ", above all in tribal boys and men. Sickle cell disease shares the same districts, so test for both. India has no nationwide newborn screening for G6PD: ask for the test in any baby with early or steep jaundice. Naphthalene balls are still packed with baby woollens: ask, and say it in the local language."
+        }
+      ],
+      "sources": [
+        "IAP Standard Treatment Guidelines 2022: G6PD deficiency",
+        "National Sickle Cell Anaemia Elimination Mission, MoHFW: operational guidelines (2023)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-hgs-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Reticulocytes, bilirubin, film and Coombs test. Samples before blood."
+        },
+        {
+          "id": "p-b",
+          "text": "G6PD: normal in the attack proves nothing. Repeat after 3 months."
+        },
+        {
+          "id": "p-c",
+          "text": "Avoid dapsone, rasburicase, methylene blue, daily primaquine, fava beans and naphthalene."
+        },
+        {
+          "id": "p-d",
+          "text": "Spherocytosis: Coombs negative, high MCHC, EMA test. Spleen out only if severe, after 6 years."
+        },
+        {
+          "id": "p-e",
+          "text": "Few reticulocytes: parvovirus. Never remove the spleen in stomatocytosis."
+        },
+        {
+          "id": "p-f",
+          "text": "Warm immune haemolysis: prednisolone 2 mg/kg, and the least incompatible blood without delay."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hgs-film1",
+      "stem": "A 6-year-old has been pale for a week and yellow for 2 days. Hb is 6.1 g/dL, reticulocytes 14%. The film shows many spherocytes. Her spleen is just felt. Which test comes first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Eosin-5'-maleimide (EMA) binding"
+        },
+        {
+          "key": "B",
+          "text": "Bone marrow aspirate"
+        },
+        {
+          "key": "C",
+          "text": "Direct Coombs test"
+        },
+        {
+          "key": "D",
+          "text": "Osmotic fragility"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Spherocytes suggest hereditary spherocytosis",
+          "B": "The anaemia is severe",
+          "D": "It is the classic test for spherocytes"
+        },
+        "whyRight": "A new, fast anaemia with spherocytes is immune until the Coombs test is negative. Old blood counts and the parents' films help next.",
+        "memoryCues": [
+          "Spherocytes? Coombs first."
+        ],
+        "allOptions": {
+          "A": "Immune haemolysis makes the same cells and needs treatment today",
+          "B": "A high reticulocyte count shows that the marrow is working",
+          "C": "It separates immune from inherited spherocytes within the hour",
+          "D": "It is positive with spherocytes of any cause"
+        },
+        "references": [
+          {
+            "source": "BSH: hereditary spherocytosis, 2011 update"
+          },
+          {
+            "source": "First International Consensus on autoimmune haemolytic anaemia (2020)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "blood film"
+      ],
+      "teaches": [
+        "b-hgs-film",
+        "b-hgs-steps"
+      ]
+    },
+    {
+      "id": "q-hgs-normal",
+      "stem": "A 4-year-old boy passes cola urine 2 days after eating fava beans. Hb is 7.8 g/dL with blister cells. G6PD activity is reported normal. What do you tell the parents?",
+      "options": [
+        {
+          "key": "A",
+          "text": "He probably has G6PD deficiency. Avoid the triggers, and repeat the test in 3 months"
+        },
+        {
+          "key": "B",
+          "text": "G6PD deficiency is ruled out, so look for a kidney disease"
+        },
+        {
+          "key": "C",
+          "text": "He has immune haemolysis and needs prednisolone"
+        },
+        {
+          "key": "D",
+          "text": "He needs a bone marrow test"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The report says normal",
+          "C": "Sudden haemolysis can be immune",
+          "D": "The anaemia is quick and severe"
+        },
+        "whyRight": "Reticulocytes carry up to five times the enzyme of old cells. Testing the mother can help meanwhile, since the gene is X-linked.",
+        "memoryCues": [
+          "Test in peace, not in war."
+        ],
+        "allOptions": {
+          "A": "The cells that lacked enzyme have already gone",
+          "B": "The test measures the young cells that survived",
+          "C": "Blister cells and beans point to oxidant damage. A Coombs test settles it",
+          "D": "The marrow is responding, and the film names the cause"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: G6PD deficiency"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "G6PD"
+      ],
+      "teaches": [
+        "b-hgs-normal1",
+        "b-hgs-g6faces"
+      ]
+    },
+    {
+      "id": "q-hgs-vivax",
+      "stem": "A 7-year-old with P. vivax malaria has G6PD activity of 20% of normal. She is on chloroquine. What is right for the liver stage?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Primaquine 0.25 mg/kg a day for 14 days"
+        },
+        {
+          "key": "B",
+          "text": "Tafenoquine once"
+        },
+        {
+          "key": "C",
+          "text": "No treatment ever, and no follow-up"
+        },
+        {
+          "key": "D",
+          "text": "Primaquine 0.75 mg/kg once a week for 8 weeks, with Hb checks under a specialist"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the standard Indian course",
+          "B": "One dose is simple",
+          "C": "Primaquine is risky"
+        },
+        "whyRight": "WHO allows a weekly schedule under close supervision. The parents must stop and return for dark urine, pallor or breathlessness.",
+        "memoryCues": [
+          "Weekly, watched, eight weeks."
+        ],
+        "allOptions": {
+          "A": "Daily doses can cause dangerous haemolysis at this level",
+          "B": "It stays in the body for weeks. It needs activity above 70%",
+          "C": "Relapses cause anaemia as well. There is a safer schedule",
+          "D": "Weekly doses let new cells replace the lost ones"
+        },
+        "references": [
+          {
+            "source": "WHO guidelines for malaria"
+          },
+          {
+            "source": "CPIC guideline for G6PD and medicines (2022)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "malaria",
+        "primaquine"
+      ],
+      "teaches": [
+        "b-hgs-g6drugs",
+        "b-hgs-g6treat"
+      ]
+    },
+    {
+      "id": "q-hgs-crisis",
+      "stem": "A 9-year-old with moderate spherocytosis (usual Hb 9.5 g/dL, reticulocytes 9%) had a fever last week. Today she is white and tired. Hb is 4.6 g/dL, bilirubin lower than usual, reticulocytes 0.2%. What is happening?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A haemolytic crisis"
+        },
+        {
+          "key": "B",
+          "text": "Aplastic crisis from parvovirus B19. Transfuse, and expect recovery in 1 to 2 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Splenic sequestration"
+        },
+        {
+          "key": "D",
+          "text": "Leukaemia"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Hb has halved",
+          "C": "It drops Hb fast in sickle cell disease",
+          "D": "She is pale after an infection"
+        },
+        "whyRight": "Her cells live only weeks, so a week without production is a disaster. A normal child would hardly notice it.",
+        "memoryCues": [
+          "Few reticulocytes: factory shut."
+        ],
+        "allOptions": {
+          "A": "Bilirubin and reticulocytes would be up",
+          "B": "No reticulocytes means the marrow has stopped",
+          "C": "The spleen would be larger and the reticulocytes high",
+          "D": "One line has failed for a known reason. Do a marrow test only if other lines fall or recovery is late"
+        },
+        "references": [
+          {
+            "source": "BSH: hereditary spherocytosis, 2011 update"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "parvovirus"
+      ],
+      "teaches": [
+        "b-hgs-hscare",
+        "b-hgs-hssev"
+      ]
+    },
+    {
+      "id": "q-hgs-spl",
+      "stem": "An 11-year-old is listed for splenectomy for \"spherocytosis\". Hb is 10 g/dL, MCHC 37 g/dL, ferritin 900 micrograms/L with no transfusions. EMA binding is normal. The film shows a few stomatocytes and hardly any spherocytes. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Go ahead, as the MCHC proves spherocytosis"
+        },
+        {
+          "key": "B",
+          "text": "Take out the gallbladder too"
+        },
+        {
+          "key": "C",
+          "text": "Stop, and send a gene panel for hereditary stomatocytosis"
+        },
+        {
+          "key": "D",
+          "text": "Give iron chelation and proceed"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "MCHC is high in spherocytosis",
+          "B": "Stones are common in haemolysis",
+          "D": "Ferritin is high"
+        },
+        "whyRight": "Normal EMA, few spherocytes and unexplained iron point to xerocytosis. BSH and EHA ask you to exclude it before the spleen comes out.",
+        "memoryCues": [
+          "No spherocytes, no splenectomy."
+        ],
+        "allOptions": {
+          "A": "It is high in dried-out cells as well",
+          "B": "The diagnosis itself is in doubt",
+          "C": "Splenectomy there brings a high risk of dangerous clots",
+          "D": "Iron overload without transfusion is the clue, not a side issue"
+        },
+        "references": [
+          {
+            "source": "EHA: splenectomy in hereditary haemolytic anaemias (2017)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "splenectomy"
+      ],
+      "teaches": [
+        "b-hgs-rare",
+        "b-hgs-hsdx"
+      ]
+    },
+    {
+      "id": "q-hgs-aihaq",
+      "stem": "A 3-year-old has Hb 3.4 g/dL, a gallop and a grey colour. The Coombs test is positive for IgG. The blood bank reports that all units are incompatible. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give the least incompatible ABO-matched packed cells slowly now, and start a steroid"
+        },
+        {
+          "key": "B",
+          "text": "Give a steroid and wait for Hb to rise"
+        },
+        {
+          "key": "C",
+          "text": "Give plasma to dilute the antibody"
+        },
+        {
+          "key": "D",
+          "text": "Remove the spleen tonight"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Steroid is the right drug",
+          "C": "Antibody is the problem",
+          "D": "Cells die there"
+        },
+        "whyRight": "The blood bank must rule out antibodies to other donor cells, then release the best unit. Donor cells last no less than her own.",
+        "memoryCues": [
+          "Least incompatible, slowly, now."
+        ],
+        "allOptions": {
+          "A": "Oxygen delivery will not wait for a match",
+          "B": "It takes days, and she is in failure now",
+          "C": "It adds volume to a failing heart, and carries no oxygen",
+          "D": "It is a late choice, and dangerous at this age"
+        },
+        "references": [
+          {
+            "source": "First International Consensus on autoimmune haemolytic anaemia (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "AIHA"
+      ],
+      "teaches": [
+        "b-hgs-aiha",
+        "b-hgs-wait"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hgs-1",
+      "front": "Four blood results that show haemolysis?",
+      "back": "High reticulocytes, high unconjugated bilirubin, high LDH, low haptoglobin.",
+      "sourceBlockId": "b-hgs-proof",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hgs-2",
+      "front": "Bite and blister cells mean?",
+      "back": "Oxidant damage, usually G6PD deficiency.",
+      "sourceBlockId": "b-hgs-film",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hgs-3",
+      "front": "Two causes of spherocytes, and the test that splits them?",
+      "back": "Hereditary spherocytosis and immune haemolysis. Direct Coombs test.",
+      "sourceBlockId": "b-hgs-film",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hgs-4",
+      "front": "When can G6PD be falsely normal?",
+      "back": "During an attack or after a transfusion. Repeat after 3 months.",
+      "sourceBlockId": "b-hgs-normal1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hgs-5",
+      "front": "Five drugs to avoid in G6PD deficiency?",
+      "back": "Dapsone, rasburicase, methylene blue, daily primaquine, tafenoquine.",
+      "sourceBlockId": "b-hgs-g6drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hgs-6",
+      "front": "When to transfuse in a G6PD attack?",
+      "back": "Hb below 7 g/dL or distress. At 7 to 9 if cola urine goes on.",
+      "sourceBlockId": "b-hgs-g6treat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hgs-7",
+      "front": "Why not methylene blue in G6PD deficiency?",
+      "back": "It needs NADPH to work, and it adds haemolysis.",
+      "sourceBlockId": "b-hgs-metb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hgs-8",
+      "front": "Best test for hereditary spherocytosis in doubt?",
+      "back": "EMA binding by flow cytometry.",
+      "sourceBlockId": "b-hgs-hsdx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hgs-9",
+      "front": "Earliest usual age for splenectomy in spherocytosis?",
+      "back": "6 years, for severe disease.",
+      "sourceBlockId": "b-hgs-hssev",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hgs-10",
+      "front": "Sudden pallor with almost no reticulocytes in spherocytosis?",
+      "back": "Aplastic crisis from parvovirus B19.",
+      "sourceBlockId": "b-hgs-hscare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hgs-11",
+      "front": "Three vaccines before splenectomy, and when?",
+      "back": "Pneumococcal, Hib and meningococcal, at least 2 weeks before.",
+      "sourceBlockId": "b-hgs-spleen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hgs-12",
+      "front": "In which membrane disorder is splenectomy harmful?",
+      "back": "Hereditary stomatocytosis (xerocytosis): dangerous clots.",
+      "sourceBlockId": "b-hgs-rare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hgs-13",
+      "front": "First drug for warm immune haemolysis in a child?",
+      "back": "Prednisolone 2 mg/kg a day, at most 60 mg.",
+      "sourceBlockId": "b-hgs-aiha",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hgs-14",
+      "front": "Coombs positive for C3 only in a toddler with red urine after a virus?",
+      "back": "Paroxysmal cold haemoglobinuria. Keep warm.",
+      "sourceBlockId": "b-hgs-aiha",
+      "kind": "manual"
+    }
+  ]
+}

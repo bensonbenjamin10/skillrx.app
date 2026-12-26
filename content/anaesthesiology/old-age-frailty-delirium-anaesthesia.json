@@ -1,0 +1,1350 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "old-age-frailty-delirium-anaesthesia",
+    "title": "The older patient: frailty, doses and delirium",
+    "chapter": 43,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 21
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Geriatric anaesthesia",
+      "Frailty",
+      "Postoperative delirium",
+      "Postoperative cognitive dysfunction",
+      "Clinical Frailty Scale",
+      "Elderly dosing",
+      "Dementia anaesthesia",
+      "Prehabilitation",
+      "4AT",
+      "Goals of care"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ESAIC: postoperative delirium (2024)",
+      "American Geriatrics Society: postoperative delirium (2015)",
+      "AGS Beers Criteria (2023)",
+      "CPOC and BGS: frailty in surgery (2021)",
+      "Association of Anaesthetists: advance care plans around surgery (2022)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T12:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-ol-delq",
+    "q-ol-doseq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ol-body",
+      "level": 1,
+      "text": "What age does",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-ol-sys",
+      "caption": "What changes with age",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "What changes",
+        "So"
+      ],
+      "rows": [
+        {
+          "id": "r-heart",
+          "cells": [
+            "Heart",
+            "Stiff; fills late by the atrium; weak answer to adrenaline",
+            "Fibrillation and dryness drop pressure"
+          ]
+        },
+        {
+          "id": "r-vessels",
+          "cells": [
+            "Vessels",
+            "Stiff, high systolic",
+            "Pressure swings"
+          ]
+        },
+        {
+          "id": "r-lung",
+          "cells": [
+            "Lung",
+            "Closing volume passes FRC at about 45 lying and 65 upright; PaO₂ falls; weak cough and swallow",
+            "Sit up, pre-oxygenate for longer; reverse the relaxant fully"
+          ]
+        },
+        {
+          "id": "r-kidney",
+          "cells": [
+            "Kidney",
+            [
+              {
+                "text": "Filtration down about 1 mL/min a year; "
+              },
+              {
+                "text": "creatinine looks normal",
+                "bold": true
+              }
+            ],
+            "Calculate clearance"
+          ]
+        },
+        {
+          "id": "r-brain",
+          "cells": [
+            "Brain",
+            "More sensitive",
+            "Lower doses"
+          ]
+        },
+        {
+          "id": "r-muscle-and-water",
+          "cells": [
+            "Muscle and water down, fat up",
+            "Higher first level, longer tail",
+            "Slow and small"
+          ]
+        },
+        {
+          "id": "r-heat-and-skin",
+          "cells": [
+            "Heat and skin",
+            "Weak shivering, thin skin",
+            "Warm early, pad well, gentle tape"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ol-dose",
+      "caption": "How to change the dose",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-mac",
+          "cells": [
+            "MAC",
+            [
+              {
+                "text": "Down "
+              },
+              {
+                "text": "6% for each decade",
+                "bold": true
+              },
+              {
+                "text": " over 40"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-propofol",
+          "cells": [
+            "Propofol",
+            [
+              {
+                "text": "1 to 1.5 mg/kg or less, slowly",
+                "bold": true
+              },
+              {
+                "text": ": the arm-to-brain time is long"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fentanyl-remifentanil-morphine",
+          "cells": [
+            "Fentanyl, remifentanil, morphine",
+            "Half"
+          ]
+        },
+        {
+          "id": "r-etomidate-ketamine",
+          "cells": [
+            "Etomidate, ketamine",
+            "Kinder to pressure, but halve them in the frail"
+          ]
+        },
+        {
+          "id": "r-midazolam",
+          "cells": [
+            "Midazolam",
+            "Avoid; if you must, 0.5 to 1 mg"
+          ]
+        },
+        {
+          "id": "r-rocuronium-vecuronium",
+          "cells": [
+            "Rocuronium, vecuronium",
+            "Same dose, lasts longer: measure. Sugammadex also works more slowly"
+          ]
+        },
+        {
+          "id": "r-spinal",
+          "cells": [
+            "Spinal",
+            "Goes higher, lasts longer: less"
+          ]
+        },
+        {
+          "id": "r-local-anaesthetic",
+          "cells": [
+            "Local anaesthetic",
+            "At most the usual limit, often less"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ol-doseq",
+      "questionId": "q-ol-doseq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-ol-pain",
+      "content": [
+        {
+          "text": "Pain.",
+          "bold": true
+        },
+        {
+          "text": " Untreated pain and too much opioid both confuse him. Paracetamol by the clock (15 mg/kg if under 50 kg), a block where one fits, morphine at half dose with longer gaps. NSAID: only for a few days with good kidneys and no ACE inhibitor with a diuretic. No routine gabapentin or pregabalin: sleepy and dizzy, they fall."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ol-press",
+      "content": [
+        {
+          "text": "Pressure.",
+          "bold": true
+        },
+        {
+          "text": " An old brain and heart are used to a high pressure. Keep it within about 20% of his usual, mean 65 or more, from the first minute: start a vasopressor with induction and do not wait for the fall. Use a monitor of depth or an "
+        },
+        {
+          "text": "age-adjusted MAC",
+          "bold": true
+        },
+        {
+          "text": ": the setting for a man of 40 is about a quarter too much at 80."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ol-crclq",
+      "questionId": "q-ol-crclq"
+    },
+    {
+      "type": "heading",
+      "id": "h-ol-frail",
+      "level": 1,
+      "text": "Frailty counts more than years",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-ol-cfs",
+      "content": [
+        {
+          "text": "Ask from "
+        },
+        {
+          "text": "65 on",
+          "bold": true
+        },
+        {
+          "text": ": \"How were you two weeks before you fell ill?\" "
+        },
+        {
+          "text": "Clinical Frailty Scale",
+          "bold": true
+        },
+        {
+          "text": " (version 2, 2020), from the usual state and not from today's illness. From 5 on expect more deaths, more delirium and more people who do not get back home. It is not meant for the young or for someone with one lifelong disability."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ol-cfsb",
+      "caption": "The scale in short",
+      "rowHeaders": true,
+      "columns": [
+        "Score",
+        "Means"
+      ],
+      "rows": [
+        {
+          "id": "r-1-to-3",
+          "cells": [
+            "1 to 3",
+            "Very fit, fit, managing well"
+          ]
+        },
+        {
+          "id": "r-4",
+          "cells": [
+            "4",
+            "Very mild frailty: slowed by symptoms, needs no daily help"
+          ]
+        },
+        {
+          "id": "r-5",
+          "cells": [
+            [
+              {
+                "text": "5",
+                "bold": true
+              }
+            ],
+            "Mild: needs help with money, transport, heavy housework"
+          ]
+        },
+        {
+          "id": "r-6",
+          "cells": [
+            "6",
+            "Moderate: help with all outside activity, the house, bathing"
+          ]
+        },
+        {
+          "id": "r-7",
+          "cells": [
+            "7",
+            "Severe: others do all personal care, but he is stable"
+          ]
+        },
+        {
+          "id": "r-8-and-9",
+          "cells": [
+            "8 and 9",
+            "Very severe, near the end of life; 9: expected to live under 6 months"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ol-before",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-what-matters-to",
+          "text": [
+            {
+              "text": "What matters to him?",
+              "bold": true
+            },
+            {
+              "text": " Longer life, walking, staying at home. Would he accept a ventilator?"
+            }
+          ]
+        },
+        {
+          "id": "i-memory-test-mini",
+          "text": "Memory test (Mini-Cog), mood, hearing, sight"
+        },
+        {
+          "id": "i-pills-stop-what",
+          "text": "Pills: stop what harms (sleeping pills, strong anticholinergics)"
+        },
+        {
+          "id": "i-walk-protein-iron",
+          "text": "Walk, protein, iron: two to six weeks of training"
+        },
+        {
+          "id": "i-who-will-be",
+          "text": "Who will be at home afterwards?"
+        },
+        {
+          "id": "i-predicted-death-of",
+          "text": "Predicted death of 5% or more: consultant in theatre, critical care bed"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ol-frailq",
+      "questionId": "q-ol-frailq"
+    },
+    {
+      "type": "table",
+      "id": "b-ol-beers",
+      "caption": "Drugs to leave out from 65 on",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Why",
+        "Instead"
+      ],
+      "rows": [
+        {
+          "id": "r-promethazine-chlorphenamine-hyoscine",
+          "cells": [
+            "Promethazine, chlorphenamine, hyoscine",
+            "Block acetylcholine: confusion, no urine",
+            "Ondansetron for vomiting"
+          ]
+        },
+        {
+          "id": "r-diazepam-midazolam-zolpidem",
+          "cells": [
+            "Diazepam, midazolam, zolpidem",
+            "Delirium, falls",
+            "Talk, a calm room"
+          ]
+        },
+        {
+          "id": "r-pethidine",
+          "cells": [
+            "Pethidine",
+            "Its product excites the brain and stays",
+            "Fentanyl, small morphine doses"
+          ]
+        },
+        {
+          "id": "r-metoclopramide",
+          "cells": [
+            "Metoclopramide",
+            "Stiffness, worse in Parkinson disease",
+            "Ondansetron"
+          ]
+        },
+        {
+          "id": "r-glibenclamide",
+          "cells": [
+            "Glibenclamide",
+            "Long low sugar",
+            "Insulin by need while in hospital"
+          ]
+        },
+        {
+          "id": "r-nsaid-with-a",
+          "cells": [
+            "NSAID with a blood thinner or weak kidneys",
+            "Bleeding, kidney injury",
+            "Paracetamol, a block"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ol-emer",
+      "content": [
+        {
+          "text": "When it cannot wait",
+          "bold": true
+        },
+        {
+          "text": " (perforation, blocked bowel, broken hip): the same care, faster. Score frailty at the bedside, give the antibiotic and the block now, correct fluid by small steps of 250 mL, call the old-age physician the same day. Ask early: what would he not want? If surgery only prolongs dying, good palliative care "
+        },
+        {
+          "text": "is",
+          "bold": true
+        },
+        {
+          "text": " the plan, and the anaesthetist belongs in that talk."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ol-after",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-out-of-bed",
+          "text": "Out of bed, own clothes, own glasses, teeth and hearing aids in"
+        },
+        {
+          "id": "i-eats-and-drinks",
+          "text": "Eats and drinks; bowels looked after; catheter and drips out"
+        },
+        {
+          "id": "i-paracetamol-by-the",
+          "text": "Paracetamol by the clock; opioid only before moving"
+        },
+        {
+          "id": "i-pressure-areas-swallow",
+          "text": "Pressure areas, swallow and cough checked; sits up for meals"
+        },
+        {
+          "id": "i-delirium-test-each",
+          "text": "Delirium test each day to day 3"
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ol-del",
+      "level": 1,
+      "text": "Delirium",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-ol-del1",
+      "content": [
+        {
+          "text": "Delirium",
+          "bold": true
+        },
+        {
+          "text": ": sudden, comes and goes, cannot keep attention. Test everyone at risk from the recovery room to "
+        },
+        {
+          "text": "day 3",
+          "bold": true
+        },
+        {
+          "text": ", once a day or more. "
+        },
+        {
+          "text": "4AT",
+          "bold": true
+        },
+        {
+          "text": ": alertness, four orientation questions, months backwards, sudden change; "
+        },
+        {
+          "text": "4 or more",
+          "bold": true
+        },
+        {
+          "text": " means probable delirium. It strikes 15 to 25% after big surgery and up to half after a hip fracture. "
+        },
+        {
+          "text": "The quiet form is commoner and missed.",
+          "bold": true
+        },
+        {
+          "text": " Those who get it die more often and lose memory faster."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ol-three",
+      "caption": "Delirium, dementia or depression?",
+      "rowHeaders": true,
+      "columns": [
+        "Ask",
+        "Delirium",
+        "Dementia",
+        "Depression"
+      ],
+      "rows": [
+        {
+          "id": "r-start",
+          "cells": [
+            "Start",
+            "Hours to days",
+            "Months to years",
+            "Weeks"
+          ]
+        },
+        {
+          "id": "r-course",
+          "cells": [
+            "Course",
+            "Up and down, worse at night",
+            "Slow and steady",
+            "Worse in the morning"
+          ]
+        },
+        {
+          "id": "r-attention",
+          "cells": [
+            "Attention",
+            [
+              {
+                "text": "Lost",
+                "bold": true
+              }
+            ],
+            "Kept until late",
+            "Kept, but no effort"
+          ]
+        },
+        {
+          "id": "r-awake",
+          "cells": [
+            "Awake?",
+            "Too sleepy or too restless",
+            "Normal",
+            "Normal"
+          ]
+        },
+        {
+          "id": "r-do",
+          "cells": [
+            "Do",
+            "Look for causes now",
+            "Memory clinic later",
+            "Ask about mood and self-harm"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ol-risk",
+      "content": [
+        {
+          "text": "Who will get it?",
+          "bold": true
+        },
+        {
+          "text": " ESAIC (2024) asks you to look for older age, ASA above 2, several diseases (Charlson index 2 or more) and a Mini Mental State score under 25. Add poor sight or hearing, alcohol, a broken hip, an emergency. Tell the ward and the family "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " surgery, and write the plan down."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ol-prev",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-glasses-hearing-aids",
+          "text": "Glasses, hearing aids, a clock, daylight, family at the bed"
+        },
+        {
+          "id": "i-sleep-at-night",
+          "text": "Sleep at night, up by day, out goes the catheter"
+        },
+        {
+          "id": "i-pain-treated-paracetamol",
+          "text": [
+            {
+              "text": "Pain treated",
+              "bold": true
+            },
+            {
+              "text": ": paracetamol regularly, blocks, few opioids"
+            }
+          ]
+        },
+        {
+          "id": "i-no-benzodiazepine-pethidine",
+          "text": "No benzodiazepine, pethidine, promethazine, atropine-like drugs"
+        },
+        {
+          "id": "i-avoid-very-deep",
+          "text": "Avoid very deep anaesthesia, low pressure and low sodium. ESAIC suggests an EEG monitor to keep out of burst suppression; trials disagree"
+        },
+        {
+          "id": "i-dexmedetomidine-fewer-cases",
+          "text": "Dexmedetomidine: fewer cases in some trials; slow pulse and low pressure are the price"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ol-look",
+      "caption": "Look for the cause",
+      "rowHeaders": true,
+      "columns": [
+        "Letter",
+        "Cause"
+      ],
+      "rows": [
+        {
+          "id": "r-p",
+          "cells": [
+            "P",
+            "Pain"
+          ]
+        },
+        {
+          "id": "r-in",
+          "cells": [
+            "IN",
+            "Infection"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "C",
+            "Constipation; urine held back"
+          ]
+        },
+        {
+          "id": "r-h",
+          "cells": [
+            "H",
+            "Dry; low oxygen, sugar or sodium"
+          ]
+        },
+        {
+          "id": "r-m",
+          "cells": [
+            "M",
+            "Medicines; alcohol stopped"
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            "E",
+            "Strange place, no sleep"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ol-hal",
+      "content": [
+        {
+          "text": "Only if he puts himself or others in danger and calm words have failed: "
+        },
+        {
+          "text": "haloperidol 0.25 to 0.5 mg",
+          "bold": true
+        },
+        {
+          "text": ", wait 30 minutes or more, repeat once if needed, for the shortest time. "
+        },
+        {
+          "text": "Not in Parkinson disease, Lewy body dementia or long QT",
+          "bold": true
+        },
+        {
+          "text": ". Alcohol withdrawal is the exception that needs a benzodiazepine."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ol-delq",
+      "questionId": "q-ol-delq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-ol-pocd",
+      "content": [
+        {
+          "text": "Memory trouble that lasts for weeks or months is another matter: 26% at one week and 10% at 3 months over the age of 60 (ISPOCD study). New names (2018): "
+        },
+        {
+          "text": "delayed recovery",
+          "bold": true
+        },
+        {
+          "text": " up to 30 days, "
+        },
+        {
+          "text": "postoperative neurocognitive disorder",
+          "bold": true
+        },
+        {
+          "text": " from then to 12 months. The old name is POCD. General or spinal makes "
+        },
+        {
+          "text": "no difference",
+          "bold": true
+        },
+        {
+          "text": " in trials. It is linked to age, schooling, earlier memory loss and infection."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ol-lewyq",
+      "questionId": "q-ol-lewyq"
+    },
+    {
+      "type": "text",
+      "id": "b-ol-trials",
+      "content": [
+        {
+          "text": "Spinal or general for the broken hip?",
+          "bold": true
+        },
+        {
+          "text": " In REGAIN (2021, 1,600 patients) delirium came in about 20% of both groups, and walking and deaths at 60 days were alike. RAGA found the same. What a spinal needs to keep its promise is little or no sedation. So choose by the patient, and spend your care on pressure, pain and speed."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ol-dnr",
+      "title": "\"Do not resuscitate\" in theatre",
+      "content": [
+        {
+          "text": "The order is neither dropped nor blindly kept. "
+        },
+        {
+          "text": "Talk before",
+          "bold": true
+        },
+        {
+          "text": ": what may be done (tube, drugs, shocks), what not, and when the usual order comes back. Write it, and tell the whole team."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ol-alg",
+      "title": "An old patient for surgery",
+      "nodes": [
+        {
+          "id": "n-a",
+          "text": "Frailty 5 or more, or memory trouble?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Usual path, lower doses"
+            },
+            {
+              "label": "Yes",
+              "to": "n-b"
+            }
+          ]
+        },
+        {
+          "id": "n-b",
+          "text": "Can it wait?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Old-age physician, pills, training, talk about goals"
+            },
+            {
+              "label": "No",
+              "outcome": "Operate early, senior hands, delirium bundle, talk about goals today"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ol-dnrq",
+      "questionId": "q-ol-dnrq"
+    },
+    {
+      "type": "india",
+      "id": "b-ol-india",
+      "content": [
+        {
+          "text": "India had about "
+        },
+        {
+          "text": "149 million people over 60 in 2022",
+          "bold": true
+        },
+        {
+          "text": " and will have about 347 million by 2050. Most live with family: a daughter or son who may stay at the bed day and night is the best delirium prevention there is, and costs nothing. Ask about home remedies and sleeping pills bought without a prescription."
+        }
+      ],
+      "sources": [
+        "India Ageing Report, UNFPA and IIPS (2023)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-ol-sum",
+      "points": [
+        {
+          "id": "p-frailty-tells-you",
+          "text": "Frailty tells you more than age: score it from 65 on, 5 or more is frail."
+        },
+        {
+          "id": "p-mac-falls-6",
+          "text": "MAC falls 6% a decade; propofol small and slow."
+        },
+        {
+          "id": "p-normal-creatinine-does",
+          "text": "Normal creatinine does not mean normal kidneys."
+        },
+        {
+          "id": "p-delirium-sudden-attention",
+          "text": "Delirium: sudden, attention gone, often quiet."
+        },
+        {
+          "id": "p-prevent-it-senses",
+          "text": "Prevent it: senses, sleep, walking, pain, no benzodiazepine."
+        },
+        {
+          "id": "p-spinal-or-general",
+          "text": "Spinal or general makes no difference to the mind."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ol-doseq",
+      "stem": "A man of 88 (52 kg) gets propofol 60 mg. After 30 seconds he is still talking, so 60 mg more goes in. Two minutes later the pressure is 58/30. What was the mistake?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Propofol should never be used at this age"
+        },
+        {
+          "key": "B",
+          "text": "The second dose came before the first had reached the brain"
+        },
+        {
+          "key": "C",
+          "text": "No opioid was given"
+        },
+        {
+          "key": "D",
+          "text": "He should have had 2 L of fluid"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It lowers pressure.",
+          "C": "It would have lowered the need.",
+          "D": "He may be dry."
+        },
+        "whyRight": "Give 10 to 20 mg at a time, and wait a full minute or more. Vasopressor in the hand.",
+        "memoryCues": [
+          "Old heart: slow arm, slow brain, slow hand."
+        ],
+        "allOptions": {
+          "A": "A small slow dose is fine.",
+          "B": "Correct: circulation is slow, so both arrive together.",
+          "C": "It would have made the pressure worse.",
+          "D": "A stiff heart does not take it."
+        },
+        "references": [
+          {
+            "source": "Propofol product information"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "elderly"
+      ],
+      "teaches": [
+        "b-ol-sys"
+      ]
+    },
+    {
+      "id": "q-ol-crclq",
+      "stem": "A woman of 84 weighs 45 kg. Her creatinine is 1.0 mg/dL, \"normal\" on the form. The plan is morphine, an NSAID and full-dose enoxaparin. What do you say about her kidneys?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They are normal"
+        },
+        {
+          "key": "B",
+          "text": "They cannot be judged without a 24-hour urine"
+        },
+        {
+          "key": "C",
+          "text": "Her clearance is about 30 mL/min: no NSAID, small spaced opioid doses, check the enoxaparin dose"
+        },
+        {
+          "key": "D",
+          "text": "Give fluid until creatinine falls to 0.6"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The value is inside the printed range.",
+          "B": "It is exact.",
+          "D": "She may be dry."
+        },
+        "whyRight": "Morphine's product builds up in a weak kidney: fentanyl is safer.",
+        "memoryCues": [
+          "Old and thin: calculate, do not glance."
+        ],
+        "allOptions": {
+          "A": "She has little muscle to make creatinine.",
+          "B": "A formula is enough to dose safely.",
+          "C": "Correct: (140 − 84) × 45 ÷ 72 × 0.85 = 30.",
+          "D": "The number reflects age, and fluid can flood a stiff heart."
+        },
+        "references": [
+          {
+            "source": "AGS Beers Criteria (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "kidney"
+      ],
+      "teaches": [
+        "b-ol-sys"
+      ]
+    },
+    {
+      "id": "q-ol-frailq",
+      "stem": "A woman of 79 is listed for a planned hernia repair. Two weeks ago, when well, she needed her son for shopping, money and heavy housework, but washed and dressed alone. She was told: \"Heart and blood tests fine, go ahead.\" What is missing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Her frailty score is 5: talk about her goals, review her pills, test memory, train and feed her, plan for delirium and home"
+        },
+        {
+          "key": "B",
+          "text": "An echo, because of her age"
+        },
+        {
+          "key": "C",
+          "text": "Nothing: she is independent"
+        },
+        {
+          "key": "D",
+          "text": "Refuse surgery"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Old hearts are stiff.",
+          "C": "She washes and dresses alone.",
+          "D": "Frail people do badly."
+        },
+        "whyRight": "A planned operation gives you weeks to use. An emergency gives you hours: the same list, shorter.",
+        "memoryCues": [
+          "Shopping and money gone: 5."
+        ],
+        "allOptions": {
+          "A": "Correct: normal tests do not show this risk.",
+          "B": "Without symptoms or a murmur it adds nothing.",
+          "C": "Help with money and shopping already means mild frailty.",
+          "D": "The score starts a plan; it does not close the door."
+        },
+        "references": [
+          {
+            "source": "CPOC and BGS: frailty in surgery (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "frailty"
+      ],
+      "teaches": [
+        "b-ol-cfs",
+        "b-ol-cfsb"
+      ]
+    },
+    {
+      "id": "q-ol-delq",
+      "stem": "Two days after a colon operation a woman of 81 is sleepy, does not follow the talk, picks at the sheet. Yesterday she was clear. Saturation 95%, sodium 134. She got pethidine for pain and has passed little urine. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lorazepam for the night"
+        },
+        {
+          "key": "B",
+          "text": "Test with 4AT, scan the bladder, stop pethidine, treat pain another way, look for infection, call her daughter"
+        },
+        {
+          "key": "C",
+          "text": "Leave her: she is tired after surgery"
+        },
+        {
+          "key": "D",
+          "text": "Haloperidol every 8 hours"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She is restless with her hands.",
+          "C": "Sleepiness is usual on the first day.",
+          "D": "It is a known drug for delirium."
+        },
+        "whyRight": "Tell the family that it usually passes, and that her presence helps more than a pill.",
+        "memoryCues": [
+          "New, up and down, no attention: delirium."
+        ],
+        "allOptions": {
+          "A": "It makes it worse and longer.",
+          "B": "Correct: it is delirium, and several causes can be mended.",
+          "C": "A sudden change in attention is not tiredness.",
+          "D": "It does not shorten it; keep it for danger to herself, in the smallest dose."
+        },
+        "references": [
+          {
+            "source": "ESAIC: postoperative delirium (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "delirium"
+      ],
+      "teaches": [
+        "b-ol-prev",
+        "b-ol-look",
+        "b-ol-del1"
+      ]
+    },
+    {
+      "id": "q-ol-lewyq",
+      "stem": "A man of 77 with Parkinson disease pulls at his drip the night after a hip repair. He sees children in the room. He missed three doses of levodopa. The nurse has haloperidol drawn up. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give half the dose"
+        },
+        {
+          "key": "B",
+          "text": "Give midazolam 5 mg"
+        },
+        {
+          "key": "C",
+          "text": "Tie his hands"
+        },
+        {
+          "key": "D",
+          "text": "Give his levodopa now, by tube if he cannot swallow, treat pain and a full bladder, bring his family; quetiapine in a small dose if he is still in danger"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A small dose is safer.",
+          "B": "It calms within minutes.",
+          "C": "It saves the drip."
+        },
+        "whyRight": "Write \"no haloperidol, no metoclopramide\" on the chart.",
+        "memoryCues": [
+          "Parkinson: dopamine in, blockers out."
+        ],
+        "allOptions": {
+          "A": "Even a little can lock him stiff and stop him swallowing.",
+          "B": "It deepens delirium and stops breathing at this dose.",
+          "C": "It feeds fear and injury.",
+          "D": "Correct: the missed drug is a cause, and haloperidol blocks what is left of his dopamine."
+        },
+        "references": [
+          {
+            "source": "ESAIC: postoperative delirium (2024)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "delirium"
+      ],
+      "teaches": [
+        "b-ol-hal"
+      ]
+    },
+    {
+      "id": "q-ol-dnrq",
+      "stem": "A man of 90 with spread cancer and a \"do not resuscitate\" order needs a stent for a blocked bowel, to be able to eat again. The surgeon says the order is off in theatre, always. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The surgeon is right"
+        },
+        {
+          "key": "B",
+          "text": "Talk with him before: a tube, vasopressors and one or two shocks for a quick, reversible cause may fit his aims; long CPR may not. Write it with the time it ends"
+        },
+        {
+          "key": "C",
+          "text": "Keep the order to the letter: no tube, no vasopressor"
+        },
+        {
+          "key": "D",
+          "text": "Refuse: he is dying"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "An arrest in theatre is often reversible.",
+          "C": "It respects him.",
+          "D": "The risk is high."
+        },
+        "whyRight": "If he cannot decide, ask what he would have wanted, with his family.",
+        "memoryCues": [
+          "Neither off nor blind: agreed."
+        ],
+        "allOptions": {
+          "A": "That is a reason to discuss it, not to cancel his wish.",
+          "B": "Correct: the plan follows his goals.",
+          "C": "These are part of an anaesthetic, and he may well want them.",
+          "D": "Eating again is a good reason for a short procedure."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: advance care plans around surgery (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ethics"
+      ],
+      "teaches": [
+        "b-ol-dnr",
+        "b-ol-before"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-fall-in-mac",
+      "front": "Fall in MAC for each decade?",
+      "back": "6% after 40.",
+      "sourceBlockId": "b-ol-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-wait-before",
+      "front": "Why wait before a second propofol dose in the old?",
+      "back": "Slow circulation: the first has not arrived.",
+      "sourceBlockId": "b-ol-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-can-creatinine",
+      "front": "Why can creatinine mislead in the old?",
+      "back": "Less muscle makes less of it.",
+      "sourceBlockId": "b-ol-sys",
+      "kind": "manual"
+    },
+    {
+      "id": "c-frailty-score-that",
+      "front": "Frailty score that means frail?",
+      "back": "5 or more.",
+      "sourceBlockId": "b-ol-cfs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-drug-group-to",
+      "front": "Drug group to avoid most for delirium?",
+      "back": "Benzodiazepines.",
+      "sourceBlockId": "b-ol-prev",
+      "kind": "manual"
+    },
+    {
+      "id": "c-haloperidol-dose-in",
+      "front": "Haloperidol dose in dangerous delirium?",
+      "back": "0.25 to 0.5 mg.",
+      "sourceBlockId": "b-ol-hal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-does-a-spinal",
+      "front": "Does a spinal prevent memory loss?",
+      "back": "No.",
+      "sourceBlockId": "b-ol-pocd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-4at-score-that",
+      "front": "4AT score that suggests delirium?",
+      "back": "4 or more.",
+      "sourceBlockId": "b-ol-del1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-frailty-score-of",
+      "front": "Frailty score of a man who needs help with money and shopping only?",
+      "back": "5.",
+      "sourceBlockId": "b-ol-cfsb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gabapentinoids-for-pain",
+      "front": "Gabapentinoids for pain after surgery in the old?",
+      "back": "Not as a routine: sleepiness, dizziness, falls.",
+      "sourceBlockId": "b-ol-pain",
+      "kind": "manual"
+    },
+    {
+      "id": "c-vomiting-in-an",
+      "front": "Vomiting in an old patient: which drug group to avoid?",
+      "back": "Those that block acetylcholine, such as promethazine and hyoscine; give ondansetron.",
+      "sourceBlockId": "b-ol-beers",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-happens-to",
+      "front": "What happens to a resuscitation order in theatre?",
+      "back": "It is talked over before: neither dropped nor blindly kept.",
+      "sourceBlockId": "b-ol-dnr",
+      "kind": "manual"
+    }
+  ]
+}

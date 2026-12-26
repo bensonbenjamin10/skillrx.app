@@ -6,12 +6,22 @@
   Each was built, then reviewed and source-checked by a different agent.
 - **Second set, 26 Dec 2026 IST:** 30 more notes (newborn, growth and nutrition, chest and heart, infections), written by ten agents and reviewed by ten others.
   With the first 8 that is 38 notes over 157 of the 770 chapters. Unconfirmed facts for these 30 are in each note's `.media.md`, under Reviewer.
-  The other 91 notes wait for Benson's word.
+  Benson chose on 26 Dec 2026 to have the other 91 written too.
 - **Plan:** 129 notes in 10 waves cover all 770 chapters. Plan, brief, dose sheet and tools are in the project's shared files,
   `content/chapter-maps/paediatrics-run/` (`PLAN.md`, `BRIEF.md`, `DOSES.md`, `build.py`).
 - **Before the notes can be loaded:** the Paediatrics specialty (R1-299, PR 291) must be merged and deployed. Then the book is
   created with `pagesVerified: false`, and Benson presses the contents import on SkillRx's own card.
 - **Nothing is loaded or live.** Benson reads the notes and publishes.
+
+<!-- run-state -->
+## Where the run stands (updated with each save)
+
+- Reviewed: 101 of 129.
+- Written, review still to do (10): genetics-basics-dysmorphology, neuro-cp-motor-delay, cns-malform-hydrocephalus-ntd, raisedicp-headache-stroke, neurocut-movement-demyel, floppy-dmd-sma-gbs, eye-child, eye-rop-orbit-injury, ear-hearing, skin-newborn-birthmarks.
+- Still to write (18): skin-common, skin-appendages, ortho-hip-foot-spine, ortho-fracture-sport, dysplasia-oi-marfan, rehab-disability, poison-child, envenom-bites, trauma-burn-drown-cold, sedation-pain-anaesthesia, emergency-systems, bruesids, lung-rest, adol-health-contraception-sti, gynae-child, community-screening-health, palliative-integrative, environment-disaster-lab.
+- To carry on: read `WRITER.md`, `REVIEWER.md`, `BRIEF.md`, `DOSES.md` and `PLAN.md` in the shared folder `content/chapter-maps/paediatrics-run/`. Give a writer
+  agent three notes, then a different agent the review. Save to the branch after each group; open a pull request when a batch is reviewed.
+<!-- /run-state -->
 
 ## Facts still not confirmed against a source (doses first)
 

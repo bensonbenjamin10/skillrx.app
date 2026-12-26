@@ -1,0 +1,1700 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "t1dm-dka",
+    "title": "Type 1 diabetes and ketoacidosis in children",
+    "chapter": 629,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 29
+      },
+      {
+        "segment": "practice",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 29
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "T1DM",
+      "Juvenile diabetes",
+      "DKA",
+      "Diabetic ketoacidosis in children",
+      "Cerebral oedema in DKA",
+      "Hypoglycaemia on insulin",
+      "Sick day rules",
+      "Basal bolus insulin",
+      "Neonatal diabetes",
+      "MODY",
+      "HHS",
+      "Type 2 diabetes in teenagers"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "MoHFW RBSK: guidance document on diabetes mellitus in children (2026)",
+      "ICMR guidelines for management of type 1 diabetes (2022)",
+      "ICMR Standard Treatment Workflows: type 1 diabetes, diabetic ketoacidosis (2022)",
+      "IAP Standard Treatment Guidelines 2022: diabetes mellitus",
+      "ISPAD guidelines 2022: diabetic ketoacidosis",
+      "ISPAD guidelines 2024: glycaemic targets",
+      "ISPAD guidelines 2026: diabetic ketoacidosis and hyperosmolar state (abstract read)",
+      "Canadian Paediatric Society: paediatric diabetic ketoacidosis"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-dka-brainq",
+    "q-dka-sickq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-dka-see",
+      "level": 1,
+      "text": "Do not send this child home",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-dka-what",
+      "content": [
+        {
+          "text": "In type 1 diabetes the immune system has destroyed most of the insulin cells before the first symptom. Glucose spills into the urine and takes water with it. Without insulin the body burns fat, and "
+        },
+        {
+          "text": "ketones",
+          "bold": true
+        },
+        {
+          "text": " build up. A child can go from \"drinking a lot\" to coma in "
+        },
+        {
+          "text": "days",
+          "bold": true
+        },
+        {
+          "text": ", faster under 5 years. So a child with symptoms is seen, tested and treated "
+        },
+        {
+          "text": "the same day",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dka-four",
+      "content": [
+        {
+          "text": "Ask about the "
+        },
+        {
+          "text": "four Ts: Toilet, Thirst, Tired, Thinner",
+          "bold": true
+        },
+        {
+          "text": ". A dry child who wets the bed again, ants on the urine, nappies that are always full, a nappy or vulval thrush that does not heal: check a finger-prick glucose. It takes one minute and costs a few rupees."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dka-dx",
+      "caption": "Diabetes: any one, with symptoms (laboratory plasma, not the glucometer, to confirm)",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Diabetes",
+        "Prediabetes"
+      ],
+      "rows": [
+        {
+          "id": "r-fast",
+          "cells": [
+            "Fasting glucose",
+            "126 mg/dL or more",
+            "100 to 125"
+          ]
+        },
+        {
+          "id": "r-rand",
+          "cells": [
+            "Random glucose with symptoms",
+            [
+              {
+                "text": "200 mg/dL or more",
+                "bold": true
+              }
+            ],
+            "Not used"
+          ]
+        },
+        {
+          "id": "r-two",
+          "cells": [
+            "2 hours after glucose 1.75 g/kg (at most 75 g)",
+            "200 mg/dL or more",
+            "140 to 199"
+          ]
+        },
+        {
+          "id": "r-a1c",
+          "cells": [
+            "HbA1c",
+            "6.5% or more. Unreliable in thalassaemia, sickle cell disease and iron deficiency",
+            "5.7 to 6.4%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dka-missed",
+      "title": "Where people go wrong: the child with ketoacidosis",
+      "content": [
+        {
+          "text": "It is called gastroenteritis (vomiting), pneumonia (fast breathing), appendicitis (belly pain), urine infection (passing urine often) or meningitis (drowsy). The clue is in the pairing: "
+        },
+        {
+          "text": "a dry child who still passes plenty of urine",
+          "bold": true
+        },
+        {
+          "text": ", or "
+        },
+        {
+          "text": "deep, fast breathing with a clear chest",
+          "bold": true
+        },
+        {
+          "text": ". Do a glucose on every sick child you put a drip into."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dka-types",
+      "caption": "Is it type 1?",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Clue",
+        "Why it matters"
+      ],
+      "rows": [
+        {
+          "id": "r-one",
+          "cells": [
+            [
+              {
+                "text": "Type 1",
+                "bold": true
+              },
+              {
+                "text": ", by far the commonest"
+              }
+            ],
+            "Thin, short story, ketones. GAD, IA-2 or ZnT8 antibodies",
+            "Insulin for life. If unsure, treat as this"
+          ]
+        },
+        {
+          "id": "r-two",
+          "cells": [
+            [
+              {
+                "text": "Type 2",
+                "bold": true
+              }
+            ],
+            "Over 10 years or in puberty, obese, dark velvety neck, parent affected",
+            "Metformin up to 2 g a day. Add basal insulin 0.25 to 0.5 units/kg if HbA1c is 8.5% or more. Ketones: insulin first"
+          ]
+        },
+        {
+          "id": "r-neo",
+          "cells": [
+            [
+              {
+                "text": "Neonatal",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Starts "
+              },
+              {
+                "text": "before 6 months",
+                "bold": true
+              }
+            ],
+            "Gene test. Many with KCNJ11 or ABCC8 can change from insulin to a sulfonylurea tablet"
+          ]
+        },
+        {
+          "id": "r-mody",
+          "cells": [
+            "MODY",
+            "Mild, no antibodies, two or three generations affected",
+            "HNF1A responds to a small sulfonylurea dose. GCK needs no drugs"
+          ]
+        },
+        {
+          "id": "r-oth",
+          "cells": [
+            "Others",
+            "Steroids, cystic fibrosis, thalassaemia with iron, stones in the pancreas (fibrocalculous)",
+            "Treat the cause too"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dka-stages",
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ],
+      "content": [
+        {
+          "text": "Type 1 has three stages.",
+          "bold": true
+        },
+        {
+          "text": " Stage 1: two or more islet antibodies, normal glucose. Stage 2: antibodies with "
+        },
+        {
+          "text": "raised but not diabetic glucose",
+          "bold": true
+        },
+        {
+          "text": ", no symptoms. Stage 3: diabetes. Most children reach us at stage 3, often in ketoacidosis. In trials teplizumab, an antibody against T cells, given at stage 2 put off stage 3 by about 2 years. It is not routine in India. For a brother or sister, teach the four Ts and test glucose at the first symptom."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dka-fourq",
+      "questionId": "q-dka-fourq"
+    },
+    {
+      "type": "heading",
+      "id": "h-dka-dka",
+      "level": 1,
+      "text": "Ketoacidosis: slow fluid, steady insulin, watch the brain",
+      "minutes": 11
+    },
+    {
+      "type": "table",
+      "id": "b-dka-crit",
+      "caption": "DKA needs all three",
+      "rowHeaders": true,
+      "columns": [
+        "Letter",
+        "Cut-off"
+      ],
+      "rows": [
+        {
+          "id": "r-d",
+          "cells": [
+            "Diabetes",
+            "Glucose above 200 mg/dL"
+          ]
+        },
+        {
+          "id": "r-k",
+          "cells": [
+            "Ketones",
+            "Blood 3 mmol/L or more, or urine 2+ or more"
+          ]
+        },
+        {
+          "id": "r-a",
+          "cells": [
+            "Acid",
+            [
+              {
+                "text": "Venous pH under 7.3 "
+              },
+              {
+                "text": "or",
+                "bold": true
+              },
+              {
+                "text": " bicarbonate under 18 mmol/L"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dka-sev",
+      "caption": "How severe? India and ISPAD draw the lines differently",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "MoHFW 2026 and ICMR",
+        "ISPAD 2022"
+      ],
+      "rows": [
+        {
+          "id": "r-mild",
+          "cells": [
+            "Mild",
+            "pH 7.25 to 7.3, bicarbonate 15 to 18",
+            "pH under 7.3, or bicarbonate under 18"
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            "Moderate",
+            "pH 7.0 to 7.25, bicarbonate 10 to 15",
+            "pH under 7.2, or bicarbonate under 10"
+          ]
+        },
+        {
+          "id": "r-sev",
+          "cells": [
+            [
+              {
+                "text": "Severe: intensive care",
+                "bold": true
+              }
+            ],
+            "pH under 7.0, bicarbonate under 10",
+            "pH under 7.1, or bicarbonate under 5"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-dka-steps",
+      "title": "DKA: the first hours",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Weigh. Glucose, ketones, gas, sodium, potassium, urea, ECG. Is the child in shock (weak pulse, low BP)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Oxygen. Normal saline 10 to 20 mL/kg fast (at most 1 L), then feel pulse, liver and chest. Repeat if still in shock, up to 40 mL/kg, and call intensive care. Look for sepsis. Pulse good: go on as for no shock, with maintenance plus deficit over 48 hours, potassium and insulin"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Normal saline 10 mL/kg over 1 hour. Then maintenance plus deficit, spread evenly over 48 hours. Potassium result?",
+          "branches": [
+            {
+              "label": "Under 3.5",
+              "outcome": "Give potassium and hold insulin until it is 3.5 or more"
+            },
+            {
+              "label": "3.5 to 5",
+              "to": "n-n3"
+            },
+            {
+              "label": "Above 5, or no urine",
+              "outcome": "Start insulin at 1 hour. Add potassium when it falls to 5 and urine flows"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "One hour after fluid began: potassium chloride 40 mmol/L in the fluid, and insulin 0.1 unit/kg/hour. No bolus. Glucose under 250 mg/dL?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Add 5% dextrose (10% under 150). Keep the insulin running"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Headache, drowsy, slow pulse or rising BP?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat as cerebral oedema now. No scan first"
+            },
+            {
+              "label": "No",
+              "outcome": "Glucose and nerve signs hourly, gas and potassium every 2 to 4 hours, until pH is 7.3 or more and bicarbonate 18 or more"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dka-fluid",
+      "caption": "Fluid after the first hour, mL an hour (MoHFW 2026: maintenance plus deficit over 48 hours)",
+      "rowHeaders": true,
+      "columns": [
+        "Weight",
+        "No or mild dehydration",
+        "Moderate",
+        "Severe"
+      ],
+      "rows": [
+        {
+          "id": "r-w5",
+          "cells": [
+            "5 kg",
+            "24",
+            "27",
+            "31"
+          ]
+        },
+        {
+          "id": "r-w10",
+          "cells": [
+            "10 kg",
+            "48",
+            "54",
+            "62"
+          ]
+        },
+        {
+          "id": "r-w20",
+          "cells": [
+            "20 kg",
+            "75",
+            "87",
+            "104"
+          ]
+        },
+        {
+          "id": "r-w30",
+          "cells": [
+            "30 kg",
+            "89",
+            "108",
+            "133"
+          ]
+        },
+        {
+          "id": "r-w40",
+          "cells": [
+            "40 kg",
+            "104",
+            "129",
+            "162"
+          ]
+        },
+        {
+          "id": "r-w50",
+          "cells": [
+            "50 kg",
+            "119",
+            "150",
+            "191"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dka-insulin",
+      "content": [
+        {
+          "text": "Insulin.",
+          "bold": true
+        },
+        {
+          "text": " Put 50 units of regular insulin in 50 mL of saline, so 1 mL is 1 unit. Flush the line, since insulin sticks to plastic. Run "
+        },
+        {
+          "text": "0.1 unit/kg/hour",
+          "bold": true
+        },
+        {
+          "text": ". Use 0.05 in mild disease or with low potassium, and as little as 0.03 in mild disease under 5 years. Aim for glucose to fall 50 to 75 mg/dL an hour. "
+        },
+        {
+          "text": "Never give an IV bolus",
+          "bold": true
+        },
+        {
+          "text": ": it drops potassium and may harm the brain. No pump? Regular or rapid insulin under the skin, 0.1 unit/kg every 1 to 2 hours (0.05 under 5 years), once shock is corrected."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dka-pot",
+      "content": [
+        {
+          "text": "Potassium.",
+          "bold": true
+        },
+        {
+          "text": " The body is short of 3 to 6 mmol/kg even when the blood level is high. Give 40 mmol/L, which is also the most a hand vein should take, and at most 0.5 mmol/kg an hour with ECG. T waves tall: wait. T waves flat, U waves: hold insulin and replace. "
+        },
+        {
+          "text": "Sodium",
+          "bold": true
+        },
+        {
+          "text": " reads low because glucose pulls water out. Add 1.6 mmol/L for each 100 mg/dL of glucose above 100. The measured sodium should "
+        },
+        {
+          "text": "rise",
+          "bold": true
+        },
+        {
+          "text": " as glucose falls. If it falls, the child is getting too much free water."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dka-start",
+      "questionId": "q-dka-start"
+    },
+    {
+      "type": "trap",
+      "id": "b-dka-stop",
+      "title": "Where people go wrong: glucose of 200 in a child with DKA",
+      "content": [
+        {
+          "text": "The glucose falls in hours, but the ketones need far longer. If you stop insulin at 200, the acid returns. "
+        },
+        {
+          "text": "Add dextrose and keep the insulin.",
+          "bold": true
+        },
+        {
+          "text": " Urine strips stay positive for a day after blood ketones clear, so judge by pH, bicarbonate and blood ketones. Later, a normal-gap acidosis is often just chloride from saline: it needs no more insulin."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dka-brain",
+      "caption": "Cerebral oedema: 0.5 to 1% of episodes, and the main cause of death",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "Who",
+            "Under 5 years, new diabetes, pH under 7.1, high urea, low carbon dioxide"
+          ]
+        },
+        {
+          "id": "r-when",
+          "cells": [
+            "When",
+            "Mostly 4 to 12 hours into treatment, often as the numbers improve. Can be there on arrival"
+          ]
+        },
+        {
+          "id": "r-see",
+          "cells": [
+            "Signs",
+            [
+              {
+                "text": "Headache, vomiting again, drowsy or cross, new wetting. "
+              },
+              {
+                "text": "Slow pulse with rising BP",
+                "bold": true
+              },
+              {
+                "text": " is late"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-do1",
+          "cells": [
+            [
+              {
+                "text": "Mannitol",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "0.5 to 1 g/kg (2.5 to 5 mL/kg of 20%)",
+                "bold": true
+              },
+              {
+                "text": ", at most 100 g, over 15 to 20 minutes. Repeat after 30 minutes to 2 hours if no better"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-do2",
+          "cells": [
+            [
+              {
+                "text": "or 3% saline",
+                "bold": true
+              }
+            ],
+            "2.5 to 5 mL/kg, at most 250 mL, over 10 to 15 minutes"
+          ]
+        },
+        {
+          "id": "r-do3",
+          "cells": [
+            "Also",
+            [
+              {
+                "text": "Head up 30 degrees, cut fluid by a third but keep the BP, oxygen. Scan "
+              },
+              {
+                "text": "after",
+                "bold": true
+              },
+              {
+                "text": " treatment"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dka-off",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Ready when: pH 7.3 or more, bicarbonate 18 or more, blood ketones under 0.6 mmol/L, and he wants to eat."
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Give the first dose under the skin before a meal. Stop the infusion "
+            },
+            {
+              "text": "1 hour after regular",
+              "bold": true
+            },
+            {
+              "text": " insulin, or 30 minutes after a rapid one."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": "Glargine can be given while the drip still runs (ISPAD 2026). It prevents the rebound."
+        },
+        {
+          "id": "i-d",
+          "text": "Need is high at first: up to 2 to 2.5 units/kg a day for some days."
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "Look for the trigger: infection, missed insulin, a pump fault. Black nasal crust or facial pain is "
+            },
+            {
+              "text": "mucormycosis",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dka-brainq",
+      "questionId": "q-dka-brainq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-dka-hhs",
+      "content": [
+        {
+          "text": "Glucose above 600 mg/dL with few ketones, venous pH above 7.30, osmolality above 320 and a drowsy, very dry obese teenager is "
+        },
+        {
+          "text": "hyperosmolar state",
+          "bold": true
+        },
+        {
+          "text": ", not DKA. It needs "
+        },
+        {
+          "text": "more fluid",
+          "bold": true
+        },
+        {
+          "text": " (20 mL/kg, repeated until perfused) and "
+        },
+        {
+          "text": "less, later insulin",
+          "bold": true
+        },
+        {
+          "text": " (0.025 to 0.05 unit/kg/hour when glucose stops falling with fluid alone)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dka-stopq",
+      "questionId": "q-dka-stopq"
+    },
+    {
+      "type": "heading",
+      "id": "h-dka-live",
+      "level": 1,
+      "text": "Living on insulin",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-dka-doses",
+      "caption": "How much insulin a day?",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Total daily dose"
+      ],
+      "rows": [
+        {
+          "id": "r-hon",
+          "cells": [
+            "\"Honeymoon\", from weeks after diagnosis, for 3 to 12 months",
+            [
+              {
+                "text": "0.5 units/kg or less. "
+              },
+              {
+                "text": "Do not stop it",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pre",
+          "cells": [
+            "Before puberty",
+            "0.7 to 1 unit/kg"
+          ]
+        },
+        {
+          "id": "r-pub",
+          "cells": [
+            "Puberty",
+            "1 to 1.5 units/kg"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dka-kinds",
+      "caption": "The insulins, and where they fit",
+      "rowHeaders": true,
+      "columns": [
+        "Insulin",
+        "Works",
+        "Use"
+      ],
+      "rows": [
+        {
+          "id": "r-rap",
+          "cells": [
+            "Rapid: lispro, aspart, glulisine",
+            "From 10 to 20 minutes, for 3 to 5 hours",
+            "Just before the meal"
+          ]
+        },
+        {
+          "id": "r-reg",
+          "cells": [
+            "Regular",
+            "From 30 to 60 minutes, for 5 to 8 hours",
+            [
+              {
+                "text": "30 minutes before",
+                "bold": true
+              },
+              {
+                "text": " the meal"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-nph",
+          "cells": [
+            "NPH (cloudy)",
+            "From 2 to 4 hours, for 12 to 24 hours",
+            "Twice a day if no glargine. Peaks at night"
+          ]
+        },
+        {
+          "id": "r-gla",
+          "cells": [
+            "Glargine; degludec",
+            "About 24 hours; over 40",
+            "Basal, once a day at a fixed time"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dka-bb",
+      "content": [
+        {
+          "text": "Basal-bolus",
+          "bold": true
+        },
+        {
+          "text": " is the only regimen MoHFW recommends for type 1. Basal is "
+        },
+        {
+          "text": "30 to 40%",
+          "bold": true
+        },
+        {
+          "text": " of the day's dose, and the rest is split before three meals. A 20 kg child on 0.7 units/kg gets 14 units: about 4 of glargine, and 3, 4 and 3 before meals. Two numbers fine-tune it. "
+        },
+        {
+          "text": "500 divided by the daily dose",
+          "bold": true
+        },
+        {
+          "text": " is the grams of carbohydrate that 1 unit covers. "
+        },
+        {
+          "text": "1,500 (regular) or 1,800 (rapid) divided by the daily dose",
+          "bold": true
+        },
+        {
+          "text": " is the fall in mg/dL from 1 unit. Premixed insulin suits children badly."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dka-target",
+      "caption": "Targets",
+      "rowHeaders": true,
+      "columns": [
+        "Measure",
+        "ISPAD 2024",
+        "MoHFW 2026"
+      ],
+      "rows": [
+        {
+          "id": "r-a1c",
+          "cells": [
+            "HbA1c, every 3 months",
+            [
+              {
+                "text": "7% or less",
+                "bold": true
+              },
+              {
+                "text": ". 6.5% or less with a sensor and automated pump, if safe"
+              }
+            ],
+            "Under 7.5%, set for each child"
+          ]
+        },
+        {
+          "id": "r-pre",
+          "cells": [
+            "Before meals",
+            "70 to 144 mg/dL",
+            "90 to 145"
+          ]
+        },
+        {
+          "id": "r-post",
+          "cells": [
+            "2 hours after",
+            "70 to 180 mg/dL",
+            "90 to 180"
+          ]
+        },
+        {
+          "id": "r-tir",
+          "cells": [
+            "Sensor: time in 70 to 180 mg/dL",
+            "Over 70%, with under 4% below 70",
+            "Not stated here"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dka-inject",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Match the syringe to the vial.",
+              "bold": true
+            },
+            {
+              "text": " U-40 vial: red cap syringe. U-100: orange cap. A mix-up gives 2.5 times too much or too little."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Belly or outer thigh, 4 to 6 mm needle, a new spot each time. Feel for lumps: they spoil absorption."
+        },
+        {
+          "id": "i-c",
+          "text": "In use, a vial keeps 4 weeks at room temperature. No fridge? A clay pot in wet sand inside another pot. Never freeze it."
+        },
+        {
+          "id": "i-d",
+          "text": "From about 8 years a child can inject himself. An adult still watches."
+        },
+        {
+          "id": "i-e",
+          "text": "He may eat what the family eats, at regular times. Sport is good: check first, and eat if below 90 mg/dL."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dka-morning",
+      "questionId": "q-dka-morning"
+    },
+    {
+      "type": "heading",
+      "id": "h-dka-safe",
+      "level": 1,
+      "text": "Lows, sick days and the yearly checks",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-dka-low",
+      "caption": "Low glucose: under 70 mg/dL act, under 54 is serious",
+      "rowHeaders": true,
+      "columns": [
+        "Child",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-awake",
+          "cells": [
+            "Awake, can swallow",
+            [
+              {
+                "text": "Glucose 0.3 g/kg",
+                "bold": true
+              },
+              {
+                "text": " (9 g at 30 kg, 15 g over 50 kg): glucose powder or sugar in water. Test at 15 minutes and repeat. Then a snack"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-outh",
+          "cells": [
+            "Fits or unconscious, at home",
+            [
+              {
+                "text": "On his side. "
+              },
+              {
+                "text": "Glucagon IM or SC 0.5 mg up to 20 kg, 1 mg above.",
+                "bold": true
+              },
+              {
+                "text": " No drink. No glucagon: sugar paste or honey inside the cheek, and go"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hosp",
+          "cells": [
+            "In hospital",
+            [
+              {
+                "text": "10% dextrose 2 mL/kg IV",
+                "bold": true
+              },
+              {
+                "text": " (up to 5), then a dextrose drip. Watch 12 to 24 hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-why",
+          "cells": [
+            "Then ask why",
+            "Missed meal, sport, wrong syringe, lumps, coeliac disease, low thyroid, Addison disease"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dka-sick",
+      "content": [
+        {
+          "text": "Sick days: never stop insulin.",
+          "bold": true
+        },
+        {
+          "text": " Illness raises the need for it, even if he is not eating. Test glucose every 2 to 4 hours, and ketones. Over 180 mg/dL with moderate ketones: extra regular insulin, "
+        },
+        {
+          "text": "10 to 15% of the daily dose",
+          "bold": true
+        },
+        {
+          "text": ". Large ketones: 20% and come to hospital. Under 80 and not eating: leave out the meal insulin, keep the basal (20 to 30% less if ketones are present), and sip sugary fluids. Come in for vomiting, belly pain, fast breathing, drowsiness, or any child under 5."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dka-screen",
+      "caption": "What to check, and when (MoHFW 2026)",
+      "rowHeaders": true,
+      "columns": [
+        "Check",
+        "Start",
+        "Repeat"
+      ],
+      "rows": [
+        {
+          "id": "r-thy",
+          "cells": [
+            "TSH, free T4",
+            "At diagnosis, once well",
+            "1 to 2 years"
+          ]
+        },
+        {
+          "id": "r-coe",
+          "cells": [
+            "Anti-tTG with total IgA",
+            "At diagnosis",
+            "By 2 years, then every 5 years"
+          ]
+        },
+        {
+          "id": "r-bp",
+          "cells": [
+            "BP, height, weight, puberty, injection sites",
+            "At diagnosis",
+            "Every visit"
+          ]
+        },
+        {
+          "id": "r-kid",
+          "cells": [
+            "Urine albumin:creatinine",
+            [
+              {
+                "text": "From 10 years or puberty, once 3 to 5 years into the disease",
+                "bold": true
+              }
+            ],
+            "Yearly. 30 to 300 mg/g in 2 of 3 samples: ACE inhibitor"
+          ]
+        },
+        {
+          "id": "r-eye",
+          "cells": [
+            "Dilated eye check, foot check",
+            "Same as urine",
+            "Yearly"
+          ]
+        },
+        {
+          "id": "r-lip",
+          "cells": [
+            "Lipids",
+            "From 10 years, once glucose is settled",
+            "2 years. LDL goal under 100 mg/dL"
+          ]
+        },
+        {
+          "id": "r-mood",
+          "cells": [
+            "Mood, eating, fear of lows",
+            "Soon after diagnosis",
+            "Yearly. A thin girl with repeated DKA may be skipping insulin"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dka-sickq",
+      "questionId": "q-dka-sickq"
+    },
+    {
+      "type": "case",
+      "id": "b-dka-case",
+      "title": "Third admission in a year",
+      "presentation": "A 14-year-old girl comes with DKA for the third time. HbA1c is 13%. Her logbook shows 110 to 130 at every reading. She is short, with a big liver.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What does the logbook tell you?",
+          "reveal": "It is made up. 130 all day does not give 13%. Look at the glucometer memory, and stay kind."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do the short height and big liver mean?",
+          "reveal": "Long-lasting lack of insulin: Mauriac syndrome."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What will change this?",
+          "reveal": "Ask alone about mood, eating, marks at school and who buys the insulin. An adult gives and sees each dose. Link her to free supplies, a counsellor and a family with the same illness."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dka-india",
+      "content": [
+        {
+          "text": "In 2026 MoHFW added diabetes to the child screening programme ("
+        },
+        {
+          "text": "RBSK",
+          "bold": true
+        },
+        {
+          "text": "). Teams ask about the four Ts in schools and anganwadis up to 18 years. A random glucose of 200 mg/dL or more goes "
+        },
+        {
+          "text": "straight to the district hospital NCD clinic",
+          "bold": true
+        },
+        {
+          "text": ", which gives insulin, syringes, a meter and strips each month. ICMR's 2022 DKA sheet is drawn for adults and children together: its IV insulin bolus and bicarbonate steps are "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " for children. ICMR's own type 1 guideline of 2022 and MoHFW 2026 advise against the bolus."
+        }
+      ],
+      "sources": [
+        "MoHFW RBSK: guidance document on diabetes mellitus in children (2026)",
+        "ICMR guidelines for management of type 1 diabetes (2022)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-dka-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Toilet, thirst, tired, thinner: glucose now. 200 or more: hospital today."
+        },
+        {
+          "id": "p-b",
+          "text": "DKA: saline 10 mL/kg in hour 1, the rest evenly over 48 hours. Insulin 0.1 unit/kg/hour from hour 2. No bolus. Potassium 40 mmol/L."
+        },
+        {
+          "id": "p-c",
+          "text": "Under 250: add dextrose, keep insulin until the acid is gone."
+        },
+        {
+          "id": "p-d",
+          "text": "Drowsy with a slowing pulse: mannitol or 3% saline before any scan."
+        },
+        {
+          "id": "p-e",
+          "text": "Basal 30 to 40%, the rest before meals. Match syringe to vial."
+        },
+        {
+          "id": "p-f",
+          "text": "Sick day: test more, drink more, never stop insulin."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-dka-fourq",
+      "stem": "A 6-year-old has lost 3 kg in 3 weeks and wets the bed again. She is playing in your clinic. Glucometer 412 mg/dL, urine ketones 1+. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fasting glucose and HbA1c next week"
+        },
+        {
+          "key": "B",
+          "text": "Send her to hospital today for a venous gas and insulin"
+        },
+        {
+          "key": "C",
+          "text": "Metformin and a diet sheet"
+        },
+        {
+          "key": "D",
+          "text": "Treat for urine infection"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Diagnosis should be confirmed properly",
+          "C": "It is the usual first drug for diabetes",
+          "D": "Bed-wetting returned"
+        },
+        "whyRight": "New type 1 diabetes is an emergency even in a smiling child. Glucose confirmation from the laboratory can be drawn at the hospital.",
+        "memoryCues": [
+          "Four Ts, one drop of blood, one day."
+        ],
+        "allOptions": {
+          "A": "She can be in ketoacidosis within days. Symptoms with 200 or more are enough",
+          "B": "Symptoms plus glucose over 200 is diabetes, and ketones have begun",
+          "C": "It does nothing for absent insulin",
+          "D": "The glucose explains it"
+        },
+        "references": [
+          {
+            "source": "MoHFW RBSK: guidance document on diabetes mellitus in children (2026)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "diagnosis"
+      ],
+      "teaches": [
+        "b-dka-four",
+        "b-dka-missed"
+      ]
+    },
+    {
+      "id": "q-dka-start",
+      "stem": "A 7-year-old weighs 20 kg. pH 7.14, glucose 520 mg/dL, potassium 4.1. Pulse is good. She has had normal saline 200 mL over the first hour and passes urine. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Regular insulin 2 units IV push, then 2 units an hour"
+        },
+        {
+          "key": "B",
+          "text": "Another 400 mL of saline in 1 hour"
+        },
+        {
+          "key": "C",
+          "text": "Saline with potassium chloride 40 mmol/L at about 87 mL an hour, and insulin 2 units an hour"
+        },
+        {
+          "key": "D",
+          "text": "Bicarbonate 20 mmol, since pH is under 7.2"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Adults often get a bolus, and the ICMR DKA sheet shows one",
+          "B": "She is dry",
+          "D": "Low pH looks frightening"
+        },
+        "whyRight": "0.1 x 20 kg is 2 units an hour, or 2 mL of the standard mix. Potassium starts with insulin, since insulin drives it into cells.",
+        "memoryCues": [
+          "Hour 1 fluid. Hour 2 insulin and potassium together."
+        ],
+        "allOptions": {
+          "A": "In children the bolus is not advised. Start the infusion alone",
+          "B": "She is not in shock. The deficit goes in evenly over 48 hours",
+          "C": "Both start after the first hour of fluid",
+          "D": "Insulin and fluid clear the acid. Bicarbonate lowers potassium and is linked with brain swelling"
+        },
+        "references": [
+          {
+            "source": "MoHFW RBSK: guidance document on diabetes mellitus in children (2026)"
+          },
+          {
+            "source": "ICMR guidelines for management of type 1 diabetes (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "insulin",
+        "fluids"
+      ],
+      "teaches": [
+        "b-dka-steps",
+        "b-dka-insulin"
+      ]
+    },
+    {
+      "id": "q-dka-brainq",
+      "stem": "A 4-year-old, 16 kg, is 7 hours into treatment for DKA. pH has risen from 6.98 to 7.18. Now he has a headache, is hard to rouse and his pulse has dropped from 130 to 72. BP is 128/86. Glucose is 240. What first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mannitol 0.5 to 1 g/kg or 3% saline now, head up, less fluid"
+        },
+        {
+          "key": "B",
+          "text": "CT scan, then decide"
+        },
+        {
+          "key": "C",
+          "text": "25% dextrose, as glucose has fallen too fast"
+        },
+        {
+          "key": "D",
+          "text": "Another 20 mL/kg of saline"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A scan proves it",
+          "C": "Drowsy on insulin suggests a low",
+          "D": "A drowsy child in DKA may be in shock"
+        },
+        "whyRight": "Keep mannitol or 3% saline drawn up by the bed of every child with severe DKA. Minutes matter.",
+        "memoryCues": [
+          "Better blood, worse child: treat the brain."
+        ],
+        "allOptions": {
+          "A": "Falling pulse, rising BP and drowsiness while the chemistry improves is brain swelling",
+          "B": "Early scans can be normal, and he could herniate on the table",
+          "C": "240 is not low",
+          "D": "BP is high. More fluid can make it worse"
+        },
+        "references": [
+          {
+            "source": "ICMR guidelines for management of type 1 diabetes (2022)"
+          },
+          {
+            "source": "Canadian Paediatric Society: paediatric diabetic ketoacidosis"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "cerebral oedema"
+      ],
+      "teaches": [
+        "b-dka-brain",
+        "b-dka-steps"
+      ]
+    },
+    {
+      "id": "q-dka-stopq",
+      "stem": "Ten hours into treatment for DKA, a 25 kg girl has glucose 190 mg/dL, pH 7.21, bicarbonate 12 and blood ketones 2.8 mmol/L. She is alert. Insulin runs at 2.5 units an hour in saline with potassium. What do you change?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop insulin, since glucose is under 200"
+        },
+        {
+          "key": "B",
+          "text": "Give bicarbonate for the pH"
+        },
+        {
+          "key": "C",
+          "text": "Add 5% dextrose to the fluid and keep the insulin running"
+        },
+        {
+          "key": "D",
+          "text": "Change to glargine and regular insulin before the next meal"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The number that made the diagnosis has gone",
+          "B": "The pH lags behind the glucose",
+          "D": "She is alert and may be hungry"
+        },
+        "whyRight": "Insulin is there to switch off ketones. Dextrose protects the glucose while it does so.",
+        "memoryCues": [
+          "Glucose falls first. Acid clears last."
+        ],
+        "allOptions": {
+          "A": "Ketones are still high. The acid will climb again within hours",
+          "B": "It is clearing. Bicarbonate adds risk and no gain",
+          "C": "Dextrose lets you give the insulin that clears the ketones",
+          "D": "Wait for pH 7.3, bicarbonate 18 and ketones under 0.6"
+        },
+        "references": [
+          {
+            "source": "MoHFW RBSK: guidance document on diabetes mellitus in children (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "insulin"
+      ],
+      "teaches": [
+        "b-dka-stop",
+        "b-dka-steps"
+      ]
+    },
+    {
+      "id": "q-dka-morning",
+      "stem": "A 9-year-old on glargine at night and regular insulin before meals has fasting readings of 210 to 240 mg/dL for a week. The 3 am readings are 58 to 65. What do you change?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Raise glargine by 10%"
+        },
+        {
+          "key": "B",
+          "text": "Add regular insulin at bedtime"
+        },
+        {
+          "key": "C",
+          "text": "Raise the breakfast dose only"
+        },
+        {
+          "key": "D",
+          "text": "Lower glargine by 10%, or add a bedtime snack"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A high morning value usually means too little basal",
+          "B": "It would treat the morning high",
+          "C": "It comes nearest to the high"
+        },
+        "whyRight": "High at dawn and high at 3 am means more basal. High at dawn and low at 3 am means less.",
+        "memoryCues": [
+          "Ask the 3 am reading before you touch the basal."
+        ],
+        "allOptions": {
+          "A": "The night value is already low. More basal risks a fit",
+          "B": "It peaks in the small hours, when he is already low",
+          "C": "It acts after breakfast, not before it",
+          "D": "Treat the 3 am low first"
+        },
+        "references": [
+          {
+            "source": "MoHFW RBSK: guidance document on diabetes mellitus in children (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dose adjustment"
+      ],
+      "teaches": [
+        "b-dka-bb",
+        "b-dka-target"
+      ]
+    },
+    {
+      "id": "q-dka-sickq",
+      "stem": "A mother phones. Her 8-year-old with diabetes has a fever and has vomited once. He refuses food. Glucose is 290 mg/dL and urine ketones moderate. His daily dose is 20 units. What do you say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Skip insulin until he eats, to avoid a low"
+        },
+        {
+          "key": "B",
+          "text": "Keep glargine, give 2 to 3 units of regular insulin extra, salty fluids in sips, test again in 2 hours"
+        },
+        {
+          "key": "C",
+          "text": "Give half of all doses"
+        },
+        {
+          "key": "D",
+          "text": "Give an antibiotic and see on Monday"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "No food, no insulin sounds safe",
+          "C": "A middle path",
+          "D": "Fever suggests infection"
+        },
+        "whyRight": "Ketones with a high glucose mean too little insulin. Ketones with a glucose under 100 mean too little food.",
+        "memoryCues": [
+          "Sick day: more tests, more water, never no insulin."
+        ],
+        "allOptions": {
+          "A": "This is the commonest road to ketoacidosis",
+          "B": "10 to 15% of 20 units, and come in if ketones rise or he vomits again",
+          "C": "Fever and ketones mean he needs more, not less",
+          "D": "Ketones can become DKA by tomorrow"
+        },
+        "references": [
+          {
+            "source": "MoHFW RBSK: guidance document on diabetes mellitus in children (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sick day"
+      ],
+      "teaches": [
+        "b-dka-sick",
+        "b-dka-low"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-dka-1",
+      "front": "The four Ts?",
+      "back": "Toilet, Thirst, Tired, Thinner.",
+      "sourceBlockId": "b-dka-four",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dka-2",
+      "front": "Three parts of DKA?",
+      "back": "Glucose above 200, blood ketones 3 or more (urine 2+), pH under 7.3 or bicarbonate under 18.",
+      "sourceBlockId": "b-dka-crit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dka-3",
+      "front": "Diabetes starting before 6 months?",
+      "back": "Send a gene test. Many can change to a sulfonylurea.",
+      "sourceBlockId": "b-dka-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dka-4",
+      "front": "First hour of fluid in DKA without shock?",
+      "back": "Normal saline 10 mL/kg over 1 hour, then the deficit over 48 hours.",
+      "sourceBlockId": "b-dka-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dka-5",
+      "front": "Insulin dose and start time in DKA?",
+      "back": "0.1 unit/kg/hour, 1 hour after fluid begins, no bolus. 0.05 if mild.",
+      "sourceBlockId": "b-dka-insulin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dka-7",
+      "front": "Glucose 230 but pH 7.15?",
+      "back": "Add dextrose and keep insulin running.",
+      "sourceBlockId": "b-dka-stop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dka-8",
+      "front": "Two drugs for cerebral oedema in DKA, with doses?",
+      "back": "Mannitol 0.5 to 1 g/kg (at most 100 g) or 3% saline 2.5 to 5 mL/kg (at most 250 mL).",
+      "sourceBlockId": "b-dka-brain",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dka-10",
+      "front": "Daily insulin before puberty, in puberty, in the honeymoon?",
+      "back": "0.7 to 1, 1 to 1.5, and 0.5 or less units/kg.",
+      "sourceBlockId": "b-dka-doses",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dka-11",
+      "front": "The 500 rule, and the 1,500 or 1,800 rule?",
+      "back": "Divide by the daily dose. 500: grams of carbohydrate covered by 1 unit. 1,500 for regular, 1,800 for rapid insulin: mg/dL fall from 1 unit.",
+      "sourceBlockId": "b-dka-bb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dka-12",
+      "front": "Red cap and orange cap syringes?",
+      "back": "Red for U-40 vials, orange for U-100.",
+      "sourceBlockId": "b-dka-inject",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dka-13",
+      "front": "Home treatment of a fit from low glucose?",
+      "back": "Glucagon 0.5 mg up to 20 kg, 1 mg above, IM or SC.",
+      "sourceBlockId": "b-dka-low",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dka-14",
+      "front": "Not eating, glucose 290, moderate ketones?",
+      "back": "Keep basal, add 10 to 15% of the daily dose as regular insulin.",
+      "sourceBlockId": "b-dka-sick",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dka-15",
+      "front": "When do urine albumin and eye checks start?",
+      "back": "From 10 years or puberty, once 3 to 5 years into the disease.",
+      "sourceBlockId": "b-dka-screen",
+      "kind": "manual"
+    }
+  ]
+}

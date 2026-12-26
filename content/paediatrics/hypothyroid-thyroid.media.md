@@ -1,0 +1,35 @@
+# Media plan: The child with a thyroid problem: screening, thyroxine, goitre and Graves disease
+
+- `h-thy-new`: none. The screening decision is an algorithm; no picture needed.
+- `h-thy-treat`: none. Doses, targets and spoon steps are tables and lists.
+- `h-thy-old`: none. Test patterns and goitre causes are tables.
+- `h-thy-toxic`: none. Drugs and doses are tables; a child's face with eye signs would be identifiable.
+
+## Coverage map
+
+- Hypothyroidism (603): `b-thy-why`, `b-thy-causes`, `b-thy-algo` to `b-thy-central`, `b-thy-acq`, `b-thy-tests`, `b-thy-vwg`
+- Thyroid development and physiology (601): `b-thy-why`, `b-thy-phys`
+- Disorders of thyroxine-binding globulin (602): `b-thy-tbg`
+- Thyroiditis (604): `b-thy-acq`, `b-thy-goitre` (Hashimoto, bacterial, subacute)
+- Goitre (605): `b-thy-goitre`, iodine in `b-thy-india`
+- Thyrotoxicosis (606): `b-thy-graves` to `b-thy-storm`; newborn in `b-thy-neo`
+- Carcinoma of the thyroid (607): `b-thy-nodule`, `b-thy-cancer`; MEN2 has its own note (di-pituitary-calcium in PLAN.md)
+- Left out: thyroid hormone resistance and transporter defects (rare); follow-up and radioiodine activity in cancer (specialist work)
+
+## Verify
+
+Confirmed while building:
+- Screening: TSH above 20 (above 34 at 24 to 48 h), above 40 same-day vein sample, 20 to 40 second TSH at 7 to 10 days; venous cut-offs with T4 below 10 mcg/dL or free T4 below 1.17 ng/dL; retest at 3 years; visit timetable (ISPAE 2018 abstracts, PubMed 29380252 and 29455331; PMC10305877).
+- Treat at TSH above 20 even with normal free T4; the 6 to 20 group after 21 days; central disease; stop for 4 weeks to retest, TSH 10 or more is permanent; hearing test; heart defects; Down syndrome and twins; knee X-ray (PMC8001676).
+- Unit factor 2.2, second screen at 2 weeks, scan up to 7 days after starting, doses by age and 100 mcg/m2, incidence 1 in 1,000 to 1,500 (IAP hypothyroidism STG 2022). 10 to 15 mcg/kg and free T4 in the upper half (AAP 2023, PubMed 36827523).
+- Graves: carbimazole 0.5 to 0.7, methimazole 0.1 to 1, propranolol 1 to 2 mg/kg/day (IAP hyperthyroidism STG 2022); 0.25 to 0.75 and 0.15 to 0.5 mg/kg, no propylthiouracil, at least 3 years, 20 to 30% remission at 2 years, radioiodine ages, Lugol 5 to 10 drops three times daily (PMC9142815).
+- Newborn of a Graves mother: TRAb first, tests on days 3 to 5 and 10 to 14, methimazole for 1 to 2 months (PubMed 26980880); 0.4 to 0.5 mg/kg/day used in PMC11352502, propranolol 2 mg/kg/day in PMC12952108.
+- Storm hydrocortisone 5 mg/kg 6 to 8-hourly, max 100 mg (PMC13199163); propranolol 0.5 mg/kg 6-hourly (PMC11027768).
+- Nodule over 1 cm malignant in 20 to 25%, 5 to 10% in adults (PMC9716393). RET ages agree with content/medicine/men-syndromes. Van Wyk-Grumbach (PMC13671379). Left-sided bacterial thyroiditis (PMC13727578). Mild TSH rise: PMC6397829. Salt 15 ppm: PMC13678325; 30 ppm agrees with content/medicine/hypothy-diagnosis-treatment.
+
+Reviewer (26 Dec 2026):
+- Confirmed: carbimazole limit 30 mg a day (PMC12022562); storm 0.75 to 1.3 mg/kg carbimazole = 0.5 to 1 methimazole (European guideline 2022, PMC9142815); 4 hours from iron, calcium and soy (SickKids family sheet); a low start with steps in severe long-standing disease (IAP STG 2022; PMC7408157 starts at 25 mcg a day).
+- Newborn methimazole: 0.35 to 0.5 mg/kg/day used in reports (PMC13728271, PMC13221929); the lower end fits the Scottish paediatric endocrine group's carbimazole 0.2 to 0.75 mg/kg/day (0.75 if symptomatic). Text now says start near the top in an ill baby, and gives carbimazole.
+- Added: thyroxine 8 to 10 mcg/kg at 3 to 6 months and 6 to 8 at 6 to 12 months (PMC7408157); hashitoxicosis row (IAP STG 2022); block `b-thy-iodine` (urine iodine 100 mcg/L: PMC12766105).
+- Corrected: dose question weight 3.2 to 3.4 kg, so that 50 mcg stays within 15 mcg/kg.
+- UNCHECKED: repeating thyroxine after vomiting within 30 minutes; "quarter to a half" as the starting fraction; propranolol limit of 40 mg a dose (DOSES.md); goitre in over 5% of school children as the public health line; the two cretinism pictures; papillary cancer about 9 in 10; neonatal pulse and skull closure.

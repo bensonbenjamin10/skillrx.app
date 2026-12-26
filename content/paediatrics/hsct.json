@@ -1,0 +1,1159 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "hsct",
+    "title": "Bone marrow transplant in children: whom to send, and what to watch for after",
+    "chapter": 177,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 18
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      },
+      {
+        "segment": "pg",
+        "minutes": 18
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "HSCT",
+      "BMT",
+      "Stem cell transplant",
+      "Haploidentical transplant",
+      "GVHD",
+      "VOD",
+      "Sinusoidal obstruction syndrome",
+      "Cord blood transplant",
+      "Conditioning",
+      "Thalassemia Bal Sewa Yojana"
+    ],
+    "alsoCovers": [
+      178,
+      179,
+      180,
+      181
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "EBMT: indications for transplantation and CAR-T (2025)",
+      "EBMT: criteria for sinusoidal obstruction syndrome in children (2018)",
+      "MAGIC: staging of acute graft-versus-host disease (2016)",
+      "ESPGHAN: gut graft-versus-host disease in children (2025)",
+      "ECIL: vaccination after stem cell transplantation (2019)",
+      "IAP Standard Treatment Guidelines 2022: thalassaemia"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-hsct-qdonor",
+    "q-hsct-qgvhd"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-hsct-who",
+      "level": 1,
+      "text": "Who needs one, and from whom?",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hsct-what",
+      "content": [
+        {
+          "text": "A transplant replaces the marrow. "
+        },
+        {
+          "text": "Conditioning",
+          "bold": true
+        },
+        {
+          "text": " drugs, with or without radiation, clear the old marrow and the child's immunity. Then a bag of stem cells runs in through a central line on "
+        },
+        {
+          "text": "day 0",
+          "bold": true
+        },
+        {
+          "text": ". In an "
+        },
+        {
+          "text": "allogeneic",
+          "bold": true
+        },
+        {
+          "text": " transplant the cells come from another person, and a new immune system comes with them. In an "
+        },
+        {
+          "text": "autologous",
+          "bold": true
+        },
+        {
+          "text": " one the child's own stored cells rescue him from very strong chemotherapy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hsct-ind",
+      "caption": "When to call the transplant centre",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Disease",
+        "Timing"
+      ],
+      "rows": [
+        {
+          "id": "r-thal",
+          "cells": [
+            [
+              {
+                "text": "Blood",
+                "bold": true
+              }
+            ],
+            "Thalassaemia major with a matched brother or sister",
+            "IAP suggests 2 to 10 years, before iron harms the liver"
+          ]
+        },
+        {
+          "id": "r-scd",
+          "cells": [
+            "Blood",
+            "Sickle cell disease with stroke or repeated chest syndrome",
+            "Early, from a matched brother or sister"
+          ]
+        },
+        {
+          "id": "r-aa",
+          "cells": [
+            [
+              {
+                "text": "Marrow failure",
+                "bold": true
+              }
+            ],
+            "Severe aplastic anaemia; Fanconi anaemia",
+            "At diagnosis if a matched brother or sister exists. Test that donor for Fanconi"
+          ]
+        },
+        {
+          "id": "r-pid",
+          "cells": [
+            [
+              {
+                "text": "Immunity",
+                "bold": true
+              }
+            ],
+            "SCID, Wiskott-Aldrich, CGD, primary HLH",
+            "SCID before 3 and a half months"
+          ]
+        },
+        {
+          "id": "r-met",
+          "cells": [
+            [
+              {
+                "text": "Metabolic",
+                "bold": true
+              }
+            ],
+            "Hurler (severe MPS I), early adrenoleukodystrophy, osteopetrosis",
+            "MPS I within the first 2 years. Before brain damage"
+          ]
+        },
+        {
+          "id": "r-leuk",
+          "cells": [
+            [
+              {
+                "text": "Cancer",
+                "bold": true
+              }
+            ],
+            "High-risk AML, early relapse of ALL, JMML",
+            "In remission"
+          ]
+        },
+        {
+          "id": "r-auto",
+          "cells": [
+            [
+              {
+                "text": "Autologous",
+                "bold": true
+              }
+            ],
+            "High-risk neuroblastoma, relapsed Hodgkin lymphoma",
+            "After a response to chemotherapy"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hsct-donor",
+      "caption": "Which donor?",
+      "rowHeaders": true,
+      "columns": [
+        "Donor",
+        "Chance or strength",
+        "Weak point"
+      ],
+      "rows": [
+        {
+          "id": "r-sib",
+          "cells": [
+            [
+              {
+                "text": "Matched brother or sister",
+                "bold": true
+              }
+            ],
+            "1 in 4 for each full sibling. Best results",
+            "Many families have none"
+          ]
+        },
+        {
+          "id": "r-mud",
+          "cells": [
+            "Matched unrelated adult",
+            "From a registry, 8 of 8 HLA genes or better",
+            "Few Indian donors; months of search"
+          ]
+        },
+        {
+          "id": "r-hap",
+          "cells": [
+            [
+              {
+                "text": "Half-matched (haploidentical)",
+                "bold": true
+              },
+              {
+                "text": " parent"
+              }
+            ],
+            "Nearly every child has one, today",
+            "More rejection and infection. Cyclophosphamide on days 3 and 4 kills the attacking cells"
+          ]
+        },
+        {
+          "id": "r-cord",
+          "cells": [
+            "Cord blood",
+            "Ready at once, tolerates more mismatch",
+            "Few cells: slow recovery, more early infection"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-hsct-early",
+      "title": "Where people go wrong: blood and delay before the call",
+      "content": [
+        {
+          "text": "Every transfusion makes rejection more likely. In a child who may need a transplant, "
+        },
+        {
+          "text": "never transfuse blood from the family",
+          "bold": true
+        },
+        {
+          "text": ", use leucocyte-reduced irradiated units, chelate iron well, and send HLA typing of the child, parents and siblings "
+        },
+        {
+          "text": "at diagnosis",
+          "bold": true
+        },
+        {
+          "text": ", not after two years."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-hsct-pearl",
+      "content": "Marrow is the preferred source in non-cancer disease. Blood stem cells recover faster but bring more chronic graft-versus-host disease, and a child with thalassaemia gains nothing from that. In leukaemia a little of it helps, for the donor cells also kill the cancer."
+    },
+    {
+      "type": "question",
+      "id": "b-q-hsct-qdonor",
+      "questionId": "q-hsct-qdonor"
+    },
+    {
+      "type": "heading",
+      "id": "h-hsct-early2",
+      "level": 1,
+      "text": "The first 100 days: infection, liver, graft-versus-host",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-hsct-time",
+      "caption": "What strikes when",
+      "rowHeaders": true,
+      "columns": [
+        "Time",
+        "Weakness",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-pre",
+          "cells": [
+            [
+              {
+                "text": "Day 0 to 30",
+                "bold": true
+              },
+              {
+                "text": ", before counts recover"
+              }
+            ],
+            "No neutrophils, sore mouth, central line",
+            "Gram-negative sepsis, Candida, Aspergillus, herpes simplex. Liver obstruction (SOS)"
+          ]
+        },
+        {
+          "id": "r-post",
+          "cells": [
+            [
+              {
+                "text": "Day 30 to 100",
+                "bold": true
+              }
+            ],
+            "Weak T cells, steroids",
+            [
+              {
+                "text": "CMV",
+                "bold": true
+              },
+              {
+                "text": ", adenovirus, BK virus bladder bleeding, Pneumocystis, acute GVHD"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            [
+              {
+                "text": "After day 100",
+                "bold": true
+              }
+            ],
+            "Weak antibody and spleen function, chronic GVHD",
+            "Pneumococcus, varicella-zoster, Aspergillus"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hsct-engraft",
+      "content": [
+        {
+          "text": "Has it taken?",
+          "bold": true
+        },
+        {
+          "text": " Neutrophils have engrafted on the first of 3 days in a row above "
+        },
+        {
+          "text": "500 per µL",
+          "bold": true
+        },
+        {
+          "text": ", usually between days 14 and 21, later with cord blood. Platelets count after 7 days above 20,000 per µL with no transfusion. No neutrophils by day 28 (day 42 for cord blood) is graft failure: call the centre the same day. "
+        },
+        {
+          "text": "Chimerism",
+          "bold": true
+        },
+        {
+          "text": ", the share of donor cells in the blood, shows a graft that is being lost."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hsct-cond",
+      "caption": "What the drugs do",
+      "rowHeaders": true,
+      "columns": [
+        "Given",
+        "Harm to look for"
+      ],
+      "rows": [
+        {
+          "id": "r-bu",
+          "cells": [
+            [
+              {
+                "text": "Busulfan",
+                "bold": true
+              }
+            ],
+            "Seizures (levetiracetam cover), SOS, infertility, dark skin. Blood levels guide the dose"
+          ]
+        },
+        {
+          "id": "r-cy",
+          "cells": [
+            [
+              {
+                "text": "Cyclophosphamide",
+                "bold": true
+              }
+            ],
+            "Bleeding bladder: fluids and mesna. Heart muscle injury at high dose"
+          ]
+        },
+        {
+          "id": "r-tb",
+          "cells": [
+            [
+              {
+                "text": "Total body radiation",
+                "bold": true
+              }
+            ],
+            "Cataract, short stature, low thyroid, second cancer. Avoided in young children where possible"
+          ]
+        },
+        {
+          "id": "r-ci",
+          "cells": [
+            [
+              {
+                "text": "Ciclosporin or tacrolimus",
+                "bold": true
+              },
+              {
+                "text": ", with methotrexate in the first 2 weeks, to prevent GVHD"
+              }
+            ],
+            "High BP, kidney injury, low magnesium, tremor, seizures (PRES). Methotrexate: sore mouth"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hsct-prev",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Co-trimoxazole for Pneumocystis for at least 6 months, and while on immune suppression."
+        },
+        {
+          "id": "i-b",
+          "text": "Aciclovir against herpes and zoster, for about a year."
+        },
+        {
+          "id": "i-c",
+          "text": "An antifungal, if on steroids."
+        },
+        {
+          "id": "i-d",
+          "text": "CMV PCR every week to day 100. Ganciclovir 5 mg/kg IV 12-hourly if it climbs. It lowers neutrophils."
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "Any fever: hospital, cultures and first antibiotic within the hour.",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hsct-sos",
+      "content": [
+        {
+          "text": "Sinusoidal obstruction syndrome",
+          "bold": true
+        },
+        {
+          "text": " (veno-occlusive disease). Busulfan and other drugs injure the small liver vessels, usually in the first 3 weeks. In children suspect it with "
+        },
+        {
+          "text": "two or more",
+          "bold": true
+        },
+        {
+          "text": " of: platelets that do not rise after transfusion, weight up by more than 5% or for 3 days despite diuretics, a larger liver, ascites, rising bilirubin over 3 days. Many children are "
+        },
+        {
+          "text": "not yellow",
+          "bold": true
+        },
+        {
+          "text": ". Restrict fluid, avoid liver-toxic drugs, and start "
+        },
+        {
+          "text": "defibrotide 6.25 mg/kg IV over 2 hours, every 6 hours",
+          "bold": true
+        },
+        {
+          "text": " (25 mg/kg/day) for at least 21 days. Do not give it with active bleeding."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-hsct-mg",
+      "caption": "Acute GVHD: stage each organ (children)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Skin rash",
+        "Bilirubin, mg/dL",
+        "Stool a day"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            "1",
+            "Under 25% of skin",
+            "2 to 3",
+            "10 to 19.9 mL/kg"
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            "2",
+            "25 to 50%",
+            "3.1 to 6",
+            "20 to 30 mL/kg"
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            "3",
+            "Over 50%",
+            "6.1 to 15",
+            "Over 30 mL/kg"
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            "4",
+            "Whole skin red with blisters",
+            "Over 15",
+            "Severe pain, ileus or frank blood"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-hsct-steps",
+      "title": "Rash or loose stools after a donor transplant",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "New rash (palms, soles, ears), jaundice or watery stools. Fever or shock?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Cultures and antibiotics first, then go on"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Send stool tests, CMV PCR and drug levels. Is it only a rash on half the skin or less?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Grade I: steroid cream, keep the ciclosporin or tacrolimus level right, look daily"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Grade II or more: gut or liver is in, or over half the skin. Biopsy if you can, but start methylprednisolone 2 mg/kg/day. Better?",
+          "branches": [
+            {
+              "label": "Worse at day 3, or no better at day 7",
+              "outcome": "Steroid-refractory: add ruxolitinib at the transplant centre"
+            },
+            {
+              "label": "Better",
+              "outcome": "Taper slowly over weeks. Keep infection cover"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-hsct-case",
+      "title": "Heavy, not yellow",
+      "presentation": "A 5-year-old with thalassaemia is on day 12 after busulfan and a sibling transplant. Weight is up 7% in 3 days. The liver is 3 cm larger and tender. Platelets stay at 8,000 per µL after each unit. Bilirubin is 1.1 mg/dL.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What is it?",
+          "reveal": "Sinusoidal obstruction syndrome. Three signs are present, and children often have a normal bilirubin at first."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you do tonight?",
+          "reveal": "Doppler ultrasound, strict fluid balance, review every liver-toxic drug, keep oxygen and kidneys safe, and start defibrotide."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What made it likely?",
+          "reveal": "Iron in the liver, busulfan, and young age. Good chelation before transplant lowers the risk."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hsct-qgvhd",
+      "questionId": "q-hsct-qgvhd"
+    },
+    {
+      "type": "question",
+      "id": "b-q-hsct-qsos",
+      "questionId": "q-hsct-qsos"
+    },
+    {
+      "type": "heading",
+      "id": "h-hsct-later",
+      "level": 1,
+      "text": "Back in your clinic",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-hsct-late",
+      "caption": "The transplanted child at follow-up",
+      "rowHeaders": true,
+      "columns": [
+        "Area",
+        "Problem",
+        "Check"
+      ],
+      "rows": [
+        {
+          "id": "r-cg",
+          "cells": [
+            [
+              {
+                "text": "Chronic GVHD",
+                "bold": true
+              }
+            ],
+            "Dry eyes and mouth, tight skin, stiff joints, breathlessness",
+            "Mouth, skin, joints; lung function every visit in the first 2 years"
+          ]
+        },
+        {
+          "id": "r-gr",
+          "cells": [
+            [
+              {
+                "text": "Growth and glands",
+                "bold": true
+              }
+            ],
+            "Low thyroid, short stature, delayed puberty, infertility after busulfan or radiation",
+            "Height, puberty stage, TSH every year"
+          ]
+        },
+        {
+          "id": "r-ey",
+          "cells": [
+            "Eyes, teeth, bones",
+            "Cataract, poor enamel, hip bone death from steroids",
+            "Yearly eye and dental review; hip pain needs MRI"
+          ]
+        },
+        {
+          "id": "r-he",
+          "cells": [
+            "Heart, iron, metabolism",
+            "Weak heart, iron load, high BP and lipids",
+            "Ferritin, BP, echo by plan"
+          ]
+        },
+        {
+          "id": "r-ca",
+          "cells": [
+            [
+              {
+                "text": "Second cancer",
+                "bold": true
+              }
+            ],
+            "Thyroid, skin, mouth, brain, blood",
+            "Neck and skin look, sun care, no tobacco"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hsct-vac",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "From 3 to 6 months",
+              "bold": true
+            },
+            {
+              "text": ": pneumococcal conjugate, three doses a month apart, then a fourth. Influenza each year from 6 months, earlier in an outbreak."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "From 6 to 12 months",
+              "bold": true
+            },
+            {
+              "text": ": DPT-containing, Hib, hepatitis B, injected polio."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "MMR and varicella only from 24 months",
+              "bold": true
+            },
+            {
+              "text": ", with no GVHD, no immune suppression and no recent immunoglobulin."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "No BCG and no oral polio vaccine.",
+              "bold": true
+            },
+            {
+              "text": " Vaccinate the family fully, with injected polio."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-hsct-india",
+      "content": [
+        {
+          "text": "More than 100 Indian centres now transplant, about 2,500 a year, roughly a third from a half-matched relative. "
+        },
+        {
+          "text": "Thalassemia Bal Sewa Yojana",
+          "bold": true
+        },
+        {
+          "text": ", paid by Coal India with the Health Ministry, gives eligible patients up to "
+        },
+        {
+          "text": "Rs 10 lakh",
+          "bold": true
+        },
+        {
+          "text": " at 17 listed hospitals. SCID, CGD, Wiskott-Aldrich, Fanconi anaemia and osteopetrosis are in Group 1 of the rare disease policy, with up to Rs 50 lakh at a Centre of Excellence. Resistant Gram-negative infection is the great danger here, so many units screen stool on admission."
+        }
+      ],
+      "sources": [
+        "PIB release, Health Ministry, 29 July 2025",
+        "MoHFW: National Policy for Rare Diseases (2021)",
+        "Haploidentical transplants in India (2025), PMC12727011"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-hsct-qvac",
+      "questionId": "q-hsct-qvac"
+    },
+    {
+      "type": "summary",
+      "id": "b-hsct-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Send HLA typing at diagnosis. Each full sibling has a 1 in 4 chance of a match, and a parent is nearly always half-matched."
+        },
+        {
+          "id": "p-b",
+          "text": "Never transfuse family blood. Irradiate every unit."
+        },
+        {
+          "id": "p-c",
+          "text": "First month: sepsis and liver obstruction. Months 2 and 3: CMV and acute GVHD."
+        },
+        {
+          "id": "p-d",
+          "text": "Weight gain, big liver, platelets that will not rise: defibrotide, even without jaundice."
+        },
+        {
+          "id": "p-e",
+          "text": "GVHD grade II or more: methylprednisolone 2 mg/kg/day. Restart vaccines: killed from 3 to 6 months, live from 24."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-hsct-qdonor",
+      "stem": "A 7-year-old has severe aplastic anaemia. Fanconi testing is negative. His 10-year-old sister is a full HLA match. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Six months of ATG and ciclosporin first"
+        },
+        {
+          "key": "B",
+          "text": "Transplant now from his sister"
+        },
+        {
+          "key": "C",
+          "text": "Transfuse from his parents each week until a bed is ready"
+        },
+        {
+          "key": "D",
+          "text": "Prednisolone for 3 months"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Drugs feel gentler than a transplant",
+          "C": "Family blood is easy to find",
+          "D": "Steroid helps some low counts"
+        },
+        "whyRight": "Marrow failure does not get better with waiting. Few transfusions and little infection before transplant are what give the good result.",
+        "memoryCues": [
+          "Matched sibling, move now."
+        ],
+        "allOptions": {
+          "A": "They suit a child with no matched donor. Delay adds infection and transfusions",
+          "B": "A matched sibling transplant is first choice, with survival of about 9 in 10",
+          "C": "It sensitises him to family antigens and raises rejection",
+          "D": "It does nothing for aplasia and adds infection"
+        },
+        "references": [
+          {
+            "source": "EBMT: indications for transplantation and CAR-T (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "donor",
+        "aplastic anaemia"
+      ],
+      "teaches": [
+        "b-hsct-ind",
+        "b-hsct-donor",
+        "b-hsct-early"
+      ]
+    },
+    {
+      "id": "q-hsct-qgvhd",
+      "stem": "On day 28 after a transplant from his father, a 6-year-old of 20 kg has a rash on the palms and ears and 500 mL of green watery stool a day. Bilirubin is 1 mg/dL. Stool tests and CMV PCR are negative. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Methylprednisolone 2 mg/kg/day, with infection cover"
+        },
+        {
+          "key": "B",
+          "text": "Steroid cream alone"
+        },
+        {
+          "key": "C",
+          "text": "Stop tacrolimus, as it upsets the gut"
+        },
+        {
+          "key": "D",
+          "text": "Loperamide and review in a week"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The rash is small",
+          "C": "Drugs do cause diarrhoea",
+          "D": "The stool is watery with no blood"
+        },
+        "whyRight": "Adult stool volumes would call 500 mL stage 1. In a child, count mL/kg. Steroid is first line for grade II and above.",
+        "memoryCues": [
+          "Skin, liver, gut. In children, by the kilo."
+        ],
+        "allOptions": {
+          "A": "25 mL/kg a day is gut stage 2, so this is grade III acute GVHD",
+          "B": "That is for skin alone. The gut decides this grade",
+          "C": "Stopping it removes the brake on the donor cells",
+          "D": "Gut GVHD can move to bleeding in days"
+        },
+        "references": [
+          {
+            "source": "ESPGHAN: gut graft-versus-host disease in children (2025)"
+          },
+          {
+            "source": "MAGIC: staging of acute graft-versus-host disease (2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "GVHD"
+      ],
+      "teaches": [
+        "b-hsct-mg",
+        "b-hsct-steps"
+      ]
+    },
+    {
+      "id": "q-hsct-qsos",
+      "stem": "Which set of findings on day 10 best fits early sinusoidal obstruction syndrome in a child?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rash on the palms with watery stools"
+        },
+        {
+          "key": "B",
+          "text": "Falling bilirubin and weight loss"
+        },
+        {
+          "key": "C",
+          "text": "Bloody urine with bladder pain"
+        },
+        {
+          "key": "D",
+          "text": "Weight gain, larger liver, platelets that will not rise"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is a well-known early problem",
+          "B": "Poor feeding is common",
+          "C": "Cyclophosphamide and BK virus cause it"
+        },
+        "whyRight": "Blocked sinusoids hold back blood and salt. The liver swells, weight climbs and platelets are used up. Waiting for jaundice loses days.",
+        "memoryCues": [
+          "Heavy child, hungry for platelets."
+        ],
+        "allOptions": {
+          "A": "That is acute GVHD, usually after the counts recover",
+          "B": "SOS causes weight gain and a rising bilirubin",
+          "C": "That is haemorrhagic cystitis",
+          "D": "These come before jaundice in many children"
+        },
+        "references": [
+          {
+            "source": "EBMT: criteria for sinusoidal obstruction syndrome in children (2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "SOS",
+        "VOD"
+      ],
+      "teaches": [
+        "b-hsct-sos"
+      ]
+    },
+    {
+      "id": "q-hsct-qvac",
+      "stem": "A 4-year-old is 9 months past a sibling transplant. She is well, off ciclosporin for a month, and had all her vaccines as a baby. Measles is in the village. What do you tell her mother?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She is already protected by her earlier doses"
+        },
+        {
+          "key": "B",
+          "text": "Give MMR today, because measles is near"
+        },
+        {
+          "key": "C",
+          "text": "Start inactivated vaccines now, vaccinate the family, and bring her at once after any contact for immunoglobulin"
+        },
+        {
+          "key": "D",
+          "text": "No vaccine of any kind for 2 years"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She has a full card",
+          "B": "The threat is real",
+          "D": "Waiting seems safest"
+        },
+        "whyRight": "Treat her as never vaccinated. Killed vaccines start within the first year, live ones after two.",
+        "memoryCues": [
+          "Killed at 6 months, live at 24."
+        ],
+        "allOptions": {
+          "A": "Conditioning and the new marrow wipe out old immunity",
+          "B": "Live vaccine waits for 24 months. It can cause disease in her now",
+          "C": "Killed vaccines are safe, and antibody covers a contact",
+          "D": "Pneumococcus kills transplant children in that gap"
+        },
+        "references": [
+          {
+            "source": "ECIL: vaccination after stem cell transplantation (2019)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "vaccines"
+      ],
+      "teaches": [
+        "b-hsct-vac"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-hsct-1",
+      "front": "Chance that one full sibling is an HLA match?",
+      "back": "1 in 4.",
+      "sourceBlockId": "b-hsct-donor",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hsct-2",
+      "front": "Best age to transplant thalassaemia (IAP)?",
+      "back": "2 to 10 years, before iron does harm.",
+      "sourceBlockId": "b-hsct-ind",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hsct-3",
+      "front": "Blood never to give a child awaiting transplant?",
+      "back": "Blood from family members.",
+      "sourceBlockId": "b-hsct-early",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hsct-4",
+      "front": "What do you give on days 3 and 4 after a half-matched transplant?",
+      "back": "Cyclophosphamide, to kill the donor cells that attack.",
+      "sourceBlockId": "b-hsct-donor",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hsct-5",
+      "front": "Virus to test for every week to day 100?",
+      "back": "CMV, by PCR.",
+      "sourceBlockId": "b-hsct-time",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hsct-6",
+      "front": "Dose of defibrotide?",
+      "back": "6.25 mg/kg IV over 2 hours, every 6 hours, for at least 21 days.",
+      "sourceBlockId": "b-hsct-sos",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hsct-7",
+      "front": "Must a child be jaundiced to have SOS?",
+      "back": "No. Two signs are enough, such as weight gain and platelets that do not rise.",
+      "sourceBlockId": "b-hsct-sos",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hsct-8",
+      "front": "Three target organs of acute GVHD?",
+      "back": "Skin, liver and gut.",
+      "sourceBlockId": "b-hsct-mg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hsct-9",
+      "front": "When is GVHD steroid-refractory?",
+      "back": "Worse at 3 days, or no better at 7 days, on methylprednisolone 2 mg/kg/day.",
+      "sourceBlockId": "b-hsct-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hsct-10",
+      "front": "When may MMR be given after transplant?",
+      "back": "From 24 months, with no GVHD and no immune suppression.",
+      "sourceBlockId": "b-hsct-vac",
+      "kind": "manual"
+    },
+    {
+      "id": "c-hsct-11",
+      "front": "Which gland do you test each year after transplant?",
+      "back": "Thyroid: TSH.",
+      "sourceBlockId": "b-hsct-late",
+      "kind": "manual"
+    }
+  ]
+}

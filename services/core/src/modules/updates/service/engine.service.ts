@@ -17,13 +17,17 @@ import { type Reader, UpdatesWriterService } from './writer.service';
 const DAY_MS = 86_400_000;
 /** How far back a source is read; a document older than this is no longer an update. */
 const LOOK_BACK_DAYS = 21;
-/** A run cut off by a restart is taken over after this long. */
-const STALE_MS = 30 * 60_000;
+/** A run says it is still at work this often, whatever it waits for. */
+const BEAT_MS = 60_000;
+/** One not heard from for this long was cut off (a deploy, a crash): its day is taken over. */
+const STALE_MS = 5 * BEAT_MS;
 /** Drafts waiting for a doctor: past this many the engine writes no new ones until some are read. */
 const WAITING_MAX = 6;
 /** The India hour a day's run starts from, so drafts wait when the reviewing doctor starts the day. */
 const FROM_HOUR = 5;
 const LISTED = 200;
+/** New updates a day, at most, for one specialty. */
+const PICKS = 2;
 
 /**
  * The content engine (ADR-0038 §3): once an India day for each specialty it reads the sources, chooses at most two
@@ -81,6 +85,9 @@ export class UpdatesEngineService {
 
   /** Never throws: a failed day is written down as one, and tomorrow's still runs. */
   private async work(runId: string, specialtyId: string, now: Date): Promise<void> {
+    // A beat that fails is not the end: the next may pass, and `hold` stops a run whose day is gone.
+    const beat = setInterval(() => void this.hold(runId, now).catch(() => undefined), BEAT_MS);
+    beat.unref();
     try {
       const done = await this.run(runId, specialtyId, now);
       await this.finds.endDay(runId, { state: 'done', ...done });
@@ -90,6 +97,8 @@ export class UpdatesEngineService {
       log.error('UPDATES_ENGINE_FAILED', e instanceof Stopped ? e.message : e instanceof Error ? e.name : 'unknown', { specialtyId });
       // Taken over: the day is the other run's now, and this writes nothing.
       await this.finds.endDay(runId, { state: 'failed', found: 0, written: 0, note: why }).catch(() => undefined);
+    } finally {
+      clearInterval(beat);
     }
   }
 
@@ -121,32 +130,53 @@ export class UpdatesEngineService {
     const undecided = await this.finds.undecided(specialtyId, since.toISOString().slice(0, 10), 80);
     await this.hold(runId, now);
     if (!undecided.length) return { found, written, note: `${said.join(' ')} Nothing new.${quiet}`.trim() };
-    const chosen = await this.writer.choose(this.catalogue.subject(specialtyId), undecided, mine.map((u) => (u.draft ?? u.live)!.document.title));
-    if (!chosen) throw new Stopped('Rx’s model did not answer, so nothing was chosen.');
-    const picked = new Set(chosen.map((c) => c.find.id));
-    for (const c of chosen) {
-      await this.hold(runId, now);
-      await this.finds.settle(c.find.id, { state: 'chosen', why: c.why });
-      if ((await this.writeOne(runId, c.find, notes, null, now)) === 'written') written++;
+    const titles = mine.map((u) => (u.draft ?? u.live)!.document.title);
+    const picked = new Set<string>();
+    let unread = 0;
+    let silentModel = false;
+    // A document whose publisher turns us away gives its place to the next best one, once.
+    for (let room = PICKS, go = 0; room > 0 && go < 2; go++) {
+      const rest = undecided.filter((f) => !picked.has(f.id));
+      const chosen = rest.length ? await this.writer.choose(this.catalogue.subject(specialtyId), rest, titles) : [];
+      if (!chosen && go === 0) throw new Stopped('Rx’s model did not answer, so nothing was chosen.');
+      silentModel = !chosen;
+      const before = unread;
+      for (const c of (chosen ?? []).slice(0, room)) {
+        await this.hold(runId, now);
+        picked.add(c.find.id);
+        await this.finds.settle(c.find.id, { state: 'chosen', why: c.why });
+        const res = await this.writeOne(runId, c.find, notes, null, now).catch(async (e: unknown) => {
+          if (e instanceof Stopped) throw e;
+          // One document's fault is not the day's: it counts as failed, and the next is written.
+          log.error('UPDATE_NOT_WRITTEN', e instanceof Error ? e.name : 'unknown', { kind: 'fault', findId: c.find.id });
+          await this.finds.settle(c.find.id, { state: 'failed', why: 'Something went wrong on our side' });
+          return 'left' as const;
+        });
+        if (res === 'written') written++;
+        if (res === 'unread') unread++;
+        // One that could not be opened is not written: a paper that tells of it may still be chosen.
+        else titles.push(c.find.title);
+      }
+      room = unread - before;
     }
-    // Read once and passed over: not offered again, so tomorrow's choice is among what is new tomorrow.
-    for (const f of undecided) if (!picked.has(f.id)) await this.finds.settle(f.id, { state: 'skipped', why: 'Not chosen that day' });
-    said.push(chosen.length ? `Chose ${chosen.length} of ${undecided.length}.` : `Read ${undecided.length}; none worth an update.`);
+    // Read once and passed over: not offered again, so tomorrow's choice is among what is new tomorrow. Not where the
+    // model fell silent before a second choice: nobody passed those over.
+    if (!silentModel) for (const f of undecided) if (!picked.has(f.id)) await this.finds.settle(f.id, { state: 'skipped', why: 'Not chosen that day' });
+    said.push(picked.size ? `Chose ${picked.size} of ${undecided.length}.${unread ? ` ${unread} could not be opened${silentModel ? ', and Rx’s model did not answer when asked for others' : ''}.` : ''}` : `Read ${undecided.length}; none worth an update.`);
     return { found, written, note: `${said.join(' ')}${quiet}` };
   }
 
-  private async writeOne(runId: string, find: StoredFind, notes: ReadonlyArray<{ slug: string; title: string }>, again: StoredUpdate | null, now: Date): Promise<'written' | 'left'> {
+  private async writeOne(runId: string, find: StoredFind, notes: ReadonlyArray<{ slug: string; title: string }>, again: StoredUpdate | null, now: Date): Promise<'written' | 'left' | 'unread'> {
     const at = find.textUrl ?? find.url;
-    const original = find.text ?? (await this.originals.read(at));
+    const original = (find.text ?? (await this.originals.read(at)))?.replaceAll('\0', ''); // Postgres refuses a NUL, and a PDF may hold one
     if (!original) {
       await this.finds.settle(find.id, { state: 'failed', why: 'The original could not be opened' });
-      return 'left';
+      return 'unread';
     }
     const known = new Map([[at, original]]);
     const unsure = (claims: ClaimCheck[]) => claims.filter((c) => c.state !== 'supported');
     const reader: Reader = {
       doubts: async (d) => {
-        // Writing may have taken a careful model minutes: said again here, so that no other run thinks this one was cut off.
         await this.hold(runId, now);
         return unsure((await this.checking.second(d, known)) ?? this.checking.first(d, known)).map((c) => `"${c.text}": ${c.why}`);
       },
@@ -162,6 +192,7 @@ export class UpdatesEngineService {
     await this.hold(runId, now);
     const second = await this.checking.second(document, known);
     const claims = second ?? this.checking.first(document, known);
+    await this.hold(runId, now);
     // A doctor may have acted while it was being written (discarded it, sent it back for something else, or saved one by
     // this name): theirs stands, decided under the row's lock.
     const over = again?.draft ? { hash: again.draft.hash, sentBackFor: again.draft.sentBackFor! } : null;

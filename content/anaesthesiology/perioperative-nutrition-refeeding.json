@@ -1,0 +1,897 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "perioperative-nutrition-refeeding",
+    "title": "Feeding the surgical and critically ill patient",
+    "chapter": 53,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 16
+      },
+      {
+        "segment": "practice",
+        "minutes": 13
+      },
+      {
+        "segment": "pg",
+        "minutes": 15
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 11
+      }
+    ],
+    "aliases": [
+      "Refeeding syndrome",
+      "Parenteral nutrition",
+      "TPN",
+      "Enteral nutrition",
+      "Malnutrition before surgery",
+      "Tube feeding",
+      "GLIM criteria",
+      "Immunonutrition",
+      "Propofol calories",
+      "Feeding in ICU"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ESPEN: clinical nutrition in surgery, update (2025)",
+      "ESPEN: clinical nutrition in the intensive care unit (2023)",
+      "ASPEN: refeeding syndrome (2020)",
+      "NICE CG32: nutrition support for adults",
+      "Surviving Sepsis Campaign (2026)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T14:15:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-nu-refq",
+    "q-nu-placeq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-nu-who",
+      "level": 1,
+      "text": "Who is hungry",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-nu-risk",
+      "caption": "Severe risk before surgery: any one (ESPEN)",
+      "rowHeaders": true,
+      "columns": [
+        "Sign",
+        "Limit"
+      ],
+      "rows": [
+        {
+          "id": "r-weight-lost",
+          "cells": [
+            "Weight lost",
+            "Over 10 to 15% in 6 months"
+          ]
+        },
+        {
+          "id": "r-bmi",
+          "cells": [
+            "BMI",
+            "Under 18.5"
+          ]
+        },
+        {
+          "id": "r-screening-score",
+          "cells": [
+            "Screening score",
+            "NRS-2002 of 5 or more, or Subjective Global Assessment grade C"
+          ]
+        },
+        {
+          "id": "r-albumin-without-liver",
+          "cells": [
+            "Albumin (without liver or kidney disease)",
+            [
+              {
+                "text": "Under 3 g/dL: a mark of "
+              },
+              {
+                "text": "illness",
+                "bold": true
+              },
+              {
+                "text": ", not of diet"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nu-glim",
+      "content": [
+        {
+          "text": "GLIM",
+          "bold": true
+        },
+        {
+          "text": " makes the diagnosis: one thing you see (weight loss, low BMI, little muscle) "
+        },
+        {
+          "text": "and",
+          "bold": true
+        },
+        {
+          "text": " one reason (poor intake or absorption, or inflammation). Weigh everyone: a fat patient can be starved."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nu-delay",
+      "content": [
+        {
+          "text": "At severe risk, "
+        },
+        {
+          "text": "feed for 10 to 14 days before big planned surgery",
+          "bold": true
+        },
+        {
+          "text": " (at least 7), also in cancer: it lowers complications. By mouth first, with protein drinks beside meals. For cancer of the gut ESPEN adds a formula with arginine, omega-3 fats and nucleotides for 5 to 7 days. After surgery: food within hours, as in enhanced recovery."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nu-stress",
+      "content": [
+        {
+          "text": "Hunger burns fat; "
+        },
+        {
+          "text": "illness burns muscle",
+          "bold": true
+        },
+        {
+          "text": ", whatever you feed. Thigh muscle lost about 18% of its area in the first ten days of critical illness. Food, less sedation and early movement go together."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nu-delayq",
+      "questionId": "q-nu-delayq"
+    },
+    {
+      "type": "heading",
+      "id": "h-nu-how",
+      "level": 1,
+      "text": "How to feed",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-nu-need",
+      "caption": "How much",
+      "rowHeaders": true,
+      "columns": [
+        "What",
+        "Amount a day"
+      ],
+      "rows": [
+        {
+          "id": "r-energy",
+          "cells": [
+            "Energy",
+            [
+              {
+                "text": "25 to 30 kcal/kg in the steady surgical patient. Critical illness: "
+              },
+              {
+                "text": "not over 70% of need in the first week",
+                "bold": true
+              },
+              {
+                "text": ", then full"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-protein",
+          "cells": [
+            "Protein",
+            "1.2 to 1.5 g/kg; about 1.3 in critical illness, reached step by step. No high dose with kidney injury"
+          ]
+        },
+        {
+          "id": "r-fluid",
+          "cells": [
+            "Fluid",
+            "25 to 30 mL/kg"
+          ]
+        },
+        {
+          "id": "r-fat-in-propofol",
+          "cells": [
+            "Fat in propofol",
+            [
+              {
+                "text": "1.1 kcal/mL",
+                "bold": true
+              },
+              {
+                "text": " of 1% or 2%: count it"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-in-obesity",
+          "cells": [
+            "In obesity",
+            "Reckon with adjusted weight"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nu-over",
+      "content": [
+        {
+          "text": "Too much food harms",
+          "bold": true
+        },
+        {
+          "text": ": high sugar, fatty liver, more carbon dioxide to breathe out, slow weaning. Propofol 1% at 20 mL/h brings 20 × 24 × 1.1 = 528 kcal of pure fat a day. Take it off the feed and make up the protein; check triglycerides."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nu-route",
+      "caption": "Which way",
+      "rowHeaders": true,
+      "columns": [
+        "Way",
+        "When",
+        "Trouble"
+      ],
+      "rows": [
+        {
+          "id": "r-gut",
+          "cells": [
+            [
+              {
+                "text": "Gut",
+                "bold": true
+              }
+            ],
+            "Within 24 to 48 hours, once shock is settling",
+            "Diarrhoea (look at the drugs first), wrong place, aspiration: head up 30 to 45 degrees"
+          ]
+        },
+        {
+          "id": "r-past-the-stomach",
+          "cells": [
+            "Past the stomach",
+            "Stomach does not empty, high aspiration risk",
+            "Hard to place"
+          ]
+        },
+        {
+          "id": "r-vein",
+          "cells": [
+            [
+              {
+                "text": "Vein",
+                "bold": true
+              }
+            ],
+            "Gut not usable: within 3 to 7 days, sooner if very thin",
+            [
+              {
+                "text": "Line infection, sugar, liver, no gut use",
+                "bold": true
+              },
+              {
+                "text": ". Needs its own central lumen"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nu-propq",
+      "questionId": "q-nu-propq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-nu-stay",
+      "content": "Bowel sounds are not needed to start. A stomach residue under 500 mL is no reason to stop: try metoclopramide or erythromycin (watch the QT), then a tube beyond the stomach. Real reasons to hold the feed: rising shock, dead or blocked bowel, a tense belly, active bleeding from the gut."
+    },
+    {
+      "type": "pearl",
+      "id": "b-nu-place",
+      "content": [
+        {
+          "text": "Check a stomach tube before the first feed: "
+        },
+        {
+          "text": "aspirate with a pH of 5.5 or less, or an X-ray",
+          "bold": true
+        },
+        {
+          "text": " if there is none or the pH is higher (acid blockers raise it). In a ventilated patient many units take the film every time. Air heard over the belly proves nothing. Mark the tube at the nose and look at the mark before each feed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nu-fast",
+      "content": [
+        {
+          "text": "Tube-fed and going to theatre.",
+          "bold": true
+        },
+        {
+          "text": " Long repeated fasts starve him. With a cuffed tube in place and surgery away from the airway and belly, many units stop the feed only shortly before, or not at all, and empty the stomach. Without a protected airway, or for a tracheostomy, use the usual 6 hours."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nu-shockq",
+      "questionId": "q-nu-shockq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-nu-placeq",
+      "questionId": "q-nu-placeq"
+    },
+    {
+      "type": "heading",
+      "id": "h-nu-ref",
+      "level": 1,
+      "text": "Refeeding",
+      "minutes": 5
+    },
+    {
+      "type": "trap",
+      "id": "b-nu-refeed",
+      "title": "The meal that kills",
+      "content": [
+        {
+          "text": "After more than 5 to 10 days with little or no food, sugar brings insulin, and insulin drives "
+        },
+        {
+          "text": "phosphate, potassium and magnesium",
+          "bold": true
+        },
+        {
+          "text": " into the cells. Within 2 to 5 days: weak heart, weak breath, fits. Thiamine is used up: confusion, eyes that do not move, lactate. "
+        },
+        {
+          "text": "A plain glucose drip can start it.",
+          "bold": true
+        },
+        {
+          "text": " ASPEN calls it refeeding when one of the three falls by 10% or more within 5 days."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nu-refdo",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-at-risk-bmi",
+          "text": "At risk: BMI under 16, over 15% lost, nothing for 10 days, or low salts before food; alcohol adds to it"
+        },
+        {
+          "id": "i-thiamine-before-the",
+          "text": [
+            {
+              "text": "Thiamine before the first sugar",
+              "bold": true
+            },
+            {
+              "text": ": 100 mg IV or more, or 200 to 300 mg a day by mouth, for up to 10 days"
+            }
+          ]
+        },
+        {
+          "id": "i-start-with-10",
+          "text": "Start with 10 kcal/kg a day (5 if extreme; ASPEN allows 10 to 20), up over 4 to 7 days"
+        },
+        {
+          "id": "i-phosphate-potassium-and",
+          "text": "Phosphate, potassium and magnesium every 12 hours for three days, and replace them"
+        },
+        {
+          "id": "i-phosphate-falls-under",
+          "text": "Phosphate falls under 0.65 mmol/L (2 mg/dL): cut the feed by about half for 48 hours, replace, then climb again"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nu-tpn",
+      "content": [
+        {
+          "text": "Feeding by vein and theatre",
+          "bold": true
+        },
+        {
+          "text": ": do not stop it suddenly, as sugar can fall, above all with insulin running. Go on at the same or half rate, or hang 10% glucose, and measure sugar every hour. Give "
+        },
+        {
+          "text": "no drug in that lumen",
+          "bold": true
+        },
+        {
+          "text": ". Treat sugar from 180 mg/dL; aim at 140 to 180. New fever: think of the line, and of Candida."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nu-refq",
+      "questionId": "q-nu-refq"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-nu-alg",
+      "title": "How do I feed him?",
+      "nodes": [
+        {
+          "id": "n-a",
+          "text": "Can he eat over half of what he needs?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Food and protein drinks"
+            },
+            {
+              "label": "No",
+              "to": "n-b"
+            }
+          ]
+        },
+        {
+          "id": "n-b",
+          "text": "Does the gut work, and is shock settling?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Tube within 24 to 48 hours"
+            },
+            {
+              "label": "Shock still rising",
+              "outcome": "Wait, look again every day"
+            },
+            {
+              "label": "Gut fails",
+              "outcome": "By vein within 3 to 7 days, sooner if very thin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-nu-india",
+      "content": [
+        {
+          "text": "Bag feeds are dear, and many Indian units use a kitchen feed of milk, egg, sugar, oil and rice. The Indian intensive care guideline of 2018 prefers ready-made feeds, as "
+        },
+        {
+          "text": "kitchen blends carry more germs and their content varies from batch to batch",
+          "bold": true
+        },
+        {
+          "text": ". If the kitchen is all you have: a dietitian's recipe with counted protein, clean hands, made fresh, nothing left standing."
+        }
+      ],
+      "sources": [
+        "Indian Society of Critical Care Medicine: nutrition in critically ill patients (2018)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-nu-sum",
+      "points": [
+        {
+          "id": "p-severe-risk-over",
+          "text": "Severe risk (over 10% lost, BMI under 18.5): feed 10 to 14 days first."
+        },
+        {
+          "id": "p-gut-before-vein",
+          "text": "Gut before vein; within 24 to 48 hours once shock settles."
+        },
+        {
+          "id": "p-critical-illness-not",
+          "text": "Critical illness: not over 70% of need in week one. Count propofol."
+        },
+        {
+          "id": "p-tube-position-ph",
+          "text": "Tube position: pH 5.5 or less, or X-ray. Never the sound of air."
+        },
+        {
+          "id": "p-thiamine-before-sugar",
+          "text": "Thiamine before sugar; phosphate falls within days."
+        },
+        {
+          "id": "p-never-stop-feeding",
+          "text": "Never stop feeding by vein suddenly."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-nu-delayq",
+      "stem": "A man with stomach cancer that can be removed has lost 13 kg of 68 in four months; BMI 17.8, albumin 2.7. He can swallow fluids. The list has a place in three days. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Operate in three days: cancer cannot wait"
+        },
+        {
+          "key": "B",
+          "text": "Feed him for 10 to 14 days with drinks or a tube, starting slowly, then operate"
+        },
+        {
+          "key": "C",
+          "text": "Albumin by vein to 3.5, then operate"
+        },
+        {
+          "key": "D",
+          "text": "Feeding by vein for four weeks"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It grows.",
+          "C": "The number is low.",
+          "D": "It is sure to arrive."
+        },
+        "whyRight": "He is also at risk of refeeding: thiamine first, watch phosphate. Use the time for walking, iron and stopping smoking.",
+        "memoryCues": [
+          "Weak and thin: two weeks in."
+        ],
+        "allOptions": {
+          "A": "Two weeks change little for the cancer, and much for the join.",
+          "B": "Correct: he has three marks of severe risk.",
+          "C": "It feeds nobody; it mends the number for a day.",
+          "D": "His gut works, and four weeks is too long."
+        },
+        "references": [
+          {
+            "source": "ESPEN: clinical nutrition in surgery, update (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "preoperative"
+      ],
+      "teaches": [
+        "b-nu-delay",
+        "b-nu-risk"
+      ]
+    },
+    {
+      "id": "q-nu-propq",
+      "stem": "A man of 70 kg is on day 3 of ventilation. Propofol 1% runs at 25 mL/h. Your aim for today is 70% of 25 kcal/kg. How much should the tube feed bring?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1,225 kcal"
+        },
+        {
+          "key": "B",
+          "text": "1,750 kcal"
+        },
+        {
+          "key": "C",
+          "text": "About 565 kcal, with extra protein"
+        },
+        {
+          "key": "D",
+          "text": "Nothing: propofol feeds him"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is 70% of 1,750.",
+          "B": "It is his full need.",
+          "D": "It has calories."
+        },
+        "whyRight": "The feed is now so small that protein falls short: add a protein powder or a protein-rich feed.",
+        "memoryCues": [
+          "White drip, white fat: count it."
+        ],
+        "allOptions": {
+          "A": "It leaves out the fat in propofol.",
+          "B": "Too much in the first week, and propofol comes on top.",
+          "C": "Correct: 1,225 less 25 × 24 × 1.1 = 660.",
+          "D": "It has no protein and no sugar."
+        },
+        "references": [
+          {
+            "source": "ESPEN: clinical nutrition in the intensive care unit (2023)"
+          },
+          {
+            "source": "Product information: propofol"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "propofol"
+      ],
+      "teaches": [
+        "b-nu-need",
+        "b-nu-over"
+      ]
+    },
+    {
+      "id": "q-nu-shockq",
+      "stem": "A man with septic shock needs 0.6 micrograms/kg/min of noradrenaline, rising, lactate 6. It is his first day. When do you feed him?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Full tube feed now"
+        },
+        {
+          "key": "B",
+          "text": "By vein now, full amount"
+        },
+        {
+          "key": "C",
+          "text": "Wait until shock settles and doses fall, then slow tube feed of 10 to 20 mL/h"
+        },
+        {
+          "key": "D",
+          "text": "After ten days"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Early feeding is good.",
+          "B": "It spares the gut.",
+          "D": "He has reserves."
+        },
+        "whyRight": "A stable, low dose of noradrenaline is no reason to withhold food. Stop and look again if the belly swells or lactate climbs.",
+        "memoryCues": [
+          "First pressure, then porridge."
+        ],
+        "allOptions": {
+          "A": "Full early feed in shock brought more dead bowel in NUTRIREA-2.",
+          "B": "Full early feeding has no gain in shock, by either way.",
+          "C": "Correct: small feeds are safe once he is steady.",
+          "D": "Muscle goes fast; start within about two to three days."
+        },
+        "references": [
+          {
+            "source": "ESPEN: clinical nutrition in the intensive care unit (2023)"
+          },
+          {
+            "source": "NUTRIREA-2 trial (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "enteral"
+      ],
+      "teaches": [
+        "b-nu-route",
+        "b-nu-need"
+      ]
+    },
+    {
+      "id": "q-nu-placeq",
+      "stem": "A nurse has passed a stomach tube in a drowsy man. She hears air bubble over the belly and asks to start the feed. No fluid comes back on suction. What do you say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start: the sound is clear"
+        },
+        {
+          "key": "B",
+          "text": "Start with 50 mL of water"
+        },
+        {
+          "key": "C",
+          "text": "Start: he is not coughing"
+        },
+        {
+          "key": "D",
+          "text": "Wait for a chest X-ray read by a trained doctor"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is an old test.",
+          "B": "Water seems harmless.",
+          "C": "A tube in the airway should make him cough."
+        },
+        "whyRight": "On the film the tube runs down the middle, crosses the diaphragm and ends to the left below it.",
+        "memoryCues": [
+          "Never trust the whoosh."
+        ],
+        "allOptions": {
+          "A": "Air in the lung base sounds the same.",
+          "B": "In the lung it is not.",
+          "C": "Drowsy and ventilated patients may not.",
+          "D": "Correct: without an aspirate only the film can tell."
+        },
+        "references": [
+          {
+            "source": "NHS Improvement: nasogastric tube misplacement, patient safety alert (2016)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "tube-position"
+      ],
+      "teaches": [
+        "b-nu-place"
+      ]
+    },
+    {
+      "id": "q-nu-refq",
+      "stem": "A man with cancer of the gullet has eaten almost nothing for three weeks. Two days after full feeding began he cannot be weaned and his heart is weak. Which test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Phosphate, with potassium and magnesium"
+        },
+        {
+          "key": "B",
+          "text": "Albumin"
+        },
+        {
+          "key": "C",
+          "text": "Vitamin B12"
+        },
+        {
+          "key": "D",
+          "text": "Thyroid hormones"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "He is thin.",
+          "C": "He is short of all.",
+          "D": "He is weak."
+        },
+        "whyRight": "Give phosphate by vein and thiamine, and cut the feed in half. Do not stop it.",
+        "memoryCues": [
+          "Fed fast, phosphate low."
+        ],
+        "allOptions": {
+          "A": "Correct: low phosphate leaves the diaphragm without fuel.",
+          "B": "It tells nothing about today.",
+          "C": "It does not stop breathing in two days.",
+          "D": "They do not change so fast."
+        },
+        "references": [
+          {
+            "source": "ASPEN: refeeding syndrome (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "refeeding"
+      ],
+      "teaches": [
+        "b-nu-refeed",
+        "b-nu-refdo"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-how-long-to",
+      "front": "How long to feed before big surgery at severe risk?",
+      "back": "10 to 14 days (ESPEN 2025).",
+      "sourceBlockId": "b-nu-delay",
+      "kind": "manual"
+    },
+    {
+      "id": "c-is-albumin-a",
+      "front": "Is albumin a test of nutrition?",
+      "back": "No, it marks illness.",
+      "sourceBlockId": "b-nu-risk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-energy-in-propofol",
+      "front": "Energy in propofol?",
+      "back": "1.1 kcal/mL.",
+      "sourceBlockId": "b-nu-need",
+      "kind": "manual"
+    },
+    {
+      "id": "c-energy-limit-in",
+      "front": "Energy limit in the first week of critical illness?",
+      "back": "About 70% of need.",
+      "sourceBlockId": "b-nu-need",
+      "kind": "manual"
+    },
+    {
+      "id": "c-when-does-tube",
+      "front": "When does tube feeding start in intensive care?",
+      "back": "Within 24 to 48 hours, once shock is settling.",
+      "sourceBlockId": "b-nu-route",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-do-you",
+      "front": "How do you check a stomach tube?",
+      "back": "Aspirate pH 5.5 or less, or X-ray.",
+      "sourceBlockId": "b-nu-place",
+      "kind": "manual"
+    },
+    {
+      "id": "c-key-salt-in",
+      "front": "Key salt in refeeding?",
+      "back": "Phosphate.",
+      "sourceBlockId": "b-nu-refeed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-comes-before",
+      "front": "What comes before the first sugar?",
+      "back": "Thiamine.",
+      "sourceBlockId": "b-nu-refdo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-starting-energy-at",
+      "front": "Starting energy at high refeeding risk?",
+      "back": "10 kcal/kg a day; 5 if extreme.",
+      "sourceBlockId": "b-nu-refdo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-danger-of-stopping",
+      "front": "Danger of stopping vein feeding suddenly?",
+      "back": "Low sugar.",
+      "sourceBlockId": "b-nu-tpn",
+      "kind": "manual"
+    }
+  ]
+}

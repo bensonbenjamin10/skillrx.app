@@ -1,0 +1,1638 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "antibiotics-stewardship",
+    "title": "Antibiotics in children: choose, dose, review, stop, and keep infection from spreading",
+    "chapter": 225,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Antibiotic stewardship",
+      "Rational antibiotic use",
+      "AWaRe",
+      "Schedule H1",
+      "Antibiotic time-out",
+      "De-escalation",
+      "Hand hygiene",
+      "Isolation precautions",
+      "Penicillin allergy",
+      "When to keep a child off school",
+      "Antibiotic dose by weight",
+      "AMR"
+    ],
+    "alsoCovers": [
+      226,
+      216,
+      217
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "WHO AWaRe classification (2025) and antibiotic book (2022)",
+      "WHO guideline on pneumonia and diarrhoea in children up to 10 years (2024)",
+      "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes",
+      "IAP Standard Treatment Guidelines 2022",
+      "WHO guidelines on hand hygiene in health care (2009)",
+      "UKHSA: public health exclusion periods in children's settings (2026)",
+      "Surviving Sepsis Campaign: children (2026)",
+      "National Action Plan on AMR 2.0 (2025)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-abs-review",
+    "q-abs-peak"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-abs-start",
+      "level": 1,
+      "text": "Does this child need an antibiotic?",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-abs-why",
+      "content": [
+        {
+          "text": "Most fevers, coughs and loose stools in children are viral. An antibiotic then gives "
+        },
+        {
+          "text": "no benefit and real harm",
+          "bold": true
+        },
+        {
+          "text": ": diarrhoea, rash, a false \"allergy\" label, and resistant germs that the child carries home. So ask one question before the drug name: "
+        },
+        {
+          "text": "where is the bacterial infection?",
+          "bold": true
+        },
+        {
+          "text": " If you cannot name a site, look again before you write."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-abs-need",
+      "caption": "Common illnesses: is an antibiotic needed?",
+      "rowHeaders": true,
+      "columns": [
+        "Illness",
+        "Antibiotic",
+        "What to do or look for"
+      ],
+      "rows": [
+        {
+          "id": "r-cold",
+          "cells": [
+            "Cold, croup, bronchiolitis",
+            [
+              {
+                "text": "No",
+                "bold": true
+              }
+            ],
+            "Fluids, comfort, and a clear plan for return"
+          ]
+        },
+        {
+          "id": "r-wat",
+          "cells": [
+            "Watery diarrhoea",
+            [
+              {
+                "text": "No",
+                "bold": true
+              },
+              {
+                "text": ", as a rule"
+              }
+            ],
+            "ORS and zinc. Consider one in cholera, severe malnutrition, weak immunity or a sick baby under 3 months"
+          ]
+        },
+        {
+          "id": "r-throat",
+          "cells": [
+            "Sore throat",
+            "Only if group A streptococcus is likely or proved",
+            "Score or test first"
+          ]
+        },
+        {
+          "id": "r-ear",
+          "cells": [
+            "Red ear drum",
+            [
+              {
+                "text": "Only if the drum "
+              },
+              {
+                "text": "bulges",
+                "bold": true
+              },
+              {
+                "text": " or leaks pus"
+              }
+            ],
+            "A red drum from crying is not otitis"
+          ]
+        },
+        {
+          "id": "r-pneu",
+          "cells": [
+            "Fast breathing or chest indrawing",
+            [
+              {
+                "text": "Yes",
+                "bold": true
+              }
+            ],
+            "Amoxicillin by mouth; admit for danger signs"
+          ]
+        },
+        {
+          "id": "r-blood",
+          "cells": [
+            "Visible blood in stool",
+            [
+              {
+                "text": "Yes",
+                "bold": true
+              }
+            ],
+            "Treat as Shigella"
+          ]
+        },
+        {
+          "id": "r-seps",
+          "cells": [
+            "Any sick baby under 2 months",
+            [
+              {
+                "text": "Yes, now",
+                "bold": true
+              }
+            ],
+            "Culture, first dose, refer or admit"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-abs-first",
+      "title": "Fever in a child: antibiotic now, later or not at all?",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Is the child in shock, or is sepsis probable?",
+          "branches": [
+            {
+              "label": "Shock",
+              "outcome": "Culture if it causes no delay. Broad antibiotic within 1 hour"
+            },
+            {
+              "label": "Probable sepsis, no shock",
+              "outcome": "Quick tests, then an antibiotic within 3 hours if sepsis is still likely"
+            },
+            {
+              "label": "Neither",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Is the child under 2 months, neutropenic or without a spleen?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat as an emergency: culture and start at once"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Can you name a likely bacterial site from the history, the examination and a urine test?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Take the right culture. Use the narrow first-choice drug"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Does the child look well, drink and have a parent who can return?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "No antibiotic. Give danger signs and see again in 24 to 48 hours"
+            },
+            {
+              "label": "No",
+              "outcome": "Admit, test and watch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-abs-cult",
+      "content": [
+        {
+          "text": "Culture before the first dose, if you can take it quickly.",
+          "bold": true
+        },
+        {
+          "text": " One dose can clear the urine and CSF for good, and then nobody can narrow or stop with confidence. Volume matters: 1 to 2 mL of blood in a baby, 3 to 5 mL or more in an older child. In shock, never wait for a culture."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-abs-cold",
+      "questionId": "q-abs-cold"
+    },
+    {
+      "type": "heading",
+      "id": "h-abs-dose",
+      "level": 1,
+      "text": "Choose the drug, and dose it for a child",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-abs-aware",
+      "content": [
+        {
+          "text": "WHO sorts antibiotics into three groups, "
+        },
+        {
+          "text": "AWaRe",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Access",
+          "bold": true
+        },
+        {
+          "text": ": narrow first choices such as amoxicillin, cloxacillin, gentamicin and co-trimoxazole. "
+        },
+        {
+          "text": "Watch",
+          "bold": true
+        },
+        {
+          "text": ": more likely to drive resistance, so kept for named uses: azithromycin, cefixime, ceftriaxone, ciprofloxacin, piperacillin-tazobactam, meropenem, vancomycin. "
+        },
+        {
+          "text": "Reserve",
+          "bold": true
+        },
+        {
+          "text": ": last resort, such as colistin, linezolid and ceftazidime-avibactam. The world target is "
+        },
+        {
+          "text": "70% of use from Access by 2030",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-abs-resist",
+      "caption": "Resistant germs: what the report means",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "What happens",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-esbl",
+          "cells": [
+            [
+              {
+                "text": "ESBL",
+                "bold": true
+              },
+              {
+                "text": ": E. coli, Klebsiella"
+              }
+            ],
+            "Breaks ceftriaxone and cefotaxime",
+            [
+              {
+                "text": "Meropenem",
+                "bold": true
+              },
+              {
+                "text": " if severe. A simple bladder infection may need only nitrofurantoin, by culture"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ampc",
+          "cells": [
+            [
+              {
+                "text": "AmpC",
+                "bold": true
+              },
+              {
+                "text": ": Enterobacter, Citrobacter freundii"
+              }
+            ],
+            "May turn resistant to ceftriaxone during treatment",
+            "Cefepime or meropenem, by culture"
+          ]
+        },
+        {
+          "id": "r-cre",
+          "cells": [
+            [
+              {
+                "text": "Carbapenemase",
+                "bold": true
+              },
+              {
+                "text": ": NDM, OXA-48"
+              }
+            ],
+            "Meropenem may fail",
+            "Specialist help. Ceftazidime-avibactam for OXA-48, with aztreonam added for NDM; colistin if nothing else"
+          ]
+        },
+        {
+          "id": "r-mrsa",
+          "cells": [
+            [
+              {
+                "text": "MRSA",
+                "bold": true
+              },
+              {
+                "text": ": altered binding protein"
+              }
+            ],
+            "Cloxacillin and nearly all other beta-lactams fail",
+            "Vancomycin if ill; linezolid is a reserve"
+          ]
+        },
+        {
+          "id": "r-pneu",
+          "cells": [
+            "Pneumococcus with raised penicillin MIC",
+            "More drug overcomes it, outside meningitis",
+            "High-dose amoxicillin. In meningitis, ceftriaxone with vancomycin"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-abs-kill",
+      "caption": "How the drug kills decides how you give it",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "Drugs",
+        "So"
+      ],
+      "rows": [
+        {
+          "id": "r-time",
+          "cells": [
+            [
+              {
+                "text": "Time",
+                "bold": true
+              },
+              {
+                "text": " above the MIC"
+              }
+            ],
+            "Penicillins, cephalosporins, carbapenems",
+            "Give often. In a very sick child, run it over 3 to 4 hours after the first dose"
+          ]
+        },
+        {
+          "id": "r-peak",
+          "cells": [
+            [
+              {
+                "text": "Peak",
+                "bold": true
+              },
+              {
+                "text": " height"
+              }
+            ],
+            "Aminoglycosides",
+            "One full dose a day kills better and spares the kidney"
+          ]
+        },
+        {
+          "id": "r-auc",
+          "cells": [
+            [
+              {
+                "text": "Total exposure",
+                "bold": true
+              },
+              {
+                "text": " (AUC)"
+              }
+            ],
+            "Vancomycin, fluoroquinolones",
+            "Follow vancomycin with levels"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-abs-child",
+      "caption": "A child is not a small adult",
+      "rowHeaders": true,
+      "columns": [
+        "Age or state",
+        "What differs",
+        "What it means for you"
+      ],
+      "rows": [
+        {
+          "id": "r-nb",
+          "cells": [
+            "Newborn",
+            "Slow kidney and liver, more body water",
+            "Larger dose per kg of some drugs, wider gaps. Use a newborn table"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "1 to 10 years",
+            "Fast clearance",
+            [
+              {
+                "text": "Often "
+              },
+              {
+                "text": "more mg per kg",
+                "bold": true
+              },
+              {
+                "text": " than an adult, and more often"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-big",
+          "cells": [
+            "Heavy teenager",
+            "The sum passes the adult dose",
+            [
+              {
+                "text": "Stop at the maximum dose",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-kid",
+          "cells": [
+            "Kidney injury",
+            "Drug builds up",
+            "Full first dose, then cut or space the rest"
+          ]
+        },
+        {
+          "id": "r-mal",
+          "cells": [
+            "Severe malnutrition",
+            "Fever and signs hidden",
+            "Treat on suspicion, by the malnutrition plan"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-abs-avoid",
+      "caption": "Drugs that need care by age",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Risk",
+        "Rule"
+      ],
+      "rows": [
+        {
+          "id": "r-cef",
+          "cells": [
+            "Ceftriaxone in newborns",
+            "Pushes bilirubin off albumin; forms crystals with IV calcium",
+            "Use cefotaxime if jaundiced or on IV calcium"
+          ]
+        },
+        {
+          "id": "r-cot",
+          "cells": [
+            "Co-trimoxazole",
+            "Bilirubin toxicity",
+            "Not in the first 6 weeks, unless advised for HIV exposure or by a specialist"
+          ]
+        },
+        {
+          "id": "r-dox",
+          "cells": [
+            "Doxycycline",
+            "Old fear of stained teeth",
+            "Short courses are safe at any age for scrub typhus"
+          ]
+        },
+        {
+          "id": "r-fq",
+          "cells": [
+            "Fluoroquinolones",
+            "Tendon and joint pain; hides TB",
+            "Only where no safer oral drug will work"
+          ]
+        },
+        {
+          "id": "r-chl",
+          "cells": [
+            "Chloramphenicol",
+            "Grey baby; marrow failure",
+            "Avoid in newborns"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-abs-peak",
+      "questionId": "q-abs-peak"
+    },
+    {
+      "type": "text",
+      "id": "b-abs-allergy",
+      "content": [
+        {
+          "text": "\"Allergic to penicillin\" is usually wrong.",
+          "bold": true
+        },
+        {
+          "text": " Under 1 in 10 labelled children prove allergic on testing. A mild, non-itchy rash some days into a viral illness is low risk, and such a child can have a supervised oral amoxicillin test dose. Hives, swelling or wheeze within an hour, or anaphylaxis, need an allergist. After Stevens-Johnson syndrome, DRESS or organ damage, never give that drug family again."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-abs-max",
+      "title": "Where people go wrong: weight times dose, with no ceiling",
+      "content": [
+        {
+          "text": "A 48 kg girl with chest indrawing pneumonia is written up for amoxicillin 40 mg/kg twice a day, which is 1.9 g a dose. "
+        },
+        {
+          "text": "Above about 25 kg, look for the maximum on every line.",
+          "bold": true
+        },
+        {
+          "text": " Here it is 1 g a dose. The opposite error is as common: a syrup dose that was right two years ago and has not grown with the child. Weigh, multiply, check the ceiling, then write the volume in mL."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-abs-label",
+      "questionId": "q-abs-label"
+    },
+    {
+      "type": "heading",
+      "id": "h-abs-stop",
+      "level": 1,
+      "text": "Review at 48 hours, and know the last day",
+      "minutes": 6
+    },
+    {
+      "type": "list",
+      "id": "b-abs-timeout",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Stop",
+              "bold": true
+            },
+            {
+              "text": ", if cultures are clean and another cause is found."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Narrow",
+              "bold": true
+            },
+            {
+              "text": " to the simplest drug on the culture report."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Switch to oral",
+              "bold": true
+            },
+            {
+              "text": " once the child is better, drinking, and has no meningitis, endocarditis or undrained pus."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Set the last day",
+              "bold": true
+            },
+            {
+              "text": " and write it on the chart."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": "If worse: look for pus, a line, a wrong diagnosis or a wrong dose before a \"higher\" drug."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-abs-days",
+      "caption": "How long?",
+      "rowHeaders": true,
+      "columns": [
+        "Infection",
+        "Days",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-pn",
+          "cells": [
+            "Pneumonia with indrawing, treated at home",
+            [
+              {
+                "text": "5",
+                "bold": true
+              }
+            ],
+            "Fast breathing alone: WHO 2024 accepts 3 days where HIV is uncommon"
+          ]
+        },
+        {
+          "id": "r-st",
+          "cells": [
+            "Streptococcal throat",
+            [
+              {
+                "text": "10",
+                "bold": true
+              }
+            ],
+            "Or one benzathine injection. India still has rheumatic fever"
+          ]
+        },
+        {
+          "id": "r-om",
+          "cells": [
+            "Otitis media",
+            "10 under 2 years or if severe; 7 at 2 to 5; 5 to 7 from 6 years",
+            "Sure diagnosis only"
+          ]
+        },
+        {
+          "id": "r-ty",
+          "cells": [
+            "Typhoid",
+            "Cefixime 14, azithromycin 7",
+            "Fever may take 4 to 7 days to settle"
+          ]
+        },
+        {
+          "id": "r-me",
+          "cells": [
+            "Meningitis",
+            "Meningococcus 5 to 7, Hib 7 to 10, pneumococcus 10 to 14",
+            "Gram-negative in a newborn: 21 or more"
+          ]
+        },
+        {
+          "id": "r-bj",
+          "cells": [
+            "Septic arthritis; osteomyelitis",
+            "10 to 14; 3 to 4 weeks",
+            "Oral after 2 to 4 days if better"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-abs-crp",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "normal CRP at 24 to 48 hours helps you stop",
+          "bold": true
+        },
+        {
+          "text": ". A raised CRP does not prove a bacterial infection, and a well child is not kept on a drug for a number. Treat the child, not the slide."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-abs-team",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "A hospital stewardship team",
+              "bold": true
+            },
+            {
+              "text": " is a clinician, a microbiologist, a pharmacist and an infection control nurse, with backing from the head of the hospital."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Two steps change practice most: "
+            },
+            {
+              "text": "review with feedback",
+              "bold": true
+            },
+            {
+              "text": " to the prescriber at 48 to 72 hours, and "
+            },
+            {
+              "text": "approval before use",
+              "bold": true
+            },
+            {
+              "text": " for reserve drugs."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": "Write the local guide from the yearly antibiogram. Track days of therapy per 1,000 patient days, and the share of Access drugs."
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Prevention has a short list.",
+              "bold": true
+            },
+            {
+              "text": " Before surgery that needs it: one dose within 60 minutes before the cut, stopped by 24 hours. Also rheumatic fever, close contacts of meningococcus, and co-trimoxazole in HIV."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-abs-case",
+      "title": "\"Doctor, meropenem is not working\"",
+      "presentation": "A 7-year-old has a right lung pneumonia. On day 4 of ceftriaxone he still has 39 C. The team wants meropenem. He breathes 44 times a minute, and the right base is dull.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What do you do before you change the drug?",
+          "reveal": "Examine and scan the chest. Dullness and lasting fever mean fluid or pus until proved otherwise."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "Ultrasound shows 4 cm of fluid with strands. What treats him?",
+          "reveal": "A chest drain, with a fibrinolytic. No drug sterilises a bag of pus. Send the fluid for culture, a cell count and a TB test."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "Which antibiotic now?",
+          "reveal": "Keep ceftriaxone and add cloxacillin 50 mg/kg IV 6-hourly, at most 2 g a dose, for staphylococcus. Meropenem adds nothing for the usual germs."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "How do you use the culture?",
+          "reveal": "If it grows a penicillin-sensitive pneumococcus, narrow to ampicillin, then oral amoxicillin."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-abs-review",
+      "questionId": "q-abs-review"
+    },
+    {
+      "type": "question",
+      "id": "b-q-abs-len",
+      "questionId": "q-abs-len"
+    },
+    {
+      "type": "india",
+      "id": "b-abs-india",
+      "content": [
+        {
+          "text": "India's hospitals report high resistance to third-generation cephalosporins in E. coli and Klebsiella, and carbapenem resistance in many Klebsiella. "
+        },
+        {
+          "text": "Schedule H1",
+          "bold": true
+        },
+        {
+          "text": " needs a prescription and a separate pharmacy register for listed drugs. These include third- and fourth-generation cephalosporins, carbapenems, newer fluoroquinolones and TB drugs. The "
+        },
+        {
+          "text": "red line",
+          "bold": true
+        },
+        {
+          "text": " on a strip marks a prescription-only drug. The second National Action Plan on AMR, for 2025 to 2029, was launched in November 2025. In your clinic, start by auditing one thing: how many colds left with an antibiotic."
+        }
+      ],
+      "sources": [
+        "ICMR Antimicrobial Resistance Surveillance Network annual report 2024",
+        "Drugs and Cosmetics Rules, Schedule H1",
+        "MoHFW: National Action Plan on Antimicrobial Resistance 2.0 (2025)"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-abs-spread",
+      "level": 1,
+      "text": "Stop the spread: ward, clinic and school",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-abs-hands",
+      "content": [
+        {
+          "text": "Clean hands are the strongest single measure.",
+          "bold": true
+        },
+        {
+          "text": " WHO's five moments: before touching the child, before a clean procedure, after body fluid, after touching the child, after touching the surroundings. Alcohol rub takes 20 to 30 seconds. Use "
+        },
+        {
+          "text": "soap and water",
+          "bold": true
+        },
+        {
+          "text": ", 40 to 60 seconds, if hands look dirty and after a child with C. difficile, whose spores survive alcohol."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-abs-prec",
+      "caption": "Standard care for all, plus one of these",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "For",
+        "What you add"
+      ],
+      "rows": [
+        {
+          "id": "r-con",
+          "cells": [
+            [
+              {
+                "text": "Contact",
+                "bold": true
+              }
+            ],
+            "Diarrhoea in nappies, scabies, RSV, resistant bacteria",
+            "Gloves and gown; own stethoscope"
+          ]
+        },
+        {
+          "id": "r-dro",
+          "cells": [
+            [
+              {
+                "text": "Droplet",
+                "bold": true
+              }
+            ],
+            "Influenza, pertussis, mumps, diphtheria, meningococcus (first 24 hours of treatment)",
+            "Surgical mask, 1 metre or more between beds"
+          ]
+        },
+        {
+          "id": "r-air",
+          "cells": [
+            [
+              {
+                "text": "Airborne",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "TB, measles, chickenpox",
+                "bold": true
+              },
+              {
+                "text": " (with contact care)"
+              }
+            ],
+            "N95 or an immune carer; single room, window open, door shut"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-abs-lines",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Ask each morning: does this child still need the drip, the catheter, the tube?"
+        },
+        {
+          "id": "i-b",
+          "text": "Full sterile cover and chlorhexidine for a central line, and scrub the hub each time."
+        },
+        {
+          "id": "i-c",
+          "text": "One needle, one syringe, one child. Do not share multi-dose vials between beds."
+        },
+        {
+          "id": "i-d",
+          "text": "After a needle injury: wash, report at once, and start HIV and hepatitis B protection within hours."
+        },
+        {
+          "id": "i-e",
+          "text": "Staff with flu, chickenpox or a weeping hand stay away from babies. Staff need hepatitis B, MMR, varicella and influenza vaccines."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-abs-school",
+      "caption": "When can the child go back to school or creche?",
+      "rowHeaders": true,
+      "columns": [
+        "Illness",
+        "Back when"
+      ],
+      "rows": [
+        {
+          "id": "r-meas",
+          "cells": [
+            "Measles",
+            "4 full days after the rash began"
+          ]
+        },
+        {
+          "id": "r-var",
+          "cells": [
+            "Chickenpox",
+            "All blisters are crusted, at least 5 days from the rash"
+          ]
+        },
+        {
+          "id": "r-mum",
+          "cells": [
+            "Mumps",
+            "5 days after the swelling began"
+          ]
+        },
+        {
+          "id": "r-pert",
+          "cells": [
+            "Pertussis",
+            "5 days on azithromycin"
+          ]
+        },
+        {
+          "id": "r-gas",
+          "cells": [
+            "Streptococcal throat, scarlet fever",
+            "24 hours on the antibiotic, and well"
+          ]
+        },
+        {
+          "id": "r-gut",
+          "cells": [
+            "Diarrhoea or vomiting",
+            "48 hours after the last episode"
+          ]
+        },
+        {
+          "id": "r-hepa",
+          "cells": [
+            "Hepatitis A",
+            "7 days after symptoms began"
+          ]
+        },
+        {
+          "id": "r-imp",
+          "cells": [
+            "Impetigo",
+            "Sores crusted, or 48 hours on treatment"
+          ]
+        },
+        {
+          "id": "r-none",
+          "cells": [
+            "Cold, lice, molluscum, mild hand, foot and mouth disease",
+            "No need to stay away if well"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-abs-iso",
+      "questionId": "q-abs-iso"
+    },
+    {
+      "type": "text",
+      "id": "b-abs-creche",
+      "content": [
+        {
+          "text": "Children in creches catch "
+        },
+        {
+          "text": "more colds, ear infections and diarrhoea",
+          "bold": true
+        },
+        {
+          "text": " in the first year or two, because hands, toys and nappies are shared. What works is plain: hand washing after nappies and before food, a nappy area away from the kitchen, daily cleaning of mouthed toys, and full vaccination. "
+        },
+        {
+          "text": "Do not give antibiotics so that a child can return sooner.",
+          "bold": true
+        },
+        {
+          "text": " Ask about creche contacts in an outbreak, since siblings and pregnant carers may be at risk."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-abs-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "No bacterial site in a well child means no antibiotic. Give danger signs and a review time."
+        },
+        {
+          "id": "p-b",
+          "text": "Shock: antibiotic within 1 hour. Probable sepsis without shock: within 3 hours."
+        },
+        {
+          "id": "p-c",
+          "text": "Beta-lactams often, aminoglycosides once a day, and never past the maximum dose."
+        },
+        {
+          "id": "p-d",
+          "text": "At 48 to 72 hours: stop, narrow, switch to oral, or set the last day."
+        },
+        {
+          "id": "p-e",
+          "text": "Fever on treatment: look for pus before a broader drug."
+        },
+        {
+          "id": "p-f",
+          "text": "Airborne care for TB, measles and chickenpox. Clean hands for everyone."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-abs-cold",
+      "stem": "A 2-year-old has had a runny nose, cough and 38.4 C for 3 days. She plays and drinks. Breathing rate is 32, the chest is clear and the ear drums are pink, not bulging. Her father asks for azithromycin. What is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Azithromycin for 3 days"
+        },
+        {
+          "key": "B",
+          "text": "Amoxicillin, to prevent pneumonia"
+        },
+        {
+          "key": "C",
+          "text": "No antibiotic; fever relief, fluids, danger signs and a review"
+        },
+        {
+          "key": "D",
+          "text": "Cefixime, because the fever has lasted 3 days"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is short, sweet and often asked for",
+          "B": "It feels safer to cover",
+          "D": "Day 3 feels long"
+        },
+        "whyRight": "Rate, chest, drum and behaviour are all normal. Tell him what would change your mind: fast breathing, poor drinking, drowsiness, or fever beyond 5 days.",
+        "memoryCues": [
+          "No site, no antibiotic."
+        ],
+        "allOptions": {
+          "A": "It does nothing for a virus. It is a Watch drug and breeds resistance",
+          "B": "An antibiotic in a cold does not prevent pneumonia",
+          "C": "No bacterial site can be found in a well child",
+          "D": "Viral fever often lasts 3 to 5 days. Length alone is not a reason in a well child"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022"
+          },
+          {
+            "source": "WHO guideline on pneumonia and diarrhoea in children up to 10 years (2024)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "antibiotics",
+        "URTI"
+      ],
+      "teaches": [
+        "b-abs-why",
+        "b-abs-need"
+      ]
+    },
+    {
+      "id": "q-abs-peak",
+      "stem": "A 3-year-old, 14 kg, with severe pneumonia and normal kidneys is on ampicillin and gentamicin 7.5 mg/kg a day. The intern has split the gentamicin into 3 doses. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give the whole gentamicin dose once a day"
+        },
+        {
+          "key": "B",
+          "text": "Keep three doses, as more frequent dosing kills better"
+        },
+        {
+          "key": "C",
+          "text": "Change ampicillin to once a day too"
+        },
+        {
+          "key": "D",
+          "text": "Halve the gentamicin to protect the kidney"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "That is true for ampicillin",
+          "C": "One time for all drugs is easy for nurses",
+          "D": "Kidney harm is the known risk"
+        },
+        "whyRight": "Aminoglycosides kill by peak and keep working after the level falls. Beta-lactams need time, so they are given often.",
+        "memoryCues": [
+          "Peak: once. Time: often."
+        ],
+        "allOptions": {
+          "A": "A high peak kills, and the low trough lets the kidney and ear recover",
+          "B": "It is not true for drugs that kill by peak",
+          "C": "Ampicillin works by time above the MIC and is gone in hours",
+          "D": "A low peak fails. Short courses and one daily dose are what protect"
+        },
+        "references": [
+          {
+            "source": "WHO AWaRe antibiotic book (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "aminoglycoside",
+        "dosing"
+      ],
+      "teaches": [
+        "b-abs-kill",
+        "b-abs-child"
+      ]
+    },
+    {
+      "id": "q-abs-label",
+      "stem": "A 6-year-old with proved streptococcal sore throat is \"penicillin allergic\". At age 2 he had flat pink spots on day 5 of amoxicillin, with a cold, and stayed well. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Azithromycin, and keep the label for life"
+        },
+        {
+          "key": "B",
+          "text": "Ceftriaxone for 5 days"
+        },
+        {
+          "key": "C",
+          "text": "A penicillin skin prick test for every such child"
+        },
+        {
+          "key": "D",
+          "text": "A supervised oral dose of amoxicillin, and remove the label if he tolerates it"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It avoids any argument",
+          "B": "It sounds stronger",
+          "C": "Testing sounds proper"
+        },
+        "whyRight": "A late, mild rash with a virus is seldom drug allergy. Removing the label today changes his treatment for life.",
+        "memoryCues": [
+          "Ask what, when, and how bad."
+        ],
+        "allOptions": {
+          "A": "Macrolide resistance is common, and a false label leads to broader drugs for years",
+          "B": "It is a broad Watch drug for an illness that amoxicillin cures",
+          "C": "In a low-risk story, a direct oral test dose is accepted without skin tests",
+          "D": "The story is low risk, so the odds are strongly for no allergy"
+        },
+        "references": [
+          {
+            "source": "WHO AWaRe antibiotic book (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "penicillin allergy"
+      ],
+      "teaches": [
+        "b-abs-allergy"
+      ]
+    },
+    {
+      "id": "q-abs-review",
+      "stem": "A 4-year-old was started on ceftriaxone for fever with drowsiness. At 48 hours he is awake and eating. Blood, urine and CSF are sterile, all taken before treatment. CRP is 4 mg/L and the dengue NS1 is positive. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Finish 7 days, as he improved on ceftriaxone"
+        },
+        {
+          "key": "B",
+          "text": "Stop ceftriaxone and watch for dengue warning signs"
+        },
+        {
+          "key": "C",
+          "text": "Change to oral cefixime for 5 days"
+        },
+        {
+          "key": "D",
+          "text": "Add doxycycline until the fever is gone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He got better on it, so it seems to work",
+          "C": "It feels like a safe step down",
+          "D": "Mixed infection does occur"
+        },
+        "whyRight": "Good cultures taken first are what make it safe to stop. The danger ahead is plasma leak as fever falls.",
+        "memoryCues": [
+          "Day 2: stop, narrow, switch or set a date."
+        ],
+        "allOptions": {
+          "A": "Dengue improved by itself. The drug adds only risk and cost",
+          "B": "Clean cultures, low CRP and another diagnosis",
+          "C": "There is no infection for it to treat",
+          "D": "Nothing here points to it, and he is better"
+        },
+        "references": [
+          {
+            "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "de-escalation"
+      ],
+      "teaches": [
+        "b-abs-timeout",
+        "b-abs-crp"
+      ]
+    },
+    {
+      "id": "q-abs-len",
+      "stem": "A 3-year-old with pneumonia and chest indrawing was treated at home with amoxicillin. On day 5 he runs about, eats, and breathes 28 times a minute. He still has a slight cough. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue to 10 days, as he still coughs"
+        },
+        {
+          "key": "B",
+          "text": "Change to azithromycin for the cough"
+        },
+        {
+          "key": "C",
+          "text": "Repeat the chest X-ray and treat until it is clear"
+        },
+        {
+          "key": "D",
+          "text": "Stop today and explain that the cough will fade"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cough feels like unfinished infection",
+          "B": "A second drug may cover Mycoplasma",
+          "C": "A clear film would reassure"
+        },
+        "whyRight": "In trials, short courses cured simple childhood pneumonia as well as long ones. Fast breathing and fever tell you about failure. Cough does not.",
+        "memoryCues": [
+          "Count breaths, not coughs."
+        ],
+        "allOptions": {
+          "A": "Cough can last 2 to 3 weeks after the germ is gone",
+          "B": "He is well. There is nothing left to treat",
+          "C": "Films lag by weeks. A well child needs no repeat film",
+          "D": "Five days is the full course for a child who has recovered"
+        },
+        "references": [
+          {
+            "source": "WHO guideline on pneumonia and diarrhoea in children up to 10 years (2024)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "duration"
+      ],
+      "teaches": [
+        "b-abs-days"
+      ]
+    },
+    {
+      "id": "q-abs-iso",
+      "stem": "A 9-month-old with measles is put in a six-bed ward, two metres from a child on chemotherapy. Which step protects the others best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A surgical mask for the nurses and a screen round the bed"
+        },
+        {
+          "key": "B",
+          "text": "Move him to a single room with the door shut, use immune staff, and trace the contacts today"
+        },
+        {
+          "key": "C",
+          "text": "Start amoxicillin for all six children"
+        },
+        {
+          "key": "D",
+          "text": "Hand rub alone, as measles spreads by touch"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Two metres and a mask stop droplets",
+          "C": "It feels like cover",
+          "D": "Hands matter in every infection"
+        },
+        "whyRight": "The child on chemotherapy could die of measles. Contacts need vaccine within 72 hours or immunoglobulin within 6 days, by age and immunity.",
+        "memoryCues": [
+          "Airborne: TB, measles, chickenpox."
+        ],
+        "allOptions": {
+          "A": "Measles hangs in the air for up to 2 hours and passes round a screen",
+          "B": "Airborne spread needs its own air",
+          "C": "Measles is a virus",
+          "D": "Here the air is the route"
+        },
+        "references": [
+          {
+            "source": "CDC: guideline for isolation precautions (2007)"
+          },
+          {
+            "source": "UKHSA: public health exclusion periods in children's settings (2026)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "isolation"
+      ],
+      "teaches": [
+        "b-abs-prec",
+        "b-abs-hands"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-abs-1",
+      "front": "Which red ear drum needs an antibiotic?",
+      "back": "One that bulges or leaks pus. Red alone does not.",
+      "sourceBlockId": "b-abs-need",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abs-2",
+      "front": "Antibiotic timing in septic shock, and in probable sepsis without shock?",
+      "back": "Within 1 hour, and within 3 hours.",
+      "sourceBlockId": "b-abs-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abs-3",
+      "front": "Three AWaRe groups, with one drug each?",
+      "back": "Access (amoxicillin), Watch (azithromycin), Reserve (colistin).",
+      "sourceBlockId": "b-abs-aware",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abs-4",
+      "front": "Why gentamicin once a day?",
+      "back": "It kills by peak. A low trough spares the kidney and ear.",
+      "sourceBlockId": "b-abs-kill",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abs-5",
+      "front": "How do beta-lactams kill?",
+      "back": "By time above the MIC, so give them often or run them slowly.",
+      "sourceBlockId": "b-abs-kill",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abs-6",
+      "front": "When is ceftriaxone unsafe in a newborn?",
+      "back": "With jaundice, or with calcium in the drip.",
+      "sourceBlockId": "b-abs-avoid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abs-7",
+      "front": "How many children labelled penicillin allergic truly are?",
+      "back": "Under 1 in 10.",
+      "sourceBlockId": "b-abs-allergy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abs-8",
+      "front": "Four actions at the 48 to 72 hour review?",
+      "back": "Stop, narrow, switch to oral, set the last day.",
+      "sourceBlockId": "b-abs-timeout",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abs-9",
+      "front": "Days for home-treated pneumonia with indrawing?",
+      "back": "5 days.",
+      "sourceBlockId": "b-abs-days",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abs-10",
+      "front": "Days for septic arthritis and for osteomyelitis?",
+      "back": "10 to 14 days; 3 to 4 weeks.",
+      "sourceBlockId": "b-abs-days",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abs-11",
+      "front": "Three airborne infections?",
+      "back": "TB, measles, chickenpox.",
+      "sourceBlockId": "b-abs-prec",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abs-12",
+      "front": "When does soap and water beat alcohol rub?",
+      "back": "Dirty hands, and C. difficile spores.",
+      "sourceBlockId": "b-abs-hands",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abs-13",
+      "front": "Back to school after diarrhoea?",
+      "back": "48 hours after the last loose stool or vomit.",
+      "sourceBlockId": "b-abs-school",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abs-14",
+      "front": "Back to school after mumps?",
+      "back": "5 days after the swelling began.",
+      "sourceBlockId": "b-abs-school",
+      "kind": "manual"
+    },
+    {
+      "id": "c-abs-15",
+      "sourceBlockId": "b-abs-resist",
+      "front": "Severe infection with an ESBL Klebsiella: which drug class?",
+      "back": "A carbapenem. ESBL breaks ceftriaxone and cefotaxime.",
+      "kind": "manual"
+    }
+  ]
+}
