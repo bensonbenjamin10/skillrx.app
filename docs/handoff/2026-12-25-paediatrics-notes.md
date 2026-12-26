@@ -14,6 +14,7 @@
   and 770 chapters by SQL (one transaction, checked against the reviewed file, one audit row, trace id `sql-contents-import-20261226-np22`), and
   all 129 notes as drafts. Production was not touched.
   **Dose corrections loaded 26 Dec, 12:36 IST:** the 10 notes changed by PR 319 replaced their old drafts (now draft v2), on Benson's choice "Yes, swap all 10". Still 129 drafts, 0 live.
+  **Morphine corrections loaded 26 Dec, 14:32 IST:** the 5 notes changed by PR 331 replaced their old drafts the same way. Still 129 drafts, 0 live.
 - **Nothing is live. Next:** Benson reads the notes and publishes (`publish_topics`, up to 50 a card, so three cards).
 - **To correct a note** (merge the correction first): while its draft is open, use `replace_topic_draft` with the whole document. Once it is
   published, redeploy `core`, then use `load_topic_drafts` with its slug; that tool never overwrites an open draft.
