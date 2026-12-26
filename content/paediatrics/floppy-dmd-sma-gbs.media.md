@@ -34,4 +34,4 @@ Reviewer (26 Dec 2026):
 - UNCHECKED: vital capacity 20 mL/kg as the point to intubate (standard teaching). Acetazolamide limit of 1 g a day in periodic paralysis.
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
-- Acetazolamide 1 g a day: within Kinderformularium (Dutch paediatric formulary) limits (1 to 1.5 g by use).
+- Acetazolamide 1 g a day: Kinderformularium prints 1 to 1.5 g for epilepsy and eye pressure, and nothing for periodic paralysis, so this limit is still UNCHECKED.

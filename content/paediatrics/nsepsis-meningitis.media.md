@@ -32,3 +32,4 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Amikacin 15 mg/kg once a day at term, 15 to 16 mg/kg every 36 to 48 hours in small preterm babies: Kinderformularium (Dutch paediatric formulary). Cefotaxime 12-hourly in week 1: Kinderformularium (Dutch paediatric formulary). Dopamine and dobutamine 5 to 10 microgram/kg/min: inside the Kinderformularium (Dutch paediatric formulary) range of 2 to 20.
+- Corrected: amikacin after week 1. Old: every 36 hours in very preterm babies. New: every 36 to 48 hours until day 14 (Kinderformularium: 48 hours under 1,200 g, 36 hours at 1,200 to 2,800 g, to day 14).

@@ -33,4 +33,4 @@ UNCHECKED (standard teaching, not opened):
 - The obstetrics newborn note gives IV dextrose below 25 mg/dL (AAP and IAP line); ICMR says below 20.
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
-- Glucagon at most 1 mg: US label 2024 and Kinderformularium (Dutch paediatric formulary).
+- Glucagon in the newborn at most 1 mg: Royal Hospital for Women, Sydney (November 2025), which gives 200 microgram/kg. The 300 microgram/kg in the note is above that figure; the limit is the same.

@@ -36,4 +36,4 @@ Reviewer (26 Dec 2026):
 - UNCHECKED: buprenorphine from 16 years (labelling age disputed, PMC13723373); Independent Thought 2017 (recalled); no beta-blocker with cocaine; follow-up intervals; naloxone 0.01 mg/kg start (standard teaching).
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
-- Naloxone 10 microgram/kg, at most 400 microgram, as the first dose: Perth Children's Hospital monograph. The limit is now in the note.
+- Naloxone 10 microgram/kg, at most 400 microgram, as the first dose: Perth Children's Hospital monograph (resuscitation) and Kinderformularium (overdose), which says to start as low as possible in long-term opioid users. Both are now in the note.

@@ -34,3 +34,4 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Enalapril 20 mg a day in heart failure: Kinderformularium (Dutch paediatric formulary). Digoxin: Perth Children's Hospital monograph starts at 125 microgram twice a day at most, which is 250 microgram a day.
+- Enalapril dose: the Dutch heart failure range is 0.15 to 0.3 mg/kg/day; the note's upper 0.5 is the IAP figure.

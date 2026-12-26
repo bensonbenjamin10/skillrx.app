@@ -33,4 +33,4 @@ Reviewer (26 Dec 2026):
 - UNCHECKED (standard teaching): heart size limits on the film; levocarnitine 3 g and bosentan 125 mg limits; ibuprofen 600 mg a dose; 5 mL/kg packed cells; no milrinone loading dose (practice varies); no live vaccines after transplant; RBSK wording.
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
-- Bosentan 125 mg twice a day over 40 kg: US label 2025 and Perth Children's Hospital monograph. Levocarnitine 3 g a day: US label 2024. Ibuprofen 600 mg a dose for a short time in severe disease from 12 years: Kinderformularium (Dutch paediatric formulary).
+- Bosentan 125 mg twice a day over 40 kg: US label 2025 and Perth Children's Hospital monograph. Levocarnitine 3 g a day: US label 2024. Ibuprofen 600 mg a dose: Kinderformularium prints it for joint disease from 12 years, and 400 mg under 12. In pericarditis it is still UNCHECKED.

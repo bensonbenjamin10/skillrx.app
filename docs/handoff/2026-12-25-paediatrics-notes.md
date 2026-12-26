@@ -23,14 +23,17 @@
   CDC, NICE, Resuscitation Council UK 2025, the Government of India snake bite guideline and the national leprosy guideline. BNF for Children and the New Zealand
   formulary are closed to readers here. Each note's `.media.md` names its source under "Dose check".
 - **Changed:** F-100 under 6 months (WHO 2023); first breaths in drowning; diazepam 40 mg a day in spasticity; indomethacin 150 mg a day and amiloride 10 mg a day;
-  first naloxone dose at most 0.4 mg. The other limits checked agreed with the notes or were lower than the source.
+  first naloxone dose at most 0.4 mg (two notes). From the review: morphine in sickle pain (first dose at most 5 mg, and a stated repeat dose); linezolid 12-hourly from
+  12 years; amikacin gaps in preterm babies to day 14; aciclovir 20 mg/kg named first in the febrile status question. Differences left as they are, with both figures in the
+  media file: griseofulvin 20 to 25 mg/kg (Perth and Dutch 10 to 20), newborn glucagon 300 microgram/kg (Sydney 200), enalapril to 0.5 mg/kg (Dutch 0.3 in heart failure).
 
 ## Still not confirmed after the dose check
 
 - **Our own cautious ceilings; no source prints a child limit:** prednisolone 60 mg in immune haemolysis and anti-factor H disease, and 40 mg in urticaria and serum sickness;
-  prazosin 0.5 mg; neostigmine 1.5 mg and atropine 0.6 mg (Indian adult doses); propranolol 40 mg a dose in thyroid disease; aspirin 4 g a day in rheumatic fever; furosemide 40 mg a dose.
+  prazosin 0.5 mg; neostigmine 1.5 mg and atropine 0.6 mg (Indian adult doses, for snake bite); propranolol 40 mg a dose in thyroid disease; aspirin 4 g a day in rheumatic fever;
+  ibuprofen 600 mg in pericarditis; acetazolamide 1 g in periodic paralysis; DEC 300 mg a day; dapsone 100 mg.
 - **No limit in mg found, and none stated:** vinblastine, prednisolone, dexamethasone and etoposide in LCH and HLH; trihexyphenidyl.
-- **Weak source:** dexamethasone for swelling round a brain tumour (one UK series; the Dutch formulary gives far more in acute brain swelling).
+- **Weak source:** WHO 2025 contraceptive age table (read through the US version); dexamethasone for swelling round a brain tumour (one UK series; the Dutch formulary gives far more in acute brain swelling).
 - **Text not open to us:** ISPAD 2026 ketoacidosis (subscribers only; abstract fits), ISPGHAN 2024 liver failure (subscribers only), the 2019 rabies guideline, the 2026 surveillance guideline.
 - **Not found in print:** halving the feed and furosemide 1 mg/kg in refeeding; 30-minute magnesium load in tetanus; 12% more fluid for each degree of fever; mannitol 0.5 g/kg
   as the upper figure in dengue and encephalitis; plasma 10 to 15 mL/kg in vitamin K bleeding; folinic acid for 1 week after toxoplasmosis treatment; 5 mL/kg exchange portions,

@@ -34,3 +34,4 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Limits confirmed by Perth Children's Hospital monograph: amoxicillin 1 g a dose, linezolid 600 mg, azithromycin 500 mg, doxycycline 100 mg.
+- Corrected: linezolid 8-hourly now only under 12 years; from 12 years 600 mg 12-hourly (Perth monograph; US label 2026). The note gave no age limit.

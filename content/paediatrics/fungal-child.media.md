@@ -35,3 +35,4 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Griseofulvin for 6 to 8 weeks, at most 1 g a day: Perth Children's Hospital monograph (US label and Kinderformularium (Dutch paediatric formulary): 4 to 6 weeks). Itraconazole 200 mg a day: Kinderformularium (Dutch paediatric formulary).
+- Griseofulvin 20 to 25 mg/kg/day in the note is above Perth and the Dutch formulary (both 10 to 20). Sources differ; the 1 g limit is the same.

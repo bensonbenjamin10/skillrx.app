@@ -36,3 +36,4 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Newborn methimazole: 0.2 to 1 mg/kg/day in published use, 0.4 mg/kg/day advised for a term baby (Pediatrics 2016); propranolol 2 mg/kg/day (same paper; Scottish endocrine group). The 40 mg a dose limit for propranolol is still UNCHECKED.
+- Newborn methimazole 0.5 mg/kg/day in 2 to 3 doses: Kinderformularium. It fits the note.
