@@ -16,9 +16,9 @@
 <!-- run-state -->
 ## Where the run stands (updated with each save)
 
-- Reviewed: 89 of 129.
-- Written, review still to do (12): pid-immune-deficiency, hsct, allergy-anaphylaxis-food-urticaria, jia-sle-jdm, kawasaki-vasculitis, t1dm-dka, hypothyroid-thyroid, cah-dsd-adrenal, puberty-precocious-delayed, di-pituitary-calcium, iem-approach-aminoacid, iem-storage-gsd-mps.
-- Still to write (28): genetics-basics-dysmorphology, neuro-cp-motor-delay, cns-malform-hydrocephalus-ntd, raisedicp-headache-stroke, neurocut-movement-demyel, floppy-dmd-sma-gbs, eye-child, eye-rop-orbit-injury, ear-hearing, skin-newborn-birthmarks, skin-common, skin-appendages, ortho-hip-foot-spine, ortho-fracture-sport, dysplasia-oi-marfan, rehab-disability, poison-child, envenom-bites, trauma-burn-drown-cold, sedation-pain-anaesthesia, emergency-systems, bruesids, lung-rest, adol-health-contraception-sti, gynae-child, community-screening-health, palliative-integrative, environment-disaster-lab.
+- Reviewed: 101 of 129.
+- Written, review still to do (10): genetics-basics-dysmorphology, neuro-cp-motor-delay, cns-malform-hydrocephalus-ntd, raisedicp-headache-stroke, neurocut-movement-demyel, floppy-dmd-sma-gbs, eye-child, eye-rop-orbit-injury, ear-hearing, skin-newborn-birthmarks.
+- Still to write (18): skin-common, skin-appendages, ortho-hip-foot-spine, ortho-fracture-sport, dysplasia-oi-marfan, rehab-disability, poison-child, envenom-bites, trauma-burn-drown-cold, sedation-pain-anaesthesia, emergency-systems, bruesids, lung-rest, adol-health-contraception-sti, gynae-child, community-screening-health, palliative-integrative, environment-disaster-lab.
 - To carry on: read `WRITER.md`, `REVIEWER.md`, `BRIEF.md`, `DOSES.md` and `PLAN.md` in the shared folder `content/chapter-maps/paediatrics-run/`. Give a writer
   agent three notes, then a different agent the review. Save to the branch after each group; open a pull request when a batch is reviewed.
 <!-- /run-state -->

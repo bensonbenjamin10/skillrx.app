@@ -1,0 +1,2158 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "di-pituitary-calcium",
+    "title": "Too much urine, too little calcium: vasopressin, parathyroid and gland clusters in children",
+    "chapter": 596,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Central diabetes insipidus",
+      "AVP deficiency",
+      "SIADH in children",
+      "Cerebral salt wasting",
+      "Water deprivation test",
+      "Tetany in a child",
+      "Albright hereditary osteodystrophy",
+      "Hypercalcaemia in a child",
+      "Neonatal severe hyperparathyroidism",
+      "APECED",
+      "APS type 1",
+      "MEN 2B"
+    ],
+    "alsoCovers": [
+      597,
+      611,
+      612,
+      613,
+      608,
+      609
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Consensus guideline: pituitary stalk thickening and central diabetes insipidus in children and young people (2021)",
+      "Royal Children's Hospital Melbourne: diabetes insipidus",
+      "International consensus: pseudohypoparathyroidism and related disorders (2018)",
+      "Second International Workshop: hypoparathyroidism (2022)",
+      "American Thyroid Association: medullary thyroid carcinoma (2015)",
+      "IAP Standard Treatment Guidelines 2022: enuresis",
+      "International recommendations: multiple endocrine neoplasia type 1 (2025)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-dip-mriq",
+    "q-dip-tetq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-dip-poly",
+      "level": 1,
+      "text": "The child who drinks and passes too much",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-dip-what",
+      "content": [
+        {
+          "text": "Vasopressin (AVP, or ADH) is made in the hypothalamus and stored in the posterior pituitary. It opens water channels in the collecting duct. Without it the kidney passes pale urine all day and all night. "
+        },
+        {
+          "text": "Central diabetes insipidus",
+          "bold": true
+        },
+        {
+          "text": " is now called "
+        },
+        {
+          "text": "AVP deficiency",
+          "bold": true
+        },
+        {
+          "text": ". In "
+        },
+        {
+          "text": "nephrogenic diabetes insipidus",
+          "bold": true
+        },
+        {
+          "text": ", or AVP resistance, the hormone is there and the kidney does not answer. That form has its own note on tubular disorders."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dip-def",
+      "caption": "Is it truly polyuria? Measure a 24-hour volume",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Polyuria is more than"
+      ],
+      "rows": [
+        {
+          "id": "r-nb",
+          "cells": [
+            "Newborn",
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "150 mL/kg/day",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "Up to 2 years",
+            [
+              {
+                "text": "About "
+              },
+              {
+                "text": "100 to 110 mL/kg/day",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ch",
+          "cells": [
+            "Over 2 years",
+            [
+              {
+                "text": "40 to 50 mL/kg/day",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dip-clue",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "He wakes at night to "
+            },
+            {
+              "text": "drink",
+              "bold": true
+            },
+            {
+              "text": ", not only to pass urine. He may drink from a tap, a bucket or a bath."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "A child who was dry at night starts to wet the bed."
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "A baby cries, feeds eagerly, vomits, has "
+            },
+            {
+              "text": "fever with no infection",
+              "bold": true
+            },
+            {
+              "text": ", and gains little."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "Headache, poor side vision, slow growth or early puberty: think of a mass near the pituitary."
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "Low potassium or high calcium",
+              "bold": true
+            },
+            {
+              "text": " also makes the urine pale. Correct that first, then test again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-dip-steps",
+      "title": "Pale urine and great thirst: the order of tests",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Check glucose. Is it high?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Diabetes mellitus. Test ketones and treat today"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Send sodium, potassium, calcium, creatinine, and blood and urine osmolality from the same morning. What is the urine osmolality?",
+          "branches": [
+            {
+              "label": "Above about 700 mOsm/kg",
+              "outcome": "He concentrates well. Look for habit, urine infection or a small bladder"
+            },
+            {
+              "label": "300 to 700",
+              "outcome": "Partial forms and long habit drinking overlap. Supervised test in a specialist unit"
+            },
+            {
+              "label": "Below 300",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Is the sodium above 145, or blood osmolality above 300?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Diabetes insipidus is proven. **Do not withhold water.** Give desmopressin under watch to tell central from nephrogenic"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Is he well, past infancy, and with free access to water?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Supervised water deprivation test, or stimulated copeptin where a unit has it"
+            },
+            {
+              "label": "No",
+              "outcome": "Admit under a specialist. Do not test by thirst"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dip-wdt",
+      "caption": "Supervised water deprivation test. Stop at 3% weight loss or a sodium above 145",
+      "rowHeaders": true,
+      "columns": [
+        "Result",
+        "After no water",
+        "After desmopressin"
+      ],
+      "rows": [
+        {
+          "id": "r-norm",
+          "cells": [
+            "Normal, or habit drinking",
+            "Concentrates",
+            "Little further change"
+          ]
+        },
+        {
+          "id": "r-cent",
+          "cells": [
+            [
+              {
+                "text": "Central",
+                "bold": true
+              }
+            ],
+            "Stays dilute",
+            [
+              {
+                "text": "Rises by "
+              },
+              {
+                "text": "more than half",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-neph",
+          "cells": [
+            [
+              {
+                "text": "Nephrogenic",
+                "bold": true
+              }
+            ],
+            "Stays dilute",
+            "Little change"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dip-cause",
+      "caption": "Central diabetes insipidus is a sign. Find the cause",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Examples",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r-tum",
+          "cells": [
+            [
+              {
+                "text": "Tumour",
+                "bold": true
+              }
+            ],
+            "Germinoma, craniopharyngioma",
+            "Slow growth, headache, field loss"
+          ]
+        },
+        {
+          "id": "r-lch",
+          "cells": [
+            [
+              {
+                "text": "Langerhans cell histiocytosis",
+                "bold": true
+              }
+            ],
+            "Bone and pituitary stalk",
+            "Skull lump, ear discharge, scaly rash"
+          ]
+        },
+        {
+          "id": "r-inj",
+          "cells": [
+            "Injury",
+            "Surgery, head injury, raised pressure",
+            "Starts within hours to days"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "Infection, inflammation",
+            "TB meningitis, encephalitis, hypophysitis",
+            "Fever, drowsiness"
+          ]
+        },
+        {
+          "id": "r-mal",
+          "cells": [
+            "Malformation",
+            "Septo-optic dysplasia, holoprosencephaly",
+            "Newborn, midline defect, small optic discs"
+          ]
+        },
+        {
+          "id": "r-gen",
+          "cells": [
+            "Genes",
+            [
+              {
+                "text": "AVP gene (often dominant), "
+              },
+              {
+                "text": "Wolfram syndrome",
+                "bold": true
+              }
+            ],
+            "Family history. Wolfram: diabetes mellitus, optic atrophy, deafness"
+          ]
+        },
+        {
+          "id": "r-idi",
+          "cells": [
+            "No cause yet",
+            "Label for now, not for ever",
+            "Keep scanning"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dip-idio",
+      "title": "Where people go wrong: a normal first MRI",
+      "content": [
+        {
+          "text": "A germinoma can cause thirst for "
+        },
+        {
+          "text": "years",
+          "bold": true
+        },
+        {
+          "text": " before the scan shows it. With central diabetes insipidus send hCG and alpha-fetoprotein, test the front pituitary hormones, and check vision. If the stalk is thick, repeat the clinic review and MRI about every "
+        },
+        {
+          "text": "3 months for 6 months, every 6 months for 2 to 3 years, then yearly",
+          "bold": true
+        },
+        {
+          "text": ". A growing stalk may need a biopsy."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dip-cop",
+      "content": [
+        {
+          "text": "Copeptin",
+          "bold": true
+        },
+        {
+          "text": " is cut from the same parent molecule as vasopressin and is easier to measure. A resting level above about 21 pmol/L points to nephrogenic disease. After an arginine drip, a level of 3.8 pmol/L or more at 60 minutes makes central disease unlikely. These cut-offs come mostly from adults, so read them with the whole picture."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dip-mriq",
+      "questionId": "q-dip-mriq"
+    },
+    {
+      "type": "heading",
+      "id": "h-dip-water",
+      "level": 1,
+      "text": "Giving the hormone back, and the opposite problem",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-dip-ddavp",
+      "caption": "Desmopressin for central diabetes insipidus",
+      "rowHeaders": true,
+      "columns": [
+        "Route",
+        "Usual dose",
+        "Know"
+      ],
+      "rows": [
+        {
+          "id": "r-oral",
+          "cells": [
+            [
+              {
+                "text": "Tablet",
+                "bold": true
+              },
+              {
+                "text": " (0.1 and 0.2 mg)"
+              }
+            ],
+            [
+              {
+                "text": "Start "
+              },
+              {
+                "text": "50 mcg",
+                "bold": true
+              },
+              {
+                "text": " once or twice a day. Usual range 100 to 1,200 mcg a day in 2 or 3 doses"
+              }
+            ],
+            "IAP gives 50 to 200 mcg a day to begin with"
+          ]
+        },
+        {
+          "id": "r-nasal",
+          "cells": [
+            "Nasal spray, 10 mcg a puff",
+            "Start 10 mcg once a day from 4 years. Up to 30 mcg a day in a child, 40 mcg in an adult",
+            "The label starts at 4 years. A cold stops it from working. The spray cannot give less than 10 mcg"
+          ]
+        },
+        {
+          "id": "r-inj",
+          "cells": [
+            "Injection, 4 mcg/mL",
+            "A small fraction of the other doses, set by the specialist",
+            "For a child who cannot swallow or after surgery"
+          ]
+        },
+        {
+          "id": "r-baby",
+          "cells": [
+            "Baby on milk feeds",
+            "Often a thiazide with breast milk or a low-salt formula, then desmopressin once on solids",
+            "Desmopressin with a large milk intake can drop sodium fast"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dip-notequal",
+      "content": [
+        {
+          "text": "The routes are "
+        },
+        {
+          "text": "not equal",
+          "bold": true
+        },
+        {
+          "text": ". One microgram by vein does about the work of 10 by nose and "
+        },
+        {
+          "text": "200 or more by mouth",
+          "bold": true
+        },
+        {
+          "text": ". Always write the route. The dose sets how long it works, not how strongly, so give the next dose only after the child has passed dilute urine for 1 to 2 hours."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dip-safe",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Drink "
+            },
+            {
+              "text": "to thirst",
+              "bold": true
+            },
+            {
+              "text": ", never \"plenty of water\". The danger of treatment is "
+            },
+            {
+              "text": "low sodium and a fit",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Check sodium within the first days, after each change, and in any illness."
+        },
+        {
+          "id": "i-c",
+          "text": "Never fast him without a drip. Never miss a dose because someone read \"diabetes\" as sugar diabetes."
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "A child with "
+            },
+            {
+              "text": "no thirst",
+              "bold": true
+            },
+            {
+              "text": " (after hypothalamic surgery) needs a fixed fluid order, daily weight and frequent sodium."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": "Low cortisol hides diabetes insipidus. When you start hydrocortisone, watch for a flood of urine. If polyuria \"improves\" by itself, test cortisol and thyroid."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dip-lowna",
+      "caption": "After brain injury, infection or surgery: which water problem?",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Diabetes insipidus",
+        "SIADH",
+        "Cerebral salt wasting"
+      ],
+      "rows": [
+        {
+          "id": "r-na",
+          "cells": [
+            "Sodium",
+            [
+              {
+                "text": "High",
+                "bold": true
+              }
+            ],
+            "Low",
+            "Low"
+          ]
+        },
+        {
+          "id": "r-uop",
+          "cells": [
+            "Urine volume",
+            "Large",
+            "Small or normal",
+            [
+              {
+                "text": "Large",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-uosm",
+          "cells": [
+            "Urine",
+            "Dilute",
+            "Not dilute (over 100), sodium over 30 mmol/L",
+            "Not dilute, sodium high"
+          ]
+        },
+        {
+          "id": "r-vol",
+          "cells": [
+            "Fluid state",
+            "Dry",
+            "Normal or a little full",
+            [
+              {
+                "text": "Dry",
+                "bold": true
+              },
+              {
+                "text": ", weight falling, fast pulse"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rx",
+          "cells": [
+            "Treat",
+            "Water and desmopressin",
+            "Restrict fluid. Treat the cause",
+            [
+              {
+                "text": "Give saline and salt.",
+                "bold": true
+              },
+              {
+                "text": " Fludrocortisone if it goes on"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dip-ddq",
+      "questionId": "q-dip-ddq"
+    },
+    {
+      "type": "text",
+      "id": "b-dip-tri",
+      "content": [
+        {
+          "text": "After pituitary surgery",
+          "bold": true
+        },
+        {
+          "text": " expect up to three phases: polyuria in the first 1 to 2 days, then about a week of low sodium as dying cells leak hormone, then lasting diabetes insipidus. So in the first two weeks give desmopressin "
+        },
+        {
+          "text": "dose by dose",
+          "bold": true
+        },
+        {
+          "text": ", against sodium and urine, and not by the clock."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dip-siadh",
+      "content": [
+        {
+          "text": "SIADH",
+          "bold": true
+        },
+        {
+          "text": " in children follows pneumonia, bronchiolitis, meningitis, surgery, pain, and drugs such as carbamazepine and vincristine. Check cortisol and thyroid before you name it. For a "
+        },
+        {
+          "text": "fit or coma",
+          "bold": true
+        },
+        {
+          "text": " from low sodium give "
+        },
+        {
+          "text": "3% saline 2 mL/kg, at most 100 mL, over 10 minutes",
+          "bold": true
+        },
+        {
+          "text": ", up to 3 doses in all. After that let sodium rise by no more than 8 to 10 mmol/L a day."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dip-siadhdx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "To call it SIADH:",
+              "bold": true
+            },
+            {
+              "text": " low sodium, blood osmolality below 275 mOsm/kg, urine osmolality above 100 and urine sodium above 30 mmol/L."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "The child is not dry and not swollen, and the kidneys, thyroid and adrenals work. No diuretic has been given."
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "If he has no fit or drowsiness",
+              "bold": true
+            },
+            {
+              "text": ", restrict fluid to 50 to 80% of maintenance and use isotonic fluid if he needs a drip. Never give hypotonic fluid."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dip-cswq",
+      "questionId": "q-dip-cswq"
+    },
+    {
+      "type": "heading",
+      "id": "h-dip-low",
+      "level": 1,
+      "text": "Low calcium: is the hormone missing or ignored?",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-dip-tet",
+      "content": [
+        {
+          "text": "Low calcium makes nerves fire. Look for tingling lips, cramps, "
+        },
+        {
+          "text": "carpopedal spasm",
+          "bold": true
+        },
+        {
+          "text": ", stridor, and "
+        },
+        {
+          "text": "fits with no fever in an alert child",
+          "bold": true
+        },
+        {
+          "text": ". Inflate a cuff above systolic pressure for 3 minutes: the hand spasm is "
+        },
+        {
+          "text": "Trousseau sign",
+          "bold": true
+        },
+        {
+          "text": ", and it is more reliable than the facial twitch of Chvostek. The ECG shows a "
+        },
+        {
+          "text": "long QT",
+          "bold": true
+        },
+        {
+          "text": ". Over years come cataract, poor enamel and calcium in the basal ganglia."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dip-ion",
+      "content": [
+        {
+          "text": "Is it truly low?",
+          "bold": true
+        },
+        {
+          "text": " Ionised calcium is the figure that counts: below about 1.1 mmol/L is low (below 1.0 in a newborn). If you have only the total, low is below about 8.5 mg/dL, and albumin matters. "
+        },
+        {
+          "text": "Corrected calcium = measured + 0.8 x (4 minus albumin in g/dL).",
+          "bold": true
+        },
+        {
+          "text": " So a total of 7.6 with an albumin of 2 is 9.2, which is normal. Alkalosis and fast breathing lower the ionised part while the total stays normal: a crying, panting teenager can have true tetany."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dip-labs",
+      "caption": "Low calcium: read phosphate and PTH together",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Phosphate",
+        "PTH",
+        "Other"
+      ],
+      "rows": [
+        {
+          "id": "r-hypo",
+          "cells": [
+            [
+              {
+                "text": "Hypoparathyroidism",
+                "bold": true
+              }
+            ],
+            "High",
+            [
+              {
+                "text": "Low, or \"normal\"",
+                "bold": true
+              }
+            ],
+            "ALP normal"
+          ]
+        },
+        {
+          "id": "r-php",
+          "cells": [
+            [
+              {
+                "text": "Pseudohypoparathyroidism",
+                "bold": true
+              }
+            ],
+            "High",
+            [
+              {
+                "text": "High",
+                "bold": true
+              }
+            ],
+            "Kidney function and vitamin D normal"
+          ]
+        },
+        {
+          "id": "r-ckd",
+          "cells": [
+            "Kidney failure",
+            "High",
+            "High",
+            "Creatinine high"
+          ]
+        },
+        {
+          "id": "r-vitd",
+          "cells": [
+            "Vitamin D or calcium lack",
+            [
+              {
+                "text": "Low",
+                "bold": true
+              }
+            ],
+            "High",
+            "ALP high, rickets"
+          ]
+        },
+        {
+          "id": "r-mg",
+          "cells": [
+            "Low magnesium",
+            "Usually normal",
+            "Low or normal",
+            "Calcium will not rise until magnesium does"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dip-normpth",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "normal PTH with a low calcium is not normal",
+          "bold": true
+        },
+        {
+          "text": ". A healthy gland would be shouting."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dip-hypocause",
+      "caption": "Why the parathyroid fails",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r-dig",
+          "cells": [
+            [
+              {
+                "text": "22q11 deletion (DiGeorge)",
+                "bold": true
+              }
+            ],
+            "Conotruncal heart defect, cleft palate, infections. Low calcium may come back in later illness or surgery"
+          ]
+        },
+        {
+          "id": "r-surg",
+          "cells": [
+            "Thyroid surgery",
+            "Hours to days after. Often passes"
+          ]
+        },
+        {
+          "id": "r-aps",
+          "cells": [
+            [
+              {
+                "text": "Autoimmune, APS-1",
+                "bold": true
+              }
+            ],
+            "Oral thrush that keeps coming back, then low calcium, then Addison disease"
+          ]
+        },
+        {
+          "id": "r-iron",
+          "cells": [
+            "Iron overload",
+            "Teenager with thalassaemia on transfusions"
+          ]
+        },
+        {
+          "id": "r-hdr",
+          "cells": [
+            "GATA3 (HDR syndrome)",
+            "Deafness and kidney malformation"
+          ]
+        },
+        {
+          "id": "r-casr",
+          "cells": [
+            "Overactive calcium sensor",
+            [
+              {
+                "text": "Dominant. Mild low calcium with "
+              },
+              {
+                "text": "high urine calcium",
+                "bold": true
+              },
+              {
+                "text": ". Treat only if symptoms, as calcitriol harms the kidneys"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mat",
+          "cells": [
+            "Mother with high calcium",
+            "Newborn, for days to weeks. Test the mother"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dip-acute",
+      "content": [
+        {
+          "text": "Now, for a fit, tetany, stridor or a long QT:",
+          "bold": true
+        },
+        {
+          "text": " 10% calcium gluconate "
+        },
+        {
+          "text": "2 mL/kg, at most 20 mL",
+          "bold": true
+        },
+        {
+          "text": ", diluted, into a good vein over "
+        },
+        {
+          "text": "10 to 20 minutes with ECG",
+          "bold": true
+        },
+        {
+          "text": ". Stop if the pulse slows. Send blood first for calcium, phosphate, magnesium, ALP, creatinine, PTH and 25(OH)D. If signs come back, repeat or start a drip, and correct low magnesium. Never mix calcium with bicarbonate or phosphate."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dip-long",
+      "caption": "Long-term treatment of hypoparathyroidism",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Aim"
+      ],
+      "rows": [
+        {
+          "id": "r-cal",
+          "cells": [
+            [
+              {
+                "text": "Calcitriol",
+                "bold": true
+              }
+            ],
+            "Infant: 0.04 to 0.08 mcg/kg/day. Child: start 0.25 mcg a day, raise by 0.25 mcg every 2 to 4 weeks. Usual 0.25 to 0.75 mcg at 1 to 5 years, 0.5 to 2 mcg above",
+            "Plain vitamin D cannot replace it, since PTH is needed to activate it"
+          ]
+        },
+        {
+          "id": "r-ca",
+          "cells": [
+            [
+              {
+                "text": "Elemental calcium",
+                "bold": true
+              }
+            ],
+            "25 to 50 mg/kg/day in 3 or 4 doses with food, at most 1,000 to 2,000 mg a day",
+            "Also binds phosphate"
+          ]
+        },
+        {
+          "id": "r-tgt",
+          "cells": [
+            "Target",
+            [
+              {
+                "text": "Calcium at the "
+              },
+              {
+                "text": "low end of normal",
+                "bold": true
+              },
+              {
+                "text": ", no symptoms"
+              }
+            ],
+            "Urine calcium normal, kidney scan at intervals"
+          ]
+        },
+        {
+          "id": "r-thz",
+          "cells": [
+            "Thiazide, low-salt diet",
+            "If urine calcium is high",
+            "Specialist"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-dip-high",
+      "title": "Where people go wrong: aiming for a mid-normal calcium",
+      "content": [
+        {
+          "text": "Without PTH the kidney cannot hold calcium. Push the blood level to the middle and the extra spills into urine: "
+        },
+        {
+          "text": "stones and nephrocalcinosis",
+          "bold": true
+        },
+        {
+          "text": ". High urine calcium is the first sign of too much treatment. It comes before high blood calcium."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dip-php",
+      "content": [
+        {
+          "text": "Pseudohypoparathyroidism",
+          "bold": true
+        },
+        {
+          "text": " is a deaf kidney, not an absent hormone. "
+        },
+        {
+          "text": "Type 1A",
+          "bold": true
+        },
+        {
+          "text": " is a loss of the mother's copy of "
+        },
+        {
+          "text": "GNAS",
+          "bold": true
+        },
+        {
+          "text": ". The child is short and stocky with a round face, "
+        },
+        {
+          "text": "short fourth and fifth metacarpals",
+          "bold": true
+        },
+        {
+          "text": ", lumps of bone under the skin and mild learning difficulty (Albright osteodystrophy). TSH resistance often comes "
+        },
+        {
+          "text": "first",
+          "bold": true
+        },
+        {
+          "text": ", so a baby may be treated for hypothyroidism years before calcium falls. Loss of the father's copy gives the same body with "
+        },
+        {
+          "text": "normal",
+          "bold": true
+        },
+        {
+          "text": " calcium: pseudopseudohypoparathyroidism. Type 1B has the hormone problem with an ordinary body. "
+        },
+        {
+          "text": "Treatment:",
+          "bold": true
+        },
+        {
+          "text": " calcitriol, and calcium if needed. The target differs from true hypoparathyroidism: keep calcium normal and let "
+        },
+        {
+          "text": "PTH fall to the upper part of normal",
+          "bold": true
+        },
+        {
+          "text": ", not below. These children lose less calcium in urine, because the distal tubule still hears PTH. Check TSH, growth hormone, weight and puberty."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dip-tetq",
+      "questionId": "q-dip-tetq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-dip-phpq",
+      "questionId": "q-dip-phpq"
+    },
+    {
+      "type": "heading",
+      "id": "h-dip-many",
+      "level": 1,
+      "text": "High calcium, and glands that fail or grow together",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-dip-hisign",
+      "content": [
+        {
+          "text": "What high calcium looks like:",
+          "bold": true
+        },
+        {
+          "text": " poor feeding, vomiting, "
+        },
+        {
+          "text": "constipation",
+          "bold": true
+        },
+        {
+          "text": ", thirst and much urine, floppy muscles, low mood or drowsiness, high BP, kidney stones, and a "
+        },
+        {
+          "text": "short QT",
+          "bold": true
+        },
+        {
+          "text": " on ECG. A baby may only fail to gain weight. Confirm it with an ionised calcium before a long search."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dip-hyper",
+      "caption": "High calcium in a child: PTH first",
+      "rowHeaders": true,
+      "columns": [
+        "PTH",
+        "Think of",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r-high",
+          "cells": [
+            [
+              {
+                "text": "High or not suppressed",
+                "bold": true
+              }
+            ],
+            "Parathyroid adenoma, MEN1",
+            "Teenager with stones, bone pain, tiredness, low phosphate"
+          ]
+        },
+        {
+          "id": "r-fhh",
+          "cells": [
+            "Normal or a little high",
+            [
+              {
+                "text": "Familial hypocalciuric hypercalcaemia",
+                "bold": true
+              },
+              {
+                "text": " (one CASR fault)"
+              }
+            ],
+            [
+              {
+                "text": "Well child and parent, calcium to creatinine clearance ratio "
+              },
+              {
+                "text": "under 0.01",
+                "bold": true
+              },
+              {
+                "text": ". "
+              },
+              {
+                "text": "No surgery",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ns",
+          "cells": [
+            [
+              {
+                "text": "Very high, newborn",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Neonatal severe hyperparathyroidism",
+                "bold": true
+              },
+              {
+                "text": " (two CASR faults)"
+              }
+            ],
+            "Floppy, dry, soft ribs, fractures, calcium often above 15 mg/dL. Parents related"
+          ]
+        },
+        {
+          "id": "r-low",
+          "cells": [
+            [
+              {
+                "text": "Low",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Too much vitamin D",
+                "bold": true
+              },
+              {
+                "text": ", cancer, TB or sarcoid, long bed rest, Williams syndrome, CYP24A1 fault, fat necrosis in a newborn"
+              }
+            ],
+            "Ask about injections and sachets"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dip-hyperrx",
+      "caption": "Treating calcium above about 14 mg/dL, or any level with symptoms",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Dose",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            [
+              {
+                "text": "Normal saline",
+                "bold": true
+              }
+            ],
+            "Correct dehydration, then above maintenance",
+            "Furosemide only once well filled"
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            "Calcitonin",
+            "4 IU/kg under the skin every 12 hours",
+            "Works in hours, fades in 2 to 3 days"
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            [
+              {
+                "text": "Pamidronate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "0.5 to 1 mg/kg",
+                "bold": true
+              },
+              {
+                "text": " IV over 4 to 6 hours, once. Never above the adult 90 mg"
+              }
+            ],
+            "Works in 1 to 3 days. Calcium may then fall too low"
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            "Prednisolone",
+            "1 to 2 mg/kg/day",
+            "For vitamin D excess, sarcoid or fat necrosis"
+          ]
+        },
+        {
+          "id": "r-s5",
+          "cells": [
+            [
+              {
+                "text": "Cinacalcet, then "
+              },
+              {
+                "text": "removal of the parathyroids",
+                "bold": true
+              }
+            ],
+            "Specialist",
+            "Newborn severe form and adenoma"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dip-aps",
+      "content": [
+        {
+          "text": "Autoimmune polyglandular syndromes.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "APS-1",
+          "bold": true
+        },
+        {
+          "text": " (AIRE gene, recessive) needs two of three: "
+        },
+        {
+          "text": "chronic candida of mouth or nails, hypoparathyroidism, Addison disease",
+          "bold": true
+        },
+        {
+          "text": ". They tend to come in that order through childhood. Look also for alopecia, vitiligo, poor enamel, hepatitis and malabsorption. "
+        },
+        {
+          "text": "APS-2",
+          "bold": true
+        },
+        {
+          "text": " comes later: Addison disease with thyroid disease or type 1 diabetes, and no candida. "
+        },
+        {
+          "text": "IPEX",
+          "bold": true
+        },
+        {
+          "text": " (FOXP3) is a baby boy with diabetes, severe diarrhoea and eczema. With any of these, check cortisol "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " starting thyroxine, which can set off an adrenal crisis. Falling insulin needs also hint at Addison disease."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-dip-case",
+      "title": "The thrush that never left",
+      "presentation": "A 7-year-old boy, whose parents are cousins, has had thrush in his mouth since he was 3. Now he has cramps and a fit. Calcium is 5.9 mg/dL and phosphate 8.4 mg/dL.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "Which hormone do you expect to be low, and what joins it to the thrush?",
+          "reveal": "PTH. The link is APS-1, from two faulty copies of AIRE."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What may kill him in the next few years?",
+          "reveal": "Adrenal failure. Test morning cortisol, ACTH, sodium and potassium now and at each visit. Teach sick-day steroids once it is found."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "His sister of 4 is well. What about her?",
+          "reveal": "Offer the AIRE test. If she has it too, watch calcium, cortisol and mouth before she falls ill."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-dip-men",
+      "caption": "Multiple endocrine neoplasia in childhood (all dominant)",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Glands",
+        "What to do in a child"
+      ],
+      "rows": [
+        {
+          "id": "r-m1",
+          "cells": [
+            [
+              {
+                "text": "MEN1",
+                "bold": true
+              },
+              {
+                "text": " (MEN1)"
+              }
+            ],
+            "Parathyroid, pituitary, pancreas",
+            [
+              {
+                "text": "Track growth and ask about low-glucose spells from about 5 years. "
+              },
+              {
+                "text": "Calcium, prolactin and IGF-1 from about 10 years",
+                "bold": true
+              },
+              {
+                "text": ", every 1 to 3 years, sooner with symptoms (2025 guidance)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m2a",
+          "cells": [
+            [
+              {
+                "text": "MEN2A",
+                "bold": true
+              },
+              {
+                "text": " (RET, codon 634)"
+              }
+            ],
+            [
+              {
+                "text": "Medullary thyroid cancer",
+                "bold": true
+              },
+              {
+                "text": ", phaeochromocytoma, parathyroid"
+              }
+            ],
+            [
+              {
+                "text": "Thyroid out "
+              },
+              {
+                "text": "at or before 5 years",
+                "bold": true
+              },
+              {
+                "text": ", guided by calcitonin"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m2b",
+          "cells": [
+            [
+              {
+                "text": "MEN2B",
+                "bold": true
+              },
+              {
+                "text": " (RET, M918T)"
+              }
+            ],
+            [
+              {
+                "text": "Early medullary cancer, phaeochromocytoma, "
+              },
+              {
+                "text": "lip and tongue neuromas",
+                "bold": true
+              },
+              {
+                "text": ", tall thin build"
+              }
+            ],
+            [
+              {
+                "text": "Thyroid out in the "
+              },
+              {
+                "text": "first year",
+                "bold": true
+              },
+              {
+                "text": " when the gene is known"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ph",
+          "cells": [
+            "MEN2A and 2B",
+            "Phaeochromocytoma",
+            [
+              {
+                "text": "Yearly metanephrines from about "
+              },
+              {
+                "text": "11 years",
+                "bold": true
+              },
+              {
+                "text": ", and always before any surgery"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-dip-tears",
+      "content": [
+        {
+          "text": "Bumpy lips, constipation from birth and a "
+        },
+        {
+          "text": "baby who cries without tears",
+          "bold": true
+        },
+        {
+          "text": " is MEN2B, often years before the neck lump. Most cases are new, so there is no family history to warn you."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-dip-india",
+      "content": [
+        {
+          "text": "IAP lists diabetes insipidus among the causes of "
+        },
+        {
+          "text": "daytime and night wetting",
+          "bold": true
+        },
+        {
+          "text": ", treats central disease with oral desmopressin, and asks for a cause before the label of simple bed-wetting. In a child with "
+        },
+        {
+          "text": "TB meningitis",
+          "bold": true
+        },
+        {
+          "text": ", low sodium is common and salt wasting is a frequent cause in Indian series: replace salt and water, and do not restrict fluid by habit."
+        }
+      ],
+      "sources": [
+        "IAP Standard Treatment Guidelines 2022: enuresis",
+        "Misra et al: hyponatraemia in tuberculous meningitis (2019)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-dip-menq",
+      "questionId": "q-dip-menq"
+    },
+    {
+      "type": "summary",
+      "id": "b-dip-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Glucose first. Dilute urine with sodium above 145 proves diabetes insipidus: never withhold water."
+        },
+        {
+          "id": "p-b",
+          "text": "Central disease is a sign. Scan, send tumour markers and front hormones, and scan again."
+        },
+        {
+          "id": "p-c",
+          "text": "Desmopressin: drink to thirst, check sodium, write the route."
+        },
+        {
+          "id": "p-d",
+          "text": "Low sodium with large urine and falling weight is salt wasting: give salt."
+        },
+        {
+          "id": "p-e",
+          "text": "High phosphate with low PTH: hypoparathyroidism. With high PTH: resistance or kidney failure."
+        },
+        {
+          "id": "p-f",
+          "text": "Calcium gluconate 10%, 2 mL/kg, at most 20 mL, slowly with ECG. Later keep calcium low-normal."
+        },
+        {
+          "id": "p-g",
+          "text": "Thrush, low calcium, Addison: APS-1. RET sets the date for thyroid surgery."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-dip-mriq",
+      "stem": "An 8-year-old girl was started on desmopressin a year ago for central diabetes insipidus. Her first MRI showed only loss of the bright spot. She is well but has grown just 2 cm this year. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Raise the desmopressin dose"
+        },
+        {
+          "key": "B",
+          "text": "Repeat the pituitary MRI, tumour markers and front pituitary hormones now"
+        },
+        {
+          "key": "C",
+          "text": "Reassure, as the first scan was clear"
+        },
+        {
+          "key": "D",
+          "text": "Start growth hormone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Poor control can slow growth",
+          "C": "A normal scan feels final",
+          "D": "She is growing slowly"
+        },
+        "whyRight": "Growth hormone is often the first front hormone to fail. A child with \"idiopathic\" disease who stops growing has a germinoma or histiocytosis until shown otherwise.",
+        "memoryCues": [
+          "Thirst first, growth next, tumour last to show."
+        ],
+        "allOptions": {
+          "A": "Her thirst is controlled. A new hormone loss is the message here",
+          "B": "Slow growth means the disease is spreading to the front lobe",
+          "C": "Germinoma may appear on the scan months to years later",
+          "D": "Find the tumour first. Growth hormone is not begun over an unknown mass"
+        },
+        "references": [
+          {
+            "source": "Consensus guideline: pituitary stalk thickening and central diabetes insipidus in children and young people (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "diabetes insipidus",
+        "germinoma"
+      ],
+      "teaches": [
+        "b-dip-cause",
+        "b-dip-idio"
+      ]
+    },
+    {
+      "id": "q-dip-ddq",
+      "stem": "A 5-year-old on desmopressin tablets for central diabetes insipidus has loose stools. His family gives water every half hour \"so he does not dry out\". Today he is drowsy, then has a fit. What is the likeliest cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low sodium, as the drug holds all the water he is given"
+        },
+        {
+          "key": "B",
+          "text": "High sodium from diabetes insipidus"
+        },
+        {
+          "key": "C",
+          "text": "High blood sugar"
+        },
+        {
+          "key": "D",
+          "text": "A febrile seizure"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is the danger of the untreated disease",
+          "C": "The word diabetes suggests it",
+          "D": "Age 5 with an infection fits"
+        },
+        "whyRight": "Desmopressin fixes the urine at a small volume. Drink must then follow thirst. Check sodium now. If it is low with a fit, give 3% saline 2 mL/kg, and hold the next dose.",
+        "memoryCues": [
+          "On desmopressin, thirst is the measuring cup."
+        ],
+        "allOptions": {
+          "A": "Forced water with the drug on board has nowhere to go",
+          "B": "He is treated and drinking a great deal, so water is gained and not lost",
+          "C": "This disease has nothing to do with insulin. Still check glucose in any fit",
+          "D": "No fever is described, and the water history explains it"
+        },
+        "references": [
+          {
+            "source": "Royal Children's Hospital Melbourne: diabetes insipidus"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "desmopressin",
+        "hyponatraemia"
+      ],
+      "teaches": [
+        "b-dip-safe",
+        "b-dip-ddavp"
+      ]
+    },
+    {
+      "id": "q-dip-cswq",
+      "stem": "A 6-year-old with TB meningitis has a sodium of 121 mmol/L. He passes 6 mL/kg/hour of urine with a urine sodium of 140. He has lost 1 kg in 2 days, and his pulse is fast. He is awake. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Restrict fluid to half of maintenance"
+        },
+        {
+          "key": "B",
+          "text": "Desmopressin"
+        },
+        {
+          "key": "C",
+          "text": "5% dextrose to match his urine"
+        },
+        {
+          "key": "D",
+          "text": "Normal saline and extra salt to replace what he loses, with frequent sodium checks"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Low sodium in meningitis is often called SIADH",
+          "B": "The urine volume is large",
+          "C": "Losses must be replaced"
+        },
+        "whyRight": "Weight, pulse and urine volume separate the two, not the urine sodium, which is high in both. When unsure in TB meningitis, do not restrict fluid.",
+        "memoryCues": [
+          "Wet child, restrict. Dry child, salt."
+        ],
+        "allOptions": {
+          "A": "He is dry. Less fluid lowers brain blood flow and risks a stroke",
+          "B": "His sodium is low, and the drug would lower it further",
+          "C": "Water without salt makes the sodium fall",
+          "D": "Large salty urine and falling weight mean salt wasting"
+        },
+        "references": [
+          {
+            "source": "Misra et al: hyponatraemia in tuberculous meningitis (2019)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "cerebral salt wasting",
+        "hyponatraemia"
+      ],
+      "teaches": [
+        "b-dip-lowna",
+        "b-dip-tri"
+      ]
+    },
+    {
+      "id": "q-dip-tetq",
+      "stem": "A 14 kg girl of 3 years has had three short fits today. She is alert between them and has no fever. Calcium is 5.4 mg/dL, phosphate 8.9 mg/dL, ALP normal and PTH 14 pg/mL (normal 15 to 65). What do you give now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Levetiracetam 60 mg/kg"
+        },
+        {
+          "key": "B",
+          "text": "Vitamin D 60,000 IU"
+        },
+        {
+          "key": "C",
+          "text": "10% calcium gluconate 20 mL, diluted, over 10 to 20 minutes with ECG"
+        },
+        {
+          "key": "D",
+          "text": "10% calcium gluconate 28 mL as a quick push"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is right for a long fit",
+          "B": "Most low calcium in India is vitamin D lack",
+          "D": "The weight-based sum is right"
+        },
+        "whyRight": "High phosphate with a low PTH is hypoparathyroidism. After the emergency she needs oral calcium and calcitriol, and a search for 22q11 deletion, thrush and adrenal failure.",
+        "memoryCues": [
+          "Phosphate high, PTH low: the gland is gone."
+        ],
+        "allOptions": {
+          "A": "The fits will return until calcium rises",
+          "B": "That gives a low phosphate, high ALP and high PTH. It also takes days",
+          "C": "2 mL/kg would be 28 mL, so the 20 mL limit applies",
+          "D": "It passes the maximum, and a push can stop the heart"
+        },
+        "references": [
+          {
+            "source": "Second International Workshop: hypoparathyroidism (2022)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypocalcaemia",
+        "hypoparathyroidism"
+      ],
+      "teaches": [
+        "b-dip-labs",
+        "b-dip-acute",
+        "b-dip-normpth"
+      ]
+    },
+    {
+      "id": "q-dip-phpq",
+      "stem": "A 9-year-old boy with cramps is short and heavy, with a round face. His fourth knuckle dips when he makes a fist. He has taken thyroxine since infancy. Calcium is 6.9, phosphate 7.8 mg/dL, creatinine normal, 25(OH)D 32 ng/mL and PTH 310 pg/mL. What is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pseudohypoparathyroidism type 1A"
+        },
+        {
+          "key": "B",
+          "text": "Autoimmune polyglandular syndrome type 1"
+        },
+        {
+          "key": "C",
+          "text": "Vitamin D deficiency"
+        },
+        {
+          "key": "D",
+          "text": "Pseudopseudohypoparathyroidism"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Thyroid with low calcium suggests several glands failing",
+          "C": "PTH is high",
+          "D": "He has the short metacarpals"
+        },
+        "whyRight": "High phosphate with high PTH and a normal kidney means PTH resistance. Both TSH and PTH signal through the same G protein.",
+        "memoryCues": [
+          "Dipped knuckle, high PTH, old thyroxine: GNAS."
+        ],
+        "allOptions": {
+          "A": "PTH and TSH are both high because the receptors cannot pass on the signal",
+          "B": "PTH would be low, and his face and hands point elsewhere",
+          "C": "25(OH)D is normal, and phosphate would be low",
+          "D": "Calcium, phosphate and PTH are normal in that form"
+        },
+        "references": [
+          {
+            "source": "International consensus: pseudohypoparathyroidism and related disorders (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pseudohypoparathyroidism",
+        "GNAS"
+      ],
+      "teaches": [
+        "b-dip-php",
+        "b-dip-labs"
+      ]
+    },
+    {
+      "id": "q-dip-menq",
+      "stem": "A 4-year-old girl is well. Her father had medullary thyroid cancer and a phaeochromocytoma. She carries his RET codon 634 variant. Her neck ultrasound is normal and calcitonin is slightly raised. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ultrasound every year, and surgery when a nodule shows"
+        },
+        {
+          "key": "B",
+          "text": "Removal of the thyroid now, by a surgeon who does this in children"
+        },
+        {
+          "key": "C",
+          "text": "Radio-iodine"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the gene test at 18, when she can decide"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The scan is normal today",
+          "C": "It treats thyroid cancer",
+          "D": "Many gene tests wait for adulthood"
+        },
+        "whyRight": "In RET disease the gene sets the date of surgery. Check metanephrines before the anaesthetic. Afterwards she needs thyroxine, calcium checks, and metanephrines each year from about 11 years.",
+        "memoryCues": [
+          "RET 634: before school. M918T: before the first birthday."
+        ],
+        "allOptions": {
+          "A": "By the time a nodule shows, the cancer may have spread to nodes",
+          "B": "Codon 634 is high risk: operate by 5 years, sooner if calcitonin rises",
+          "C": "Medullary cancer comes from C cells, which do not take up iodine",
+          "D": "Here a childhood operation prevents a cancer, so the test and surgery belong now"
+        },
+        "references": [
+          {
+            "source": "American Thyroid Association: medullary thyroid carcinoma (2015)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "MEN2",
+        "medullary thyroid cancer"
+      ],
+      "teaches": [
+        "b-dip-men",
+        "b-dip-tears"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-dip-1",
+      "front": "Polyuria over 2 years of age?",
+      "back": "More than 40 to 50 mL/kg/day.",
+      "sourceBlockId": "b-dip-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dip-2",
+      "front": "Urine below 300 mOsm/kg with a sodium above 145?",
+      "back": "Diabetes insipidus is proven. No water deprivation test.",
+      "sourceBlockId": "b-dip-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dip-3",
+      "front": "Urine osmolality rises by more than half after desmopressin?",
+      "back": "Central diabetes insipidus.",
+      "sourceBlockId": "b-dip-wdt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dip-4",
+      "front": "Two diseases to exclude in a child with central diabetes insipidus?",
+      "back": "Germinoma and Langerhans cell histiocytosis.",
+      "sourceBlockId": "b-dip-cause",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dip-5",
+      "front": "Starting oral desmopressin for a child?",
+      "back": "50 mcg once or twice a day.",
+      "sourceBlockId": "b-dip-ddavp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dip-6",
+      "front": "Main danger of desmopressin?",
+      "back": "Low sodium with fits. Drink only to thirst.",
+      "sourceBlockId": "b-dip-safe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dip-7",
+      "front": "Which signs separate salt wasting from SIADH?",
+      "back": "Large urine volume, falling weight, fast pulse.",
+      "sourceBlockId": "b-dip-lowna",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dip-8",
+      "front": "Low calcium, high phosphate, high PTH, normal creatinine?",
+      "back": "Pseudohypoparathyroidism.",
+      "sourceBlockId": "b-dip-labs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dip-9",
+      "front": "Calcium gluconate 10% for tetany?",
+      "back": "2 mL/kg, at most 20 mL, over 10 to 20 minutes with ECG.",
+      "sourceBlockId": "b-dip-acute",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dip-10",
+      "front": "Calcium target in hypoparathyroidism?",
+      "back": "Low end of normal, to spare the kidneys.",
+      "sourceBlockId": "b-dip-long",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dip-11",
+      "front": "Gene and hand sign of pseudohypoparathyroidism 1A?",
+      "back": "Maternal GNAS. Short fourth and fifth metacarpals.",
+      "sourceBlockId": "b-dip-php",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dip-12",
+      "front": "High calcium, well family, urine clearance ratio under 0.01?",
+      "back": "Familial hypocalciuric hypercalcaemia. No surgery.",
+      "sourceBlockId": "b-dip-hyper",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dip-13",
+      "front": "The three parts of APS-1?",
+      "back": "Chronic candida, hypoparathyroidism, Addison disease.",
+      "sourceBlockId": "b-dip-aps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dip-14",
+      "front": "Thyroid removal in RET M918T and codon 634?",
+      "back": "First year of life. At or before 5 years.",
+      "sourceBlockId": "b-dip-men",
+      "kind": "manual"
+    }
+  ]
+}

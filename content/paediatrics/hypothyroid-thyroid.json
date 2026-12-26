@@ -1,0 +1,1613 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "hypothyroid-thyroid",
+    "title": "The child with a thyroid problem: screening, thyroxine, goitre and Graves disease",
+    "chapter": 603,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "Congenital hypothyroidism",
+      "Cretinism",
+      "Newborn TSH screening",
+      "Levothyroxine dose in children",
+      "Hashimoto thyroiditis in children",
+      "Graves disease in children",
+      "Neonatal thyrotoxicosis",
+      "Thyroid nodule in a child",
+      "Van Wyk-Grumbach syndrome",
+      "TBG deficiency",
+      "Pendred syndrome"
+    ],
+    "alsoCovers": [
+      601,
+      602,
+      604,
+      605,
+      606,
+      607
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ISPAE newborn screening guidelines for congenital hypothyroidism, parts I and II (2018)",
+      "IAP Standard Treatment Guidelines 2022: hypothyroidism",
+      "IAP Standard Treatment Guidelines 2022: hyperthyroidism",
+      "ENDO-European Reference Network: congenital hypothyroidism (2020 to 2021)",
+      "AAP: congenital hypothyroidism, screening and management (2023)",
+      "European Thyroid Association: paediatric Graves disease (2022)",
+      "European Thyroid Association: paediatric thyroid nodules and cancer (2022)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-thy-screenq",
+    "q-thy-goitreq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-thy-new",
+      "level": 1,
+      "text": "The newborn: find it before it shows",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-thy-why",
+      "content": [
+        {
+          "text": "The brain needs thyroid hormone most from before birth to 3 years. A baby with no thyroid still looks normal at birth, because some of the mother's T4 crosses the placenta. Signs come after weeks, when brain cells are already being lost. So "
+        },
+        {
+          "text": "congenital hypothyroidism is found by a blood test, not by looking",
+          "bold": true
+        },
+        {
+          "text": ". It is the commonest preventable cause of intellectual disability."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-thy-phys",
+      "content": [
+        {
+          "text": "At birth, cold and cord clamping make TSH surge. It falls over the next 2 days. A sample in the first 24 hours therefore gives many false alarms. That is why the best heel sample is at "
+        },
+        {
+          "text": "48 to 72 hours",
+          "bold": true
+        },
+        {
+          "text": ". Cord blood, taken before the surge, is the other good choice, and it suits Indian mothers who go home early."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-thy-causes",
+      "caption": "Why is the baby hypothyroid?",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Clue",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-dys",
+          "cells": [
+            [
+              {
+                "text": "Dysgenesis",
+                "bold": true
+              },
+              {
+                "text": ": absent, small or misplaced gland"
+              }
+            ],
+            "No goitre. The commonest group worldwide",
+            "Lifelong thyroxine"
+          ]
+        },
+        {
+          "id": "r-horm",
+          "cells": [
+            [
+              {
+                "text": "Dyshormonogenesis",
+                "bold": true
+              },
+              {
+                "text": ": enzyme defect"
+              }
+            ],
+            "Goitre may be present. Recessive, so ask about cousin marriage",
+            "Goitre with deafness: Pendred syndrome"
+          ]
+        },
+        {
+          "id": "r-trans",
+          "cells": [
+            "Transient",
+            "Povidone-iodine on the skin, mother's antithyroid drug or blocking antibodies, iodine lack, prematurity",
+            "Retest at 3 years"
+          ]
+        },
+        {
+          "id": "r-cent",
+          "cells": [
+            "Central (pituitary)",
+            [
+              {
+                "text": "Low free T4 with TSH that is "
+              },
+              {
+                "text": "not",
+                "bold": true
+              },
+              {
+                "text": " high. Low sugar, small penis, midline defect"
+              }
+            ],
+            "A TSH-only screen misses it"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-thy-physq",
+      "questionId": "q-thy-physq"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-thy-algo",
+      "title": "The screening TSH is back (ISPAE cut-offs, serum units)",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "What is the screening TSH in mIU/L?",
+          "branches": [
+            {
+              "label": "20 or less, taken after 48 hours or from the cord",
+              "outcome": "Normal. Repeat if premature, ill, a same-sex twin, or if signs appear"
+            },
+            {
+              "label": "Above 20, up to 40",
+              "outcome": "Second TSH at 7 to 10 days. If still high, go to a vein sample"
+            },
+            {
+              "label": "Above 40",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Take venous TSH and free T4 (or T4) the same day. Can results come fast?",
+          "branches": [
+            {
+              "label": "No, or the baby has signs",
+              "outcome": "Take the sample, then start levothyroxine without waiting"
+            },
+            {
+              "label": "Yes",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Is venous TSH above 20 before 2 weeks of age, or above 10 after 2 weeks?",
+          "branches": [
+            {
+              "label": "Yes, with T4 below 10 mcg/dL or free T4 below 1.17 ng/dL",
+              "outcome": "Congenital hypothyroidism. Treat today, scan later"
+            },
+            {
+              "label": "TSH above 20, free T4 normal",
+              "outcome": "Treat (European 2021 guideline). Retest off treatment at 3 years"
+            },
+            {
+              "label": "TSH 6 to 20, free T4 normal",
+              "outcome": "Repeat. If it lasts past 3 weeks of age, ask an endocrinologist: treat and retest later, or watch closely"
+            },
+            {
+              "label": "TSH not high, free T4 low",
+              "outcome": "Central hypothyroidism, or binding protein lack. Check cortisol before thyroxine"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-thy-units",
+      "content": [
+        {
+          "text": "Ask the laboratory which unit it reports.",
+          "bold": true
+        },
+        {
+          "text": " A dried blood spot reads in whole blood units. Multiply by about "
+        },
+        {
+          "text": "2.2",
+          "bold": true
+        },
+        {
+          "text": " to get serum units. A spot TSH of 20 in whole blood is 44 in serum. For a sample taken at 24 to 48 hours, ISPAE recalls above 34, not 20."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-thy-second",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Born before 37 weeks, low birth weight, or ill in the NICU: at about 2 weeks. Their TSH can rise late."
+        },
+        {
+          "id": "i-b",
+          "text": "Same-sex twins: blood shared in the womb can hide the affected one."
+        },
+        {
+          "id": "i-c",
+          "text": "First sample in the first 24 hours of life."
+        },
+        {
+          "id": "i-d",
+          "text": "Down syndrome: again at the end of the first month, then yearly."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-thy-screenq",
+      "questionId": "q-thy-screenq"
+    },
+    {
+      "type": "heading",
+      "id": "h-thy-treat",
+      "level": 1,
+      "text": "Thyroxine: the dose, the spoon and the clock",
+      "minutes": 7
+    },
+    {
+      "type": "list",
+      "id": "b-thy-late",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Weeks: long jaundice, sleepy, poor feeding, constipation, hoarse cry, cold mottled skin."
+        },
+        {
+          "id": "i-b",
+          "text": "Look: large tongue, puffy face, umbilical hernia, wide posterior fontanelle."
+        },
+        {
+          "id": "i-c",
+          "text": "Months: floppy, slow milestones, short limbs, late teeth."
+        },
+        {
+          "id": "i-d",
+          "text": "X-ray of the knee: no lower femoral growth centre in a term baby means it began before birth."
+        },
+        {
+          "id": "i-e",
+          "text": "Listen to the heart. Heart defects are commoner in these babies."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-thy-dose",
+      "caption": "Levothyroxine by mouth, once a day",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Dose",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-nb",
+          "cells": [
+            "Newborn",
+            [
+              {
+                "text": "10 to 15 mcg/kg",
+                "bold": true
+              }
+            ],
+            "Top of the range if free T4 is very low. A 3 kg baby takes 37.5 mcg"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "3 to 12 months",
+            "8 to 10 mcg/kg to 6 months, then 6 to 8",
+            "Set by free T4 and TSH, not by weight alone"
+          ]
+        },
+        {
+          "id": "r-c1",
+          "cells": [
+            "1 to 3 years",
+            "4 to 6 mcg/kg",
+            "Usually 50 to 75 mcg"
+          ]
+        },
+        {
+          "id": "r-c2",
+          "cells": [
+            "3 to 10 years",
+            "3 to 5 mcg/kg",
+            "Or 100 mcg/m2 at any age over 1 year"
+          ]
+        },
+        {
+          "id": "r-c3",
+          "cells": [
+            "10 to 16 years",
+            "2 to 4 mcg/kg",
+            "In obesity use body surface. An adult-sized teenager needs about 1.6 mcg/kg, often 75 to 125 mcg"
+          ]
+        },
+        {
+          "id": "r-lng",
+          "cells": [
+            "Long, severe, untreated",
+            "Start with a quarter to a half, and step up over weeks",
+            "A full dose can strain the heart or cause headache"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-thy-how",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Crush the tablet in a spoon with a few drops of breast milk or water. Give all of it at once."
+        },
+        {
+          "id": "i-b",
+          "text": "Do not put it in a full bottle. The baby may not finish."
+        },
+        {
+          "id": "i-c",
+          "text": "Same time each day, in the same relation to feeds."
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Keep "
+            },
+            {
+              "text": "iron, calcium and soy milk",
+              "bold": true
+            },
+            {
+              "text": " 4 hours away."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": "Vomited within 30 minutes? Repeat the dose."
+        },
+        {
+          "id": "i-f",
+          "text": "No home-made suspension. It loses strength."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-thy-follow",
+      "caption": "After starting: tests and targets",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "Test",
+        "Target"
+      ],
+      "rows": [
+        {
+          "id": "r-w2",
+          "cells": [
+            "2 weeks",
+            "Free T4 (or T4)",
+            [
+              {
+                "text": "Upper half",
+                "bold": true
+              },
+              {
+                "text": " of the range for age"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-w4",
+          "cells": [
+            "4 weeks",
+            "Free T4 and TSH",
+            "TSH normal"
+          ]
+        },
+        {
+          "id": "r-m6",
+          "cells": [
+            "To 6 months",
+            "Every 1 to 2 months",
+            "Both kept there"
+          ]
+        },
+        {
+          "id": "r-y3",
+          "cells": [
+            "6 months to 3 years",
+            "Every 3 months",
+            "Growth, head size, milestones too"
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            "After 3 years",
+            "Every 3 to 6 months",
+            "Hearing test before school"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-thy-stop",
+      "content": [
+        {
+          "text": "Is it for life?",
+          "bold": true
+        },
+        {
+          "text": " An absent or misplaced gland: yes. If the gland is in place and the cause is not proven, stop thyroxine for 4 weeks "
+        },
+        {
+          "text": "at 3 years",
+          "bold": true
+        },
+        {
+          "text": ", never sooner without an endocrinologist, and test TSH and free T4. TSH of 10 mIU/L or more means permanent. If TSH climbs above 10 after the first birthday because the child has outgrown the dose, it is probably permanent."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-thy-doseq",
+      "questionId": "q-thy-doseq"
+    },
+    {
+      "type": "trap",
+      "id": "b-thy-central",
+      "title": "Where people go wrong: thyroxine before cortisol",
+      "content": [
+        {
+          "text": "A baby or child with low free T4 and a TSH that is not high may lack the whole pituitary. Thyroxine speeds up the breakdown of cortisol and can start an "
+        },
+        {
+          "text": "adrenal crisis",
+          "bold": true
+        },
+        {
+          "text": ". Check cortisol, and give hydrocortisone first if it is low. Later, dose by free T4 alone: TSH tells you nothing here."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-thy-tbg",
+      "content": [
+        {
+          "text": "Low T4, normal baby.",
+          "bold": true
+        },
+        {
+          "text": " Thyroxine-binding globulin deficiency is X-linked, so mostly boys. Total T4 is low, but "
+        },
+        {
+          "text": "free T4 and TSH are normal",
+          "bold": true
+        },
+        {
+          "text": ". It needs no treatment. The label prevents years of needless tablets. Oestrogen and the pill do the opposite: total T4 is high and free T4 normal."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-thy-old",
+      "level": 1,
+      "text": "The older child: slow, short or with a swollen neck",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-thy-acq",
+      "content": [
+        {
+          "text": "In an older child the usual cause is "
+        },
+        {
+          "text": "Hashimoto thyroiditis",
+          "bold": true
+        },
+        {
+          "text": ", often in girls near puberty. The first clue is on the growth chart: "
+        },
+        {
+          "text": "height slows while weight does not",
+          "bold": true
+        },
+        {
+          "text": ". School marks may stay good, so no one worries. Look for dry skin, constipation, cold, slow ankle jerks, a firm bumpy goitre. Bone age is late. Many are euthyroid when the goitre is found."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-thy-tests",
+      "caption": "Read TSH and free T4 together",
+      "rowHeaders": true,
+      "columns": [
+        "TSH",
+        "Free T4",
+        "Means",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-pri",
+          "cells": [
+            "High",
+            "Low",
+            "Primary hypothyroidism",
+            "Treat. TPO antibodies tell the cause"
+          ]
+        },
+        {
+          "id": "r-sub",
+          "cells": [
+            "5 to 10",
+            "Normal",
+            [
+              {
+                "text": "Mild rise. Common in "
+              },
+              {
+                "text": "obesity",
+                "bold": true
+              },
+              {
+                "text": " and after illness"
+              }
+            ],
+            "No tablet. Repeat with TPO antibodies in 2 to 3 months, then 6-monthly"
+          ]
+        },
+        {
+          "id": "r-sub2",
+          "cells": [
+            "Above 10, twice",
+            "Normal",
+            "Subclinical, likely to progress",
+            "Treat, above all with goitre, antibodies, Down or Turner syndrome"
+          ]
+        },
+        {
+          "id": "r-cen",
+          "cells": [
+            "Low or normal",
+            "Low",
+            "Central",
+            "Cortisol first, then MRI"
+          ]
+        },
+        {
+          "id": "r-hyp",
+          "cells": [
+            "Suppressed",
+            "High",
+            "Thyrotoxicosis",
+            "TRAb, then see the next section"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-thy-goitre",
+      "caption": "A goitre: ask what the hormones are doing",
+      "rowHeaders": true,
+      "columns": [
+        "Picture",
+        "Think of",
+        "Next step"
+      ],
+      "rows": [
+        {
+          "id": "r-euth",
+          "cells": [
+            "Soft, smooth, well child",
+            "Colloid goitre of puberty, iodine lack, early Hashimoto",
+            "TSH and TPO. Watch"
+          ]
+        },
+        {
+          "id": "r-firm",
+          "cells": [
+            "Firm, bumpy",
+            [
+              {
+                "text": "Hashimoto",
+                "bold": true
+              }
+            ],
+            "TSH each 6 to 12 months"
+          ]
+        },
+        {
+          "id": "r-toxic",
+          "cells": [
+            "Bruit, staring, fast pulse",
+            [
+              {
+                "text": "Graves",
+                "bold": true
+              }
+            ],
+            "TRAb"
+          ]
+        },
+        {
+          "id": "r-hashi",
+          "cells": [
+            "Fast pulse, bumpy gland, no eye signs",
+            "Early Hashimoto leaking stored hormone (hashitoxicosis)",
+            "TRAb negative, low uptake on scan. Propranolol; it passes in weeks to months"
+          ]
+        },
+        {
+          "id": "r-pain",
+          "cells": [
+            [
+              {
+                "text": "Red, hot, tender, usually left side",
+                "bold": true
+              },
+              {
+                "text": ", fever"
+              }
+            ],
+            "Bacterial thyroiditis through a pyriform sinus fistula",
+            "IV antibiotic, drain pus, look for the tract"
+          ]
+        },
+        {
+          "id": "r-viral",
+          "cells": [
+            "Tender gland after a cold, high ESR",
+            "Subacute thyroiditis: rare in children",
+            "Ibuprofen. No antithyroid drug"
+          ]
+        },
+        {
+          "id": "r-lump",
+          "cells": [
+            "Single lump or neck node",
+            "Cancer until shown otherwise",
+            "Ultrasound, needle"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-thy-iodine",
+      "content": [
+        {
+          "text": "Iodine lack in a district.",
+          "bold": true
+        },
+        {
+          "text": " Goitre in over 5% of school children, or a median urine iodine below 100 mcg/L, marks a public health problem. The worst harm comes before birth. "
+        },
+        {
+          "text": "Neurological cretinism",
+          "bold": true
+        },
+        {
+          "text": ": deaf, spastic, squint, low intelligence, often with normal thyroid tests. "
+        },
+        {
+          "text": "Myxoedematous cretinism",
+          "bold": true
+        },
+        {
+          "text": ": very short, puffy, severely hypothyroid. Iodised salt before pregnancy prevents both."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "mbbs"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-thy-goitreq",
+      "questionId": "q-thy-goitreq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-thy-vwg",
+      "content": [
+        {
+          "text": "The one hormone lack that starts puberty early.",
+          "bold": true
+        },
+        {
+          "text": " Long, severe hypothyroidism can bring breasts, vaginal bleeding, large ovarian cysts or big testes, with a big pituitary on MRI. The bone age is "
+        },
+        {
+          "text": "late",
+          "bold": true
+        },
+        {
+          "text": ", where every other early puberty has it advanced. This is Van Wyk-Grumbach syndrome. Thyroxine cures it. No surgery."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-thy-nodule",
+      "content": [
+        {
+          "text": "A lump in a child's thyroid is cancer in about 1 in 4 or 5",
+          "bold": true
+        },
+        {
+          "text": ", against 1 in 10 to 20 in an adult. Ask about past neck radiation and family cancer. Do an ultrasound with a look at the neck nodes. Needle any suspicious nodule, and most over 1 cm. If TSH is low, scan first for a hot nodule."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-thy-cancer",
+      "caption": "Thyroid cancer in children",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Behaviour",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-pap",
+          "cells": [
+            [
+              {
+                "text": "Papillary",
+                "bold": true
+              },
+              {
+                "text": ", about 9 in 10"
+              }
+            ],
+            "Neck nodes at diagnosis are common, and lung spread is not rare. Yet survival is excellent",
+            "Total thyroidectomy by a surgeon who does many. Clear involved nodes. Radioiodine for selected children"
+          ]
+        },
+        {
+          "id": "r-fol",
+          "cells": [
+            "Follicular",
+            "Spreads by blood. Think of PTEN syndrome",
+            "Surgery by size and invasion"
+          ]
+        },
+        {
+          "id": "r-med",
+          "cells": [
+            [
+              {
+                "text": "Medullary",
+                "bold": true
+              }
+            ],
+            "High calcitonin. MEN2: RET gene",
+            "Planned early removal of the gland in carriers: in the first year for M918T, by 5 years for codon 634"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-thy-toxic",
+      "level": 1,
+      "text": "Too much: Graves disease and the newborn of a Graves mother",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-thy-graves",
+      "content": [
+        {
+          "text": "Graves disease causes nearly all thyrotoxicosis in children, mostly in girls of 10 to 15 years. It hides as "
+        },
+        {
+          "text": "falling marks, bad temper and poor sleep",
+          "bold": true
+        },
+        {
+          "text": ", and is sent to the school counsellor. Look for weight loss with a good appetite, tremor, fast pulse when asleep, a smooth goitre with a bruit, staring eyes, fast growth. TSH is suppressed, free T4 and T3 are high, and TRAb is positive."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-thy-drug",
+      "caption": "Treating Graves disease",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Watch"
+      ],
+      "rows": [
+        {
+          "id": "r-cbz",
+          "cells": [
+            [
+              {
+                "text": "Carbimazole",
+                "bold": true
+              },
+              {
+                "text": " once a day"
+              }
+            ],
+            [
+              {
+                "text": "IAP "
+              },
+              {
+                "text": "0.5 to 0.7 mg/kg a day",
+                "bold": true
+              },
+              {
+                "text": ". European range 0.25 to 0.75, by severity. Usual starting limit 30 mg a day"
+              }
+            ],
+            "Free T4 and T3 each 4 to 6 weeks. Cut by a quarter to a half once normal"
+          ]
+        },
+        {
+          "id": "r-mmi",
+          "cells": [
+            "Methimazole",
+            "IAP 0.1 to 1 mg/kg a day. European start 0.15 to 0.5",
+            "6 mg equals 10 mg of carbimazole"
+          ]
+        },
+        {
+          "id": "r-prop",
+          "cells": [
+            "Propranolol, until free T4 is normal",
+            "1 to 2 mg/kg a day in 3 doses, at most 40 mg a dose",
+            [
+              {
+                "text": "Not in asthma",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ptu",
+          "cells": [
+            "Propylthiouracil",
+            [
+              {
+                "text": "Do not use",
+                "bold": true
+              }
+            ],
+            "Liver failure in children"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-thy-agran",
+      "title": "Where people go wrong: paracetamol for the sore throat",
+      "content": [
+        {
+          "text": "A child on carbimazole with "
+        },
+        {
+          "text": "fever or a sore throat",
+          "bold": true
+        },
+        {
+          "text": " may have no neutrophils. It mostly comes in the first 3 months. Stop the drug, do a blood count the same day, and never restart if neutrophils are very low. Write this on the prescription. Take a blood count and liver tests before the first dose."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-thy-defin",
+      "content": [
+        {
+          "text": "Tell the family it takes years.",
+          "bold": true
+        },
+        {
+          "text": " Only 20 to 30% are in remission after 2 years of tablets. So give them for "
+        },
+        {
+          "text": "at least 3 years",
+          "bold": true
+        },
+        {
+          "text": " (European 2022; IAP says 1 to 2 years before thinking of definite treatment). Stop when TRAb has been low for months. If tablets fail or harm: total thyroidectomy, best for a big goitre, or radioiodine from 10 years. Avoid radioiodine below 5. Both end in lifelong thyroxine."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-thy-storm",
+      "caption": "Thyroid storm: fever, very fast heart, confusion, vomiting. In this order, in the ICU",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Give"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            "1. Slow the heart",
+            "Propranolol 0.5 mg/kg by mouth 6-hourly, at most 40 mg a dose. Esmolol by drip if in heart failure"
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            "2. Stop new hormone",
+            "Methimazole 0.5 to 1 mg/kg a day (carbimazole 0.75 to 1.3), by tube if needed"
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            [
+              {
+                "text": "3. Stop release, "
+              },
+              {
+                "text": "1 hour later",
+                "bold": true
+              }
+            ],
+            "Lugol iodine 5 drops 8-hourly"
+          ]
+        },
+        {
+          "id": "r-s4",
+          "cells": [
+            "4. Block T4 to T3",
+            "Hydrocortisone 5 mg/kg IV 6 to 8-hourly, at most 100 mg a dose"
+          ]
+        },
+        {
+          "id": "r-s5",
+          "cells": [
+            "5. Support",
+            [
+              {
+                "text": "Fluids, cooling, paracetamol ("
+              },
+              {
+                "text": "no aspirin",
+                "bold": true
+              },
+              {
+                "text": "), treat the infection"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-thy-neo",
+      "title": "Baby of a mother with Graves disease",
+      "presentation": "A mother had her thyroid removed for Graves disease 4 years ago and takes thyroxine. Her baby is well on day 1.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "Is the baby safe, since the mother has no thyroid?",
+          "reveal": "No. Her antibodies (TRAb) remain for years and cross the placenta. Test TRAb in the mother or the cord blood. If negative, no follow-up is needed."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "TRAb is high. When do you test the baby?",
+          "reveal": "Free T4 and TSH on day 3 to 5, and again on day 10 to 14. If the mother took an antithyroid drug, it can hide the illness for the first days."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "On day 8 he is irritable, not gaining, pulse 210, with a goitre. Free T4 is very high. Treat?",
+          "reveal": "Methimazole 0.2 to 0.5 mg/kg a day in 2 doses (or carbimazole 0.35 to 0.75). He is ill, so start near the top. Add propranolol 2 mg/kg a day in 3 doses. Admit him, and watch for heart failure."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "How long?",
+          "reveal": "Antibodies fade by about 3 months. Most need 1 to 2 months of treatment. Review weekly at first, and look for a skull that closes early."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-thy-agranq",
+      "questionId": "q-thy-agranq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-thy-neoq",
+      "questionId": "q-thy-neoq"
+    },
+    {
+      "type": "india",
+      "id": "b-thy-india",
+      "content": [
+        {
+          "text": "About "
+        },
+        {
+          "text": "1 in 1,000 to 1,500",
+          "bold": true
+        },
+        {
+          "text": " Indian newborns has congenital hypothyroidism, more than in the West. India still has no compulsory national newborn screen, so the hospital where the baby is born must offer it: cord blood is practical before an early discharge. Salt must hold at least 15 ppm of iodine at home and 30 ppm at the factory. Teach families to buy iodised salt, and to keep the lid on."
+        }
+      ],
+      "sources": [
+        "IAP Standard Treatment Guidelines 2022: hypothyroidism",
+        "ISPAE newborn screening guidelines for congenital hypothyroidism, parts I and II (2018)",
+        "National Iodine Deficiency Disorders Control Programme, MoHFW"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-thy-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Screen every newborn: cord blood, or heel at 48 to 72 hours. TSH above 40 serum units needs same-day action."
+        },
+        {
+          "id": "p-b",
+          "text": "Levothyroxine 10 to 15 mcg/kg a day, started within 2 weeks of life. Free T4 at 2 weeks, TSH at 4 weeks."
+        },
+        {
+          "id": "p-c",
+          "text": "Low free T4 without a high TSH: cortisol before thyroxine."
+        },
+        {
+          "id": "p-d",
+          "text": "A child who stops growing but not gaining needs a TSH."
+        },
+        {
+          "id": "p-e",
+          "text": "Graves: carbimazole for years, never propylthiouracil. Fever or sore throat means stop and count."
+        },
+        {
+          "id": "p-f",
+          "text": "A thyroid lump in a child is cancer in 1 in 4 or 5."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-thy-physq",
+      "stem": "A term baby goes home at 14 hours of age. No cord blood was kept. When is the best time to take the heel sample for TSH?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Now, before he leaves"
+        },
+        {
+          "key": "B",
+          "text": "At the 6-week vaccine visit"
+        },
+        {
+          "key": "C",
+          "text": "When he returns at 48 to 72 hours"
+        },
+        {
+          "key": "D",
+          "text": "Only if he has long jaundice"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It guarantees a sample",
+          "B": "It saves a trip",
+          "D": "Jaundice is a known sign"
+        },
+        "whyRight": "The birth TSH surge settles over about 2 days. ISPAE accepts cord blood or a sample at 48 to 72 hours.",
+        "memoryCues": [
+          "Cord, or day 3."
+        ],
+        "allOptions": {
+          "A": "The birth surge is still high, so many normal babies would be recalled",
+          "B": "By then the best time to protect the brain has passed",
+          "C": "The surge has settled, and there is still time to treat inside 2 weeks",
+          "D": "Most affected babies have no sign in the first weeks"
+        },
+        "references": [
+          {
+            "source": "ISPAE newborn screening guidelines for congenital hypothyroidism, parts I and II (2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "screening"
+      ],
+      "teaches": [
+        "b-thy-phys"
+      ]
+    },
+    {
+      "id": "q-thy-screenq",
+      "stem": "A term baby has a screening TSH of 76 mIU/L (serum units) at 72 hours. She feeds well and looks normal. Nearest thyroid scan is 200 km away. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Venous TSH and free T4 today, and start levothyroxine without waiting for the scan"
+        },
+        {
+          "key": "B",
+          "text": "Repeat the heel TSH at 2 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Send her for a thyroid scan first, then treat"
+        },
+        {
+          "key": "D",
+          "text": "Watch, since she has no signs"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A second screen is a real step",
+          "C": "Knowing the cause seems logical",
+          "D": "She looks well"
+        },
+        "whyRight": "Every week of delay costs learning ability. The scan tells you why, not whether to treat.",
+        "memoryCues": [
+          "Over 40, act today."
+        ],
+        "allOptions": {
+          "A": "Above 40 needs same-day confirmation. A scan never delays treatment",
+          "B": "It is for mild rises of 20 to 40. At 76 it loses the best days",
+          "C": "Uptake can still be scanned up to 7 days after starting, while TSH is high",
+          "D": "Nearly all affected babies look well at this age"
+        },
+        "references": [
+          {
+            "source": "ISPAE newborn screening guidelines for congenital hypothyroidism, parts I and II (2018)"
+          },
+          {
+            "source": "ENDO-European Reference Network: congenital hypothyroidism (2020 to 2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "screening",
+        "congenital hypothyroidism"
+      ],
+      "teaches": [
+        "b-thy-algo",
+        "b-thy-units"
+      ]
+    },
+    {
+      "id": "q-thy-doseq",
+      "stem": "A baby with proven congenital hypothyroidism weighs 3.4 kg on day 9. Free T4 is very low. Which order is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Levothyroxine 12.5 mcg a day, rising each week"
+        },
+        {
+          "key": "B",
+          "text": "Levothyroxine 100 mcg a day"
+        },
+        {
+          "key": "C",
+          "text": "Levothyroxine 5 mcg/kg a day"
+        },
+        {
+          "key": "D",
+          "text": "Levothyroxine 37.5 to 50 mcg a day, free T4 again at 2 weeks"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Slow starts are taught for the heart",
+          "B": "It is a common adult tablet",
+          "C": "It is the dose for a toddler"
+        },
+        "whyRight": "Free T4 should be up within 2 weeks and TSH normal within 4 weeks. Outcome depends on the starting day and the starting dose.",
+        "memoryCues": [
+          "10 to 15, within 2 weeks of life."
+        ],
+        "allOptions": {
+          "A": "That is for long-standing disease in an older child. Here speed protects the brain",
+          "B": "It is about 30 mcg/kg, twice the top dose",
+          "C": "A newborn clears the hormone much faster",
+          "D": "This is about 11 to 15 mcg/kg, with free T4 in the upper half of the range as the goal"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: hypothyroidism"
+          },
+          {
+            "source": "AAP: congenital hypothyroidism, screening and management (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "levothyroxine",
+        "dose"
+      ],
+      "teaches": [
+        "b-thy-dose",
+        "b-thy-follow"
+      ]
+    },
+    {
+      "id": "q-thy-goitreq",
+      "stem": "A 12-year-old girl has a firm, bumpy goitre. She has grown 2 cm in the past year. TSH is 58 mIU/L, free T4 low, TPO antibodies high. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Iodine drops for 3 months"
+        },
+        {
+          "key": "B",
+          "text": "Levothyroxine, with TSH and free T4 again in 6 to 8 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Needle test of the gland"
+        },
+        {
+          "key": "D",
+          "text": "Growth hormone tests"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Goitre brings iodine to mind",
+          "C": "A bumpy gland looks like a tumour",
+          "D": "She is hardly growing"
+        },
+        "whyRight": "Slow height with steady weight is hypothyroidism until tested. Growth catches up after treatment, though not always fully if puberty is close.",
+        "memoryCues": [
+          "Short and stout, check the thyroid. Tall and stout, think of food."
+        ],
+        "allOptions": {
+          "A": "The cause is immune. Extra iodine can worsen it",
+          "B": "Overt autoimmune hypothyroidism needs replacement",
+          "C": "Antibodies and a diffuse firm gland explain it. A needle is for a separate nodule",
+          "D": "Low thyroid hormone itself stops growth and spoils those tests"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: hypothyroidism"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "Hashimoto"
+      ],
+      "teaches": [
+        "b-thy-tests",
+        "b-thy-acq"
+      ]
+    },
+    {
+      "id": "q-thy-agranq",
+      "stem": "A 13-year-old girl started carbimazole 20 mg a day 5 weeks ago. She phones with a fever of 39 C and a sore throat. What do you say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Take paracetamol and carry on"
+        },
+        {
+          "key": "B",
+          "text": "Take amoxicillin and see me in 3 days"
+        },
+        {
+          "key": "C",
+          "text": "Stop carbimazole and come for a blood count today"
+        },
+        {
+          "key": "D",
+          "text": "Change to propylthiouracil"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Viral sore throats are common",
+          "B": "It treats streptococcus",
+          "D": "It is the other antithyroid drug"
+        },
+        "whyRight": "The neutrophil fall is sudden, so routine monthly counts miss it. The warning to the family is what saves lives.",
+        "memoryCues": [
+          "Sore throat, stop, count."
+        ],
+        "allOptions": {
+          "A": "It could be agranulocytosis, and she could die of sepsis",
+          "B": "The count must be known today",
+          "C": "Week 5 is the danger time",
+          "D": "It cross-reacts, and it can destroy a child's liver"
+        },
+        "references": [
+          {
+            "source": "European Thyroid Association: paediatric Graves disease (2022)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: hyperthyroidism"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Graves disease",
+        "safety"
+      ],
+      "teaches": [
+        "b-thy-agran",
+        "b-thy-drug"
+      ]
+    },
+    {
+      "id": "q-thy-neoq",
+      "stem": "A 14-year-old boy has had 2 years of carbimazole. Free T4 and TSH are normal on 5 mg a day, but TRAb is still high. The gland is moderately large. What is the best advice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop now, as he has finished the course"
+        },
+        {
+          "key": "B",
+          "text": "Continue low-dose carbimazole, and discuss surgery or radioiodine as his choice"
+        },
+        {
+          "key": "C",
+          "text": "Double the dose to bring the antibodies down"
+        },
+        {
+          "key": "D",
+          "text": "Radioiodine at a small dose that keeps the gland alive"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Two years is the usual adult course",
+          "C": "More drug sounds stronger",
+          "D": "It sounds gentle"
+        },
+        "whyRight": "TRAb predicts what happens on stopping. The European guideline treats for at least 3 years, and 5 or more if remission is unlikely.",
+        "memoryCues": [
+          "Look at TRAb before you stop."
+        ],
+        "allOptions": {
+          "A": "High TRAb means relapse is likely",
+          "B": "Long treatment is safe, and remission rises with time",
+          "C": "It would make him hypothyroid, and side effects depend on dose",
+          "D": "Partial doses leave relapse and a cancer risk. The aim is to remove all of it"
+        },
+        "references": [
+          {
+            "source": "European Thyroid Association: paediatric Graves disease (2022)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "Graves disease",
+        "treatment"
+      ],
+      "teaches": [
+        "b-thy-graves",
+        "b-thy-defin"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-thy-1",
+      "front": "Best time for newborn TSH screening?",
+      "back": "Cord blood, or 48 to 72 hours after birth.",
+      "sourceBlockId": "b-thy-phys",
+      "kind": "manual"
+    },
+    {
+      "id": "c-thy-2",
+      "front": "Screening TSH above 40 mIU/L (serum units)?",
+      "back": "Venous TSH and free T4 the same day, and treat without waiting for a scan.",
+      "sourceBlockId": "b-thy-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-thy-3",
+      "front": "Whole blood TSH to serum units?",
+      "back": "Multiply by about 2.2.",
+      "sourceBlockId": "b-thy-units",
+      "kind": "manual"
+    },
+    {
+      "id": "c-thy-4",
+      "front": "Goitre, hypothyroidism and deafness?",
+      "back": "Pendred syndrome.",
+      "sourceBlockId": "b-thy-causes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-thy-5",
+      "front": "Levothyroxine dose in a newborn?",
+      "back": "10 to 15 mcg/kg once a day.",
+      "sourceBlockId": "b-thy-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-thy-6",
+      "front": "Targets after starting levothyroxine in a baby?",
+      "back": "Free T4 in the upper half by 2 weeks. TSH normal by 4 weeks.",
+      "sourceBlockId": "b-thy-follow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-thy-7",
+      "front": "What must you check before thyroxine in central hypothyroidism?",
+      "back": "Cortisol.",
+      "sourceBlockId": "b-thy-central",
+      "kind": "manual"
+    },
+    {
+      "id": "c-thy-8",
+      "front": "Low total T4, normal free T4, normal TSH?",
+      "back": "Thyroxine-binding globulin deficiency. No treatment.",
+      "sourceBlockId": "b-thy-tbg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-thy-9",
+      "front": "Early puberty with a late bone age?",
+      "back": "Severe primary hypothyroidism (Van Wyk-Grumbach syndrome).",
+      "sourceBlockId": "b-thy-vwg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-thy-10",
+      "front": "Hot, tender swelling of the left thyroid lobe in a child?",
+      "back": "Bacterial thyroiditis through a pyriform sinus fistula.",
+      "sourceBlockId": "b-thy-goitre",
+      "kind": "manual"
+    },
+    {
+      "id": "c-thy-11",
+      "front": "Chance that a thyroid nodule in a child is cancer?",
+      "back": "About 20 to 25%.",
+      "sourceBlockId": "b-thy-nodule",
+      "kind": "manual"
+    },
+    {
+      "id": "c-thy-12",
+      "front": "Obese child, TSH 7, normal free T4?",
+      "back": "No thyroxine. Repeat with TPO antibodies.",
+      "sourceBlockId": "b-thy-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-thy-13",
+      "front": "Which antithyroid drug is unsafe in children, and why?",
+      "back": "Propylthiouracil: liver failure.",
+      "sourceBlockId": "b-thy-drug",
+      "kind": "manual"
+    },
+    {
+      "id": "c-thy-14",
+      "front": "Fever or sore throat on carbimazole?",
+      "back": "Stop the drug and do a neutrophil count the same day.",
+      "sourceBlockId": "b-thy-agran",
+      "kind": "manual"
+    },
+    {
+      "id": "c-thy-15",
+      "front": "When to test the baby of a TRAb-positive mother?",
+      "back": "Free T4 and TSH on day 3 to 5 and day 10 to 14.",
+      "sourceBlockId": "b-thy-neo",
+      "kind": "manual"
+    }
+  ]
+}
