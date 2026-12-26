@@ -1,0 +1,1734 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "community-screening-health",
+    "title": "The well child and the community: visits, screening, programmes, adoption and safe care",
+    "chapter": 13,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "Well baby visit",
+      "RBSK 4D screening",
+      "SSBSK",
+      "HBNC and HBYC",
+      "Under-five mortality India",
+      "RKSK",
+      "Anticipatory guidance",
+      "CARA adoption medical",
+      "Motivational interviewing",
+      "Wilson and Jungner",
+      "Assent and consent",
+      "Creche and Palna"
+    ],
+    "alsoCovers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12,
+      18,
+      29
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "MoHFW: Rashtriya Bal Swasthya Karyakram 2.0 operational guidelines (2026)",
+      "MoHFW: Samagra Shishu Bal Swasthya Karyakram operational guidelines (2026)",
+      "Adoption Regulations 2022, Central Adoption Resource Authority",
+      "Model Foster Care Guidelines 2024, Ministry of Women and Child Development",
+      "IAP consensus on early childhood development (2020)",
+      "IAP Standard Treatment Guidelines 2022: anticipatory guidance in adolescents",
+      "ICMR National Ethical Guidelines for research involving human participants (2017)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-csh-visitq",
+    "q-csh-screenq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-csh-die",
+      "level": 1,
+      "text": "Why children die, and who comes to the door",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-csh-num",
+      "content": [
+        {
+          "text": "India's "
+        },
+        {
+          "text": "under-five mortality is 28 and its neonatal mortality 18 per 1,000 live births",
+          "bold": true
+        },
+        {
+          "text": " (Sample Registration System 2024). So nearly two in three of these deaths fall in the first 28 days, and most of those in the first week. The Sustainable Development Goals for 2030 ask for 25 and 12. The big killers are preterm birth, birth asphyxia, newborn infection, pneumonia, diarrhoea and birth defects, with undernutrition behind many of them."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-csh-gap",
+      "content": [
+        {
+          "text": "An average hides the child at risk.",
+          "bold": true
+        },
+        {
+          "text": " Within one district the death rate can differ several-fold by income, caste, tribe, distance, the mother's schooling and the sex of the child. Medicine alone cannot close the gap, but you can look for it: ask how far they walked, who pays, who stays with the other children, and whether a girl was brought later than her brother would have been."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-csh-def",
+      "caption": "Rates you will be asked to define",
+      "rowHeaders": true,
+      "columns": [
+        "Rate",
+        "Deaths counted",
+        "Per"
+      ],
+      "rows": [
+        {
+          "id": "r-enmr",
+          "cells": [
+            "Early neonatal",
+            "Birth to under 7 days",
+            "1,000 live births"
+          ]
+        },
+        {
+          "id": "r-nmr",
+          "cells": [
+            [
+              {
+                "text": "Neonatal",
+                "bold": true
+              }
+            ],
+            "Birth to under 28 days",
+            "1,000 live births"
+          ]
+        },
+        {
+          "id": "r-pnmr",
+          "cells": [
+            "Post-neonatal",
+            "28 days to under 1 year",
+            "1,000 live births"
+          ]
+        },
+        {
+          "id": "r-imr",
+          "cells": [
+            [
+              {
+                "text": "Infant",
+                "bold": true
+              }
+            ],
+            "Under 1 year",
+            "1,000 live births"
+          ]
+        },
+        {
+          "id": "r-u5",
+          "cells": [
+            [
+              {
+                "text": "Under-five",
+                "bold": true
+              }
+            ],
+            "Under 5 years",
+            "1,000 live births"
+          ]
+        },
+        {
+          "id": "r-per",
+          "cells": [
+            "Perinatal",
+            "Stillbirths from 28 weeks, and deaths under 7 days",
+            "1,000 total births"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-csh-visits",
+      "caption": "Home visits by the ASHA under SSBSK (2026)",
+      "rowHeaders": true,
+      "columns": [
+        "Child",
+        "Home visits",
+        "Extra"
+      ],
+      "rows": [
+        {
+          "id": "r-well",
+          "cells": [
+            "Healthy, born in a facility",
+            [
+              {
+                "text": "Days 3, 7, 14 and 42",
+                "bold": true
+              }
+            ],
+            "Then at 3, 6, 9, 12, 18, 24, 30 and 36 months"
+          ]
+        },
+        {
+          "id": "r-home",
+          "cells": [
+            "Healthy, born at home",
+            [
+              {
+                "text": "The same, with "
+              },
+              {
+                "text": "day 1",
+                "bold": true
+              },
+              {
+                "text": " added"
+              }
+            ],
+            "The same"
+          ]
+        },
+        {
+          "id": "r-risk",
+          "cells": [
+            [
+              {
+                "text": "At-risk newborn",
+                "bold": true
+              },
+              {
+                "text": ": under 2.5 kg, preterm, not breastfed, birth defect that hampers feeding or threatens life, discharged from a newborn unit, or not back to birth weight by day 14"
+              }
+            ],
+            [
+              {
+                "text": "Nine",
+                "bold": true
+              },
+              {
+                "text": ": days 1, 3, 5, 7, 10, 14, 21, 28 and 42"
+              }
+            ],
+            "ANM or community health officer joins on days 3 and 7"
+          ]
+        },
+        {
+          "id": "r-yc",
+          "cells": [
+            [
+              {
+                "text": "At-risk young child",
+                "bold": true
+              },
+              {
+                "text": ": underweight or wasted, slow milestones, repeated illness, missed vaccines, discharge from a nutrition centre"
+              }
+            ],
+            "As for the healthy child",
+            "Joint visits at 3 and 6 months; monthly check at the Ayushman Arogya Mandir"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-csh-old",
+      "content": [
+        {
+          "text": "Textbooks still list HBNC (days 3, 7, 14, 21, 28 and 42) and HBYC (3, 6, 9, 12 and 15 months). "
+        },
+        {
+          "text": "On 29 June 2026 the two were joined as Samagra Shishu Bal Swasthya Karyakram (SSBSK)",
+          "bold": true
+        },
+        {
+          "text": ", which runs from birth to 36 months."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-csh-rbsk",
+      "content": [
+        {
+          "text": "RBSK screens for the 4 Ds from birth to 18 years: Defects at birth, Deficiencies, Diseases, and Developmental delays.",
+          "bold": true
+        },
+        {
+          "text": " Newborns are checked where they are born. Mobile teams see children from 6 weeks to 6 years at the anganwadi "
+        },
+        {
+          "text": "at least twice a year",
+          "bold": true
+        },
+        {
+          "text": ", and those in classes 1 to 12 of government and aided schools "
+        },
+        {
+          "text": "once a year",
+          "bold": true
+        },
+        {
+          "text": ". The District Early Intervention Centre confirms, treats and refers, free. RBSK 2.0 (2026) adds diabetes, high blood pressure, kidney disease, autism, anxiety and checks on phone use. "
+        },
+        {
+          "text": "RKSK",
+          "bold": true
+        },
+        {
+          "text": " serves 10 to 19 years: nutrition, sexual and reproductive health, mental health, injuries and violence, substance misuse and non-communicable disease."
+        }
+      ],
+      "sources": [
+        "MoHFW: Rashtriya Bal Swasthya Karyakram 2.0 operational guidelines (2026)",
+        "MoHFW: Rashtriya Kishor Swasthya Karyakram"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-csh-prog",
+      "caption": "What else is free for every child, and what to ask about",
+      "rowHeaders": true,
+      "columns": [
+        "Programme",
+        "Who",
+        "What"
+      ],
+      "rows": [
+        {
+          "id": "r-jssk",
+          "cells": [
+            [
+              {
+                "text": "JSSK",
+                "bold": true
+              }
+            ],
+            "Sick infant up to 1 year, in a public hospital",
+            "Free transport, drugs, tests and blood"
+          ]
+        },
+        {
+          "id": "r-amb",
+          "cells": [
+            "Anemia Mukt Bharat",
+            "6 to 59 months",
+            "Iron and folic acid syrup 1 mL (20 mg iron), twice a week"
+          ]
+        },
+        {
+          "id": "r-ndd",
+          "cells": [
+            "National Deworming Day",
+            "1 to 19 years",
+            "Albendazole 400 mg, or 200 mg at 1 to 2 years, twice a year"
+          ]
+        },
+        {
+          "id": "r-vita",
+          "cells": [
+            "Vitamin A",
+            "9 months to 5 years",
+            "1 lakh IU at 9 months, then 2 lakh IU every 6 months: 9 doses"
+          ]
+        },
+        {
+          "id": "r-icds",
+          "cells": [
+            "Anganwadi, and the Nutrition Rehabilitation Centre",
+            "Under 6 years; severe wasting with a complication",
+            "Food and monthly weight; admission and feeding"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-csh-visitq",
+      "questionId": "q-csh-visitq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-csh-rbskq",
+      "questionId": "q-csh-rbskq"
+    },
+    {
+      "type": "heading",
+      "id": "h-csh-well",
+      "level": 1,
+      "text": "The well visit: screen, guide, change",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-csh-sched",
+      "caption": "What to do when the child is well",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Look and test",
+        "Talk about"
+      ],
+      "rows": [
+        {
+          "id": "r-nb",
+          "cells": [
+            [
+              {
+                "text": "Birth to 6 weeks",
+                "bold": true
+              }
+            ],
+            "Weight, head, hips, femoral pulses, red reflex, genitals, foot and hand saturation, hearing",
+            "Breast milk only, sleep on the back, cord, danger signs. How is the mother's mood?"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            [
+              {
+                "text": "6 weeks to 1 year",
+                "bold": true
+              }
+            ],
+            "Growth chart, milestones, red reflex, hips",
+            "Food from 6 months, iron, falls, no walker, no phone"
+          ]
+        },
+        {
+          "id": "r-tod",
+          "cells": [
+            [
+              {
+                "text": "1 to 3 years",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Weight for length, Hb if at risk, teeth. "
+              },
+              {
+                "text": "Development tool at 9 to 12 and 18 to 24 months; autism screen at 18 to 24 months, again at 3 years",
+                "bold": true
+              }
+            ],
+            "Family pot, tantrums, poisons locked, water buckets emptied"
+          ]
+        },
+        {
+          "id": "r-pre",
+          "cells": [
+            [
+              {
+                "text": "3 to 6 years",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Blood pressure once a year from 3 years",
+                "bold": true
+              },
+              {
+                "text": ", eye chart one eye at a time, speech, squint, development tool at school entry"
+              }
+            ],
+            "School, helmet and car seat, brushing, body safety"
+          ]
+        },
+        {
+          "id": "r-sch",
+          "cells": [
+            [
+              {
+                "text": "6 to 10 years",
+                "bold": true
+              }
+            ],
+            "BMI, BP, vision, hearing, school marks",
+            "Play for 1 hour a day, sleep, bullying"
+          ]
+        },
+        {
+          "id": "r-ado",
+          "cells": [
+            [
+              {
+                "text": "10 to 18 years",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "BMI, BP, puberty, back, Hb in girls, HEEADSSS "
+              },
+              {
+                "text": "alone with the teenager",
+                "bold": true
+              }
+            ],
+            "Periods, mood, tobacco, phone, road safety, consent"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-csh-surv",
+      "content": [
+        {
+          "text": "Surveillance",
+          "bold": true
+        },
+        {
+          "text": " is watching at every visit, and "
+        },
+        {
+          "text": "screening",
+          "bold": true
+        },
+        {
+          "text": " is a set test at set ages. A screen only sorts: a positive needs a proper test, and a negative does not cancel a mother's worry. Look at the chart line, not one dot."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-csh-wj",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "The disease matters, and there is a "
+            },
+            {
+              "text": "silent stage",
+              "bold": true
+            },
+            {
+              "text": " in which it can be found."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "The test is simple, safe and acceptable."
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Treating early gives a better end than treating late.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "There is someone to confirm and treat. Without that, a screen gives only fear."
+        },
+        {
+          "id": "i-e",
+          "text": "The cost is fair, and the search goes on, not once only."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-csh-flow",
+      "title": "A screen is positive, or a parent is worried",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Any danger now: fits, lost skills, not feeding, breathless, unsafe home?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Admit or refer today"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Repeat the screen properly: right tool, right cuff, child awake and well. Still positive, or the parent still worried?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Tell the family it is clear. Look again at the next visit"
+            },
+            {
+              "label": "Yes",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Can you do the confirming test yourself?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Do it, name the result plainly, and start treatment"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Refer to the District Early Intervention Centre or specialist with a letter, a date and a phone number. Did they go within 2 weeks?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Read the reply, explain it, and share the follow-up"
+            },
+            {
+              "label": "No",
+              "outcome": "Ring or send the ASHA. Ask about fare, wages and fear, and book again"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-csh-screenq",
+      "questionId": "q-csh-screenq"
+    },
+    {
+      "type": "table",
+      "id": "b-csh-mi",
+      "caption": "Changing a habit: ask more, tell less",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Words you can use"
+      ],
+      "rows": [
+        {
+          "id": "r-ask",
+          "cells": [
+            [
+              {
+                "text": "Open question",
+                "bold": true
+              }
+            ],
+            "\"What does he drink on a usual day?\""
+          ]
+        },
+        {
+          "id": "r-aff",
+          "cells": [
+            [
+              {
+                "text": "Affirm",
+                "bold": true
+              }
+            ],
+            "\"You got him off the bottle. That was hard.\""
+          ]
+        },
+        {
+          "id": "r-ref",
+          "cells": [
+            [
+              {
+                "text": "Reflect",
+                "bold": true
+              }
+            ],
+            "\"You want less cola, but his grandfather buys it.\""
+          ]
+        },
+        {
+          "id": "r-rul",
+          "cells": [
+            [
+              {
+                "text": "Ruler",
+                "bold": true
+              }
+            ],
+            "\"From 0 to 10, how ready are you? Why 5 and not 2?\""
+          ]
+        },
+        {
+          "id": "r-tel",
+          "cells": [
+            "Ask, tell, ask",
+            "\"May I share what works for others? ... What do you make of it?\""
+          ]
+        },
+        {
+          "id": "r-pla",
+          "cells": [
+            "One small plan",
+            "\"Cola on Sundays only. Shall I ring in two weeks?\""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-csh-lec",
+      "title": "Where people go wrong: the lecture",
+      "content": [
+        {
+          "text": "Telling a mother off for the bottle, the cola or the late vaccine makes her nod, and then stay away. "
+        },
+        {
+          "text": "When you hear yourself arguing for the change, stop.",
+          "bold": true
+        },
+        {
+          "text": " She should be the one saying why. A person who gives her own reason acts on it more often than one who was given yours."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-csh-guide",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Say what comes "
+            },
+            {
+              "text": "next",
+              "bold": true
+            },
+            {
+              "text": ": \"She will crawl within weeks. Where are the phenyl and the kerosene kept?\""
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Screens:",
+              "bold": true
+            },
+            {
+              "text": " none under 2 years, except a video call; at most 1 hour a day at 2 to 5, with a parent (RBSK 2.0); under 2 hours a day in a teenager (IAP)."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Read, sing and talk",
+              "bold": true
+            },
+            {
+              "text": " to the baby from birth. It costs nothing and builds language."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Sleep:",
+              "bold": true
+            },
+            {
+              "text": " a teenager needs at least 8 hours, with the phone out of the bedroom."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": "Write the one thing to do on the card, and ask about it next time."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-csh-miq",
+      "questionId": "q-csh-miq"
+    },
+    {
+      "type": "heading",
+      "id": "h-csh-fam",
+      "level": 1,
+      "text": "Adoption, foster care, creche and the child who has moved",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-csh-adopt",
+      "caption": "Adoption in India (Adoption Regulations 2022)",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Rule"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "Path",
+            [
+              {
+                "text": "Register on the CARA portal. A home study follows. The "
+              },
+              {
+                "text": "District Magistrate",
+                "bold": true
+              },
+              {
+                "text": " gives the order"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-par",
+          "cells": [
+            "Parents",
+            [
+              {
+                "text": "Couple married for 2 years or more, or a single person. "
+              },
+              {
+                "text": "A single man may not adopt a girl.",
+                "bold": true
+              },
+              {
+                "text": " Each parent at least 25 years older than the child"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-age",
+          "cells": [
+            "Upper age, for a child up to 2 years",
+            [
+              {
+                "text": "Couple: ages add to at most "
+              },
+              {
+                "text": "85",
+                "bold": true
+              },
+              {
+                "text": ". Single: at most 40. Limits rise with the child's age"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-free",
+          "cells": [
+            "Child",
+            [
+              {
+                "text": "Legally free",
+                "bold": true
+              },
+              {
+                "text": " by order of the Child Welfare Committee. Untraced parents: 2 months' wait under 2 years, 4 months from 2 years"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fol",
+          "cells": [
+            "After",
+            [
+              {
+                "text": "Report every 6 months for "
+              },
+              {
+                "text": "2 years",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-csh-admed",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Growth, head, hips, heart, eyes, development, scars and vaccine card. Preterm or under 2,000 g: eye check for retinopathy and a neonatologist's opinion."
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Baby:",
+              "bold": true
+            },
+            {
+              "text": " thyroid test, hearing test, pulse oximetry, hepatitis B surface antigen. From 1 month: blood count, liver and kidney tests. HIV PCR from 4 to 6 weeks; hepatitis C from 3 months."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Over 1 year in a sickle belt:",
+              "bold": true
+            },
+            {
+              "text": " sickle and thalassaemia screen. "
+            },
+            {
+              "text": "A carrier is not a special-needs child.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "An abnormal screen needs a second test and a specialist before any label is given."
+        },
+        {
+          "id": "i-e",
+          "text": "A baby in an institution is often small and slow from want of food and touch. Say how fast many catch up, and say what you cannot promise."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-csh-tell",
+      "content": [
+        {
+          "text": "Tell the child early. "
+        },
+        {
+          "text": "A child should not be able to remember the day he \"found out\" that he was adopted.",
+          "bold": true
+        },
+        {
+          "text": " Use the word from the toddler years, answer what is asked, and expect new questions at 7 and again in the teens. In the clinic, leave out \"real mother\", and write \"family history not known\" once, not at every visit."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-csh-foster",
+      "content": [
+        {
+          "text": "Foster care",
+          "bold": true
+        },
+        {
+          "text": " is a family for a time, without a change of legal parent. Under the 2024 model guidelines it serves mainly children "
+        },
+        {
+          "text": "over 6 years",
+          "bold": true
+        },
+        {
+          "text": " in institutions or without a fit guardian, and the family may ask to adopt after "
+        },
+        {
+          "text": "2 years",
+          "bold": true
+        },
+        {
+          "text": " together if the child is legally free. "
+        },
+        {
+          "text": "Kinship care",
+          "bold": true
+        },
+        {
+          "text": ", by a grandparent or aunt, is far commoner and mostly unrecorded. Both kinds of child carry loss. Expect missed vaccines, bad teeth, poor sleep, anger and gaps in school. Do a full check at entry, another within a month or so, and ask who can sign."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-csh-adoptq",
+      "questionId": "q-csh-adoptq"
+    },
+    {
+      "type": "list",
+      "id": "b-csh-move",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "No written record means no vaccine:",
+              "bold": true
+            },
+            {
+              "text": " start catch-up today, by the note on the immunisation schedule. Extra doses do little harm."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Ask about the journey, the work the child does, school, and who is with him."
+        },
+        {
+          "id": "i-c",
+          "text": "Plot growth. Test Hb, stool or deworm, and check for tuberculosis, malaria from an endemic place, hepatitis B, HIV by risk, and lead if there is an exposure."
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Use an "
+            },
+            {
+              "text": "interpreter who is not the child or a relative",
+              "bold": true
+            },
+            {
+              "text": ". Ask, \"What do you call this illness? What do you fear it will do?\" Fit the plan to food, fasts and home remedies, and refuse only what harms."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-csh-creche",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Look at the ratio, the exits, the toilet, the kitchen and where babies sleep: flat, on the back, no pillow."
+        },
+        {
+          "id": "i-b",
+          "text": "A nappy area away from food, and soap that is used. More colds in the first year are normal."
+        },
+        {
+          "id": "i-c",
+          "text": "Vaccines up to date, for staff as well. A written plan for fever, asthma or allergy. No medicine without a note."
+        },
+        {
+          "id": "i-d",
+          "text": "Parents may walk in at any hour. If not, choose another."
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "The central "
+            },
+            {
+              "text": "Palna",
+              "bold": true
+            },
+            {
+              "text": " scheme runs anganwadi-cum-creches for 6 months to 6 years."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-csh-moveq",
+      "questionId": "q-csh-moveq"
+    },
+    {
+      "type": "heading",
+      "id": "h-csh-safe",
+      "level": 1,
+      "text": "Good care, safe care, fair care",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-csh-qual",
+      "caption": "Quality and safety on the ward",
+      "rowHeaders": true,
+      "columns": [
+        "Idea",
+        "In practice"
+      ],
+      "rows": [
+        {
+          "id": "r-six",
+          "cells": [
+            "Six aims",
+            "Safe, timely, effective, efficient, equitable, centred on the child"
+          ]
+        },
+        {
+          "id": "r-pdsa",
+          "cells": [
+            [
+              {
+                "text": "Plan, do, study, act",
+                "bold": true
+              }
+            ],
+            "One small change, one week, one measure. Then change it again"
+          ]
+        },
+        {
+          "id": "r-err",
+          "cells": [
+            "Commonest drug error",
+            [
+              {
+                "text": "The tenfold slip.",
+                "bold": true
+              },
+              {
+                "text": " Weigh in kg today, write mg/kg, the total, the maximum and the mL. \"0.5\", never \".5\"; \"5\", never \"5.0\""
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hand",
+          "cells": [
+            "Handover",
+            "SBAR: situation, background, assessment, request. The other person repeats it back"
+          ]
+        },
+        {
+          "id": "r-hyg",
+          "cells": [
+            "Infection",
+            "Five moments of hand washing. Take the line out as soon as you can"
+          ]
+        },
+        {
+          "id": "r-sys",
+          "cells": [
+            "After an error",
+            "Make the child safe, tell the family the truth, report it, and fix the system, not the nurse"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-csh-ethic",
+      "content": [
+        {
+          "text": "Four duties: do good, do no harm, be fair, and respect the person. In a child the "
+        },
+        {
+          "text": "parent consents, the child assents, and the child's best interest decides",
+          "bold": true
+        },
+        {
+          "text": ". A minor in India is anyone under 18. In an emergency with no parent at hand, treat to save life or limb, and write down why, with a second doctor if there is one. In research, ICMR asks for the child's spoken assent from 7 to 12 years and written assent from 12 to 18, besides the parent's consent. A \"no\" from the child counts."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-csh-case",
+      "title": "The boy who came for a cold",
+      "presentation": "Raju is 4. His uncle's family took him in two months ago when his mother died. He has a runny nose. He has no vaccine card and does not speak in the clinic.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "The cold needs nothing. What is this visit for?",
+          "reveal": "A first full check in kinship care: weight, height, BP, eyes, ears, teeth, skin and development. Two months on, nobody has done one."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "He weighs 11.5 kg and says only single words. Next?",
+          "reveal": "Weigh for height, mid-arm measure and Hb. Hearing test and developmental assessment through RBSK. Silence may be grief, deafness or delay, and you cannot tell by looking."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "And the vaccines?",
+          "reveal": "No card, so start catch-up today. A cold is no bar."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "The aunt says, \"He is not my son, I do what I can.\" What do you say?",
+          "reveal": "\"You took him in, and he is fed and clean.\" Then ask what is hardest. Link her to the anganwadi and the District Child Protection Unit for money and papers. See him in 2 weeks."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-csh-errq",
+      "questionId": "q-csh-errq"
+    },
+    {
+      "type": "summary",
+      "id": "b-csh-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Under-five mortality 28, neonatal 18 (SRS 2024). Most deaths come in the first month."
+        },
+        {
+          "id": "p-b",
+          "text": "SSBSK 2026: 4 newborn visits if healthy, 9 if at risk, then on to 36 months."
+        },
+        {
+          "id": "p-c",
+          "text": "RBSK: 4 Ds, birth to 18 years. Anganwadi twice a year, school once."
+        },
+        {
+          "id": "p-d",
+          "text": "Screen only for what you can confirm and change."
+        },
+        {
+          "id": "p-e",
+          "text": "Reflect and ask. The family's own reason moves them."
+        },
+        {
+          "id": "p-f",
+          "text": "Adoption: a carrier is not a special-needs child. Tell the child early."
+        },
+        {
+          "id": "p-g",
+          "text": "Weight today, dose, maximum, mL. After an error, tell the truth."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-csh-visitq",
+      "stem": "A baby of 2,100 g goes home from the district hospital on day 3. She feeds at the breast. Under the 2026 guideline, what home care should the ASHA plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Four visits, on days 3, 7, 14 and 42"
+        },
+        {
+          "key": "B",
+          "text": "Six visits, on days 3, 7, 14, 21, 28 and 42"
+        },
+        {
+          "key": "C",
+          "text": "Nine visits in 42 days, with the ANM or health officer joining two of them"
+        },
+        {
+          "key": "D",
+          "text": "None until 3 months, as a hospital follow-up is booked"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She is feeding well and was born in hospital",
+          "B": "This is the HBNC list in every textbook",
+          "D": "The hospital has taken charge"
+        },
+        "whyRight": "Birth weight under 2.5 kg is enough for the at-risk list. Visits crowd into the first two weeks, when feeding fails and infection starts.",
+        "memoryCues": [
+          "Small baby, nine visits."
+        ],
+        "allOptions": {
+          "A": "That is for a healthy newborn of 2.5 kg or more",
+          "B": "The 2026 guideline replaced it",
+          "C": "Weight under 2.5 kg makes her at risk",
+          "D": "Small babies die at home between visits"
+        },
+        "references": [
+          {
+            "source": "MoHFW: Samagra Shishu Bal Swasthya Karyakram operational guidelines (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SSBSK",
+        "newborn"
+      ],
+      "teaches": [
+        "b-csh-visits",
+        "b-csh-old"
+      ]
+    },
+    {
+      "id": "q-csh-rbskq",
+      "stem": "Which child will an RBSK mobile team see in its routine rounds?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 4-year-old at the anganwadi, for a club foot that was never treated"
+        },
+        {
+          "key": "B",
+          "text": "A 16-year-old in a private, unaided school"
+        },
+        {
+          "key": "C",
+          "text": "A baby of 2 days in the labour ward"
+        },
+        {
+          "key": "D",
+          "text": "A 20-year-old with a heart murmur"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "She is under 18",
+          "C": "Newborns are part of RBSK",
+          "D": "Murmurs are on the list"
+        },
+        "whyRight": "Birth staff see the newborn, the anganwadi round sees 6 weeks to 6 years, and the school round sees classes 1 to 12.",
+        "memoryCues": [
+          "Birth, anganwadi, school."
+        ],
+        "allOptions": {
+          "A": "Teams see children from 6 weeks to 6 years at the anganwadi, and club foot is a listed birth defect",
+          "B": "School rounds cover government and aided schools. Send her to the health centre",
+          "C": "The delivery staff check him. The mobile team starts at 6 weeks",
+          "D": "The programme ends at 18 years"
+        },
+        "references": [
+          {
+            "source": "MoHFW: Rashtriya Bal Swasthya Karyakram 2.0 operational guidelines (2026)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "RBSK",
+        "screening"
+      ],
+      "teaches": [
+        "b-csh-rbsk"
+      ]
+    },
+    {
+      "id": "q-csh-screenq",
+      "stem": "A company offers your school a cheap finger-prick test for a rare muscle disease. It has no treatment, and the nearest confirmatory test is 600 km away. The head asks if all pupils should have it. What do you say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, since it is cheap and harmless"
+        },
+        {
+          "key": "B",
+          "text": "No, since finding it early changes nothing and no pathway exists to confirm it"
+        },
+        {
+          "key": "C",
+          "text": "Yes, but only for boys"
+        },
+        {
+          "key": "D",
+          "text": "Yes, as parents have a right to know"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A small prick costs little",
+          "C": "Many muscle diseases are X-linked",
+          "D": "Information has value"
+        },
+        "whyRight": "Newborn thyroid screening passes every rule: silent, common enough, one cheap test, one cheap tablet, and a brain saved. Judge others against it.",
+        "memoryCues": [
+          "Can I confirm it? Can I change it?"
+        ],
+        "allOptions": {
+          "A": "A false alarm with no answer nearby is not harmless",
+          "B": "It fails the two rules that matter most",
+          "C": "The same two rules still fail",
+          "D": "That needs counselling and choice, family by family. It is not a school screen"
+        },
+        "references": [
+          {
+            "source": "MoHFW: Rashtriya Bal Swasthya Karyakram 2.0 operational guidelines (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "screening"
+      ],
+      "teaches": [
+        "b-csh-wj",
+        "b-csh-surv"
+      ]
+    },
+    {
+      "id": "q-csh-miq",
+      "stem": "A father of a 7-year-old with bad asthma smokes in the house. He says, \"I know it is bad, but work is stressful.\" Which reply is most likely to move him?",
+      "options": [
+        {
+          "key": "A",
+          "text": "\"You are causing his attacks. You must stop today.\""
+        },
+        {
+          "key": "B",
+          "text": "\"Here is a leaflet on lung cancer.\""
+        },
+        {
+          "key": "C",
+          "text": "\"Smoke by the window, then.\""
+        },
+        {
+          "key": "D",
+          "text": "\"It helps with stress, and you worry about his chest. What would make you want to stop?\""
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is true and urgent",
+          "B": "Facts seem to be what he lacks",
+          "C": "It meets him halfway"
+        },
+        "whyRight": "He is in two minds. A reflection and an open question let him argue for change. Then offer help: nicotine replacement or the quitline.",
+        "memoryCues": [
+          "His reasons, not yours."
+        ],
+        "allOptions": {
+          "A": "Blame brings defence, and he stops coming",
+          "B": "He has just said that he knows",
+          "C": "Smoke spreads through the house, and it closes the talk",
+          "D": "It reflects both sides and asks for his reasons"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: anticipatory guidance in adolescents"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "behaviour change"
+      ],
+      "teaches": [
+        "b-csh-mi",
+        "b-csh-lec"
+      ]
+    },
+    {
+      "id": "q-csh-adoptq",
+      "stem": "A couple is to adopt an 8-month-old girl. She is well. Her report says \"beta thalassaemia trait, reject?\" What do you tell them?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She is a healthy carrier. She needs no treatment, and it matters when she plans her own family"
+        },
+        {
+          "key": "B",
+          "text": "She will need transfusions by 2 years"
+        },
+        {
+          "key": "C",
+          "text": "Repeat the test every month"
+        },
+        {
+          "key": "D",
+          "text": "Advise them to choose another baby"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Thalassaemia is known for that",
+          "C": "Watching seems careful",
+          "D": "It avoids any risk"
+        },
+        "whyRight": "Trait gives a small red cell and mild anaemia at most. Give iron only if iron is proved low.",
+        "memoryCues": [
+          "Trait is a fact, not a fault."
+        ],
+        "allOptions": {
+          "A": "The Regulations say that a carrier is not a special-needs child",
+          "B": "That is thalassaemia major",
+          "C": "It will not change. One sound test is enough",
+          "D": "There is no illness to avoid, and it would harm her"
+        },
+        "references": [
+          {
+            "source": "Adoption Regulations 2022, Central Adoption Resource Authority"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adoption"
+      ],
+      "teaches": [
+        "b-csh-adopt",
+        "b-csh-admed"
+      ]
+    },
+    {
+      "id": "q-csh-moveq",
+      "stem": "A brick-kiln family brings a 3-year-old girl with a cough. The mother says that \"all injections were done\" in another state, but has no card and no entry in U-WIN. What do you do about vaccines?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accept her word and give nothing"
+        },
+        {
+          "key": "B",
+          "text": "Measure antibodies to each disease first"
+        },
+        {
+          "key": "C",
+          "text": "Ask her to write to the old centre, and come back"
+        },
+        {
+          "key": "D",
+          "text": "Start age-right catch-up today, give a card, and enter it in U-WIN"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Parents often remember well",
+          "B": "It avoids extra doses",
+          "C": "A true record is best"
+        },
+        "whyRight": "Extra doses are safe, and a missed child is not. A mild cough is no reason to wait.",
+        "memoryCues": [
+          "No card, no proof, start now."
+        ],
+        "allOptions": {
+          "A": "Memory is a poor record. Measles spreads fast in kiln camps",
+          "B": "It is costly, slow and rarely available, and she may never return",
+          "C": "The family moves with the season. The chance is today",
+          "D": "No written record is treated as no vaccine"
+        },
+        "references": [
+          {
+            "source": "National Immunization Schedule, MoHFW"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "catch-up",
+        "migrant"
+      ],
+      "teaches": [
+        "b-csh-foster",
+        "b-csh-move"
+      ]
+    },
+    {
+      "id": "q-csh-errq",
+      "stem": "A nurse gives a 6 kg baby of 7 months 3 mg of morphine IV in place of 0.3 mg. You support his breathing and give naloxone, and he recovers. The parents did not see it. What comes next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Say nothing, as he is well and they would only worry"
+        },
+        {
+          "key": "B",
+          "text": "Suspend the nurse, and close the matter"
+        },
+        {
+          "key": "C",
+          "text": "Tell the parents what happened and what you will do, watch him for the drug wearing off, report it and change how morphine is drawn up"
+        },
+        {
+          "key": "D",
+          "text": "Tell the parents that he had a reaction to the drug"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "No lasting harm was done",
+          "B": "Someone must answer for it",
+          "D": "It sounds gentler"
+        },
+        "whyRight": "A tenfold slip is predictable with adult ampoules. Premade dilutions, a dose chart in mL and a second checker stop it. Naloxone wears off before morphine does.",
+        "memoryCues": [
+          "Child, family, system, in that order."
+        ],
+        "allOptions": {
+          "A": "They have a right to know, and trust ends if they learn it later",
+          "B": "The next nurse will make the same slip with the same ampoule",
+          "C": "Honesty first, then a fix to the system",
+          "D": "It is a lie, and he may be denied morphine for life"
+        },
+        "references": [
+          {
+            "source": "MoHFW: National Quality Assurance Standards"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "patient safety"
+      ],
+      "teaches": [
+        "b-csh-qual",
+        "b-csh-ethic"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-csh-1",
+      "front": "Under-five and neonatal mortality in India (SRS 2024)?",
+      "back": "28 and 18 per 1,000 live births.",
+      "sourceBlockId": "b-csh-num",
+      "kind": "manual"
+    },
+    {
+      "id": "c-csh-3",
+      "front": "ASHA visits to a healthy newborn born in a facility (SSBSK)?",
+      "back": "Days 3, 7, 14 and 42. Add day 1 after a home birth.",
+      "sourceBlockId": "b-csh-visits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-csh-4",
+      "front": "ASHA visits to an at-risk newborn?",
+      "back": "Nine: days 1, 3, 5, 7, 10, 14, 21, 28 and 42.",
+      "sourceBlockId": "b-csh-visits",
+      "kind": "manual"
+    },
+    {
+      "id": "c-csh-5",
+      "front": "The 4 Ds of RBSK?",
+      "back": "Defects at birth, deficiencies, diseases, developmental delays.",
+      "sourceBlockId": "b-csh-rbsk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-csh-6",
+      "front": "How often do RBSK teams visit?",
+      "back": "Anganwadi at least twice a year, government and aided schools once a year.",
+      "sourceBlockId": "b-csh-rbsk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-csh-7",
+      "front": "From what age is blood pressure checked yearly?",
+      "back": "3 years.",
+      "sourceBlockId": "b-csh-sched",
+      "kind": "manual"
+    },
+    {
+      "id": "c-csh-8",
+      "front": "Two questions to ask of any screening test?",
+      "back": "Can I confirm it? Does early treatment change the end?",
+      "sourceBlockId": "b-csh-wj",
+      "kind": "manual"
+    },
+    {
+      "id": "c-csh-9",
+      "front": "Screen time at 2 to 5 years?",
+      "back": "At most 1 hour a day, with a parent. None under 2.",
+      "sourceBlockId": "b-csh-guide",
+      "kind": "manual"
+    },
+    {
+      "id": "c-csh-10",
+      "front": "First moves of motivational interviewing?",
+      "back": "Open question, affirm, reflect, then summarise.",
+      "sourceBlockId": "b-csh-mi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-csh-11",
+      "front": "Who may a single man not adopt?",
+      "back": "A girl.",
+      "sourceBlockId": "b-csh-adopt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-csh-12",
+      "front": "Who gives the adoption order in India?",
+      "back": "The District Magistrate.",
+      "sourceBlockId": "b-csh-adopt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-csh-13",
+      "front": "After how long may a foster family seek to adopt?",
+      "back": "2 years, if the child is legally free.",
+      "sourceBlockId": "b-csh-foster",
+      "kind": "manual"
+    },
+    {
+      "id": "c-csh-14",
+      "front": "How do you stop a tenfold error?",
+      "back": "Weigh today. Write mg/kg, total, maximum and mL. 0.5, never .5.",
+      "sourceBlockId": "b-csh-qual",
+      "kind": "manual"
+    },
+    {
+      "id": "c-csh-15",
+      "front": "Assent in research (ICMR)?",
+      "back": "Spoken from 7 to 12 years, written from 12 to 18, with the parent's consent.",
+      "sourceBlockId": "b-csh-ethic",
+      "kind": "manual"
+    }
+  ]
+}
