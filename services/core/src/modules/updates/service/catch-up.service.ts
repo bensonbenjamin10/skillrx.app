@@ -19,6 +19,9 @@ const NEEDED = 'PubMed';
 /** Choices a run may make: some of the first will not open, or turn out not to be worth it. */
 const CHOICES = 3;
 
+/** Times a day it tries again: each may cost a choice among hundreds of papers. */
+const PAUSES_MAX = 10;
+
 /** Something it needs is down. The run falls silent, so that a tick some minutes later takes it over and tries again. */
 class Paused extends Error {}
 
@@ -78,7 +81,8 @@ export class UpdatesCatchUpService {
     } catch (e) {
       const known = e instanceof Stopped || e instanceof Paused;
       log.error('UPDATES_CATCH_UP_FAILED', known ? e.message : e instanceof Error ? e.name : 'unknown', { specialtyId });
-      if (runId && !(e instanceof Paused)) await this.finds.endCatchUp(runId, { state: 'failed', written, note: known ? e.message : 'Something went wrong on our side. It goes on tomorrow.' }).catch(() => undefined);
+      if (runId && e instanceof Paused && (await this.finds.pauseCatchUp(runId).catch(() => PAUSES_MAX)) < PAUSES_MAX) return true;
+      if (runId) await this.finds.endCatchUp(runId, { state: 'failed', written, note: known ? e.message : 'Something went wrong on our side. It goes on tomorrow.' }).catch(() => undefined);
     }
     return !!runId;
   }
@@ -116,7 +120,7 @@ export class UpdatesCatchUpService {
         if (res === 'written') wrote();
         if (res === 'silent') {
           // The model's trouble, not the paper's: it stays picked.
-          await this.finds.settle(find.id, { state: 'planned', why: 'Rx’s model did not answer' });
+          await this.finds.unbegin(find.id);
           throw new Paused('Rx’s model did not answer.');
         }
       }

@@ -147,6 +147,27 @@ it('waits and tries again when PubMed or the model is down, and loses no pick', 
   expect((await sql`select title from updates.finds where state = 'written' order by title`).map((r) => r.title)).toEqual(['Paper 1', 'Paper 3', 'Paper 5']);
 });
 
+it('gives up for the day after ten tries with a source down, and starts afresh the next', async () => {
+  down = ['PubMed'];
+  for (let i = 0; i < 12; i++) await tick(new Date(now.getTime() + i * 6 * 60_000));
+  expect(await row()).toEqual({ state: 'failed', written: 0, note: 'PubMed did not answer, so nothing was chosen.' });
+  await tick(later(1));
+  expect((await sql`select state, pauses from updates.catch_ups`)[0]).toEqual({ state: 'running', pauses: 1 });
+});
+
+it('gives up a pick whose writing was cut off every time, and one the model never answered for keeps its tries', async () => {
+  const finds = app.get<Finds>(FINDS);
+  await finds.keep('general-surgery', papers.slice(0, 1), now);
+  const [f] = await finds.pickable('general-surgery', [papers[0]!.url]);
+  await finds.take(f!.id, 'planned', 'Best');
+  await finds.begin(f!.id);
+  await finds.unbegin(f!.id);
+  expect((await sql`select state, tries from updates.finds`)[0]).toEqual({ state: 'planned', tries: 0 });
+  for (let i = 0; i < 8; i++) await finds.begin(f!.id);
+  expect(await finds.planned('general-surgery')).toEqual([]);
+  expect((await sql`select state from updates.finds`)[0]).toEqual({ state: 'failed' });
+});
+
 it('a morning and a catch-up never take the same paper', async () => {
   const finds = app.get<Finds>(FINDS);
   await finds.keep('general-surgery', papers.slice(0, 2), now);

@@ -97,7 +97,8 @@ export class DrizzleFinds implements Finds {
   }
 
   async planned(specialtyId: string): Promise<StoredFind[]> {
-    const rows = await this.handle.db.select().from(finds).where(and(eq(finds.specialtyId, specialtyId), eq(finds.state, 'planned'), lt(finds.tries, CUT_OFF_MAX), this.undrafted())).orderBy(finds.tries, desc(finds.publishedOn));
+    await this.handle.db.update(finds).set({ state: 'failed', why: 'Its writing was cut off every time' }).where(and(eq(finds.specialtyId, specialtyId), eq(finds.state, 'planned'), gte(finds.tries, CUT_OFF_MAX)));
+    const rows = await this.handle.db.select().from(finds).where(and(eq(finds.specialtyId, specialtyId), eq(finds.state, 'planned'), this.undrafted())).orderBy(finds.tries, desc(finds.publishedOn));
     return rows.map(toFind);
   }
 
@@ -105,12 +106,21 @@ export class DrizzleFinds implements Finds {
     await this.handle.db.update(finds).set({ tries: sql`${finds.tries} + 1` }).where(eq(finds.id, id));
   }
 
+  async unbegin(id: string): Promise<void> {
+    await this.handle.db.update(finds).set({ state: 'planned', why: null, tries: sql`greatest(${finds.tries} - 1, 0)` }).where(eq(finds.id, id));
+  }
+
+  async pauseCatchUp(runId: string): Promise<number> {
+    const [r] = await this.handle.db.update(catchUps).set({ pauses: sql`${catchUps.pauses} + 1` }).where(eq(catchUps.runId, runId)).returning({ pauses: catchUps.pauses });
+    return r?.pauses ?? 0;
+  }
+
   async claimCatchUp(specialtyId: string, day: string, stale: Date, now: Date): Promise<string | null> {
     const fresh = { day, state: 'running', runId: randomUUID(), claimedAt: now, written: 0, note: '' };
     const rows = await this.handle.db
       .insert(catchUps)
       .values({ specialtyId, ...fresh })
-      .onConflictDoUpdate({ target: catchUps.specialtyId, set: fresh, setWhere: or(and(eq(catchUps.state, 'running'), lt(catchUps.claimedAt, stale)), and(ne(catchUps.state, 'running'), lt(catchUps.day, day))) })
+      .onConflictDoUpdate({ target: catchUps.specialtyId, set: { ...fresh, pauses: sql`case when ${catchUps.day} = ${day} then ${catchUps.pauses} else 0 end` }, setWhere: or(and(eq(catchUps.state, 'running'), lt(catchUps.claimedAt, stale)), and(ne(catchUps.state, 'running'), lt(catchUps.day, day))) })
       .returning({ runId: catchUps.runId });
     return rows[0]?.runId ?? null;
   }

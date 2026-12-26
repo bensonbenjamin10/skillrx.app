@@ -128,6 +128,8 @@ export const catchUps = updates.table(
     state: text('state').notNull().default('running'),
     runId: uuid('run_id').notNull(),
     claimedAt: timestamp('claimed_at', { withTimezone: true }).notNull(),
+    /** Times it stopped that day because a source or the model was down. */
+    pauses: integer('pauses').notNull().default(0),
     written: integer('written').notNull().default(0),
     note: text('note').notNull().default(''),
   },
