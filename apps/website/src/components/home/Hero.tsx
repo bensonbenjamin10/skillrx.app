@@ -11,7 +11,7 @@ export function Hero({ start, freeMinutes }: { start: string; freeMinutes: numbe
         <div className={styles.say}>
           <h1 className={`${kit.h1} ${styles.title}`}>Finish the whole textbook before your exam.</h1>
           <p className={styles.lead}>
-            Your textbook as short notes, a few each day, with a question at every key point.
+            Your textbook as short notes, planned day by day, with questions as you read.
           </p>
           <div className={`${kit.row} ${styles.acts}`}>
             <a href={start} className={`${kit.btn} ${kit.big}`}>Start free</a>
