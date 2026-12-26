@@ -11,7 +11,8 @@ export interface SessionValue {
   manager: SessionManager;
   /** Call after a successful verify: stores the session and switches the app to signed in. */
   signedIn: (session: Session) => Promise<void>;
-  signOut: () => Promise<void>;
+  /** `accountGone`: her account is deleted or set to be, so nothing of hers is kept on this device. */
+  signOut: (why?: { accountGone: boolean }) => Promise<void>;
   /** Try again after `unreachable`. */
   retry: () => void;
 }

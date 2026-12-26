@@ -1,7 +1,7 @@
 import type { SkillRxClient } from '@skillrx/api-client';
 import { AppState } from 'react-native';
 import { network } from '../../../network/status';
-import { forgetOnSignOut, type SignOutWhy } from '../../../session/signedOut';
+import { forgetOnSignOut, sendBeforeSignOut, type SignOutWhy } from '../../../session/signedOut';
 import { PEN_ON } from '../flag';
 import { createKeeper } from './keeper';
 import { createInkSaver, type InkSaver } from './saver';
@@ -10,7 +10,7 @@ import { inkShelf } from './shelf';
 import { whoseInk } from './whoseInk';
 import { logCode, type LogDetail } from '../log';
 
-let line: { doctorId: string; saver: InkSaver; stop: () => void } | null = null;
+let line: { doctorId: string; saver: InkSaver; flush: () => Promise<void>; stop: () => void } | null = null;
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const warn = (code: string, detail?: Record<string, unknown>) => logCode(code, detail as LogDetail | undefined);
@@ -19,8 +19,8 @@ const warn = (code: string, detail?: Record<string, unknown>) => logCode(code, d
  * The signed-in doctor's ink saver (R1-168), one for the app, so a change keeps going after its note is left: every
  * note's changes go through it in order. The queue kept on the device (`keeper.ts`, `shelf.ts`) is read once and goes
  * first; nothing is written back until it has been. It sends again by itself when the network is back and when the
- * app comes to the front. What waits on the device is deleted only on an asked-for sign-out or when another doctor signs
- * in (`whoseInk`, review M2).
+ * app comes to the front. What waits on the device is deleted only when her account goes or another doctor signs in
+ * (`whoseInk`, review M2).
  */
 export function inkSaverFor(client: SkillRxClient, doctorId: string): InkSaver {
   if (line?.doctorId === doctorId) return line.saver;
@@ -53,7 +53,12 @@ export function inkSaverFor(client: SkillRxClient, doctorId: string): InkSaver {
     front.remove();
     saver.dispose();
   };
-  line = { doctorId, saver, stop };
+  const flush = async () => {
+    await saver.pump(true);
+    // What could not go is on the device before the line stops, the last stroke too.
+    await keeper.keep(saver.queue());
+  };
+  line = { doctorId, saver, flush, stop };
   return saver;
 }
 
@@ -69,5 +74,8 @@ function signedOut(why: SignOutWhy): void {
   if (plan.forget === 'others' && why.kind === 'signedIn') void inkShelf.forgetOthers(why.doctorId).catch(failed);
 }
 
-// With the pen off nothing is ever queued: the sign-out has nothing to delete (and touches no device store).
-if (PEN_ON) forgetOnSignOut(signedOut);
+// With the pen off nothing is ever queued: the sign-out has nothing to send or delete (and touches no device store).
+if (PEN_ON) {
+  sendBeforeSignOut(async () => line?.flush());
+  forgetOnSignOut(signedOut);
+}

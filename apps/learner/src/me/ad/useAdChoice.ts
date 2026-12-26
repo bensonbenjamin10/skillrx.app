@@ -87,7 +87,7 @@ export function useAdChoice() {
     } catch (e) {
       const lost = e instanceof ApiCallError && (e.code === 'NETWORK' || e.code === 'TIMEOUT');
       // An account whose deletion has begun is signed out, as everywhere else (server rule: 410 ACCOUNT_DELETED).
-      if (e instanceof ApiCallError && e.code === 'ACCOUNT_DELETED') void signOut().catch(() => undefined);
+      if (e instanceof ApiCallError && e.code === 'ACCOUNT_DELETED') void signOut({ accountGone: true }).catch(() => undefined);
       if (mine === seq.current) {
         setLoad({ state: 'ready', value: was });
         setLine(lost ? 'offline' : 'failed');

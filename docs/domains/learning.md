@@ -1004,8 +1004,10 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
   `skillrx-ink/<doctorId>/` with `index.json` rewritten whole through a temp file and one `b.<id>.json` per change; on
   the web localStorage). A change counts as kept only once the write succeeded (`keeper.ts`): a failed write is logged
   (`READER_PEN_KEEP_FAILED`) and tried again with every body; nothing is written until the kept queue has been read; a
-  read tidies files no index names. The queue stays when the server ends her session and when she signs in again; it
-  is deleted when she signs out herself, and another doctor signing in deletes every other doctor's (`whoseInk.ts`). It
+  read tidies files no index names. The queue stays when the server ends her session and when she signs in again. When
+  she signs out herself it is sent first (at most 3 s, `sendBeforeSignOut`), and what could not go stays on the device for
+  her next sign-in (R1-330). It is deleted when her account is deleted or set to be, and another doctor signing in deletes
+  every other doctor's (`whoseInk.ts`). It
   is sent again when the network is back, the app comes to the front, a note opens, Done, or the note is left. A note
   opened with changes waiting shows them as they will be (`lines.ts` `waitingInk`), held until a list asked for after
   they were taken comes in (`afterList`: a list asked before is not trusted, and is asked again), so a stroke never
