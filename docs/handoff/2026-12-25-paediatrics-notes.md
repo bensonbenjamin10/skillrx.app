@@ -13,9 +13,11 @@
 - **On staging (26 Dec 2026, finished 10:33 IST), on Benson's choice "By SQL, then load all 129 as drafts":** the book (`pagesVerified: false`), its 33 parts, 63 sections
   and 770 chapters by SQL (one transaction, checked against the reviewed file, one audit row, trace id `sql-contents-import-20261226-np22`), and
   all 129 notes as drafts. Production was not touched.
+  **Dose corrections loaded 26 Dec, 12:36 IST:** the 10 notes changed by PR 319 replaced their old drafts (now draft v2), on Benson's choice "Yes, swap all 10". Still 129 drafts, 0 live.
 - **Nothing is live. Next:** Benson reads the notes and publishes (`publish_topics`, up to 50 a card, so three cards).
 - **To correct a note** (merge the correction first): while its draft is open, use `replace_topic_draft` with the whole document. Once it is
   published, redeploy `core`, then use `load_topic_drafts` with its slug; that tool never overwrites an open draft.
+  For several notes: once `core` runs the merged build, `discard_topic_draft` for each, then `load_topic_drafts` with their slugs. Match the content hashes before and after.
 
 ## Dose check, 26 Dec 2026 (Benson: "research the doses and confirm it from standard sources")
 
