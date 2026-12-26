@@ -177,6 +177,9 @@ private store keys, and review sign-in values server-side or in the relevant pro
     access. Before a public release, point the profile at the production API and web origins.
   - The profile also turns Listen on (`EXPO_PUBLIC_LISTEN`). A production server needs its own recordings first: see
     "Gates before production" in [the content specification](../domains/content.md).
+    Those gates cover the production server's Google key, so internal builds on the staging server do not wait for them.
+    Before a public release, also make Listen pause when an Android phone is locked or the app is left: from the code
+    (PR 323 review M1; not tried on a device), it probably plays on with no media notification.
 
   Run EAS from `apps/learner` and verify its environment, release signing, Android application bundle output,
   and iOS distribution build. Set
