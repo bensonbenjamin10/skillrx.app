@@ -89,6 +89,8 @@ export const finds = updates.table(
     /** Times it was chosen: one that failed is offered again, up to a few times. */
     tries: integer('tries').notNull().default(0),
     text: text('text'),
+    /** Picked by a catch-up: older news, whose waiting draft does not hold up the morning's (ADR-0048 §5). */
+    caughtUp: boolean('caught_up').notNull().default(false),
     foundAt: timestamp('found_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [

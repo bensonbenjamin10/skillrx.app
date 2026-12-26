@@ -15,6 +15,8 @@ import { type Reader, UpdatesWriterService } from './writer.service';
 export class Stopped extends Error {}
 /** Before each piece of slow work: throws `Stopped` when the run is no longer this one's. */
 export type Hold = () => Promise<void>;
+/** `unread`: its publisher did not give it to us. `silent`: the model could not be asked. Both are settled as failed; `left`: nothing came of it. */
+export type Drafted = 'written' | 'left' | 'unread' | 'silent';
 export interface NoteTitle {
   slug: string;
   title: string;
@@ -55,7 +57,7 @@ export class UpdatesDraftingService {
   }
 
   /** `write`, but one document's fault is not the run's: it counts as failed, and the next is written. */
-  async tryWrite(hold: Hold, find: StoredFind, notes: readonly NoteTitle[], now: Date): Promise<'written' | 'left' | 'unread'> {
+  async tryWrite(hold: Hold, find: StoredFind, notes: readonly NoteTitle[], now: Date): Promise<Drafted> {
     try {
       return await this.write(hold, find, notes, null, now);
     } catch (e) {
@@ -66,7 +68,7 @@ export class UpdatesDraftingService {
     }
   }
 
-  async write(hold: Hold, find: StoredFind, notes: readonly NoteTitle[], again: StoredUpdate | null, now: Date): Promise<'written' | 'left' | 'unread'> {
+  async write(hold: Hold, find: StoredFind, notes: readonly NoteTitle[], again: StoredUpdate | null, now: Date): Promise<Drafted> {
     const at = find.textUrl ?? find.url;
     const original = (find.text ?? (await this.originals.read(at)))?.replaceAll('\0', ''); // Postgres refuses a NUL, and a PDF may hold one
     if (!original) {
@@ -86,7 +88,7 @@ export class UpdatesDraftingService {
     if (res.kind !== 'written') {
       log.warn('UPDATE_NOT_WRITTEN', res.why.slice(0, 300), { kind: res.kind, source: find.sourceName, findId: find.id });
       await this.finds.settle(find.id, { state: again ? 'written' : res.kind === 'failed' ? 'failed' : 'skipped', why: res.why, text: original });
-      return 'left';
+      return res.kind === 'failed' && res.silent ? 'silent' : 'left';
     }
     const { document } = res;
     await hold();

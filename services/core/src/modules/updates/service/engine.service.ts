@@ -110,14 +110,15 @@ export class UpdatesEngineService {
     if (written) said.push(`Wrote ${written} again as asked.`);
 
     // Those of a catch-up are older news, and do not keep today's from being written.
-    const waiting = mine.filter((u) => u.draft && !u.draft.sentBackFor && u.draft.document.source.publishedOn >= since.toISOString().slice(0, 10)).length;
+    const unread = mine.filter((u) => u.draft && !u.draft.sentBackFor);
+    const waiting = unread.length - (await this.finds.caughtUp(unread.flatMap((u) => (u.findId ? [u.findId] : [])))).size;
     if (waiting >= WAITING_MAX) return { found, written, note: `${said.join(' ')} ${waiting} drafts wait for a doctor, so nothing new was written.${quiet}`.trim() };
     const undecided = await this.finds.undecided(specialtyId, since.toISOString().slice(0, 10), 80);
     await hold();
     if (!undecided.length) return { found, written, note: `${said.join(' ')} Nothing new.${quiet}`.trim() };
     const titles = mine.map((u) => (u.draft ?? u.live)!.document.title);
     const picked = new Set<string>();
-    let unread = 0;
+    let shut = 0;
     let silentModel = false;
     // A document whose publisher turns us away gives its place to the next best one, once.
     for (let room = PICKS, go = 0; room > 0 && go < 2; go++) {
@@ -125,23 +126,23 @@ export class UpdatesEngineService {
       const chosen = rest.length ? await this.writer.choose(this.catalogue.subject(specialtyId), rest, titles) : [];
       if (!chosen && go === 0) throw new Stopped('Rx’s model did not answer, so nothing was chosen.');
       silentModel = !chosen;
-      const before = unread;
+      const before = shut;
       for (const c of (chosen ?? []).slice(0, room)) {
         await hold();
         picked.add(c.find.id);
-        await this.finds.settle(c.find.id, { state: 'chosen', why: c.why });
+        if (!(await this.finds.take(c.find.id, 'chosen', c.why))) continue; // a catch-up has it
         const res = await this.drafting.tryWrite(hold, c.find, notes, now);
         if (res === 'written') written++;
-        if (res === 'unread') unread++;
+        if (res === 'unread') shut++;
         // One that could not be opened is not written: a paper that tells of it may still be chosen.
         else titles.push(c.find.title);
       }
-      room = unread - before;
+      room = shut - before;
     }
     // Read once and passed over: not offered again, so tomorrow's choice is among what is new tomorrow. Not where the
     // model fell silent before a second choice: nobody passed those over.
-    if (!silentModel) for (const f of undecided) if (!picked.has(f.id)) await this.finds.settle(f.id, { state: 'skipped', why: 'Not chosen that day' });
-    said.push(picked.size ? `Chose ${picked.size} of ${undecided.length}.${unread ? ` ${unread} could not be opened${silentModel ? ', and Rx’s model did not answer when asked for others' : ''}.` : ''}` : `Read ${undecided.length}; none worth an update.`);
+    if (!silentModel) await this.finds.pass(undecided.filter((f) => !picked.has(f.id)).map((f) => f.id), 'Not chosen that day');
+    said.push(picked.size ? `Chose ${picked.size} of ${undecided.length}.${shut ? ` ${shut} could not be opened${silentModel ? ', and Rx’s model did not answer when asked for others' : ''}.` : ''}` : `Read ${undecided.length}; none worth an update.`);
     return { found, written, note: `${said.join(' ')}${quiet}` };
   }
 }

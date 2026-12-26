@@ -57,22 +57,47 @@ export class DrizzleFinds implements Finds {
     return rows.map(toFind);
   }
 
-  async pickable(specialtyId: string, since: string, max: number): Promise<StoredFind[]> {
+  /** Written up by no other specialty, nor taken to be; and with no draft of its own. */
+  private free() {
     const other = alias(finds, 'other');
     const taken = this.handle.db.select({ one: sql`1` }).from(other).where(and(eq(other.url, finds.url), ne(other.id, finds.id), inArray(other.state, ['written', 'planned', 'chosen'])));
-    const drafted = this.handle.db.select({ one: sql`1` }).from(articles).where(eq(articles.findId, finds.id));
+    return and(notExists(taken), this.undrafted());
+  }
+
+  private undrafted() {
+    return notExists(this.handle.db.select({ one: sql`1` }).from(articles).where(eq(articles.findId, finds.id)));
+  }
+
+  async take(id: string, as: 'chosen' | 'planned', why: string): Promise<boolean> {
+    // A morning goes on with one it had chosen when it was cut off; a catch-up never takes what a morning is writing.
+    const from = as === 'chosen' ? ['new', 'failed', 'chosen'] : ['new', 'failed', 'skipped'];
     const rows = await this.handle.db
-      .select()
-      .from(finds)
-      // One passed over on its day may still be among the best of the year; one passed over after it was read is not.
-      .where(and(eq(finds.specialtyId, specialtyId), inArray(finds.state, ['new', 'skipped']), isNull(finds.text), gte(finds.publishedOn, since), notExists(taken), notExists(drafted)))
-      .orderBy(desc(finds.publishedOn), desc(finds.foundAt))
-      .limit(max);
+      .update(finds)
+      .set({ state: as, why: why.slice(0, 500), ...(as === 'chosen' ? { tries: sql`${finds.tries} + 1` } : { caughtUp: true }) })
+      .where(and(eq(finds.id, id), inArray(finds.state, from), this.free()))
+      .returning({ id: finds.id });
+    return rows.length > 0;
+  }
+
+  async pass(ids: readonly string[], why: string): Promise<void> {
+    if (ids.length) await this.handle.db.update(finds).set({ state: 'skipped', why }).where(and(inArray(finds.id, [...ids]), inArray(finds.state, ['new', 'failed', 'chosen'])));
+  }
+
+  async pickable(specialtyId: string, urls: readonly string[]): Promise<StoredFind[]> {
+    if (!urls.length) return [];
+    // One passed over on its day may still be among the best of the year; one passed over after it was read is not. One that failed for once gets another go.
+    const open = or(eq(finds.state, 'new'), and(eq(finds.state, 'skipped'), isNull(finds.text)), and(eq(finds.state, 'failed'), lt(finds.tries, TRIES_MAX)));
+    const rows = await this.handle.db.select().from(finds).where(and(eq(finds.specialtyId, specialtyId), inArray(finds.url, [...urls]), open, this.free())).orderBy(desc(finds.publishedOn), desc(finds.foundAt));
     return rows.map(toFind);
   }
 
+  async caughtUp(ids: readonly string[]): Promise<ReadonlySet<string>> {
+    if (!ids.length) return new Set();
+    return new Set((await this.handle.db.select({ id: finds.id }).from(finds).where(and(inArray(finds.id, [...ids]), eq(finds.caughtUp, true)))).map((r) => r.id));
+  }
+
   async planned(specialtyId: string): Promise<StoredFind[]> {
-    const rows = await this.handle.db.select().from(finds).where(and(eq(finds.specialtyId, specialtyId), eq(finds.state, 'planned'), lt(finds.tries, CUT_OFF_MAX))).orderBy(finds.tries, desc(finds.publishedOn));
+    const rows = await this.handle.db.select().from(finds).where(and(eq(finds.specialtyId, specialtyId), eq(finds.state, 'planned'), lt(finds.tries, CUT_OFF_MAX), this.undrafted())).orderBy(finds.tries, desc(finds.publishedOn));
     return rows.map(toFind);
   }
 
@@ -106,7 +131,7 @@ export class DrizzleFinds implements Finds {
   async settle(id: string, to: { state: StoredFind['state']; why: string; text?: string }): Promise<void> {
     await this.handle.db
       .update(finds)
-      .set({ state: to.state, why: to.why.slice(0, 500), ...(to.state === 'chosen' ? { tries: sql`${finds.tries} + 1` } : {}), ...(to.text === undefined ? {} : { text: to.text }) })
+      .set({ state: to.state, why: to.why.slice(0, 500), ...(to.text === undefined ? {} : { text: to.text }) })
       .where(eq(finds.id, id));
   }
 

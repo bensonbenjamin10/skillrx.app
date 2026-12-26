@@ -13,6 +13,8 @@ const TIMEOUT_MS = 120_000;
 /** The words are written with care: the stronger model where there is one, which thinks for longer.
  * Under five minutes: a fetch gives up on its own there. */
 const WORDS = { careful: true, maxOutputTokens: 60_000, timeoutMs: 290_000 } as const;
+/** The model's own trouble, and not the document's. */
+const SILENT: ReadonlySet<string> = new Set(['AI_UNAVAILABLE', 'AI_RATE_LIMITED', 'AI_NOT_CONFIGURED']);
 const nullable = <T extends z.ZodType>(t: T) => t.nullable();
 const FlatUpdateSchema: z.ZodType<FlatUpdate> = z.object({
   worth: z.boolean(),
@@ -61,7 +63,7 @@ const FlatDrawingSchema: z.ZodType<FlatDrawing> = z.object({
 });
 const ChoiceSchema = z.object({ chosen: z.array(z.object({ number: z.number().int(), why: z.string() })) });
 
-export type Written = { kind: 'written'; document: UpdateDocument } | { kind: 'notWorth'; why: string } | { kind: 'failed'; why: string };
+export type Written = { kind: 'written'; document: UpdateDocument } | { kind: 'notWorth'; why: string } | { kind: 'failed'; why: string; /** The model could not be asked: nothing is known of the document. */ silent?: boolean };
 
 /** Who reads the words before they are drawn, with the original at hand. */
 export interface Reader {
@@ -106,11 +108,13 @@ export class UpdatesWriterService {
    */
   async write(w: WriteFrom, slug: string | null, reader: Reader): Promise<Written> {
     let issues: string[] = [];
+    let silent = false;
     let last: FlatUpdate | null = null;
     /** An update is not lost for its film: right in all but that, it goes without one. */
     let bare: Words | null = null;
     for (let go = 0; go < 2; go++) {
       const reply: Structured<FlatUpdate> = await this.ai.structured({ purpose: 'updates.write', system: WRITE_SYSTEM, prompt: writePrompt(w, issues, last), schema: FlatUpdateSchema, ...WORDS });
+      silent = !reply.ok && SILENT.has(reply.code);
       if (!reply.ok) {
         issues = ['it was cut short or not in the asked form'];
         continue;
@@ -131,7 +135,7 @@ export class UpdatesWriterService {
       return this.finish({ u, film: undrawn.film, document: words.document }, w, slug, reader);
     }
     if (bare) return this.finish(bare, w, slug, reader);
-    return { kind: 'failed', why: issues.join('; ') };
+    return { kind: 'failed', why: silent ? 'Rx’s model did not answer' : issues.join('; '), silent };
   }
 
   /** Read, mended if there was something to mend, and drawn. `film` null: its film's words were refused. */

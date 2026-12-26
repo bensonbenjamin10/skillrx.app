@@ -10,4 +10,5 @@ CREATE TABLE "updates"."catch_ups" (
 );
 --> statement-breakpoint
 ALTER TABLE "updates"."finds" DROP CONSTRAINT "finds_state_ck";--> statement-breakpoint
+ALTER TABLE "updates"."finds" ADD COLUMN "caught_up" boolean DEFAULT false NOT NULL;--> statement-breakpoint
 ALTER TABLE "updates"."finds" ADD CONSTRAINT "finds_state_ck" CHECK ("updates"."finds"."state" in ('new', 'planned', 'chosen', 'skipped', 'written', 'failed'));

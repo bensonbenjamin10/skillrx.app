@@ -20,7 +20,7 @@ though the year held trials and guidelines that changed what doctors do.
    iCite, with WHO's and ICMR's guidelines and the FDA's approvals. The careful model picks, best first, spread over the
    specialty, and never one another specialty took.
 3. **Picks are kept, then written.** A find is `planned` until it is a draft, so a deploy loses only the ones being written.
-   Three specialties are written for at once, on a clock of its own: the morning's run never waits for it.
+   When PubMed or the model is down it waits and tries again, so weaker papers never take the places. Three specialties are written for at once, on a clock of its own: the morning's run never waits for it.
 4. **The same writing, the same checks, the same sign-off.** Nothing reaches a doctor without Benson.
 5. **Old news does not hold up new.** Drafts from a catch-up do not count towards the six that stop the morning's run.
 

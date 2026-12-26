@@ -69,9 +69,19 @@ export class DrizzleArticles implements Articles {
       .select()
       .from(articles)
       .where(or(isNotNull(articles.draft), isNotNull(articles.live)))
-      .orderBy(desc(sql`coalesce(${articles.draftAt}, ${articles.checkedAt}, ${articles.createdAt})`))
+      // What waits for a doctor is never pushed off the list by what is done.
+      .orderBy(sql`${articles.draft} is null`, desc(sql`coalesce(${articles.draftAt}, ${articles.checkedAt}, ${articles.createdAt})`))
       .limit(max);
     return rows.map(toUpdate);
+  }
+
+  async titles(specialtyId: string): Promise<string[]> {
+    const newest = sql`coalesce(${articles.draft}, ${articles.live})`;
+    const rows = await this.handle.db
+      .select({ title: sql<string>`${newest}->>'title'` })
+      .from(articles)
+      .where(and(or(isNotNull(articles.draft), readable), sql`${newest}->'specialties' @> ${JSON.stringify([specialtyId])}::jsonb`));
+    return rows.map((r) => r.title);
   }
 
   saveDraft(d: NewDraft, now: Date, over?: Over | null): Promise<StoredUpdate | null> {
@@ -80,6 +90,8 @@ export class DrizzleArticles implements Articles {
       if (over !== undefined && (over ? was?.hash !== over.hash || was.sentBackFor !== over.sentBackFor : !!was)) return null;
       // A doctor may have acted since the build's file was compared with it (its originals are opened in between).
       if (over?.shipped && (was!.liveHash !== over.shipped.liveHash || was!.withdrawnAt || (await this.drafted(tx, was!.id, d.hash)))) return null;
+      // Two runs of the engine on one document: the first draft stands.
+      if (over === null && d.findId && (await tx.select({ id: articles.id }).from(articles).where(eq(articles.findId, d.findId)).limit(1)).length) return null;
       const set = { origin: d.origin, findId: d.findId, draft: d.document, draftHash: d.hash, draftClaims: d.claims, draftReading: d.reading, draftAt: now, sentBackFor: null };
       const [r] = await tx
         .insert(articles)

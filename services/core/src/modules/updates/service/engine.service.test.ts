@@ -14,6 +14,7 @@ const day = async (shut: string[], answers = 9, faulty = '') => {
   const finds = {
     claimDay: async () => 'run', renewDay: async () => true, keep: async () => 5, undecided: async () => [1, 2, 3, 4, 5].map(find),
     settle: async (id: string, to: { state: string }) => void settled.push([id, to.state]),
+    take: async () => true, caughtUp: async () => new Set(), pass: async (ids: string[]) => ids.forEach((id) => settled.push([id, 'skipped'])),
     endDay: async (_: string, e: typeof end) => void (end = e),
   };
   const writer = {
