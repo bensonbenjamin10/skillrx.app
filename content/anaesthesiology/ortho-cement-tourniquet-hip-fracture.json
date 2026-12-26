@@ -1,0 +1,1222 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "ortho-cement-tourniquet-hip-fracture",
+    "title": "Bone surgery: hip fracture, cement, tourniquet and fat",
+    "chapter": 38,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Hip fracture anaesthesia",
+      "Bone cement implantation syndrome",
+      "Tourniquet",
+      "Fat embolism",
+      "Knee replacement anaesthesia",
+      "Compartment syndrome",
+      "Tranexamic acid orthopaedics",
+      "Rheumatoid arthritis neck",
+      "Beach chair",
+      "Scoliosis",
+      "Hip replacement anaesthesia"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Association of Anaesthetists: hip fractures (2020)",
+      "Association of Anaesthetists, BOA and BGS: cemented hemiarthroplasty (2015)",
+      "BOAST: tourniquets (2021)",
+      "BOAST: compartment syndrome (2025)",
+      "Association of Anaesthetists: regional analgesia for lower leg trauma (2021)",
+      "PROSPECT: hip replacement (2026), knee replacement (2022)",
+      "AAOS: hip fractures in older adults (2021)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T10:45:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-or-cemq",
+    "q-or-hipq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-or-hip",
+      "level": 1,
+      "text": "The broken hip",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-or-hip1",
+      "content": [
+        {
+          "text": "A broken hip kills about "
+        },
+        {
+          "text": "6 to 10% within a month and a fifth to a third within a year",
+          "bold": true
+        },
+        {
+          "text": ". The patient is 80, frail, dry and in pain. Surgery within "
+        },
+        {
+          "text": "36 to 48 hours",
+          "bold": true
+        },
+        {
+          "text": " lowers pain, bed sores and deaths. Going faster still, within hours, did not lower deaths in a large trial. Aim for a list by day, senior hands, and up on the feet the next day."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-or-wait",
+      "caption": "What is worth some hours, and what is not",
+      "rowHeaders": true,
+      "columns": [
+        "Worth some hours",
+        "Not worth a delay"
+      ],
+      "rows": [
+        {
+          "id": "r-haemoglobin-under-8",
+          "cells": [
+            "Haemoglobin under 8 g/dL",
+            "A murmur without an echo: treat as aortic stenosis and go"
+          ]
+        },
+        {
+          "id": "r-sodium-under-120",
+          "cells": [
+            "Sodium under 120 or over 150; potassium under 2.8 or over 6",
+            "Minor test changes"
+          ]
+        },
+        {
+          "id": "r-uncontrolled-diabetes-acute",
+          "cells": [
+            "Uncontrolled diabetes, acute heart failure",
+            [
+              {
+                "text": "Aspirin, clopidogrel",
+                "bold": true
+              },
+              {
+                "text": ", ticagrelor"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rhythm-over-120",
+          "cells": [
+            "Rhythm over 120 a minute that can be corrected",
+            "A cough without sepsis"
+          ]
+        },
+        {
+          "id": "r-chest-infection-with",
+          "cells": [
+            [
+              {
+                "text": "Chest infection "
+              },
+              {
+                "text": "with sepsis",
+                "bold": true
+              },
+              {
+                "text": "; clotting that can be corrected"
+              }
+            ],
+            "An empty list slot next Monday"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-or-waitp",
+      "content": [
+        {
+          "text": "These seven reasons date from 2011. The 2020 guideline adds: start correcting them "
+        },
+        {
+          "text": "on arrival",
+          "bold": true
+        },
+        {
+          "text": ", so that they are not a reason to cancel at 36 hours. A figure on a form is no goal in itself."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-or-thin",
+      "caption": "Blood thinners and the hip",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Surgery",
+        "Spinal"
+      ],
+      "rows": [
+        {
+          "id": "r-aspirin",
+          "cells": [
+            "Aspirin",
+            "Go",
+            "Go"
+          ]
+        },
+        {
+          "id": "r-clopidogrel-ticagrelor",
+          "cells": [
+            "Clopidogrel, ticagrelor",
+            "Go, usually under general anaesthesia",
+            "Only if general anaesthesia is the greater risk"
+          ]
+        },
+        {
+          "id": "r-warfarin",
+          "cells": [
+            "Warfarin",
+            "Vitamin K 5 mg IV at once; go at an INR of 1.8 or less",
+            "1.5 or less"
+          ]
+        },
+        {
+          "id": "r-apixaban-rivaroxaban",
+          "cells": [
+            "Apixaban, rivaroxaban",
+            "12 to 24 h after the last dose",
+            "24 h; 48 h if eGFR is under 60"
+          ]
+        },
+        {
+          "id": "r-dabigatran",
+          "cells": [
+            "Dabigatran",
+            "24 to 48 h; idarucizumab reverses it",
+            "24 to 36 h, if the thrombin time is normal"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-or-thinp",
+      "content": [
+        {
+          "text": "These gaps are "
+        },
+        {
+          "text": "shorter than for planned surgery",
+          "bold": true
+        },
+        {
+          "text": " (high-dose drug 72 hours, see the note on spinal and epidural complications), because waiting kills here. Write down why you chose them."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-or-block",
+      "content": [
+        {
+          "text": "On arrival: "
+        },
+        {
+          "text": "fascia iliaca or femoral block",
+          "bold": true
+        },
+        {
+          "text": ", paracetamol, little opioid, no NSAID. A block can be repeated after 6 hours. It is kinder to the mind than morphine, is safe on blood thinners, and lets you sit him up for the spinal."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-or-hipan",
+      "content": [
+        {
+          "text": "Spinal or general?",
+          "bold": true
+        },
+        {
+          "text": " Two large trials (REGAIN, RAGA) found "
+        },
+        {
+          "text": "no real difference",
+          "bold": true
+        },
+        {
+          "text": " in walking, deaths or confusion. What counts: small doses, a block with either, systolic pressure "
+        },
+        {
+          "text": "within 20% of his usual",
+          "bold": true
+        },
+        {
+          "text": ", no deep sedation. Spinal: bupivacaine "
+        },
+        {
+          "text": "10 mg or less",
+          "bold": true
+        },
+        {
+          "text": ". Do not draw up tranexamic acid until the spinal is in."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-or-hipq",
+      "questionId": "q-or-hipq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-or-doacq",
+      "questionId": "q-or-doacq"
+    },
+    {
+      "type": "heading",
+      "id": "h-or-cem",
+      "level": 1,
+      "text": "Cement, fat and clot",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-or-cem1",
+      "content": [
+        {
+          "text": "Bone cement implantation syndrome",
+          "bold": true
+        },
+        {
+          "text": ": when cement or stem is pushed in, marrow, fat, air and clot are pressed into the veins. Lung vessels tighten, the right heart fails. Watch for a fall in end-tidal carbon dioxide, saturation or pressure, or an awake patient who becomes drowsy."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-or-cemg",
+      "caption": "How bad (Donaldson, 2009): either column is enough",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "Saturation",
+        "Systolic pressure"
+      ],
+      "rows": [
+        {
+          "id": "r-1",
+          "cells": [
+            "1",
+            "Under 94%",
+            "Falls by over 20%"
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            "2",
+            "Under 88%",
+            "Falls by over 40%, or he loses consciousness"
+          ]
+        },
+        {
+          "id": "r-3",
+          "cells": [
+            "3",
+            "Collapse",
+            "Needs CPR"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-or-cemdo",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-surgeon-calls-cement",
+          "text": "Surgeon calls \"cement\"; you answer. Oxygen up, pressure within 20% of start, vasopressor drawn up"
+        },
+        {
+          "id": "i-surgeon-washes-and",
+          "text": "Surgeon washes and dries the canal, puts in a vent, uses a gun, does not press hard in the frail"
+        },
+        {
+          "id": "i-it-happens-100",
+          "text": [
+            {
+              "text": "It happens: 100% oxygen, "
+            },
+            {
+              "text": "adrenaline or noradrenaline early",
+              "bold": true
+            },
+            {
+              "text": ", fluid with measure, CPR"
+            }
+          ]
+        },
+        {
+          "id": "i-high-risk-old",
+          "text": [
+            {
+              "text": "High risk (old, heart or lung disease, ASA 3 or 4, cancer in the bone): talk before the list about a stem "
+            },
+            {
+              "text": "without cement",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-or-fat",
+      "content": [
+        {
+          "text": "Fat embolism",
+          "bold": true
+        },
+        {
+          "text": " syndrome: 24 to 72 hours after a long bone or pelvic fracture, most often the femur. Three signs: "
+        },
+        {
+          "text": "short of breath, confused, small spots",
+          "bold": true
+        },
+        {
+          "text": " on chest, armpit and eyelids. Platelets fall. There is no test that proves it. Treatment is support; steroids are not routine; "
+        },
+        {
+          "text": "early fixing",
+          "bold": true
+        },
+        {
+          "text": " of the bone prevents it. In a very unstable patient, a frame outside first."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-or-cemq",
+      "questionId": "q-or-cemq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-or-vte",
+      "content": "Clot prevention: early walking, a drug (low molecular weight heparin, a direct blood thinner, or aspirin in low risk) for 10 to 35 days. Time it with the spinal: see the note on spinal and epidural complications."
+    },
+    {
+      "type": "question",
+      "id": "b-q-or-fatq",
+      "questionId": "q-or-fatq"
+    },
+    {
+      "type": "heading",
+      "id": "h-or-tour",
+      "level": 1,
+      "text": "Tourniquet and blood",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-or-tour1",
+      "caption": "The tourniquet",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Figure"
+      ],
+      "rows": [
+        {
+          "id": "r-pressure-arm",
+          "cells": [
+            "Pressure, arm",
+            "Systolic + 50 to 100 mmHg"
+          ]
+        },
+        {
+          "id": "r-pressure-leg",
+          "cells": [
+            "Pressure, leg",
+            "Systolic + 70 to 130 mmHg; better, measure the pressure that stops the pulse and add a margin"
+          ]
+        },
+        {
+          "id": "r-time",
+          "cells": [
+            "Time",
+            [
+              {
+                "text": "Under "
+              },
+              {
+                "text": "2 hours",
+                "bold": true
+              },
+              {
+                "text": ". If more is needed, let it down for 10 to 15 minutes first"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-skin",
+          "cells": [
+            "Skin",
+            "Wide cuff, padding, no prep fluid under it"
+          ]
+        },
+        {
+          "id": "r-think-twice",
+          "cells": [
+            "Think twice",
+            "Sickle cell disease, bad arteries, fistula arm, crushed limb"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-or-tourdown",
+      "content": [
+        {
+          "text": "On",
+          "bold": true
+        },
+        {
+          "text": ": antibiotic in before it goes up. After 30 to 60 minutes pressure creeps up in spite of a good anaesthetic: tourniquet pain. "
+        },
+        {
+          "text": "Down",
+          "bold": true
+        },
+        {
+          "text": ": pressure falls, carbon dioxide rises for some minutes, temperature drops, potassium and lactate go up, and loosened clot can reach the lung. Head injury and a tight heart valve feel this most. Do not let down two legs at once."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-or-txa",
+      "content": [
+        {
+          "text": "Tranexamic acid",
+          "bold": true
+        },
+        {
+          "text": " 1 g (10 to 20 mg/kg) before the cut, and often a second dose, lowers blood loss and transfusion in hip and knee surgery, with no more clots in the trials. Keep it far from the spinal tray: an ampoule mix-up there kills."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-or-tourq",
+      "questionId": "q-or-tourq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-or-prone",
+      "content": [
+        {
+          "text": "Scoliosis surgery",
+          "bold": true
+        },
+        {
+          "text": ": big blood loss, tranexamic acid, cell salvage, motor signals (no relaxant, propofol infusion). Signals lost: raise pressure and haemoglobin, warm him, ask the surgeon to undo the last step. Lungs with a vital capacity under 40% of normal may need a ventilator after. Free eyes and belly."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-or-pain",
+      "level": 1,
+      "text": "Pain, neck and compartment",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-or-blocks",
+      "caption": "Block by operation",
+      "rowHeaders": true,
+      "columns": [
+        "Operation",
+        "Block",
+        "Price"
+      ],
+      "rows": [
+        {
+          "id": "r-shoulder",
+          "cells": [
+            "Shoulder",
+            "Interscalene",
+            [
+              {
+                "text": "Phrenic nerve asleep",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-elbow-hand",
+          "cells": [
+            "Elbow, hand",
+            "Supraclavicular, axillary",
+            "Small pneumothorax risk with the first"
+          ]
+        },
+        {
+          "id": "r-hip",
+          "cells": [
+            "Hip",
+            "Fascia iliaca above the groin, PENG",
+            "Weak thigh with the first"
+          ]
+        },
+        {
+          "id": "r-knee-replacement",
+          "cells": [
+            "Knee replacement",
+            [
+              {
+                "text": "Adductor canal",
+                "bold": true
+              },
+              {
+                "text": " with infiltration by the surgeon"
+              }
+            ],
+            "Thigh stays strong"
+          ]
+        },
+        {
+          "id": "r-foot",
+          "cells": [
+            "Foot",
+            "Popliteal sciatic, ankle",
+            "Numb heel: pad it"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-or-pros",
+      "content": "With every block for a new hip or knee: paracetamol, an NSAID if the kidneys allow, and one dose of dexamethasone. Opioid only as rescue. Sitting up for a shoulder: the brain is higher than the cuff, so read the pressure at the ear (see the note on lowering pressure)."
+    },
+    {
+      "type": "trap",
+      "id": "b-or-comp",
+      "title": "Pain that no opioid relieves",
+      "content": [
+        {
+          "text": "Compartment syndrome",
+          "bold": true
+        },
+        {
+          "text": ": after a shin or forearm fracture, a crush, a tight plaster. Pain out of proportion, and on "
+        },
+        {
+          "text": "stretching",
+          "bold": true
+        },
+        {
+          "text": " the toes or fingers, comes first; a lost pulse comes last. Open all dressings to the skin, limb level with the heart, call the surgeon. Diastolic pressure minus compartment pressure of "
+        },
+        {
+          "text": "30 mmHg or less",
+          "bold": true
+        },
+        {
+          "text": " supports it. Release at once: muscle dies within about 6 hours."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-or-compb",
+      "content": [
+        {
+          "text": "May I block a broken shin?",
+          "bold": true
+        },
+        {
+          "text": " A single or continuous block with a "
+        },
+        {
+          "text": "weak solution and no additives",
+          "bold": true
+        },
+        {
+          "text": " has not been shown to delay the diagnosis. A dense block that outlasts the operation has no place. Tell surgeon and nurses, and chart pain and movement by the hour."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-or-ra",
+      "content": [
+        {
+          "text": "Rheumatoid arthritis",
+          "bold": true
+        },
+        {
+          "text": ": the top two neck bones slide (film in flexion: gap in front over 3 mm in adults, or 14 mm or less left behind for the cord). Keep the neck straight, videolaryngoscope or awake. Small jaw, stiff larynx joint (hoarse: smaller tube). Go on with methotrexate; time biologicals by their gap; think of steroid cover. "
+        },
+        {
+          "text": "Ankylosing spondylitis",
+          "bold": true
+        },
+        {
+          "text": ": a stiff, bent neck that breaks easily, and a spinal that may not go in."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-or-compq",
+      "questionId": "q-or-compq"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-or-alg",
+      "title": "Pressure falls in a joint replacement",
+      "nodes": [
+        {
+          "id": "n-a",
+          "text": "What has just happened?",
+          "branches": [
+            {
+              "label": "Cement or stem",
+              "outcome": "Cement syndrome: 100% oxygen, adrenaline"
+            },
+            {
+              "label": "Tourniquet down",
+              "outcome": "Fluid, small vasopressor; passes in minutes"
+            },
+            {
+              "label": "Neither",
+              "to": "n-b"
+            }
+          ]
+        },
+        {
+          "id": "n-b",
+          "text": "Blood in the field or suction?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Replace, tranexamic acid, surgeon presses"
+            },
+            {
+              "label": "No",
+              "outcome": "Spinal too high, allergy (antibiotic, relaxant), clot, heart: look at each"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-or-india",
+      "content": "In one Indian hospital series of 1,101 operated hips, patients took on average 2.5 days to reach hospital and waited nearly 7 more for surgery; 8% had died by 30 days and 19% by a year. By then a clot in the leg, a chest infection and a dry kidney are common. Examine for them, but do not start a new week of tests: the clock already runs against him. The second delay is ours to remove.",
+      "sources": [
+        "Indian hospital series of 1,101 operated hip fractures (PMC11823883)",
+        "Association of Anaesthetists: hip fractures (2020)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-or-sum",
+      "points": [
+        {
+          "id": "p-hip-within-36",
+          "text": "Hip: within 36 to 48 hours, block on arrival, no difference between spinal and general."
+        },
+        {
+          "id": "p-clopidogrel-or-a",
+          "text": "Clopidogrel or a murmur is no reason to wait."
+        },
+        {
+          "id": "p-cement-announce-it",
+          "text": "Cement: announce it, keep pressure up, adrenaline early."
+        },
+        {
+          "id": "p-fat-embolism-breath",
+          "text": "Fat embolism: breath, brain, spots; fix bones early."
+        },
+        {
+          "id": "p-tourniquet-2-hours",
+          "text": "Tourniquet: 2 hours. Rising pressure on, falling pressure off."
+        },
+        {
+          "id": "p-tranexamic-acid-1",
+          "text": "Tranexamic acid: 1 g before the cut, after the spinal."
+        },
+        {
+          "id": "p-pain-on-stretch",
+          "text": "Pain on stretch after a fracture: compartment syndrome."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-or-hipq",
+      "stem": "A woman of 86 broke her hip 20 hours ago. She takes clopidogrel and has a loud systolic murmur. The echo list is full until Monday. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait five days for clopidogrel to leave"
+        },
+        {
+          "key": "B",
+          "text": "Wait for the echo"
+        },
+        {
+          "key": "C",
+          "text": "Go ahead today: careful general anaesthesia as if the valve were tight, arterial line, vasopressor running, block for pain"
+        },
+        {
+          "key": "D",
+          "text": "Treat without surgery"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the rule for a planned spinal.",
+          "B": "A tight valve changes the plan.",
+          "D": "She is frail."
+        },
+        "whyRight": "A quick bedside echo by whoever is trained takes five minutes and holds nothing up.",
+        "memoryCues": [
+          "Hip: treat the risk, not the calendar."
+        ],
+        "allOptions": {
+          "A": "Waiting kills more than bleeding does; use a general anaesthetic.",
+          "B": "Assume it is tight and act so.",
+          "C": "Correct: delay brings its own deaths.",
+          "D": "Without repair she stays in pain and in bed; it is for the last days of life."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: hip fractures (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hip-fracture"
+      ],
+      "teaches": [
+        "b-or-wait",
+        "b-or-thin"
+      ]
+    },
+    {
+      "id": "q-or-doacq",
+      "stem": "A man of 82 with severe lung disease broke his hip. He took apixaban 5 mg 26 hours ago; eGFR is 70. INR 1.1. The team wants to know if a spinal is allowed today.",
+      "options": [
+        {
+          "key": "A",
+          "text": "No: 72 hours for everyone"
+        },
+        {
+          "key": "B",
+          "text": "Yes, because the INR is normal"
+        },
+        {
+          "key": "C",
+          "text": "No spinal ever: general anaesthesia"
+        },
+        {
+          "key": "D",
+          "text": "Yes: over 24 hours with good kidneys, one careful thin-needle spinal, no catheter, and watch the legs"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the rule for planned surgery.",
+          "B": "A normal test comforts.",
+          "C": "It avoids a clot in the spine."
+        },
+        "whyRight": "With an eGFR under 60 it would be 48 hours, or an anti-Xa level if your laboratory has it.",
+        "memoryCues": [
+          "Hip on a DOAC: 24 hours, or 48 with bad kidneys."
+        ],
+        "allOptions": {
+          "A": "It adds two days of pain and pneumonia risk; the hip guideline accepts less.",
+          "B": "INR says nothing about apixaban.",
+          "C": "With his lungs that may be the greater risk.",
+          "D": "Correct: the hip guideline weighs a rare clot against a common death from delay."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: hip fractures (2020)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "DOAC"
+      ],
+      "teaches": [
+        "b-or-thin",
+        "b-or-thinp"
+      ]
+    },
+    {
+      "id": "q-or-cemq",
+      "stem": "Two minutes after the stem goes in, a man of 84 under spinal stops talking. Saturation 84%, pressure 62/30, pulse 118. What is the first drug?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ephedrine 6 mg"
+        },
+        {
+          "key": "B",
+          "text": "Adrenaline 10 to 50 micrograms IV and repeat, with 100% oxygen"
+        },
+        {
+          "key": "C",
+          "text": "2 L of crystalloid"
+        },
+        {
+          "key": "D",
+          "text": "Thrombolysis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is in your hand.",
+          "C": "Low pressure suggests bleeding.",
+          "D": "A clot is possible."
+        },
+        "whyRight": "This is grade 2. Get the airway once the pressure is better: a full dose of propofol now would stop the heart.",
+        "memoryCues": [
+          "Cement in, pressure out: adrenaline."
+        ],
+        "allOptions": {
+          "A": "Too weak for a failing right heart at 62/30.",
+          "B": "Correct: it holds the coronary pressure and drives the right heart.",
+          "C": "An overfilled right heart fails sooner.",
+          "D": "Fat and marrow do not dissolve, and the wound is open."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists, BOA and BGS: cemented hemiarthroplasty (2015)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "cement"
+      ],
+      "teaches": [
+        "b-or-cem1",
+        "b-or-cemg",
+        "b-or-cemdo"
+      ]
+    },
+    {
+      "id": "q-or-fatq",
+      "stem": "Thirty hours after a closed femur fracture, still in traction, a man of 22 is restless and breathes 34 a minute. Saturation on air is 82%, chest clear, platelets 78,000. There are tiny red spots in the armpits. What is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lung clot"
+        },
+        {
+          "key": "B",
+          "text": "Too much opioid"
+        },
+        {
+          "key": "C",
+          "text": "Alcohol withdrawal"
+        },
+        {
+          "key": "D",
+          "text": "Fat embolism syndrome"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the first thought in a man in traction.",
+          "B": "He is confused.",
+          "C": "The time fits."
+        },
+        "whyRight": "Oxygen, ventilation if it fails, careful fluid, and CT of the head if signs are one-sided. Fix or frame the bone once oxygen allows.",
+        "memoryCues": [
+          "Breath, brain, spots."
+        ],
+        "allOptions": {
+          "A": "It gives no spots, seldom confuses, and is less likely on day one.",
+          "B": "Opioid slows breathing.",
+          "C": "It does not drop oxygen to 82%.",
+          "D": "Correct: lungs, brain and skin together after a long bone fracture."
+        },
+        "references": [
+          {
+            "source": "Gurd and Wilson criteria (1974)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "fat-embolism"
+      ],
+      "teaches": [
+        "b-or-fat"
+      ]
+    },
+    {
+      "id": "q-or-tourq",
+      "stem": "A man has a tibia plated 24 hours after a crash. He also has a brain contusion and is ventilated. The thigh cuff has been up for 100 minutes. What do you do just before it comes down?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Raise ventilation, have a vasopressor ready and fill him, then ask for a slow release"
+        },
+        {
+          "key": "B",
+          "text": "Nothing, as it only lasts minutes"
+        },
+        {
+          "key": "C",
+          "text": "Give mannitol by routine"
+        },
+        {
+          "key": "D",
+          "text": "Keep the cuff on until the plaster is dry"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is short in the healthy.",
+          "C": "It lowers skull pressure.",
+          "D": "It delays the trouble."
+        },
+        "whyRight": "Watch end-tidal carbon dioxide for ten minutes after, and keep the systolic pressure at 110 mmHg or more.",
+        "memoryCues": [
+          "Cuff down: carbon dioxide up, pressure down."
+        ],
+        "allOptions": {
+          "A": "Correct: carbon dioxide would widen brain vessels while pressure falls.",
+          "B": "A few minutes of low flow and high pressure in the skull harm this brain.",
+          "C": "It drops the filling just when he needs it.",
+          "D": "After 2 hours nerve and muscle suffer, and the release is worse."
+        },
+        "references": [
+          {
+            "source": "BOAST: tourniquets (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tourniquet"
+      ],
+      "teaches": [
+        "b-or-tourdown"
+      ]
+    },
+    {
+      "id": "q-or-compq",
+      "stem": "A man with a plated shin fracture and a popliteal catheter was pain-free. Overnight he needs more and more boluses, and cries out when his toe is bent up. The foot is warm with a pulse. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A stronger bolus through the catheter"
+        },
+        {
+          "key": "B",
+          "text": "Reassure him: the pulse is there"
+        },
+        {
+          "key": "C",
+          "text": "Stop, open the dressings, call the surgeon now for pressures or release"
+        },
+        {
+          "key": "D",
+          "text": "Doppler scan for a clot"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Blocks do wear off.",
+          "B": "A pulse is a good sign in many diseases.",
+          "D": "Calf pain suggests it."
+        },
+        "whyRight": "Pain that breaks through a working block is a surgeon's emergency.",
+        "memoryCues": [
+          "More drug, more pain: compartment."
+        ],
+        "allOptions": {
+          "A": "Rising need is the warning; this hides it.",
+          "B": "It is lost last, when the muscle is dead.",
+          "C": "Correct: more pain than expected and pain on stretching are the early signs.",
+          "D": "It delays by hours."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: regional analgesia for lower leg trauma (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "compartment"
+      ],
+      "teaches": [
+        "b-or-comp",
+        "b-or-compb"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-target-time-to",
+      "front": "Target time to hip fracture surgery?",
+      "back": "Within 36 to 48 hours.",
+      "sourceBlockId": "b-or-hip1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-spinal-or-general",
+      "front": "Spinal or general for hip fracture?",
+      "back": "No difference in large trials; avoid low pressure.",
+      "sourceBlockId": "b-or-hipan",
+      "kind": "manual"
+    },
+    {
+      "id": "c-best-early-pain",
+      "front": "Best early pain relief for a broken hip?",
+      "back": "Fascia iliaca or femoral block.",
+      "sourceBlockId": "b-or-block",
+      "kind": "manual"
+    },
+    {
+      "id": "c-inr-for-hip",
+      "front": "INR for hip surgery, and for a spinal?",
+      "back": "1.8 or less; 1.5 or less.",
+      "sourceBlockId": "b-or-thin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-spinal-for-a",
+      "front": "Spinal for a broken hip on apixaban?",
+      "back": "24 hours after the dose; 48 if eGFR is under 60.",
+      "sourceBlockId": "b-or-thin",
+      "kind": "manual"
+    },
+    {
+      "id": "c-when-does-cement",
+      "front": "When does cement syndrome occur?",
+      "back": "At cementing and when the stem goes in.",
+      "sourceBlockId": "b-or-cem1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-grade-2-cement",
+      "front": "Grade 2 cement syndrome?",
+      "back": "Saturation under 88%, pressure down by over 40%, or loss of consciousness.",
+      "sourceBlockId": "b-or-cemg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-three-signs-of",
+      "front": "Three signs of fat embolism?",
+      "back": "Breathlessness, confusion, small red spots.",
+      "sourceBlockId": "b-or-fat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-longest-usual-tourniquet",
+      "front": "Longest usual tourniquet time?",
+      "back": "2 hours.",
+      "sourceBlockId": "b-or-tour1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cuff-pressure-for",
+      "front": "Cuff pressure for arm and leg (BOAST)?",
+      "back": "Systolic + 50 to 100; systolic + 70 to 130 mmHg.",
+      "sourceBlockId": "b-or-tour1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-happens-when",
+      "front": "What happens when the tourniquet comes down?",
+      "back": "Carbon dioxide, potassium and lactate rise; pressure and temperature fall.",
+      "sourceBlockId": "b-or-tourdown",
+      "kind": "manual"
+    },
+    {
+      "id": "c-block-that-relieves",
+      "front": "Block that relieves the knee and spares the thigh?",
+      "back": "Adductor canal.",
+      "sourceBlockId": "b-or-blocks",
+      "kind": "manual"
+    },
+    {
+      "id": "c-first-sign-of",
+      "front": "First sign of compartment syndrome?",
+      "back": "Pain on passive stretch, out of proportion.",
+      "sourceBlockId": "b-or-comp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gap-in-front",
+      "front": "Gap in front of the dens that is too wide in an adult?",
+      "back": "Over 3 mm.",
+      "sourceBlockId": "b-or-ra",
+      "kind": "manual"
+    }
+  ]
+}
