@@ -1,0 +1,1168 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "temp-hypothermia-malignant-hyperthermia",
+    "title": "Body temperature under anaesthesia and malignant hyperthermia",
+    "chapter": 52,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 23
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "MH",
+      "Dantrolene",
+      "Perioperative hypothermia",
+      "RYR1",
+      "Shivering",
+      "Masseter spasm"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Association of Anaesthetists: Quick Reference Handbook (2023)",
+      "JSA: malignant hyperthermia (2025)",
+      "European Malignant Hyperthermia Group (2021)",
+      "NICE CG65: hypothermia in adults having surgery (2008, updated 2016)",
+      "PROTECT trial (2022)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T02:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-tm-first",
+    "q-tm-phase"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-tm-cold",
+      "level": 1,
+      "text": "Why every anaesthetised patient gets cold",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-tm-control",
+      "content": [
+        {
+          "text": "The hypothalamus keeps core temperature within about 0.2 °C. Below that band we shiver and close skin vessels; above it we sweat. General anaesthesia "
+        },
+        {
+          "text": "widens the band to 2 to 4 °C",
+          "bold": true
+        },
+        {
+          "text": ", so the body lets itself cool without a fight. A spinal does the same from another side: numb legs cannot shiver, their vessels are open, and the patient feels warm while the core falls."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tm-phases",
+      "caption": "Three phases of cooling under general anaesthesia",
+      "rowHeaders": true,
+      "columns": [
+        "Phase",
+        "What happens",
+        "Size"
+      ],
+      "rows": [
+        {
+          "id": "r-first-hour",
+          "cells": [
+            "First hour",
+            [
+              {
+                "text": "Redistribution",
+                "bold": true
+              },
+              {
+                "text": ": warm blood from the core flows to cold limbs. Little heat leaves the body"
+              }
+            ],
+            "1 to 1.5 °C"
+          ]
+        },
+        {
+          "id": "r-next-2-to",
+          "cells": [
+            "Next 2 to 4 hours",
+            "Loss to the room is greater than heat made: radiation first, then convection, evaporation and conduction",
+            "Slow, straight fall"
+          ]
+        },
+        {
+          "id": "r-after-that",
+          "cells": [
+            "After that",
+            "Plateau: skin vessels close again at about 34 to 35 °C. A spinal prevents this plateau",
+            "Steady"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tm-prewarm",
+      "content": [
+        {
+          "text": "You cannot treat redistribution with a blanket during the operation, because the heat is not lost, only moved. You prevent it: "
+        },
+        {
+          "text": "30 minutes of forced-air warming before induction",
+          "bold": true
+        },
+        {
+          "text": " fills the limbs with heat, so there is less gradient to run down."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tm-harm",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-more-bleeding-platelets",
+          "text": "More bleeding: platelets and clotting enzymes slow down. A normal clotting test hides this, because the lab warms the sample to 37 °C"
+        },
+        {
+          "id": "i-more-wound-infection",
+          "text": "More wound infection"
+        },
+        {
+          "id": "i-myocardial-injury-in",
+          "text": "Myocardial injury in older patients, from the stress and shivering of rewarming. Shivering raises oxygen use severalfold"
+        },
+        {
+          "id": "i-drugs-last-longer",
+          "text": "Drugs last longer: relaxants and propofol above all"
+        },
+        {
+          "id": "i-late-discharge-and",
+          "text": "Late discharge and a miserable patient"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tm-warm",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-measure-before-induction",
+          "text": "Measure before induction and every 30 minutes: lower oesophagus, nasopharynx or bladder. Forehead strips and infrared ear or forehead readers are not accurate enough"
+        },
+        {
+          "id": "i-room-at-21",
+          "text": "Room at 21 °C or more until the patient is covered; warmer for babies"
+        },
+        {
+          "id": "i-forced-air-from",
+          "text": "Forced air from the ward or holding area onward, for every anaesthetic over 30 minutes and for shorter ones at high risk"
+        },
+        {
+          "id": "i-warm-all-blood",
+          "text": "Warm all blood, and any fluid of 500 mL or more, to 37 °C; wash-out fluid to 38 to 40 °C"
+        },
+        {
+          "id": "i-if-the-core",
+          "text": "If the core is below 36 °C at the start, warm first unless surgery cannot wait. Do not send a patient to the ward below 36 °C"
+        },
+        {
+          "id": "i-shivering-in-recovery",
+          "text": "Shivering in recovery: warm the skin, give oxygen, and pethidine 12.5 to 25 mg IV"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tm-phase",
+      "questionId": "q-tm-phase"
+    },
+    {
+      "type": "pearl",
+      "id": "b-tm-protect",
+      "content": [
+        {
+          "text": "How much warming is enough? In the PROTECT trial (2022, about 5,000 patients) a target of 37 °C did "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " beat 35.5 °C for heart injury, cardiac arrest or death at 30 days (9.9% against 9.6%). So 36 °C is a sensible floor, real hypothermia is what harms, and chasing 37 °C adds little."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tm-baby",
+      "content": [
+        {
+          "text": "Babies cool fastest: a large head, much skin for their weight and little fat. A newborn cannot shiver well and burns "
+        },
+        {
+          "text": "brown fat",
+          "bold": true
+        },
+        {
+          "text": " instead, which costs oxygen. Warm the room first, wrap the head, use an overhead heater and warm the gas. But watch for the opposite too: a small child under a hot-air blanket can overheat."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tm-warmq",
+      "questionId": "q-tm-warmq"
+    },
+    {
+      "type": "heading",
+      "id": "h-tm-mhwhat",
+      "level": 1,
+      "text": "Malignant hyperthermia: a calcium tap that will not close",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-tm-mech",
+      "content": [
+        {
+          "text": "In a susceptible person a fault in the muscle's calcium release channel, most often the "
+        },
+        {
+          "text": "ryanodine receptor gene RYR1",
+          "bold": true
+        },
+        {
+          "text": ", lets a trigger open the tap for good. Calcium floods the muscle. It contracts and burns fuel without stopping: carbon dioxide, acid, heat, potassium and myoglobin pour out. Inheritance is autosomal dominant with variable expression, so half of the children of a patient may carry it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-tm-trigger",
+      "caption": "What sets it off, and what is safe",
+      "columns": [
+        "Triggers",
+        "Safe"
+      ],
+      "rows": [
+        {
+          "id": "r-halothane-isoflurane-sevoflurane",
+          "cells": [
+            "Halothane, isoflurane, sevoflurane, desflurane",
+            "Nitrous oxide, xenon"
+          ]
+        },
+        {
+          "id": "r-suxamethonium",
+          "cells": [
+            "Suxamethonium",
+            "Rocuronium, atracurium, vecuronium, cisatracurium"
+          ]
+        },
+        {
+          "id": "r-nothing-else-in",
+          "cells": [
+            "Nothing else in routine use",
+            "Propofol, thiopentone, ketamine, etomidate, opioids, benzodiazepines, all local anaesthetics, neostigmine, sugammadex"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-tm-before",
+      "content": [
+        {
+          "text": "A past anaesthetic without trouble "
+        },
+        {
+          "text": "does not exclude it",
+          "bold": true
+        },
+        {
+          "text": ". Many patients had two or three uneventful exposures before the crisis. A family story of an unexplained death or a fever in theatre matters more. Central core disease and King-Denborough syndrome go with it. Duchenne dystrophy does not carry true malignant hyperthermia, but suxamethonium and vapours are still unsafe there."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-tm-crisis",
+      "level": 1,
+      "text": "The crisis: recognise, stop, dantrolene",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-tm-signs",
+      "caption": "Early, then late",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "Sign"
+      ],
+      "rows": [
+        {
+          "id": "r-early",
+          "cells": [
+            "Early",
+            [
+              {
+                "text": "Carbon dioxide rising although you increase ventilation",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-early-2",
+          "cells": [
+            "Early",
+            "Unexplained fast pulse, arrhythmia"
+          ]
+        },
+        {
+          "id": "r-early-3",
+          "cells": [
+            "Early",
+            "Jaw stiff after suxamethonium, or a stiff body in a paralysed patient"
+          ]
+        },
+        {
+          "id": "r-then",
+          "cells": [
+            "Then",
+            [
+              {
+                "text": "Temperature up by 1 °C in minutes; may pass 40 °C. It is "
+              },
+              {
+                "text": "not",
+                "bold": true
+              },
+              {
+                "text": " the first sign"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-then-2",
+          "cells": [
+            "Then",
+            "Mottled skin, sweating, mixed acidosis, high potassium"
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            "Late",
+            "Cola-coloured urine, very high CK, clotting failure, arrest"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-tm-act",
+      "title": "Rising carbon dioxide you cannot explain",
+      "nodes": [
+        {
+          "id": "n-q",
+          "text": "Is ventilation adequate: valves, absorbent, tube, gas flow from laparoscopy checked?",
+          "branches": [
+            {
+              "label": "A simple cause found",
+              "outcome": "Fix it and watch the trace."
+            },
+            {
+              "label": "No cause, or stiff muscles or a fast rise in temperature",
+              "to": "n-m"
+            }
+          ]
+        },
+        {
+          "id": "n-m",
+          "text": "Declare malignant hyperthermia. Call for help and all the dantrolene. Has a trigger been used?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Turn off the vapour, 100% oxygen at the highest flow, breathe 2 to 3 times normal, change to propofol, stop surgery as soon as safe. Dantrolene 2.5 mg/kg now."
+            },
+            {
+              "label": "No trigger drug at all",
+              "outcome": "Think again: sepsis, thyroid storm, phaeochromocytoma, serotonin or neuroleptic syndrome, overheating."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tm-dant",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-first-dose-2",
+          "text": [
+            {
+              "text": "First dose "
+            },
+            {
+              "text": "2.5 mg/kg IV",
+              "bold": true
+            },
+            {
+              "text": " (2 to 3 is accepted), fast"
+            }
+          ]
+        },
+        {
+          "id": "i-then-1-mg",
+          "text": "Then 1 mg/kg every 5 minutes until carbon dioxide is under 45 mmHg (6 kPa) and temperature under 38.5 °C. European and Japanese guidance look again every 10 minutes; either is right, waiting is not"
+        },
+        {
+          "id": "i-go-past-10",
+          "text": "Go past 10 mg/kg if needed: there is no fixed ceiling in a true crisis"
+        },
+        {
+          "id": "i-a-20-mg",
+          "text": [
+            {
+              "text": "A 20 mg vial needs "
+            },
+            {
+              "text": "60 mL of sterile water",
+              "bold": true
+            },
+            {
+              "text": " and hard shaking. A 70 kg adult needs 9 vials for the first dose alone, so give two people this one job, and inject each syringe as it is ready. A newer 250 mg vial needs only 5 mL, but few countries have it"
+            }
+          ]
+        },
+        {
+          "id": "i-it-weakens-muscle",
+          "text": "It weakens muscle: expect to ventilate. It burns small veins"
+        },
+        {
+          "id": "i-it-comes-back",
+          "text": "It comes back in about 1 in 5 patients, on average after 13 hours: at least 24 hours in intensive care, and repeat dantrolene if it does"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tm-support",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-do-not-waste",
+          "text": "Do not waste time changing the machine. High flow, new tubing, and charcoal filters on both limbs if you have them"
+        },
+        {
+          "id": "i-cool-cold-iv",
+          "text": "Cool: cold IV saline, ice at groin and armpits, cold lavage. Stop at 38.5 °C so as not to overshoot"
+        },
+        {
+          "id": "i-potassium-calcium-chloride",
+          "text": "Potassium: calcium chloride, insulin with glucose, bicarbonate"
+        },
+        {
+          "id": "i-arrhythmia-amiodarone-no",
+          "text": [
+            {
+              "text": "Arrhythmia: amiodarone. "
+            },
+            {
+              "text": "No calcium channel blocker with dantrolene",
+              "bold": true
+            },
+            {
+              "text": ": it can stop the heart"
+            }
+          ]
+        },
+        {
+          "id": "i-urine-above-2",
+          "text": "Urine above 2 mL/kg an hour, catheter in, watch for compartment syndrome"
+        },
+        {
+          "id": "i-blood-gases-potassium",
+          "text": "Blood: gases, potassium, CK, clotting, and repeat"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tm-first",
+      "questionId": "q-tm-first"
+    },
+    {
+      "type": "question",
+      "id": "b-q-tm-dose",
+      "questionId": "q-tm-dose"
+    },
+    {
+      "type": "table",
+      "id": "b-tm-hot",
+      "caption": "Hot, but not malignant hyperthermia",
+      "rowHeaders": true,
+      "columns": [
+        "Think of",
+        "Clue",
+        "Act"
+      ],
+      "rows": [
+        {
+          "id": "r-too-much-warming",
+          "cells": [
+            "Too much warming, usually a child",
+            "Blanket on high, carbon dioxide normal",
+            "Turn it off"
+          ]
+        },
+        {
+          "id": "r-sepsis-pus-or",
+          "cells": [
+            "Sepsis, pus or bile let loose",
+            "Dirty surgery, low pressure",
+            "Cultures, antibiotics, fluid"
+          ]
+        },
+        {
+          "id": "r-transfusion-reaction",
+          "cells": [
+            "Transfusion reaction",
+            "Blood running, dark urine, oozing",
+            "Stop the blood"
+          ]
+        },
+        {
+          "id": "r-thyroid-storm",
+          "cells": [
+            "Thyroid storm",
+            "Goitre, atrial fibrillation",
+            "Beta blocker, antithyroid drug, steroid"
+          ]
+        },
+        {
+          "id": "r-phaeochromocytoma",
+          "cells": [
+            "Phaeochromocytoma",
+            "Very high pressure in surges",
+            "Alpha blocker first"
+          ]
+        },
+        {
+          "id": "r-serotonin-syndrome",
+          "cells": [
+            "Serotonin syndrome",
+            [
+              {
+                "text": "Antidepressant with tramadol, pethidine or methylene blue; "
+              },
+              {
+                "text": "clonus",
+                "bold": true
+              },
+              {
+                "text": ", wide pupils"
+              }
+            ],
+            "Stop the drug, benzodiazepine, cool"
+          ]
+        },
+        {
+          "id": "r-neuroleptic-malignant-syndrome",
+          "cells": [
+            "Neuroleptic malignant syndrome",
+            "Antipsychotic or metoclopramide; rigid over days",
+            "Stop the drug, intensive care"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-tm-after",
+      "level": 1,
+      "text": "Afterwards, and the susceptible patient who needs surgery",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-tm-test",
+      "content": [
+        {
+          "text": "After recovery refer the patient and the close family. Diagnosis rests on a "
+        },
+        {
+          "text": "muscle biopsy contracture test",
+          "bold": true
+        },
+        {
+          "text": " with halothane and caffeine at a specialised centre, or on finding a known RYR1 or CACNA1S variant. A negative gene test does not clear a relative; only a negative biopsy does. Write the diagnosis on a card or bracelet."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tm-hotq",
+      "questionId": "q-tm-hotq"
+    },
+    {
+      "type": "list",
+      "id": "b-tm-safe",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-first-on-the",
+          "text": "First on the list, regional block if suitable"
+        },
+        {
+          "id": "i-machine-vaporisers-off",
+          "text": "Machine: vaporisers off and removed, new circuit and absorbent, flush with high-flow oxygen of 10 L/min or more for the time its maker gives (newer machines often need 60 to 100 minutes), or fit charcoal filters on both limbs"
+        },
+        {
+          "id": "i-propofol-infusion-opioid",
+          "text": "Propofol infusion, opioid, rocuronium. No vapour and no suxamethonium in the room"
+        },
+        {
+          "id": "i-watch-carbon-dioxide",
+          "text": "Watch carbon dioxide and core temperature; know where the dantrolene is"
+        },
+        {
+          "id": "i-no-preventive-dantrolene",
+          "text": [
+            {
+              "text": "No preventive dantrolene.",
+              "bold": true
+            },
+            {
+              "text": " Usual recovery, then home if all is calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-tm-jaw",
+      "title": "\"The jaw was a little stiff after scoline\"",
+      "content": [
+        {
+          "text": "A slightly tight jaw for a minute is common in children. But a jaw that "
+        },
+        {
+          "text": "cannot be opened",
+          "bold": true
+        },
+        {
+          "text": " at all, with limp limbs, can be the first sign of malignant hyperthermia. Treat it as that until shown otherwise. Stop the triggers, monitor carbon dioxide and temperature, check CK and urine, and postpone if the surgery can wait."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-tm-india",
+      "content": [
+        {
+          "text": "Dantrolene is not widely available in India: it costs a lot, expires, and most hospitals do not stock it. In a 2019 review of five earlier Indian case reports only one patient had received it. In July 2025, after two deaths in a year, doctors in Pune announced a shared city stock with delivery within an hour. So decide today, not in the crisis: "
+        },
+        {
+          "text": "write the name and phone number of the nearest hospital that stocks it on the theatre wall.",
+          "bold": true
+        },
+        {
+          "text": " The European standard is 36 vials at hand and 24 more within an hour. Ask every patient about a relative who died or had fever under anaesthesia. If the answer is yes, a spinal or a propofol-based technique costs nothing extra. Suxamethonium and halothane are still used together in some small hospitals, which is the strongest trigger pair there is."
+        }
+      ],
+      "sources": [
+        "Malignant hyperthermia: an Indian perspective (2019)",
+        "The Bridge Chronicle, Pune (5 July 2025)",
+        "European Malignant Hyperthermia Group (2021)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-tm-family",
+      "questionId": "q-tm-family"
+    },
+    {
+      "type": "summary",
+      "id": "b-tm-sum",
+      "points": [
+        {
+          "id": "p-in-the-first",
+          "text": "In the first hour heat moves from core to limbs. Prewarm for 30 minutes."
+        },
+        {
+          "id": "p-keep-the-core",
+          "text": "Keep the core at 36 °C or more; measure it if surgery lasts over 30 minutes."
+        },
+        {
+          "id": "p-malignant-hyperthermia-vapours",
+          "text": "Malignant hyperthermia: vapours and suxamethonium only."
+        },
+        {
+          "id": "p-first-sign-is",
+          "text": "First sign is carbon dioxide rising despite more ventilation, not fever."
+        },
+        {
+          "id": "p-dantrolene-2-5",
+          "text": "Dantrolene 2.5 mg/kg, then 1 mg/kg every 5 minutes; 20 mg in 60 mL of sterile water."
+        },
+        {
+          "id": "p-no-calcium-channel",
+          "text": "No calcium channel blocker with dantrolene; watch for at least 24 hours, because 1 in 5 relapse; refer the family."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-tm-phase",
+      "stem": "Forty minutes into a laparotomy the oesophageal temperature has fallen from 36.8 to 35.6 °C, though the abdomen has only just been opened. What caused most of this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Evaporation from the open abdomen"
+        },
+        {
+          "key": "B",
+          "text": "Cold intravenous fluid"
+        },
+        {
+          "key": "C",
+          "text": "Heat moving from the core to the limbs as vessels open"
+        },
+        {
+          "key": "D",
+          "text": "Radiation to the walls"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Large wounds do lose heat.",
+          "B": "One litre at room temperature cools an adult by about 0.25 °C.",
+          "D": "Radiation is the biggest route of loss from the body."
+        },
+        "whyRight": "The heat has moved, not left. That is why prewarming works.",
+        "memoryCues": [
+          "First hour: moved, not lost."
+        ],
+        "allOptions": {
+          "A": "It has barely begun, and matters more later.",
+          "B": "It is too small to explain 1.2 °C.",
+          "C": "Correct: redistribution explains most of the fall in the first hour.",
+          "D": "It leads in the second phase, not the first."
+        },
+        "references": [
+          {
+            "source": "NICE CG65: hypothermia in adults having surgery (updated 2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "heat loss"
+      ],
+      "teaches": [
+        "b-tm-phases",
+        "b-tm-control"
+      ]
+    },
+    {
+      "id": "q-tm-warmq",
+      "stem": "A 74-year-old woman waits for an elective colectomy in a cool corridor. Her temperature is 35.3 °C. What is the right next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Warm her with forced air and start when she reaches 36 °C"
+        },
+        {
+          "key": "B",
+          "text": "Start, and use a warming blanket once she is asleep"
+        },
+        {
+          "key": "C",
+          "text": "Start, and give all fluid at 37 °C"
+        },
+        {
+          "key": "D",
+          "text": "Give pethidine to stop shivering, then start"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It saves time.",
+          "C": "Warm fluid sounds like heat.",
+          "D": "It works in recovery."
+        },
+        "whyRight": "NICE: do not start elective anaesthesia below 36 °C. Warm for at least 30 minutes beforehand even if the temperature is normal.",
+        "memoryCues": [
+          "Thirty-six before the first drug."
+        ],
+        "allOptions": {
+          "A": "Correct: the surgery can wait, and she will lose another degree in the first hour.",
+          "B": "The first-hour fall happens anyway, and a blanket cannot reverse it.",
+          "C": "It stops extra loss but adds almost no heat.",
+          "D": "It hides the shivering and does not warm her."
+        },
+        "references": [
+          {
+            "source": "NICE CG65: hypothermia in adults having surgery (updated 2016)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "cold before surgery"
+      ],
+      "teaches": [
+        "b-tm-warm",
+        "b-tm-prewarm"
+      ]
+    },
+    {
+      "id": "q-tm-first",
+      "stem": "Thirty minutes into a sevoflurane anaesthetic, end-tidal carbon dioxide climbs from 36 to 62 mmHg over ten minutes although you have doubled the minute ventilation. Pulse is 128. Temperature is 37.1 °C. What is most likely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Light anaesthesia"
+        },
+        {
+          "key": "B",
+          "text": "Malignant hyperthermia"
+        },
+        {
+          "key": "C",
+          "text": "Not malignant hyperthermia, because there is no fever"
+        },
+        {
+          "key": "D",
+          "text": "Pulmonary embolism"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A fast pulse is its usual sign.",
+          "C": "The name says fever.",
+          "D": "It causes a fast pulse."
+        },
+        "whyRight": "Rising carbon dioxide despite more ventilation is the earliest reliable sign. Waiting for fever costs lives.",
+        "memoryCues": [
+          "Gas before heat."
+        ],
+        "allOptions": {
+          "A": "It does not double carbon dioxide against doubled ventilation.",
+          "B": "Correct: the muscle is making carbon dioxide faster than you can blow it off, and heat comes later.",
+          "C": "Temperature is often normal at the start.",
+          "D": "It lowers end-tidal carbon dioxide."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: Quick Reference Handbook (2023)"
+          },
+          {
+            "source": "JSA (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "recognition"
+      ],
+      "teaches": [
+        "b-tm-signs",
+        "b-tm-mech"
+      ]
+    },
+    {
+      "id": "q-tm-dose",
+      "stem": "A 60 kg man is in a malignant hyperthermia crisis. Your store has 20 mg vials. How many vials do you need for the first dose of 2.5 mg/kg, and what do you mix each with?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 vials, in 10 mL of saline"
+        },
+        {
+          "key": "B",
+          "text": "8 vials, in 60 mL of 5% dextrose"
+        },
+        {
+          "key": "C",
+          "text": "15 vials, in 20 mL of water"
+        },
+        {
+          "key": "D",
+          "text": "8 vials, each in 60 mL of sterile water"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is a number people have in stock.",
+          "B": "The number is right.",
+          "C": "It counts on repeated doses."
+        },
+        "whyRight": "60 times 2.5 is 150 mg. Eight vials mean almost 500 mL to shake up, so several hands are needed.",
+        "memoryCues": [
+          "Twenty in sixty, sterile water only."
+        ],
+        "allOptions": {
+          "A": "That is 1 mg/kg, and saline is wrong.",
+          "B": "Dextrose and saline make it precipitate.",
+          "C": "The first dose is 150 mg, and 20 mL will not dissolve a vial.",
+          "D": "Correct: 150 mg is seven and a half vials, and only plain water dissolves it."
+        },
+        "references": [
+          {
+            "source": "JSA (2025)"
+          },
+          {
+            "source": "Association of Anaesthetists: Quick Reference Handbook (2023)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "dantrolene"
+      ],
+      "teaches": [
+        "b-tm-dant"
+      ]
+    },
+    {
+      "id": "q-tm-hotq",
+      "stem": "A woman on escitalopram has a hysterectomy under spinal anaesthesia. She is given tramadol for shivering, then methylene blue to check the ureters. Twenty minutes later she is agitated, sweating and 38.9 °C, with wide pupils and jerking ankles. What is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Malignant hyperthermia"
+        },
+        {
+          "key": "B",
+          "text": "Local anaesthetic toxicity"
+        },
+        {
+          "key": "C",
+          "text": "Serotonin syndrome"
+        },
+        {
+          "key": "D",
+          "text": "Anticholinergic poisoning"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fever in theatre brings it to mind.",
+          "B": "Agitation is an early sign.",
+          "D": "Wide pupils and fever fit."
+        },
+        "whyRight": "Methylene blue blocks monoamine oxidase. With an antidepressant and tramadol it can cause severe serotonin excess. Stop the drugs, give a benzodiazepine and cool her.",
+        "memoryCues": [
+          "Clonus: serotonin. Carbon dioxide after a vapour: malignant hyperthermia."
+        ],
+        "allOptions": {
+          "A": "She has had no vapour and no suxamethonium.",
+          "B": "It does not cause fever or clonus, and spinal doses are tiny.",
+          "C": "Correct: three serotonin drugs together, and clonus gives it away.",
+          "D": "The skin would be dry, with no clonus."
+        },
+        "references": [
+          {
+            "source": "FDA safety communication: methylene blue and serotonergic drugs (2011)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "hyperthermia",
+        "differential"
+      ],
+      "teaches": [
+        "b-tm-hot",
+        "b-tm-trigger"
+      ]
+    },
+    {
+      "id": "q-tm-family",
+      "stem": "A woman of 30 needs an appendicectomy. Her brother died on the table with \"very high fever\" at age 19. She had an uneventful halothane anaesthetic as a child. What plan is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ordinary sevoflurane anaesthetic, because the last one went well"
+        },
+        {
+          "key": "B",
+          "text": "Dantrolene 2.5 mg/kg first, then sevoflurane"
+        },
+        {
+          "key": "C",
+          "text": "Refuse surgery until a muscle biopsy"
+        },
+        {
+          "key": "D",
+          "text": "Treat her as susceptible: spinal, or propofol with rocuronium on a clean machine"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A safe exposure looks like proof.",
+          "B": "It seems to cover the risk.",
+          "C": "A biopsy gives certainty."
+        },
+        "whyRight": "You do not need the diagnosis to avoid the triggers.",
+        "memoryCues": [
+          "Family story: trigger-free."
+        ],
+        "allOptions": {
+          "A": "Many patients react only at a later exposure.",
+          "B": "Prevention with dantrolene is not advised, and vapours remain forbidden.",
+          "C": "Appendicitis cannot wait months.",
+          "D": "Correct: avoid every trigger and she is as safe as anyone."
+        },
+        "references": [
+          {
+            "source": "European Malignant Hyperthermia Group (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "susceptible patient"
+      ],
+      "teaches": [
+        "b-tm-safe",
+        "b-tm-trigger",
+        "b-tm-before"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-how-does-general",
+      "front": "How does general anaesthesia change temperature control?",
+      "back": "It widens the band without a response to 2 to 4 °C.",
+      "sourceBlockId": "b-tm-control",
+      "kind": "manual"
+    },
+    {
+      "id": "c-main-cause-of",
+      "front": "Main cause of cooling in the first hour?",
+      "back": "Redistribution of heat from core to limbs.",
+      "sourceBlockId": "b-tm-phases",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-can-a",
+      "front": "Why can a clotting test look normal in a cold bleeding patient?",
+      "back": "The laboratory warms the sample to 37 °C.",
+      "sourceBlockId": "b-tm-harm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-target-core-temperature",
+      "front": "Target core temperature?",
+      "back": "36 °C or more.",
+      "sourceBlockId": "b-tm-warm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-drug-for-postoperative",
+      "front": "Drug for postoperative shivering?",
+      "back": "Pethidine 12.5 to 25 mg IV.",
+      "sourceBlockId": "b-tm-warm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-commonest-gene-in",
+      "front": "Commonest gene in malignant hyperthermia?",
+      "back": "RYR1, the ryanodine receptor.",
+      "sourceBlockId": "b-tm-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-the-triggers",
+      "front": "The triggers?",
+      "back": "All volatile agents and suxamethonium.",
+      "sourceBlockId": "b-tm-trigger",
+      "kind": "manual"
+    },
+    {
+      "id": "c-earliest-reliable-sign",
+      "front": "Earliest reliable sign?",
+      "back": "Rising carbon dioxide despite more ventilation.",
+      "sourceBlockId": "b-tm-signs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-first-dose-of",
+      "front": "First dose of dantrolene?",
+      "back": "2.5 mg/kg, then 1 mg/kg every 5 minutes.",
+      "sourceBlockId": "b-tm-dant",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-is-a",
+      "front": "How is a 20 mg vial of dantrolene mixed?",
+      "back": "With 60 mL of sterile water.",
+      "sourceBlockId": "b-tm-dant",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-often-does",
+      "front": "How often does malignant hyperthermia come back after treatment?",
+      "back": "About 1 in 5, on average after 13 hours.",
+      "sourceBlockId": "b-tm-dant",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-heart-drug",
+      "front": "Which heart drug is forbidden with dantrolene?",
+      "back": "A calcium channel blocker.",
+      "sourceBlockId": "b-tm-support",
+      "kind": "manual"
+    },
+    {
+      "id": "c-test-that-can",
+      "front": "Test that can clear a relative?",
+      "back": "A negative muscle contracture test.",
+      "sourceBlockId": "b-tm-test",
+      "kind": "manual"
+    }
+  ]
+}

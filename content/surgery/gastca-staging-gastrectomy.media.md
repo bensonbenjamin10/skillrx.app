@@ -33,6 +33,7 @@ Independent review, 25 Dec 2026 (nothing the builder marked UNCHECKED remains ex
 - UNCHECKED: Roux limb of 50 to 60 cm; ICMR 2020 report not opened.
 
 Picture: downloaded from the S3 URL, sha256 and "CC BY" licence confirmed, looked at; alt text and caption match, no name, maker or hospital in the margins.
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 67, pp 1169-1179): confirmed Roux limb of at least 50 cm (was UNCHECKED), T and N categories, Lauren, Borrmann, margin over 5 cm, spleen-sparing D2, FLOT4 50 against 35 months, B12 replacement, no node dissection for GIST; corrected nothing; added Trousseau, polyps, 5-year survival of early cancer, blocked loop behind a stump leak, ultrasound-guided biopsy of GIST; book differs on stage groups (prints the older T4 groupings), the 5 cm junction rule, station 7 as second tier, imatinib length (3 to 6 months before, indefinite after), surgery for localised lymphoma.
 
 ## Pictures to import
 

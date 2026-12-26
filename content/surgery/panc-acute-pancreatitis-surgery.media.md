@@ -49,6 +49,8 @@ This section gives the current state of every item marked "open at that review" 
 - HbA1c: first check at 3 to 6 months then periodically confirmed (PMC13478238), yearly (PMC10415972). CORRECTED: the credit to IAP 2025 removed.
 - Confirmed: urgent ERCP only with cholangitis, within 24 hours (PMC13115593).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 72, pp 1260-1277): confirmed Ranson and Glasgow items, CRP 150 mg/L, Atlanta grades, 4-week wall, no routine anticoagulation for splenic vein thrombosis, cholecystectomy in the same admission; corrected nothing; added pancreas divisum, drug causes, octreotide and skin care in fistula, open necrosectomy steps; book differs on ERCP timing, prophylactic antibiotics, fluid rate, needle aspiration (kept the note's guidelines). SHARP trial: no reduction in attacks, from a search summary (https://www.healio.com/news/gastroenterology/20250611/ercp-makes-no-difference-in-acute-pancreatitis-risk-for-patients-with-pancreas-divisum), full paper not opened; reviewer confirmed the result and citation (JAMA 2026;335(8):682-92) in PMC13766577 and PMC13758977. Not in the book: Marshall cut-offs, CT severity points, stent removal time, meropenem dose, follow-up HbA1c.
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

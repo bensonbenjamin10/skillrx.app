@@ -4,6 +4,9 @@
   25 Dec 2026 to do the departments with the most seats next. The coordinator chose the book; Benson may change it.
 - **Done:** the contents file (33 parts, 63 sections, 770 chapters, from the publisher's page) and wave 1, 8 notes over 19 chapters.
   Each was built, then reviewed and source-checked by a different agent.
+- **Second set, 26 Dec 2026 IST:** 30 more notes (newborn, growth and nutrition, chest and heart, infections), written by ten agents and reviewed by ten others.
+  With the first 8 that is 38 notes over 157 of the 770 chapters. Unconfirmed facts for these 30 are in each note's `.media.md`, under Reviewer.
+  The other 91 notes wait for Benson's word.
 - **Plan:** 129 notes in 10 waves cover all 770 chapters. Plan, brief, dose sheet and tools are in the project's shared files,
   `content/chapter-maps/paediatrics-run/` (`PLAN.md`, `BRIEF.md`, `DOSES.md`, `build.py`).
 - **Before the notes can be loaded:** the Paediatrics specialty (R1-299, PR 291) must be merged and deployed. Then the book is
@@ -27,6 +30,22 @@
 
 Phenytoin limit 1,500 mg, KCl at most 0.5 mmol/kg an hour, hydrocortisone in shock, ceftriaxone limit 4 g a day, hepatitis B immunoglobulin
 0.5 mL, and live vaccines 4 weeks after high-dose steroid. Sources are in each `.media.md`.
+
+## Second set: unconfirmed doses and limits to read first
+
+- Amikacin for newborn sepsis, 15 mg/kg a day (an Australasian formulary gives 12 mg/kg at term; NCDC 2025 text would not open). CSF protein 150 and glucose
+  30 mg/dL lines. Dopamine and dobutamine 5 to 10 mcg/kg/min.
+- Limits taken from adult doses: paracetamol 1 g, amoxicillin 1 g, linezolid 600 mg, meropenem 1 g, furosemide 40 mg, enalapril 20 mg a day, digoxin 250 mcg a day,
+  aspirin 4 g a day.
+- Mannitol 0.5 g/kg. Magnesium over 30 minutes in tetanus. Plasma 10 to 15 mL/kg for a vitamin K bleed. Folinic acid tail in toxoplasmosis.
+- Whether NACO now supplies dolutegravir 10 mg for children under 20 kg: the note says to ask the ART centre.
+
+## Medicine and obstetrics notes our reviewers think need a look (not edited)
+
+- `tb-treatment-prevention`: says NTEP uses 3HR under 15 years; the 2022 guideline does not list it.
+- `hiv-diagnosis-monitoring`: last infant test is 3 months after breastfeeding ends (NACO 2024). `hiv-prevention`: mixed feeding on treatment is low risk.
+- Tetanus: WHO magnesium 75 mg/kg against 40 mg/kg in the medicine note.
+- Newborn glucose: intravenous dextrose below 20 mg/dL (ICMR) against below 25 in the obstetrics note.
 
 ## Where good sources differ
 

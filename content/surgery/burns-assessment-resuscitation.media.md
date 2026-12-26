@@ -40,6 +40,8 @@ Reviewer (25 Dec 2026), note read whole; both pictures downloaded, looked at, sh
 
 - Fact check 25 Dec 2026: confirmed fluid rate change of 20% (PMC3097558, PMC11571863); urine 75 to 100 mL an hour in myoglobinuria (Vanderbilt electrical injury protocol, vumc.org). Could not confirm the change by a third (protocols seen use 10 to 25%), or 15 to 20% TBSA as the exact excision limit (Vanderbilt 2026 allows no more than 20 to 30%, so the note is on the cautious side).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 46, pp 664-680): confirmed depth signs, area rules, half in 8 hours from the burn, escharotomy lines, late amputation in frostbite, high urine output in myoglobinuria (up to 2 mL/kg an hour); corrected nothing; added obesity and the rule of nines, structures at the ankle and fibula, adrenaline strength and core temperature at excision, wide mesh and Meek grafts, Bier's block and early excision for strong hydrofluoric acid, radiation burns, itch; book differs on Parkland 4 mL (note starts at 2, ABA 2023), IV fluid from 15% (note 20%), 10 mL/kg bolus for low urine with poor perfusion, cooling up to 1 hour (note 3), feeding within 6 hours (note 24), frostbite water 42 °C (note 37 to 39), carbon monoxide oxygen for 24 hours. Still open: 15 to 20% per sitting (the book gives no figure). Review 26 Dec 2026: rate change now 20% (Vanderbilt 10 to 20%, UTHealth 20%), gut feeding ideally within 6 to 12 hours (ESPEN advises within 12 hours; book 6) and never later than 24.
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

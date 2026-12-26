@@ -50,6 +50,8 @@ These lines replace the UNCHECKED lines above where they differ. A PMCID is the 
 
 - Fact check 25 Dec 2026: confirmed carbimazole 20 to 40 mg a day, within the label range of 20 to 60 mg (SmPC, medicines.org.uk 14324) and the Scottish formulary range of 15 to 40 mg; no preoperative iodine in toxic nodular disease (ATA 2016 guideline text).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 55, pp 855-863 and 871-872): confirmed over 95% of retrosternal goitres come out through the neck, iodine for 10 days, relapse in about half or more after drugs, radioiodine can worsen eye signs; corrected beta-blocker after surgery to about 7 days, observation widened to elderly patients; added lobectomy for one-sided disease, arm position on CT, sternotomy predictors, tamoxifen in Riedel thyroiditis; book differs on carbimazole start (30 to 40 mg) and length, last dose, propranolol dose, storm doses, iodine not limited to Graves disease (note kept). Not in the chapter: storm mortality, NIDDCP, lingual thyroid treatment, thyroglossal cyst operation.
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

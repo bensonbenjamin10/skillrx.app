@@ -39,6 +39,8 @@ UNCHECKED, standard teaching:
 
 - Fact check 25 Dec 2026: confirmed No codeine under 12, none after tonsil surgery under 18 (PMC8705209 (FDA warnings), PMC9492592 (EMA)); Less bupivacaine in infants under 6 months (principle only: clearance low in young infants, adult level at about 8 months, bupivacaine SmPC https://www.medicines.org.uk/emc/product/5763/smpc; South African EML 2023 caps at 2 mg/kg under 12 months. No source gives a set figure under 6 months, and the note gives none); Clear fluid until 1 hour (ESAIC) or 2 (ASA) (PMC10947285, PMC12016447); Battery burn within 15 minutes (PMC13539702 (ESPGHAN 2026), PMC12350048); Coin out of the gullet within 24 hours (PMC13510863, PMC9911172, PMC12264791).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 17, pp 254-262): confirmed clear fluid 1 hour, breast milk 4 hours, reduced maintenance after major surgery, Meckel's bleed, herniotomy steps and early removal of oesophageal batteries; corrected the torch test for hydrocele (infant bowel glows too); added supraumbilical hernia, ovary or testis in the sac (reviewer: biopsy, replace and repair, NBK542206), pelvic appendicitis and non-specific pain, rectal prolapse; book differs on bolus size, hydrocele age, sodium rescue and age of referral for undescended testis (note kept).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

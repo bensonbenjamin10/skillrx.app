@@ -49,6 +49,7 @@ Second correction, 25 Dec 2026 (reviewer of the obstetric cancer note).
 - Corrected: chemotherapy in pregnancy from 12 to 14 weeks and stopped by about 34, not 35; weekly paclitaxel may run to 35 or 36 weeks (SMFM 2026). FIGO 2025 says 34 to 35. Text, question `q-bc-preg` and summary changed.
 
 - Fact check 25 Dec 2026: confirmed doxorubicin cap (PMC13176006), radiotherapy fractions (PMC13875195) and the trastuzumab rule, now from a label (Herceptin Hylecta: hold at least 4 weeks; stop for good if low for over 8 weeks). Pregnancy limits: PMC13344446 (SMFM 2026).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 58, pp 933-935, 939-943): confirmed 40 Gy in 15 fractions, radiotherapy for node-positive disease after mastectomy, tamoxifen 5 or 10 years by risk, aromatase inhibitor only after the menopause, chemotherapy in pregnancy after the first trimester to 34 weeks, tamoxifen 20 mg for 5 years in men; corrected nothing; added response check after two cycles with RECIST limits, partial-breast radiotherapy, no field on a dissected axilla, staging scans in pregnancy, biopsy of a local recurrence, yearly MRI for gene carriers; book differs on Oncotype cut-off (under 18), size limit for drugs first in HER2 disease (5 mm), visit interval, abdominal shield in pregnancy, male share. Still open: giredestrant and early trastuzumab deruxtecan in NCCN or ESMO text; PM-JAY package details; full 2025 postmastectomy guideline.
 
 ## Pictures to import
 

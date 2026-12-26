@@ -17,8 +17,10 @@ import { type Reader, UpdatesWriterService } from './writer.service';
 const DAY_MS = 86_400_000;
 /** How far back a source is read; a document older than this is no longer an update. */
 const LOOK_BACK_DAYS = 21;
-/** A run cut off by a restart is taken over after this long. */
-const STALE_MS = 30 * 60_000;
+/** A run says it is still at work this often, whatever it waits for. */
+const BEAT_MS = 60_000;
+/** One not heard from for this long was cut off (a deploy, a crash): its day is taken over. */
+const STALE_MS = 5 * BEAT_MS;
 /** Drafts waiting for a doctor: past this many the engine writes no new ones until some are read. */
 const WAITING_MAX = 6;
 /** The India hour a day's run starts from, so drafts wait when the reviewing doctor starts the day. */
@@ -83,6 +85,9 @@ export class UpdatesEngineService {
 
   /** Never throws: a failed day is written down as one, and tomorrow's still runs. */
   private async work(runId: string, specialtyId: string, now: Date): Promise<void> {
+    // A beat that fails is not the end: the next may pass, and `hold` stops a run whose day is gone.
+    const beat = setInterval(() => void this.hold(runId, now).catch(() => undefined), BEAT_MS);
+    beat.unref();
     try {
       const done = await this.run(runId, specialtyId, now);
       await this.finds.endDay(runId, { state: 'done', ...done });
@@ -92,6 +97,8 @@ export class UpdatesEngineService {
       log.error('UPDATES_ENGINE_FAILED', e instanceof Stopped ? e.message : e instanceof Error ? e.name : 'unknown', { specialtyId });
       // Taken over: the day is the other run's now, and this writes nothing.
       await this.finds.endDay(runId, { state: 'failed', found: 0, written: 0, note: why }).catch(() => undefined);
+    } finally {
+      clearInterval(beat);
     }
   }
 
@@ -164,7 +171,6 @@ export class UpdatesEngineService {
     const unsure = (claims: ClaimCheck[]) => claims.filter((c) => c.state !== 'supported');
     const reader: Reader = {
       doubts: async (d) => {
-        // Writing may have taken a careful model minutes: said again here, so that no other run thinks this one was cut off.
         await this.hold(runId, now);
         return unsure((await this.checking.second(d, known)) ?? this.checking.first(d, known)).map((c) => `"${c.text}": ${c.why}`);
       },
@@ -180,6 +186,7 @@ export class UpdatesEngineService {
     await this.hold(runId, now);
     const second = await this.checking.second(document, known);
     const claims = second ?? this.checking.first(document, known);
+    await this.hold(runId, now);
     // A doctor may have acted while it was being written (discarded it, sent it back for something else, or saved one by
     // this name): theirs stands, decided under the row's lock.
     const over = again?.draft ? { hash: again.draft.hash, sentBackFor: again.draft.sentBackFor! } : null;

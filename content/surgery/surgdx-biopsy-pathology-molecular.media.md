@@ -29,6 +29,7 @@ Reviewer (different agent, 25 Dec 2026):
 - Corrected: Bouin is the traditional testis fixative, formalin is often adequate (PMC6940599); GATA3 also marks bladder; p63 loss supports, not proves, invasion; mitotic count added to NET grade.
 - Added: special stains, PCR, FISH and sequencing in a line, Bethesda classes in the wording table.
 - UNCHECKED: needle gauges; frozen section about 20 minutes; glutaraldehyde; ER from 1%; fluoropyrimidine in stage II colon cancer; Truenat and Xpert on tissue (NTEP).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 11, pp 177-197): confirmed deficient mismatch repair gains nothing from fluorouracil, testing of every new colorectal cancer, MLH1 methylation and BRAF in sporadic cancer, RAS and EGFR antibodies, stains for each tumour type, Ki-67 for neuroendocrine grade, frozen section limits; corrected none; added Perls stain, TTF-1 in thyroid, SDH-deficient GIST, HER2 in stomach cancer, checkpoint drug markers, infection warning, specimen storage time, crush and burn artefact, mimics of cancer; book differs on fixation time for large specimens (24 to 48 hours) and fresh tissue for electron microscopy. Still open: needle gauges, frozen section about 20 minutes, glutaraldehyde, ER from 1%, Truenat and Xpert on tissue (not in the chapter).
 
 ## Pictures to import
 

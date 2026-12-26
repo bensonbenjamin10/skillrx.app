@@ -29,6 +29,7 @@ Checked by the builder on 25 Dec 2026.
 8. Removed: mumps orchitis at "4 to 8 days".
 9. Added: testicular injury and haematocele (EAU urological trauma page).
 10. UNCHECKED: review scan at 6 weeks after orchitis; wording of the national filariasis programme on hydrocele surgery.
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 86, pp 1558-1574): confirmed 6 hour window, three non-absorbable fixation stitches, both sides fixed, CDC 2021 epididymitis regimens, varicocele grades and 90% on the left, hydrocele operations, orchidopexy at 6 to 18 months, AFP half-life 5 to 7 days, groin orchidectomy with cord control, stage I relapse about 15% and up to 50%, one cycle of BEP; corrected nothing; added salvage by 24 hours, fixing the other side in late cases, idiopathic scrotal oedema, epididymal cyst treatment, orchidectomy rates after rupture, yearly check of a retractile testis, markers normal in half, Leydig cell tumours; book differs on stage II seminoma (chemotherapy preferred), stage II non-seminoma (chemotherapy unless pure teratoma), embolisation first for a painful varicocele, no routine Doppler in torsion, hCG half-life 2 to 3 days. Not in the book: 6 week review scan, national filariasis programme wording.
 
 ## Pictures to import
 

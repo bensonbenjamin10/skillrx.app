@@ -11,6 +11,7 @@ import { logCode } from '../reader/ink/log';
 import { carry } from '../reader/rx/carry';
 import { forgetLoads } from '../states/lastLoad';
 import { SessionContext, type SessionStatus, type SessionValue } from './context';
+import './keptInTab';
 import { owedSignOut } from './owedSignOut';
 import { forgetSignedOutDoctor } from './signedOut';
 import { isWeb, sessionStore } from './store';

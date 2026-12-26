@@ -33,6 +33,8 @@ From memory, please check:
 
 - Fact check 25 Dec 2026: confirmed morphine 0.1 mg/kg titrated (RCEM 2024) in 2 to 3 mg steps every 5 minutes (trials listed by BestBETs 2399). RCEM advises lower doses in the elderly.
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 63, pp 1051-1057): confirmed visceral and parietal pain pattern, shoulder tip pain, start palpation away from the pain, cough test, percussion for rebound, tensing test for wall masses, repeat review by the same clinician; corrected nothing; added colic patterns, tender caecum, Cullen in ectopic, beta-blocker and steroid cautions, mass mobility; book differs on bowel sounds, which it still teaches. Not in the book chapter: morphine dose, OPTIMA, likelihood ratios, krait, dengue gallbladder.
+
 ## Pictures to import
 
 None.

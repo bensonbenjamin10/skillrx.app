@@ -1,0 +1,1767 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "nmet-idm-hypoglycaemia",
+    "title": "Low glucose in the newborn, and babies marked by the womb",
+    "chapter": 147,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Neonatal hypoglycaemia",
+      "Infant of diabetic mother",
+      "IDM",
+      "Hyperinsulinism",
+      "Glucose infusion rate",
+      "GIR",
+      "Jittery baby",
+      "Neonatal hypocalcaemia",
+      "NAS",
+      "Neonatal opioid withdrawal",
+      "FASD",
+      "Ketotic hypoglycaemia"
+    ],
+    "alsoCovers": [
+      113,
+      145,
+      146
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ICMR standard treatment workflow: neonatal hypoglycemia (2020)",
+      "IAP Standard Treatment Guidelines 2022: neonatal hypoglycemia",
+      "AAP: postnatal glucose homeostasis (2011)",
+      "Pediatric Endocrine Society: persistent hypoglycemia (2015)",
+      "MoHFW: gestational diabetes technical guidelines",
+      "AIIMS protocols in neonatology: hypocalcemia (2019)",
+      "AAP: neonatal opioid withdrawal syndrome (2020)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-nme-feedq",
+    "q-nme-girq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-nme-low",
+      "level": 1,
+      "text": "Below 45: find it, feed it, or drip it",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-nme-why",
+      "content": [
+        {
+          "text": "At birth the placental sugar stops. Glucose falls to its lowest at "
+        },
+        {
+          "text": "1 to 2 hours",
+          "bold": true
+        },
+        {
+          "text": ", then glycogen, fat and hormones lift it. A healthy term baby burns ketones and lactate through this dip and needs no test. Trouble comes when "
+        },
+        {
+          "text": "stores are small",
+          "bold": true
+        },
+        {
+          "text": " (preterm, growth restricted), "
+        },
+        {
+          "text": "use is high",
+          "bold": true
+        },
+        {
+          "text": " (sepsis, asphyxia, cold, polycythaemia) or "
+        },
+        {
+          "text": "insulin is high",
+          "bold": true
+        },
+        {
+          "text": " (diabetic mother). High insulin is the worst: it blocks ketones too, so the brain has no other fuel."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nme-who",
+      "caption": "Whom to test, and when (ICMR)",
+      "rowHeaders": true,
+      "columns": [
+        "Baby",
+        "Times"
+      ],
+      "rows": [
+        {
+          "id": "r-risk",
+          "cells": [
+            [
+              {
+                "text": "Preterm; under 2,500 g; small or large for age; diabetic mother; ill baby; after exchange transfusion",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Before feeds at "
+              },
+              {
+                "text": "2, 6, 12, 24, 48 and 72 hours",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-drip",
+          "cells": [
+            "On a drip or parenteral nutrition",
+            "Every 6 to 8 hours"
+          ]
+        },
+        {
+          "id": "r-signs",
+          "cells": [
+            "Any baby with signs",
+            "Now"
+          ]
+        },
+        {
+          "id": "r-well",
+          "cells": [
+            "Healthy term baby of normal size",
+            [
+              {
+                "text": "No routine test",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nme-signs",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Limp, sleepy, poor feeding"
+        },
+        {
+          "id": "i-b",
+          "text": "Jittery, tremor, fits"
+        },
+        {
+          "id": "i-c",
+          "text": "Blue spells, stops breathing, fast breathing"
+        },
+        {
+          "id": "i-d",
+          "text": "Weak or high-pitched cry"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nme-lab",
+      "content": [
+        {
+          "text": "Act on the glucometer, and confirm in the lab. Strips are least exact at low values, and a high haematocrit makes them read low. Use a "
+        },
+        {
+          "text": "fluoride",
+          "bold": true
+        },
+        {
+          "text": " tube and send it fast: red cells go on using glucose in a plain tube. "
+        },
+        {
+          "text": "Never wait for the lab result to treat.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-nme-algo",
+      "title": "Glucose below 45 mg/dL (ICMR workflow)",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Any sign, or glucose below 20 mg/dL?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-n3"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Feed now under your eyes: breast, or measured breast milk by paladai or tube (formula only if there is none). Test again after 1 hour. What is it?",
+          "branches": [
+            {
+              "label": "45 or more",
+              "outcome": "Go on feeding. Test every 6 hours for 24 hours"
+            },
+            {
+              "label": "Below 45, or signs appear",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "10% dextrose 2 mL/kg IV, then a drip at 6 mg/kg/min. Test every 30 minutes until two values are 45 or more. Did it rise?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Test every 6 hours. After 24 steady hours cut by 2 mg/kg/min every 6 hours while feeds go up. Stop at 4 mg/kg/min"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Raise by 2 mg/kg/min each time, up to 12. Still below 45?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Hold for 24 hours, then wean"
+            },
+            {
+              "label": "Yes",
+              "outcome": "Refractory: critical sample, drugs, and a higher centre"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nme-gir",
+      "caption": "Glucose infusion rate (GIR)",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Working"
+      ],
+      "rows": [
+        {
+          "id": "r-f",
+          "cells": [
+            [
+              {
+                "text": "Formula",
+                "bold": true
+              }
+            ],
+            "GIR (mg/kg/min) = % dextrose x mL per hour ÷ (6 x weight in kg)"
+          ]
+        },
+        {
+          "id": "r-ex",
+          "cells": [
+            "10% dextrose at 6 mg/kg/min",
+            [
+              {
+                "text": "3.6 mL/kg an hour",
+                "bold": true
+              },
+              {
+                "text": ", or about 86 mL/kg a day"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vein",
+          "cells": [
+            "Hand or foot vein",
+            [
+              {
+                "text": "No stronger than "
+              },
+              {
+                "text": "12.5%",
+                "bold": true
+              },
+              {
+                "text": ". A central line above that"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pump",
+          "cells": [
+            "How",
+            "Syringe or infusion pump. Never stop a drip suddenly"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nme-feedq",
+      "questionId": "q-nme-feedq"
+    },
+    {
+      "type": "trap",
+      "id": "b-nme-bolus",
+      "title": "Where people go wrong: bolus after bolus",
+      "content": [
+        {
+          "text": "One bolus of 2 mL/kg lifts the glucose for minutes and releases more insulin. A bolus with no drip after it, or 25% dextrose, gives a peak and then a deeper fall. "
+        },
+        {
+          "text": "Bolus once, start the drip in the same minute, then raise the rate.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nme-girq",
+      "questionId": "q-nme-girq"
+    },
+    {
+      "type": "table",
+      "id": "b-nme-differ",
+      "caption": "Why your seniors quote different numbers",
+      "rowHeaders": true,
+      "columns": [
+        "Source",
+        "Line for treatment",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-icmr",
+          "cells": [
+            [
+              {
+                "text": "ICMR 2020",
+                "bold": true
+              }
+            ],
+            "45 mg/dL at any age",
+            "IV if signs, or below 20"
+          ]
+        },
+        {
+          "id": "r-iap",
+          "cells": [
+            [
+              {
+                "text": "IAP 2022",
+                "bold": true
+              }
+            ],
+            "With signs: 40. No signs: 25 (first 4 hours), 35 (4 to 24 hours), 45 (24 to 48 hours), 60 (after 48 hours)",
+            "Keep above 50 on treatment. Drip for a diabetic mother's baby starts at 3 to 5 mg/kg/min"
+          ]
+        },
+        {
+          "id": "r-aap",
+          "cells": [
+            "AAP 2011",
+            "40 mg/dL in the first 4 hours, 45 mg/dL at 4 to 24 hours",
+            "IV if still below 25 (first 4 hours) or 35 (4 to 24 hours) after a feed, or signs with a value below 40"
+          ]
+        },
+        {
+          "id": "r-pes",
+          "cells": [
+            "Pediatric Endocrine Society",
+            [
+              {
+                "text": "After 48 hours: above "
+              },
+              {
+                "text": "60",
+                "bold": true
+              },
+              {
+                "text": "; known disorder above 70"
+              }
+            ],
+            "Low after day 2 is not transition"
+          ]
+        },
+        {
+          "id": "r-trial",
+          "cells": [
+            "HypoEXIT trial",
+            "36 did as well as 47 at 18 months of age",
+            "Only well babies of 35 weeks or more"
+          ]
+        },
+        {
+          "id": "r-gel",
+          "cells": [
+            "40% dextrose gel, 0.5 mL/kg rubbed in the cheek",
+            "Used with a feed in many countries",
+            "Not in the ICMR workflow"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nme-last",
+      "level": 1,
+      "text": "When it will not go away",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-nme-refr",
+      "content": [
+        {
+          "text": "Two patterns need a cause. "
+        },
+        {
+          "text": "GIR above 12 mg/kg/min for 24 hours, or a drip needed for more than 7 days",
+          "bold": true
+        },
+        {
+          "text": " (ICMR). IAP looks for a cause after 72 hours. A need above 8 to 10 already hints at "
+        },
+        {
+          "text": "too much insulin",
+          "bold": true
+        },
+        {
+          "text": ". Look first for sepsis, polycythaemia, cold and a leaking vein. Then take the critical sample "
+        },
+        {
+          "text": "while glucose is low (below 50 mg/dL)",
+          "bold": true
+        },
+        {
+          "text": ", before you correct it: 1 to 2 minutes, and it saves weeks."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nme-crit",
+      "caption": "The critical sample",
+      "rowHeaders": true,
+      "columns": [
+        "Finding while low",
+        "Means",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "id": "r-ins",
+          "cells": [
+            [
+              {
+                "text": "Ketones low (under 1.8 mmol/L), fatty acids low",
+                "bold": true
+              },
+              {
+                "text": ", insulin seen, glucose rises over 30 mg/dL after glucagon"
+              }
+            ],
+            [
+              {
+                "text": "Too much insulin",
+                "bold": true
+              }
+            ],
+            "Diabetic mother, asphyxia, small baby, Beckwith-Wiedemann, gene defects"
+          ]
+        },
+        {
+          "id": "r-fao",
+          "cells": [
+            [
+              {
+                "text": "Ketones low, "
+              },
+              {
+                "text": "fatty acids high",
+                "bold": true
+              }
+            ],
+            "Fat cannot be burned",
+            "MCAD and other fatty acid oxidation defects"
+          ]
+        },
+        {
+          "id": "r-ket",
+          "cells": [
+            [
+              {
+                "text": "Ketones high",
+                "bold": true
+              }
+            ],
+            "Not enough fuel or hormone",
+            "Ketotic hypoglycaemia, low cortisol or growth hormone, some glycogen storage disease"
+          ]
+        },
+        {
+          "id": "r-lac",
+          "cells": [
+            [
+              {
+                "text": "Lactate high",
+                "bold": true
+              }
+            ],
+            "Glucose cannot be made",
+            "Glycogen storage type I, fructose bisphosphatase defect"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nme-tubes",
+      "content": [
+        {
+          "text": "Send in one go: ",
+          "bold": true
+        },
+        {
+          "text": "lab glucose, insulin and C-peptide, ketones (beta-hydroxybutyrate), free fatty acids, lactate, ammonia, cortisol, growth hormone, acylcarnitines. Then the next urine for ketones, reducing sugar and organic acids. High ammonia with high insulin points to a gene defect made worse by protein."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nme-look",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Small penis, midline defect, long jaundice",
+              "bold": true
+            },
+            {
+              "text": ": pituitary failure. In a newborn it can look just like too much insulin. Send cortisol, growth hormone and thyroid tests."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Large tongue, umbilical hernia, ear creases: Beckwith-Wiedemann"
+        },
+        {
+          "id": "i-c",
+          "text": "Large liver: glycogen storage. With jaundice and cataract: galactosaemia"
+        },
+        {
+          "id": "i-d",
+          "text": "Dark skin folds, odd genitals, low sodium: adrenal hyperplasia"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nme-drugs",
+      "caption": "Drugs for refractory low glucose, with a specialist",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Watch"
+      ],
+      "rows": [
+        {
+          "id": "r-hyd",
+          "cells": [
+            "Hydrocortisone",
+            [
+              {
+                "text": "5 mg/kg/day IV",
+                "bold": true
+              },
+              {
+                "text": " in 2 doses"
+              }
+            ],
+            "Take cortisol first. Infection, high pressure"
+          ]
+        },
+        {
+          "id": "r-dia",
+          "cells": [
+            [
+              {
+                "text": "Diazoxide",
+                "bold": true
+              },
+              {
+                "text": ", for high insulin"
+              }
+            ],
+            [
+              {
+                "text": "Start at 5 mg/kg/day by mouth in 2 or 3 doses, up to 15",
+                "bold": true
+              },
+              {
+                "text": ". ICMR prints 10 to 25, but international guidance stops at 15; lower start in small babies"
+              }
+            ],
+            "Fluid retention, high lung pressure. Echo first, add a thiazide, cut fluids"
+          ]
+        },
+        {
+          "id": "r-glu",
+          "cells": [
+            "Glucagon",
+            "300 microgram/kg SC or IM (at most 1 mg)",
+            "Works only if there is glycogen"
+          ]
+        },
+        {
+          "id": "r-oct",
+          "cells": [
+            "Octreotide",
+            "2 to 10 microgram/kg/day SC, divided",
+            "Gut necrosis, falling effect"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nme-hiq",
+      "questionId": "q-nme-hiq"
+    },
+    {
+      "type": "text",
+      "id": "b-nme-child",
+      "content": [
+        {
+          "text": "The older child.",
+          "bold": true
+        },
+        {
+          "text": " A thin child of "
+        },
+        {
+          "text": "18 months to 5 years",
+          "bold": true
+        },
+        {
+          "text": " who is drowsy or fits in the morning, after a missed supper or an illness, usually has "
+        },
+        {
+          "text": "ketotic hypoglycaemia",
+          "bold": true
+        },
+        {
+          "text": ": low glucose with high ketones. Send the critical sample, then give "
+        },
+        {
+          "text": "10% dextrose 2 mL/kg",
+          "bold": true
+        },
+        {
+          "text": ". He outgrows it by 8 to 9 years: bedtime snack, sugary drinks when ill, no long fasts. In India ask also about "
+        },
+        {
+          "text": "severe malnutrition (5 mL/kg there), malaria and quinine, a sulfonylurea tablet, alcohol, and unripe litchi on an empty stomach",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nme-idm",
+      "level": 1,
+      "text": "The baby of a diabetic mother",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-nme-ped",
+      "content": [
+        {
+          "text": "The mother's glucose crosses the placenta and her insulin does not. The baby makes his own insulin, which acts as a growth hormone: fat, a big liver, a thick heart, more red cells and slow surfactant. At birth the sugar stops and the insulin stays. High glucose in the "
+        },
+        {
+          "text": "first 8 weeks",
+          "bold": true
+        },
+        {
+          "text": " harms organs, so malformations follow "
+        },
+        {
+          "text": "diabetes from before pregnancy",
+          "bold": true
+        },
+        {
+          "text": ", not late gestational diabetes."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nme-prob",
+      "caption": "What to look for",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "When",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-glu",
+          "cells": [
+            [
+              {
+                "text": "Low glucose",
+                "bold": true
+              }
+            ],
+            "First 1 to 3 hours, up to 48 hours or more",
+            "Feed within the first hour. Test at 2, 6, 12, 24, 48 and 72 hours (GoI diabetes guideline: from 1 hour, then every 4 hours until 4 normal values)"
+          ]
+        },
+        {
+          "id": "r-ca",
+          "cells": [
+            [
+              {
+                "text": "Low calcium",
+                "bold": true
+              },
+              {
+                "text": ", low magnesium"
+              }
+            ],
+            "Days 1 to 3",
+            "Test if jittery with normal glucose"
+          ]
+        },
+        {
+          "id": "r-rds",
+          "cells": [
+            "Breathing trouble",
+            "Birth",
+            "Surfactant is late: even at 37 weeks think of it. Also wet lung"
+          ]
+        },
+        {
+          "id": "r-heart",
+          "cells": [
+            [
+              {
+                "text": "Thick septum",
+                "bold": true
+              },
+              {
+                "text": ": in up to 4 in 10 by echo, mostly silent"
+              }
+            ],
+            "Birth, gone in months",
+            [
+              {
+                "text": "Murmur or failure: echo. "
+              },
+              {
+                "text": "Avoid digoxin and adrenaline-like drugs",
+                "bold": true
+              },
+              {
+                "text": "; fluid and propranolol help"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-poly",
+          "cells": [
+            "Polycythaemia, jaundice",
+            "Hours to day 5",
+            "Venous haematocrit at 2 hours"
+          ]
+        },
+        {
+          "id": "r-inj",
+          "cells": [
+            "Injury: shoulder stuck",
+            "Birth",
+            "Clavicle, Erb palsy, asphyxia"
+          ]
+        },
+        {
+          "id": "r-rvt",
+          "cells": [
+            "Renal vein clot",
+            "Days",
+            "Flank lump, blood in urine, low platelets"
+          ]
+        },
+        {
+          "id": "r-gut",
+          "cells": [
+            "Small left colon",
+            "Days 1 to 3",
+            "No meconium; contrast enema shows and often clears it"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nme-malf",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Heart",
+              "bold": true
+            },
+            {
+              "text": ": septal defects, transposition, coarctation"
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Spine and brain: spina bifida, anencephaly"
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Caudal regression",
+              "bold": true
+            },
+            {
+              "text": ": small sacrum and thin legs. Rare, and very suggestive of diabetes"
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "Kidney and ureter defects"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nme-cal",
+      "caption": "Low calcium (AIIMS protocol)",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-def",
+          "cells": [
+            "Definition",
+            [
+              {
+                "text": "Term: total below "
+              },
+              {
+                "text": "8 mg/dL",
+                "bold": true
+              },
+              {
+                "text": ", ionised below 4.8 (1.2 mmol/L). Preterm: below "
+              },
+              {
+                "text": "7",
+                "bold": true
+              },
+              {
+                "text": ", ionised below 4 (1 mmol/L)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sign",
+          "cells": [
+            "Signs",
+            "Jitters, jerks, fits, stopped breathing, long QT"
+          ]
+        },
+        {
+          "id": "r-tx",
+          "cells": [
+            "Treat with signs",
+            [
+              {
+                "text": "10% calcium gluconate 2 mL/kg, mixed 1:1 with 5% dextrose, over 10 to 20 minutes with ECG.",
+                "bold": true
+              },
+              {
+                "text": " Stop if the pulse slows"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-then",
+          "cells": [
+            "Then",
+            "8 mL/kg a day of 10% calcium gluconate by drip for 48 hours, half that for 24 hours, then stop. Watch the vein: a leak burns the skin"
+          ]
+        },
+        {
+          "id": "r-mg",
+          "cells": [
+            "No response",
+            [
+              {
+                "text": "Check magnesium. "
+              },
+              {
+                "text": "50% magnesium sulphate 0.2 mL/kg deep IM",
+                "bold": true
+              },
+              {
+                "text": ", 2 doses 12 hours apart"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nme-jit",
+      "content": [
+        {
+          "text": "Jitter or fit? "
+        },
+        {
+          "text": "A jitter stops when you hold the limb, starts with touch, and the eyes are normal.",
+          "bold": true
+        },
+        {
+          "text": " A fit goes on under your hand, may turn the eyes, and changes the pulse or breathing. Test glucose and calcium in both."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nme-caq",
+      "questionId": "q-nme-caq"
+    },
+    {
+      "type": "case",
+      "id": "b-nme-case",
+      "title": "The big baby on the postnatal ward",
+      "presentation": "A baby of 4.4 kg, born to a mother on insulin, is with her at 3 hours. He has not fed. He is limp with a glucose of 28 mg/dL.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "Milk or vein?",
+          "reveal": "Vein. He has a sign. 10% dextrose 2 mL/kg is 8.8 mL, then a drip at 6 mg/kg/min: about 16 mL an hour."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "Glucose is 38 after 30 minutes. Now?",
+          "reveal": "Raise to 8 mg/kg/min. No second bolus as a routine."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What else do you check today?",
+          "reveal": "Venous haematocrit, breathing, clavicles and arms, heart murmur, calcium on day 2."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "What do you tell the mother?",
+          "reveal": "Breastfeed early and often: it may lower his later risk of obesity. She needs her own glucose test at 6 weeks."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-nme-india",
+      "content": [
+        {
+          "text": "The ICMR workflow (2020) uses one figure, "
+        },
+        {
+          "text": "45 mg/dL",
+          "bold": true
+        },
+        {
+          "text": ", from the health centre to the medical college. Feed within the first hour, keep the baby skin to skin, and do not give honey, glucose water or 25% dextrose as feeds. The national gestational diabetes programme tests every pregnant woman with 75 g of glucose, so ask for her result on the mother and child card before you say a newborn is \"not at risk\"."
+        }
+      ],
+      "sources": [
+        "ICMR standard treatment workflow: neonatal hypoglycemia (2020)",
+        "MoHFW: gestational diabetes technical guidelines"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-nme-drug",
+      "level": 1,
+      "text": "Withdrawal, and alcohol before birth",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-nme-nas",
+      "content": [
+        {
+          "text": "Neonatal withdrawal",
+          "bold": true
+        },
+        {
+          "text": " comes in a baby whose mother took opioids for long: heroin, tramadol, codeine, methadone or buprenorphine. Signs start in "
+        },
+        {
+          "text": "24 to 72 hours",
+          "bold": true
+        },
+        {
+          "text": ", later with long-acting drugs: high cry, poor sleep, stiff limbs, tremor, sneezing, loose stools, poor weight gain, sometimes fits. Rule out low glucose, low calcium and sepsis first."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-nme-nastx",
+      "caption": "What to do",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-watch",
+          "cells": [
+            "Observe",
+            [
+              {
+                "text": "At least "
+              },
+              {
+                "text": "3 days",
+                "bold": true
+              },
+              {
+                "text": " after short-acting opioids, "
+              },
+              {
+                "text": "5 to 7 days",
+                "bold": true
+              },
+              {
+                "text": " after long-acting ones"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-care",
+          "cells": [
+            [
+              {
+                "text": "First treatment",
+                "bold": true
+              }
+            ],
+            "Mother and baby together, dim room, swaddling, skin to skin, small frequent feeds. Breastfeed if she is steady on treatment and uses no street drugs"
+          ]
+        },
+        {
+          "id": "r-score",
+          "cells": [
+            "Is he coping?",
+            [
+              {
+                "text": "Eat, Sleep, Console",
+                "bold": true
+              },
+              {
+                "text": ": takes a feed, sleeps an hour, calms within 10 minutes. Or the Finnegan score"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-drug",
+          "cells": [
+            "He is not coping",
+            [
+              {
+                "text": "Oral morphine "
+              },
+              {
+                "text": "0.05 mg/kg every 3 to 4 hours",
+                "bold": true
+              },
+              {
+                "text": ", in a newborn ICU with a monitor, then cut slowly"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-add",
+          "cells": [
+            "Fits, or sedatives taken too",
+            "Phenobarbitone 20 mg/kg"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-nme-nalox",
+      "title": "Where people go wrong: naloxone for a sleepy baby",
+      "content": [
+        {
+          "text": "If the mother is "
+        },
+        {
+          "text": "dependent on opioids",
+          "bold": true
+        },
+        {
+          "text": ", naloxone at birth can bring on sudden withdrawal and fits. "
+        },
+        {
+          "text": "Give breaths with a bag and mask.",
+          "bold": true
+        },
+        {
+          "text": " The baby needs air, not the antidote."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nme-nasq",
+      "questionId": "q-nme-nasq"
+    },
+    {
+      "type": "table",
+      "id": "b-nme-fasd",
+      "caption": "Fetal alcohol spectrum disorder",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "What you find"
+      ],
+      "rows": [
+        {
+          "id": "r-face",
+          "cells": [
+            [
+              {
+                "text": "Face",
+                "bold": true
+              },
+              {
+                "text": " (two or three of these)"
+              }
+            ],
+            [
+              {
+                "text": "Short eye openings, smooth groove under the nose, thin upper lip",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-grow",
+          "cells": [
+            "Growth",
+            "Height or weight at or below the 10th centile, before or after birth"
+          ]
+        },
+        {
+          "id": "r-brain",
+          "cells": [
+            "Brain",
+            "Small head, structural change, fits"
+          ]
+        },
+        {
+          "id": "r-mind",
+          "cells": [
+            "Behaviour",
+            "Poor attention, memory, planning and judgement; learning below what speech suggests"
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            "Also",
+            "Heart septal defects, joint, kidney, ear and eye defects"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-nme-fasdx",
+      "content": [
+        {
+          "text": "With the full face, poor growth and a brain sign, you can diagnose "
+        },
+        {
+          "text": "fetal alcohol syndrome even if no one confirms the drinking",
+          "bold": true
+        },
+        {
+          "text": ". Most affected children have "
+        },
+        {
+          "text": "no facial signs",
+          "bold": true
+        },
+        {
+          "text": ", so ask about alcohol kindly in every child with unexplained attention or learning trouble. There is no safe amount in pregnancy and no cure. Early diagnosis, a steady home, school support and treatment of attention problems do help."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-nme-ssri",
+      "content": [
+        {
+          "text": "A baby may also be jittery for the first "
+        },
+        {
+          "text": "2 to 5 days",
+          "bold": true
+        },
+        {
+          "text": " when the mother took an antidepressant (SSRI) late in pregnancy. Test glucose and calcium, keep him with her, and let her go on with both the medicine and breastfeeding. It passes without drugs."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-nme-fasq",
+      "questionId": "q-nme-fasq"
+    },
+    {
+      "type": "summary",
+      "id": "b-nme-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Test at-risk babies at 2, 6, 12, 24, 48 and 72 hours. Line: 45 mg/dL."
+        },
+        {
+          "id": "p-b",
+          "text": "No signs and 20 or more: one watched feed, test in 1 hour. Signs or under 20: 2 mL/kg of 10% dextrose and 6 mg/kg/min."
+        },
+        {
+          "id": "p-c",
+          "text": "10% dextrose at 3.6 mL/kg an hour gives 6 mg/kg/min."
+        },
+        {
+          "id": "p-d",
+          "text": "GIR over 12, or 7 days: critical sample while low. No ketones and a glucagon rise mean insulin."
+        },
+        {
+          "id": "p-e",
+          "text": "Diabetic mother: glucose, calcium, magnesium, haematocrit, breathing, heart, arms."
+        },
+        {
+          "id": "p-f",
+          "text": "Withdrawal: keep mother and baby together. No naloxone."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-nme-feedq",
+      "stem": "A baby of 2.1 kg at 38 weeks has a glucose of 36 mg/dL at 2 hours. He is alert and sucks well. What do you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "10% dextrose 2 mL/kg IV"
+        },
+        {
+          "key": "B",
+          "text": "Feed him now under supervision, and test again after 1 hour"
+        },
+        {
+          "key": "C",
+          "text": "25% dextrose by mouth"
+        },
+        {
+          "key": "D",
+          "text": "Nothing, as low glucose is normal at 2 hours"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The value is under 45",
+          "C": "Sugar water acts fast",
+          "D": "The dip at 1 to 2 hours is real"
+        },
+        "whyRight": "Glucose of 20 to 44 in a baby with no signs earns one watched feed. If it is still under 45 an hour later, start the drip.",
+        "memoryCues": [
+          "No signs, over 20: milk first. Signs or under 20: vein first."
+        ],
+        "allOptions": {
+          "A": "He has no signs and is above 20. Milk comes first",
+          "B": "Milk raises glucose and brings fat and protein too",
+          "C": "It gives a short peak, sets off insulin and replaces breast milk",
+          "D": "He is small for age, with little glycogen"
+        },
+        "references": [
+          {
+            "source": "ICMR standard treatment workflow: neonatal hypoglycemia (2020)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hypoglycaemia"
+      ],
+      "teaches": [
+        "b-nme-algo",
+        "b-nme-who"
+      ]
+    },
+    {
+      "id": "q-nme-girq",
+      "stem": "A 3 kg baby fits with a glucose of 18 mg/dL. You give the bolus. At what speed should 10% dextrose run to give 6 mg/kg/min?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3.6 mL an hour"
+        },
+        {
+          "key": "B",
+          "text": "7.5 mL an hour"
+        },
+        {
+          "key": "C",
+          "text": "18 mL an hour"
+        },
+        {
+          "key": "D",
+          "text": "10.8 mL an hour"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the figure for 6 mg/kg/min",
+          "B": "It equals 60 mL/kg a day, the usual day 1 fluid",
+          "C": "6 times 3 is 18"
+        },
+        "whyRight": "6 mg x 3 kg x 60 minutes is 1,080 mg an hour. 10% dextrose has 100 mg in each mL, so 10.8 mL an hour. The bolus was 6 mL.",
+        "memoryCues": [
+          "3.6 mL per kg per hour gives 6."
+        ],
+        "allOptions": {
+          "A": "That is per kg. She weighs 3 kg",
+          "B": "It gives only about 4 mg/kg/min",
+          "C": "That gives 10 mg/kg/min",
+          "D": "10 x 10.8 ÷ (6 x 3) = 6 mg/kg/min"
+        },
+        "references": [
+          {
+            "source": "ICMR standard treatment workflow: neonatal hypoglycemia (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "glucose infusion rate"
+      ],
+      "teaches": [
+        "b-nme-gir"
+      ]
+    },
+    {
+      "id": "q-nme-hiq",
+      "stem": "A term baby of 4.3 kg, whose mother has no diabetes, looks normal apart from his size. He needs 14 mg/kg/min on day 4. At a glucose of 38 mg/dL, ketones are 0.2 mmol/L and fatty acids are low. Glucagon lifts glucose by 45 mg/dL. What is the cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Congenital hyperinsulinism"
+        },
+        {
+          "key": "B",
+          "text": "Fatty acid oxidation defect"
+        },
+        {
+          "key": "C",
+          "text": "Growth hormone deficiency"
+        },
+        {
+          "key": "D",
+          "text": "Glycogen storage disease type I"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Ketones are low in it",
+          "C": "It does cause low glucose in newborns",
+          "D": "It causes low glucose with a big baby liver"
+        },
+        "whyRight": "Insulin stops fat breakdown and locks glycogen in the liver. A measured insulin may look normal, so rely on the pattern. Try diazoxide, and refer for genes and imaging if he fails.",
+        "memoryCues": [
+          "No ketones, no fat, glucagon works: insulin."
+        ],
+        "allOptions": {
+          "A": "No ketones, no fatty acids and a full glycogen store all show insulin at work",
+          "B": "Fatty acids would be high, as fat is released but not burned",
+          "C": "It can look like this in a newborn, so check growth hormone and cortisol. But he is large, and has no small penis or midline defect",
+          "D": "Glucagon would not raise glucose, and lactate would be high"
+        },
+        "references": [
+          {
+            "source": "Pediatric Endocrine Society: persistent hypoglycemia (2015)"
+          },
+          {
+            "source": "Clinical practice guidelines for congenital hyperinsulinism, Japan (2017)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "hyperinsulinism"
+      ],
+      "teaches": [
+        "b-nme-crit",
+        "b-nme-refr"
+      ]
+    },
+    {
+      "id": "q-nme-caq",
+      "stem": "A baby of a mother with type 1 diabetes is jittery at 30 hours. Glucose is 72 mg/dL, total calcium 6.1 mg/dL. Calcium gluconate helps for an hour, then he is jittery again with calcium at 6.3. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "More dextrose"
+        },
+        {
+          "key": "B",
+          "text": "Phenobarbitone 20 mg/kg"
+        },
+        {
+          "key": "C",
+          "text": "Measure magnesium and give 50% magnesium sulphate 0.2 mL/kg IM"
+        },
+        {
+          "key": "D",
+          "text": "Vitamin D 60,000 IU"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Jitters in this baby mean low sugar to most",
+          "B": "He may be fitting",
+          "D": "It raises calcium"
+        },
+        "whyRight": "Mothers with diabetes lose magnesium in urine and the baby is born short of it. Without magnesium, calcium will not correct.",
+        "memoryCues": [
+          "Calcium will not stay up? Think magnesium."
+        ],
+        "allOptions": {
+          "A": "His glucose is normal",
+          "B": "It hides the sign and leaves the cause",
+          "C": "Low magnesium stops parathyroid hormone from working, so calcium will not hold",
+          "D": "It takes days, and this dose is not for newborns"
+        },
+        "references": [
+          {
+            "source": "AIIMS protocols in neonatology: hypocalcemia (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hypocalcaemia"
+      ],
+      "teaches": [
+        "b-nme-cal",
+        "b-nme-prob"
+      ]
+    },
+    {
+      "id": "q-nme-nasq",
+      "stem": "At 40 hours a baby whose mother takes buprenorphine is tremulous and sneezing. She feeds well, sleeps an hour at a time and settles when held. Glucose and calcium are normal. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral morphine"
+        },
+        {
+          "key": "B",
+          "text": "Keep her with the mother, swaddled and breastfed in a quiet room, and watch for 5 to 7 days"
+        },
+        {
+          "key": "C",
+          "text": "Stop breastfeeding"
+        },
+        {
+          "key": "D",
+          "text": "Move her to the nursery for close watch"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She has clear withdrawal",
+          "C": "The drug passes into milk",
+          "D": "Monitoring seems safer"
+        },
+        "whyRight": "Function decides, not the number of signs. Buprenorphine acts for long, so signs may peak late. Go home only when feeding and weight are steady.",
+        "memoryCues": [
+          "Eats, sleeps, consoles: no drugs."
+        ],
+        "allOptions": {
+          "A": "She eats, sleeps and can be consoled. Drugs would lengthen the stay",
+          "B": "Simple care is the first treatment",
+          "C": "Very little passes. Milk makes withdrawal milder",
+          "D": "Parting them makes withdrawal worse"
+        },
+        "references": [
+          {
+            "source": "AAP: neonatal opioid withdrawal syndrome (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "withdrawal"
+      ],
+      "teaches": [
+        "b-nme-nastx",
+        "b-nme-nas"
+      ]
+    },
+    {
+      "id": "q-nme-fasq",
+      "stem": "A boy of 6 cannot sit still or follow two-step orders. His height and head size are below the 10th centile. He has short eye openings, a smooth groove under the nose and a thin upper lip. The grandmother says she knows nothing of the mother's drinking. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No diagnosis can be made without proof of alcohol"
+        },
+        {
+          "key": "B",
+          "text": "It is Down syndrome, so send a karyotype"
+        },
+        {
+          "key": "C",
+          "text": "He has fetal alcohol syndrome. Plan school support, hearing and eye tests, and care of attention"
+        },
+        {
+          "key": "D",
+          "text": "It is attention deficit disorder alone"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Exposure is needed in most forms",
+          "B": "Both have small eyes and slow learning",
+          "D": "He is restless"
+        },
+        "whyRight": "The face forms in early pregnancy, so it records the exposure. Name it without blame: the aim is help for the child and safer later pregnancies.",
+        "memoryCues": [
+          "Short eyes, smooth groove, thin lip."
+        ],
+        "allOptions": {
+          "A": "With the full face, poor growth and brain signs it is not needed",
+          "B": "Down syndrome has upslanting eyes and a flat nose bridge, and is usually clear at birth",
+          "C": "The three facial signs with growth and brain signs are enough",
+          "D": "It does not explain the face, growth or head size"
+        },
+        "references": [
+          {
+            "source": "Hoyme and colleagues: updated clinical guidelines for fetal alcohol spectrum disorders (2016)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "fetal alcohol syndrome"
+      ],
+      "teaches": [
+        "b-nme-fasd",
+        "b-nme-fasdx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-nme-1",
+      "front": "ICMR times for glucose tests in an at-risk baby?",
+      "back": "2, 6, 12, 24, 48 and 72 hours, before feeds.",
+      "sourceBlockId": "b-nme-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nme-2",
+      "front": "First treatment of a low glucose with signs?",
+      "back": "10% dextrose 2 mL/kg IV, then 6 mg/kg/min.",
+      "sourceBlockId": "b-nme-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nme-3",
+      "front": "GIR formula?",
+      "back": "% dextrose x mL per hour ÷ (6 x weight).",
+      "sourceBlockId": "b-nme-gir",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nme-4",
+      "front": "Strongest dextrose for a peripheral vein?",
+      "back": "12.5%.",
+      "sourceBlockId": "b-nme-gir",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nme-5",
+      "front": "ICMR definition of refractory low glucose?",
+      "back": "GIR over 12 mg/kg/min for 24 hours, or needed for more than 7 days.",
+      "sourceBlockId": "b-nme-refr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nme-6",
+      "front": "Low ketones with high fatty acids?",
+      "back": "Fatty acid oxidation defect.",
+      "sourceBlockId": "b-nme-crit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nme-7",
+      "front": "Low glucose, small penis and long jaundice?",
+      "back": "Pituitary failure.",
+      "sourceBlockId": "b-nme-look",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nme-8",
+      "front": "Thin toddler who fits before breakfast, ketones high?",
+      "back": "Ketotic hypoglycaemia.",
+      "sourceBlockId": "b-nme-child",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nme-9",
+      "front": "Rare malformation most typical of maternal diabetes?",
+      "back": "Caudal regression.",
+      "sourceBlockId": "b-nme-malf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nme-10",
+      "front": "Drugs to avoid with a thick septum that blocks outflow?",
+      "back": "Digoxin and other inotropes.",
+      "sourceBlockId": "b-nme-prob",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nme-11",
+      "front": "Calcium for a newborn with signs?",
+      "back": "10% calcium gluconate 2 mL/kg, diluted 1:1, over 10 to 20 minutes with ECG.",
+      "sourceBlockId": "b-nme-cal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nme-12",
+      "front": "Why no naloxone if the mother is opioid dependent?",
+      "back": "It can cause sudden withdrawal and fits.",
+      "sourceBlockId": "b-nme-nalox",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nme-13",
+      "front": "Eat, Sleep, Console means?",
+      "back": "Takes a feed, sleeps an hour, calms within 10 minutes.",
+      "sourceBlockId": "b-nme-nastx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nme-14",
+      "front": "Three facial signs of fetal alcohol syndrome?",
+      "back": "Short eye openings, smooth groove under the nose, thin upper lip.",
+      "sourceBlockId": "b-nme-fasd",
+      "kind": "manual"
+    }
+  ]
+}

@@ -30,6 +30,8 @@
 - UNCHECKED: the exact share of tumours by gland.
 - Pictures: both downloaded, sha256 and CC BY 4.0 match; no names or maker marks. The paper does not name the lower cord in the nerve photo.
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 54, pp 831-849): confirmed ranula treatment, focus score, 5% lymphoma, AJCC 8 T stage, elective neck, facial nerve landmarks, submandibular steps, Frey syndrome; corrected submandibular cancer (levels I to III for high grade only; low grade up to 4 cm needs the gland and the nodes round the facial vessels); added 5 mm margin, graft priority, cheek wound nerve and duct repair, retromandibular vein, mucocele, source of bleeding after submandibular excision; book differs on Milan risks (first edition), stone share (85%) and stone size cut-offs, Warthin tumour (excise), antibiotics in recurrent childhood parotitis (note kept). Share of tumours by gland: book gives only over 80% in major glands and over 50% of minor gland tumours malignant. Review 26 Dec 2026: levels I to III also for T3 to T4 submandibular cancer (book p 842).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

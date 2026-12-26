@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { StoredFind } from '../domain/model';
 import { UpdatesEngineService } from './engine.service';
 
@@ -51,5 +51,27 @@ describe('the engine’s day', () => {
     expect((await day(['f1', 'f2'])).written).toEqual(['f3', 'f4']);
     // Nobody passed the others over, so they are offered again tomorrow.
     expect(await day(['f1'], 1)).toMatchObject({ written: ['f2'], skipped: [], end: { state: 'done', written: 1, note: expect.stringContaining('did not answer when asked for others') } });
+  });
+  it('says it is still at work every minute while it waits, and not after', async () => {
+    vi.useFakeTimers();
+    try {
+      const renewed = vi.fn(async () => true);
+      let answer = (_: { items: never[]; silent: never[] }) => {};
+      const engine = new UpdatesEngineService(
+        { claimDay: async () => 'run', renewDay: renewed, keep: async () => 0, undecided: async () => [], endDay: async () => undefined } as never,
+        { list: async () => [] } as never, { latest: () => new Promise((r) => (answer = r)) } as never, {} as never, { available: true } as never, {} as never,
+        { specialty: () => ({}) } as never, { liveMaps: async () => [] } as never, { UPDATES_ENGINE_ENABLED: true } as never,
+      );
+      await engine.start('paediatrics');
+      await vi.advanceTimersByTimeAsync(3 * 60_000);
+      expect(renewed).toHaveBeenCalledTimes(3);
+      answer({ items: [], silent: [] });
+      await engine.idle();
+      const calls = renewed.mock.calls.length;
+      await vi.advanceTimersByTimeAsync(5 * 60_000);
+      expect(renewed).toHaveBeenCalledTimes(calls);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

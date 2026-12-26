@@ -41,6 +41,8 @@ UNCHECKED: half strength at 6 weeks; suture removal days; dermatome setting; don
 
 - Fact check 25 Dec 2026: confirmed no compression below an index of 0.6 (PMC7383414); systolic above 100 mmHg after a free flap (PMC8370926, PMC10743382). Corrected suture removal for limbs, was 14 days: arm 7 to 10, leg 10 to 14 (AAFP 2017, aafp.org/afp/2017/0515/p628.html); over joints 14 (Queen's University basic suturing module); face, scalp and trunk confirmed.
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 47, pp 681-701, and ch 3, pp 24-37): confirmed 80% final strength, face stitches 5 days and leg 10 to 14, donor site healing in 2 weeks, Mathes types for soleus, trapezius, sartorius and tibialis anterior, negative pressure contraindications, turning every 2 to 4 hours, Sushruta; corrected nothing; added dressings by exudate, Morel-Lavallée lesion, why sores are not closed directly or grafted, other grafts, Cormack and Lamberty types, flap return to theatre and salvage, leech blood loss; book differs on stopping smoking (6 weeks, note 4), graft thickness (0.30 to 0.38 mm, note 0.2 to 0.3), leech course (up to 2 weeks, note about 5 days), tetanus immunoglobulin (UK rule). Still open: half strength at 6 weeks, the 0.6 index limit's ESVS source, the 1794 report.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

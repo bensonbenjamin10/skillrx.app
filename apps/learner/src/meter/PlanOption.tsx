@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { planDetail, type PlanFigures } from '../checkout/storeWords';
 
 /**
- * One plan (boards "Limit", "Plans, web", "Store purchase"): a row on phones, a card side by side on tablet and web. The
+ * One plan (boards "Limit", "Plans, web", "Store purchase"): a row on phones, a card side by side on tablet and web, a row again under her dates (R1-301). The
  * chosen one has the teal outline; the recommended one carries "Best value". Name and badge are the server's; the
  * figures are the store's in the apps and the server's on the web (R1-160, rule 1). `figures` null: the price is still
  * coming from the store, drawn as bones while the plan itself is already there (rule 2).

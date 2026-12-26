@@ -6,12 +6,12 @@ import { runWithTrace } from '../../../platform/trace';
 import { UpdatesEngineService } from './engine.service';
 import { UpdatesReviewService } from './review.service';
 
-const TICK_MS = 10 * 60_000;
+const TICK_MS = 5 * 60_000;
 /** The first tick waits a little after boot, so a deploy's health check comes first. */
 const FIRST_TICK_MS = 60_000;
 
 /**
- * The content engine's clock (ADR-0038 §3): every ten minutes, is a specialty's day still to be done? The day's row
+ * The content engine's clock (ADR-0038 §3): every five minutes, is a specialty's day still to be done? The day's row
  * lets one replica do it. The engine is off unless UPDATES_ENGINE_ENABLED. Before the first of its days, the updates
  * that came with this build are put before a doctor, so the engine never writes up again what a person already did.
  */
@@ -54,7 +54,7 @@ export class UpdatesEngineScheduler implements OnApplicationBootstrap, OnApplica
     if (this.env.UPDATES_ENGINE_ENABLED) await this.engine.tick();
   }
 
-  /** A run takes minutes: a deploy does not wait for it. Its day is taken over by the next process (STALE_MS). */
+  /** A run takes minutes: a deploy does not wait for it. It falls silent, and the next process takes its day over (STALE_MS). */
   onApplicationShutdown(): void {
     if (this.first) clearTimeout(this.first);
     if (this.timer) clearInterval(this.timer);

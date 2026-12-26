@@ -46,8 +46,8 @@ discard, publish, send back, withdraw, run the engine; questions, answer one, le
   claims; then the second reader's doubts turn a claim to `look`. Both read `updateLines` (contracts): every line, the drawings' words too. No list is cut short.
   An original that cannot be opened turns its claims to `look`, never to `supported`.
 - **The engine.** `service/engine.service.ts`, once an India day after 5 am a specialty, under a claim on the day so
-  two servers never both run it: the run holds the day by an id, says it is still at work before each slow step, and stops if another took over.
-  A document whose original cannot be opened gives its place to the next best one the same day. One that failed is offered again, three times at most. A draft is saved only over the very draft the run read. At most two drafts a day, none while six wait. A draft sent back is written again with
+  two servers never both run it: the run holds the day by an id, says every minute that it is still at work, and stops if another took over. One silent for five minutes (a deploy cut it off) is taken over at the next tick.
+  A document whose original cannot be opened gives its place to the next best one the same day. One that failed is offered again, three times at most; one whose writing was cut off, eight. A draft is saved only over the very draft the run read. At most two drafts a day, none while six wait. A draft sent back is written again with
   the reason. It has no path to `publish`. Env: `UPDATES_ENGINE_ENABLED` (off), `UPDATES_SPECIALTIES`.
 - **The film.** The words' writer gives each scene its title, line, a sentence and an idea; one call a scene then draws it
   (`domain/film-drawing.ts`), asked once more with what was wrong. A scene that cannot be drawn keeps its words over a

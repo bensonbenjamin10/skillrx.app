@@ -1,0 +1,1248 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "ivag-intravenous-induction-agents",
+    "title": "Intravenous anaesthetics: propofol, ketamine, etomidate and the rest",
+    "chapter": 9,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 16
+      }
+    ],
+    "aliases": [
+      "Propofol",
+      "Ketamine",
+      "Etomidate",
+      "Thiopentone",
+      "Thiopental",
+      "Midazolam",
+      "Dexmedetomidine",
+      "TIVA",
+      "Total intravenous anaesthesia",
+      "TCI",
+      "Remimazolam",
+      "Induction agents"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Association of Anaesthetists and SIVA: safe practice of total intravenous anaesthesia (2018)",
+      "AIDAA: rapid sequence intubation (2025)",
+      "RSI trial: ketamine or etomidate (2025)",
+      "Drug product information (US and UK)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T01:35:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-iv-shockq",
+    "q-iv-tivaq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-iv-how",
+      "level": 1,
+      "text": "Why one dose wears off in minutes",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-iv-redis",
+      "content": [
+        {
+          "text": "One dose of propofol or thiopentone reaches the brain in one arm-to-brain time, about 30 to 40 seconds. The patient wakes in 5 to 10 minutes, long before the drug has been broken down, because it has moved "
+        },
+        {
+          "text": "from brain to muscle",
+          "bold": true
+        },
+        {
+          "text": ". This is "
+        },
+        {
+          "text": "redistribution",
+          "bold": true
+        },
+        {
+          "text": ". Repeat the dose or run an infusion, and the muscle fills up. Waking then depends on clearance."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-iv-context",
+      "content": [
+        {
+          "text": "Context-sensitive half-time",
+          "bold": true
+        },
+        {
+          "text": " is the time for the plasma level to halve after an infusion that has run for a given time. It climbs steeply for thiopentone and fentanyl, slowly for propofol, and stays at 3 to 5 minutes for remifentanil however long it ran. This one idea decides which drugs you may infuse for hours."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-iv-gaba",
+      "content": [
+        {
+          "text": "Propofol, thiopentone, etomidate and the benzodiazepines all strengthen "
+        },
+        {
+          "text": "GABA-A",
+          "bold": true
+        },
+        {
+          "text": " inhibition. "
+        },
+        {
+          "text": "Ketamine",
+          "bold": true
+        },
+        {
+          "text": " blocks the NMDA receptor instead, and "
+        },
+        {
+          "text": "dexmedetomidine",
+          "bold": true
+        },
+        {
+          "text": " acts at alpha-2 receptors in the locus coeruleus. That is why the last two behave so differently."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-iv-pain",
+      "content": "Of all these, only ketamine is a strong painkiller. Dexmedetomidine spares some opioid. Propofol, etomidate, thiopentone and midazolam treat no pain at all: the patient sleeps, but the pulse and pressure still climb with the cut."
+    },
+    {
+      "type": "heading",
+      "id": "h-iv-agents",
+      "level": 1,
+      "text": "The agents, compared",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-iv-doses",
+      "caption": "Induction doses for a healthy adult",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose IV",
+        "Pressure",
+        "Breathing"
+      ],
+      "rows": [
+        {
+          "id": "r-propofol",
+          "cells": [
+            "Propofol",
+            [
+              {
+                "text": "1.5 to 2.5 mg/kg",
+                "bold": true
+              }
+            ],
+            "Falls the most",
+            "Stops in most"
+          ]
+        },
+        {
+          "id": "r-thiopentone",
+          "cells": [
+            "Thiopentone",
+            "3 to 5 mg/kg",
+            "Falls",
+            "Stops"
+          ]
+        },
+        {
+          "id": "r-etomidate",
+          "cells": [
+            "Etomidate",
+            "0.2 to 0.3 mg/kg",
+            "Steady",
+            "Slight fall"
+          ]
+        },
+        {
+          "id": "r-ketamine",
+          "cells": [
+            "Ketamine",
+            [
+              {
+                "text": "1 to 2 mg/kg",
+                "bold": true
+              },
+              {
+                "text": ", slowly; 6.5 to 13 mg/kg IM"
+              }
+            ],
+            "Rises",
+            "Mostly kept"
+          ]
+        },
+        {
+          "id": "r-midazolam",
+          "cells": [
+            "Midazolam",
+            "0.3 mg/kg",
+            "Falls a little",
+            "Falls"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-iv-reduce",
+      "content": [
+        {
+          "text": "These are doses for the well. In the old, the frail and the shocked, start with "
+        },
+        {
+          "text": "half or less",
+          "bold": true
+        },
+        {
+          "text": " and wait: the circulation is slow, and the second dose is often given before the first has arrived."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-iv-child",
+      "content": "Children need more for each kilogram: propofol 2.5 to 3.5 mg/kg from 3 to 16 years, thiopentone 5 to 6 mg/kg."
+    },
+    {
+      "type": "text",
+      "id": "b-iv-prop",
+      "content": [
+        {
+          "text": "Propofol",
+          "bold": true
+        },
+        {
+          "text": " is the default. It wakes patients clear-headed, prevents vomiting, and blunts airway reflexes, so a supraglottic airway slides in. It costs pressure, through dilated vessels and a heart that does not speed up. It stings: use a large vein and a little lignocaine first. The emulsion of soya oil and egg lecithin "
+        },
+        {
+          "text": "grows bacteria",
+          "bold": true
+        },
+        {
+          "text": ": clean technique, one patient, and finish or discard it within 12 hours of opening (sooner if the label says so). "
+        },
+        {
+          "text": "Egg or soya allergy:",
+          "bold": true
+        },
+        {
+          "text": " the US label forbids propofol after anaphylaxis to them, yet studies of allergic adults found no link. Use it freely in mild food allergy; after true anaphylaxis pick another drug or ask an allergist."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-iv-ket",
+      "content": [
+        {
+          "text": "Ketamine",
+          "bold": true
+        },
+        {
+          "text": " gives a dissociated state: eyes open, no pain, breathing going on. It releases catecholamines, so pulse and pressure rise and bronchi relax. This makes it useful in shock, in asthma, in burns and where there is little equipment. In a patient with no catecholamine left, its direct depressant effect shows and pressure can fall. Expect saliva and vivid dreams; a small dose of midazolam helps. Avoid it where a surge in pressure would be dangerous, such as aortic dissection or severe ischaemic heart disease. The old ban in head injury has gone: with controlled ventilation, pressure in the skull does not rise."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-iv-etom",
+      "content": [
+        {
+          "text": "Etomidate",
+          "bold": true
+        },
+        {
+          "text": " leaves the circulation alone, which suits a tight valve or a weak heart. The price: it blocks "
+        },
+        {
+          "text": "11 beta-hydroxylase",
+          "bold": true
+        },
+        {
+          "text": ", so cortisol falls for 6 to 8 hours after "
+        },
+        {
+          "text": "one dose",
+          "bold": true
+        },
+        {
+          "text": ", longer in the critically ill. Never infuse it. Does it matter in the critically ill? In the "
+        },
+        {
+          "text": "RSI trial",
+          "bold": true
+        },
+        {
+          "text": " (2025, 2,365 adults) deaths by day 28 were the same with etomidate (29%) and ketamine (28%), and the circulation collapsed "
+        },
+        {
+          "text": "less",
+          "bold": true
+        },
+        {
+          "text": " often with etomidate (17% against 22%). Either is acceptable. Jerking movements, pain on injection and vomiting are common."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-iv-shockq",
+      "questionId": "q-iv-shockq"
+    },
+    {
+      "type": "text",
+      "id": "b-iv-thio",
+      "content": [
+        {
+          "text": "Thiopentone",
+          "bold": true
+        },
+        {
+          "text": " is a quick, cheap anticonvulsant that lowers brain metabolism until the EEG is flat. It is strongly alkaline. Outside a vein it burns; in an "
+        },
+        {
+          "text": "artery",
+          "bold": true
+        },
+        {
+          "text": " it causes spasm and can cost the hand. It can set off an attack of "
+        },
+        {
+          "text": "acute porphyria",
+          "bold": true
+        },
+        {
+          "text": ", so there it is forbidden. Repeat doses pile up. It releases histamine, so avoid it in wheezy patients."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-iv-artery",
+      "title": "Thiopentone into an artery: severe pain and a white hand",
+      "content": [
+        {
+          "text": "Leave the needle where it is.",
+          "bold": true
+        },
+        {
+          "text": " Inject saline, then lignocaine or papaverine through it to relieve the spasm, give heparin unless surgery forbids it, and call for vascular help. A stellate ganglion or brachial plexus block opens the vessels. Pulling the needle out loses the only route for treatment."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-iv-sepsisq",
+      "questionId": "q-iv-sepsisq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-iv-arteryq",
+      "questionId": "q-iv-arteryq"
+    },
+    {
+      "type": "heading",
+      "id": "h-iv-match",
+      "level": 1,
+      "text": "Matching the drug to the patient",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-iv-choose",
+      "caption": "Matching the drug to the patient",
+      "rowHeaders": true,
+      "columns": [
+        "Patient",
+        "Reasonable first choice",
+        "Avoid"
+      ],
+      "rows": [
+        {
+          "id": "r-shock-bleeding",
+          "cells": [
+            "Shock, bleeding",
+            "Ketamine or etomidate, reduced dose",
+            "Full-dose propofol or thiopentone"
+          ]
+        },
+        {
+          "id": "r-severe-asthma",
+          "cells": [
+            "Severe asthma",
+            "Ketamine or propofol",
+            "Thiopentone"
+          ]
+        },
+        {
+          "id": "r-raised-pressure-in",
+          "cells": [
+            "Raised pressure in the skull, stable circulation",
+            "Propofol or thiopentone, pressure protected",
+            "Any drug that lets blood pressure fall"
+          ]
+        },
+        {
+          "id": "r-tight-aortic-valve",
+          "cells": [
+            "Tight aortic valve, weak heart",
+            "Etomidate, or very slow small doses",
+            "Fast full-dose propofol"
+          ]
+        },
+        {
+          "id": "r-acute-porphyria",
+          "cells": [
+            "Acute porphyria",
+            "Propofol",
+            "Thiopentone, etomidate"
+          ]
+        },
+        {
+          "id": "r-known-or-suspected",
+          "cells": [
+            "Known or suspected malignant hyperthermia",
+            "Any of these drugs",
+            "Volatile agents, suxamethonium"
+          ]
+        },
+        {
+          "id": "r-electroconvulsive-therapy",
+          "cells": [
+            "Electroconvulsive therapy",
+            "Thiopentone, propofol or etomidate",
+            "Midazolam, which blocks the fit"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-iv-pick",
+      "title": "Inducing a sick patient",
+      "nodes": [
+        {
+          "id": "n-a",
+          "text": "Shocked, bleeding or septic?",
+          "branches": [
+            {
+              "label": "Yes: fluid, blood and a vasopressor first if there is time",
+              "to": "n-d"
+            },
+            {
+              "label": "No",
+              "to": "n-s"
+            }
+          ]
+        },
+        {
+          "id": "n-d",
+          "text": "Which drug is to hand and known to the team?",
+          "branches": [
+            {
+              "label": "Ketamine",
+              "outcome": "0.5 to 1 mg/kg, vasopressor running"
+            },
+            {
+              "label": "Etomidate",
+              "outcome": "0.2 mg/kg, one dose only"
+            },
+            {
+              "label": "Only propofol or thiopentone",
+              "outcome": "A quarter to half of the usual dose, in small steps, vasopressor running"
+            }
+          ]
+        },
+        {
+          "id": "n-s",
+          "text": "Special risk: wheeze, porphyria, high pressure in the skull?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Use the table above"
+            },
+            {
+              "label": "No",
+              "outcome": "Propofol 1.5 to 2.5 mg/kg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-iv-allergyq",
+      "questionId": "q-iv-allergyq"
+    },
+    {
+      "type": "table",
+      "id": "b-iv-others",
+      "caption": "Drugs for sedation and support",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Remember"
+      ],
+      "rows": [
+        {
+          "id": "r-midazolam",
+          "cells": [
+            "Midazolam",
+            "1 to 2 mg steps for sedation; half in the old",
+            "Amnesia, no pain relief. Reverse with flumazenil 0.2 mg a minute, up to 1 mg"
+          ]
+        },
+        {
+          "id": "r-dexmedetomidine",
+          "cells": [
+            "Dexmedetomidine",
+            "0.5 to 1 microgram/kg over 10 to 20 min, then 0.2 to 0.7 microgram/kg/h",
+            "Rousable sleep, breathing kept. Slow pulse; a fast bolus first raises pressure"
+          ]
+        },
+        {
+          "id": "r-remimazolam",
+          "cells": [
+            "Remimazolam",
+            "Procedural sedation: 5 mg over 1 min, then 2.5 mg no sooner than every 2 min; half in the very ill (US label)",
+            "Broken down by tissue esterases; flumazenil reverses it"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-iv-flum",
+      "content": "Flumazenil lasts about an hour, less than midazolam. Watch for sleep returning. Do not give it to someone who takes benzodiazepines every day or has taken a tricyclic overdose: it can cause fits."
+    },
+    {
+      "type": "question",
+      "id": "b-q-iv-dexq",
+      "questionId": "q-iv-dexq"
+    },
+    {
+      "type": "heading",
+      "id": "h-iv-tiva",
+      "level": 1,
+      "text": "Total intravenous anaesthesia, safely",
+      "minutes": 6
+    },
+    {
+      "type": "list",
+      "id": "b-iv-whytiva",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-malignant-hyperthermia-risk",
+          "text": "Malignant hyperthermia risk: no volatile agent allowed"
+        },
+        {
+          "id": "i-strong-history-of",
+          "text": "Strong history of vomiting after anaesthesia"
+        },
+        {
+          "id": "i-transfer-bronchoscopy-and",
+          "text": "Transfer, bronchoscopy and airway surgery, where gas cannot be delivered or is lost"
+        },
+        {
+          "id": "i-recording-of-evoked",
+          "text": "Recording of evoked potentials, which volatile agents blunt"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-iv-tivasafe",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-propofol-maintenance-is",
+          "text": [
+            {
+              "text": "Propofol maintenance is about 6 to 12 mg/kg/h ("
+            },
+            {
+              "text": "100 to 200 micrograms/kg/min",
+              "bold": true
+            },
+            {
+              "text": "), less in the old and with an opioid"
+            }
+          ]
+        },
+        {
+          "id": "i-use-an-anti",
+          "text": "Use an anti-syphon valve on each drug line and a one-way valve on the fluid line"
+        },
+        {
+          "id": "i-keep-the-cannula",
+          "text": [
+            {
+              "text": "Keep the cannula "
+            },
+            {
+              "text": "in sight",
+              "bold": true
+            },
+            {
+              "text": " all the time"
+            }
+          ]
+        },
+        {
+          "id": "i-check-the-pump",
+          "text": "Check the pump: right drug, right strength, right model, right weight"
+        },
+        {
+          "id": "i-with-a-relaxant",
+          "text": [
+            {
+              "text": "With a relaxant on board, use a "
+            },
+            {
+              "text": "processed EEG",
+              "bold": true
+            },
+            {
+              "text": " monitor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-iv-tci",
+      "content": [
+        {
+          "text": "Target-controlled infusion",
+          "bold": true
+        },
+        {
+          "text": " uses a pump that knows a pharmacokinetic model. You set the target level; it works out the rate. The Marsh model uses weight; Schnider uses age, height and lean mass as well; Eleveld covers children to the old and obese. Give each model the type of target it was built for, plasma or effect site, and never swap models in the middle of a case."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-iv-tissued",
+      "title": "The drip has tissued and nobody can see it",
+      "content": [
+        {
+          "text": "TIVA has no end-tidal number. A disconnected or tissued cannula under the drapes leaves a paralysed patient "
+        },
+        {
+          "text": "awake",
+          "bold": true
+        },
+        {
+          "text": ". In the UK's NAP5 audit, TIVA outside theatre with a relaxant and no depth monitor was a repeated story. See the cannula, use the EEG."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-iv-pris",
+      "content": [
+        {
+          "text": "Propofol infusion syndrome",
+          "bold": true
+        },
+        {
+          "text": " is rare and often fatal: acidosis, a failing heart, muscle breakdown, high potassium, high triglycerides, and an ECG with coved ST elevation. The risk climbs above "
+        },
+        {
+          "text": "4 mg/kg/h for more than 48 hours",
+          "bold": true
+        },
+        {
+          "text": ", in children and in patients on catecholamines or steroids. Stop propofol at the first unexplained acidosis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-iv-tivaq",
+      "questionId": "q-iv-tivaq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-iv-prisq",
+      "questionId": "q-iv-prisq"
+    },
+    {
+      "type": "india",
+      "id": "b-iv-india",
+      "content": [
+        {
+          "text": "Ketamine, propofol and thiopentone",
+          "bold": true
+        },
+        {
+          "text": " are all on India's National List of Essential Medicines, down to primary level; etomidate is not among its anaesthetics. Ketamine runs without a machine or gas supply and is the workhorse of small hospitals. It is not free of risk: the airway can still obstruct or go into spasm. Oxygen, suction, a bag and mask, a pulse oximeter and one person who does nothing but watch the patient are the minimum."
+        }
+      ],
+      "sources": [
+        "National List of Essential Medicines, India (2022)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-iv-sum",
+      "points": [
+        {
+          "id": "p-one-dose-ends",
+          "text": "One dose ends by redistribution; an infusion ends by clearance."
+        },
+        {
+          "id": "p-propofol-1-5",
+          "text": "Propofol 1.5 to 2.5 mg/kg, ketamine 1 to 2, etomidate 0.2 to 0.3, thiopentone 3 to 5. Halve in the old and the shocked."
+        },
+        {
+          "id": "p-ketamine-supports-pressure",
+          "text": "Ketamine supports pressure and breathing and treats pain."
+        },
+        {
+          "id": "p-etomidate-blocks-cortisol",
+          "text": "Etomidate blocks cortisol for hours after one dose, but survival matched ketamine in the RSI trial."
+        },
+        {
+          "id": "p-thiopentone-never-in",
+          "text": "Thiopentone: never in acute porphyria. In an artery, leave the needle in."
+        },
+        {
+          "id": "p-tiva-cannula-in",
+          "text": "TIVA: cannula in sight, processed EEG when paralysed."
+        },
+        {
+          "id": "p-propofol-above-4",
+          "text": "Propofol above 4 mg/kg/h for over 48 hours: think of infusion syndrome."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-iv-shockq",
+      "stem": "A 28-year-old with a ruptured spleen has a pressure of 80/50 mmHg and a pulse of 135 while blood is running in. Which induction is most sensible?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Propofol 2 mg/kg"
+        },
+        {
+          "key": "B",
+          "text": "Ketamine about 0.5 to 1 mg/kg with a vasopressor ready"
+        },
+        {
+          "key": "C",
+          "text": "Thiopentone 5 mg/kg"
+        },
+        {
+          "key": "D",
+          "text": "Midazolam 0.3 mg/kg"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the drug you use every day.",
+          "C": "It is quick and reliable.",
+          "D": "It seems gentle on the heart."
+        },
+        "whyRight": "In shock the dose matters more than the drug. Even ketamine can drop the pressure: in the RSI trial 22% collapsed after it, and 17% after etomidate, which would also be a fair choice here.",
+        "memoryCues": [
+          "Shock: ketamine, and half the dose."
+        ],
+        "allOptions": {
+          "A": "A full dose here can cause arrest.",
+          "B": "Correct: it supports pressure, but the dose must still be cut in shock.",
+          "C": "It drops the pressure just as hard; it earned its bad name in shocked casualties.",
+          "D": "It is slow, unpredictable and removes the sympathetic drive."
+        },
+        "references": [
+          {
+            "source": "AIDAA: rapid sequence intubation (2025)"
+          },
+          {
+            "source": "RSI trial (NEJM 2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "induction"
+      ],
+      "teaches": [
+        "b-iv-doses",
+        "b-iv-ket",
+        "b-iv-reduce"
+      ]
+    },
+    {
+      "id": "q-iv-sepsisq",
+      "stem": "A 66-year-old in septic shock needs intubation. A colleague suggests etomidate \"because it is kind to the pressure\". Another objects. What is the real drawback, and how much does it matter?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It raises the pressure inside the skull"
+        },
+        {
+          "key": "B",
+          "text": "It causes long-lasting paralysis"
+        },
+        {
+          "key": "C",
+          "text": "One dose blocks cortisol production for hours, but in a large trial deaths were no higher than with ketamine"
+        },
+        {
+          "key": "D",
+          "text": "It cannot be given through a cannula in the hand"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ketamine was once accused of this.",
+          "B": "Weakness is a fear in the critically ill.",
+          "D": "Pain on injection is common."
+        },
+        "whyRight": "Either drug is defensible at a reduced dose, with a vasopressor running. If shock then resists vasopressors, think of the adrenal and give hydrocortisone. Never run etomidate as an infusion.",
+        "memoryCues": [
+          "Etomidate: steady heart, quiet adrenal, same survival."
+        ],
+        "allOptions": {
+          "A": "Etomidate lowers it.",
+          "B": "It has no action at the neuromuscular junction.",
+          "C": "Correct: the enzyme block is real; the harm feared from it was not seen.",
+          "D": "Pain is a nuisance, not the main danger."
+        },
+        "references": [
+          {
+            "source": "RSI trial (NEJM 2025)"
+          },
+          {
+            "source": "Etomidate product information"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "etomidate"
+      ],
+      "teaches": [
+        "b-iv-etom",
+        "b-iv-reduce"
+      ]
+    },
+    {
+      "id": "q-iv-arteryq",
+      "stem": "As thiopentone goes in at the elbow, the patient screams with pain and the hand turns white. What do you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop injecting, leave the needle in and flush through it with saline"
+        },
+        {
+          "key": "B",
+          "text": "Remove the needle and press on the site"
+        },
+        {
+          "key": "C",
+          "text": "Finish the dose quickly so that he sleeps"
+        },
+        {
+          "key": "D",
+          "text": "Raise the arm and put ice on it"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is what you do for a tissued drip.",
+          "C": "It would end the pain.",
+          "D": "It is a habit for swelling."
+        },
+        "whyRight": "Then give the antispasmodic, start heparin unless surgery forbids it, and consider a stellate ganglion or brachial plexus block.",
+        "memoryCues": [
+          "White hand: needle stays."
+        ],
+        "allOptions": {
+          "A": "Correct: the needle is the route for papaverine or lignocaine to relax the artery.",
+          "B": "It throws away the only way to treat the artery directly.",
+          "C": "More drug means more crystals and more spasm.",
+          "D": "Cold and height reduce flow to a hand that has too little."
+        },
+        "references": [
+          {
+            "source": "Thiopental product information (UK)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "thiopentone"
+      ],
+      "teaches": [
+        "b-iv-thio",
+        "b-iv-artery"
+      ]
+    },
+    {
+      "id": "q-iv-allergyq",
+      "stem": "A 30-year-old for day surgery says that eggs give him mild itching of the mouth. He has eaten cake without trouble and has never had anaphylaxis. Which statement is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Propofol is forbidden after any reaction to egg"
+        },
+        {
+          "key": "B",
+          "text": "Give propofol with hydrocortisone cover"
+        },
+        {
+          "key": "C",
+          "text": "Use thiopentone, as it is safer in allergy"
+        },
+        {
+          "key": "D",
+          "text": "Propofol can be used, with the usual readiness for anaphylaxis"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The emulsion holds egg lecithin.",
+          "B": "Pretreatment feels safe.",
+          "C": "It holds no egg."
+        },
+        "whyRight": "Lecithin comes from the yolk; most egg allergy is to proteins of the white.",
+        "memoryCues": [
+          "Egg rash, propofol fine; egg anaphylaxis, think again."
+        ],
+        "allOptions": {
+          "A": "The US label names anaphylaxis, not mild symptoms.",
+          "B": "It does not prevent anaphylaxis and is not needed.",
+          "C": "It releases histamine, and there is no reason to change.",
+          "D": "Correct: studies of adults allergic to egg or soya found no more reactions to propofol."
+        },
+        "references": [
+          {
+            "source": "Asserhøj (2016): propofol in adults allergic to egg, soy or peanut"
+          },
+          {
+            "source": "Propofol product information (US)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "propofol"
+      ],
+      "teaches": [
+        "b-iv-prop",
+        "b-iv-choose"
+      ]
+    },
+    {
+      "id": "q-iv-dexq",
+      "stem": "During an awake craniotomy on dexmedetomidine the patient answers questions and breathes 14 a minute, but the pulse falls to 38 and the pressure to 78/40 mmHg. Best action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give flumazenil"
+        },
+        {
+          "key": "B",
+          "text": "Give naloxone"
+        },
+        {
+          "key": "C",
+          "text": "Give another loading dose to deepen sedation"
+        },
+        {
+          "key": "D",
+          "text": "Stop the infusion and give atropine, with ephedrine if pressure stays low"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It reverses sedatives.",
+          "B": "Slow and sedated suggests an opioid.",
+          "C": "He is awake, so sedation looks light."
+        },
+        "whyRight": "Dexmedetomidine spares breathing, not the heart rate. Skip the loading dose in the old and in heart block.",
+        "memoryCues": [
+          "Dex: breathes well, beats slowly."
+        ],
+        "allOptions": {
+          "A": "It works only at benzodiazepine receptors.",
+          "B": "Breathing is normal and no opioid explains this.",
+          "C": "It will slow the heart further.",
+          "D": "Correct: alpha-2 effects are a slow pulse and a low pressure, and there is no licensed reversal drug for people."
+        },
+        "references": [
+          {
+            "source": "Dexmedetomidine product information"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sedation"
+      ],
+      "teaches": [
+        "b-iv-others",
+        "b-iv-pain"
+      ]
+    },
+    {
+      "id": "q-iv-tivaq",
+      "stem": "Forty minutes into spinal surgery under propofol and remifentanil with rocuronium, the processed EEG climbs from 45 to 85 and the pulse from 60 to 105. The pumps show no alarm. What first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Look at the cannula and lines, give a hypnotic by a route you trust, such as a volatile agent if it is allowed"
+        },
+        {
+          "key": "B",
+          "text": "Give more rocuronium"
+        },
+        {
+          "key": "C",
+          "text": "Give labetalol for the pulse"
+        },
+        {
+          "key": "D",
+          "text": "Assume muscle activity has spoiled the reading"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A light patient may move.",
+          "C": "It lowers the number.",
+          "D": "Muscle signals do raise the number."
+        },
+        "whyRight": "A pump knows what it pushed, not where it went.",
+        "memoryCues": [
+          "Trust the vein you can see."
+        ],
+        "allOptions": {
+          "A": "Correct: the drug may not be reaching the patient although the pump is running.",
+          "B": "It hides awareness; it does not treat it.",
+          "C": "It removes the warning sign.",
+          "D": "He is paralysed, and the pulse agrees with the EEG."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists and SIVA: TIVA guideline (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "TIVA"
+      ],
+      "teaches": [
+        "b-iv-tivasafe",
+        "b-iv-tissued"
+      ]
+    },
+    {
+      "id": "q-iv-prisq",
+      "stem": "A 9-year-old with a head injury has had propofol 6 mg/kg/h for three days. Lactate is now 9, potassium 6.4, and the urine is dark. What is the most important step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Raise propofol, as the pressure in the skull is climbing"
+        },
+        {
+          "key": "B",
+          "text": "Treat the potassium and carry on"
+        },
+        {
+          "key": "C",
+          "text": "Stop propofol now, change the sedative and support the heart and kidneys"
+        },
+        {
+          "key": "D",
+          "text": "Give dantrolene"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Sedation does control it.",
+          "B": "Potassium of 6.4 needs treatment.",
+          "D": "Dark urine and acidosis occur in malignant hyperthermia."
+        },
+        "whyRight": "Long high-dose sedation of a child with propofol is not recommended.",
+        "memoryCues": [
+          "Propofol, days, acidosis: stop it."
+        ],
+        "allOptions": {
+          "A": "It feeds the cause.",
+          "B": "It will return while propofol runs.",
+          "C": "Correct: the picture is propofol infusion syndrome.",
+          "D": "There is no trigger, and propofol explains it all."
+        },
+        "references": [
+          {
+            "source": "Propofol product information"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "propofol"
+      ],
+      "teaches": [
+        "b-iv-pris"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-why-does-one",
+      "front": "Why does one dose of propofol wear off?",
+      "back": "It moves from the brain to muscle: redistribution.",
+      "sourceBlockId": "b-iv-redis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-context-sensitive-half",
+      "front": "Context-sensitive half-time of remifentanil?",
+      "back": "3 to 5 minutes, whatever the length of the infusion.",
+      "sourceBlockId": "b-iv-context",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-does-ketamine",
+      "front": "How does ketamine work?",
+      "back": "It blocks the NMDA receptor.",
+      "sourceBlockId": "b-iv-gaba",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-induction-drug",
+      "front": "Which induction drug is a strong painkiller?",
+      "back": "Ketamine.",
+      "sourceBlockId": "b-iv-pain",
+      "kind": "manual"
+    },
+    {
+      "id": "c-induction-doses-of",
+      "front": "Induction doses of propofol and of ketamine in a healthy adult?",
+      "back": "Propofol 1.5 to 2.5 mg/kg; ketamine 1 to 2 mg/kg IV.",
+      "sourceBlockId": "b-iv-doses",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-enzyme-does",
+      "front": "Which enzyme does etomidate block?",
+      "back": "11 beta-hydroxylase; cortisol stays low for 6 to 8 hours.",
+      "sourceBlockId": "b-iv-etom",
+      "kind": "manual"
+    },
+    {
+      "id": "c-absolute-reason-to",
+      "front": "Absolute reason to avoid thiopentone?",
+      "back": "Acute porphyria.",
+      "sourceBlockId": "b-iv-thio",
+      "kind": "manual"
+    },
+    {
+      "id": "c-first-rule-after",
+      "front": "First rule after thiopentone goes into an artery?",
+      "back": "Leave the needle in and treat through it.",
+      "sourceBlockId": "b-iv-artery",
+      "kind": "manual"
+    },
+    {
+      "id": "c-two-people-who",
+      "front": "Two people who should not get flumazenil?",
+      "back": "Daily benzodiazepine users and tricyclic overdoses.",
+      "sourceBlockId": "b-iv-flum",
+      "kind": "manual"
+    },
+    {
+      "id": "c-propofol-rate-for",
+      "front": "Propofol rate for maintenance?",
+      "back": "About 6 to 12 mg/kg/h.",
+      "sourceBlockId": "b-iv-tivasafe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-three-reasons-for",
+      "front": "Three reasons for TIVA?",
+      "back": "Malignant hyperthermia risk, severe vomiting, evoked potentials.",
+      "sourceBlockId": "b-iv-whytiva",
+      "kind": "manual"
+    },
+    {
+      "id": "c-etomidate-or-ketamine",
+      "front": "Etomidate or ketamine in the critically ill: what did the RSI trial show?",
+      "back": "Same deaths by day 28; less circulatory collapse with etomidate.",
+      "sourceBlockId": "b-iv-etom",
+      "kind": "manual"
+    },
+    {
+      "id": "c-propofol-induction-dose",
+      "front": "Propofol induction dose in a child of 3 to 16 years?",
+      "back": "2.5 to 3.5 mg/kg.",
+      "sourceBlockId": "b-iv-child",
+      "kind": "manual"
+    },
+    {
+      "id": "c-threshold-for-propofol",
+      "front": "Threshold for propofol infusion syndrome?",
+      "back": "More than 4 mg/kg/h for more than 48 hours.",
+      "sourceBlockId": "b-iv-pris",
+      "kind": "manual"
+    }
+  ]
+}
