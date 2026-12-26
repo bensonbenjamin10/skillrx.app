@@ -79,3 +79,4 @@ they show on Today only to doctors who study those, so not on the admin account,
   (Anaesthesiology), WHO's sepsis guideline for children and the CORDMILK trial (Paediatrics); Orthopaedics had nothing worth writing. Real cost with
   Neon: about $0.90 to $2.30 an update, more than first estimated. Benson has been asked: keep Neon with lighter writing, as it is, or back to Flash.
   Still with Benson: signing these off, and the meningioma and liver SBRT corrections.
+- 26 Dec, 10:25 am: Benson chose to keep Neon as it is, for all seven specialties. `GEMINI_CAREFUL_MODEL` stays gemini-4-neon; the writing instructions do not change.
