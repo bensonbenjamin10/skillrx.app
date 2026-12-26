@@ -80,5 +80,6 @@ they show on Today only to doctors who study those, so not on the admin account,
   Neon: about $0.90 to $2.30 an update, more than first estimated. Benson has been asked: keep Neon with lighter writing, as it is, or back to Flash.
   Still with Benson: signing these off, and the meningioma and liver SBRT corrections.
 - 26 Dec, 10:25 am: Benson chose to keep Neon as it is, for all seven specialties. `GEMINI_CAREFUL_MODEL` stays gemini-4-neon; the writing instructions do not change.
-- By 10:25 am the same day Benson had signed off all three Neon drafts and the meningioma and liver SBRT corrections: 11 updates are live and none wait.
-  Next for this feature: nothing owed. After it come live and recorded classes, then topic discussions.
+- By 10:25 am the same day Benson had signed off all three Neon drafts and the meningioma and liver SBRT corrections (amniocentesis on 25 Dec): 11 updates are live and none wait.
+  Next for this feature: no sign-offs owed; `react-native-svg` and `expo-asset` go in the next
+  store build, and the films' music is still to be heard on a real iPhone. After it come live and recorded classes, then topic discussions.
