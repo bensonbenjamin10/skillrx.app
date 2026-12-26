@@ -1220,7 +1220,8 @@ gives the places to draw → one is removed with `DELETE /v1/learning/highlights
 
 ## The website's demo (R1-90, ADR-0021)
 
-A visitor to skillrx.app, with no account, types a question about one line of one note and Rx answers it. This is the
+A visitor to skillrx.app, with no account, types a question about one line of one note and Rx answers it. Since 26 Dec 2026 the site
+does not call it (ADR-0047 §6): its home page shows one stored answer. The route stands as described. It is the
 only public route that spends model calls, so everything about it is a limit. Contract:
 `packages/contracts/src/public-site.ts` (`ASK_DEMO`, `AskDemoBody`, `AskDemoResponse`, `routes.publicSite.askDemo`).
 Code: `http/ask-demo.controller.ts`, `platform/website-key.guard.ts` (shared with the waitlist, ADR-0022), `service/ask-demo.service.ts`,

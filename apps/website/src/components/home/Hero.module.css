@@ -1,0 +1,17 @@
+.hero { background: var(--sand); overflow: clip; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; padding-top: 14px; }
+@media (min-width: 600px) { .split { gap: 34px; padding-top: 28px; } }
+@media (min-width: 1024px) {
+  .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: clamp(32px, 5vw, 84px); padding-top: clamp(28px, 4vw, 56px); }
+}
+.say { max-width: 680px; }
+@media (min-width: 600px) { .say { padding-top: 24px; } }
+@media (min-width: 1024px) { .say { padding-block: clamp(24px, 4vw, 56px) 64px; } }
+.title { font-size: clamp(39px, 4.75vw, 69px); }
+.lead { font-size: 17px; line-height: 1.48; max-width: 31em; margin-top: 16px; color: var(--prose); text-wrap: pretty; }
+@media (min-width: 600px) { .lead { font-size: clamp(18px, 1.55vw, 22px); margin-top: 26px; } }
+.acts { margin-top: 22px; }
+.acts a { flex: 1 1 auto; }
+@media (min-width: 600px) { .acts { margin-top: 32px; } .acts a { flex: none; } }
+.foot { font-size: 14px; line-height: 1.5; color: var(--quiet); margin-top: 14px; max-width: 32em; }
+@media (min-width: 600px) { .foot { font-size: 15px; margin-top: 20px; } }

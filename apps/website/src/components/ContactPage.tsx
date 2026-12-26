@@ -21,8 +21,8 @@ export async function ContactPage({ config, source, now, signedIn = false }: { c
   const officer = GRIEVANCE_OFFICER;
   return (
     <SiteShell links={links} signedIn={signedIn} adMeasurement={config.adMeasurement} page="contact" freeMinutes={freeMinutes} year={now.getFullYear()}>
-      <PageHead kicker="Contact and support" title="Talk to us." sub="Write about your account, a payment or a note." />
-      <PageSection tone="paper" flush>
+      <PageHead title="Talk to us." sub="Write about your account, a payment or a note." />
+      <PageSection tone="paper">
         <div className={styles.grid}>
           <ContactCard
             icon="mail"

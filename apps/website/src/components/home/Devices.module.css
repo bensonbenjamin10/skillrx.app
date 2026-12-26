@@ -1,0 +1,12 @@
+.section { overflow: clip; }
+.screens { display: grid; grid-template-columns: 1.62fr 1fr; gap: 12px; align-items: end; }
+.screens img { display: block; width: 100%; height: auto; border: 4px solid var(--ink); border-radius: 14px; box-shadow: var(--shadow-device); }
+.web { grid-column: 1 / -1; }
+@media (min-width: 600px) {
+  .screens { display: block; position: relative; aspect-ratio: 1280 / 660; }
+  .screens img { position: absolute; border-width: 7px; }
+  .screens .web { width: 74%; left: 0; top: 0; }
+  .screens .tablet { width: 29.5%; right: 9%; top: 10%; border-radius: 20px; }
+  .screens .phone { width: 16%; right: 0; top: 35%; border-radius: 26px; }
+}
+.foot { margin-top: 22px; }

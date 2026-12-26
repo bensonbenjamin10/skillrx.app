@@ -1,0 +1,41 @@
+.article { padding-block: 30px clamp(56px, 7vw, 96px); }
+.back { font-size: 16px; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; }
+.head { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; margin-top: 10px; }
+@media (min-width: 1024px) { .head { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); } }
+.title { font-family: var(--font-head), sans-serif; font-weight: 700; font-size: clamp(32px, 4.3vw, 60px); line-height: 1.06; letter-spacing: -.022em; text-wrap: balance; }
+.lead { margin-top: 20px; font-size: 19px; line-height: 1.5; color: var(--prose); text-wrap: pretty; }
+.source { margin-top: 18px; font-size: 15px; line-height: 1.6; color: var(--prose); }
+.top { width: 100%; max-width: 460px; }
+.top svg { display: block; width: 100%; border-radius: 14px; }
+.change { background: var(--ink); color: var(--surface); margin-top: 56px; padding-block: 34px; font-family: var(--font-head), sans-serif; font-size: clamp(21px, 2.1vw, 29px); line-height: 1.36; font-weight: 600; text-wrap: balance; }
+.change h2 { font-family: var(--font-ui), sans-serif; font-size: 15px; font-weight: 500; margin-bottom: 8px; color: var(--on-ink); }
+
+.text { max-width: 720px; margin: 52px auto 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; font-family: var(--font-note), serif; font-size: clamp(18.5px, 1.5vw, 20px); line-height: 1.6; }
+.text h2 { font-family: var(--font-head), sans-serif; font-size: 29px; line-height: 1.15; font-weight: 700; letter-spacing: -.022em; margin-top: 16px; text-wrap: balance; }
+.text ul { display: grid; gap: 12px; }
+.text li { position: relative; padding-left: 22px; }
+.text li::before { content: ''; position: absolute; left: 0; top: .62em; width: 9px; height: 9px; border-radius: 2px; background: var(--highlight); box-shadow: 0 0 0 1px var(--highlight-edge); }
+.text > div, .text > figure, .picture, .foot { font-family: var(--font-ui), sans-serif; }
+
+.number { border-block: 2px solid var(--ink); padding: 24px 0; font-size: 17px; line-height: 1.5; }
+.number p { font-family: var(--font-head), sans-serif; font-weight: 700; font-size: clamp(46px, 8vw, 84px); line-height: 1; letter-spacing: -.04em; margin-bottom: 12px; }
+.number small { font-size: .34em; letter-spacing: 0; }
+.figure { display: grid; gap: 10px; }
+.figure svg { display: block; width: 100%; border-radius: 9px; }
+.picture { border-left: 3px solid var(--sand-edge); padding-left: 16px; font-size: 16px; line-height: 1.5; color: var(--prose); }
+.picture span { color: var(--quiet); font-size: 14px; }
+.scroll { overflow-x: auto; font-size: 14.5px; line-height: 1.4; }
+.scroll table { border-collapse: collapse; width: 100%; }
+.scroll th, .scroll td { text-align: left; vertical-align: top; padding: 12px 10px; border-top: 1px solid var(--row-edge); }
+.scroll tbody th { padding-left: 0; font-weight: 500; color: var(--quiet); }
+.scroll thead th, .scroll thead td { border: 0; font-weight: 600; }
+.scroll .fresh { background: var(--highlight-soft); font-weight: 500; }
+.check { border: 2px solid var(--ink); border-radius: 14px; padding: 22px 18px; font-size: 17px; line-height: 1.5; }
+@media (min-width: 600px) { .scroll { font-size: 16px; } .check { padding: 24px; } }
+.check h3 { font-family: var(--font-head), sans-serif; font-size: 22px; line-height: 1.25; font-weight: 600; }
+.why { margin-top: 16px; }
+
+.foot { border-top: 1px solid var(--row-edge); padding-top: 20px; display: grid; gap: 10px; font-size: 16px; line-height: 1.55; color: var(--prose); }
+.foot h2 { font-size: 22px; margin: 0; }
+.foot b { color: var(--ink); }
+.was { text-decoration: line-through; color: var(--quiet); }

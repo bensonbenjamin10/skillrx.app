@@ -25,6 +25,11 @@ colleague.
    was wrong stays in the app: it is free text and may name someone.
 5. **An answer is held in the API's memory for a minute** (`platform/hold.ts`), so anonymous visitors cost one read, and
    may sit in a shared cache for five.
+6. **The home page no longer takes a visitor's own question** (R1-307). The approved page shows Rx answering on one line of
+   one note, from a stored answer an admin reviewed, so the site spends no model call and sets no demo cookie. ADR-0021's
+   route stays in the API, live but called by nobody; a later page may use it under the same caps.
+7. **The pen is shown only when doctors have it.** The section that shows writing on a note is behind `SKILLRX_PEN=on` on the
+   website, set once the pen is on for doctors (ADR-0020 §3: the site claims only what is live).
 
 ## Consequences
 

@@ -1,16 +1,16 @@
 import { NOT_GIVEN as CONTRACT_NOT_GIVEN } from '@skillrx/contracts';
 import { describe, expect, it, vi } from 'vitest';
 import { NOT_GIVEN } from './plan-view';
+import { DOWN } from './source.fixture';
 import { PREVIEW } from './preview.fixture';
 import { previewAnswer } from './preview-route';
 import { REFUSED, type PublicSource } from './source';
 
 const ok = { segment: 'resident', specialtyId: 'general-medicine', residencyYear: '1', examId: '-', minutes: '30' };
 const source = (pathPreviewFor: PublicSource['pathPreviewFor'], base = PREVIEW): PublicSource => ({
-  plans: async () => null,
+  ...DOWN,
   pathPreview: async () => base,
   pathPreviewFor,
-  askDemo: async () => ({ kind: 'unavailable' }),
 });
 
 describe('previewAnswer', () => {

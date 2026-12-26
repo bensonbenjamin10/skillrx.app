@@ -4,27 +4,25 @@ import styles from './SiteHeader.module.css';
 import ui from './ui.module.css';
 import { Wordmark } from './Wordmark';
 
-export type SitePage = 'home' | 'plans' | 'app' | 'contact' | 'other';
+export type SitePage = 'home' | 'notes' | 'updates' | 'plans' | 'app' | 'contact' | 'other';
 
 const NAV = [
-  { label: 'Plan my reading', href: sitePaths.plan, page: null },
-  { label: 'Try Rx', href: sitePaths.tryRx, page: null },
-  { label: 'The SkillRx way', href: sitePaths.way, page: null },
-  { label: 'Plans', href: sitePaths.plans, page: 'plans' },
+  { label: 'Plan my exam', href: sitePaths.plan, page: null },
+  { label: 'Inside a note', href: sitePaths.inside, page: null },
+  { label: 'All notes', href: sitePaths.notes, page: 'notes' },
+  { label: 'Daily updates', href: sitePaths.updates, page: 'updates' },
+  { label: 'Cost', href: sitePaths.cost, page: null },
 ] as const;
 
 const MENU = [
-  { label: 'Plan my reading', href: sitePaths.plan, page: null },
-  { label: 'Try Rx', href: sitePaths.tryRx, page: null },
-  { label: 'The SkillRx way', href: sitePaths.way, page: null },
-  { label: 'Plans', href: sitePaths.plans, page: 'plans' },
+  ...NAV,
   { label: 'Get the app', href: sitePaths.app, page: 'app' },
   { label: 'Contact and support', href: sitePaths.contact, page: 'contact' },
 ] as const;
 
 /**
- * The header (boards Main and the launch pages). From the nav width it shows the pages, Sign in and Start free, with
- * the page you are on marked; below it, Start free and the phone menu. On the home page the section links stay
+ * The header. From a tablet on its side it shows the pages, Sign in and Start free, with the page you are on marked;
+ * below that, Start free and the phone menu. On the home page the section links stay
  * same-page anchors, so they scroll without a reload. Signed in on this browser (boards SignedWeb, SignedPhone): one
  * "Open SkillRx" in place of Sign in and Start free, at every width, and the phone menu has no sign-in foot. Never a
  * redirect.
@@ -51,7 +49,7 @@ export function SiteHeader({ links, page, freeMinutes, signedIn = false }: { lin
             <a href={links.open} className={styles.start}>Open SkillRx</a>
           ) : (
             <>
-              <a href={links.signIn} className={styles.signIn}>Sign in</a>
+              <a href={links.signIn} className={styles.link}>Sign in</a>
               <a href={links.start} className={styles.start}>Start free</a>
             </>
           )}
