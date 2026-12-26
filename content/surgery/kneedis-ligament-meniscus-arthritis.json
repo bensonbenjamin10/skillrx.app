@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 23
+        "minutes": 30
       },
       {
         "segment": "practice",
-        "minutes": 17
+        "minutes": 30
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 27
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 26
       }
     ],
     "aliases": [
@@ -73,35 +73,125 @@
       "id": "h-knee-acute",
       "level": 1,
       "text": "The swollen, injured knee",
-      "minutes": 6
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-knee-intro",
+      "content": [
+        {
+          "text": "A swollen knee after a fall or a game, and a worn knee in an older person, are daily work in casualty and the orthopaedic clinic. Most need no operation, but a few hide a torn artery, a fracture or an infection. After reading this note you should be able to examine and aspirate an injured knee, name the torn structure, pick out the emergency, and explain to a patient which operation fits a worn knee and why."
+        }
+      ]
     },
     {
       "type": "text",
       "id": "b-knee-swell",
       "content": [
         {
-          "text": "Ask "
-        },
-        {
-          "text": "how fast it swelled",
+          "text": "Ask how fast it swelled.",
           "bold": true
         },
         {
-          "text": ". Swelling within about 2 hours is blood, a "
+          "text": " Swelling within about 2 hours is blood, a "
         },
         {
           "text": "haemarthrosis",
           "bold": true
         },
         {
-          "text": ". In a young adult who twisted the knee, the commonest cause is an "
+          "text": ", because only a torn vessel fills a joint that fast. In a young adult who twisted the knee, the commonest cause is an anterior cruciate ligament (ACL) tear; the others are a peripheral meniscal tear, a patellar dislocation and a fracture into the joint. Swelling that builds up overnight is a reactive effusion (extra joint fluid from an irritated lining), typical of a meniscal tear. A knee that bleeds after a trivial knock suggests haemophilia or an anticoagulant."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-knee-exam",
+      "style": "number",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Foot first.",
+              "bold": true
+            },
+            {
+              "text": " Pulses, warmth, and the common peroneal nerve: can the patient lift the foot, and feel the top of it? A torn artery matters more than any ligament."
+            }
+          ]
         },
         {
-          "text": "anterior cruciate ligament (ACL) tear",
+          "id": "i2",
+          "text": [
+            {
+              "text": "Look and feel.",
+              "bold": true
+            },
+            {
+              "text": " Is there an effusion? Press along both joint lines, the patella, the fibular head and the patellar tendon."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "Straight leg raise.",
+              "bold": true
+            },
+            {
+              "text": " It tests the whole extensor chain (quadriceps, patella and tendons) in one move."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "Movement.",
+              "bold": true
+            },
+            {
+              "text": " Can the knee straighten fully? A springy block means something is caught inside."
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "Ligaments last,",
+              "bold": true
+            },
+            {
+              "text": " always against the other knee. If pain prevents it, splint and examine again in some days."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-knee-aspirate",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "content": [
+        {
+          "text": "Aspirate only a tense, painful knee, or one that may be infected",
           "bold": true
         },
         {
-          "text": "; the others are a peripheral meniscal tear, a patellar dislocation and a fracture into the joint. Swelling that builds up overnight is a reactive effusion, typical of a meniscal tear. A knee that bleeds after a trivial knock suggests haemophilia or an anticoagulant. Aspirate only a tense, painful knee, or one that may be infected, and correct a clotting problem first."
+          "text": ", and correct a clotting problem first. The patient lies flat with the knee straight and relaxed. Clean widely and use sterile gloves and drapes. Numb the skin at the upper outer corner of the patella, then slide the needle under the patella, parallel to the bed, drawing back as you go. You know you are in when fluid flows freely. Empty the joint and look at the fluid: blood, blood with fat, clear yellow, or cloudy. "
+        },
+        {
+          "text": "Send cloudy fluid at once",
+          "bold": true
+        },
+        {
+          "text": " for Gram stain, culture, cell count and crystals, before any antibiotic. Never pass a needle through infected skin."
         }
       ]
     },
@@ -114,7 +204,7 @@
           "bold": true
         },
         {
-          "text": " until shown otherwise. You may see it in the syringe, or as a fat-fluid level on a horizontal-beam lateral film. If the film shows no break, get a CT."
+          "text": " until shown otherwise, because the fat can only come from marrow. You may see it in the syringe, or as a fat-fluid level on a horizontal-beam lateral film (the patient lying down, the beam passing from the side). If the film shows no break, get a CT."
         }
       ]
     },
@@ -137,6 +227,19 @@
         "credit": "CT: Cureus 2021;13(8):e16946, CC BY 4.0, via PMC",
         "retrievedAt": "2026-12-25"
       }
+    },
+    {
+      "type": "text",
+      "id": "b-knee-ottawa-lead",
+      "content": [
+        {
+          "text": "Does this knee need an X-ray?",
+          "bold": true
+        },
+        {
+          "text": " Check for these five things."
+        }
+      ]
     },
     {
       "type": "list",
@@ -197,21 +300,18 @@
       "id": "b-knee-ottawa-use",
       "content": [
         {
-          "text": "That list is the "
-        },
-        {
-          "text": "Ottawa knee rule",
+          "text": "That list is the Ottawa knee rule:",
           "bold": true
         },
         {
-          "text": ": X-ray an injured knee if any one is present. Then look for a lost extensor mechanism. A patient who "
+          "text": " X-ray an injured knee if any one is present. If none is, a fracture is very unlikely, and you spare the film. Then look for a lost extensor mechanism. A patient who "
         },
         {
           "text": "cannot raise the straight leg",
           "bold": true
         },
         {
-          "text": " has a patellar fracture, or a ruptured quadriceps tendon (usually over 40, gap above the patella) or patellar tendon (usually under 40, gap below, patella riding high). Complete ruptures need early repair. A displaced patellar fracture needs a tension band wire; an undisplaced one with a working straight leg raise heals in an extension splint."
+          "text": " has a patellar fracture, or a ruptured quadriceps tendon (usually over 40, gap above the patella) or patellar tendon (usually under 40, gap below, patella riding high). Complete ruptures need early repair, because the muscle shortens. A displaced patellar fracture needs a tension band wire, which turns the pull of the muscle into compression at the joint. An undisplaced one with a working straight leg raise heals in an extension splint."
         }
       ]
     },
@@ -220,7 +320,52 @@
       "id": "h-knee-soft",
       "level": 1,
       "text": "Ligaments and menisci",
-      "minutes": 7
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-knee-soft-open",
+      "content": [
+        {
+          "text": "Four ligaments stop the tibia sliding or tilting on the femur, and two menisci spread the load. The way the knee was hit tells you what to test. Two tests are worth learning well."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-knee-extensor",
+      "questionId": "q-knee-extensor"
+    },
+    {
+      "type": "list",
+      "id": "b-knee-howto",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Lachman (for the ACL):",
+              "bold": true
+            },
+            {
+              "text": " bend the knee 20 to 30 degrees over your thigh or a pillow. Hold the femur still with one hand and pull the upper tibia forward with the other. A tight ligament stops it with a firm jerk. A torn one lets it slide with a soft end point."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Posterior sag (for the posterior cruciate, PCL):",
+              "bold": true
+            },
+            {
+              "text": " bend both knees to 90 degrees, feet flat, and look from the side. If one tibia has dropped back, the PCL is torn. Look for this first: pulling a sagged tibia back to normal feels like a positive drawer, and you would blame the ACL."
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "table",
@@ -238,18 +383,17 @@
           "cells": [
             [
               {
-                "text": "ACL",
-                "bold": true
+                "text": "ACL (stops the tibia sliding forward)"
               }
             ],
-            "Twist on a planted foot, a pop, fast swelling; later the knee gives way",
             [
               {
-                "text": "Lachman",
-                "bold": true
-              },
+                "text": "Twist on a planted foot, a pop, fast swelling; later the knee gives way on turning"
+              }
+            ],
+            [
               {
-                "text": " at 20 to 30 degrees (most sensitive); pivot shift confirms"
+                "text": "Lachman at 20 to 30 degrees (most sensitive); pivot shift (the tibia clunks back as the knee bends) confirms"
               }
             ]
           ]
@@ -259,12 +403,19 @@
           "cells": [
             [
               {
-                "text": "PCL",
-                "bold": true
+                "text": "PCL (stops it sliding back)"
               }
             ],
-            "Dashboard blow, or fall on a bent knee",
-            "Posterior sag, posterior drawer"
+            [
+              {
+                "text": "Dashboard blow, or fall on a bent knee"
+              }
+            ],
+            [
+              {
+                "text": "Posterior sag, posterior drawer (push the tibia back at 90 degrees)"
+              }
+            ]
           ]
         },
         {
@@ -272,12 +423,19 @@
           "cells": [
             [
               {
-                "text": "MCL",
-                "bold": true
+                "text": "Medial collateral (MCL)"
               }
             ],
-            "Blow to the outer side",
-            "Opens on valgus stress at 30 degrees. Opening in full extension means a cruciate has gone too"
+            [
+              {
+                "text": "Blow to the outer side"
+              }
+            ],
+            [
+              {
+                "text": "Opens on valgus stress at 30 degrees. Opening in full extension means a cruciate has gone too"
+              }
+            ]
           ]
         },
         {
@@ -285,21 +443,17 @@
           "cells": [
             [
               {
-                "text": "LCL and posterolateral corner",
-                "bold": true
+                "text": "Lateral collateral (LCL) and posterolateral corner"
               }
             ],
-            "Blow to the front and inner side",
             [
               {
-                "text": "Opens on varus stress; "
-              },
+                "text": "Blow to the front and inner side"
+              }
+            ],
+            [
               {
-                "text": "dial test",
-                "bold": true
-              },
-              {
-                "text": " shows extra external rotation (at 30 degrees: corner alone; at 30 and 90: PCL as well). Check the common peroneal nerve"
+                "text": "Opens on varus stress; the dial test (both feet turned out, patient face down) shows extra external rotation: at 30 degrees only, corner alone; at 30 and 90, PCL as well. Check the common peroneal nerve"
               }
             ]
           ]
@@ -331,28 +485,36 @@
       "id": "b-knee-acl",
       "content": [
         {
-          "text": "MRI confirms the ACL tear and shows the menisci. Not every tear needs surgery. In "
-        },
-        {
-          "text": "KANON",
+          "text": "The torn ACL.",
           "bold": true
         },
         {
-          "text": " (2010), active young adults who started with rehabilitation, with later reconstruction if they needed it, did as well at 2 and 5 years as those reconstructed early; about half of them had surgery by 5 years. COMPARE (2021) found a small gain from early surgery, too small to matter to most patients. In "
+          "text": " MRI confirms the tear and shows the menisci. "
         },
         {
-          "text": "ACL SNNAP",
+          "text": "Not every tear needs surgery.",
           "bold": true
         },
         {
-          "text": " (2022), patients with an old tear and a knee that still gave way did better with surgery than with more rehabilitation. So "
-        },
+          "text": " The first treatment is rehabilitation: settle the swelling, regain full extension, then build the quadriceps, hamstrings and balance, so that muscle does part of the ligament's work. Reconstruct for instability, for pivoting sport or heavy work, or alongside a repairable meniscus. Wait until the swelling has gone and the knee straightens fully, or it will stiffen."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-knee-acl-trials",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "content": [
         {
-          "text": "reconstruct for instability",
+          "text": "The trials behind this.",
           "bold": true
         },
         {
-          "text": ", for pivoting sport or heavy work, or alongside a repairable meniscus. Wait until the swelling has gone and the knee straightens fully, or it will stiffen."
+          "text": " In KANON (2010), active young adults who started with rehabilitation, with later reconstruction if they needed it, did as well at 2 and 5 years as those reconstructed early; about half of them had surgery by 5 years. COMPARE (2021) found a small gain from early surgery, too small to matter to most patients. In ACL SNNAP (2022), patients with an old tear and a knee that still gave way did better with surgery than with more rehabilitation."
         }
       ]
     },
@@ -368,20 +530,25 @@
       "items": [
         {
           "id": "i-ac-graft",
-          "text": "Graft: hamstring tendons, bone-patellar tendon-bone, or quadriceps tendon. The patellar graft heals bone to bone but causes more pain on kneeling."
+          "text": [
+            {
+              "text": "Graft:",
+              "bold": true
+            },
+            {
+              "text": " hamstring tendons, bone-patellar tendon-bone, or quadriceps tendon. The patellar graft heals bone to bone but causes more pain on kneeling, which matters to those who pray or work on the floor."
+            }
+          ]
         },
         {
           "id": "i-ac-nerve",
           "text": [
             {
-              "text": "Protect the infrapatellar branch of the "
-            },
-            {
-              "text": "saphenous nerve",
+              "text": "Nerve:",
               "bold": true
             },
             {
-              "text": " at the harvest site; numbness beside the scar is common."
+              "text": " protect the infrapatellar branch of the saphenous nerve at the harvest site; numbness beside the scar is common, so warn the patient."
             }
           ]
         },
@@ -389,14 +556,11 @@
           "id": "i-ac-tunnel",
           "text": [
             {
-              "text": "Drill the tunnels at the native footprints. "
-            },
-            {
-              "text": "A misplaced tunnel",
+              "text": "Tunnels:",
               "bold": true
             },
             {
-              "text": ", usually too far forward on the femur, is the classic technical cause of failure. It also limits bending."
+              "text": " drill them at the native footprints, where the old ligament was attached. A misplaced tunnel, usually too far forward on the femur, is the classic technical cause of failure. It also limits bending."
             }
           ]
         },
@@ -404,14 +568,11 @@
           "id": "i-ac-back",
           "text": [
             {
-              "text": "Know what lies behind the posterior capsule: the "
-            },
-            {
-              "text": "popliteal artery",
+              "text": "Danger behind:",
               "bold": true
             },
             {
-              "text": "."
+              "text": " the popliteal artery lies just behind the posterior capsule. Keep the knee bent and guard the drill."
             }
           ]
         },
@@ -419,14 +580,11 @@
           "id": "i-ac-return",
           "text": [
             {
-              "text": "Return to pivoting sport no earlier than "
-            },
-            {
-              "text": "9 months",
+              "text": "Return",
               "bold": true
             },
             {
-              "text": ", and only when strength and hop tests match the other leg."
+              "text": " to pivoting sport no earlier than 9 months, and only when strength and hop tests match the other leg."
             }
           ]
         }
@@ -449,14 +607,14 @@
           "bold": true
         },
         {
-          "text": " Nearly one in five injures the popliteal artery, and an intimal tear may leave a pulse at first. Measure the ankle-brachial index in every one. "
+          "text": " Nearly one in five injures the popliteal artery, which is tied down above and below the joint, and an intimal tear (of the inner lining) may leave a pulse at first. Measure the ankle-brachial index in every one: the systolic pressure at the ankle, by cuff and Doppler, divided by that at the arm. "
         },
         {
-          "text": "Below 0.9: CT angiography. No pulse, or a cold foot after reduction: theatre now.",
+          "text": "Below 0.9: CT angiography.",
           "bold": true
         },
         {
-          "text": " If it is normal, repeat it for at least 24 hours. Test the common peroneal nerve, and watch for compartment syndrome."
+          "text": " No pulse, or a cold foot after reduction: theatre now. If it is normal, repeat it for at least 24 hours. Test the common peroneal nerve, and watch for compartment syndrome."
         }
       ]
     },
@@ -465,35 +623,31 @@
       "id": "b-knee-meniscus",
       "content": [
         {
-          "text": "A young patient tears a "
-        },
-        {
-          "text": "meniscus",
+          "text": "The torn meniscus in a young patient",
           "bold": true
         },
         {
-          "text": " by twisting a bent, loaded knee. The knee swells by the next day and catches, with pain on the "
-        },
-        {
-          "text": "joint line",
-          "bold": true
-        },
-        {
-          "text": "; McMurray may click. A large "
+          "text": " comes from twisting a bent, loaded knee. The knee swells by the next day and catches, with pain on the joint line; McMurray (bending the knee fully, then turning the foot while straightening it) may click. A large "
         },
         {
           "text": "bucket-handle",
           "bold": true
         },
         {
-          "text": " fragment flips into the notch and blocks the last degrees of extension. That is a truly "
-        },
+          "text": " fragment flips into the notch and blocks the last degrees of extension. That is a truly locked knee, and it needs arthroscopy (keyhole surgery) within days."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-knee-repair",
+      "content": [
         {
-          "text": "locked knee",
+          "text": "Repair or trim?",
           "bold": true
         },
         {
-          "text": ", and it needs arthroscopy within days. Only the outer third of the meniscus has a good blood supply. Repair peripheral, vertical tears, especially in the young or with an ACL reconstruction, then protect the repair with a brace and limited weight for 6 weeks to 3 months. Otherwise trim as little as possible, because removing meniscus brings arthritis sooner."
+          "text": " Only the outer third of the meniscus has a good blood supply, so only it heals well. Repair peripheral, vertical tears, especially in the young or with an ACL reconstruction, then protect the repair with a brace and limited weight for 6 weeks to 3 months. Otherwise trim as little as possible, because removing meniscus brings arthritis sooner."
         }
       ]
     },
@@ -507,14 +661,18 @@
       "id": "b-knee-degenerative",
       "content": [
         {
-          "text": "A "
-        },
-        {
-          "text": "degenerative tear",
+          "text": "A degenerative tear in a middle-aged knee is a different thing.",
           "bold": true
         },
         {
-          "text": " in a middle-aged knee is a different thing. MRI finds such tears in many people without pain. Trials against sham surgery (FIDELITY, 2013) and against exercise showed no useful gain from trimming them. Treat with exercise and simple pain relief for at least 3 months, even if the patient reports clicking. Arthroscopy is for a knee that is truly blocked. A cyst behind the knee (Baker cyst) is usually fed by the same worn joint; treat the joint. If it bursts, it mimics a deep vein thrombosis, so do a Doppler."
+          "text": " It is part of wear, and MRI finds such tears in many people without pain. Trials against sham surgery (FIDELITY, 2013) and against exercise showed no useful gain from trimming them. Treat with exercise and simple pain relief for at least 3 months, even if the patient reports clicking. Arthroscopy is for a knee that is truly blocked. A cyst behind the knee ("
+        },
+        {
+          "text": "Baker cyst",
+          "bold": true
+        },
+        {
+          "text": ") is usually fed by the same worn joint; treat the joint. If it bursts, it mimics a deep vein thrombosis, so do a Doppler scan before you give an anticoagulant."
         }
       ]
     },
@@ -527,38 +685,50 @@
     },
     {
       "type": "text",
+      "id": "b-knee-patella-open",
+      "content": [
+        {
+          "text": "One is a sports injury that often hides itself, the other a fracture that can cost the leg. In both, the first film may look better than the knee."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-knee-patella",
       "content": [
         {
-          "text": "The patella nearly always dislocates "
-        },
-        {
-          "text": "outwards",
+          "text": "Patellar dislocation.",
           "bold": true
         },
         {
-          "text": ", in a teenager who twists on a planted foot, and often slips back before anyone sees it. To reduce it, extend the knee slowly while pushing the patella inwards. Suspect it when the inner edge of the patella is tender and the patient panics as you push the patella outwards ("
+          "text": " The patella nearly always goes outwards, in a teenager who twists on a planted foot, and often slips back before anyone sees it. "
         },
         {
-          "text": "apprehension",
+          "text": "To reduce it,",
           "bold": true
         },
         {
-          "text": "). X-ray and usually MRI look for a loose "
-        },
+          "text": " give pain relief, bend the hip to slacken the quadriceps, then extend the knee slowly while pushing the patella inwards. It slides back with a clunk and the pain eases at once. Suspect a dislocation that has already gone back when the inner edge of the patella is tender and the patient panics as you push the patella outwards (apprehension). X-ray and usually MRI look for a loose osteochondral fragment (bone with cartilage), which needs fixing or removing."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-knee-patella-after",
+      "content": [
         {
-          "text": "osteochondral fragment",
+          "text": "Afterwards.",
           "bold": true
         },
         {
-          "text": ", which needs fixing or removing. A painful full-thickness cartilage defect in a young knee may later have microfracture, a bone and cartilage graft or cultured cartilage cells. A first dislocation without one is treated by early movement and quadriceps strengthening. If it keeps happening, reconstruct the "
+          "text": " A first dislocation without a fragment is treated by early movement and quadriceps strengthening. If it keeps happening, reconstruct the "
         },
         {
           "text": "medial patellofemoral ligament",
           "bold": true
         },
         {
-          "text": ", and move the tibial tubercle if it sits too far out (TT-TG distance over about 20 mm). Pain in front of the knee on stairs, without instability, is patellofemoral pain: strengthen the hip and quadriceps."
+          "text": ", the strap that stops the patella going outwards, and move the tibial tubercle if it sits too far out (TT-TG distance, from tubercle to groove on CT or MRI, over about 20 mm). A painful full-thickness cartilage defect in a young knee may later have microfracture (small holes that let marrow cells in), a bone and cartilage graft or cultured cartilage cells. Pain in front of the knee on stairs, without instability, is patellofemoral pain: strengthen the hip and quadriceps."
         }
       ]
     },
@@ -570,7 +740,7 @@
     {
       "type": "table",
       "id": "b-knee-schatzker",
-      "caption": "Schatzker types of tibial plateau fracture",
+      "caption": "Schatzker types of tibial plateau fracture: I to III lateral, IV to VI high energy",
       "rowHeaders": true,
       "columns": [
         "Type",
@@ -581,61 +751,79 @@
         {
           "id": "r-s1",
           "cells": [
-            "I",
-            "Lateral split (young, dense bone)",
-            "Trapped lateral meniscus"
+            [
+              {
+                "text": "I"
+              }
+            ],
+            [
+              {
+                "text": "Lateral split (young, dense bone)"
+              }
+            ],
+            [
+              {
+                "text": "Lateral meniscus trapped in the split"
+              }
+            ]
           ]
         },
         {
           "id": "r-s2",
           "cells": [
-            "II",
             [
               {
-                "text": "Lateral "
-              },
-              {
-                "text": "split and depression",
-                "bold": true
-              },
-              {
-                "text": " (commonest)"
+                "text": "II"
               }
             ],
-            "Depth of the depression on CT"
+            [
+              {
+                "text": "Lateral split with depression, the commonest"
+              }
+            ],
+            [
+              {
+                "text": "How deep the surface has sunk, measured on CT"
+              }
+            ]
           ]
         },
         {
           "id": "r-s3",
           "cells": [
-            "III",
-            "Lateral depression only (older, soft bone)",
-            "Osteoporosis"
+            [
+              {
+                "text": "III"
+              }
+            ],
+            [
+              {
+                "text": "Lateral depression only (older, soft bone)"
+              }
+            ],
+            [
+              {
+                "text": "Osteoporosis: treat it, or the next bone breaks"
+              }
+            ]
           ]
         },
         {
           "id": "r-s4",
           "cells": [
-            "IV",
             [
               {
-                "text": "Medial",
-                "bold": true
-              },
-              {
-                "text": " plateau"
+                "text": "IV"
               }
             ],
             [
               {
-                "text": "High energy: "
-              },
+                "text": "Medial plateau, which takes more force to break"
+              }
+            ],
+            [
               {
-                "text": "popliteal artery",
-                "bold": true
-              },
-              {
-                "text": ", peroneal nerve, ligaments"
+                "text": "High energy: popliteal artery, peroneal nerve, ligaments. Treat it like a knee dislocation"
               }
             ]
           ]
@@ -643,23 +831,39 @@
         {
           "id": "r-s5",
           "cells": [
-            "V",
-            "Both condyles",
-            "Soft tissue swelling"
+            [
+              {
+                "text": "V"
+              }
+            ],
+            [
+              {
+                "text": "Both condyles"
+              }
+            ],
+            [
+              {
+                "text": "Soft tissue swelling and blisters"
+              }
+            ]
           ]
         },
         {
           "id": "r-s6",
           "cells": [
-            "VI",
-            "Shaft separated from the joint",
             [
               {
-                "text": "Compartment syndrome",
-                "bold": true
-              },
+                "text": "VI"
+              }
+            ],
+            [
               {
-                "text": ", open injury"
+                "text": "Shaft separated from the joint"
+              }
+            ],
+            [
+              {
+                "text": "Compartment syndrome (tight, very painful calf), open injury"
               }
             ]
           ]
@@ -667,18 +871,55 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-knee-plateau-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "16d7dafe852d5dfaec31425397f83527d1ba98bef64390aa99abfaa8d800dbe1",
+        "width": 1507,
+        "height": 2065
+      },
+      "alt": "Four pictures of one left knee. (a) Front X-ray with a sunken outer tibial surface. (b) CT slice showing the outer surface pushed down and an outer piece split off. (c) 3D CT with a vertical split in the outer condyle. (d) X-ray after surgery with a plate and screws on the outer side.",
+      "caption": "Schatzker II fracture. The X-ray (a) shows only a dip. The CT (b) shows how far the surface has sunk and the split at the outer edge, and (c) shows where the split runs. In (d) the surface is lifted, and the top screws lie just under it like rafters under a roof.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Schatzker II tibial plateau fracture: radiograph, CT, 3D CT and after fixation (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13547493/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs and CT: Front Surg 2026;13:1884502, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "text",
       "id": "b-knee-plateau",
       "content": [
         {
-          "text": "Get a CT for every plateau fracture you may operate on, and check pulses, nerve and compartments first. Undisplaced, stable fractures are braced and kept off full weight for about 6 to 12 weeks while the knee moves. Operate for an open fracture, a compartment syndrome or arterial injury, a knee that opens to varus or valgus stress, a wide condyle, or a joint step of more than about 2 to 3 mm. The step cut-off is debated; stability and alignment matter more. "
-        },
-        {
-          "text": "Swollen, blistered skin decides the timing",
+          "text": "First check pulses, nerve and compartments, then get a CT",
           "bold": true
         },
         {
-          "text": ": span the knee with an external fixator, then plate it 1 to 2 weeks later when the skin wrinkles. The operation lifts the depressed surface, fills the gap below it with graft, and buttresses it with a plate. Late problems are stiffness and arthritis."
+          "text": " for every plateau fracture you may operate on. Undisplaced, stable fractures are braced and kept off full weight for about 6 to 12 weeks while the knee moves, because an immobile knee stiffens. "
+        },
+        {
+          "text": "Operate",
+          "bold": true
+        },
+        {
+          "text": " for an open fracture, a compartment syndrome or arterial injury, a knee that opens to varus or valgus stress, a wide condyle, or a joint step of more than about 2 to 3 mm. The step cut-off is debated; stability and alignment matter more."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-knee-plateau-op",
+      "content": [
+        {
+          "text": "Swollen, blistered skin decides the timing.",
+          "bold": true
+        },
+        {
+          "text": " Cutting through it invites wound breakdown and infection. Span the knee with an external fixator (pins in the bone joined by an outside bar), then plate it 1 to 2 weeks later when the skin wrinkles. The operation lifts the depressed surface, fills the gap below it with graft, and buttresses it with a plate. Late problems are stiffness and arthritis."
         }
       ]
     },
@@ -687,23 +928,56 @@
       "id": "h-knee-oa",
       "level": 1,
       "text": "Arthritis: osteotomy, partial or total replacement",
-      "minutes": 6
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-knee-oa-open",
+      "content": [
+        {
+          "text": "The operation is chosen by three things: how many compartments are worn, how the leg is aligned, and how the patient lives. All three can be judged in the clinic."
+        }
+      ]
     },
     {
       "type": "text",
       "id": "b-knee-oa",
       "content": [
         {
-          "text": "Osteoarthritis usually starts on the inner side, and the leg bows into "
-        },
-        {
-          "text": "varus",
+          "text": "Osteoarthritis usually starts on the inner side, and the leg bows into varus",
           "bold": true
         },
         {
-          "text": ". Diagnose it from the history in a patient of 45 or over. Exercise, weight loss and a topical NSAID come first. Washing out the joint does not help. Refer when pain and lost function harm daily life despite this. Take weight-bearing films and, before an osteotomy, a full-length film to measure alignment. Do not refuse surgery on age or weight alone. Give no steroid injection within 3 months before a replacement."
+          "text": ", which loads the worn side still more. Diagnose it from the history in a patient of 45 or over. Exercise, weight loss and a topical non-steroidal anti-inflammatory drug (NSAID) come first. Washing out the joint does not help. Refer when pain and lost function harm daily life despite this. Always turn the flexed hip: a worn hip can hurt only at the knee. Take "
+        },
+        {
+          "text": "weight-bearing films",
+          "bold": true
+        },
+        {
+          "text": ", because a lying film hides lost cartilage, and before an osteotomy a full-length film to measure alignment. Do not refuse surgery on age or weight alone. Give no steroid injection within 3 months before a replacement."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-knee-oa-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "b5dd6b8073ab614c6ab7e4985f26dde6aeedce0a1a3d11b18a5e7082d44394e0",
+        "width": 750,
+        "height": 914
+      },
+      "alt": "Standing front X-ray of a right knee, marked R and WB. On the inner side the femur sits directly on the tibia with no gap, and the bone there is whiter. A gap remains on the outer side. Bony spurs stick out at the edges.",
+      "caption": "Severe osteoarthritis on a weight-bearing (WB) film. Look for four things: lost joint space (inner side, bone on bone), bony spurs (osteophytes), white bone under the surface (sclerosis), and cysts, which may be absent. The outer side still has a gap.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Weight-bearing knee radiograph: severe osteoarthritis, Kellgren-Lawrence grade 4 (Figure 5)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12664746/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: Cureus 2025;17(10):e95638, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "algorithm",
@@ -759,18 +1033,24 @@
       "id": "b-knee-uka",
       "content": [
         {
-          "text": "TOPKAT",
+          "text": "Partial or total?",
           "bold": true
         },
         {
-          "text": " (2019) compared partial with total replacement for medial arthritis. Function, reoperations and complications at 5 years were similar, and the partial replacement cost less. A partial knee recovers faster and feels more natural, but registries show it is "
-        },
+          "text": " A partial (unicompartmental) replacement resurfaces only the worn side. TOPKAT (2019) compared partial with total replacement for medial arthritis. Function, reoperations and complications at 5 years were similar, and the partial replacement cost less. A partial knee recovers faster and feels more natural, but registries show it is revised more often (about 7 in 10 last 25 years, against 8 in 10 total knees), partly because arthritis spreads and partly because it is easier to convert."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-knee-hto",
+      "content": [
         {
-          "text": "revised more often",
+          "text": "High tibial osteotomy",
           "bold": true
         },
         {
-          "text": " (about 7 in 10 last 25 years, against 8 in 10 total knees), partly because arthritis spreads and partly because it is easier to convert. After a high tibial osteotomy, look for nonunion, loss of correction, peroneal nerve injury (closing wedge from the outer side) and compartment syndrome."
+          "text": " cuts the upper tibia and opens or closes a wedge to straighten the leg, so the healthy outer side carries more load. Afterwards look for nonunion, loss of correction, peroneal nerve injury (closing wedge from the outer side) and compartment syndrome."
         }
       ]
     },
@@ -786,42 +1066,49 @@
       "items": [
         {
           "id": "i-tk-cut",
-          "text": "Midline incision, medial parapatellar approach. Cut the bones square to the mechanical axis, or to the planned alignment."
+          "text": [
+            {
+              "text": "Open and cut:",
+              "bold": true
+            },
+            {
+              "text": " midline incision, medial parapatellar approach (beside the patella). Cut the bones square to the mechanical axis, the line from hip to ankle, or to the planned alignment."
+            }
+          ]
         },
         {
           "id": "i-tk-balance",
-          "text": "Balance the gaps: the knee should be equally tight in flexion and extension. A gap left loose gives instability; one left tight gives stiffness."
+          "text": [
+            {
+              "text": "Balance the gaps:",
+              "bold": true
+            },
+            {
+              "text": " the knee should be equally tight in flexion and extension. A gap left loose gives instability; one left tight gives stiffness."
+            }
+          ]
         },
         {
           "id": "i-tk-implant",
-          "text": "Implant: usually cemented, either keeping the PCL or replacing it. More constraint adds stability but loads the fixation and loosens sooner. Keep a hinge for a very unstable or deformed knee."
+          "text": [
+            {
+              "text": "Implant:",
+              "bold": true
+            },
+            {
+              "text": " usually cemented, either keeping the PCL or replacing it with a post in the plastic. More constraint adds stability but loads the fixation and loosens sooner. Keep a hinge for a very unstable or deformed knee."
+            }
+          ]
         },
         {
           "id": "i-tk-risk",
           "text": [
             {
-              "text": "At risk: the "
-            },
-            {
-              "text": "popliteal artery",
+              "text": "At risk:",
               "bold": true
             },
             {
-              "text": " behind the tibia, the "
-            },
-            {
-              "text": "medial collateral ligament",
-              "bold": true
-            },
-            {
-              "text": " and the "
-            },
-            {
-              "text": "patellar tendon",
-              "bold": true
-            },
-            {
-              "text": " attachment."
+              "text": " the popliteal artery behind the tibia, the medial collateral ligament and the patellar tendon attachment."
             }
           ]
         },
@@ -829,27 +1116,25 @@
           "id": "i-tk-valgus",
           "text": [
             {
-              "text": "Correcting a fixed "
-            },
-            {
-              "text": "valgus, flexed",
+              "text": "Fixed valgus, flexed knee:",
               "bold": true
             },
             {
-              "text": " knee stretches the "
-            },
-            {
-              "text": "common peroneal nerve",
-              "bold": true
-            },
-            {
-              "text": ". If the foot drops afterwards, loosen the dressings and bend the knee."
+              "text": " correcting it stretches the common peroneal nerve. If the foot drops afterwards, loosen the dressings and bend the knee."
             }
           ]
         },
         {
           "id": "i-tk-txa",
-          "text": "Give tranexamic acid and an antibiotic before the incision. Walk on the day of surgery or the next."
+          "text": [
+            {
+              "text": "Around it:",
+              "bold": true
+            },
+            {
+              "text": " give tranexamic acid and an antibiotic before the incision. Walk on the day of surgery or the next. Never leave a pillow under the knee, or it heals bent."
+            }
+          ]
         }
       ],
       "segments": [
@@ -862,21 +1147,38 @@
       "id": "b-knee-tkr-problems",
       "content": [
         {
-          "text": "Replacement relieves pain well in most patients, and about 8 in 10 total knees last 25 years. Warn the patient first that "
-        },
-        {
-          "text": "up to 1 in 5 still has pain or is dissatisfied",
+          "text": "What to tell the patient.",
           "bold": true
         },
         {
-          "text": ". Clots are common, so give prophylaxis: one tested plan is rivaroxaban 10 mg once daily for 5 days, then aspirin 81 mg (75 mg is the usual Indian tablet) once daily for 9 more days ("
+          "text": " Replacement relieves pain well in most patients, and about 8 in 10 total knees last 25 years. Warn the patient first that up to 1 in 5 still has pain or is dissatisfied. "
         },
         {
-          "text": "EPCAT II",
+          "text": "Infection",
           "bold": true
         },
         {
-          "text": ", 2018). It left out patients at high risk of clots, such as those with a previous clot or cancer; they need an anticoagulant throughout. In 2026 EPCAT III found aspirin alone from the start no worse than this plan. Infection affects 1 to 2%: a leaking wound is explored early, not given tablets. A stiff knee that fails to bend to 90 degrees by about 6 to 12 weeks may need manipulation under anaesthetic. Later come loosening, instability and periprosthetic fracture."
+          "text": " affects 1 to 2%: a leaking wound is explored early, not given tablets, because drugs do not reach the film of bacteria on the implant. A "
+        },
+        {
+          "text": "stiff knee",
+          "bold": true
+        },
+        {
+          "text": " that fails to bend to 90 degrees by about 6 to 12 weeks may need manipulation under anaesthetic. Later come loosening, instability and periprosthetic fracture (a break around the implant)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-knee-clots",
+      "content": [
+        {
+          "text": "Preventing clots.",
+          "bold": true
+        },
+        {
+          "text": " They are common after this operation. One tested plan is rivaroxaban 10 mg once daily for 5 days, then aspirin 81 mg (75 mg is the usual Indian tablet) once daily for 9 more days (EPCAT II trial, 2018). It left out patients at high risk of clots, such as those with a previous clot or cancer; they need an anticoagulant throughout. In 2026 EPCAT III found aspirin alone from the start no worse than this plan."
         }
       ]
     },
@@ -941,6 +1243,60 @@
     }
   ],
   "questions": [
+    {
+      "id": "q-knee-extensor",
+      "stem": "A 32-year-old volleyball player lands from a jump and feels a snap at the front of the knee. He cannot lift the straight leg off the bed. There is a gap below the patella, and the lateral film shows the patella sitting high, with no fracture. What is the right plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Extension splint and quadriceps exercises"
+        },
+        {
+          "key": "B",
+          "text": "Early surgical repair of the patellar tendon"
+        },
+        {
+          "key": "C",
+          "text": "MRI in 6 weeks if the knee still gives way"
+        },
+        {
+          "key": "D",
+          "text": "ACL reconstruction"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A splint heals an undisplaced patellar fracture.",
+          "C": "The film shows no fracture, so it looks like a sprain.",
+          "D": "A snap on landing suggests the ACL."
+        },
+        "whyRight": "He has lost his extensor mechanism. A gap below a high patella in a patient under 40 is a ruptured patellar tendon. The quadriceps pulls the patella up and shortens, so a complete rupture needs early repair. After weeks it is much harder to bring down.",
+        "memoryCues": [
+          "Cannot raise the straight leg: find the gap.",
+          "Gap below, patella high: patellar tendon."
+        ],
+        "allOptions": {
+          "A": "A splint suits an undisplaced fracture with a working straight leg raise.",
+          "B": "Correct.",
+          "C": "Waiting lets the tendon shrink back.",
+          "D": "An ACL tear gives a tense, unstable knee, but the patient can still raise the leg."
+        },
+        "references": [
+          {
+            "source": "Bailey & Love 28e, The knee"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "extensor mechanism",
+        "patellar tendon"
+      ],
+      "teaches": [
+        "b-knee-ottawa-use"
+      ]
+    },
     {
       "id": "q-knee-haemarthrosis",
       "stem": "A 24-year-old footballer lands awkwardly, hears a pop, and his knee is tense within an hour. The film shows a tiny flake of bone beside the outer edge of the tibial plateau. What does the flake most strongly suggest?",
@@ -1320,14 +1676,14 @@
       "id": "c-kn-zone",
       "front": "Which part of the meniscus heals after repair?",
       "back": "The outer third, which has a blood supply.",
-      "sourceBlockId": "b-knee-meniscus",
+      "sourceBlockId": "b-knee-repair",
       "kind": "manual"
     },
     {
       "id": "c-kn-mpfl",
       "front": "Recurrent patellar dislocation: which ligament is reconstructed?",
       "back": "The medial patellofemoral ligament.",
-      "sourceBlockId": "b-knee-patella",
+      "sourceBlockId": "b-knee-patella-after",
       "kind": "manual"
     },
     {

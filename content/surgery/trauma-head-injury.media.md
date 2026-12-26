@@ -1,7 +1,7 @@
 # Media plan: head injury
 
 - `h-thi-assess`: none. Scores and CT rules are tables.
-- `h-thi-clots`: pictures `b-thi-edh-image` (extradural, biconvex) and `b-thi-asdh-image` (acute subdural growing between two scans).
+- `h-thi-clots`: pictures `b-thi-edh-image` (extradural, biconvex), `b-thi-asdh-image` (acute subdural growing between two scans), `b-thi-dai-image` (diffuse axonal injury, CT and MRI) and `b-thi-csdh-image` (chronic subdural before and after burr hole).
 - `h-thi-icp`: none. Targets are a table; herniation is an algorithm.
 - `h-thi-bsd`: none. The law and the bedside tests are lists; a picture would be decorative.
 
@@ -56,3 +56,17 @@ This section gives the current state of every item marked "open at that review" 
 |---|---|---|---|---|
 | already in the library (medicine note `tbi-head-injury`): same file, title and credit | https://pmc-oa-opendata.s3.amazonaws.com/PMC12994094.1/cureus-0018-00000103641-i01.jpg | Extradural haematoma with air foci and mass effect on non-contrast CT (Figure 1) | CT: Cureus 2026;18(2):e103641, CC BY 4.0, via PMC | f94a807bbcd65d163d1cb232b027bd62727e73cea61b666d8eecae67215b4e5e |
 | trauma-acute-subdural-growing-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12858658.1/cureus-0017-00000100531-i01.jpg | Acute subdural haematoma growing between two CT scans (Figure 1) | CT: Cureus 2025;17(12):e100531, CC BY 4.0, via PMC | e92e9668272fe3ae8ef51beb5c19b7beb12cdb79183b1afaca74783703f3032c |
+| trauma-diffuse-axonal-injury-ct-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC12454458.1/62_2025_1507_Fig1_HTML.jpg | Diffuse axonal injury: near-normal CT with lesions on MRI (Figure 1) | CT and MRI: Clin Neuroradiol 2025;35(3):521-32, CC BY 4.0, via PMC | 306cf3642edbc62894d7fdcb318448fef6c9f2ec95d2e5ec642b326700b0051f |
+| trauma-chronic-subdural-before-after-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12122768.1/fonc-15-1517778-g001.jpg | Chronic subdural haematoma before and after burr-hole drainage, CT (Figure 1) | CT: Front Oncol 2025;15:1517778, CC BY 4.0, via PMC | 12bbbf7dc3f58d91fa3ef8b5dda1992183f74fc0ee08b912a2e0dfdff6906d8f |
+
+### Deepened 26 Dec 2026
+
+- Deepened 26 Dec 2026: introduction, how to score the GCS, how to read the CT, children's CT rules, admission and written advice, herniation, reasons for each target, concussion advice, and two pictures added. No dose, limit, answer key or id changed.
+- New facts and sources: NICE NG232 recommendations 1.5.8 to 1.5.13 read on nice.org.uk on 26 Dec 2026: adult criteria and dangerous mechanism (over 1 m or 5 stairs), children under 16 (1.5.10 to 1.5.12), anticoagulants. This closes the earlier "page not opened" items for the CT criteria.
+- Santarius trial, recurrence 9.3% with a drain and 24% without (PMC13805723): closes the open item on the 48-hour drain. GCS-P subtracts the pupil score from the GCS (PMC13605286): closes that open item.
+- Relative rest of 24 to 48 hours, then a graded return, after concussion (Amsterdam statement, in PMC12473452).
+- General teaching, no source opened: where to press for the GCS and for how long, order of reading a CT, the reasons given in the targets table.
+
+## Drawings wanted
+
+- After `b-thi-hern`: coronal section of the skull with a clot on one side, the medial temporal lobe pushed over the tentorium on to the third nerve and midbrain, and the falx shifted; labels for each and for the dilated pupil.

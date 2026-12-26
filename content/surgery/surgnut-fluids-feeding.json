@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 27
+        "minutes": 40
       },
       {
         "segment": "practice",
-        "minutes": 20
+        "minutes": 30
       },
       {
         "segment": "pg",
-        "minutes": 25
+        "minutes": 37
       },
       {
         "segment": "mbbs",
-        "minutes": 18
+        "minutes": 28
       }
     ],
     "aliases": [
@@ -68,14 +68,19 @@
       "id": "h-sn-maint",
       "level": 1,
       "text": "Prescribing fluid: maintenance and what goes in the bag",
-      "minutes": 5
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-sn-intro",
+      "content": "Writing the drip chart is often the first job a surgical resident is given, and the one least taught. Fluids and food are drugs: the wrong bag causes oedema or fits, and the first feed can stop a starved heart. After this note you should be able to judge whether a patient is dry or full, write a day's fluid, replace gut losses, spot malnutrition before the operation, choose a feeding route, and start feeding safely."
     },
     {
       "type": "text",
       "id": "b-sn-rs",
       "content": [
         {
-          "text": "Every fluid order answers one of four questions, then gets checked. NICE calls them the 5 Rs: "
+          "text": "Every fluid order answers one of four questions, then gets checked. NICE, the British guideline body, calls them the 5 Rs: "
         },
         {
           "text": "Resuscitation",
@@ -96,28 +101,95 @@
           "bold": true
         },
         {
-          "text": " (what are they losing?), "
+          "text": " (what are they losing? Count fever, diarrhoea and a tracheostomy), "
         },
         {
           "text": "Redistribution",
           "bold": true
         },
         {
-          "text": " (is fluid in the wrong place, as in sepsis or ileus?) and "
+          "text": " (is fluid in the wrong place, as in sepsis or a paralysed bowel?) and "
         },
         {
           "text": "Reassessment",
           "bold": true
         },
         {
-          "text": ". If the gut works and the patient can drink, IV fluid is not needed. Fever, diarrhoea and a tracheostomy raise the daily loss: count them. Stop it as soon as oral intake is enough."
+          "text": ". A patient who can drink enough needs no drip."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sn-assess",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a-shock",
+          "text": [
+            {
+              "text": "Needs fluid now:",
+              "bold": true
+            },
+            {
+              "text": " systolic pressure below 100 mmHg, pulse above 90, capillary refill over 2 seconds or cold hands, breathing above 20 a minute, or an early warning score (NEWS) of 5 or more. Improvement when you raise the legs suggests that fluid will help."
+            }
+          ]
+        },
+        {
+          "id": "i-a-dry",
+          "text": [
+            {
+              "text": "Dry but not shocked:",
+              "bold": true
+            },
+            {
+              "text": " thirst, dry mouth, dark and scanty urine, falling weight."
+            }
+          ]
+        },
+        {
+          "id": "i-a-full",
+          "text": [
+            {
+              "text": "Too full:",
+              "bold": true
+            },
+            {
+              "text": " raised neck veins, crackles at the lung bases, swelling at the ankles or sacrum, rising weight."
+            }
+          ]
+        },
+        {
+          "id": "i-a-chart",
+          "text": [
+            {
+              "text": "On the chart:",
+              "bold": true
+            },
+            {
+              "text": " intake and output, with drains and stoma. Weigh daily: 1 kg gained overnight is 1 litre of water, not flesh."
+            }
+          ]
+        },
+        {
+          "id": "i-a-blood",
+          "text": [
+            {
+              "text": "In the blood:",
+              "bold": true
+            },
+            {
+              "text": " sodium, potassium, chloride, bicarbonate, creatinine and urea, daily while on a drip."
+            }
+          ]
         }
       ]
     },
     {
       "type": "table",
       "id": "b-sn-daily",
-      "caption": "Routine maintenance for 24 hours (NICE CG174)",
+      "caption": "Routine maintenance for 24 hours in an adult who cannot drink (NICE CG174)",
       "rowHeaders": true,
       "columns": [
         "Need",
@@ -146,18 +218,23 @@
           "cells": [
             "Glucose",
             "50 to 100 g in total, whatever the weight",
-            "1 to 2 L of 5% dextrose. It limits starvation ketosis; it is not feeding"
+            "1 to 2 L of 5% dextrose. Enough to stop the body making ketones; it is not feeding"
           ]
         },
         {
           "id": "r-less",
           "cells": [
             "Water, if older, frail, in kidney or heart failure, or at refeeding risk",
-            "20 to 25 mL/kg",
+            "20 to 25 mL/kg, because they clear water slowly",
             "1.2 to 1.5 L"
           ]
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-sn-example",
+      "content": "One way to write it for a 60 kg adult with working kidneys and a normal potassium: 500 mL of 0.9% saline and 1 L of 5% dextrose, with 20 mmol of potassium chloride in each 500 mL, over 24 hours. That gives 1.5 L of water, 77 mmol of sodium, 60 mmol of potassium and 50 g of glucose, at about 62 mL an hour. Write one day at a time, after today's blood results."
     },
     {
       "type": "table",
@@ -179,17 +256,17 @@
             "154",
             "154",
             "None",
-            "Vomiting and gastric loss; large volumes cause hyperchloraemic acidosis"
+            "Vomiting and gastric loss. Large volumes cause acidosis, because the extra chloride pushes bicarbonate down"
           ]
         },
         {
           "id": "r-rl",
           "cells": [
-            "Ringer's lactate",
+            "Ringer's lactate (Hartmann's solution is nearly the same)",
             "About 131",
             "About 111",
             "K 5, Ca 2, lactate 29",
-            "Resuscitation, theatre, burns, gut losses below the pylorus"
+            "Resuscitation, theatre, burns, gut losses below the pylorus. The liver turns lactate into bicarbonate"
           ]
         },
         {
@@ -199,7 +276,7 @@
             "0",
             "0",
             "Glucose 50 g",
-            "Free water. Never for resuscitation"
+            "Free water: the glucose is used and water is left, which spreads into all cells. Never for resuscitation"
           ]
         },
         {
@@ -230,14 +307,14 @@
       "title": "Where people go wrong: three pints a day of saline",
       "content": [
         {
-          "text": "One litre of 0.9% saline holds 154 mmol of sodium, more than two days' need for a 60 kg adult. Three bags a day is over a week's salt. After surgery the kidney holds on to sodium and water, so the result is oedema, ileus, slow wound healing and acidosis. The opposite mistake is worse: "
+          "text": "One litre of 0.9% saline holds 154 mmol of sodium, more than two days' need for a 60 kg adult. Three bags a day is over a week's salt. After surgery the kidney holds on to sodium and water, so the result is oedema, a slow bowel, slow healing and acidosis. The opposite mistake is worse: "
         },
         {
           "text": "litres of 5% dextrose alone after surgery cause hyponatraemia",
           "bold": true
         },
         {
-          "text": ", because ADH is high and the free water cannot leave. NICE warns that more than 2.5 L a day of maintenance fluid raises this risk."
+          "text": " (low sodium), because pain and stress release antidiuretic hormone (ADH) and the free water cannot leave. NICE warns that more than 2.5 L a day of maintenance fluid raises this risk."
         }
       ]
     },
@@ -253,7 +330,7 @@
           "bold": true
         },
         {
-          "text": ", then reassess: pulse, blood pressure, capillary refill, lactate, urine. Use 250 mL in a frail heart. A bleeding patient needs blood and control of the bleeding, not more crystalloid. Balanced crystalloid is the usual choice; saline is better for gastric loss and in a brain injury. Do not use starch: it harms kidneys and raises mortality in sepsis."
+          "text": ", then reassess: pulse, blood pressure, capillary refill, lactate, urine. Sodium keeps the fluid outside the cells, where the circulation is. Use 250 mL in a frail heart. A bleeding patient needs blood and control of the bleeding, not more crystalloid. Balanced crystalloid such as Ringer's lactate is the usual choice; saline is better for gastric loss and in a brain injury. Do not use starch: it harms kidneys and raises mortality in sepsis."
         }
       ]
     },
@@ -267,14 +344,14 @@
       "id": "b-sn-hypona",
       "content": [
         {
-          "text": "A drowsy or fitting post-operative patient with a sodium of 118 has "
+          "text": "A drowsy or fitting post-operative patient with a sodium of 118 mmol/L has "
         },
         {
           "text": "acute hyponatraemia with brain swelling",
           "bold": true
         },
         {
-          "text": ". Give 3% saline 100 to 150 mL IV over 10 to 20 minutes and repeat up to twice more; a rise of about 5 mmol/L stops the fits. Then stop: keep the total rise to 8 to 10 mmol/L in 24 hours, because faster correction can cause osmotic demyelination."
+          "text": ": water has moved into the brain cells. Give 3% saline 100 to 150 mL IV over 10 to 20 minutes and repeat up to twice more; a rise of about 5 mmol/L stops the fits. Then stop: keep the total rise to 8 to 10 mmol/L in 24 hours, because faster correction can strip the myelin in the brainstem (osmotic demyelination)."
         }
       ]
     },
@@ -283,14 +360,14 @@
       "id": "h-sn-gi",
       "level": 1,
       "text": "Gut losses and the electrolytes they take",
-      "minutes": 5
+      "minutes": 9
     },
     {
       "type": "text",
       "id": "b-sn-glands",
       "content": [
         {
-          "text": "Think of the gut as glands in series. The stomach secretes "
+          "text": "Litres a day can leave through a tube, a stoma or a fistula, and maintenance fluid will not cover it. Think of the gut as glands in series. The stomach secretes "
         },
         {
           "text": "acid, chloride and a little potassium",
@@ -311,7 +388,7 @@
           "bold": true
         },
         {
-          "text": ". So the level of the loss tells you the acid-base disorder before the blood gas comes back: above the pylorus, alkalosis; below it, acidosis."
+          "text": ". So the level of the loss tells you the acid-base disorder before the blood gas comes back: above the pylorus, alkalosis; below it, acidosis. Measure each loss daily and replace it on top of maintenance."
         }
       ]
     },
@@ -424,16 +501,21 @@
           "bold": true
         },
         {
-          "text": ", and, late on, acid urine despite alkaline blood ("
+          "text": " (low chloride, low potassium, too much bicarbonate) and, late on, acid urine despite alkaline blood ("
         },
         {
           "text": "paradoxical aciduria",
           "bold": true
         },
         {
-          "text": "). The missing ion is chloride. Rehydrate with 0.9% saline, add potassium once urine flows, and decompress the stomach. Operate when chloride, potassium and bicarbonate are near normal: an alkalotic patient may stop breathing after the anaesthetic."
+          "text": "). The missing ion is chloride."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-sn-pyloric-rx",
+      "content": "Rehydrate with 0.9% saline, add potassium once urine flows, and decompress the stomach with a nasogastric tube. Operate when chloride, potassium and bicarbonate are near normal: this is never a midnight operation, because an alkalotic patient may stop breathing after the anaesthetic."
     },
     {
       "type": "table",
@@ -450,30 +532,61 @@
           "id": "r-low",
           "cells": [
             "Low (below 3.5 mmol/L)",
-            "Ileus, weakness, flat T, U waves, arrhythmia, digoxin toxicity",
-            [
-              {
-                "text": "Oral if possible. IV potassium chloride, well mixed, no more than 40 mmol/L in a peripheral line and 10 mmol an hour on a ward; up to 20 mmol an hour with a central line and ECG monitoring. "
-              },
-              {
-                "text": "Correct magnesium too",
-                "bold": true
-              },
-              {
-                "text": ", or potassium will not rise"
-              }
-            ]
+            "Slow bowel, weakness, arrhythmia, digoxin toxicity. ECG: flat T waves, then U waves",
+            "Oral if possible. IV potassium chloride, well mixed, no more than 40 mmol/L in a peripheral line and 10 mmol an hour on a ward, because a fast rise stops the heart; up to 20 mmol an hour with a central line and ECG monitoring. Correct magnesium too, or the kidney keeps wasting potassium"
           ]
         },
         {
           "id": "r-high",
           "cells": [
             "High (6.0 or more; 6.5 or more, or any ECG change, is an emergency)",
-            "Crush, burns, AKI, reperfusion; tall T, wide QRS",
-            "Calcium gluconate 10%, 30 mL IV over 5 to 10 minutes, for the ECG; insulin 10 units with 25 g of glucose, then hourly glucose checks; salbutamol by nebuliser; then remove it (dialysis if anuric)"
+            "Crush, burns, acute kidney injury, blood returning to a dead limb. ECG: tall T, wide QRS",
+            [
+              {
+                "text": "Protect the heart:",
+                "bold": true
+              },
+              {
+                "text": " calcium gluconate 10%, 30 mL IV over 5 to 10 minutes, for the ECG. "
+              },
+              {
+                "text": "Move potassium into cells:",
+                "bold": true
+              },
+              {
+                "text": " insulin 10 units with 25 g of glucose, then hourly glucose checks; salbutamol by nebuliser. "
+              },
+              {
+                "text": "Remove it:",
+                "bold": true
+              },
+              {
+                "text": " treat the cause; dialysis if no urine"
+              }
+            ]
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-sn-hyperk-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "172f065e0cda93a925462eafbc70645e1bf6ba1ef166e9b500be4648bad92172",
+        "width": 1600,
+        "height": 898
+      },
+      "alt": "A 12-lead ECG with a slow rhythm. Tall, narrow, pointed T waves in V3 and V4 are circled in red.",
+      "caption": "High potassium in a patient with kidney injury who was taking digoxin. The T waves in V3 and V4 (red circles) are narrow and pointed like a tent, and the rate is slow. Widening of the QRS comes next, then arrest: give calcium before you wait for a repeat sample.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Hyperkalaemia ECG with bradycardia and peaked T waves (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13708270/",
+        "licence": "cc-by-4.0",
+        "credit": "ECG: Cureus 2026;18(9):e116978, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "question",
@@ -496,13 +609,13 @@
               "bold": true
             },
             {
-              "text": " drains sodium, water and magnesium faster than a patient can drink."
+              "text": " is called high output. It drains sodium, water and magnesium faster than a patient can drink."
             }
           ]
         },
         {
           "id": "i-cause",
-          "text": "Look for a cause: sepsis, partial obstruction, C. difficile, stopped steroids, a short bowel."
+          "text": "Look for a cause: sepsis, partial obstruction, C. difficile infection, steroids stopped suddenly, a short bowel."
         },
         {
           "id": "i-drink",
@@ -512,13 +625,13 @@
               "bold": true
             },
             {
-              "text": " Low-sodium drinks pull sodium into the gut and raise output. Give a glucose-saline solution with at least 90 mmol/L of sodium to sip."
+              "text": " Low-sodium drinks pull sodium into the gut and raise output. Give a glucose-saline solution with at least 90 mmol/L of sodium to sip: glucose and sodium are absorbed together, and water follows."
             }
           ]
         },
         {
           "id": "i-drug",
-          "text": "Loperamide before meals, and a proton pump inhibitor to cut gastric secretion."
+          "text": "Loperamide before meals to slow the bowel, and a proton pump inhibitor to cut gastric secretion."
         },
         {
           "id": "i-check",
@@ -577,8 +690,18 @@
           "bold": true
         },
         {
-          "text": ". With an end jejunostomy, under about 100 cm usually means long-term parenteral fluid or nutrition. With the colon joined on, about 50 to 60 cm can be enough, because the colon absorbs water, salt and short-chain fatty acids. Losing the terminal ileum adds vitamin B12 deficiency, bile salt diarrhoea, gallstones and, if the colon is present, oxalate kidney stones. After a short ileal resection (up to about 100 cm) cholestyramine controls bile salt diarrhoea; after a longer one it can worsen fat loss, so cut dietary fat. The bowel adapts over 1 to 2 years. Treat early losses as for a high-output stoma, and refer to an intestinal failure team."
+          "text": ". With an end jejunostomy, under about 100 cm usually means long-term parenteral fluid or nutrition. With the colon joined on, about 50 to 60 cm can be enough, because the colon absorbs water, salt and short-chain fatty acids. The bowel adapts over 1 to 2 years; until then treat it as a high-output stoma, with an intestinal failure team."
         }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sn-ileum",
+      "content": "Losing the terminal ileum adds vitamin B12 deficiency, bile salt diarrhoea, gallstones and, if the colon is present, oxalate kidney stones. After a short ileal resection (up to about 100 cm) cholestyramine binds the bile salts. After a longer one it can worsen fat loss, so cut dietary fat instead.",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
       ]
     },
     {
@@ -591,12 +714,12 @@
       "id": "h-sn-screen",
       "level": 1,
       "text": "Finding malnutrition before the operation",
-      "minutes": 4
+      "minutes": 5
     },
     {
       "type": "text",
       "id": "b-sn-why",
-      "content": "Malnourished patients leak, get infected and stay longer. You will miss them unless you screen, because an overweight patient can lose 12 kg and still look well. Weigh everyone, ask for the usual weight six months ago, and screen on admission and weekly after that."
+      "content": "Malnourished patients leak, get infected and stay longer, because healing and immunity both need protein. You will miss them unless you screen: an overweight patient can lose 12 kg and still look well. Weigh everyone, ask for the usual weight six months ago, and screen on admission and weekly after that."
     },
     {
       "type": "table",
@@ -612,36 +735,17 @@
         {
           "id": "r-must",
           "cells": [
-            "MUST",
-            "BMI (18.5 to 20 scores 1, below 18.5 scores 2); weight loss in 3 to 6 months (5 to 10% scores 1, above 10% scores 2); acutely ill with no intake for over 5 days scores 2",
-            [
-              {
-                "text": "0 low, 1 medium, "
-              },
-              {
-                "text": "2 or more high risk",
-                "bold": true
-              },
-              {
-                "text": ": treat"
-              }
-            ]
+            "MUST (Malnutrition Universal Screening Tool), for any ward",
+            "BMI, body mass index (18.5 to 20 scores 1, below 18.5 scores 2); weight loss in 3 to 6 months (5 to 10% scores 1, above 10% scores 2); acutely ill with no intake for over 5 days scores 2",
+            "0 low, 1 medium, 2 or more high risk: treat"
           ]
         },
         {
           "id": "r-nrs",
           "cells": [
-            "NRS-2002",
+            "NRS-2002 (Nutritional Risk Screening), for hospital patients",
             "Nutritional state 0 to 3, severity of disease 0 to 3, plus 1 for age 70 or more",
-            [
-              {
-                "text": "3 or more: at risk",
-                "bold": true
-              },
-              {
-                "text": ". 5 or more: high risk before surgery"
-              }
-            ]
+            "3 or more: at risk. 5 or more: high risk before surgery"
           ]
         },
         {
@@ -655,20 +759,17 @@
         {
           "id": "r-glim",
           "cells": [
-            "GLIM (diagnosis, after a positive screen)",
-            [
-              {
-                "text": "One body finding (weight loss, low BMI, low muscle mass) "
-              },
-              {
-                "text": "and",
-                "bold": true
-              },
-              {
-                "text": " one cause (poor intake or absorption, inflammation or disease)"
-              }
-            ],
+            "GLIM (global consensus criteria), to diagnose after a positive screen",
+            "One body finding (weight loss, low BMI, low muscle mass) and one cause (poor intake or absorption, inflammation or disease)",
             "Both needed. Severity comes from the body finding"
+          ]
+        },
+        {
+          "id": "r-arm",
+          "cells": [
+            "Arm measurements, when weight misleads (oedema, ascites)",
+            "Mid-upper arm circumference in cm, minus 0.314 times the triceps skinfold in mm",
+            "Estimates arm muscle; follow the trend"
           ]
         }
       ]
@@ -699,7 +800,7 @@
           "bold": true
         },
         {
-          "text": " ESPEN counts any one of: weight loss above 10 to 15% in 6 months, BMI below 18.5, NRS-2002 of 5 or more or SGA grade C, or albumin below 30 g/L without liver or kidney disease. Feed first: the 2025 update says 10 to 14 days (older edition: 7 to 14 days)."
+          "text": " ESPEN, the European nutrition society, counts any one of: weight loss above 10 to 15% in 6 months, BMI below 18.5, NRS-2002 of 5 or more or SGA (Subjective Global Assessment) grade C, or albumin below 30 g/L without liver or kidney disease. Feed first: the 2025 update says 10 to 14 days (older edition: 7 to 14 days)."
         }
       ]
     },
@@ -716,7 +817,7 @@
               "bold": true
             },
             {
-              "text": " solids until 6 hours and clear fluids until 2 hours before anaesthesia, if there is no aspiration risk. A carbohydrate drink is an option, but not in poorly controlled diabetes or gastroparesis."
+              "text": " solids until 6 hours and clear fluids until 2 hours before anaesthesia, if there is no aspiration risk. A carbohydrate drink is an option, but not in poorly controlled diabetes or gastroparesis (a stomach that empties slowly)."
             }
           ]
         },
@@ -732,7 +833,7 @@
               "bold": true
             },
             {
-              "text": " drink and eat from the first day in most operations, including colorectal. An anastomosis does not need days of nil by mouth."
+              "text": " drink and eat from the first day in most operations, including colorectal. An anastomosis (bowel join) does not need days of nil by mouth: saliva and gastric juice cross it anyway."
             }
           ]
         },
@@ -752,7 +853,12 @@
       "id": "h-sn-feed",
       "level": 1,
       "text": "Enteral and parenteral feeding",
-      "minutes": 6
+      "minutes": 12
+    },
+    {
+      "type": "text",
+      "id": "b-sn-feed-why",
+      "content": "Once you have decided to feed, settle three things in order: how much, by which route, and how to know the tube or line is safe. Most harm comes from skipping the third."
     },
     {
       "type": "table",
@@ -778,7 +884,7 @@
           "cells": [
             "Protein",
             "1.2 to 1.5 g/kg; up to 2 g/kg in burns, trauma and sepsis",
-            "6.25 g of protein holds 1 g of nitrogen"
+            "More than a healthy adult needs, because injury breaks down muscle. 6.25 g of protein holds 1 g of nitrogen"
           ]
         },
         {
@@ -786,7 +892,7 @@
           "cells": [
             "In parenteral feeds",
             "Glucose about 3 to 5 g/kg, never faster than 5 mg/kg a minute; lipid about 1 g/kg, at most 1.5",
-            "About 150 to 200 non-protein kcal for each gram of nitrogen when stable; nearer 100 in critical illness"
+            "About 150 to 200 non-protein kcal for each gram of nitrogen when stable, so that protein builds tissue and is not burnt; nearer 100 in critical illness"
           ]
         },
         {
@@ -865,7 +971,7 @@
     {
       "type": "table",
       "id": "b-sn-tubes",
-      "caption": "Tubes and what goes wrong",
+      "caption": "Feeding tubes and what goes wrong",
       "rowHeaders": true,
       "columns": [
         "Route",
@@ -876,36 +982,17 @@
         {
           "id": "r-ng",
           "cells": [
-            "Nasogastric",
+            "Nasogastric (nose to stomach)",
             "Under 4 weeks",
-            [
-              {
-                "text": "Feeding into the lung",
-                "bold": true
-              },
-              {
-                "text": ": confirm with aspirate pH of 5.5 or less, or an X-ray if there is no aspirate or the pH is higher (acid blockers raise it), never by blowing air. Sinusitis, displacement, aspiration (head up 30 to 45 degrees)"
-              }
-            ]
+            "Feeding into the lung: confirm with aspirate pH of 5.5 or less, or an X-ray if there is no aspirate or the pH is higher (acid blockers raise it), never by blowing air. Aspiration: keep the head up 30 to 45 degrees. Sinusitis, displacement"
           ]
         },
         {
           "id": "r-peg",
           "cells": [
-            "PEG",
+            "PEG (percutaneous endoscopic gastrostomy: through the skin into the stomach)",
             "Stroke, head and neck cancer, long-term need",
-            [
-              {
-                "text": "Site infection, leak, buried bumper. "
-              },
-              {
-                "text": "Tube out in the first 4 weeks: do not push another in blindly",
-                "bold": true
-              },
-              {
-                "text": ", the track is not mature and it may enter the peritoneum. Avoid in ascites or if the stomach cannot be brought to the wall. If an endoscope cannot pass, ask for radiological insertion (RIG)"
-              }
-            ]
+            "Site infection, leak, buried bumper (the inner plate sinks into the stomach wall). Tube out in the first 4 weeks: do not push another in blindly, the track is not mature and it may enter the peritoneum. Avoid in ascites. If an endoscope cannot pass, ask for radiological insertion (RIG)"
           ]
         },
         {
@@ -913,18 +1000,7 @@
           "cells": [
             "Feeding jejunostomy",
             "Placed at oesophagectomy, gastrectomy, major pancreatic surgery",
-            [
-              {
-                "text": "Leak, volvulus, blockage, and rarely "
-              },
-              {
-                "text": "bowel necrosis",
-                "bold": true
-              },
-              {
-                "text": ": stop the feed if there is pain, distension or shock. Feed by pump, not bolus"
-              }
-            ]
+            "Leak, volvulus, blockage, and rarely bowel necrosis: stop the feed if there is pain, distension or shock. Feed by pump, not bolus, because the jejunum cannot store a meal"
           ]
         },
         {
@@ -936,6 +1012,125 @@
           ]
         }
       ]
+    },
+    {
+      "type": "list",
+      "id": "b-sn-ngsteps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-n1",
+          "text": [
+            {
+              "text": "Prepare.",
+              "bold": true
+            },
+            {
+              "text": " Agree a hand signal for stop. Sit the patient upright. Measure from the nose to the ear lobe to the lower end of the sternum; this alone is often a little short, so add the extra length your unit advises, and mark the tube."
+            }
+          ]
+        },
+        {
+          "id": "i-n2",
+          "text": [
+            {
+              "text": "Pass.",
+              "bold": true
+            },
+            {
+              "text": " Lubricate the tip and slide it straight back along the floor of the nose, not upwards. At the throat, bend the chin to the chest and advance with each swallow of water: swallowing closes the larynx."
+            }
+          ]
+        },
+        {
+          "id": "i-n3",
+          "text": [
+            {
+              "text": "Stop and pull back",
+              "bold": true
+            },
+            {
+              "text": " if the patient coughs, goes blue or cannot speak: you are in the airway. Never push against resistance."
+            }
+          ]
+        },
+        {
+          "id": "i-n4",
+          "text": [
+            {
+              "text": "Look in the mouth",
+              "bold": true
+            },
+            {
+              "text": " for a coil. Fix the tube and record the mark at the nostril."
+            }
+          ]
+        },
+        {
+          "id": "i-n5",
+          "text": [
+            {
+              "text": "Prove it",
+              "bold": true
+            },
+            {
+              "text": " by pH or X-ray before anything goes down, and check again before each feed. Leave the wire of a fine-bore tube in until then, and never put a wire back into a tube inside the patient."
+            }
+          ]
+        },
+        {
+          "id": "i-n6",
+          "text": [
+            {
+              "text": "Do not pass it blind",
+              "bold": true
+            },
+            {
+              "text": " after a fracture of the skull base or face, or across a fresh oesophageal or gastric join: ask a senior."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sn-ng-bronchus-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "00f25ae1bbd7bdcac0bfb05e90f76edb8c6ca7789fae535444fb686c37cdbcc0",
+        "width": 1600,
+        "height": 1452
+      },
+      "alt": "Frontal chest X-ray with monitoring leads. A thin feeding tube, marked by two white arrows, runs down to the right of the midline and ends low in the right lung, above the diaphragm.",
+      "caption": "Wrong place: the tube has followed the right main bronchus and its tip (lower arrow) lies in the right lower lobe. It leaves the midline above the diaphragm. Feeding through it would fill the lung.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest X-ray of an enteric feeding tube misplaced into the right main bronchus (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13629512/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: Cureus 2026;18(9):e115588, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "image",
+      "id": "b-sn-ng-stomach-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "36e5e43db3ac45cec571224612429bb7f80383217004870ab9c8e3ee853af12c",
+        "width": 1599,
+        "height": 1351
+      },
+      "alt": "Frontal X-ray of the lower chest and upper abdomen. A feeding tube crosses the diaphragm near the midline and curves left into the stomach. A white arrow marks the tip and an orange arrow the side port.",
+      "caption": "Right place. Ask four questions of every film: does the tube run down the midline, does it pass straight over the carina (where the trachea divides), does it cross the diaphragm in the midline, and is the tip (white arrow) below the left diaphragm?",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest and abdominal X-ray of an enteric feeding tube correctly placed in the stomach (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13629512/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: Cureus 2026;18(9):e115588, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "text",
@@ -963,16 +1158,21 @@
       "id": "b-sn-pn",
       "content": [
         {
-          "text": "Parenteral nutrition is hypertonic. A full-strength bag needs a "
+          "text": "Parenteral nutrition means feeding into a vein. The solution is hypertonic and burns small veins, so a full-strength bag needs a "
         },
         {
           "text": "central line",
           "bold": true
         },
         {
-          "text": ", with one lumen kept only for the feed; weaker bags (under about 900 mOsm/L) can go peripherally for a week or less. The tip belongs in the lower superior vena cava. Avoid the femoral vein, where infection is commoner. Use a PICC for weeks, and a tunnelled line or port for months. Ready all-in-one bags are safer than separate bottles. Start at about half the target and build up over 2 to 3 days. Check glucose every 4 to 6 hours at first; sodium, potassium, phosphate, magnesium and creatinine daily until stable; liver tests and triglycerides weekly. Do not stop a full-rate bag suddenly: halve the rate for the last hour or two, or hang 10% dextrose, to avoid a low glucose."
+          "text": ", with one lumen kept only for the feed; weaker bags (under about 900 mOsm/L) can go peripherally for a week or less. The tip belongs in the lower superior vena cava, where fast flow dilutes the feed. Avoid the femoral vein, where infection is commoner. Use a PICC (a long line from an arm vein) for weeks, and a tunnelled line or port for months."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-sn-pn-run",
+      "content": "Start at about half the target and build up over 2 to 3 days. Check glucose every 4 to 6 hours at first; sodium, potassium, phosphate, magnesium and creatinine daily until stable; liver tests and triglycerides weekly. Never stop a full-rate bag suddenly, because insulin is still high: halve the rate for the last hour or two, or hang 10% dextrose."
     },
     {
       "type": "table",
@@ -997,13 +1197,8 @@
           "id": "r-line",
           "cells": [
             "Any day: fever, rigors when the line is flushed",
-            [
-              {
-                "text": "Line sepsis",
-                "bold": true
-              }
-            ],
-            "Paired cultures from line and vein, and stop using the line until they are back. Remove a short-term line if the patient is septic or cultures grow S. aureus or Candida; add an antifungal if Candida"
+            "Line sepsis",
+            "Paired cultures from line and vein, and stop using the line until they are back. Remove a short-term line if the patient is septic or cultures grow S. aureus or Candida, which stick to plastic; add an antifungal if Candida"
           ]
         },
         {
@@ -1018,8 +1213,8 @@
           "id": "r-liver",
           "cells": [
             "Weeks",
-            "Raised ALP and bilirubin, fatty liver, gallstones and sludge",
-            "Look for sepsis first; avoid overfeeding; cycle the feed; use the gut, even for a trickle"
+            "Raised alkaline phosphatase and bilirubin, fatty liver, gallstones and sludge",
+            "Look for sepsis first; avoid overfeeding; cycle the feed (run it for part of the day); use the gut, even for a trickle"
           ]
         },
         {
@@ -1064,21 +1259,21 @@
       "id": "h-sn-refeed",
       "level": 1,
       "text": "Refeeding syndrome",
-      "minutes": 5
+      "minutes": 7
     },
     {
       "type": "text",
       "id": "b-sn-rf-mech",
       "content": [
         {
-          "text": "In starvation the body runs on fat, insulin is low, and the cells quietly lose phosphate, potassium, magnesium and thiamine. Blood levels can look normal. Then glucose arrives, by mouth, tube, vein or a dextrose drip. "
+          "text": "Refeeding syndrome is the danger of the first days of food after starvation. In starvation the body runs on fat, insulin is low, and the cells quietly lose phosphate, potassium, magnesium and thiamine. Blood levels can look normal. Then glucose arrives, by mouth, tube, vein or a dextrose drip. "
         },
         {
           "text": "Insulin surges and drives phosphate, potassium and magnesium into cells",
           "bold": true
         },
         {
-          "text": ", sodium and water are held, and thiamine is used up. Low phosphate means no ATP: weak diaphragm, failing heart, arrhythmia, haemolysis, fits. Low thiamine brings Wernicke's encephalopathy and lactic acidosis."
+          "text": ", sodium and water are held, and thiamine is used up. Low phosphate means the cells cannot make ATP, their fuel: weak diaphragm, failing heart, arrhythmia, haemolysis, fits. Low thiamine brings Wernicke's encephalopathy (confusion, unsteady gait, abnormal eye movements) and lactic acidosis."
         }
       ]
     },
@@ -1146,7 +1341,7 @@
               "bold": true
             },
             {
-              "text": " (5 kcal/kg if BMI is below 14 or there has been almost nothing for over 15 days). Reach full needs over 4 to 7 days. ASPEN allows 10 to 20 kcal/kg on day 1."
+              "text": " (5 kcal/kg if BMI is below 14 or there has been almost nothing for over 15 days). Slow calories mean a small insulin surge. Reach full needs over 4 to 7 days. ASPEN, the American nutrition society, allows 10 to 20 kcal/kg on day 1."
             }
           ]
         },
@@ -1186,14 +1381,14 @@
       "id": "b-sn-india",
       "content": [
         {
-          "text": "Undernutrition is common on Indian surgical wards: people with tuberculosis, corrosive strictures, oesophageal cancer or pyloric stenosis often arrive after weeks of poor intake, so assume refeeding risk. Three local habits need care. "
+          "text": "Undernutrition is common on Indian surgical wards: tuberculosis, corrosive strictures, oesophageal cancer and pyloric stenosis arrive after weeks of poor intake, so assume refeeding risk. Three habits need care. "
         },
         {
           "text": "DNS",
           "bold": true
         },
         {
-          "text": " is often written as routine maintenance, though it carries as much salt as saline. A dextrose drip on admission is already refeeding: give thiamine first. "
+          "text": " (dextrose in normal saline) is often written as maintenance, though it carries as much salt as saline. A dextrose drip on admission is already refeeding: give thiamine first. "
         },
         {
           "text": "Potassium chloride comes as concentrated 10 mL ampoules",
@@ -1207,7 +1402,7 @@
           "bold": true
         },
         {
-          "text": ". WHO-type oral rehydration solution has 75 mmol/L of sodium; for a high-output stoma it is weaker than advised, so it is often made up stronger on a dietitian's advice."
+          "text": ". WHO-type oral rehydration solution has 75 mmol/L of sodium, weaker than a high-output stoma needs, so a dietitian often makes it stronger."
         }
       ],
       "sources": [

@@ -1,9 +1,9 @@
 # Media plan: neonatal bowel obstruction, NEC and pyloric stenosis (ch. 18, order 1)
 
 - `h-pno-approach`: none. The algorithm and the high or low table carry it.
-- `h-pno-high`: `b-pno-bubble` (double bubble, no distal gas). A corkscrew contrast study in a baby would teach; none found with an open licence and a clean film.
+- `h-pno-high`: `b-pno-bubble` (double bubble, no distal gas) and `b-pno-malroimg` (contrast study: malrotation with a swirling duodenum).
 - `h-pno-low`: `b-pno-hdimg` (contrast enema with a transition zone).
-- `h-pno-later`: the lesson `b-pno-lesson` (green vomit from district hospital to Ladd's procedure). No picture: the NEC films found had a long side of real content too small to show gas in the wall.
+- `h-pno-later`: the lesson `b-pno-lesson` (green vomit from district hospital to Ladd's procedure). `b-pno-psimg` (ultrasound of pyloric stenosis with both measurements). No NEC picture: the films found had a long side of real content too small to show gas in the wall.
 
 ## Coverage map
 - Approach to the newborn with bile-stained vomit, levels, resuscitation and transfer: `h-pno-approach`
@@ -12,6 +12,7 @@
 - NEC, infantile pyloric stenosis, intussusception in brief: `h-pno-later`
 - Oesophageal atresia, diaphragm, abdominal wall, biliary atresia, neonatal care: order 2 note.
 - Left out: gastric volvulus, duplication cysts, intestinal failure programmes (rare); inguinal hernia in babies (chapter 17 and the hernia note); trauma in children (chapter 19).
+- Added 26 Dec 2026: rectal washout step by step `b-pno-wash`
 
 ## Verify
 Confirmed by the builder in open-access papers (Europe PMC, 25 Dec 2026):
@@ -40,11 +41,22 @@ From memory, please check:
 
 - Book check 26 Dec 2026 (Bailey & Love 28e ch 18, pp 263-272, and ch 17, p 259): confirmed three quarters of Hirschsprung's disease ending in the sigmoid, pyloric stenosis 4 to 1 in boys, 8 to 10 Fr tube, Ladd steps, colostomy plan; added gasless film with acidosis, missed vestibular fistula, clip and drop with 40 cm of bowel, 5 to 1 join, acetylcysteine, abdominal approach for bladder-neck fistula, 24 to 48 hours of correction; book differs on incidence of Hirschsprung's disease and pyloric fluid (note kept).
 
+- Deepened 26 Dec 2026: introduction, section openings, reasons, spelt-out terms, long paragraphs split, rectal washout taught, two pictures. No dose, limit, cut-off or answer key changed. The enema pressure (120 mmHg, three attempts) was taken out of the short intussusception paragraph because the bowel obstruction note teaches it.
+  - New facts and sources: tube length from nose to ear lobe to midway between xiphoid and umbilicus (PMC11080333, PMC13260438); washout with 20 mL portions, catheter about 10 cm, 16 Fr under 1 year in some units (PMC10453740); feel for the olive with the stomach emptied by a tube (PMC12776224).
+  - UNCHECKED, standard teaching: why meconium passes in a high block; bacteria invading the wall in enterocolitis; blood or pain during a washout as a sign of perforation.
+
+## Drawings wanted
+
+- Pneumatosis in NEC: a preterm abdominal film with gas in the bowel wall and portal vein gas, both labelled. The open films found were small, unclear or cluttered. Follows `b-pno-nec`.
+- Normal rotation against malrotation: base of the mesentery wide and narrow, Ladd's bands, direction of the twist. Follows `b-pno-malro` (BJS Open 2024;8(3):zrae028 Fig 2, CC BY, shows the bowel only, without bands or vessels).
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |
 |---|---|---|---|---|
 | paedsurg-double-bubble-axr | https://pmc-oa-opendata.s3.amazonaws.com/PMC11456410.1/cureus-0016-00000068759-i05.jpg | Abdominal radiograph showing the double bubble sign of duodenal atresia (Figure 5) | X-ray: Cureus 2024;16(9):e68759, CC BY 4.0, via PMC | bf32ee6eff2ce08a6e82becd37246b550047ef9e3451bee747eb94a26dc13a9e |
 | paedsurg-hirschsprung-enema | https://pmc-oa-opendata.s3.amazonaws.com/PMC13809849.1/CRPE-2026-7974874-g002.webp | Contrast enema showing a rectosigmoid transition zone in Hirschsprung disease (Figure 2) | X-ray: Case Rep Pediatr 2026;2026:7974874, CC BY 4.0, via PMC | 57fcec7ccc11f99775389239cc3affdc175e015d9103197be6a9baf693bf8069 |
+| paedsurg-malrotation-contrast-study | https://pmc-oa-opendata.s3.amazonaws.com/PMC12962794.1/10-1055-a-2803-3478_28078398.jpg | Upper gastrointestinal contrast study showing malrotation in a newborn (Figure 2) | X-ray: AJP Rep 2026;16(1):e50-3, CC BY 4.0, via PMC | d76034e4dc9d408bfd90fe9344a754849c7800f7aabf625e7cce45810737b1f7 |
+| paedsurg-pyloric-stenosis-ultrasound | https://pmc-oa-opendata.s3.amazonaws.com/PMC12776224.1/cureus-0017-00000098606-i03.jpg | Ultrasound of the thick, long pylorus in infantile pyloric stenosis (Figure 3) | Ultrasound: Cureus 2025;17(12):e98606, CC BY 4.0, via PMC | 4004280a53e5736a2568928b5af6c4498a3e6124ed38122efcd37866b37a7b7c |
 
-Both: `license_code` "CC BY" in the PMC open-data JSON, looked at by eye, margins clean (the first shows only an "R" marker).
+All: `license_code` "CC BY" in the PMC open-data JSON, looked at by eye, margins clean (the first shows only an "R" marker).

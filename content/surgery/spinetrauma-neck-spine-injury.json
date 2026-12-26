@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 22
+        "minutes": 34
       },
       {
         "segment": "practice",
-        "minutes": 15
+        "minutes": 25
       },
       {
         "segment": "pg",
-        "minutes": 20
+        "minutes": 32
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 27
       }
     ],
     "aliases": [
@@ -68,23 +68,33 @@
       "id": "h-sp-neck",
       "level": 1,
       "text": "The injured neck: cut, stabbed or struck",
-      "minutes": 6
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-sp-intro",
+      "content": "In your first months in casualty you will be handed two kinds of neck: one that has been cut, and one that is held in a collar because it may be broken. A mistake in either can cost an airway or the use of four limbs. After this note you should be able to decide which wound goes to theatre, clear a neck safely, chart an injured cord, tell cord shock from bleeding, and plan the first 72 hours."
     },
     {
       "type": "text",
       "id": "b-sp-platysma",
       "content": [
         {
-          "text": "The neck packs an airway, a gullet, four great arteries and the cord into a few centimetres. The question that matters in a stab is whether it has passed through the "
+          "text": "The neck packs an airway, a gullet, four great arteries and the spinal cord into a few centimetres, so a small stab can do great harm. The first question is whether it has passed through the "
         },
         {
           "text": "platysma",
           "bold": true
         },
         {
-          "text": ". If it has, assume a deep injury until you have excluded one. Do not probe the wound: you may lift the clot off the carotid. The old rule explored every zone II wound and scanned the others. Many of those operations found nothing. Today signs and CT angiography lead (the \"no-zone\" approach), and the zone tells the surgeon which incision to plan."
+          "text": ", the thin sheet of muscle just under the skin. All the vital structures lie deep to it. If it is breached, assume a deep injury until you have excluded one. Look, but do not probe: you may lift the clot off the carotid."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-nozone",
+      "content": "Today the signs and a CT angiogram (CT timed to fill the arteries) decide who needs surgery (the \"no-zone\" approach). The zone still tells the surgeon how hard the bleeding will be to control and which incision to plan."
     },
     {
       "type": "table",
@@ -101,30 +111,59 @@
           "id": "r-z1",
           "cells": [
             "I",
-            "Sternal notch and clavicles to the cricoid",
+            "From the sternal notch and clavicles up to the cricoid cartilage",
             "Great vessels, trachea, oesophagus, lung apex, thoracic duct",
-            "Control may need the chest opened"
+            "The vessels run down into the chest, so the surgeon may have to open the chest to get below the bleeding"
           ]
         },
         {
           "id": "r-z2",
           "cells": [
             "II",
-            "Cricoid to the angle of the mandible",
-            "Carotid, jugular, larynx, pharynx, vagus",
-            "Easy to reach; the commonest zone hit"
+            "From the cricoid up to the angle of the mandible",
+            "Carotid, jugular vein, larynx, pharynx, vagus nerve",
+            "Easy to press on and easy to reach through the neck. It is the commonest zone hit"
           ]
         },
         {
           "id": "r-z3",
           "cells": [
             "III",
-            "Angle of the mandible to the skull base",
+            "From the angle of the mandible up to the skull base",
             "Distal internal carotid, vertebral artery, last cranial nerves",
-            "Hard to reach; often treated by angiography"
+            "The jaw is in the way, so bleeding here is often treated from inside the vessel, by angiography"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-sp-zoneimg",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "9eb974ce397ca2d355ed37267b1a6d1febd8d3e7f998ad647b1d99655385b046",
+        "width": 750,
+        "height": 422
+      },
+      "alt": "Line drawing of a head, neck and upper chest seen from the front, crossed by three coloured bands. The lowest, green, is zone I. The middle, red, is zone II. The top, blue, is zone III.",
+      "longDescription": "Zone I runs from the clavicles and sternal notch to the cricoid cartilage. Zone II runs from the cricoid cartilage to the angle of the mandible. Zone III runs from the angle of the mandible to the base of the skull. The trachea and the great vessels are drawn below.",
+      "caption": [
+        {
+          "text": "Find two landmarks with your finger: the cricoid, the firm ring below the Adam's apple, and the angle of the jaw. "
+        },
+        {
+          "text": "Below the cricoid is zone I, between the two is zone II, above the jaw angle is zone III.",
+          "bold": true
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Anatomical zones of the neck (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12539785/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Cureus 2025;17(9):e92868, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "algorithm",
@@ -176,33 +215,46 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-sp-air",
+      "content": [
+        {
+          "text": "The airway in a cut neck.",
+          "bold": true
+        },
+        {
+          "text": " A haematoma pushes the larynx aside, so an easy airway may soon become impossible. Call the most experienced person early, and prepare for a surgical airway before anyone gives a drug."
+        }
+      ]
+    },
+    {
       "type": "list",
       "id": "b-sp-explore",
       "style": "number",
       "items": [
         {
           "id": "i-ctrl",
-          "text": "Direct pressure all the way to theatre. If a finger cannot hold it, pass a Foley catheter into the track and fill the balloon."
+          "text": "Keep direct pressure on all the way to theatre. If a finger cannot hold the bleeding, pass a Foley catheter (a bladder catheter with a balloon) into the track and fill the balloon, so that it presses from inside."
         },
         {
           "id": "i-incise",
-          "text": "Prepare from the ear to the knees: you may need the chest, and a vein from the thigh. Cut along the anterior border of sternocleidomastoid."
+          "text": "Prepare the skin from the ear to the knees: you may need to open the chest, and you may need a vein from the thigh for a graft. Cut along the anterior border of sternocleidomastoid."
         },
         {
           "id": "i-open",
-          "text": "Divide the common facial vein to reach the carotid. Get control below and above before opening the haematoma."
+          "text": "Divide the common facial vein. Get control of the artery below and above before you open the haematoma."
         },
         {
           "id": "i-art",
-          "text": "Repair the common or internal carotid, even with a deficit in most patients. One jugular vein can be tied. Head down against air embolism."
+          "text": "Repair the common or internal carotid, even in most patients who already have a deficit, because tying it risks a larger stroke. One jugular vein can be tied. Keep the head down while a vein is open, so that air is not sucked in."
         },
         {
           "id": "i-oes",
-          "text": "Close the oesophagus over healthy edges, lay a muscle flap between it and any arterial or tracheal repair, and drain it."
+          "text": "Look for a hole in the oesophagus: a missed one kills by sepsis. Close it over healthy edges, lay a muscle flap between it and any arterial or tracheal repair, and leave a drain."
         },
         {
           "id": "i-risk",
-          "text": "At risk: vagus in the carotid sheath, hypoglossal nerve high up, recurrent laryngeal nerve in the groove, marginal mandibular nerve under the jaw, thoracic duct low on the left."
+          "text": "Nerves and ducts at risk: the vagus in the carotid sheath, the hypoglossal nerve high up, the recurrent laryngeal nerve in the groove beside the trachea, the marginal mandibular nerve under the jaw, and the thoracic duct low on the left."
         }
       ],
       "segments": [
@@ -219,7 +271,7 @@
           "bold": true
         },
         {
-          "text": " can crush the larynx: hoarse voice, surgical emphysema, a flattened Adam's apple. Intubate only under vision, or do a tracheostomy below the injury; a blind tube can finish the tear. Blunt force can also split the lining of the carotid or vertebral artery. The patient looks well, then has a stroke hours to days later."
+          "text": " can crush the larynx. The signs are a hoarse voice, surgical emphysema (air under the skin that crackles) and a flattened Adam's apple. Intubate only under direct vision, or do a tracheostomy below the injury; a blind tube can finish the tear. Blunt force can also split the lining of the carotid or vertebral artery. Clot forms on the raw surface, so the patient looks well and then has a stroke hours to days later."
         }
       ]
     },
@@ -237,7 +289,7 @@
           "bold": true
         },
         {
-          "text": " (Denver criteria) after a cervical fracture of C1 to C3, any subluxation or a fracture into the foramen transversarium; a displaced midface or mandible fracture; a skull base fracture; near-hanging; or a deficit the head CT does not explain. Start aspirin or heparin as soon as bleeding elsewhere allows, and repeat the CT angiogram at about 7 to 10 days."
+          "text": " even without symptoms when the injury carries a high risk. The Denver criteria list these: a cervical fracture of C1 to C3, any subluxation, or a fracture into the foramen transversarium (the hole that carries the vertebral artery); a displaced midface or mandible fracture; a skull base fracture; near-hanging; or a deficit the head CT does not explain. Start aspirin or heparin as soon as bleeding elsewhere allows, to stop clot forming on the tear. Repeat the CT angiogram at about 7 to 10 days: the tear may heal, or grow into a false aneurysm."
         }
       ],
       "segments": [
@@ -251,12 +303,47 @@
       "id": "h-sp-clear",
       "level": 1,
       "text": "Clearing the cervical spine",
-      "minutes": 5
+      "minutes": 7
     },
     {
       "type": "text",
       "id": "b-sp-protect",
-      "content": "Protect first, then clear quickly. After blunt injury, hold the head in line, restrict movement, and remove the long board as soon as the patient is on a trolley. Collars cause pressure sores, raise intracranial pressure and make intubation harder, so every hour in one needs a reason. A penetrating wound without a deficit needs no collar."
+      "content": "Moving a broken neck can damage a cord that is still working. So protect first, then clear quickly. After blunt injury, hold the head in line with the body, restrict movement, and take the patient off the long board as soon as he is on a trolley. Collars cause pressure sores, raise intracranial pressure and make intubation harder, so every hour in one needs a reason. A penetrating wound without a deficit needs no collar, which only hides the wound."
+    },
+    {
+      "type": "list",
+      "id": "b-sp-roll",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-team",
+          "text": [
+            {
+              "text": "Log roll",
+              "bold": true
+            },
+            {
+              "text": ", to see the back and take out the board. Use at least four people. The one at the head gives the orders."
+            }
+          ]
+        },
+        {
+          "id": "i-hands",
+          "text": "The leader holds the head with the forearms along it, so that head and trunk turn as one piece."
+        },
+        {
+          "id": "i-turn",
+          "text": "Turn on the leader's count, only as far as you need, with nose, breastbone and knees pointing the same way."
+        },
+        {
+          "id": "i-feel",
+          "text": "Press each spinous process from skull to sacrum. Look for a step, a gap, swelling, a wound or a belt mark."
+        },
+        {
+          "id": "i-stop",
+          "text": "Stop and turn back if he reports new tingling, weakness or a sharp rise in pain."
+        }
+      ]
     },
     {
       "type": "table",
@@ -271,8 +358,8 @@
         {
           "id": "r-nexus",
           "cells": [
-            "NEXUS",
-            "Alert, stable blunt injury",
+            "NEXUS (National Emergency X-Radiography Utilization Study)",
+            "Alert, stable patient after a blunt injury",
             "All five are absent: midline tenderness, focal deficit, reduced alertness, intoxication, painful distracting injury"
           ]
         },
@@ -283,6 +370,19 @@
             "GCS 15, stable, aged 16 or over",
             "(1) No high-risk factor: age 65 or over, dangerous mechanism, tingling in the limbs. (2) At least one low-risk factor: simple rear-end crash, sitting up, has walked, pain came on later, no midline tenderness. (3) Turns the head 45 degrees each way"
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sp-clearhow",
+      "content": [
+        {
+          "text": "At the bedside.",
+          "bold": true
+        },
+        {
+          "text": " The rules work only in a patient who is awake, sober and not distracted by, say, a broken femur. Open the collar while someone holds the head. Press down the midline from the skull to T1. If he passes the rule so far, ask him to turn his own head slowly each way; never turn it for him. At 45 degrees each way, take the collar off and write down the rule and the time. If he fails, close it and ask for a CT."
         }
       ]
     },
@@ -303,7 +403,20 @@
       "type": "trap",
       "id": "b-sp-c7",
       "title": "Where people go wrong: the film that stops at C6",
-      "content": "A lateral film that does not show the top of T1 has not cleared the neck. The cervicothoracic junction is where fractures are missed. On an adult's lateral film, one vertebra slipped more than 3.5 mm on the next, or tilted more than 11 degrees against it, means instability. In adults who need imaging, thin-slice CT is the first test. About 1 in 10 patients with one spinal fracture has another at a different level, so then image the whole spine. MRI is for a deficit, or for ligament injury when CT is normal but the pain or the examination does not fit. In an unconscious adult, EAST (2015) conditionally supports removing the collar after a normal high-quality CT alone; get an MRI if a limb does not move normally."
+      "content": "A lateral film that does not show the top of T1 has not cleared the neck: the shoulders hide the cervicothoracic junction, and fractures are missed there. In adults who need imaging, thin-slice CT is the first test. About 1 in 10 patients with one spinal fracture has another at a different level, so then image the whole spine. MRI is for a deficit, or for ligament injury when CT is normal but the pain or the examination does not fit. In an unconscious adult, EAST (a North American trauma society, 2015) conditionally supports removing the collar after a normal high-quality CT alone; get an MRI if a limb does not move normally."
+    },
+    {
+      "type": "text",
+      "id": "b-sp-film",
+      "content": [
+        {
+          "text": "Reading a lateral film",
+          "bold": true
+        },
+        {
+          "text": ", where film is all you have. Count down to T1. Then follow four smooth curves: the fronts of the bodies, the backs of the bodies, the junction of laminae and spinous processes, and the spinous tips. A step is a slip. On an adult's film, one vertebra slipped more than 3.5 mm on the next, or tilted more than 11 degrees against it, means instability, because bone can move that far only when the ligaments have torn."
+        }
+      ]
     },
     {
       "type": "image",
@@ -335,21 +448,71 @@
       "id": "h-sp-cord",
       "level": 1,
       "text": "Reading the injured cord",
-      "minutes": 6
+      "minutes": 8
     },
     {
       "type": "text",
       "id": "b-sp-level",
       "content": [
         {
-          "text": "Examine power, pinprick and light touch on both sides, then the perineum. The "
+          "text": "Your chart decides the operation, and shows later whether he is worse. The "
         },
         {
           "text": "neurological level",
           "bold": true
         },
         {
-          "text": " is the lowest segment with normal feeling and at least grade 3 power on both sides, with everything above it normal. The bony level is often different. In cervical injury, breathing decides survival: the diaphragm is C3 to C5. Injury above C5 usually needs early intubation, and a lower cervical one can tire over days. Follow the vital capacity."
+          "text": " is the lowest segment with normal feeling and at least grade 3 power on both sides, with everything above it normal. In cervical injury, breathing decides survival: the diaphragm is supplied by C3 to C5. Injury above C5 usually needs early intubation. A lower one can tire over days, since the chest wall is paralysed, so follow the vital capacity (the largest breath he can blow out)."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sp-asiahow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-say",
+          "text": "Touch his face first with the pin and the cotton wool, so that he knows what normal feels like."
+        },
+        {
+          "id": "i-sens",
+          "text": "Test light touch and pinprick down each side. Landmarks: C4 top of the shoulder, T4 nipple, T10 umbilicus, S4 and S5 around the anus. Score 0 absent, 1 altered, 2 normal."
+        },
+        {
+          "id": "i-pow",
+          "text": [
+            {
+              "text": "Test ten key muscles on each side, graded 0 to 5. "
+            },
+            {
+              "text": "Arm:",
+              "bold": true
+            },
+            {
+              "text": " C5 bends the elbow, C6 lifts the wrist, C7 straightens the elbow, C8 bends the fingers, T1 spreads the little finger."
+            }
+          ]
+        },
+        {
+          "id": "i-leg",
+          "text": [
+            {
+              "text": "Leg:",
+              "bold": true
+            },
+            {
+              "text": " L2 bends the hip, L3 straightens the knee, L4 lifts the ankle, L5 lifts the big toe, S1 pushes the foot down."
+            }
+          ]
+        },
+        {
+          "id": "i-anal",
+          "text": "Put a gloved finger in the rectum. Does he feel it press, and can he squeeze? This step is the one most often skipped, and it decides the grade."
+        },
+        {
+          "id": "i-time",
+          "text": "Sign and time the chart. Repeat it after every move and every reduction."
         }
       ]
     },
@@ -398,7 +561,52 @@
           ]
         }
       ],
-      "caption": "ASIA Impairment Scale. Grade 3 power means movement against gravity."
+      "caption": "ASIA Impairment Scale (American Spinal Injury Association). Grade 3 power means movement against gravity."
+    },
+    {
+      "type": "table",
+      "id": "b-sp-func",
+      "caption": "A guide for complete neck injuries, for planning therapy and answering the family",
+      "rowHeaders": true,
+      "columns": [
+        "Lowest working level",
+        "What to expect with good rehabilitation"
+      ],
+      "rows": [
+        {
+          "id": "r-c4",
+          "cells": [
+            "C4 and above",
+            "The diaphragm is weak or lost. May need a ventilator and full care"
+          ]
+        },
+        {
+          "id": "r-c5",
+          "cells": [
+            "C5: bends the elbow",
+            "Places the hand but cannot grip. Feeds with splints and help"
+          ]
+        },
+        {
+          "id": "r-c6",
+          "cells": [
+            "C6: lifts the wrist",
+            "Lifting the wrist closes the fingers (tenodesis grip). Drives a wheelchair and helps with transfers"
+          ]
+        },
+        {
+          "id": "r-c7",
+          "cells": [
+            "C7: straightens the elbow",
+            "Lifts his own weight, so he can move from bed to chair and dress without help"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
     },
     {
       "type": "table",
@@ -414,7 +622,7 @@
           "id": "r-central",
           "cells": [
             "Central cord",
-            "Older person with a narrow canal, hyperextension fall",
+            "Older person with a narrow canal who falls and bends the neck back",
             "Arms weaker than legs, hands worst; bladder often affected"
           ]
         },
@@ -422,16 +630,16 @@
           "id": "r-ant",
           "cells": [
             "Anterior cord",
-            "Flexion injury, or loss of anterior spinal artery flow",
-            "Power, pain and temperature lost; position and vibration kept. Poor outlook"
+            "Flexion injury, or loss of flow in the anterior spinal artery",
+            "Power, pain and temperature are lost. Position and vibration are kept. Poor outlook"
           ]
         },
         {
           "id": "r-bs",
           "cells": [
             "Brown-Sequard",
-            "Stab, one half of the cord cut",
-            "Same side: weakness, position and vibration lost. Opposite side: pain and temperature lost. Best outlook"
+            "A stab that cuts one half of the cord",
+            "Same side: weakness, position and vibration lost. Opposite side: pain and temperature lost, because those fibres cross soon after entering the cord. Best outlook"
           ]
         },
         {
@@ -439,7 +647,7 @@
           "cells": [
             "Conus and cauda equina",
             "Thoracolumbar burst fracture",
-            "Saddle numbness, retention, lax sphincter; flaccid legs in cauda equina injury"
+            "Numbness in the saddle area, retention of urine and a lax anal sphincter. The legs are flaccid in cauda equina injury, because these are nerve roots and not cord"
           ]
         }
       ]
@@ -453,7 +661,7 @@
           "bold": true
         },
         {
-          "text": " is the most useful minute of the examination. Perianal feeling or a voluntary squeeze makes the injury incomplete, and incomplete injuries can recover well. Record it before surgery, with the time."
+          "text": " is the most useful minute of the examination. The sacral fibres lie on the outer edge of the cord, so they may survive when the centre is crushed. Perianal feeling or a voluntary squeeze makes the injury incomplete, and incomplete injuries can recover well. Record it before surgery, with the time."
         }
       ]
     },
@@ -472,8 +680,8 @@
           "id": "r-what",
           "cells": [
             "What it is",
-            "Reflexes and tone lost below the injury",
-            "Loss of sympathetic tone, injury at T6 or above",
+            "Reflexes and muscle tone are lost below the injury",
+            "The sympathetic nerves leave the cord from T1 to L2. An injury at T6 or above cuts most of them off, so vessels relax and the heart slows",
             "Loss of volume"
           ]
         },
@@ -489,9 +697,9 @@
         {
           "id": "r-do",
           "cells": [
-            "What it means",
-            "You cannot call the injury complete until it passes: often within days, sometimes 6 weeks or more. The bulbocavernosus reflex is among the first to return",
-            "Fluid in small amounts, then noradrenaline; atropine for a slow pulse",
+            "What it means for you",
+            "You cannot call the injury complete until it passes: often within days, sometimes 6 weeks or more. The bulbocavernosus reflex (tug the catheter and the anus tightens) is among the first to return",
+            "Give fluid in small amounts, then noradrenaline to tighten the vessels; atropine for a slow pulse",
             "Find it and stop it"
           ]
         }
@@ -501,7 +709,7 @@
       "type": "trap",
       "id": "b-sp-neuro",
       "title": "Where people go wrong: calling low pressure neurogenic too soon",
-      "content": "A cord injury does not protect anyone from a ruptured spleen, and it hides the pain and the guarding. Treat hypotension as bleeding until chest film, pelvic film and FAST have been done. A slow pulse does not exclude haemorrhage. Injury below T6 rarely explains shock."
+      "content": "A cord injury does not protect anyone from a ruptured spleen, and it hides the pain and the guarding. Treat hypotension as bleeding until a chest film, a pelvic film and FAST (focused ultrasound for blood in the belly and around the heart) have been done. A slow pulse does not exclude haemorrhage. Injury below T6 rarely explains shock."
     },
     {
       "type": "question",
@@ -513,7 +721,12 @@
       "id": "h-sp-treat",
       "level": 1,
       "text": "Fracture patterns and treatment",
-      "minutes": 7
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-sp-stable",
+      "content": "Two questions run through every spinal fracture: is it stable, and is a nerve under pressure? The bodies and discs in front carry weight; the ligaments behind act as a tension band and stop it folding forwards. The AO Spine system names what has failed. Type A is compression of the front with the band whole, and often heals in time. Type B is a torn band, and type C a shift of one part on the other; both usually need fixing."
     },
     {
       "type": "table",
@@ -529,23 +742,23 @@
           "id": "r-jeff",
           "cells": [
             "Jefferson: burst ring of C1",
-            "Load on top of the head",
-            "Cord often spared, as the ring opens outward. Stable only if the transverse ligament holds: on the open-mouth view, side masses of C1 overhanging C2 by more than 6.9 mm in total mean it has torn"
+            "Load on top of the head, as in diving",
+            "The cord is often spared, as the ring opens outward. Stable only if the transverse ligament holds. On the open-mouth view, side masses of C1 overhanging C2 by more than 6.9 mm in total mean it has torn"
           ]
         },
         {
           "id": "r-odont",
           "cells": [
-            "Odontoid (C2)",
+            "Odontoid peg of C2",
             "Falls in the old, crashes in the young",
-            "Type II, across the base, is the one that fails to unite. Hard collar or halo for about 3 months; screw if displaced; C1 to C2 fusion if it does not unite. In a frail old person a soft collar and a stable fibrous union may be enough"
+            "Type II, across the base, is the one that fails to unite: small contact, poor blood supply. Hard collar or halo (a ring pinned to the skull and joined to a vest) for about 3 months; screw if displaced; C1 to C2 fusion if it does not unite. In a frail old person a soft collar and a stable fibrous union may be enough"
           ]
         },
         {
           "id": "r-hang",
           "cells": [
-            "Hangman: both pars of C2",
-            "Hyperextension",
+            "Hangman: both pars (the bony bridges behind the body) of C2",
+            "Hyperextension, now mostly in crashes",
             "Most heal in a collar or halo; fix if displaced or the disc is torn"
           ]
         },
@@ -553,8 +766,8 @@
           "id": "r-facet",
           "cells": [
             "Facet dislocation",
-            "Flexion with rotation or distraction",
-            "About 25% slip if one side, 50% if both. Reduce early, then fix"
+            "Flexion with rotation or distraction: the joints at the back jump over each other and lock",
+            "The body slips forward about 25% if one side is out, 50% if both. Both sides out usually damages the cord. Reduce early, then fix"
           ]
         },
         {
@@ -562,26 +775,134 @@
           "cells": [
             "Burst fracture, often T12 to L2",
             "Fall on the feet",
-            "Pedicles spread apart on the front view. Bone may be pushed into the canal. Look for a broken heel"
+            "The body is crushed and spreads, so the pedicles look wide apart on the front view. Bone may be pushed into the canal. Look for a broken heel"
           ]
         },
         {
           "id": "r-chance",
           "cells": [
             "Chance: split through the vertebra from behind",
-            "Lap belt",
-            "Unstable. Look for a bowel or pancreatic injury"
+            "Lap belt, which acts as a hinge in front",
+            "The tension band is torn, so it is unstable. Look for a bowel or pancreatic injury crushed under the belt"
           ]
         },
         {
           "id": "r-ank",
           "cells": [
-            "Stiff spine: ankylosing spondylitis or hyperostosis",
+            "Stiff spine: ankylosing spondylitis or diffuse idiopathic skeletal hyperostosis",
             "Trivial fall",
-            "Breaks through all columns, with epidural haematoma. CT the whole spine; splint the neck in its usual bent position"
+            "Breaks through all columns, like a long bone, with epidural haematoma. CT the whole spine; splint the neck in its usual bent position, since straightening it can stretch the cord"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-sp-burstimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "6766b3a3997b2fe4d42e652bb7c3d96ae48415fd1acdeb4eeae2c8c61c89fdc4",
+        "width": 1333,
+        "height": 463
+      },
+      "alt": "Four scans of a lumbar spine. A: side-view CT with one flattened vertebra whose back edge bulges backwards. B: cross-section CT of that vertebra, broken into pieces, with a large fragment filling the front of the canal. C: another side view, with metal screws visible at higher levels. D: side-view MRI, with the bulging bone pressing on the bright fluid around the nerves.",
+      "caption": [
+        {
+          "text": "A lumbar burst fracture. In "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": " find the vertebra that is shorter than its neighbours: its back wall bulges into the canal. In "
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": ", a cut across it, one large piece has been driven back towards the nerves. "
+        },
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": " (MRI) shows that piece pressing on their bright sac."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Lumbar burst fracture on CT and MRI, with bone pushed into the canal (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13860772/",
+        "licence": "cc-by-4.0",
+        "credit": "CT and MRI: J Clin Med 2026;15(23):9546, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-sp-rare",
+      "content": [
+        {
+          "text": "Skull off the atlas",
+          "bold": true
+        },
+        {
+          "text": " (atlanto-occipital dissociation) follows high-speed crashes. Suspect it when the gap between the skull and the odontoid tip is over 8.5 mm on CT, and never apply traction. "
+        },
+        {
+          "text": "Osteoporotic wedge fracture",
+          "bold": true
+        },
+        {
+          "text": ": an older woman stumbles and has sudden back pain. The front of the body is squashed, the ligaments are whole, and it is usually stable. Relieve pain, get her moving and treat the osteoporosis. Cement injected into the bone (vertebroplasty) is an option only for severe pain that goes on despite good pain relief (NICE). Ask about cancer, fever, night pain and leg weakness."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sp-odimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "11a11a99b21461287185f7c0c603b704b80e0ca1b84cd900af4c68f6d8838f01",
+        "width": 729,
+        "height": 363
+      },
+      "alt": "Two CT slices of the neck seen from the side. In the left one the odontoid peg has broken off at its base and tilts backward on the body of C2. In the right one a metal screw runs up through C2 into the peg, which is back in line.",
+      "caption": [
+        {
+          "text": "Type II odontoid fracture. In "
+        },
+        {
+          "text": "a",
+          "bold": true
+        },
+        {
+          "text": " the peg is broken across its base, shifted and tilted. In "
+        },
+        {
+          "text": "b",
+          "bold": true
+        },
+        {
+          "text": " one screw from the front holds it back in line."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Type II odontoid fracture before and after anterior screw fixation, sagittal CT (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12608694/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: J Clin Med 2025;14(21):7754, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
     },
     {
       "type": "list",
@@ -596,7 +917,7 @@
               "bold": true
             },
             {
-              "text": " of injury when medically feasible, at any level. AO Spine and Praxis (2024) recommend it: patients operated early were about twice as likely to gain two or more ASIA grades."
+              "text": " of injury when medically feasible, at any level. The first blow cannot be undone, but pressure goes on starving the cord. AO Spine and Praxis (2024) recommend it: patients operated early were about twice as likely to gain two or more ASIA grades."
             }
           ]
         },
@@ -606,23 +927,15 @@
         },
         {
           "id": "i-map",
-          "text": [
-            {
-              "text": "Mean arterial pressure",
-              "bold": true
-            },
-            {
-              "text": " at least 75 to 80 and not above 90 to 95 mmHg for 3 to 7 days (same guideline; weak evidence). The older advice was 85 to 90 for 7 days."
-            }
-          ]
+          "text": "Keep the mean arterial pressure at least 75 to 80 and not above 90 to 95 mmHg for 3 to 7 days (same guideline; weak evidence). An injured cord cannot regulate its own blood flow, so its supply falls with the blood pressure. The older advice was 85 to 90 for 7 days."
         },
         {
           "id": "i-reduce",
-          "text": "A dislocated neck in an awake, cooperative patient can be reduced by traction with repeated examination. MRI first if the patient cannot be examined: a disc may be pushed into the cord."
+          "text": "A dislocated neck in an awake, cooperative patient can be reduced by skull traction: add weight in small steps, with an examination and a film after each. MRI first if the patient cannot be examined: a disc may be pushed into the cord."
         },
         {
           "id": "i-stable",
-          "text": "No deficit: morphology, nerves and the posterior ligaments decide. On the AO thoracolumbar score, under 4 is treated without surgery, over 5 with it, and 4 to 5 is a choice."
+          "text": "With no deficit, three things decide: the shape of the fracture, the nerves and the posterior ligaments. The AO thoracolumbar score adds them up: under 4 is treated without surgery, over 5 with it, and 4 to 5 is a choice."
         }
       ]
     },
@@ -630,7 +943,7 @@
       "type": "trap",
       "id": "b-sp-steroid",
       "title": "Where people go wrong: high-dose methylprednisolone by reflex",
-      "content": "NICE says do not use it for acute cord injury, and North American neurosurgeons (2013) also advise against it. The benefit in the old trials was small and came from a subgroup, while infection and bleeding rose. AO Spine (2017) left a 24-hour course started within 8 hours as an option only. Dexamethasone for a tumour pressing on the cord is a different matter."
+      "content": "NICE (the UK guideline body) says do not use it for acute cord injury, and North American neurosurgeons (2013) also advise against it. The old trials showed a small benefit in a subgroup, while infection and bleeding rose. AO Spine (2017) left a 24-hour course started within 8 hours as an option only. Dexamethasone for a tumour pressing on the cord is a different matter."
     },
     {
       "type": "list",
@@ -639,42 +952,94 @@
       "items": [
         {
           "id": "i-skin",
-          "text": "Skin: turn every 2 hours from the first hour. A sacral sore can cost months."
+          "text": [
+            {
+              "text": "Skin:",
+              "bold": true
+            },
+            {
+              "text": " turn every 2 hours from the first hour; he cannot feel pressure and shift. A sacral sore can cost months."
+            }
+          ]
         },
         {
           "id": "i-bladder",
-          "text": "Bladder: indwelling catheter first, then clean intermittent catheterisation. Start a bowel routine."
+          "text": [
+            {
+              "text": "Bladder:",
+              "bold": true
+            },
+            {
+              "text": " indwelling catheter first, as he will not feel it fill. Then clean intermittent catheterisation, which brings fewer infections. Start a bowel routine."
+            }
+          ]
         },
         {
           "id": "i-clot",
-          "text": "Clots: mechanical devices at once; low molecular weight heparin within 72 hours if bleeding is controlled."
+          "text": [
+            {
+              "text": "Clots:",
+              "bold": true
+            },
+            {
+              "text": " mechanical devices at once, and low molecular weight heparin within 72 hours if bleeding is controlled."
+            }
+          ]
         },
         {
           "id": "i-gut",
-          "text": "Gut: nasogastric tube for ileus, stress ulcer prophylaxis, early feeding."
+          "text": [
+            {
+              "text": "Gut:",
+              "bold": true
+            },
+            {
+              "text": " nasogastric tube for ileus (a gut that has stopped moving). Add stress ulcer prophylaxis and early feeding."
+            }
+          ]
         },
         {
           "id": "i-sux",
-          "text": "Anaesthesia: avoid suxamethonium from 48 hours after the injury; it can release a lethal amount of potassium."
+          "text": [
+            {
+              "text": "Anaesthesia:",
+              "bold": true
+            },
+            {
+              "text": " avoid suxamethonium from 48 hours after the injury. Muscle without its nerve can then release a lethal amount of potassium."
+            }
+          ]
         },
         {
           "id": "i-ad",
           "text": [
             {
-              "text": "Later, with injury at T6 or above: sudden high pressure, pounding headache, sweating and a slow pulse are "
+              "text": "Later, with injury at T6 or above:",
+              "bold": true
+            },
+            {
+              "text": " sudden high pressure, pounding headache, sweating and a slow pulse are "
             },
             {
               "text": "autonomic dysreflexia",
               "bold": true
             },
             {
-              "text": ". Sit the patient up, loosen clothes, then empty the bladder and rectum. If the systolic pressure stays at 150 mmHg or more, give a short-acting drug: a nitrate, or nifedipine 10 mg to bite and swallow."
+              "text": ", a sympathetic storm usually set off by a full bladder. Sit the patient up, loosen clothes, then empty the bladder and rectum. If the systolic pressure stays at 150 mmHg or more, give a short-acting drug: a nitrate, or nifedipine 10 mg to bite and swallow. Give it before you examine the rectum, which can push the pressure higher."
             }
           ]
         },
         {
           "id": "i-syrinx",
-          "text": "Years later: new pain at or above the level, climbing numbness, or more weakness or spasticity may be a syrinx (a cavity in the cord). Get an early MRI."
+          "text": [
+            {
+              "text": "Years later:",
+              "bold": true
+            },
+            {
+              "text": " new pain at or above the level, climbing numbness, or more weakness or spasticity may be a syrinx (a fluid-filled cavity in the cord). Get an early MRI."
+            }
+          ]
         }
       ]
     },
@@ -693,6 +1058,11 @@
     },
     {
       "type": "question",
+      "id": "b-q-sp-dys",
+      "questionId": "q-sp-dys"
+    },
+    {
+      "type": "question",
       "id": "b-q-sp-neuro",
       "questionId": "q-sp-neuro"
     },
@@ -702,7 +1072,7 @@
       "points": [
         {
           "id": "p-neck",
-          "text": "Through the platysma: hard sign to theatre, everyone else to CT angiography. Zones plan the incision."
+          "text": "Through the platysma: a hard sign goes to theatre, everyone else to CT angiography. Zones plan the incision."
         },
         {
           "id": "p-clear",
@@ -710,11 +1080,11 @@
         },
         {
           "id": "p-ais",
-          "text": "S4 and S5 decide complete or incomplete. Test them and write the time."
+          "text": "S4 and S5 decide complete or incomplete. Test them, write the time, and repeat."
         },
         {
           "id": "p-synd",
-          "text": "Central: hands worst. Anterior: position sense kept. Brown-Sequard: weak one side, no pain the other."
+          "text": "Central: hands worst. Anterior: position sense kept. Brown-Sequard: weak on one side, no pain on the other."
         },
         {
           "id": "p-shock",
@@ -1005,6 +1375,58 @@
       "teaches": [
         "b-sp-neuro",
         "b-sp-shock"
+      ]
+    },
+    {
+      "id": "q-sp-dys",
+      "stem": "A man with a C6 cord injury from last year comes with a pounding headache. BP 210/110, pulse 48. His face and neck are red and sweating, his legs pale. The catheter bag has been empty for 5 hours. What do you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give IV labetalol"
+        },
+        {
+          "key": "B",
+          "text": "Send him for a CT head"
+        },
+        {
+          "key": "C",
+          "text": "Sit him up, loosen clothes and clear the catheter"
+        },
+        {
+          "key": "D",
+          "text": "Lay him flat and give morphine"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The pressure is dangerous and labetalol treats it.",
+          "B": "Headache with high pressure and a slow pulse suggests bleeding in the head.",
+          "D": "Pain relief and rest seem kind."
+        },
+        "whyRight": "This is autonomic dysreflexia. The full bladder sends signals into the cord below the injury, the sympathetic system fires, and the brain cannot calm it. The slow pulse is the reflex answer above the level. Sitting up lowers the pressure, and unblocking the catheter removes the cause. If the systolic pressure stays at 150 mmHg or more, add a short-acting drug.",
+        "memoryCues": [
+          "Old high injury, headache, slow pulse: look at the bladder."
+        ],
+        "allOptions": {
+          "A": "A drug without removing the trigger fails, and once the bladder empties a long-acting one can drop him too far.",
+          "B": "Do it if he does not settle or has new signs. The blocked catheter explains this.",
+          "C": "Correct: position first, then the trigger.",
+          "D": "Lying flat raises the pressure in the head further, and morphine leaves the cause in place."
+        },
+        "references": [
+          {
+            "source": "Consortium for Spinal Cord Medicine: acute management of autonomic dysreflexia"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "autonomic dysreflexia"
+      ],
+      "teaches": [
+        "b-sp-care"
       ]
     }
   ],

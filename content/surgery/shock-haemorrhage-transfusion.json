@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 27
+        "minutes": 36
       },
       {
         "segment": "practice",
-        "minutes": 20
+        "minutes": 36
       },
       {
         "segment": "pg",
-        "minutes": 25
+        "minutes": 36
       },
       {
         "segment": "mbbs",
-        "minutes": 19
+        "minutes": 32
       }
     ],
     "aliases": [
@@ -67,6 +67,15 @@
   ],
   "blocks": [
     {
+      "type": "text",
+      "id": "b-shk-intro",
+      "content": [
+        {
+          "text": "Shock is the call that cannot wait: a patient after surgery, an accident or an infection who is cold, confused, passing little urine, or simply looks wrong. After reading, you will be able to name the type of shock at the bedside, start the right treatment before the blood results are back, order and give blood safely, and act when a transfusion goes wrong."
+        }
+      ]
+    },
+    {
       "type": "heading",
       "id": "h-shk-what",
       "level": 1,
@@ -78,21 +87,20 @@
       "id": "b-shk-def",
       "content": [
         {
-          "text": "Shock is "
-        },
-        {
-          "text": "tissue perfusion too low for the cells to work",
+          "text": "Shock is tissue perfusion too low for the cells to work.",
           "bold": true
         },
         {
-          "text": ". It is not a blood pressure. Cells short of oxygen switch to anaerobic metabolism, make lactate and lose their ion pumps; they swell, leak potassium and die. When flow returns, oxygen radicals and activated neutrophils wash out into the lungs, kidneys and gut: "
-        },
+          "text": " It is not a blood pressure. Cells short of oxygen switch to anaerobic metabolism, make lactate and lose their ion pumps; they swell, leak potassium and die. When flow returns, oxygen radicals and activated neutrophils wash out into the lungs, kidneys and gut: reperfusion injury. So the length of shock matters as much as its depth, and multiple organ failure on day 5 often begins with an hour lost on day 1."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shk-pump",
+      "content": [
         {
-          "text": "reperfusion injury",
-          "bold": true
-        },
-        {
-          "text": ". So the length of shock matters as much as its depth, and multiple organ failure on day 5 often begins with an hour lost on day 1."
+          "text": "Shock follows when fluid is lost (hypovolaemic), the pump fails (cardiogenic), something blocks the pump (obstructive), or the vessels open wide (distributive). Blood pressure is output multiplied by vascular resistance. When one falls the body raises the other, so most shocked patients are cold: the skin vessels have closed to save the brain and heart."
         }
       ]
     },
@@ -103,9 +111,9 @@
       "rowHeaders": true,
       "columns": [
         "Type",
-        "Output",
+        "Cardiac output",
         "Vascular resistance",
-        "Filling (neck veins)",
+        "Neck veins",
         "Skin",
         "Surgical causes"
       ],
@@ -113,65 +121,65 @@
         {
           "id": "r-hypo",
           "cells": [
-            "Hypovolaemic",
-            "Low",
-            "High",
             [
               {
-                "text": "Empty",
+                "text": "Hypovolaemic",
                 "bold": true
               }
             ],
+            "Low",
+            "High",
+            "Empty",
             "Cold",
-            "Bleeding; vomiting, obstruction, fistula, burns, pancreatitis"
+            "Bleeding; or fluid lost by vomiting, bowel obstruction, fistula, burns or pancreatitis"
           ]
         },
         {
           "id": "r-card",
           "cells": [
-            "Cardiogenic",
             [
               {
-                "text": "Low",
+                "text": "Cardiogenic",
                 "bold": true
               }
             ],
+            "Low",
             "High",
             "Full",
             "Cold",
-            "Infarction, arrhythmia, valve failure, contusion"
+            "Heart attack, arrhythmia, valve failure, bruised heart after injury"
           ]
         },
         {
           "id": "r-obs",
           "cells": [
-            "Obstructive",
-            "Low",
-            "High",
             [
               {
-                "text": "Full",
+                "text": "Obstructive",
                 "bold": true
               }
             ],
+            "Low",
+            "High",
+            "Full",
             "Cold",
-            "Tamponade, tension pneumothorax, massive pulmonary embolism"
+            "Cardiac tamponade (blood or fluid squeezing the heart), tension pneumothorax, massive pulmonary embolism"
           ]
         },
         {
           "id": "r-dist",
           "cells": [
-            "Distributive",
-            "High or normal early",
             [
               {
-                "text": "Low",
+                "text": "Distributive",
                 "bold": true
               }
             ],
+            "High or normal early",
+            "Low",
             "Low or normal",
             "Warm early",
-            "Sepsis, anaphylaxis, high spinal cord injury"
+            "Sepsis, anaphylaxis, high spinal cord injury (neurogenic)"
           ]
         }
       ]
@@ -181,11 +189,11 @@
       "id": "b-shk-neck",
       "content": [
         {
-          "text": "Look at the neck.",
+          "text": "Look at the neck",
           "bold": true
         },
         {
-          "text": " In a cold, hypotensive patient, flat veins mean volume is missing; full veins mean the heart is failing or blocked. An empty patient with tamponade may still have flat veins, so an ultrasound of the heart settles it."
+          "text": ". In a cold, hypotensive patient, flat veins mean volume is missing; full veins mean the heart is failing or blocked. A patient who has bled and also has tamponade may still have flat veins, so an ultrasound of the heart settles it."
         }
       ]
     },
@@ -195,7 +203,7 @@
       "title": "Where people go wrong: the warm patient who is in shock",
       "content": [
         {
-          "text": "Septic shock may arrive with warm hands, a bounding pulse and a wide pulse pressure. A cord injury above T6 gives low pressure with a "
+          "text": "Septic shock may arrive with warm hands, a bounding pulse and a wide pulse pressure (the gap between systolic and diastolic). A cord injury above T6 cuts the sympathetic supply, so the pressure is low with a "
         },
         {
           "text": "slow",
@@ -216,21 +224,23 @@
       "id": "h-shk-read",
       "level": 1,
       "text": "How bad is it?",
-      "minutes": 5
+      "minutes": 8
     },
     {
       "type": "text",
       "id": "b-shk-comp",
       "content": [
         {
-          "text": "Compensation comes first. Baroreceptors raise the pulse and tighten skin, muscle and gut vessels; renin, ADH and cortisol hold salt and water; fluid moves in from the tissues. "
-        },
+          "text": "The monitor notices shock late, because the body compensates first. Pressure sensors in the arteries (baroreceptors) raise the pulse and tighten skin, muscle and gut vessels. Renin, antidiuretic hormone and cortisol hold salt and water, and fluid moves in from the tissues. Blood pressure is defended to the last. A young adult may keep a normal systolic pressure until about a third of the blood volume has gone, then collapse. The gut and kidneys pay for this hours earlier."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shk-occult",
+      "content": [
         {
-          "text": "Blood pressure is defended to the last.",
-          "bold": true
-        },
-        {
-          "text": " A young adult may keep a normal systolic pressure until about a third of the blood volume has gone, then collapse. The gut and kidneys pay for this hours earlier. Shock with normal vital signs but a raised lactate is called "
+          "text": "Shock with normal vital signs but a raised lactate is called "
         },
         {
           "text": "occult hypoperfusion",
@@ -238,6 +248,54 @@
         },
         {
           "text": ", and it carries the same later risk of organ failure. When it lasts more than 12 hours, deaths are two to three times higher."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shk-look-lead",
+      "content": [
+        {
+          "text": "The two-minute bedside check.",
+          "bold": true
+        },
+        {
+          "text": " Use the same order every time:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-shk-look",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-talk",
+          "text": "Talk to the patient. A clear answer means the airway is open and the brain is perfused; new confusion or restlessness is an early sign of shock."
+        },
+        {
+          "id": "i-hand",
+          "text": "Feel the hands, then the knees. Note how far up the limb the cold goes, and look for mottled skin over the knees."
+        },
+        {
+          "id": "i-crt",
+          "text": "Capillary refill: press the pulp of a finger firmly for 10 seconds, let go, and count until the colour returns."
+        },
+        {
+          "id": "i-pulse",
+          "text": "Pulse and breathing rate: count them yourself. A rising breathing rate is an early sign."
+        },
+        {
+          "id": "i-bp",
+          "text": "Blood pressure, and work out the pulse pressure. A gap that is narrowing means the vessels are clamping down."
+        },
+        {
+          "id": "i-neck",
+          "text": "Neck veins, both sides of the chest, abdomen, drains, dressings and the bed under the patient, for the cause."
+        },
+        {
+          "id": "i-urine",
+          "text": "Urine in the last hour, then blood gas with lactate."
         }
       ]
     },
@@ -303,7 +361,7 @@
           "cells": [
             "IV",
             "Above 40%, over 2000 mL",
-            "Very high, then slow",
+            "Very high, then slow as the heart fails",
             "Very low",
             "Very narrow",
             "Drowsy; no urine"
@@ -317,14 +375,14 @@
       "title": "Where people go wrong: waiting for the class to declare itself",
       "content": [
         {
-          "text": "Real patients do not follow the table. Beta-blockers, a pacemaker, old age, pregnancy and athletic training all hide the tachycardia. ATLS 11 (2025) dropped the percentages and grades shock from mild to major. Read "
+          "text": "Real patients do not follow the table. Beta-blockers, a pacemaker, old age, pregnancy and athletic training all hide the tachycardia. ATLS 11 (Advanced Trauma Life Support, 2025) dropped the percentages and grades shock from mild to major. Read skin, pulse pressure, breathing rate and mind first, and treat a "
         },
         {
-          "text": "skin, pulse pressure, breathing rate and mind",
+          "text": "shock index",
           "bold": true
         },
         {
-          "text": " first, and treat a shock index (pulse divided by systolic pressure) of 0.9 or more as a warning."
+          "text": " (pulse divided by systolic pressure) of 0.9 or more as a warning. A pulse of 110 with a systolic of 110 gives 1.0."
         }
       ]
     },
@@ -348,38 +406,43 @@
         {
           "id": "r-prim",
           "cells": [
-            "Primary",
+            [
+              {
+                "text": "Primary",
+                "bold": true
+              }
+            ],
             "During the operation or injury",
             "A cut vessel",
-            "Pressure, then ligate, clip or suture"
+            "Press on it, then ligate, clip or suture"
           ]
         },
         {
           "id": "r-reac",
           "cells": [
-            "Reactionary",
             [
               {
-                "text": "Within 24 hours",
+                "text": "Reactionary",
                 "bold": true
               }
             ],
-            "Pressure rises as the patient warms and wakes; a ligature slips or a clot lifts",
-            "Resuscitate and go back to theatre early"
+            "Within 24 hours",
+            "Pressure rises as the patient warms and wakes, so a ligature slips or a clot lifts",
+            "Resuscitate and go back to theatre early. An empty drain does not exclude it"
           ]
         },
         {
           "id": "r-sec",
           "cells": [
-            "Secondary",
             [
               {
-                "text": "About 7 to 14 days",
+                "text": "Secondary",
                 "bold": true
               }
             ],
+            "About 7 to 14 days",
             "Infection, pressure (such as from a drain) or tumour erodes a vessel. A small warning bleed may come first",
-            "Admit even for a small bleed; treat infection; control the vessel by embolisation or surgery"
+            "Admit even for a small bleed; treat infection; control the vessel by embolisation (blocking it through a catheter) or surgery"
           ]
         }
       ]
@@ -399,58 +462,39 @@
           "id": "r-lac",
           "cells": [
             "Lactate",
-            [
-              {
-                "text": "Above 2 mmol/L is abnormal. "
-              },
-              {
-                "text": "The trend counts more than one value",
-                "bold": true
-              }
-            ],
-            "Also raised by adrenaline, seizures, liver failure, metformin"
+            "Above 2 mmol/L is abnormal. The trend counts more than one value",
+            "Also raised by adrenaline, seizures, liver failure and metformin"
           ]
         },
         {
           "id": "r-be",
           "cells": [
-            "Base deficit",
+            "Base deficit (how much alkali the blood is short of)",
             "Above 6 mmol/L means blood is likely to be needed",
-            "Worsened by a lot of saline"
+            "Made worse by a lot of saline"
           ]
         },
         {
           "id": "r-crt",
           "cells": [
             "Capillary refill",
-            "Over 3 seconds is slow. Free, and repeatable every 30 minutes",
-            "Cold room, poor light; press firmly for 10 seconds"
+            "Over 3 seconds is slow. It is free, and can be repeated every 30 minutes",
+            "Unreliable in a cold room or poor light; press firmly for 10 seconds"
           ]
         },
         {
           "id": "r-uo",
           "cells": [
             "Urine output",
-            [
-              {
-                "text": "Aim for "
-              },
-              {
-                "text": "0.5 mL/kg an hour",
-                "bold": true
-              },
-              {
-                "text": " in an adult, 1 mL/kg in a child"
-              }
-            ],
+            "Aim for 0.5 mL/kg an hour in an adult, 1 mL/kg in a child",
             "Slow to change; misleading after a diuretic, contrast or high glucose"
           ]
         },
         {
           "id": "r-svo",
           "cells": [
-            "Central venous saturation",
-            "Below 70% means the tissues are extracting more",
+            "Central venous oxygen saturation",
+            "Below 70% means the tissues are taking more from each litre of blood",
             "Normal or high in sepsis, where cells cannot use oxygen"
           ]
         },
@@ -458,29 +502,16 @@
           "id": "r-hb",
           "cells": [
             "Haemoglobin",
-            "Low later, once fluid has moved into the vessels",
-            [
-              {
-                "text": "Normal early in fast bleeding",
-                "bold": true
-              },
-              {
-                "text": ", because whole blood is lost"
-              }
-            ]
+            "Falls later, once fluid has moved into the vessels",
+            "Normal early in fast bleeding, because whole blood is lost"
           ]
         },
         {
           "id": "r-cvp",
           "cells": [
             "Central venous pressure",
-            "Very high suggests failure or obstruction",
-            [
-              {
-                "text": "Does not predict who will respond to fluid",
-                "bold": true
-              }
-            ]
+            "Very high suggests heart failure or obstruction",
+            "Does not predict who will respond to fluid"
           ]
         }
       ]
@@ -488,7 +519,11 @@
     {
       "type": "text",
       "id": "b-shk-organs",
-      "content": "Look for the organs that have already suffered: lungs (ARDS), kidneys (tubular injury), gut (ileus, bleeding, bacteria crossing the wall), liver, clotting and brain. Mortality rises with each organ that fails. The best treatment of multiple organ failure is early control of the cause of shock."
+      "content": [
+        {
+          "text": "Then look for organs already damaged: lungs (acute respiratory distress syndrome, ARDS), kidneys (tubular injury), gut (ileus, bleeding, bacteria crossing the wall), liver, clotting and brain. Mortality rises with each one."
+        }
+      ]
     },
     {
       "type": "question",
@@ -500,7 +535,16 @@
       "id": "h-shk-treat",
       "level": 1,
       "text": "Treat the cause, restore the flow",
-      "minutes": 6
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-shk-treat-why",
+      "content": [
+        {
+          "text": "Fluid and drugs buy time; only treating the cause ends shock. Call for help first, give high-flow oxygen, lay the patient flat unless breathless, and work through the tree."
+        }
+      ]
     },
     {
       "type": "algorithm",
@@ -582,14 +626,42 @@
       "id": "b-shk-fluid",
       "content": [
         {
-          "text": "Use a "
-        },
-        {
-          "text": "balanced crystalloid",
+          "text": "Which fluid.",
           "bold": true
         },
         {
-          "text": " (Ringer lactate or similar) in boluses of 250 to 500 mL over about 15 minutes, and look at the patient after each one. Only about a quarter stays in the vessels after an hour. Large volumes of 0.9% saline cause hyperchloraemic acidosis, but saline is still preferred with a brain injury or after heavy vomiting. Do not use starch (kidney injury) or 5% dextrose (it leaves the circulation). In bleeding, clear fluid is only a bridge to blood. If the pressure does not rise, or rises and falls again, the patient is still bleeding: find the source and stop it. Short, wide cannulae run faster than a long central line."
+          "text": " Use a balanced crystalloid (Ringer lactate or similar). Large volumes of 0.9% saline cause hyperchloraemic acidosis, but saline is still preferred with a brain injury or after heavy vomiting. Do not use starch (kidney injury) or 5% dextrose (it leaves the circulation). In bleeding, clear fluid is only a bridge to blood: it dilutes clotting factors and carries no oxygen."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-shk-bolus",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-line",
+          "text": "Put in two short, wide cannulae in large arm veins. They run faster than a long central line."
+        },
+        {
+          "id": "i-give",
+          "text": "Give 250 to 500 mL over about 15 minutes, by pressure bag or syringe."
+        },
+        {
+          "id": "i-stay",
+          "text": "Stay and watch pulse, pressure, refill and breathing. Only about a quarter stays in the vessels after an hour, so judge the effect now."
+        },
+        {
+          "id": "i-up",
+          "text": "Better, and it lasts: go to maintenance and keep looking for the cause."
+        },
+        {
+          "id": "i-down",
+          "text": "No rise, or a rise that falls away again: after surgery or injury the patient is still bleeding until proved otherwise. Find the source and stop it."
+        },
+        {
+          "id": "i-lung",
+          "text": "New crackles, falling oxygen saturation or rising neck veins: stop. This patient needs a drug or a procedure, not more fluid."
         }
       ]
     },
@@ -602,7 +674,60 @@
           "bold": true
         },
         {
-          "text": " Only about half of shocked patients raise their output with a bolus. Test it: lift the legs to 45 degrees for a minute with an output monitor or echo; a rise in stroke volume of 10% or more predicts a response. In a fully ventilated patient in sinus rhythm, a pulse pressure variation above about 13% means the same. If the test is negative, stop giving fluid and support the vessels or the heart."
+          "text": " Only about half of shocked patients raise their output with a bolus. More filling makes the heart pump more only on the steep part of its curve. In a fully ventilated patient in sinus rhythm, a pulse pressure variation above about 13% (the pulse swings with each breath) means the steep part. In others, use the leg raise. If the test is negative, stop giving fluid and support the vessels or the heart."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-shk-starling-image",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "cad0969df537315fc4173b05509e9284b912c4c6582eb02d927a8c005b9880d9",
+        "width": 1461,
+        "height": 722
+      },
+      "alt": "A curve of stroke volume against preload, steep at first and then flat. A green dot sits on the steep part and an orange dot on the flat part.",
+      "caption": "Stroke volume (blood per beat) against preload (filling). At the green dot a bolus raises output. At the orange dot it only adds congestion. The tests on the right ask which dot your patient is on.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Frank-Starling curve and tests of fluid responsiveness (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13860868/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: J Clin Med 2026;15(23):9543, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Vertical axis: stroke volume. Horizontal axis: preload. The curve rises steeply, then levels off. Green dot, steep part: a large change in stroke volume, so responsive. Orange dot, flat part: a small change, so fluid adds congestion. The box beside it lists the bedside tests."
+    },
+    {
+      "type": "list",
+      "id": "b-shk-plr",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-sit",
+          "text": "Start with the trunk up at 45 degrees and the legs flat, and record stroke volume by echo or an output monitor."
+        },
+        {
+          "id": "i-tilt",
+          "text": "Use the bed control to lower the trunk flat and lift the legs to 45 degrees. Do not lift the legs by hand: pain and effort raise the output on their own."
+        },
+        {
+          "id": "i-read",
+          "text": "Read the change within about a minute. A rise in stroke volume of 10% or more predicts a response to fluid. Blood pressure alone can mislead."
+        },
+        {
+          "id": "i-back",
+          "text": "Sit the patient up again. The effect should vanish, because no fluid was given."
+        },
+        {
+          "id": "i-not",
+          "text": "It is unreliable with a tight abdomen, and unsafe with raised pressure in the head or an unstable pelvis or leg fracture."
         }
       ],
       "segments": [
@@ -619,7 +744,7 @@
       "columns": [
         "Drug",
         "Use",
-        "Start"
+        "Starting dose"
       ],
       "rows": [
         {
@@ -632,7 +757,7 @@
                 "bold": true
               },
               {
-                "text": " and most vasodilated shock"
+                "text": " and most vasodilated shock: it tightens the open vessels"
               }
             ],
             "0.05 to 0.1 microgram/kg/min; can begin through a good peripheral vein"
@@ -642,7 +767,7 @@
           "id": "r-vaso",
           "cells": [
             "Vasopressin",
-            "Added in septic shock when noradrenaline is not enough",
+            "Added in septic shock when noradrenaline is not enough; it acts through a different receptor",
             "0.03 units/min, fixed"
           ]
         },
@@ -650,17 +775,35 @@
           "id": "r-adr",
           "cells": [
             "Adrenaline",
-            "Anaphylaxis; third drug in septic shock",
-            "0.5 mg IM in anaphylaxis (0.5 mL of 1 mg/mL)"
+            "Anaphylaxis, where it also opens the airways; third drug in septic shock",
+            "0.5 mg IM into the outer thigh in anaphylaxis (0.5 mL of 1 mg/mL)"
           ]
         },
         {
           "id": "r-dob",
           "cells": [
             "Dobutamine",
-            "Low output with an adequate pressure",
+            "Low output with an adequate pressure: it makes the heart squeeze harder",
             "2.5 microgram/kg/min, up to 20"
           ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shk-periph",
+      "content": [
+        {
+          "text": "Noradrenaline through a peripheral vein",
+          "bold": true
+        },
+        {
+          "text": " saves the time it takes to place a central line. Use a well-running cannula in a large vein of the forearm or elbow, not the hand. Run it by pump, and look at the site often. If the skin turns white, cold or painful, the drug has leaked and is closing the skin vessels: stop, move the infusion to another line, and infiltrate the area with phentolamine 5 to 10 mg in 10 to 15 mL of saline."
         }
       ],
       "segments": [
@@ -683,33 +826,14 @@
           "id": "r-map",
           "cells": [
             "Mean arterial pressure",
-            [
-              {
-                "text": "65 mmHg; in septic shock at "
-              },
-              {
-                "text": "65 years or older, 60 to 65",
-                "bold": true
-              },
-              {
-                "text": " (SSC 2026)"
-              }
-            ]
+            "65 mmHg; in septic shock at 65 years or older, 60 to 65 (Surviving Sepsis Campaign, SSC, 2026)"
           ]
         },
         {
           "id": "r-bleed",
           "cells": [
             "Before bleeding is controlled",
-            [
-              {
-                "text": "Systolic 80 to 90 mmHg; "
-              },
-              {
-                "text": "at least 100 to 110 with a severe head injury",
-                "bold": true
-              }
-            ]
+            "Systolic 80 to 90 mmHg, as a higher pressure can push off the clot; at least 100 to 110 with a severe head injury, as the brain needs the pressure"
           ]
         },
         {
@@ -737,7 +861,7 @@
           "id": "r-t",
           "cells": [
             "Temperature, pH, calcium",
-            "Above 36 °C, above 7.2, ionised calcium above 1.1 mmol/L"
+            "Above 36 °C, above 7.2, ionised calcium above 1.1 mmol/L, because clotting fails outside these limits"
           ]
         }
       ]
@@ -768,7 +892,16 @@
       "id": "h-shk-blood",
       "level": 1,
       "text": "Blood components and massive transfusion",
-      "minutes": 6
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-shk-blood-why",
+      "content": [
+        {
+          "text": "Donated blood is split into parts so that each patient gets only what is missing."
+        }
+      ]
     },
     {
       "type": "table",
@@ -786,17 +919,9 @@
           "id": "r-rbc",
           "cells": [
             "Red cells",
-            "2 to 6 °C, up to 42 days in additive solution (35 in CPDA-1)",
-            [
-              {
-                "text": "One unit raises haemoglobin by about "
-              },
-              {
-                "text": "1 g/dL",
-                "bold": true
-              }
-            ],
-            "Oxygen carriage"
+            "2 to 6 °C, up to 42 days in additive solution (35 in the older CPDA-1 anticoagulant)",
+            "One unit raises haemoglobin by about 1 g/dL",
+            "To carry oxygen"
           ]
         },
         {
@@ -804,16 +929,8 @@
           "cells": [
             "Fresh frozen plasma",
             "Frozen, up to a year; use soon after thawing",
-            [
-              {
-                "text": "12 to 15 mL/kg",
-                "bold": true
-              },
-              {
-                "text": ", about 4 units"
-              }
-            ],
-            "Several clotting factors low, with bleeding"
+            "12 to 15 mL/kg, about 4 units",
+            "Bleeding with several clotting factors low"
           ]
         },
         {
@@ -822,12 +939,15 @@
             "Platelets",
             [
               {
-                "text": "20 to 24 °C, kept moving, 5 days",
+                "text": "20 to 24 °C",
                 "bold": true
+              },
+              {
+                "text": ", kept moving, 5 days"
               }
             ],
-            "One apheresis unit or 4 to 6 random donor units",
-            "Low or non-working platelets"
+            "One apheresis unit (from a single donor on a machine) or 4 to 6 random donor units",
+            "Too few platelets, or platelets that do not work"
           ]
         },
         {
@@ -836,7 +956,7 @@
             "Cryoprecipitate",
             "Frozen, up to a year",
             "10 units raise fibrinogen by about 1 g/L",
-            "Fibrinogen, factor VIII, von Willebrand factor, factor XIII"
+            "Low fibrinogen; it also holds factor VIII, von Willebrand factor and factor XIII"
           ]
         },
         {
@@ -845,15 +965,52 @@
             "Prothrombin complex",
             "Room temperature or fridge",
             "25 to 50 units/kg with vitamin K 5 to 10 mg IV",
-            [
-              {
-                "text": "Warfarin with serious bleeding",
-                "bold": true
-              },
-              {
-                "text": ", faster than plasma"
-              }
-            ]
+            "Serious bleeding on warfarin; faster than plasma"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-shk-abo",
+      "caption": "Which group can your patient receive? Plasma carries the antibodies, so its rule runs the other way",
+      "rowHeaders": true,
+      "columns": [
+        "Patient",
+        "Red cells from",
+        "Plasma from"
+      ],
+      "rows": [
+        {
+          "id": "r-o",
+          "cells": [
+            "O",
+            "O only",
+            "Any group"
+          ]
+        },
+        {
+          "id": "r-a",
+          "cells": [
+            "A",
+            "A or O",
+            "A or AB"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "B",
+            "B or O",
+            "B or AB"
+          ]
+        },
+        {
+          "id": "r-ab",
+          "cells": [
+            "AB",
+            "Any group",
+            "AB only"
           ]
         }
       ]
@@ -863,21 +1020,37 @@
       "id": "b-shk-group",
       "content": [
         {
-          "text": "ABO antibodies are present without previous transfusion, so an ABO error kills with the first bag. "
+          "text": "ABO antibodies are present without previous transfusion, so an ABO error can kill with the first bag. "
         },
         {
           "text": "O negative",
           "bold": true
         },
         {
-          "text": " red cells suit anyone in an emergency; O positive is acceptable for men and older women. "
+          "text": " red cells suit anyone in an emergency; O positive is acceptable for men and older women. Anti-D is different: it forms only after contact with D-positive cells, by transfusion or pregnancy, and can harm a later baby. So give D-negative red cells to D-negative girls and women who may have children."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-shk-lab",
+      "content": [
+        {
+          "text": "A "
         },
         {
-          "text": "AB",
+          "text": "group and screen",
           "bold": true
         },
         {
-          "text": " plasma suits anyone. Anti-D is different: it forms only after contact with D-positive cells, by transfusion or pregnancy, so give D-negative red cells to D-negative girls and women who may have children. A group and screen looks for red cell antibodies; a full cross-match takes about 45 minutes, group-specific blood about 15. Stored red cells lose 2,3-DPG and leak potassium, but trials of fresh against standard-issue blood showed no survival gain."
+          "text": " looks for red cell antibodies. A "
+        },
+        {
+          "text": "full cross-match",
+          "bold": true
+        },
+        {
+          "text": " mixes the patient's plasma with the donor cells and takes about 45 minutes; group-specific blood takes about 15. Send the sample before you give O negative. Stored red cells lose 2,3-DPG (which helps them release oxygen) and leak potassium, but trials of fresh against standard-issue blood showed no survival gain."
         }
       ]
     },
@@ -897,14 +1070,11 @@
             "Stable adult, including intensive care",
             [
               {
-                "text": "Haemoglobin "
-              },
-              {
-                "text": "7 g/dL",
+                "text": "Haemoglobin 7 g/dL",
                 "bold": true
               },
               {
-                "text": " (AABB 2023)"
+                "text": " (AABB, the American blood bank society, 2023)"
               }
             ]
           ]
@@ -926,15 +1096,15 @@
         {
           "id": "r-mi",
           "cells": [
-            "Acute myocardial infarction with anaemia",
-            "No firm figure: the MINT trial leaned towards keeping it at 10 g/dL or more"
+            "Heart attack with anaemia",
+            "No firm figure: the MINT trial leaned towards keeping it at 10 g/dL or more, as the damaged heart needs oxygen"
           ]
         },
         {
           "id": "r-pl",
           "cells": [
             "Platelets",
-            "Below 10,000/mm3 without bleeding; keep above 50,000/mm3 for major surgery and 100,000/mm3 for brain or eye surgery"
+            "Below 10,000/mm3 without bleeding; keep above 50,000/mm3 for major surgery and 100,000/mm3 for brain or eye surgery, where a small bleed does great harm"
           ]
         }
       ]
@@ -948,11 +1118,11 @@
           "text": "In a stable patient give "
         },
         {
-          "text": "one unit, then reassess",
+          "text": "one",
           "bold": true
         },
         {
-          "text": " symptoms and haemoglobin. Each extra unit adds the risk of overload and infection. Plasma is not a volume expander, and it does not help a mildly raised INR in a patient who is not bleeding. Iron, stopping blood loss and tranexamic acid prevent many transfusions."
+          "text": " unit, then reassess symptoms and haemoglobin. Each extra unit adds the risk of overload and infection. Plasma is not a volume expander, and it does not help a mildly raised INR (a clotting time ratio) in a patient who is not bleeding. Iron, stopping blood loss and tranexamic acid, which stops clots dissolving, prevent many transfusions."
         }
       ]
     },
@@ -965,14 +1135,14 @@
           "bold": true
         },
         {
-          "text": " Find and treat anaemia before surgery, stop anticoagulants in time, and use careful haemostasis. "
+          "text": " Treat anaemia before surgery and stop anticoagulants in time. "
         },
         {
           "text": "Cell salvage",
           "bold": true
         },
         {
-          "text": " collects, washes and returns the patient's own red cells. Consider it when the expected loss is over about 500 mL. It returns no platelets or clotting factors, so these still have to be given in a large bleed. Be cautious when the field holds bowel content, pus or tumour. In major bleeding, thromboelastography (TEG or ROTEM) shows within minutes whether fibrinogen, platelets or plasma is missing."
+          "text": " collects, washes and returns the patient's own red cells. Consider it when the expected loss is over about 500 mL. It returns no platelets or clotting factors. Be cautious when the field holds bowel content, pus or tumour."
         }
       ],
       "segments": [
@@ -993,25 +1163,20 @@
       "items": [
         {
           "id": "i-def",
-          "text": [
-            {
-              "text": "Definition:",
-              "bold": true
-            },
-            {
-              "text": " 10 units of red cells in 24 hours. At the bedside use an earlier one: 4 units within an hour and still bleeding, or half the blood volume in 3 hours."
-            }
-          ]
+          "text": "Definition: 10 units of red cells in 24 hours. At the bedside use an earlier one: 4 units within an hour and still bleeding, or half the blood volume in 3 hours. Then phone the blood bank and start the protocol."
         },
         {
           "id": "i-ratio",
           "text": [
             {
-              "text": "Give",
+              "text": "Give plasma, platelets and red cells close to "
+            },
+            {
+              "text": "1:1:1",
               "bold": true
             },
             {
-              "text": " plasma, platelets and red cells close to 1:1:1. PROPPR found no overall difference in mortality between 1:1:1 and 1:1:2, but fewer deaths from bleeding with 1:1:1."
+              "text": ", which is near to whole blood. PROPPR, a trial in bleeding trauma patients, found no overall difference in mortality between 1:1:1 and 1:1:2, but fewer deaths from bleeding with 1:1:1."
             }
           ]
         },
@@ -1019,51 +1184,74 @@
           "id": "i-tx",
           "text": [
             {
-              "text": "Tranexamic acid",
+              "text": "Tranexamic acid in trauma: 1 g over 10 minutes, then 1 g over 8 hours, started "
+            },
+            {
+              "text": "within 3 hours",
               "bold": true
             },
             {
-              "text": " in trauma: 1 g over 10 minutes, then 1 g over 8 hours, started within 3 hours of injury."
+              "text": " of injury."
             }
           ]
         },
         {
           "id": "i-tar",
-          "text": [
-            {
-              "text": "Targets:",
-              "bold": true
-            },
-            {
-              "text": " platelets above 50,000/mm3 (100,000 with brain injury), fibrinogen 1.5 g/L or more (above 2 g/L in obstetric bleeding), PT below 1.5 times normal."
-            }
-          ]
+          "text": "Targets: platelets above 50,000/mm3 (100,000 with brain injury), fibrinogen 1.5 g/L or more (above 2 g/L in obstetric bleeding), prothrombin time below 1.5 times normal."
         },
         {
           "id": "i-ca",
-          "text": [
-            {
-              "text": "Calcium:",
-              "bold": true
-            },
-            {
-              "text": " citrate binds it. Give 10 mL of 10% calcium chloride through a good line, or 30 mL of 10% calcium gluconate, early in the protocol. Measure ionised calcium and repeat to keep it above 1.1 mmol/L."
-            }
-          ]
+          "text": "Calcium: the citrate that keeps blood liquid in the bag binds the patient's calcium. Give 10 mL of 10% calcium chloride through a good line, or 30 mL of 10% calcium gluconate, early in the protocol. Measure ionised calcium and repeat to keep it above 1.1 mmol/L."
         },
         {
           "id": "i-k",
-          "text": [
-            {
-              "text": "Watch potassium",
-              "bold": true
-            },
-            {
-              "text": " and temperature. Use a blood warmer."
-            }
-          ]
+          "text": "Watch potassium, which leaks from stored cells: look at the ECG for tall T waves. Use a blood warmer, because cold blood stops clotting."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-shk-teg",
+      "content": [
+        {
+          "text": "Reading a clotting trace.",
+          "bold": true
+        },
+        {
+          "text": " Thromboelastography (TEG) and its cousin ROTEM draw the clot as it forms, within minutes. A long flat start (R) means clotting factors are short: plasma or prothrombin complex. A thin trace (small MA) means a weak clot: give fibrinogen if the fibrinogen channel is low, platelets if it is normal. A trace that narrows early (high LY30) means the clot is dissolving: tranexamic acid."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-shk-teg-image",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "431d440e751c571ec0f8239c4749f88e69b83022152cb8ffa0388fa2b194dec3",
+        "width": 795,
+        "height": 423
+      },
+      "alt": "A thromboelastography trace shaped like a wine glass on its side.",
+      "caption": "A clotting trace, read from left to right. R: time until the clot starts. K and alpha angle: how fast it builds. MA: how strong it gets, the widest point. LY30: how much has dissolved after 30 minutes.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Standard thromboelastography trace with R, K, angle, MA and LY30 (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12786857/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: J Clin Med 2025;15(1):12, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "longDescription": "The trace starts as a single flat line, R. It opens into two mirror-image curves. K and the alpha angle mark the speed of opening. MA is the vertical distance at the widest point, about 40% along. The curves then slowly close, and LY30 marks the width 30 minutes after MA."
     },
     {
       "type": "mnemonic",
@@ -1092,7 +1280,16 @@
       "id": "h-shk-react",
       "level": 1,
       "text": "Transfusion reactions",
-      "minutes": 5
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-shk-react-why",
+      "content": [
+        {
+          "text": "Most reactions are mild, but the dangerous ones start in the same way, so the first response is always the same: stop the bag."
+        }
+      ]
     },
     {
       "type": "list",
@@ -1101,38 +1298,19 @@
       "items": [
         {
           "id": "i-samp",
-          "text": [
-            {
-              "text": "Label the tube at the bedside",
-              "bold": true
-            },
-            {
-              "text": ", from the wristband. Most fatal errors are identity errors, not laboratory ones."
-            }
-          ]
+          "text": "Label the tube at the bedside, from the wristband, as soon as the blood is in it. Most fatal errors are identity errors, not laboratory ones."
         },
         {
           "id": "i-check",
-          "text": "Two people check name, number, blood group, unit number and expiry against the wristband."
+          "text": "Before each unit, two people check name, number, blood group, unit number and expiry against the wristband. Ask the patient to say the name. Look at the bag for leaks or clots."
         },
         {
           "id": "i-start",
-          "text": [
-            {
-              "text": "Start within 30 minutes of leaving the fridge. Finish within "
-            },
-            {
-              "text": "4 hours",
-              "bold": true
-            },
-            {
-              "text": "."
-            }
-          ]
+          "text": "Use a giving set with a filter, and add no drug to the bag. Start within 30 minutes of leaving the fridge. Finish within 4 hours, as bacteria grow at room temperature."
         },
         {
           "id": "i-obs",
-          "text": "Stay for the first 15 minutes and record pulse, pressure and temperature. Severe reactions begin early."
+          "text": "Record pulse, pressure and temperature before you start. Stay for the first 15 minutes, then record them again. Severe reactions begin early."
         }
       ]
     },
@@ -1151,21 +1329,18 @@
         {
           "id": "r-ahtr",
           "cells": [
-            "Acute haemolytic (ABO)",
-            "Mostly the first minutes; up to 24 hours",
             [
               {
-                "text": "Fever, "
-              },
-              {
-                "text": "loin or infusion-site pain",
+                "text": "Acute haemolytic",
                 "bold": true
               },
               {
-                "text": ", low pressure, dark urine. Under anaesthesia: oozing and hypotension"
+                "text": " (ABO mismatch)"
               }
             ],
-            "Stop. Saline to keep urine flowing; treat DIC"
+            "Mostly the first minutes; up to 24 hours",
+            "Fever, loin or infusion-site pain, low pressure, dark urine. Under anaesthesia: oozing and hypotension",
+            "Stop. Give saline to keep urine flowing; treat disseminated intravascular coagulation (DIC), where clotting factors are used up"
           ]
         },
         {
@@ -1174,50 +1349,39 @@
             "Febrile non-haemolytic",
             "During or within 4 hours",
             "Rise of 1 °C or more, chills, otherwise well",
-            "Paracetamol once haemolysis and sepsis are excluded"
+            "Paracetamol, once haemolysis and sepsis are excluded"
           ]
         },
         {
           "id": "r-all",
           "cells": [
-            "Allergic, anaphylaxis",
+            "Allergic, up to anaphylaxis",
             "Minutes",
             "Itch and weals; or wheeze and collapse",
-            [
-              {
-                "text": "Antihistamine for weals; "
-              },
-              {
-                "text": "adrenaline IM",
-                "bold": true
-              },
-              {
-                "text": " for collapse. Think of IgA deficiency"
-              }
-            ]
+            "Antihistamine for weals; adrenaline IM for collapse. Think of IgA deficiency"
           ]
         },
         {
           "id": "r-bact",
           "cells": [
             "Bacterial contamination",
-            [
-              {
-                "text": "During or soon after, mostly "
-              },
-              {
-                "text": "platelets",
-                "bold": true
-              }
-            ],
+            "During or soon after, mostly platelets, which are stored warm",
             "High fever, rigors, shock",
-            "Stop, culture patient and bag, broad antibiotics"
+            "Stop, culture patient and bag, give broad antibiotics"
           ]
         },
         {
           "id": "r-taco",
           "cells": [
-            "TACO: overload",
+            [
+              {
+                "text": "TACO",
+                "bold": true
+              },
+              {
+                "text": " (transfusion-associated circulatory overload)"
+              }
+            ],
             "Within 12 hours (older definitions: 6)",
             [
               {
@@ -1228,7 +1392,7 @@
                 "bold": true
               },
               {
-                "text": " pressure, raised neck veins"
+                "text": " pressure and raised neck veins"
               }
             ],
             "Sit up, oxygen, furosemide"
@@ -1237,16 +1401,16 @@
         {
           "id": "r-trali",
           "cells": [
-            "TRALI: lung injury",
             [
               {
-                "text": "Within "
+                "text": "TRALI",
+                "bold": true
               },
               {
-                "text": "6 hours",
-                "bold": true
+                "text": " (transfusion-related acute lung injury)"
               }
             ],
+            "Within 6 hours",
             [
               {
                 "text": "Breathless with "
@@ -1259,7 +1423,7 @@
                 "text": " pressure, fever, white lungs, normal heart"
               }
             ],
-            "Oxygen or ventilation. Diuretics do not help"
+            "Oxygen or ventilation. Diuretics do not help, as the capillaries leak and the heart is not overfull"
           ]
         },
         {
@@ -1267,11 +1431,31 @@
           "cells": [
             "Delayed haemolytic",
             "About 3 to 14 days, up to 28",
-            "Falling haemoglobin, jaundice, positive direct antiglobulin test",
-            "Usually support only; inform the blood bank"
+            "Falling haemoglobin, jaundice, positive direct antiglobulin test (antibody found on the red cells)",
+            "Usually support only; inform the blood bank, as the next unit must avoid that antigen"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-shk-trali-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "b7bc5cf5ed2754e83cf6d677ad1546dfa1bdf9ed12ec4dad28e0755a501a591d",
+        "width": 750,
+        "height": 422
+      },
+      "alt": "Two chest X-rays side by side. Before surgery the lungs are clear. Afterwards both lungs have hazy white patches around the hila, marked by blue arrows, with a tube in the trachea.",
+      "caption": "Chest films before (A) and six hours after the reaction began (B) in a patient with TRALI. Arrows mark new white shadowing in both lungs. The film tells you there is fluid in the lungs, not why: TACO can look the same. Blood pressure, neck veins and echo separate them.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest X-rays before and after transfusion-related acute lung injury (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12809189/",
+        "licence": "cc-by-4.0",
+        "credit": "X-rays: Cureus 2025;17(12):e99430, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "list",
@@ -1282,11 +1466,11 @@
           "id": "i-stop",
           "text": [
             {
-              "text": "Stop the transfusion.",
+              "text": "Stop",
               "bold": true
             },
             {
-              "text": " Keep the cannula, change the giving set, run saline."
+              "text": " the transfusion. Keep the cannula, change the giving set, run saline."
             }
           ]
         },
@@ -1300,7 +1484,7 @@
         },
         {
           "id": "i-send",
-          "text": "Send the bag and set, a new cross-match sample, direct antiglobulin test, blood count, clotting, bilirubin, LDH, potassium, creatinine and first urine. Add blood cultures if there is fever."
+          "text": "Send the bag and set, a new cross-match sample, direct antiglobulin test, blood count, clotting, bilirubin, LDH (lactate dehydrogenase, released by broken cells), potassium, creatinine and first urine. Add blood cultures if there is fever."
         },
         {
           "id": "i-rep",
@@ -1322,7 +1506,7 @@
           "bold": true
         },
         {
-          "text": " Graft-versus-host disease follows when donor lymphocytes attack a patient who cannot reject them: rash, diarrhoea and marrow failure a week or more later, nearly always fatal. Irradiated cells prevent it. Post-transfusion purpura drops the platelet count about a week later. Repeated transfusion loads the liver and heart with iron. Donors are screened for viruses, but a window period remains."
+          "text": " Graft-versus-host disease follows when donor lymphocytes attack a patient who cannot reject them: rash, diarrhoea and marrow failure a week or more later, nearly always fatal. Irradiated cells prevent it. Post-transfusion purpura drops the platelet count about a week later. Repeated transfusion loads the liver and heart with iron. Donors are screened for viruses, but a window period remains before a new infection shows in the test."
         }
       ],
       "segments": [
@@ -1644,7 +1828,8 @@
       ],
       "teaches": [
         "b-shk-resp",
-        "b-shk-press"
+        "b-shk-press",
+        "b-shk-plr"
       ]
     },
     {
@@ -1951,8 +2136,9 @@
       "id": "c-shk-plr",
       "front": "Positive passive leg raise?",
       "back": "Stroke volume rises by 10% or more: fluid is likely to help.",
-      "sourceBlockId": "b-shk-resp",
-      "kind": "manual"
+      "sourceBlockId": "b-shk-plr",
+      "kind": "manual",
+      "sourcePart": "i-read"
     },
     {
       "id": "c-shk-na",

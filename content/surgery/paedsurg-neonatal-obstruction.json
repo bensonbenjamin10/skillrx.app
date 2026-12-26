@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 35
+        "minutes": 43
       },
       {
         "segment": "practice",
-        "minutes": 28
+        "minutes": 34
       },
       {
         "segment": "pg",
-        "minutes": 30
+        "minutes": 36
       },
       {
         "segment": "mbbs",
-        "minutes": 22
+        "minutes": 27
       }
     ],
     "aliases": [
@@ -69,7 +69,12 @@
       "id": "h-pno-approach",
       "level": 1,
       "text": "Green vomit in a newborn: the first hour",
-      "minutes": 7
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-pno-intro",
+      "content": "A newborn whose bowel is blocked shows it in three ways: vomiting, a swollen belly, and no stool. The call comes from the postnatal ward or a district hospital, and the first hour decides whether the bowel survives. After reading this you should be able to recognise the baby who needs theatre now, make the others safe to travel, read the first film, and explain the common operations."
     },
     {
       "type": "text",
@@ -80,9 +85,14 @@
           "bold": true
         },
         {
-          "text": " Green means bile, so the block is beyond the ampulla. The worst cause, malrotation with volvulus, can kill the whole midgut within hours, and early on the abdomen may be soft and flat. Clear or milky vomit means a block above the ampulla, or no block at all. The other clues are too much amniotic fluid before birth, a swollen abdomen, and no meconium. Almost every healthy term baby passes meconium by 48 hours, most in the first 24."
+          "text": " Green means bile. Bile enters the duodenum at the ampulla, so the block lies beyond it. The worst cause is malrotation with volvulus, a twist of the whole midgut round its own artery. It can kill the bowel within hours, and early on the abdomen may be soft and flat. Clear or milky vomit means a block above the ampulla, or no block at all."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-pno-clues",
+      "content": "The other clues are too much amniotic fluid before birth (the fetus could not swallow it down), a swollen abdomen, and no meconium, the black first stool. Almost every healthy term baby passes meconium by 48 hours, most in the first 24. Then ask whether the block is high or low: that decides the next test."
     },
     {
       "type": "table",
@@ -115,7 +125,7 @@
           "id": "r-mec",
           "cells": [
             "Meconium",
-            "May be passed",
+            "May be passed: the bowel below the block made it before birth",
             "Often delayed or absent"
           ]
         },
@@ -123,7 +133,7 @@
           "id": "r-film",
           "cells": [
             "Plain film",
-            "One, two or three bubbles",
+            "One, two or three large bubbles of gas",
             "Many wide loops. Small and large bowel look alike in a newborn"
           ]
         },
@@ -151,10 +161,15 @@
           "cells": [
             "Next test",
             "Upper gastrointestinal contrast study",
-            "Look at the anus, then contrast enema"
+            "Look at the anus first, then a contrast enema"
           ]
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-pno-firstlead",
+      "content": "Whatever the cause, the first hour is the same:"
     },
     {
       "type": "list",
@@ -163,19 +178,51 @@
       "items": [
         {
           "id": "i-tube",
-          "text": "Nil by mouth. Pass an 8 to 10 Fr nasogastric tube, leave it open and aspirate it often. Aspiration of vomit kills babies on the road."
+          "text": [
+            {
+              "text": "Nil by mouth and an open tube.",
+              "bold": true
+            },
+            {
+              "text": " Pass an 8 to 10 Fr nasogastric tube, measured from the nose to the ear lobe to a point midway between the breastbone tip and the navel. Green or milky fluid in the syringe, and a softer belly, show that it works. Leave it open and aspirate it often. Aspiration of vomit kills babies on the road."
+            }
+          ]
         },
         {
           "id": "i-fluid",
-          "text": "Shocked: 10 mL/kg of 0.9% saline, look again, repeat if needed. Then maintenance fluid with dextrose. Replace what the tube brings out, mL for mL, with 0.9% saline and potassium."
+          "text": [
+            {
+              "text": "Fluid.",
+              "bold": true
+            },
+            {
+              "text": " If shocked, 10 mL/kg of 0.9% saline, look again, repeat if needed. Then maintenance fluid with dextrose. Replace what the tube brings out, mL for mL, with 0.9% saline and potassium."
+            }
+          ]
         },
         {
           "id": "i-warm",
-          "text": "Keep the baby warm and check the glucose. Small babies lose both fast."
+          "text": [
+            {
+              "text": "Warmth and glucose.",
+              "bold": true
+            },
+            {
+              "text": " Small babies lose both fast. Wrap the baby and check the glucose before the journey."
+            }
+          ]
         },
         {
           "id": "i-vitk",
-          "text": "Make sure vitamin K 1 mg IM has been given (0.5 mg if under 1 kg). Take blood for group, count, electrolytes and gas."
+          "text": [
+            {
+              "text": "Vitamin K",
+              "bold": true
+            },
+            {
+              "text": " 1 mg IM (0.5 mg if under 1 kg) must have been given: newborns cannot yet make enough clotting factors. Take blood for group, count, electrolytes and gas."
+            }
+          ]
         },
         {
           "id": "i-abx",
@@ -183,7 +230,15 @@
         },
         {
           "id": "i-look",
-          "text": "Look for other defects: heart, spine, limbs, kidneys, and the anus itself."
+          "text": [
+            {
+              "text": "Look for other defects:",
+              "bold": true
+            },
+            {
+              "text": " heart, spine, limbs, kidneys, and the anus itself."
+            }
+          ]
         }
       ]
     },
@@ -251,11 +306,11 @@
             },
             {
               "label": "Many wide loops",
-              "outcome": "Contrast enema: atresia, meconium ileus or Hirschsprung's disease."
+              "outcome": "Low block. Contrast enema to separate ileal atresia, meconium ileus and Hirschsprung's disease."
             },
             {
               "label": "Free gas",
-              "outcome": "Perforation: operate."
+              "outcome": "The bowel has perforated: resuscitate and operate."
             }
           ]
         }
@@ -271,24 +326,28 @@
       "id": "h-pno-high",
       "level": 1,
       "text": "High block: duodenal atresia, malrotation, jejunal atresia",
-      "minutes": 9
+      "minutes": 10
     },
     {
       "type": "text",
       "id": "b-pno-duo",
       "content": [
         {
-          "text": "Duodenal atresia.",
+          "text": "The skill in a high block lies in telling the baby who can wait a day from the one who cannot. "
+        },
+        {
+          "text": "Duodenal atresia can wait.",
           "bold": true
         },
         {
-          "text": " The duodenum fails to hollow out again in early fetal life. The block may be a membrane, a gap or a ring of pancreas, most often just beyond the ampulla, so the vomit is usually green. About one baby in three has Down's syndrome, and heart defects are common: get an echocardiogram before surgery. The mother often had too much amniotic fluid. The film shows a double bubble: the stomach and the wide first part of the duodenum. "
-        },
-        {
-          "text": "Gas beyond the bubbles means a partial block, and then malrotation must be ruled out at once.",
-          "bold": true
+          "text": " The duodenum fails to hollow out again in early fetal life. The block may be a membrane, a gap or a ring of pancreas, most often just beyond the ampulla, so the vomit is usually green. About one baby in three has Down's syndrome, and heart defects are common: get an echocardiogram before surgery."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-pno-duofilm",
+      "content": "The film shows a double bubble: the stomach and the wide first part of the duodenum. No gas beyond them means a complete block. Gas beyond the bubbles means a partial block, and then malrotation must be ruled out at once."
     },
     {
       "type": "image",
@@ -325,18 +384,7 @@
         },
         {
           "id": "i-join",
-          "text": [
-            {
-              "text": "Join the two ends side to side in a "
-            },
-            {
-              "text": "diamond shape",
-              "bold": true
-            },
-            {
-              "text": " (duodenoduodenostomy): a transverse cut in the wide upper part, a lengthwise cut in the narrow lower part."
-            }
-          ]
+          "text": "Join the two ends side to side in a diamond shape (duodenoduodenostomy): a transverse cut in the wide upper part, a lengthwise cut in the narrow lower part."
         },
         {
           "id": "i-web",
@@ -361,18 +409,11 @@
       "id": "b-pno-malro",
       "content": [
         {
-          "text": "Malrotation.",
+          "text": "Malrotation cannot wait.",
           "bold": true
         },
         {
-          "text": " The midgut normally turns 270 degrees anticlockwise around the superior mesenteric artery. The mesentery is then fixed along a wide line from the duodenojejunal flexure, left of the spine, to the caecum in the right iliac fossa. If the turn stops early, the two ends lie close together and the whole midgut hangs on a narrow stalk that can twist "
-        },
-        {
-          "text": "clockwise",
-          "bold": true
-        },
-        {
-          "text": ". Ladd's bands from the misplaced caecum also press on the duodenum. Most babies present in the first month, but it can strike at any age."
+          "text": " The midgut normally turns 270 degrees anticlockwise around the superior mesenteric artery. The mesentery is then fixed along a wide line from the duodenojejunal flexure, left of the spine, to the caecum in the right iliac fossa. That wide base is what stops it twisting. If the turn stops early, the two ends lie close together and the whole midgut hangs on a narrow stalk that can twist clockwise and choke its artery. Ladd's bands from the misplaced caecum also press on the duodenum. Most babies present in the first month, but it can strike at any age."
         }
       ]
     },
@@ -395,40 +436,21 @@
           "id": "r-ugi",
           "cells": [
             "Upper gastrointestinal contrast study (standard test)",
-            [
-              {
-                "text": "The duodenojejunal flexure should lie left of the spine at the height of the pylorus. In malrotation it lies low or to the right. A "
-              },
-              {
-                "text": "corkscrew",
-                "bold": true
-              },
-              {
-                "text": " means volvulus"
-              }
-            ]
+            "The duodenojejunal flexure should lie left of the spine at the height of the pylorus. In malrotation it lies low or to the right. A corkscrew means volvulus"
           ]
         },
         {
           "id": "r-us",
           "cells": [
             "Ultrasound with Doppler",
-            [
-              {
-                "text": "Whirlpool",
-                "bold": true
-              },
-              {
-                "text": " of mesentery and vein round the artery. The vein lying in front or to the left of the artery is suspicious. A normal scan does not always exclude it"
-              }
-            ]
+            "A whirlpool: mesentery and vein wound round the artery. The superior mesenteric vein should lie to the right of the artery; in front or to the left is suspicious. A normal scan does not always exclude malrotation"
           ]
         },
         {
           "id": "r-film",
           "cells": [
             "Plain film",
-            "May be normal, gasless, or show a partial double bubble"
+            "May be normal, gasless, or show a partial double bubble. It never excludes volvulus"
           ]
         },
         {
@@ -441,28 +463,46 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-pno-malroimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "d76034e4dc9d408bfd90fe9344a754849c7800f7aabf625e7cce45810737b1f7",
+        "width": 650,
+        "height": 746
+      },
+      "alt": "Contrast study of a newborn. The stomach on the baby's left is filled with white contrast, with a tube in it. A dashed yellow circle marks irregular coils of contrast in the duodenum to the right of the spine. Below it the upper small bowel also lies on the right.",
+      "caption": "Malrotation. Contrast leaves the stomach, swirls in the duodenum (circle) and runs down the right side. It never crosses the spine to the left, where the duodenojejunal flexure should be. The swirl raises the fear of volvulus.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Upper gastrointestinal contrast study showing malrotation in a newborn (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12962794/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: AJP Rep 2026;16(1):e50-3, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-pno-laddlead",
+      "content": "Ladd's procedure does not put the bowel back in its normal place. It unwinds the twist and makes the base of the mesentery wide.",
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
       "type": "list",
       "id": "b-pno-ladd",
       "style": "number",
       "items": [
         {
           "id": "i-turn",
-          "text": [
-            {
-              "text": "Deliver the whole bowel and untwist it "
-            },
-            {
-              "text": "anticlockwise",
-              "bold": true
-            },
-            {
-              "text": ", as many turns as it needs."
-            }
-          ]
+          "text": "Deliver the whole bowel and untwist it anticlockwise, as many turns as it needs."
         },
         {
           "id": "i-warm",
-          "text": "Wrap it in warm packs and wait. Resect only bowel that is clearly dead."
+          "text": "Wrap it in warm packs and wait: colour can return over several minutes. Resect only bowel that is clearly dead."
         },
         {
           "id": "i-bands",
@@ -495,8 +535,18 @@
           "bold": true
         },
         {
-          "text": " follow loss of blood supply to a piece of bowel after it has formed. So Down's syndrome is uncommon, but cystic fibrosis should be tested for. Types: I, a membrane; II, ends joined by a cord; IIIa, a gap in the mesentery; IIIb, \"apple peel\", where the lower bowel coils round one vessel; IV, several blocks like a string of sausages. The colon beyond an ileal block is unused and tiny (microcolon). At surgery check for more blocks, remove or taper the huge upper end, and join end to back. A direct join copes with ends up to about 5 to 1 in width. Save length: types IIIb and IV may leave short bowel, and the child then needs long parenteral nutrition."
+          "text": " follow loss of blood supply to a piece of bowel after it has formed. So Down's syndrome is uncommon, but cystic fibrosis should be tested for. Type I is a membrane. In type II a cord joins the ends. Type IIIa has a gap in the mesentery. In IIIb (\"apple peel\") the lower bowel coils round one vessel. Type IV is several blocks, like a string of sausages. The colon beyond an ileal block is unused and tiny (microcolon)."
         }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pno-jejop",
+      "content": "At surgery run saline down to find more blocks, remove or taper the huge upper end, and join end to back. A direct join copes with ends up to about 5 to 1 in width. Save length: types IIIb and IV may leave short bowel, and the child then needs long parenteral nutrition (feeding into a vein).",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
       ]
     },
     {
@@ -509,32 +559,64 @@
       "id": "h-pno-low",
       "level": 1,
       "text": "Low block: meconium ileus, Hirschsprung's disease, anorectal malformation",
-      "minutes": 10
+      "minutes": 13
     },
     {
       "type": "text",
       "id": "b-pno-mi",
       "content": [
         {
+          "text": "A low block gives more time, but three different diseases look alike on the plain film. The anus and a contrast enema sort them out. "
+        },
+        {
           "text": "Meconium ileus",
           "bold": true
         },
         {
-          "text": " is thick, sticky meconium stuck in the last ileum. It is the first sign of cystic fibrosis in about 15 to 20% of affected newborns. The film shows wide loops of uneven size, few fluid levels, and a soap-bubble look in the right lower abdomen. The enema shows a microcolon. "
+          "text": " is thick, sticky meconium stuck in the last ileum. It is the first sign of cystic fibrosis in about 15 to 20% of affected newborns, so test every one of these babies. The film shows wide loops of uneven size, few fluid levels, and a soap-bubble look in the right lower abdomen, where gas mixes with the meconium. The enema shows a microcolon."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pno-mirx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-simple",
+          "text": [
+            {
+              "text": "Simple case:",
+              "bold": true
+            },
+            {
+              "text": " a water-soluble contrast enema under fluoroscopy (live X-ray) can loosen the plug. The contrast is hypertonic and pulls water into the gut, so run extra IV fluid or the baby will go into shock."
+            }
+          ]
         },
         {
-          "text": "Simple",
-          "bold": true
+          "id": "i-fail",
+          "text": [
+            {
+              "text": "If that fails:",
+              "bold": true
+            },
+            {
+              "text": " open the ileum, wash the meconium out, and close it or bring out a stoma. After surgery, acetylcysteine by tube or enema loosens what is left."
+            }
+          ]
         },
         {
-          "text": " cases: a water-soluble contrast enema under fluoroscopy can loosen the plug. The contrast is hypertonic and pulls water into the gut, so run extra IV fluid. If it fails, open the ileum, wash the meconium out, and close it or bring out a stoma. "
-        },
-        {
-          "text": "Complicated",
-          "bold": true
-        },
-        {
-          "text": " cases (volvulus, atresia, perforation with calcified meconium) need an operation. After surgery, acetylcysteine by tube or enema loosens what is left. Test every one for cystic fibrosis."
+          "id": "i-comp",
+          "text": [
+            {
+              "text": "Complicated case",
+              "bold": true
+            },
+            {
+              "text": " (volvulus, atresia, perforation with calcified meconium): operate."
+            }
+          ]
         }
       ]
     },
@@ -547,7 +629,7 @@
           "bold": true
         },
         {
-          "text": " is a bowel with no ganglion cells, starting at the anus and running up for a variable length. In about three quarters it stops in the rectosigmoid; in a few it takes the whole colon. It affects about 1 in 5,000 babies, four boys to each girl, and is linked with Down's syndrome and RET gene variants. The baby passes meconium late, distends and vomits green. A finger in the rectum may be followed by a rush of gas and stool. An older child has constipation from birth, a big belly and an empty rectum."
+          "text": " is a bowel with no ganglion cells, the nerve cells that let it relax. They are missing from the anus upwards for a variable length, so that piece stays tight and stool cannot pass. In about three quarters it stops in the rectosigmoid; in a few it takes the whole colon. It affects about 1 in 5,000 babies, four boys to each girl, and is linked with Down's syndrome and RET gene variants. The baby passes meconium late, distends and vomits green. A finger in the rectum may be followed by a rush of gas and stool. An older child has constipation from birth, a big belly and an empty rectum."
         }
       ]
     },
@@ -580,7 +662,7 @@
                 "text": " (the proof)"
               }
             ],
-            "No ganglion cells, thick nerve trunks, and no calretinin staining. Take it at least 1 to 2 cm above the dentate line, with submucosa: the zone just above the line normally has few ganglion cells"
+            "No ganglion cells, thick nerve trunks, and no calretinin staining (a marker of healthy nerve cells). Take it at least 1 to 2 cm above the dentate line, with submucosa: the zone just above the line normally has few ganglion cells"
           ]
         },
         {
@@ -621,7 +703,43 @@
           "bold": true
         },
         {
-          "text": " Start with rectal washouts using warm saline. When these empty the bowel, a one-stage pull-through is done in the first weeks or months. Frozen sections find where ganglion cells begin, and the cut is made above the mixed zone. The healthy bowel is then joined just above the anus. The Swenson operation removes the whole rectum; the Duhamel brings good bowel down behind the old rectum; the Soave (now often done through the anus) pulls it through a muscle sleeve. A stoma comes first if the bowel is perforated, hugely wide, or cannot be emptied, or if the whole colon is involved. Later problems are leak, narrowing, constipation, soiling and enterocolitis."
+          "text": " Start with rectal washouts. When these empty the bowel, a one-stage pull-through is done in the first weeks or months. Frozen sections (biopsies read during the operation) find where ganglion cells begin, and the cut is made above the mixed zone. The healthy bowel is then joined just above the anus. The Swenson operation removes the whole rectum; the Duhamel brings good bowel down behind the old rectum; the Soave (now often done through the anus) pulls it through a muscle sleeve. A stoma comes first if the bowel is perforated, hugely wide, or cannot be emptied, or if the whole colon is involved. Later problems are leak, narrowing, constipation, soiling and enterocolitis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pno-washlead",
+      "content": [
+        {
+          "text": "The rectal washout",
+          "bold": true
+        },
+        {
+          "text": " is a bedside skill you will do and then teach to the parents:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pno-wash",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-w1",
+          "text": "With the baby on the back or left side, pass a soft, wide, lubricated catheter (some units use 16 Fr under 1 year) gently about 10 cm, past the tight segment."
+        },
+        {
+          "id": "i-w2",
+          "text": "Let gas and stool run out first. Press the belly lightly and move the catheter to and fro."
+        },
+        {
+          "id": "i-w3",
+          "text": "Run in about 20 mL of warm saline from a syringe, disconnect, and let it drain. Repeat until it comes back clear and the belly is soft."
+        },
+        {
+          "id": "i-w4",
+          "text": "Measure what goes in and what comes out. Stop for blood, pain or a hard belly: suspect perforation."
         }
       ]
     },
@@ -631,14 +749,27 @@
       "title": "Where people go wrong: \"just gastroenteritis\"",
       "content": [
         {
-          "text": "A child with Hirschsprung's disease, before or after surgery, who has foul or explosive stools, distension and fever has "
+          "text": "A child with Hirschsprung's disease, before or after surgery, who has foul or explosive stools, distension and fever has enterocolitis, the main cause of death in this disease. Stagnant stool lets bacteria overgrow and invade the wall. It does not wait for tests. Give IV fluid and broad-spectrum antibiotics with metronidazole, and wash out the rectum with warm saline, "
         },
         {
-          "text": "enterocolitis",
+          "text": "10 to 20 mL/kg, several times a day",
           "bold": true
         },
         {
-          "text": ", the main cause of death in this disease. It does not wait for tests. Give IV fluid and broad-spectrum antibiotics with metronidazole, and wash out the rectum with warm saline, 10 to 20 mL/kg, several times a day. Never use plain water, which causes water intoxication. If the child does not improve, make a stoma."
+          "text": ". Never use plain water, which is absorbed and causes water intoxication. If the child does not improve, make a stoma."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pno-armlead",
+      "content": [
+        {
+          "text": "Anorectal malformation",
+          "bold": true
+        },
+        {
+          "text": " means the anus is missing or opens in the wrong place. It is a diagnosis of looking: spread the buttocks of every newborn in a good light. The skin tells you how high the rectum ends, and so which operation comes first."
         }
       ]
     },
@@ -658,7 +789,7 @@
           "cells": [
             "Opening or a string of meconium in the skin in front of the normal site, or a bucket-handle of skin",
             "Perineal fistula (either sex)",
-            "Anoplasty in the newborn period, no stoma"
+            "Anoplasty (opening the anus from below) in the newborn period, no stoma: the rectum is close to the skin"
           ]
         },
         {
@@ -666,7 +797,7 @@
           "cells": [
             "Boy with a flat bottom, meconium in the urine",
             "Recto-urethral or bladder-neck fistula",
-            "Divided sigmoid colostomy, repair later"
+            "Divided sigmoid colostomy, repair later. The rectum ends high, and stool must be kept out of the urine"
           ]
         },
         {
@@ -701,7 +832,7 @@
           "cells": [
             "No fistula at all, often with Down's syndrome",
             "Blind rectum",
-            "Lateral film to measure the distance"
+            "Lateral film to measure the distance from the bowel to the skin"
           ]
         }
       ]
@@ -720,15 +851,18 @@
           "bold": true
         },
         {
-          "text": " Wait up to 24 hours: pressure must build before meconium shows itself at the skin or in the urine. Use that time to look for the VACTERL group (vertebra, anus, cardiac, trachea and oesophagus, renal, limb) with an echocardiogram, kidney and spinal ultrasound, and a sacral film. If nothing shows by 18 to 24 hours, take a "
-        },
-        {
-          "text": "cross-table lateral film with the baby prone and the hips raised",
-          "bold": true
-        },
-        {
-          "text": ". Bowel gas within 1 cm of the skin allows a repair from below; more than that means a colostomy. Before the main repair, inject contrast down the lower stoma (distal colostogram) to find the fistula. Repair is by a midline cut from behind (posterior sagittal anorectoplasty, PSARP), placing the rectum inside the sphincter muscle. A bladder-neck fistula lies too high for this alone and also needs a laparoscopic or open approach through the abdomen. Then come anal dilatations and closure of the stoma. A short sacrum, a flat bottom and a high fistula predict soiling. Bowel management with daily enemas can keep these children clean."
+          "text": " Wait up to 24 hours: pressure must build before meconium shows itself at the skin or in the urine. Use that time to look for the VACTERL group (vertebra, anus, cardiac, trachea and oesophagus, renal, limb) with an echocardiogram, kidney and spinal ultrasound, and a sacral film. If nothing shows by 18 to 24 hours, take a cross-table lateral film with the baby prone and the hips raised, so that gas rises to the end of the bowel. Gas within 1 cm of the skin allows a repair from below; more than that means a colostomy."
         }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pno-armrep",
+      "content": "Before the main repair, inject contrast down the lower stoma (distal colostogram) to find the fistula. Repair is by a midline cut from behind (posterior sagittal anorectoplasty, PSARP), placing the rectum inside the sphincter muscle. A bladder-neck fistula lies too high for this alone and also needs a laparoscopic or open approach through the abdomen. Then come anal dilatations and closure of the stoma. A short sacrum, a flat bottom and a high fistula predict soiling. Bowel management with daily enemas can keep these children clean.",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
       ]
     },
     {
@@ -741,25 +875,21 @@
       "id": "h-pno-later",
       "level": 1,
       "text": "After the first days: NEC, pyloric stenosis, intussusception",
-      "minutes": 9
+      "minutes": 11
     },
     {
       "type": "text",
       "id": "b-pno-nec",
       "content": [
         {
+          "text": "After the first days the causes change: think of NEC in a preterm baby on feeds, and pyloric stenosis in a healthy baby of a month. "
+        },
+        {
           "text": "Necrotising enterocolitis (NEC)",
           "bold": true
         },
         {
-          "text": " is patchy death of the bowel wall in a preterm baby, usually after milk feeds have begun. The terminal ileum and colon suffer most. The baby becomes listless, has pauses in breathing, distends, leaves milk or bile in the stomach, and passes blood. The film sign is "
-        },
-        {
-          "text": "gas in the bowel wall",
-          "bold": true
-        },
-        {
-          "text": " (pneumatosis); gas in the portal vein is worse. Mother's own milk, or donor milk if there is none, lowers the risk."
+          "text": " is patchy death of the bowel wall in a preterm baby, usually after milk feeds have begun. The terminal ileum and colon suffer most. The baby becomes listless, has pauses in breathing, distends, leaves milk or bile in the stomach, and passes blood. The film sign is pneumatosis, gas in the bowel wall: thin dark lines or a row of small bubbles along a loop. Gas in the portal vein, branching over the liver, is worse. Mother's own milk, or donor milk if there is none, lowers the risk."
         }
       ]
     },
@@ -787,7 +917,7 @@
           "cells": [
             "II, definite",
             "Pneumatosis, with or without portal vein gas",
-            "Stop feeds, broad-spectrum antibiotics for 7 to 14 days (often ampicillin, gentamicin and metronidazole, by unit policy), parenteral nutrition, repeat examination and films"
+            "Stop feeds to rest the bowel, broad-spectrum antibiotics for 7 to 14 days (often ampicillin, gentamicin and metronidazole, by unit policy), parenteral nutrition, repeat examination and films"
           ]
         },
         {
@@ -802,7 +932,7 @@
           "id": "r-iiib",
           "cells": [
             "III, perforated",
-            "Free gas",
+            "Free gas in the abdomen",
             "Surgery"
           ]
         }
@@ -817,15 +947,18 @@
           "bold": true
         },
         {
-          "text": " Free gas is the only absolute reason. Others are a fixed loop that does not move on several films, a red or hard abdominal wall, a mass, and a baby who gets worse despite full treatment. At laparotomy remove only dead bowel, bring out a stoma or join healthy ends, and keep every centimetre you can. In very small sick babies a drain through the right lower abdomen is an alternative. In the NEST trial the two gave the same rate of death or impaired development overall, with a hint that laparotomy is better when NEC, and not a single spontaneous hole, is the likely diagnosis. Weeks later, distension or bleeding suggests a "
-        },
-        {
-          "text": "stricture",
-          "bold": true
-        },
-        {
-          "text": ", most often in the colon: do a contrast enema, also before closing a stoma. In the sickest babies remove the dead bowel, close the ends, leave the abdomen open and return when the baby is stable. Babies left with more than 40 cm of small bowel usually adapt."
+          "text": " Free gas is the only absolute reason. Others are a fixed loop that does not move on several films, a red or hard abdominal wall, a mass, and a baby who gets worse despite full treatment. At laparotomy remove only dead bowel, bring out a stoma or join healthy ends, and keep every centimetre you can. In very small sick babies a drain through the right lower abdomen is an alternative. In the NEST trial (Necrotizing Enterocolitis Surgery Trial) the two gave the same rate of death or impaired development overall, with a hint that laparotomy is better when NEC, and not a single spontaneous hole, is the likely diagnosis."
         }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pno-neclate",
+      "content": "In the sickest babies remove the dead bowel, close the ends, leave the abdomen open and return when the baby is stable. Babies left with more than 40 cm of small bowel usually adapt. Weeks later, distension or bleeding suggests a stricture, most often in the colon: do a contrast enema, also before closing a stoma.",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
       ]
     },
     {
@@ -837,16 +970,29 @@
           "bold": true
         },
         {
-          "text": " starts at about 2 to 8 weeks of age. The pyloric muscle thickens and blocks the stomach. The vomit is forceful and "
-        },
-        {
-          "text": "never green",
-          "bold": true
-        },
-        {
-          "text": ", and the baby is hungry again at once. It is about four times commoner in boys and often affects the first-born; erythromycin in the first weeks of life raises the risk. You may see waves crossing the stomach and feel a lump like an olive right of the midline during a feed. Ultrasound confirms it: muscle at least 3 mm thick and a canal at least 15 mm long (some units use 4 and 16 mm)."
+          "text": " starts at about 2 to 8 weeks of age. The pyloric muscle thickens and blocks the stomach. The vomit is forceful and never green, and the baby is hungry again at once. It is about four times commoner in boys and often affects the first-born; erythromycin in the first weeks of life raises the risk. During a feed watch for waves crossing the stomach. With the stomach emptied by a tube, feel right of the midline for a lump like an olive. Ultrasound confirms it: muscle at least 3 mm thick and a canal at least 15 mm long (some units use 4 and 16 mm)."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-pno-psimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "4004280a53e5736a2568928b5af6c4498a3e6124ed38122efcd37866b37a7b7c",
+        "width": 750,
+        "height": 552
+      },
+      "alt": "Ultrasound of an infant's upper abdomen along the pylorus. A long canal is measured with a dotted line as 26 mm. The dark muscle beside it is marked 4 mm thick. The stomach, with milk in it, lies to the right of the picture.",
+      "caption": "Pyloric stenosis along its length. Measure two things: the dark muscle on one side of the canal (4 mm here) and the canal itself (26 mm). Both are above the limits.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound of the thick, long pylorus in infantile pyloric stenosis (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12776224/",
+        "licence": "cc-by-4.0",
+        "credit": "Ultrasound: Cureus 2025;17(12):e98606, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "question",
@@ -867,15 +1013,7 @@
           "id": "r-what",
           "cells": [
             "What is lost",
-            [
-              {
-                "text": "Hydrogen, chloride, and then potassium: "
-              },
-              {
-                "text": "low-chloride, low-potassium metabolic alkalosis",
-                "bold": true
-              }
-            ]
+            "Stomach acid (hydrogen and chloride), and then potassium: a low-chloride, low-potassium metabolic alkalosis"
           ]
         },
         {
@@ -903,7 +1041,7 @@
           "id": "r-why",
           "cells": [
             "Why wait",
-            "Alkalosis blunts breathing: uncorrected babies stop breathing after the anaesthetic"
+            "Alkalosis blunts the drive to breathe: uncorrected babies stop breathing after the anaesthetic"
           ]
         }
       ]
@@ -915,7 +1053,7 @@
       "items": [
         {
           "id": "i-empty",
-          "text": "Empty the stomach by tube just before induction."
+          "text": "Empty the stomach by tube just before induction, or milk will reach the lungs."
         },
         {
           "id": "i-cut",
@@ -948,7 +1086,7 @@
           "bold": true
         },
         {
-          "text": " is a disease of older babies, with a peak at 5 to 9 months. Bouts of screaming with pallor and drawn-up legs, a sausage-shaped mass and a target on ultrasound make the diagnosis; redcurrant jelly stool is late. After fluids, an air or saline enema (up to 120 mmHg for air, usually three attempts) works in about 8 in 10. Peritonitis, perforation or shock that does not respond means surgery. The full plan is in \"Bowel obstruction: strangulation, adhesions, volvulus, intussusception and Ogilvie's syndrome\"."
+          "text": " belongs to older babies, with a peak at 5 to 9 months: one piece of bowel slides inside the next. Bouts of screaming with pallor, a sausage-shaped mass and a target on ultrasound make the diagnosis. After fluids, an air or saline enema works in about 8 in 10. The full plan is in \"Bowel obstruction: strangulation, adhesions, volvulus, intussusception and Ogilvie's syndrome\"."
         }
       ]
     },

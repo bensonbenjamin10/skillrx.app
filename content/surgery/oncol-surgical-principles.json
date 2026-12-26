@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 32
+        "minutes": 37
       },
       {
         "segment": "practice",
-        "minutes": 24
+        "minutes": 37
       },
       {
         "segment": "pg",
-        "minutes": 30
+        "minutes": 38
       },
       {
         "segment": "mbbs",
-        "minutes": 22
+        "minutes": 34
       }
     ],
     "aliases": [
@@ -68,6 +68,15 @@
   ],
   "blocks": [
     {
+      "type": "text",
+      "id": "b-onc-intro",
+      "content": [
+        {
+          "text": "Every week you will meet a patient with a new lump, a scan that shows cancer, or cancer that has come back. The first biopsy and the first operation often decide whether cure is still possible. After reading this you will be able to plan a safe biopsy, read a stage, say how wide to cut, explain why drugs may come first, and recognise cancer emergencies."
+        }
+      ]
+    },
+    {
       "type": "heading",
       "id": "h-onc-find",
       "level": 1,
@@ -79,7 +88,7 @@
       "id": "b-onc-biology",
       "content": [
         {
-          "text": "Surgery cures more solid cancers than any other single treatment, but only while the disease can be removed whole. Biology and stage set the odds; the first operation is the part you control. A cancer spreads in four ways: directly into neighbours, through lymphatics, through the blood, and across body cavities such as the peritoneum. Carcinomas usually reach nodes first. Sarcomas usually go by blood to the lungs, so routine node dissection is not done. Exceptions with node spread include epithelioid, clear cell, synovial and angiosarcoma, and rhabdomyosarcoma. Many cancers that look local have already seeded cells elsewhere. Those micrometastases, not the scar, explain most later deaths, and are why drugs are added to a clean operation."
+          "text": "Surgery cures more solid cancers than any other single treatment, if all the disease can be removed. A cancer spreads in four ways: directly into neighbours, through lymphatics, through the blood, and across body cavities such as the peritoneum. Carcinomas, which start in lining cells, usually reach nodes first, so nodes are removed with them. Sarcomas, which start in connective tissue, usually go by blood to the lungs, so scan the chest; routine node dissection is not done. Exceptions with node spread include epithelioid, clear cell, synovial and angiosarcoma, and rhabdomyosarcoma. Many cancers that look local have already seeded cells elsewhere. These micrometastases explain most later deaths, and are why drugs are added."
         }
       ]
     },
@@ -147,14 +156,14 @@
           "bold": true
         },
         {
-          "text": " the clock starts earlier and the date of death does not move. In "
+          "text": " the clock starts earlier and the date of death does not move. A man who dies at 70 \"survives\" 2 years if diagnosed at 68, and 5 if screened at 65. In "
         },
         {
           "text": "length bias",
           "bold": true
         },
         {
-          "text": " screening picks up slow cancers, because fast ones appear between rounds. In "
+          "text": " screening picks up slow cancers; fast ones appear between rounds. In "
         },
         {
           "text": "overdiagnosis",
@@ -168,7 +177,7 @@
     {
       "type": "table",
       "id": "b-onc-genes",
-      "caption": "Inherited risk where surgery prevents cancer",
+      "caption": "Inherited risk where surgery can prevent cancer",
       "rowHeaders": true,
       "columns": [
         "Condition",
@@ -180,14 +189,22 @@
           "id": "r-brca",
           "cells": [
             "Breast and ovarian cancer",
-            "BRCA1, BRCA2",
+            [
+              {
+                "text": "BRCA1, BRCA2 (DNA repair)"
+              }
+            ],
             "Removal of tubes and ovaries at about 35 to 40 (BRCA1) or 40 to 45 (BRCA2); mastectomy is a choice"
           ]
         },
         {
           "id": "r-fap",
           "cells": [
-            "Familial adenomatous polyposis",
+            [
+              {
+                "text": "Familial adenomatous polyposis: hundreds of colonic polyps"
+              }
+            ],
             "APC",
             "Colectomy, usually in the late teens or early 20s"
           ]
@@ -195,7 +212,11 @@
         {
           "id": "r-lynch",
           "cells": [
-            "Lynch syndrome",
+            [
+              {
+                "text": "Lynch syndrome: bowel and womb cancer with few polyps"
+              }
+            ],
             "MLH1, MSH2, MSH6, PMS2, EPCAM",
             "Regular colonoscopy; consider wider colectomy if cancer appears; removal of uterus and ovaries after childbearing, by gene"
           ]
@@ -203,7 +224,11 @@
         {
           "id": "r-men2",
           "cells": [
-            "Multiple endocrine neoplasia type 2",
+            [
+              {
+                "text": "Multiple endocrine neoplasia type 2: medullary thyroid cancer, phaeochromocytoma"
+              }
+            ],
             "RET",
             "Thyroidectomy in childhood; the variant sets the age"
           ]
@@ -216,6 +241,18 @@
             "Total gastrectomy, usually in early adult life"
           ]
         }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-onc-syndromes",
+      "content": [
+        {
+          "text": "Four more names to know. Li-Fraumeni (TP53): sarcoma, breast and brain cancer in the young; avoid radiation where you can. Cowden (PTEN): breast, thyroid and womb cancer. Peutz-Jeghers (STK11): dark spots on the lips, with bowel polyps that bleed or intussuscept. Von Hippel-Lindau (VHL): kidney cancer and phaeochromocytoma. Suspect an inherited cancer when it comes young, in both of a pair of organs, or in several relatives, and refer for genetic counselling first."
+        }
+      ],
+      "segments": [
+        "pg"
       ]
     },
     {
@@ -235,7 +272,7 @@
           "bold": true
         },
         {
-          "text": ", and that about 1 Indian in 9 will develop cancer in a lifetime. The national programme screens for three cancers in people aged 30 to 65, every 5 years: oral (visual examination), breast (clinical examination) and cervical (visual inspection with acetic acid). Uptake is very low: in NFHS-5 only 1.9% of women aged 30 to 49 had ever been screened for cervical cancer and 0.9% for breast. Prevention has begun too: since February 2026 girls aged 14 are offered one free dose of HPV vaccine. Examine the mouth, breasts and neck of every surgical patient. For many it is the only screening they will get."
+          "text": ", and that about 1 Indian in 9 will develop cancer in a lifetime. The national programme screens for three cancers in people aged 30 to 65, every 5 years: oral (looking in the mouth), breast (clinical examination) and cervical (visual inspection with acetic acid). Uptake is very low: in the National Family Health Survey (NFHS-5) only 1.9% of women aged 30 to 49 had ever been screened for cervical cancer and 0.9% for breast. Since February 2026 girls aged 14 are offered one free dose of human papillomavirus (HPV) vaccine. Examine the mouth, breasts and neck of every surgical patient."
         }
       ],
       "sources": [
@@ -250,15 +287,12 @@
       "id": "h-onc-stage",
       "level": 1,
       "text": "Proving it and staging it",
-      "minutes": 7
+      "minutes": 9
     },
     {
       "type": "text",
       "id": "b-onc-first",
       "content": [
-        {
-          "text": "Two rules come before any cancer operation. "
-        },
         {
           "text": "Get tissue",
           "bold": true
@@ -271,14 +305,14 @@
           "bold": true
         },
         {
-          "text": ", because a scan done after a poor operation is hard to read. Then take the case to a multidisciplinary team, where surgeon, oncologists, radiologist and pathologist agree the order of treatment. The team advises. You check fitness, and the patient decides."
+          "text": ", because a scan done after a poor operation is hard to read. Then a multidisciplinary team of surgeon, oncologists, radiologist and pathologist agrees the order of treatment. The team advises; the patient decides."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-onc-biopsy",
-      "caption": "Choosing the biopsy",
+      "caption": "Choosing the biopsy (technique is in \"Biopsy, pathology and molecular tests for the surgeon\")",
       "rowHeaders": true,
       "columns": [
         "Method",
@@ -290,10 +324,22 @@
         {
           "id": "r-fna",
           "cells": [
-            "Fine-needle aspiration",
-            "Cells",
+            [
+              {
+                "text": "Fine-needle aspiration"
+              }
+            ],
+            [
+              {
+                "text": "Loose cells"
+              }
+            ],
             "Thyroid nodule, enlarged node in known cancer",
-            "No architecture: cannot show invasion or type a lymphoma"
+            [
+              {
+                "text": "No architecture: cannot show invasion or type a lymphoma"
+              }
+            ]
           ]
         },
         {
@@ -308,10 +354,26 @@
         {
           "id": "r-incis",
           "cells": [
-            "Incisional",
-            "A wedge",
-            "Large mass when core has failed; edge of a large ulcer",
-            "Bleeding and spill; plan the scar"
+            [
+              {
+                "text": "Incisional"
+              }
+            ],
+            [
+              {
+                "text": "A wedge cut from the lump"
+              }
+            ],
+            [
+              {
+                "text": "Large mass when core has failed; edge of a large ulcer"
+              }
+            ],
+            [
+              {
+                "text": "Bleeding and spill of tumour; plan the scar so it can be excised"
+              }
+            ]
           ]
         },
         {
@@ -341,11 +403,19 @@
       "items": [
         {
           "id": "i-tract",
-          "text": "Limb or trunk mass that may be sarcoma: image first (MRI), then core biopsy at the centre that will operate. Put the track where it can be removed with the tumour."
+          "text": [
+            {
+              "text": "Limb or trunk mass that may be sarcoma: image first with magnetic resonance imaging (MRI), then core biopsy at the centre that will operate. The track may carry tumour cells, so put it where it can be removed with the tumour."
+            }
+          ]
         },
         {
           "id": "i-long",
-          "text": "If an open biopsy is unavoidable, cut along the length of the limb, never across it. Open no new planes and stop all bleeding."
+          "text": [
+            {
+              "text": "If an open biopsy is unavoidable, cut along the length of the limb, never across it: a crosswise scar makes the next excision, or saving the limb, harder. Open no new planes and stop all bleeding, because blood carries cells with it."
+            }
+          ]
         },
         {
           "id": "i-refer",
@@ -362,15 +432,39 @@
               "bold": true
             },
             {
-              "text": " for suspected lymphoma (flow cytometry) and for culture if tuberculosis is possible."
+              "text": " for suspected lymphoma (flow cytometry, which needs living cells) and for culture if tuberculosis is possible."
             }
           ]
         },
         {
           "id": "i-label",
-          "text": "Orient the specimen with sutures and say so on the form."
+          "text": [
+            {
+              "text": "Orient the specimen with sutures and say so on the form."
+            }
+          ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-onc-sarcoma-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "c1b040c262518726b751e186d9ee4b71f7049e0c308f8aa1f5b4b32794db4ad1",
+        "width": 671,
+        "height": 824
+      },
+      "alt": "Four MRI pictures of a forearm. In the two long views a large oval mass fills the muscles just below the elbow. In the two cross-sections the mass, wider than both forearm bones together, sits deep among the muscles; after contrast it turns bright.",
+      "caption": "MRI of a large mass deep in the forearm muscles: long views (A) and cross-sections (B). The first report suggested a benign nerve tumour. Biopsy showed a high-grade sarcoma. Large and deep means sarcoma until tissue says otherwise.",
+      "source": {
+        "origin": "open-licence",
+        "title": "MRI: deep forearm sarcoma first read as a benign neurofibroma (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8069769/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Diagnostics (Basel) 2021;11(4):695, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "trap",
@@ -399,7 +493,7 @@
           "bold": true
         },
         {
-          "text": " with typical imaging in a cirrhotic liver: treat without tissue. "
+          "text": " (primary liver cancer) with typical imaging in a cirrhotic liver: treat without tissue. "
         },
         {
           "text": "Suspicious ovarian mass that looks confined",
@@ -413,7 +507,7 @@
           "bold": true
         },
         {
-          "text": ": exclude phaeochromocytoma with plasma or urine metanephrines first. But if chemotherapy will come before surgery, you need tissue, even in the pancreas."
+          "text": ": exclude phaeochromocytoma, an adrenaline-secreting tumour, with plasma or urine metanephrines first, because a needle can set off a crisis. But if chemotherapy will come before surgery, you need tissue, even in the pancreas."
         }
       ]
     },
@@ -425,7 +519,7 @@
     {
       "type": "table",
       "id": "b-onc-tnm",
-      "caption": "Reading a TNM stage",
+      "caption": "Reading a TNM stage (tumour, nodes, metastasis)",
       "rowHeaders": true,
       "columns": [
         "Term",
@@ -456,22 +550,46 @@
         {
           "id": "r-r",
           "cells": [
-            "r and a",
-            "At recurrence; found first at autopsy"
+            [
+              {
+                "text": "r and a"
+              }
+            ],
+            [
+              {
+                "text": "r: staged at recurrence. a: found first at autopsy"
+              }
+            ]
           ]
         },
         {
           "id": "r-grade",
           "cells": [
-            "Grade",
-            "How abnormal the cells look. Not the same as stage. In sarcoma it is part of the stage"
+            [
+              {
+                "text": "Grade"
+              }
+            ],
+            [
+              {
+                "text": "How abnormal the cells look under the microscope. Not the same as stage, which is how far the cancer has spread. In sarcoma it is part of the stage"
+              }
+            ]
           ]
         },
         {
           "id": "r-res",
           "cells": [
-            "R0, R1, R2",
-            "Residual tumour: none; microscopic; visible"
+            [
+              {
+                "text": "R0, R1, R2"
+              }
+            ],
+            [
+              {
+                "text": "Residual tumour after the operation: none; seen only under the microscope; visible to the eye"
+              }
+            ]
           ]
         }
       ]
@@ -490,7 +608,11 @@
         {
           "id": "r-cea",
           "cells": [
-            "CEA",
+            [
+              {
+                "text": "CEA (carcinoembryonic antigen)"
+              }
+            ],
             "Colorectal: baseline, then follow-up",
             "Raised by smoking and liver disease. Not a screening test"
           ]
@@ -498,8 +620,16 @@
         {
           "id": "r-ca199",
           "cells": [
-            "CA 19-9",
-            "Pancreas and bile duct",
+            [
+              {
+                "text": "CA 19-9"
+              }
+            ],
+            [
+              {
+                "text": "Pancreas and bile duct"
+              }
+            ],
             [
               {
                 "text": "Raised by "
@@ -509,7 +639,7 @@
                 "bold": true
               },
               {
-                "text": ": repeat after drainage. Some people (Lewis-negative) never make it"
+                "text": ": repeat after drainage. Some people (Lewis-negative blood type) never make it"
               }
             ]
           ]
@@ -517,33 +647,69 @@
         {
           "id": "r-ca125",
           "cells": [
-            "CA 125",
+            [
+              {
+                "text": "CA 125"
+              }
+            ],
             "Ovary",
-            "Raised in endometriosis, tuberculosis, any ascites"
+            [
+              {
+                "text": "Raised in endometriosis, tuberculosis, any ascites, because irritated peritoneum makes it"
+              }
+            ]
           ]
         },
         {
           "id": "r-afp",
           "cells": [
-            "AFP",
+            [
+              {
+                "text": "AFP (alpha-fetoprotein)"
+              }
+            ],
             "Liver cell cancer, yolk sac tumour",
-            "Raised in pregnancy and hepatitis. A pure seminoma never makes it"
+            [
+              {
+                "text": "Raised in pregnancy and hepatitis. A pure seminoma never makes it"
+              }
+            ]
           ]
         },
         {
           "id": "r-hcg",
           "cells": [
-            "Beta-hCG",
+            [
+              {
+                "text": "Beta-hCG, the pregnancy hormone"
+              }
+            ],
             "Choriocarcinoma, some seminoma",
-            "Pregnancy"
+            [
+              {
+                "text": "Raised in pregnancy"
+              }
+            ]
           ]
         },
         {
           "id": "r-psa",
           "cells": [
-            "PSA",
-            "Prostate",
-            "Retention, infection, a recent catheter"
+            [
+              {
+                "text": "PSA (prostate-specific antigen)"
+              }
+            ],
+            [
+              {
+                "text": "Prostate"
+              }
+            ],
+            [
+              {
+                "text": "Raised by retention, infection or a recent catheter"
+              }
+            ]
           ]
         },
         {
@@ -557,9 +723,17 @@
         {
           "id": "r-ldh",
           "cells": [
-            "LDH",
+            [
+              {
+                "text": "LDH (lactate dehydrogenase)"
+              }
+            ],
             "Lymphoma, melanoma, germ cell tumours",
-            "Any cell breakdown"
+            [
+              {
+                "text": "Raised by any cell breakdown"
+              }
+            ]
           ]
         }
       ]
@@ -569,14 +743,53 @@
       "id": "b-onc-ajcc",
       "content": [
         {
-          "text": "Stage groups put TNM combinations with similar survival together. The AJCC and UICC publish them. The 8th edition added biology: receptors in breast cancer, HPV status in the oropharynx. "
+          "text": "Stage groups put TNM combinations with similar survival together. Two bodies publish them: the American Joint Committee on Cancer (AJCC) and the Union for International Cancer Control (UICC). The 8th edition added biology, such as receptors in breast cancer. "
         },
         {
           "text": "Old vs new:",
           "bold": true
         },
         {
-          "text": " AJCC now updates one organ at a time as \"Version 9\", so name the version you used. Most advanced solid tumours need contrast CT of chest, abdomen and pelvis; early breast cancer without symptoms does not. MRI is better for rectum, cervix, liver, brain and soft tissue. FDG PET-CT finds hidden spread before a large operation, for example in oesophageal and lung cancer, but misses mucinous and small lesions and lights up tuberculosis. Staging laparoscopy finds small peritoneal deposits that CT misses in stomach and pancreas."
+          "text": " AJCC now updates one organ at a time as \"Version 9\", so name the version you used."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-onc-scans",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ct",
+          "text": [
+            {
+              "text": "Most advanced solid tumours need contrast computed tomography (CT) of chest, abdomen and pelvis. Early breast cancer without symptoms does not."
+            }
+          ]
+        },
+        {
+          "id": "i-mri",
+          "text": [
+            {
+              "text": "MRI is better for rectum, cervix, liver, brain and soft tissue."
+            }
+          ]
+        },
+        {
+          "id": "i-pet",
+          "text": [
+            {
+              "text": "PET-CT (positron emission tomography) shows cells that burn glucose fast. It finds hidden spread, for example in oesophageal and lung cancer, but misses mucinous and small lesions and lights up tuberculosis."
+            }
+          ]
+        },
+        {
+          "id": "i-lap",
+          "text": [
+            {
+              "text": "Staging laparoscopy finds small peritoneal deposits that CT misses in stomach and pancreas."
+            }
+          ]
         }
       ]
     },
@@ -597,7 +810,7 @@
       "id": "b-onc-enbloc",
       "content": [
         {
-          "text": "A curative cancer operation removes the tumour with a cuff of normal tissue, its involved neighbours and, for most carcinomas, the draining nodes, "
+          "text": "The first operation is the best chance: a second one meets scar and scattered cells. A curative cancer operation removes the tumour with a cuff of normal tissue, its involved neighbours and, for most carcinomas, the draining nodes, "
         },
         {
           "text": "in one piece",
@@ -623,15 +836,27 @@
         },
         {
           "id": "i-vessel",
-          "text": "Control the main vessels at their origin. The nodes lie along them, so a high tie also gives a proper node harvest."
+          "text": [
+            {
+              "text": "Control the main vessels at their origin. The nodes lie along them, so this also gives a proper node harvest."
+            }
+          ]
         },
         {
           "id": "i-plane",
-          "text": "Stay in the embryological plane (mesorectum, mesocolon). Tearing it leaves cancer behind."
+          "text": [
+            {
+              "text": "Stay in the embryological plane (the thin areolar layer around the mesorectum or mesocolon). It should be shiny and nearly bloodless. Tearing it leaves cancer behind."
+            }
+          ]
         },
         {
           "id": "i-wound",
-          "text": "Protect the wound and use a bag for laparoscopic specimens."
+          "text": [
+            {
+              "text": "Protect the wound edge and use a bag for laparoscopic specimens."
+            }
+          ]
         },
         {
           "id": "i-clean",
@@ -639,7 +864,11 @@
         },
         {
           "id": "i-clip",
-          "text": "Mark a doubtful margin with clips for radiotherapy, and ink and orient the specimen."
+          "text": [
+            {
+              "text": "Mark a doubtful margin with clips for radiotherapy, and ink and orient the specimen."
+            }
+          ]
         }
       ],
       "segments": [
@@ -661,14 +890,22 @@
         {
           "id": "r-breast",
           "cells": [
-            "Invasive breast cancer, conserved",
+            [
+              {
+                "text": "Invasive breast cancer, breast conserved"
+              }
+            ],
             "No ink on tumour"
           ]
         },
         {
           "id": "r-dcis",
           "cells": [
-            "Pure DCIS, conserved",
+            [
+              {
+                "text": "Ductal carcinoma in situ (DCIS), breast conserved"
+              }
+            ],
             "2 mm"
           ]
         },
@@ -703,8 +940,16 @@
         {
           "id": "r-oral",
           "cells": [
-            "Oral cavity",
-            "More than 5 mm on the slide, so cut about 1 cm in life"
+            [
+              {
+                "text": "Oral cavity"
+              }
+            ],
+            [
+              {
+                "text": "More than 5 mm on the slide, so cut about 1 cm in life, because tissue shrinks once it is cut and fixed"
+              }
+            ]
           ]
         },
         {
@@ -722,14 +967,14 @@
       "title": "Where people go wrong: trusting the wrong margin",
       "content": [
         {
-          "text": "Tissue shrinks once it is cut and fixed, so a 5 mm margin on the slide needs more in the patient. The margin that fails is usually the "
+          "text": "The margin that fails is usually the "
         },
         {
           "text": "deep or circumferential",
           "bold": true
         },
         {
-          "text": " one, not the ends you can see. Frozen section helps when the answer will change the operation that day: a pancreatic neck, a bile duct, an oesophageal end, doubtful peritoneal nodules. It is poor at typing lymphoma, follicular thyroid lesions and pigmented lesions."
+          "text": " one, not the ends you can see. Frozen section, a quick look at frozen tissue while the patient is asleep, helps when the answer will change the operation that day: a pancreatic neck, a bile duct, an oesophageal end, doubtful peritoneal nodules."
         }
       ]
     },
@@ -738,14 +983,14 @@
       "id": "b-onc-nodes",
       "content": [
         {
-          "text": "Taking nodes does three jobs: it stages, it controls disease in that basin, and in some cancers it may improve cure. Count matters. A colon specimen should hold at least "
+          "text": "Taking nodes does three jobs: it stages, it controls disease in that basin, and in some cancers it may improve cure. Count matters, because too few nodes may understage the cancer. A colon specimen should hold at least "
         },
         {
           "text": "12 nodes",
           "bold": true
         },
         {
-          "text": " and a gastrectomy at least 16; fewer means the stage may be wrong. But removing normal nodes does not help survival in breast cancer or melanoma, and it costs lymphoedema, seroma and nerve injury."
+          "text": " and a gastrectomy at least 16. But removing normal nodes does not help survival in breast cancer or melanoma, and it can cause lymphoedema (lasting swelling) and nerve injury."
         }
       ]
     },
@@ -766,7 +1011,7 @@
           "bold": true
         },
         {
-          "text": " is the first node to receive lymph from the tumour. If it is clear, the rest usually are. Inject technetium-99m colloid, blue dye or indocyanine green around the primary, then remove every hot, blue or fluorescent node. It suits a cancer with a predictable lymph route and nodes that are "
+          "text": " is the first node to receive lymph from the tumour. If it is clear, the rest usually are, and the patient is spared a clearance. Inject technetium-99m colloid (a weak radioactive tracer), blue dye or indocyanine green around the primary. Remove every node that is hot on the gamma probe, blue, or fluorescent under the camera. It suits a cancer with a predictable lymph route and nodes that are "
         },
         {
           "text": "clinically and radiologically negative",
@@ -776,6 +1021,26 @@
           "text": ": breast, melanoma, vulva, penis, endometrium, early mouth cancer. If a node is already palpable, put a needle in it instead. Blue dye can cause anaphylaxis, and it falsely lowers the pulse oximeter reading."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-onc-sentinel-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "27c88d696839b2a03c21a81b94e3a6a40841e26d0397a151c01a21a1f9a34c0c",
+        "width": 706,
+        "height": 439
+      },
+      "alt": "Two pictures of the pelvis from the front. The left is a grey nuclear scan with one large black spot low in the midline and two smaller spots above it, the darker on the side marked R. The right is a CT scan with coloured spots over it: a bright red one beside the right pelvic wall and a green one on the left.",
+      "caption": "Sentinel nodes before surgery. Tracer was injected into the cervix of a woman with early cancer of the womb lining. Left: the large spot is the injection site and the two smaller ones are the first node on each side. Right: fused with CT, they lie on the pelvic walls.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Sentinel node scan and SPECT-CT after cervical tracer injection (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13300734/",
+        "licence": "cc-by-4.0",
+        "credit": "Scan: J Clin Med 2026;15(12):4705, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "pearl",
@@ -789,15 +1054,20 @@
           "bold": true
         },
         {
-          "text": ": with 1 or 2 positive nodes, conservation and whole-breast radiotherapy, dissection can be left out (Z0011). ASCO (2025) goes further: no routine sentinel biopsy at age 50 or over after menopause, if the axilla is clear on ultrasound and the cancer is 2 cm or less, grade 1 or 2, hormone receptor positive and HER2 negative, treated by conservation. "
+          "text": ": with 1 or 2 positive nodes, conservation and whole-breast radiotherapy, dissection can be left out (the Z0011 trial). The American Society of Clinical Oncology (2025) goes further: no routine sentinel biopsy at age 50 or over after menopause, if the axilla is clear on ultrasound and the cancer is 2 cm or less, grade 1 or 2, hormone receptor positive and HER2 negative, treated by conservation. "
         },
         {
           "text": "Melanoma",
           "bold": true
         },
         {
-          "text": ": ultrasound follow-up is as good for survival as completion dissection (MSLT-II)."
+          "text": ": ultrasound follow-up is as good for survival as completion dissection (the MSLT-II trial)."
         }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
       ]
     },
     {
@@ -810,7 +1080,16 @@
       "id": "h-onc-combine",
       "level": 1,
       "text": "Combining surgery with drugs and radiotherapy",
-      "minutes": 6
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-onc-combwhy",
+      "content": [
+        {
+          "text": "Surgery and radiotherapy treat one region; drugs treat the whole body. Neoadjuvant means before surgery; adjuvant means after it."
+        }
+      ]
     },
     {
       "type": "table",
@@ -851,8 +1130,16 @@
           "id": "r-tol",
           "cells": [
             "Tolerance",
-            "Most complete it",
-            "Many never start or finish after a big operation"
+            [
+              {
+                "text": "Most patients complete it"
+              }
+            ],
+            [
+              {
+                "text": "Many never start or finish it after a big operation"
+              }
+            ]
           ]
         },
         {
@@ -880,7 +1167,11 @@
           "id": "r-p-rt",
           "cells": [
             "Radiotherapy",
-            "Breaks DNA. Small daily doses (fractions) let normal tissue repair while cancer cannot; oxygen makes it work better, so correct anaemia first, but not with erythropoietin, which worsened survival in head and neck cancer. Rough total doses: 50 Gy for microscopic disease, 70 Gy for bulk, 30 Gy or less to palliate (a single 8 Gy for a painful bone deposit)",
+            [
+              {
+                "text": "Breaks DNA. Small daily doses (fractions) let normal tissue repair while cancer cannot; oxygen makes it work better, so correct anaemia first, but not with erythropoietin, which worsened survival in head and neck cancer. Rough total doses in gray (Gy): 50 for microscopic disease, 70 for bulk, 30 or less to palliate (a single 8 Gy for a painful bone deposit)"
+              }
+            ],
             "Early: sore skin, mucositis, diarrhoea. Late: fibrosis, stricture, fistula, second cancer"
           ]
         },
@@ -897,14 +1188,22 @@
           "cells": [
             "Hormone treatment",
             "Starves receptor-positive breast and prostate cancer",
-            "Tamoxifen raises clot risk. Aromatase inhibitors and androgen deprivation thin bone"
+            [
+              {
+                "text": "Tamoxifen raises clot risk. Aromatase inhibitors and androgen deprivation (removing testosterone) thin bone"
+              }
+            ]
           ]
         },
         {
           "id": "r-p-target",
           "cells": [
             "Targeted drugs",
-            "Block one driver: HER2, EGFR, KIT",
+            [
+              {
+                "text": "Block one driver: HER2 or EGFR (growth receptors), or KIT"
+              }
+            ],
             "Needs a tissue test first. Imatinib shrinks a gastrointestinal stromal tumour before surgery"
           ]
         },
@@ -912,8 +1211,16 @@
           "id": "r-p-immune",
           "cells": [
             "Checkpoint inhibitors",
-            "Take the brake off T cells",
-            "Inflammation of any organ, even months after the last dose"
+            [
+              {
+                "text": "Take the brake off T cells, so that they attack the cancer"
+              }
+            ],
+            [
+              {
+                "text": "Inflammation of any organ, even months after the last dose"
+              }
+            ]
           ]
         }
       ]
@@ -929,7 +1236,11 @@
         },
         {
           "id": "i-rect",
-          "text": "Rectum: threatened margin or low, locally advanced cancer. Radiotherapy with chemotherapy, sometimes with no operation if the cancer vanishes."
+          "text": [
+            {
+              "text": "Rectum: threatened margin or low, locally advanced cancer. Radiotherapy with chemotherapy, sometimes with no operation if the cancer vanishes."
+            }
+          ]
         },
         {
           "id": "i-ogj",
@@ -951,7 +1262,7 @@
               "bold": true
             },
             {
-              "text": " colorectal cancer: immunotherapy first gives very deep responses. Test every colorectal cancer for it before planning treatment."
+              "text": " (unable to correct DNA copying errors) colorectal cancer: immunotherapy first gives very deep responses. Test every colorectal cancer for it before planning treatment."
             }
           ]
         },
@@ -962,11 +1273,31 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-onc-gist-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "6491295bce76da3d1808c741284ded82992d0f270247585f0eaf314b215e02f6",
+        "width": 699,
+        "height": 346
+      },
+      "alt": "Two CT cross-sections of the upper abdomen at the same level, marked A and B. In A a blue arrowhead points to a large solid mass between the liver and the pancreas. In B the mass at the arrowhead is about half as wide and darker.",
+      "caption": "A gastrointestinal stromal tumour of the duodenum before (A) and after (B) imatinib. It shrank from 55 mm to 27 mm, so a local excision replaced removal of the pancreatic head.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT: duodenal stromal tumour before and after imatinib (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12511881/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Surg Case Rep 2025;11(1):25-0486, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "text",
       "id": "b-onc-restage",
       "content": [
         {
-          "text": "Restage after neoadjuvant treatment and before surgery. RECIST 1.1 adds up the longest diameters of the target lesions (short axis for nodes). "
+          "text": "Restage after neoadjuvant treatment and before surgery. RECIST 1.1, the standard rules for response, adds up the longest diameters of the target lesions (short axis for nodes). "
         },
         {
           "text": "Partial response",
@@ -1003,13 +1334,21 @@
           "id": "r-chemo",
           "cells": [
             "Cytotoxic chemotherapy",
-            "Operate when counts recover, usually about 3 to 6 weeks after the last dose; in breast cancer survival is worse beyond 8 weeks. After surgery start again within about 8 weeks, once healed"
+            [
+              {
+                "text": "Operate when blood counts recover, usually about 3 to 6 weeks after the last dose; in breast cancer survival is worse beyond 8 weeks. After surgery start again within about 8 weeks, once healed"
+              }
+            ]
           ]
         },
         {
           "id": "r-bev",
           "cells": [
-            "Bevacizumab",
+            [
+              {
+                "text": "Bevacizumab (blocks new vessel growth)"
+              }
+            ],
             [
               {
                 "text": "Stops wounds healing; bowel may perforate. Leave "
@@ -1028,7 +1367,11 @@
           "id": "r-ici",
           "cells": [
             "Checkpoint inhibitors",
-            "Can destroy the adrenal, thyroid or pituitary: check cortisol, TSH and sodium. Colitis can perforate"
+            [
+              {
+                "text": "Can destroy the adrenal, thyroid or pituitary: check cortisol, thyroid-stimulating hormone (TSH) and sodium. Colitis can perforate"
+              }
+            ]
           ]
         },
         {
@@ -1049,8 +1392,26 @@
           "id": "r-rt",
           "cells": [
             "Radiotherapy",
-            "Tissue is most friendly between about 4 and 12 weeks. Later, fibrosis and poor blood supply"
+            [
+              {
+                "text": "Tissue is most friendly between about 4 and 12 weeks. Earlier it is inflamed; later it is scarred, with a poor blood supply"
+              }
+            ]
           ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-onc-clots",
+      "content": [
+        {
+          "text": "Cancer makes blood clot. After major abdominal or pelvic cancer surgery, guidelines continue low molecular weight heparin for about 28 days, at home too, if the bleeding risk allows."
         }
       ],
       "segments": [
@@ -1080,21 +1441,21 @@
       "id": "h-onc-advanced",
       "level": 1,
       "text": "Advanced disease, emergencies and follow-up",
-      "minutes": 7
+      "minutes": 9
     },
     {
       "type": "text",
       "id": "b-onc-mets",
       "content": [
         {
-          "text": "Stage IV is not always beyond cure. "
+          "text": "Some patients with spread can still be cured. "
         },
         {
           "text": "Metastasectomy",
           "bold": true
         },
         {
-          "text": " is worth discussing when the primary is or can be controlled, the deposits are few and all removable, the patient is fit, and enough organ will be left. A long interval since the primary and response to drugs are good signs. The best results are colorectal metastases in liver and lung, sarcoma in lung, and selected neuroendocrine, kidney and melanoma deposits. Cytoreduction with heated chemotherapy has its clearest role in pseudomyxoma peritonei."
+          "text": ", removal of the deposits, is worth discussing when the primary is or can be controlled, the deposits are few and all removable, the patient is fit, and enough organ will be left. The best results are colorectal metastases in liver and lung, sarcoma in lung, and selected neuroendocrine, kidney and melanoma deposits. Cytoreduction (stripping the peritoneum) with heated chemotherapy has its clearest role in pseudomyxoma peritonei, a mucin-filled abdomen."
         }
       ]
     },
@@ -1107,7 +1468,7 @@
           "bold": true
         },
         {
-          "text": " treats a symptom, not a scan. Ask what bothers the patient most, how long they are likely to live, how many of those days the operation will take, and whether a stent, radiotherapy or drugs would do as well. Diffuse peritoneal disease, large ascites, low albumin and a patient who spends most of the day in bed (ECOG 3 or 4) all predict that surgery will not help."
+          "text": " treats a symptom, not a scan. Ask what bothers the patient most, how long they are likely to live, and whether a stent, radiotherapy or drugs would do as well. Diffuse peritoneal disease, large ascites, low albumin and a patient who spends more than half the day in bed (3 or 4 on the ECOG activity scale of 0 to 4) all predict that surgery will not help."
         }
       ]
     },
@@ -1152,15 +1513,31 @@
         {
           "id": "r-bone",
           "cells": [
-            "Long bone deposit",
-            "Mirels score of 9 or more: fix it before it breaks, then radiotherapy"
+            [
+              {
+                "text": "Long bone deposit"
+              }
+            ],
+            [
+              {
+                "text": "Mirels score (site, pain, type and size of the deposit) of 9 or more: fix it before it breaks, then radiotherapy"
+              }
+            ]
           ]
         },
         {
           "id": "r-cord",
           "cells": [
-            "Back pain with leg weakness",
-            "Dexamethasone 16 mg a day, whole-spine MRI within 24 hours, then surgery or radiotherapy"
+            [
+              {
+                "text": "Back pain with leg weakness (spinal cord compression)"
+              }
+            ],
+            [
+              {
+                "text": "Dexamethasone 16 mg a day, whole-spine MRI within 24 hours, then surgery or radiotherapy"
+              }
+            ]
           ]
         },
         {
@@ -1180,8 +1557,16 @@
         {
           "id": "r-effusion",
           "cells": [
-            "Malignant effusion",
-            "Drain. Pleurodesis or an indwelling drain if a pleural effusion returns"
+            [
+              {
+                "text": "Malignant effusion"
+              }
+            ],
+            [
+              {
+                "text": "Drain. If a pleural effusion returns, stick the lung to the chest wall (pleurodesis) or leave an indwelling drain"
+              }
+            ]
           ]
         }
       ]
@@ -1267,7 +1652,7 @@
           "bold": true
         },
         {
-          "text": " follows the first treatment, sometimes even a dose of steroid, in bulky, fast-growing cancers: high-grade lymphoma, acute leukaemia, and now and then small cell or germ cell tumours. Dying cells release potassium, phosphate and nucleic acid. Phosphate binds calcium, and urate blocks the tubules. Laboratory lysis is two or more of: urate 8 mg/dL or more, potassium 6 mmol/L or more, phosphate 4.5 mg/dL or more (6.5 in a child), calcium 7 mg/dL or less. Add a creatinine of 1.5 times normal, an arrhythmia or a fit, and it is clinical lysis. Prevent it with 2 to 3 L/m2 of IV fluid a day and allopurinol; give rasburicase 0.2 mg/kg when risk is high."
+          "text": " follows the first treatment, sometimes even a dose of steroid, in bulky, fast-growing cancers: high-grade lymphoma, acute leukaemia, sometimes small cell or germ cell tumours. Dying cells release potassium, which stops the heart, and phosphate and nucleic acid, which harm the kidney. Phosphate binds calcium, and urate blocks the tubules. Laboratory lysis is two or more of: urate 8 mg/dL or more, potassium 6 mmol/L or more, phosphate 4.5 mg/dL or more (6.5 in a child), calcium 7 mg/dL or less. Add a creatinine of 1.5 times normal, an arrhythmia or a fit, and it is clinical lysis. Prevent it with 2 to 3 L/m2 of IV fluid a day and allopurinol, which stops new urate forming. When risk is high give rasburicase 0.2 mg/kg, which destroys urate already there."
         }
       ]
     },
@@ -1284,7 +1669,7 @@
           "bold": true
         },
         {
-          "text": ", which is common in many Indian communities and leads to haemolysis. And do not biopsy a neck lump under steroids: they can melt a lymphoma before you have a diagnosis."
+          "text": ", a red cell enzyme defect common in many Indian communities, because it leads to haemolysis. And do not give steroids for a neck lump before the biopsy: they can melt a lymphoma before you have a diagnosis."
         }
       ]
     },
@@ -1293,15 +1678,27 @@
       "id": "b-onc-follow",
       "content": [
         {
-          "text": "Follow-up has four jobs: find a recurrence that can still be treated, find a second primary, manage late effects, and answer fear. Test only where finding disease early changes the outcome. Take a tumour marker "
+          "text": "Follow-up finds a recurrence that can still be treated, finds a second primary, manages late effects and answers fear. Test only where finding disease early changes the outcome. Take a tumour marker "
         },
         {
           "text": "before treatment",
           "bold": true
         },
         {
-          "text": " and follow the trend: one that stays raised after an apparently complete operation means disease is still there. Colorectal cancer earns CEA, CT and colonoscopy, because liver metastases can be cured. In breast cancer, mammography is enough: routine scans in a well patient do not lengthen life. Audit your own margins, node counts, 30-day and 90-day deaths and local recurrence."
+          "text": " and follow the trend: one that stays raised after an apparently complete operation means disease is still there. Colorectal cancer earns CEA, CT and colonoscopy, because liver deposits can be cured. In breast cancer, mammography is enough: routine scans do not lengthen life. Audit your own margins, node counts, 90-day deaths and local recurrence."
         }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-onc-ctdna",
+      "content": [
+        {
+          "text": "Newer: tumour DNA in the blood (circulating tumour DNA) after surgery marks patients likely to relapse. In stage II colon cancer the DYNAMIC trial used it to choose who needed chemotherapy: 15% were treated instead of 28%, with no loss at 2 years. It is not yet routine, and giving stronger drugs to those who test positive has not been shown to help."
+        }
+      ],
+      "segments": [
+        "pg"
       ]
     },
     {

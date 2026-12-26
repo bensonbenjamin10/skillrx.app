@@ -1,9 +1,9 @@
 # Media plan: surgical oncology
 
 - `h-onc-find`: none. Bias and inherited risk are ideas and lists.
-- `h-onc-stage`: none. Biopsy methods, TNM and markers compare best in tables. No picture of a planned biopsy track was found in open licence.
-- `h-onc-cure`: none. Margins are a table; `breast-cancer-staging-surgery` carries sentinel node detail.
-- `h-onc-combine`: none. The logic of order is a table.
+- `h-onc-stage`: `b-onc-sarcoma-image`, MRI of a deep forearm sarcoma. Biopsy methods, TNM and markers compare best in tables.
+- `h-onc-cure`: `b-onc-sentinel-image`, sentinel node scan with SPECT-CT. Margins are a table; `breast-cancer-staging-surgery` carries sentinel node detail.
+- `h-onc-combine`: `b-onc-gist-image`, CT of a stromal tumour before and after imatinib. The logic of order is a table.
 - `h-onc-advanced`: none. The pathway is an algorithm.
 
 ## Coverage map
@@ -28,3 +28,25 @@
 - UNCHECKED: sarcoma and oral margins (agree with general teaching); restart of chemotherapy within about 8 weeks; gene-specific surgery other than BRCA; neutrophil low point 7 to 14 days (from memory).
 
 - Fact check 25 Dec 2026: confirmed Neutrophil low point at 7 to 14 days (PMC9715510, PMC13381977); Chemotherapy restarted within about 8 weeks of surgery (ESMO localised colon cancer guideline 2020, https://discovery.ucl.ac.uk/10106865/1/1-s2.0-S0923753420399324-main.pdf).
+
+- Deepened 26 Dec 2026: introduction, abbreviations spelt out, reasons added, worked lead-time example, four more inherited syndromes (pg), imaging as a list, blood clot prevention, circulating tumour DNA (pg), three pictures. No dose, margin, cut-off, question or card changed. The frozen section weak points were cut here because "Biopsy, pathology and molecular tests for the surgeon" teaches them.
+  - New facts checked: Li-Fraumeni, avoid ionising radiation where possible (PMC13574328, PMC13800390); Peutz-Jeghers STK11 (PMC13831750, PMC13399434); Cowden PTEN (PMC13833315); heparin for about 28 days after major abdominal or pelvic cancer surgery (PMC12554483, PMC9796069); DYNAMIC, chemotherapy 15% against 28%, 2-year result not inferior, no gain from escalation in DYNAMIC-III (PMC13859175, PMC13589515); ECOG 3 means in bed or chair more than half of waking hours (PMC12745942).
+  - From general teaching, for the reviewer: organs affected in Cowden and von Hippel-Lindau disease, how allopurinol and rasburicase differ.
+
+## Pictures to import
+
+| Library id | S3 file | Title | Credit | sha256 |
+|---|---|---|---|---|
+| oncol-forearm-sarcoma-mri | https://pmc-oa-opendata.s3.amazonaws.com/PMC8069769.1/diagnostics-11-00695-g004.jpg | MRI: deep forearm sarcoma first read as a benign neurofibroma (Figure 4) | MRI: Diagnostics (Basel) 2021;11(4):695, CC BY 4.0, via PMC | c1b040c262518726b751e186d9ee4b71f7049e0c308f8aa1f5b4b32794db4ad1 |
+| oncol-sentinel-spect-ct-pelvis | https://pmc-oa-opendata.s3.amazonaws.com/PMC13300734.1/jcm-15-04705-g002.jpg | Sentinel node scan and SPECT-CT after cervical tracer injection (Figure 2) | Scan: J Clin Med 2026;15(12):4705, CC BY 4.0, via PMC | 27c88d696839b2a03c21a81b94e3a6a40841e26d0397a151c01a21a1f9a34c0c |
+| oncol-gist-imatinib-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12511881.1/scr-11-01-25-0486-g002.jpg | CT: duodenal stromal tumour before and after imatinib (Figure 2) | CT: Surg Case Rep 2025;11(1):25-0486, CC BY 4.0, via PMC | 6491295bce76da3d1808c741284ded82992d0f270247585f0eaf314b215e02f6 |
+
+
+- `oncol-forearm-sarcoma-mri`: licence JSON "CC BY". Looked at it: Panel letters only. The paper does not name the limb part; two bones and the joint seen show a forearm. 671 x 824.
+- `oncol-sentinel-spect-ct-pelvis`: licence JSON "CC BY". Looked at it: R and L only in the margins. 706 x 439. Patients had stage IA endometrial cancer.
+- `oncol-gist-imatinib-ct`: licence JSON "CC BY". Looked at it: Panel letters only. 699 x 346. 55 mm to 27 mm; local excision instead of pancreaticoduodenectomy (same paper).
+
+## Drawings wanted
+
+- Biopsy track in a limb: right (needle along the line of the planned incision) against wrong (crosswise cut through a second compartment); after `b-onc-rules`.
+- Total mesorectal excision specimen, smooth against torn surface; after `b-onc-steps`. The open picture found (PMC13869954) shows a brand name on the ruler.

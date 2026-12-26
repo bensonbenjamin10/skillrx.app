@@ -2,7 +2,7 @@
 
 - `h-ssf-consent`: none. Who may consent is a table.
 - `h-ssf-law`: none. Withdrawal of life support is an algorithm.
-- `h-ssf-safety`: `b-ssf-mop-image`, CT of a retained mop.
+- `h-ssf-safety`: `b-ssf-mark-image`, site marking that washes off and that stays; `b-ssf-mop-image`, CT of a retained mop; `b-ssf-strand-image`, chest X-ray with retained gauze strands.
 - `h-ssf-audit`: none. Study designs and indicators are tables.
 
 No active lesson.
@@ -39,10 +39,24 @@ Reviewer (different agent, 25 Dec 2026):
 
 - Fact check 25 Dec 2026: confirmed V.P. Shantha: paid care counts, care free to everyone does not (PMC11066725); Bolam, Bolitho, Montgomery (PMC13291786, PMC13256225); Dying declaration: magistrate, fitness certificate, doctor may record if no time (Delhi High Court Rules, https://delhihighcourt.nic.in/files/2024-04/courtrulefile_p9s0nl6u.pdf).
 
+- Deepened 26 Dec 2026: introduction, how to take consent step by step, theatre habits with worked phrases (closed loop, SBAR), disclosure words, near-miss reporting, statistics as a list with an absolute-risk example, two pictures. The law, limits and questions are unchanged. The SBAR card now points to the list that teaches it (`b-ssf-habits`).
+  - New facts checked: 2009 checklist study, deaths 1.5% to 0.8% and complications 11.0% to 7.0%, eight hospitals (PMC11536331, PMC12801170). The book check recorded 0.7% for the first figure; the published trial figure is 0.8%. Gauze strands with every count correct, removed at re-exploration (PMC12750874). Permanent marker with the surgeon's initials (PMC2712460).
+  - From general teaching, for the reviewer: root cause analysis in one line, evidence value of clothing edges and bullet marks, sample size inputs.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|
 | surgsafe-retained-mop-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13050403.1/cureus-0018-00000104740-i02.jpg | CT showing a retained surgical mop after caesarean section (Figure 2) | CT: Cureus 2026;18(3):e104740, CC BY 4.0, via PMC | d5cbf57f6411a1c4ce25c8c8916e7c69916d0907bd12ef9a7994264dee267b46 |
+| surgsafe-site-marking-forearm | https://pmc-oa-opendata.s3.amazonaws.com/PMC2712460.1/1754-9493-3-14-1.jpg | Correct and incorrect surgical site marking (Figure 1) | Photo: Patient Saf Surg 2009;3:14, CC BY 2.0, via PMC (licence agreement, LEGAL-PENDING) | ac96ecb9b5884daaf214ef9d0af049d452893bf4a18850e866e3f72f5c989ef8 |
+| surgsafe-gauze-strands-cxr | https://pmc-oa-opendata.s3.amazonaws.com/PMC12750874.1/13037_2025_472_Fig1_HTML.jpg | Chest X-ray: retained gauze marker strands after a correct count (Figure 1) | X-ray: Patient Saf Surg 2025;19:43, CC BY 4.0, via PMC | cf68e3dbd9814a8634f84009a8765881aadb175b03a37e9fe887f0f02b8842f3 |
 
 750 x 508, licence JSON "CC BY". Looked at it: only R, L, a scale and "120 kV" in the margin; no name, number or maker.
+
+- `surgsafe-site-marking-forearm`: licence JSON "CC BY". Looked at it: Forearm only. The initials are the surgeon's (stated in the paper); part of a plain tattoo shows at the top edge. The article is CC BY 2.0, so it goes in as `agreement`, LEGAL-PENDING. 600 x 880.
+- `surgsafe-gauze-strands-cxr`: licence JSON "CC BY". Looked at it: Margins read only SUPINE, MOBILE and L. 794 x 908.
+
+## Drawings wanted
+
+- Audit loop: a circle of five steps (topic, standard, measure, change, measure again) with the last arrow in bold; after `b-ssf-cycle`.
+- Swiss cheese model: four slices named list, checklist, count, speaking up, with an arrow through lined-up holes; after `b-ssf-human`.

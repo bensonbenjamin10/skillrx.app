@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 26
+        "minutes": 34
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 34
       },
       {
         "segment": "pg",
-        "minutes": 25
+        "minutes": 34
       },
       {
         "segment": "mbbs",
-        "minutes": 18
+        "minutes": 32
       }
     ],
     "aliases": [
@@ -64,25 +64,34 @@
   ],
   "blocks": [
     {
+      "type": "text",
+      "id": "b-mir-intro",
+      "content": [
+        {
+          "text": "Every patient you operate on, or admit after an injury, goes through the same bodily reaction: heart rate, glucose, temperature, urine and muscle all change. You will meet it on every ward round in the week after surgery. After reading, you will be able to tell the expected changes from the warning ones, explain them to a senior, and use the steps of enhanced recovery to make the reaction smaller."
+        }
+      ]
+    },
+    {
       "type": "heading",
       "id": "h-mir-switch",
       "level": 1,
       "text": "What an injury switches on",
-      "minutes": 5
+      "minutes": 7
     },
     {
       "type": "text",
       "id": "b-mir-why",
       "content": [
         {
-          "text": "Every operation, fracture or burn starts the same built-in programme: hold on to salt and water, release fuel, and send amino acids to the wound, the liver and the immune system. It is useful for days. When the injury is large, repeated or infected, the same programme "
+          "text": "Every operation, fracture or burn starts the same built-in programme. The body holds on to salt and water to protect the circulation, releases stored fuel, and sends amino acids (the building blocks of protein) to the wound, the liver and the immune system. This helps for a few days. When the injury is large, repeated or infected, the same programme eats muscle, raises glucose and leaks fluid into the tissues, and the patient does badly. "
         },
         {
-          "text": "eats muscle, raises glucose and leaks fluid",
+          "text": "The size of the response follows the size of the injury",
           "bold": true
         },
         {
-          "text": ", and the patient does badly. The size of the response follows the size of the injury, so the surgeon controls much of it."
+          "text": ", so the surgeon controls much of it."
         }
       ]
     },
@@ -105,7 +114,7 @@
           "bold": true
         },
         {
-          "text": " release danger signals (DAMPs), and bacteria add their own (PAMPs); both act on toll-like receptors on macrophages and neutrophils, which release cytokines. Regional anaesthesia blocks the first message. Only smaller wounds, less dead tissue and no infection reduce the second."
+          "text": " release danger signals (damage-associated molecular patterns, DAMPs), and bacteria add their own (pathogen-associated molecular patterns, PAMPs). Both act on toll-like receptors, the alarm switches on macrophages and neutrophils, which then release cytokines: small proteins that carry messages between cells. Regional anaesthesia blocks the first message. Only smaller wounds, less dead tissue and no infection reduce the second."
         }
       ]
     },
@@ -123,17 +132,9 @@
         {
           "id": "r-cort",
           "cells": [
-            "ACTH and cortisol",
-            [
-              {
-                "text": "Up",
-                "bold": true
-              },
-              {
-                "text": " within minutes"
-              }
-            ],
-            "Breaks down muscle, makes glucose, supports vessel tone, dampens inflammation"
+            "Cortisol, driven by ACTH (adrenocorticotrophic hormone)",
+            "Up within minutes",
+            "Breaks down muscle, makes the liver produce glucose, supports vessel tone and dampens inflammation"
           ]
         },
         {
@@ -141,7 +142,7 @@
           "cells": [
             "Adrenaline and noradrenaline",
             "Up at once",
-            "Tachycardia, vasoconstriction, glycogen and fat breakdown"
+            "Fast pulse and tight vessels; glycogen and fat are broken down for fuel"
           ]
         },
         {
@@ -149,44 +150,39 @@
           "cells": [
             "Glucagon",
             "Up",
-            "Liver glucose output rises"
+            "The liver releases more glucose"
           ]
         },
         {
           "id": "r-ins",
           "cells": [
             "Insulin",
-            [
-              {
-                "text": "Low at first, then high but ineffective",
-                "bold": true
-              }
-            ],
-            "Insulin resistance: high glucose with continued protein loss"
+            "Low at first, then high but ineffective",
+            "The tissues resist insulin, so glucose is high and protein is still lost"
           ]
         },
         {
           "id": "r-adh",
           "cells": [
-            "ADH, renin and aldosterone",
+            "ADH (antidiuretic hormone), renin and aldosterone",
             "Up",
-            "Salt and water kept, potassium lost, small volume of concentrated urine"
+            "Salt and water are kept and potassium is lost, so the patient passes a small volume of concentrated urine"
           ]
         },
         {
           "id": "r-gh",
           "cells": [
             "Growth hormone and prolactin",
-            "Up, but IGF-1 falls",
-            "Fat breakdown without the building effect"
+            "Up, but IGF-1 (insulin-like growth factor 1), which does the building, falls",
+            "Fat is broken down without the building effect"
           ]
         },
         {
           "id": "r-thy",
           "cells": [
             "Thyroid",
-            "T3 falls, reverse T3 rises, TSH normal or low",
-            "Sick euthyroid state: do not treat the numbers"
+            "T3 falls, inactive reverse T3 rises, TSH is normal or low",
+            "\"Sick euthyroid\" state: the gland is healthy, so do not treat the numbers"
           ]
         },
         {
@@ -194,8 +190,17 @@
           "cells": [
             "Testosterone and oestrogen",
             "Down",
-            "Less anabolism"
+            "Less drive to rebuild muscle"
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mir-horm-read",
+      "content": [
+        {
+          "text": "Read the table as one plan: make fuel, save water, postpone building. It explains the first evening after a big operation, when a patient without diabetes has a high glucose, a pulse of 95 and dark, scanty urine."
         }
       ]
     },
@@ -212,37 +217,29 @@
         {
           "id": "r-tnf",
           "cells": [
-            "TNF-alpha and IL-1",
-            "First to rise, within hours: fever, leaky vessels, more cytokines"
+            "TNF-alpha (tumour necrosis factor) and IL-1 (interleukin 1)",
+            "First to rise, within hours. They cause fever and leaky vessels and call out more cytokines"
           ]
         },
         {
           "id": "r-il6",
           "cells": [
             "IL-6",
-            [
-              {
-                "text": "Tracks the size of the injury",
-                "bold": true
-              },
-              {
-                "text": " and tells the liver to make acute-phase proteins"
-              }
-            ]
+            "Tracks the size of the injury and tells the liver to make acute-phase proteins"
           ]
         },
         {
           "id": "r-il8",
           "cells": [
             "IL-8",
-            "Draws neutrophils"
+            "Draws neutrophils to the wound"
           ]
         },
         {
           "id": "r-il10",
           "cells": [
             "IL-10",
-            "Brake: limits inflammation, and in excess leaves the patient open to infection"
+            "The brake: it limits inflammation, but in excess it leaves the patient open to infection"
           ]
         }
       ]
@@ -256,16 +253,37 @@
           "bold": true
         },
         {
-          "text": " starts to rise about 6 hours after surgery and peaks at about 48 hours, even when all is well. It should then fall. A value still near 150 mg/L or more on days 3 to 5 after bowel surgery, or a second rise, means "
+          "text": ", made by the liver on orders from IL-6, starts to rise about 6 hours after surgery and peaks at about "
         },
         {
-          "text": "look for a leak or a collection",
+          "text": "48 hours",
           "bold": true
         },
         {
-          "text": "."
+          "text": ", even when all is well. It should then fall. A value still near 150 mg/L or more on days 3 to 5 after bowel surgery, or a second rise, means something is feeding the signal again: look for a leak from the bowel join (anastomosis) or a collection of pus. One value says little; plot the trend."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-mir-crp-image",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "1eeebbf06f6ecbc6b69e09fc8881201d50e941fc35346969c1528024b197b5a9",
+        "width": 750,
+        "height": 533
+      },
+      "alt": "Line graph of C-reactive protein against postoperative days 1 to 7. The blue line, no leak, peaks at about 145 between days 2 and 3 and falls to about 50. The grey line, leak, keeps rising to about 300 on day 5.",
+      "caption": "Average CRP (mg/L) after colorectal surgery. The two lines run together at first and part after day 3: the patient who healed is falling by day 4, and the patient with a leak is still climbing. That is why the day 3 to 5 value matters more than the day 2 peak.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CRP by day after colorectal surgery, with and without a leak (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11662962/",
+        "licence": "cc-by-4.0",
+        "credit": "Graph: Cureus 2024;16(11):e74156, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Axes: CRP from 0 to 350 against days 1 to 7. Both lines start near 65 on day 1. No leak: about 135 on day 2, about 145 at the peak, 140 on day 3, 100 on day 4, 70 on day 5 and 50 by day 7. Leak: about 150 on day 2, 170 on day 3, 200 on day 4, a peak of 300 on day 5, then about 165 on day 7."
     },
     {
       "type": "question",
@@ -286,22 +304,14 @@
           "id": "r-up",
           "cells": [
             "Rise",
-            "CRP, fibrinogen, ferritin, haptoglobin, caeruloplasmin, alpha-1 antitrypsin, procalcitonin, hepcidin"
+            "CRP, fibrinogen, ferritin, haptoglobin, caeruloplasmin, alpha-1 antitrypsin, procalcitonin, and hepcidin (which locks iron away, so ferritin looks high even in iron deficiency)"
           ]
         },
         {
           "id": "r-down",
           "cells": [
             "Fall",
-            [
-              {
-                "text": "Albumin",
-                "bold": true
-              },
-              {
-                "text": ", transferrin, transthyretin (prealbumin)"
-              }
-            ]
+            "Albumin, transferrin, transthyretin (also called prealbumin)"
           ]
         }
       ]
@@ -312,14 +322,7 @@
       "title": "Where people go wrong: reading low albumin as poor nutrition",
       "content": [
         {
-          "text": "Albumin can fall by 10 g/L in the first days after major surgery. Nobody starves that fast: it has "
-        },
-        {
-          "text": "leaked out of the vessels and been diluted",
-          "bold": true
-        },
-        {
-          "text": ", and the liver is busy with other proteins. It marks illness, and predicts trouble, but it does not measure nutrition. Use weight loss, intake and muscle. Do not give albumin to correct the number."
+          "text": "Albumin can fall by 10 g/L in the first days after major surgery. Nobody starves that fast. It has leaked out of the vessels and been diluted, and the liver is busy with other proteins. A low value marks illness and predicts trouble, but it does not measure nutrition. Judge nutrition by weight loss, food intake and muscle bulk. Do not give albumin to correct the number."
         }
       ]
     },
@@ -333,7 +336,16 @@
       "id": "h-mir-phases",
       "level": 1,
       "text": "Ebb, flow and recovery",
-      "minutes": 4
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mir-phase-why",
+      "content": [
+        {
+          "text": "The same patient needs different things on day 1 and on day 5. The phase tells you whether to warm and fill, or to feed and hunt for infection."
+        }
+      ]
     },
     {
       "type": "table",
@@ -360,18 +372,8 @@
           "id": "r-met",
           "cells": [
             "Metabolic rate",
-            [
-              {
-                "text": "Low",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "High",
-                "bold": true
-              }
-            ],
+            "Low, to save energy",
+            "High",
             "Returns to normal"
           ]
         },
@@ -397,16 +399,16 @@
           "id": "r-sub",
           "cells": [
             "Fuel",
-            "Glycogen used; high glucose, low insulin",
-            "Muscle and fat broken down; high glucose, high insulin",
-            "Protein and fat rebuilt"
+            "Glycogen is used; glucose is high and insulin low",
+            "Muscle and fat are broken down; glucose and insulin are both high",
+            "Protein, then fat, is rebuilt"
           ]
         },
         {
           "id": "r-look",
           "cells": [
             "At the bedside",
-            "Cold, pale, tachycardic, little urine",
+            "Cold, pale, tachycardic, passing little urine",
             "Warm, flushed, tired, losing weight",
             "Hungry, passing extra urine, stronger"
           ]
@@ -422,15 +424,28 @@
           "bold": true
         },
         {
-          "text": " is a survival state: catecholamines, cortisol and aldosterone protect circulating volume and save energy. Its length depends on you. Stopping bleeding, replacing volume and warming the patient end it. A patient who stays cold and acidotic at 24 hours has not been resuscitated, or is still bleeding. "
+          "text": " is a survival state: catecholamines, cortisol and aldosterone protect the circulating volume and save energy. Its length depends on you. Stopping bleeding, replacing volume and warming the patient end it. A patient who stays cold and acidotic at 24 hours has not been resuscitated, or is still bleeding. "
         },
         {
           "text": "Flow",
           "bold": true
         },
         {
-          "text": " begins once perfusion returns. The change was described by David Cuthbertson, who measured nitrogen in the urine of people with fractures. Some texts call the ebb phase the catabolic phase and flow the hypermetabolic phase: go by the hours and the skin, not the label."
+          "text": " begins once perfusion returns, since the wound can now receive blood and fuel."
         }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mir-names",
+      "content": [
+        {
+          "text": "David Cuthbertson described these phases. Some texts call the ebb phase the catabolic phase and flow the hypermetabolic phase: go by the hours and the skin, not the label."
+        }
+      ],
+      "segments": [
+        "pg",
+        "resident"
       ]
     },
     {
@@ -464,14 +479,7 @@
       "id": "b-mir-ree",
       "content": [
         {
-          "text": "Resting energy use rises with the insult: about "
-        },
-        {
-          "text": "10% after uncomplicated elective surgery",
-          "bold": true
-        },
-        {
-          "text": ", 15 to 25% after most major trauma, more again with sepsis, and most of all after a large burn. Fever adds roughly 10% for each degree Celsius. Modern care has made these rises smaller, so overfeeding is now a real risk. Measured (indirect calorimetry) beats calculated in the critically ill."
+          "text": "Resting energy use rises with the insult: about 10% after uncomplicated elective surgery, 15 to 25% after most major trauma, more again with sepsis, and most of all after a large burn. Fever adds roughly 10% for each degree Celsius. Modern care has made these rises smaller, so overfeeding is now a real risk: it raises glucose and carbon dioxide. In the critically ill, energy use is best measured from the breath (indirect calorimetry)."
         }
       ]
     },
@@ -480,21 +488,23 @@
       "id": "h-mir-catab",
       "level": 1,
       "text": "Where the muscle goes",
-      "minutes": 5
+      "minutes": 7
     },
     {
       "type": "text",
       "id": "b-mir-protein",
       "content": [
         {
-          "text": "Muscle is the body's store of amino acids. In the flow phase the ubiquitin-proteasome system breaks it down faster than it can be rebuilt. "
-        },
+          "text": "This section explains why a patient can go home from a successful operation too weak to climb stairs. Muscle is the body's store of amino acids. In the flow phase the ubiquitin-proteasome system, the cell's protein shredder, breaks it down faster than it can be rebuilt. Alanine and glutamine travel to the liver and gut. The liver makes glucose from them, and the nitrogen leaves as urea."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mir-protein2",
+      "content": [
         {
-          "text": "Alanine and glutamine",
-          "bold": true
-        },
-        {
-          "text": " travel to the liver and gut; the liver makes glucose from them, and the nitrogen leaves as urea. The muscles that suffer include the diaphragm and intercostals, which is why catabolic patients cannot cough or come off a ventilator. Thigh muscle in critically ill patients shrank by nearly a fifth in 10 days in one well-known study (JAMA 2013). Losing 30 to 40% of body protein is seldom survived."
+          "text": "The muscles that suffer include the diaphragm and intercostals, so catabolic patients cough poorly, get pneumonia and struggle to come off a ventilator. Thigh muscle in critically ill patients shrank by nearly a fifth in 10 days in one well-known study (JAMA 2013). Losing 30 to 40% of body protein is seldom survived."
         }
       ]
     },
@@ -512,6 +522,34 @@
       ]
     },
     {
+      "type": "list",
+      "id": "b-mir-nbal",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-in",
+          "text": "Nitrogen in: divide the protein eaten or infused in 24 hours by 6.25. For 75 g of protein, that is 12 g."
+        },
+        {
+          "id": "i-out",
+          "text": "Nitrogen out: collect all urine for 24 hours and measure urea nitrogen. Add 4 g for losses in stool, skin and other compounds. For 14 g in urine, that is 18 g."
+        },
+        {
+          "id": "i-bal",
+          "text": "Balance: 12 minus 18 is minus 6 g, or about 180 g of wet muscle lost that day."
+        },
+        {
+          "id": "i-trap",
+          "text": "It goes wrong when urine is missed, when a fistula or drain loses protein you did not count, and in kidney failure, where urea stays in the blood."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
       "type": "table",
       "id": "b-mir-starve",
       "caption": "Simple starvation and injury are not the same",
@@ -526,60 +564,39 @@
           "id": "r-rate",
           "cells": [
             "Metabolic rate",
-            "Falls",
-            [
-              {
-                "text": "Rises",
-                "bold": true
-              }
-            ]
+            "Falls, as the body saves energy",
+            "Rises, driven by cytokines and catecholamines"
           ]
         },
         {
           "id": "r-fuel",
           "cells": [
             "Main fuel",
-            "Fat and ketones after a few days",
-            "Fat and protein; ketone rise is blunted"
+            "Fat, and ketones after a few days",
+            "Fat and protein; the rise in ketones is blunted"
           ]
         },
         {
           "id": "r-prot",
           "cells": [
             "Protein",
-            [
-              {
-                "text": "Spared",
-                "bold": true
-              },
-              {
-                "text": " as ketones feed the brain"
-              }
-            ],
-            [
-              {
-                "text": "Broken down",
-                "bold": true
-              },
-              {
-                "text": " however much you feed"
-              }
-            ]
+            "Spared, because ketones feed the brain",
+            "Broken down however much you feed"
           ]
         },
         {
           "id": "r-glu",
           "cells": [
             "Blood glucose",
-            "Low to normal, insulin low",
-            "High, insulin high, tissues resistant"
+            "Low to normal, with low insulin",
+            "High, with high insulin and resistant tissues"
           ]
         },
         {
           "id": "r-feed",
           "cells": [
             "Giving glucose",
-            "Stops protein breakdown",
+            "Largely stops protein breakdown",
             "Reduces it only partly"
           ]
         }
@@ -595,14 +612,7 @@
       "id": "b-mir-glucose",
       "content": [
         {
-          "text": "Liver glycogen is gone within about a day. After that the liver makes glucose from lactate, glycerol and amino acids, and cortisol, catecholamines and cytokines stop muscle from taking it up. This "
-        },
-        {
-          "text": "insulin resistance",
-          "bold": true
-        },
-        {
-          "text": " is greatest in the first days. It lasts about 2 weeks after routine upper abdominal surgery, and longer with sepsis. High glucose glycates proteins, impairs neutrophils and feeds wound infection."
+          "text": "Liver glycogen is gone within about a day. After that the liver makes glucose from lactate, glycerol and amino acids, while cortisol, catecholamines and cytokines stop muscle from taking it up. This insulin resistance is greatest in the first days. It lasts about 2 weeks after routine upper abdominal surgery, and longer with sepsis. High glucose sticks to proteins, slows neutrophils and favours wound infection, so check capillary glucose after every major operation, not only in people with diabetes."
         }
       ]
     },
@@ -612,14 +622,21 @@
       "title": "Where people go wrong: chasing a normal glucose",
       "content": [
         {
-          "text": "Intensive insulin looked logical. In NICE-SUGAR a target of 81 to 108 mg/dL gave "
+          "text": "Intensive insulin looked logical. In "
         },
         {
-          "text": "more deaths",
+          "text": "NICE-SUGAR",
           "bold": true
         },
         {
-          "text": " than a target of 180 mg/dL or less, with far more hypoglycaemia. Start insulin when glucose is 180 mg/dL (10 mmol/L) or more, and aim for about 140 to 180 mg/dL in the critically ill."
+          "text": ", a large intensive care trial, a target of 81 to 108 mg/dL gave "
+        },
+        {
+          "text": "more",
+          "bold": true
+        },
+        {
+          "text": " deaths than a target of 180 mg/dL or less, with far more hypoglycaemia. A sedated patient cannot tell you that glucose is low. Start insulin when glucose is 180 mg/dL (10 mmol/L) or more, and aim for about 140 to 180 mg/dL in the critically ill."
         }
       ]
     },
@@ -628,18 +645,34 @@
       "id": "b-mir-water",
       "content": [
         {
-          "text": "Fluid",
-          "bold": true
+          "text": "Fluid follows the same rule. ADH and aldosterone keep salt and water whatever the body needs, so a fall in urine output on the first night is often normal physiology. Low-sodium fluid given while ADH is high causes hyponatraemia, because the water stays and dilutes the sodium. Fluid also moves into the tissues through leaky capillaries and comes back in recovery: the brisk diuresis on days 2 to 4 is a good sign, but a dangerous moment for a weak heart."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mir-oliguria",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-tube",
+          "text": "Called at 2 am for low urine? First flush or change the catheter, and feel for a full bladder."
         },
         {
-          "text": " follows the same rule. ADH and aldosterone keep salt and water whatever the body needs, so a fall in urine output on the first night is often normal physiology. Check perfusion before giving litres. Low-sodium fluid given while ADH is high causes "
+          "id": "i-look",
+          "text": "Then look at the patient, not the bag: pulse, blood pressure, warmth of the hands, capillary refill, drains, dressing and abdomen."
         },
         {
-          "text": "hyponatraemia",
-          "bold": true
+          "id": "i-well",
+          "text": "Warm, clear-headed, normal pulse and pressure: this is usually the ADH effect. Recheck in an hour or two; do not chase the number with litres."
         },
         {
-          "text": ". Fluid also moves into the tissues through leaky capillaries, and comes back in recovery: the brisk diuresis on days 2 to 4 is a good sign, and a bad moment for a weak heart."
+          "id": "i-ill",
+          "text": "Cold hands, fast pulse, falling pressure or rising lactate: this is poor perfusion. Think of bleeding first. Give a small bolus, reassess, and call your senior."
+        },
+        {
+          "id": "i-stop",
+          "text": "Do not give furosemide to make urine appear. It hides the sign and empties the circulation."
         }
       ]
     },
@@ -653,12 +686,21 @@
       "id": "h-mir-harm",
       "level": 1,
       "text": "When the response does harm",
-      "minutes": 4
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-mir-harm-why",
+      "content": [
+        {
+          "text": "The response is meant to switch off. When it does not, your job is to find what keeps it going."
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-mir-sirs",
-      "caption": "SIRS: two or more of four",
+      "caption": "Systemic inflammatory response syndrome (SIRS): two or more of four",
       "rowHeaders": true,
       "columns": [
         "Sign",
@@ -683,14 +725,14 @@
           "id": "r-rr",
           "cells": [
             "Breathing",
-            "Above 20 a minute, or PaCO2 below 32 mmHg"
+            "Above 20 a minute, or carbon dioxide in arterial blood (PaCO2) below 32 mmHg"
           ]
         },
         {
           "id": "r-wbc",
           "cells": [
             "White cells",
-            "Above 12,000 or below 4,000/mm3, or more than 10% immature forms"
+            "Above 12,000 or below 4,000/mm3, or more than 10% immature forms (bands)"
           ]
         }
       ]
@@ -700,14 +742,30 @@
       "id": "b-mir-cars",
       "content": [
         {
-          "text": "SIRS describes inflammation, not infection: a pancreatitis or a clean hip replacement can meet it. Since 2016 "
-        },
+          "text": "SIRS describes inflammation, not infection: a patient with pancreatitis or a clean hip replacement can meet it. Since 2016 sepsis has meant organ dysfunction caused by infection, not SIRS plus infection. A compensatory anti-inflammatory response runs beside it from the start. Too much of the first causes early organ failure; too much of the second causes late infection."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mir-pics",
+      "content": [
         {
-          "text": "sepsis",
-          "bold": true
-        },
+          "text": "In a few patients both continue for weeks: persistent inflammation, immunosuppression and catabolism (PICS). The patient is bed-bound, with a low lymphocyte count, a raised CRP and wasting that feeding does not reverse. In illness that lasts weeks the pituitary drive also fades, and hormone levels that were high fall low."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mir-second-lead",
+      "content": [
         {
-          "text": " has meant organ dysfunction from infection, not SIRS plus infection. A compensatory anti-inflammatory response runs beside it from the start. Too much of the first causes early organ failure; too much of the second causes late infection. In a few patients both continue for weeks: persistent inflammation, immunosuppression and catabolism (PICS), a bed-bound patient with a low lymphocyte count, a raised CRP and wasting that feeding does not reverse. In illness that lasts weeks the pituitary drive also fades, and hormone levels that were high fall low."
+          "text": "When a patient stays in the catabolic phase, go through this list at the bedside. Each item is a trigger that you can remove:"
         }
       ]
     },
@@ -718,87 +776,31 @@
       "items": [
         {
           "id": "i-shock",
-          "text": [
-            {
-              "text": "Ongoing shock",
-              "bold": true
-            },
-            {
-              "text": " or hidden bleeding."
-            }
-          ]
+          "text": "Ongoing shock or hidden bleeding: check lactate, haemoglobin and drains."
         },
         {
           "id": "i-sepsis",
-          "text": [
-            {
-              "text": "Sepsis",
-              "bold": true
-            },
-            {
-              "text": ": a leak, a collection, a line, a chest."
-            }
-          ]
+          "text": "Sepsis: look for a leak, a collection, an infected line and pneumonia."
         },
         {
           "id": "i-dead",
-          "text": [
-            {
-              "text": "Dead tissue",
-              "bold": true
-            },
-            {
-              "text": " left behind; a tight limb or abdominal compartment."
-            }
-          ]
+          "text": "Dead tissue left behind, or a tight limb or abdominal compartment, where raised pressure cuts off the blood supply."
         },
         {
           "id": "i-cold",
-          "text": [
-            {
-              "text": "Cold",
-              "bold": true
-            },
-            {
-              "text": ": shivering raises oxygen demand and catecholamines. Forced-air warming in theatre cuts wound infection, heart rhythm problems and bleeding."
-            }
-          ]
+          "text": "Cold: shivering raises oxygen demand and catecholamines. Forced-air warming in theatre cuts wound infection, heart rhythm problems and bleeding."
         },
         {
           "id": "i-pain",
-          "text": [
-            {
-              "text": "Pain",
-              "bold": true
-            },
-            {
-              "text": ", fear and lost sleep."
-            }
-          ]
+          "text": "Pain, fear and lost sleep, which keep the nerve signal going."
         },
         {
           "id": "i-starve",
-          "text": [
-            {
-              "text": "Starvation and bed rest",
-              "bold": true
-            },
-            {
-              "text": ", which add muscle loss of their own."
-            }
-          ]
+          "text": "Starvation and bed rest, which add muscle loss of their own."
         },
         {
           "id": "i-op",
-          "text": [
-            {
-              "text": "Another long operation",
-              "bold": true
-            },
-            {
-              "text": " in the first days: the second hit. This is the reasoning behind damage control surgery."
-            }
-          ]
+          "text": "Another long operation in the first days: the second hit. This is the reasoning behind damage control surgery, a short first operation that only stops bleeding and contamination, with the full repair done once the patient is warm and stable."
         }
       ]
     },
@@ -808,14 +810,14 @@
       "title": "Where people go wrong: the patient who cannot mount a response",
       "content": [
         {
-          "text": "A patient on prednisolone 5 mg a day or more for 4 weeks may have suppressed adrenals. Unexplained hypotension after surgery that ignores fluid and vasopressors may be adrenal crisis. Prevent it: the Association of Anaesthetists (2020) advises "
+          "text": "Long-term steroid tablets switch off the adrenals, so cortisol cannot rise when the body needs it. This may happen after prednisolone 5 mg a day or more for 4 weeks. Unexplained low pressure after surgery that ignores fluid and vasopressors may be an "
         },
         {
-          "text": "hydrocortisone 100 mg IV at induction, then 200 mg over 24 hours",
+          "text": "adrenal crisis",
           "bold": true
         },
         {
-          "text": " by infusion for major surgery, stepping down as the patient recovers. Treat a suspected crisis with 100 mg IV at once."
+          "text": ". Prevent it: the Association of Anaesthetists (2020) advises hydrocortisone 100 mg IV at induction, then 200 mg over 24 hours by infusion for major surgery, stepping down as the patient recovers. Treat a suspected crisis with 100 mg IV at once, without waiting for a cortisol result."
         }
       ]
     },
@@ -829,18 +831,14 @@
       "id": "h-mir-eras",
       "level": 1,
       "text": "Blunting the response: ERAS",
-      "minutes": 7
+      "minutes": 9
     },
     {
       "type": "text",
       "id": "b-mir-eras",
       "content": [
         {
-          "text": "Enhanced Recovery After Surgery (ERAS)",
-          "bold": true
-        },
-        {
-          "text": " is a bundle of small steps, each of which removes one trigger. No single step does it: results improve as more of them are followed, and hospital stay is often 30 to 50% shorter. The numbers below come from the ERAS Society colorectal guideline; other operations have their own versions."
+          "text": "Enhanced Recovery After Surgery (ERAS) is a bundle of small steps, each of which removes one trigger from the list above. As a resident you write most of it: fasting order, fluid chart, drug chart and the plan to get up. Results improve as more of them are followed, and hospital stay is often 30 to 50% shorter. The numbers below come from the ERAS Society colorectal guideline; other operations have their own versions."
         }
       ]
     },
@@ -859,77 +857,40 @@
           "id": "r-clinic",
           "cells": [
             "Clinic",
-            [
-              {
-                "text": "Explain the plan; stop smoking at least "
-              },
-              {
-                "text": "4 weeks",
-                "bold": true
-              },
-              {
-                "text": " before; treat anaemia, usually with iron; screen nutrition; exercise training for the frail"
-              }
-            ],
-            "Reserve before the hit"
+            "Explain the plan; stop smoking at least 4 weeks before; treat anaemia, usually with iron; screen nutrition; exercise training for the frail",
+            "Builds reserve before the injury, and patients who know the plan get up sooner"
           ]
         },
         {
           "id": "r-fast",
           "cells": [
             "Night before and morning",
-            [
-              {
-                "text": "Food until "
-              },
-              {
-                "text": "6 hours",
-                "bold": true
-              },
-              {
-                "text": ", clear fluids until "
-              },
-              {
-                "text": "2 hours",
-                "bold": true
-              },
-              {
-                "text": " before anaesthesia; carbohydrate drink; no long-acting sedative"
-              }
-            ],
-            "Less thirst, less insulin resistance"
+            "Food until 6 hours and clear fluids until 2 hours before anaesthesia; carbohydrate drink; no long-acting sedative",
+            "Less thirst and less insulin resistance. The stomach empties clear fluid quickly, so 2 hours is safe"
           ]
         },
         {
           "id": "r-bowel",
           "cells": [
             "Bowel",
-            "No routine mechanical preparation for colonic surgery in the 2018 guideline; if it is used, add oral antibiotics",
-            "Less fluid loss"
+            "No routine mechanical preparation (laxative washout) for colonic surgery in the 2018 guideline; if it is used, add oral antibiotics",
+            "Less loss of fluid and salts"
           ]
         },
         {
           "id": "r-theatre",
           "cells": [
             "Theatre",
-            [
-              {
-                "text": "Minimal access surgery",
-                "bold": true
-              },
-              {
-                "text": ", antibiotic within 60 minutes of incision, warmth, short-acting drugs, nausea prevention, balanced fluid"
-              }
-            ],
-            "Smaller wound signal"
+            "Minimal access surgery, antibiotic within 60 minutes of incision, warmth, short-acting drugs, nausea prevention, balanced fluid",
+            "A smaller wound signal and an awake patient at the end"
           ]
         },
         {
           "id": "r-pain",
           "cells": [
             "Pain",
-            "Paracetamol and an NSAID if safe; thoracic epidural for open surgery; spinal or abdominal wall block for laparoscopy; opioids as rescue",
-            "Blocks nerve signals, protects the gut"
+            "Paracetamol and an NSAID (non-steroidal anti-inflammatory drug) if safe; thoracic epidural for open surgery; spinal or abdominal wall block for laparoscopy; opioids only as rescue",
+            "Blocks nerve signals. Opioids slow the gut, cause nausea and keep patients in bed"
           ]
         },
         {
@@ -937,26 +898,15 @@
           "cells": [
             "Tubes",
             "No routine nasogastric tube or drain; urinary catheter out on day 1 to 3",
-            "Tubes keep patients in bed"
+            "Tubes keep patients in bed, and each one is a way in for infection"
           ]
         },
         {
           "id": "r-after",
           "cells": [
             "Ward",
-            [
-              {
-                "text": "Drink and eat from the "
-              },
-              {
-                "text": "first day",
-                "bold": true
-              },
-              {
-                "text": ", out of bed on the day of surgery, stop IV fluid early, thromboprophylaxis"
-              }
-            ],
-            "Feeds gut and muscle"
+            "Drink and eat from the first day, out of bed on the day of surgery, stop IV fluid early, thromboprophylaxis",
+            "Feeds gut and muscle, and lowers the risk of chest infection and clots"
           ]
         }
       ]
@@ -966,14 +916,44 @@
       "id": "b-mir-cho",
       "content": [
         {
-          "text": "A usual carbohydrate load is a 12.5% maltodextrin drink: "
-        },
+          "text": "A usual carbohydrate load is a 12.5% maltodextrin drink: 800 mL the evening before and 400 mL two to three hours before anaesthesia. It moves the patient from the fasted to the fed state and lowers insulin resistance. The benefit in complications is small. Do not give it with delayed gastric emptying or in an emergency, because a full stomach can be aspirated; evidence in diabetes is thin."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mir-round-lead",
+      "content": [
         {
-          "text": "800 mL the evening before and 400 mL two to three hours before",
+          "text": "The daily round in five questions.",
           "bold": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mir-round",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-pain",
+          "text": "Pain: can the patient cough and sit up? If not, add a non-opioid or ask about the block."
         },
         {
-          "text": " anaesthesia. It moves the patient from fasted to fed and lowers insulin resistance. The benefit in complications is small. Do not give it with delayed gastric emptying or in an emergency; evidence in diabetes is thin."
+          "id": "i-gut",
+          "text": "Gut: any nausea or distension? If not, offer food and drink, and take the drip down once the patient is drinking."
+        },
+        {
+          "id": "i-tube",
+          "text": "Tubes: ask of every tube, line and drain, \"why is this still in?\""
+        },
+        {
+          "id": "i-legs",
+          "text": "Legs: sitting out and walking today, and who will help? Is thromboprophylaxis charted?"
+        },
+        {
+          "id": "i-num",
+          "text": "Numbers: pulse, temperature, glucose, weight against the day before surgery, and the CRP trend from day 3."
         }
       ]
     },
@@ -989,14 +969,14 @@
           "bold": true
         },
         {
-          "text": " started before the incision and kept going blunts the cortisol, catecholamine and glucose rise after open surgery, but does little to cytokines, which reach the brain in the blood. "
+          "text": " (local anaesthetic through a fine catheter beside the spinal nerves) started before the incision and kept going blunts the cortisol, catecholamine and glucose rise after open surgery. It does little to cytokines, which reach the brain in the blood. "
         },
         {
           "text": "Laparoscopy",
           "bold": true
         },
         {
-          "text": " does the opposite: IL-6 and CRP rise less because there is less tissue injury, while cortisol changes less clearly. A single dose of dexamethasone (4 to 8 mg) prevents nausea and lowers CRP; it raises glucose briefly, and a single 8 mg dose did not increase wound infection in the PADDI trial."
+          "text": " does the opposite: IL-6 and CRP rise less because there is less tissue injury, while cortisol changes less clearly. A single dose of dexamethasone (4 to 8 mg) prevents nausea and lowers CRP. It raises glucose briefly, and a single 8 mg dose did not increase wound infection in the PADDI trial."
         }
       ],
       "segments": [
@@ -1019,21 +999,21 @@
           "id": "r-wet",
           "cells": [
             "Too much",
-            "Bowel oedema, ileus, poor anastomotic healing, lung water. A weight gain above about 2.5 kg is a warning"
+            "Bowel oedema, ileus (a bowel that stops moving), poor healing of the bowel join, and fluid in the lungs. A weight gain above about 2.5 kg is a warning, so weigh the patient daily"
           ]
         },
         {
           "id": "r-dry",
           "cells": [
             "Too little",
-            "Kidney injury: in RELIEF a very restrictive plan after major abdominal surgery gave more of it, and no better disability-free survival"
+            "Kidney injury: in the RELIEF trial a very restrictive plan after major abdominal surgery gave more of it, and no better disability-free survival"
           ]
         },
         {
           "id": "r-right",
           "cells": [
             "Aim",
-            "About 1 to 2 L positive at the end of major surgery; boluses guided by stroke volume in high-risk patients; a vasopressor for epidural hypotension in a well-filled patient"
+            "About 1 to 2 L positive at the end of major surgery; boluses guided by stroke volume in high-risk patients; a vasopressor, not litres, for epidural hypotension in a well-filled patient, because the vessels are wide rather than empty"
           ]
         }
       ]
@@ -1048,18 +1028,24 @@
       "id": "b-mir-nutr",
       "content": [
         {
-          "text": "Feeding cannot stop catabolism, but starvation speeds it up.",
+          "text": "Feeding cannot stop catabolism, but starvation speeds it up. Aim for 25 to 30 kcal/kg and about 1.5 g/kg of protein a day (ESPEN, the European nutrition society). For a 60 kg patient that is 1,500 to 1,800 kcal and 90 g of protein. Use the mouth first, then a tube, and the vein only if the gut fails. In the first days of critical illness start below target and build up. If the patient has lost more than 10% of weight in 6 months, feed for 7 to 14 days before major elective surgery. Walking and resistance exercise make the protein count."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mir-refeed",
+      "title": "the starved patient who is fed too fast",
+      "content": [
+        {
+          "text": "After weeks of poor intake, a sudden load of carbohydrate drives insulin up and pushes phosphate, potassium and magnesium into cells. Levels crash within days, and arrhythmia, weakness or heart failure follow. This is "
+        },
+        {
+          "text": "refeeding syndrome",
           "bold": true
         },
         {
-          "text": " Aim for 25 to 30 kcal/kg and about 1.5 g/kg of protein a day (ESPEN), by mouth first, then by tube, and by vein only if the gut fails. In the first days of critical illness start below target and build up. If the patient has lost more than 10% of weight in 6 months, feed for 7 to 14 days before major elective surgery. "
-        },
-        {
-          "text": "Walking and resistance exercise",
-          "bold": true
-        },
-        {
-          "text": " make the protein count."
+          "text": ". Measure and correct these salts before and daily after feeding starts, give thiamine 200 to 300 mg a day, and raise calories slowly with the dietitian."
         }
       ]
     },
@@ -1122,25 +1108,31 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-mir-leak-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "269bdb3e1a7b08322013b5bd8e61f43896e20832ae367e285f9e8de7f7f6b86d",
+        "width": 787,
+        "height": 487
+      },
+      "alt": "Coronal and sagittal CT of the abdomen and pelvis. White contrast fills the rectum and spreads into a pocket in front of the sacrum, marked by orange arrows.",
+      "caption": "CT with contrast run in through the rectum, after a colorectal join. Follow the white contrast: it should stay inside the bowel, but it has escaped into a collection in front of the sacrum (arrows). This is what a CRP that will not fall may be hiding.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT with rectal contrast: colorectal anastomotic leak (Figure 1b)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9791311/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Gynecol Oncol Rep 2022;44:101113, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "india",
       "id": "b-mir-india",
       "content": [
         {
-          "text": "Two things make the Indian surgical patient start with less reserve. "
-        },
-        {
-          "text": "Anaemia",
-          "bold": true
-        },
-        {
-          "text": " affects 57% of women aged 15 to 49 and 25% of men in the National Family Health Survey, and "
-        },
-        {
-          "text": "diabetes",
-          "bold": true
-        },
-        {
-          "text": " about 11% of adults, many of them undiagnosed. So check haemoglobin and HbA1c or glucose at the first clinic visit, not the evening before. ERAS does not need costly equipment: shorter fasting, warmth, early removal of tubes, paracetamol, a local anaesthetic block and a walk on day 0 are cheap. The commonest failure is a morning list that keeps a patient dry from the previous dinner until the afternoon."
+          "text": "Two things make the Indian surgical patient start with less reserve. Anaemia affects 57% of women aged 15 to 49 and 25% of men in the National Family Health Survey, and diabetes about 11% of adults, many of them undiagnosed. So check haemoglobin and HbA1c (average glucose over about 3 months) or glucose at the first clinic visit, not the evening before, while there is time to treat. ERAS does not need costly equipment: shorter fasting, warmth, early removal of tubes, paracetamol, a local anaesthetic block and a walk on day 0 are cheap. The commonest failure is a morning list that keeps a patient dry from the previous dinner until the afternoon."
         }
       ],
       "sources": [

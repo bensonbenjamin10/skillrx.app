@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 24
+        "minutes": 32
       },
       {
         "segment": "practice",
-        "minutes": 18
+        "minutes": 26
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 28
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 22
       }
     ],
     "aliases": [
@@ -67,21 +67,39 @@
       "id": "h-pgn-safe",
       "level": 1,
       "text": "Fluids, fasting and pain relief by weight",
-      "minutes": 6
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-pgn-intro",
+      "content": "Children come to the surgical ward with a short list of problems: a groin lump, belly pain, blood in the nappy, a swallowed coin. You will meet them in your first weeks on call. After reading, you should be able to write fluids and pain relief by weight, say which lump can wait and which cannot, work through belly pain by age, and act in time when a child has swallowed a battery or choked on a nut."
     },
     {
       "type": "text",
       "id": "b-pgn-why",
       "content": [
         {
-          "text": "A child is dosed by the kilogram. "
+          "text": "A child is dosed by the kilogram, so the worst errors are errors of arithmetic. "
         },
         {
           "text": "Weigh the child, write the weight on the chart, and check every sum with a second person",
           "bold": true
         },
         {
-          "text": ": a slipped decimal point gives ten times the dose. Two more facts change the plan. Small children lose heat fast, so keep the room and the fluids warm. They also have small glucose stores, so check the glucose in any sick infant."
+          "text": ": a slipped decimal point gives ten times the dose. Small children also lose heat fast, so keep the room and the fluids warm. Their glucose stores are small, so check the glucose in any sick or fasting infant."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgn-shock",
+      "content": [
+        {
+          "text": "Find shock before the blood pressure falls.",
+          "bold": true
+        },
+        {
+          "text": " A child keeps the pressure up by a fast heart and tight vessels, then loses it suddenly. The early signs are a fast pulse, cool hands and feet, slow capillary refill (press a fingertip or the breastbone for 5 seconds; colour should be back within 2), a drowsy or irritable child and few wet nappies. A low blood pressure is late. Give the bolus before that."
         }
       ]
     },
@@ -109,53 +127,31 @@
                 "text": ", then look again. Less in heart or kidney disease. Call intensive care once 40 to 60 mL/kg is needed"
               }
             ],
-            "Glucose-free isotonic crystalloid: 0.9% saline or a balanced fluid. Blood early if bleeding"
+            "Isotonic crystalloid without glucose: 0.9% saline or a balanced fluid. A fast glucose bolus would push the blood sugar too high. Give blood early if bleeding"
           ]
         },
         {
           "id": "r-maint",
           "cells": [
-            "Maintenance (Holliday-Segar)",
-            [
-              {
-                "text": "100 mL/kg a day",
-                "bold": true
-              },
-              {
-                "text": " for the first 10 kg, "
-              },
-              {
-                "text": "50",
-                "bold": true
-              },
-              {
-                "text": " for the next 10 kg, "
-              },
-              {
-                "text": "20",
-                "bold": true
-              },
-              {
-                "text": " for every kg above 20. By the hour: 4, 2 and 1 mL/kg"
-              }
-            ],
-            "Isotonic fluid (sodium 131 to 154 mmol/L) with 5% glucose. Add potassium once urine flows"
+            "Maintenance (the Holliday-Segar formula)",
+            "100 mL/kg a day for the first 10 kg, 50 for the next 10 kg, 20 for every kg above 20. By the hour: 4, 2 and 1 mL/kg",
+            "Isotonic fluid (sodium 131 to 154 mmol/L) with 5% glucose. Add potassium only once urine flows"
           ]
         },
         {
           "id": "r-postop",
           "cells": [
-            "After surgery, or a sick chest or brain",
-            "50 to 80% of maintenance: stress hormones (ADH) hold water back",
-            "Isotonic. Measure sodium and glucose at least once a day"
+            "After surgery, or with a sick chest or brain",
+            "50 to 80% of maintenance. Stress raises antidiuretic hormone (ADH), which makes the kidney hold water back",
+            "Isotonic fluid again. Measure sodium and glucose at least once a day while the drip runs"
           ]
         },
         {
           "id": "r-loss",
           "cells": [
             "Continuing losses",
-            "Replace mL for mL",
-            "Stomach tube losses: 0.9% saline with potassium"
+            "Replace mL for mL, on top of maintenance",
+            "For losses from a stomach tube: 0.9% saline with potassium"
           ]
         },
         {
@@ -163,7 +159,79 @@
           "cells": [
             "Fasting before a planned operation",
             "Solids 6 hours, formula 4 to 6, breast milk 3 to 4, clear fluid 1 to 2",
-            "Shorter times: European society (ESAIC 2022). Longer: American society (ASA). Offer clear fluid until the limit: long fasts drop the glucose"
+            "The shorter times are European (ESAIC, the anaesthesia society, 2022), the longer American (ASA). Offer clear fluid until the limit: long fasts drop the glucose"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgn-sumlead",
+      "content": "Worked sums for a toddler of 12 kg:"
+    },
+    {
+      "type": "list",
+      "id": "b-pgn-sums",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-s1",
+          "text": [
+            {
+              "text": "Bolus if shocked:",
+              "bold": true
+            },
+            {
+              "text": " 10 mL/kg is 120 mL."
+            }
+          ]
+        },
+        {
+          "id": "i-s2",
+          "text": [
+            {
+              "text": "Full maintenance:",
+              "bold": true
+            },
+            {
+              "text": " 1,000 mL for the first 10 kg and 100 mL for the next 2 kg, so 1,100 mL a day. By the hour, 40 + 4 = 44 mL."
+            }
+          ]
+        },
+        {
+          "id": "i-s3",
+          "text": [
+            {
+              "text": "After an operation:",
+              "bold": true
+            },
+            {
+              "text": " 50 to 80% of that, about 550 to 880 mL a day."
+            }
+          ]
+        },
+        {
+          "id": "i-s5",
+          "text": [
+            {
+              "text": "IV morphine",
+              "bold": true
+            },
+            {
+              "text": " at 25 micrograms/kg is 300 micrograms, which is 0.3 mg. Write micrograms in full."
+            }
+          ]
+        },
+        {
+          "id": "i-s6",
+          "text": [
+            {
+              "text": "Plain lignocaine",
+              "bold": true
+            },
+            {
+              "text": " 3 mg/kg is 36 mg. A 1% solution holds 10 mg in each mL, so 3.6 mL is the most you may inject."
+            }
           ]
         }
       ]
@@ -174,14 +242,14 @@
       "title": "Where people go wrong: weak saline after an operation",
       "content": [
         {
-          "text": "Quarter-strength or half-strength saline used to be the standard drip. After surgery ADH is high, the child keeps the free water, and the sodium falls. Headache, vomiting and drowsiness follow, then a fit. "
+          "text": "Quarter-strength or half-strength saline used to be the standard drip. After surgery ADH is high, the child keeps the free water, and the blood sodium falls. The brain swells: headache, vomiting and drowsiness, then a fit. "
         },
         {
           "text": "Use isotonic fluid for maintenance.",
           "bold": true
         },
         {
-          "text": " If sodium has fallen and there are symptoms, stop the drip, call intensive care and give 2.7% saline 2 mL/kg (maximum 100 mL) over 10 to 15 minutes."
+          "text": " If the sodium has fallen and there are symptoms, stop the drip, call intensive care and give 2.7% saline 2 mL/kg (maximum 100 mL) over 10 to 15 minutes."
         }
       ]
     },
@@ -201,7 +269,7 @@
           "cells": [
             "Paracetamol",
             "15 mg/kg by mouth every 6 hours, or IV every 6 hours",
-            "Maximum 60 mg/kg a day and never above 4 g. Smaller IV doses under 10 kg: check the label"
+            "Maximum 60 mg/kg a day and never above 4 g, because an overdose destroys the liver. IV doses are smaller under 10 kg: check the label"
           ]
         },
         {
@@ -209,15 +277,15 @@
           "cells": [
             "Ibuprofen",
             "10 mg/kg by mouth every 6 to 8 hours",
-            "Maximum 400 mg a dose, 30 mg/kg a day. Not if dry, bleeding or in kidney injury"
+            "Maximum 400 mg a dose, 30 mg/kg a day. Avoid it if the child is dry, bleeding or has kidney injury: it cuts blood flow to the kidney and weakens platelets"
           ]
         },
         {
           "id": "r-mor",
           "cells": [
             "Morphine IV",
-            "Above 1 year: 25 to 50 micrograms/kg (0.025 to 0.05 mg/kg). From 1 to 12 months: 10 to 25 micrograms/kg. Repeat in small steps",
-            "Monitor breathing and oxygen. Naloxone at the bedside"
+            "Above 1 year: 25 to 50 micrograms/kg (0.025 to 0.05 mg/kg). From 1 to 12 months: 10 to 25 micrograms/kg, since a young liver clears it slowly. Repeat in small steps until the child is comfortable",
+            "Watch breathing, sedation and oxygen saturation. Keep naloxone, which reverses it, at the bedside"
           ]
         },
         {
@@ -225,7 +293,7 @@
           "cells": [
             "Fentanyl into the nose",
             "1.5 micrograms/kg, from 1 year",
-            "Maximum 100 micrograms. Quick relief before a cannula"
+            "Maximum 100 micrograms. Quick relief before a cannula is in"
           ]
         },
         {
@@ -233,7 +301,7 @@
           "cells": [
             "Local anaesthetic",
             "Lignocaine 3 mg/kg plain, 7 mg/kg with adrenaline. Bupivacaine 2 mg/kg",
-            "Work out the volume first. Use less in infants under 6 months"
+            "Work out the largest volume before you draw it up. Too much causes fits and stops the heart. Use less in infants under 6 months"
           ]
         },
         {
@@ -251,7 +319,7 @@
       "id": "b-pgn-pain",
       "content": [
         {
-          "text": "Analgesia does not hide an acute abdomen. Give it, then examine again. Paracetamol, ibuprofen and a local block together spare most opioid. "
+          "text": "Pain relief does not hide an acute abdomen. Give it, then examine again. Paracetamol, ibuprofen and a local block together spare most opioid. "
         },
         {
           "text": "No codeine under 12 years",
@@ -267,7 +335,35 @@
       "id": "h-pgn-groin",
       "level": 1,
       "text": "Lumps in the groin, navel and neck",
-      "minutes": 6
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-pgn-groinwhy",
+      "content": "Most lumps can wait, but a trapped inguinal hernia can cost bowel or a testis within hours. As the testis descends before birth it draws a tube of peritoneum into the scrotum, the processus vaginalis, which should then seal. If it stays wide open, bowel slides in: a hernia. If only a narrow channel is left, fluid trickles down: a hydrocele. The muscles are normal, so the operation only closes the tube."
+    },
+    {
+      "type": "list",
+      "id": "b-pgn-groinexam",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-look",
+          "text": "Undress the child and look at both sides, with the child standing if able. Let a baby cry or a child cough."
+        },
+        {
+          "id": "i-testis",
+          "text": "Find both testes first. A testis high in the groin is easily taken for a hernia."
+        },
+        {
+          "id": "i-above",
+          "text": "Put finger and thumb at the top of the lump. If you can close them above it, it comes from the scrotum; if it runs up into the groin, it is a hernia."
+        },
+        {
+          "id": "i-cord",
+          "text": "If no lump shows, roll the cord across the pubic bone. A cord thicker than on the other side supports the story. If you find nothing, trust a clear history and ask for a phone picture."
+        }
+      ]
     },
     {
       "type": "table",
@@ -277,14 +373,14 @@
       "columns": [
         "Lump",
         "How to know it",
-        "When to operate"
+        "When to operate, and why"
       ],
       "rows": [
         {
           "id": "r-ing",
           "cells": [
             "Inguinal hernia",
-            "Comes and goes with crying; you cannot get above it; the cord feels thick. Nearly always indirect. Commoner in boys, on the right and after preterm birth",
+            "Comes and goes with crying or straining. You cannot get above it, and the cord feels thick. Nearly always indirect, that is, through the deep ring along the open tube. Commoner in boys, on the right and after preterm birth",
             [
               {
                 "text": "Soon after diagnosis",
@@ -300,7 +396,7 @@
           "id": "r-hyd",
           "cells": [
             "Hydrocele",
-            "You can get above it; it glows with a torch, but so can trapped bowel in an infant; smaller in the morning",
+            "You can get above it. It glows when a torch is held against it, but so can trapped bowel in an infant. Often smaller in the morning",
             [
               {
                 "text": "Wait",
@@ -316,7 +412,7 @@
           "id": "r-umb",
           "cells": [
             "Umbilical hernia",
-            "Through the navel; common in preterm babies; rarely strangulates",
+            "A soft bulge through the navel itself; common in preterm babies. It rarely strangulates",
             [
               {
                 "text": "Wait",
@@ -332,8 +428,8 @@
           "id": "r-epi",
           "cells": [
             "Epigastric hernia",
-            "A pea-sized tender lump in the midline above the navel; it is fat",
-            "Does not close. Repair if it hurts; mark it awake. A gap just above the navel ring does not close either: repair at about 4 years"
+            "A pea-sized tender lump in the midline above the navel. It is fat, not bowel",
+            "It does not close. Repair it if it hurts, and mark the spot with the child awake. A gap just above the navel ring does not close either: repair at about 4 years"
           ]
         },
         {
@@ -341,7 +437,7 @@
           "cells": [
             "Undescended testis",
             "Empty side of the scrotum",
-            "Refer at 6 months, orchidopexy by 12 months and 18 at the latest"
+            "Refer at 6 months for orchidopexy (bringing the testis down and fixing it) by 12 months, 18 at the latest."
           ]
         }
       ]
@@ -351,13 +447,26 @@
       "id": "b-pgn-preterm",
       "content": [
         {
-          "text": "Timing in preterm babies is changing.",
+          "text": "In preterm babies the old rule was repair before leaving the neonatal unit. The HIP trial (Hernia in Preterm Infants, JAMA 2024) compared this with waiting until after discharge and beyond 55 weeks of postmenstrual age. "
+        },
+        {
+          "text": "A serious adverse event followed in 28% of the early group and 18% of the late group.",
           "bold": true
         },
         {
-          "text": " The old rule was repair before the baby leaves the neonatal unit, because the bowel can become trapped. In the HIP trial (JAMA 2024), 28% of babies repaired before discharge had a serious adverse event, against 18% when repair waited until after discharge and beyond 55 weeks of postmenstrual age. The price of waiting was small: the bowel was trapped in 4%, against 1%, and about 1 in 10 hernias needed no operation. Waiting suits a hernia that reduces easily and a family that can come back fast. Babies operated on early need monitoring overnight for apnoea."
+          "text": " The price of waiting was small: the bowel was trapped in 4%, against 1%, and about 1 in 10 hernias needed no operation. Waiting suits a hernia that reduces easily and a family that can come back fast. Babies operated on early need monitoring overnight for apnoea (pauses in breathing)."
         }
       ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgn-hernlead",
+      "content": "Open herniotomy step by step, and what to tell the parents:",
       "segments": [
         "resident",
         "practice",
@@ -371,34 +480,26 @@
       "items": [
         {
           "id": "i-cut",
-          "text": "Short skin-crease cut above the groin. Open Scarpa fascia and the external oblique; in an infant the two rings almost overlie each other, so the canal need not be opened."
+          "text": "Make a short skin-crease cut above the groin. Open Scarpa fascia and find the external ring. In an infant the two rings almost overlie each other, so the canal need not be opened."
         },
         {
           "id": "i-sac",
           "text": [
             {
-              "text": "Find the sac in front of and medial to the cord. "
+              "text": "Find the sac, a pearly white layer in front of and medial to the cord structures. "
             },
             {
-              "text": "Peel the vas and vessels off it; never grasp the vas.",
+              "text": "Peel the vas and vessels off it; never grasp the vas",
               "bold": true
+            },
+            {
+              "text": "."
             }
           ]
         },
         {
           "id": "i-tie",
-          "text": [
-            {
-              "text": "Check that the sac is empty, twist it and tie it at the deep ring. Herniotomy alone: "
-            },
-            {
-              "text": "no mesh",
-              "bold": true
-            },
-            {
-              "text": ", no muscle repair."
-            }
-          ]
+          "text": "Open the sac and check that it is empty. Twist it and tie it at the deep ring. This is a herniotomy: no mesh, no muscle repair."
         },
         {
           "id": "i-testis",
@@ -434,7 +535,7 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Fluids, antibiotics, tube, and theatre now. Do not push it back."
+              "outcome": "The bowel may already be dead. Give fluids and antibiotics, pass a nasogastric tube and go to theatre now. Do not push it back: dead bowel returned to the belly will perforate there."
             },
             {
               "label": "No",
@@ -444,11 +545,11 @@
         },
         {
           "id": "n-try",
-          "text": "Analgesia, warmth, legs raised. Gentle steady pressure along the canal. Does it reduce?",
+          "text": "Give analgesia (fentanyl or morphine), keep the child warm, raise the legs, and use gentle steady pressure along the canal as described below. Does it reduce?",
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Admit. Herniotomy 24 to 48 hours later, when the swelling has settled."
+              "outcome": "Admit. Herniotomy 24 to 48 hours later, when the swelling has settled and the tissues hold a stitch."
             },
             {
               "label": "No",
@@ -462,7 +563,7 @@
           "branches": [
             {
               "label": "Hernia",
-              "outcome": "Emergency operation. Check the bowel and the testis."
+              "outcome": "Emergency operation. Check the bowel, and the testis too: the lump squeezes its vessels."
             },
             {
               "label": "Testis missing or tender",
@@ -471,6 +572,45 @@
             {
               "label": "Separate tender lump below the ligament, with a sore on the leg",
               "outcome": "Lymph node abscess: ultrasound, antibiotics, drain pus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgn-taxlead",
+      "content": "To reduce a trapped hernia by hand (taxis), give pain relief and wait: many slip back once the child stops straining. If not:"
+    },
+    {
+      "type": "list",
+      "id": "b-pgn-taxis",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-funnel",
+          "text": "With the thumb and index finger of one hand make a funnel round the neck of the lump at the external ring."
+        },
+        {
+          "id": "i-press",
+          "text": "With the other hand squeeze the lump gently and steadily, first backwards to free it from the ring, then up and outwards along the canal towards the deep ring."
+        },
+        {
+          "id": "i-gone",
+          "text": "It has worked when the lump slides away, often with a gurgle, and the groin is flat and soft."
+        },
+        {
+          "id": "i-stop",
+          "text": [
+            {
+              "text": "Stop if it does not move with gentle pressure: force tears bowel. Call the surgeon. "
+            },
+            {
+              "text": "In a girl do not push on a firm, tender, oval lump",
+              "bold": true
+            },
+            {
+              "text": ": it may be an ovary, and it needs an operation."
             }
           ]
         }
@@ -490,57 +630,49 @@
         {
           "id": "r-node",
           "cells": [
-            "Reactive node",
-            "Small, mobile, after a sore throat or scalp lice",
-            "Watch for 4 to 6 weeks"
+            "Reactive lymph node",
+            "Small, soft and mobile, after a sore throat or scalp lice",
+            "Treat the cause; watch for 4 to 6 weeks"
           ]
         },
         {
           "id": "r-tb",
           "cells": [
             "Tuberculous node",
-            "Matted, painless for weeks, may soften without heat",
-            "Needle sample for Xpert and culture. Do not cut and drain"
+            "Several nodes matted together, painless for weeks; may soften without heat (a cold abscess)",
+            "Needle sample for a rapid molecular test (Xpert) and culture. Do not cut and drain: it leaves a sinus that goes on leaking"
           ]
         },
         {
           "id": "r-thy",
           "cells": [
             "Thyroglossal cyst",
-            "Midline, moves up with the tongue",
-            "Ultrasound for a normal thyroid, then Sistrunk operation"
+            "Midline, moves up when the tongue is put out",
+            "Ultrasound to confirm a normal thyroid, then the Sistrunk operation: cyst, track and the middle of the hyoid bone come out together"
           ]
         },
         {
           "id": "r-hyg",
           "cells": [
-            "Cystic hygroma",
-            "Side of the neck from birth, glows with a torch",
-            "Watch the airway. Sclerotherapy or surgery"
+            "Cystic hygroma (lymphatic malformation)",
+            "Soft lump at the side of the neck from birth that glows with a torch",
+            "Watch the airway. Sclerotherapy (injecting a drug that scars it shut) or surgery"
           ]
         },
         {
           "id": "r-scm",
           "cells": [
             "Sternomastoid lump",
-            "Hard lump in the muscle at 2 to 4 weeks; head tilts to that side",
-            "Stretching exercises. Surgery if still tight after about a year"
+            "Hard lump within the muscle at 2 to 4 weeks. The head tilts to that side and the chin turns away",
+            "Stretching exercises. Surgery if the muscle is still tight after about a year"
           ]
         },
         {
           "id": "r-bad",
           "cells": [
             "Suspicious node",
-            "Over 2 cm, hard, growing, or above the collarbone; fever, weight loss",
-            [
-              {
-                "text": "Blood count, chest film, then excise a whole node. "
-              },
-              {
-                "text": "No steroids first",
-                "bold": true
-              }
-            ]
+            "Over 2 cm, hard, growing, or above the collarbone; fever or weight loss",
+            "Blood count and chest film, then take out a whole node. No steroids first: they can hide a lymphoma or leukaemia"
           ]
         }
       ]
@@ -558,6 +690,11 @@
       "minutes": 7
     },
     {
+      "type": "text",
+      "id": "b-pgn-agewhy",
+      "content": "A small child cannot tell you what hurts, and the likely cause changes every few years. So start with the age."
+    },
+    {
       "type": "table",
       "id": "b-pgn-age",
       "caption": "Acute abdomen: think by age",
@@ -572,11 +709,14 @@
           "id": "r-neo",
           "cells": [
             "Newborn",
-            "Atresia, malrotation, Hirschsprung disease",
+            "Atresia (a gap in the bowel), malrotation, Hirschsprung disease (bowel without nerve cells)",
             [
               {
                 "text": "Green vomit is volvulus until proved otherwise",
                 "bold": true
+              },
+              {
+                "text": ": the twisted midgut can die within hours"
               }
             ]
           ]
@@ -585,7 +725,7 @@
           "id": "r-pyl",
           "cells": [
             "2 to 12 weeks",
-            "Pyloric stenosis: forceful milky vomit, then hungry again",
+            "Pyloric stenosis, a thick muscle at the outlet of the stomach: forceful milky vomit, then hungry again",
             "Trapped hernia, sepsis. Correct chloride, potassium and fluid before pyloromyotomy"
           ]
         },
@@ -601,8 +741,8 @@
           "id": "r-chi",
           "cells": [
             "4 to 11 years",
-            "Appendicitis, constipation, mesenteric adenitis",
-            "Diabetic ketoacidosis, IgA vasculitis (Henoch-Schonlein purpura), torsion"
+            "Appendicitis, constipation, mesenteric adenitis (swollen gut nodes after a viral illness)",
+            "Diabetic ketoacidosis, IgA vasculitis (Henoch-Schonlein purpura: a rash on the legs with belly pain), torsion of the testis"
           ]
         },
         {
@@ -610,7 +750,7 @@
           "cells": [
             "12 years and over",
             "Appendicitis, torsion of testis or ovary",
-            "Ectopic pregnancy, inflammatory bowel disease"
+            "Ectopic pregnancy (do a pregnancy test), inflammatory bowel disease"
           ]
         }
       ]
@@ -620,32 +760,31 @@
       "id": "b-pgn-exam",
       "content": [
         {
-          "text": "Watch before you touch. A child who hops, climbs on the couch and laughs has little peritonitis. Take the pain story from the child too. Examine from the parent's lap, begin far from the sore place, and "
-        },
-        {
-          "text": "always look at the groins, the scrotum and the chest",
+          "text": "Watch before you touch.",
           "bold": true
         },
         {
-          "text": ". Test urine for infection and glucose. Ultrasound is the first scan. Repeat the examination every few hours by the same person: this is the best test for appendicitis in the under-fives, most of whom have perforated by the time it is found. A pelvic appendix causes loose stools and pus cells in the urine, so it is mistaken for gastroenteritis or a urine infection. Pain that shifts from one examination to the next, with no guarding, is usually harmless and settles."
+          "text": " A child who hops, climbs on the couch and laughs has little peritonitis. Take the pain story from the child too. Examine a small child on the parent's lap, beginning far from the sore place, and watch the face. Always look at the groins, the scrotum and the chest. Test the urine for infection and glucose."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgn-appx",
+      "content": [
+        {
+          "text": "Appendicitis is missed in two children: the under-five, and the one with a pelvic appendix.",
+          "bold": true
+        },
+        {
+          "text": " Most under-fives have perforated by the time it is found. A pelvic appendix lies on the rectum and bladder, so it causes loose stools and pus cells in the urine and is mistaken for gastroenteritis or a urine infection. Ultrasound is the first scan. If unsure, admit, and have the same person examine again every few hours. Pain that shifts from one examination to the next, with no guarding, is usually harmless and settles. Treatment is in \"Acute appendicitis, appendix mass and appendiceal tumours\"."
         }
       ]
     },
     {
       "type": "pearl",
       "id": "b-pgn-intus",
-      "content": [
-        {
-          "text": "Screaming fits with pale quiet spells between them, at 5 to 9 months, mean "
-        },
-        {
-          "text": "intussusception",
-          "bold": true
-        },
-        {
-          "text": ". Redcurrant jelly stool is late, so do not wait for it. Ultrasound shows a target. Give fluids, then an air enema. The steps are in \"Bowel obstruction: strangulation, adhesions, volvulus, intussusception and Ogilvie's syndrome\"."
-        }
-      ]
+      "content": "Screaming fits with pale quiet spells between them, at 5 to 9 months, mean intussusception: one piece of bowel has slid inside the next. Redcurrant jelly stool is late, so do not wait for it. Ultrasound shows a target. Give fluids, then an air enema to push it back. The steps are in \"Bowel obstruction: strangulation, adhesions, volvulus, intussusception and Ogilvie's syndrome\"."
     },
     {
       "type": "question",
@@ -659,23 +798,23 @@
       "rowHeaders": true,
       "columns": [
         "Age",
-        "Well child",
-        "Ill child"
+        "If the child is well, think of",
+        "If the child is ill, think of"
       ],
       "rows": [
         {
           "id": "r-b1",
           "cells": [
             "Newborn",
-            "Swallowed maternal blood, anal fissure",
-            "Necrotising enterocolitis, volvulus; missed vitamin K"
+            "Blood swallowed from the mother at birth or from a cracked nipple; anal fissure (a split in the skin)",
+            "Necrotising enterocolitis (dying bowel, mostly in preterm babies), volvulus, or bleeding from a missed vitamin K dose"
           ]
         },
         {
           "id": "r-b2",
           "cells": [
             "Infant",
-            "Fissure, cow's milk protein allergy",
+            "Fissure, or cow's milk protein allergy: flecks of blood and mucus in a thriving baby",
             "Intussusception, infective colitis"
           ]
         },
@@ -684,7 +823,7 @@
           "cells": [
             "1 to 5 years",
             "Fissure with hard stool; juvenile polyp: painless, bright, on the stool",
-            "Meckel's diverticulum: painless, brick-red, large. Give blood; technetium scan"
+            "Meckel's diverticulum: painless, brick-red, large. Give blood first. A technetium scan then finds it, because the stomach lining inside it takes up the tracer"
           ]
         },
         {
@@ -692,7 +831,7 @@
           "cells": [
             "Over 5 years",
             "Fissure, juvenile polyp",
-            "Ulcerative colitis, Crohn's disease, dysentery, portal hypertension"
+            "Ulcerative colitis or Crohn's disease, dysentery, or varices from portal hypertension"
           ]
         }
       ]
@@ -702,23 +841,21 @@
       "id": "b-pgn-constip",
       "content": [
         {
-          "text": "Most constipation has no disease behind it: hard painful stools, holding on, and leaking that looks like diarrhoea. The "
+          "text": "Most constipation has no disease behind it. One hard stool hurts, the child holds on, and liquid stool leaks round the lump and looks like diarrhoea. "
         },
         {
-          "text": "red flags",
+          "text": "The red flags are no meconium (first stool) in the first 48 hours, trouble from the first weeks of life, a swollen belly with vomiting, poor growth, weak legs, and an anus that looks wrong or lies too far forward.",
           "bold": true
         },
         {
-          "text": " are no meconium in the first 48 hours, trouble from the first weeks of life, a swollen belly with vomiting, poor growth, weak legs, and an anus that looks wrong or lies too far forward. Those children need a surgeon, not another laxative. For the rest, NICE puts "
-        },
-        {
-          "text": "macrogol (polyethylene glycol)",
-          "bold": true
-        },
-        {
-          "text": " first: a rising daily dose until the bowel is clear, which often makes the leaking worse for some days, then a smaller daily dose for months. Add fluids, fibre, and sitting on the toilet after meals. Enemas come only after oral treatment has failed; manual evacuation is last. Rectal prolapse in a toddler usually settles when the straining is treated; a polyp can look the same."
+          "text": " These point to Hirschsprung disease, a spinal problem or an anorectal malformation. Those children need a surgeon, not another laxative."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-pgn-constiprx",
+      "content": "For the rest, NICE (the UK guideline body) puts macrogol (polyethylene glycol) first. Give a rising daily dose until the bowel is clear; leaking often gets worse for some days. Then give a smaller daily dose for months, while the stretched rectum recovers. Add fluids, fibre, and toilet sitting after meals. Enemas come only after oral treatment has failed; manual evacuation is last. Rectal prolapse in a toddler usually settles when the straining is treated; a polyp can look the same."
     },
     {
       "type": "question",
@@ -730,28 +867,18 @@
       "id": "h-pgn-fb",
       "level": 1,
       "text": "Swallowed and inhaled objects",
-      "minutes": 5
+      "minutes": 7
     },
     {
       "type": "text",
       "id": "b-pgn-bbwhy",
       "content": [
         {
-          "text": "A "
+          "text": "A button battery in the gullet is one of the few emergencies measured in minutes. Current flows through the wet lining and makes alkali at the negative pole. The burn starts within 15 minutes and can go through the wall within 2 hours. It may later open into the trachea or the aorta. The child may only drool, cough or refuse food, and the swallowing is often not seen. "
         },
         {
-          "text": "button battery",
+          "text": "So X-ray every child with a possible swallowed coin, from neck to pelvis, with a side view.",
           "bold": true
-        },
-        {
-          "text": " in the gullet is one of the few emergencies measured in minutes. Current flows through the wet lining and makes alkali at the negative pole. The burn starts within 15 minutes and can go through the wall within 2 hours. It may later open into the trachea or the aorta. The child may only drool, cough or refuse food, and the swallowing is often not seen. So "
-        },
-        {
-          "text": "X-ray every child with a possible swallowed coin",
-          "bold": true
-        },
-        {
-          "text": ", neck to pelvis, with a side view."
         }
       ]
     },
@@ -804,7 +931,7 @@
             },
             {
               "label": "Stomach, with pain, vomiting or blood",
-              "outcome": "Urgent endoscopy."
+              "outcome": "Urgent endoscopy: these signs mean a burn."
             },
             {
               "label": "Stomach, well child",
@@ -822,7 +949,7 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Remove urgently."
+              "outcome": "Remove urgently: the child cannot swallow saliva."
             },
             {
               "label": "No",
@@ -837,18 +964,14 @@
       "id": "b-pgn-bbafter",
       "content": [
         {
-          "text": "The danger outlasts the battery.",
-          "bold": true
-        },
-        {
-          "text": " Look at the burn at endoscopy and, if there is no hole, the American poison centre guideline washes it with 0.25% sterile acetic acid. Admit. If the burn faces the aorta, do a contrast CT or MRI. "
+          "text": "The danger outlasts the battery. Look at the burn at endoscopy and, if there is no hole, the American poison centre guideline washes it with 0.25% sterile acetic acid. Admit. If the burn faces the aorta, do a contrast CT or MRI. "
         },
         {
           "text": "Any blood from the mouth or in the stool in the next 4 weeks may be the warning bleed of an aortic fistula",
           "bold": true
         },
         {
-          "text": ". Stridor or a hoarse voice means a fistula or nerve palsy; a stricture comes later."
+          "text": ". Stridor or a hoarse voice means a fistula or nerve palsy; a stricture (narrowing by scar) comes later."
         }
       ]
     },
@@ -859,7 +982,7 @@
       "rowHeaders": true,
       "columns": [
         "Object",
-        "Risk",
+        "Why it matters",
         "Plan"
       ],
       "rows": [
@@ -867,7 +990,7 @@
           "id": "r-mag",
           "cells": [
             "Two or more magnets, or one with other metal",
-            "They grip each other through bowel walls and make holes",
+            "They grip each other through two bowel walls, cut off the blood and make holes",
             "Remove early even if the child is well; surgery if they stop moving or it hurts. One magnet alone: treat as a blunt object"
           ]
         },
@@ -875,7 +998,7 @@
           "id": "r-sharp",
           "cells": [
             "Open pin, bone, blade",
-            "Perforation",
+            "It can perforate the gullet, stomach or bowel",
             "Remove at once from the oesophagus, soon from the stomach"
           ]
         },
@@ -883,19 +1006,39 @@
           "id": "r-nose",
           "cells": [
             "Battery in the nose or ear",
-            "Septal hole, burnt ear canal",
-            "Take it out now. No drops, no washing"
+            "It burns a hole in the septum, or burns the ear canal and drum",
+            "Take it out now. No drops and no washing: fluid carries the current"
           ]
         },
         {
           "id": "r-pea",
           "cells": [
             "Seed or bead in the nose or ear",
-            "One-sided foul discharge",
-            "Remove under vision; do not syringe a seed, which swells"
+            "Foul discharge from one side only",
+            "Remove under direct vision with the child held still; do not syringe a seed, which swells with water"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-pgn-magimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "db8f3a89bac760e424c120fcd0fe1d328b3d0c098a279a2ec43fabafb4858745",
+        "width": 750,
+        "height": 1127
+      },
+      "alt": "Abdominal X-ray of a child. In the pelvis a yellow arrow points to a curved chain of about ten small round white beads touching one another.",
+      "caption": "Swallowed magnet beads. They touch in a chain, so loops of bowel may be pinched between them. This child had a perforation.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Abdominal radiograph showing a chain of swallowed magnet beads in a child (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12977819/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2026;18(3):e104994, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "question",
@@ -911,16 +1054,41 @@
           "bold": true
         },
         {
-          "text": " Peanuts and seeds are the classic cause, at 1 to 3 years. The story is sudden choking, then cough, a wheeze on one side and quieter breath sounds there. The film may show one lung over-filled and a shifted chest, but it is "
+          "text": " Peanuts and seeds are the classic cause, at 1 to 3 years. The story is sudden choking, then cough, a wheeze on one side and quieter breath sounds there. The object may act as a valve: air gets in past it but not out, so the lung over-fills. The nut itself does not show, and the film is normal in about a fifth to a third. "
         },
         {
-          "text": "normal in about a fifth to a third",
+          "text": "So the story alone justifies rigid bronchoscopy under general anaesthesia",
           "bold": true
         },
         {
-          "text": ". So the story alone justifies rigid bronchoscopy under general anaesthesia. Later signs are a pneumonia that keeps coming back in the same place."
+          "text": ". A missed object shows itself later as a pneumonia that keeps coming back in the same place."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-pgn-fbimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "6d32611fc79d8457d892bb1cda7b82ada7479f9937abd0ff672bb144cabfe749",
+        "width": 829,
+        "height": 402
+      },
+      "alt": "Two chest X-rays of children. In A the left lung is larger and blacker than the right, and the heart lies towards the right. In B both lungs are large and black.",
+      "caption": "A: a popcorn kernel in the left main bronchus over-fills the left lung and pushes the heart to the right. B: a bean at the carina, where the trachea divides, traps air in both. Neither object can be seen.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Chest radiographs of air trapping from an inhaled popcorn kernel and an inhaled bean (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13598887/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Respir Res Clin Pract 2026;52(2):e20250514, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-pgn-chokelead",
+      "content": "If a child is choking in front of you, ask whether the cough still works:"
     },
     {
       "type": "list",
@@ -933,34 +1101,15 @@
         },
         {
           "id": "i-inf",
-          "text": [
-            {
-              "text": "Cannot cough, under 1 year: 5 back blows with the head down, then 5 "
-            },
-            {
-              "text": "chest",
-              "bold": true
-            },
-            {
-              "text": " thrusts. Repeat."
-            }
-          ]
+          "text": "Cannot cough, under 1 year: 5 back blows between the shoulder blades with the head down, then 5 chest thrusts on the lower breastbone. Repeat. No abdominal thrusts: they can tear the liver."
         },
         {
           "id": "i-old",
-          "text": "Cannot cough, over 1 year: 5 back blows, then 5 abdominal thrusts. Repeat."
+          "text": "Cannot cough, over 1 year: 5 back blows, then 5 abdominal thrusts, in and up above the navel. Repeat."
         },
         {
           "id": "i-cpr",
-          "text": [
-            {
-              "text": "Unconscious: start CPR and look in the mouth before each set of breaths. "
-            },
-            {
-              "text": "No blind finger sweep.",
-              "bold": true
-            }
-          ]
+          "text": "Unconscious: start cardiopulmonary resuscitation (CPR) and look in the mouth before each set of breaths. Take out only what you can see. No blind finger sweep: it pushes the object down."
         }
       ]
     },
@@ -984,7 +1133,7 @@
       "points": [
         {
           "id": "p1",
-          "text": "Weigh the child. Bolus 10 mL/kg; maintenance 100, 50 and 20 mL/kg a day; isotonic fluid only."
+          "text": "Weigh the child. Bolus 10 mL/kg on the early signs of shock; maintenance 100, 50 and 20 mL/kg a day; isotonic fluid only."
         },
         {
           "id": "p2",
@@ -1008,7 +1157,7 @@
         },
         {
           "id": "p7",
-          "text": "A clear choking story means bronchoscopy, even with a normal film."
+          "text": "A clear choking story means bronchoscopy, even with a normal film. Two or more magnets come out early."
         }
       ]
     }

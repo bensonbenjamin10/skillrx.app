@@ -1,6 +1,6 @@
 # Media plan: chest, abdominal and pelvic injury
 
-- `h-tta-chest`: none. No clear open film of a traumatic tension pneumothorax without tubes or labels was found, and the diagnosis is clinical.
+- `h-tta-chest`: pictures `b-tta-triangle-image` (safe triangle), `b-tta-haemo-image` (haemothorax film) and `b-tta-diaph-image` (left diaphragm rupture). Tension pneumothorax is shown in the primary survey note.
 - `h-tta-solid`: picture `b-tta-spleen-image`, grade IV splenic injury with pseudoaneurysms.
 - `h-tta-hollow`: none. The clues are a list of findings; one CT would teach only one of them.
 - `h-tta-pelvis`: none. Steps and pressures are lists and a table.
@@ -46,4 +46,18 @@ This section gives the current state of every item marked "open at that review" 
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|
 | trauma-spleen-grade4-pseudoaneurysm-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC11305605.1/cureus-0016-00000064094-i01.jpg | AAST grade IV splenic injury with pseudoaneurysms on contrast CT (Figure 1) | CT: Cureus 2024;16(7):e64094, CC BY 4.0, via PMC | 964016ef1fa050bbf025cd3180dc49b65b1609da4b9983365876047e5318c272 |
+| trauma-chest-drain-safe-triangle | https://pmc-oa-opendata.s3.amazonaws.com/PMC12057478.1/pocusj-10-01-18071-g003.jpg | Safe triangle for chest drain insertion, drawing and photograph (Figure 3) | Diagram: POCUS J 2025;10(1):83-7, CC BY 4.0, via PMC | 082d56132e011a3712e562c7d2601e5932c97e205d6e04a7c99ec24689187c35 |
+| trauma-left-haemothorax-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC12633636.1/cureus-0017-00000095061-i01.jpg | Left haemothorax with multiple rib fractures on chest X-ray (Figure 1) | X-ray: Cureus 2025;17(10):e95061, CC BY 4.0, via PMC | 15aeb88919a93384d94f8b64a551cdf85656363e17137a551e74cd51ba390ae4 |
+| trauma-left-diaphragm-rupture-xray-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12323996.1/medi-104-e43681-g001.jpg | Left diaphragmatic rupture with stomach in the chest, X-ray and CT (Figure 1) | X-ray and CT: Medicine (Baltimore) 2025;104(31):e43681, CC BY 4.0, via PMC | ccdd6692be8c3ebdfebad21e1589fc410f8c2f50de27da38facede20272d9180 |
 - Orthopaedics cross-check 26 Dec 2026: binder off ideally within 24 hours and film after it (BOAST pelvic, 2018); one gentle catheter attempt (BOAST urological trauma, 2016).
+
+### Deepened 26 Dec 2026
+
+- Deepened 26 Dec 2026: introduction, chest drain taught step by step with how to know it works, reasons for each rule, ward care of a watched spleen, stab wound pathway and retroperitoneal zones set out as lists, and three pictures added. No dose, limit, answer key or id changed. `b-tta-liverline` is now shown to pg and mbbs only, as resident and practice readers have the full liver list.
+- New facts: none that change care. General teaching added without opening a new source: swinging and bubbling of a drain, not clamping a bubbling drain (the book check of ch 29 confirmed no clamping), supine film of a haemothorax, why packs come out at 24 to 72 hours, why the left diaphragm tear is seen more often.
+- Pictures looked at and not used: aortic pseudoaneurysm (PMC13120022), pancreatic laceration (PMC13816481, tear faint), liver laceration (PMC12615984, small); all CC BY, usable if a fifth picture is wanted.
+
+## Drawings wanted
+
+- After `b-tta-liver`: packs above and below the liver restoring its shape, and the Pringle clamp across the free edge of the lesser omentum, with portal vein, hepatic artery and bile duct labelled.
+- After `b-tta-pelvissteps`: preperitoneal packing, low midline cut, three swabs each side of the bladder outside the peritoneum.

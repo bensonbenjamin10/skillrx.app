@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 23
+        "minutes": 31
       },
       {
         "segment": "practice",
-        "minutes": 18
+        "minutes": 31
       },
       {
         "segment": "pg",
-        "minutes": 21
+        "minutes": 27
       },
       {
         "segment": "mbbs",
-        "minutes": 15
+        "minutes": 25
       }
     ],
     "aliases": [
@@ -69,35 +69,61 @@
       "id": "h-hip-fracture",
       "level": 1,
       "text": "Hip fracture: which break, which operation",
-      "minutes": 7
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-hip-intro",
+      "content": [
+        {
+          "text": "The old person with a short, turned-out leg is one of the commonest patients on a surgical take, and for that patient the first two days decide who walks again. The young adult with a dislocated hip has hours. After reading this note you should be able to read the film, choose and explain the operation, run the ward care, reduce a dislocation, and recognise a dying femoral head or a failing hip replacement."
+        }
+      ]
     },
     {
       "type": "text",
       "id": "b-hip-present",
       "content": [
         {
-          "text": "An older patient falls, cannot stand, and has groin pain. The leg lies "
+          "text": "The ordinary case.",
+          "bold": true
+        },
+        {
+          "text": " An older patient falls, cannot stand, and has groin pain. The leg lies "
         },
         {
           "text": "shortened and externally rotated",
           "bold": true
         },
         {
-          "text": ". An undisplaced fracture may show neither sign, and some of these patients still walk. Ask for an AP pelvis and a lateral hip film. If the film is normal but the hip still hurts on rotation, get an "
+          "text": ", because the muscles pull the broken shaft up and gravity rolls the foot out. An undisplaced fracture may show neither sign, and some of these patients still walk. Ask for an anteroposterior (AP) pelvis, with the hips turned in about 15 degrees so that the neck lies flat, and a lateral hip film. Follow Shenton's line, the smooth curve from the lower edge of the neck to the pubic bone: a step means a fracture or a dislocation. "
         },
         {
-          "text": "MRI",
+          "text": "If the film is normal but the hip still hurts on rotation, get an MRI",
           "bold": true
         },
         {
-          "text": ", or a CT if MRI cannot be done within 24 hours. The head of the femur gets most of its blood from the "
+          "text": ", or a CT if MRI cannot be done within 24 hours."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hip-blood",
+      "content": [
+        {
+          "text": "The blood supply decides the operation.",
+          "bold": true
+        },
+        {
+          "text": " The head of the femur gets most of its blood from the "
         },
         {
           "text": "medial circumflex femoral artery",
           "bold": true
         },
         {
-          "text": ", whose retinacular branches run up the back of the neck inside the capsule. A displaced neck fracture tears them, so the head may die or the bone may not join. A fracture outside the capsule leaves them alone, bleeds more, and usually heals."
+          "text": ", whose retinacular branches run up the back of the neck inside the capsule. A displaced neck fracture tears them, so the head may die or the bone may not join. A fracture outside the capsule (trochanteric) leaves them alone, bleeds more, and usually heals. So first ask: inside or outside the capsule? Then: displaced or not?"
         }
       ]
     },
@@ -115,31 +141,59 @@
         {
           "id": "r-g1",
           "cells": [
-            "I",
-            "Incomplete, or impacted in valgus",
-            "Undisplaced: blood supply usually intact"
+            [
+              {
+                "text": "I"
+              }
+            ],
+            [
+              {
+                "text": "Incomplete, or impacted in valgus (the head tilted outwards and jammed on the neck)"
+              }
+            ],
+            [
+              {
+                "text": "Undisplaced: blood supply usually intact"
+              }
+            ]
           ]
         },
         {
           "id": "r-g2",
           "cells": [
-            "II",
-            "Complete, not displaced",
-            "Undisplaced, but can slip"
+            [
+              {
+                "text": "II"
+              }
+            ],
+            [
+              {
+                "text": "Complete, not displaced"
+              }
+            ],
+            [
+              {
+                "text": "Undisplaced, but can slip"
+              }
+            ]
           ]
         },
         {
           "id": "r-g3",
           "cells": [
-            "III",
-            "Complete, partly displaced: the head tilts and its trabeculae no longer line up",
             [
               {
-                "text": "Displaced",
-                "bold": true
-              },
+                "text": "III"
+              }
+            ],
+            [
               {
-                "text": ": high risk of osteonecrosis and nonunion"
+                "text": "Complete, partly displaced: the head tilts and its trabeculae (the lines of bone inside it) no longer line up with the socket"
+              }
+            ],
+            [
+              {
+                "text": "Displaced: high risk of osteonecrosis (bone death) and nonunion"
               }
             ]
           ]
@@ -147,20 +201,44 @@
         {
           "id": "r-g4",
           "cells": [
-            "IV",
-            "Fully displaced: the head sits free, so its trabeculae line up with the acetabulum again",
             [
               {
-                "text": "Displaced",
-                "bold": true
-              },
+                "text": "IV"
+              }
+            ],
+            [
               {
-                "text": ": highest risk"
+                "text": "Fully displaced: the head sits free, so its trabeculae line up with the acetabulum again"
+              }
+            ],
+            [
+              {
+                "text": "Displaced: highest risk"
               }
             ]
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-hip-neck-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "e9353749740cb41f14789004aa3404287ca93420a48dcd0cb1db15a9cd876a39",
+        "width": 1004,
+        "height": 722
+      },
+      "alt": "Front-view X-ray of a pelvis with the right side marked R. The right hip is normal. On the left an arrow points to a break just below the femoral head; the shaft has moved up and the greater trochanter sits high.",
+      "caption": "Displaced fracture of the left femoral neck (arrow), Garden IV. Compare the sides: the left shaft has ridden up and Shenton's line is broken. This woman of 78 had no fall: the head was already dead from osteonecrosis. A break without a fall should make you look for diseased bone.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Pelvic radiograph: displaced left subcapital femoral neck fracture, Garden IV (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13720695/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: Orthop Surg 2026;10.1111/os.70445, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "pearl",
@@ -174,14 +252,7 @@
           "bold": true
         },
         {
-          "text": ". Observers agree well on that split and poorly on the four types. In a young adult, look at the "
-        },
-        {
-          "text": "Pauwels angle",
-          "bold": true
-        },
-        {
-          "text": " as well: a steep, near-vertical line (over 50 degrees) shears and tends to fail."
+          "text": ". Observers agree well on that split and poorly on the four types. In a young adult, look at the Pauwels angle as well, which is the slope of the break against the horizontal: a steep, near-vertical line (over 50 degrees) shears with every step and tends to fail."
         }
       ]
     },
@@ -199,80 +270,121 @@
         {
           "id": "r-op-undisp",
           "cells": [
-            "Undisplaced intracapsular",
-            "Fix in place: cannulated screws or a sliding hip screw",
-            "Keeps the head; replacement is an option in the very frail"
+            [
+              {
+                "text": "Undisplaced intracapsular"
+              }
+            ],
+            [
+              {
+                "text": "Fix in place: cannulated screws (hollow screws over guide wires) or a sliding hip screw (a head screw that slides in a side plate)"
+              }
+            ],
+            [
+              {
+                "text": "Keeps the living head; replacement is an option in the very frail"
+              }
+            ]
           ]
         },
         {
           "id": "r-op-young",
           "cells": [
-            "Displaced, young adult",
             [
               {
-                "text": "Urgent",
-                "bold": true
-              },
-              {
-                "text": " anatomical reduction and fixation"
+                "text": "Displaced, young adult"
               }
             ],
-            "A replacement would wear out in their lifetime"
+            [
+              {
+                "text": "Urgent anatomical reduction and fixation"
+              }
+            ],
+            [
+              {
+                "text": "A replacement would wear out in their lifetime, so give the head its chance"
+              }
+            ]
           ]
         },
         {
           "id": "r-op-hemi",
           "cells": [
-            "Displaced, older and frail",
             [
               {
-                "text": "Cemented hemiarthroplasty",
-                "bold": true
+                "text": "Displaced, older and frail"
               }
             ],
-            "One operation, full weight at once. NICE leans towards an anterolateral approach over a posterior one"
+            [
+              {
+                "text": "Cemented hemiarthroplasty (a new head and stem, own socket kept)"
+              }
+            ],
+            [
+              {
+                "text": "One operation, full weight at once. NICE leans towards an anterolateral approach over a posterior one"
+              }
+            ]
           ]
         },
         {
           "id": "r-op-thr",
           "cells": [
-            "Displaced, older but walks outdoors with no more than a stick, and medically fit",
             [
               {
-                "text": "NICE: consider "
-              },
-              {
-                "text": "total hip replacement",
-                "bold": true
+                "text": "Displaced, older but walks outdoors with no more than a stick, and medically fit"
               }
             ],
-            "Slightly better function; more dislocation"
+            [
+              {
+                "text": "NICE: consider total hip replacement (head and socket)"
+              }
+            ],
+            [
+              {
+                "text": "Slightly better function; more dislocation"
+              }
+            ]
           ]
         },
         {
           "id": "r-op-stable",
           "cells": [
-            "Trochanteric (NICE: all except reverse oblique)",
             [
               {
-                "text": "Sliding hip screw",
-                "bold": true
+                "text": "Trochanteric (NICE: all except reverse oblique)"
               }
             ],
-            "Lets the fracture compress; cheap and reliable. For unstable patterns AAOS prefers a nail"
+            [
+              {
+                "text": "Sliding hip screw"
+              }
+            ],
+            [
+              {
+                "text": "Lets the fracture compress as the patient walks; cheap and reliable. For unstable patterns the American academy (AAOS) prefers a nail"
+              }
+            ]
           ]
         },
         {
           "id": "r-op-unstable",
           "cells": [
-            "Reverse oblique, subtrochanteric, or lost lateral wall",
             [
               {
-                "text": "Cephalomedullary nail",
-                "bold": true
+                "text": "Reverse oblique, subtrochanteric, or lost lateral wall"
               }
             ],
-            "A sliding screw lets the shaft drift medially"
+            [
+              {
+                "text": "Cephalomedullary nail (a rod inside the femur with a screw into the head)"
+              }
+            ],
+            [
+              {
+                "text": "Nothing stops the shaft on the outer side, so a sliding screw lets it drift medially"
+              }
+            ]
           ]
         }
       ]
@@ -284,45 +396,63 @@
       "items": [
         {
           "id": "i-tip-reduce",
-          "text": "Trochanteric fracture: reduce on the traction table first, with traction and slight internal rotation. No implant rescues a poor reduction."
+          "text": [
+            {
+              "text": "Reduce first.",
+              "bold": true
+            },
+            {
+              "text": " Trochanteric fracture: use the traction table, with traction and slight internal rotation, and check both views before you scrub. No implant rescues a poor reduction."
+            }
+          ]
         },
         {
           "id": "i-tip-tad",
           "text": [
             {
-              "text": "Put the lag screw centrally and deep in the head on both views. A "
-            },
-            {
-              "text": "tip-apex distance under 25 mm",
+              "text": "Place the lag screw",
               "bold": true
             },
             {
-              "text": " protects against cut-out."
+              "text": " centrally and deep in the head on both views. The tip-apex distance adds the gap from the screw tip to the top of the head on the AP and the lateral film. Under 25 mm protects against cut-out, when the screw tears up through soft bone."
             }
           ]
         },
         {
           "id": "i-tip-hemi",
-          "text": "Hemiarthroplasty: size the head from the one you remove, restore leg length and offset, repair the capsule."
+          "text": [
+            {
+              "text": "Hemiarthroplasty:",
+              "bold": true
+            },
+            {
+              "text": " size the head from the one you remove, as a small one wears the socket and a large one binds. Restore leg length and offset (how far the shaft stands out from the pelvis), and repair the capsule."
+            }
+          ]
         },
         {
           "id": "i-tip-cement",
           "text": [
             {
-              "text": "Cement: warn the anaesthetist, wash and dry the canal, and watch for a sudden fall in pressure or saturation ("
-            },
-            {
-              "text": "bone cement implantation syndrome",
+              "text": "Cement:",
               "bold": true
             },
             {
-              "text": ")."
+              "text": " warn the anaesthetist, wash and dry the canal, and watch for a sudden fall in pressure or saturation. This is bone cement implantation syndrome: marrow fat and debris are forced into the lungs."
             }
           ]
         },
         {
           "id": "i-tip-risk",
-          "text": "At risk: sciatic nerve (posterior approach), superior gluteal nerve (splitting gluteus medius more than about 5 cm above the trochanter)."
+          "text": [
+            {
+              "text": "At risk:",
+              "bold": true
+            },
+            {
+              "text": " sciatic nerve (posterior approach), superior gluteal nerve (splitting gluteus medius more than about 5 cm above the trochanter)."
+            }
+          ]
         }
       ],
       "segments": [
@@ -331,40 +461,50 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-hip-tad-image",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "kind": "scan",
+      "asset": {
+        "sha256": "c5de99a560f709e49e07dca0a391f1b420a5e6a8db0f6dca3999983f08d044e0",
+        "width": 750,
+        "height": 675
+      },
+      "alt": "Two X-rays of a hip with a metal rod inside the femur and a thick blade running up into the femoral head. Red marks measure the gap from the blade tip to the edge of the head: 7.565 mm on view 1A and 6.094 mm on view 1B.",
+      "caption": "A nail with a blade into the head, and the tip-apex distance on the AP (1A) and lateral (1B). Add the two gaps: about 14 mm, safely under 25 mm. Real films are magnified, so correct against the known width of the nail (blue line).",
+      "source": {
+        "origin": "open-licence",
+        "title": "Tip-apex distance measured on anteroposterior and lateral hip radiographs (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12904305/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: Cureus 2026;18(1):e101530, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-hip-reverse",
+      "questionId": "q-hip-reverse"
+    },
+    {
       "type": "text",
       "id": "b-hip-trials",
       "content": [
         {
-          "text": "Four trials support this table. "
-        },
-        {
-          "text": "FAITH",
+          "text": "Four trials support this table.",
           "bold": true
         },
         {
-          "text": " (2017) found similar reoperation rates with a sliding hip screw and with cancellous screws. "
-        },
-        {
-          "text": "HEALTH",
-          "bold": true
-        },
-        {
-          "text": " (2019) found total hip replacement only slightly better than hemiarthroplasty for function at 2 years, with similar rates of further surgery and more dislocation. "
-        },
-        {
-          "text": "WHiTE 5",
-          "bold": true
-        },
-        {
-          "text": " (2022) found slightly better quality of life at 4 months, and fewer periprosthetic fractures (0.5% against 2.1%), with a cemented than an uncemented hemiarthroplasty. "
-        },
-        {
-          "text": "HIP ATTACK",
-          "bold": true
-        },
-        {
-          "text": " (2020) aimed for surgery within 6 hours; it did not cut deaths or major complications, though delirium was less common."
+          "text": " FAITH (2017) found similar reoperation rates with a sliding hip screw and with cancellous screws. HEALTH (2019) found total hip replacement only slightly better than hemiarthroplasty for function at 2 years, with similar rates of further surgery and more dislocation. WHiTE 5 (2022) found slightly better quality of life at 4 months, and fewer periprosthetic fractures (breaks around the stem, 0.5% against 2.1%), with a cemented than an uncemented hemiarthroplasty. HIP ATTACK (2020) aimed for surgery within 6 hours; it did not cut deaths or major complications, though delirium was less common."
         }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
       ]
     },
     {
@@ -377,21 +517,27 @@
       "id": "h-hip-ortho",
       "level": 1,
       "text": "Orthogeriatric care and secondary prevention",
-      "minutes": 4
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-hip-ortho-open",
+      "content": [
+        {
+          "text": "Few of these patients die of the fracture. They die of what lying in bed does to a frail body, so good ward care saves as much as good surgery. Much of it falls to the resident."
+        }
+      ]
     },
     {
       "type": "text",
       "id": "b-hip-timing",
       "content": [
         {
-          "text": "Operate "
-        },
-        {
-          "text": "on the day of admission or the next day",
+          "text": "Operate on the day of admission or the next day",
           "bold": true
         },
         {
-          "text": " (NICE), on a planned list with senior staff. Waiting in bed brings pain, pressure sores, pneumonia and clots. Correct what can be corrected quickly: anaemia, dehydration, low potassium, high glucose, fast atrial fibrillation, a chest infection. Do not wait for an echo or a perfect blood result that will not change the plan. Clopidogrel is not a reason to delay. Reverse warfarin with vitamin K; for a direct oral anticoagulant, time surgery by the last dose and kidney function."
+          "text": " (NICE), on a planned list with senior staff. Waiting in bed brings pain, pressure sores, pneumonia and clots. Correct what can be corrected quickly: anaemia, dehydration, low potassium, high glucose, fast atrial fibrillation, a chest infection. Do not wait for an echo or a perfect blood result that will not change the plan. Clopidogrel is not a reason to delay, because the extra bleeding does less harm than a week in bed. Reverse warfarin with vitamin K; for a direct oral anticoagulant (such as apixaban), time surgery by the last dose and kidney function."
         }
       ]
     },
@@ -408,17 +554,14 @@
         {
           "id": "r-bu-door",
           "cells": [
-            "At the door",
             [
               {
-                "text": "Paracetamol and a "
-              },
+                "text": "At the door"
+              }
+            ],
+            [
               {
-                "text": "fascia iliaca or femoral nerve block",
-                "bold": true
-              },
-              {
-                "text": "; avoid NSAIDs. ECG, bloods, fluids, pressure mattress. Test cognition and ask why the patient fell"
+                "text": "Paracetamol and a fascia iliaca or femoral nerve block; avoid non-steroidal drugs, which harm old kidneys. ECG, bloods, fluids, pressure mattress. Test cognition and ask why the patient fell: a faint or a stroke needs its own work-up"
               }
             ]
           ]
@@ -426,24 +569,29 @@
         {
           "id": "r-bu-theatre",
           "cells": [
-            "In theatre",
-            "Antibiotic before the incision, tranexamic acid unless contraindicated, spinal or general anaesthetic (outcomes are similar)"
+            [
+              {
+                "text": "In theatre"
+              }
+            ],
+            [
+              {
+                "text": "Antibiotic before the incision, tranexamic acid (cuts bleeding) unless contraindicated, spinal or general anaesthetic (outcomes are similar)"
+              }
+            ]
           ]
         },
         {
           "id": "r-bu-day1",
           "cells": [
-            "Day 1",
             [
               {
-                "text": "Sit out and stand, "
-              },
+                "text": "Day 1"
+              }
+            ],
+            [
               {
-                "text": "full weight as tolerated",
-                "bold": true
-              },
-              {
-                "text": ". Any fixation should be strong enough for this"
+                "text": "Sit out and stand, full weight as tolerated. Any fixation should be strong enough for this, because a frail patient cannot obey half-weight orders"
               }
             ]
           ]
@@ -451,17 +599,14 @@
         {
           "id": "r-bu-ward",
           "cells": [
-            "On the ward",
             [
               {
-                "text": "Joint review by a geriatrician. Look for "
-              },
+                "text": "On the ward"
+              }
+            ],
+            [
               {
-                "text": "delirium",
-                "bold": true
-              },
-              {
-                "text": ", retention, constipation, poor intake and pressure sores"
+                "text": "Joint review by a geriatrician. Look every day for delirium, retention of urine, constipation, poor intake and pressure sores"
               }
             ]
           ]
@@ -469,9 +614,41 @@
         {
           "id": "r-bu-vte",
           "cells": [
-            "To about 4 to 5 weeks",
-            "Prophylaxis against clots, usually enoxaparin 40 mg SC once daily, less if the kidneys are poor"
+            [
+              {
+                "text": "To about 4 to 5 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Prophylaxis against clots, usually enoxaparin 40 mg SC once daily, less if the kidneys are poor"
+              }
+            ]
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hip-fib",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "content": [
+        {
+          "text": "Fascia iliaca block by landmarks.",
+          "bold": true
+        },
+        {
+          "text": " It numbs the nerves to the front of the hip, spares opioids, and keeps the needle away from the femoral artery. Draw a line from the anterior superior iliac spine to the pubic tubercle and mark the join of its outer and middle thirds. Feel the artery well medial to you. Clean the skin and enter 1 cm below the mark with a blunt needle, straight in. You feel "
+        },
+        {
+          "text": "two pops",
+          "bold": true
+        },
+        {
+          "text": ", the fascia lata and then the fascia iliaca. Draw back, then inject a large volume of dilute local anaesthetic in small amounts, within the maximum dose for the weight. It should flow easily: stop for resistance, blood or shooting pain. Use ultrasound if you have it. The thigh may be weak for some hours, so no standing alone."
         }
       ]
     },
@@ -480,21 +657,11 @@
       "id": "b-hip-secondary",
       "content": [
         {
-          "text": "A hip broken by a simple fall "
-        },
-        {
-          "text": "is osteoporosis, whatever the T-score",
+          "text": "A hip broken by a simple fall is osteoporosis, whatever the T-score",
           "bold": true
         },
         {
-          "text": ". Start treatment before discharge and do not wait for a DXA. Give vitamin D and calcium first. A common plan is "
-        },
-        {
-          "text": "zoledronic acid 5 mg IV once a year",
-          "bold": true
-        },
-        {
-          "text": ", starting at least 2 weeks after the fracture, if creatinine clearance is 35 mL/min or more; it also lowered deaths after hip fracture. Weekly alendronate 70 mg is the oral choice. Then prevent the next fall: sedatives, eyesight, footwear, home hazards, balance training."
+          "text": " (the bone density result). One fracture predicts the next, so start treatment before discharge and do not wait for a bone density scan (DXA). Give vitamin D and calcium first, because a strong bone drug can drop the blood calcium. A common plan is zoledronic acid 5 mg IV once a year, starting at least 2 weeks after the fracture, if creatinine clearance is 35 mL/min or more; it also lowered deaths after hip fracture. Weekly alendronate 70 mg is the oral choice. Then prevent the next fall: sedatives, eyesight, footwear, home hazards, balance training."
         }
       ]
     },
@@ -527,7 +694,16 @@
       "id": "h-hip-avn",
       "level": 1,
       "text": "Dislocation and osteonecrosis",
-      "minutes": 6
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hip-avn-open",
+      "content": [
+        {
+          "text": "These two belong together: a dislocation stretches the vessels of the head, and a head that has lost its blood dies over the next months. In both, early action is what saves the joint."
+        }
+      ]
     },
     {
       "type": "table",
@@ -545,29 +721,17 @@
           "cells": [
             [
               {
-                "text": "Posterior",
-                "bold": true
-              },
-              {
-                "text": " (about 9 in 10): knee hits the dashboard"
+                "text": "Posterior (about 9 in 10): knee hits the dashboard"
               }
             ],
             [
               {
-                "text": "Short, flexed, "
-              },
-              {
-                "text": "adducted, internally rotated",
-                "bold": true
+                "text": "Short, flexed, adducted, internally rotated"
               }
             ],
             [
               {
-                "text": "Sciatic nerve",
-                "bold": true
-              },
-              {
-                "text": ", mainly its peroneal part: test ankle dorsiflexion"
+                "text": "Sciatic nerve, mainly its peroneal part: test ankle dorsiflexion"
               }
             ]
           ]
@@ -575,45 +739,134 @@
         {
           "id": "r-di-ant",
           "cells": [
-            "Anterior: hip forced into abduction",
             [
               {
-                "text": "Abducted, externally rotated",
-                "bold": true
+                "text": "Anterior: hip forced into abduction"
               }
             ],
-            "Femoral nerve, artery and vein"
+            [
+              {
+                "text": "Abducted, externally rotated"
+              }
+            ],
+            [
+              {
+                "text": "Femoral nerve, artery and vein: feel the pulse, test knee extension"
+              }
+            ]
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-hip-disloc-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "9e44f8cc2e43bfc7a010f7fe8ffd80dd92d38218b4f7ba85eafd3197ce6d3492",
+        "width": 750,
+        "height": 1326
+      },
+      "alt": "Front-view radiograph of a right hip. The round head of the femur is out of its socket: it lies above and to the outer side of the empty acetabulum. The femoral neck looks whole.",
+      "caption": "Right posterior dislocation before reduction. The socket is empty and Shenton's line is broken. Now look at the neck: no fracture is seen, so a closed reduction is allowed. CT afterwards showed a femoral head fracture, which is why every reduced hip gets a scan.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Posterior dislocation of the right hip before reduction (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13358807/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiograph: Cureus 2026;18(6):e110765, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
     },
     {
       "type": "text",
       "id": "b-hip-reduce",
       "content": [
         {
-          "text": "This is an emergency, because the head loses its blood supply while it is out. Reduce it "
-        },
-        {
-          "text": "within 6 hours",
+          "text": "This is an emergency",
           "bold": true
         },
         {
-          "text": ", under full muscle relaxation. Before you pull, check the sciatic nerve and look at the film for a "
+          "text": ", because the head loses its blood supply while it is out. Reduce it within 6 hours. It takes a great force to dislocate a hip, so finish the trauma survey first and examine the same knee. Operate for an irreducible hip, a trapped fragment, an unstable wall or a nerve lost after reduction. Late problems are osteonecrosis, arthritis and heterotopic bone (bone formed in the muscle)."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hip-allis",
+      "style": "number",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Before you pull,",
+              "bold": true
+            },
+            {
+              "text": " check the sciatic nerve and look at the film for a femoral neck fracture: closed reduction would displace it."
+            }
+          ]
         },
         {
-          "text": "femoral neck fracture",
-          "bold": true
+          "id": "i2",
+          "text": [
+            {
+              "text": "Relax fully.",
+              "bold": true
+            },
+            {
+              "text": " The hip muscles are strong, and pulling against them breaks bone. Use an anaesthetic in theatre if you can."
+            }
+          ]
         },
         {
-          "text": ": closed reduction would displace it. Pull in line with the flexed thigh while an assistant holds the pelvis (Allis). Check the nerve again, test stability, and get a "
+          "id": "i3",
+          "text": [
+            {
+              "text": "Allis method:",
+              "bold": true
+            },
+            {
+              "text": " patient on the back, an assistant presses the pelvis down. Bend the hip and knee to 90 degrees. Stand over the patient and pull up in line with the thigh, steadily, with gentle rotation. No jerks."
+            }
+          ]
         },
         {
-          "text": "CT",
-          "bold": true
+          "id": "i4",
+          "text": [
+            {
+              "text": "It worked if",
+              "bold": true
+            },
+            {
+              "text": " you feel a clunk, the leg lies straight and the hip turns freely. Check the nerve again and test stability gently."
+            }
+          ]
         },
         {
-          "text": " to look for loose fragments, a posterior wall fracture and a femoral head fracture (Pipkin). Operate for an irreducible hip, a trapped fragment, an unstable wall or a nerve lost after reduction. Late problems are osteonecrosis, arthritis and heterotopic bone."
+          "id": "i5",
+          "text": [
+            {
+              "text": "Then CT,",
+              "bold": true
+            },
+            {
+              "text": " to look for loose fragments, a posterior wall fracture and a femoral head fracture (graded by Pipkin). A joint space wider than the other side means something is trapped."
+            }
+          ]
+        },
+        {
+          "id": "i6",
+          "text": [
+            {
+              "text": "If two good attempts fail,",
+              "bold": true
+            },
+            {
+              "text": " stop: a tendon, the capsule or bone is in the way, and it needs open reduction."
+            }
+          ]
         }
       ]
     },
@@ -622,32 +875,18 @@
       "id": "b-hip-avn-cause",
       "content": [
         {
-          "text": "Osteonecrosis",
+          "text": "Osteonecrosis means that bone has died from lost blood supply.",
           "bold": true
         },
         {
-          "text": " means that bone has died from lost blood supply. After injury, the cause is a neck fracture or a dislocation. Without injury, think of "
+          "text": " After injury, the cause is a neck fracture or a dislocation. Without injury, think of "
         },
         {
           "text": "corticosteroids and alcohol",
           "bold": true
         },
         {
-          "text": " first, then sickle cell disease, lupus, kidney transplant, Gaucher disease, diving and pelvic radiotherapy. The patient is often 30 to 50 years old with deep groin pain, loses "
-        },
-        {
-          "text": "internal rotation",
-          "bold": true
-        },
-        {
-          "text": " first, and has a normal early X-ray. MRI finds it. Image "
-        },
-        {
-          "text": "both hips",
-          "bold": true
-        },
-        {
-          "text": ", because the other side is affected in about half."
+          "text": " first, then sickle cell disease, lupus, kidney transplant, Gaucher disease (a fat storage disorder), diving and pelvic radiotherapy. The patient is often 30 to 50 years old with deep groin pain, loses internal rotation first, and has a normal early X-ray. MRI finds it. Image both hips, because the other side is affected in about half."
         }
       ]
     },
@@ -665,18 +904,19 @@
         {
           "id": "r-f1",
           "cells": [
-            "I",
-            "Normal; MRI shows a dark band on T1",
             [
               {
-                "text": "Treat the cause; "
-              },
+                "text": "I"
+              }
+            ],
+            [
               {
-                "text": "core decompression",
-                "bold": true
-              },
+                "text": "Normal; MRI shows a dark band on T1, the edge of the dead area"
+              }
+            ],
+            [
               {
-                "text": " if symptomatic"
+                "text": "Treat the cause; core decompression (drilling the neck to lower the pressure in the bone) if symptomatic"
               }
             ]
           ]
@@ -684,54 +924,64 @@
         {
           "id": "r-f2",
           "cells": [
-            "II",
             [
               {
-                "text": "Sclerosis and cysts; head still "
-              },
-              {
-                "text": "round",
-                "bold": true
+                "text": "II"
               }
             ],
-            "Core decompression, with or without bone graft"
+            [
+              {
+                "text": "Sclerosis (white bone) and cysts; head still round"
+              }
+            ],
+            [
+              {
+                "text": "Core decompression, with or without bone graft"
+              }
+            ]
           ]
         },
         {
           "id": "r-f3",
           "cells": [
-            "III",
             [
               {
-                "text": "Crescent sign",
-                "bold": true
-              },
-              {
-                "text": ", then flattening of the head"
+                "text": "III"
               }
             ],
-            "Preserving surgery (rotational osteotomy, vascularised graft) in a few young patients; otherwise replacement"
+            [
+              {
+                "text": "Crescent sign (a dark line under the surface, where the dead bone has cracked), then flattening of the head"
+              }
+            ],
+            [
+              {
+                "text": "Preserving surgery (rotational osteotomy, vascularised graft) in a few young patients; otherwise replacement"
+              }
+            ]
           ]
         },
         {
           "id": "r-f4",
           "cells": [
-            "IV",
-            "Joint space lost, acetabulum involved",
             [
               {
-                "text": "Total hip replacement",
-                "bold": true
+                "text": "IV"
+              }
+            ],
+            [
+              {
+                "text": "Joint space lost, acetabulum involved"
+              }
+            ],
+            [
+              {
+                "text": "Total hip replacement"
               }
             ]
           ]
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-hip-dislocation",
-      "questionId": "q-hip-dislocation"
     },
     {
       "type": "image",
@@ -754,18 +1004,20 @@
       }
     },
     {
+      "type": "question",
+      "id": "b-q-hip-dislocation",
+      "questionId": "q-hip-dislocation"
+    },
+    {
       "type": "pearl",
       "id": "b-hip-avn-pearl",
       "content": [
         {
-          "text": "Everything turns on whether the head has "
-        },
-        {
-          "text": "collapsed",
+          "text": "Everything turns on whether the head has collapsed.",
           "bold": true
         },
         {
-          "text": ". Before collapse you try to save it. After collapse, drilling a hole in it does nothing for the joint. A large lesion under the weight-bearing dome collapses most often. The newer ARCO stages say the same: stage 2 is round, stage 3 has a subchondral fracture, and stage 4 is arthritis. Steinberg stages run from 0 to VI and also grade the size of the lesion. Some versions of Ficat put the crescent sign between stages II and III; it is still a cracked head."
+          "text": " Before collapse you try to save it. After collapse, drilling a hole in it does nothing for the joint. A large lesion under the weight-bearing dome collapses most often. The newer ARCO stages (an international system) say the same: stage 2 is round, stage 3 has a subchondral fracture, and stage 4 is arthritis. Steinberg stages run from 0 to VI and also grade the size of the lesion. Some versions of Ficat put the crescent sign between stages II and III; it is still a cracked head."
         }
       ]
     },
@@ -779,28 +1031,39 @@
       "id": "h-hip-thr",
       "level": 1,
       "text": "The arthritic hip and its replacement",
-      "minutes": 6
+      "minutes": 8
     },
     {
       "type": "text",
       "id": "b-hip-oa",
       "content": [
         {
-          "text": "Hip arthritis hurts in the "
+          "text": "Hip replacement is one of the best operations we have, but only for the right hip and the right patient. "
         },
         {
-          "text": "groin",
+          "text": "Hip arthritis hurts in the groin",
           "bold": true
         },
         {
-          "text": ", spreads to the thigh or knee, and takes away internal rotation first. Typical osteoarthritis is a clinical diagnosis, and exercise, weight loss and a stick in the opposite hand come first. In a young patient look for the reason: dysplasia, an old Perthes disease or slipped epiphysis, osteonecrosis, "
-        },
+          "text": ", spreads to the thigh or knee, and takes away internal rotation first. So examine the hip in every painful knee. Typical osteoarthritis is a clinical diagnosis, and exercise, weight loss and a stick in the opposite hand come first. Offer replacement when pain and lost function harm daily life despite this care, and do not refuse on age or weight alone. Give no steroid injection within 3 months before it, as it may raise the risk of infection."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hip-young",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "content": [
         {
-          "text": "femoroacetabular impingement",
+          "text": "In a young patient look for the reason:",
           "bold": true
         },
         {
-          "text": " (pain on flexion with adduction and internal rotation), or inflammatory arthritis. In impingement, a cam is a bump on the head-neck junction (alpha angle over 55 degrees) and a pincer is too much socket cover (lateral centre-edge angle over 40 degrees). In dysplasia the cover is too small (under 20 degrees); a young hip with little arthritis may suit a periacetabular osteotomy. Pain over the outer hip on lying on that side is usually gluteal tendinopathy, not the joint. Offer replacement when pain and lost function harm daily life despite this care, and do not refuse on age or weight alone. Give no steroid injection within 3 months before it."
+          "text": " dysplasia (a shallow socket), an old Perthes disease or slipped epiphysis, osteonecrosis, femoroacetabular impingement (the neck strikes the rim, with pain on flexion with adduction and internal rotation), or inflammatory arthritis. In impingement, a cam is a bump on the head-neck junction (alpha angle over 55 degrees) and a pincer is too much socket cover (lateral centre-edge angle over 40 degrees). In dysplasia the cover is too small (under 20 degrees); a young hip with little arthritis may suit a periacetabular osteotomy, which turns the socket over the head. Pain over the outer hip on lying on that side is usually gluteal tendinopathy, not the joint."
         }
       ]
     },
@@ -818,41 +1081,138 @@
         {
           "id": "r-ap-post",
           "cells": [
-            "Posterior: splits gluteus maximus, divides the short external rotators",
             [
               {
-                "text": "Sciatic",
-                "bold": true
+                "text": "Posterior: splits gluteus maximus, divides the short external rotators"
               }
             ],
-            "More dislocation; repair the capsule and short rotators"
+            [
+              {
+                "text": "Sciatic"
+              }
+            ],
+            [
+              {
+                "text": "More dislocation; repair the capsule and short rotators"
+              }
+            ]
           ]
         },
         {
           "id": "r-ap-lat",
           "cells": [
-            "Direct lateral (Hardinge): lifts part of gluteus medius and minimus off the trochanter",
             [
               {
-                "text": "Superior gluteal",
-                "bold": true
+                "text": "Direct lateral (Hardinge): lifts part of gluteus medius and minimus off the trochanter"
               }
             ],
-            "Trendelenburg limp"
+            [
+              {
+                "text": "Superior gluteal, which supplies the abductors"
+              }
+            ],
+            [
+              {
+                "text": "Trendelenburg limp (the pelvis drops on the other side)"
+              }
+            ]
           ]
         },
         {
           "id": "r-ap-ant",
           "cells": [
-            "Direct anterior: between sartorius and tensor fasciae latae",
-            "Lateral cutaneous nerve of thigh",
-            "Numb outer thigh; femoral fracture while learning"
+            [
+              {
+                "text": "Direct anterior: between sartorius and tensor fasciae latae"
+              }
+            ],
+            [
+              {
+                "text": "Lateral cutaneous nerve of thigh"
+              }
+            ],
+            [
+              {
+                "text": "Numb outer thigh; femoral fracture while learning"
+              }
+            ]
           ]
         }
       ],
       "segments": [
         "resident",
         "practice"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-hip-thr-steps",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "style": "number",
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "Plan",
+              "bold": true
+            },
+            {
+              "text": " on scaled films: size of the parts, height of the neck cut, leg length and offset."
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "Expose, dislocate and cut the neck.",
+              "bold": true
+            },
+            {
+              "text": " Keep retractors on bone: the femoral nerve and vessels lie in front, the sciatic nerve behind."
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "Socket:",
+              "bold": true
+            },
+            {
+              "text": " ream to bleeding bone and set the cup at about 40 degrees of inclination and 15 degrees of anteversion (facing forwards), each within about 10 degrees. A badly turned cup lets the head lever out."
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "Femur:",
+              "bold": true
+            },
+            {
+              "text": " rasp to a tight fit or cement, starting well to the back and side so that the stem does not tilt into varus."
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "Trial:",
+              "bold": true
+            },
+            {
+              "text": " bend to 90 degrees and turn in, then straighten and turn out. Check length and offset before you accept it. Then repair the capsule."
+            }
+          ]
+        }
       ]
     },
     {
@@ -869,86 +1229,119 @@
         {
           "id": "r-co-early",
           "cells": [
-            "First days",
-            "Nerve palsy, vessel injury, unequal leg length, fracture",
-            "Check foot movement on the ward the same day"
+            [
+              {
+                "text": "First days"
+              }
+            ],
+            [
+              {
+                "text": "Nerve palsy, vessel injury, unequal leg length, fracture"
+              }
+            ],
+            [
+              {
+                "text": "Check foot movement and pulses on the ward the same day"
+              }
+            ]
           ]
         },
         {
           "id": "r-co-vte",
           "cells": [
-            "Weeks",
-            "Deep vein thrombosis and embolism",
-            "Prophylaxis for about 4 to 5 weeks"
+            [
+              {
+                "text": "Weeks"
+              }
+            ],
+            [
+              {
+                "text": "Deep vein thrombosis and embolism"
+              }
+            ],
+            [
+              {
+                "text": "Prophylaxis for about 4 to 5 weeks"
+              }
+            ]
           ]
         },
         {
           "id": "r-co-disl",
           "cells": [
-            "Mostly the first 3 months",
             [
               {
-                "text": "Dislocation",
-                "bold": true
-              },
-              {
-                "text": ": posterior after flexion with internal rotation"
+                "text": "Mostly the first 3 months"
               }
             ],
-            "Reduce under sedation, find the cause; revise if it recurs"
+            [
+              {
+                "text": "Dislocation: posterior after flexion with internal rotation, such as rising from a low chair"
+              }
+            ],
+            [
+              {
+                "text": "Reduce under sedation, find the cause; revise if it recurs"
+              }
+            ]
           ]
         },
         {
           "id": "r-co-inf",
           "cells": [
-            "Any time",
             [
               {
-                "text": "Infection",
-                "bold": true
-              },
-              {
-                "text": " (1 to 2%)"
+                "text": "Any time"
               }
             ],
-            "Aspirate before antibiotics. Early and well fixed: debride, keep the implant, change the modular parts. Chronic: exchange in one or two stages"
+            [
+              {
+                "text": "Infection (1 to 2%)"
+              }
+            ],
+            [
+              {
+                "text": "Aspirate before antibiotics. Early and well fixed: debride, keep the implant, change the modular parts. Chronic: exchange in one or two stages, because bacteria live in a film on the metal that drugs cannot clear"
+              }
+            ]
           ]
         },
         {
           "id": "r-co-loose",
           "cells": [
-            "Years",
             [
               {
-                "text": "Aseptic loosening",
-                "bold": true
-              },
-              {
-                "text": ": start-up thigh or groin pain"
+                "text": "Years"
               }
             ],
-            "Exclude infection, then revise"
+            [
+              {
+                "text": "Aseptic loosening: start-up thigh or groin pain with the first steps"
+              }
+            ],
+            [
+              {
+                "text": "Exclude infection, then revise"
+              }
+            ]
           ]
         },
         {
           "id": "r-co-peri",
           "cells": [
-            "Any time",
-            "Periprosthetic fracture",
             [
               {
-                "text": "Vancouver B1",
-                "bold": true
-              },
+                "text": "Any time"
+              }
+            ],
+            [
               {
-                "text": " (stem fixed): plate. "
-              },
+                "text": "Periprosthetic fracture (around the stem), graded by Vancouver type"
+              }
+            ],
+            [
               {
-                "text": "B2 and B3",
-                "bold": true
-              },
-              {
-                "text": " (stem loose): revise the stem"
+                "text": "Vancouver B1 (stem fixed): plate. B2 and B3 (stem loose; B3 with poor bone): revise the stem"
               }
             ]
           ]
@@ -975,7 +1368,40 @@
     {
       "type": "text",
       "id": "b-hip-thr-life",
-      "content": "Tell the patient what to expect. Most walk with sticks within a day and return to desk work in about 6 weeks. In national registries about 6 in 10 hips last 25 years, fewer in young and heavy users. The bearing is a metal or ceramic head on cross-linked polyethylene; metal on metal has largely been abandoned because its debris destroys tissue. Ceramic on ceramic wears least, but it is dear and can crack or squeak. A cemented stem suits soft bone; an uncemented stem relies on bone growing onto it, and the femur can crack as it goes in. After a posterior approach, many surgeons ask patients to avoid low chairs, deep squatting and crossing the legs for about the first 6 weeks. Plan a raised toilet seat before the operation, because squatting toilets and floor sitting are the risky positions at home."
+      "content": [
+        {
+          "text": "Tell the patient what to expect.",
+          "bold": true
+        },
+        {
+          "text": " Most walk with sticks within a day and return to desk work in about 6 weeks. In national registries about 6 in 10 hips last 25 years, fewer in young and heavy users. After a posterior approach, many surgeons ask patients to avoid low chairs, deep squatting and crossing the legs for about the first 6 weeks, while the capsule heals. Plan a "
+        },
+        {
+          "text": "raised toilet seat",
+          "bold": true
+        },
+        {
+          "text": " before the operation, because squatting toilets and floor sitting are the risky positions at home."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-hip-bearing",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "content": [
+        {
+          "text": "Bearing and fixation.",
+          "bold": true
+        },
+        {
+          "text": " The usual bearing is a metal or ceramic head on cross-linked polyethylene, a plastic treated to wear slowly. Metal on metal has largely been abandoned because its debris destroys tissue. Ceramic on ceramic wears least, but it is dear and can crack or squeak. A cemented stem suits soft bone; an uncemented stem relies on bone growing onto it, and the femur can crack as it goes in."
+        }
+      ]
     },
     {
       "type": "question",
@@ -1073,6 +1499,59 @@
       ],
       "teaches": [
         "b-hip-garden",
+        "b-hip-operation"
+      ]
+    },
+    {
+      "id": "q-hip-reverse",
+      "stem": "A 79-year-old woman falls at home. The film shows a fracture outside the capsule that runs from the inner cortex near the lesser trochanter downwards and outwards through the lateral cortex. Which implant is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sliding hip screw"
+        },
+        {
+          "key": "B",
+          "text": "Cemented hemiarthroplasty"
+        },
+        {
+          "key": "C",
+          "text": "Cephalomedullary nail"
+        },
+        {
+          "key": "D",
+          "text": "Three cannulated screws"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the usual choice for trochanteric fractures.",
+          "B": "It lets an older patient walk at once.",
+          "D": "Screws are a small operation."
+        },
+        "whyRight": "This is a reverse oblique fracture. A sliding hip screw works by letting the fracture close along the screw against a sound outer wall. Here the outer wall is broken and the line runs the wrong way, so sliding pushes the shaft medially. A nail inside the femur blocks that drift and carries load close to the axis.",
+        "memoryCues": [
+          "Reverse oblique: nail, never a sliding screw."
+        ],
+        "allOptions": {
+          "A": "It allows the shaft to drift medially, and the fixation fails.",
+          "B": "Replacement is for displaced fractures inside the capsule. Here the head has its blood supply.",
+          "C": "Correct.",
+          "D": "Screws alone are for undisplaced neck fractures."
+        },
+        "references": [
+          {
+            "source": "NICE CG124: Hip fracture, management (updated 2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "trochanteric fracture",
+        "implant choice"
+      ],
+      "teaches": [
         "b-hip-operation"
       ]
     },
@@ -1322,7 +1801,7 @@
           "text": ". Its retinacular branches run up the back of the neck, inside the capsule."
         }
       ],
-      "sourceBlockId": "b-hip-present",
+      "sourceBlockId": "b-hip-blood",
       "kind": "manual"
     },
     {

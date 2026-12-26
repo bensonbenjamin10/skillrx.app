@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 32
+        "minutes": 37
       },
       {
         "segment": "practice",
-        "minutes": 24
+        "minutes": 28
       },
       {
         "segment": "pg",
-        "minutes": 30
+        "minutes": 35
       },
       {
         "segment": "mbbs",
-        "minutes": 22
+        "minutes": 25
       }
     ],
     "aliases": [
@@ -71,21 +71,22 @@
       "id": "h-hrp-see",
       "level": 1,
       "text": "Sizing up the risk",
-      "minutes": 6
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hrp-intro",
+      "content": "You will do the preoperative visit in the clinic, on the ward the evening before, and at night with an emergency laparotomy. What you find often matters more than the operation itself. After reading you should be able to put a number on the risk, order only useful tests, stop and restart each drug on the right day, use the waiting weeks well, and get consent and safety checks right."
     },
     {
       "type": "text",
       "id": "b-hrp-why",
-      "content": [
-        {
-          "text": "Most deaths after surgery happen in a small group of patients. They are older, frail, have failing organs, or come as emergencies. They seldom die on the table. They die on the ward, days later, from pneumonia, sepsis, heart injury or kidney failure. So preoperative care asks four questions. Is this the right operation for this patient? What is likely to go wrong? What can be improved in the time available? Where should the patient go afterwards?"
-        }
-      ]
+      "content": "Most deaths after surgery happen in a small group of patients. They are older, frail, have failing organs, or come as emergencies. They seldom die on the table. They die on the ward, days later, from pneumonia, sepsis, heart injury or kidney failure, because surgery raises the need for oxygen for days and they have no reserve to meet it. So ask four questions. Is this the right operation for this patient? What is likely to go wrong? What can be improved in the time available? Where should the patient go afterwards?"
     },
     {
       "type": "table",
       "id": "b-hrp-asa",
-      "caption": "ASA physical status",
+      "caption": "ASA physical status (American Society of Anesthesiologists)",
       "rowHeaders": true,
       "columns": [
         "Class",
@@ -113,8 +114,8 @@
           "id": "r-3",
           "cells": [
             "III",
-            "Severe systemic disease that limits",
-            "Poorly controlled diabetes, COPD, dialysis, MI over 3 months ago, BMI 40 or more"
+            "Severe systemic disease that limits activity",
+            "Poorly controlled diabetes, COPD (chronic obstructive pulmonary disease), dialysis, MI (heart attack) over 3 months ago, BMI 40 or more"
           ]
         },
         {
@@ -166,14 +167,14 @@
           "bold": true
         },
         {
-          "text": " adds the reserve. Ask whether they can climb two flights of stairs without stopping: about 4 METs or more. A questionnaire is more honest than your guess: a Duke Activity Status Index (DASI) of 34 or less marks poor reserve. For major surgery in doubtful patients, cardiopulmonary exercise testing measures it: an anaerobic threshold below about 11 mL/kg a minute means higher risk, as does a peak oxygen uptake below 15. Without that test, use the shuttle walk: under 350 metres is a warning. "
+          "text": " adds the reserve. Ask whether they can climb two flights of stairs without stopping: about 4 METs or more (one MET is the oxygen used at rest). A questionnaire is more honest than your guess: a score of 34 or less on the Duke Activity Status Index (DASI, questions on daily tasks) marks poor reserve. For major surgery in doubtful patients, exercise testing on a bicycle measures it. The anaerobic threshold is the point where the muscles outrun their oxygen supply; below about 11 mL/kg a minute means higher risk, as does a peak oxygen uptake below 15. Without that test, use the shuttle walk: under 350 metres is a warning. "
         },
         {
           "text": "Frailty",
           "bold": true
         },
         {
-          "text": " is separate from age. Score it in everyone over 65 with the Clinical Frailty Scale; 5 or more needs a geriatric opinion."
+          "text": " is separate from age. Score it in everyone over 65 with the Clinical Frailty Scale, from 1 (very fit) to 9 (terminally ill); 5 or more needs a geriatric opinion."
         }
       ]
     },
@@ -182,7 +183,7 @@
       "id": "b-hrp-score",
       "content": [
         {
-          "text": "Put a number on the risk and write it down. SORT, P-POSSUM or the ACS NSQIP calculator serve planned surgery, and the NELA score serves emergency laparotomy. A predicted 30-day death risk of "
+          "text": "Put a number on the risk and write it down. Online calculators use age, blood results and the operation: SORT (Surgical Outcome Risk Tool), P-POSSUM or the American ACS NSQIP for planned surgery, and the UK NELA score for emergency laparotomy. A predicted 30-day death risk of "
         },
         {
           "text": "5% or more",
@@ -199,9 +200,52 @@
       "questionId": "q-hrp-asa"
     },
     {
+      "type": "list",
+      "id": "b-hrp-visit",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-v1",
+          "text": [
+            {
+              "text": "Ask",
+              "bold": true
+            },
+            {
+              "text": " about breathlessness, chest pain, blackouts, exercise, snoring, bleeding after a cut or tooth extraction, allergy, and every drug and herb."
+            }
+          ]
+        },
+        {
+          "id": "i-v2",
+          "text": [
+            {
+              "text": "Ask about past anaesthetics",
+              "bold": true
+            },
+            {
+              "text": ", and any relative who died or was very ill under one. This finds malignant hyperthermia (a dangerous rise in body heat set off by anaesthetic gases) and a slow inherited breakdown of suxamethonium."
+            }
+          ]
+        },
+        {
+          "id": "i-v3",
+          "text": [
+            {
+              "text": "Examine",
+              "bold": true
+            },
+            {
+              "text": " pulse, blood pressure, heart, lungs, airway, and the operation site and side. Then write the drug plan with dates."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-hrp-tests",
-      "caption": "Tests: only where the answer changes something",
+      "caption": "Tests: order one only where the answer would change something",
       "rowHeaders": true,
       "columns": [
         "Test",
@@ -225,7 +269,7 @@
         {
           "id": "r-hba1c",
           "cells": [
-            "HbA1c",
+            "HbA1c (average glucose over about 3 months)",
             "Known diabetes with no result in 3 months; in India, before major surgery in any adult at risk"
           ]
         },
@@ -240,7 +284,7 @@
           "id": "r-echo",
           "cells": [
             "Echocardiogram",
-            "New murmur, unexplained breathlessness, heart failure that has changed. Not for everyone over 60"
+            "New murmur, unexplained breathlessness, or heart failure that has changed. Not for everyone over 60"
           ]
         },
         {
@@ -277,11 +321,7 @@
       "type": "trap",
       "id": "b-hrp-tests-trap",
       "title": "Where people go wrong: a battery of tests as a safety net",
-      "content": [
-        {
-          "text": "Routine tests in a healthy patient having a hernia repair find false alarms, delays and cost, not safety. A history of exercise tolerance, bleeding and previous anaesthetics finds more. Always ask: any relative who died or was very ill under anaesthesia? Any trouble opening the mouth or moving the neck? Loose teeth? Snoring?"
-        }
-      ]
+      "content": "Routine tests in a healthy patient having a hernia repair find false alarms, delays and cost, not safety. A good history finds more."
     },
     {
       "type": "list",
@@ -290,15 +330,39 @@
       "items": [
         {
           "id": "i-aw-mouth",
-          "text": "Mouth: opening under 3 cm (about two fingers) is a warning. Loose teeth, a large tongue and oral submucous fibrosis count too."
+          "text": [
+            {
+              "text": "Mouth.",
+              "bold": true
+            },
+            {
+              "text": " Opening under 3 cm (about two fingers) is a warning, because the laryngoscope blade needs that space. Loose teeth, a large tongue and oral submucous fibrosis (stiff cheeks from chewing areca nut) count too."
+            }
+          ]
         },
         {
           "id": "i-aw-malla",
-          "text": "Mallampati, sitting, mouth open, tongue out, no sound. I: whole uvula and pillars. II: most of the uvula. III: only its base. IV: hard palate alone. III and IV warn of difficulty."
+          "text": [
+            {
+              "text": "Mallampati class",
+              "bold": true
+            },
+            {
+              "text": ", sitting, mouth open, tongue out, no sound. I: whole uvula and pillars. II: most of the uvula. III: only its base. IV: hard palate alone. III and IV mean that the tongue hides the larynx, and warn of difficulty."
+            }
+          ]
         },
         {
           "id": "i-aw-neck",
-          "text": "Neck: poor extension, a thyroid to chin distance under 6 cm, a thick neck, past radiotherapy, burns or a goitre. Lower jaw that cannot slide forward. Rheumatoid arthritis with neck symptoms: flexion and extension films first, since the upper neck may be unstable."
+          "text": [
+            {
+              "text": "Neck.",
+              "bold": true
+            },
+            {
+              "text": " Poor extension, a thyroid to chin distance under 6 cm, a thick neck, past radiotherapy, burns or a goitre. A lower jaw that cannot slide forward. Rheumatoid arthritis with neck symptoms: flexion and extension films first, since the upper neck may be unstable."
+            }
+          ]
         },
         {
           "id": "i-aw-sum",
@@ -307,16 +371,41 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-hrp-aai",
+      "kind": "scan",
+      "asset": {
+        "sha256": "afd59bf94eb893e5f31ec5892aad6828e26d63f13997d7056eb8e3004cd70bcf",
+        "width": 679,
+        "height": 245
+      },
+      "alt": "Three side-view neck X-rays: a neutral, b flexion, c extension. In a and b, lines mark the gap in front of the odontoid peg (arrowhead) and the space for the cord behind it (double arrow). The front gap is wider and the space behind narrower in b.",
+      "caption": "Neutral (a): the gap between the front arch of C1 and the odontoid peg is 1 mm (arrowhead). Flexion (b): it opens to 7 mm, and the space for the cord shrinks from 20 to 13 mm (double arrow). Extension (c): it closes. Bending such a neck under anaesthesia can crush the cord.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Neck X-rays in neutral, flexion and extension: atlantoaxial instability (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4553335/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Int J Rheumatol 2015;2015:252456, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "heading",
       "id": "h-hrp-organs",
       "level": 1,
       "text": "Heart, lungs, kidney and liver",
-      "minutes": 7
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-hrp-organwhy",
+      "content": "An organ that just copes at home may fail in the days of extra work after surgery. Find the weak one and treat it if there is time."
     },
     {
       "type": "table",
       "id": "b-hrp-rcri",
-      "caption": "Revised Cardiac Risk Index: one point each",
+      "caption": "Revised Cardiac Risk Index (RCRI): one point each",
       "rowHeaders": true,
       "columns": [
         "Item",
@@ -347,7 +436,7 @@
         {
           "id": "r-cva",
           "cells": [
-            "Stroke or TIA",
+            "Stroke or TIA (transient ischaemic attack)",
             "Any in the past"
           ]
         },
@@ -391,14 +480,14 @@
       "id": "b-hrp-rcri-use",
       "content": [
         {
-          "text": "In the pooled data used by the Canadian guideline (2017) the risk of a major cardiac event is about 4% with 0 points, 6% with 1, 10% with 2 and 15% with 3 or more. The score sorts patients; it does not cancel operations. In people with known heart disease, or aged 65 or more, or with risk factors, ESC 2022 advises troponin before intermediate or high-risk surgery and again at "
+          "text": "In the pooled data used by the Canadian guideline (2017) the risk of a major cardiac event is about 4% with 0 points, 6% with 1, 10% with 2 and 15% with 3 or more. The score sorts patients; it does not cancel operations. In people with known heart disease, or aged 65 or more, or with risk factors, the European Society of Cardiology (ESC 2022) advises troponin before intermediate or high-risk surgery and again at "
         },
         {
           "text": "24 and 48 hours",
           "bold": true
         },
         {
-          "text": ". Most heart injury after surgery is painless, because the patient is full of analgesics."
+          "text": ". Most heart injury after surgery is painless, because the patient is full of analgesics, so without the blood test nobody notices it."
         }
       ]
     },
@@ -480,6 +569,11 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-hrp-waitwhy",
+      "content": "Surgery makes blood clot more easily, and a new stent blocks if antiplatelet drugs stop before the vessel lining has grown over it. An infarct or stroke also needs time to heal."
+    },
+    {
       "type": "table",
       "id": "b-hrp-wait",
       "caption": "How long to wait for planned surgery",
@@ -492,7 +586,7 @@
         {
           "id": "r-acs",
           "cells": [
-            "Acute coronary syndrome with a stent",
+            "Acute coronary syndrome (heart attack or unstable angina) with a stent",
             "12 months"
           ]
         },
@@ -507,15 +601,7 @@
           "id": "r-time",
           "cells": [
             "Time-critical surgery (cancer) after a stent",
-            [
-              {
-                "text": "At least 3 months if possible (ACC/AHA 2024). "
-              },
-              {
-                "text": "Never stop dual antiplatelets within 30 days",
-                "bold": true
-              }
-            ]
+            "At least 3 months if possible (ACC/AHA, the American heart societies, 2024). Never stop dual antiplatelets (aspirin plus a second drug) within 30 days"
           ]
         },
         {
@@ -554,14 +640,14 @@
       "title": "Where people go wrong: a beta-blocker to protect the heart",
       "content": [
         {
-          "text": "In POISE, high-dose metoprolol started just before surgery reduced heart attacks but "
+          "text": "In the POISE trial, high-dose metoprolol started just before surgery reduced heart attacks but "
         },
         {
           "text": "increased strokes and deaths",
           "bold": true
         },
         {
-          "text": ". Continue a beta-blocker the patient already takes. Do not start one on the day. If there is a separate reason for it, start more than a week ahead and titrate."
+          "text": ": it dropped the pressure and pulse when patients needed them. Continue a beta-blocker the patient already takes. Do not start one on the day. If there is a separate reason for it, start more than a week ahead and titrate."
         }
       ]
     },
@@ -594,7 +680,7 @@
           "cells": [
             "COPD, asthma",
             "Pneumonia, respiratory failure",
-            "Inhalers up to and on the day; treat an infection and wait; teach breathing exercises before surgery. FEV1 under 30% of predicted, home oxygen, steroid tablets or a raised carbon dioxide: chest physician first"
+            "Inhalers up to and on the day; treat an infection and wait; teach breathing exercises before surgery. FEV1 (air blown out in one second) under 30% of predicted, home oxygen, steroid tablets or a raised carbon dioxide: chest physician first"
           ]
         },
         {
@@ -602,15 +688,15 @@
           "cells": [
             "Sleep apnoea",
             "Airway obstruction with opioids",
-            "STOP-BANG 5 or more is high risk. Bring the CPAP machine; keep opioids low; monitor oxygen overnight. Severe and untreated: about 6 weeks of CPAP first, if surgery can wait"
+            "Use STOP-BANG, one point each: snoring, tiredness, observed pauses in breathing, high blood pressure, BMI, age, neck size, male sex. 5 or more is high risk. Bring the CPAP machine (continuous positive airway pressure by mask); keep opioids low; monitor oxygen overnight. Severe and untreated: about 6 weeks of CPAP first, if surgery can wait"
           ]
         },
         {
           "id": "r-ckd",
           "cells": [
             "Kidney disease",
-            "AKI, high potassium, bleeding",
-            "No NSAIDs or dehydration. Dialyse the day before; protect the fistula arm; check potassium on the morning"
+            "Acute kidney injury (AKI), high potassium, bleeding",
+            "No NSAIDs (ibuprofen, diclofenac) or dehydration. Dialyse the day before; protect the fistula arm; check potassium on the morning"
           ]
         },
         {
@@ -618,7 +704,7 @@
           "cells": [
             "Cirrhosis",
             "Bleeding, liver failure, encephalopathy",
-            "Child-Pugh A may be accepted; avoid elective surgery in C. Drain ascites, treat varices first"
+            "Grade it by the Child-Pugh score. A may be accepted; avoid elective surgery in C. Drain ascites, treat varices first"
           ]
         },
         {
@@ -626,7 +712,7 @@
           "cells": [
             "Obstructive jaundice",
             "Bleeding, cholangitis, AKI",
-            "Vitamin K 10 mg IV, fluids, antibiotics at the procedure"
+            "Vitamin K 10 mg IV, since it cannot be absorbed without bile; fluids; antibiotics at the procedure"
           ]
         },
         {
@@ -640,6 +726,27 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-hrp-pad",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "7e73fec829177719f34e03becdd78504d6bbd72effbb84d31331b0977d27b0c1",
+        "width": 750,
+        "height": 499
+      },
+      "alt": "Drawing of a patient lying on the back, head to the left. An orange defibrillator sits on the left upper chest. A blue return plate is on the left flank, just below it. A knife symbol is at the left hip. Wires run from the plate and the knife to a diathermy machine.",
+      "caption": "How not to place the plate. Monopolar current runs from the tip, through the body, to the plate. During a left hip operation the plate lay on the left flank, near the defibrillator, which fired twice. It stopped after the plate was moved across and a magnet was laid over the device.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Diathermy return plate on the same side as an implanted defibrillator (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9585508/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Cureus 2022;14(9):e29391, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "A flat outline of a person lies on the back with the head at the left of the picture and the legs at the right. An orange defibrillator with its lead is drawn on the left upper chest. The return plate, a blue pad, is on the left flank, a short way below the device. A blue knife stands for the diathermy tip at the left hip. One wire runs from the plate and one from the knife to the same diathermy machine, so current passes between hip and flank on the side of the defibrillator."
+    },
+    {
       "type": "question",
       "id": "b-q-hrp-capacity",
       "questionId": "q-hrp-capacity"
@@ -649,7 +756,12 @@
       "id": "h-hrp-drugs",
       "level": 1,
       "text": "Drugs: stop, continue or replace",
-      "minutes": 7
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-hrp-drugwhy",
+      "content": "Each drug has two risks: taking it on the day, and stopping it. Write a plan for each one, with a date to stop and a date to restart."
     },
     {
       "type": "table",
@@ -666,31 +778,23 @@
           "id": "r-warf",
           "cells": [
             "Warfarin",
-            "5 days before. Check INR the day before: 1.5 or less",
-            "Evening of surgery or next day"
+            "5 days before, while the liver makes new clotting factors. Check INR (the clotting ratio) the day before: 1.5 or less",
+            "Evening of surgery or next day; it takes days to work"
           ]
         },
         {
           "id": "r-xa",
           "cells": [
-            "Apixaban, rivaroxaban, edoxaban",
+            "Apixaban, rivaroxaban, edoxaban (DOACs, direct oral anticoagulants)",
             "Skip 2 full days before the day of surgery (1 day if bleeding risk is low)",
-            "48 to 72 hours after (24 hours if low risk)"
+            "48 to 72 hours after (24 hours if low risk). They work within hours"
           ]
         },
         {
           "id": "r-dabi",
           "cells": [
-            "Dabigatran",
-            [
-              {
-                "text": "Skip 2 days; "
-              },
-              {
-                "text": "4 days if creatinine clearance is below 50 mL/min",
-                "bold": true
-              }
-            ],
+            "Dabigatran (a DOAC cleared by the kidney)",
+            "Skip 2 days; 4 days if creatinine clearance is below 50 mL/min",
             "As above"
           ]
         },
@@ -698,7 +802,7 @@
           "id": "r-asp",
           "cells": [
             "Aspirin",
-            "Usually continue. Stop for brain, spinal canal and back-of-eye surgery",
+            "Usually continue. Stop for brain, spinal canal and back-of-eye surgery, where a small bleed in a closed space does great harm",
             "Next day"
           ]
         },
@@ -878,7 +982,7 @@
           "id": "r-park",
           "cells": [
             "Levodopa",
-            "Never miss a dose. Give by nasogastric tube if needed. No metoclopramide or haloperidol"
+            "Never miss a dose: the patient becomes too stiff to swallow or breathe well. Give by nasogastric tube if needed. No metoclopramide or haloperidol, which block dopamine"
           ]
         },
         {
@@ -899,25 +1003,14 @@
           "id": "r-ster",
           "cells": [
             "Prednisolone 5 mg a day or more for 4 weeks",
-            [
-              {
-                "text": "Take the usual dose. Hydrocortisone "
-              },
-              {
-                "text": "100 mg IV at induction",
-                "bold": true
-              },
-              {
-                "text": ", then 200 mg over 24 hours for major surgery"
-              }
-            ]
+            "The adrenal glands are suppressed and cannot meet the stress. Take the usual dose. Hydrocortisone 100 mg IV at induction, then 200 mg over 24 hours for major surgery"
           ]
         },
         {
           "id": "r-oest",
           "cells": [
-            "Combined pill, oestrogen HRT",
-            "Discuss stopping 4 weeks before major surgery, with other contraception"
+            "Combined pill, oestrogen HRT (hormone replacement)",
+            "Oestrogen raises the risk of clots. Discuss stopping 4 weeks before major surgery, with other contraception"
           ]
         },
         {
@@ -957,6 +1050,11 @@
     },
     {
       "type": "text",
+      "id": "b-hrp-betterwhy",
+      "content": "The weeks on a waiting list are treatment time: none of the problems below can be repaired quickly after the operation."
+    },
+    {
+      "type": "text",
       "id": "b-hrp-anaemia",
       "content": [
         {
@@ -964,7 +1062,7 @@
           "bold": true
         },
         {
-          "text": " before major surgery is a haemoglobin below 13 g/dL in men and, for this purpose, in women too. It raises transfusion, infection and death. Check ferritin: below 30 ng/mL is iron deficiency; with inflammation, below 100 or a transferrin saturation under 20% counts. With 6 weeks or more, give oral iron once a day or on alternate days. With less time, or if it fails, give IV iron. Look for the cause: iron deficiency in an adult may be the cancer itself. Do not transfuse to reach a number: the usual trigger is 7 g/dL, or 8 with heart disease."
+          "text": " before major surgery is a haemoglobin below 13 g/dL in men and, for this purpose, in women too. It raises transfusion, infection and death. Check ferritin: below 30 ng/mL is iron deficiency; with inflammation, which pushes ferritin up, below 100 or a transferrin saturation under 20% counts. With 6 weeks or more, give oral iron once a day or on alternate days. With less time, or if it fails, give IV iron. Look for the cause: iron deficiency in an adult may be the cancer itself. Do not transfuse to reach a number: the usual trigger is 7 g/dL, or 8 with heart disease."
         }
       ]
     },
@@ -990,7 +1088,7 @@
           "bold": true
         },
         {
-          "text": " Aim for an HbA1c below about 8 to 8.5% before elective surgery, but do not delay a cancer operation for long to get there. Put the patient first on the list. Keep glucose between 100 and 180 mg/dL. Use a variable-rate insulin infusion with dextrose and potassium if more than one meal will be missed, or if type 1 diabetes is unstable. "
+          "text": " High glucose slows healing and feeds infection; low glucose under anaesthesia is silent. Aim for an HbA1c below about 8 to 8.5% before elective surgery, but do not delay a cancer operation for long to get there. Put the patient first on the list. Keep glucose between 100 and 180 mg/dL. Use a variable-rate insulin infusion with dextrose and potassium if more than one meal will be missed, or if type 1 diabetes is unstable. "
         },
         {
           "text": "Nutrition:",
@@ -1004,7 +1102,7 @@
     {
       "type": "table",
       "id": "b-hrp-prehab",
-      "caption": "Prehabilitation: use the weeks of waiting",
+      "caption": "Prehabilitation: training the patient during the weeks of waiting",
       "rowHeaders": true,
       "columns": [
         "Part",
@@ -1120,7 +1218,12 @@
       "id": "h-hrp-day",
       "level": 1,
       "text": "Consent, fasting and the checklist",
-      "minutes": 5
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-hrp-daywhy",
+      "content": "Four things protect every patient, fit or not: an honest talk, an empty stomach, clot prevention and a pause to check."
     },
     {
       "type": "text",
@@ -1145,7 +1248,7 @@
     {
       "type": "table",
       "id": "b-hrp-fast",
-      "caption": "Fasting before anaesthesia (ASA)",
+      "caption": "Fasting before anaesthesia (ASA). An empty stomach cannot spill into the lungs",
       "rowHeaders": true,
       "columns": [
         "Intake",
@@ -1206,18 +1309,43 @@
           "text": "It leaves patients thirsty, dry and resistant to insulin, and does not empty the stomach any better. Give water until 2 hours before. Fasting does not protect everyone: in "
         },
         {
-          "text": "obstruction, peritonitis, trauma, late pregnancy, gastroparesis or on a GLP-1 agonist",
+          "text": "obstruction, peritonitis, trauma, late pregnancy, gastroparesis (a slow stomach, often from diabetes) or on a GLP-1 agonist",
           "bold": true
         },
         {
-          "text": " the stomach may be full after any fast. Tell the anaesthetist, pass a nasogastric tube in obstruction, and plan a rapid sequence induction."
+          "text": " the stomach may be full after any fast. Tell the anaesthetist, pass a nasogastric tube in obstruction, and plan a rapid sequence induction (fast-acting drugs, and the tube placed at once)."
         }
       ]
     },
     {
+      "type": "image",
+      "id": "b-hrp-stomach",
+      "kind": "scan",
+      "asset": {
+        "sha256": "5aa374b5659caf46a674aece879a6dc07a754786ef79eb3b38c6aca828233647",
+        "width": 750,
+        "height": 593
+      },
+      "alt": "Axial contrast CT of the upper abdomen. A huge stomach fills most of the right side of the picture. Dark air lies in front and grey fluid behind, with a flat level between them. The liver is on the left.",
+      "caption": "A full stomach in a patient on low-dose tirzepatide, who came in vomiting. Air lies on top and fluid below, with a flat level between. At induction this fluid can run up the gullet and into the lungs.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT of a stomach distended with fluid in a patient on tirzepatide (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11867769/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Cureus 2025;17(1):e78090, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-hrp-fast",
+      "questionId": "q-hrp-fast"
+    },
+    {
       "type": "table",
       "id": "b-hrp-vte",
-      "caption": "Venous thrombosis: Caprini score and what to give",
+      "caption": "Venous thrombosis: the Caprini score (points for age, cancer, past clots and size of operation) and what to give",
       "rowHeaders": true,
       "columns": [
         "Score",
@@ -1235,7 +1363,7 @@
           "id": "r-mod",
           "cells": [
             "3 to 4",
-            "Enoxaparin 40 mg SC once a day, or calf pumps if bleeding risk is high"
+            "Enoxaparin (a low molecular weight heparin) 40 mg SC once a day, or calf pumps if bleeding risk is high"
           ]
         },
         {
@@ -1282,11 +1410,6 @@
           ]
         }
       ]
-    },
-    {
-      "type": "question",
-      "id": "b-q-hrp-fast",
-      "questionId": "q-hrp-fast"
     },
     {
       "type": "table",

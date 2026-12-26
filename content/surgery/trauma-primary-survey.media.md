@@ -1,8 +1,8 @@
 # Media plan: major trauma, primary survey
 
-- `h-tps-x`: none. The steps are hand skills; a list teaches the order and no open picture of a tourniquet adds to it.
-- `h-tps-ab`: none. The airway plan is an algorithm; the threats compare best in a table.
-- `h-tps-c`: none. No open FAST picture without a maker's name was found; the views compare best in a table.
+- `h-tps-x`: picture `b-tps-binder-image` (open-book pelvis and binder in place, shared with the orthopaedics note).
+- `h-tps-ab`: drawing `b-tps-cric-image` (cricothyroidotomy steps) and X-ray `b-tps-tension-image` (tension pneumothorax before and after).
+- `h-tps-c`: diagram `b-tps-efast-image` (eFAST windows). Real FAST scans looked at (PMC13552818, PMC12658569, PMC13770481, PMC13030567, PMC12342667, PMC13198715) all carry a maker's name or mark.
 - `h-tps-de`: active lesson `b-tps-lesson` (order, pick, sort, reveal; 5 minutes), the only one in chapter 27.
 
 ## Coverage map
@@ -43,3 +43,23 @@ This section gives the current state of every item marked "open at that review" 
 - Fact check 25 Dec 2026: confirmed Tourniquet 2 and 6 hours (PMC10662576; UK Clinical Guidelines for Operations, https://cgo.mod.uk/clinical-guidelines-for-operations/treatment-guidelines/emergency-procedures/tourniquet-use/); Ketamine 1 to 2, suxamethonium 1 to 1.5, rocuronium 1.2 mg/kg (PMC13693234 (rocuronium 1.0 to 1.2)); Tube 5.5 or 6.0 mm (PMC4650961 (Difficult Airway Society, 6.0); 5.5 not seen in a source); ATLS 11 tranexamic acid dose unchanged, 1 g then 1 g (https://journalfeed.org/article-a-day/2026/new-atls-update-what-you-need-to-know/ (also supports 2 g in brain injury)); could not confirm ATLS 11 needle site in children (ATLS 11 wording not seen; 2nd space, mid-clavicular line in children is supported by PMC13011761).
 - Book check 26 Dec 2026 (Bailey & Love 28e ch 27, pp 354-359): confirmed external bleeding first, 1:1:1 products, tranexamic acid 1 g over 10 minutes then 1 g over 8 hours within 3 hours, binder at the trochanters, tertiary survey; corrected the log-roll (left until a pelvic fracture is excluded after blunt injury, done early after penetrating injury); added binder until imaging, no springing, who gets tranexamic acid, early total care against damage control with lactate cut-offs; book differs on permissive pressure (70 to 90 mmHg), pressure with a head injury (above 90), whole-body CT for all severe blunt injury, and chin lift. Still open: needle site in children, tourniquet hours, RSI doses, 5.5 mm tube (not in the chapter).
 - Orthopaedics cross-check 26 Dec 2026: early fixation limits now lactate below 4, pH 7.25, base excess -5.5 (PMC4590279), as in the fracture note; the book uses lactate 2; one gentle catheter attempt (BOAST urological trauma, 2016).
+
+### Deepened 26 Dec 2026
+
+- Deepened 26 Dec 2026: introduction, team and handover, airway test and jaw thrust, reasons for each rule, finger thoracostomy steps, eFAST technique, causes of shock without bleeding, and four pictures added. No dose, limit, answer key or id changed.
+- New facts and sources: ATMIST handover (PMC13070844); PROPPR, fewer early deaths from bleeding with 1:1:1 and no overall difference (PMC11277702, PMC12664260); tranexamic acid loses about 10% of its benefit for each 15 minutes of delay, to 3 hours (PMC12960590, PMC12013540); it blocks lysine sites on plasminogen (PMC13886306); blood volume 70 mL/kg, about 5 L (PMC11818891); citrate binds calcium (PMC13235005, PMC13571567); neurogenic shock with injury above T6 (PMC12183822); intraosseous sites (PMC12514892, PMC11029384); urine 0.5 mL/kg an hour (PMC13636389); open thoracostomy is not for the spontaneously breathing patient (PMC8643006); cricothyroidotomy hand positions, blade edge to the feet (PMC4650961); finger thoracostomy steps (PMC13754488).
+- General teaching, no source opened: jaw thrust description, cannula and log-roll technique, 30-second handover and chest check, the reason a massive haemothorax gets blood before the drain.
+
+## Drawings wanted
+
+- After `b-tps-xsteps`: a limb tourniquet, in three steps (strap 5 to 7 cm above the wound, rod twisted and locked, time written), with labels strap, rod, clip, wound.
+- After `b-tps-airway`: the jaw thrust from the head of the bed, fingers behind the angles of the jaw, with an arrow forwards and a helper holding the head in line.
+
+## Pictures to import
+
+| Library id | S3 file | Title | Credit | sha256 |
+|---|---|---|---|---|
+| pelvic-binder-open-book (already listed by the orthopaedics note `polytrauma-primary-survey-dco`: same file, title and credit) | https://pmc-oa-opendata.s3.amazonaws.com/PMC13552638.1/cureus-0018-00000114194-i01.webp | Open-book pelvic injury and pelvic binder in place (Figure 1) | X-ray and photo: Cureus 2026;18(8):e114194, CC BY 4.0, via PMC | 3031627fc9796adc3990a3d47e7131d89a189aba58575dfacabfdca9c443240a |
+| trauma-cricothyroidotomy-steps-drawing | https://pmc-oa-opendata.s3.amazonaws.com/PMC10963650.1/gr2.jpg | Surgical cricothyroidotomy in three steps, line drawing (Figure 2) | Diagram: Int J Surg Case Rep 2024;117:109526, CC BY 4.0, via PMC | f3e0e79cf72227c77c33572ec297a19b865c613a68aafb7eb0e18564f5326d31 |
+| trauma-tension-pneumothorax-before-after-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC10535224.1/medicina-59-01631-g002.jpg | Left tension pneumothorax before and after needle and chest tube, supine film (Figure 2) | X-ray: Medicina (Kaunas) 2023;59(9):1631, CC BY 4.0, via PMC | 89614e14859fd0993cd2514c7927431155f46266540d6a5dbce525646e7c189b |
+| trauma-efast-windows-diagram | https://pmc-oa-opendata.s3.amazonaws.com/PMC12112529.1/jcm-14-03457-g002.jpg | Probe positions and findings in extended FAST, diagram (Figure 2) | Diagram: J Clin Med 2025;14(10):3457, CC BY 4.0, via PMC | 65b4c8c89bb2971eaced9a602a4e6a721cac06eaaecc099dbfde4bd351373160 |

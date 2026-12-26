@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 23
+        "minutes": 34
       },
       {
         "segment": "practice",
-        "minutes": 19
+        "minutes": 29
       },
       {
         "segment": "pg",
-        "minutes": 23
+        "minutes": 34
       },
       {
         "segment": "mbbs",
-        "minutes": 18
+        "minutes": 32
       }
     ],
     "aliases": [
@@ -77,21 +77,23 @@
       "id": "h-im-scan",
       "level": 1,
       "text": "Choosing the scan, and the dose it costs",
-      "minutes": 5
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-im-intro",
+      "content": "As a resident you request more scans than anyone else in the hospital, and you prepare patients for every scope and hold the camera at laparoscopy. After reading you should be able to pick the right first test, give contrast safely, prepare a patient on blood thinners for endoscopy, enter the abdomen for laparoscopy, and recognise the patient who is not recovering as they should."
     },
     {
       "type": "text",
       "id": "b-im-ask",
       "content": [
         {
-          "text": "Ask before you request: "
-        },
-        {
-          "text": "will the answer change what I do?",
+          "text": "Ask before you request: will the answer change what I do?",
           "bold": true
         },
         {
-          "text": " Then write the question on the form, not only the organ: \"fever day 6 after bowel join, leak?\" gets a better scan than \"CT abdomen\". Say what was operated on, kidney function, allergies, pregnancy and implants. Look at the pictures yourself, with the radiologist when the finding does not fit the patient. An unstable patient does not travel to a scanner."
+          "text": " Then write the question on the form, not only the organ: \"fever day 6 after bowel join, leak?\" gets a better scan than \"CT abdomen\", because the radiologist chooses the timing and the route of contrast to fit it. Say what was operated on, kidney function, allergies, pregnancy and implants. Look at the pictures yourself, with the radiologist when the finding does not fit the patient. An unstable patient does not travel to a scanner: treat or operate first."
         }
       ]
     },
@@ -109,8 +111,8 @@
         {
           "id": "r-xr",
           "cells": [
-            "Plain film",
-            "Chest, bones, free gas (sit the patient up for 10 minutes first), tube position",
+            "Plain film (X-ray)",
+            "Chest, bones, tube position, and free gas (sit the patient up for 10 minutes first, so that gas rises under the diaphragm)",
             "Most abdominal pain"
           ]
         },
@@ -119,47 +121,106 @@
           "cells": [
             "Ultrasound",
             "Gall bladder, pelvis, testis, veins, children, pregnancy, free fluid in trauma, guiding a needle",
-            "Gas and fat block it; depends on the operator"
+            "Gas and fat block the sound; the answer depends on the operator"
           ]
         },
         {
           "id": "r-ct",
           "cells": [
             "CT with contrast",
-            [
-              {
-                "text": "The acute abdomen",
-                "bold": true
-              },
-              {
-                "text": ", trauma, cancer staging, leaks and collections"
-              }
-            ],
-            "Gallstones that do not calcify; radiation"
+            "The acute abdomen, trauma, cancer staging, leaks and collections",
+            "Gallstones that do not calcify; it also costs radiation"
           ]
         },
         {
           "id": "r-mr",
           "cells": [
             "MRI",
-            "Bile duct (MRCP), rectum, fistula, spine, soft tissue; pregnancy without gadolinium",
-            "Slow; metal and some implants; the restless patient"
+            "Bile duct (MRCP, which shows still fluid without contrast), rectum, fistula, spine, soft tissue; pregnancy without gadolinium",
+            "It is slow, and unsafe with loose metal and some implants; a restless patient blurs it"
           ]
         },
         {
           "id": "r-pet",
           "cells": [
             "PET-CT",
-            "Active cancer and hidden spread",
-            "Brain, small deposits, mucinous tumours; inflammation lights up too"
+            "Active cancer and hidden spread: it lights up tissue that burns glucose",
+            "Brain (always bright), small deposits, mucinous tumours; inflammation lights up too"
           ]
         },
         {
           "id": "r-ir",
           "cells": [
             "Interventional radiology",
-            "Drain pus, stop bleeding, open a duct or vessel",
-            "Needs safe clotting and a safe route"
+            "Treatment through a needle: drain pus, stop bleeding, open a duct or vessel",
+            "Needs safe clotting and a safe route past bowel and vessels"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-im-phase",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-plain",
+          "text": [
+            {
+              "text": "No contrast:",
+              "bold": true
+            },
+            {
+              "text": " stones and fresh blood, both of which are bright by themselves."
+            }
+          ]
+        },
+        {
+          "id": "i-art",
+          "text": [
+            {
+              "text": "Arterial phase",
+              "bold": true
+            },
+            {
+              "text": " (roughly 25 to 35 seconds after injection): arteries are full. Ask for it when the question is bleeding, a blocked gut artery or an aneurysm. It needs a good cannula, 18 or 20 gauge at the elbow, because the injection is fast."
+            }
+          ]
+        },
+        {
+          "id": "i-ven",
+          "text": [
+            {
+              "text": "Portal venous phase",
+              "bold": true
+            },
+            {
+              "text": " (about 70 seconds): liver, bowel wall and abscess rims are brightest. This is the usual scan for the acute abdomen."
+            }
+          ]
+        },
+        {
+          "id": "i-late",
+          "text": [
+            {
+              "text": "Delayed phase",
+              "bold": true
+            },
+            {
+              "text": " (minutes): contrast has reached the urine. Ask for it when a ureter or bladder may leak."
+            }
+          ]
+        },
+        {
+          "id": "i-gut",
+          "text": [
+            {
+              "text": "Contrast in the bowel:",
+              "bold": true
+            },
+            {
+              "text": " by mouth or rectum when you suspect a leak from a join."
+            }
           ]
         }
       ]
@@ -169,21 +230,14 @@
       "id": "b-im-dose",
       "content": [
         {
-          "text": "Typical doses: chest film "
+          "text": "Typical doses: chest film 0.02 mSv, abdominal film 0.7, CT of the abdomen about 10, PET-CT about 14. (The millisievert, mSv, measures radiation harm to the whole body.) Natural background is about 2 to 3 mSv a year. So "
         },
         {
-          "text": "0.02 mSv",
+          "text": "one abdominal CT is roughly 500 chest films",
           "bold": true
         },
         {
-          "text": ", abdominal film 0.7, CT of the abdomen "
-        },
-        {
-          "text": "about 10",
-          "bold": true
-        },
-        {
-          "text": ", PET-CT about 14. Natural background is about 2 to 3 mSv a year. So one abdominal CT is roughly 500 chest films, or 3 to 4 years of living on earth. The added lifetime risk of a fatal cancer is about 1 in 2,000: small for a sick adult of 70, larger for a child having many scans. Ultrasound and MRI use no ionising radiation."
+          "text": ", or 3 to 4 years of living on earth. The added lifetime risk of a fatal cancer is about 1 in 2,000: small for a sick adult of 70, larger for a child having many scans. Ultrasound and MRI use no ionising radiation."
         }
       ]
     },
@@ -212,7 +266,7 @@
               "bold": true
             },
             {
-              "text": " one phase, only the area needed, child settings. In theatre use short bursts, keep the detector close and the tube far, and stand back. Doubling your distance cuts scatter to a quarter."
+              "text": " one phase, only the area needed, child settings. In theatre use short bursts, keep the detector close to the patient and the tube far, and stand back. Doubling your distance cuts scatter from the patient to a quarter."
             }
           ]
         },
@@ -224,7 +278,7 @@
               "bold": true
             },
             {
-              "text": " ask and test. Harm to the baby has not been shown below 50 mGy, so never withhold a scan that could save the mother."
+              "text": " ask and test. Harm to the baby has not been shown below 50 mGy, and one CT of the mother's abdomen is usually less than that, so never withhold a scan that could save her."
             }
           ]
         },
@@ -236,7 +290,7 @@
               "bold": true
             },
             {
-              "text": " screen for pacemaker, aneurysm clip, cochlear implant and metal in the eye. Many modern implants are allowed under set conditions; check the model."
+              "text": " the magnet is always on. Screen for pacemaker, aneurysm clip, cochlear implant and metal in the eye. Many modern implants are allowed under set conditions; check the model."
             }
           ]
         }
@@ -252,7 +306,12 @@
       "id": "h-im-contrast",
       "level": 1,
       "text": "Contrast: kidney, allergy and spill",
-      "minutes": 4
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-im-conwhy",
+      "content": "Fear of contrast harms more surgical patients than contrast does. Learn the few real dangers and their limits."
     },
     {
       "type": "table",
@@ -261,83 +320,49 @@
       "rowHeaders": true,
       "columns": [
         "Worry",
-        "Rule"
+        "What to do, and why"
       ],
       "rows": [
         {
           "id": "r-kid",
           "cells": [
             "Kidney injury from iodine contrast",
-            [
-              {
-                "text": "Rare when eGFR is 45 or more. "
-              },
-              {
-                "text": "Below 30, or in acute kidney injury",
-                "bold": true
-              },
-              {
-                "text": " and not on dialysis: IV saline from about 1 hour before to several hours after. Between 30 and 44 decide case by case. "
-              },
-              {
-                "text": "Do not delay a life-saving scan",
-                "bold": true
-              }
-            ]
+            "Rare when eGFR (the estimated filtration rate) is 45 or more. Below 30, or in acute kidney injury and not on dialysis: IV saline from about 1 hour before to several hours after, which keeps contrast moving through the tubules. Between 30 and 44 decide case by case. Do not delay a life-saving scan"
           ]
         },
         {
           "id": "r-met",
           "cells": [
             "Metformin",
-            "ACR and ESUR: stop at eGFR below 30 or in acute kidney injury, and restart after 48 hours if the kidneys are steady. The US label is stricter: also hold at 30 to 60, in liver disease, alcohol excess or heart failure, and for contrast into an artery"
+            "It does not harm the kidney, but it builds up and causes lactic acidosis if the kidney fails. ACR (American) and ESUR (European) radiology guidance: stop at eGFR below 30 or in acute kidney injury, and restart after 48 hours if the kidneys are steady. The US label is stricter: also hold at 30 to 60, in liver disease, alcohol excess or heart failure, and for contrast into an artery"
           ]
         },
         {
           "id": "r-all",
           "cells": [
             "Past reaction to contrast",
-            [
-              {
-                "text": "Find out which agent. "
-              },
-              {
-                "text": "Use a different one",
-                "bold": true
-              },
-              {
-                "text": "; a steroid, if your protocol uses one, needs hours to work. Leave the cannula in and watch for 30 minutes after. A shellfish or iodine-skin-prep allergy does not matter"
-              }
-            ]
+            "Find out which agent and use a different one. A steroid, if your protocol uses one, needs hours to work, so it does not help an urgent scan. Leave the cannula in and watch for 30 minutes after. A shellfish or iodine-skin-prep allergy does not matter"
           ]
         },
         {
           "id": "r-thy",
           "cells": [
             "Overactive thyroid",
-            "Iodine can set off a storm. It also spoils radioiodine scans and treatment for weeks"
+            "The iodine load can set off a thyroid storm. It also spoils radioiodine scans and treatment for weeks"
           ]
         },
         {
           "id": "r-gad",
           "cells": [
-            "Gadolinium and poor kidneys",
-            "Nephrogenic systemic fibrosis came mostly from older linear agents. With the newer group II agents the risk at eGFR below 30 is close to nil"
+            "Gadolinium (MRI contrast) and poor kidneys",
+            "Nephrogenic systemic fibrosis (hard, scarred skin and organs) came mostly from older linear agents. With the newer group II agents the risk at eGFR below 30 is close to nil"
           ]
         },
         {
           "id": "r-bar",
           "cells": [
             "Possible perforation or leak",
-            [
-              {
-                "text": "No barium:",
-                "bold": true
-              },
-              {
-                "text": " it inflames and scars the peritoneum. Use water-soluble contrast. If the patient may inhale it, choose a low-osmolar one, since the strong type floods the lungs"
-              }
-            ]
+            "No barium: it inflames and scars the peritoneum. Use water-soluble contrast. If the patient may inhale it, choose a low-osmolar one, since the strong type draws water into the lungs"
           ]
         }
       ]
@@ -371,11 +396,24 @@
           "text": " wheeze, throat swelling, low pressure or collapse within minutes. Stop the injection, call for help, lay the patient flat with legs raised, and give "
         },
         {
-          "text": "adrenaline 0.5 mg IM",
+          "text": "adrenaline 0.5 mg IM (0.5 mL of 1 in 1,000) into the outer thigh",
           "bold": true
         },
         {
-          "text": " (0.5 mL of 1 in 1,000) into the outer thigh. Repeat every 5 minutes if needed. Add high-flow oxygen and fast IV fluid. Antihistamine and steroid come after, never instead. Hives alone need only watching and an antihistamine. Observe, record the agent and tell the patient its name."
+          "text": ", where muscle absorbs it fast. Repeat every 5 minutes if needed. Add high-flow oxygen and fast IV fluid. Antihistamine and steroid come after, never instead. Hives alone need only watching and an antihistamine. Observe, record the agent and tell the patient its name."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-im-spill",
+      "content": [
+        {
+          "text": "Spill into the arm (extravasation).",
+          "bold": true
+        },
+        {
+          "text": " The arm swells and hurts at the cannula as the pump runs. Stop the injection, draw back what you can, remove the cannula, raise the arm and put on a cold compress. Check the pulse, feeling and finger movement over the next hours. Most settle. Call a surgeon the same hour for pain that grows, blisters, numb fingers or a tense forearm: this can be compartment syndrome. Prevent it: flush the cannula with saline first and avoid the back of the hand."
         }
       ]
     },
@@ -389,7 +427,12 @@
       "id": "h-im-scope",
       "level": 1,
       "text": "Endoscopy: types, preparation and trouble",
-      "minutes": 5
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-im-scopewhy",
+      "content": "Endoscopy goes wrong in three places: the preparation, the sedation and the hours afterwards."
     },
     {
       "type": "table",
@@ -405,9 +448,9 @@
         {
           "id": "r-ogd",
           "cells": [
-            "Upper GI endoscopy",
-            "To the second part of the duodenum: biopsy, band, clip, dilate, stent, feeding tube",
-            "Fasting; airway in a bleed"
+            "Upper GI endoscopy (OGD)",
+            "To the second part of the duodenum: biopsy, band varices, clip a bleeder, dilate, stent, place a feeding tube",
+            "Needs an empty stomach; in a bleed the airway is at risk, so intubate first if the patient is drowsy"
           ]
         },
         {
@@ -421,16 +464,8 @@
         {
           "id": "r-ercp",
           "cells": [
-            "ERCP",
-            [
-              {
-                "text": "Bile and pancreatic ducts: cut the sphincter, remove stones, stent. "
-              },
-              {
-                "text": "Treatment, not diagnosis",
-                "bold": true
-              }
-            ],
+            "ERCP (endoscopic retrograde cholangiopancreatography)",
+            "A side-viewing scope finds the papilla; contrast and X-ray show the bile and pancreatic ducts. Cut the sphincter, remove stones, stent. Use it for treatment, not diagnosis, which MRCP does safely",
             "Pancreatitis"
           ]
         },
@@ -438,34 +473,23 @@
           "id": "r-eus",
           "cells": [
             "Endoscopic ultrasound",
-            "Depth of early tumours, pancreas, small duct stones; needle biopsy; drain a pancreatic collection",
-            "Skill"
+            "A probe on the scope tip: depth of early tumours, pancreas, small duct stones; needle biopsy; drain a pancreatic collection",
+            "Needs special skill"
           ]
         },
         {
           "id": "r-cap",
           "cells": [
-            "Capsule",
+            "Capsule (a swallowed camera)",
             "Small bowel bleeding when upper and lower scopes are clear",
-            [
-              {
-                "text": "No biopsy; "
-              },
-              {
-                "text": "sticks at a stricture",
-                "bold": true
-              },
-              {
-                "text": " (about 1 to 2%, more in Crohn's disease). If one is possible, send a dissolving test capsule first"
-              }
-            ]
+            "No biopsy; it sticks at a stricture (about 1 to 2%, more in Crohn's disease). If one is possible, send a dissolving test capsule first"
           ]
         },
         {
           "id": "r-ent",
           "cells": [
             "Balloon enteroscopy",
-            "Reaches a small bowel lesion to biopsy or treat it",
+            "A balloon pleats the small bowel over the scope, to biopsy or treat a lesion deep in it",
             "Long procedure"
           ]
         }
@@ -484,7 +508,7 @@
               "bold": true
             },
             {
-              "text": " no food for 6 hours, clear fluids until 2 hours before."
+              "text": " no food for 6 hours, clear fluids until 2 hours before, so that the stomach is empty when the throat is numb and the patient sleepy."
             }
           ]
         },
@@ -496,14 +520,7 @@
               "bold": true
             },
             {
-              "text": " low-fibre diet the day before, then "
-            },
-            {
-              "text": "split-dose",
-              "bold": true
-            },
-            {
-              "text": " polyethylene glycol. Start the second half within 5 hours of the test and finish 2 hours before. Avoid sodium phosphate in old age, heart failure and kidney disease, and never use mannitol if diathermy is planned: the gas can explode."
+              "text": " low-fibre diet the day before, then split-dose polyethylene glycol. Start the second half within 5 hours of the test and finish 2 hours before; the late dose washes out the bile that runs down overnight. Avoid sodium phosphate in old age, heart failure and kidney disease, and never use mannitol if diathermy is planned: the gas can explode. The Boston scale scores three parts of the colon from 0 to 3; a total of 6 or more with at least 2 in each part is adequate. With less, repeat the test: a polyp can hide."
             }
           ]
         },
@@ -511,11 +528,11 @@
           "id": "i-low",
           "text": [
             {
-              "text": "Blood thinners, simple look and biopsy:",
+              "text": "Blood thinners, low bleeding risk",
               "bold": true
             },
             {
-              "text": " carry on. Leave out the morning dose of a direct anticoagulant."
+              "text": " (a simple look and biopsy): carry on. Leave out the morning dose of a direct anticoagulant, such as apixaban or rivaroxaban."
             }
           ]
         },
@@ -579,7 +596,7 @@
               "bold": true
             },
             {
-              "text": " oxygen, pulse oximeter, a person whose only job is the patient, and flumazenil and naloxone in the room. If you need both drugs, give the opioid first, then the benzodiazepine, and cut both doses. No driving or alcohol for 24 hours."
+              "text": " oxygen, pulse oximeter, a person whose only job is the patient, and flumazenil and naloxone (which reverse the benzodiazepine and the opioid) in the room. If you need both drugs, give the opioid first, then the benzodiazepine, and cut both doses, because together they stop breathing. No driving or alcohol for 24 hours."
             }
           ]
         }
@@ -601,7 +618,7 @@
           "cells": [
             "Sedation: low oxygen, aspiration",
             "The commonest harm of a simple upper endoscopy",
-            "Stop, open the airway, oxygen, reverse"
+            "Stop, open the airway, give oxygen, reverse the drugs"
           ]
         },
         {
@@ -635,45 +652,23 @@
           "id": "r-burn",
           "cells": [
             "Post-polypectomy syndrome",
-            [
-              {
-                "text": "Pain, fever and local tenderness; "
-              },
-              {
-                "text": "no free gas",
-                "bold": true
-              },
-              {
-                "text": " on CT"
-              }
-            ],
-            "Fluids, antibiotics, watch: the burn is deep but not through"
+            "Pain, fever and local tenderness; no free gas on CT",
+            "Fluids, antibiotics, watch: the burn is deep but not through the wall"
           ]
         },
         {
           "id": "r-pep",
           "cells": [
             "Pancreatitis after ERCP",
-            "About 4 to 10%; more in young women and difficult entry",
-            [
-              {
-                "text": "Prevent: "
-              },
-              {
-                "text": "diclofenac or indometacin 100 mg rectally",
-                "bold": true
-              },
-              {
-                "text": " just before or after, unless contraindicated; a small pancreatic stent in high risk"
-              }
-            ]
+            "New upper abdominal pain with amylase or lipase over 3 times normal the next day. About 4 to 10%; more in young women and difficult entry",
+            "Prevent it: diclofenac or indometacin 100 mg rectally just before or after, unless contraindicated; a small pancreatic stent in high risk."
           ]
         },
         {
           "id": "r-chol",
           "cells": [
             "Cholangitis after ERCP",
-            "Fever in a duct that was filled but not drained",
+            "Fever and jaundice in a duct that was filled with contrast but not drained",
             "Antibiotics and drain the duct"
           ]
         }
@@ -709,7 +704,12 @@
       "id": "h-im-lap",
       "level": 1,
       "text": "Laparoscopy: what the gas does, and getting in",
-      "minutes": 5
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-im-lapwhy",
+      "content": "Laparoscopy swaps a large wound for gas under pressure and blind first steps. Most of its special dangers come from one of these."
     },
     {
       "type": "table",
@@ -726,15 +726,15 @@
           "id": "r-co2",
           "cells": [
             "Carbon dioxide",
-            "Absorbed: end-tidal level rises, mild acidosis, fast heart. Chosen because it dissolves well and does not burn",
-            "Breathe faster on the ventilator"
+            "It is absorbed: end-tidal level (in the breath) rises, with mild acidosis and a fast heart. It is chosen because it dissolves well, so a bubble in a vein is less deadly, and it does not burn",
+            "The anaesthetist sets the ventilator to breathe faster"
           ]
         },
         {
           "id": "r-heart",
           "cells": [
             "Heart",
-            "Resistance up, venous return down, output down, above all over 15 mmHg",
+            "Gas squeezes the vena cava: less blood returns, resistance rises and output falls, above all over 15 mmHg",
             "Fill the patient first; use the lowest pressure that gives a view"
           ]
         },
@@ -742,15 +742,7 @@
           "id": "r-vagal",
           "cells": [
             "Vagus",
-            [
-              {
-                "text": "Stretching the peritoneum can cause a "
-              },
-              {
-                "text": "slow heart, even arrest",
-                "bold": true
-              }
-            ],
+            "Stretching the peritoneum can cause a slow heart, even arrest, usually in the first minutes",
             "Let gas out; atropine 0.6 mg; refill slowly"
           ]
         },
@@ -758,16 +750,16 @@
           "id": "r-lung",
           "cells": [
             "Lungs",
-            "Diaphragm up, airway pressure up, bases collapse. Head-down can slide the tube into the right bronchus",
-            "PEEP; check the tube after tilting"
+            "The diaphragm is pushed up, airway pressure rises and the bases collapse. Head-down can slide the tube into the right bronchus",
+            "PEEP (pressure held at the end of each breath); check the tube after tilting"
           ]
         },
         {
           "id": "r-kidney",
           "cells": [
             "Kidney and veins",
-            "Urine falls; blood pools in the legs",
-            "Do not chase urine with litres of fluid; VTE prophylaxis"
+            "Urine falls because the kidneys are squeezed; blood pools in the legs",
+            "Do not chase urine with litres of fluid; give prophylaxis against venous clots"
           ]
         },
         {
@@ -808,7 +800,7 @@
               "bold": true
             },
             {
-              "text": " cut down and see the peritoneum. Prefer it after previous surgery, in pregnancy and in distension."
+              "text": " cut down through skin and fascia, lift the fascia with two stay stitches, and open the peritoneum under your eye. Sweep a finger round to feel for stuck bowel, put in a blunt port and tie the stitches to it. Prefer it after previous surgery, in pregnancy and in distension."
             }
           ]
         },
@@ -816,18 +808,11 @@
           "id": "i-veress",
           "text": [
             {
-              "text": "Veress needle:",
+              "text": "Veress needle",
               "bold": true
             },
             {
-              "text": " through the base of the umbilicus, lifted wall, angled to the pelvis in a thin patient and nearer vertical in an obese one. "
-            },
-            {
-              "text": "A first pressure under 8 mmHg with free flow",
-              "bold": true
-            },
-            {
-              "text": " is the best sign that you are in. Two or three failed tries: change method."
+              "text": " (a spring-loaded needle whose blunt inner tip springs out once it is through): through the base of the umbilicus, where the wall is thinnest. Lift the wall and aim at the pelvis in a thin patient, nearer vertical in an obese one. You feel two clicks, fascia then peritoneum. A first pressure under 8 mmHg with free flow is the best sign that you are in. Two or three failed tries: change method."
             }
           ]
         },
@@ -851,14 +836,11 @@
           "id": "i-second",
           "text": [
             {
-              "text": "All other ports under vision. See the "
-            },
-            {
-              "text": "inferior epigastric vessels",
+              "text": "All other ports under vision.",
               "bold": true
             },
             {
-              "text": " and stay lateral to them. Place ports in a triangle facing the target."
+              "text": " See the inferior epigastric vessels on the inside of the wall and stay lateral to them. Place ports in a triangle facing the target, a hand's breadth apart, so that the instruments meet at an angle and do not fence."
             }
           ]
         }
@@ -868,6 +850,26 @@
         "practice",
         "pg"
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-im-palmer-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "4d2d3cfe48d0967478876ce9f6b300b25df5f92da2dd080c1e17e1bcebf20c21",
+        "width": 762,
+        "height": 545
+      },
+      "alt": "Two photographs of a draped abdomen. Left: gloved hands lift the abdominal wall and hold a needle, joined to gas tubing, in the upper abdomen. Right: the needle stands alone below the left rib margin, well away from the umbilicus.",
+      "caption": "A Veress needle at Palmer's point. Left: the wall is lifted before the needle goes in, to draw it off the bowel. Right: the needle sits below the left ribs, far from the scar at the umbilicus where bowel may be stuck.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Veress needle inserted at Palmer's point in the left upper abdomen (Fig 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11782402/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Langenbecks Arch Surg 2025;410(1):57, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "algorithm",
@@ -890,7 +892,7 @@
         },
         {
           "id": "n-bleed",
-          "text": "Blood in the needle or abdomen, or a swelling behind the peritoneum?",
+          "text": "Fast heart: is there blood in the needle or abdomen, or a swelling behind the peritoneum?",
           "branches": [
             {
               "label": "Yes",
@@ -908,7 +910,7 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Gas embolism. Left side down with head down, 100% oxygen, draw gas back through a central line if there is one, resuscitate."
+              "outcome": "Gas embolism: a bubble blocks the outflow of the right heart. Left side down with head down, which floats it away from the outflow; 100% oxygen, draw gas back through a central line if there is one, resuscitate."
             },
             {
               "label": "No, normal or high",
@@ -935,7 +937,18 @@
     {
       "type": "pearl",
       "id": "b-im-which",
-      "content": "No entry method has been proved the safest: the 2019 Cochrane review of 57 trials could not separate them, because serious injuries are too rare. About half of all serious injuries happen while getting in. So use the method you know, and know a second one. Do not start laparoscopy in uncorrected shock or with an uncorrected clotting fault, or where the team cannot open at once. Severe heart or lung disease and a grossly distended bowel are strong reasons to think again. Converting to open surgery is good judgement, not a complication: consent every patient for it."
+      "content": [
+        {
+          "text": "No entry method has been proved the safest: the 2019 Cochrane review of 57 trials could not separate them, because serious injuries are too rare. "
+        },
+        {
+          "text": "About half of all serious injuries happen while getting in.",
+          "bold": true
+        },
+        {
+          "text": " So use the method you know, and know a second one. Do not start laparoscopy in uncorrected shock or with an uncorrected clotting fault, or where the team cannot open at once. Severe heart or lung disease and a grossly distended bowel are strong reasons to think again. Converting to open surgery is good judgement, not a complication: consent every patient for it."
+        }
+      ]
     },
     {
       "type": "question",
@@ -947,7 +960,25 @@
       "id": "h-im-comp",
       "level": 1,
       "text": "After the ports come out, and robotics",
-      "minutes": 4
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-im-compwhy",
+      "content": "The patient is often home by the next day, so the first warning may be a phone call."
+    },
+    {
+      "type": "text",
+      "id": "b-im-close",
+      "content": [
+        {
+          "text": "Leaving the abdomen.",
+          "bold": true
+        },
+        {
+          "text": " Before you finish, look again at the operation site and under the first entry, drop the pressure and look for bleeding that the gas was holding back. Take the side ports out under vision. Open the taps and press the gas out, because what stays behind causes shoulder pain. Close the fascia at ports of 10 mm or more with a stitch you can see."
+        }
+      ]
     },
     {
       "type": "table",
@@ -979,9 +1010,9 @@
         {
           "id": "r-emph",
           "cells": [
-            "Surgical emphysema",
+            "Surgical emphysema (gas under the skin)",
             "Long operation, high pressure, gas outside the peritoneum",
-            "Crackling skin and a climbing end-tidal level. Lower the pressure; check the neck and airway before removing the tube"
+            "Crackling skin and a climbing end-tidal level. Lower the pressure; check the neck and airway before removing the tube, since swelling there can block breathing"
           ]
         },
         {
@@ -989,7 +1020,7 @@
           "cells": [
             "Shoulder-tip pain",
             "Day 0 to 3, worst at about 24 hours",
-            "Phrenic irritation. Empty the gas fully. Pain that grows is not this"
+            "The phrenic nerve supplies both diaphragm and shoulder skin, so gas under the diaphragm hurts at the shoulder. Pain that grows is not this"
           ]
         },
         {
@@ -997,18 +1028,7 @@
           "cells": [
             "Port-site hernia",
             "Days to years",
-            [
-              {
-                "text": "Close the fascia at ports of "
-              },
-              {
-                "text": "10 mm or more",
-                "bold": true
-              },
-              {
-                "text": ". Vomiting with a painful port: CT"
-              }
-            ]
+            "Bowel slips through an unclosed hole, often only part of its wall. Vomiting with a painful port: CT"
           ]
         },
         {
@@ -1036,6 +1056,26 @@
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-im-hernia-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "378fa9bf761451636fc3db378338c462d959192c94f7b407a581a1b643a1bea7",
+        "width": 598,
+        "height": 1009
+      },
+      "alt": "Two CT images without contrast. Top, a cross-section of the pelvis; bottom, a front view. In each a yellow arrow points to a round loop of bowel lying in the abdominal wall on the patient's right, with black streaks of gas in the tissue near it.",
+      "caption": "Port-site hernia. A loop of small bowel (yellow arrows) is trapped in the wall at an 8 mm robotic port that was not closed, 11 days after surgery. Small ports usually stay open safely, but not always.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT of small bowel trapped in an 8 mm port-site hernia after robotic surgery (Fig 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987427/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Surg Case Rep 2024;10:75, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "trap",
@@ -1084,25 +1124,11 @@
       "id": "b-im-robot",
       "content": [
         {
-          "text": "Robotic surgery",
+          "text": "Robotic surgery is laparoscopy with a better hand.",
           "bold": true
         },
         {
-          "text": " is laparoscopy with a better hand. The surgeon sits at a console with a magnified three-dimensional view; wristed instruments copy each movement, and tremor is filtered out. It helps most deep in a narrow space: prostate, rectum, kidney-sparing surgery. Against it: cost, setting-up time, and "
-        },
-        {
-          "text": "no sense of touch in most systems",
-          "bold": true
-        },
-        {
-          "text": ", so thread snaps and tissue tears by sight alone. Results are mostly equal to good laparoscopy. In ROLARR (rectal cancer) conversion to open surgery was 8.1% against 12.2%, not a proven difference; the later REAL trial favoured the robot. Before each case agree who will "
-        },
-        {
-          "text": "undock in an emergency",
-          "bold": true
-        },
-        {
-          "text": ", since the patient cannot be moved while the arms are attached."
+          "text": " The surgeon sits at a console with a magnified three-dimensional view; wristed instruments copy each movement, and tremor is filtered out. It helps most deep in a narrow space: prostate, rectum, kidney-sparing surgery. Against it: cost, setting-up time, and no sense of touch in most systems, so the surgeon judges tension by sight, and thread snaps or tissue tears. Results are mostly equal to good laparoscopy. In ROLARR (a trial in rectal cancer) conversion to open surgery was 8.1% against 12.2%, not a proven difference; the later REAL trial favoured the robot. Before each case agree who will undock in an emergency, since the patient cannot be moved while the arms are attached."
         }
       ],
       "segments": [

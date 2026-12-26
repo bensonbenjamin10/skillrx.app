@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 29
+        "minutes": 38
       },
       {
         "segment": "practice",
-        "minutes": 20
-      },
-      {
-        "segment": "pg",
         "minutes": 27
       },
       {
+        "segment": "pg",
+        "minutes": 35
+      },
+      {
         "segment": "mbbs",
-        "minutes": 19
+        "minutes": 26
       }
     ],
     "aliases": [
@@ -69,42 +69,137 @@
       "id": "h-sd-back",
       "level": 1,
       "text": "Back pain: find the few that matter",
-      "minutes": 7
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-sd-intro",
+      "content": [
+        {
+          "text": "Back pain fills every outpatient clinic, and nearly all of it settles by itself. Your job is to find the few patients who cannot wait: the numb saddle, the infected disc, the weak leg, the cancer. After reading, you should be able to sort a back pain in ten minutes, name the root that is trapped, say who needs an MRI tonight, and explain to a family what happens next in a slipped disc, a curved spine or spinal tuberculosis."
+        }
+      ]
     },
     {
       "type": "text",
       "id": "b-sd-sort",
       "content": [
         {
-          "text": "Put every back pain into one of three groups. "
+          "text": "Put every back pain into one of three groups, because each has its own plan. "
         },
         {
           "text": "Mechanical",
           "bold": true
         },
         {
-          "text": ", about nine in ten: worse with movement, eases with rest, settles in weeks. "
+          "text": ", about nine in ten: worse with movement, eases with rest, and settles in weeks. "
         },
         {
           "text": "Root pain (sciatica)",
           "bold": true
         },
         {
-          "text": ": leg pain worse than back pain, running below the knee. "
+          "text": ": leg pain worse than back pain, sharp, and running below the knee. "
         },
         {
           "text": "Serious cause",
           "bold": true
         },
         {
-          "text": ", a few in a hundred: cancer, infection, fracture, cauda equina syndrome or inflammatory disease. Mechanical pain needs an explanation, movement and a short NSAID course, "
+          "text": ", a few in a hundred: cancer, infection, fracture, cauda equina syndrome or inflammatory disease. Mechanical pain needs an explanation, movement and a short course of a non-steroidal anti-inflammatory drug (NSAID), "
         },
         {
           "text": "not a scan and not bed rest",
           "bold": true
         },
         {
-          "text": ". Disc bulges are common in people with no pain, so an early MRI often misleads."
+          "text": ". Disc bulges are common in people with no pain, so an early MRI often finds something that is not the cause."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sd-exam",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-sd-ex-1",
+          "text": [
+            {
+              "text": "Standing.",
+              "bold": true
+            },
+            {
+              "text": " Look from behind and from the side for a curve, a sharp angle or a step. Press each spinous process: sharp pain at one bone suggests infection, fracture or tumour. Ask the patient to walk on the heels (L5) and on tiptoe (S1)."
+            }
+          ]
+        },
+        {
+          "id": "i-sd-ex-2",
+          "text": [
+            {
+              "text": "Straight-leg raise.",
+              "bold": true
+            },
+            {
+              "text": " Patient on the back. Lift the straight leg by the heel. A positive test brings on the "
+            },
+            {
+              "text": "leg",
+              "bold": true
+            },
+            {
+              "text": " pain, below the knee, between about 30 and 70 degrees; back pain alone, or tight hamstrings, is not positive. Lower the leg until the pain goes and bend the foot up: if the pain returns, the root is stretched."
+            }
+          ]
+        },
+        {
+          "id": "i-sd-ex-3",
+          "text": [
+            {
+              "text": "Other leg.",
+              "bold": true
+            },
+            {
+              "text": " Pain in the bad leg on lifting the good one is less common but more specific for a disc prolapse."
+            }
+          ]
+        },
+        {
+          "id": "i-sd-ex-4",
+          "text": [
+            {
+              "text": "Femoral stretch",
+              "bold": true
+            },
+            {
+              "text": ", for the L2 to L4 roots. Patient prone. Bend the knee and extend the hip: pain in the front of the thigh is positive."
+            }
+          ]
+        },
+        {
+          "id": "i-sd-ex-5",
+          "text": [
+            {
+              "text": "Power, reflexes and feeling",
+              "bold": true
+            },
+            {
+              "text": " root by root, then the plantar response. An upgoing toe means the cord, not a lumbar root."
+            }
+          ]
+        },
+        {
+          "id": "i-sd-ex-6",
+          "text": [
+            {
+              "text": "Saddle.",
+              "bold": true
+            },
+            {
+              "text": " Test pinprick round the anus in every patient with leg signs, and write down the result. Feel the foot pulses and the hips, which can both mimic root pain."
+            }
+          ]
         }
       ]
     },
@@ -124,76 +219,164 @@
           "cells": [
             [
               {
-                "text": "Numb saddle, bladder, bowel or sexual change, sciatica on both sides",
-                "bold": true
+                "text": "Numb saddle; change in bladder, bowel or sexual function; sciatica on both sides"
               }
             ],
-            "Cauda equina syndrome",
-            "Emergency MRI, now"
+            [
+              {
+                "text": "Cauda equina syndrome"
+              }
+            ],
+            [
+              {
+                "text": "Emergency MRI, now",
+                "bold": true
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-f-ca",
           "cells": [
-            "Past cancer, weight loss, night or thoracic pain",
-            "Metastasis, myeloma",
-            "MRI of the whole spine; blood count, calcium, ESR, protein electrophoresis"
+            [
+              {
+                "text": "Past cancer, weight loss, pain at night or in the thoracic spine"
+              }
+            ],
+            [
+              {
+                "text": "Metastasis, myeloma"
+              }
+            ],
+            [
+              {
+                "text": "MRI of the whole spine, as deposits are often multiple; blood count, calcium, ESR, protein electrophoresis"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-f-inf",
           "cells": [
-            "Fever, diabetes, dialysis, injected drugs, weeks of pain with night sweats",
-            "Tuberculosis, pyogenic discitis, epidural abscess",
-            "CRP, blood cultures, MRI with contrast"
+            [
+              {
+                "text": "Fever, diabetes, dialysis or injected drugs; or weeks of pain with night sweats"
+              }
+            ],
+            [
+              {
+                "text": "Tuberculosis, pyogenic discitis (infected disc), epidural abscess"
+              }
+            ],
+            [
+              {
+                "text": "CRP, blood cultures, MRI with contrast"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-f-fx",
           "cells": [
-            "Minor fall in an older person or on steroids",
-            "Fragility fracture",
-            "X-ray, then MRI if unclear"
+            [
+              {
+                "text": "Minor fall in an older person or a patient on steroids"
+              }
+            ],
+            [
+              {
+                "text": "Fragility fracture"
+              }
+            ],
+            [
+              {
+                "text": "X-ray, then MRI if unclear"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-f-inflam",
           "cells": [
-            "Under 45, morning stiffness, better with exercise",
-            "Axial spondyloarthritis",
-            "CRP, HLA-B27, MRI of the sacroiliac joints"
+            [
+              {
+                "text": "Under 45, morning stiffness, better with exercise"
+              }
+            ],
+            [
+              {
+                "text": "Axial spondyloarthritis (inflammation of the spine and sacroiliac joints)"
+              }
+            ],
+            [
+              {
+                "text": "CRP, HLA-B27, MRI of the sacroiliac joints"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-f-ra",
           "cells": [
-            "Rheumatoid arthritis with neck pain or clumsy hands",
-            "Slip of C1 on C2",
-            "X-rays in flexion and extension, MRI. Warn the anaesthetist before any intubation"
+            [
+              {
+                "text": "Rheumatoid arthritis with neck pain or clumsy hands"
+              }
+            ],
+            [
+              {
+                "text": "Slip of C1 on C2, because inflammation loosens the ligament that holds the odontoid peg"
+              }
+            ],
+            [
+              {
+                "text": "X-rays in flexion and extension, MRI. Warn the anaesthetist before any intubation"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-f-as",
           "cells": [
-            "Ankylosing spondylitis and any fall",
-            "Hidden fracture, epidural haematoma",
-            "CT of the spine, then MRI. Keep the spine still in its usual position"
+            [
+              {
+                "text": "Ankylosing spondylitis and any fall"
+              }
+            ],
+            [
+              {
+                "text": "Hidden fracture, epidural haematoma. The fused spine snaps like a long bone"
+              }
+            ],
+            [
+              {
+                "text": "CT of the spine, then MRI. Keep the spine still in its usual position; do not force it straight"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-f-cord",
           "cells": [
-            "Stiff clumsy legs, brisk reflexes, upgoing toes",
             [
               {
-                "text": "Cord compression: "
+                "text": "Stiff clumsy legs, brisk reflexes, upgoing toes"
+              }
+            ],
+            [
+              {
+                "text": "Cord compression. The cord ends at about L1, so "
               },
               {
                 "text": "look above L1",
                 "bold": true
               }
             ],
-            "Emergency MRI of the whole spine"
+            [
+              {
+                "text": "Emergency MRI of the whole spine"
+              }
+            ]
           ]
         }
       ]
@@ -296,16 +479,40 @@
       "title": "Where people go wrong: waiting for incontinence",
       "content": [
         {
-          "text": "Painless retention with overflow is the "
+          "text": "The cauda equina is the bundle of roots below the cord, and it carries the bladder, the bowel and saddle feeling. A large central disc can crush it. Painless retention with overflow is the "
         },
         {
           "text": "last",
           "bold": true
         },
         {
-          "text": " stage of cauda equina syndrome. Act on sciatica on both sides, altered feeling when wiping, a weak stream or new sexual loss. Test pinprick round the anus. A bladder scan above 200 mL after voiding makes it likely; a lower one does not exclude it. The English pathway asks for MRI within 4 hours of the request. Decompress as soon as it can be done safely, best before control is lost and within 24 hours of the first bladder or bowel change. Results are worse after 48 hours. The patient who still has some control of the bladder has the most to lose by waiting. Write down the time and the findings."
+          "text": " stage. Act earlier: on sciatica on both sides, altered feeling when wiping, a weak stream or new sexual loss. Test pinprick round the anus. A bladder scan above 200 mL after voiding makes it likely; a lower one does not exclude it. The English pathway asks for MRI within 4 hours of the request. Decompress as soon as it can be done safely, best before control is lost and within 24 hours of the first bladder or bowel change. Results are worse after 48 hours. The patient who still has some control of the bladder has the most to lose by waiting. Write down the time and the findings."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-sd-cesimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "af20f830e5c45ba4fb18830ec3083c036c32697ad0cbbebc605aa0bd85e27706",
+        "width": 752,
+        "height": 464
+      },
+      "alt": "Three side-view fluid-bright MRI images of the lumbar spine, labelled a, b and c. In image b an orange arrow points to a dark disc at L4-L5 that bulges backwards across the canal and breaks the bright column of fluid.",
+      "caption": [
+        {
+          "text": "Cauda equina syndrome from a large L4/5 disc. Follow the bright column of spinal fluid down image b: it is cut off at the arrow, so every root below is squeezed. The same picture without saddle or bladder signs would not be an emergency: the patient decides, not the scan."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Sagittal T2 MRI: large L4-L5 disc herniation causing cauda equina syndrome (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7815462/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Int J Surg Case Rep 2021;79:119-22, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-17"
+      }
     },
     {
       "type": "pearl",
@@ -323,7 +530,7 @@
           "bold": true
         },
         {
-          "text": " and hip abduction. Both are weak in an L5 lesion. Both are spared when the nerve is caught at the neck of the fibula."
+          "text": " and hip abduction. Both are weak in an L5 lesion, because L5 also feeds the tibial and superior gluteal nerves. Both are spared when the common fibular nerve is caught at the neck of the fibula, for example by a tight plaster or crossed legs."
         }
       ]
     },
@@ -337,7 +544,7 @@
       "id": "h-sd-disc",
       "level": 1,
       "text": "Disc prolapse, stenosis and slip",
-      "minutes": 8
+      "minutes": 11
     },
     {
       "type": "text",
@@ -348,14 +555,34 @@
           "bold": true
         },
         {
-          "text": " The nucleus escapes through a tear in the annulus, usually just beside the midline, and catches the root "
+          "text": " A disc has a soft centre (nucleus) inside a tough ring (annulus). The nucleus escapes through a tear in the ring, usually just beside the midline, and catches the root "
         },
         {
           "text": "going to the next level down",
           "bold": true
         },
         {
-          "text": ": L4/5 hits L5. A far lateral disc is the exception: L4/5 then hits L4. Straight-leg raise brings on leg pain between about 30 and 70 degrees; pain in the bad leg on lifting the good one is less common but more specific. For L2 to L4 use the femoral stretch: prone, bend the knee and extend the hip; pain in the front of the thigh is positive. Most settle within 6 to 12 weeks and the fragment often shrinks. Offer surgery for leg pain that lasts beyond about 6 weeks with a matching MRI, sooner for new or worsening weakness. Relief is faster than without surgery; at 1 to 2 years the results are close."
+          "text": ", which is still inside the canal there: L4/5 hits L5. A far lateral disc is the exception. It lies outside the canal and hits the root that has already left: L4/5 then hits L4. The fragment inflames the root as well as pressing on it, and it often shrinks, so most patients settle within 6 to 12 weeks."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sd-discrx",
+      "content": [
+        {
+          "text": "First weeks.",
+          "bold": true
+        },
+        {
+          "text": " Explain the outlook, keep the patient moving and give a short NSAID course with stomach protection. NICE advises against gabapentinoids, benzodiazepines and oral steroids for sciatica: they do not help overall, and they do harm. An epidural injection of local anaesthetic and steroid can be considered for acute, severe sciatica. See the patient again, and tell them to return the same day for saddle numbness, bladder change or new weakness. "
+        },
+        {
+          "text": "Offer surgery",
+          "bold": true
+        },
+        {
+          "text": " for leg pain that lasts beyond about 6 weeks with a matching MRI, sooner for new or worsening weakness. Surgery treats leg pain, not back pain. Relief is faster than without it; at 1 to 2 years the results are close."
         }
       ]
     },
@@ -368,21 +595,38 @@
           "bold": true
         },
         {
-          "text": " Prone with the belly free, so the epidural veins empty. "
+          "text": " Place the patient prone with the belly free, so that the epidural veins empty and bleed less. "
         },
         {
-          "text": "Check the level with X-ray before the cut and again before opening the canal.",
+          "text": "Check the level with X-ray before the cut and again before opening the canal",
           "bold": true
         },
         {
-          "text": " Small midline cut, strip muscle on one side, open the ligamentum flavum, find the root and move it towards the midline, then take the loose fragment. Risks: dural tear (repair it at once), root injury, wrong level, discitis, epidural haematoma, and rarely the "
+          "text": ": the wrong level is the classic error. Make a small midline cut, strip the muscle on one side, open the ligamentum flavum, find the root and move it gently towards the midline, then take the loose fragment. You have finished when the root lies slack and moves freely."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sd-microrisk",
+      "content": [
+        {
+          "text": "What can go wrong.",
+          "bold": true
+        },
+        {
+          "text": " A dural tear: clear fluid wells up; repair it at once. Root injury, discitis, epidural haematoma. Rarely the instrument passes through the front of the disc into the "
         },
         {
           "text": "iliac vessels or aorta in front of the disc",
           "bold": true
         },
         {
-          "text": ": sudden unexplained shock means turn the patient supine and open the belly. About 1 in 10 or fewer prolapse again. New leg weakness or saddle numbness after surgery is a haematoma until MRI shows otherwise."
+          "text": ": sudden unexplained shock means turn the patient supine and open the belly. New leg weakness or saddle numbness after surgery is a haematoma until MRI shows otherwise. About 1 in 10 or fewer prolapse again."
         }
       ],
       "segments": [
@@ -404,41 +648,85 @@
         {
           "id": "r-sd-cl-ease",
           "cells": [
-            "Eases with",
+            [
+              {
+                "text": "Eases with"
+              }
+            ],
             [
               {
                 "text": "Sitting or bending forward",
                 "bold": true
               },
               {
-                "text": ", over minutes"
+                "text": ", over minutes. Bending opens the canal"
               }
             ],
-            "Standing still, within a few minutes"
+            [
+              {
+                "text": "Standing still, within a few minutes, as the muscle needs less blood"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-cl-bike",
           "cells": [
-            "Cycling, walking uphill",
-            "Easier",
-            "Brings on pain"
+            [
+              {
+                "text": "Cycling, walking uphill"
+              }
+            ],
+            [
+              {
+                "text": "Easier, because the back is bent"
+              }
+            ],
+            [
+              {
+                "text": "Brings on the pain"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-cl-dir",
           "cells": [
-            "Pain",
-            "Buttock and thigh downwards, tingling, heavy legs",
-            "Calf, cramping"
+            [
+              {
+                "text": "Pain"
+              }
+            ],
+            [
+              {
+                "text": "Buttock and thigh downwards, with tingling and heavy legs"
+              }
+            ],
+            [
+              {
+                "text": "Calf, cramping, at the same distance each time"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-cl-pulse",
           "cells": [
-            "Foot pulses",
-            "Normal",
-            "Weak or absent"
+            [
+              {
+                "text": "Foot pulses"
+              }
+            ],
+            [
+              {
+                "text": "Normal"
+              }
+            ],
+            [
+              {
+                "text": "Weak or absent. Measure the ankle to arm pressure ratio"
+              }
+            ]
           ]
         }
       ]
@@ -452,14 +740,27 @@
           "bold": true
         },
         {
-          "text": " comes from thick ligament, big facet joints and bulging discs in older adults. Examination at rest may be normal. Begin with exercise in flexion, simple analgesia and walking aids. Decompress if walking stays limited and MRI matches. When a mild, stable slip is present too, adding a fusion to the decompression has "
+          "text": " is a narrow canal, from thick ligament, big facet joints and bulging discs in older adults. Examination at rest may be normal, so walk the patient and examine again. Begin with exercise in flexion, simple analgesia and walking aids; NICE advises against epidural injections for central stenosis. Decompress if walking stays limited and MRI matches. When a mild, stable slip is present too, adding a fusion to the decompression has "
         },
         {
           "text": "not",
           "bold": true
         },
         {
-          "text": " given better results in trials such as NORDSTEN; keep fusion for clear instability or deformity. In the neck, stenosis presses on the cord: clumsy hands, stiff legs and a Hoffmann sign need MRI and early decompression, not physiotherapy. Arm pain from one root is different: most settle without surgery. For weakness or pain that persists, remove the disc from the front, then fuse or put in a disc replacement."
+          "text": " given better results in trials such as NORDSTEN; keep fusion for clear instability or deformity."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sd-neck",
+      "content": [
+        {
+          "text": "In the neck, stenosis presses on the cord",
+          "bold": true
+        },
+        {
+          "text": " (cervical myelopathy). The hands are clumsy with buttons, the legs are stiff, and flicking the middle fingertip makes the thumb bend (Hoffmann sign). These patients need MRI and early decompression, not physiotherapy, because lost cord function often does not return. Arm pain from one root is different: most settle without surgery. For weakness or pain that persists, remove the disc from the front, then fuse or put in a disc replacement."
         }
       ]
     },
@@ -483,20 +784,17 @@
                 "bold": true
               },
               {
-                "text": " (pars defect), usually L5 on S1"
+                "text": ": a break in the pars, the bridge of bone between the facet joints. Usually L5 on S1"
               }
             ],
-            "Teenager in extension sport: fast bowler, gymnast, wrestler",
             [
               {
-                "text": "Pain on bending back on one leg. Often the "
-              },
+                "text": "Teenager in a sport that bends the back: fast bowler, gymnast, wrestler"
+              }
+            ],
+            [
               {
-                "text": "L5 root",
-                "bold": true
-              },
-              {
-                "text": ". MRI early, CT shows the defect"
+                "text": "Pain on bending back while standing on one leg. Often the L5 root is pinched. MRI finds it early, CT shows the defect"
               }
             ]
           ]
@@ -510,22 +808,75 @@
                 "bold": true
               },
               {
-                "text": ", usually L4 on L5"
+                "text": ": worn facet joints. Usually L4 on L5"
               }
             ],
-            "Woman over 50",
-            "Arch intact, so the canal narrows: stenosis"
+            [
+              {
+                "text": "Woman over 50"
+              }
+            ],
+            [
+              {
+                "text": "The arch is intact and slides forward with the body, so the canal narrows: stenosis"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-sl-dys",
           "cells": [
-            "Dysplastic",
-            "Child with a malformed lumbosacral joint",
-            "Can slip fast; tight hamstrings, a step in the back"
+            [
+              {
+                "text": "Dysplastic",
+                "bold": true
+              },
+              {
+                "text": ": badly formed facets"
+              }
+            ],
+            [
+              {
+                "text": "Child with a malformed lumbosacral joint"
+              }
+            ],
+            [
+              {
+                "text": "Can slip fast; tight hamstrings, a step in the back"
+              }
+            ]
           ]
         }
       ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sd-sten",
+      "questionId": "q-sd-sten"
+    },
+    {
+      "type": "image",
+      "id": "b-sd-slipimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "d51369f71765f1437ca018f011dfb4bab6881e2becf3b8698ea191b59df6ea91",
+        "width": 750,
+        "height": 726
+      },
+      "alt": "Side-view fluid-bright MRI of the lumbar spine. The body labelled L5 has moved forward on the body labelled S1. A long white line runs along the top of S1. The bright canal bends over the back corner of S1.",
+      "caption": [
+        {
+          "text": "L5 has slipped forward on S1. Divide the top of S1 into quarters and see how much is uncovered at the back: here about 35%, a grade II slip."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Sagittal MRI: spondylolisthesis of L5 on S1 (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242273/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Cureus 2026;18(5):e108446, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
     },
     {
       "type": "text",
@@ -536,14 +887,14 @@
           "bold": true
         },
         {
-          "text": " Grade it by quarters of the vertebral body: I up to 25%, II to 50%, III to 75%, IV to 100%, V fallen off. A fresh pars stress fracture in an athlete: stop the sport for about 3 months, with or without a brace, strengthen the trunk, then return in steps. Most low-grade slips never need surgery. If one does, fuse it where it lies, and decompress as well if a root is weak. Fuse for pain that persists, a root deficit, a slip that grows, or a "
+          "text": " Grade it by quarters of the vertebral body (Meyerding): I up to 25%, II to 50%, III to 75%, IV to 100%, V fallen off. Over half is a high-grade slip, because by then the shear carries it further. A fresh pars stress fracture in an athlete: stop the sport for about 3 months, with or without a brace, strengthen the trunk, then return in steps. Most low-grade slips never need surgery. Fuse for pain that persists, a root deficit, a slip that grows, or a "
         },
         {
           "text": "slip over 50% in a growing child",
           "bold": true
         },
         {
-          "text": ". Correcting a high slip puts the L5 root at risk."
+          "text": ". Fuse it where it lies, and decompress as well if a root is weak. Pulling a high slip back stretches the L5 root and can cause a foot drop."
         }
       ]
     },
@@ -557,7 +908,7 @@
       "id": "h-sd-def",
       "level": 1,
       "text": "Scoliosis and kyphosis",
-      "minutes": 6
+      "minutes": 9
     },
     {
       "type": "text",
@@ -575,9 +926,113 @@
           "bold": true
         },
         {
-          "text": " of the vertebrae. The rotation makes the rib hump seen when the child bends forward. A curve that vanishes on sitting comes from leg length; one that vanishes on bending is postural. Idiopathic adolescent scoliosis is the commonest: a healthy girl of 10 to 16 with a right thoracic curve and little pain. The rest are congenital (check heart and kidneys), neuromuscular (cerebral palsy, muscular dystrophy) or syndromic (Marfan, neurofibromatosis). A large curve before the age of 8 stunts the growing lungs and can end in heart failure. Stiff congenital curves do not respond to a brace. In Duchenne dystrophy, fuse before the lungs are too weak for an anaesthetic."
+          "text": " of the vertebrae. Growth drives it, so the questions are how large the curve is and how much growing is left. The rotation makes the ribs stand out as a hump when the child bends forward with straight knees and hanging arms (Adams test); a scoliometer, a small level laid across the hump, reads the tilt, and 5 to 7 degrees or more needs a film. A curve that vanishes on sitting comes from leg length; one that vanishes on bending is postural."
         }
       ]
+    },
+    {
+      "type": "list",
+      "id": "b-sd-scoltypes",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-sd-sc-1",
+          "text": [
+            {
+              "text": "Idiopathic adolescent",
+              "bold": true
+            },
+            {
+              "text": ", the commonest: a healthy girl of 10 to 16 with a right thoracic curve and little pain."
+            }
+          ]
+        },
+        {
+          "id": "i-sd-sc-2",
+          "text": [
+            {
+              "text": "Congenital",
+              "bold": true
+            },
+            {
+              "text": ", from a malformed vertebra. Check the heart and kidneys, which form at the same time. These stiff curves do not respond to a brace."
+            }
+          ]
+        },
+        {
+          "id": "i-sd-sc-3",
+          "text": [
+            {
+              "text": "Neuromuscular",
+              "bold": true
+            },
+            {
+              "text": ": cerebral palsy, muscular dystrophy. In Duchenne dystrophy, fuse before the lungs are too weak for an anaesthetic."
+            }
+          ]
+        },
+        {
+          "id": "i-sd-sc-4",
+          "text": [
+            {
+              "text": "Syndromic",
+              "bold": true
+            },
+            {
+              "text": ": Marfan syndrome, neurofibromatosis."
+            }
+          ]
+        },
+        {
+          "id": "i-sd-sc-5",
+          "text": [
+            {
+              "text": "Early onset.",
+              "bold": true
+            },
+            {
+              "text": " A large curve before the age of 8 stunts the growing lungs and can end in heart failure."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sd-cobbhow",
+      "content": [
+        {
+          "text": "Measure the Cobb angle",
+          "bold": true
+        },
+        {
+          "text": " on a standing film of the whole spine. Find the two vertebrae most tilted into the curve, one at each end. Draw a line along the top of the upper one and the bottom of the lower one. The angle between the lines is the Cobb angle. Two readings of one film can differ by about 5 degrees, so call it progression only when the change is larger."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sd-cobbimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "6218283ac6ae0ce81f2ad28b59847bad48c2a5b66fe0aa70cb1a9090fbdbfca0",
+        "width": 750,
+        "height": 414
+      },
+      "alt": "Three spine X-rays. A: front view of the thoracic spine with two white lines along tilted vertebrae and the figure 47 degrees. B: front view of the lumbar spine curving to one side, with two white lines meeting at 60 degrees. C: side view of the lumbar spine.",
+      "caption": [
+        {
+          "text": "Cobb angles in an adult: 47 degrees in the thoracic spine (A) and 60 degrees in the lumbar spine (B). Each line lies along the edge of the most tilted vertebra."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "X-rays: Cobb angles in thoracic and lumbar scoliosis (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12269717/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: Cureus 2025;17(6):e86210, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
     },
     {
       "type": "table",
@@ -593,35 +1048,66 @@
         {
           "id": "r-sd-cb1",
           "cells": [
-            "Under 25",
-            "X-ray every 4 to 6 months through the growth spurt",
-            "Reassure"
+            [
+              {
+                "text": "Under 25"
+              }
+            ],
+            [
+              {
+                "text": "X-ray every 4 to 6 months through the growth spurt, when curves worsen fastest"
+              }
+            ],
+            [
+              {
+                "text": "Reassure. Small curves stay still"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-cb2",
           "cells": [
-            "25 to 40 (some brace up to 45)",
+            [
+              {
+                "text": "25 to 40 (some brace up to 45)"
+              }
+            ],
             [
               {
                 "text": "Brace, 18 hours a day or more",
                 "bold": true
+              },
+              {
+                "text": ", until growth ends"
               }
             ],
-            "Watch"
+            [
+              {
+                "text": "Watch. A brace has nothing left to guide"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-cb3",
           "cells": [
-            "About 45 to 50 or more",
+            [
+              {
+                "text": "About 45 to 50 or more"
+              }
+            ],
             [
               {
                 "text": "Offer fusion",
                 "bold": true
               }
             ],
-            "Offer fusion: thoracic curves over 50 tend to go on growing, by about 1 degree a year"
+            [
+              {
+                "text": "Offer fusion: thoracic curves over 50 tend to go on growing, by about 1 degree a year"
+              }
+            ]
           ]
         }
       ]
@@ -639,14 +1125,14 @@
           "bold": true
         },
         {
-          "text": " if there is real pain, pain at night, a left thoracic curve, abnormal reflexes (including lost abdominal reflexes), a high-arched foot, a skin mark over the spine, onset before 10, or fast progression. You may find a syrinx, a tethered cord or a tumour. Night pain that aspirin or an NSAID clears suggests an "
+          "text": " if there is real pain, pain at night, a left thoracic curve, abnormal reflexes (including lost abdominal reflexes), a high-arched foot, a skin mark over the spine, onset before 10, or fast progression. You may find a syrinx (a fluid cavity in the cord), a tethered cord or a tumour, and straightening such a spine can paralyse the child. Night pain that aspirin or an NSAID clears suggests an "
         },
         {
           "text": "osteoid osteoma",
           "bold": true
         },
         {
-          "text": "."
+          "text": ", a small painful bone tumour."
         }
       ]
     },
@@ -659,14 +1145,14 @@
           "bold": true
         },
         {
-          "text": " In BrAIST, 72% of braced teenagers finished growth with a curve under 50 degrees, against 48% of those observed. A brace holds a curve; it does not straighten it. "
+          "text": " In the BrAIST trial, 72% of braced teenagers finished growth with a curve under 50 degrees, against 48% of those observed. A brace holds a curve; it does not straighten it, and the family should hear that first. "
         },
         {
           "text": "Surgery",
           "bold": true
         },
         {
-          "text": " is posterior fusion with pedicle screws and rods, with spinal cord monitoring all through. If the signal falls: raise the blood pressure, correct anaemia and temperature, ease the correction, take out the last screw, and wake the patient to test the feet if in doubt. Later risks: infection, failure to fuse with a broken rod, and superior mesenteric artery syndrome (vomiting after correction in a thin child)."
+          "text": " is posterior fusion with pedicle screws and rods, with spinal cord monitoring all through. If the signal falls: raise the blood pressure, correct anaemia and temperature, ease the correction, take out the last screw, and wake the patient to test the feet if in doubt. Later risks: infection, failure to fuse with a broken rod, and superior mesenteric artery syndrome (vomiting after correction in a thin child, as the artery pinches the duodenum)."
         }
       ],
       "segments": [
@@ -679,25 +1165,25 @@
       "id": "b-sd-kyph",
       "content": [
         {
-          "text": "Kyphosis.",
+          "text": "Kyphosis",
           "bold": true
         },
         {
-          "text": " Scheuermann disease is a stiff round back in a teenager, with "
+          "text": " is a forward bend; ask if it is round or sharp. A postural round back straightens when the child extends. Scheuermann disease is a stiff round back in a teenager, with "
         },
         {
           "text": "wedging of 5 degrees or more in three neighbouring vertebrae",
           "bold": true
         },
         {
-          "text": ". Exercises for most, a brace if still growing (up to about 65 degrees), surgery for pain or progression beyond about 70. A postural round back straightens when the child extends. A "
+          "text": ". Exercises for most, a brace if still growing (up to about 65 degrees), surgery for pain or progression beyond about 70. A "
         },
         {
           "text": "sharp angle (gibbus)",
           "bold": true
         },
         {
-          "text": " is different: tuberculosis, fracture, tumour or a congenital vertebra."
+          "text": " is different: one or two vertebrae have collapsed, from tuberculosis, fracture, tumour or a congenital vertebra, and the cord is at risk."
         }
       ]
     },
@@ -711,7 +1197,16 @@
       "id": "h-sd-inf",
       "level": 1,
       "text": "Spinal tuberculosis, infection and fragility fracture",
-      "minutes": 8
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-sd-infwhy",
+      "content": [
+        {
+          "text": "Spinal infection is missed for weeks because it begins as ordinary back pain. The clues are pain that does not ease with rest, one tender bone, and a patient who is losing weight. The table helps you guess the germ; tissue proves it."
+        }
+      ]
     },
     {
       "type": "table",
@@ -728,37 +1223,68 @@
         {
           "id": "r-sd-i-tempo",
           "cells": [
-            "Tempo",
-            "Months; weight loss, evening fever",
-            "Days to weeks; high CRP; fever absent in about half",
-            "Weeks; sweats; raw milk or livestock"
+            [
+              {
+                "text": "Tempo"
+              }
+            ],
+            [
+              {
+                "text": "Months; weight loss, evening fever"
+              }
+            ],
+            [
+              {
+                "text": "Days to weeks; high CRP; fever absent in about half"
+              }
+            ],
+            [
+              {
+                "text": "Weeks; sweats; raw milk or livestock"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-i-site",
           "cells": [
-            "Site",
             [
               {
-                "text": "Thoracolumbar",
-                "bold": true
-              },
-              {
-                "text": ", often several levels"
+                "text": "Site"
               }
             ],
-            "Lumbar",
-            "Lumbar"
+            [
+              {
+                "text": "Thoracolumbar, often several levels"
+              }
+            ],
+            [
+              {
+                "text": "Lumbar"
+              }
+            ],
+            [
+              {
+                "text": "Lumbar"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-i-disc",
           "cells": [
-            "Disc",
+            [
+              {
+                "text": "Disc"
+              }
+            ],
             [
               {
                 "text": "Spared until late",
                 "bold": true
+              },
+              {
+                "text": ": the bacillus has no enzyme to digest it"
               }
             ],
             [
@@ -767,34 +1293,87 @@
                 "bold": true
               }
             ],
-            "Variable; body shape often kept"
+            [
+              {
+                "text": "Variable; body shape often kept"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-i-abs",
           "cells": [
-            "Abscess",
-            "Large, thin smooth wall, psoas; may calcify",
-            "Small, thick wall",
-            "Small"
+            [
+              {
+                "text": "Abscess"
+              }
+            ],
+            [
+              {
+                "text": "Large, thin smooth wall, tracks down the psoas to the groin; may calcify"
+              }
+            ],
+            [
+              {
+                "text": "Small, thick wall"
+              }
+            ],
+            [
+              {
+                "text": "Small"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-i-dx",
           "cells": [
-            "Proof",
-            "Biopsy: molecular test, culture, histology",
-            "Blood cultures, then biopsy",
-            "Serology and blood culture"
+            [
+              {
+                "text": "Proof"
+              }
+            ],
+            [
+              {
+                "text": "Biopsy: molecular test, culture, histology"
+              }
+            ],
+            [
+              {
+                "text": "Blood cultures, then biopsy"
+              }
+            ],
+            [
+              {
+                "text": "Serology and blood culture"
+              }
+            ]
           ]
         },
         {
           "id": "r-sd-i-rx",
           "cells": [
-            "Drugs",
-            "About 12 months",
-            "6 weeks",
-            "Doxycycline with an aminoglycoside or rifampicin; about 3 months"
+            [
+              {
+                "text": "Drugs"
+              }
+            ],
+            [
+              {
+                "text": "About 12 months",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "6 weeks"
+              }
+            ],
+            [
+              {
+                "text": "Doxycycline with an aminoglycoside or rifampicin; about 3 months"
+              }
+            ]
           ]
         }
       ]
@@ -835,14 +1414,21 @@
           "bold": true
         },
         {
-          "text": ". Most patients heal without surgery, and many early deficits recover on drugs and rest. A brace eases pain. Follow weight, pain, neurology, ESR and X-ray; MRI lags behind recovery. "
+          "text": ": longer than for the lungs, because relapse here can paralyse. Most patients heal without surgery, and many early deficits recover on drugs and rest. A brace eases pain. Follow weight, pain, neurology, ESR and X-ray; MRI lags behind recovery. "
         },
         {
-          "text": "Worse in the first 3 months: often a paradoxical reaction. Worse after 4 months: suspect resistance",
+          "text": "Worse in the first 3 months: often a paradoxical reaction",
           "bold": true
         },
         {
-          "text": ". At any time, check that the drugs are taken, question the diagnosis, and sample again if in doubt. New weakness at any stage needs a spinal surgeon now."
+          "text": ", the immune system waking up. "
+        },
+        {
+          "text": "Worse after 4 months: suspect resistance.",
+          "bold": true
+        },
+        {
+          "text": " At any time, check that the drugs are taken, question the diagnosis, and sample again if in doubt. New weakness at any stage needs a spinal surgeon now."
         }
       ]
     },
@@ -925,25 +1511,25 @@
       "id": "b-sd-osteo",
       "content": [
         {
-          "text": "Fragility fracture of a vertebra.",
+          "text": "Fragility fracture of a vertebra",
           "bold": true
         },
         {
-          "text": " Sudden pain after a small strain, usually between T7 and L2; many are silent and show only as lost height. First ask if it is cancer: "
+          "text": " is a break from a small strain, usually between T7 and L2. Many are silent and show only as lost height. First ask if it is cancer: "
         },
         {
           "text": "a fracture above T7, a destroyed pedicle, night pain or a soft tissue mass",
           "bold": true
         },
         {
-          "text": " needs MRI and a myeloma screen. Treat with analgesia, early walking and a brace for comfort only. Cement (vertebroplasty) did little better than a sham procedure in blinded trials; keep it for severe pain from a recent, MRI-proven fracture that has not settled with good care. "
+          "text": " needs MRI and a myeloma screen. Osteoporosis crushes the body and leaves the pedicles standing. Treat with analgesia, early walking and a brace for comfort only. Cement injected into the bone (vertebroplasty) did little better than a sham procedure in blinded trials; keep it for severe pain from a recent, MRI-proven fracture that has not settled with good care. "
         },
         {
           "text": "Then treat the osteoporosis",
           "bold": true
         },
         {
-          "text": ": a fresh vertebral fracture is very high risk, so ask for a bone-building drug first where it can be had, or zoledronic acid or alendronate."
+          "text": ": a fresh vertebral fracture means a very high risk of the next one, so ask for a bone-building drug first where it can be had, or zoledronic acid or alendronate."
         }
       ]
     },
@@ -1139,6 +1725,72 @@
       "teaches": [
         "b-sd-roots",
         "b-sd-l5"
+      ]
+    },
+    {
+      "id": "q-sd-sten",
+      "stem": "A 66-year-old woman has aching in both thighs after walking 200 metres. It goes when she sits, and she can cycle for an hour. Foot pulses are normal. MRI shows tight stenosis at L4/5 with a mild slip that does not move on bending films. Six months of exercise have not helped. What do you offer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Decompression at L4/5 with fusion"
+        },
+        {
+          "key": "B",
+          "text": "An epidural steroid injection"
+        },
+        {
+          "key": "C",
+          "text": "Arterial duplex scan and a walking programme"
+        },
+        {
+          "key": "D",
+          "text": "Decompression at L4/5 alone"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A slip looks as if it must be fixed.",
+          "B": "Injections are used for sciatica, so they seem a gentle step here.",
+          "C": "Pain on walking makes everybody think of the arteries."
+        },
+        "whyRight": [
+          {
+            "text": "Stenosis that still limits walking: open the canal.",
+            "bold": true
+          },
+          {
+            "text": " Pain that eases on sitting and spares cycling comes from the canal. With a mild, stable slip, adding a fusion gave no better result in NORDSTEN, and it makes a bigger operation."
+          }
+        ],
+        "memoryCues": [
+          "Sits to ease: nerve. Stands to ease: artery.",
+          "Stable slip: decompress. Unstable slip: fuse too."
+        ],
+        "allOptions": {
+          "A": "Keep fusion for clear instability or deformity.",
+          "B": "NICE advises against epidural injections for claudication from central stenosis.",
+          "C": "Pulses are normal, and arterial pain would come on with cycling.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "NORDSTEN: decompression with or without fusion (N Engl J Med 2021)"
+          },
+          {
+            "source": "NICE NG59: Low back pain and sciatica"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "stenosis",
+        "spondylolisthesis"
+      ],
+      "teaches": [
+        "b-sd-sten",
+        "b-sd-claud"
       ]
     },
     {
@@ -1389,7 +2041,7 @@
       "id": "c-sd-shock",
       "front": "Sudden shock during lumbar discectomy?",
       "back": "Injury to the iliac vessels or aorta in front of the disc. Turn supine and open the abdomen.",
-      "sourceBlockId": "b-sd-micro",
+      "sourceBlockId": "b-sd-microrisk",
       "kind": "manual"
     },
     {

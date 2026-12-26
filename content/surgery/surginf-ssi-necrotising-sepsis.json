@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 28
+        "minutes": 40
       },
       {
         "segment": "practice",
-        "minutes": 20
+        "minutes": 40
       },
       {
         "segment": "pg",
-        "minutes": 27
+        "minutes": 39
       },
       {
         "segment": "mbbs",
-        "minutes": 20
+        "minutes": 38
       }
     ],
     "aliases": [
@@ -68,25 +68,34 @@
   ],
   "blocks": [
     {
+      "type": "text",
+      "id": "b-sin-intro",
+      "content": [
+        {
+          "text": "Infection is a common complication, and the one you can do most to prevent. You will meet it as a red wound, an abscess, a septic patient at night, and a needle in your own finger. After reading, you will be able to give prophylaxis correctly, open and drain pus, recognise a necrotising infection before the skin turns black, and act in the first hour of sepsis."
+        }
+      ]
+    },
+    {
       "type": "heading",
       "id": "h-sin-ssi",
       "level": 1,
       "text": "Wound class and surgical site infection",
-      "minutes": 5
+      "minutes": 8
     },
     {
       "type": "text",
       "id": "b-sin-why",
       "content": [
         {
-          "text": "A wound becomes infected when the dose and virulence of bacteria beat the patient's defences. Dead tissue, haematoma, a foreign body, poor blood supply and high glucose all tip the balance: a stitch in the wound lowers the number of staphylococci needed to form an abscess many times over. Most organisms come from "
+          "text": "A wound becomes infected when the dose and strength of the bacteria beat the patient's defences. Dead tissue, haematoma, a foreign body, poor blood supply and high glucose all tip the balance: a stitch in the wound lowers the number of staphylococci needed to form an abscess many times over. Most organisms come from the patient's own skin and gut, and they arrive while the wound is open. "
         },
         {
-          "text": "the patient's own skin and gut",
+          "text": "So prevention happens before and during the operation, not on the ward.",
           "bold": true
         },
         {
-          "text": ", and they arrive while the wound is open. So prevention happens before and during the operation, not on the ward. On implants and lines, Staphylococcus epidermidis hides in a biofilm that antibiotics hardly reach."
+          "text": " On implants and lines, Staphylococcus epidermidis hides in a biofilm, a slime layer that antibiotics hardly reach."
         }
       ]
     },
@@ -108,25 +117,22 @@
             "I Clean",
             "No inflammation; no hollow organ opened",
             "Hernia, thyroid, breast",
-            "1 to 2% (the same)"
+            [
+              {
+                "text": "1 to 2%",
+                "bold": true
+              },
+              {
+                "text": " (the same)"
+              }
+            ]
           ]
         },
         {
           "id": "r-cc",
           "cells": [
             "II Clean-contaminated",
-            [
-              {
-                "text": "Hollow organ opened under "
-              },
-              {
-                "text": "control",
-                "bold": true
-              },
-              {
-                "text": ", no major spill"
-              }
-            ],
+            "Hollow organ opened under control, no major spill",
             "Elective cholecystectomy, prepared bowel resection",
             "6 to 9% (3%)"
           ]
@@ -135,18 +141,7 @@
           "id": "r-cont",
           "cells": [
             "III Contaminated",
-            [
-              {
-                "text": "Fresh open wound, "
-              },
-              {
-                "text": "gross spill",
-                "bold": true
-              },
-              {
-                "text": ", or acute inflammation without pus"
-              }
-            ],
+            "Fresh open wound, gross spill, or acute inflammation without pus",
             "Inflamed appendix, open fracture, bowel spill",
             "13 to 20% (6%)"
           ]
@@ -155,15 +150,7 @@
           "id": "r-dirty",
           "cells": [
             "IV Dirty",
-            [
-              {
-                "text": "Pus, perforation",
-                "bold": true
-              },
-              {
-                "text": " or old wound with dead tissue"
-              }
-            ],
+            "Pus, perforation, or an old wound with dead tissue",
             "Faecal peritonitis, abscess",
             "40% (7%)"
           ]
@@ -176,21 +163,14 @@
       "title": "Where people go wrong: class alone does not predict infection",
       "content": [
         {
-          "text": "A clean operation on a smoker with uncontrolled diabetes that lasts five hours is not low risk. The older US index gives one point each for "
-        },
-        {
-          "text": "contaminated or dirty wound, ASA grade 3 or more, and an operation longer than the usual time",
-          "bold": true
-        },
-        {
-          "text": " (75th centile) for that procedure. Note also that prophylaxis is for classes I (with an implant) to III; a class IV wound already has an infection. Leave its skin open and close it when clean, often at 3 to 5 days. The antibiotic there is "
+          "text": "A clean operation that lasts five hours on a smoker with uncontrolled diabetes is not low risk. The older US index gives one point each for a contaminated or dirty wound, ASA grade 3 or more (the anaesthetist's grade for serious illness), and an operation longer than the usual time (75th centile) for that procedure. Note also that prophylaxis is for classes I (with an implant) to III. A class IV wound already has an infection, so the antibiotic there is "
         },
         {
           "text": "treatment",
           "bold": true
         },
         {
-          "text": "."
+          "text": ". Leave its skin open and close it when clean, often at 3 to 5 days, so that pus is not shut in."
         }
       ]
     },
@@ -202,7 +182,7 @@
     {
       "type": "table",
       "id": "b-sin-depth",
-      "caption": "Surgical site infection (SSI) by depth, from the CDC definitions",
+      "caption": "Surgical site infection (SSI) by depth, from the definitions of the US Centers for Disease Control (CDC)",
       "rowHeaders": true,
       "columns": [
         "Type",
@@ -225,29 +205,78 @@
           "cells": [
             "Deep incisional",
             "Fascia and muscle",
-            [
-              {
-                "text": "30 days; "
-              },
-              {
-                "text": "90 days",
-                "bold": true
-              },
-              {
-                "text": " for listed operations such as joint replacement"
-              }
-            ],
-            "Fever, deep pain, wound gapes"
+            "30 days; 90 days for listed operations such as joint replacement",
+            "Fever, deep pain, and a wound that gapes"
           ]
         },
         {
           "id": "r-org",
           "cells": [
             "Organ or space",
-            "Anything opened or handled below",
+            "Any part opened or handled below the wound",
             "30 or 90 days, as above",
-            "Ileus, sepsis, collection on CT"
+            "Ileus, sepsis, a collection on CT"
           ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sin-ssi-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "27abd0974ea5f2c48a8e84c5050ef535f2b58857e079cf30f922619134a1cbd2",
+        "width": 750,
+        "height": 810
+      },
+      "alt": "A stapled midline abdominal wound with red and purple skin around the staples, gaps between the edges and yellow discharge. A stoma bag lies beside it, and a small opening with grey mucus is at the lower end.",
+      "caption": "A superficial infection in a midline wound. The edges are red and swollen, they have parted between the staples, and pus is coming through. (The opening at the lower end was made on purpose, to drain the bowel below.)",
+      "source": {
+        "origin": "open-licence",
+        "title": "Infected midline laparotomy wound with staples (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13127092/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo: Cureus 2026;18(3):e106110, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-sin-open-lead",
+      "content": [
+        {
+          "text": "Opening an infected wound",
+          "bold": true
+        },
+        {
+          "text": " at the bedside is the main treatment:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sin-open",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-pain",
+          "text": "Give pain relief first. Clean the skin and wear sterile gloves."
+        },
+        {
+          "id": "i-out",
+          "text": "Take out the staples or stitches over the red, boggy part and part the edges with a finger or forceps."
+        },
+        {
+          "id": "i-pus",
+          "text": "Send pus in a pot, not a dry swab. Wash out with saline and lift off loose dead tissue."
+        },
+        {
+          "id": "i-fascia",
+          "text": "Feel the base with a gloved finger. A firm, unbroken sheet is intact fascia. A gap, bowel or watery fluid means the deep layer has gone: stop and call for help."
+        },
+        {
+          "id": "i-dress",
+          "text": "Fill the space lightly with a moist dressing and change it daily. A healing base is red and bleeds a little."
         }
       ]
     },
@@ -256,18 +285,31 @@
       "id": "b-sin-treat",
       "content": [
         {
-          "text": "Treating an SSI:",
+          "text": "Superficial infection that drains well needs no antibiotic. Add one when redness spreads more than 5 cm from the wound, temperature is above 38.5 °C, pulse is above 110, or there is an implant or weak immunity. Most SSIs appear between days 5 and 10, and up to three quarters after the patient has gone home, so tell patients what to look for. For audit, the Southampton and ASEPSIS scores grade wounds."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sin-early",
+      "title": "two wounds that cannot wait for the morning",
+      "content": [
+        {
+          "text": "Severe infection in the "
+        },
+        {
+          "text": "first 48 hours",
           "bold": true
         },
         {
-          "text": " open the wound where it is red and boggy, let the pus out, send pus (not a dry swab), check that the fascia is intact, and dress it daily. Superficial infection that drains well needs no antibiotic. Add one when redness spreads more than 5 cm from the wound, temperature is above 38.5 °C, pulse is above 110, or there is an implant or weak immunity. For audit, grade wounds with the Southampton or ASEPSIS score. Most SSIs appear between days 5 and 10, and up to three quarters after the patient has gone home, so say what to look for. "
+          "text": " is streptococcal or clostridial until shown otherwise: look at the wound that night. Pink, watery fluid pouring out on "
         },
         {
-          "text": "Severe infection in the first 48 hours is streptococcal or clostridial until shown otherwise",
+          "text": "days 5 to 8",
           "bold": true
         },
         {
-          "text": ": look at the wound that night. Pink, watery fluid pouring out on days 5 to 8 means the fascia is giving way."
+          "text": " means the fascia is giving way (burst abdomen). Lay the patient flat, cover any bowel with sterile gauze soaked in saline, give fluids and antibiotics, and arrange theatre."
         }
       ]
     },
@@ -276,7 +318,7 @@
       "id": "h-sin-prev",
       "level": 1,
       "text": "Preventing it: the bundle and the clock",
-      "minutes": 5
+      "minutes": 7
     },
     {
       "type": "table",
@@ -286,30 +328,22 @@
       "columns": [
         "When",
         "Do",
-        "Note"
+        "Why, or how"
       ],
       "rows": [
         {
           "id": "r-before",
           "cells": [
             "Before",
-            "Bath or shower; stop smoking 4 weeks before; glucose control; screen and treat nasal S. aureus before cardiac and joint surgery",
-            "Mupirocin 2% ointment with or without chlorhexidine wash"
+            "Bath or shower; stop smoking 4 weeks before; glucose control; screen for and treat nasal S. aureus before cardiac and joint surgery",
+            "For the nose: mupirocin 2% ointment, with or without a chlorhexidine wash"
           ]
         },
         {
           "id": "r-hair",
           "cells": [
             "Hair",
-            [
-              {
-                "text": "Do not shave.",
-                "bold": true
-              },
-              {
-                "text": " Clip only if hair is in the way"
-              }
-            ],
+            "Do not shave. Clip only if hair is in the way",
             "A razor leaves cuts that fill with bacteria"
           ]
         },
@@ -317,15 +351,7 @@
           "id": "r-skin",
           "cells": [
             "Skin",
-            [
-              {
-                "text": "Alcohol-based chlorhexidine",
-                "bold": true
-              },
-              {
-                "text": ", left to dry"
-              }
-            ],
+            "Alcohol-based chlorhexidine, left to dry",
             "Pooled alcohol burns under diathermy. No alcohol on mucosa"
           ]
         },
@@ -333,19 +359,8 @@
           "id": "r-warm",
           "cells": [
             "Theatre",
-            [
-              {
-                "text": "Core temperature "
-              },
-              {
-                "text": "36 °C or more",
-                "bold": true
-              },
-              {
-                "text": "; glucose below about 180 to 200 mg/dL; good volume"
-              }
-            ],
-            "Cold skin has little oxygen"
+            "Core temperature 36 °C or more; glucose below about 180 to 200 mg/dL; good volume",
+            "Cold, empty skin vessels bring little oxygen, which neutrophils need to kill bacteria"
           ]
         },
         {
@@ -353,23 +368,15 @@
           "cells": [
             "Wound",
             "Gentle tissue handling, no dead space, wound protector in bowel surgery",
-            [
-              {
-                "text": "New gloves and instruments before closing the abdominal wall",
-                "bold": true
-              },
-              {
-                "text": ": in ChEETAh, run in seven low- and middle-income countries including India, infection fell from 18.9% to about 16%"
-              }
-            ]
+            "Change gloves and instruments before closing the abdominal wall: in ChEETAh, a trial in seven low- and middle-income countries including India, infection fell from 18.9% to about 16%"
           ]
         },
         {
           "id": "r-after",
           "cells": [
             "After",
-            "Dressing left alone for 48 hours; clean hands; drains and catheters out early",
-            "A drain is not a reason to continue antibiotics"
+            "Dressing left alone for 48 hours, while the skin edges seal; clean hands; drains and catheters out early",
+            "A drain is no reason to continue antibiotics"
           ]
         }
       ]
@@ -410,73 +417,28 @@
           "id": "r-what",
           "cells": [
             "What",
-            [
-              {
-                "text": "Cefazolin "
-              },
-              {
-                "text": "2 g IV; 3 g at 120 kg or more",
-                "bold": true
-              },
-              {
-                "text": ". Add metronidazole 500 mg for colorectal surgery and appendicectomy"
-              }
-            ]
+            "Cefazolin 2 g IV; 3 g at 120 kg or more. Add metronidazole 500 mg for colorectal surgery and appendicectomy, to cover gut anaerobes"
           ]
         },
         {
           "id": "r-again",
           "cells": [
             "Again",
-            [
-              {
-                "text": "Repeat cefazolin after "
-              },
-              {
-                "text": "4 hours",
-                "bold": true
-              },
-              {
-                "text": ", or after blood loss above "
-              },
-              {
-                "text": "1500 mL",
-                "bold": true
-              }
-            ]
+            "Repeat cefazolin after 4 hours, or after blood loss above 1500 mL"
           ]
         },
         {
           "id": "r-stop",
           "cells": [
             "Stop",
-            [
-              {
-                "text": "At the end of the operation.",
-                "bold": true
-              },
-              {
-                "text": " Never beyond 24 hours for most operations"
-              }
-            ]
+            "At the end of the operation. Never beyond 24 hours for most operations"
           ]
         },
         {
           "id": "r-cdiff",
           "cells": [
             "Diarrhoea later",
-            [
-              {
-                "text": "Test for "
-              },
-              {
-                "text": "C. difficile",
-                "bold": true
-              },
-              {
-                "text": ". Stop the antibiotic if you can. Wash hands with soap and water, as alcohol gel does not kill the spores. Fidaxomicin 200 mg twice a day, or oral vancomycin 125 mg four times a day, for 10 days. Shock, ileus or megacolon: vancomycin 500 mg four times a day by mouth or tube, IV metronidazole 500 mg every 8 hours, and an early surgical opinion"
-              }
-            ]
+            "Test for Clostridioides difficile. Stop the antibiotic if you can. Wash hands with soap and water, as alcohol gel does not kill the spores. Fidaxomicin 200 mg twice a day, or oral vancomycin 125 mg four times a day, for 10 days. Shock, ileus or megacolon: vancomycin 500 mg four times a day by mouth or tube, IV metronidazole 500 mg every 8 hours, and an early surgical opinion"
           ]
         }
       ]
@@ -487,14 +449,7 @@
       "title": "Where people go wrong: five days to be safe",
       "content": [
         {
-          "text": "Antibiotics continued after closure do not lower infection. They cause resistance, Clostridioides difficile, kidney injury and cost. The dose that matters is the one in the tissue "
-        },
-        {
-          "text": "when the knife goes in",
-          "bold": true
-        },
-        {
-          "text": ". Bacteria take hold within about 4 hours of entering, and a drug that comes later cannot undo it. A dose given after the incision is a late dose. If a tourniquet is used, finish the infusion before it goes up."
+          "text": "Antibiotics continued after closure do not lower infection. They cause resistance, C. difficile and kidney injury. What matters is the level in the tissue when the knife goes in: bacteria take hold within about 4 hours, and a drug that comes later cannot undo it. If a tourniquet is used, finish the infusion before it goes up."
         }
       ]
     },
@@ -512,13 +467,26 @@
           "bold": true
         },
         {
-          "text": " WHO recommends alcohol-based chlorhexidine and suggests triclosan-coated sutures, but FALCON, run in seven low- and middle-income countries including India, found neither better than povidone-iodine or plain sutures. WHO suggests 80% inspired oxygen during and for 2 to 6 hours after intubated surgery; many anaesthetists doubt the evidence. Penicillin allergy is over-reported: cefazolin has its own side chain and is safe in most such patients, and swapping it for clindamycin raises the infection rate. For elective colorectal surgery, oral antibiotics are added whenever mechanical bowel preparation is used."
+          "text": " WHO recommends alcohol-based chlorhexidine and suggests triclosan-coated sutures, but FALCON, a trial in seven low- and middle-income countries including India, found neither better than povidone-iodine or plain sutures. WHO suggests 80% inspired oxygen during and for 2 to 6 hours after intubated surgery; many doubt the evidence. For elective colorectal surgery, oral antibiotics are added whenever mechanical bowel preparation is used."
         }
       ],
       "segments": [
         "resident",
         "practice",
         "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sin-allergy",
+      "content": [
+        {
+          "text": "Penicillin allergy",
+          "bold": true
+        },
+        {
+          "text": " is over-reported. Cefazolin has its own side chain and is safe in most such patients, and swapping it for clindamycin raises the infection rate."
+        }
       ]
     },
     {
@@ -531,25 +499,83 @@
       "id": "h-sin-local",
       "level": 1,
       "text": "Abscess and cellulitis",
-      "minutes": 4
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-sin-local-why",
+      "content": [
+        {
+          "text": "Ask one question at the bedside: is there pus? Pus needs a cut; cellulitis needs a drug."
+        }
+      ]
     },
     {
       "type": "text",
       "id": "b-sin-abscess",
       "content": [
         {
-          "text": "Abscess:",
-          "bold": true
+          "text": "Pus has no blood supply, so antibiotics cannot reach it. A hot, tender lump that gives under two fingers (fluctuant) is an abscess: drain it. If in doubt, use ultrasound or a needle."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sin-us-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "2de2d4fd0ed2c1aef5087c863e7153c9b3156fa4c9ebaf8c7fc187af1bfa2ddf",
+        "width": 750,
+        "height": 284
+      },
+      "alt": "Two ultrasound images of a thigh. A shows pale lobules of fat separated by dark lines of fluid. B shows an oval dark area with grey specks and a bright area behind it.",
+      "caption": "Ultrasound of a swollen thigh. A: 'cobblestones', fat lobules with dark fluid between them. This is oedema, seen in cellulitis, and there is nothing to drain. B: a dark oval pocket with debris inside and brightness behind it: a collection. This one lay on the fascia in a necrotising infection.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Ultrasound of the thigh: cobblestone oedema and a deep collection (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12883326/",
+        "licence": "cc-by-4.0",
+        "credit": "Ultrasound: Cureus 2026;18(1):e101194, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "list",
+      "id": "b-sin-drain",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-la",
+          "text": "Numb the skin around the abscess, not the cavity. Plain lignocaine, at most 3 mg/kg, works poorly in inflamed tissue, so add strong pain relief or use a general anaesthetic for a large or deep one."
         },
         {
-          "text": " pus has no blood supply, so antibiotics cannot reach it. Hot, tender and fluctuant means drain it; if in doubt, use ultrasound or a needle. Cut over the softest point along the skin lines, away from vessels and nerves. Take pus for culture, break the loculi with a finger or forceps, wash out, and leave the opening wide enough to drain. A light wick is enough; tight packing hurts and does not help. "
+          "id": "i-cut",
+          "text": "Cut over the softest point along the skin lines, away from vessels and nerves, long enough that the edges stay apart."
         },
         {
-          "text": "Add an antibiotic",
-          "bold": true
+          "id": "i-loc",
+          "text": "Take pus for culture. Sweep a finger or closed forceps round the cavity to break the walls between pockets (loculi)."
         },
         {
-          "text": " for spreading cellulitis, fever, diabetes or weak immunity, for the face or hand, and when drainage is incomplete. Cover MRSA where it is common (co-trimoxazole, doxycycline or clindamycin, by local sensitivity)."
+          "id": "i-wash",
+          "text": "Wash out until the fluid is clear."
+        },
+        {
+          "id": "i-wick",
+          "text": "Lay in a light wick to keep the skin open. Tight packing hurts and does not help."
+        },
+        {
+          "id": "i-next",
+          "text": "Review in a day or two. Lasting pain means a missed pocket or the wrong diagnosis."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sin-abs-abx",
+      "content": [
+        {
+          "text": "Add an antibiotic for spreading cellulitis, fever, diabetes or weak immunity, for the face or hand, and when drainage is incomplete. Cover MRSA (methicillin-resistant S. aureus) where it is common: co-trimoxazole, doxycycline or clindamycin, by local sensitivity."
         }
       ]
     },
@@ -573,7 +599,7 @@
           "bold": true
         },
         {
-          "text": ": aspirate through healthy skin and treat tuberculosis, because an open cut leaves a sinus. In the breast, repeated ultrasound-guided aspiration comes before the knife. Perianal pus needs drainage under anaesthesia even without fluctuation."
+          "text": ": aspirate through healthy skin and treat tuberculosis, because an open cut leaves a sinus. In the breast, repeated ultrasound-guided aspiration comes before the knife. Perianal pus is the opposite trap: drain it under anaesthesia even without fluctuation."
         }
       ]
     },
@@ -592,48 +618,15 @@
           "id": "r-cell",
           "cells": [
             "Cellulitis",
-            [
-              {
-                "text": "Spreading redness, "
-              },
-              {
-                "text": "ill-defined edge",
-                "bold": true
-              },
-              {
-                "text": ", one leg. Mostly beta-haemolytic streptococci; S. aureus if there is pus"
-              }
-            ],
-            [
-              {
-                "text": "Mark the edge. Cefalexin 500 mg four times a day or flucloxacillin for "
-              },
-              {
-                "text": "5 days",
-                "bold": true
-              },
-              {
-                "text": ", longer if slow; IV cefazolin if febrile. Raise the limb and treat cracks between the toes"
-              }
-            ]
+            "Spreading redness, ill-defined edge, one leg. Mostly beta-haemolytic streptococci; S. aureus if there is pus",
+            "Mark the edge. Cefalexin 500 mg four times a day or flucloxacillin for 5 days, longer if slow; IV cefazolin if febrile. Raise the limb and treat cracks between the toes"
           ]
         },
         {
           "id": "r-ery",
           "cells": [
             "Erysipelas",
-            [
-              {
-                "text": "Raised, "
-              },
-              {
-                "text": "sharp edge",
-                "bold": true
-              },
-              {
-                "text": ", face or leg"
-              }
-            ],
+            "Raised, sharp edge, on face or leg",
             "Penicillin or amoxicillin"
           ]
         },
@@ -642,22 +635,14 @@
           "cells": [
             "Deep vein thrombosis",
             "Swelling more than redness, no fever",
-            "Duplex"
+            "Duplex ultrasound"
           ]
         },
         {
           "id": "r-ven",
           "cells": [
             "Venous eczema",
-            [
-              {
-                "text": "Both",
-                "bold": true
-              },
-              {
-                "text": " legs, itch, scale, no fever"
-              }
-            ],
+            "Both legs, itch, scale, no fever",
             "Compression and emollient, no antibiotic"
           ]
         },
@@ -665,16 +650,69 @@
           "id": "r-nf",
           "cells": [
             "Necrotising infection",
-            [
-              {
-                "text": "Pain out of proportion",
-                "bold": true
-              },
-              {
-                "text": ", toxic, tense beyond the red area"
-              }
-            ],
+            "Pain out of proportion, toxic, tense beyond the red area",
             "Theatre"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sin-bugs",
+      "caption": "Which organism, and what covers it",
+      "rowHeaders": true,
+      "columns": [
+        "Organism",
+        "Where it comes from",
+        "Usual cover"
+      ],
+      "rows": [
+        {
+          "id": "r-sa",
+          "cells": [
+            "Staphylococcus aureus",
+            "Skin, wounds, implants",
+            "Cefazolin or flucloxacillin; vancomycin or linezolid if MRSA"
+          ]
+        },
+        {
+          "id": "r-strep",
+          "cells": [
+            "Streptococcus pyogenes",
+            "Skin and throat",
+            "Penicillin"
+          ]
+        },
+        {
+          "id": "r-coli",
+          "cells": [
+            "Escherichia coli, Klebsiella",
+            "Gut, bile, urine",
+            "Ceftriaxone or piperacillin-tazobactam; meropenem if ESBL (an enzyme that destroys most cephalosporins, common in Indian hospitals)"
+          ]
+        },
+        {
+          "id": "r-pseud",
+          "cells": [
+            "Pseudomonas",
+            "Hospital, burns, ventilators",
+            "Piperacillin-tazobactam, ceftazidime or meropenem. Not ceftriaxone or ertapenem"
+          ]
+        },
+        {
+          "id": "r-bact",
+          "cells": [
+            "Bacteroides, other anaerobes",
+            "Large bowel, perineum",
+            "Metronidazole"
+          ]
+        },
+        {
+          "id": "r-ent",
+          "cells": [
+            "Enterococcus",
+            "Gut, bile, catheters",
+            "Ampicillin or vancomycin. No cephalosporin in common use works"
           ]
         }
       ]
@@ -689,7 +727,7 @@
       "id": "h-sin-nsti",
       "level": 1,
       "text": "Necrotising infection and gas gangrene",
-      "minutes": 6
+      "minutes": 8
     },
     {
       "type": "text",
@@ -703,7 +741,7 @@
           "bold": true
         },
         {
-          "text": ". Type I is mixed gut and skin organisms (diabetes, perineum, after bowel surgery; in the perineum it is called Fournier gangrene, on the abdominal wall Meleney gangrene). Type II is group A streptococcus, sometimes with S. aureus, in healthy people after a trivial injury. Water and shellfish bring Vibrio and Aeromonas. SGLT2 inhibitors carry a warning for Fournier gangrene."
+          "text": ". Type I is mixed gut and skin organisms (diabetes, perineum, after bowel surgery). In the perineum it is called Fournier gangrene, on the abdominal wall Meleney gangrene. Type II is group A streptococcus, sometimes with S. aureus, in healthy people after a trivial injury. Water and shellfish bring Vibrio and Aeromonas. SGLT2 inhibitors (diabetes tablets such as dapagliflozin) carry a warning for Fournier gangrene."
         }
       ]
     },
@@ -732,7 +770,7 @@
               "bold": true
             },
             {
-              "text": " woody hard tissue, dusky patches, blisters, skin losing feeling."
+              "text": " woody hard tissue, dusky patches, blisters, and skin that loses feeling as its nerves die."
             }
           ]
         },
@@ -744,7 +782,7 @@
               "bold": true
             },
             {
-              "text": " black skin, crepitus, blood-filled blisters, shock. Gas is absent in many streptococcal cases."
+              "text": " black skin, crepitus (gas crackling under the finger), blood-filled blisters, shock. Gas is absent in many streptococcal cases."
             }
           ]
         }
@@ -776,21 +814,11 @@
       "title": "Where people go wrong: using LRINEC to rule it out",
       "content": [
         {
-          "text": "The LRINEC score adds points for CRP, white cells, haemoglobin, sodium, creatinine and glucose; 6 or more raises suspicion. But it "
+          "text": "The LRINEC score (Laboratory Risk Indicator for Necrotising Fasciitis) adds points for CRP, white cells, haemoglobin, sodium, creatinine and glucose; 6 or more raises suspicion. But it misses a third or more of cases. CT showing gas or fluid along the fascia helps, and a normal CT makes the diagnosis less likely. "
         },
         {
-          "text": "misses a third or more",
+          "text": "No score, scan or blood test should delay theatre when the bedside picture fits.",
           "bold": true
-        },
-        {
-          "text": " of cases. CT showing gas or fluid along the fascia helps, and a normal CT makes the diagnosis less likely. "
-        },
-        {
-          "text": "No score, scan or blood test should delay theatre",
-          "bold": true
-        },
-        {
-          "text": " when the bedside picture fits."
         }
       ]
     },
@@ -879,22 +907,11 @@
         },
         {
           "id": "i-exc",
-          "text": [
-            {
-              "text": "Cut away "
-            },
-            {
-              "text": "all",
-              "bold": true
-            },
-            {
-              "text": " dead skin, fat and fascia until the edge bleeds and the finger no longer strips the plane."
-            }
-          ]
+          "text": "Cut away all dead skin, fat and fascia until the edge bleeds and the finger no longer strips the plane."
         },
         {
           "id": "i-mus",
-          "text": "Look at the muscle: pink, bleeding and twitching is alive. Open tight compartments."
+          "text": "Look at the muscle: pink, bleeding and twitching when touched with diathermy is alive. Open tight compartments."
         },
         {
           "id": "i-tis",
@@ -902,22 +919,11 @@
         },
         {
           "id": "i-open",
-          "text": [
-            {
-              "text": "Leave it open. "
-            },
-            {
-              "text": "Look again within 24 hours",
-              "bold": true
-            },
-            {
-              "text": ", and daily until no dead tissue is found."
-            }
-          ]
+          "text": "Leave it open. Look again within 24 hours, and daily until no dead tissue is found."
         },
         {
           "id": "i-later",
-          "text": "Perineum: the testes usually survive, as their supply is separate. Consider a colostomy for heavy soiling. Amputate if the limb cannot be made safe. Negative pressure dressing and skin graft later."
+          "text": "Perineum: the testes usually survive, as their blood supply is separate. Consider a colostomy for heavy soiling. Amputate if the limb cannot be made safe. Negative pressure dressing and skin graft come later."
         }
       ],
       "segments": [
@@ -939,12 +945,7 @@
           "id": "r-emp",
           "cells": [
             "Unknown organism",
-            [
-              {
-                "text": "Piperacillin-tazobactam 4.5 g IV every 6 hours, or meropenem 1 g every 8 hours; plus vancomycin or linezolid; plus clindamycin",
-                "bold": true
-              }
-            ]
+            "Piperacillin-tazobactam 4.5 g IV every 6 hours, or meropenem 1 g every 8 hours; plus vancomycin or linezolid; plus clindamycin"
           ]
         },
         {
@@ -953,14 +954,14 @@
             "Why clindamycin",
             [
               {
-                "text": "600 to 900 mg IV every 8 hours. It stops "
+                "text": "600 to 900 mg IV every 8 hours. "
               },
               {
-                "text": "toxin",
+                "text": "It stops toxin production",
                 "bold": true
               },
               {
-                "text": " production, which cell wall drugs do not"
+                "text": ", which cell wall drugs do not"
               }
             ]
           ]
@@ -990,21 +991,16 @@
           "bold": true
         },
         {
-          "text": " is death of "
-        },
+          "text": " is death of muscle by Clostridium perfringens, usually within 1 to 3 days of a crushed, soiled or badly perfused wound. Its alpha toxin destroys cell membranes, clots vessels, breaks red cells and depresses the heart. Pain is sudden and severe. The limb is tense, bronze then purple, with thin foul fluid and crepitus, and the pulse is very fast. Gram stain shows fat gram-positive rods with few pus cells."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sin-gg-rx",
+      "content": [
         {
-          "text": "muscle",
-          "bold": true
-        },
-        {
-          "text": " by Clostridium perfringens, usually within 1 to 3 days of a crushed, soiled or badly perfused wound. Alpha toxin, a lecithinase, destroys cell membranes, clots vessels, breaks red cells and depresses the heart. Pain is sudden and severe; the limb is tense, bronze then purple, with thin foul fluid and crepitus; the pulse is faster than the fever explains. Gram stain shows "
-        },
-        {
-          "text": "fat gram-positive rods with few pus cells",
-          "bold": true
-        },
-        {
-          "text": ". Excise all dead muscle or amputate, and give penicillin with clindamycin. Hyperbaric oxygen is an extra where it is at hand, never a reason to wait. Spontaneous cases from C. septicum should lead to a colonoscopy."
+          "text": "Excise all dead muscle or amputate, and give penicillin with clindamycin. Hyperbaric oxygen is an extra, never a reason to wait. Spontaneous cases from C. septicum should lead to a colonoscopy, as a bowel cancer is often the way in."
         }
       ]
     },
@@ -1156,7 +1152,7 @@
       "id": "h-sin-sys",
       "level": 1,
       "text": "Sepsis, tetanus and sharps injury",
-      "minutes": 7
+      "minutes": 9
     },
     {
       "type": "text",
@@ -1167,14 +1163,14 @@
           "bold": true
         },
         {
-          "text": " is organ dysfunction caused by infection, shown by a rise of 2 or more in the SOFA score. "
+          "text": " is organ dysfunction caused by infection, shown by a rise of 2 or more in the SOFA score (points for failing lungs, clotting, liver, circulation, brain and kidneys). "
         },
         {
           "text": "Septic shock",
           "bold": true
         },
         {
-          "text": " is sepsis that needs a vasopressor to keep the mean pressure at 65 mmHg and has a lactate above 2 mmol/L after adequate fluid. Screen with an early warning score such as NEWS2; the 2026 Surviving Sepsis Campaign (SSC) guideline advises against qSOFA as the only screen, because it is late. In surgical patients ask first: "
+          "text": " is sepsis that needs a vasopressor to keep the mean pressure at 65 mmHg and has a lactate above 2 mmol/L after adequate fluid. Screen with an early warning score such as NEWS2. The 2026 Surviving Sepsis Campaign (SSC) guideline advises against qSOFA as the only screen, because it is late. In surgical patients ask first: "
         },
         {
           "text": "what can I drain, remove or repair?",
@@ -1196,7 +1192,7 @@
           "id": "r-lac",
           "cells": [
             "Lactate and cultures",
-            "At once; cultures before antibiotics if this causes no real delay. Repeat a raised lactate"
+            "At once; cultures before antibiotics if this causes no real delay. Take two sets from different sites, about 20 mL of blood each. Repeat a raised lactate"
           ]
         },
         {
@@ -1209,14 +1205,7 @@
                 "bold": true
               },
               {
-                "text": " for shock, or for probable or definite sepsis. Possible sepsis without shock: investigate quickly, treat within "
-              },
-              {
-                "text": "3 hours",
-                "bold": true
-              },
-              {
-                "text": " if concern remains"
+                "text": " for shock, or for probable or definite sepsis. Possible sepsis without shock: investigate quickly, treat within 3 hours if concern remains"
               }
             ]
           ]
@@ -1225,25 +1214,14 @@
           "id": "r-fl",
           "cells": [
             "Fluid",
-            "At least 30 mL/kg of crystalloid, balanced for preference, in the first 3 hours for low perfusion; reassess often"
+            "At least 30 mL/kg of crystalloid, balanced for preference, in the first 3 hours for low perfusion (about 2 L for a 65 kg adult); reassess often"
           ]
         },
         {
           "id": "r-pr",
           "cells": [
             "Pressure",
-            [
-              {
-                "text": "Noradrenaline, through a peripheral vein if need be. Mean pressure 65 mmHg; "
-              },
-              {
-                "text": "60 to 65 at age 65 or more",
-                "bold": true
-              },
-              {
-                "text": ". Then vasopressin, then adrenaline"
-              }
-            ]
+            "Noradrenaline, through a peripheral vein if need be. Mean pressure 65 mmHg; 60 to 65 at age 65 or more. Then vasopressin, then adrenaline"
           ]
         },
         {
@@ -1256,18 +1234,13 @@
         {
           "id": "r-src",
           "cells": [
+            "Source control",
             [
               {
-                "text": "Source control",
-                "bold": true
-              }
-            ],
-            [
-              {
-                "text": "As soon as possible, ideally "
+                "text": "As soon as possible, "
               },
               {
-                "text": "within 6 hours",
+                "text": "ideally within 6 hours",
                 "bold": true
               },
               {
@@ -1280,18 +1253,7 @@
           "id": "r-dur",
           "cells": [
             "Stop date",
-            [
-              {
-                "text": "About "
-              },
-              {
-                "text": "4 days",
-                "bold": true
-              },
-              {
-                "text": " after good source control in the abdomen (STOP-IT). Not settling: scan again"
-              }
-            ]
+            "About 4 days after good source control in the abdomen (STOP-IT trial). Not settling: scan again"
           ]
         }
       ]
@@ -1305,21 +1267,7 @@
           "bold": true
         },
         {
-          "text": " Clostridium tetani spores in a deep or soiled wound make tetanospasmin, which travels up motor nerves and blocks the release of GABA and glycine. Muscles lose their brake. Incubation is usually 3 to 21 days; the shorter, the worse. It starts with "
-        },
-        {
-          "text": "trismus",
-          "bold": true
-        },
-        {
-          "text": ", then a fixed grin, stiff neck and abdomen, arching and painful spasms with a "
-        },
-        {
-          "text": "clear mind",
-          "bold": true
-        },
-        {
-          "text": ". In the second week swings of pulse and pressure can kill. The diagnosis is clinical. Touching the throat with a spatula makes the patient bite it."
+          "text": " Clostridium tetani spores in a deep or soiled wound make tetanospasmin, which travels up motor nerves and blocks the release of GABA and glycine, the signals that relax muscle. Incubation is usually 3 to 21 days; the shorter, the worse. It starts with trismus (locked jaw), then a fixed grin, stiff neck and abdomen, arching and painful spasms with a clear mind. In the second week, swings of pulse and pressure can kill. The diagnosis is clinical. Touching the throat with a spatula makes the patient bite it."
         }
       ]
     },
@@ -1335,46 +1283,19 @@
       "items": [
         {
           "id": "i-tig",
-          "text": [
-            {
-              "text": "Human tetanus immunoglobulin",
-              "bold": true
-            },
-            {
-              "text": " 500 units IM once (CDC). Many units still give 3000 to 6000 units, which has not been shown to work better. It binds only free toxin, so give it early."
-            }
-          ]
+          "text": "Human tetanus immunoglobulin 500 units IM once (CDC). Many units still give 3000 to 6000 units, which has not been shown to work better. It binds only free toxin, not toxin already in the nerve, so give it early."
         },
         {
           "id": "i-deb",
-          "text": [
-            {
-              "text": "Clean and debride the wound. "
-            },
-            {
-              "text": "Metronidazole 500 mg IV every 6 to 8 hours",
-              "bold": true
-            },
-            {
-              "text": " for 7 to 10 days."
-            }
-          ]
+          "text": "Clean and debride the wound. Metronidazole 500 mg IV every 6 to 8 hours for 7 to 10 days."
         },
         {
           "id": "i-spasm",
-          "text": "Quiet, dark room. Diazepam or midazolam; magnesium infusion; paralysis and ventilation if spasms threaten breathing. Early tracheostomy in severe disease."
+          "text": "Quiet, dark room, as noise sets off spasms. Diazepam or midazolam; magnesium infusion; paralysis and ventilation if spasms threaten breathing. Early tracheostomy in severe disease."
         },
         {
           "id": "i-vac",
-          "text": [
-            {
-              "text": "Vaccinate",
-              "bold": true
-            },
-            {
-              "text": ", at another site: the disease gives no immunity."
-            }
-          ]
+          "text": "Vaccinate, at another site: the disease gives no immunity."
         }
       ]
     },
@@ -1525,30 +1446,19 @@
       "items": [
         {
           "id": "i-wash",
-          "text": [
-            {
-              "text": "Stop, and hand over. Wash with "
-            },
-            {
-              "text": "soap and water",
-              "bold": true
-            },
-            {
-              "text": ". Do not squeeze, suck or scrub, and do not use bleach. Rinse eyes with water."
-            }
-          ]
+          "text": "Stop, and hand over. Wash with soap and water. Do not squeeze, suck or scrub, and do not use bleach. Rinse eyes with water."
         },
         {
           "id": "i-rep",
-          "text": "Report at once. Test the source with consent, and yourself at baseline. NACO repeats your HIV test at 6 weeks, 3 months and 6 months."
+          "text": "Report at once. Test the source with consent, and yourself at baseline. NACO (National AIDS Control Organisation) repeats your HIV test at 6 weeks, 3 months and 6 months."
         },
         {
           "id": "i-dose",
-          "text": "Do not wait for the result if the risk is real: take the first dose, stop later if the source is negative. If the source is unknown, decide by the injury and local HIV prevalence. If the source is on treatment, start, then ask an expert about resistance."
+          "text": "Do not wait for the result if the risk is real: take the first dose, and stop later if the source is negative. If the source is unknown, decide by the injury and local HIV prevalence. If the source is on treatment, start, then ask an expert about resistance."
         },
         {
           "id": "i-prev",
-          "text": "Prevent the next one. Most injuries hit the index finger of the other hand, and hollow needles carry the most risk: neutral zone for passing sharps, no recapping, double gloves, blunt needles for fascia, hepatitis B vaccine with a checked titre."
+          "text": "Prevent the next one. Most injuries hit the index finger of the other hand, and hollow needles carry the most risk. Treat every patient's blood as infectious. Pass sharps in a tray (neutral zone), never recap, and wear eye cover and double gloves. Use blunt needles for fascia, and have your hepatitis B antibody checked after vaccination."
         }
       ]
     },
@@ -2195,7 +2105,7 @@
       "id": "c-sin-48",
       "front": "Severe wound infection within 48 hours of surgery: which organisms?",
       "back": "Group A streptococcus or Clostridium.",
-      "sourceBlockId": "b-sin-treat",
+      "sourceBlockId": "b-sin-early",
       "kind": "manual"
     },
     {
@@ -2287,7 +2197,7 @@
       "id": "c-sin-sept",
       "front": "C. septicum infection without a wound: what next?",
       "back": "Colonoscopy, for a colonic cancer.",
-      "sourceBlockId": "b-sin-gg",
+      "sourceBlockId": "b-sin-gg-rx",
       "kind": "manual"
     },
     {

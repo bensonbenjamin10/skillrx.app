@@ -1,8 +1,8 @@
 # Media plan: surgical infection
 
-- `h-sin-ssi`: none. Wound classes and depths are definitions.
+- `h-sin-ssi`: photo `b-sin-ssi-image` (infected stapled wound).
 - `h-sin-prev`: none. The bundle and the clock are tables.
-- `h-sin-local`: none. The mimics are separated by clues in a table.
+- `h-sin-local`: ultrasound `b-sin-us-image` (oedema against a collection). The mimics are in a table.
 - `h-sin-nsti`: photo `b-sin-nf-image` (late skin signs), CT `b-sin-gas-image` (gas beyond the visible edge), active lesson `b-sin-lesson` (the only one in chapter 5).
 - `h-sin-sys`: none. Steps, doses and time limits.
 
@@ -10,7 +10,7 @@
 
 - Why wounds become infected, wound classes, risk index, SSI definitions and treatment: `b-sin-why` to `b-sin-treat`
 - Prevention bundle, prophylaxis: `b-sin-bundle` to `b-sin-differ`
-- Abscess, cellulitis, mimics: `b-sin-abscess` to `b-sin-cell`
+- Abscess, cellulitis, mimics, organisms and cover: `b-sin-abscess` to `b-sin-bugs`
 - Necrotising infection and gas gangrene: `b-sin-nf` to `b-sin-lesson`
 - Sepsis, tetanus, sharps injury: `b-sin-sepsis` to `b-sin-india`
 - Left out: tropical infections (chapter 6), tuberculosis in detail, wound healing (chapter 3), sterilisation and theatre design (chapter 7 area), peritonitis (its own chapter)
@@ -27,6 +27,13 @@ Reviewed by a second agent, 25 Dec 2026.
 - UNCHECKED: rates for clean-contaminated and contaminated wounds.
 - Pictures: both downloaded, sha256 match, captions match the papers, CC BY 4.0, margins clean.
 - Book check 26 Dec 2026 (Bailey & Love 28e ch 5, pp 50-65): confirmed wound class rates (Table 5.2, p 61), finger test, 4-hourly repeat dose, no doses after surgery, clostridial and streptococcal features; corrected clean-contaminated (6 to 9%) and contaminated (13 to 20%) rates and gave the rates with antibiotics; added decisive period of 4 hours, infections after discharge, delayed closure of dirty wounds, spores and alcohol gel, biofilm, Meleney gangrene, hollow needles; book differs on tetanus antibiotic (benzylpenicillin, p 57), C. difficile (metronidazole or vancomycin, p 53), sepsis definition (p 59), wound guards (p 61), oxygen (p 61) and closing a perianal abscess (p 56).
+- Deepened 26 Dec 2026: introduction, clipped cells completed, new blocks for opening an infected wound, draining an abscess, organisms and their cover (book check gap), burst abdomen first aid, standard precautions; 2 pictures added. No old number, answer key or id changed; cards c-sin-48 and c-sin-sept now point to the blocks that hold their facts (`b-sin-early`, `b-sin-gg-rx`). New facts checked: two blood culture sets, about 20 mL each (PMC13575399); bowel covered with sterile saline-soaked gauze, fluids, antibiotics, theatre (PMC12509953); pockets broken down, packing not needed (PMC7718210); enterococcus and cephalosporins (PMC13799066); ertapenem has no Pseudomonas cover (PMC13818028, PMC12855448); ceftriaxone with metronidazole, piperacillin-tazobactam or meropenem for gut organisms (PMC9840951). Lignocaine 3 mg/kg as settled. Standard teaching, not opened: other cells of the organism table; local anaesthetic works poorly in inflamed tissue; ESBL common in Indian hospitals (no figure given). Debridement photo PMC12450101 rejected: brand name on the diathermy pencil. Tetanus photo PMC11606731 rejected: patient could be identified.
+
+## Drawings wanted
+
+- Abscess drainage in three steps: cut over the softest point along the skin lines, finger breaking the loculi, light wick. After `b-sin-drain`.
+- Finger test and spread along the fascia: section through skin, fat, fascia and muscle with the dead zone wider than the red skin. After `b-sin-nf`.
+- Tetanus: arched back (opisthotonus) and locked jaw as a line drawing with no real face. After `b-sin-tet`.
 
 ## Pictures to import
 
@@ -34,3 +41,5 @@ Reviewed by a second agent, 25 Dec 2026.
 | --- | --- | --- | --- | --- |
 | nf-thigh-bullae-photo | https://pmc-oa-opendata.s3.amazonaws.com/PMC13501019.2/ajtmh.25-0747f1.webp | Thigh with violaceous rash and bullae in necrotising fasciitis (Figure 1) | Photo: Am J Trop Med Hyg 2026:tpmd250747, CC BY 4.0, via PMC | 851c1cd25191a4378c0e988683abe4f41bbff76bfb912bafc26a07969b3ba341 |
 | nsti-foot-gas-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13622963.1/cureus-0018-00000115444-i02.webp | Sagittal CT: soft-tissue gas over the foot and ankle in necrotising infection (Figure 2) | CT: Cureus 2026;18(8):e115444, CC BY 4.0, via PMC | 8c7b1b1a80a808b60093b1f55644d28c7f7ad1ce07cabf6e27853cb6182121a0 |
+| ssi-midline-staples-photo | https://pmc-oa-opendata.s3.amazonaws.com/PMC13127092.1/cureus-0018-00000106110-i03.jpg | Infected midline laparotomy wound with staples (Figure 3) | Photo: Cureus 2026;18(3):e106110, CC BY 4.0, via PMC | 27abd0974ea5f2c48a8e84c5050ef535f2b58857e079cf30f922619134a1cbd2 |
+| soft-tissue-cobblestone-collection-us | https://pmc-oa-opendata.s3.amazonaws.com/PMC12883326.1/cureus-0018-00000101194-i03.jpg | Ultrasound of the thigh: cobblestone oedema and a deep collection (Figure 3) | Ultrasound: Cureus 2026;18(1):e101194, CC BY 4.0, via PMC | 2de2d4fd0ed2c1aef5087c863e7153c9b3156fa4c9ebaf8c7fc187af1bfa2ddf |

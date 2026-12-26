@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 36
+        "minutes": 44
       },
       {
         "segment": "practice",
-        "minutes": 27
-      },
-      {
-        "segment": "pg",
         "minutes": 33
       },
       {
+        "segment": "pg",
+        "minutes": 41
+      },
+      {
         "segment": "mbbs",
-        "minutes": 24
+        "minutes": 31
       }
     ],
     "aliases": [
@@ -79,6 +79,16 @@
       "minutes": 7
     },
     {
+      "type": "text",
+      "id": "b-anp-intro",
+      "content": "You are the surgical resident in theatre, and then on the ward at 2 am. You infiltrate the wound, write the pain chart, and are called first when a patient is hot, breathless, confused or passing no urine. After this note you should be able to help in an anaesthetic crisis, give local anaesthetic safely, prescribe pain relief, and work out which complication you are facing on which day."
+    },
+    {
+      "type": "text",
+      "id": "b-anp-ga-why",
+      "content": "General anaesthesia has three parts: sleep, pain relief and, when needed, paralysis. A different drug gives each, so you can work out what went wrong from the drug that was used."
+    },
+    {
       "type": "table",
       "id": "b-anp-drugs",
       "caption": "The drugs a surgeon hears named",
@@ -93,8 +103,8 @@
           "id": "r-prop",
           "cells": [
             "Propofol",
-            "Induction, sedation, infusion",
-            "Drops blood pressure; prevents nausea"
+            "Puts the patient to sleep (induction); also sedation or a continuous infusion",
+            "Drops blood pressure by opening the vessels; prevents nausea"
           ]
         },
         {
@@ -102,23 +112,15 @@
           "cells": [
             "Ketamine",
             "Induction that holds the pressure up",
-            "Good in shock and at the roadside. Vivid dreams"
+            "Good in shock and at the roadside. Causes vivid dreams"
           ]
         },
         {
           "id": "r-vol",
           "cells": [
-            "Sevoflurane, isoflurane, desflurane",
+            "Sevoflurane, isoflurane, desflurane (volatile agents, breathed in)",
             "Keep the patient asleep",
-            [
-              {
-                "text": "Trigger "
-              },
-              {
-                "text": "malignant hyperthermia",
-                "bold": true
-              }
-            ]
+            "Trigger malignant hyperthermia"
           ]
         },
         {
@@ -126,7 +128,7 @@
           "cells": [
             "Suxamethonium",
             "Paralysis in under a minute, gone in about 5 to 10",
-            "Raises potassium: avoid from 24 hours after a burn, and in crush, long immobility or nerve injury. Triggers malignant hyperthermia"
+            "Lets potassium out of muscle: avoid from 24 hours after a burn, and in crush, long immobility or nerve injury. Triggers malignant hyperthermia"
           ]
         },
         {
@@ -134,23 +136,15 @@
           "cells": [
             "Rocuronium",
             "Paralysis; 1.2 mg/kg for a rapid start",
-            [
-              {
-                "text": "Sugammadex",
-                "bold": true
-              },
-              {
-                "text": " reverses it: 2 to 4 mg/kg, 16 mg/kg straight after a large dose"
-              }
-            ]
+            "Sugammadex wraps round it and reverses it: 2 to 4 mg/kg, 16 mg/kg straight after a large dose"
           ]
         },
         {
           "id": "r-neo",
           "cells": [
             "Neostigmine with glycopyrrolate",
-            "Reverses partial paralysis",
-            "Check with a nerve stimulator: weak muscles after surgery mean pneumonia"
+            "Reverses partial paralysis; glycopyrrolate stops the pulse from slowing",
+            "Check with a nerve stimulator: weak muscles after surgery mean a weak cough and pneumonia"
           ]
         },
         {
@@ -158,7 +152,7 @@
           "cells": [
             "Atracurium",
             "Paralysis of medium length",
-            "Breaks down by itself in the blood, so it suits liver or kidney failure. Can release histamine"
+            "Breaks down by itself in the blood, so it suits liver or kidney failure. Can release histamine (flushing, wheeze)"
           ]
         }
       ]
@@ -168,37 +162,57 @@
       "id": "b-anp-airway",
       "content": [
         {
-          "text": "The airway is held by a mask, a supraglottic device or a cuffed tracheal tube. Use a tube when the stomach may be full, the abdomen or chest is open, or the operation is long. "
+          "text": "The airway is held by a mask, a supraglottic device (it sits above the larynx and does not seal the trachea) or a cuffed tracheal tube. Use a tube when the stomach may be full, the abdomen or chest is open, or the operation is long. "
         },
         {
           "text": "Rapid sequence induction",
           "bold": true
         },
         {
-          "text": " means full oxygenation first, then a sleep drug and a fast paralysing drug together, then a cuffed tube, with suction on. A steady "
+          "text": " leaves the airway unguarded for the shortest time: full oxygenation, then a sleep drug and a fast paralysing drug together, then a cuffed tube, with suction on. A steady "
         },
         {
           "text": "capnograph trace",
           "bold": true
         },
         {
-          "text": " proves the tube is in the trachea. No trace means wrong place: take it out. If you can neither intubate nor oxygenate, cut: scalpel, bougie, size 6 tube through the cricothyroid membrane."
+          "text": " (carbon dioxide in each breath out) proves the tube is in the trachea. No trace means wrong place: take it out. If you can neither intubate nor oxygenate, cut: scalpel, bougie, size 6 tube through the cricothyroid membrane."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-anp-capno-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "3a41d86ba572cdd84cddb5256790a9ab6f7b976c2a9f05b30d59199ebadde9bc",
+        "width": 744,
+        "height": 475
+      },
+      "alt": "Four strips of capnograph trace. First: even, square waves. Second: a few sloping waves, then an almost flat line. Third: regular waves with sloping tops. Fourth: regular waves, slightly sloped.",
+      "caption": "Top strip: the normal capnograph, a square wave with each breath. Lower strips: bronchospasm after a reversal drug. The top slopes like a shark's fin because narrow airways empty slowly. A flat line from the first breath means the tube is in the oesophagus.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Capnograms before and during bronchospasm after sugammadex (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232776/",
+        "licence": "cc-by-4.0",
+        "credit": "Trace: BMC Anesthesiol 2025;25:341, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "pearl",
       "id": "b-anp-pneumo",
       "content": [
         {
-          "text": "Sudden slow heart rate as the abdomen fills with gas is a vagal reflex. "
+          "text": "Sudden slow heart rate as the abdomen fills with gas is a vagal reflex from the stretched peritoneum. "
         },
         {
           "text": "Let the gas out first",
           "bold": true
         },
         {
-          "text": ", then give atropine 0.6 mg. A sudden fall in end-tidal carbon dioxide with collapse suggests gas embolism: stop the gas, release it, turn the patient left side and head down, and give 100% oxygen."
+          "text": ", then give atropine 0.6 mg. A sudden fall in end-tidal carbon dioxide (the level at the end of a breath out) with collapse suggests gas embolism: stop the gas, release it, turn the patient left side and head down, and give 100% oxygen."
         }
       ]
     },
@@ -215,69 +229,42 @@
         {
           "id": "r-what",
           "cells": [
-            "What",
-            "An inherited fault of the muscle calcium channel (usually RYR1). A trigger drug makes every muscle contract and burn fuel"
+            "What it is",
+            "An inherited fault of the muscle calcium channel (usually the RYR1 gene). A trigger drug makes every muscle contract and burn fuel"
           ]
         },
         {
           "id": "r-trig",
           "cells": [
             "Triggers",
-            [
-              {
-                "text": "Volatile agents and suxamethonium.",
-                "bold": true
-              },
-              {
-                "text": " Safe: propofol, opioids, nitrous oxide, rocuronium, all local anaesthetics"
-              }
-            ]
+            "Volatile agents and suxamethonium. Safe: propofol, opioids, nitrous oxide, rocuronium, all local anaesthetics"
           ]
         },
         {
           "id": "r-first",
           "cells": [
             "First signs",
-            [
-              {
-                "text": "Rising end-tidal carbon dioxide despite more ventilation, fast heart, tight jaw. "
-              },
-              {
-                "text": "Fever comes later",
-                "bold": true
-              }
-            ]
+            "Rising end-tidal carbon dioxide despite more ventilation, fast heart, tight jaw. Fever comes later, because heat builds up slowly"
           ]
         },
         {
           "id": "r-then",
           "cells": [
-            "Then",
-            "Acidosis, high potassium, dark urine, clotting failure"
+            "What follows",
+            "Acidosis, high potassium and dark urine from broken muscle, then clotting failure"
           ]
         },
         {
           "id": "r-treat",
           "cells": [
-            "Treat",
-            [
-              {
-                "text": "Stop the trigger, high-flow 100% oxygen, call for help. "
-              },
-              {
-                "text": "Dantrolene 2 to 2.5 mg/kg IV",
-                "bold": true
-              },
-              {
-                "text": ", repeated about every 10 minutes until it settles; more than 10 mg/kg is sometimes needed. Cool, treat potassium, keep urine flowing"
-              }
-            ]
+            "Treatment",
+            "Stop the trigger, high-flow 100% oxygen, call for help. Dantrolene, which blocks calcium release, 2 to 2.5 mg/kg IV, repeated about every 10 minutes until it settles; more than 10 mg/kg is sometimes needed. Cool, treat potassium, keep urine flowing"
           ]
         },
         {
           "id": "r-after",
           "cells": [
-            "After",
+            "Afterwards",
             "Intensive care, as it can return. Refer the whole family for testing"
           ]
         }
@@ -299,7 +286,7 @@
           "bold": true
         },
         {
-          "text": " (0.5 mL of 1 in 10,000), repeated, if monitored; or 500 micrograms IM. Give fluid 500 mL to 1 L fast. Take tryptase as soon as the patient is stable, again at 1 to 2 hours, and once after 24 hours. Then refer, so that the next surgeon knows."
+          "text": " (0.5 mL of 1 in 10,000), repeated, if monitored; or 500 micrograms IM. It tightens vessels, opens airways and stops more histamine release. Give fluid 500 mL to 1 L fast. Take tryptase, a mast cell enzyme that supports the diagnosis, as soon as the patient is stable, again at 1 to 2 hours, and once after 24 hours. Then refer, so that the next surgeon knows."
         }
       ]
     },
@@ -313,7 +300,12 @@
       "id": "h-anp-regional",
       "level": 1,
       "text": "Spinal, epidural and local anaesthesia",
-      "minutes": 8
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-anp-regional-why",
+      "content": "Local anaesthetics stop nerves by blocking their sodium channels. The brain and heart use the same channels, so the drug that helps in a wound is dangerous in the blood."
     },
     {
       "type": "table",
@@ -329,9 +321,9 @@
         {
           "id": "r-where",
           "cells": [
-            "Where",
-            "Into the CSF, below the cord: L3/4 or lower",
-            "Into the epidural space, at any level"
+            "Where the drug goes",
+            "Into the cerebrospinal fluid (CSF), below the cord: L3/4 or lower",
+            "Into the epidural space outside the dura, at any level"
           ]
         },
         {
@@ -339,13 +331,13 @@
           "cells": [
             "Dose and speed",
             "2 to 3 mL; works in minutes, dense",
-            "10 to 20 mL; 15 to 30 minutes"
+            "10 to 20 mL, because it must soak through to the nerve roots; 15 to 30 minutes"
           ]
         },
         {
           "id": "r-last",
           "cells": [
-            "Lasts",
+            "How long it lasts",
             "About 2 to 3 hours, single shot",
             "Days, through a catheter"
           ]
@@ -373,21 +365,26 @@
       "id": "b-anp-neuro-comp",
       "content": [
         {
-          "text": "Both block sympathetic nerves, so vessels open and pressure falls. Treat with leg raise and a vasopressor (phenylephrine or ephedrine), not litres of fluid. A block above T4 slows the heart; one that reaches the neck stops breathing. Expect urinary retention. "
+          "text": "Both block sympathetic nerves, so vessels open and pressure falls. Treat with leg raise and a vasopressor (phenylephrine or ephedrine), not litres of fluid: the vessels are wide, not empty. A block above T4 slows the heart; one that reaches the neck stops breathing. Expect urinary retention. "
         },
         {
           "text": "Post-dural puncture headache",
           "bold": true
         },
         {
-          "text": " comes in 1 to 3 days, worse on sitting up and better lying flat. Give simple analgesia and fluids; if it is severe or lasts, an epidural blood patch usually cures it. A fine pencil-point needle and few attempts make it less likely. Do not use either block with patient refusal, infection at the site, uncorrected shock, a clotting problem, raised intracranial pressure, or severe fixed-output heart disease such as tight aortic stenosis."
+          "text": ", from CSF leaking through the hole, comes in 1 to 3 days, worse on sitting up and better lying flat. Give simple analgesia and fluids; if it is severe or lasts, an epidural blood patch usually cures it. A fine pencil-point needle and few attempts make it less likely."
         }
       ]
     },
     {
+      "type": "text",
+      "id": "b-anp-neuro-contra",
+      "content": "Do not use either block with patient refusal, infection at the site, uncorrected shock, a clotting problem, raised intracranial pressure, or severe fixed-output heart disease such as tight aortic stenosis, where the heart cannot pump more to fill open vessels."
+    },
+    {
       "type": "table",
       "id": "b-anp-clot",
-      "caption": "Epidural and spinal timing with blood thinners",
+      "caption": "How long to wait after a blood thinner before an epidural or spinal",
       "rowHeaders": true,
       "columns": [
         "Drug",
@@ -418,7 +415,7 @@
         {
           "id": "r-doac",
           "cells": [
-            "DOAC, treatment dose",
+            "DOAC (direct oral anticoagulant, such as apixaban), treatment dose",
             "72 hours; longer for dabigatran with poor kidneys"
           ]
         },
@@ -476,7 +473,7 @@
           "bold": true
         },
         {
-          "text": ". Stop the infusion and recheck power every 30 minutes. If there is back pain, or power is not clearly coming back within 4 hours, get an MRI at once. Recovery is best if the cord is decompressed within about 8 to 12 hours of the first weakness. The danger peaks at insertion and "
+          "text": ", a clot pressing on the cord. Ask for a straight leg raise and a knee bend. If power is lost, stop the infusion and recheck every 30 minutes. If there is back pain, or power is not clearly coming back within 4 hours, get an MRI at once. Recovery is best if the cord is decompressed within about 8 to 12 hours of the first weakness. The danger peaks at insertion and "
         },
         {
           "text": "at catheter removal",
@@ -575,9 +572,24 @@
           "bold": true
         },
         {
-          "text": " Work out the limit in mL before you draw it up, use lean weight, and add together every local anaesthetic given by anyone. Reduce the dose in the old, the frail and in liver disease. Bupivacaine is never used for a Bier block, because it poisons the heart. In a Bier block with prilocaine, keep the cuff up for at least 20 minutes, even if the operation ends sooner. Adrenaline in the mixture is a risk in severe heart disease, with tricyclics or MAO inhibitors, and round an end artery."
+          "text": " Work out the limit in mL before you draw it up, use lean weight, and add together every local anaesthetic given by anyone. Reduce the dose in the old, the frail and in liver disease. Adrenaline narrows the vessels, so the drug enters the blood slowly and a larger dose is allowed. It is a risk in severe heart disease, with tricyclics or MAO inhibitors (older antidepressants), and round an end artery."
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-anp-bier",
+      "content": "A Bier block numbs the arm by injecting into a vein below an inflated cuff. Never use bupivacaine, which poisons the heart if the cuff leaks. With prilocaine, keep the cuff up for at least 20 minutes, so that the drug binds in the tissues.",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anp-last-why",
+      "content": "Local anaesthetic systemic toxicity (LAST) follows a needle in a vein or a dose over the limit. Prevent it, spot it, treat it, in this order."
     },
     {
       "type": "list",
@@ -604,24 +616,13 @@
               "bold": true
             },
             {
-              "text": " (about 100 mL), then 15 mL/kg an hour. Repeat the bolus twice at 5-minute intervals and double the rate if there is no response. Maximum 12 mL/kg."
+              "text": " (about 100 mL), then 15 mL/kg an hour. It draws the drug out of the heart. Repeat the bolus twice at 5-minute intervals and double the rate if there is no response. Maximum 12 mL/kg."
             }
           ]
         },
         {
           "id": "i-arrest",
-          "text": [
-            {
-              "text": "In arrest: long CPR (an hour or more is justified), adrenaline in "
-            },
-            {
-              "text": "small",
-              "bold": true
-            },
-            {
-              "text": " doses (1 microgram/kg or less), amiodarone for arrhythmia. No lignocaine, beta-blocker, calcium channel blocker or vasopressin. Propofol is not a substitute for lipid."
-            }
-          ]
+          "text": "In arrest: long CPR (an hour or more is justified, because the drug wears off), adrenaline in small doses (1 microgram/kg or less), amiodarone for arrhythmia. No lignocaine, beta-blocker, calcium channel blocker or vasopressin. Propofol is not a substitute for lipid."
         }
       ]
     },
@@ -640,7 +641,7 @@
       "id": "h-anp-pain",
       "level": 1,
       "text": "Pain relief that lets the patient move",
-      "minutes": 5
+      "minutes": 4
     },
     {
       "type": "text",
@@ -654,7 +655,7 @@
           "bold": true
         },
         {
-          "text": ": a leak, a tight limb compartment, a retention."
+          "text": ": a leak, a tight limb compartment, a full bladder."
         }
       ]
     },
@@ -674,7 +675,7 @@
           "cells": [
             "1: mild",
             "Paracetamol 1 g every 6 hours (15 mg/kg if under 50 kg; maximum 4 g). Ibuprofen 400 mg every 8 hours or diclofenac 50 mg every 8 hours",
-            "By the clock, not on request. No NSAID in AKI, ulcer, bleeding or heart failure"
+            "By the clock, not on request. No NSAID (non-steroidal anti-inflammatory drug) in kidney injury, ulcer, bleeding or heart failure"
           ]
         },
         {
@@ -682,7 +683,7 @@
           "cells": [
             "2: moderate",
             "Add tramadol 50 to 100 mg every 6 hours, maximum 400 mg a day",
-            "Fits and serotonin syndrome with antidepressants. Codeine: not in children under 12 or breastfeeding"
+            "With antidepressants, tramadol can cause fits and serotonin syndrome (agitation, tremor, fever). Codeine: not in children under 12 or breastfeeding, as some people turn it into morphine too fast"
           ]
         },
         {
@@ -690,7 +691,7 @@
           "cells": [
             "3: severe",
             "Morphine 1 to 2 mg IV every 5 minutes until comfortable, then oral 5 to 10 mg every 4 hours or a patient-controlled pump",
-            "Halve in the old. In kidney failure use fentanyl"
+            "Halve in the old. In kidney failure use fentanyl, because the active products of morphine build up"
           ]
         }
       ]
@@ -700,14 +701,14 @@
       "id": "b-anp-multi",
       "content": [
         {
-          "text": "The ladder was written for cancer pain, where you climb. After an operation you "
+          "text": "The World Health Organization (WHO) ladder was written for cancer pain, where you climb. After an operation you "
         },
         {
           "text": "start high and step down",
           "bold": true
         },
         {
-          "text": " over days. Use several weak effects together (multimodal analgesia): paracetamol and an NSAID for everyone who can take them, a nerve or wound block for the wound, and an opioid for what is left. Laparoscopic surgery needs port-site infiltration, a transversus abdominis plane block or a spinal, not an epidural. Do not give gabapentin or pregabalin to everyone: they add sedation and little relief. Stop opioids before discharge, or send only a few days' supply."
+          "text": " over days. Combine several weak effects (multimodal analgesia): paracetamol and an NSAID for everyone who can take them, a nerve or wound block, and an opioid for what is left. Laparoscopic surgery needs port-site infiltration, a transversus abdominis plane (TAP) block or a spinal, not an epidural. A TAP block, between the internal oblique and transversus muscles, numbs the abdominal wall but not the bowel. Do not give gabapentin or pregabalin to everyone: they add sedation and little relief. Stop opioids before discharge, or send only a few days' supply."
         }
       ]
     },
@@ -716,14 +717,14 @@
       "id": "b-anp-pca",
       "content": [
         {
-          "text": "A patient-controlled pump gives morphine 1 mg with a "
+          "text": "A patient-controlled pump gives morphine 1 mg when the button is pressed, then a "
         },
         {
           "text": "5-minute lockout",
           "bold": true
         },
         {
-          "text": " and no background infusion. It is safe because a drowsy patient stops pressing, so only the patient may press. Sedation comes before slow breathing. If breathing falls below 8 a minute, or the patient is hard to wake: oxygen, stimulate, and naloxone 100 micrograms IV every 2 minutes until awake enough to breathe. It wears off before the morphine does, so keep watching."
+          "text": " when pressing does nothing, and no background infusion. It is safe because a drowsy patient stops pressing, so only the patient may press. Sedation comes before slow breathing. If breathing falls below 8 a minute, or the patient is hard to wake: oxygen, stimulate, and naloxone 100 micrograms IV every 2 minutes until awake enough to breathe. It wears off before the morphine does, so keep watching."
         }
       ]
     },
@@ -737,7 +738,12 @@
       "id": "h-anp-unwell",
       "level": 1,
       "text": "The unwell patient: fever, chest, heart and kidney",
-      "minutes": 9
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-anp-unwell-why",
+      "content": "Complications keep a timetable, so the day after surgery is your first clue. The patient still comes before the timetable: airway, breathing, circulation, consciousness, then the wound and abdomen, then the charts."
     },
     {
       "type": "table",
@@ -762,18 +768,7 @@
           "id": "r-d1",
           "cells": [
             "Day 0 to 2",
-            [
-              {
-                "text": "Normal cytokine response. "
-              },
-              {
-                "text": "Do not miss",
-                "bold": true
-              },
-              {
-                "text": " streptococcal or clostridial wound infection, or aspiration"
-              }
-            ],
+            "Normal response to injury (cytokines). Do not miss streptococcal or clostridial wound infection, or aspiration",
             "Examine, look at the wound. No routine cultures if well"
           ]
         },
@@ -781,7 +776,7 @@
           "id": "r-d3",
           "cells": [
             "Day 3 to 5",
-            "Pneumonia, urine infection, cannula infection; early leak",
+            "Pneumonia, urine infection, cannula infection; early leak from a bowel join",
             "Examine, chest X-ray, urine, take out old lines"
           ]
         },
@@ -789,23 +784,15 @@
           "id": "r-d5",
           "cells": [
             "Day 5 to 10",
-            [
-              {
-                "text": "Wound infection, leak, collection",
-                "bold": true
-              },
-              {
-                "text": "; DVT or embolism"
-              }
-            ],
-            "Open the wound; CT"
+            "Wound infection, leak, collection; deep vein thrombosis (DVT) or pulmonary embolism",
+            "Open an infected wound; CT for the abdomen; scan the leg or chest"
           ]
         },
         {
           "id": "r-late",
           "cells": [
             "After day 10",
-            "Deep abscess, C. difficile, drug fever, infected implant",
+            "Deep abscess, C. difficile colitis, drug fever, infected implant",
             "CT, stool test, review the drug chart"
           ]
         }
@@ -817,7 +804,7 @@
       "title": "Where people go wrong: it is only atelectasis",
       "content": [
         {
-          "text": "Collapse at the lung bases is common on day 1, and so is fever, but one does not cause the other: reviews found no link. Calling a fever atelectasis stops people looking. Early fever in a well patient is the response to surgery. Score every patient with NEWS2: 5 or 6, or 3 for any single sign, needs an urgent review; 7 or more is an emergency call that includes critical care. "
+          "text": "Collapse at the lung bases (atelectasis) is common on day 1, and so is fever, but one does not cause the other: reviews found no link. The label stops people looking. Early fever in a well patient is the response to surgery. Score every patient with NEWS2, the National Early Warning Score built from the vital signs: 5 or 6, or 3 for any single sign, needs an urgent review; 7 or more is an emergency call that includes critical care. "
         },
         {
           "text": "Later fever, or any fever in a patient who looks ill, needs a source.",
@@ -834,16 +821,45 @@
           "bold": true
         },
         {
-          "text": " Pain, sedation and lying flat close the lung bases; secretions then become infected. Prevent it with a head-up position, deep breathing every hour, mouth care, early walking and good analgesia. Falling oxygen on day 1 to 3 is usually collapse, fluid overload or pneumonia. Treat with physiotherapy, oxygen to 94 to 98% (88 to 92% in carbon dioxide retainers), diuretic if wet, and CPAP or high-flow oxygen early. Hypoxia with a clear X-ray, especially from day 5, is "
+          "text": " Pain, sedation and lying flat close the lung bases; secretions then become infected. Prevent it with a head-up position, deep breathing every hour, mouth care, early walking and good analgesia. Falling oxygen on day 1 to 3 is usually collapse, fluid overload or pneumonia. Treat with physiotherapy, oxygen to 94 to 98% (88 to 92% in patients who retain carbon dioxide), a diuretic if wet, and early CPAP (continuous pressure by mask that holds the lung open) or high-flow oxygen."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-anp-pe",
+      "content": [
+        {
+          "text": "Hypoxia with a clear X-ray, especially from day 5, is "
         },
         {
           "text": "pulmonary embolism",
           "bold": true
         },
         {
-          "text": " until CT angiography says no. After recent surgery thrombolysis is dangerous: use heparin, and consider catheter or surgical removal if the patient is in shock."
+          "text": " until CT pulmonary angiography (CTPA) says no. The Wells score counts signs of DVT, fast pulse, recent surgery, past clots, cancer and coughing blood; more than 4 means go straight to CTPA. A D-dimer helps little, because surgery itself raises it. After recent surgery thrombolysis is dangerous: use heparin, and consider catheter or surgical removal if the patient is in shock."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-anp-ctpa-img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "1d0f67d372f43c99e4b0648b9d516b71727857cbc6e84cef7aa5cbbb04bb980c",
+        "width": 1064,
+        "height": 1483
+      },
+      "alt": "CT pulmonary angiogram: one coronal and two axial images. Yellow arrows mark grey filling defects inside the bright white contrast of the pulmonary arteries.",
+      "caption": "CTPA with a large embolus. Contrast makes the pulmonary arteries white; clot is the grey defect inside them (yellow arrows), here on both sides.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT pulmonary angiography showing a saddle embolus with bilateral central filling defects (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13809852/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Clin Case Rep 2026;14(11):e73845, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-14"
+      }
     },
     {
       "type": "text",
@@ -854,7 +870,7 @@
           "bold": true
         },
         {
-          "text": " Most heart attacks after surgery come within 3 days and are painless. Suspect one with new hypotension, breathlessness, confusion or arrhythmia. A troponin rise from ischaemia without other features is "
+          "text": " Most heart attacks after surgery come within 3 days and are painless, because analgesics hide the pain. New hypotension, breathlessness, confusion or arrhythmia needs an ECG and troponin. A troponin rise from ischaemia without other features is "
         },
         {
           "text": "myocardial injury (MINS)",
@@ -881,7 +897,7 @@
           "bold": true
         },
         {
-          "text": " AKI is a creatinine rise of 0.3 mg/dL within 48 hours, or to 1.5 times baseline in 7 days, or urine below 0.5 mL/kg an hour for 6 hours (KDIGO). Low urine on the first night is often the normal ADH response, so judge the whole patient. Do not give furosemide to make a number look better. Dialysis is for potassium that will not come down, fluid in the lungs, severe acidosis, or uraemic symptoms."
+          "text": " Acute kidney injury (AKI) is a creatinine rise of 0.3 mg/dL within 48 hours, or to 1.5 times baseline in 7 days, or urine below 0.5 mL/kg an hour for 6 hours (KDIGO, the international kidney guideline). Low urine on the first night is often normal: stress releases antidiuretic hormone (ADH), which holds water. Judge the whole patient, and do not give furosemide to make a number look better. Dialysis is for potassium that will not come down, fluid in the lungs, severe acidosis, or uraemic symptoms."
         }
       ]
     },
@@ -963,7 +979,86 @@
       "id": "h-anp-recover",
       "level": 1,
       "text": "Confusion, recovery and grading what went wrong",
-      "minutes": 7
+      "minutes": 15
+    },
+    {
+      "type": "list",
+      "id": "b-anp-round",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-r1",
+          "text": [
+            {
+              "text": "Ask",
+              "bold": true
+            },
+            {
+              "text": ", on every patient every day: can you cough and take a deep breath? Have you eaten, passed wind, passed urine, walked?"
+            }
+          ]
+        },
+        {
+          "id": "i-r2",
+          "text": [
+            {
+              "text": "Read the chart:",
+              "bold": true
+            },
+            {
+              "text": " NEWS2 and its trend, urine, drains, pain and sedation scores."
+            }
+          ]
+        },
+        {
+          "id": "i-r3",
+          "text": [
+            {
+              "text": "Look and feel:",
+              "bold": true
+            },
+            {
+              "text": " chest bases, abdomen, wound, calves, heels, cannula sites."
+            }
+          ]
+        },
+        {
+          "id": "i-r4",
+          "text": [
+            {
+              "text": "Drugs:",
+              "bold": true
+            },
+            {
+              "text": " pain relief by the clock, clot prevention, antibiotics with a stop date, usual tablets restarted."
+            }
+          ]
+        },
+        {
+          "id": "i-r5",
+          "text": [
+            {
+              "text": "Remove",
+              "bold": true
+            },
+            {
+              "text": " the drip, catheter or drain that is no longer needed."
+            }
+          ]
+        },
+        {
+          "id": "i-r6",
+          "text": [
+            {
+              "text": "Say the plan",
+              "bold": true
+            },
+            {
+              "text": " aloud, with the numbers that should make the nurse call you."
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "text",
@@ -974,14 +1069,14 @@
           "bold": true
         },
         {
-          "text": " affects up to half of older patients after major or emergency surgery. It comes on over hours to days, varies through the day, and is often quiet: the withdrawn patient is missed. Screen with the "
+          "text": ", sudden confusion with poor attention, affects up to half of older patients after major or emergency surgery. It varies through the day and is often quiet: the withdrawn patient is missed. Screen with the "
         },
         {
           "text": "4AT",
           "bold": true
         },
         {
-          "text": "; 4 or more suggests delirium. Then find the cause: pain, infection, hypoxia, retention, constipation, low sodium or glucose, drugs (opioids, anticholinergics, benzodiazepines), and alcohol withdrawal on day 2 to 4. Treat that. Bring back glasses, hearing aids, daylight, sleep, family and food; take out tubes. Haloperidol 0.5 mg is only for a patient in danger or great distress, and never in Parkinson's disease."
+          "text": ", a two-minute bedside test; 4 or more suggests delirium. Then find and treat the cause: pain, infection, hypoxia, retention, constipation, low sodium or glucose, drugs (opioids, anticholinergics, benzodiazepines), and alcohol withdrawal on day 2 to 4. Bring back glasses, hearing aids, daylight, sleep, family and food; take out tubes. Haloperidol 0.5 mg is only for a patient in danger or great distress, and never in Parkinson's disease, which it worsens."
         }
       ]
     },
@@ -1009,11 +1104,11 @@
       "items": [
         {
           "id": "i-pos-nerve",
-          "text": "Nerves: the ulnar at the elbow, the common peroneal at the neck of the fibula in leg supports, the brachial plexus when the arm is out beyond 90 degrees. Pad them. Test hand and foot movement on the first round."
+          "text": "Nerves: the ulnar at the elbow, the common peroneal at the neck of the fibula in leg supports, the brachial plexus when the arm is out beyond 90 degrees. Pad them. Test hand and foot movement on the first round: a weak finger spread or a foot drop is found that day or not for weeks."
         },
         {
           "id": "i-pos-comp",
-          "text": "Calves: hours in the lithotomy position, legs high and head down, can cause compartment syndrome with no fracture. Lower the legs in long operations; severe calf pain afterwards is an emergency."
+          "text": "Calves: hours with the legs up and head down can cause compartment syndrome with no fracture. Lower the legs in long operations; severe calf pain afterwards is an emergency."
         },
         {
           "id": "i-pos-skin",
@@ -1037,7 +1132,7 @@
           "bold": true
         },
         {
-          "text": ". With 0 to 4 of them the chance is about 10, 20, 40, 60 and 80%. Old vs new: the 2025 consensus gives two drugs of different types to any adult at risk, not only those with a high score: dexamethasone 4 to 8 mg at induction and ondansetron 4 mg at the end. With three or more risks add propofol instead of vapour, spare opioids, and consider a third drug. But vomiting on day 3 with a swollen abdomen is not an anaesthetic side effect. It is ileus or obstruction: pass a nasogastric tube and look for the cause."
+          "text": ". With 0 to 4 of them the chance is about 10, 20, 40, 60 and 80%. The 2025 consensus gives any adult at risk two drugs of different types (older practice: only those with a high score): dexamethasone 4 to 8 mg at induction and ondansetron 4 mg at the end. With three or more, add propofol instead of vapour and consider a third drug. But vomiting on day 3 with a swollen abdomen is ileus (a bowel that has stopped moving) or obstruction: pass a nasogastric tube and look for the cause."
         }
       ]
     },
@@ -1045,6 +1140,11 @@
       "type": "question",
       "id": "b-q-anp-delirium",
       "questionId": "q-anp-delirium"
+    },
+    {
+      "type": "text",
+      "id": "b-anp-eras-why",
+      "content": "Enhanced recovery after surgery (ERAS) means food, movement and few tubes from the first day, because bed rest and fasting do harm of their own."
     },
     {
       "type": "list",
@@ -1061,19 +1161,19 @@
         },
         {
           "id": "i-e-tubes",
-          "text": "No routine nasogastric tube. Drains out when they stop being useful."
+          "text": "No routine nasogastric tube, which hinders coughing and eating. Drains out when they stop being useful."
         },
         {
           "id": "i-e-clot",
-          "text": "Enoxaparin 6 to 12 hours after surgery if dry; 28 days after major abdominal cancer surgery."
+          "text": "Enoxaparin 6 to 12 hours after surgery if there is no bleeding; 28 days after major abdominal cancer surgery."
         },
         {
           "id": "i-e-glu",
-          "text": "Glucose 100 to 180 mg/dL. Temperature 36 °C or more."
+          "text": "Glucose 100 to 180 mg/dL, as high glucose feeds infection. Temperature 36 °C or more."
         },
         {
           "id": "i-e-home",
-          "text": "Home when eating, walking, passing flatus and comfortable on tablets. Give written danger signs and a phone number that is answered."
+          "text": "Home when eating, walking, passing flatus and comfortable on tablets, with written danger signs and a phone number that is answered."
         },
         {
           "id": "i-e-fail",
@@ -1084,7 +1184,7 @@
     {
       "type": "table",
       "id": "b-anp-clavien",
-      "caption": "Clavien-Dindo: graded by the treatment needed",
+      "caption": "Clavien-Dindo: a complication is graded by the treatment it needed",
       "rowHeaders": true,
       "columns": [
         "Grade",
@@ -1096,7 +1196,7 @@
           "id": "r-g1",
           "cells": [
             "I",
-            "None beyond antiemetic, antipyretic, analgesic, diuretic, electrolytes, physiotherapy; wound opened at the bedside",
+            "None beyond simple drugs (antiemetic, antipyretic, analgesic, diuretic, electrolytes) and physiotherapy; wound opened at the bedside",
             "Ileus that settles; small wound infection opened on the ward"
           ]
         },
@@ -1149,25 +1249,7 @@
           "id": "r-g4",
           "cells": [
             "IV",
-            [
-              {
-                "text": "Life-threatening, needing intensive care. "
-              },
-              {
-                "text": "a",
-                "bold": true
-              },
-              {
-                "text": ": one organ (includes dialysis). "
-              },
-              {
-                "text": "b",
-                "bold": true
-              },
-              {
-                "text": ": more than one"
-              }
-            ],
+            "Life-threatening, needing intensive care. a: one organ fails (includes dialysis). b: more than one",
             "a: ventilated for pneumonia. b: septic shock with kidney failure"
           ]
         },
@@ -1193,7 +1275,7 @@
           "bold": true
         },
         {
-          "text": ". Record the highest grade for each patient, up to 30 days and better to 90. Add \"d\" if there is lasting disability at discharge. The score compares units and surgeons only if everyone counts the small ones too."
+          "text": ". Record the highest grade for each patient, up to 30 days and better to 90. Add \"d\" if there is lasting disability at discharge."
         }
       ]
     },
@@ -1216,14 +1298,14 @@
           "bold": true
         },
         {
-          "text": " is not widely available in India; find out where your nearest stock is before you need it, and use a trigger-free anaesthetic for a patient with a family history. "
+          "text": " is not widely available in India; find out where your nearest stock is before you need it. "
         },
         {
           "text": "Opioids:",
           "bold": true
         },
         {
-          "text": " the NDPS (Amendment) Act 2014 made morphine easier to hold for recognised medical institutions, yet many surgical wards still rely on diclofenac and tramadol alone. A ward can measure pain, give paracetamol by the clock and use local blocks at almost no cost."
+          "text": " the NDPS (Amendment) Act 2014 made morphine easier to hold for recognised medical institutions, yet many surgical wards still rely on diclofenac and tramadol alone. Measuring pain, paracetamol by the clock and local blocks cost almost nothing."
         }
       ],
       "sources": [

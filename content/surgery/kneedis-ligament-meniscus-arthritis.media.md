@@ -2,8 +2,8 @@
 
 - `h-knee-acute`: image `b-knee-lipo-image`.
 - `h-knee-soft`: image `b-knee-segond-image`.
-- `h-knee-patella`: none, the Schatzker table teaches it. Line drawings of the six types would help later.
-- `h-knee-oa`: none, the algorithm `b-knee-oa-alg` teaches the choice.
+- `h-knee-patella`: image `b-knee-plateau-image` (Schatzker II, film, CT and after plating).
+- `h-knee-oa`: image `b-knee-oa-image` (severe medial wear on a standing film); the algorithm `b-knee-oa-alg` teaches the choice.
 
 ## Coverage map
 - Haemarthrosis, fat-fluid level, Ottawa knee rule -> `b-knee-swell`, `b-knee-fat-pearl`, `b-knee-ottawa`
@@ -31,9 +31,22 @@ Facts marked 'recalled' were written from memory and not looked up in this build
 
 - Book check 26 Dec 2026 (Bailey & Love 28e ch 40, pp 562-567): confirmed Lachman and pivot shift, rehabilitate first and reconstruct for instability, outer-third repair, osteotomy for young one-compartment disease, femoral tunnel too far forward, total knee survival (82% beyond 20 years), partial knees revised more; corrected nothing; added fixed deformity under 15 degrees for a partial knee, protection after meniscal repair, cartilage defect options, implant constraint, tunnel error limits bending; book differs on arthroscopy for a degenerative tear (considered if conservative care fails) and full sport after ACL surgery (up to a year), note kept. Still open: manipulation at 6 to 12 weeks, FIDELITY, current NPPA ceiling (not in the book).
 
+Deepened 26 Dec 2026: introduction and section openings; order of examination; how to aspirate a knee, do a Lachman and a posterior sag, measure the ankle-brachial index and put back a patella; terms and reasons added; two pictures; question `q-knee-extensor`. No dose, cut-off or answer key changed.
+- Manipulation if under 90 degrees at 6 to 12 weeks, was open, now supported: PMC13413427, PMC12645511.
+- FIDELITY, trimming no better than sham, was open, now supported: PMC7606577, PMC13762179.
+- Index under 0.9 means CT angiography; absent pulse means theatre: PMC13596754.
+- Agree with the reviewed orthopaedics notes: sag before drawer, dial test, Lachman (`kneeinj-ligaments-patella-dislocation`); no pillow under the knee, hip pain felt at the knee (`knee-arthritis-osteotomy-replacement`).
+- Plain teaching, no source opened: aspiration at the upper outer corner of the patella; hip bent to slacken the quadriceps when reducing a patella; McMurray steps.
+- Still open: the current NPPA ceiling.
+
+## Drawings wanted
+- After `b-knee-howto`: the Lachman test, showing both hands, the 20 to 30 degree bend and the direction of pull.
+- After `b-knee-repair`: a meniscus from above with the outer third (blood supply) shaded, and a vertical peripheral tear beside a bucket-handle tear.
+
 ## Pictures to import
 | Library id | S3 file | Title | Credit | sha256 |
 | --- | --- | --- | --- | --- |
 | kneedis-lipohaemarthrosis-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC8418818.1/cureus-0013-00000016946-i02.jpg | CT of the knee: fat-fluid level of lipohaemarthrosis (Figure 2) | CT: Cureus 2021;13(8):e16946, CC BY 4.0, via PMC | 0ad30fa57feba889086b76f11902c84eaf7d7d67dd0308c25e9834714c49eca1 |
 | kneedis-segond-fracture | https://pmc-oa-opendata.s3.amazonaws.com/PMC12007960.1/cureus-0017-00000080849-i01.jpg | Segond fracture on AP radiograph of the right knee (Figure 1) | Radiograph: Cureus 2025;17(3):e80849, CC BY 4.0, via PMC | a4fa27d2e02d2a95f85ed2aa335fc16d29878a0d376f35283346ec68f08b23b7 |
-
+| kneedis-plateau-schatzker2-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC13547493.1/fsurg-13-1884502-g002.webp | Schatzker II tibial plateau fracture: radiograph, CT, 3D CT and after fixation (Figure 2) | Radiographs and CT: Front Surg 2026;13:1884502, CC BY 4.0, via PMC | 16d7dafe852d5dfaec31425397f83527d1ba98bef64390aa99abfaa8d800dbe1 |
+| kneedis-oa-kl4-standing-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC12664746.1/cureus-0017-00000095638-i05.jpg | Weight-bearing knee radiograph: severe osteoarthritis, Kellgren-Lawrence grade 4 (Figure 5) | Radiograph: Cureus 2025;17(10):e95638, CC BY 4.0, via PMC | b5dd6b8073ab614c6ab7e4985f26dde6aeedce0a1a3d11b18a5e7082d44394e0 |

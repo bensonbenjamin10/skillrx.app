@@ -1,8 +1,8 @@
 # Media plan: hipdis-fracture-arthritis-necrosis
 
-- `h-hip-fracture`: none. No open-licence pelvic film with a clean displaced neck fracture at a usable size was found in the time allowed; the Garden and operation tables carry the section.
+- `h-hip-fracture`: images `b-hip-neck-image` (displaced neck fracture) and `b-hip-tad-image` (tip-apex distance).
 - `h-hip-ortho`: none, a bundle table teaches it.
-- `h-hip-avn`: image `b-hip-crescent-image`.
+- `h-hip-avn`: images `b-hip-disloc-image` (reused from the orthopaedics note `hipinj-dislocation-neck-trochanteric`, same title and credit) and `b-hip-crescent-image`.
 - `h-hip-thr`: none, tables teach it. A labelled film of a replaced hip would help later.
 
 ## Coverage map
@@ -33,10 +33,24 @@ Facts marked 'recalled' were written from memory and not looked up in this build
 
 - Book check 26 Dec 2026 (Bailey & Love 28e ch 39, pp 550-561): confirmed medial circumflex femoral supply, causes and MRI for osteonecrosis, preserve before collapse and replace after, internal rotation lost first, approaches, exclude infection before revision, raised toilet seat; corrected metal on metal to 'largely' abandoned, second hip affected in about half; added cam, pincer and dysplasia angles, Steinberg stages, bearings and fixation, planes of the approaches; book differs on clot prophylaxis (4 to 6 weeks) and hip precautions (first 6 weeks), both compatible, note kept. Hip fracture and dislocation are not in this chapter. Still open: HEALTH figures; dislocation mostly in the first 3 months. Review: hip precautions 6 weeks (book p 560); the 6 to 12 weeks had no source.
 
-- Fact check 25 Dec 2026: confirmed CT if no MRI within 24 hours (NICE CG124, 1.1.1); proceed with surgery on clopidogrel, no wait for an echo, haemoglobin kept above about 9 g/dL, or 10 g/dL with ischaemic heart disease (Association of Anaesthetists 2020, anaesthetists.org PDF); superior gluteal nerve at risk beyond 3 to 5 cm above the trochanter (PMC12291611, PMC13374122); tip-apex distance 25 mm (PMC13557062).
+
+Deepened 26 Dec 2026: introduction and section openings; how to read the film; fascia iliaca block by landmarks; Allis reduction and hip replacement as steps; terms and reasons added; three pictures; question `q-hip-reverse`. No dose, cut-off or answer key changed.
+- Fascia iliaca landmarks (outer and middle third of the line from iliac spine to pubic tubercle, 1 cm below, two losses of resistance): PMC11204338. PMC10734824 uses 2 cm and PMC8502730 2 to 3 cm below. No volume or dose is stated in the note.
+- Cup 40 degrees and 15 degrees, each plus or minus 10: PMC13566730, PMC13759618.
+- Dislocation mostly in the first 3 months, was open, now supported: PMC11646133.
+- Hips turned in 15 degrees for the film, Allis steps, a wide joint space after reduction, frail patients cannot follow half-weight orders: agree with the reviewed note `hipinj-dislocation-neck-trochanteric`.
+- Plain teaching, no source opened: stop after two attempts at closed reduction; a small hemiarthroplasty head wears the socket; vitamin D before zoledronic acid because calcium can fall.
+- Picture caveat: the neck fracture is a pathological one (osteonecrosis on histology, no fall), and the caption says so. Small plate marks A-21 and A-27 are not patient numbers.
+- Still open: HEALTH figures.
+
+## Drawings wanted
+- After `b-hip-blood`: back view of the upper femur with the capsule, medial circumflex femoral artery and retinacular branches, and the lines of an intracapsular and a trochanteric fracture.
+- After `b-hip-fib`: front of the groin with the iliac spine, pubic tubercle, the line in thirds, the entry point and the femoral artery.
 
 ## Pictures to import
 | Library id | S3 file | Title | Credit | sha256 |
 | --- | --- | --- | --- | --- |
 | hipdis-onfh-crescent-sign | https://pmc-oa-opendata.s3.amazonaws.com/PMC12727971.1/fmed-12-1653037-g003.jpg | Osteonecrosis of the femoral head: crescent sign on radiograph and low-signal band on T1 MRI (Figure 3) | Radiographs and MRI: Front Med (Lausanne) 2025;12:1653037, CC BY 4.0, via PMC | bacb44b075cbcb9053f961ef118dcafee0414daa0e945d84f9a1fe4974459324 |
-
+| hipdis-displaced-neck-garden4-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13720695.1/OS-9999-0-g003.webp | Pelvic radiograph: displaced left subcapital femoral neck fracture, Garden IV (Figure 1) | Radiograph: Orthop Surg 2026;10.1111/os.70445, CC BY 4.0, via PMC | e9353749740cb41f14789004aa3404287ca93420a48dcd0cb1db15a9cd876a39 |
+| hipdis-tip-apex-distance-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC12904305.1/cureus-0018-00000101530-i01.jpg | Tip-apex distance measured on anteroposterior and lateral hip radiographs (Figure 1) | Radiographs: Cureus 2026;18(1):e101530, CC BY 4.0, via PMC | c5de99a560f709e49e07dca0a391f1b420a5e6a8db0f6dca3999983f08d044e0 |
+| hipinj-posterior-dislocation-xray (reused) | https://pmc-oa-opendata.s3.amazonaws.com/PMC13358807.1/cureus-0018-00000110765-i01.jpg | Posterior dislocation of the right hip before reduction (Figure 1) | Radiograph: Cureus 2026;18(6):e110765, CC BY 4.0, via PMC | 9e44f8cc2e43bfc7a010f7fe8ffd80dd92d38218b4f7ba85eafd3197ce6d3492 |

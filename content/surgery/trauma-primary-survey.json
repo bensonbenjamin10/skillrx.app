@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 26
+        "minutes": 34
       },
       {
         "segment": "practice",
-        "minutes": 18
+        "minutes": 25
       },
       {
         "segment": "pg",
-        "minutes": 24
+        "minutes": 29
       },
       {
         "segment": "mbbs",
-        "minutes": 17
+        "minutes": 22
       }
     ],
     "aliases": [
@@ -65,32 +65,80 @@
   ],
   "blocks": [
     {
+      "type": "text",
+      "id": "b-tps-intro",
+      "content": "The primary survey is the first ten minutes of care for a badly injured patient: a fixed search for the injuries that kill soonest, each treated the moment it is found. You will need it on your first night in casualty, often before a senior arrives. After reading you should be able to stop visible bleeding, open the airway, release a tension pneumothorax, start blood, and choose between theatre and CT."
+    },
+    {
       "type": "heading",
       "id": "h-tps-x",
       "level": 1,
       "text": "Before A: stop the bleeding you can see",
-      "minutes": 4
+      "minutes": 6
     },
     {
       "type": "text",
       "id": "b-tps-why",
       "content": [
         {
-          "text": "Bleeding is the commonest preventable cause of death after injury, and it kills within hours. The primary survey is a fixed order of threats, each one "
+          "text": "Bleeding is the commonest preventable cause of death after injury, and it kills within hours. "
         },
         {
-          "text": "treated as it is found",
+          "text": "The order is fixed, and each threat is treated before you look for the next",
           "bold": true
         },
         {
-          "text": ", before the next is looked for. It is repeated from the top whenever the patient worsens. In a team, one leader stands back while the steps run in parallel; alone, you do them in order."
+          "text": ", because what kills in seconds comes before what kills in an hour. Start again from the top whenever the patient worsens."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tps-team",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ready",
+          "text": [
+            {
+              "text": "Before arrival:",
+              "bold": true
+            },
+            {
+              "text": " call the team, wear protective kit, warm the room, and warn blood bank and theatre."
+            }
+          ]
+        },
+        {
+          "id": "i-handover",
+          "text": [
+            {
+              "text": "Handover:",
+              "bold": true
+            },
+            {
+              "text": " listen for 30 seconds in silence. Many crews use ATMIST: age, time, mechanism, injuries, signs, treatment given."
+            }
+          ]
+        },
+        {
+          "id": "i-leader",
+          "text": [
+            {
+              "text": "Leader:",
+              "bold": true
+            },
+            {
+              "text": " one doctor stands back, hands off, and says each next step aloud, so steps run together. Alone, you do them in order."
+            }
+          ]
         }
       ]
     },
     {
       "type": "table",
       "id": "b-tps-change",
-      "caption": "ATLS: what the 11th edition (2025) changed",
+      "caption": "Advanced Trauma Life Support (ATLS): what the 11th edition (2025) changed",
       "rowHeaders": true,
       "columns": [
         "Topic",
@@ -102,14 +150,14 @@
           "id": "r-seq",
           "cells": [
             "Sequence",
-            "ABCDE",
+            "ABCDE: airway, breathing, circulation, disability, exposure",
             [
               {
                 "text": "xABCDE",
                 "bold": true
               },
               {
-                "text": ": x is control of exsanguinating external haemorrhage, before the airway"
+                "text": ": x is control of exsanguinating (life-threatening) external bleeding, before the airway"
               }
             ]
           ]
@@ -118,16 +166,16 @@
           "id": "r-shock",
           "cells": [
             "Shock table",
-            "Classes I to IV with percentages of blood volume lost",
-            "A spectrum from mild to major; the blood-loss percentages are gone, and level of consciousness replaces GCS in the table"
+            "Classes I to IV, by percentage of blood volume lost",
+            "Mild to major, without percentages; level of consciousness replaces the Glasgow Coma Scale (GCS)"
           ]
         },
         {
           "id": "r-fluid",
           "cells": [
             "Fluid",
-            "Up to 1 L of warm crystalloid, then blood",
-            "Blood products, including whole blood, preferred from the start; crystalloid only as a bridge"
+            "Up to 1 L of warm crystalloid (salt solution), then blood",
+            "Blood products or whole blood from the start; crystalloid only as a bridge"
           ]
         },
         {
@@ -135,25 +183,14 @@
           "cells": [
             "Airway",
             "Drug-assisted intubation; chin lift or jaw thrust",
-            [
-              {
-                "text": "Rapid sequence intubation (RSI), with a video laryngoscope as first choice; "
-              },
-              {
-                "text": "resuscitate before you intubate",
-                "bold": true
-              },
-              {
-                "text": "; jaw thrust, not chin lift"
-              }
-            ]
+            "Resuscitate first, then rapid sequence intubation (RSI) with a video laryngoscope; jaw thrust, as chin lift moves the neck"
           ]
         },
         {
           "id": "r-needle",
           "cells": [
             "Needle decompression",
-            "Axillary site for adults",
+            "In adults, the axillary site (side of the chest)",
             "Axillary site supported"
           ]
         },
@@ -161,8 +198,8 @@
           "id": "r-spine",
           "cells": [
             "Spine",
-            "Restriction of spinal motion",
-            "Criteria-based restriction of spinal motion; less use of the rigid collar, above all in penetrating injury"
+            "Restrict movement of the spine",
+            "Restrict it by set criteria; use the rigid collar less, above all in penetrating injury"
           ]
         }
       ]
@@ -180,54 +217,89 @@
           "id": "i-tq",
           "text": [
             {
-              "text": "Limb still pouring: "
+              "text": "If a limb still pours, put on a "
             },
             {
               "text": "tourniquet",
               "bold": true
             },
             {
-              "text": " 5 to 7 cm above the wound, not over a joint, tightened until the bleeding and the distal pulse stop. Write the time on it. A second one goes just above the first if needed."
+              "text": " 5 to 7 cm above the wound, never over a joint. Pull the strap tight, twist the rod until the bleeding and the distal pulse stop, and lock it. Write the time on it. If blood still flows, add a second one just above."
             }
           ]
         },
         {
           "id": "i-pack",
-          "text": "Groin, axilla or neck, where no tourniquet fits: pack the wound tightly to its base, with haemostatic gauze if you have it, and press for at least 3 minutes."
+          "text": "In the groin, axilla or neck no tourniquet fits. Push gauze, haemostatic (clot-promoting) gauze if you have it, into the wound until it is filled to its base, then press for at least 3 minutes."
         },
         {
           "id": "i-binder",
           "text": [
             {
-              "text": "Suspected unstable pelvis with shock: a "
+              "text": "Suspect an unstable pelvis in every shocked patient after blunt injury. Put a "
             },
             {
               "text": "binder over the greater trochanters",
               "bold": true
             },
             {
-              "text": ". Suspect one in every shocked patient after blunt injury, keep the binder on until imaging has excluded a fracture, and never spring the pelvis."
+              "text": " (the bony points at the side of the hips), where it closes the ring; on the iliac crests it does not. Keep it on until imaging has excluded a fracture. Never spring the pelvis (push it to test it): that breaks the clot."
             }
           ]
         },
         {
           "id": "i-then",
-          "text": "Then go to the airway. This step takes seconds, not minutes."
+          "text": "Go to the airway. The x step takes seconds, not minutes."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-tps-binder-image",
+      "kind": "photo",
+      "asset": {
+        "sha256": "3031627fc9796adc3990a3d47e7131d89a189aba58575dfacabfdca9c443240a",
+        "width": 1600,
+        "height": 854
+      },
+      "alt": "Two panels. A: front X-ray of the pelvis of a pregnant woman with a wide gap at the front of the pelvic ring (blue arrow) and the outline of the baby's head in the pelvis (white arrow). B: photograph of the patient from chest to thighs with a black and orange binder strapped round the hips at the level of the upper thighs (black arrow), gauze pads beneath it.",
+      "caption": [
+        {
+          "text": "A:",
+          "bold": true
+        },
+        {
+          "text": " an open-book pelvis. The front of the ring gapes (blue arrow). The white arrow marks a baby's head: this patient was pregnant. "
+        },
+        {
+          "text": "B:",
+          "bold": true
+        },
+        {
+          "text": " the binder lies low, over the greater trochanters and below the belly."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Open-book pelvic injury and pelvic binder in place (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13552638/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray and photo: Cureus 2026;18(8):e114194, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
     },
     {
       "type": "trap",
       "id": "b-tps-xtrap",
       "title": "Where people go wrong: x is for a minority of patients",
-      "content": "The x step is for blood that is visibly pouring out. A scalp ooze or a dressed wound does not delay the airway, and hidden bleeding in the chest, abdomen or pelvis is found and treated under C. A tourniquet that is too loose is worse than none: it blocks the veins, lets the artery run, and increases the bleeding."
+      "content": "The x step is for blood that is visibly pouring out. A scalp ooze does not delay the airway, and hidden bleeding is found under C. A tourniquet that is too loose is worse than none: it blocks the veins but lets the artery run, so the limb bleeds more."
     },
     {
       "type": "pearl",
       "id": "b-tps-tqpearl",
       "content": [
         {
-          "text": "Tourniquet time matters. Aim for surgical control "
+          "text": "The limb below a tourniquet has no blood supply. Aim for surgical control "
         },
         {
           "text": "within 2 hours",
@@ -248,21 +320,37 @@
       "id": "h-tps-ab",
       "level": 1,
       "text": "Airway and breathing",
-      "minutes": 6
+      "minutes": 8
     },
     {
       "type": "text",
       "id": "b-tps-airway",
       "content": [
         {
-          "text": "Ask the patient a question. A clear, sensible answer means the airway is open, the lungs are moving air and the brain is perfused. If there is noise, no voice or a low GCS: suction, "
+          "text": "A blocked airway kills in minutes. Test it with a question: \"What is your name?\" "
         },
         {
-          "text": "jaw thrust",
+          "text": "A clear, sensible answer",
           "bold": true
         },
         {
-          "text": ", an oropharyngeal airway if there is no gag, and high-flow oxygen by a reservoir mask at 10 to 15 L/min. Hold the head and neck in line throughout. Avoid a nasopharyngeal airway or nasogastric tube when you suspect a fracture of the skull base."
+          "text": " means the airway is open, the lungs are moving air and the brain is perfused. If there is noise, no voice or a low GCS: suck out blood and vomit, do a jaw thrust (fingers behind the angles of the jaw, lift it forwards, head still), and put in an oropharyngeal airway if there is no gag. Give oxygen at 10 to 15 L/min through a mask with a reservoir bag. A helper holds the head and neck in line throughout. Put nothing through the nose if you suspect a skull base fracture: the tube can enter the skull."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tps-defair",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "definitive airway",
+          "bold": true
+        },
+        {
+          "text": " is a cuffed tube in the trachea, secured and connected to oxygen. The cuff keeps blood and vomit out of the lungs. Place it for any of these:"
         }
       ]
     },
@@ -273,15 +361,15 @@
       "items": [
         {
           "id": "i-gcs",
-          "text": "GCS 8 or less, or falling quickly."
+          "text": "GCS 8 or less, or falling quickly: the patient can no longer protect the airway."
         },
         {
           "id": "i-obst",
-          "text": "Obstruction that simple measures do not relieve; blood or vomit the patient cannot clear."
+          "text": "Obstruction that simple measures do not relieve, or blood and vomit the patient cannot clear."
         },
         {
           "id": "i-threat",
-          "text": "A threatened airway: inhalation burn, expanding neck haematoma, laryngeal injury, stridor."
+          "text": "An airway that will soon close: inhalation burn, expanding neck haematoma, laryngeal injury, stridor (a harsh noise on breathing in)."
         },
         {
           "id": "i-vent",
@@ -289,7 +377,7 @@
         },
         {
           "id": "i-shockair",
-          "text": "Deep shock, or a journey to CT or another hospital that is unsafe without a secured airway."
+          "text": "Deep shock, or a journey to CT or another hospital that is unsafe without a tube."
         }
       ]
     },
@@ -298,21 +386,14 @@
       "id": "b-tps-rsi",
       "content": [
         {
-          "text": "A "
+          "text": "RSI is a sedative and a fast muscle relaxant given together, to shorten the unprotected time. Preoxygenate, keep nasal oxygen running, have a bougie (a thin guide for the tube) ready, and remove the front of the collar while a helper holds the neck in line. "
         },
         {
-          "text": "definitive airway",
+          "text": "In shock, induction drugs and positive pressure can stop the heart",
           "bold": true
         },
         {
-          "text": " is a cuffed tube in the trachea, secured and connected to oxygen. Use RSI: preoxygenate, keep nasal oxygen running, have a bougie ready, and remove the front of the collar while an assistant holds the neck in line. In shock, induction drugs and positive pressure can stop the heart, so give blood first and have a vasopressor drawn up. Ketamine 1 to 2 mg/kg is usual; "
-        },
-        {
-          "text": "halve it in shock",
-          "bold": true
-        },
-        {
-          "text": ". Add suxamethonium 1 to 1.5 mg/kg or rocuronium 1.2 mg/kg. Confirm with a capnograph trace that persists. Never hide a difficult airway behind a third or fourth attempt."
+          "text": ": both reduce the blood returning to it. So give blood first and have a vasopressor drawn up. Ketamine 1 to 2 mg/kg is usual; halve it in shock. Add suxamethonium 1 to 1.5 mg/kg or rocuronium 1.2 mg/kg. The tube is in the trachea only if the capnograph keeps showing carbon dioxide with every breath. Never hide a difficult airway behind a third or fourth attempt."
         }
       ],
       "segments": [
@@ -399,19 +480,28 @@
       ]
     },
     {
+      "type": "text",
+      "id": "b-tps-cricwhy",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "content": "If you can neither intubate nor oxygenate an adult, go through the front of the neck, where the airway lies just under the skin. Do it before the pulse slows, not after."
+    },
+    {
       "type": "list",
       "id": "b-tps-cric",
       "style": "number",
       "items": [
         {
           "id": "i-find",
-          "text": "Extend the neck only if the spine allows. Fix the larynx with your non-dominant hand and find the cricothyroid membrane, between the thyroid and cricoid cartilages."
+          "text": "Extend the neck only if the spine allows. Fix the larynx with your non-dominant hand and slide a finger down from the Adam's apple into the first dip: the cricothyroid membrane, between the thyroid and cricoid cartilages."
         },
         {
           "id": "i-cut",
           "text": [
             {
-              "text": "Vertical skin incision if the landmarks are lost, then a "
+              "text": "If you cannot feel it, make a vertical skin cut in the midline and feel again with a finger in the wound. Then make a "
             },
             {
               "text": "transverse stab through the membrane",
@@ -424,15 +514,15 @@
         },
         {
           "id": "i-bougie",
-          "text": "Turn the blade, slide a bougie down into the trachea, and railroad a cuffed tube of 5.5 or 6.0 mm."
+          "text": "Turn the blade so its edge points to the feet, slide a bougie along it into the trachea, and railroad (slide over the bougie) a cuffed tube of 5.5 or 6.0 mm until the cuff disappears."
         },
         {
           "id": "i-check",
-          "text": "Inflate the cuff, confirm with capnography, secure. Convert to a tracheostomy or oral tube later."
+          "text": "Inflate the cuff, confirm with capnography and tie it in. Convert to a tracheostomy or oral tube later."
         },
         {
           "id": "i-risk",
-          "text": "At risk: the cricoid cartilage (stenosis if damaged), posterior tracheal wall, oesophagus, and anterior jugular veins."
+          "text": "At risk: the cricoid cartilage (damage leads to stenosis), the back wall of the trachea, the oesophagus, and the anterior jugular veins."
         }
       ],
       "segments": [
@@ -441,9 +531,64 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-tps-cric-image",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "f3e0e79cf72227c77c33572ec297a19b865c613a68aafb7eb0e18564f5326d31",
+        "width": 679,
+        "height": 480
+      },
+      "alt": "Three line drawings of the front of the neck. A: a dashed vertical line crosses the midline over the larynx. B: the skin cut is open and two fingers feel the edges of the larynx inside it. C: one finger marks the membrane and a scalpel makes a short horizontal cut, drawn in red.",
+      "caption": [
+        {
+          "text": "Surgical cricothyroidotomy when the landmarks are lost. "
+        },
+        {
+          "text": "A:",
+          "bold": true
+        },
+        {
+          "text": " a long vertical midline cut. "
+        },
+        {
+          "text": "B:",
+          "bold": true
+        },
+        {
+          "text": " feel the larynx with your fingers, as blood hides it. "
+        },
+        {
+          "text": "C:",
+          "bold": true
+        },
+        {
+          "text": " a short transverse cut through the membrane."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Surgical cricothyroidotomy in three steps, line drawing (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10963650/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: Int J Surg Case Rep 2024;117:109526, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "longDescription": "Three simple drawings of the same neck seen from the front. In A a dashed vertical line runs through the midline over the larynx, showing where the skin is cut. In B the cut is held open as an oval, and two fingers inside it feel the sides of the larynx. In C a finger rests just below the cricothyroid membrane while a scalpel, coming from the side, makes a short horizontal cut in the membrane, marked in red."
+    },
+    {
       "type": "question",
       "id": "b-q-tps-rsi",
       "questionId": "q-tps-rsi"
+    },
+    {
+      "type": "text",
+      "id": "b-tps-blook",
+      "content": "An open airway is no use if the lung is squashed. Expose the chest and take 30 seconds: count the breaths, watch both sides rise, look for wounds, feel for crepitus (crackling from air or broken ribs), percuss, and listen in both axillae. Four injuries need action now."
     },
     {
       "type": "table",
@@ -460,7 +605,7 @@
           "id": "r-tpt",
           "cells": [
             "Tension pneumothorax",
-            "Respiratory distress, shock, absent breath sounds, resonant side; distended veins and tracheal shift are late or absent",
+            "Air enters the pleura and cannot leave, so pressure squashes the lung and stops blood returning to the heart. Distress, shock, absent breath sounds, resonant side; distended veins and tracheal shift are late or absent",
             [
               {
                 "text": "Decompress "
@@ -479,36 +624,98 @@
           "id": "r-open",
           "cells": [
             "Open pneumothorax",
-            "A sucking wound",
-            "Seal with a vented dressing, or an occlusive one taped on three sides; drain through a separate incision"
+            "A wound that sucks and bubbles, because air passes through it more easily than through the trachea",
+            "Seal with a vented dressing, or one taped on three sides, so air can leave but not enter; put the drain through a separate cut"
           ]
         },
         {
           "id": "r-mht",
           "cells": [
             "Massive haemothorax",
-            [
-              {
-                "text": "Shock, absent breath sounds, "
-              },
-              {
-                "text": "dull",
-                "bold": true
-              },
-              {
-                "text": " side"
-              }
-            ],
-            "Blood running, then a chest drain and an early surgeon"
+            "Shock, absent breath sounds, dull side",
+            "Start blood, then a chest drain and an early surgeon"
           ]
         },
         {
           "id": "r-tbi",
           "cells": [
-            "Tracheobronchial injury",
-            "Surgical emphysema, large continuous air leak, lung that will not expand",
+            "Tracheobronchial injury (torn windpipe or bronchus)",
+            "Air under the skin, a large continuous leak from the drain, a lung that will not expand",
             "Second drain, advanced airway control, surgeon"
           ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-tps-tension-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "89614e14859fd0993cd2514c7927431155f46266540d6a5dbce525646e7c189b",
+        "width": 769,
+        "height": 324
+      },
+      "alt": "Two supine chest X-rays of one intubated patient. A: the left side is dark around a shrunken lung outlined by a yellow dotted line; the trachea, outlined in white dots, and the heart are pushed to the right, and the left diaphragm is pushed down. B: a chest tube (white arrow) lies on the left and the lung has expanded.",
+      "caption": [
+        {
+          "text": "Left tension pneumothorax in a ventilated patient, before ("
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": ") and after ("
+        },
+        {
+          "text": "B",
+          "bold": true
+        },
+        {
+          "text": ") a needle and a chest drain. In A the lung edge is dotted yellow with black air outside it, and the trachea and left diaphragm are pushed away. Do not wait for this film: the diagnosis is made at the bedside."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Left tension pneumothorax before and after needle and chest tube, supine film (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10535224/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Medicina (Kaunas) 2023;59(9):1631, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "list",
+      "id": "b-tps-finger",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "style": "number",
+      "items": [
+        {
+          "id": "i-fsite",
+          "text": [
+            {
+              "text": "Finger thoracostomy.",
+              "bold": true
+            },
+            {
+              "text": " Lift the arm away and find the 4th or 5th space just in front of the mid-axillary line."
+            }
+          ]
+        },
+        {
+          "id": "i-fcut",
+          "text": "Cut 2 to 3 cm along the upper border of the rib below, as vessels run under the rib above. Push closed forceps through muscle and pleura, then open them."
+        },
+        {
+          "id": "i-ffinger",
+          "text": "Put a gloved finger in, minding broken rib ends. A rush of air, a lung that expands under it and a better blood pressure mean it worked."
+        },
+        {
+          "id": "i-fdrain",
+          "text": "In a ventilated patient the hole can wait for its drain; if things worsen, put the finger back. A patient breathing alone sucks air in through it, so place the drain at once."
         }
       ]
     },
@@ -518,10 +725,10 @@
       "title": "Where people go wrong: waiting for the X-ray in tension pneumothorax",
       "content": [
         {
-          "text": "Tension pneumothorax is a bedside diagnosis. The ventilated patient may show it only as rising airway pressure, falling saturation and sudden hypotension. Ultrasound helps when it is in your hand; a film in the radiology room can cost a life. A needle can kink, block or fall short in a thick chest wall, so a "
+          "text": "In a ventilated patient the only signs may be rising airway pressure, falling saturation and sudden hypotension. Leaving for a film can cost a life. A needle can kink, block or fall short in a thick chest wall, so "
         },
         {
-          "text": "failed needle does not rule out tension",
+          "text": "a failed needle does not rule out tension",
           "bold": true
         },
         {
@@ -541,7 +748,7 @@
           "bold": true
         },
         {
-          "text": " Both can shock the patient, and the first step differs: release the air at once, but have blood running before you drain a massive haemothorax."
+          "text": " Release air at once. For a massive haemothorax have blood running first, because the drain takes away the pressure that was slowing the bleeding."
         }
       ]
     },
@@ -555,28 +762,71 @@
       "id": "h-tps-c",
       "level": 1,
       "text": "Circulation: find the bleeding, replace blood with blood",
-      "minutes": 8
+      "minutes": 9
     },
     {
       "type": "text",
       "id": "b-tps-shock",
       "content": [
         {
-          "text": "Shock after injury is "
+          "text": "Shock is too little oxygen reaching the tissues, and "
         },
         {
-          "text": "haemorrhagic until proved otherwise",
+          "text": "after injury it is haemorrhagic until proved otherwise",
           "bold": true
         },
         {
-          "text": ". Early signs are cold skin, tachycardia, a narrow pulse pressure and anxiety; systolic pressure can hold until a third of the blood volume is gone. Tachycardia may be missing in the elderly, athletes, pregnancy and patients on beta-blockers. A shock index (pulse divided by systolic pressure) of 0.9 or more is a warning. Lactate and base deficit show how deep the shock is and whether resuscitation is working. The non-haemorrhagic causes are tension pneumothorax, tamponade, cardiac contusion and neurogenic shock. An isolated head injury does not cause hypotension until the last moments."
+          "text": ". Early signs are cold skin, tachycardia, anxiety and a narrow pulse pressure (the gap between systolic and diastolic), because the vessels have clamped down. That clamping holds the systolic pressure up until about a third of the blood volume is gone. Tachycardia may be missing in the elderly, athletes, pregnancy and patients on beta-blockers."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tps-shockmore",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-si",
+          "text": [
+            {
+              "text": "Shock index:",
+              "bold": true
+            },
+            {
+              "text": " pulse divided by systolic pressure. A value of 0.9 or more is a warning."
+            }
+          ]
+        },
+        {
+          "id": "i-lac",
+          "text": [
+            {
+              "text": "Lactate and base deficit",
+              "bold": true
+            },
+            {
+              "text": " (from a blood gas) rise when tissues lack oxygen. Repeat them to see whether treatment works."
+            }
+          ]
+        },
+        {
+          "id": "i-other",
+          "text": [
+            {
+              "text": "Not bleeding:",
+              "bold": true
+            },
+            {
+              "text": " tension pneumothorax, tamponade (blood round the heart), cardiac contusion, and neurogenic shock (cord injury above T6). An isolated head injury does not cause hypotension until the last moments."
+            }
+          ]
         }
       ]
     },
     {
       "type": "table",
       "id": "b-tps-class",
-      "caption": "The older ATLS classes, still asked in examinations (70 kg adult)",
+      "caption": "The older ATLS classes, still asked in examinations (70 kg adult, about 5 L of blood)",
       "rowHeaders": true,
       "columns": [
         "Class",
@@ -662,9 +912,41 @@
           "bold": true
         },
         {
-          "text": ". Look at the skin and the floor, listen to the chest, bind the pelvis, splint the femur. Three quick bedside tests settle most cases: a chest film, a pelvic film and extended FAST (eFAST)."
+          "text": ". Three bedside tests settle most cases: a chest film, a pelvic film and extended FAST (eFAST: focused ultrasound for free fluid and for pneumothorax). Blood is black on ultrasound. Tilt the probe slowly through each whole space."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-tps-efast-image",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "65b4c8c89bb2971eaced9a602a4e6a721cac06eaaecc099dbfde4bd351373160",
+        "width": 755,
+        "height": 661
+      },
+      "alt": "Diagram of a torso with white ovals marking six probe positions: two beside the sternum, one below the xiphoid, one on each lower side of the chest, and one above the pubis. Around it are small sketches of what each window shows, with free fluid drawn black and lettered A to F, and an ultrasound trace of normal lung beside pneumothorax (G).",
+      "caption": [
+        {
+          "text": "The eFAST windows. White ovals show where the probe goes; "
+        },
+        {
+          "text": "fluid is black",
+          "bold": true
+        },
+        {
+          "text": ". A: between liver (1) and kidney (2). B: above the diaphragm. C: around the spleen (3) and left kidney (4). D and E: behind the bladder (6) in a woman and a man. F: round the heart. G: pneumothorax (PNX), where the grainy pattern of moving lung turns into straight lines."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Probe positions and findings in extended FAST, diagram (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12112529/",
+        "licence": "cc-by-4.0",
+        "credit": "Diagram: J Clin Med 2025;14(10):3457, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "A torso with six probe positions: parasternal on the right and left, subxiphoid, right upper quadrant, left upper quadrant and suprapubic. The right upper quadrant links to two sketches: A, a black strip of fluid between liver (1) and kidney (2), and B, black fluid above the diaphragm. The left upper quadrant links to C, fluid between spleen (3) and left kidney (4). The suprapubic window links to D, fluid between uterus (5) and rectum (7) behind the bladder (6), and E, fluid between bladder and rectum (7) above the prostate (8). The subxiphoid window links to F, a black rim round the heart chambers (9 to 12). The parasternal window links to a trace, G: on its left half the area under the pleura is grainy, the seashore sign of normal lung; on its right half it is all straight lines, the barcode sign of pneumothorax."
     },
     {
       "type": "table",
@@ -682,15 +964,15 @@
           "cells": [
             "Right upper quadrant",
             "Fluid between liver and kidney (Morison pouch), the usual first site; and above the diaphragm",
-            "Scan the liver tip too: small volumes collect there first"
+            "Not scanning the tip of the liver, where small volumes collect first"
           ]
         },
         {
           "id": "r-luq",
           "cells": [
             "Left upper quadrant",
-            "Fluid between spleen and diaphragm, then spleen and kidney",
-            "Stopping at the splenorenal space"
+            "Fluid between spleen and diaphragm first, then between spleen and kidney",
+            "Stopping at the kidney: blood here usually lies above the spleen"
           ]
         },
         {
@@ -705,16 +987,16 @@
           "id": "r-peri",
           "cells": [
             "Subxiphoid or parasternal",
-            "Pericardial fluid",
-            "A clot can look solid; epicardial fat looks like fluid"
+            "Fluid round the heart",
+            "A clot can look solid; fat on the heart can look like fluid"
           ]
         },
         {
           "id": "r-chest",
           "cells": [
             "Both sides of the chest",
-            "Absent lung sliding (pneumothorax); fluid above the diaphragm",
-            "Absent sliding also follows a main-bronchus tube, adhesions and apnoea"
+            "No lung sliding (shimmer of the pleura with breathing) means pneumothorax; fluid above the diaphragm",
+            "Sliding is also absent with a tube in one main bronchus, adhesions, or apnoea"
           ]
         }
       ]
@@ -725,7 +1007,7 @@
       "title": "Where people go wrong: a negative FAST means no abdominal injury",
       "content": [
         {
-          "text": "FAST answers one question: is there free fluid? It needs a few hundred millilitres to be positive, and it misses bowel, pancreatic, diaphragmatic and retroperitoneal injury. "
+          "text": "FAST only shows free fluid, and needs a few hundred millilitres of it. It misses bowel, pancreatic, diaphragmatic and retroperitoneal injury. "
         },
         {
           "text": "Positive and unstable means theatre.",
@@ -745,14 +1027,14 @@
           "bold": true
         },
         {
-          "text": " means stopping the bleeding while keeping the blood able to clot. Haemorrhage, hypothermia, acidosis and low calcium feed one another. Two large cannulae (or an intraosseous needle), blood for cross-match, and a call for the massive transfusion protocol come together. Until the bleeding is controlled, accept a systolic pressure of about "
+          "text": " means stopping the bleeding while keeping the blood able to clot. Cold, acid blood that is short of calcium does not clot, so bleeding feeds itself. Put in two large cannulae, or an intraosseous needle (into the marrow of the upper humerus or tibia) if veins fail. Send a cross-match, clotting tests and a blood gas, and call the massive transfusion protocol. Until the bleeding is controlled, accept a systolic pressure of about "
         },
         {
           "text": "80 to 90 mmHg",
           "bold": true
         },
         {
-          "text": " if there is no head injury. This is a short bridge to theatre or embolisation, never a treatment on its own."
+          "text": " if there is no head injury: a higher pressure pushes clots off. This is a short bridge to theatre or embolisation, never a treatment on its own."
         }
       ]
     },
@@ -774,7 +1056,7 @@
               "bold": true
             },
             {
-              "text": " an ABC score of 2 or more (penetrating injury, systolic pressure 90 mmHg or less, pulse 120 or more, positive FAST), or an obvious need for blood."
+              "text": " an obvious need for blood, or an ABC (Assessment of Blood Consumption) score of 2 or more: one point each for penetrating injury, systolic pressure 90 mmHg or less, pulse 120 or more, positive FAST."
             }
           ]
         },
@@ -786,7 +1068,14 @@
               "bold": true
             },
             {
-              "text": " plasma, platelets and red cells in a ratio near 1:1:1, or whole blood where tested and available. Two 2026 trials of whole blood before hospital (SWiFT, TOWAR) found no advantage over components. O negative first for girls and women who may become pregnant; O positive is acceptable for others."
+              "text": " plasma, platelets and red cells in a ratio near "
+            },
+            {
+              "text": "1:1:1",
+              "bold": true
+            },
+            {
+              "text": ", or whole blood where tested and available. In the PROPPR trial 1:1:1 gave fewer early deaths from bleeding than 1:1:2, though overall deaths did not differ. Whole blood before hospital was no better than components in two 2026 trials (SWiFT, TOWAR). O negative goes first to girls and women who may become pregnant; O positive is acceptable for others."
             }
           ]
         },
@@ -798,7 +1087,7 @@
               "bold": true
             },
             {
-              "text": " citrate in blood binds it. Check ionised calcium early and replace it: 30 mL of 10% calcium gluconate or, by a good line, 10 mL of 10% calcium chloride. Keep it above 1.1 mmol/L."
+              "text": " the citrate in stored blood binds it, and clotting and the heart both need it. Check ionised calcium early and keep it above 1.1 mmol/L: 30 mL of 10% calcium gluconate or, by a good line, 10 mL of 10% calcium chloride."
             }
           ]
         },
@@ -806,11 +1095,11 @@
           "id": "i-fib",
           "text": [
             {
-              "text": "Fibrinogen:",
+              "text": "Fibrinogen",
               "bold": true
             },
             {
-              "text": " replace when below 1.5 g/L (cryoprecipitate or fibrinogen concentrate). Use thromboelastography where you have it."
+              "text": ", the raw material of clot: replace it below 1.5 g/L with cryoprecipitate or concentrate."
             }
           ]
         },
@@ -857,21 +1146,21 @@
       "id": "b-tps-txa",
       "content": [
         {
-          "text": "Tranexamic acid "
+          "text": "Tranexamic acid stops the body dissolving its own clots. Give "
         },
         {
           "text": "1 g IV over 10 minutes, then 1 g over 8 hours",
           "bold": true
         },
         {
-          "text": ", started within 3 hours of injury. Give it to anyone with suspected major bleeding; a systolic pressure below 110 mmHg or a pulse above 110 is enough. In CRASH-2 it cut death from bleeding when given early, most of all in the first hour, and "
+          "text": ", started within 3 hours of injury, to anyone with suspected major bleeding; a systolic pressure below 110 mmHg or a pulse above 110 is enough. In the CRASH-2 trial it cut death from bleeding when given early, and "
         },
         {
           "text": "increased",
           "bold": true
         },
         {
-          "text": " it when started after 3 hours."
+          "text": " it when started after 3 hours. The benefit falls by about a tenth with every 15 minutes of delay."
         }
       ]
     },
@@ -884,7 +1173,18 @@
       "type": "trap",
       "id": "b-tps-perm",
       "title": "Where people go wrong: permissive hypotension in a head injury",
-      "content": "Low pressure is harmful to the injured brain. With a suspected severe head injury, keep systolic pressure at 100 to 110 mmHg or more even while the patient bleeds, and get the bleeding stopped sooner. Be cautious also in the elderly, in long-standing hypertension and in pregnancy."
+      "content": [
+        {
+          "text": "A swollen or bruised brain needs pressure to push blood through it. With a suspected severe head injury, keep systolic pressure at "
+        },
+        {
+          "text": "100 to 110 mmHg or more",
+          "bold": true
+        },
+        {
+          "text": ", and get the bleeding stopped sooner. Take care also in the elderly, in hypertension and in pregnancy."
+        }
+      ]
     },
     {
       "type": "question",
@@ -957,25 +1257,31 @@
       "id": "h-tps-de",
       "level": 1,
       "text": "Disability, exposure and what comes next",
-      "minutes": 6
+      "minutes": 8
     },
     {
       "type": "text",
       "id": "b-tps-d",
       "content": [
         {
-          "text": "D",
+          "text": "D is disability",
           "bold": true
         },
         {
-          "text": " is three things: GCS by its parts, pupils, and movement of all four limbs. Record them before sedating or paralysing the patient. Check glucose. A falling GCS is hypoxia or shock until you have rechecked A, B and C; then it is the head. "
-        },
+          "text": ", the brain and cord. Record three things before sedation, which hides them: GCS by its parts, pupils (size and reaction), and movement of all four limbs. Check glucose. A falling GCS is hypoxia or shock until you have rechecked A, B and C; then it is the head."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-tps-e",
+      "content": [
         {
-          "text": "E",
+          "text": "E is exposure",
           "bold": true
         },
         {
-          "text": " is full exposure, looking at the perineum, axillae and scalp, then warm covers at once. After a penetrating injury, roll early to find a wound in the back. After a blunt injury, leave the full log-roll until imaging has excluded a pelvic fracture: it can dislodge clot. Until then use a scoop stretcher and tilt no more than about 20 degrees."
+          "text": ", to find the wound nobody mentioned. Cut the clothes off, look at the perineum, axillae and scalp, then cover with warm blankets at once. After a penetrating injury, roll early to find a wound in the back. After a blunt injury, leave the full log-roll until imaging has excluded a pelvic fracture: it can dislodge clot. Until then use a scoop stretcher and tilt no more than about 20 degrees."
         }
       ]
     },
@@ -984,14 +1290,11 @@
       "id": "b-tps-spine",
       "content": [
         {
-          "text": "Protect the spine by criteria, not by habit. After blunt injury, restrict motion if there is neck or back pain or tenderness, a neurological deficit, a reduced level of consciousness, intoxication or a distracting injury. A long board is for moving the patient, not for lying on. In "
-        },
-        {
-          "text": "penetrating",
+          "text": "Protect the spine by criteria, not by habit.",
           "bold": true
         },
         {
-          "text": " injury without a deficit, a collar adds risk and hides the neck."
+          "text": " After blunt injury, restrict movement if there is neck or back pain or tenderness, a neurological deficit, a reduced level of consciousness, intoxication, or a distracting injury (pain elsewhere that hides the neck). A long board is for moving the patient, not for lying on. In penetrating injury without a deficit, a collar adds risk and hides the neck."
         }
       ]
     },
@@ -1011,7 +1314,7 @@
           "cells": [
             "Unstable, not responding",
             "No CT. Theatre or angiography",
-            "The scanner is a bad place to arrest"
+            "The patient may arrest in the scanner, where you cannot operate"
           ]
         },
         {
@@ -1019,15 +1322,15 @@
           "cells": [
             "Stable or stabilised, major mechanism",
             "Contrast CT, often head to pelvis",
-            "REACT-2 showed no difference in hospital mortality between immediate whole-body CT and selective CT, so select by mechanism and findings"
+            "Whole-body and selective CT gave the same hospital mortality (REACT-2 trial), so choose by mechanism and findings"
           ]
         },
         {
           "id": "r-minor",
           "cells": [
             "Stable, clear examination, minor mechanism",
-            "Selective films, repeat examination",
-            "Radiation without benefit"
+            "Selected X-rays and repeat examination",
+            "CT would add radiation without benefit"
           ]
         }
       ]
@@ -1045,17 +1348,29 @@
               "bold": true
             },
             {
-              "text": " starts only when the primary survey is complete and the patient is improving. History is AMPLE: allergies, medicines, past illness and pregnancy, last meal, events."
+              "text": " starts only when the primary survey is complete and the patient is improving. Ask an AMPLE history: allergies, medicines, past illness and pregnancy, last meal, events."
             }
           ]
         },
         {
           "id": "i-headtoe",
-          "text": "Head to toe, front and back, every orifice, every joint. Blood at the urethral meatus, perineal bruising or a high-riding prostate: do a urethrogram before the catheter if you can get one; at most, one gentle try by an experienced doctor. If it will not pass, or drains only blood, do not inflate the balloon: take it out and do the urethrogram."
+          "text": "Examine head to toe, front and back, every orifice and every joint."
+        },
+        {
+          "id": "i-urethra",
+          "text": [
+            {
+              "text": "Suspected urethral injury:",
+              "bold": true
+            },
+            {
+              "text": " blood at the urethral meatus, perineal bruising or a high-riding prostate. Do a urethrogram (contrast X-ray of the urethra) before the catheter if you can; at most, one gentle try by an experienced doctor. If it will not pass, or drains only blood, do not inflate the balloon: take it out."
+            }
+          ]
         },
         {
           "id": "i-drugs",
-          "text": "Tetanus cover, analgesia in titrated IV doses, and IV antibiotics within an hour for an open fracture."
+          "text": "Give tetanus cover, small repeated IV doses of analgesia, and IV antibiotics within an hour for an open fracture. Aim for urine of at least 0.5 mL/kg an hour in an adult."
         },
         {
           "id": "i-tertiary",
@@ -1065,7 +1380,7 @@
               "bold": true
             },
             {
-              "text": " within 24 hours, and again when the patient wakes: finds the missed hand, foot and spine fractures."
+              "text": " within 24 hours, and again when the patient wakes. It finds the missed hand, foot and spine fractures."
             }
           ]
         },
@@ -1073,17 +1388,25 @@
           "id": "i-etc",
           "text": [
             {
-              "text": "Fix now or later?",
+              "text": "Fix fractures now or later?",
               "bold": true
             },
             {
-              "text": " Early total care (definitive fixation within about 36 hours) suits a patient who is warm, clotting, passing over 30 mL of urine an hour, and improving: lactate below 4 mmol/L, pH 7.25 or more, base excess -5.5 or better. Below 2 is the older, stricter lactate target. If the lactate is 4 or more, resuscitate further, or do damage control if surgery cannot wait. Above 5, damage control only."
+              "text": " Early total care (definitive fixation within about 36 hours) suits a patient who is warm, clotting, passing over 30 mL of urine an hour, and improving: lactate below 4 mmol/L (an older target is 2), pH 7.25 or more, base excess -5.5 or better. At 4 or more, resuscitate further, or do damage control (a quick external frame) if surgery cannot wait. Above 5, damage control only."
             }
           ]
         },
         {
           "id": "i-transfer",
-          "text": "Transfer early if the injury is beyond your hospital. Do not delay it for scans that will not change what you do."
+          "text": [
+            {
+              "text": "Transfer early",
+              "bold": true
+            },
+            {
+              "text": " if the injury is beyond your hospital. Do not delay it for scans that will not change what you do."
+            }
+          ]
         }
       ]
     },
@@ -1108,7 +1431,7 @@
             "Child",
             [
               {
-                "text": "Pressure holds until late. Blood products at "
+                "text": "Pressure holds until late, so trust pulse, cold skin and capillary refill. Blood products at "
               },
               {
                 "text": "10 mL/kg",
@@ -1124,32 +1447,21 @@
           "id": "r-preg",
           "cells": [
             "Pregnancy, uterus at or above the umbilicus",
-            [
-              {
-                "text": "Tilt or push the uterus to the "
-              },
-              {
-                "text": "left",
-                "bold": true
-              },
-              {
-                "text": ". The fetus suffers before the mother looks shocked. Anti-D for every Rh-negative mother within 72 hours"
-              }
-            ]
+            "Tilt the patient or push the uterus to the left, off the vena cava. The fetus suffers before the mother looks shocked. Anti-D for every Rh-negative mother within 72 hours"
           ]
         },
         {
           "id": "r-old",
           "cells": [
             "Older adult",
-            "A systolic of 110 mmHg may be shock. Ask about anticoagulants and beta-blockers. Lower threshold for CT and for intensive care"
+            "A systolic of 110 mmHg may be shock. Ask about anticoagulants and beta-blockers. Use CT and intensive care sooner"
           ]
         },
         {
           "id": "r-neuro",
           "cells": [
             "High spinal cord injury",
-            "Warm, slow pulse, low pressure. Treat as bleeding first, then vasopressors"
+            "Warm, slow pulse, low pressure, because the nerves that tighten the vessels are cut off. Treat as bleeding first, then vasopressors"
           ]
         }
       ]
@@ -1159,14 +1471,14 @@
       "id": "b-tps-india",
       "content": [
         {
-          "text": "Road crashes killed more than 1.68 lakh people in India in 2022, most of them young men on two-wheelers. Many arrive in private vehicles with no care on the way, so the x and A steps are often first done in casualty. Under the "
+          "text": "Road crashes killed more than 1.68 lakh people in India in 2022, most of them young men on two-wheelers. Many arrive in private vehicles with no care on the way, so you may be the first to do x and A. Under the "
         },
         {
           "text": "Cashless Treatment of Road Accident Victims Scheme, 2025",
           "bold": true
         },
         {
-          "text": ", any crash victim can be treated at a designated hospital for up to 7 days and up to Rs 1.5 lakh. Section 134A of the Motor Vehicles Act protects the Good Samaritan who brings the patient in. Treat first: a medico-legal case never delays the primary survey, but record wounds, keep clothing and inform the police. Where components are scarce, tranexamic acid and early transfer cost little and save lives."
+          "text": ", any crash victim can be treated at a designated hospital for up to 7 days and up to Rs 1.5 lakh. Section 134A of the Motor Vehicles Act protects the Good Samaritan who brings the patient in. A medico-legal case never delays the primary survey: treat first, record wounds, keep clothing and inform the police. Where components are scarce, tranexamic acid and early transfer cost little and save lives."
         }
       ],
       "sources": [

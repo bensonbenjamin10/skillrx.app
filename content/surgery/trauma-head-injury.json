@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 27
+        "minutes": 37
       },
       {
         "segment": "practice",
-        "minutes": 18
+        "minutes": 27
       },
       {
         "segment": "pg",
-        "minutes": 24
+        "minutes": 33
       },
       {
         "segment": "mbbs",
-        "minutes": 17
+        "minutes": 25
       }
     ],
     "aliases": [
@@ -52,7 +52,8 @@
       "CRASH-3 (Lancet 2019)",
       "RESCUEicp (NEJM 2016) and RESCUE-ASDH (NEJM 2023)",
       "Transplantation of Human Organs and Tissues Act 1994, Rules 2014",
-      "NOTTO: National Guidelines on Brain Stem Death Certification (2026)"
+      "NOTTO: National Guidelines on Brain Stem Death Certification (2026)",
+      "Santarius et al, drains in chronic subdural haematoma (Lancet 2009)"
     ]
   },
   "drafting": {
@@ -66,11 +67,16 @@
   ],
   "blocks": [
     {
+      "type": "text",
+      "id": "b-thi-intro",
+      "content": "In a head injury the first blow is done. Your work is to stop the second injury, from lack of oxygen, low pressure or a growing clot. Expect it on every casualty night. After reading you should be able to score a patient, decide who needs a CT and how fast, recognise the clots that need theatre, treat raised pressure until help comes, and explain how brainstem death is certified in India."
+    },
+    {
       "type": "heading",
       "id": "h-thi-assess",
       "level": 1,
       "text": "Assess the patient, then decide on CT",
-      "minutes": 6
+      "minutes": 10
     },
     {
       "type": "text",
@@ -84,7 +90,14 @@
           "bold": true
         },
         {
-          "text": ": hypoxia, hypotension, a growing clot, swelling, seizures, fever and low sodium. One systolic pressure below 90 mmHg after severe injury roughly doubles the risk of death, and hypoxia on top of it is worse still. So the first treatment for a head injury is xABC, not a head scan. Check the blood glucose at the same time: hypoglycaemia mimics a head injury and is quickly reversed."
+          "text": ": hypoxia, hypotension, a growing clot, swelling, seizures, fever and low sodium. One systolic pressure below 90 mmHg after severe injury roughly doubles the risk of death, and hypoxia on top of it is worse still. So "
+        },
+        {
+          "text": "xABC",
+          "bold": true
+        },
+        {
+          "text": " (visible bleeding, then airway, breathing, circulation) comes before any head scan. Check the blood glucose too: hypoglycaemia mimics a head injury and is quickly reversed."
         }
       ]
     },
@@ -93,28 +106,18 @@
       "id": "b-thi-anat",
       "content": [
         {
-          "text": "The anatomy explains the clots. The "
-        },
-        {
-          "text": "middle meningeal artery",
+          "text": "The anatomy explains the clots.",
           "bold": true
         },
         {
-          "text": " enters through the foramen spinosum and runs in a groove under the thin temporal bone at the pterion: a fracture there tears it, and blood strips the dura from the bone. Dura is fixed at the sutures, so an extradural clot stops there. "
-        },
-        {
-          "text": "Bridging veins",
-          "bold": true
-        },
-        {
-          "text": " cross the subdural space to the sagittal sinus; they tear as the brain moves, and more easily when the brain has shrunk with age or alcohol."
+          "text": " The middle meningeal artery enters through the foramen spinosum and runs in a groove under the thin temporal bone at the pterion (the temple). A fracture there tears it, and blood strips the dura from the bone. Dura is fixed at the sutures, so an extradural clot stops there. Bridging veins cross the subdural space to the sagittal sinus. They tear as the brain moves, more easily when age or alcohol has shrunk the brain and stretched them."
         }
       ]
     },
     {
       "type": "table",
       "id": "b-thi-gcs",
-      "caption": "Glasgow Coma Scale: score the best response",
+      "caption": "Glasgow Coma Scale (GCS): score the best response, 3 to 15",
       "rowHeaders": true,
       "columns": [
         "Score",
@@ -137,45 +140,72 @@
           "cells": [
             "5",
             "Not used",
-            "Oriented",
-            "Localises"
+            "Oriented: name, place and date right",
+            "Localises: the hand comes up to the painful point"
           ]
         },
         {
           "id": "r-4",
           "cells": [
             "4",
-            "Spontaneous",
-            "Confused",
-            "Normal flexion (withdraws)"
+            "Open without prompting",
+            "Confused, but in sentences",
+            "Normal flexion: bends the elbow and pulls away"
           ]
         },
         {
           "id": "r-3",
           "cells": [
             "3",
-            "To sound",
-            "Words",
-            "Abnormal flexion"
+            "Open to sound",
+            "Single words only",
+            "Abnormal flexion: slow, with the arm across the chest"
           ]
         },
         {
           "id": "r-2",
           "cells": [
             "2",
-            "To pressure",
-            "Sounds",
-            "Extension"
+            "Open to pressure",
+            "Groans or sounds only",
+            "Extension: the elbow straightens"
           ]
         },
         {
           "id": "r-1",
           "cells": [
             "1",
-            "None",
-            "None",
-            "None"
+            "Do not open",
+            "Silent",
+            "No movement"
           ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-thi-gcshow",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-order",
+          "text": [
+            {
+              "text": "How to score it.",
+              "bold": true
+            },
+            {
+              "text": " Check for a tube, swollen eyes, deafness or paralysis that would spoil the test. Then speak, shout, and last press."
+            }
+          ]
+        },
+        {
+          "id": "i-press",
+          "text": "Press on a fingernail for the eyes. For movement, press the supraorbital notch or pinch the trapezius for up to 10 seconds: a hand that comes above the collarbone is localising."
+        },
+        {
+          "id": "i-side",
+          "text": "Score the better arm, but write down a weaker side. Record the size and light reaction of each pupil."
         }
       ]
     },
@@ -184,14 +214,11 @@
       "id": "b-thi-gcspearl",
       "content": [
         {
-          "text": "Report the parts, not only the sum: "
-        },
-        {
-          "text": "E2 V2 M5, pupils equal",
+          "text": "Report the parts, not only the sum:",
           "bold": true
         },
         {
-          "text": ". Mild is 13 to 15, moderate 9 to 12, severe 3 to 8. Write VT if intubated and NT if a part cannot be tested. The motor score predicts best. GCS-P takes 1 off for each unreactive pupil, and separates the worst cases better."
+          "text": " E2 V2 M5, pupils equal. Mild is 13 to 15, moderate 9 to 12, severe 3 to 8. Write VT if intubated and NT if a part cannot be tested. The motor score predicts best. GCS-P (GCS with pupils) takes 1 off for each unreactive pupil, and separates the worst cases better."
         }
       ]
     },
@@ -209,31 +236,20 @@
         {
           "id": "r-nice",
           "cells": [
-            "NICE NG232 (2023)",
+            "NICE NG232 (UK guideline, 2023)",
             [
               {
-                "text": "GCS 12 or less on first assessment; GCS below 15 at 2 hours; suspected open or depressed fracture; signs of basal skull fracture; seizure; focal deficit; "
+                "text": "GCS "
               },
               {
-                "text": "more than one",
+                "text": "12 or less",
                 "bold": true
               },
               {
-                "text": " vomit"
+                "text": " on first assessment, or below 15 at 2 hours; suspected open or depressed fracture; signs of basal skull fracture; seizure; focal deficit; more than one vomit"
               }
             ],
-            [
-              {
-                "text": "Loss of consciousness or amnesia "
-              },
-              {
-                "text": "plus",
-                "bold": true
-              },
-              {
-                "text": " any of: age 65 or over, bleeding disorder, dangerous mechanism, over 30 minutes of amnesia for events before injury"
-              }
-            ]
+            "Loss of consciousness or amnesia, plus any of: age 65 or over; a bleeding disorder; dangerous mechanism (hit by a vehicle, thrown from one, or a fall of over 1 m or 5 stairs); over 30 minutes of amnesia for events before injury"
           ]
         },
         {
@@ -267,14 +283,14 @@
       "id": "b-thi-basal",
       "content": [
         {
-          "text": "Signs of a "
+          "text": "A "
         },
         {
           "text": "basal skull fracture",
           "bold": true
         },
         {
-          "text": ": blood behind the eardrum, CSF from the ear or nose, bruising around both eyes (panda eyes), and bruising over the mastoid (Battle sign), which takes a day or two to appear. Do not pass anything through the nose. Most CSF leaks stop within a week. Prophylactic antibiotics are not recommended, but give pneumococcal vaccine and warn about meningitis; a leak that persists needs repair."
+          "text": " can leak CSF (cerebrospinal fluid) and let infection in. Signs: blood behind the eardrum, CSF from the ear or nose, bruising around both eyes (panda eyes), and bruising over the mastoid (Battle sign), which takes a day or two to appear. Do not pass anything through the nose. Most leaks stop within a week. Prophylactic antibiotics are not recommended, but give pneumococcal vaccine and warn about meningitis; a leak that persists needs repair."
         }
       ]
     },
@@ -284,14 +300,14 @@
       "title": "Where people go wrong: the Canadian rule and the patient on a blood thinner",
       "content": [
         {
-          "text": "The Canadian rule excludes patients on anticoagulants, those under 16, and those who had a seizure. A well-looking patient on warfarin or a direct oral anticoagulant is therefore not cleared by it. NICE advises you to "
+          "text": "The Canadian rule excludes patients on anticoagulants, those under 16, and those who had a seizure. So it cannot clear a well-looking patient on warfarin or a direct oral anticoagulant. For anyone on an anticoagulant, or an antiplatelet other than aspirin alone, NICE advises you to "
         },
         {
-          "text": "consider CT within 8 hours",
+          "text": "consider CT within 8 hours of injury",
           "bold": true
         },
         {
-          "text": " of injury, or within the hour if they present later than that, for anyone on an anticoagulant or an antiplatelet other than aspirin alone. Alcohol is never the explanation for a low GCS until the CT is normal."
+          "text": ", or within the hour if they present later than that. Alcohol is never the explanation for a low GCS until the CT is normal."
         }
       ]
     },
@@ -300,14 +316,80 @@
       "id": "b-thi-child",
       "content": [
         {
-          "text": "Children use their own rules. "
-        },
-        {
-          "text": "PECARN",
+          "text": "Children use their own rules",
           "bold": true
         },
         {
-          "text": " identifies those at very low risk who need no scan. The high-risk signs are GCS below 15, altered behaviour, and a palpable skull fracture (under 2 years) or signs of a basal fracture (2 years and over): scan these children. Loss of consciousness, vomiting, severe headache, a scalp haematoma away from the forehead in an infant, or a severe mechanism means observe or scan, by judgement. Suspect inflicted injury when the story does not fit, or when subdural bleeding comes with retinal haemorrhages or old fractures. Admit adults with an abnormal CT, GCS below 15 after imaging, continuing vomiting or severe headache, or nobody at home. Others go home with written advice and a responsible adult."
+          "text": ", as they vomit easily and are harmed more by radiation. NICE (under 16): scan within 1 hour for any one of these:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-thi-childlist",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ch1",
+          "text": "suspected inflicted injury, a seizure, or a focal deficit"
+        },
+        {
+          "id": "i-ch2",
+          "text": "GCS below 14 on arrival (below 15 in a baby under 1 year), or below 15 at 2 hours"
+        },
+        {
+          "id": "i-ch3",
+          "text": "suspected open or depressed fracture, a tense fontanelle, or signs of a basal fracture"
+        },
+        {
+          "id": "i-ch4",
+          "text": "in a baby under 1 year, a bruise, swelling or cut over 5 cm on the head"
+        },
+        {
+          "id": "i-ch5",
+          "text": [
+            {
+              "text": "two or more",
+              "bold": true
+            },
+            {
+              "text": " of: unconscious for over 5 minutes, abnormal drowsiness, 3 or more vomits, dangerous mechanism, amnesia for over 5 minutes, a bleeding disorder. With only one of these, observe for at least 4 hours from the injury"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-thi-pecarn",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ],
+      "content": [
+        {
+          "text": "PECARN, the American rule, picks out children at very low risk who need no scan. Its high-risk signs are GCS below 15, altered behaviour, and a palpable skull fracture (under 2 years) or signs of a basal fracture (2 and over). "
+        },
+        {
+          "text": "Suspect inflicted injury",
+          "bold": true
+        },
+        {
+          "text": " when the story does not fit, or when subdural bleeding comes with retinal haemorrhages or old fractures."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-thi-admit",
+      "content": [
+        {
+          "text": "Admit",
+          "bold": true
+        },
+        {
+          "text": " adults with an abnormal CT, GCS below 15 after imaging, continuing vomiting or severe headache, or nobody at home. Others go home with a responsible adult and written advice: come back for drowsiness, worse headache, vomiting, a seizure, weakness, or clear fluid from the nose or ear."
         }
       ]
     },
@@ -321,7 +403,12 @@
       "id": "h-thi-clots",
       "level": 1,
       "text": "The clots: extradural, subdural, contusion",
-      "minutes": 8
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-thi-ctread",
+      "content": "The CT tells you which patient needs theatre. Fresh blood is white. Look in the same order each time: any collection and its shape, the midline (pushed over?), the ventricles and basal cisterns (CSF spaces round the brainstem: squashed means high pressure), then the bone windows for a fracture."
     },
     {
       "type": "table",
@@ -339,25 +426,9 @@
           "id": "r-edh",
           "cells": [
             "Extradural haematoma",
-            [
-              {
-                "text": "Biconvex",
-                "bold": true
-              },
-              {
-                "text": ", stops at sutures. Middle meningeal artery; less often a venous sinus"
-              }
-            ],
-            [
-              {
-                "text": "Young, temporal blow. Lucid interval in a minority, then headache, vomiting and a dilated pupil "
-              },
-              {
-                "text": "on the side of the clot",
-                "bold": true
-              }
-            ],
-            "Excellent if removed before coma"
+            "Biconvex (lens-shaped), stops at sutures. Middle meningeal artery; less often a venous sinus",
+            "Young, with a blow to the temple. A lucid interval (awake, then worse) in a minority, then headache, vomiting and a dilated pupil on the side of the clot",
+            "Excellent if removed before coma, as the brain beneath is often sound"
           ]
         },
         {
@@ -374,43 +445,32 @@
               }
             ],
             "High-energy crash, or an older patient on blood thinners. Often unconscious from the start",
-            "Poor: the brain beneath is injured"
+            "Poor: the brain beneath is injured too"
           ]
         },
         {
           "id": "r-csdh",
           "cells": [
             "Chronic subdural haematoma",
-            [
-              {
-                "text": "Crescent, "
-              },
-              {
-                "text": "darker",
-                "bold": true
-              },
-              {
-                "text": " than brain; at 1 to 3 weeks it may match the brain"
-              }
-            ],
-            "Elderly, forgotten fall weeks ago; confusion, gait trouble, mild hemiparesis",
+            "Crescent, darker than brain; at 1 to 3 weeks it may match the brain and be missed",
+            "Elderly, a forgotten fall weeks ago; confusion, gait trouble, mild hemiparesis",
             "Good, but recurs"
           ]
         },
         {
           "id": "r-cont",
           "cells": [
-            "Contusion",
-            "Patchy blood at frontal and temporal poles",
-            "Worsens over 24 to 72 hours",
-            "Temporal contusions can herniate with little warning"
+            "Contusion (bruised brain)",
+            "Patchy blood at the frontal and temporal poles, where brain strikes bone",
+            "Any severity; it grows over 24 to 72 hours, so repeat the CT if the patient worsens",
+            "A temporal contusion can herniate with little warning"
           ]
         },
         {
           "id": "r-sah",
           "cells": [
             "Traumatic subarachnoid blood",
-            "Sulci over the convexity",
+            "Blood in the sulci over the surface of the brain",
             "Any severity",
             "Angiogram if the pattern suggests an aneurysm bled first"
           ]
@@ -418,9 +478,9 @@
         {
           "id": "r-dai",
           "cells": [
-            "Diffuse axonal injury",
-            "CT normal or tiny bleeds at the grey-white junction, corpus callosum, brainstem; MRI shows it",
-            "Coma from impact with no mass",
+            "Diffuse axonal injury (nerve fibres torn by rotation)",
+            "CT normal, or tiny bleeds at the grey-white junction, corpus callosum and brainstem; MRI shows it",
+            "Coma from the moment of impact, with no clot to explain it",
             "Slow, uncertain recovery"
           ]
         },
@@ -430,7 +490,7 @@
             "Carotid or vertebral artery dissection",
             "Head CT may be normal; CT angiography shows it. Think of it with a skull base or neck fracture",
             "Neck pain, headache or a focal deficit that the CT does not explain, hours after injury",
-            "Stroke from clot. Decide on antithrombotic treatment with neurosurgery"
+            "Clot on the torn wall can cause a stroke. Decide on antithrombotic treatment with neurosurgery"
           ]
         }
       ]
@@ -476,9 +536,54 @@
       }
     },
     {
+      "type": "image",
+      "id": "b-thi-dai-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "306cf3642edbc62894d7fdcb318448fef6c9f2ec95d2e5ec642b326700b0051f",
+        "width": 661,
+        "height": 854
+      },
+      "alt": "Four axial head scans of one patient. Panels a and b: CT with no visible clot or shift. Panel c: diffusion MRI with a bright patch in the back of the corpus callosum (white arrow). Panel d: susceptibility MRI with a cluster of black dots in the corpus callosum near the midline (black arrow).",
+      "caption": [
+        {
+          "text": "Diffuse axonal injury: a coma that the CT does not explain. The CT ("
+        },
+        {
+          "text": "a, b",
+          "bold": true
+        },
+        {
+          "text": ") looks almost normal. MRI shows a bright patch in the corpus callosum ("
+        },
+        {
+          "text": "c",
+          "bold": true
+        },
+        {
+          "text": ", white arrow) and tiny black bleeds there ("
+        },
+        {
+          "text": "d",
+          "bold": true
+        },
+        {
+          "text": ", black arrow)."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Diffuse axonal injury: near-normal CT with lesions on MRI (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12454458/",
+        "licence": "cc-by-4.0",
+        "credit": "CT and MRI: Clin Neuroradiol 2025;35(3):521-32, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "table",
       "id": "b-thi-surgery",
-      "caption": "When to operate (Brain Trauma Foundation surgical guidelines)",
+      "caption": "When to operate (Brain Trauma Foundation surgical guidelines). ICP is intracranial pressure",
       "rowHeaders": true,
       "columns": [
         "Lesion",
@@ -543,23 +648,23 @@
                 "text": ", whatever the GCS; or smaller, with GCS below 9 and a fall of 2 or more points, abnormal pupils or ICP above 20 mmHg"
               }
             ],
-            "Small, stable, good GCS"
+            "Small, stable, with a good GCS"
           ]
         },
         {
           "id": "r-s-cont",
           "cells": [
             "Contusion",
-            "Progressive decline from the lesion, ICP that resists treatment, or mass effect on CT; GCS 6 to 8 with a frontal or temporal contusion over 20 mL and shift of 5 mm or more, or squashed cisterns; any lesion over 50 mL",
-            "No decline, ICP controlled"
+            "Steady decline caused by the lesion, ICP that resists treatment, or mass effect on CT; GCS 6 to 8 with a frontal or temporal contusion over 20 mL and shift of 5 mm or more, or squashed cisterns; any lesion over 50 mL",
+            "No decline and ICP controlled"
           ]
         },
         {
           "id": "r-s-post",
           "cells": [
             "Posterior fossa",
-            "Any mass effect or decline: this space has no reserve, and blocks the fourth ventricle",
-            "No mass effect, no deficit"
+            "Any mass effect or decline: this space has no reserve, and swelling blocks the fourth ventricle",
+            "No mass effect and no deficit"
           ]
         },
         {
@@ -579,56 +684,82 @@
       "items": [
         {
           "id": "i-who",
-          "text": "Operate for symptoms with mass effect. A small clot with no symptoms is followed with CT."
+          "text": [
+            {
+              "text": "Chronic subdural:",
+              "bold": true
+            },
+            {
+              "text": " operate for symptoms with mass effect. A small clot with no symptoms is followed with CT."
+            }
+          ]
         },
         {
           "id": "i-burr",
           "text": [
             {
-              "text": "Burr-hole washout",
-              "bold": true
-            },
-            {
-              "text": ", one or two holes, usually under local anaesthetic. Leaving a "
+              "text": "Burr-hole washout, one or two holes, usually under local anaesthetic: the old blood is liquid, so it runs out. Leaving a "
             },
             {
               "text": "subdural drain for 48 hours",
               "bold": true
             },
             {
-              "text": " halves recurrence."
+              "text": " cut recurrence from about 24% to 9% in the main trial."
             }
           ]
         },
         {
           "id": "i-dex",
-          "text": [
-            {
-              "text": "No dexamethasone",
-              "bold": true
-            },
-            {
-              "text": " as routine: Dex-CSDH found worse function at 6 months despite fewer re-operations."
-            }
-          ]
+          "text": "Do not give dexamethasone as routine: the Dex-CSDH trial found worse function at 6 months despite fewer re-operations."
         },
         {
           "id": "i-mma",
-          "text": [
-            {
-              "text": "Middle meningeal artery embolisation",
-              "bold": true
-            },
-            {
-              "text": " as an add-on to surgery cut re-operation from 11% to 4% in the EMBOLISE trial, but two other trials missed their main endpoint. Offer it where the skill exists, above all when recurrence is likely."
-            }
-          ]
+          "text": "Embolising the middle meningeal artery, which feeds the clot's lining, as well as surgery cut re-operation from 11% to 4% in the EMBOLISE trial; two other trials missed their main endpoint. Consider it when recurrence is likely."
         },
         {
           "id": "i-restart",
           "text": "Restart anticoagulants by an individual plan, weighing the stroke risk against recurrence."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-thi-csdh-image",
+      "kind": "scan",
+      "asset": {
+        "sha256": "12bbbf7dc3f58d91fa3ef8b5dda1992183f74fc0ee08b912a2e0dfdff6906d8f",
+        "width": 767,
+        "height": 877
+      },
+      "alt": "Four axial non-contrast head CTs of one patient. A and B: a thick crescent, slightly brighter than brain and brightest at the back, covers the left side; the left ventricle is squashed flat and the midline is pushed to the right. C and D: weeks later the collection has gone, the ventricles are equal, and a small gap in the left skull marks the burr hole.",
+      "caption": [
+        {
+          "text": "Chronic subdural haematoma, one month after a head injury ("
+        },
+        {
+          "text": "A, B",
+          "bold": true
+        },
+        {
+          "text": ") and six weeks after burr-hole drainage ("
+        },
+        {
+          "text": "C, D",
+          "bold": true
+        },
+        {
+          "text": "). Look for the crescent, the flattened left ventricle and the shifted midline. This clot is not dark, probably because fresher blood has mixed in, so do not rely on colour alone."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Chronic subdural haematoma before and after burr-hole drainage, CT (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12122768/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Front Oncol 2025;15:1517778, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "question",
@@ -644,14 +775,7 @@
           "bold": true
         },
         {
-          "text": " Position supine, head turned, shoulder raised, neck veins free. A large question-mark flap gives reach to the temporal floor. Take the bone off low over the temporal fossa first if the patient is herniating. For an extradural clot, evacuate, coagulate the middle meningeal artery (follow it to the foramen spinosum if needed), wax the bone and hitch the dura to the bone edge. For a subdural clot, open the dura widely, wash out the clot and control cortical vessels. At risk: the sagittal sinus and its bridging veins near the midline, the transverse sinus behind, and the frontal branch of the facial nerve in the scalp flap. If the brain is swollen, leave the bone out; RESCUE-ASDH found similar one-year outcomes with the bone replaced or left out, so "
-        },
-        {
-          "text": "replace it when the brain is slack",
-          "bold": true
-        },
-        {
-          "text": "."
+          "text": " Position supine, head turned, shoulder raised, neck veins free. A large question-mark flap gives reach to the temporal floor; if the patient is herniating, take the bone off low over the temporal fossa first."
         }
       ],
       "segments": [
@@ -660,15 +784,74 @@
       ]
     },
     {
+      "type": "list",
+      "id": "b-thi-evac2",
+      "segments": [
+        "resident",
+        "practice"
+      ],
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ev1",
+          "text": [
+            {
+              "text": "Extradural clot:",
+              "bold": true
+            },
+            {
+              "text": " evacuate, coagulate the middle meningeal artery (follow it to the foramen spinosum if needed), wax the bone, and hitch the dura to the bone edge so the space cannot refill."
+            }
+          ]
+        },
+        {
+          "id": "i-ev2",
+          "text": [
+            {
+              "text": "Subdural clot:",
+              "bold": true
+            },
+            {
+              "text": " open the dura widely, wash out the clot and control the cortical vessels."
+            }
+          ]
+        },
+        {
+          "id": "i-ev3",
+          "text": [
+            {
+              "text": "At risk:",
+              "bold": true
+            },
+            {
+              "text": " the sagittal sinus and its bridging veins near the midline, the transverse sinus behind, and the frontal branch of the facial nerve in the scalp flap."
+            }
+          ]
+        },
+        {
+          "id": "i-ev4",
+          "text": [
+            {
+              "text": "Bone back or out?",
+              "bold": true
+            },
+            {
+              "text": " If the brain is swollen, leave it out. The RESCUE-ASDH trial found similar one-year outcomes either way, so replace it when the brain is slack."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "text",
       "id": "b-thi-burr",
       "content": [
         {
-          "text": "No neurosurgeon, and the pupil is blowing.",
+          "text": "No neurosurgeon, and one pupil is dilating.",
           "bold": true
         },
         {
-          "text": " If transfer cannot be fast enough, a trained surgeon advised by a neurosurgeon can make a temporal burr hole on the side of the dilated pupil: two finger-breadths in front of the ear and two above the zygoma, widened to a small craniectomy. Clotted blood will not come through a small hole. Give mannitol or hypertonic saline, call ahead and send the patient on. CT, where available, always comes first."
+          "text": " If transfer is too slow, a trained surgeon advised by a neurosurgeon can make a temporal burr hole on the side of the dilated pupil: two finger-breadths in front of the ear and two above the zygoma, widened to a small craniectomy, because clotted blood will not come through a small hole. Give mannitol or hypertonic saline, call ahead and send the patient on. CT, where available, always comes first."
         }
       ],
       "segments": [
@@ -749,28 +932,31 @@
       "id": "h-thi-icp",
       "level": 1,
       "text": "Severe head injury: keep the brain perfused",
-      "minutes": 8
+      "minutes": 9
     },
     {
       "type": "text",
       "id": "b-thi-monro",
       "content": [
         {
-          "text": "The skull is a closed box holding brain, blood and CSF (the "
-        },
-        {
-          "text": "Monro-Kellie",
+          "text": "The skull is a closed box",
           "bold": true
         },
         {
-          "text": " principle). Normal flow is about 55 mL a minute for each 100 g of brain; below 20 the brain is ischaemic. A growing clot first pushes out CSF and venous blood. When that reserve is spent, a few more millilitres send the pressure up steeply. "
-        },
+          "text": " holding brain, blood and CSF (the Monro-Kellie principle). A growing clot first pushes out CSF and venous blood. When that reserve is spent, a few more millilitres send the pressure up steeply, so a patient who was talking collapses. Cerebral perfusion pressure (CPP), which drives blood through the brain, is mean arterial pressure minus ICP. Normal flow is about 55 mL a minute for each 100 g of brain; below 20 the brain is ischaemic."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-thi-hern",
+      "content": [
         {
-          "text": "Cerebral perfusion pressure = mean arterial pressure minus ICP.",
+          "text": "Herniation",
           "bold": true
         },
         {
-          "text": " Medial temporal lobe pushed over the tentorium presses on the third nerve and midbrain: a dilated fixed pupil on that side, falling GCS, then weakness on the opposite side. Hypertension with bradycardia and irregular breathing (Cushing response) is a late sign."
+          "text": " is brain squeezed through a gap. The medial temporal lobe goes over the tentorium and presses on the third nerve and midbrain: a dilated fixed pupil on that side, falling GCS, then weakness on the opposite side. Hypertension with bradycardia and irregular breathing (Cushing response) is a late sign: act on the pupil."
         }
       ]
     },
@@ -827,7 +1013,7 @@
                 "bold": true
               }
             ],
-            "Pushing above 70 with fluid and vasopressors risks ARDS"
+            "Lower starves the brain. Pushing above 70 with fluid and vasopressors risks acute respiratory distress syndrome"
           ]
         },
         {
@@ -835,7 +1021,7 @@
           "cells": [
             "PaCO2",
             "35 to 45 mmHg",
-            "Low PaCO2 narrows vessels and starves the brain"
+            "Low PaCO2 narrows vessels and starves the brain; high PaCO2 widens them and raises ICP"
           ]
         },
         {
@@ -843,7 +1029,7 @@
           "cells": [
             "Oxygen",
             "SpO2 94% or more",
-            "Hypoxia doubles harm"
+            "Hypoxia adds to the harm of low pressure"
           ]
         },
         {
@@ -851,7 +1037,7 @@
           "cells": [
             "Sodium",
             "Normal, 135 to 145 mmol/L; never low",
-            "Low sodium swells the brain. No hypotonic fluid. SIADH holds water; cerebral salt wasting loses salt and volume, so check volume before restricting fluid. High sodium with a flood of dilute urine is diabetes insipidus"
+            "Low sodium swells the brain, so give no hypotonic fluid. Check volume before restricting fluid: SIADH (too much antidiuretic hormone) holds water, but cerebral salt wasting loses salt and volume. High sodium with much dilute urine is diabetes insipidus"
           ]
         },
         {
@@ -859,7 +1045,7 @@
           "cells": [
             "Temperature",
             "36 to 37.5 °C",
-            "Fever raises demand. Prophylactic cooling did not help (POLAR)"
+            "Fever raises the brain's demand. Prophylactic cooling did not help (POLAR trial)"
           ]
         },
         {
@@ -867,7 +1053,7 @@
           "cells": [
             "Glucose",
             "About 140 to 180 mg/dL (7.8 to 10 mmol/L)",
-            "Both extremes harm"
+            "Low glucose starves the brain and high glucose worsens the damage"
           ]
         }
       ]
@@ -881,7 +1067,7 @@
           "bold": true
         },
         {
-          "text": " GCS 3 to 8 after resuscitation with an abnormal CT. With a normal CT, consider it when two of these are present: age over 40, abnormal posturing, or systolic pressure below 90 mmHg. An external ventricular drain is the reference method and also lets you drain CSF; a parenchymal probe is simpler and has fewer infections. Where there is no monitor, follow repeated examination and CT: the BEST:TRIP trial showed similar outcomes with that protocol."
+          "text": " A sedated patient cannot be examined, so measure. Use one for GCS 3 to 8 after resuscitation with an abnormal CT. With a normal CT, consider it when two of these are present: age over 40, abnormal posturing, or systolic pressure below 90 mmHg. An external ventricular drain is the reference method and can also drain CSF; a probe in the brain is simpler, with fewer infections. With no monitor, use repeated examination and CT: outcomes were similar in the BEST:TRIP trial."
         }
       ]
     },
@@ -898,7 +1084,7 @@
               "bold": true
             },
             {
-              "text": " head up 30 degrees, neck straight, collar and tube ties loose, analgesia, sedation, normal CO2, sodium and temperature."
+              "text": " head up 30 degrees, neck straight, and collar and tube ties loose, so the neck veins drain; analgesia, sedation, normal CO2, sodium and temperature."
             }
           ]
         },
@@ -910,7 +1096,21 @@
               "bold": true
             },
             {
-              "text": " drain CSF. Mannitol 20% 0.25 to 1 g/kg IV over 15 to 20 minutes, or 3% saline 2 to 5 mL/kg (about 250 mL) over 10 to 20 minutes."
+              "text": " drain CSF. Give mannitol 20% "
+            },
+            {
+              "text": "0.25 to 1 g/kg",
+              "bold": true
+            },
+            {
+              "text": " IV over 15 to 20 minutes, or 3% saline "
+            },
+            {
+              "text": "2 to 5 mL/kg",
+              "bold": true
+            },
+            {
+              "text": " (about 250 mL) over 10 to 20 minutes. Both pull water out of the brain into the blood."
             }
           ]
         },
@@ -922,7 +1122,7 @@
               "bold": true
             },
             {
-              "text": " deeper sedation, a trial of muscle relaxant, mild hyperventilation to PaCO2 32 to 35 mmHg, individual CPP target."
+              "text": " deeper sedation, a trial of muscle relaxant, mild hyperventilation to PaCO2 32 to 35 mmHg, a CPP target set for the patient."
             }
           ]
         },
@@ -1065,15 +1265,7 @@
           "id": "r-ster",
           "cells": [
             "High-dose steroids",
-            [
-              {
-                "text": "Never.",
-                "bold": true
-              },
-              {
-                "text": " CRASH showed more deaths"
-              }
-            ]
+            "Never. The CRASH trial showed more deaths"
           ]
         },
         {
@@ -1095,7 +1287,7 @@
           "id": "r-vte",
           "cells": [
             "Clot prevention",
-            "Compression devices from day 1; low-molecular-weight heparin once a repeat CT is stable, usually 24 to 72 hours"
+            "Compression devices from day 1; low-molecular-weight heparin once a repeat CT is stable, usually 24 to 72 hours after injury"
           ]
         },
         {
@@ -1116,14 +1308,7 @@
           "bold": true
         },
         {
-          "text": " needs a large flap, at least 12 by 15 cm. Done early for moderate rises in pressure (DECRA) it did not improve outcome. Done late as a last resort (RESCUEicp) it "
-        },
-        {
-          "text": "reduced deaths but more survivors were severely disabled or in a vegetative state",
-          "bold": true
-        },
-        {
-          "text": ". The family should hear this before the operation. Complications: contusion growth, subdural collections, hydrocephalus and the syndrome of the sunken flap; replace the bone within a few months."
+          "text": " removes bone so the brain can swell outwards. It needs a large flap, at least 12 by 15 cm. Done early for moderate rises in pressure (DECRA trial) it did not improve outcome. Done late as a last resort (RESCUEicp trial) it reduced deaths, but more survivors were severely disabled or in a vegetative state. The family should hear this before the operation. Later problems: contusion growth, subdural collections, hydrocephalus and sinking of the flap; replace the bone within a few months."
         }
       ],
       "segments": [
@@ -1147,28 +1332,28 @@
       "id": "h-thi-bsd",
       "level": 1,
       "text": "Brainstem death and the law in India",
-      "minutes": 6
+      "minutes": 7
     },
     {
       "type": "text",
       "id": "b-thi-bsdlaw",
       "content": [
         {
-          "text": "In India, brainstem death is defined in the "
+          "text": "After brainstem death the heart may beat on, but the person will never breathe or wake. The tests must be free of error, because treatment may stop and donation follow. In India it is defined in the "
         },
         {
           "text": "Transplantation of Human Organs and Tissues Act, 1994",
           "bold": true
         },
         {
-          "text": " (amended 2011) as the permanent and irreversible end of all brainstem functions. It is certified on "
+          "text": " (amended 2011) as the permanent and irreversible end of all brainstem functions, and certified on "
         },
         {
           "text": "Form 10",
           "bold": true
         },
         {
-          "text": " of the 2014 Rules. In 2026 the national transplant body NOTTO issued the first National Guidelines on Brain Stem Death Certification, which set out the steps in detail."
+          "text": " of the 2014 Rules. The first National Guidelines on Brain Stem Death Certification (NOTTO, the national transplant body, 2026) set out the steps."
         }
       ]
     },
@@ -1194,7 +1379,7 @@
         },
         {
           "id": "i-temp",
-          "text": "Core temperature 36 °C or more."
+          "text": "Core temperature 36 °C or more, as cold alone abolishes reflexes."
         },
         {
           "id": "i-bp",
@@ -1233,7 +1418,7 @@
           "id": "r-pupil",
           "cells": [
             "Pupils",
-            "II, III",
+            "II in, III out",
             "No response to bright light"
           ]
         },
@@ -1241,15 +1426,15 @@
           "id": "r-corneal",
           "cells": [
             "Corneal",
-            "V, VII",
-            "No blink"
+            "V in, VII out",
+            "No blink when the cornea is touched"
           ]
         },
         {
           "id": "r-calor",
           "cells": [
-            "Caloric",
-            "VIII, III, VI",
+            "Caloric (cold water in the ear)",
+            "VIII in, III and VI out",
             "50 mL of ice-cold water in each ear, drum seen first; no eye movement for 1 minute. Wait 5 minutes between ears"
           ]
         },
@@ -1265,17 +1450,17 @@
           "id": "r-apn",
           "cells": [
             "Apnoea",
-            "Medulla",
+            "Medulla, driven by rising CO2",
             [
               {
-                "text": "Last. Preoxygenate for 10 minutes, disconnect, give oxygen down the tube. "
+                "text": "Do it last. Preoxygenate for 10 minutes, disconnect, give oxygen down the tube, and watch the chest. No breath with "
               },
               {
-                "text": "No breath with PaCO2 above 60 mmHg",
+                "text": "PaCO2 above 60 mmHg",
                 "bold": true
               },
               {
-                "text": ", or a rise of over 20 mmHg above baseline in chronic retention"
+                "text": ", or a rise of over 20 mmHg above baseline in chronic retention, is a positive test"
               }
             ]
           ]
@@ -1301,7 +1486,7 @@
           "bold": true
         },
         {
-          "text": " a board of four. The doctor in charge of the hospital; an authorised specialist from the approved panel; a neurologist or neurosurgeon (a surgeon or physician and an anaesthetist or intensivist can stand in when neither is available); and the doctor treating the patient. "
+          "text": " a board of four. The doctor in charge of the hospital; an authorised specialist from the approved panel; a neurologist or neurosurgeon (if neither is available, a surgeon or physician and an anaesthetist or intensivist can stand in); and the doctor treating the patient. "
         },
         {
           "text": "None may belong to the transplant team.",
@@ -1315,21 +1500,7 @@
           "bold": true
         },
         {
-          "text": " in adults. In children it is longer: the Indian critical care society (ISCCM, 2024) advises 12 hours, and 24 hours in a newborn up to 30 days old. Both sets go on Form 10. The 2026 NOTTO guidelines take completion of the second set, with its apnoea test, as the time of death. "
-        },
-        {
-          "text": "Donation is a separate step:",
-          "bold": true
-        },
-        {
-          "text": " the board certifies first, then a trained coordinator asks the family. Near relatives consent on Form 8; for a child, a parent signs it. In a medico-legal case the police and forensic doctor must be involved so that retrieval does not spoil the evidence. "
-        },
-        {
-          "text": "If the family declines:",
-          "bold": true
-        },
-        {
-          "text": " the Act does not spell out stopping the ventilator. The 2026 guidelines consider that support may be withdrawn after lawful certification, under hospital and State procedure, and say plainly that this is an interpretation. Follow your hospital's written policy."
+          "text": " in adults. In children it is longer: the Indian critical care society (ISCCM, 2024) advises 12 hours, and 24 hours in a newborn up to 30 days old. Both sets go on Form 10. The time of death is when the second set, with its apnoea test, is complete (NOTTO, 2026). Donation is a separate step: the board certifies first, then a trained coordinator asks the family. Near relatives consent on Form 8; for a child, a parent signs it. In a medico-legal case involve the police and forensic doctor, so that retrieval does not spoil the evidence. If the family declines, the Act does not spell out stopping the ventilator. The 2026 guidelines consider that support may be withdrawn after lawful certification, under hospital and State procedure, and say plainly that this is an interpretation. Follow your hospital's written policy."
         }
       ],
       "sources": [
@@ -1354,11 +1525,11 @@
       "id": "b-thi-follow",
       "content": [
         {
-          "text": "After discharge:",
+          "text": "Concussion and after.",
           "bold": true
         },
         {
-          "text": " many people with even a mild injury have headache, poor sleep and slow thinking for weeks. Advise a graded return to work, driving and sport, and never sport on the same day. A second blow while symptoms last can, rarely, cause sudden fatal brain swelling (second impact syndrome). Review moderate and severe injury for epilepsy, hydrocephalus, hormone failure from pituitary damage (check cortisol first), mood change and carer strain. Outcome is recorded on the extended Glasgow Outcome Scale at 6 months."
+          "text": " Many people with even a mild injury have headache, dizziness, poor sleep and slow thinking for weeks, with a normal CT. This usually settles. Advise a day or two of relative rest, then a graded return to work, driving and sport, and never sport on the same day. A second blow while symptoms last can, rarely, cause sudden fatal brain swelling (second impact syndrome). Review moderate and severe injury for epilepsy, hydrocephalus, hormone failure from pituitary damage (check cortisol first), mood change and carer strain. Outcome is recorded on the extended Glasgow Outcome Scale at 6 months."
         }
       ]
     },

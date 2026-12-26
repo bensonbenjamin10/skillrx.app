@@ -2,9 +2,9 @@
 
 - `h-puro-udt`: none. The algorithm does the work; a clinical photograph of a child's genitalia is not needed.
 - `h-puro-hypo`: none, for the same reason. The three parts are easy to describe.
-- `h-puro-vur`: `b-puro-film` (grade V reflux on a cystourethrogram).
-- `h-puro-puv`: none here; the film above comes from a boy with valves and its caption says so.
-- `h-puro-mass`: none. The comparison table teaches the difference.
+- `h-puro-vur`: `b-puro-film` (grade V reflux on a cystourethrogram), `b-puro-dmsa` (acute defect and scars).
+- `h-puro-puv`: `b-puro-puvfilm` (oblique voiding film that shows the ballooned urethra; the reflux film above does not show the urethra).
+- `h-puro-mass`: `b-puro-nbct` (calcified neuroblastoma above a whole kidney).
 
 No lesson: nothing here is taught better by steps than by the algorithm and questions.
 
@@ -43,10 +43,24 @@ From memory, please check:
 
 - Book check 26 Dec 2026 (Bailey & Love 28e ch 20, pp 278-284, and ch 17, pp 257-258 and 262): confirmed hypospadias 1 in 300, valves 1 in 4,000, no circumcision, reimplantation for persistent reflux; added preterm share, what to record in hypospadias, antenatal detection, Mitrofanoff channel and bladder enlargement, cloacal exstrophy; book differs on Fowler-Stephens interval, age when descent ends and kidney failure after valves (note kept).
 
+- Deepened 26 Dec 2026: introduction; why the testis fails to descend; fuller examination, operation steps, catheter care after hypospadias repair, how a cystourethrogram is done, first care in valves; score, trial and gene names spelt out; three pictures. Posterior urethral valves and the Fowler-Stephens stages (gaps named in the book check) are covered.
+- New facts and sources: two-stage descent, INSL3, 25 to 35 weeks (PMC13528732, PMC12989736); catheter 2 to 14 days, commonly 7 to 10, after hypospadias repair (PMC11592647, PMC12714244); hernia sac in most undescended testes (PMC13204224); films during filling and voiding (PMC9432100). The two-stage interval of 6 months was already in the algorithm.
+- Not confirmed in a source: not re-inserting a lost catheter after hypospadias repair without the surgeon; no straddle toys (both usual ward advice).
+- Pictures rejected: photographs of genitalia (not needed); PMC6077678 and PMC9553680, laparoscopy of the impalpable testis (small or weak).
+
+## Drawings wanted
+
+- After `b-puro-udttypes`: front outline of the groin and scrotum with the possible sites. Labels: abdominal, canal, upper scrotum (normal path); thigh, perineum, base of penis (ectopic).
+- After `b-puro-hypowhat`: line drawing of the under-surface of the penis with the possible openings. Labels: glans, corona, shaft, penoscrotal, perineal, hooded foreskin, urethral plate, bend.
+- After `b-puro-grade`: five outlines of ureter and kidney, grades I to V.
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |
 |---|---|---|---|---|
+| dmsa-uti-reflux-scars-child | https://pmc-oa-opendata.s3.amazonaws.com/PMC12025407.1/diagnostics-15-01025-g007.jpg | DMSA kidney scans in children with urine infection and reflux: defects and scars (Figure 7) | Isotope scan: Diagnostics 2025;15(8):1025, CC BY 4.0, via PMC | d650d3d02c0a3496fc972250909453df53862b73f2892f01c519fc9ccbfbd463 |
+| puv-newborn-vcug-reflux | https://pmc-oa-opendata.s3.amazonaws.com/PMC12067967.1/13023_2025_3712_Fig1_HTML.jpg | Cystourethrogram of posterior urethral valves in a newborn, with reflux (Figure 1) | X-ray: Orphanet J Rare Dis 2025;20:225, CC BY 4.0, via PMC | ec8d6db49eda98711a3ba6cdaa7d319f3db54446d872929de1baad901a91b4bb |
+| neuroblastoma-suprarenal-calcified-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12991780.1/medi-105-e48061-g001.jpg | CT of a calcified suprarenal mass above the right kidney: neuroblastoma (Figure 1) | CT: Medicine (Baltimore) 2026;105(11):e48061, CC BY 4.0, via PMC | d60a5058249ff2891f8ddd33b8fd2bb0fb818e373e2a73cc08aa7551eac3107d |
 | paedurol-vur-grade5-vcug | https://pmc-oa-opendata.s3.amazonaws.com/PMC10315171.1/cureus-0015-00000039880-i02.jpg | Voiding cystourethrogram showing grade 5 reflux in a newborn with posterior urethral valves (Figure 2) | X-ray: Cureus 2023;15(6):e39880, CC BY 4.0, via PMC | e69e087c416278f23befbdb035cc96cc6fc7d2283336cf38f7c16567965415c2 |
 
-`license_code` "CC BY" in the PMC open-data JSON, looked at by eye; no text or marker on the film.
+`license_code` "CC BY" in the PMC open-data JSON, looked at by eye; no text or marker on the first film. The three added on 26 Dec 2026: same licence code, seen at full size with margins; no name, brand or face.

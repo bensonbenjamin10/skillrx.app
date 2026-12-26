@@ -3,7 +3,7 @@
 - `h-pgn-safe`: none. Doses and volumes are tables; a picture would not teach them.
 - `h-pgn-groin`: none. A photograph of a child's groin or navel is not needed: the signs are told by touch and torch.
 - `h-pgn-abdo`: none. The age tables teach best; the intussusception scan belongs to the bowel obstruction note.
-- `h-pgn-fb`: one X-ray, `b-pgn-bb-image`, button battery in the oesophagus (front and side views). No face, no name or maker's mark seen. Two small yellow marks near the top of the front view are in the source file and hide nothing.
+- `h-pgn-fb`: three X-rays: `b-pgn-magimg` (chain of swallowed magnets), `b-pgn-fbimg` (air trapping from an inhaled kernel and bean), and `b-pgn-bb-image`, button battery in the oesophagus (front and side views). No face, no name or maker's mark seen. Two small yellow marks near the top of the front view are in the source file and hide nothing.
 
 ## Coverage map
 
@@ -15,6 +15,7 @@
 - Rectal bleeding, constipation: `b-pgn-bleed`, `b-pgn-constip`
 - Swallowed and inhaled objects, choking: `b-pgn-bbwhy` to `b-pgn-choke`
 - Left out: neonatal surgery (chapter 18), torsion and undescended testis in full (chapters 86 and 20), circumcision and phimosis (chapter 85 note), abuse (chapter 19 note)
+- Added 26 Dec 2026: shock signs `b-pgn-shock`, worked sums `b-pgn-sums`, why hernias form and how to examine a groin `b-pgn-groinwhy`, `b-pgn-groinexam`, reducing a trapped hernia `b-pgn-taxis`
 
 ## Verify
 
@@ -41,8 +42,19 @@ UNCHECKED, standard teaching:
 
 - Book check 26 Dec 2026 (Bailey & Love 28e ch 17, pp 254-262): confirmed clear fluid 1 hour, breast milk 4 hours, reduced maintenance after major surgery, Meckel's bleed, herniotomy steps and early removal of oesophageal batteries; corrected the torch test for hydrocele (infant bowel glows too); added supraumbilical hernia, ovary or testis in the sac (reviewer: biopsy, replace and repair, NBK542206), pelvic appendicitis and non-specific pain, rectal prolapse; book differs on bolus size, hydrocele age, sodium rescue and age of referral for undescended testis (note kept).
 
+- Deepened 26 Dec 2026: introduction, section openings, reasons for doses, spelt-out terms, worked sums, groin examination and reduction steps, two pictures. No dose, limit, cut-off or answer key changed.
+  - New facts and sources: low blood pressure a late sign of shock in children, early signs a fast pulse and slow refill (PMC13025005, PMC13632900); reduction by hand, analgesia first, pressure backwards then up, not with compromised bowel, not when an ovary is in the sac (Perth Children's Hospital emergency guideline, inguinal hernia, https://pch.health.wa.gov.au/For-health-professionals/Emergency-Department-Guidelines/Inguinal-hernia); funnel at the superficial ring, thick cord sign (RACGP, Aust J Gen Pract Jan-Feb 2020, inguinal hernias in children); ball-valve air trapping (PMC11638315). Both guideline pages read through a page summariser.
+  - UNCHECKED, standard teaching: capillary refill test of 5 seconds with 2 seconds as the limit; steroids hiding a lymphoma or leukaemia; the 1% lignocaine sum is arithmetic (10 mg/mL).
+
+## Drawings wanted
+
+- Processus vaginalis in three panels: sealed, narrow (hydrocele), wide open (hernia), with testis, deep ring and cord labelled. Follows `b-pgn-groinwhy`.
+- Hands reducing a trapped hernia: funnel at the external ring, direction of pressure. Follows `b-pgn-taxis`.
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |
 |---|---|---|---|---|
 | paedgen-button-battery-oesophagus-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13499919.1/cureus-0018-00000113261-i01.webp | Chest X-rays, front and side views, of a button battery in the lower oesophagus of a child (Figure 1) | X-ray: Cureus 2026;18(7):e113261, CC BY 4.0, via PMC | b3deb8e9cd1993ae277045889b2c3d1cdda416a4158ca0fc4c3be078597c208d |
+| paedgen-magnet-beads-axr | https://pmc-oa-opendata.s3.amazonaws.com/PMC12977819.1/cureus-0018-00000104994-i01.jpg | Abdominal radiograph showing a chain of swallowed magnet beads in a child (Figure 1) | X-ray: Cureus 2026;18(3):e104994, CC BY 4.0, via PMC | db8f3a89bac760e424c120fcd0fe1d328b3d0c098a279a2ec43fabafb4858745 |
+| paedgen-inhaled-object-air-trapping-cxr | https://pmc-oa-opendata.s3.amazonaws.com/PMC13598887.1/3086-3910-rrcp-52-02-e20250514-gf4.webp | Chest radiographs of air trapping from an inhaled popcorn kernel and an inhaled bean (Figure 4) | X-ray: Respir Res Clin Pract 2026;52(2):e20250514, CC BY 4.0, via PMC | 6d32611fc79d8457d892bb1cda7b82ada7479f9937abd0ff672bb144cabfe749 |
