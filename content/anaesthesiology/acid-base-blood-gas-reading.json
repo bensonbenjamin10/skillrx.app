@@ -1,0 +1,1228 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "acid-base-blood-gas-reading",
+    "title": "Reading a blood gas",
+    "chapter": 50,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 21
+      },
+      {
+        "segment": "practice",
+        "minutes": 17
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Arterial blood gas",
+      "ABG interpretation",
+      "Metabolic acidosis",
+      "Anion gap",
+      "Lactic acidosis",
+      "Respiratory acidosis",
+      "Metabolic alkalosis",
+      "Base excess",
+      "Winters formula",
+      "Bicarbonate therapy",
+      "Delta ratio",
+      "Strong ion difference"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Surviving Sepsis Campaign (2026)",
+      "BICAR-ICU trials (2018 and 2025)",
+      "Joint British Diabetes Societies: diabetic ketoacidosis (2023)",
+      "BTS/ICS: acute hypercapnic respiratory failure (2016)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T13:45:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-ab-mixq",
+    "q-ab-hclq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ab-basic",
+      "level": 1,
+      "text": "Normal and the first look",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-ab-norm",
+      "caption": "Normal arterial values",
+      "rowHeaders": true,
+      "columns": [
+        "What",
+        "Range"
+      ],
+      "rows": [
+        {
+          "id": "r-ph",
+          "cells": [
+            "pH",
+            "7.35 to 7.45"
+          ]
+        },
+        {
+          "id": "r-paco",
+          "cells": [
+            "PaCO₂",
+            "35 to 45 mmHg (4.7 to 6.0 kPa)"
+          ]
+        },
+        {
+          "id": "r-bicarbonate",
+          "cells": [
+            "Bicarbonate",
+            "22 to 26 mmol/L"
+          ]
+        },
+        {
+          "id": "r-base-excess",
+          "cells": [
+            "Base excess",
+            "−2 to +2 mmol/L"
+          ]
+        },
+        {
+          "id": "r-lactate",
+          "cells": [
+            "Lactate",
+            "Under 2 mmol/L"
+          ]
+        },
+        {
+          "id": "r-anion-gap-na",
+          "cells": [
+            [
+              {
+                "text": "Anion gap",
+                "bold": true
+              },
+              {
+                "text": " (Na − Cl − HCO₃)"
+              }
+            ],
+            "8 to 12 mmol/L"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ab-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-is-he-ill",
+          "text": [
+            {
+              "text": "Is he ill?",
+              "bold": true
+            },
+            {
+              "text": " Look at him before the paper"
+            }
+          ]
+        },
+        {
+          "id": "i-ph-acid-or",
+          "text": "pH: acid or alkaline?"
+        },
+        {
+          "id": "i-which-one-moved",
+          "text": "Which one moved it that way: carbon dioxide (respiratory) or bicarbonate (metabolic)?"
+        },
+        {
+          "id": "i-is-the-other",
+          "text": "Is the other one as far off as it should be? If not, there is a second disorder"
+        },
+        {
+          "id": "i-anion-gap-corrected",
+          "text": "Anion gap, corrected for albumin; if it is high, the delta ratio"
+        },
+        {
+          "id": "i-oxygen-pao-against",
+          "text": "Oxygen: PaO₂ against what he breathes"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ab-tech",
+      "content": [
+        {
+          "text": "A false gas.",
+          "bold": true
+        },
+        {
+          "text": " Air bubble: carbon dioxide falls, oxygen moves towards 150. Too much liquid heparin: carbon dioxide and bicarbonate fall. Left standing over 30 minutes: oxygen and pH fall, carbon dioxide and lactate rise. A venous sample gives a pH about 0.03 lower and a carbon dioxide some 5 mmHg higher: good enough to screen, not for oxygen, and poor in shock."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ab-be",
+      "content": [
+        {
+          "text": "Base excess",
+          "bold": true
+        },
+        {
+          "text": " is the acid or alkali needed to bring blood back to pH 7.40 at a carbon dioxide of 40. It shows the metabolic part alone. Below −6 after injury, expect to need blood."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-oxy",
+      "content": [
+        {
+          "text": "Step six, oxygen.",
+          "bold": true
+        },
+        {
+          "text": " Expected alveolar oxygen = FiO₂ × 713 − PaCO₂ ÷ 0.8. Example: 40% oxygen, PaCO₂ 40, PaO₂ 90 mmHg: 285 − 50 = 235, so the gap to the blood is "
+        },
+        {
+          "text": "145 mmHg",
+          "bold": true
+        },
+        {
+          "text": " and the lungs are ill. In room air the gap is under 10 to 15 in the young. If PaO₂ is low, carbon dioxide high and the "
+        },
+        {
+          "text": "gap normal",
+          "bold": true
+        },
+        {
+          "text": ", the lungs are fine and he is simply not breathing enough. Quicker: PaO₂ ÷ FiO₂ = 225; 300 or less with white lungs suggests ARDS."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ab-comp",
+      "level": 1,
+      "text": "Is the answer right?",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-ab-rule",
+      "caption": "What the body should do",
+      "rowHeaders": true,
+      "columns": [
+        "Disorder",
+        "Expected"
+      ],
+      "rows": [
+        {
+          "id": "r-metabolic-acidosis",
+          "cells": [
+            [
+              {
+                "text": "Metabolic acidosis",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "PaCO₂ = "
+              },
+              {
+                "text": "1.5 × HCO₃ + 8 ± 2",
+                "bold": true
+              },
+              {
+                "text": " (Winters)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-metabolic-alkalosis",
+          "cells": [
+            "Metabolic alkalosis",
+            "PaCO₂ up by 0.7 for each 1 mmol/L of bicarbonate over 24"
+          ]
+        },
+        {
+          "id": "r-respiratory-acidosis-new",
+          "cells": [
+            "Respiratory acidosis, new",
+            [
+              {
+                "text": "HCO₃ up "
+              },
+              {
+                "text": "1",
+                "bold": true
+              },
+              {
+                "text": " for each 10 mmHg"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-respiratory-acidosis-over",
+          "cells": [
+            "Respiratory acidosis, over 3 to 5 days",
+            [
+              {
+                "text": "HCO₃ up "
+              },
+              {
+                "text": "3.5 to 4",
+                "bold": true
+              },
+              {
+                "text": " for each 10 mmHg"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-respiratory-alkalosis-new",
+          "cells": [
+            "Respiratory alkalosis, new",
+            "HCO₃ down 2 for each 10 mmHg"
+          ]
+        },
+        {
+          "id": "r-respiratory-alkalosis-old",
+          "cells": [
+            "Respiratory alkalosis, old",
+            "HCO₃ down 4 to 5 for each 10 mmHg"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ab-never",
+      "content": [
+        {
+          "text": "The body never corrects beyond the mark. "
+        },
+        {
+          "text": "A normal pH with odd numbers means two disorders.",
+          "bold": true
+        },
+        {
+          "text": " If carbon dioxide is higher than Winters allows, he is "
+        },
+        {
+          "text": "tiring",
+          "bold": true
+        },
+        {
+          "text": "; if lower, a respiratory alkalosis is there too (sepsis, aspirin)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ab-mixq",
+      "questionId": "q-ab-mixq"
+    },
+    {
+      "type": "trap",
+      "id": "b-ab-tube",
+      "title": "The breath you took away",
+      "content": [
+        {
+          "text": "A girl in ketoacidosis breathes 38 times a minute, pH 7.02, PaCO₂ 14. She is drowsy, so someone intubates her and sets the usual 14 breaths of 450 mL. Carbon dioxide climbs to 40, pH drops under 6.8, the heart stops. "
+        },
+        {
+          "text": "Her own deep breathing was the treatment.",
+          "bold": true
+        },
+        {
+          "text": " Avoid the tube if you can. If you cannot, match her minute volume from the first breath."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-work",
+      "content": [
+        {
+          "text": "One gas, all six steps.",
+          "bold": true
+        },
+        {
+          "text": " A diabetic man who has vomited for two days: pH 7.30, PaCO₂ 30, bicarbonate 14.5, sodium 136, chloride 88, albumin 4. (1) He is ill and dry. (2) Acid. (3) Bicarbonate is low: metabolic. (4) Winters: 1.5 × 14.5 + 8 = 30: his breathing fits. (5) Gap 136 − 88 − 14.5 = "
+        },
+        {
+          "text": "33.5",
+          "bold": true
+        },
+        {
+          "text": ", high; delta ratio 21.5 ÷ 9.5 = "
+        },
+        {
+          "text": "2.3",
+          "bold": true
+        },
+        {
+          "text": ": an alkalosis from vomiting hides beneath. (6) Check oxygen. So: ketoacidosis with metabolic alkalosis. The pH alone looked mild."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ab-met",
+      "level": 1,
+      "text": "Metabolic acidosis",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-ab-gap",
+      "caption": "Two groups",
+      "rowHeaders": true,
+      "columns": [
+        "High gap: an acid was added",
+        "Normal gap: bicarbonate lost, chloride up"
+      ],
+      "rows": [
+        {
+          "id": "r-lactate-shock-metformin",
+          "cells": [
+            [
+              {
+                "text": "Lactate",
+                "bold": true
+              },
+              {
+                "text": " (shock, metformin, seizure)"
+              }
+            ],
+            [
+              {
+                "text": "Too much 0.9% saline",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ketones-diabetes-sglt2",
+          "cells": [
+            "Ketones (diabetes, SGLT2 inhibitor, hunger, alcohol)",
+            "Diarrhoea, small bowel or pancreatic fistula"
+          ]
+        },
+        {
+          "id": "r-kidney-failure",
+          "cells": [
+            "Kidney failure",
+            "Renal tubular acidosis"
+          ]
+        },
+        {
+          "id": "r-methanol-ethylene-glycol",
+          "cells": [
+            "Methanol, ethylene glycol, aspirin",
+            "Acetazolamide; ureter joined to bowel"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-alb",
+      "content": [
+        {
+          "text": "Albumin hides the gap.",
+          "bold": true
+        },
+        {
+          "text": " For each 1 g/dL under 4 add 2.5. A sick man with an albumin of 2 and a gap of 12 has a true gap of 17. No reason for a high gap? Think of poison and ask for the "
+        },
+        {
+          "text": "osmolar gap",
+          "bold": true
+        },
+        {
+          "text": ": measured minus calculated osmolality (2 × Na + glucose ÷ 18 + BUN ÷ 2.8). Over 10 points to methanol or glycol, but late in the poisoning it can be normal again."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-delta",
+      "content": [
+        {
+          "text": "Delta ratio",
+          "bold": true
+        },
+        {
+          "text": " = (gap − 12) ÷ (24 − HCO₃). Under 0.4: normal-gap acidosis. 0.4 to 0.8: both kinds. 1 to 2: high gap alone. Over 2: a metabolic alkalosis, or an old respiratory acidosis, hides beneath."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-sid",
+      "content": [
+        {
+          "text": "Stewart's view.",
+          "bold": true
+        },
+        {
+          "text": " Three things set the pH: carbon dioxide, weak acids (mostly albumin) and the "
+        },
+        {
+          "text": "strong ion difference",
+          "bold": true
+        },
+        {
+          "text": ", roughly Na + K − Cl − lactate, about 40. Saline has a difference of 0, so it pulls the blood's down: acid. Low albumin pushes towards alkali. It explains the same patients in other words."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ab-albq",
+      "questionId": "q-ab-albq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ab-hclq",
+      "questionId": "q-ab-hclq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-ab-rta",
+      "content": [
+        {
+          "text": "Normal gap: gut or kidney?",
+          "bold": true
+        },
+        {
+          "text": " Urine anion gap = Na + K − Cl in urine. "
+        },
+        {
+          "text": "Negative",
+          "bold": true
+        },
+        {
+          "text": ": the kidney is throwing out acid, so the gut is to blame. "
+        },
+        {
+          "text": "Positive",
+          "bold": true
+        },
+        {
+          "text": ": renal tubular acidosis. Type 1: urine pH over 5.5, low potassium, stones. Type 2: other tubule losses. Type 4: "
+        },
+        {
+          "text": "high",
+          "bold": true
+        },
+        {
+          "text": " potassium, in diabetes or on ACE inhibitors."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-lac",
+      "content": [
+        {
+          "text": "Lactate",
+          "bold": true
+        },
+        {
+          "text": " rises when oxygen does not reach the cells (type A: shock, dead bowel, seizure) or without that (type B: adrenaline, salbutamol, liver failure, metformin, linezolid, propofol infusion syndrome, low thiamine). "
+        },
+        {
+          "text": "The trend matters",
+          "bold": true
+        },
+        {
+          "text": " more than one value. If it does not fall after fluid and pressure, look for the source again."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-bic",
+      "content": [
+        {
+          "text": "Bicarbonate does not cure; it buys time.",
+          "bold": true
+        },
+        {
+          "text": " Consider it at "
+        },
+        {
+          "text": "pH 7.20 or less with kidney injury of stage 2 or 3",
+          "bold": true
+        },
+        {
+          "text": ". BICARICU-2 (2025) gave 4.2%, 125 to 250 mL over 30 minutes, up to 1 L a day, to reach pH 7.30: no fewer deaths (62% in both groups), but dialysis in 35% against 50%. Other uses: high potassium with acidosis, tricyclic poisoning, bicarbonate lost from gut or kidney. "
+        },
+        {
+          "text": "Not",
+          "bold": true
+        },
+        {
+          "text": " for lactate from shock alone. In ketoacidosis UK advice is not to use it; the 2024 consensus allows it under pH 7.0. He must be able to blow off the carbon dioxide; watch calcium, potassium and sodium."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ab-does",
+      "caption": "What the pH does",
+      "rowHeaders": true,
+      "columns": [
+        "Below 7.2",
+        "Above 7.55"
+      ],
+      "rows": [
+        {
+          "id": "r-heart-squeezes-less",
+          "cells": [
+            "Heart squeezes less, adrenaline works less",
+            "Ionised calcium and potassium fall"
+          ]
+        },
+        {
+          "id": "r-potassium-leaves-the",
+          "cells": [
+            "Potassium leaves the cells",
+            "Rhythm trouble, fits"
+          ]
+        },
+        {
+          "id": "r-lung-vessels-tighten",
+          "cells": [
+            "Lung vessels tighten",
+            "Brain vessels tighten; breathing slows"
+          ]
+        },
+        {
+          "id": "r-haemoglobin-lets-oxygen",
+          "cells": [
+            "Haemoglobin lets oxygen go more easily",
+            "Haemoglobin holds oxygen"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ab-bicq",
+      "questionId": "q-ab-bicq"
+    },
+    {
+      "type": "heading",
+      "id": "h-ab-rest",
+      "level": 1,
+      "text": "Alkalosis and the lungs",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ab-alk",
+      "content": [
+        {
+          "text": "Metabolic alkalosis.",
+          "bold": true
+        },
+        {
+          "text": " Urine chloride "
+        },
+        {
+          "text": "under 20",
+          "bold": true
+        },
+        {
+          "text": ": vomiting, stomach tube, a diuretic some days ago. Saline and potassium chloride mend it. "
+        },
+        {
+          "text": "Over 20",
+          "bold": true
+        },
+        {
+          "text": ": diuretic now, too much aldosterone, very low potassium. After a big transfusion citrate turns into bicarbonate. It slows breathing and weaning. If he is full of water, acetazolamide helps."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ab-resp",
+      "content": [
+        {
+          "text": "Respiratory acidosis",
+          "bold": true
+        },
+        {
+          "text": " is too little ventilation: opioid, relaxant left over, tired muscles, blocked tube, stiff lungs. "
+        },
+        {
+          "text": "Respiratory alkalosis",
+          "bold": true
+        },
+        {
+          "text": ": pain, fear, low oxygen, early sepsis, lung clot, pregnancy (PaCO₂ about 30 is normal there), liver failure, or a ventilator set too high."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ab-alkq",
+      "questionId": "q-ab-alkq"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ab-alg",
+      "title": "pH under 7.35",
+      "nodes": [
+        {
+          "id": "n-a",
+          "text": "PaCO₂ over 45?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Respiratory: open the airway, ventilate, reverse. Is bicarbonate low as well? Then both"
+            },
+            {
+              "label": "No",
+              "to": "n-b"
+            }
+          ]
+        },
+        {
+          "id": "n-b",
+          "text": "Gap corrected for albumin over 12?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Lactate, ketones, creatinine, poisons; delta ratio"
+            },
+            {
+              "label": "No",
+              "outcome": "Saline, gut, kidney tubule"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ab-copdq",
+      "questionId": "q-ab-copdq"
+    },
+    {
+      "type": "india",
+      "id": "b-ab-india",
+      "content": [
+        {
+          "text": "No gas machine at night? "
+        },
+        {
+          "text": "Serum sodium, chloride, bicarbonate and albumin",
+          "bold": true
+        },
+        {
+          "text": " give the gap; a ketone strip and a hand-held lactate meter fill in most of the rest. Remember "
+        },
+        {
+          "text": "methanol",
+          "bold": true
+        },
+        {
+          "text": " when several people from one place come breathless and blind after illicit liquor: a high gap that lactate and ketones do not explain. Give ethanol or fomepizole and folinic acid, and arrange dialysis; do not wait for a level. Aluminium phosphide tablets are the other Indian cause of a severe acidosis with shock."
+        }
+      ],
+      "sources": [
+        "World Health Organization: methanol poisoning outbreaks (2014)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-ab-sum",
+      "points": [
+        {
+          "id": "p-look-at-him",
+          "text": "Look at him, then pH, then which part goes with it."
+        },
+        {
+          "id": "p-winters-1-5",
+          "text": "Winters: 1.5 × HCO₃ + 8. Higher than that: he is tiring."
+        },
+        {
+          "id": "p-gap-na-cl",
+          "text": "Gap = Na − Cl − HCO₃; add 2.5 for each g/dL of albumin missing."
+        },
+        {
+          "id": "p-saline-gives-a",
+          "text": "Saline gives a normal-gap acidosis; vomiting gives a low-chloride alkalosis."
+        },
+        {
+          "id": "p-bicarbonate-ph-7",
+          "text": "Bicarbonate: pH 7.20 or less with kidney injury saves dialysis, not lives. Not for shock alone."
+        },
+        {
+          "id": "p-old-lung-disease",
+          "text": "Old lung disease: ventilate to the pH."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ab-mixq",
+      "stem": "A woman with sepsis: pH 7.14, PaCO₂ 38 mmHg, bicarbonate 12.5, lactate 7. The intern says: \"Carbon dioxide is normal, so the lungs are fine.\" What do you answer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Correct: only the metabolic part is wrong"
+        },
+        {
+          "key": "B",
+          "text": "By Winters it should be about 27: she is failing to breathe enough, so get ready to support her"
+        },
+        {
+          "key": "C",
+          "text": "She has a respiratory alkalosis as well"
+        },
+        {
+          "key": "D",
+          "text": "Give bicarbonate until pH is 7.4"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "38 lies in the range.",
+          "C": "Sepsis often starts so.",
+          "D": "It mends the number."
+        },
+        "whyRight": [
+          {
+            "text": "If you intubate her, set a "
+          },
+          {
+            "text": "high",
+            "bold": true
+          },
+          {
+            "text": " minute volume and check a gas after 10 to 15 minutes."
+          }
+        ],
+        "memoryCues": [
+          "Normal carbon dioxide in acidosis is a warning."
+        ],
+        "allOptions": {
+          "A": "It is normal for a well person, not for her.",
+          "B": "Correct: 1.5 × 12.5 + 8 = 26.8.",
+          "C": "Then carbon dioxide would be under 25.",
+          "D": "It makes carbon dioxide that she cannot blow off."
+        },
+        "references": [
+          {
+            "source": "Surviving Sepsis Campaign (2026)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "mixed-disorder"
+      ],
+      "teaches": [
+        "b-ab-rule"
+      ]
+    },
+    {
+      "id": "q-ab-albq",
+      "stem": "Day 6 in intensive care: pH 7.34, PaCO₂ 36, sodium 138, chloride 107, bicarbonate 19, albumin 2.0 g/dL. The report says \"anion gap normal\". What do you say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Normal gap: too much saline"
+        },
+        {
+          "key": "B",
+          "text": "Respiratory acidosis"
+        },
+        {
+          "key": "C",
+          "text": "Nothing: pH is nearly normal"
+        },
+        {
+          "key": "D",
+          "text": "The true gap is 17: look for lactate, ketones, kidney failure, a new source of sepsis"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "12 is in the range.",
+          "B": "pH is low.",
+          "C": "7.34 looks mild."
+        },
+        "whyRight": "Delta ratio (17 − 12) ÷ (24 − 19) = 1: a pure high-gap acidosis.",
+        "memoryCues": [
+          "No albumin, no honest gap."
+        ],
+        "allOptions": {
+          "A": "Not once albumin is counted.",
+          "B": "Carbon dioxide is where Winters puts it: 36.5.",
+          "C": "A hidden acid may be the first sign of a leak.",
+          "D": "Correct: 138 − 107 − 19 = 12, plus 2.5 × 2."
+        },
+        "references": [
+          {
+            "source": "Anion gap correction: standard teaching"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "anion-gap"
+      ],
+      "teaches": [
+        "b-ab-alb",
+        "b-ab-delta"
+      ]
+    },
+    {
+      "id": "q-ab-hclq",
+      "stem": "After six litres of 0.9% saline for a bowel operation: pH 7.32, PaCO₂ 34, bicarbonate 17, sodium 142, chloride 115, lactate 1.3, albumin 3.8. What is it and what do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lactic acidosis: more fluid"
+        },
+        {
+          "key": "B",
+          "text": "Kidney failure: dialysis"
+        },
+        {
+          "key": "C",
+          "text": "Chloride acidosis from saline: change to a balanced solution and wait"
+        },
+        {
+          "key": "D",
+          "text": "Bicarbonate 100 mL"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He had big surgery.",
+          "B": "Bicarbonate is low.",
+          "D": "pH is low."
+        },
+        "whyRight": "It is seldom dangerous, but it is often mistaken for shock and treated with more saline.",
+        "memoryCues": [
+          "Normal gap, high chloride: look at the drip."
+        ],
+        "allOptions": {
+          "A": "Lactate is normal.",
+          "B": "The gap is 10.",
+          "C": "Correct: 142 − 115 − 17 = 10, normal gap.",
+          "D": "The kidney clears it in a day or two."
+        },
+        "references": [
+          {
+            "source": "SMART trial (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "saline"
+      ],
+      "teaches": [
+        "b-ab-gap",
+        "b-ab-sid"
+      ]
+    },
+    {
+      "id": "q-ab-bicq",
+      "stem": "A ventilated man in septic shock, source drained: pH 7.16, PaCO₂ 23, bicarbonate 8, potassium 5.3. Creatinine has risen from 1.0 to 3.4 and he has made no urine for 12 hours. What is true about sodium bicarbonate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is reasonable: it may spare him dialysis, but he is no more likely to live"
+        },
+        {
+          "key": "B",
+          "text": "It will halve his risk of dying"
+        },
+        {
+          "key": "C",
+          "text": "It lets you cut noradrenaline"
+        },
+        {
+          "key": "D",
+          "text": "It is forbidden in lactic acidosis"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The first trial hinted at this.",
+          "C": "Acid blunts it.",
+          "D": "Carbon dioxide rises."
+        },
+        "whyRight": "Give it slowly, raise the minute volume, check calcium, and go on treating the cause. Dialysis stays ready.",
+        "memoryCues": [
+          "Fewer machines, not fewer deaths."
+        ],
+        "allOptions": {
+          "A": "Correct: pH under 7.20 with stage 3 kidney injury is the group in the trials.",
+          "B": "The second, in just such patients, found 62% dead in both groups.",
+          "C": "It is not shown; the sepsis guideline advises against it for this purpose.",
+          "D": "He is ventilated and can clear it."
+        },
+        "references": [
+          {
+            "source": "BICARICU-2 trial (2025)"
+          },
+          {
+            "source": "Surviving Sepsis Campaign (2026)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "bicarbonate"
+      ],
+      "teaches": [
+        "b-ab-bic",
+        "b-ab-lac"
+      ]
+    },
+    {
+      "id": "q-ab-alkq",
+      "stem": "A man with a stomach tube on suction for six days fails to wean: pH 7.54, PaCO₂ 46, bicarbonate 38, potassium 2.8, urine chloride 8. What does he need?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A faster ventilator rate"
+        },
+        {
+          "key": "B",
+          "text": "Furosemide"
+        },
+        {
+          "key": "C",
+          "text": "0.9% saline with potassium chloride"
+        },
+        {
+          "key": "D",
+          "text": "Ringer's lactate alone"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Carbon dioxide is a little high.",
+          "B": "It helps weaning in a wet patient.",
+          "D": "It is balanced and usually best."
+        },
+        "whyRight": "Here saline is the right bag: its fault elsewhere is its virtue in vomiting.",
+        "memoryCues": [
+          "Acid sucked out: give chloride back."
+        ],
+        "allOptions": {
+          "A": "It is his correct answer to alkalosis; blowing it off makes the pH worse.",
+          "B": "It loses more chloride and potassium.",
+          "C": "Correct: urine chloride under 20: he is short of chloride, volume and potassium.",
+          "D": "It brings less chloride, and its lactate turns into bicarbonate."
+        },
+        "references": [
+          {
+            "source": "NICE CG174: intravenous fluid therapy in adults"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "metabolic-alkalosis"
+      ],
+      "teaches": [
+        "b-ab-alk"
+      ]
+    },
+    {
+      "id": "q-ab-copdq",
+      "stem": "A man with COPD: pH 7.26, PaCO₂ 80, bicarbonate 35. You must ventilate him after surgery. Which target for the first hours?",
+      "options": [
+        {
+          "key": "A",
+          "text": "PaCO₂ 40"
+        },
+        {
+          "key": "B",
+          "text": "PaCO₂ 80 as it is"
+        },
+        {
+          "key": "C",
+          "text": "Give bicarbonate"
+        },
+        {
+          "key": "D",
+          "text": "pH about 7.35 with a PaCO₂ of about 65"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is normal.",
+          "B": "He is used to it.",
+          "C": "pH is low."
+        },
+        "whyRight": "Low rate, long breaths out, and watch for trapped air.",
+        "memoryCues": [
+          "Ventilate to the pH, not to 40."
+        ],
+        "allOptions": {
+          "A": "He is left with bicarbonate 35: pH 7.56, fits, low potassium.",
+          "B": "pH 7.26 shows that this is worse than usual.",
+          "C": "It adds carbon dioxide to a man who cannot blow it off.",
+          "D": "Correct: with a bicarbonate of 35 that is likely his usual state."
+        },
+        "references": [
+          {
+            "source": "BTS/ICS: acute hypercapnic respiratory failure (2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "respiratory-acidosis"
+      ],
+      "teaches": [
+        "b-ab-resp",
+        "b-ab-rule"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-formula-and-normal",
+      "front": "Formula and normal of the anion gap?",
+      "back": "Na − Cl − HCO₃; 8 to 12.",
+      "sourceBlockId": "b-ab-norm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gas-changes-from",
+      "front": "Gas changes from an air bubble?",
+      "back": "Carbon dioxide falls, oxygen moves towards 150.",
+      "sourceBlockId": "b-ab-tech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-winters-formula",
+      "front": "Winters formula?",
+      "back": "PaCO₂ = 1.5 × HCO₃ + 8 ± 2.",
+      "sourceBlockId": "b-ab-rule",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bicarbonate-in-an",
+      "front": "Bicarbonate in an old respiratory acidosis?",
+      "back": "Up 3.5 to 4 for each 10 mmHg.",
+      "sourceBlockId": "b-ab-rule",
+      "kind": "manual"
+    },
+    {
+      "id": "c-normal-ph-with",
+      "front": "Normal pH with abnormal numbers?",
+      "back": "Two disorders at once.",
+      "sourceBlockId": "b-ab-never",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-do-you",
+      "front": "How do you correct the gap for albumin?",
+      "back": "Add 2.5 for each 1 g/dL under 4.",
+      "sourceBlockId": "b-ab-alb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-gap-does",
+      "front": "Which gap does saline give?",
+      "back": "Normal gap with high chloride.",
+      "sourceBlockId": "b-ab-gap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-three-causes-of",
+      "front": "Three causes of lactate without shock?",
+      "back": "Adrenaline, metformin, liver failure.",
+      "sourceBlockId": "b-ab-lac",
+      "kind": "manual"
+    },
+    {
+      "id": "c-when-may-bicarbonate",
+      "front": "When may bicarbonate help in the ill?",
+      "back": "pH 7.20 or less with stage 2 or 3 kidney injury.",
+      "sourceBlockId": "b-ab-bic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-did-bicaricu",
+      "front": "What did BICARICU-2 find?",
+      "back": "The same deaths, fewer dialyses.",
+      "sourceBlockId": "b-ab-bic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-urine-chloride-under",
+      "front": "Urine chloride under 20 in alkalosis?",
+      "back": "Saline and potassium chloride will mend it.",
+      "sourceBlockId": "b-ab-alk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-target-when-ventilating",
+      "front": "Target when ventilating an old carbon dioxide retainer?",
+      "back": "His own pH and usual PaCO₂, not 40.",
+      "sourceBlockId": "b-ab-resp",
+      "kind": "manual"
+    }
+  ]
+}
