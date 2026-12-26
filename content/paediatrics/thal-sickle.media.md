@@ -34,4 +34,4 @@ Reviewer (26 Dec 2026):
 - UNCHECKED: paracetamol 1 g and ibuprofen 400 mg limits (usual labels); morphine 10 mg first dose in a large adolescent as a sickle-specific figure; splenectomy at 200 to 220 mL/kg a year and HbA2 4% (from the medicine and obstetrics notes); chorionic villi at 11 to 13 weeks; Doppler ages and 200 cm/s (agrees with the medicine note).
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
-- Paracetamol 1 g and ibuprofen 400 mg a dose: Kinderformularium (Dutch paediatric formulary). Morphine 0.1 to 0.2 mg/kg, at most 5 to 10 mg: Perth Children's Hospital monograph.
+- Paracetamol 1 g and ibuprofen 400 mg a dose: Kinderformularium (Dutch paediatric formulary). Corrected: morphine IV. Old: first dose up to 10 mg in a large adolescent, repeated every 15 to 30 minutes with no repeat dose given. New: 0.1 mg/kg, at most 5 mg, then 0.025 to 0.05 mg/kg (1 to 2 mg from 40 kg) every 15 minutes, at most 5 doses in 60 minutes. Perth Children's Hospital monograph: IV loading dose 50 to 100 microgram/kg, 2.5 to 5 mg, and IV bolus doses.

@@ -45,4 +45,4 @@ UNCHECKED (standard teaching, source not opened):
 - F-100 not given undiluted under 6 months; furosemide 1 mg/kg for feed-related heart failure.
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
-- Corrected: F-100 under 6 months. Old: not undiluted. New: never at full strength if unwell, swollen or with diarrhoea. WHO 2023, recommendation part c: full strength is now accepted only in a stable baby without these. Halving the feed and furosemide 1 mg/kg are still UNCHECKED.
+- Corrected: F-100 under 6 months. Old: not undiluted. New: breast milk first, then formula or F-75; diluted F-100 only without oedema (WHO 2023, part b); no full strength if unstable, dehydrated, swollen or with diarrhoea (part c). Halving the feed and furosemide 1 mg/kg are still UNCHECKED.
