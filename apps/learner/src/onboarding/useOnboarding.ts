@@ -58,7 +58,7 @@ export function useOnboarding() {
         // after another doctor signed in elsewhere in the app): show nothing of them, and sign in again.
         if (me.id !== doctorId) {
           cache = null;
-          if (live) void signOut().catch(() => undefined);
+          if (live) void signOut({ notHers: true }).catch(() => undefined);
           return;
         }
         // A screen that has gone away must not overwrite answers saved since it asked.
