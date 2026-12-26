@@ -23,6 +23,9 @@
 - The home page's typed "Ask Rx" demo is gone; one stored answer stands in its place (ADR-0047 §6).
 - An update's pictures from the media library are for signed-in doctors: the site shows the caption and credit only.
 
+- **The opening was made lighter on 26 Dec 2026** (Benson asked if it was too texty): shorter lead and foot, and shorter
+  passages in three of the four notes. To bring the old one back, revert the pull request "Website opening: fewer words".
+
 ## Next, all Benson's
 
 1. A new store build: writing with the pen reaches a tablet only with an app built after 26 Dec 2026.
