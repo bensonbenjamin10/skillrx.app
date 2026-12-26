@@ -1,0 +1,1500 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "cah-dsd-adrenal",
+    "title": "Adrenal disease and the baby whose sex is not clear: CAH, crisis and DSD",
+    "chapter": 616,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 29
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "CAH",
+      "21-hydroxylase deficiency",
+      "Salt-wasting crisis",
+      "Ambiguous genitalia",
+      "DSD",
+      "Intersex infant",
+      "Adrenal crisis in children",
+      "Addison disease in children",
+      "Steroid sick day rules",
+      "Androgen insensitivity",
+      "Phaeochromocytoma in children"
+    ],
+    "alsoCovers": [
+      614,
+      615,
+      617,
+      618,
+      619,
+      620,
+      621,
+      628
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Endocrine Society: congenital adrenal hyperplasia due to 21-hydroxylase deficiency (2018)",
+      "Endocrine Society: primary adrenal insufficiency (2016)",
+      "ESE and Endocrine Society: glucocorticoid-induced adrenal insufficiency (2024)",
+      "ICMR Task Force: newborn screening for congenital hypothyroidism and CAH (2018)",
+      "Clinical practice guidelines for differences of sex development in Japan (2026)",
+      "Pre-Conception and Pre-Natal Diagnostic Techniques Act 1994, amended 2003"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-cad-crisisq",
+    "q-cad-aisq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cad-baby",
+      "level": 1,
+      "text": "The newborn whose sex is not clear",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-cad-think",
+      "content": [
+        {
+          "text": "Two things can go wrong in this room. The baby may have "
+        },
+        {
+          "text": "no cortisol and no salt hormone",
+          "bold": true
+        },
+        {
+          "text": ", and be in shock within 2 weeks. And someone may guess the sex aloud. Say: \"The genitals have not finished forming. Tests will tell us within days.\" Do not name a sex, and do not write one in the record, until a team has the results."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cad-who",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "A penis-like organ with a urine opening low down, or fused folds that look like an empty scrotum."
+        },
+        {
+          "id": "i-b",
+          "text": "A clitoris over 1 cm long, or fused labia."
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "A \"boy\" with no testis to feel on either side",
+              "bold": true
+            },
+            {
+              "text": ", even if the penis looks normal."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "Hypospadias with one or both testes not felt."
+        },
+        {
+          "id": "i-e",
+          "text": "A \"girl\" with a lump in the groin or labium: it may be a testis."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cad-algo",
+      "title": "First steps in a baby with atypical genitals",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Glucose, sodium, potassium today and daily. 17-OHP from day 3. Karyotype. Ultrasound for a uterus. Can you feel a gonad?",
+          "branches": [
+            {
+              "label": "No gonad felt",
+              "to": "n-n2"
+            },
+            {
+              "label": "Yes, one or both",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Treat as CAH until shown otherwise. Is 17-OHP very high?",
+          "branches": [
+            {
+              "label": "Yes, 46,XX with a uterus",
+              "outcome": "21-hydroxylase deficiency. Start hydrocortisone, fludrocortisone and salt"
+            },
+            {
+              "label": "Yes, 46,XY",
+              "outcome": "CAH in a boy whose testes are not down. Same treatment"
+            },
+            {
+              "label": "No",
+              "outcome": "Laparoscopy or MRI for gonads. Think of ovotesticular DSD, gonadal dysgenesis, or a virilising source in the mother"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "A gonad you can feel is almost always a testis. What is the karyotype?",
+          "branches": [
+            {
+              "label": "46,XY",
+              "outcome": "Testosterone, DHT, AMH, LH and FSH in the first 3 months. Partial androgen insensitivity, 5-alpha-reductase lack, or poor testosterone synthesis"
+            },
+            {
+              "label": "45,X with 46,XY",
+              "outcome": "Mixed gonadal dysgenesis. Look at the heart, kidneys and height too"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cad-uterus",
+      "content": [
+        {
+          "text": "Is there a uterus?",
+          "bold": true
+        },
+        {
+          "text": " The testis makes AMH, which removes it. So a uterus means that no working testis was present in the womb. Testosterone keeps the inner male ducts, and DHT shapes the penis and scrotum. These three hormones explain nearly every DSD."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cad-homeq",
+      "questionId": "q-cad-homeq"
+    },
+    {
+      "type": "table",
+      "id": "b-cad-xy",
+      "caption": "Named conditions to know",
+      "rowHeaders": true,
+      "columns": [
+        "Condition",
+        "Genes and gonads",
+        "Uterus",
+        "How it shows"
+      ],
+      "rows": [
+        {
+          "id": "r-cais",
+          "cells": [
+            [
+              {
+                "text": "Complete androgen insensitivity",
+                "bold": true
+              }
+            ],
+            "46,XY, testes, receptor fails. X-linked",
+            "No",
+            "A girl with a groin hernia, or breasts but no periods and scant hair"
+          ]
+        },
+        {
+          "id": "r-five",
+          "cells": [
+            "5-alpha-reductase deficiency",
+            "46,XY, testes, no DHT",
+            "No",
+            "Female-looking or unclear at birth, virilises at puberty"
+          ]
+        },
+        {
+          "id": "r-swy",
+          "cells": [
+            "Complete gonadal dysgenesis (Swyer)",
+            "46,XY, streaks",
+            [
+              {
+                "text": "Yes",
+                "bold": true
+              }
+            ],
+            "A girl with no puberty"
+          ]
+        },
+        {
+          "id": "r-ovo",
+          "cells": [
+            "Ovotesticular DSD",
+            "Mostly 46,XX, both tissues",
+            "Often",
+            "Unclear at birth, uneven sides"
+          ]
+        },
+        {
+          "id": "r-mgd",
+          "cells": [
+            "Mixed gonadal dysgenesis",
+            "45,X with 46,XY",
+            "Often half",
+            "One testis, one streak, short"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cad-care",
+      "content": [
+        {
+          "text": "Who decides, and when.",
+          "bold": true
+        },
+        {
+          "text": " The team is an endocrinologist, a surgeon, a geneticist and a psychologist, with the parents. Dysgenetic gonads with Y material inside the belly often turn malignant (about 15 to 35%), so they come out early. In complete androgen insensitivity the risk before puberty is about 1 to 2%, so the testes can stay until puberty is over. Surgery only for looks can wait until the child can take part."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cad-crisis",
+      "level": 1,
+      "text": "CAH and the adrenal crisis",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-cad-phys",
+      "content": [
+        {
+          "text": "The adrenal cortex has three layers. The outer makes "
+        },
+        {
+          "text": "aldosterone",
+          "bold": true
+        },
+        {
+          "text": " (salt), the middle "
+        },
+        {
+          "text": "cortisol",
+          "bold": true
+        },
+        {
+          "text": " (sugar and pressure), the inner "
+        },
+        {
+          "text": "androgens",
+          "bold": true
+        },
+        {
+          "text": ". The medulla makes adrenaline. In CAH an enzyme on the road to cortisol is missing. ACTH rises, the gland grows, and what cannot become cortisol spills into androgen. "
+        },
+        {
+          "text": "21-hydroxylase",
+          "bold": true
+        },
+        {
+          "text": " is the missing enzyme in over 9 in 10. It is recessive: the next baby has a 1 in 4 risk."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cad-forms",
+      "caption": "Three grades of 21-hydroxylase deficiency",
+      "rowHeaders": true,
+      "columns": [
+        "Form",
+        "Girl",
+        "Boy"
+      ],
+      "rows": [
+        {
+          "id": "r-sw",
+          "cells": [
+            [
+              {
+                "text": "Salt-wasting",
+                "bold": true
+              },
+              {
+                "text": ", about 3 in 4 of classic cases"
+              }
+            ],
+            "Virilised at birth",
+            [
+              {
+                "text": "Looks normal, perhaps dark scrotum. "
+              },
+              {
+                "text": "Shock at 1 to 3 weeks",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sv",
+          "cells": [
+            "Simple virilising",
+            "Virilised at birth",
+            "Pubic hair, big penis, small testes and fast growth at 2 to 4 years"
+          ]
+        },
+        {
+          "id": "r-nc",
+          "cells": [
+            "Non-classic",
+            "Early pubic hair, acne, later irregular periods",
+            "Early pubic hair, or nothing"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cad-prader",
+      "content": [
+        {
+          "text": "How virilised is she? Prader stages.",
+          "bold": true
+        },
+        {
+          "text": " 1: big clitoris only. 2 and 3: the labia fuse from the back, and vagina and urethra come to share one opening. 4: a small penis with the opening at its base. "
+        },
+        {
+          "text": "5: looks like a boy, with an empty scrotum.",
+          "bold": true
+        },
+        {
+          "text": " The stage does not tell you about salt loss, so test electrolytes at every stage. Non-classic disease needs hydrocortisone only for fast bone age, early puberty or troublesome hair and acne."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cad-enz",
+      "caption": "The rarer blocks: read the blood pressure",
+      "rowHeaders": true,
+      "columns": [
+        "Enzyme",
+        "Pressure and potassium",
+        "Genitals"
+      ],
+      "rows": [
+        {
+          "id": "r-e11",
+          "cells": [
+            "11-beta-hydroxylase",
+            [
+              {
+                "text": "High pressure",
+                "bold": true
+              },
+              {
+                "text": ", low potassium"
+              }
+            ],
+            "Girls virilised"
+          ]
+        },
+        {
+          "id": "r-e17",
+          "cells": [
+            "17-alpha-hydroxylase",
+            [
+              {
+                "text": "High pressure",
+                "bold": true
+              },
+              {
+                "text": ", low potassium"
+              }
+            ],
+            "Boys under-virilised. No puberty in either sex"
+          ]
+        },
+        {
+          "id": "r-e3",
+          "cells": [
+            "3-beta-HSD",
+            "Salt loss",
+            "Boys under-virilised, girls slightly virilised"
+          ]
+        },
+        {
+          "id": "r-star",
+          "cells": [
+            "StAR (lipoid)",
+            "Severe salt loss",
+            "All look female"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cad-pyl",
+      "title": "Where people go wrong: the vomiting baby boy",
+      "content": [
+        {
+          "text": "A 2-week-old boy vomits and loses weight. It looks like pyloric stenosis or sepsis. Look at the electrolytes. "
+        },
+        {
+          "text": "Pyloric stenosis: low potassium, low chloride, alkalosis. CAH: low sodium, high potassium, acidosis, low sugar.",
+          "bold": true
+        },
+        {
+          "text": " Boys die because their genitals look normal. Take blood for 17-OHP, then treat at once."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cad-crisisrx",
+      "caption": "Adrenal crisis: treat on suspicion",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Give",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-blood",
+          "cells": [
+            "1. Blood",
+            "Glucose, electrolytes, gas, cortisol, ACTH, 17-OHP, renin",
+            "Do not wait for results"
+          ]
+        },
+        {
+          "id": "r-hc",
+          "cells": [
+            [
+              {
+                "text": "2. "
+              },
+              {
+                "text": "Hydrocortisone",
+                "bold": true
+              },
+              {
+                "text": " IV, IM if no vein"
+              }
+            ],
+            [
+              {
+                "text": "Infant and preschool 25 mg. School age 50 mg. Adolescent 100 mg",
+                "bold": true
+              },
+              {
+                "text": " (50 to 100 mg/m2)"
+              }
+            ],
+            "Then 50 to 100 mg/m2 a day, in 4 doses"
+          ]
+        },
+        {
+          "id": "r-fl",
+          "cells": [
+            "3. Fluid",
+            "0.9% saline 20 mL/kg fast. Repeat for shock, up to 60 mL/kg in the first hour",
+            "Then saline with 5% dextrose"
+          ]
+        },
+        {
+          "id": "r-sug",
+          "cells": [
+            "4. Sugar",
+            "10% dextrose 2 mL/kg if below 54 mg/dL. Repeat if still low",
+            "Check hourly at first"
+          ]
+        },
+        {
+          "id": "r-k",
+          "cells": [
+            "5. Potassium",
+            "Falls with saline and hydrocortisone. Do an ECG. Avoid insulin: the sugar is already low",
+            "Calcium gluconate 10%, 0.5 mL/kg, at most 20 mL, over 5 to 10 min if the ECG changes or potassium is 6.5 mmol/L or more"
+          ]
+        },
+        {
+          "id": "r-fc",
+          "cells": [
+            "6. Fludrocortisone",
+            "Restart with the oral doses",
+            "High-dose hydrocortisone holds salt by itself"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cad-ohp",
+      "content": [
+        {
+          "text": "Reading 17-OHP.",
+          "bold": true
+        },
+        {
+          "text": " It is high in every baby in the first day, and stays high in preterm and sick babies. Take it from day 3 (after 48 hours) and use the laboratory's range for birth weight. In an older child take it at 8 am. If between 2 and 10 ng/mL, do an ACTH test: above 10 ng/mL means non-classic CAH. Never test on steroids."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cad-crisisq",
+      "questionId": "q-cad-crisisq"
+    },
+    {
+      "type": "heading",
+      "id": "h-cad-life",
+      "level": 1,
+      "text": "Living on steroids",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-cad-dose",
+      "caption": "Classic CAH while growing",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Watch"
+      ],
+      "rows": [
+        {
+          "id": "r-hc",
+          "cells": [
+            [
+              {
+                "text": "Hydrocortisone",
+                "bold": true
+              },
+              {
+                "text": " by mouth"
+              }
+            ],
+            [
+              {
+                "text": "10 to 15 mg/m2 a day in 3 doses",
+                "bold": true
+              },
+              {
+                "text": ". A short, higher start is common in the newborn"
+              }
+            ],
+            "Height, weight, bone age. Not prednisolone or dexamethasone in a growing child"
+          ]
+        },
+        {
+          "id": "r-fc",
+          "cells": [
+            [
+              {
+                "text": "Fludrocortisone",
+                "bold": true
+              }
+            ],
+            "50 to 200 mcg a day in 1 or 2 doses, whatever the weight",
+            [
+              {
+                "text": "Blood pressure",
+                "bold": true
+              },
+              {
+                "text": ", renin, potassium"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-salt",
+          "cells": [
+            "Salt, in infancy",
+            "1 to 2 g a day, split across feeds",
+            "Stop once solids have salt"
+          ]
+        },
+        {
+          "id": "r-add",
+          "cells": [
+            "Other primary adrenal failure",
+            "Hydrocortisone about 8 mg/m2 a day, and fludrocortisone",
+            "No excess androgen to hold down, so less is needed"
+          ]
+        },
+        {
+          "id": "r-cri",
+          "cells": [
+            "Crinecerfont, from 4 years (US approval, 2024)",
+            "25, 50 or 100 mg twice daily by weight",
+            "Lets the steroid dose fall. Not yet usual in India"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cad-target",
+      "content": [
+        {
+          "text": "See the baby often for the first 3 months, then every 3 months to 18 months of age, then every 4 months. "
+        },
+        {
+          "text": "Do not aim for a normal 17-OHP.",
+          "bold": true
+        },
+        {
+          "text": " That means too much steroid: a fat child who stops growing. Aim for androstenedione and testosterone near the range for age. Too little shows as fast growth, pubic hair and an advanced bone age. A boy needs an ultrasound of the testes from adolescence, since adrenal rest tissue there can cost him his fertility."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cad-sick",
+      "caption": "Sick day rules: write them down for the family",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Dose"
+      ],
+      "rows": [
+        {
+          "id": "r-cold",
+          "cells": [
+            "A cold, an exam, sports",
+            "No change"
+          ]
+        },
+        {
+          "id": "r-f38",
+          "cells": [
+            "Fever above 38 C",
+            [
+              {
+                "text": "Double",
+                "bold": true
+              },
+              {
+                "text": " the day's hydrocortisone, in 3 or 4 doses"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-f39",
+          "cells": [
+            "Fever above 39 C",
+            [
+              {
+                "text": "Triple",
+                "bold": true
+              },
+              {
+                "text": " it, until 24 hours after the fever settles"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vom",
+          "cells": [
+            "Vomits a dose",
+            [
+              {
+                "text": "Repeat it once. Vomits again: "
+              },
+              {
+                "text": "inject hydrocortisone IM 25, 50 or 100 mg by age",
+                "bold": true
+              },
+              {
+                "text": ", and come to hospital"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-op",
+          "cells": [
+            "Surgery under general anaesthesia",
+            "50 mg/m2 IV at induction (at most 100 mg), then 50 to 100 mg/m2 a day in 4 doses"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-cad-dark",
+      "title": "The tired, dark boy",
+      "presentation": "A 9-year-old has lost 4 kg. He craves pickles and salt, and feels faint on standing. His gums and knuckles have turned dark. His schoolwork and walk have worsened this year.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What do the gums tell you?",
+          "reveal": "ACTH is very high, so the adrenal itself has failed: Addison disease. In pituitary failure the skin stays pale and potassium stays normal."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "Which tests?",
+          "reveal": "8 am cortisol with ACTH, electrolytes, glucose, renin. Then an ACTH test: 250 mcg (125 mcg under 2 years, 15 mcg/kg in infants). A peak cortisol below 18 mcg/dL is failure. New assays use about 14 to 15."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "Why does the walk matter?",
+          "reveal": [
+            {
+              "text": "In a boy, think of "
+            },
+            {
+              "text": "adrenoleukodystrophy",
+              "bold": true
+            },
+            {
+              "text": ". Send very long-chain fatty acids and an MRI. Found early, a stem cell transplant can save the brain."
+            }
+          ]
+        },
+        {
+          "id": "s-s4",
+          "prompt": "Other causes in India?",
+          "reveal": [
+            {
+              "text": "Autoimmune disease, and "
+            },
+            {
+              "text": "tuberculosis",
+              "bold": true
+            },
+            {
+              "text": ": CT for big or calcified glands. With no tears and trouble swallowing, triple A syndrome. In shock with purpura, meningococcal bleeding into the glands."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cad-sickq",
+      "questionId": "q-cad-sickq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cad-boyq",
+      "questionId": "q-cad-boyq"
+    },
+    {
+      "type": "heading",
+      "id": "h-cad-more",
+      "level": 1,
+      "text": "Too much hormone, and tumours",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cad-iatro",
+      "content": [
+        {
+          "text": "The commonest adrenal problem in practice is made by us.",
+          "bold": true
+        },
+        {
+          "text": " Weeks of oral steroid, high-dose inhaled steroid (fluticasone 500 mcg a day or more), and strong skin creams all switch the adrenal off. Clobetasol on a nappy rash can do it. After 3 to 4 weeks or more at above replacement dose, taper to about 8 to 10 mg/m2 a day of hydrocortisone (prednisolone about 2.5 mg/m2 a day), and test before stopping. Until then, use the sick day rules."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cad-cush",
+      "caption": "A fat child: food or cortisol?",
+      "rowHeaders": true,
+      "columns": [
+        "Clue",
+        "Food",
+        "Cushing syndrome"
+      ],
+      "rows": [
+        {
+          "id": "r-ht",
+          "cells": [
+            "Height",
+            "Tall for age",
+            [
+              {
+                "text": "Growth slows or stops",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fat",
+          "cells": [
+            "Fat",
+            "All over",
+            "Face, trunk, back of neck. Thin limbs"
+          ]
+        },
+        {
+          "id": "r-skin",
+          "cells": [
+            "Skin",
+            "Pale thin streaks",
+            "Wide purple streaks, bruises, acne"
+          ]
+        },
+        {
+          "id": "r-bp",
+          "cells": [
+            "Pressure",
+            "Mild rise",
+            "Often high"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cad-cushtest",
+      "content": [
+        {
+          "text": "First ask about creams, drops, inhalers and local remedies. Then do two of: 24-hour urine cortisol, late-night salivary cortisol, and an overnight dexamethasone test (1 mg at 11 pm; a small child needs less, set by the specialist). A morning cortisol above 1.8 mcg/dL is abnormal. Measure ACTH next. "
+        },
+        {
+          "text": "Low ACTH: adrenal tumour or nodules, the usual cause under 5 years. Normal or high ACTH: pituitary adenoma",
+          "bold": true
+        },
+        {
+          "text": ", the usual cause in older children."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cad-tum",
+      "caption": "Tumours and what they make",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Clue",
+        "Next step"
+      ],
+      "rows": [
+        {
+          "id": "r-act",
+          "cells": [
+            [
+              {
+                "text": "Adrenocortical tumour",
+                "bold": true
+              },
+              {
+                "text": ", mostly under 5 years"
+              }
+            ],
+            "Pubic hair, acne, deep voice in months, with a round face or high pressure. Very high DHEAS",
+            "CT, then open removal by an expert, whole. Never a needle biopsy. Test TP53"
+          ]
+        },
+        {
+          "id": "r-fem",
+          "cells": [
+            "Feminising adrenal tumour, very rare",
+            "Breasts in a small boy",
+            "As above"
+          ]
+        },
+        {
+          "id": "r-pha",
+          "cells": [
+            [
+              {
+                "text": "Phaeochromocytoma",
+                "bold": true
+              }
+            ],
+            "Headache, sweating, pallor. High pressure that is constant in many children",
+            "Plasma metanephrines, then imaging. Test genes in every child (VHL, RET, SDHB, NF1)"
+          ]
+        },
+        {
+          "id": "r-ald",
+          "cells": [
+            "Primary aldosteronism, rare",
+            "High pressure, low or normal potassium, low renin",
+            "Family with early strokes: remediable type, treated with low-dose steroid"
+          ]
+        },
+        {
+          "id": "r-neu",
+          "cells": [
+            "Neuroblastoma",
+            "Young child, belly mass across the midline",
+            "Urine catecholamines"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cad-creamq",
+      "questionId": "q-cad-creamq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cad-aisq",
+      "questionId": "q-cad-aisq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-cad-phaeo",
+      "content": [
+        {
+          "text": "Alpha before beta.",
+          "bold": true
+        },
+        {
+          "text": " For 7 to 14 days before surgery give an alpha-blocker: phenoxybenzamine 0.2 mg/kg a day (at most 10 mg a dose), raised to 0.4 to 1.2 mg/kg a day (at most 60 mg), or doxazosin 1 to 2 mg a day, raised slowly and seldom above 4 mg in a child. Add salt and fluid. Only then add a beta-blocker if the heart is fast. A beta-blocker first can cause a fatal pressure crisis."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cad-india",
+      "content": [
+        {
+          "text": "CAH was found in about "
+        },
+        {
+          "text": "1 in 5,800",
+          "bold": true
+        },
+        {
+          "text": " newborns in the ICMR study, more often than in the West, and India has no national screen. Hospital screening with 17-OHP saves boys. In pregnancy, no one may tell the family the sex of the fetus, even when testing for CAH is allowed. After birth do not let relatives push for a quick sex or a quick operation: in 2019 Tamil Nadu barred sex-normalising surgery in infants unless life is at risk."
+        }
+      ],
+      "sources": [
+        "ICMR Task Force: newborn screening for congenital hypothyroidism and CAH (2018)",
+        "Pre-Conception and Pre-Natal Diagnostic Techniques Act 1994, amended 2003",
+        "Government of Tamil Nadu order on surgery in intersex infants (August 2019)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-cad-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "No testis felt on both sides, or unclear genitals: electrolytes, 17-OHP and karyotype before discharge."
+        },
+        {
+          "id": "p-b",
+          "text": "Low sodium, high potassium, low sugar in a sick baby is adrenal crisis. Hydrocortisone 25, 50 or 100 mg by age, saline 20 mL/kg, dextrose."
+        },
+        {
+          "id": "p-c",
+          "text": "CAH: hydrocortisone 10 to 15 mg/m2 a day in 3 doses, fludrocortisone 50 to 200 mcg, salt in infancy."
+        },
+        {
+          "id": "p-d",
+          "text": "Fever doubles or triples the dose. Repeated vomiting means an injection."
+        },
+        {
+          "id": "p-e",
+          "text": "Fat and tall is food. Fat and short is cortisol or thyroid."
+        },
+        {
+          "id": "p-f",
+          "text": "A preschool child with pubic hair and acne needs an adrenal scan."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cad-homeq",
+      "stem": "A term newborn has a normal-sized penis, a flat scrotum and no palpable testis on either side. He feeds well. The family wants to go home on day 2 and name him. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Discharge, and refer for orchidopexy at 6 months"
+        },
+        {
+          "key": "B",
+          "text": "Give hCG injections to bring the testes down"
+        },
+        {
+          "key": "C",
+          "text": "Keep the baby. Send electrolytes, 17-OHP and karyotype, and do an ultrasound for a uterus"
+        },
+        {
+          "key": "D",
+          "text": "Tell them the baby is a girl"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Undescended testes are common",
+          "B": "It is an old treatment",
+          "D": "Suspecting CAH is right"
+        },
+        "whyRight": "Both testes missing is a warning sign even if the penis is normal. The salt-losing crisis starts in weeks 1 to 3.",
+        "memoryCues": [
+          "No testes felt, no discharge."
+        ],
+        "allOptions": {
+          "A": "That fits one missing testis. Two missing may be a girl with CAH who will collapse at home",
+          "B": "It does nothing for a baby who may have ovaries",
+          "C": "A fully virilised 46,XX baby looks just like this",
+          "D": "Nothing is proved. A wrong guess is hard to take back"
+        },
+        "references": [
+          {
+            "source": "Endocrine Society: congenital adrenal hyperplasia due to 21-hydroxylase deficiency (2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "DSD",
+        "newborn"
+      ],
+      "teaches": [
+        "b-cad-who",
+        "b-cad-think"
+      ]
+    },
+    {
+      "id": "q-cad-crisisq",
+      "stem": "A 16-day-old boy has vomited for 3 days. He is limp and cold, with capillary refill of 5 seconds. Sodium 118, potassium 7.4 mmol/L, glucose 38 mg/dL. Genitals look normal. After blood samples, what goes in first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ultrasound of the pylorus, then fluids"
+        },
+        {
+          "key": "B",
+          "text": "Saline 20 mL/kg, dextrose, and hydrocortisone 25 mg IV"
+        },
+        {
+          "key": "C",
+          "text": "3% saline to bring the sodium to normal in 6 hours"
+        },
+        {
+          "key": "D",
+          "text": "Dexamethasone and wait for 17-OHP"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Age and vomiting fit pyloric stenosis",
+          "C": "The sodium is very low",
+          "D": "It does not spoil the cortisol test"
+        },
+        "whyRight": "Low sodium with high potassium and low sugar in a sick baby is adrenal crisis. 17-OHP takes days, and treatment does not wait.",
+        "memoryCues": [
+          "25, 50, 100: small, school, senior."
+        ],
+        "allOptions": {
+          "A": "High potassium does not. He will die on the way to the scan",
+          "B": "This treats the salt, sugar and steroid lack together",
+          "C": "He needs volume and steroid. A fast rise harms the brain",
+          "D": "It has no salt-holding action, and it is the last choice in a crisis"
+        },
+        "references": [
+          {
+            "source": "Endocrine Society: congenital adrenal hyperplasia due to 21-hydroxylase deficiency (2018)"
+          },
+          {
+            "source": "Endocrine Society: primary adrenal insufficiency (2016)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "adrenal crisis",
+        "CAH"
+      ],
+      "teaches": [
+        "b-cad-crisisrx",
+        "b-cad-pyl"
+      ]
+    },
+    {
+      "id": "q-cad-sickq",
+      "stem": "A 7-year-old girl with salt-wasting CAH has gastroenteritis. She has vomited two doses of hydrocortisone and is drowsy. Hospital is 90 minutes away. What do you tell her father on the phone?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inject hydrocortisone 50 mg into the thigh now, give sips of ORS with sugar, and come"
+        },
+        {
+          "key": "B",
+          "text": "Give triple the tablets with an antiemetic"
+        },
+        {
+          "key": "C",
+          "text": "Give an extra fludrocortisone tablet"
+        },
+        {
+          "key": "D",
+          "text": "Start driving and let the hospital decide"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Tripling is the fever rule",
+          "C": "She is losing salt",
+          "D": "Transfer is needed"
+        },
+        "whyRight": "Most later deaths in CAH come in ordinary childhood illness. Each home needs a vial, a syringe, a letter, and one practice injection.",
+        "memoryCues": [
+          "Two vomits, one injection."
+        ],
+        "allOptions": {
+          "A": "Tablets are not staying down, so she has no cortisol",
+          "B": "She will vomit them, and time is short",
+          "C": "It works slowly and does nothing for shock or low sugar",
+          "D": "Crisis can kill in those 90 minutes, and one injection prevents it"
+        },
+        "references": [
+          {
+            "source": "Endocrine Society: primary adrenal insufficiency (2016)"
+          },
+          {
+            "source": "Endocrine Society: congenital adrenal hyperplasia due to 21-hydroxylase deficiency (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sick day rules"
+      ],
+      "teaches": [
+        "b-cad-sick",
+        "b-cad-dose"
+      ]
+    },
+    {
+      "id": "q-cad-boyq",
+      "stem": "A 6-year-old boy with CAH takes hydrocortisone 22 mg/m2 a day. His 17-OHP is normal. He has grown 2.5 cm in a year, has gained 6 kg, and has a round face. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing, since the 17-OHP is on target"
+        },
+        {
+          "key": "B",
+          "text": "Change to dexamethasone at night"
+        },
+        {
+          "key": "C",
+          "text": "Add growth hormone"
+        },
+        {
+          "key": "D",
+          "text": "Lower hydrocortisone step by step towards 10 to 15 mg/m2 a day, following androstenedione"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A normal value looks like success",
+          "B": "It suppresses ACTH well",
+          "C": "He is hardly growing"
+        },
+        "whyRight": "Adult height falls as the steroid dose rises. Growth chart first, hormones second.",
+        "memoryCues": [
+          "Short and round: too much. Tall and hairy: too little."
+        ],
+        "allOptions": {
+          "A": "A normal 17-OHP usually means too much steroid",
+          "B": "It stops growth even more",
+          "C": "The cause is the steroid dose",
+          "D": "Slow height with fast weight gain means overtreatment"
+        },
+        "references": [
+          {
+            "source": "Endocrine Society: congenital adrenal hyperplasia due to 21-hydroxylase deficiency (2018)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "CAH",
+        "monitoring"
+      ],
+      "teaches": [
+        "b-cad-target",
+        "b-cad-forms"
+      ]
+    },
+    {
+      "id": "q-cad-creamq",
+      "stem": "An 11-month-old has a round face, thin skin and poor length gain. His mother has put a clobetasol mixture on his nappy rash daily for 4 months. Morning cortisol is 1.2 mcg/dL. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop the cream today and review in 3 months"
+        },
+        {
+          "key": "B",
+          "text": "Stop the cream, start hydrocortisone at replacement dose, teach the sick day rules, and test before stopping"
+        },
+        {
+          "key": "C",
+          "text": "CT of the adrenals"
+        },
+        {
+          "key": "D",
+          "text": "Late-night salivary cortisol and dexamethasone test"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The cause is found, so stopping feels right",
+          "C": "A tumour is the usual inner cause at this age",
+          "D": "These are the tests for Cushing syndrome"
+        },
+        "whyRight": "Cushing looks with a low cortisol mean the steroid comes from outside. Recovery takes weeks to months.",
+        "memoryCues": [
+          "Round face, low cortisol: ask for the tube."
+        ],
+        "allOptions": {
+          "A": "His own adrenal is asleep. Any infection could now cause a crisis",
+          "B": "It covers him while the axis wakes",
+          "C": "A steroid from outside explains it, and must be ruled out before any scan",
+          "D": "They look for high cortisol. His is very low"
+        },
+        "references": [
+          {
+            "source": "ESE and Endocrine Society: glucocorticoid-induced adrenal insufficiency (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Cushing syndrome",
+        "steroid"
+      ],
+      "teaches": [
+        "b-cad-iatro",
+        "b-cad-cush"
+      ]
+    },
+    {
+      "id": "q-cad-aisq",
+      "stem": "A surgeon repairing groin hernias in a healthy 3-year-old girl finds a testis in each sac. Ultrasound shows no uterus. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CAH"
+        },
+        {
+          "key": "B",
+          "text": "Complete gonadal dysgenesis (Swyer syndrome)"
+        },
+        {
+          "key": "C",
+          "text": "Turner syndrome"
+        },
+        {
+          "key": "D",
+          "text": "Complete androgen insensitivity"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the commonest DSD",
+          "B": "It is a girl with 46,XY",
+          "C": "It is the commonest gonad problem in girls"
+        },
+        "whyRight": "AMH worked and testosterone did not. The testes need not be removed now, since cancer before puberty is rare.",
+        "memoryCues": [
+          "Bilateral hernia in a girl: look for the uterus."
+        ],
+        "allOptions": {
+          "A": "There the baby has ovaries and a uterus, and is virilised",
+          "B": "Streak gonads make no AMH, so there is a uterus",
+          "C": "It has streak ovaries and a uterus",
+          "D": "Working testes made AMH, so no uterus. No tissue answers testosterone, so she looks female"
+        },
+        "references": [
+          {
+            "source": "Clinical practice guidelines for differences of sex development in Japan (2026)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "DSD",
+        "androgen insensitivity"
+      ],
+      "teaches": [
+        "b-cad-xy",
+        "b-cad-uterus"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cad-1",
+      "front": "\"Boy\" with a normal penis and no testes felt: what must you exclude?",
+      "back": "A fully virilised girl with CAH.",
+      "sourceBlockId": "b-cad-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cad-2",
+      "front": "What does a uterus tell you in DSD?",
+      "back": "No AMH in the womb, so no working testis then.",
+      "sourceBlockId": "b-cad-uterus",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cad-3",
+      "front": "46,XY girl with breasts, no uterus, scant hair?",
+      "back": "Complete androgen insensitivity.",
+      "sourceBlockId": "b-cad-xy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cad-4",
+      "front": "46,XY girl with a uterus and no puberty?",
+      "back": "Swyer syndrome. Remove the streak gonads early.",
+      "sourceBlockId": "b-cad-xy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cad-5",
+      "front": "When does salt-wasting CAH present in a boy?",
+      "back": "Shock at 1 to 3 weeks, with normal-looking genitals.",
+      "sourceBlockId": "b-cad-forms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cad-6",
+      "front": "CAH with high blood pressure?",
+      "back": "11-beta-hydroxylase (virilised girls) or 17-alpha-hydroxylase (no puberty).",
+      "sourceBlockId": "b-cad-enz",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cad-7",
+      "front": "Electrolytes: pyloric stenosis against CAH?",
+      "back": "Pyloric: low potassium, alkalosis. CAH: high potassium, acidosis, low sodium.",
+      "sourceBlockId": "b-cad-pyl",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cad-8",
+      "front": "First hydrocortisone dose in adrenal crisis?",
+      "back": "25 mg up to preschool, 50 mg at school age, 100 mg in adolescents.",
+      "sourceBlockId": "b-cad-crisisrx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cad-9",
+      "front": "Maintenance hydrocortisone in CAH?",
+      "back": "10 to 15 mg/m2 a day in 3 doses.",
+      "sourceBlockId": "b-cad-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cad-10",
+      "front": "A normal 17-OHP on treatment suggests what?",
+      "back": "Too much steroid.",
+      "sourceBlockId": "b-cad-target",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cad-11",
+      "front": "Fever of 39.5 C in a child on hydrocortisone?",
+      "back": "Triple the dose until 24 hours after the fever settles.",
+      "sourceBlockId": "b-cad-sick",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cad-12",
+      "front": "Boy with Addison disease and a change in walk or learning?",
+      "back": "Adrenoleukodystrophy: very long-chain fatty acids.",
+      "sourceBlockId": "b-cad-dark",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cad-13",
+      "front": "Best single clue to Cushing syndrome in a fat child?",
+      "back": "Height has slowed.",
+      "sourceBlockId": "b-cad-cush",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cad-14",
+      "front": "Pubic hair, acne and high pressure at 3 years?",
+      "back": "Adrenocortical tumour. Test TP53.",
+      "sourceBlockId": "b-cad-tum",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cad-15",
+      "front": "Which blocker first in phaeochromocytoma?",
+      "back": "Alpha, then beta.",
+      "sourceBlockId": "b-cad-phaeo",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,1858 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "jia-sle-jdm",
+    "title": "Swollen joints, lupus and dermatomyositis in children",
+    "chapter": 196,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 29
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "JIA",
+      "Juvenile rheumatoid arthritis",
+      "Still's disease in children",
+      "Systemic JIA",
+      "Enthesitis-related arthritis",
+      "Childhood SLE",
+      "Neonatal lupus",
+      "JDM",
+      "MAS",
+      "Growing pains",
+      "Limping child",
+      "Morphea"
+    ],
+    "alsoCovers": [
+      194,
+      195,
+      197,
+      198,
+      199,
+      200,
+      201,
+      203,
+      207,
+      212,
+      211,
+      213
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "American College of Rheumatology: juvenile idiopathic arthritis guidelines, summary (2026)",
+      "IAP Standard Treatment Guidelines 2022: juvenile idiopathic arthritis",
+      "IAP Standard Treatment Guidelines 2022: childhood systemic lupus erythematosus",
+      "IAP Standard Treatment Guidelines 2022: growing pains",
+      "British Society for Rheumatology: SLE in children, young people and adults (2026)",
+      "SHARE: management of juvenile dermatomyositis (2017)",
+      "EULAR/ACR classification criteria for SLE (2019)",
+      "EULAR/ACR/PRINTO criteria for macrophage activation syndrome in systemic JIA (2016)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-jia-eye",
+    "q-jia-mas"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-jia-joint",
+      "level": 1,
+      "text": "Is it arthritis, and is it dangerous?",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-jia-def",
+      "content": [
+        {
+          "text": "Arthritis is "
+        },
+        {
+          "text": "a swollen joint",
+          "bold": true
+        },
+        {
+          "text": ", or a joint with two of these: limited movement, tenderness, pain on movement. Aching alone is arthralgia. Small children do not say \"pain\". They limp, ask to be carried, or stop running. Ask about "
+        },
+        {
+          "text": "morning stiffness",
+          "bold": true
+        },
+        {
+          "text": ": inflammation is worst on waking and eases with play. Strain and growing pains are worst in the evening."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-jia-dd",
+      "caption": "Swollen or painful joint: sort by speed",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "Think of",
+        "Do first"
+      ],
+      "rows": [
+        {
+          "id": "r-hot",
+          "cells": [
+            "One hot joint, fever, will not move it",
+            [
+              {
+                "text": "Septic arthritis or bone infection",
+                "bold": true
+              }
+            ],
+            "Blood culture and needle the joint within hours. Antibiotic next"
+          ]
+        },
+        {
+          "id": "r-move",
+          "cells": [
+            "Pain moving from joint to joint, fever",
+            "Acute rheumatic fever",
+            "ASO, ECG, echo"
+          ]
+        },
+        {
+          "id": "r-react",
+          "cells": [
+            "Sterile arthritis 1 to 4 weeks after diarrhoea, urine infection or a virus",
+            "Reactive arthritis",
+            "Ibuprofen. Most settle in weeks to months"
+          ]
+        },
+        {
+          "id": "r-strep",
+          "cells": [
+            "Arthritis 7 to 10 days after a strep throat (rheumatic fever takes 10 to 28), slow to answer aspirin",
+            "Post-streptococcal reactive arthritis",
+            "Rule out rheumatic fever: echo"
+          ]
+        },
+        {
+          "id": "r-blood",
+          "cells": [
+            "Bone pain at night, pallor, pain worse than the swelling",
+            [
+              {
+                "text": "Leukaemia, neuroblastoma",
+                "bold": true
+              }
+            ],
+            "Film and marrow before any steroid"
+          ]
+        },
+        {
+          "id": "r-bleed",
+          "cells": [
+            "Sudden swelling in a boy after a small knock",
+            "Haemophilia",
+            "aPTT. No needle first"
+          ]
+        },
+        {
+          "id": "r-tb",
+          "cells": [
+            "One hip or knee, months, wasted thigh",
+            "Tuberculosis",
+            "X-ray, chest film, synovial test"
+          ]
+        },
+        {
+          "id": "r-long",
+          "cells": [
+            "6 weeks or more, stiff mornings",
+            "Juvenile idiopathic arthritis (JIA)",
+            "Eye check, ANA, rheumatologist"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-jia-steps",
+      "title": "A child with joint pain or a limp",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Fever with one hot joint, or cannot bear weight?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Septic until proved otherwise: aspirate and admit today"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Pallor, bruises, big nodes, weight loss, night bone pain or odd counts?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Film and marrow first. No steroid"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Is there true swelling or lost movement?",
+          "branches": [
+            {
+              "label": "No",
+              "to": "n-n4"
+            },
+            {
+              "label": "Yes, under 6 weeks",
+              "outcome": "Reactive, viral or rheumatic. Test for these and see again at 2 weeks"
+            },
+            {
+              "label": "Yes, 6 weeks or more",
+              "outcome": "JIA is likely. Slit lamp and rheumatology referral"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Rash, mouth ulcers, weakness, protein in the urine, or a high ESR?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Think of lupus, dermatomyositis or bowel disease"
+            },
+            {
+              "label": "No",
+              "outcome": "Pain syndrome or growing pains: examine, explain, review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-jia-grow",
+      "content": [
+        {
+          "text": "Growing pains",
+          "bold": true
+        },
+        {
+          "text": " are short, deep aches in both calves or thighs, in the evening or at night, at 3 to 12 years. By morning the child runs. Examination is normal and no test is needed. Massage, stretching and paracetamol 15 mg/kg (at most 1 g a dose) help. One-sided pain, a limp, pain that lasts into the morning, fever or a raised ESR is not growing pains."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-jia-pain",
+      "caption": "Pain without inflammation",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "Clue",
+        "Care"
+      ],
+      "rows": [
+        {
+          "id": "r-fib",
+          "cells": [
+            "Widespread pain (juvenile fibromyalgia)",
+            "Teenage girl, poor sleep, tired, normal joints and ESR",
+            "Exercise, sleep routine, cognitive behavioural therapy, back to school"
+          ]
+        },
+        {
+          "id": "r-crps",
+          "cells": [
+            "Complex regional pain syndrome",
+            "One cold, blue, swollen limb. A light touch hurts badly",
+            [
+              {
+                "text": "Move it: physiotherapy every day. "
+              },
+              {
+                "text": "No plaster",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hyper",
+          "cells": [
+            "Hypermobility",
+            "Bendy joints, evening aches",
+            "Strengthening, good shoes"
+          ]
+        },
+        {
+          "id": "r-rare",
+          "cells": [
+            "Rare mimics",
+            "Thorn in the joint, one knee with brown bloody fluid (tenosynovial giant cell tumour), red floppy ears (relapsing polychondritis), clubbing with bone pain",
+            "Imaging, then a specialist"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-jia-leuk",
+      "questionId": "q-jia-leuk"
+    },
+    {
+      "type": "heading",
+      "id": "h-jia-jia",
+      "level": 1,
+      "text": "Juvenile idiopathic arthritis",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-jia-what",
+      "content": [
+        {
+          "text": "JIA is arthritis of unknown cause that "
+        },
+        {
+          "text": "starts before 16 years and lasts 6 weeks or more",
+          "bold": true
+        },
+        {
+          "text": ". It is a clinical diagnosis. No blood test makes it. ANA tells you about the eye, rheumatoid factor about outlook, HLA-B27 about the spine."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-jia-types",
+      "caption": "Name the type at 6 months (ILAR)",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Joints",
+        "Typical child and clue"
+      ],
+      "rows": [
+        {
+          "id": "r-oligo",
+          "cells": [
+            [
+              {
+                "text": "Oligoarthritis",
+                "bold": true
+              }
+            ],
+            "1 to 4. \"Extended\" if over 4 later",
+            [
+              {
+                "text": "Girl of 2 to 4 years, a swollen knee that hardly hurts, ANA positive, "
+              },
+              {
+                "text": "silent uveitis",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-polyn",
+          "cells": [
+            "Polyarthritis, RF negative",
+            "5 or more",
+            "Any age. Jaw, neck and small joints"
+          ]
+        },
+        {
+          "id": "r-polyp",
+          "cells": [
+            "Polyarthritis, RF positive",
+            "5 or more. RF positive twice, 3 months apart",
+            "Teenage girl. Erosions: treat early"
+          ]
+        },
+        {
+          "id": "r-sys",
+          "cells": [
+            [
+              {
+                "text": "Systemic",
+                "bold": true
+              }
+            ],
+            "Any number, may come late",
+            "Daily spike for 2 weeks or more, salmon rash that comes and goes with it, nodes, big spleen, serositis"
+          ]
+        },
+        {
+          "id": "r-era",
+          "cells": [
+            [
+              {
+                "text": "Enthesitis-related",
+                "bold": true
+              }
+            ],
+            "Hip, knee, ankle, later the back",
+            "Boy over 6 years, sore heels, HLA-B27, red painful eye"
+          ]
+        },
+        {
+          "id": "r-pso",
+          "cells": [
+            "Psoriatic",
+            "Any, sausage digits",
+            "Nail pits, psoriasis in the child or a parent"
+          ]
+        },
+        {
+          "id": "r-und",
+          "cells": [
+            "Undifferentiated",
+            "Any",
+            "Fits none, or two"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-jia-heel",
+      "content": [
+        {
+          "text": "A boy of 11 with heel pain, stiff mornings and a father with a bad back has enthesitis-related arthritis, the childhood form of "
+        },
+        {
+          "text": "spondyloarthritis",
+          "bold": true
+        },
+        {
+          "text": ". Stiff back and buttock pain come later. MRI shows sacroiliitis years before an X-ray does. Ask about loose stools and weight: bowel disease can start this way."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-jia-uveitis",
+      "content": [
+        {
+          "text": "The eye is the silent harm. Chronic anterior uveitis gives "
+        },
+        {
+          "text": "no pain and no redness",
+          "bold": true
+        },
+        {
+          "text": ", and it can blind. "
+        },
+        {
+          "text": "High risk",
+          "bold": true
+        },
+        {
+          "text": " is all of these: ANA positive, onset under 7 years, 4 years or less since onset, and oligoarticular, RF-negative polyarticular, psoriatic or undifferentiated type. Screen these with a slit lamp "
+        },
+        {
+          "text": "every 3 months",
+          "bold": true
+        },
+        {
+          "text": ". Screen the others every 6 to 12 months. A torch is not enough."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-jia-treat",
+      "caption": "Treatment by type (ACR 2026)",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Start",
+        "If not controlled"
+      ],
+      "rows": [
+        {
+          "id": "r-oligo",
+          "cells": [
+            "Few joints",
+            [
+              {
+                "text": "Steroid injection into the joint",
+                "bold": true
+              },
+              {
+                "text": ", with a trial of regular NSAID"
+              }
+            ],
+            "Methotrexate, then a TNF blocker"
+          ]
+        },
+        {
+          "id": "r-poly",
+          "cells": [
+            "Many joints, jaw",
+            [
+              {
+                "text": "Methotrexate from the start",
+                "bold": true
+              },
+              {
+                "text": ", or a TNF blocker, or both. NSAID and joint injection only help out"
+              }
+            ],
+            "Add or change the biologic"
+          ]
+        },
+        {
+          "id": "r-enth",
+          "cells": [
+            "Enthesitis, back",
+            "DMARD from the start: TNF blocker, or methotrexate. NSAID helps out",
+            "Change the biologic. Physiotherapy always"
+          ]
+        },
+        {
+          "id": "r-sys",
+          "cells": [
+            "Systemic",
+            [
+              {
+                "text": "IL-1 or IL-6 blocker first",
+                "bold": true
+              },
+              {
+                "text": " (anakinra, canakinumab, tocilizumab)"
+              }
+            ],
+            "Other IL blocker. Methotrexate if joints lag"
+          ]
+        },
+        {
+          "id": "r-eye",
+          "cells": [
+            "Uveitis",
+            "Prednisolone 1% eye drops for short-term control, methotrexate",
+            [
+              {
+                "text": "Adalimumab",
+                "bold": true
+              },
+              {
+                "text": ". Not etanercept"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-jia-eye",
+      "questionId": "q-jia-eye"
+    },
+    {
+      "type": "table",
+      "id": "b-jia-drugs",
+      "caption": "Doses to know",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose and maximum",
+        "Watch"
+      ],
+      "rows": [
+        {
+          "id": "r-nap",
+          "cells": [
+            "Naproxen",
+            "10 to 20 mg/kg/day in 2 doses, at most 1 g a day",
+            "Stomach, urine, fragile skin on the face"
+          ]
+        },
+        {
+          "id": "r-ibu",
+          "cells": [
+            "Ibuprofen",
+            "30 to 40 mg/kg/day in 3 or 4 doses, at most 2,400 mg a day",
+            "Same"
+          ]
+        },
+        {
+          "id": "r-mtx",
+          "cells": [
+            [
+              {
+                "text": "Methotrexate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "10 to 15 mg/m2 once a WEEK",
+                "bold": true
+              },
+              {
+                "text": ", usually at most 25 mg, with folic acid"
+              }
+            ],
+            "Counts, liver, creatinine at 1 to 2 months, then every 3 to 4. Pause if ALT is over 3 times normal. No pregnancy"
+          ]
+        },
+        {
+          "id": "r-ssz",
+          "cells": [
+            "Sulfasalazine",
+            "30 to 50 mg/kg/day in 2 doses, at most 2 g a day",
+            "Rash, counts. Not in systemic type"
+          ]
+        },
+        {
+          "id": "r-eta",
+          "cells": [
+            "Etanercept",
+            "0.8 mg/kg once a week under the skin, at most 50 mg",
+            "TB, hepatitis B first"
+          ]
+        },
+        {
+          "id": "r-ada",
+          "cells": [
+            "Adalimumab",
+            "20 mg every 2 weeks under 30 kg, 40 mg from 30 kg",
+            "Same"
+          ]
+        },
+        {
+          "id": "r-ana",
+          "cells": [
+            "Anakinra",
+            "1 to 2 mg/kg a day, at most 100 mg to start",
+            "Sore injection sites"
+          ]
+        },
+        {
+          "id": "r-inj",
+          "cells": [
+            "Joint injection",
+            "Triamcinolone hexacetonide 1 mg/kg in a large joint, at most 40 mg",
+            "Skin thinning at the site"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-jia-steroid",
+      "title": "Where people go wrong: a course of prednisolone for a swollen joint",
+      "content": [
+        {
+          "text": "Oral steroid hides leukaemia, infection and TB, and it stunts growth. ACR 2026 advises against it in non-systemic JIA. In Indian practice a short bridge of 0.5 to 1 mg/kg/day, tapered off within 3 months, is kept for severe disease "
+        },
+        {
+          "text": "after",
+          "bold": true
+        },
+        {
+          "text": " the diagnosis is clear. The other error is methotrexate taken daily. Write the day of the week on the prescription."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-jia-course",
+      "content": [
+        {
+          "text": "What untreated JIA leaves behind.",
+          "bold": true
+        },
+        {
+          "text": " A knee inflamed for months grows faster, so "
+        },
+        {
+          "text": "that leg becomes longer",
+          "bold": true
+        },
+        {
+          "text": ", and the thigh wastes. A quiet jaw joint gives a small chin and a bite that does not meet. Whole-body disease and steroids slow height. So at each visit count the joints, open the mouth, compare the legs, plot height and ask about school. Aim for no active joints, and step up treatment at 3 months if that is not met. "
+        },
+        {
+          "text": "Physiotherapy",
+          "bold": true
+        },
+        {
+          "text": " keeps the range. Relapse after stopping drugs is common, so go on with eye checks."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-jia-first",
+      "questionId": "q-jia-first"
+    },
+    {
+      "type": "text",
+      "id": "b-jia-mas",
+      "content": [
+        {
+          "text": "Macrophage activation syndrome (MAS)",
+          "bold": true
+        },
+        {
+          "text": " is secondary HLH in a child with rheumatic disease, most often systemic JIA, also lupus and dermatomyositis. The spiking fever "
+        },
+        {
+          "text": "stops coming down",
+          "bold": true
+        },
+        {
+          "text": ". The liver grows, gums bleed, the child is drowsy. The tests move the wrong way: platelets, white cells and "
+        },
+        {
+          "text": "ESR fall while ferritin soars",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-jia-mastab",
+      "caption": "MAS in systemic JIA (2016 criteria): fever, ferritin above 684 ng/mL, and any two",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Cut-off"
+      ],
+      "rows": [
+        {
+          "id": "r-plt",
+          "cells": [
+            "Platelets",
+            "181,000 or less"
+          ]
+        },
+        {
+          "id": "r-ast",
+          "cells": [
+            "AST",
+            "Above 48 units/L"
+          ]
+        },
+        {
+          "id": "r-tg",
+          "cells": [
+            "Triglycerides",
+            "Above 156 mg/dL"
+          ]
+        },
+        {
+          "id": "r-fib",
+          "cells": [
+            "Fibrinogen",
+            "360 mg/dL or less"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-jia-mascase",
+      "title": "The fever that stopped spiking",
+      "presentation": "A 6-year-old with systemic JIA now has fever all day, bleeding gums and drowsiness. ESR was 110 last week and is 18 today.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "Is she better, as the ESR is down?",
+          "reveal": "No. Fibrinogen is being used up, so the ESR falls. This is MAS."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "Which tests now?",
+          "reveal": "Ferritin, fibrinogen, triglycerides, AST, counts, INR. Look for a trigger too: EBV, dengue, scrub typhus, malaria."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What treatment?",
+          "reveal": "Methylprednisolone 30 mg/kg IV a day, at most 1 g, for 3 days, with an IL-1 or IL-6 blocker (ACR 2026). Where there is none, add ciclosporin with a rheumatologist. ICU."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-jia-mas",
+      "questionId": "q-jia-mas"
+    },
+    {
+      "type": "heading",
+      "id": "h-jia-lupus",
+      "level": 1,
+      "text": "Lupus",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-jia-sle",
+      "content": [
+        {
+          "text": "Think of lupus in "
+        },
+        {
+          "text": "a girl past 10 years with any two unexplained systems",
+          "bold": true
+        },
+        {
+          "text": ": fever, rash, joints, low counts, protein in the urine, fits. Children have more kidney and brain disease at the start than adults. In a child under 5 years, or with a brother or sister affected, think of a single-gene cause such as C1q deficiency."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-jia-slecrit",
+      "caption": "EULAR/ACR 2019: ANA 1:80 or more to enter, then 10 points with at least one clinical item",
+      "rowHeaders": true,
+      "columns": [
+        "System",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-kid",
+          "cells": [
+            "Kidney",
+            "Biopsy class III or IV 10, class II or V 8, protein over 0.5 g a day 4"
+          ]
+        },
+        {
+          "id": "r-skin",
+          "cells": [
+            "Skin and mouth",
+            "Acute (butterfly) rash 6, subacute or discoid 4, ulcers or hair loss 2"
+          ]
+        },
+        {
+          "id": "r-jt",
+          "cells": [
+            "Joints",
+            "6"
+          ]
+        },
+        {
+          "id": "r-ser",
+          "cells": [
+            "Serositis",
+            "Acute pericarditis 6, effusion 5"
+          ]
+        },
+        {
+          "id": "r-bl",
+          "cells": [
+            "Blood",
+            "Haemolysis or platelets under 100,000 4, white cells under 4,000 3"
+          ]
+        },
+        {
+          "id": "r-br",
+          "cells": [
+            "Brain",
+            "Fit 5, psychosis 3, delirium 2"
+          ]
+        },
+        {
+          "id": "r-ab",
+          "cells": [
+            "Tests",
+            "Anti-dsDNA or anti-Sm 6, low C3 and C4 4 (one low 3), antiphospholipid 2"
+          ]
+        },
+        {
+          "id": "r-fev",
+          "cells": [
+            "Fever",
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-jia-anap",
+      "content": [
+        {
+          "text": "Count the highest item in each system only. The criteria are for studies: treat a child who has clear lupus with 8 points. "
+        },
+        {
+          "text": "A positive ANA alone is not lupus",
+          "bold": true
+        },
+        {
+          "text": ": healthy children have it, often after a virus. In a feverish child with lupus, a high CRP means infection until ruled out."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-jia-sletreat",
+      "caption": "Treating lupus",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-all",
+          "cells": [
+            [
+              {
+                "text": "Every child",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Hydroxychloroquine 5 mg/kg/day, at most 400 mg.",
+                "bold": true
+              },
+              {
+                "text": " Retina check at the start, then yearly. Sunscreen, vitamin D, non-live vaccines"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mild",
+          "cells": [
+            "Skin, joints",
+            "NSAID if kidneys are normal. Methotrexate 10 to 15 mg/m2 a week"
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            "Fever, serositis, low counts",
+            "Prednisolone 0.5 to 1 mg/kg/day, then azathioprine up to 2.5 mg/kg/day (at most 150 mg)"
+          ]
+        },
+        {
+          "id": "r-sev",
+          "cells": [
+            "Nephritis class III or IV, brain, vasculitis",
+            [
+              {
+                "text": "Methylprednisolone 10 to 30 mg/kg/day (at most 1 g) for 3 days, then prednisolone up to 2 mg/kg/day (at most 60 mg) and a planned taper. "
+              },
+              {
+                "text": "Mycophenolate 1,200 to 1,800 mg/m2/day in 2 doses, at most 3 g",
+                "bold": true
+              },
+              {
+                "text": ", or cyclophosphamide 500 to 1,000 mg/m2 IV monthly (at most 1.2 g)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-add",
+          "cells": [
+            "Not enough",
+            "Belimumab 10 mg/kg IV monthly from 5 years, tacrolimus, rituximab"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-jia-kidney",
+      "content": [
+        {
+          "text": "Dip the urine and take the blood pressure at "
+        },
+        {
+          "text": "every",
+          "bold": true
+        },
+        {
+          "text": " visit: lupus nephritis has no symptoms until late. Protein:creatinine above 0.5 mg/mg, red cell casts or a rising creatinine needs a "
+        },
+        {
+          "text": "biopsy",
+          "bold": true
+        },
+        {
+          "text": ", since the class decides the drugs. Clots, a long aPTT or a lacy rash: test for antiphospholipid antibodies, and give no oestrogen pill."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-jia-lupq",
+      "questionId": "q-jia-lupq"
+    },
+    {
+      "type": "text",
+      "id": "b-jia-neo",
+      "content": [
+        {
+          "text": "Neonatal lupus",
+          "bold": true
+        },
+        {
+          "text": " comes from the mother's anti-Ro (SSA) and anti-La antibodies. She may feel well. The baby has ring-shaped rash after sunlight, low platelets or raised liver enzymes, and these usually fade by 6 months, and by a year at the latest. "
+        },
+        {
+          "text": "Complete heart block does not fade",
+          "bold": true
+        },
+        {
+          "text": ": it forms at 16 to 26 weeks, in 1 to 2% of anti-Ro pregnancies, and in about 18% after one affected baby. Hydroxychloroquine from before 10 weeks lowers that. Any baby with a pulse of 60: ECG for him, anti-Ro for her."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-jia-other",
+      "content": [
+        {
+          "text": "Two cousins of lupus. "
+        },
+        {
+          "text": "Sjögren syndrome",
+          "bold": true
+        },
+        {
+          "text": " in a child shows as parotid swelling again and again, not dry eyes. Test anti-Ro. "
+        },
+        {
+          "text": "Drug-induced lupus",
+          "bold": true
+        },
+        {
+          "text": " follows isoniazid, minocycline, hydralazine or anti-epileptics. Antihistone is positive, the kidney is spared, and it goes when the drug stops."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-jia-neoq",
+      "questionId": "q-jia-neoq"
+    },
+    {
+      "type": "heading",
+      "id": "h-jia-muscle",
+      "level": 1,
+      "text": "Weak with a rash, tight skin, and the long haul",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-jia-jdm",
+      "content": [
+        {
+          "text": "Juvenile dermatomyositis (JDM)",
+          "bold": true
+        },
+        {
+          "text": " is a vasculopathy of skin and muscle, often starting at 4 to 10 years. The child cannot climb stairs, comb her hair or get off the floor. Look at the eyelids for a "
+        },
+        {
+          "text": "violet (heliotrope) rash",
+          "bold": true
+        },
+        {
+          "text": ", and at the knuckles for "
+        },
+        {
+          "text": "Gottron papules",
+          "bold": true
+        },
+        {
+          "text": ". Nailfold loops are dilated. Unlike adults, children seldom have cancer, and often get "
+        },
+        {
+          "text": "calcinosis",
+          "bold": true
+        },
+        {
+          "text": " if treatment is late."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-jia-jdmtest",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "CK, LDH, AST, ALT, aldolase. "
+            },
+            {
+              "text": "CK can be normal",
+              "bold": true
+            },
+            {
+              "text": ", so test all."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "MRI of the thighs: swollen, bright muscle. Biopsy only if the picture is unclear."
+        },
+        {
+          "id": "i-c",
+          "text": "Myositis antibodies: anti-MDA5 warns of lung disease, anti-NXP2 of calcinosis."
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Danger signs",
+              "bold": true
+            },
+            {
+              "text": ": nasal voice, choking, weak neck or breathing, belly pain or blood in stool, skin ulcers. Admit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-jia-jdmrx",
+      "caption": "Treating JDM (SHARE)",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Dose"
+      ],
+      "rows": [
+        {
+          "id": "r-iv",
+          "cells": [
+            "Pulse",
+            "Methylprednisolone 15 to 30 mg/kg/day, at most 1 g, for 3 days"
+          ]
+        },
+        {
+          "id": "r-oral",
+          "cells": [
+            "Then",
+            "Prednisolone 1 to 2 mg/kg/day, at most 60 mg (some units 80), with a taper over months"
+          ]
+        },
+        {
+          "id": "r-mtx",
+          "cells": [
+            [
+              {
+                "text": "From day 1",
+                "bold": true
+              }
+            ],
+            "Methotrexate 15 to 20 mg/m2 a week under the skin. The limit of 40 mg a week is for JDM only"
+          ]
+        },
+        {
+          "id": "r-ivig",
+          "cells": [
+            "Bad skin, weak swallow, or poor response",
+            "IVIG 2 g/kg, repeated monthly. Then mycophenolate, rituximab or a JAK inhibitor"
+          ]
+        },
+        {
+          "id": "r-gen",
+          "cells": [
+            "Always",
+            "Sunscreen, vitamin D, daily physiotherapy, swallow check"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-jia-jdmq",
+      "questionId": "q-jia-jdmq"
+    },
+    {
+      "type": "table",
+      "id": "b-jia-ssc",
+      "caption": "Tight or white skin",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Picture",
+        "Care"
+      ],
+      "rows": [
+        {
+          "id": "r-loc",
+          "cells": [
+            [
+              {
+                "text": "Localised (morphoea)",
+                "bold": true
+              },
+              {
+                "text": ", the usual form in children"
+              }
+            ],
+            "A hard, shiny plaque or a band down a limb. On the scalp and face it is \"en coup de sabre\"",
+            "Bands and face: methotrexate 15 mg/m2 a week with steroid for the first months. Eye check. MRI if fits or headache"
+          ]
+        },
+        {
+          "id": "r-sys",
+          "cells": [
+            "Systemic, rare",
+            "Tight fingers, reflux, lung scarring, lung pressure",
+            "Lung tests and echo yearly. High BP with rising creatinine: ACE inhibitor at once"
+          ]
+        },
+        {
+          "id": "r-ray",
+          "cells": [
+            "Raynaud",
+            "Fingers white, blue, then red in the cold",
+            "Warm gloves. Calcium channel blocker if bad. Check nailfolds and ANA: both normal means harmless"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-jia-safe",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Tuberculin or IGRA, and a chest film, "
+            },
+            {
+              "text": "before any TNF or IL blocker",
+              "bold": true
+            },
+            {
+              "text": ". Hepatitis B and C, HIV."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Finish live vaccines (MMR, varicella) first if treatment can wait 4 weeks. None on biologics or high-dose steroid. Give flu and pneumococcal."
+        },
+        {
+          "id": "i-c",
+          "text": "Fever on treatment: see the same day. Tocilizumab hides fever and CRP."
+        },
+        {
+          "id": "i-d",
+          "text": "Never stop long-term steroid suddenly. Double or triple it in illness."
+        },
+        {
+          "id": "i-e",
+          "text": "Methotrexate, mycophenolate and cyclophosphamide harm a fetus. Talk to teenagers about it."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-jia-india",
+      "content": [
+        {
+          "text": "Three Indian facts change the plan. "
+        },
+        {
+          "text": "TB",
+          "bold": true
+        },
+        {
+          "text": " is common, so IAP asks for TB screening before a biologic, and a single swollen joint may be TB. Triamcinolone hexacetonide is not sold here, so joints get "
+        },
+        {
+          "text": "triamcinolone acetonide",
+          "bold": true
+        },
+        {
+          "text": " (1 to 2 mg/kg in a knee, at most 80 mg). Where a biologic costs too much, IAP accepts "
+        },
+        {
+          "text": "methotrexate, hydroxychloroquine and sulfasalazine together",
+          "bold": true
+        },
+        {
+          "text": ", and methotrexate or sulfasalazine for enthesitis. Generic TNF blockers have lowered the price, so ask again each year."
+        }
+      ],
+      "sources": [
+        "IAP Standard Treatment Guidelines 2022: juvenile idiopathic arthritis",
+        "IAP Standard Treatment Guidelines 2022: childhood systemic lupus erythematosus"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-jia-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "One hot joint is septic. Night bone pain with low counts is leukaemia. No steroid until both are out."
+        },
+        {
+          "id": "p-b",
+          "text": "JIA: before 16, 6 weeks or more. ANA positive and under 7: slit lamp every 3 months."
+        },
+        {
+          "id": "p-c",
+          "text": "Few joints: inject. Many joints: methotrexate at once, weekly. Systemic: IL-1 or IL-6 blocker."
+        },
+        {
+          "id": "p-d",
+          "text": "Falling ESR with rising ferritin is MAS."
+        },
+        {
+          "id": "p-e",
+          "text": "Lupus: hydroxychloroquine for all, urine and BP at every visit, biopsy for protein."
+        },
+        {
+          "id": "p-f",
+          "text": "Violet lids and weak hips: JDM. Steroid and methotrexate from day 1."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-jia-leuk",
+      "stem": "A 4-year-old has had knee and leg pain for 5 weeks. It wakes him at night. He is pale. Haemoglobin is 8 g/dL, platelets 95,000, ESR 90. The knee is slightly swollen. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Naproxen for 4 weeks, then review"
+        },
+        {
+          "key": "B",
+          "text": "Prednisolone 1 mg/kg/day"
+        },
+        {
+          "key": "C",
+          "text": "Blood film and bone marrow"
+        },
+        {
+          "key": "D",
+          "text": "ANA and rheumatoid factor"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A swollen knee for weeks suggests JIA",
+          "B": "It would ease the pain fast",
+          "D": "They are the usual \"arthritis profile\""
+        },
+        "whyRight": "Active JIA drives platelets up, not down. A low or even normal platelet count with a very high ESR is a warning.",
+        "memoryCues": [
+          "Inflamed and platelets low: look at the marrow."
+        ],
+        "allOptions": {
+          "A": "Pallor and night pain would go unexplained for another month",
+          "B": "Steroid can hide leukaemia and spoil the diagnosis and risk grouping",
+          "C": "Two low cell lines with night bone pain mean leukaemia until ruled out",
+          "D": "Neither diagnoses JIA or excludes cancer. The counts already point elsewhere"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: growing pains"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "limp",
+        "leukaemia"
+      ],
+      "teaches": [
+        "b-jia-dd",
+        "b-jia-steps"
+      ]
+    },
+    {
+      "id": "q-jia-eye",
+      "stem": "A 3-year-old girl has had a swollen right knee for 8 weeks. She is ANA positive. Her mother says her eyes are fine. When should her eyes be examined?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only if they turn red"
+        },
+        {
+          "key": "B",
+          "text": "Once a year"
+        },
+        {
+          "key": "C",
+          "text": "After the arthritis settles"
+        },
+        {
+          "key": "D",
+          "text": "Now, then every 3 months with a slit lamp"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Uveitis is usually a red, painful eye",
+          "B": "Yearly checks suit many chronic diseases",
+          "C": "One problem at a time seems fair"
+        },
+        "whyRight": "Band keratopathy, cataract and glaucoma are late signs. Only a slit lamp sees early cells.",
+        "memoryCues": [
+          "ANA in JIA is an eye test."
+        ],
+        "allOptions": {
+          "A": "In JIA it is white and silent until vision is lost",
+          "B": "She has every high-risk marker. A year is long enough to scar the eye",
+          "C": "Eye and joint activity do not run together",
+          "D": "Onset under 7, ANA positive, few joints: the highest-risk group"
+        },
+        "references": [
+          {
+            "source": "American College of Rheumatology: juvenile idiopathic arthritis guidelines, summary (2026)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "uveitis",
+        "screening"
+      ],
+      "teaches": [
+        "b-jia-uveitis",
+        "b-jia-types"
+      ]
+    },
+    {
+      "id": "q-jia-first",
+      "stem": "An 8-year-old has had 9 swollen joints with an hour of morning stiffness for 3 months. Leukaemia and infection are ruled out. What is the best start?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Naproxen alone for 3 months"
+        },
+        {
+          "key": "B",
+          "text": "Methotrexate 15 mg/m2 once a week with folic acid, with naproxen for comfort"
+        },
+        {
+          "key": "C",
+          "text": "Prednisolone 2 mg/kg/day for 6 months"
+        },
+        {
+          "key": "D",
+          "text": "Hydroxychloroquine alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "NSAIDs are the old first step and are cheap",
+          "C": "It works within days",
+          "D": "It is mild and familiar"
+        },
+        "whyRight": "ACR 2026 strongly recommends a DMARD as first-line for polyarthritis. Methotrexate takes 6 to 12 weeks to work.",
+        "memoryCues": [
+          "Five joints or more: DMARD at the door."
+        ],
+        "allOptions": {
+          "A": "Many joints means DMARD now. NSAID alone allows damage",
+          "B": "A DMARD from the first visit, NSAID as helper",
+          "C": "It slows growth and thins bone, and does not alter the disease",
+          "D": "It is too weak: it comes last in the ACR order of DMARDs"
+        },
+        "references": [
+          {
+            "source": "American College of Rheumatology: juvenile idiopathic arthritis guidelines, summary (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "methotrexate",
+        "polyarthritis"
+      ],
+      "teaches": [
+        "b-jia-treat",
+        "b-jia-drugs"
+      ]
+    },
+    {
+      "id": "q-jia-mas",
+      "stem": "A 5-year-old with systemic JIA is now drowsy with steady fever and a bigger liver. Platelets fell from 620,000 to 150,000 and ESR from 98 to 20. Ferritin is 14,000 ng/mL, AST 210. What is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Remission, since ESR and platelets are normal"
+        },
+        {
+          "key": "B",
+          "text": "A simple flare of JIA"
+        },
+        {
+          "key": "C",
+          "text": "Macrophage activation syndrome"
+        },
+        {
+          "key": "D",
+          "text": "Methotrexate toxicity"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Both numbers now sit in the normal range",
+          "B": "Fever and a big liver fit",
+          "D": "It lowers counts and lifts AST"
+        },
+        "whyRight": "ESR falls because fibrinogen is used up. Look at the direction of travel, not at the normal range. Test for infection too, as it is the usual trigger.",
+        "memoryCues": [
+          "ESR down, ferritin up, child worse."
+        ],
+        "allOptions": {
+          "A": "They fell while he got sicker. In active disease they should be high",
+          "B": "A flare raises platelets and ESR",
+          "C": "Fever, ferritin above 684, platelets under 181,000 and AST above 48 meet the criteria",
+          "D": "It does not bring a ferritin of 14,000 with steady fever"
+        },
+        "references": [
+          {
+            "source": "EULAR/ACR/PRINTO criteria for macrophage activation syndrome in systemic JIA (2016)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "MAS",
+        "systemic JIA"
+      ],
+      "teaches": [
+        "b-jia-mas",
+        "b-jia-mastab"
+      ]
+    },
+    {
+      "id": "q-jia-lupq",
+      "stem": "A 13-year-old girl has a butterfly rash, joint swelling, ANA 1:640 and low C3. Blood pressure is 142/94 and protein:creatinine 2.1. Biopsy shows class IV nephritis. Which plan fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Methylprednisolone pulses, then prednisolone with mycophenolate, and hydroxychloroquine"
+        },
+        {
+          "key": "B",
+          "text": "Prednisolone alone for 6 months"
+        },
+        {
+          "key": "C",
+          "text": "Hydroxychloroquine and naproxen"
+        },
+        {
+          "key": "D",
+          "text": "Wait, and repeat urine protein in 3 months"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Steroid gives a fast response",
+          "C": "It suits rash and joints",
+          "D": "Protein can be transient"
+        },
+        "whyRight": "Class III and IV are the proliferative classes. Newer plans add belimumab or a calcineurin inhibitor from the start where they can be had.",
+        "memoryCues": [
+          "Class IV: pulse, plus partner, plus HCQ."
+        ],
+        "allOptions": {
+          "A": "Class IV needs a pulse, a second drug and hydroxychloroquine",
+          "B": "Steroid alone has more relapse, more kidney loss and more harm",
+          "C": "It does not treat nephritis, and NSAIDs harm this kidney",
+          "D": "She has a proved class IV lesion with high pressure"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: childhood systemic lupus erythematosus"
+          },
+          {
+            "source": "British Society for Rheumatology: SLE in children, young people and adults (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "lupus",
+        "nephritis"
+      ],
+      "teaches": [
+        "b-jia-sletreat",
+        "b-jia-slecrit"
+      ]
+    },
+    {
+      "id": "q-jia-neoq",
+      "stem": "A well newborn has a steady pulse of 58. The echo shows a normal heart. The mother has dry eyes and no diagnosis. Which test explains it best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Baby's thyroid function"
+        },
+        {
+          "key": "B",
+          "text": "Baby's blood culture"
+        },
+        {
+          "key": "C",
+          "text": "Mother's TORCH titres"
+        },
+        {
+          "key": "D",
+          "text": "Mother's anti-Ro (SSA) antibodies"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Slow pulse suggests hypothyroidism",
+          "B": "Sepsis is always on the list",
+          "C": "It is a common newborn panel"
+        },
+        "whyRight": "The antibody scars the fetal conduction system. It does not recover, and many of these babies need a pacemaker. The mother needs follow-up and advice for the next pregnancy.",
+        "memoryCues": [
+          "Baby's block, mother's Ro."
+        ],
+        "allOptions": {
+          "A": "It does not cause a fixed rate of 58 on day 1",
+          "B": "He is well, and sepsis gives a fast pulse first",
+          "C": "Congenital infection rarely blocks the node and leaves the heart otherwise normal",
+          "D": "Complete heart block in a normal heart is anti-Ro disease until ruled out"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: childhood systemic lupus erythematosus"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "neonatal lupus",
+        "heart block"
+      ],
+      "teaches": [
+        "b-jia-neo"
+      ]
+    },
+    {
+      "id": "q-jia-jdmq",
+      "stem": "A 6-year-old has a violet rash on her eyelids and red knuckles. For 6 weeks she has needed help on stairs. This week milk comes back through her nose. CK is normal. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Normal CK excludes myositis, so treat as eczema"
+        },
+        {
+          "key": "B",
+          "text": "Admit, check swallow and breathing, start methylprednisolone and methotrexate"
+        },
+        {
+          "key": "C",
+          "text": "Muscle biopsy first, treatment after the report"
+        },
+        {
+          "key": "D",
+          "text": "CT chest and belly for cancer"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "CK is the test we trust for muscle",
+          "C": "Tissue feels like proof",
+          "D": "Adults with dermatomyositis are screened"
+        },
+        "whyRight": "Milk through the nose means a weak palate. Aspiration and gut vasculitis are how children die of JDM.",
+        "memoryCues": [
+          "Violet lids and a nasal voice: admit."
+        ],
+        "allOptions": {
+          "A": "CK can be normal in JDM, more so after weeks of disease",
+          "B": "Bulbar weakness is the danger sign, and the picture is typical",
+          "C": "Typical rash with weakness is enough. She may aspirate while you wait",
+          "D": "Cancer is rare in childhood disease"
+        },
+        "references": [
+          {
+            "source": "SHARE: management of juvenile dermatomyositis (2017)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "dermatomyositis",
+        "weakness"
+      ],
+      "teaches": [
+        "b-jia-jdm",
+        "b-jia-jdmtest"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-jia-1",
+      "front": "What makes a joint arthritic?",
+      "back": "Swelling, or two of: limited movement, tenderness, pain on movement.",
+      "sourceBlockId": "b-jia-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-jia-2",
+      "front": "Platelets low, ESR very high, night bone pain?",
+      "back": "Leukaemia until the marrow says otherwise.",
+      "sourceBlockId": "b-jia-dd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-jia-3",
+      "front": "Three things that rule out growing pains?",
+      "back": "One-sided pain, a limp, pain into the morning.",
+      "sourceBlockId": "b-jia-grow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-jia-4",
+      "front": "Definition of JIA?",
+      "back": "Arthritis with no known cause, onset before 16 years, lasting 6 weeks or more.",
+      "sourceBlockId": "b-jia-what",
+      "kind": "manual"
+    },
+    {
+      "id": "c-jia-5",
+      "front": "Who needs a slit lamp every 3 months?",
+      "back": "ANA positive, onset under 7, within 4 years of onset, and not systemic, RF-positive or enthesitis-related.",
+      "sourceBlockId": "b-jia-uveitis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-jia-6",
+      "front": "Methotrexate dose in JIA?",
+      "back": "10 to 15 mg/m2 once a week with folic acid, usually at most 25 mg.",
+      "sourceBlockId": "b-jia-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-jia-7",
+      "front": "First-line drug class in systemic JIA (ACR 2026)?",
+      "back": "An IL-1 or IL-6 blocker.",
+      "sourceBlockId": "b-jia-treat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-jia-8",
+      "front": "MAS criteria in systemic JIA?",
+      "back": "Fever, ferritin above 684, and two of: platelets 181,000 or less, AST above 48, triglycerides above 156, fibrinogen 360 or less.",
+      "sourceBlockId": "b-jia-mastab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-jia-9",
+      "front": "Hydroxychloroquine dose?",
+      "back": "5 mg/kg/day, at most 400 mg.",
+      "sourceBlockId": "b-jia-sletreat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-jia-10",
+      "front": "Mycophenolate in childhood lupus nephritis?",
+      "back": "1,200 to 1,800 mg/m2/day in 2 doses, at most 3 g.",
+      "sourceBlockId": "b-jia-sletreat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-jia-11",
+      "front": "Which feature of neonatal lupus is permanent?",
+      "back": "Complete heart block.",
+      "sourceBlockId": "b-jia-neo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-jia-12",
+      "front": "Two checks at every lupus visit?",
+      "back": "Urine dipstick and blood pressure.",
+      "sourceBlockId": "b-jia-kidney",
+      "kind": "manual"
+    },
+    {
+      "id": "c-jia-13",
+      "front": "Two skin signs of dermatomyositis?",
+      "back": "Heliotrope eyelids and Gottron papules on the knuckles.",
+      "sourceBlockId": "b-jia-jdm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-jia-14",
+      "front": "Partner drug from day 1 in JDM?",
+      "back": "Methotrexate 15 to 20 mg/m2 a week, under the skin.",
+      "sourceBlockId": "b-jia-jdmrx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-jia-15",
+      "front": "Test before a TNF blocker in India?",
+      "back": "TB: tuberculin or IGRA with a chest film. Also hepatitis B.",
+      "sourceBlockId": "b-jia-safe",
+      "kind": "manual"
+    }
+  ]
+}

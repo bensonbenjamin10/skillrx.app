@@ -1,0 +1,1729 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "cf-bronchiectasis-pcd",
+    "title": "The wet cough that never leaves: cystic fibrosis, PCD, bronchiectasis and the failing pancreas",
+    "chapter": 454,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "Chronic wet cough",
+      "Protracted bacterial bronchitis",
+      "Chronic suppurative lung disease",
+      "Sweat chloride test",
+      "Mucoviscidosis",
+      "Kartagener triad",
+      "Pseudo-Bartter syndrome",
+      "Shwachman-Diamond syndrome",
+      "Pancreatic enzyme replacement",
+      "Faecal elastase",
+      "Annular pancreas",
+      "Pancreas divisum"
+    ],
+    "alsoCovers": [
+      452,
+      455,
+      397,
+      398,
+      396,
+      395
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ERS clinical practice guideline: children and adolescents with bronchiectasis (2021)",
+      "ERS and ATS: diagnosis of primary ciliary dyskinesia (2025)",
+      "CF Foundation: consensus on diagnosis of cystic fibrosis (2017)",
+      "European guideline on pancreatic exocrine insufficiency (2025)",
+      "IAP Standard Treatment Guidelines 2022: protracted bacterial bronchitis",
+      "National Policy for Rare Diseases, MoHFW (2021)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-cfb-sweat",
+    "q-cfb-pbb"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cfb-wet",
+      "level": 1,
+      "text": "A wet cough beyond 4 weeks",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-cfb-start",
+      "content": [
+        {
+          "text": "A child who coughs wetly "
+        },
+        {
+          "text": "every day for more than 4 weeks",
+          "bold": true
+        },
+        {
+          "text": " is not having \"one cold after another\", and it is not asthma. There is infected mucus in the airway. Left alone, it runs one road: "
+        },
+        {
+          "text": "protracted bacterial bronchitis (PBB), then chronic suppurative lung disease, then bronchiectasis",
+          "bold": true
+        },
+        {
+          "text": ". In a child the early part of that road can still be reversed."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cfb-pointers",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-club",
+          "text": [
+            {
+              "text": "Clubbing",
+              "bold": true
+            },
+            {
+              "text": ", chest deformity, poor growth, haemoptysis, low oxygen"
+            }
+          ]
+        },
+        {
+          "id": "i-gut",
+          "text": "Oily, bulky stools, rectal prolapse, or a salty taste to the skin"
+        },
+        {
+          "id": "i-nose",
+          "text": [
+            {
+              "text": "A "
+            },
+            {
+              "text": "runny nose every day from birth",
+              "bold": true
+            },
+            {
+              "text": ", glue ear, a heart on the right side"
+            }
+          ]
+        },
+        {
+          "id": "i-new",
+          "text": "Breathing trouble at birth in a term baby"
+        },
+        {
+          "id": "i-inf",
+          "text": "Severe, odd or repeated infections elsewhere: think of immune deficiency and HIV"
+        },
+        {
+          "id": "i-feed",
+          "text": "Cough with feeds, or a brain disorder: aspiration"
+        },
+        {
+          "id": "i-one",
+          "text": "One lobe again and again: inhaled object, node, narrow bronchus"
+        },
+        {
+          "id": "i-fam",
+          "text": "Parents related by blood, a sibling who died in infancy"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cfb-pbb",
+      "content": [
+        {
+          "text": "PBB",
+          "bold": true
+        },
+        {
+          "text": " is a clinical diagnosis: a wet cough over 4 weeks, no pointer to another cause, and a cure with "
+        },
+        {
+          "text": "2 weeks",
+          "bold": true
+        },
+        {
+          "text": " of the right antibiotic. The germs are Haemophilus influenzae, pneumococcus and Moraxella. IAP's first choice is "
+        },
+        {
+          "text": "co-amoxiclav",
+          "bold": true
+        },
+        {
+          "text": ": 45 mg/kg/day of amoxicillin in 2 doses (at most 875 mg amoxicillin a dose). Less than 2 weeks invites relapse. More than 3 episodes a year, or failure of 4 weeks, calls for CT, a sweat test and immune tests."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cfb-path",
+      "title": "Wet cough for more than 4 weeks",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Any pointer above, or an abnormal film beyond mild wall thickening?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-n3"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Likely PBB. Test for tuberculosis if there is contact, fever or weight loss. Give co-amoxiclav for 2 weeks. Is the cough gone?",
+          "branches": [
+            {
+              "label": "Gone",
+              "outcome": "PBB confirmed. See him again: more than 3 episodes in a year needs the full search"
+            },
+            {
+              "label": "Better, not gone",
+              "outcome": "Give 2 more weeks. If it is still there at 4 weeks, start the full search"
+            },
+            {
+              "label": "No change",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "CT of the chest, sweat chloride, blood count, IgG, IgA, IgM, IgE, vaccine antibodies, HIV and TB tests, sputum culture, spirometry from about 6 years. Bronchoscopy with washings if in doubt. Is a cause found?",
+          "branches": [
+            {
+              "label": "Cystic fibrosis",
+              "outcome": "CF care, below"
+            },
+            {
+              "label": "Situs inversus, or nose and ear disease from birth",
+              "outcome": "Tests for PCD"
+            },
+            {
+              "label": "None",
+              "outcome": "Treat as bronchiectasis, and review the search each year"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cfb-pbb",
+      "questionId": "q-cfb-pbb"
+    },
+    {
+      "type": "heading",
+      "id": "h-cfb-cf",
+      "level": 1,
+      "text": "Cystic fibrosis",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-cfb-gene",
+      "content": [
+        {
+          "text": "Cystic fibrosis (CF) is autosomal recessive. The "
+        },
+        {
+          "text": "CFTR",
+          "bold": true
+        },
+        {
+          "text": " gene on chromosome 7 makes a channel for chloride and bicarbonate. Without it, mucus in the lung, pancreas, bile ducts, gut and vas deferens is thick and dry, while the sweat duct cannot take salt back, so "
+        },
+        {
+          "text": "sweat is salty",
+          "bold": true
+        },
+        {
+          "text": ". Each further child of the same parents has a 1 in 4 risk. F508del is about 20 to 55% of the genes in Indian series, against some 70% or more in Europe, so a small gene panel misses many of our children."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cfb-ages",
+      "caption": "The face of CF by age",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Picture"
+      ],
+      "rows": [
+        {
+          "id": "r-nb",
+          "cells": [
+            [
+              {
+                "text": "Newborn",
+                "bold": true
+              }
+            ],
+            "Meconium ileus, bowel atresia, jaundice that lasts"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            [
+              {
+                "text": "Infant",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Hungry but thin, oily stools, wet cough. "
+              },
+              {
+                "text": "Oedema with low albumin and anaemia",
+                "bold": true
+              },
+              {
+                "text": ". In hot weather, dehydration with "
+              },
+              {
+                "text": "low sodium, chloride and potassium and a high bicarbonate",
+                "bold": true
+              },
+              {
+                "text": " (pseudo-Bartter)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ch",
+          "cells": [
+            [
+              {
+                "text": "Child",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "\"Pneumonia\" each season, clubbing, "
+              },
+              {
+                "text": "nasal polyps",
+                "bold": true
+              },
+              {
+                "text": ", rectal prolapse, bronchiectasis"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-teen",
+          "cells": [
+            [
+              {
+                "text": "Teenager",
+                "bold": true
+              }
+            ],
+            "Diabetes, liver disease, pancreatitis, allergic aspergillosis, late puberty, no sperm in the semen"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cfb-polyp",
+      "content": [
+        {
+          "text": "Nasal polyps in a child are CF until the sweat test says no.",
+          "bold": true
+        },
+        {
+          "text": " So is Pseudomonas or Staphylococcus aureus in the sputum of a thin child with a wet cough."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cfb-sweat",
+      "caption": "Sweat chloride: pilocarpine on the forearm, at any age beyond 2 weeks and 2 kg",
+      "rowHeaders": true,
+      "columns": [
+        "Chloride",
+        "Meaning",
+        "Next"
+      ],
+      "rows": [
+        {
+          "id": "r-hi",
+          "cells": [
+            [
+              {
+                "text": "60 mmol/L or more",
+                "bold": true
+              }
+            ],
+            "CF, with a fitting picture",
+            "Repeat on another day, and test the gene"
+          ]
+        },
+        {
+          "id": "r-mid",
+          "cells": [
+            [
+              {
+                "text": "30 to 59",
+                "bold": true
+              }
+            ],
+            "Possible",
+            "Repeat, full CFTR gene test, CF centre"
+          ]
+        },
+        {
+          "id": "r-lo",
+          "cells": [
+            [
+              {
+                "text": "Below 30",
+                "bold": true
+              }
+            ],
+            "Unlikely",
+            "Look elsewhere. Think again if the picture is strong"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cfb-sweattrap",
+      "title": "Where people go wrong: trusting one sweat test",
+      "content": [
+        {
+          "text": "Too little sweat, "
+        },
+        {
+          "text": "oedema",
+          "bold": true
+        },
+        {
+          "text": ", dehydration, eczema or a careless laboratory give false answers. Repeat a result that does not fit. A conductivity test is a screen where chloride cannot be measured: send a raised result for chloride. Newborn screening uses blood "
+        },
+        {
+          "text": "trypsinogen (IRT)",
+          "bold": true
+        },
+        {
+          "text": ". India has no national CF screening."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cfb-salt",
+      "questionId": "q-cfb-salt"
+    },
+    {
+      "type": "table",
+      "id": "b-cfb-care",
+      "caption": "Daily care",
+      "rowHeaders": true,
+      "columns": [
+        "Aim",
+        "What",
+        "Dose or detail"
+      ],
+      "rows": [
+        {
+          "id": "r-clear",
+          "cells": [
+            [
+              {
+                "text": "Clear the mucus",
+                "bold": true
+              }
+            ],
+            "Physiotherapy twice a day, then sport",
+            "Dornase alfa 2.5 mg nebulised once a day. Hypertonic saline 7%, 4 mL twice a day, after salbutamol. Try the first dose in hospital"
+          ]
+        },
+        {
+          "id": "r-feed",
+          "cells": [
+            [
+              {
+                "text": "Feed",
+                "bold": true
+              }
+            ],
+            "Normal Indian diet with extra ghee, nuts and curd, to a BMI at the 50th centile or above",
+            "Enzymes with every meal and snack"
+          ]
+        },
+        {
+          "id": "r-salt",
+          "cells": [
+            [
+              {
+                "text": "Salt",
+                "bold": true
+              }
+            ],
+            "More in heat, fever and sport",
+            "About one eighth of a teaspoon a day under 6 months, one quarter after that"
+          ]
+        },
+        {
+          "id": "r-vit",
+          "cells": [
+            [
+              {
+                "text": "Vitamins A, D, E, K",
+                "bold": true
+              }
+            ],
+            "Every day, with food and enzymes",
+            "Vitamin D 400 to 500 IU in infants, 800 to 1,000 IU at 1 to 10 years. Check levels yearly"
+          ]
+        },
+        {
+          "id": "r-vac",
+          "cells": [
+            [
+              {
+                "text": "Protect",
+                "bold": true
+              }
+            ],
+            "Influenza vaccine each year, pneumococcal, measles, varicella",
+            "Keep children with CF apart from each other in clinics"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cfb-sweat",
+      "questionId": "q-cfb-sweat"
+    },
+    {
+      "type": "table",
+      "id": "b-cfb-bugs",
+      "caption": "Infection in CF",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-first",
+          "cells": [
+            [
+              {
+                "text": "First Pseudomonas",
+                "bold": true
+              },
+              {
+                "text": ", well child"
+              }
+            ],
+            [
+              {
+                "text": "Inhaled "
+              },
+              {
+                "text": "tobramycin 300 mg twice a day for 28 days",
+                "bold": true
+              },
+              {
+                "text": ", then culture again"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-chr",
+          "cells": [
+            [
+              {
+                "text": "Chronic Pseudomonas",
+                "bold": true
+              }
+            ],
+            "Inhaled tobramycin in alternate months or colistimethate. Azithromycin three times a week from 6 years: 250 mg under 40 kg, 500 mg from 40 kg. Rule out other mycobacteria first"
+          ]
+        },
+        {
+          "id": "r-ex",
+          "cells": [
+            [
+              {
+                "text": "Flare",
+                "bold": true
+              },
+              {
+                "text": ": more cough and sputum, lost weight, fall in FEV1"
+              }
+            ],
+            [
+              {
+                "text": "Culture, more physiotherapy. Mild: 2 weeks by mouth. Severe: "
+              },
+              {
+                "text": "two IV drugs for Pseudomonas, 10 to 14 days",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-iv",
+          "cells": [
+            "IV doses",
+            "Ceftazidime 50 mg/kg 8-hourly (maximum 2 g a dose, though some CF centres go to 3 g) with tobramycin 10 mg/kg once a day (maximum 660 mg), by drug level and creatinine"
+          ]
+        },
+        {
+          "id": "r-staph",
+          "cells": [
+            "Staphylococcus aureus",
+            "Co-amoxiclav or cloxacillin by culture"
+          ]
+        },
+        {
+          "id": "r-bcc",
+          "cells": [
+            "Burkholderia cepacia complex",
+            "May bring a fast decline, and many centres will not transplant. Keep the child apart from others with CF and treat by culture at a CF centre"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cfb-mod",
+      "content": [
+        {
+          "text": "CFTR modulators",
+          "bold": true
+        },
+        {
+          "text": " repair the protein itself. Elexacaftor, tezacaftor and ivacaftor together help children with at least one F508del gene, and many with other responsive genes, from 2 years (US licence). Lung function, weight and flares all improve. Watch liver enzymes, mood and the lens. Rifampicin cancels the effect, so do not start blind TB drugs. So "
+        },
+        {
+          "text": "every child with CF needs a full gene result",
+          "bold": true
+        },
+        {
+          "text": ", even where the drug cannot yet be had."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cfb-comp",
+      "caption": "What else to look for",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Clue",
+        "Action"
+      ],
+      "rows": [
+        {
+          "id": "r-dm",
+          "cells": [
+            [
+              {
+                "text": "CF diabetes",
+                "bold": true
+              }
+            ],
+            "Silent, or loss of weight and lung function",
+            [
+              {
+                "text": "Glucose tolerance test each year from "
+              },
+              {
+                "text": "10 years",
+                "bold": true
+              },
+              {
+                "text": ". Insulin, with no cut in calories"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-liv",
+          "cells": [
+            "Liver disease",
+            "Big spleen, raised enzymes",
+            "Yearly examination and enzymes, ultrasound"
+          ]
+        },
+        {
+          "id": "r-gut",
+          "cells": [
+            "Distal intestinal obstruction",
+            "Pain and a mass in the right lower belly",
+            "Fluids and macrogol. Keep the surgeon informed"
+          ]
+        },
+        {
+          "id": "r-abpa",
+          "cells": [
+            "Allergic aspergillosis",
+            "Wheeze that will not settle, IgE above 500 IU/mL",
+            "Prednisolone, with an azole"
+          ]
+        },
+        {
+          "id": "r-air",
+          "cells": [
+            "Pneumothorax, big haemoptysis",
+            "Sudden pain, or fresh blood",
+            "Admit. Drain, or embolise a bronchial artery"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cfb-other",
+      "level": 1,
+      "text": "PCD and bronchiectasis",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-cfb-pcd",
+      "content": [
+        {
+          "text": "Primary ciliary dyskinesia (PCD)",
+          "bold": true
+        },
+        {
+          "text": ": the cilia do not beat, so mucus stands still from birth. Four clues: "
+        },
+        {
+          "text": "unexplained breathing trouble in a term newborn, a wet cough all year from infancy, a blocked runny nose all year from infancy, and organs on the wrong side",
+          "bold": true
+        },
+        {
+          "text": " (about half). Add glue ear that keeps discharging after grommets. "
+        },
+        {
+          "text": "Kartagener triad",
+          "bold": true
+        },
+        {
+          "text": " is situs inversus, sinusitis and bronchiectasis. Men are often infertile, and women have more ectopic pregnancies."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cfb-pcdtest",
+      "caption": "Proving PCD",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-nno",
+          "cells": [
+            [
+              {
+                "text": "Nasal nitric oxide",
+                "bold": true
+              }
+            ],
+            "Low, under 77 nL/min on a standard machine, from about 5 years. CF must be excluded first, since it can be low there too"
+          ]
+        },
+        {
+          "id": "r-gene",
+          "cells": [
+            [
+              {
+                "text": "Gene panel",
+                "bold": true
+              }
+            ],
+            "Two disease-causing variants prove it. A normal panel does not exclude it"
+          ]
+        },
+        {
+          "id": "r-tem",
+          "cells": [
+            [
+              {
+                "text": "Electron microscopy",
+                "bold": true
+              }
+            ],
+            "A typical defect, such as missing outer dynein arms, proves it. Often normal, so a normal result does not exclude it"
+          ]
+        },
+        {
+          "id": "r-hs",
+          "cells": [
+            "High-speed video, immunofluorescence",
+            "Expert centres. Take the brushing when free of a cold for 4 to 6 weeks"
+          ]
+        },
+        {
+          "id": "r-sac",
+          "cells": [
+            "Saccharin test",
+            "No longer used in children"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cfb-pcdcare",
+      "content": [
+        {
+          "text": "There is no drug yet that repairs the cilia. Treat as bronchiectasis: airway clearance every day, early antibiotics for a wet cough, culture every 3 months, hearing tests, vaccines. "
+        },
+        {
+          "text": "Azithromycin three times a week for 6 months (250 mg under 40 kg, 500 mg from 40 kg) cut flares by about half",
+          "bold": true
+        },
+        {
+          "text": " in the BESTCILIA trial. Avoid more grommets, since ears then discharge for years. Look for heart defects, which are common when the organs are partly turned."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cfb-pcdq",
+      "questionId": "q-cfb-pcdq"
+    },
+    {
+      "type": "text",
+      "id": "b-cfb-be",
+      "content": [
+        {
+          "text": "Bronchiectasis",
+          "bold": true
+        },
+        {
+          "text": " is wide, thick-walled bronchi that do not taper, with a wet cough and flares. In India think of "
+        },
+        {
+          "text": "past pneumonia, tuberculosis, measles, whooping cough and an inhaled object",
+          "bold": true
+        },
+        {
+          "text": " first, then CF, PCD, immune deficiency and aspiration. A plain film misses it. On CT the bronchus is wide against its artery: a ratio "
+        },
+        {
+          "text": "above 0.8 is abnormal in a child",
+          "bold": true
+        },
+        {
+          "text": ", not the adult 1. Scan him when well, for some widening goes away after an infection."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cfb-becare",
+      "caption": "Care of bronchiectasis not due to CF (ERS 2021)",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-acts",
+          "cells": [
+            [
+              {
+                "text": "Airway clearance",
+                "bold": true
+              }
+            ],
+            "Taught by a chest physiotherapist, daily. Blowing games and positions for the small, breathing cycles and valve devices for the older"
+          ]
+        },
+        {
+          "id": "r-flare",
+          "cells": [
+            [
+              {
+                "text": "Flare",
+                "bold": true
+              },
+              {
+                "text": ": more wet cough for 3 days or more"
+              }
+            ],
+            [
+              {
+                "text": "Antibiotic for "
+              },
+              {
+                "text": "14 days",
+                "bold": true
+              },
+              {
+                "text": ". Co-amoxiclav is first choice, unless culture says otherwise. IV if he is ill or low in oxygen"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pseudo",
+          "cells": [
+            [
+              {
+                "text": "First Pseudomonas",
+                "bold": true
+              }
+            ],
+            "Try to clear it: ciprofloxacin 20 mg/kg twice a day (maximum 750 mg a dose) for 2 weeks, often with an inhaled drug"
+          ]
+        },
+        {
+          "id": "r-macro",
+          "cells": [
+            [
+              {
+                "text": "More than 1 admission, or 3 or more flares a year",
+                "bold": true
+              }
+            ],
+            "Azithromycin 10 mg/kg (maximum 500 mg) three times a week for at least 6 months. Rule out tuberculosis and other mycobacteria first"
+          ]
+        },
+        {
+          "id": "r-never",
+          "cells": [
+            [
+              {
+                "text": "Not dornase alfa",
+                "bold": true
+              }
+            ],
+            "It helps in CF, and does harm here. No routine inhaled steroid"
+          ]
+        },
+        {
+          "id": "r-surg",
+          "cells": [
+            "Surgery",
+            "Rare: one bad lobe, after full medical care"
+          ]
+        },
+        {
+          "id": "r-see",
+          "cells": [
+            "Follow-up",
+            "Every 3 to 6 months: growth, oxygen, spirometry, culture, smoke at home"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-cfb-tbcase",
+      "title": "Two courses of TB drugs",
+      "presentation": "An 8-year-old girl has had cough with sputum for 3 years. She has been given TB treatment twice, with no positive test. She is on the 1st centile for weight, and clubbed.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "Which three questions come first?",
+          "reveal": "Are the stools oily or hard to flush? Is the nose wet every day since infancy? Did she ever choke, or have severe pneumonia or measles?"
+        },
+        {
+          "id": "s-s2",
+          "prompt": "Which tests this week?",
+          "reveal": "Sputum for culture and for TB by a molecular test. CT chest. Sweat chloride. Immunoglobulins, HIV test. Faecal elastase."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "Sweat chloride is 98, sputum grows Pseudomonas. What now?",
+          "reveal": "Repeat the sweat test and send the full CFTR gene. Treat the infection, start enzymes, vitamins, salt and airway clearance, and link her to a CF centre."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "What does the family need?",
+          "reveal": "A plan on paper, a trained parent, testing of brothers and sisters, and genetic counselling before the next pregnancy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cfb-beq",
+      "questionId": "q-cfb-beq"
+    },
+    {
+      "type": "heading",
+      "id": "h-cfb-panc",
+      "level": 1,
+      "text": "The pancreas that does not digest",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cfb-embryo",
+      "content": [
+        {
+          "text": "The pancreas grows from "
+        },
+        {
+          "text": "two buds",
+          "bold": true
+        },
+        {
+          "text": ". The ventral bud turns behind the duodenum to join the dorsal one. If it wraps around, the result is an "
+        },
+        {
+          "text": "annular pancreas",
+          "bold": true
+        },
+        {
+          "text": ": vomiting in the newborn, with a double bubble, often with Down syndrome. If the ducts fail to join, the result is "
+        },
+        {
+          "text": "pancreas divisum",
+          "bold": true
+        },
+        {
+          "text": ": common, mostly silent, sometimes a cause of repeated pancreatitis. Most of the gland must fail, over 90%, before fat appears in the stool."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cfb-pi",
+      "caption": "Fat in the stool from pancreatic failure",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r-cf",
+          "cells": [
+            [
+              {
+                "text": "Cystic fibrosis",
+                "bold": true
+              },
+              {
+                "text": ", the commonest"
+              }
+            ],
+            "Wet cough, salty skin. About 85% have it, most by 1 year"
+          ]
+        },
+        {
+          "id": "r-sds",
+          "cells": [
+            [
+              {
+                "text": "Shwachman-Diamond syndrome",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Low neutrophils",
+                "bold": true
+              },
+              {
+                "text": ", short stature, narrow chest, bony changes, normal sweat test. Risk of marrow failure and leukaemia"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-jb",
+          "cells": [
+            "Johanson-Blizzard syndrome",
+            "Small nose wings, deafness, scalp defects, thyroid failure"
+          ]
+        },
+        {
+          "id": "r-pear",
+          "cells": [
+            "Pearson syndrome",
+            "Anaemia with sideroblasts from infancy, lactic acidosis"
+          ]
+        },
+        {
+          "id": "r-ent",
+          "cells": [
+            "Enterokinase lack",
+            "Early diarrhoea, oedema, low protein. Normal lipase"
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            "Chronic pancreatitis, severe malnutrition",
+            "Pain with stones, or wasting. In malnutrition it recovers with feeding"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cfb-tests",
+      "caption": "Testing the pancreas",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Use"
+      ],
+      "rows": [
+        {
+          "id": "r-fe1",
+          "cells": [
+            [
+              {
+                "text": "Faecal elastase-1",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "First test, one spot stool. "
+              },
+              {
+                "text": "Below 200 mcg/g is low",
+                "bold": true
+              },
+              {
+                "text": ", below 100 is severe. Enzymes by mouth do not change it. Watery stool gives a false low"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fat",
+          "cells": [
+            "72-hour fat balance",
+            "The old standard: more than 7% of fat eaten is lost. Unpleasant, rarely done"
+          ]
+        },
+        {
+          "id": "r-sudan",
+          "cells": [
+            "Sudan stain of stool",
+            "A cheap screen for fat drops"
+          ]
+        },
+        {
+          "id": "r-sec",
+          "cells": [
+            "Secretin test through an endoscope",
+            "Most exact, for doubtful cases"
+          ]
+        },
+        {
+          "id": "r-blood",
+          "cells": [
+            "Trypsinogen, amylase and lipase in blood",
+            "Trypsinogen is low once the gland has failed. Amylase does not test digestion"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cfb-pert",
+      "caption": "Pancreatic enzymes (lipase units)",
+      "rowHeaders": true,
+      "columns": [
+        "Child",
+        "Start",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-inf",
+          "cells": [
+            "Infant",
+            "About 2,000 to 5,000 units with each 120 mL feed",
+            "Open the capsule onto a spoon of fruit puree. Then wipe the mouth, for beads burn the gums"
+          ]
+        },
+        {
+          "id": "r-tod",
+          "cells": [
+            "1 to 4 years",
+            "1,000 units/kg a meal, half with snacks",
+            "Do not crush or chew"
+          ]
+        },
+        {
+          "id": "r-old",
+          "cells": [
+            "Over 4 years",
+            "500 units/kg a meal, half with snacks",
+            "Give at the start, and more in the middle of a long meal"
+          ]
+        },
+        {
+          "id": "r-max",
+          "cells": [
+            [
+              {
+                "text": "Everyone",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Never above 2,500 units/kg a meal or 10,000 units/kg a day",
+                "bold": true
+              }
+            ],
+            "Above this the colon can scar (fibrosing colonopathy)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cfb-india",
+      "content": [
+        {
+          "text": "CF in India is missed, not absent. In a recent Indian series of 56 infants with CF, "
+        },
+        {
+          "text": "41% died, half of them by 5 months",
+          "bold": true
+        },
+        {
+          "text": ", and swelling, anaemia and low albumin marked those at risk. Children are treated for malnutrition, asthma or TB first. Sweat testing exists only in some teaching hospitals, so know yours. The National Policy for Rare Diseases, 2021 lists CF, with modulators in its high-cost group. Enzymes, salt, feeding, physiotherapy and early antibiotics are within reach now, and they save lives."
+        }
+      ],
+      "sources": [
+        "National Policy for Rare Diseases, MoHFW (2021)",
+        "Indian infant CF mortality series (2025), PMC12452779",
+        "IAP Standard Treatment Guidelines 2022: protracted bacterial bronchitis"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cfb-pertq",
+      "questionId": "q-cfb-pertq"
+    },
+    {
+      "type": "summary",
+      "id": "b-cfb-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Wet cough over 4 weeks: 2 weeks of co-amoxiclav if well, a full search if any pointer or no cure by 4 weeks."
+        },
+        {
+          "id": "p-b",
+          "text": "Sweat chloride: 60 or more is CF, 30 to 59 possible, below 30 unlikely. Repeat what does not fit."
+        },
+        {
+          "id": "p-c",
+          "text": "Summer dehydration with low chloride and alkalosis is CF until tested."
+        },
+        {
+          "id": "p-d",
+          "text": "Term newborn distress, nose and cough from infancy, organs reversed: test for PCD."
+        },
+        {
+          "id": "p-e",
+          "text": "Bronchiectasis: airway clearance, 14 days for a flare, azithromycin for many flares, never dornase outside CF."
+        },
+        {
+          "id": "p-f",
+          "text": "Enzymes: at most 2,500 lipase units/kg a meal and 10,000 a day."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cfb-pbb",
+      "stem": "A thriving 3-year-old has had a rattling wet cough each day for 6 weeks. He is active, without fever. There is no clubbing, no wheeze, no contact with TB, and the film shows only mild wall thickening. What do you give?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Salbutamol and an inhaled steroid for 3 months"
+        },
+        {
+          "key": "B",
+          "text": "Anti-tuberculosis drugs"
+        },
+        {
+          "key": "C",
+          "text": "Co-amoxiclav for 2 weeks, then examine him again"
+        },
+        {
+          "key": "D",
+          "text": "A cough syrup with an antihistamine"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A long cough is often called asthma",
+          "B": "Cough beyond 2 weeks must raise TB",
+          "D": "It is what parents ask for"
+        },
+        "whyRight": "Well child, daily wet cough, no pointers: PBB. If the cough outlasts 4 weeks of treatment, search for bronchiectasis and its causes.",
+        "memoryCues": [
+          "Wet, well, over 4 weeks: 2 weeks."
+        ],
+        "allOptions": {
+          "A": "Asthma gives a dry cough and wheeze that vary",
+          "B": "Raise it and test for it. He has no other feature, so do not treat blind",
+          "C": "The cure of the cough makes the diagnosis",
+          "D": "It dries mucus and treats nothing"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: protracted bacterial bronchitis"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "PBB",
+        "chronic cough"
+      ],
+      "teaches": [
+        "b-cfb-pbb",
+        "b-cfb-start"
+      ]
+    },
+    {
+      "id": "q-cfb-salt",
+      "stem": "A 6-month-old is brought in May, limp and dry, with no diarrhoea and little vomiting. Sodium 124, potassium 2.6, chloride 76, bicarbonate 36 mmol/L. Urine chloride is low. A brother died at 5 months of \"pneumonia\". What next, after normal saline with potassium?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Indometacin for Bartter syndrome"
+        },
+        {
+          "key": "B",
+          "text": "Sweat chloride and CFTR gene test, with salt by mouth through the summer"
+        },
+        {
+          "key": "C",
+          "text": "Ultrasound for pyloric stenosis"
+        },
+        {
+          "key": "D",
+          "text": "Hydrocortisone for adrenal crisis"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The blood picture matches Bartter syndrome",
+          "C": "It also gives low chloride with alkalosis",
+          "D": "Low sodium and shock suggest it"
+        },
+        "whyRight": "Low sodium, chloride and potassium with alkalosis and low urine chloride, without enough vomiting, is loss of salt in sweat. The brother's death fits too.",
+        "memoryCues": [
+          "Summer, salt, alkalosis, sibling: sweat test."
+        ],
+        "allOptions": {
+          "A": "In Bartter syndrome the urine chloride is high. Here the salt is lost elsewhere",
+          "B": "Salt loss in sweat explains it all",
+          "C": "It shows at 3 to 6 weeks with forceful vomiting",
+          "D": "That gives a high potassium and acidosis"
+        },
+        "references": [
+          {
+            "source": "CF Foundation: consensus on diagnosis of cystic fibrosis (2017)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "pseudo-Bartter",
+        "cystic fibrosis"
+      ],
+      "teaches": [
+        "b-cfb-ages",
+        "b-cfb-gene"
+      ]
+    },
+    {
+      "id": "q-cfb-sweat",
+      "stem": "A 4-year-old with daily wet cough and Pseudomonas in the sputum has a sweat chloride of 44 mmol/L. A panel of 5 common CF genes finds none. What do you tell the family?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CF is still possible: repeat the sweat chloride and test the whole CFTR gene"
+        },
+        {
+          "key": "B",
+          "text": "CF is excluded, since the gene panel is normal"
+        },
+        {
+          "key": "C",
+          "text": "CF is proved, since the value is above 30"
+        },
+        {
+          "key": "D",
+          "text": "The test is useless before 5 years"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A normal gene test sounds final",
+          "C": "It is above the normal band",
+          "D": "Lung function tests do need age"
+        },
+        "whyRight": "Between 30 and 59 the answer lies in a repeat and a full gene test. His Pseudomonas makes CF more likely. Test him for PCD and immune deficiency as well.",
+        "memoryCues": [
+          "30 to 59: repeat and read the whole gene."
+        ],
+        "allOptions": {
+          "A": "44 is in the middle band, and a small panel misses many Indian variants",
+          "B": "It looked for 5 of more than 2,000 variants",
+          "C": "Proof needs 60 or more, or two disease-causing genes",
+          "D": "Sweat testing works from about 2 weeks of age"
+        },
+        "references": [
+          {
+            "source": "CF Foundation: consensus on diagnosis of cystic fibrosis (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "sweat test"
+      ],
+      "teaches": [
+        "b-cfb-sweat",
+        "b-cfb-sweattrap"
+      ]
+    },
+    {
+      "id": "q-cfb-pcdq",
+      "stem": "A 7-year-old has had a wet cough and runny nose all his life. He was on oxygen for 3 days after a normal term birth. He has had three sets of grommets, and the heart sounds are on the right. Growth is good. Sweat chloride is 14 mmol/L. Which test comes next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nasal nitric oxide, with a gene panel for PCD"
+        },
+        {
+          "key": "B",
+          "text": "Repeat sweat test each year"
+        },
+        {
+          "key": "C",
+          "text": "Skin tests for allergy"
+        },
+        {
+          "key": "D",
+          "text": "CT of the sinuses"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "CF is the best-known cause",
+          "C": "A runny nose suggests allergy",
+          "D": "The sinuses are surely full"
+        },
+        "whyRight": "Term newborn distress, daily wet cough and nose from infancy, and a laterality defect together make PCD very likely.",
+        "memoryCues": [
+          "Term distress, wet nose, wrong side."
+        ],
+        "allOptions": {
+          "A": "Every clinical clue is present, and CF is excluded",
+          "B": "A chloride of 14 with good growth and situs inversus is not CF",
+          "C": "Allergy does not begin at birth or move the heart",
+          "D": "It shows the result, not the cause"
+        },
+        "references": [
+          {
+            "source": "ERS and ATS: diagnosis of primary ciliary dyskinesia (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "PCD"
+      ],
+      "teaches": [
+        "b-cfb-pcd",
+        "b-cfb-pcdtest"
+      ]
+    },
+    {
+      "id": "q-cfb-beq",
+      "stem": "A 9-year-old has bronchiectasis after severe pneumonia. CF, PCD, TB and immune tests are negative. She does her physiotherapy daily, yet has needed antibiotics for 4 flares this year. She grows Haemophilus, no Pseudomonas. What do you add?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dornase alfa each day"
+        },
+        {
+          "key": "B",
+          "text": "Azithromycin 10 mg/kg three times a week for at least 6 months"
+        },
+        {
+          "key": "C",
+          "text": "Removal of the worst lobe"
+        },
+        {
+          "key": "D",
+          "text": "Inhaled steroid in a high dose"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It thins mucus in CF",
+          "C": "The damage looks local",
+          "D": "It is in most inhalers at hand"
+        },
+        "whyRight": "Three or more flares a year, or more than one admission, is the ERS mark for a long-term macrolide. Exclude mycobacteria first, and ask about long QT in the family.",
+        "memoryCues": [
+          "Three flares: three times a week."
+        ],
+        "allOptions": {
+          "A": "Outside CF it brings more flares and faster loss of lung function",
+          "B": "It about halves flares in children with 3 or more a year",
+          "C": "Surgery comes last, for it can still improve",
+          "D": "Without asthma it gives no gain and more infection"
+        },
+        "references": [
+          {
+            "source": "ERS clinical practice guideline: children and adolescents with bronchiectasis (2021)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "bronchiectasis",
+        "macrolide"
+      ],
+      "teaches": [
+        "b-cfb-becare"
+      ]
+    },
+    {
+      "id": "q-cfb-pertq",
+      "stem": "A 5-year-old with CF, 16 kg, still has oily stools on 40,000 units of lipase with each of 3 meals and 10,000 with 2 snacks. What is the best step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Raise it to 60,000 units a meal"
+        },
+        {
+          "key": "B",
+          "text": "Stop enzymes and use a fat-free diet"
+        },
+        {
+          "key": "C",
+          "text": "Repeat faecal elastase to see if enzymes work"
+        },
+        {
+          "key": "D",
+          "text": "Keep the dose, check how it is taken and stored, and add an acid-lowering drug if all is right"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "More fat in the stool suggests more enzyme",
+          "B": "Less fat, less oil",
+          "C": "It is the pancreas test"
+        },
+        "whyRight": "40,000 units in 16 kg is 2,500 units/kg. Common faults are chewing, giving after food, heat damage and missed snacks. Acid in the gut also blocks the enzyme. Look for coeliac disease or giardia too.",
+        "memoryCues": [
+          "2,500 a meal, 10,000 a day: stop and think."
+        ],
+        "allOptions": {
+          "A": "He already takes 2,500 units/kg a meal, the limit",
+          "B": "He needs more calories than other children, not fewer",
+          "C": "It does not change with enzyme capsules",
+          "D": "At the limit, look for the reason, not for more units"
+        },
+        "references": [
+          {
+            "source": "European guideline on pancreatic exocrine insufficiency (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "enzymes",
+        "pancreatic insufficiency"
+      ],
+      "teaches": [
+        "b-cfb-pert",
+        "b-cfb-tests"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-cfb-1",
+      "front": "Protracted bacterial bronchitis: three criteria?",
+      "back": "Wet cough over 4 weeks, no other cause, gone after 2 weeks of the right antibiotic.",
+      "sourceBlockId": "b-cfb-pbb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cfb-2",
+      "front": "CF: inheritance and gene?",
+      "back": "Autosomal recessive, CFTR on chromosome 7.",
+      "sourceBlockId": "b-cfb-gene",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cfb-3",
+      "front": "Blood picture of pseudo-Bartter in CF?",
+      "back": "Low sodium, chloride and potassium with high bicarbonate.",
+      "sourceBlockId": "b-cfb-ages",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cfb-4",
+      "front": "Sweat chloride cut-offs?",
+      "back": "60 mmol/L or more: CF. 30 to 59: possible. Below 30: unlikely.",
+      "sourceBlockId": "b-cfb-sweat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cfb-5",
+      "front": "Nasal polyps in a child?",
+      "back": "Do a sweat test for CF.",
+      "sourceBlockId": "b-cfb-polyp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cfb-6",
+      "front": "First Pseudomonas in CF?",
+      "back": "Inhaled tobramycin 300 mg twice a day for 28 days.",
+      "sourceBlockId": "b-cfb-bugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cfb-7",
+      "front": "Screening for CF diabetes?",
+      "back": "Glucose tolerance test each year from 10 years. Treat with insulin.",
+      "sourceBlockId": "b-cfb-comp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cfb-8",
+      "front": "Kartagener triad?",
+      "back": "Situs inversus, sinusitis, bronchiectasis.",
+      "sourceBlockId": "b-cfb-pcd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cfb-9",
+      "front": "Nasal nitric oxide cut-off for PCD?",
+      "back": "Under 77 nL/min, with CF excluded.",
+      "sourceBlockId": "b-cfb-pcdtest",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cfb-10",
+      "front": "Broncho-arterial ratio that is abnormal in a child?",
+      "back": "Above 0.8.",
+      "sourceBlockId": "b-cfb-be",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cfb-11",
+      "front": "Antibiotic length for a flare of bronchiectasis?",
+      "back": "14 days.",
+      "sourceBlockId": "b-cfb-becare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cfb-12",
+      "front": "Dornase alfa in bronchiectasis not due to CF?",
+      "back": "Never. It increases flares.",
+      "sourceBlockId": "b-cfb-becare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cfb-13",
+      "front": "Fatty stools, low neutrophils, short stature, normal sweat test?",
+      "back": "Shwachman-Diamond syndrome.",
+      "sourceBlockId": "b-cfb-pi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cfb-14",
+      "front": "First test for pancreatic insufficiency?",
+      "back": "Faecal elastase-1. Below 200 mcg/g is low.",
+      "sourceBlockId": "b-cfb-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-cfb-15",
+      "front": "Limit for pancreatic enzymes?",
+      "back": "2,500 lipase units/kg a meal and 10,000 units/kg a day.",
+      "sourceBlockId": "b-cfb-pert",
+      "kind": "manual"
+    }
+  ]
+}

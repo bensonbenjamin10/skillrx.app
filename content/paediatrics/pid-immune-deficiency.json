@@ -1,0 +1,1691 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "pid-immune-deficiency",
+    "title": "The child who keeps getting infections: inborn errors of immunity",
+    "chapter": 164,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 26
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 26
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 19
+      }
+    ],
+    "aliases": [
+      "PID",
+      "Primary immunodeficiency",
+      "IEI",
+      "SCID",
+      "Bruton disease",
+      "XLA",
+      "CGD",
+      "DiGeorge syndrome",
+      "Wiskott-Aldrich syndrome",
+      "Low neutrophil count",
+      "Recurrent infections",
+      "High eosinophil count"
+    ],
+    "alsoCovers": [
+      165,
+      166,
+      167,
+      168,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      169
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "IUIS: classification of inborn errors of immunity (2024 update)",
+      "ESID registry: working definitions for clinical diagnosis (2019)",
+      "PIDTC: infection prevention in infants with SCID (2021)",
+      "ICMR: national registry of inborn errors of immunity (2026)",
+      "MoHFW: National Policy for Rare Diseases (2021)",
+      "German consensus guideline on diagnosing inborn errors of immunity (2025)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-pid-qpattern",
+    "q-pid-qscid"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-pid-see",
+      "level": 1,
+      "text": "Which child should worry you?",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-pid-normal",
+      "content": [
+        {
+          "text": "A healthy toddler in a creche may have "
+        },
+        {
+          "text": "6 to 10 colds a year",
+          "bold": true
+        },
+        {
+          "text": ". He is well in between, he grows, and each illness ends. The child to test is different: infections that are "
+        },
+        {
+          "text": "severe, unusual, slow to clear or in odd places",
+          "bold": true
+        },
+        {
+          "text": ", or infections with poor growth, autoimmunity or a dead sibling. More than 500 single-gene defects are known."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pid-signs",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Two or more pneumonias, or four or more ear infections, in a year."
+        },
+        {
+          "id": "i-b",
+          "text": "Two deep infections, such as sepsis, meningitis, bone or liver abscess."
+        },
+        {
+          "id": "i-c",
+          "text": "An odd germ: Pneumocystis, Aspergillus, Burkholderia, Serratia, or spread of BCG."
+        },
+        {
+          "id": "i-d",
+          "text": "Thrush after 1 year of age, or that keeps returning."
+        },
+        {
+          "id": "i-e",
+          "text": "Poor growth or long diarrhoea in an infant."
+        },
+        {
+          "id": "i-f",
+          "text": "Low platelets, haemolysis, bowel inflammation or HLH in a very young child."
+        },
+        {
+          "id": "i-g",
+          "text": [
+            {
+              "text": "Family history",
+              "bold": true
+            },
+            {
+              "text": ": a known defect, early infant deaths, or parents who are cousins."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pid-family",
+      "content": "Of all the signs, the family history is the strongest. Ask directly: \"Did any baby in either family die in the first year?\" Boys lost on the mother's side point to an X-linked disease. The usual ten warning signs miss many children, so a normal list does not end the search."
+    },
+    {
+      "type": "table",
+      "id": "b-pid-pattern",
+      "caption": "The germ tells you which arm has failed",
+      "rowHeaders": true,
+      "columns": [
+        "Arm",
+        "Usual age",
+        "Infections",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-t",
+          "cells": [
+            [
+              {
+                "text": "T cells",
+                "bold": true
+              },
+              {
+                "text": " (and combined)"
+              }
+            ],
+            "First 6 months",
+            "Thrush, Pneumocystis, CMV, long diarrhoea, BCG spread",
+            "SCID, DiGeorge, hyper-IgM"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            [
+              {
+                "text": "B cells, antibody",
+                "bold": true
+              }
+            ],
+            "After 6 months, as mother's IgG fades",
+            "Ear, sinus and lung: pneumococcus, Haemophilus. Giardia, enterovirus",
+            "XLA, IgA deficiency, CVID"
+          ]
+        },
+        {
+          "id": "r-p",
+          "cells": [
+            [
+              {
+                "text": "Phagocytes",
+                "bold": true
+              }
+            ],
+            "Any, often infancy",
+            "Abscess of skin, node, liver, bone. Staphylococcus, Aspergillus. Mouth ulcers",
+            "CGD, neutropenia, LAD"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            [
+              {
+                "text": "Complement",
+                "bold": true
+              }
+            ],
+            "Any",
+            "Meningococcus again and again (C5 to C9). Pneumococcus, lupus (C1, C2, C4)",
+            "Early or late complement defect"
+          ]
+        },
+        {
+          "id": "r-i",
+          "cells": [
+            [
+              {
+                "text": "Innate and NK",
+                "bold": true
+              }
+            ],
+            "Any",
+            "One germ family: BCG and Salmonella; herpes brain infection; pneumococcus with little fever",
+            "IL-12 and interferon gamma path, TLR3, MyD88, NK defects"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pid-tests",
+      "caption": "First tests, in any district with a laboratory link",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "What it shows",
+        "Trap"
+      ],
+      "rows": [
+        {
+          "id": "r-cbc",
+          "cells": [
+            [
+              {
+                "text": "Blood count with differential and smear",
+                "bold": true
+              }
+            ],
+            "Lymphocytes, neutrophils, platelet size",
+            [
+              {
+                "text": "Read by age. Under 1 year, lymphocytes "
+              },
+              {
+                "text": "below 2,500 per µL",
+                "bold": true
+              },
+              {
+                "text": " are low"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-hiv",
+          "cells": [
+            [
+              {
+                "text": "HIV test",
+                "bold": true
+              },
+              {
+                "text": " (PCR under 18 months)"
+              }
+            ],
+            "The commonest look-alike",
+            "Do this first"
+          ]
+        },
+        {
+          "id": "r-ig",
+          "cells": [
+            [
+              {
+                "text": "IgG, IgA, IgM, IgE",
+                "bold": true
+              }
+            ],
+            "Antibody defects; high IgE",
+            [
+              {
+                "text": "IgG dips normally at 3 to 6 months. Take blood "
+              },
+              {
+                "text": "before",
+                "bold": true
+              },
+              {
+                "text": " IVIG or plasma"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-flow",
+          "cells": [
+            [
+              {
+                "text": "Lymphocyte subsets",
+                "bold": true
+              }
+            ],
+            "T, B and NK numbers",
+            "Normal numbers do not prove normal function"
+          ]
+        },
+        {
+          "id": "r-dhr",
+          "cells": [
+            [
+              {
+                "text": "DHR flow test",
+                "bold": true
+              }
+            ],
+            "CGD",
+            "Has replaced the NBT test"
+          ]
+        },
+        {
+          "id": "r-ch",
+          "cells": [
+            [
+              {
+                "text": "CH50",
+                "bold": true
+              }
+            ],
+            "Whole classical complement path",
+            "Falls if the sample sits warm"
+          ]
+        },
+        {
+          "id": "r-vac",
+          "cells": [
+            "Tetanus antibody, before and 4 weeks after a dose",
+            "Whether antibody works",
+            "Useless after IVIG"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pid-second",
+      "content": [
+        {
+          "text": "Look for a secondary cause first.",
+          "bold": true
+        },
+        {
+          "text": " In India a weak immune system is far more often acquired than inherited: severe malnutrition, HIV, recent measles, diabetes, steroids or chemotherapy, a lost spleen, or protein lost through the kidney or gut (low IgG with low albumin). If one organ alone is hit, think of a local fault: a foreign body, reflux, cystic fibrosis, or a skull or spine leak in repeated meningitis."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pid-qpattern",
+      "questionId": "q-pid-qpattern"
+    },
+    {
+      "type": "heading",
+      "id": "h-pid-t",
+      "level": 1,
+      "text": "T cells and SCID: an emergency",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-pid-scid",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "severe combined immunodeficiency",
+          "bold": true
+        },
+        {
+          "text": " there are no working T cells, so antibody fails too. The baby looks normal at birth. From about 2 months come thrush, cough, long diarrhoea, poor growth, and sometimes a rash from the mother's T cells. There are no tonsils, no nodes and "
+        },
+        {
+          "text": "no thymus shadow",
+          "bold": true
+        },
+        {
+          "text": " on the film. Without a transplant most die in the first year or two. Transplanted before 3 and a half months, and before infection, over 9 in 10 live."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-pid-steps",
+      "title": "A sick young infant, and you suspect the immune system",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Thrush, poor growth, bad pneumonia or a BCG site that spreads. Send HIV PCR and a count. HIV?",
+          "branches": [
+            {
+              "label": "Positive",
+              "outcome": "Treat as HIV"
+            },
+            {
+              "label": "Negative",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Lymphocytes below 2,500 per µL?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat as SCID **today**: start the protection list, call an immunology or transplant centre, send lymphocyte subsets"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Still a typical story? T cells from the mother can hide SCID",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Send subsets with naive T cells all the same, and immunoglobulins"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Neutrophils very low, or abscesses?",
+          "branches": [
+            {
+              "label": "Low count",
+              "outcome": "Work up neutropenia"
+            },
+            {
+              "label": "Abscess, normal or high count",
+              "outcome": "DHR test; if the cord fell late, CD18"
+            },
+            {
+              "label": "Neither",
+              "outcome": "Immunoglobulins now, and again by age"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pid-protect",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "No live vaccine",
+              "bold": true
+            },
+            {
+              "text": ": no BCG, rotavirus, oral polio, MR or varicella. The home gets injected polio vaccine only."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Blood only if irradiated",
+              "bold": true
+            },
+            {
+              "text": ", leucocyte-reduced and CMV-negative. Donor lymphocytes can cause fatal graft-versus-host disease."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Breast milk",
+              "bold": true
+            },
+            {
+              "text": ": test the mother for CMV. If positive, most centres stop breastfeeding. Agree on safe feeding first."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Co-trimoxazole",
+              "bold": true
+            },
+            {
+              "text": " from 30 days of age: 2.5 mg/kg of trimethoprim twice a day, on 2 or 3 days a week."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "Fluconazole",
+              "bold": true
+            },
+            {
+              "text": " 3 to 6 mg/kg once a day."
+            }
+          ]
+        },
+        {
+          "id": "i-f",
+          "text": [
+            {
+              "text": "IVIG",
+              "bold": true
+            },
+            {
+              "text": " 400 to 600 mg/kg every 3 to 4 weeks, after blood is taken for tests."
+            }
+          ]
+        },
+        {
+          "id": "i-g",
+          "text": "Single room, clean hands, no visitors with a cold."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pid-trec",
+      "content": [
+        {
+          "text": "Newborn screening",
+          "bold": true
+        },
+        {
+          "text": " counts T cell receptor excision circles ("
+        },
+        {
+          "text": "TREC",
+          "bold": true
+        },
+        {
+          "text": ") in a dried heel-prick spot. New T cells carry them out of the thymus, so a low or absent TREC means few new T cells. The next step is lymphocyte subsets, with the protection list started the same day. It misses defects of antibody, neutrophils and complement."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pid-bcg",
+      "title": "Where people go wrong: calling it tuberculosis",
+      "content": [
+        {
+          "text": "A baby with a draining node in the left armpit, fever and a large liver may have "
+        },
+        {
+          "text": "BCG spreading",
+          "bold": true
+        },
+        {
+          "text": ", not caught TB. India gives BCG at birth, before anyone can know. It points to SCID, CGD or an interferon gamma path defect. Two things change: he needs immune tests this week, and "
+        },
+        {
+          "text": "pyrazinamide does not work",
+          "bold": true
+        },
+        {
+          "text": " on BCG. Specialists use isoniazid, rifampicin and ethambutol, with others added."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pid-qscid",
+      "questionId": "q-pid-qscid"
+    },
+    {
+      "type": "table",
+      "id": "b-pid-comb",
+      "caption": "Other T cell and combined defects",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Look for",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-dg",
+          "cells": [
+            [
+              {
+                "text": "DiGeorge (22q11 deletion)",
+                "bold": true
+              }
+            ],
+            "Heart defect of the outflow tract, low calcium, small jaw, cleft palate, late speech",
+            "Calcium, echo, T cell count. Live viral vaccines only if T cells are good"
+          ]
+        },
+        {
+          "id": "r-was",
+          "cells": [
+            [
+              {
+                "text": "Wiskott-Aldrich",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Boy with eczema, bleeding and "
+              },
+              {
+                "text": "small platelets",
+                "bold": true
+              }
+            ],
+            "Transplant early. Treatment for \"ITP\" fails"
+          ]
+        },
+        {
+          "id": "r-higm",
+          "cells": [
+            [
+              {
+                "text": "Hyper-IgM (CD40 ligand)",
+                "bold": true
+              }
+            ],
+            "Low IgG and IgA, IgM normal or high, neutropenia, Pneumocystis, Cryptosporidium",
+            "Co-trimoxazole, IVIG, boiled water, transplant"
+          ]
+        },
+        {
+          "id": "r-at",
+          "cells": [
+            [
+              {
+                "text": "Ataxia telangiectasia",
+                "bold": true
+              }
+            ],
+            "Wobbly toddler, later red eye vessels, high alpha-fetoprotein",
+            "Keep X-rays and CT few: the cells break easily"
+          ]
+        },
+        {
+          "id": "r-hie",
+          "cells": [
+            [
+              {
+                "text": "Hyper-IgE (STAT3)",
+                "bold": true
+              }
+            ],
+            "Eczema, cold boils, lung cysts, milk teeth that stay, fractures",
+            "Anti-staphylococcal cover for years"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pid-calcium",
+      "content": [
+        {
+          "text": "A newborn who fits with a "
+        },
+        {
+          "text": "low calcium",
+          "bold": true
+        },
+        {
+          "text": " and has a heart murmur needs two more tests: a T cell count and a 22q11 test. Most children with this deletion keep enough T cells. The few with none have complete DiGeorge syndrome and need the SCID protection list."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pid-qwas",
+      "questionId": "q-pid-qwas"
+    },
+    {
+      "type": "heading",
+      "id": "h-pid-b",
+      "level": 1,
+      "text": "Antibody defects and immunoglobulin",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-pid-ab",
+      "caption": "Four antibody problems",
+      "rowHeaders": true,
+      "columns": [
+        "Condition",
+        "Clues",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-xla",
+          "cells": [
+            [
+              {
+                "text": "X-linked agammaglobulinaemia (BTK gene)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Boy, ill after 6 months, "
+              },
+              {
+                "text": "no tonsils",
+                "bold": true
+              },
+              {
+                "text": ", B cells under 2%, all immunoglobulins very low. Enterovirus in the brain"
+              }
+            ],
+            "Immunoglobulin for life. No oral polio vaccine"
+          ]
+        },
+        {
+          "id": "r-iga",
+          "cells": [
+            [
+              {
+                "text": "Selective IgA deficiency",
+                "bold": true
+              }
+            ],
+            "Age 4 or more, IgA under 7 mg/dL, IgG and IgM normal. Most are well. Coeliac disease and allergy are commoner",
+            "No immunoglobulin. Treat infections. Check coeliac disease with an IgG-based test. Rarely, plasma or blood causes anaphylaxis: use washed cells after any reaction"
+          ]
+        },
+        {
+          "id": "r-cvid",
+          "cells": [
+            [
+              {
+                "text": "Common variable immunodeficiency",
+                "bold": true
+              }
+            ],
+            "Usually after 4 years, often teenagers. Low IgG with low IgA or IgM, poor vaccine response",
+            "Immunoglobulin. Watch for low platelets, lung and bowel disease"
+          ]
+        },
+        {
+          "id": "r-thi",
+          "cells": [
+            [
+              {
+                "text": "Transient low IgG of infancy",
+                "bold": true
+              }
+            ],
+            "Low IgG past 6 months, normal vaccine response, thriving",
+            "Wait. It mends by 2 to 4 years. Few need treatment"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pid-ivig",
+      "content": [
+        {
+          "text": "Dose.",
+          "bold": true
+        },
+        {
+          "text": " IVIG 400 to 600 mg/kg every 3 to 4 weeks, or under the skin 100 to 150 mg/kg every week at home. There is no fixed maximum: the dose follows the trough and the child. Aim for a trough IgG of at least "
+        },
+        {
+          "text": "700 to 800 mg/dL",
+          "bold": true
+        },
+        {
+          "text": ", and higher if infections go on or bronchiectasis has begun. Slow the drip for chills or headache. Stop for wheeze or low pressure and treat as anaphylaxis."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-pid-tonsil",
+      "content": [
+        {
+          "text": "Open the mouth. A boy of 2 years with repeated pneumonia and "
+        },
+        {
+          "text": "no visible tonsils",
+          "bold": true
+        },
+        {
+          "text": " has agammaglobulinaemia until his IgG is back. In an Indian series of 145 boys the first symptoms came at about 1 year and the diagnosis at 5. Those years cost lung."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pid-qxla",
+      "questionId": "q-pid-qxla"
+    },
+    {
+      "type": "heading",
+      "id": "h-pid-p",
+      "level": 1,
+      "text": "Phagocytes, white counts, complement and cure",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-pid-phag",
+      "caption": "Three neutrophil defects",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Clues",
+        "Prevent and treat"
+      ],
+      "rows": [
+        {
+          "id": "r-cgd",
+          "cells": [
+            [
+              {
+                "text": "Chronic granulomatous disease",
+                "bold": true
+              }
+            ],
+            "Abscesses of node, liver and bone; lungs; colitis; granulomas. DHR test abnormal",
+            "Co-trimoxazole 5 mg/kg/day of trimethoprim (at most 160 mg/day) in 2 doses. Itraconazole once a day: 100 mg, or 200 mg from 13 years or 50 kg. Avoid compost, hay and mulch. Transplant cures"
+          ]
+        },
+        {
+          "id": "r-lad",
+          "cells": [
+            [
+              {
+                "text": "Leucocyte adhesion deficiency 1 (CD18)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Cord off late, often after 3 to 4 weeks, with an infected stump. "
+              },
+              {
+                "text": "No pus",
+                "bold": true
+              },
+              {
+                "text": ", very high neutrophils, gum disease"
+              }
+            ],
+            "Antibiotics early. Transplant if severe"
+          ]
+        },
+        {
+          "id": "r-scn",
+          "cells": [
+            [
+              {
+                "text": "Severe congenital neutropenia",
+                "bold": true
+              }
+            ],
+            "Under 500 per µL from birth, stump or skin infection, mouth ulcers. Marrow stops at promyelocytes",
+            "G-CSF from 5 mcg/kg/day under the skin, raised by response. Yearly marrow for leukaemia"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pid-neut",
+      "content": [
+        {
+          "text": "Low neutrophils.",
+          "bold": true
+        },
+        {
+          "text": " Below 1,500 per µL is low (below 1,000 in infancy) and "
+        },
+        {
+          "text": "below 500 is severe",
+          "bold": true
+        },
+        {
+          "text": ". A virus is the usual cause: repeat the count in 1 to 2 weeks. In a well toddler with a low count for months, think of autoimmune neutropenia, which clears by itself by about 5 years. Ulcers and fever every "
+        },
+        {
+          "text": "21 days",
+          "bold": true
+        },
+        {
+          "text": " suggest cyclic neutropenia: count twice a week for 6 weeks. Look at drugs, B12, and marrow disease if other counts fall."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-pid-feverneut",
+      "title": "Where people go wrong: waiting for the culture",
+      "content": [
+        {
+          "text": "Fever with neutrophils below 500 is an emergency",
+          "bold": true
+        },
+        {
+          "text": ", even in a child who looks fair. Take cultures and give the first dose within the hour: piperacillin-tazobactam 100 mg/kg of piperacillin, at most 4 g, 8-hourly. A child with an autoimmune low count and no past severe infection may need less, on a specialist's word."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-pid-high",
+      "caption": "When a white count is high",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Usual cause",
+        "Do not miss"
+      ],
+      "rows": [
+        {
+          "id": "r-neu",
+          "cells": [
+            "Neutrophils high",
+            "Bacterial infection, steroids, stress, burns",
+            "LAD 1 if always very high; CML"
+          ]
+        },
+        {
+          "id": "r-leu",
+          "cells": [
+            "Above 50,000 per µL, left shift",
+            "Leukaemoid reaction: Shigella, sepsis, Down syndrome newborn",
+            "Blasts on the smear"
+          ]
+        },
+        {
+          "id": "r-lym",
+          "cells": [
+            "Lymphocytes high",
+            "Pertussis, viruses, EBV",
+            "Acute leukaemia"
+          ]
+        },
+        {
+          "id": "r-eos",
+          "cells": [
+            "Eosinophils above 500 per µL",
+            [
+              {
+                "text": "Worms",
+                "bold": true
+              },
+              {
+                "text": ", allergy, drugs, scabies"
+              }
+            ],
+            "At 1,500 or more for a month: look at the heart, and for DRESS, leukaemia, Omenn or hyper-IgE syndrome"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-pid-dys",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "IPEX",
+              "bold": true
+            },
+            {
+              "text": ": baby boy with watery diarrhoea, diabetes and eczema."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "ALPS",
+              "bold": true
+            },
+            {
+              "text": ": big nodes and spleen for months, with haemolysis or low platelets."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Primary HLH",
+              "bold": true
+            },
+            {
+              "text": ": fever, big spleen, falling counts, very high ferritin. Chediak-Higashi adds pale hair and giant granules."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Inflammatory bowel disease before 6 years",
+              "bold": true
+            },
+            {
+              "text": ", above all before 2: send immune and gene tests."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "Autoinflammatory disease",
+              "bold": true
+            },
+            {
+              "text": ": regular fevers with high CRP and no germ."
+            }
+          ]
+        },
+        {
+          "id": "i-f",
+          "text": [
+            {
+              "text": "X-linked lymphoproliferative disease",
+              "bold": true
+            },
+            {
+              "text": ": a boy who becomes gravely ill with EBV, with liver failure or HLH. Lymphoma or low IgG may follow."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-pid-comp",
+      "content": [
+        {
+          "text": "Complement and innate defects.",
+          "bold": true
+        },
+        {
+          "text": " A second meningococcal infection, or one in a relative too, calls for a "
+        },
+        {
+          "text": "CH50",
+          "bold": true
+        },
+        {
+          "text": ". Give conjugate meningococcal and pneumococcal vaccines, and treat every fever fast. Hereditary angioedema is a complement control defect: swelling without wheals. BCG or non-typhoid Salmonella spreading in a child with normal counts suggests the IL-12 and interferon gamma path. Herpes encephalitis can come from a TLR3 path defect. Natural killer cell defects bring very severe varicella, CMV or EBV."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-pid-case",
+      "title": "The boil that was not TB",
+      "presentation": "A 14-month-old boy, parents first cousins, has had 6 months of TB drugs for neck nodes that drained pus. CBNAAT was negative twice. Now he has fever and a tender liver. Neutrophils are 19,000 per µL.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What does the pattern say?",
+          "reveal": "Pus in nodes and now the liver, with plenty of neutrophils: they arrive but do not kill. Think of chronic granulomatous disease."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "Which test, and what else tonight?",
+          "reveal": "DHR flow test. Ultrasound the liver, aspirate for bacterial, fungal and TB culture, film the chest. HIV test if not done."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "He has CGD. What do you tell the family?",
+          "reveal": "Daily co-trimoxazole and itraconazole, no gardening or hay, come on day 1 of any fever, no BCG for new babies until tested. Match the family for transplant. Test brothers and sisters."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pid-qlad",
+      "questionId": "q-pid-qlad"
+    },
+    {
+      "type": "table",
+      "id": "b-pid-cure",
+      "caption": "What changes the outcome",
+      "rowHeaders": true,
+      "columns": [
+        "Treatment",
+        "For",
+        "Remember"
+      ],
+      "rows": [
+        {
+          "id": "r-prev",
+          "cells": [
+            "Antibiotic and antifungal prevention",
+            "SCID, CGD, hyper-IgM",
+            "Ask about missed doses at every visit"
+          ]
+        },
+        {
+          "id": "r-ig",
+          "cells": [
+            "Immunoglobulin",
+            "XLA, CVID, SCID, hyper-IgM",
+            "Same day every month, or weekly at home"
+          ]
+        },
+        {
+          "id": "r-hsct",
+          "cells": [
+            [
+              {
+                "text": "Stem cell transplant",
+                "bold": true
+              }
+            ],
+            "SCID, Wiskott-Aldrich, CGD, LAD 1, primary HLH",
+            "Results are best early and free of infection"
+          ]
+        },
+        {
+          "id": "r-gene",
+          "cells": [
+            "Enzyme or gene therapy",
+            "ADA-SCID, some others",
+            "Few centres in the world"
+          ]
+        },
+        {
+          "id": "r-fam",
+          "cells": [
+            "Gene test and family advice",
+            "Everyone",
+            "Test in the next pregnancy; no BCG at birth until tested"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-pid-india",
+      "content": [
+        {
+          "text": "India does not yet screen newborns for SCID nationally. In an Indian series of 277 children with severe combined defects, 3 in 4 died and only 23 were transplanted. The ICMR registry (676 patients to October 2024) found a delay of about 16 months, with combined defects most frequent. SCID, CGD and Wiskott-Aldrich syndrome are in "
+        },
+        {
+          "text": "Group 1 of the National Policy for Rare Diseases",
+          "bold": true
+        },
+        {
+          "text": ", with up to "
+        },
+        {
+          "text": "Rs 50 lakh",
+          "bold": true
+        },
+        {
+          "text": " of support for treatment at a listed Centre of Excellence. ICMR-NIIH Mumbai and PGIMER Chandigarh are the registry's nodal centres."
+        }
+      ],
+      "sources": [
+        "MoHFW: National Policy for Rare Diseases (2021) and PIB release, 29 July 2022",
+        "ICMR: national registry of inborn errors of immunity (2026)",
+        "Vignesh and others: SCID in India, Front Immunol 2020"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-pid-qvac",
+      "questionId": "q-pid-qvac"
+    },
+    {
+      "type": "summary",
+      "id": "b-pid-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Test for infections that are severe, odd or slow, or for poor growth or a dead sibling. HIV first."
+        },
+        {
+          "id": "p-b",
+          "text": "The germ names the arm: thrush and Pneumocystis T cells, ears and lungs antibody, abscesses phagocytes, meningococcus complement."
+        },
+        {
+          "id": "p-c",
+          "text": "Lymphocytes below 2,500 in an infant are SCID until disproved: no live vaccine, irradiated blood, transplant centre today."
+        },
+        {
+          "id": "p-d",
+          "text": "No tonsils and no B cells: immunoglobulin 400 to 600 mg/kg every 3 to 4 weeks for life."
+        },
+        {
+          "id": "p-e",
+          "text": "BCG that spreads is an immune defect. Pyrazinamide does not work on it."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pid-qpattern",
+      "stem": "A 2-year-old has had two liver abscesses, a neck node that drained pus, and now a lung nodule that grows Aspergillus. Which arm of immunity has most likely failed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Antibody"
+        },
+        {
+          "key": "B",
+          "text": "Terminal complement"
+        },
+        {
+          "key": "C",
+          "text": "Phagocytes"
+        },
+        {
+          "key": "D",
+          "text": "T cells"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Repeated infection brings low immunoglobulin to mind",
+          "B": "It too causes severe bacterial infection",
+          "D": "Fungal infection suggests T cells"
+        },
+        "whyRight": "Neutrophils arrive and make pus, but the burst that kills is missing. The next test is the DHR flow test for chronic granulomatous disease.",
+        "memoryCues": [
+          "Pus in deep places means phagocytes."
+        ],
+        "allOptions": {
+          "A": "Antibody defects give ear, sinus and lung infection with capsulated bacteria",
+          "B": "The clue there is repeated meningococcal disease",
+          "C": "Deep abscesses with Staphylococcus and Aspergillus mean neutrophils cannot kill",
+          "D": "T cell loss gives thrush and Pneumocystis in early infancy, not liver abscesses"
+        },
+        "references": [
+          {
+            "source": "ESID registry: working definitions for clinical diagnosis (2019)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "pattern",
+        "phagocyte"
+      ],
+      "teaches": [
+        "b-pid-pattern"
+      ]
+    },
+    {
+      "id": "q-pid-qscid",
+      "stem": "A 4-month-old boy has thrush, long diarrhoea and an oxygen-dependent pneumonia. Lymphocytes are 900 per µL. HIV PCR is negative. A brother died at 6 months. He needs red cells tonight. What must you order?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Irradiated, leucocyte-reduced, CMV-negative red cells"
+        },
+        {
+          "key": "B",
+          "text": "Fresh whole blood from his father"
+        },
+        {
+          "key": "C",
+          "text": "Ordinary packed cells, then irradiated ones once SCID is proved"
+        },
+        {
+          "key": "D",
+          "text": "IVIG in place of blood"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Fresh family blood sounds best for a sick baby",
+          "C": "Proof takes days, and he needs blood now",
+          "D": "He will need immunoglobulin"
+        },
+        "whyRight": "Lymphocytes of 900 at 4 months with this story are SCID until shown otherwise. Transfusion-associated graft-versus-host disease is almost always fatal, and irradiation prevents it.",
+        "memoryCues": [
+          "Suspect SCID, irradiate."
+        ],
+        "allOptions": {
+          "A": "Live donor lymphocytes would attack a baby who cannot reject them",
+          "B": "Fresh cells from a relative carry the highest risk of graft-versus-host disease",
+          "C": "One ordinary unit can kill him. Act on suspicion",
+          "D": "It does not carry oxygen. It is added, not swapped"
+        },
+        "references": [
+          {
+            "source": "PIDTC: infection prevention in infants with SCID (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SCID"
+      ],
+      "teaches": [
+        "b-pid-scid",
+        "b-pid-protect",
+        "b-pid-steps"
+      ]
+    },
+    {
+      "id": "q-pid-qwas",
+      "stem": "An 11-month-old boy has had eczema since birth, two ear infections and blood in the stool. Platelets are 22,000 per µL and look tiny on the smear. Prednisolone for ITP did nothing. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Double the steroid"
+        },
+        {
+          "key": "B",
+          "text": "Take out the spleen"
+        },
+        {
+          "key": "C",
+          "text": "Remove cow's milk and review in 6 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Send WAS protein and gene tests, and refer early for transplant"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "ITP is the commonest cause of low platelets",
+          "B": "It raises the count in this disease",
+          "C": "Eczema with bloody stool suggests milk allergy"
+        },
+        "whyRight": "The WAS protein shapes the skeleton of blood cells. Bleeding into the brain is the early killer, so do not wait for infections to pile up.",
+        "memoryCues": [
+          "Small platelets, big problem."
+        ],
+        "allOptions": {
+          "A": "ITP platelets are normal or large, and most infants respond",
+          "B": "It adds a lifelong risk of overwhelming sepsis. Transplant is the cure",
+          "C": "Allergy does not make platelets low or small",
+          "D": "Boy, eczema, infection and small platelets make the picture"
+        },
+        "references": [
+          {
+            "source": "IUIS: classification of inborn errors of immunity (2024 update)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Wiskott-Aldrich",
+        "platelets"
+      ],
+      "teaches": [
+        "b-pid-comb"
+      ]
+    },
+    {
+      "id": "q-pid-qxla",
+      "stem": "A 3-year-old boy has had four pneumonias since 9 months. No tonsils are seen. IgG is 90 mg/dL, IgA and IgM cannot be measured, B cells are 0.1% and T cells are normal. What is the main treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stem cell transplant this month"
+        },
+        {
+          "key": "B",
+          "text": "IVIG 400 to 600 mg/kg every 3 to 4 weeks for life"
+        },
+        {
+          "key": "C",
+          "text": "Pneumococcal vaccine, repeated each year"
+        },
+        {
+          "key": "D",
+          "text": "Daily amoxicillin alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cure is attractive",
+          "C": "It is the main germ here",
+          "D": "It would cut some infections"
+        },
+        "whyRight": "The BTK defect stops B cells from forming. With early, steady replacement most boys reach adult life with good lungs.",
+        "memoryCues": [
+          "No tonsils, no B cells, no IgG."
+        ],
+        "allOptions": {
+          "A": "Antibody can be replaced safely. Transplant is not the standard for this defect",
+          "B": "He makes no antibody, and this replaces it",
+          "C": "Without B cells he cannot answer a vaccine",
+          "D": "It does not protect against enterovirus or invasive disease as antibody does"
+        },
+        "references": [
+          {
+            "source": "ESID registry: working definitions for clinical diagnosis (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "XLA",
+        "immunoglobulin"
+      ],
+      "teaches": [
+        "b-pid-ab",
+        "b-pid-ivig"
+      ]
+    },
+    {
+      "id": "q-pid-qlad",
+      "stem": "A 5-week-old girl still has her cord stump, with red skin around it and no pus. Neutrophils are 62,000 per µL, no blasts. Blood culture grows Klebsiella. Which test gives the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "DHR flow test"
+        },
+        {
+          "key": "B",
+          "text": "Marrow for leukaemia"
+        },
+        {
+          "key": "C",
+          "text": "IgG, IgA and IgM"
+        },
+        {
+          "key": "D",
+          "text": "CD18 on neutrophils by flow"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the best-known neutrophil test",
+          "B": "The count is frightening",
+          "C": "Sepsis in an infant suggests poor antibody"
+        },
+        "whyRight": "Neutrophils must stick to the vessel wall before they cross it. Without CD18 they stay inside. They are also needed to detach the cord.",
+        "memoryCues": [
+          "Late cord, high count, no pus."
+        ],
+        "allOptions": {
+          "A": "It finds CGD, where pus is plentiful and the cord falls on time",
+          "B": "A smear with no blasts and this stump story point elsewhere",
+          "C": "At 5 weeks IgG is her mother's, and antibody loss does not delay the cord",
+          "D": "Neutrophils without CD18 cannot leave the blood, so the count climbs and no pus forms"
+        },
+        "references": [
+          {
+            "source": "IUIS: classification of inborn errors of immunity (2024 update)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "LAD",
+        "neutrophilia"
+      ],
+      "teaches": [
+        "b-pid-phag",
+        "b-pid-high"
+      ]
+    },
+    {
+      "id": "q-pid-qvac",
+      "stem": "A mother lost a son to proven X-linked SCID. She has just delivered another boy, who looks well. What do you do in the birth room?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give BCG, oral polio and hepatitis B as for every baby"
+        },
+        {
+          "key": "B",
+          "text": "Hold BCG and oral polio, give hepatitis B, and send a count, T cell subsets and the gene test"
+        },
+        {
+          "key": "C",
+          "text": "Hold all vaccines for 6 months"
+        },
+        {
+          "key": "D",
+          "text": "Give BCG now, and test if the scar drains"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The schedule is national and he looks well",
+          "C": "Caution seems wise",
+          "D": "Problems are uncommon"
+        },
+        "whyRight": "A carrier mother passes the gene to half her sons. Found at birth, before infection, he can expect over 90% survival after transplant.",
+        "memoryCues": [
+          "Lost a baby? Hold the live ones."
+        ],
+        "allOptions": {
+          "A": "SCID babies look well. BCG and oral polio can spread and kill",
+          "B": "He has a 1 in 2 chance of the disease, and killed vaccines are safe",
+          "C": "Hepatitis B vaccine cannot cause disease, and he needs his birth dose. Six months is far too late to test",
+          "D": "By then BCG has spread, and the best time for transplant is lost"
+        },
+        "references": [
+          {
+            "source": "PIDTC: infection prevention in infants with SCID (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vaccines",
+        "family"
+      ],
+      "teaches": [
+        "b-pid-protect",
+        "b-pid-cure"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-pid-1",
+      "front": "Deep abscesses with Staphylococcus and Aspergillus: which arm?",
+      "back": "Phagocytes. Send a DHR flow test for CGD.",
+      "sourceBlockId": "b-pid-pattern",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pid-2",
+      "front": "Second meningococcal infection: which test?",
+      "back": "CH50, for a C5 to C9 defect.",
+      "sourceBlockId": "b-pid-pattern",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pid-3",
+      "front": "Lymphocyte count that is low in an infant?",
+      "back": "Below 2,500 per µL.",
+      "sourceBlockId": "b-pid-tests",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pid-4",
+      "front": "Thrush is a warning sign from what age?",
+      "back": "After 1 year, or if it keeps returning.",
+      "sourceBlockId": "b-pid-signs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pid-5",
+      "front": "Best age to transplant a baby with SCID?",
+      "back": "Before 3 and a half months, before any infection. Over 90% live.",
+      "sourceBlockId": "b-pid-scid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pid-6",
+      "front": "Blood for a baby who may have SCID?",
+      "back": "Irradiated, leucocyte-reduced, CMV-negative.",
+      "sourceBlockId": "b-pid-protect",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pid-7",
+      "front": "Which TB drug does not work on BCG?",
+      "back": "Pyrazinamide.",
+      "sourceBlockId": "b-pid-bcg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pid-8",
+      "front": "Boy, eczema, infections, tiny platelets?",
+      "back": "Wiskott-Aldrich syndrome.",
+      "sourceBlockId": "b-pid-comb",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pid-9",
+      "front": "Boy over 6 months, no tonsils, no B cells?",
+      "back": "X-linked agammaglobulinaemia.",
+      "sourceBlockId": "b-pid-ab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pid-10",
+      "front": "IVIG replacement dose?",
+      "back": "400 to 600 mg/kg every 3 to 4 weeks. Trough IgG at least 700 to 800 mg/dL.",
+      "sourceBlockId": "b-pid-ivig",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pid-11",
+      "front": "IgA deficiency and coeliac testing?",
+      "back": "IgA tests are falsely negative. Use an IgG-based test.",
+      "sourceBlockId": "b-pid-ab",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pid-12",
+      "front": "Late cord, very high neutrophils, no pus?",
+      "back": "Leucocyte adhesion deficiency 1: test CD18.",
+      "sourceBlockId": "b-pid-phag",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pid-13",
+      "front": "Daily prevention in CGD?",
+      "back": "Co-trimoxazole and itraconazole.",
+      "sourceBlockId": "b-pid-phag",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pid-14",
+      "front": "Mouth ulcers and fever every 21 days?",
+      "back": "Cyclic neutropenia. Count twice a week for 6 weeks.",
+      "sourceBlockId": "b-pid-neut",
+      "kind": "manual"
+    },
+    {
+      "id": "c-pid-15",
+      "front": "Baby boy with diarrhoea, diabetes and eczema?",
+      "back": "IPEX.",
+      "sourceBlockId": "b-pid-dys",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,1640 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "gn-haematuria-iga-hsp",
+    "title": "Red or cola urine: haematuria, acute nephritis and IgA disease",
+    "chapter": 559,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 23
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Blood in urine",
+      "Cola coloured urine",
+      "Acute glomerulonephritis",
+      "PSGN",
+      "Post-streptococcal glomerulonephritis",
+      "Nephritic syndrome",
+      "IgA nephropathy",
+      "Berger disease",
+      "Henoch-Schonlein purpura",
+      "HSP",
+      "IgA vasculitis",
+      "Alport syndrome"
+    ],
+    "alsoCovers": [
+      557,
+      558,
+      560,
+      561,
+      562,
+      563,
+      564
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "IAP Standard Treatment Guidelines 2022: acute glomerulonephritis",
+      "IAP Standard Treatment Guidelines 2022: Henoch-Schönlein purpura",
+      "IPNA: IgA nephropathy and IgA vasculitis nephritis in children (2025)",
+      "KDIGO: IgA nephropathy and IgA vasculitis (2025)",
+      "ICMR Standard Treatment Workflow: glomerular diseases (2026)",
+      "ERKNet, ERA and ESPN: Alport syndrome guideline (2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-gnh-c3q",
+    "q-gnh-followq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-gnh-red",
+      "level": 1,
+      "text": "Is it blood, and from where?",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-gnh-first",
+      "content": [
+        {
+          "text": "A mother brings a bottle of brown urine. Do two things before any scan: "
+        },
+        {
+          "text": "dip it and look down the microscope",
+          "bold": true
+        },
+        {
+          "text": ". A dipstick turns positive for haemoglobin, so it cannot tell red cells from haemolysis or muscle breakdown. Haematuria means "
+        },
+        {
+          "text": "5 or more red cells per high-power field",
+          "bold": true
+        },
+        {
+          "text": ", seen on more than one sample."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gnh-mimic",
+      "caption": "Red urine that is not haematuria",
+      "rowHeaders": true,
+      "columns": [
+        "Dipstick",
+        "Microscope",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-hb",
+          "cells": [
+            [
+              {
+                "text": "Positive",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "No red cells",
+                "bold": true
+              }
+            ],
+            "Haemoglobin (G6PD crisis, malaria) or myoglobin (crush, long fit, muscle disease)"
+          ]
+        },
+        {
+          "id": "r-dye",
+          "cells": [
+            [
+              {
+                "text": "Negative",
+                "bold": true
+              }
+            ],
+            "No red cells",
+            "Rifampicin, beetroot, food colour; pink urate stain in a newborn nappy"
+          ]
+        },
+        {
+          "id": "r-yes",
+          "cells": [
+            "Positive",
+            "Red cells",
+            "True haematuria: go to the next table"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gnh-site",
+      "caption": "Kidney filter or lower down?",
+      "rowHeaders": true,
+      "columns": [
+        "Clue",
+        "Glomerulus",
+        "Below it"
+      ],
+      "rows": [
+        {
+          "id": "r-col",
+          "cells": [
+            "Colour",
+            [
+              {
+                "text": "Cola, tea, smoky",
+                "bold": true
+              }
+            ],
+            "Pink or bright red"
+          ]
+        },
+        {
+          "id": "r-clot",
+          "cells": [
+            "Clots",
+            "Never",
+            "May be present"
+          ]
+        },
+        {
+          "id": "r-rbc",
+          "cells": [
+            "Red cells",
+            [
+              {
+                "text": "Misshapen; red cell casts",
+                "bold": true
+              }
+            ],
+            "Normal shape"
+          ]
+        },
+        {
+          "id": "r-prot",
+          "cells": [
+            "Protein",
+            "Often 2+ or more",
+            "Little"
+          ]
+        },
+        {
+          "id": "r-pain",
+          "cells": [
+            "Pain",
+            "Usually none",
+            "Burning, colic"
+          ]
+        },
+        {
+          "id": "r-body",
+          "cells": [
+            "Child",
+            "Puffy, high BP, less urine",
+            "Fever, frequency, stone, injury"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gnh-cast",
+      "content": [
+        {
+          "text": "One red cell cast proves the blood came through the glomerulus.",
+          "bold": true
+        },
+        {
+          "text": " Look at fresh urine yourself within an hour or so. Casts break up while the bottle waits for the laboratory."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-gnh-steps",
+      "title": "True haematuria: the first hour",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Blood pressure, swelling, urine output. Is there high BP, puffiness, little urine, cola colour or 2+ protein?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-n2"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Nephritis. Creatinine, potassium, albumin, C3, blood count. Is creatinine doubling in days, potassium high, or is the child fitting or breathless?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Hospital with dialysis, today"
+            },
+            {
+              "label": "No",
+              "outcome": "Treat as acute nephritis and use C3 to find the cause"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Fever, burning, colic, injury or a lump in the belly?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Urine culture and ultrasound. CT if a serious injury or a mass"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Well child, microscopic blood only. Repeat 2 or 3 times over some weeks. Does it stay?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Reassure. Fever and exercise do this"
+            },
+            {
+              "label": "Yes",
+              "outcome": "Protein:creatinine, calcium:creatinine, creatinine, ultrasound; dip the parents' urine; ask about deafness. Check yearly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gnh-below",
+      "caption": "Blood from below the glomerulus",
+      "rowHeaders": true,
+      "columns": [
+        "Place",
+        "Causes",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r-tub",
+          "cells": [
+            "Tubules and medulla",
+            "Pyelonephritis, drug-induced nephritis, tubular necrosis, papillary necrosis in sickle cell trait or disease",
+            "Fever; a new antibiotic or NSAID; painless red urine in a sickle family"
+          ]
+        },
+        {
+          "id": "r-ves",
+          "cells": [
+            "Vessels",
+            [
+              {
+                "text": "Renal vein thrombosis",
+                "bold": true
+              },
+              {
+                "text": ", malformation, nutcracker (left renal vein squeezed)"
+              }
+            ],
+            "Dry or diabetic mother's newborn with a flank mass and low platelets; left flank pain in a thin teenager"
+          ]
+        },
+        {
+          "id": "r-anat",
+          "cells": [
+            "Structure",
+            "Hydronephrosis, cysts, Wilms tumour, injury",
+            [
+              {
+                "text": "Heavy bleeding after a "
+              },
+              {
+                "text": "trivial fall",
+                "bold": true
+              },
+              {
+                "text": " means an abnormal kidney"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-low",
+          "cells": [
+            "Bladder and urethra",
+            [
+              {
+                "text": "Bacterial or adenovirus cystitis, stone, cyclophosphamide, high urine calcium; "
+              },
+              {
+                "text": "urethrorrhagia",
+                "bold": true
+              },
+              {
+                "text": " in boys"
+              }
+            ],
+            "Drops of blood on the underpants after passing urine, in a well boy before or at puberty: it settles"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gnh-dipq",
+      "questionId": "q-gnh-dipq"
+    },
+    {
+      "type": "heading",
+      "id": "h-gnh-psgn",
+      "level": 1,
+      "text": "Puffy, hypertensive, cola urine: acute nephritis",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-gnh-lat",
+      "content": [
+        {
+          "text": "Post-streptococcal nephritis",
+          "bold": true
+        },
+        {
+          "text": " is the model. A child of 5 to 12 years has a sore throat, and "
+        },
+        {
+          "text": "1 to 2 weeks",
+          "bold": true
+        },
+        {
+          "text": " later the urine turns brown. After skin sores or infected scabies the gap is longer, "
+        },
+        {
+          "text": "2 to 4 weeks",
+          "bold": true
+        },
+        {
+          "text": " (up to 6). The antibody complexes light up the glomerulus. Salt and water stay in, so the face swells and the pressure climbs. The danger in week 1 is the brain, the lungs and potassium, not the glomerulus."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gnh-c3",
+      "caption": "C3 sorts the causes",
+      "rowHeaders": true,
+      "columns": [
+        "C3",
+        "Disease",
+        "What gives it away"
+      ],
+      "rows": [
+        {
+          "id": "r-low1",
+          "cells": [
+            [
+              {
+                "text": "Low, back to normal by 6 to 8 weeks",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Post-streptococcal",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Low in 9 of 10. ASO after throats, "
+              },
+              {
+                "text": "anti-DNase B after skin",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-low2",
+          "cells": [
+            "Low and stays low",
+            "C3 glomerulopathy, membranoproliferative disease",
+            [
+              {
+                "text": "Protein persists; C3 still low "
+              },
+              {
+                "text": "after 12 weeks",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-low3",
+          "cells": [
+            [
+              {
+                "text": "Low C3 "
+              },
+              {
+                "text": "and",
+                "bold": true
+              },
+              {
+                "text": " C4"
+              }
+            ],
+            [
+              {
+                "text": "Lupus",
+                "bold": true
+              },
+              {
+                "text": "; infected shunt; endocarditis (C4 varies)"
+              }
+            ],
+            "Girl, rash, joints, low counts; fever with a murmur"
+          ]
+        },
+        {
+          "id": "r-n1",
+          "cells": [
+            "Normal",
+            [
+              {
+                "text": "IgA nephropathy, IgA vasculitis",
+                "bold": true
+              },
+              {
+                "text": ", Alport"
+              }
+            ],
+            "Urine red during a cold; purpura; deaf relative"
+          ]
+        },
+        {
+          "id": "r-n2",
+          "cells": [
+            "Normal",
+            "ANCA vasculitis, anti-GBM disease",
+            "Coughing blood, falling Hb, fast rise in creatinine"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gnh-treat",
+      "caption": "Treating acute nephritis",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-salt",
+          "cells": [
+            "Salt and water",
+            [
+              {
+                "text": "No added salt. Fluid = insensible loss, about "
+              },
+              {
+                "text": "400 mL/m2/day",
+                "bold": true
+              },
+              {
+                "text": ", plus yesterday's urine. Weigh daily"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-diu",
+          "cells": [
+            "Swelling, high BP, full lungs",
+            [
+              {
+                "text": "Furosemide 1 to 2 mg/kg",
+                "bold": true
+              },
+              {
+                "text": ", at most 40 mg to start, by mouth or IV. It treats the cause of the pressure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bp",
+          "cells": [
+            "Pressure still high",
+            [
+              {
+                "text": "Amlodipine 0.1 mg/kg once a day (at most 5 mg under 6 years, 10 mg from 6). "
+              },
+              {
+                "text": "No ACE inhibitor",
+                "bold": true
+              },
+              {
+                "text": " while potassium or creatinine is high"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fit",
+          "cells": [
+            "Fit, drowsiness, visual loss",
+            "Labetalol IV 0.2 to 1 mg/kg, at most 40 mg a dose, or an infusion. Take off a quarter of the planned fall in 6 to 8 hours"
+          ]
+        },
+        {
+          "id": "r-k",
+          "cells": [
+            "Potassium 6.5 or more, or ECG change",
+            "10% calcium gluconate 0.5 mL/kg, at most 20 mL, then insulin with dextrose; dialysis if it returns"
+          ]
+        },
+        {
+          "id": "r-strep",
+          "cells": [
+            "Streptococcus still there",
+            [
+              {
+                "text": "Amoxicillin 50 mg/kg/day, at most 1 g, for 10 days, or one benzathine penicillin injection. It protects contacts. "
+              },
+              {
+                "text": "It does not cure the nephritis",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ster",
+          "cells": [
+            "Steroids",
+            "None in a typical case"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gnh-c3q",
+      "questionId": "q-gnh-c3q"
+    },
+    {
+      "type": "trap",
+      "id": "b-gnh-prophy",
+      "title": "Where people go wrong: monthly penicillin after nephritis",
+      "content": [
+        {
+          "text": "Post-streptococcal nephritis is not rheumatic fever.",
+          "bold": true
+        },
+        {
+          "text": " It rarely comes twice, so there is no monthly penicillin. The other habit is giving fluid to \"flush\" a child who passes little urine. That fluid goes to the lungs."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-gnh-biopsy",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "At the start: fever, rash, joint pain or heart disease; "
+            },
+            {
+              "text": "normal C3",
+              "bold": true
+            },
+            {
+              "text": "; age under 3 years; no urine; nephrotic-range protein."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Little urine, high BP or a raised creatinine beyond "
+            },
+            {
+              "text": "10 to 14 days",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Red urine beyond 3 to 4 weeks. Low C3 beyond "
+            },
+            {
+              "text": "12 weeks",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "Protein beyond 6 months, or microscopic blood beyond 12 to 18 months."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-gnh-rpgn",
+      "content": [
+        {
+          "text": "Rapidly progressive nephritis",
+          "bold": true
+        },
+        {
+          "text": " is kidney function lost in days to weeks, with crescents on biopsy. Lupus, ANCA vasculitis, IgA disease and anti-GBM disease all do it, and a severe infection can. Each day costs glomeruli: send C3, C4, ANA, ANCA and anti-GBM, and start "
+        },
+        {
+          "text": "methylprednisolone 500 mg/m2 IV daily for 3 days (at most 1 g a dose)",
+          "bold": true
+        },
+        {
+          "text": " with the nephrologist, without waiting for every result. Lupus and ANCA disease then need cyclophosphamide, mycophenolate or rituximab. Lung bleeding or anti-GBM disease needs plasma exchange."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gnh-tissue",
+      "caption": "What the biopsy report means",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Under the microscope",
+        "Care"
+      ],
+      "rows": [
+        {
+          "id": "r-ps",
+          "cells": [
+            "Post-streptococcal",
+            "Swollen, crowded glomeruli; granular IgG and C3; humps outside the basement membrane",
+            "Support only"
+          ]
+        },
+        {
+          "id": "r-c3",
+          "cells": [
+            "C3 glomerulopathy, membranoproliferative",
+            "Double-contour walls; C3 alone means a complement fault, IgG as well means infection or lupus",
+            "Treat the cause. ACE inhibitor; immune drugs by a specialist"
+          ]
+        },
+        {
+          "id": "r-lu",
+          "cells": [
+            "Lupus",
+            "IgG, IgA, IgM, C3 and C1q together. Class III and IV are the active, dangerous ones",
+            "Steroid with mycophenolate or cyclophosphamide; hydroxychloroquine for all"
+          ]
+        },
+        {
+          "id": "r-gbm",
+          "cells": [
+            "Anti-GBM; ANCA",
+            [
+              {
+                "text": "Crescents",
+                "bold": true
+              },
+              {
+                "text": ". Smooth line of IgG in anti-GBM; almost no deposits in ANCA"
+              }
+            ],
+            "Pulses, cyclophosphamide; plasma exchange in anti-GBM"
+          ]
+        },
+        {
+          "id": "r-mem",
+          "cells": [
+            "Membranous",
+            "Thick walls, spikes, deposits under the podocytes",
+            "Look for hepatitis B, syphilis, lupus and drugs"
+          ]
+        },
+        {
+          "id": "r-al",
+          "cells": [
+            "Alport",
+            "Split, basket-weave basement membrane on electron microscopy",
+            "ACE inhibitor, family tests"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gnh-psgnq",
+      "questionId": "q-gnh-psgnq"
+    },
+    {
+      "type": "india",
+      "id": "b-gnh-india",
+      "content": [
+        {
+          "text": "In India much of this disease begins on the "
+        },
+        {
+          "text": "skin",
+          "bold": true
+        },
+        {
+          "text": ". Look for infected scabies and sores in the whole household, treat them all, and ask for anti-DNase B if ASO is normal. The IAP uses C3 at 6 to 8 weeks as the check that the label was right. ICMR asks a health centre to control pressure below the 95th centile, avoid NSAIDs and refer the same day if creatinine is doubling."
+        }
+      ],
+      "sources": [
+        "IAP Standard Treatment Guidelines 2022: acute glomerulonephritis",
+        "ICMR Standard Treatment Workflow: glomerular diseases (2026)"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-gnh-iga",
+      "level": 1,
+      "text": "Red urine again and again",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-gnh-igan",
+      "content": [
+        {
+          "text": "IgA nephropathy",
+          "bold": true
+        },
+        {
+          "text": " turns the urine red "
+        },
+        {
+          "text": "during",
+          "bold": true
+        },
+        {
+          "text": " a cold or within a day or two, not weeks after. It clears in days and returns with the next cold. Between attacks microscopic blood may stay. C3 is normal. Only a biopsy proves it: IgA in the mesangium. Many children do well for years, but some lose kidney function in adult life, so "
+        },
+        {
+          "text": "follow-up is for life",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gnh-recur",
+      "caption": "Repeated gross haematuria, normal C3",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Clue",
+        "Biopsy or test"
+      ],
+      "rows": [
+        {
+          "id": "r-iga",
+          "cells": [
+            [
+              {
+                "text": "IgA nephropathy",
+                "bold": true
+              }
+            ],
+            "Red during a cold; teenager or older child",
+            "Mesangial IgA"
+          ]
+        },
+        {
+          "id": "r-alp",
+          "cells": [
+            [
+              {
+                "text": "Alport syndrome",
+                "bold": true
+              },
+              {
+                "text": " (type IV collagen)"
+              }
+            ],
+            [
+              {
+                "text": "Family kidney failure, "
+              },
+              {
+                "text": "hearing loss for high tones",
+                "bold": true
+              },
+              {
+                "text": ", lens cone. Worst in boys with the X-linked form"
+              }
+            ],
+            "Gene test first: COL4A5, A3, A4"
+          ]
+        },
+        {
+          "id": "r-thin",
+          "cells": [
+            "Thin basement membrane (one changed COL4A3 or A4 copy)",
+            "A parent with harmless blood in the urine",
+            "Same genes. Mostly mild, but check protein and BP yearly"
+          ]
+        },
+        {
+          "id": "r-cal",
+          "cells": [
+            "High urine calcium, stones",
+            "Pain, family stones; no casts",
+            "Spot calcium:creatinine above 0.2 mg/mg from school age; higher in babies"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gnh-when",
+      "caption": "IgA nephropathy: protein decides (IPNA 2025, KDIGO 2025)",
+      "rowHeaders": true,
+      "columns": [
+        "Protein:creatinine, clear urine",
+        "Plan"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            "Below 0.2 mg/mg, normal BP",
+            "Watch"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            "0.2 to 0.5, on 3 samples",
+            "Consider a biopsy"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            [
+              {
+                "text": "Above 0.5, twice, 1 to 2 weeks apart",
+                "bold": true
+              }
+            ],
+            "Biopsy"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            [
+              {
+                "text": "Above 2, or eGFR below 90",
+                "bold": true
+              }
+            ],
+            "Biopsy promptly"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-gnh-ace",
+      "content": [
+        {
+          "text": "An "
+        },
+        {
+          "text": "ACE inhibitor",
+          "bold": true
+        },
+        {
+          "text": " is the first drug for lasting protein in IgA disease and in Alport syndrome. Start enalapril at 0.08 mg/kg a day, at most 5 mg, and step up. Check potassium and creatinine at 1 to 2 weeks. Stop it during vomiting or diarrhoea, and never in pregnancy. Steroids are for selected active biopsies: a specialist's choice."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gnh-igaq",
+      "questionId": "q-gnh-igaq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-gnh-alpq",
+      "questionId": "q-gnh-alpq"
+    },
+    {
+      "type": "heading",
+      "id": "h-gnh-hsp",
+      "level": 1,
+      "text": "Purpura on the legs: IgA vasculitis (Henoch-Schönlein purpura)",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-gnh-hspdx",
+      "content": [
+        {
+          "text": "The diagnosis is made by eye. "
+        },
+        {
+          "text": "Raised purpura on the legs and buttocks with a normal platelet count",
+          "bold": true
+        },
+        {
+          "text": ", plus one of: belly pain, joint pain or swelling, kidney signs, or IgA on biopsy. It is commonest at 3 to 10 years, often after a cold. In young children the scalp, hands and scrotum may swell. Fever with a drowsy child and purpura is "
+        },
+        {
+          "text": "meningococcal sepsis until proved otherwise",
+          "bold": true
+        },
+        {
+          "text": ": give ceftriaxone first."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gnh-hspcare",
+      "caption": "Organ by organ",
+      "rowHeaders": true,
+      "columns": [
+        "Organ",
+        "What happens",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-skin",
+          "cells": [
+            "Skin",
+            "Crops for weeks",
+            "Rest, legs up. No steroid for rash alone"
+          ]
+        },
+        {
+          "id": "r-joint",
+          "cells": [
+            "Joints",
+            "Ankles, knees; no lasting damage",
+            "Paracetamol 15 mg/kg. Ibuprofen 10 mg/kg (at most 400 mg) only if there is no gut bleed and creatinine and urine are normal"
+          ]
+        },
+        {
+          "id": "r-gut",
+          "cells": [
+            "Gut",
+            [
+              {
+                "text": "Colic, blood in stool, "
+              },
+              {
+                "text": "intussusception",
+                "bold": true
+              },
+              {
+                "text": " (often small bowel, so an enema may not reach it)"
+              }
+            ],
+            "Ultrasound for severe pain. Prednisolone 1 mg/kg/day (at most 60 mg) with a taper for bad pain. Surgeon if vomiting bile or bleeding"
+          ]
+        },
+        {
+          "id": "r-scr",
+          "cells": [
+            "Scrotum",
+            "Pain, swelling",
+            "Doppler to rule out torsion"
+          ]
+        },
+        {
+          "id": "r-kid",
+          "cells": [
+            "Kidney",
+            "Blood, protein, high BP, in up to half",
+            "See the next table"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-gnh-hspkid",
+      "caption": "The kidney in IgA vasculitis",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Plan"
+      ],
+      "rows": [
+        {
+          "id": "r-w",
+          "cells": [
+            "No urine change",
+            [
+              {
+                "text": "Urine and BP weekly in month 1, then "
+              },
+              {
+                "text": "monthly to 6 months",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m",
+          "cells": [
+            "Blood only",
+            "Same watch. No steroids"
+          ]
+        },
+        {
+          "id": "r-p",
+          "cells": [
+            "Protein:creatinine 0.2 or more",
+            "Monthly for 6 months, 3-monthly to a year, then 6-monthly for at least 5 years. ACE inhibitor if it lasts beyond 3 months"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            [
+              {
+                "text": "Above 2, or eGFR below 90; 1 to 2 for 2 to 4 weeks; 0.2 to 1 beyond 4 weeks",
+                "bold": true
+              }
+            ],
+            "Nephrologist and biopsy"
+          ]
+        },
+        {
+          "id": "r-s",
+          "cells": [
+            "Nephrotic-range protein or falling function with a grade II biopsy or worse",
+            "Prednisolone 1 to 2 mg/kg/day, at most 60 mg, for 4 weeks, then taper over 3 to 6 months; IV pulses if severe"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-gnh-case",
+      "title": "The rash that came second",
+      "presentation": "A 5-year-old has had cramps for 2 days. The surgeon finds a soft belly. Today there are raised purple spots on the buttocks and shins. Platelets are 340,000.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What is the diagnosis?",
+          "reveal": "IgA vasculitis. Belly pain can come days before the rash."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "He screams in waves and passes red mucus. What now?",
+          "reveal": "Ultrasound for intussusception, IV fluid, nothing by mouth, call the surgeon."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "The scan is clear and pain goes on. Treatment?",
+          "reveal": "Prednisolone 1 mg/kg/day, at most 60 mg, by mouth or its IV equal, then a slow taper."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "What goes on the discharge card?",
+          "reveal": "Dates for urine dipstick and BP: weekly for 4 weeks, then monthly to 6 months. Come back for puffiness or dark urine. About 1 in 3 have another crop."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-gnh-followq",
+      "questionId": "q-gnh-followq"
+    },
+    {
+      "type": "summary",
+      "id": "b-gnh-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Dip and look. Blood on the strip with no red cells is haemolysis or muscle."
+        },
+        {
+          "id": "p-b",
+          "text": "Cola urine, casts, protein, high BP: glomerulus. Clots and pain: below it."
+        },
+        {
+          "id": "p-c",
+          "text": "Post-streptococcal: weeks after, low C3, normal by 8 weeks. Salt limit and furosemide, no steroid."
+        },
+        {
+          "id": "p-d",
+          "text": "IgA nephropathy: during the cold, normal C3. Protein above 0.5 twice means biopsy."
+        },
+        {
+          "id": "p-e",
+          "text": "IgA vasculitis: watch the urine for 6 months. Steroids do not prevent nephritis."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-gnh-dipq",
+      "stem": "A 5-year-old boy passes dark red urine a day after a new medicine. He is pale. The dipstick shows blood 3+, but no red cells are seen on microscopy. What is the best next test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ultrasound of the kidneys"
+        },
+        {
+          "key": "B",
+          "text": "C3 and ASO"
+        },
+        {
+          "key": "C",
+          "text": "Blood count, smear and G6PD test"
+        },
+        {
+          "key": "D",
+          "text": "Urine culture"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Red urine makes one look at the kidneys",
+          "B": "Dark urine suggests nephritis",
+          "D": "Infection is common and can cause red urine"
+        },
+        "whyRight": "The strip reads haem, whether it sits in a red cell or floats free. Test G6PD now, and again after some weeks if it is normal, because young red cells hide the deficiency.",
+        "memoryCues": [
+          "Strip positive, slide empty: look at the blood, not the bladder."
+        ],
+        "allOptions": {
+          "A": "There are no red cells, so the kidney is not bleeding",
+          "B": "Nephritis puts red cells and casts in the urine",
+          "C": "Pallor with haem in the urine and no cells is haemolysis",
+          "D": "Infection gives white cells and often red cells"
+        },
+        "references": [
+          {
+            "source": "Hematuria in children: causes and evaluation (review, 2024)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "haematuria",
+        "haemoglobinuria"
+      ],
+      "teaches": [
+        "b-gnh-first",
+        "b-gnh-mimic"
+      ]
+    },
+    {
+      "id": "q-gnh-c3q",
+      "stem": "A girl of 9 had typical nephritis after skin sores. At 14 weeks she is well, but urine protein is 2+ and C3 is still low. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure, and repeat C3 at 6 months"
+        },
+        {
+          "key": "B",
+          "text": "Refer for kidney biopsy, with C4 and ANA"
+        },
+        {
+          "key": "C",
+          "text": "Ten days of penicillin"
+        },
+        {
+          "key": "D",
+          "text": "Prednisolone for 4 weeks"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Blood in the urine can last a year",
+          "C": "Leftover streptococcus could keep C3 low",
+          "D": "Protein suggests nephrotic disease"
+        },
+        "whyRight": "In post-streptococcal nephritis the complement fall is brief. A low value beyond 12 weeks is an IAP reason for biopsy.",
+        "memoryCues": [
+          "Three months low is not strep."
+        ],
+        "allOptions": {
+          "A": "Lasting blood is allowed. A low C3 past 12 weeks is not",
+          "B": "C3 should recover by 8 weeks, so this points to C3 glomerulopathy or lupus",
+          "C": "Live streptococci do not drive the disease now",
+          "D": "Never treat blind. The diagnosis decides the drug"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute glomerulonephritis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "PSGN",
+        "complement"
+      ],
+      "teaches": [
+        "b-gnh-c3"
+      ]
+    },
+    {
+      "id": "q-gnh-psgnq",
+      "stem": "A 7-year-old, 22 kg, has a puffy face, brown urine and 180 mL of urine since yesterday. BP is 134/92, chest clear, potassium 5.2. What is the best first drug?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Enalapril"
+        },
+        {
+          "key": "B",
+          "text": "Prednisolone 2 mg/kg"
+        },
+        {
+          "key": "C",
+          "text": "Normal saline 20 mL/kg"
+        },
+        {
+          "key": "D",
+          "text": "Furosemide 1 to 2 mg/kg"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the kidney's blood pressure drug",
+          "B": "A swollen child is often given steroids",
+          "C": "Little urine looks like dehydration"
+        },
+        "whyRight": "Diuretic with salt and water limits treats swelling, pressure and early lung oedema together. Add amlodipine if pressure stays high.",
+        "memoryCues": [
+          "Puffy with high BP means full. Empty him."
+        ],
+        "allOptions": {
+          "A": "It raises potassium and can lower filtration further in acute nephritis",
+          "B": "That is for nephrotic syndrome. It raises pressure here",
+          "C": "He is puffy and hypertensive: he is full",
+          "D": "The high pressure comes from retained salt and water, and this removes it"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute glomerulonephritis"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "PSGN",
+        "hypertension"
+      ],
+      "teaches": [
+        "b-gnh-treat",
+        "b-gnh-lat"
+      ]
+    },
+    {
+      "id": "q-gnh-igaq",
+      "stem": "A 12-year-old has had 3 attacks of painless brown urine, each on day 1 or 2 of a sore throat. BP, creatinine and C3 are normal. Protein:creatinine is 0.7 mg/mg on two clear samples. What is most likely, and what next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IgA nephropathy: kidney biopsy"
+        },
+        {
+          "key": "B",
+          "text": "Post-streptococcal nephritis: recheck C3 at 8 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Alport syndrome: hearing test only"
+        },
+        {
+          "key": "D",
+          "text": "Bladder infection: 7 days of cefixime"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A sore throat came first",
+          "C": "Recurrent red urine occurs there too",
+          "D": "Red urine often means infection"
+        },
+        "whyRight": "Timing separates the two throat-linked diseases. Protein, not the drama of red urine, marks the kidney at risk.",
+        "memoryCues": [
+          "IgA is with the cold. Strep is weeks after."
+        ],
+        "allOptions": {
+          "A": "Blood during the infection with normal C3 fits, and protein above 0.5 twice calls for a biopsy",
+          "B": "The gap would be 1 to 2 weeks and C3 low. It seldom returns",
+          "C": "A hearing test alone does not explain the protein",
+          "D": "Painless brown urine with protein comes from the glomerulus"
+        },
+        "references": [
+          {
+            "source": "IPNA: IgA nephropathy and IgA vasculitis nephritis in children (2025)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "IgA nephropathy"
+      ],
+      "teaches": [
+        "b-gnh-igan",
+        "b-gnh-recur"
+      ]
+    },
+    {
+      "id": "q-gnh-alpq",
+      "stem": "A boy of 8 has lasting microscopic blood in the urine. His mother has it too, and her brother had a kidney transplant at 24 and wears hearing aids. Protein:creatinine is 0.6 mg/mg; BP and creatinine are normal. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure: benign familial haematuria"
+        },
+        {
+          "key": "B",
+          "text": "Prednisolone for 8 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Test the type IV collagen genes, start an ACE inhibitor, and check hearing and eyes"
+        },
+        {
+          "key": "D",
+          "text": "Wait for a fall in eGFR before any drug"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The mother is well, so it looks harmless",
+          "B": "Protein in the urine suggests steroids",
+          "D": "Creatinine is normal"
+        },
+        "whyRight": "Ask about deafness and kidney failure in the mother's male relatives. A gene test can replace the biopsy and guides who may donate a kidney.",
+        "memoryCues": [
+          "Blood, deaf uncle, transplant: collagen IV."
+        ],
+        "allOptions": {
+          "A": "She carries it on one X. Her brother shows what it does to a boy",
+          "B": "The collagen itself is faulty, so steroids do nothing",
+          "C": "Early treatment delays kidney failure in X-linked Alport syndrome",
+          "D": "By then years of protection are lost"
+        },
+        "references": [
+          {
+            "source": "ERKNet, ERA and ESPN: Alport syndrome guideline (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Alport syndrome"
+      ],
+      "teaches": [
+        "b-gnh-recur",
+        "b-gnh-ace"
+      ]
+    },
+    {
+      "id": "q-gnh-followq",
+      "stem": "A 6-year-old has typical purpura and sore ankles. Urine and BP are normal. The father asks for steroids \"to save the kidneys\". What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prednisolone 2 mg/kg for 2 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Nothing more, since the urine is clean"
+        },
+        {
+          "key": "C",
+          "text": "Kidney biopsy now"
+        },
+        {
+          "key": "D",
+          "text": "No steroid; urine and BP weekly for a month, then monthly to 6 months"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It eases pain, so it seems to protect",
+          "B": "A clean first test is comforting",
+          "C": "It would settle the doubt"
+        },
+        "whyRight": "IPNA advises against steroids for prevention. Late nephritis is silent, so a dipstick is the only warning.",
+        "memoryCues": [
+          "Purpura fades in weeks. Dip the urine for six months."
+        ],
+        "allOptions": {
+          "A": "Large trials show it does not prevent nephritis",
+          "B": "Nephritis usually comes later, most within 3 months",
+          "C": "It is for heavy or lasting protein, or low function",
+          "D": "Nephritis cannot be prevented, but it can be caught"
+        },
+        "references": [
+          {
+            "source": "IPNA: IgA nephropathy and IgA vasculitis nephritis in children (2025)"
+          },
+          {
+            "source": "KDIGO: IgA nephropathy and IgA vasculitis (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "IgA vasculitis",
+        "follow-up"
+      ],
+      "teaches": [
+        "b-gnh-hspkid",
+        "b-gnh-hspcare"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-gnh-1",
+      "front": "Red cells per high-power field that define haematuria?",
+      "back": "5 or more, on more than one sample.",
+      "sourceBlockId": "b-gnh-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnh-2",
+      "front": "Dipstick blood positive, no red cells?",
+      "back": "Haemoglobin or myoglobin.",
+      "sourceBlockId": "b-gnh-mimic",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnh-3",
+      "front": "What proves glomerular bleeding?",
+      "back": "A red cell cast.",
+      "sourceBlockId": "b-gnh-cast",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnh-4",
+      "front": "Gap before nephritis: throat and skin?",
+      "back": "1 to 2 weeks after a throat, 2 to 4 (up to 6) after skin.",
+      "sourceBlockId": "b-gnh-lat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnh-5",
+      "front": "When is C3 normal again after post-streptococcal nephritis?",
+      "back": "By 6 to 8 weeks. Still low at 12 weeks: biopsy.",
+      "sourceBlockId": "b-gnh-c3",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnh-6",
+      "front": "Low C3 and low C4 in a girl with a rash?",
+      "back": "Lupus nephritis.",
+      "sourceBlockId": "b-gnh-c3",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnh-7",
+      "front": "First drug for swelling and high BP in acute nephritis?",
+      "back": "Furosemide 1 to 2 mg/kg, at most 40 mg to start.",
+      "sourceBlockId": "b-gnh-treat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnh-9",
+      "front": "Pulse steroid for rapidly progressive nephritis?",
+      "back": "Methylprednisolone 500 mg/m2 daily for 3 days, at most 1 g a dose.",
+      "sourceBlockId": "b-gnh-rpgn",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnh-10",
+      "front": "When does urine turn red in IgA nephropathy?",
+      "back": "During the cold or within a day or two.",
+      "sourceBlockId": "b-gnh-igan",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnh-11",
+      "front": "Haematuria, high-tone deafness, kidney failure in uncles?",
+      "back": "Alport syndrome, usually X-linked (COL4A5).",
+      "sourceBlockId": "b-gnh-recur",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnh-12",
+      "front": "IgA nephropathy: protein level that needs a biopsy?",
+      "back": "Above 0.5 mg/mg twice, 1 to 2 weeks apart. Above 2 or eGFR below 90: promptly.",
+      "sourceBlockId": "b-gnh-when",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnh-13",
+      "front": "Four features of IgA vasculitis?",
+      "back": "Raised leg purpura with normal platelets, belly pain, joint pain, kidney signs.",
+      "sourceBlockId": "b-gnh-hspdx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnh-14",
+      "front": "How long to check urine after IgA vasculitis?",
+      "back": "At least 6 months: weekly for a month, then monthly.",
+      "sourceBlockId": "b-gnh-hspkid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-gnh-15",
+      "front": "Drops of blood on the underpants of a well boy?",
+      "back": "Urethrorrhagia. It settles by itself.",
+      "sourceBlockId": "b-gnh-below",
+      "kind": "manual"
+    }
+  ]
+}

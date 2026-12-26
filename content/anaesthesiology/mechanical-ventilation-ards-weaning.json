@@ -1,0 +1,1325 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "mechanical-ventilation-ards-weaning",
+    "title": "Ventilators: ARDS, trapped air and getting off",
+    "chapter": 58,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 21
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Mechanical ventilation",
+      "ARDS",
+      "Lung-protective ventilation",
+      "Driving pressure",
+      "Prone position",
+      "Weaning",
+      "Spontaneous breathing trial",
+      "Non-invasive ventilation",
+      "High-flow nasal oxygen",
+      "Auto-PEEP",
+      "PEEP",
+      "ECMO"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ESICM: acute respiratory distress syndrome (2023)",
+      "ATS: acute respiratory distress syndrome (2024)",
+      "ERS and ATS: noninvasive ventilation (2017)",
+      "ATS and CHEST: liberation from mechanical ventilation (2017)",
+      "Global definition of ARDS (2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T15:15:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-mv-ardsq",
+    "q-mv-autoq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-mv-help",
+      "level": 1,
+      "text": "Help without a tube",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-mv-niv",
+      "caption": "Mask or high flow",
+      "rowHeaders": true,
+      "columns": [
+        "Tool",
+        "Best in",
+        "Not in"
+      ],
+      "rows": [
+        {
+          "id": "r-non-invasive-ventilation",
+          "cells": [
+            [
+              {
+                "text": "Non-invasive ventilation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "COPD with pH 7.35 or less and high carbon dioxide",
+                "bold": true
+              },
+              {
+                "text": ", lung water, weak lungs right after the tube"
+              }
+            ],
+            "Vomiting, coma (but not from carbon dioxide), face injury, shock"
+          ]
+        },
+        {
+          "id": "r-cpap",
+          "cells": [
+            "CPAP",
+            "Lung water, sleep apnoea, collapse after surgery",
+            "As above"
+          ]
+        },
+        {
+          "id": "r-high-flow-oxygen",
+          "cells": [
+            [
+              {
+                "text": "High-flow oxygen",
+                "bold": true
+              },
+              {
+                "text": " (to 60 L/min)"
+              }
+            ],
+            "Low oxygen without high carbon dioxide; around the tube",
+            "When the tube is already due"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mv-nivset",
+      "content": [
+        {
+          "text": "Mask settings to begin",
+          "bold": true
+        },
+        {
+          "text": ": 10 to 12 cmH₂O in, 4 to 5 out; raise the upper number in steps until the breath is 6 to 8 mL/kg and the rate falls. Oxygen to a saturation of "
+        },
+        {
+          "text": "88 to 92% in COPD",
+          "bold": true
+        },
+        {
+          "text": ", 92 to 96% in others. Repeat the gas at 1 to 2 hours: no better pH or rate means the tube."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mv-rox",
+      "content": [
+        {
+          "text": "Do not wait too long.",
+          "bold": true
+        },
+        {
+          "text": " On high flow use ROX = (saturation ÷ FiO₂) ÷ rate. "
+        },
+        {
+          "text": "4.88 or more",
+          "bold": true
+        },
+        {
+          "text": ": likely to do well. "
+        },
+        {
+          "text": "Under 3.85 at 12 hours",
+          "bold": true
+        },
+        {
+          "text": " (under 2.85 at 2, 3.47 at 6): likely to fail. Working hard, sleepy or tired: tube, whatever the number."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mv-nivq",
+      "questionId": "q-mv-nivq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mv-roxq",
+      "questionId": "q-mv-roxq"
+    },
+    {
+      "type": "heading",
+      "id": "h-mv-set",
+      "level": 1,
+      "text": "Setting the machine",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-mv-modes",
+      "caption": "What you set, what follows",
+      "rowHeaders": true,
+      "columns": [
+        "Mode",
+        "You set",
+        "Watch"
+      ],
+      "rows": [
+        {
+          "id": "r-volume",
+          "cells": [
+            [
+              {
+                "text": "Volume",
+                "bold": true
+              }
+            ],
+            "Volume, rate",
+            [
+              {
+                "text": "Pressure",
+                "bold": true
+              },
+              {
+                "text": " climbs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pressure",
+          "cells": [
+            [
+              {
+                "text": "Pressure",
+                "bold": true
+              }
+            ],
+            "Pressure, time",
+            [
+              {
+                "text": "Volume",
+                "bold": true
+              },
+              {
+                "text": " falls"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pressure-support",
+          "cells": [
+            "Pressure support",
+            "Help for each breath he takes",
+            "Apnoea: no backup rate in many machines"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mv-sync",
+      "content": [
+        {
+          "text": "He fights the machine.",
+          "bold": true
+        },
+        {
+          "text": " First oxygen, tube, pain, full bladder. Then look at the curves: he pulls and gets nothing (trapped air, trigger too stiff), he wants more flow (the pressure curve is scooped out), he takes two breaths in one (time in too short). Mend the setting before you add sedation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mv-start",
+      "caption": "A start for most",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Value"
+      ],
+      "rows": [
+        {
+          "id": "r-volume",
+          "cells": [
+            "Volume",
+            [
+              {
+                "text": "6 to 8 mL/kg of predicted weight",
+                "bold": true
+              },
+              {
+                "text": " (by height)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-rate",
+          "cells": [
+            "Rate",
+            "14 to 20, then by the pH"
+          ]
+        },
+        {
+          "id": "r-peep",
+          "cells": [
+            "PEEP",
+            "5 cmH₂O"
+          ]
+        },
+        {
+          "id": "r-oxygen",
+          "cells": [
+            "Oxygen",
+            "Down soon to saturation of 92 to 96%"
+          ]
+        },
+        {
+          "id": "r-plateau-hold-at",
+          "cells": [
+            "Plateau (hold at the end of a breath)",
+            [
+              {
+                "text": "30 cmH₂O or less",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-driving-pressure-plateau",
+          "cells": [
+            [
+              {
+                "text": "Driving pressure",
+                "bold": true
+              },
+              {
+                "text": " (plateau − PEEP)"
+              }
+            ],
+            [
+              {
+                "text": "Under 15 cmH₂O",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gas",
+          "cells": [
+            "Gas",
+            "After 20 to 30 min"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mv-pbw",
+      "content": [
+        {
+          "text": "Predicted weight: men 50 + 0.91 × (cm − 152.4); women 45.5 + 0.91 × (cm − 152.4). "
+        },
+        {
+          "text": "Lungs do not grow with fat.",
+          "bold": true
+        },
+        {
+          "text": " A woman of 155 cm: 48 kg, so 6 mL/kg is 290 mL, whether she weighs 50 or 110."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mv-harm",
+      "content": [
+        {
+          "text": "How a ventilator hurts.",
+          "bold": true
+        },
+        {
+          "text": " Too big a breath tears (volutrauma), too much pressure bursts (barotrauma), lung that opens and shuts with each breath frays (atelectrauma), and all of it sends inflammation to the other organs. It also squeezes the heart: pressure in the chest holds back the veins, so an empty patient collapses in the "
+        },
+        {
+          "text": "first minutes after the tube",
+          "bold": true
+        },
+        {
+          "text": ". Have fluid running and a vasopressor drawn up. PEEP keeps the lung open and takes load off a weak left heart; too much of it stretches the lung and strains the right."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mv-peak",
+      "caption": "The alarm: pressure high",
+      "rowHeaders": true,
+      "columns": [
+        "Peak",
+        "Plateau",
+        "Means"
+      ],
+      "rows": [
+        {
+          "id": "r-high",
+          "cells": [
+            "High",
+            [
+              {
+                "text": "Normal",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Tubes",
+                "bold": true
+              },
+              {
+                "text": ": kink, phlegm, bite, wheeze"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-high-2",
+          "cells": [
+            "High",
+            [
+              {
+                "text": "High",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Lung",
+                "bold": true
+              },
+              {
+                "text": ": burst, collapse, water, one lung, belly, trapped air"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-mv-dope",
+      "mnemonic": "He suddenly gets worse: DOPES",
+      "expansion": [
+        {
+          "text": "D",
+          "bold": true
+        },
+        {
+          "text": "isplaced tube, "
+        },
+        {
+          "text": "O",
+          "bold": true
+        },
+        {
+          "text": "bstructed, "
+        },
+        {
+          "text": "P",
+          "bold": true
+        },
+        {
+          "text": "neumothorax, "
+        },
+        {
+          "text": "E",
+          "bold": true
+        },
+        {
+          "text": "quipment, "
+        },
+        {
+          "text": "S",
+          "bold": true
+        },
+        {
+          "text": "tacked breaths. Take him off and use the bag with 100% oxygen: easy means the machine was wrong."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-mv-o2",
+      "content": [
+        {
+          "text": "Too much oxygen is not a safety margin.",
+          "bold": true
+        },
+        {
+          "text": " It collapses lung, narrows vessels, and hides a lung that is getting worse: a saturation of 100% on FiO₂ 0.8 can be a PaO₂ of 90 or 400. Once he is settled bring FiO₂ down first, to 0.6 or less, and then PEEP."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-mv-stack",
+      "title": "Breathing faster for a high carbon dioxide in asthma",
+      "content": [
+        {
+          "text": "Each breath starts before the last one is out. "
+        },
+        {
+          "text": "Air stacks, the chest fills, blood cannot come back",
+          "bold": true
+        },
+        {
+          "text": ": pressure falls, even to arrest. Look at the flow curve: it must reach zero before the next breath. Hold at the end of a breath out to measure the hidden PEEP. Slower is the cure, and a carbon dioxide of 70 or 80 is the price."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mv-peakq",
+      "questionId": "q-mv-peakq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-mv-autoq",
+      "questionId": "q-mv-autoq"
+    },
+    {
+      "type": "heading",
+      "id": "h-mv-ards",
+      "level": 1,
+      "text": "ARDS",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-mv-def",
+      "content": [
+        {
+          "text": "ARDS",
+          "bold": true
+        },
+        {
+          "text": ": within a week of a cause (mostly pneumonia or sepsis), white on both sides, not from the heart alone. By PaO₂/FiO₂ on PEEP 5 or more: "
+        },
+        {
+          "text": "mild over 200 to 300, moderate over 100 to 200, severe 100 or less",
+          "bold": true
+        },
+        {
+          "text": ". The 2024 global wording also takes high flow of 30 L/min or more, saturation/FiO₂ of 315 or less (if saturation is 97% or less), and ultrasound."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mv-ardsdo",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-6-ml-kg",
+          "text": [
+            {
+              "text": "6 mL/kg",
+              "bold": true
+            },
+            {
+              "text": " (4 to 8), plateau 30 or less, driving pressure under 15. This cut deaths from 40 to 31%"
+            }
+          ]
+        },
+        {
+          "id": "i-treat-the-cause",
+          "text": "Treat the cause; dry lungs once shock is over"
+        },
+        {
+          "id": "i-peep-higher-in",
+          "text": [
+            {
+              "text": "PEEP higher in moderate and severe; "
+            },
+            {
+              "text": "no long squeezes to open the lung",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-prone-for-16",
+          "text": [
+            {
+              "text": "Prone for 16 hours a day or more if PaO₂/FiO₂ is still under 150",
+              "bold": true
+            },
+            {
+              "text": " on FiO₂ 0.6 or more: deaths fell from 33 to 16%"
+            }
+          ]
+        },
+        {
+          "id": "i-relaxant-for-up",
+          "text": "Relaxant for up to 48 hours in early severe disease or when he fights the machine; not for all"
+        },
+        {
+          "id": "i-steroid-suggested-by",
+          "text": "Steroid: suggested by ATS and SCCM (2024), such as dexamethasone 20 mg a day for 5 days, then 10 mg for 5. Never started after day 14"
+        },
+        {
+          "id": "i-ecmo-in-a",
+          "text": "ECMO in a centre: ratio under 80 for 6 hours, under 50 for 3 hours, or pH under 7.25 with PaCO₂ 60 or more for 6 hours"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mv-prone",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-four-or-five",
+          "text": "Four or five people, one at the head who holds the tube and gives the word"
+        },
+        {
+          "id": "i-eyes-taped-tube",
+          "text": "Eyes taped, tube and lines checked before and after; chest, hips and knees padded, belly free, face turned every few hours"
+        },
+        {
+          "id": "i-feed-goes-on",
+          "text": "Feed goes on, head of the bed up"
+        },
+        {
+          "id": "i-not-with-an",
+          "text": "Not with an unstable spine, open chest or belly; care with high brain pressure"
+        },
+        {
+          "id": "i-back-to-the",
+          "text": "Back to the old way when the ratio stays at 150 or more on his back for 4 hours, PEEP 10 or less, FiO₂ 0.6 or less"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mv-hyper",
+      "content": [
+        {
+          "text": "Carbon dioxide may rise (pH over 7.20 to 7.25): \""
+        },
+        {
+          "text": "allowed",
+          "bold": true
+        },
+        {
+          "text": "\". Not with high brain pressure, or a failing right heart. Saturation of 88 to 95% is enough. Inhaled nitric oxide lifts oxygen for a day and saves nobody."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mv-ardsq",
+      "questionId": "q-mv-ardsq"
+    },
+    {
+      "type": "heading",
+      "id": "h-mv-off",
+      "level": 1,
+      "text": "Getting off",
+      "minutes": 6
+    },
+    {
+      "type": "list",
+      "id": "b-mv-ready",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-the-cause-is",
+          "text": "The cause is better; coughs; wakes"
+        },
+        {
+          "id": "i-pao-fio-over",
+          "text": "PaO₂/FiO₂ over 150 to 200, PEEP 5 to 8, FiO₂ 0.4 to 0.5 or less"
+        },
+        {
+          "id": "i-little-or-no",
+          "text": "Little or no vasopressor"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-mv-sbt",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-30-minutes-up",
+          "text": [
+            {
+              "text": "30 minutes",
+              "bold": true
+            },
+            {
+              "text": " (up to 120) on pressure support 5 to 8 (preferred for the first) or a T-piece"
+            }
+          ]
+        },
+        {
+          "id": "i-fails-rate-over",
+          "text": "Fails: rate over 35, saturation under 90%, pulse up by 20%, big change in pressure, sweat, fear"
+        },
+        {
+          "id": "i-rate-volume-in",
+          "text": [
+            {
+              "text": "Rate ÷ volume in litres",
+              "bold": true
+            },
+            {
+              "text": " under 105 speaks for success: 30 ÷ 0.3 is 100"
+            }
+          ]
+        },
+        {
+          "id": "i-coughs-well-not",
+          "text": "Coughs well, not too much phlegm, obeys: or the tube stays, even after a good trial"
+        },
+        {
+          "id": "i-little-leak-round",
+          "text": "Little leak round the let-down cuff (under about 110 mL) in one at risk: steroid at least 4 hours before"
+        },
+        {
+          "id": "i-high-risk-over",
+          "text": [
+            {
+              "text": "High risk",
+              "bold": true
+            },
+            {
+              "text": " (over 65, heart, lung disease): mask or high flow "
+            },
+            {
+              "text": "right after",
+              "bold": true
+            },
+            {
+              "text": ". A mask given late, once he is failing, does harm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-mv-why",
+      "caption": "Why does he not get off?",
+      "rowHeaders": true,
+      "columns": [
+        "Letter",
+        "Look at"
+      ],
+      "rows": [
+        {
+          "id": "r-lungs",
+          "cells": [
+            "Lungs",
+            "Wheeze, phlegm, fluid"
+          ]
+        },
+        {
+          "id": "r-heart",
+          "cells": [
+            "Heart",
+            [
+              {
+                "text": "Echo "
+              },
+              {
+                "text": "during",
+                "bold": true
+              },
+              {
+                "text": " the trial; diuretic"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-muscle",
+          "cells": [
+            "Muscle",
+            "Phosphate, magnesium, weakness of critical illness, steroid, relaxant"
+          ]
+        },
+        {
+          "id": "r-brain",
+          "cells": [
+            "Brain",
+            "Delirium, sedation"
+          ]
+        },
+        {
+          "id": "r-load",
+          "cells": [
+            "Load",
+            "Too much food, fever, tight belly"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-mv-trach",
+      "content": [
+        {
+          "text": "Tracheostomy",
+          "bold": true
+        },
+        {
+          "text": " early (by day 4) or late (day 10 or after) makes no difference to deaths (TracMan). Do it when long help is likely: easier care, less sedation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-mv-sbtq",
+      "questionId": "q-mv-sbtq"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-mv-alg",
+      "title": "He needs help to breathe",
+      "nodes": [
+        {
+          "id": "n-a",
+          "text": "Vomiting, coma, shock, face injury?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Tube"
+            },
+            {
+              "label": "No",
+              "to": "n-b"
+            }
+          ]
+        },
+        {
+          "id": "n-b",
+          "text": "High carbon dioxide or lung water?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Mask ventilation, gas at 1 hour"
+            },
+            {
+              "label": "No",
+              "outcome": "High flow; look at 1 to 2 hours"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-mv-india",
+      "content": [
+        {
+          "text": "Turning a man on his belly needs five people and pillows, not money: "
+        },
+        {
+          "text": "it is the best treatment for severe ARDS that any Indian hospital can give.",
+          "bold": true
+        },
+        {
+          "text": " Dengue, malaria, scrub typhus and leptospirosis are common causes here: treat them, and give fluid with care. Watch your oxygen: high flow at 60 L/min and 100% empties a big (D-type, about 7,000 L) cylinder in "
+        },
+        {
+          "text": "under two hours",
+          "bold": true
+        },
+        {
+          "text": "; at 50% it draws about 22 L/min and lasts about five."
+        }
+      ],
+      "sources": [
+        "ESICM: acute respiratory distress syndrome (2023)",
+        "Global definition of ARDS (2024)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-mv-sum",
+      "points": [
+        {
+          "id": "p-copd-with-acid",
+          "text": "COPD with acid: mask first. High flow and tired: tube."
+        },
+        {
+          "id": "p-6-to-8",
+          "text": "6 to 8 mL/kg by height; plateau 30, driving pressure under 15."
+        },
+        {
+          "id": "p-high-peak-normal",
+          "text": "High peak, normal plateau: tubes. Both high: lung."
+        },
+        {
+          "id": "p-sudden-fall-dopes",
+          "text": "Sudden fall: DOPES; asthma: let him go."
+        },
+        {
+          "id": "p-ards-6-ml",
+          "text": "ARDS: 6 mL/kg, prone under 150, 16 hours."
+        },
+        {
+          "id": "p-every-morning-wake",
+          "text": "Every morning: wake, trial of 30 minutes; mask right after if at risk."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mv-nivq",
+      "stem": "A man with COPD: pH 7.24, PaCO₂ 84, rate 32, drowsy but wakes to voice. Which help?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mask ventilation now, with a repeat gas at one hour, and a plan if it fails"
+        },
+        {
+          "key": "B",
+          "text": "Tube at once"
+        },
+        {
+          "key": "C",
+          "text": "High-flow oxygen at 100%"
+        },
+        {
+          "key": "D",
+          "text": "Doxapram"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "He is drowsy.",
+          "C": "He looks starved for air.",
+          "D": "It drives breath."
+        },
+        "whyRight": "Someone sits beside him for the first hour.",
+        "memoryCues": [
+          "COPD and acid: mask first."
+        ],
+        "allOptions": {
+          "A": "Correct: it halves tubes and deaths in this illness.",
+          "B": "Drowsiness from carbon dioxide often clears within the hour.",
+          "C": "Too much oxygen raises carbon dioxide; aim at 88 to 92%.",
+          "D": "Tired muscles need help, not a whip."
+        },
+        "references": [
+          {
+            "source": "ERS and ATS: noninvasive ventilation (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "niv"
+      ],
+      "teaches": [
+        "b-mv-niv"
+      ]
+    },
+    {
+      "id": "q-mv-roxq",
+      "stem": "A woman of 48 with viral pneumonia has been on high flow for 12 hours: 60 L/min, FiO₂ 0.8, saturation 92%, rate 36. She says \"I am tired\". What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Go on: 92% is fine"
+        },
+        {
+          "key": "B",
+          "text": "FiO₂ to 1.0 and look again tomorrow"
+        },
+        {
+          "key": "C",
+          "text": "Midazolam to slow her down"
+        },
+        {
+          "key": "D",
+          "text": "Tube now, planned, by the best hand, with a vasopressor ready"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The number is in range.",
+          "B": "There is room left.",
+          "C": "She looks anxious."
+        },
+        "whyRight": "A late tube after failed high flow goes with more deaths. Keep the high flow on during laryngoscopy.",
+        "memoryCues": [
+          "Tired and under four: tube."
+        ],
+        "allOptions": {
+          "A": "The price is a rate of 36, and she is failing.",
+          "B": "It hides the failure and burns her last reserve.",
+          "C": "It would stop the only muscles that keep her alive.",
+          "D": "Correct: 92 ÷ 0.8 ÷ 36 is 3.2: under 3.85."
+        },
+        "references": [
+          {
+            "source": "ESICM: acute respiratory distress syndrome (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "high-flow"
+      ],
+      "teaches": [
+        "b-mv-rox",
+        "b-mv-nivset"
+      ]
+    },
+    {
+      "id": "q-mv-peakq",
+      "stem": "On volume control the peak pressure goes from 24 to 46 and the alarm sounds. An end-breath hold shows a plateau of 19. Saturation 95%, pressure steady. Where do you look?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pneumothorax: open the chest"
+        },
+        {
+          "key": "B",
+          "text": "The tube and airways: bite, kink, phlegm, wheeze; pass a suction catheter"
+        },
+        {
+          "key": "C",
+          "text": "ARDS: raise the PEEP"
+        },
+        {
+          "key": "D",
+          "text": "Turn the alarm limit up"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "High pressure is feared.",
+          "C": "Stiff lungs need PEEP.",
+          "D": "It stops the noise."
+        },
+        "whyRight": "Peak minus plateau is 27: normally it is 5 to 10.",
+        "memoryCues": [
+          "Gap wide: tubes. Both high: lung."
+        ],
+        "allOptions": {
+          "A": "It would raise the plateau too.",
+          "B": "Correct: the gas meets resistance, but the lung itself is as soft as before.",
+          "C": "The lung is not stiff at 19.",
+          "D": "A plug may close the tube next."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: Quick Reference Handbook (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "airway-pressure"
+      ],
+      "teaches": [
+        "b-mv-peak",
+        "b-mv-dope"
+      ]
+    },
+    {
+      "id": "q-mv-autoq",
+      "stem": "Ten minutes after a tube for severe asthma: rate 24, pressure falls to 60/30, neck veins full, both sides sound equally faint. Flow has not reached zero before the next breath. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 L of fluid"
+        },
+        {
+          "key": "B",
+          "text": "Needle both sides"
+        },
+        {
+          "key": "C",
+          "text": "Take him off the ventilator for 20 to 30 seconds, then rate 6 to 10, volume 6 mL/kg, long time out"
+        },
+        {
+          "key": "D",
+          "text": "Raise the PEEP"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Pressure is low.",
+          "B": "It may be tension.",
+          "D": "It opens the airway."
+        },
+        "whyRight": "Accept a high carbon dioxide with pH over 7.15 to 7.2, treat the wheeze, keep him deep.",
+        "memoryCues": [
+          "Stacked breaths: let go."
+        ],
+        "allOptions": {
+          "A": "It helps a little; the chest is over-full of air.",
+          "B": "Do this if letting go does not help.",
+          "C": "Correct: trapped air squeezes the heart.",
+          "D": "It adds to the trapped air here."
+        },
+        "references": [
+          {
+            "source": "Resuscitation Council UK: special circumstances (2025)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "auto-peep"
+      ],
+      "teaches": [
+        "b-mv-peak"
+      ]
+    },
+    {
+      "id": "q-mv-ardsq",
+      "stem": "A woman of 160 cm and 85 kg with pneumonia: volume 500 mL, PEEP 10, plateau 34, FiO₂ 0.8, PaO₂ 72. What do you change first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "FiO₂ to 1.0"
+        },
+        {
+          "key": "B",
+          "text": "Volume to 600 mL"
+        },
+        {
+          "key": "C",
+          "text": "Nitric oxide"
+        },
+        {
+          "key": "D",
+          "text": "Volume to about 310 mL, rate up, and plan to turn her on her belly today"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Oxygen is low.",
+          "B": "It clears carbon dioxide.",
+          "C": "It lifts oxygen."
+        },
+        "whyRight": "Then look at the driving pressure: 34 − 10 = 24. It must come under 15.",
+        "memoryCues": [
+          "Height, not weight."
+        ],
+        "allOptions": {
+          "A": "It mends the number and leaves the harm.",
+          "B": "It tears the lung.",
+          "C": "It does not save lives.",
+          "D": "Correct: predicted weight is 52 kg; she gets nearly 10 mL/kg; the ratio is 90."
+        },
+        "references": [
+          {
+            "source": "ESICM: acute respiratory distress syndrome (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ards"
+      ],
+      "teaches": [
+        "b-mv-ardsdo",
+        "b-mv-pbw"
+      ]
+    },
+    {
+      "id": "q-mv-sbtq",
+      "stem": "A man of 74 with a weak heart passes his gas test but fails every trial at minute 20: pressure 190/100, crackles. What helps most?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Longer deep sedation"
+        },
+        {
+          "key": "B",
+          "text": "Tracheostomy today"
+        },
+        {
+          "key": "C",
+          "text": "Diuretic and a drug that lowers the load of the heart before the next trial, then mask ventilation after the tube"
+        },
+        {
+          "key": "D",
+          "text": "More salbutamol"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He is afraid.",
+          "B": "He fails.",
+          "D": "Crackles are lung sounds."
+        },
+        "whyRight": "Positive pressure is a heart drug. Taking it away is a test for the heart.",
+        "memoryCues": [
+          "Fails at 20 minutes with high pressure: heart."
+        ],
+        "allOptions": {
+          "A": "It delays him by days.",
+          "B": "Mend the cause first.",
+          "C": "Correct: without the machine's pressure blood floods back to a weak heart.",
+          "D": "He has water, not wheeze."
+        },
+        "references": [
+          {
+            "source": "ATS and CHEST: liberation from mechanical ventilation (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "weaning"
+      ],
+      "teaches": [
+        "b-mv-sbt",
+        "b-mv-why"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-best-use-of",
+      "front": "Best use of mask ventilation?",
+      "back": "COPD with pH 7.35 or less, and lung water.",
+      "sourceBlockId": "b-mv-niv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rox-at-12",
+      "front": "ROX at 12 hours that warns of failure?",
+      "back": "Under 3.85.",
+      "sourceBlockId": "b-mv-rox",
+      "kind": "manual"
+    },
+    {
+      "id": "c-highest-plateau-pressure",
+      "front": "Highest plateau pressure?",
+      "back": "30 cmH₂O.",
+      "sourceBlockId": "b-mv-start",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-is-driving",
+      "front": "What is driving pressure and its limit?",
+      "back": "Plateau minus PEEP; under 15.",
+      "sourceBlockId": "b-mv-start",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-weight-sets",
+      "front": "Which weight sets the volume?",
+      "back": "Predicted weight, from height and sex.",
+      "sourceBlockId": "b-mv-pbw",
+      "kind": "manual"
+    },
+    {
+      "id": "c-high-peak-with",
+      "front": "High peak with a normal plateau?",
+      "back": "A problem in the tubes: kink, phlegm, wheeze.",
+      "sourceBlockId": "b-mv-peak",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-does-dopes",
+      "front": "What does DOPES stand for?",
+      "back": "Displaced, obstructed, pneumothorax, equipment, stacked breaths.",
+      "sourceBlockId": "b-mv-dope",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ratio-in-severe",
+      "front": "Ratio in severe ARDS?",
+      "back": "100 or less.",
+      "sourceBlockId": "b-mv-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-when-do-you",
+      "front": "When do you turn prone, and for how long?",
+      "back": "Under 150; 16 hours a day.",
+      "sourceBlockId": "b-mv-ardsdo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-when-is-ecmo",
+      "front": "When is ECMO considered?",
+      "back": "Ratio under 80 for 6 hours or under 50 for 3, in spite of best care.",
+      "sourceBlockId": "b-mv-ardsdo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-length-of-a",
+      "front": "Length of a breathing trial?",
+      "back": "30 minutes, up to 120.",
+      "sourceBlockId": "b-mv-sbt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rate-volume-index",
+      "front": "Rate/volume index that speaks for success?",
+      "back": "Under 105.",
+      "sourceBlockId": "b-mv-sbt",
+      "kind": "manual"
+    }
+  ]
+}
