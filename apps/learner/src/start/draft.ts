@@ -68,6 +68,11 @@ export function clearStartDraft(): void {
   keep();
   emit();
 }
+/** Her stage closed while she was answering (ADR-0050): she is asked where she stands again; her time and name stay. */
+export function forgetStage(): void {
+  saving = false;
+  setStartDraft({ segment: null, specialtyId: null, residencyYear: null, examId: null, date: null, awaitingChoice: false });
+}
 // A sign-in is when these answers are used (finishStart); only a sign-out drops them.
 forgetOnSignOut((why) => {
   if (why.kind !== 'signedIn') clearStartDraft();

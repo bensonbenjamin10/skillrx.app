@@ -38,10 +38,8 @@ export const NOTE_CASES: readonly NoteCase[] = [
       { text: 'Classic FUO is ' },
       { text: 'fever above 38.3 °C on at least two occasions, an illness lasting 3 weeks or more', bold: true },
       {
-        text: ', in a patient who is not known to be immunocompromised, with no diagnosis after a careful history, examination and a fixed set of first-line tests. The modern definition counts the ',
+        text: ', in a patient who is not known to be immunocompromised, with no diagnosis after a careful history, examination and a fixed set of first-line tests.',
       },
-      { text: 'quality' },
-      { text: " of the work-up, not the days spent in hospital: the old rule of 'one week in hospital' is gone." },
     ],
     chart: true,
     question: {
@@ -71,7 +69,7 @@ export const NOTE_CASES: readonly NoteCase[] = [
       { text: 'An old woman with vomiting and "no scars" may have a ' },
       { text: 'femoral hernia', bold: true },
       {
-        text: " the size of a grape. Look at both groins, the umbilicus and every scar, and do a rectal examination, in every obstructed patient. In a Richter’s hernia only part of the wall is caught: the bowel can die while the patient still passes flatus.",
+        text: " the size of a grape. Look at both groins, the umbilicus and every scar, and do a rectal examination, in every obstructed patient.",
       },
     ],
     question: {
@@ -104,11 +102,11 @@ export const NOTE_CASES: readonly NoteCase[] = [
     heading: 'Recognising it: definition, causes and risk',
     text: [
       {
-        text: 'Primary postpartum haemorrhage (PPH) is heavy bleeding in the first 24 hours after birth; secondary PPH runs from 24 hours to 12 weeks. The trigger to act has moved earlier. For vaginal birth, the 2025 WHO, FIGO and ICM guideline treats as soon as ',
+        text: 'For vaginal birth, the 2025 WHO, FIGO and ICM guideline treats as soon as ',
       },
       { text: 'measured loss reaches 300 mL with any abnormal vital sign, or 500 mL whatever the signs', bold: true },
       {
-        text: ', whichever comes first. Abnormal means a pulse above 100, a shock index (pulse divided by systolic pressure) above 1, a systolic below 100 or a diastolic below 60 mmHg. The old rule waited for 500 mL, usually guessed by eye.',
+        text: ', whichever comes first. Abnormal means a pulse above 100, a shock index (pulse divided by systolic pressure) above 1, a systolic below 100 or a diastolic below 60 mmHg.',
       },
     ],
     question: {

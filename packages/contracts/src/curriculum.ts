@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { route } from './route';
 
-/** The four stages a doctor can stand at (ADR-0001 §2). Switchable at any time. */
+/** The four stages a doctor can stand at (ADR-0001 §2). Switchable among the open ones (ADR-0050). */
 export const SegmentId = z.enum(['mbbs', 'pg', 'resident', 'practice']);
 export type SegmentId = z.infer<typeof SegmentId>;
 

@@ -58,7 +58,7 @@ beforeAll(async () => {
   await sql`delete from identity.code_checks where ip = '127.0.0.1'`;
   await sql`update content.topics set live_version_id = null, withdrawn_at = now()
     where chapter_id in (select c.id from content.chapters c join content.books b on b.id = c.book_id where b.specialty_id = 'general-medicine')`;
-  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone] });
+  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone], STAGES_OPEN: ['mbbs', 'pg', 'resident', 'practice'] });
   admin = await signIn(adminPhone);
   doctor = await signIn(doctorPhone);
   other = await signIn(otherPhone);

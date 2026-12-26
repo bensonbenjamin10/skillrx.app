@@ -50,6 +50,7 @@ export async function buildTestApp(
     UPDATES_LOAD_SHIPPED: false, // tests call UpdatesReviewService.loadShipped() themselves
     UPDATES_SPECIALTIES: ['general-medicine'],
     UPDATES_CATCH_UP: new Map(),
+    STAGES_OPEN: ['resident', 'practice'], // the real default (ADR-0050); a test of a closed stage opens it
     REMINDERS_ENABLED: false, // the scheduler's timer stays off in tests; they call RemindersService.tick(now)
     ...env,
   };

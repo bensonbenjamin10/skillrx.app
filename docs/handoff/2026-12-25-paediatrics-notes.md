@@ -13,9 +13,11 @@
 - **On staging (26 Dec 2026, finished 10:33 IST), on Benson's choice "By SQL, then load all 129 as drafts":** the book (`pagesVerified: false`), its 33 parts, 63 sections
   and 770 chapters by SQL (one transaction, checked against the reviewed file, one audit row, trace id `sql-contents-import-20261226-np22`), and
   all 129 notes as drafts. Production was not touched.
+  **Dose corrections loaded 26 Dec, 12:36 IST:** the 10 notes changed by PR 319 replaced their old drafts (now draft v2), on Benson's choice "Yes, swap all 10". Still 129 drafts, 0 live.
 - **Nothing is live. Next:** Benson reads the notes and publishes (`publish_topics`, up to 50 a card, so three cards).
 - **To correct a note** (merge the correction first): while its draft is open, use `replace_topic_draft` with the whole document. Once it is
   published, redeploy `core`, then use `load_topic_drafts` with its slug; that tool never overwrites an open draft.
+  For several notes: once `core` runs the merged build, `discard_topic_draft` for each, then `load_topic_drafts` with their slugs. Match the content hashes before and after.
 
 ## Dose check, 26 Dec 2026 (Benson: "research the doses and confirm it from standard sources")
 
@@ -26,6 +28,10 @@
   first naloxone dose at most 0.4 mg (two notes). From the review: morphine in sickle pain (first dose at most 5 mg, and a stated repeat dose); linezolid 12-hourly from
   12 years; amikacin gaps in preterm babies to day 14; aciclovir 20 mg/kg named first in the febrile status question. Differences left as they are, with both figures in the
   media file: griseofulvin 20 to 25 mg/kg (Perth and Dutch 10 to 20), newborn glucagon 300 microgram/kg (Sydney 200), enalapril to 0.5 mg/kg (Dutch 0.3 in heart failure).
+
+- **Children's IV morphine lowered on Benson's yes (26 Dec):** over 1 year, 25 to 50 microgram/kg, at most 2 mg a dose, in sedation, GI bleed and pancreatitis, fractures,
+  surgical abdomen, and trauma and burns. **For Benson to check:** sickle pain and tet spells stay at 0.1 mg/kg.
+  Babies of 1 to 12 months: 10 to 25 microgram/kg in the sedation note (was 50), also on Benson's yes, same as the Anaesthesiology note.
 
 ## Still not confirmed after the dose check
 

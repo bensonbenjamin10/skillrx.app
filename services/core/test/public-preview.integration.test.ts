@@ -92,7 +92,7 @@ beforeAll(async () => {
   await sql`update content.topics set live_version_id = null, withdrawn_at = now()
     where slug in (${CAP}, ${IE}, ${AKI}, ${DKA}, ${FUO})
        or chapter_id in (select c.id from content.chapters c join content.books b on b.id = c.book_id where b.specialty_id = 'obgyn')`;
-  app = await buildTestApp({ DATABASE_URL: url, ADMIN_PHONES: [adminPhone] });
+  app = await buildTestApp({ STAGES_OPEN: ['mbbs', 'pg', 'resident', 'practice'], DATABASE_URL: url, ADMIN_PHONES: [adminPhone] });
   admin = await signIn(adminPhone);
   await call('PATCH', '/v1/me', { displayName: 'Preview Admin' }, admin);
   before = await rows();

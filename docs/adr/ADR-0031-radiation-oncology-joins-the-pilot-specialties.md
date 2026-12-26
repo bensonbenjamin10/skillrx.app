@@ -1,6 +1,6 @@
 # ADR-0031 — Radiation Oncology joins the pilot specialties
 
-- **Status:** Proposed 19 Dec 2026, at Benson's request ("lets start the rad onco books"); recorded for his confirmation
+- **Status:** Accepted (Benson, 26 Dec 2026: "Yes"). Proposed 19 Dec 2026 at his request ("lets start the rad onco books")
 - **Date:** 2026-12-19
 - **Deciders:** Benson
 
