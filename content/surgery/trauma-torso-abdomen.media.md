@@ -46,3 +46,4 @@ This section gives the current state of every item marked "open at that review" 
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|
 | trauma-spleen-grade4-pseudoaneurysm-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC11305605.1/cureus-0016-00000064094-i01.jpg | AAST grade IV splenic injury with pseudoaneurysms on contrast CT (Figure 1) | CT: Cureus 2024;16(7):e64094, CC BY 4.0, via PMC | 964016ef1fa050bbf025cd3180dc49b65b1609da4b9983365876047e5318c272 |
+- Orthopaedics cross-check 26 Dec 2026: binder off ideally within 24 hours and film after it (BOAST pelvic, 2018); one gentle catheter attempt (BOAST urological trauma, 2016).

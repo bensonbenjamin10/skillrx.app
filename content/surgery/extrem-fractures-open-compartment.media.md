@@ -39,3 +39,4 @@ Review, 25 Dec 2026 (second agent):
 ## Pictures to import
 
 None.
+- Orthopaedics cross-check 26 Dec 2026: ischaemic time and 1 hour target from BOAST arterial injuries (June 2026); nerve tests at 3 to 4 weeks, then 12 weeks (AO Foundation, 2023).
