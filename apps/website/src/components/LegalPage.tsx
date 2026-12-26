@@ -18,7 +18,7 @@ export async function LegalPage({ config, source, now, doc, signedIn = false }: 
   const freeMinutes = freeMinutesOf(await source.plans());
   return (
     <SiteShell links={links} signedIn={signedIn} adMeasurement={config.adMeasurement} page="other" freeMinutes={freeMinutes} year={now.getFullYear()}>
-      <PageHead kicker="Legal" title={doc.title} />
+      <PageHead title={doc.title} />
       <section className={styles.body}>
         <div className={`${ui.wrap} ${styles.columns}`}>
           <LegalToc sections={doc.sections.map(({ id, heading }) => ({ id, heading }))} />

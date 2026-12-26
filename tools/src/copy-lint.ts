@@ -20,6 +20,9 @@ const MARKS = [
   { re: /[A-Za-z]'[A-Za-z]/, say: 'a straight apostrophe; use the curly one "’" (A3-15)' },
 ];
 
+/** Files that hold a published note's own words: a test holds each to its note. */
+const QUOTED = new Set(['examples', 'note-cases', 'decision'].map((n) => `apps/website/src/data/${n}.ts`));
+
 /** Attributes whose value is words on the screen or read aloud, whatever is in them. */
 const COPY_PROPS = new Set(['title', 'label', 'accessibilityLabel', 'accessibilityHint', 'aria-label', 'placeholder', 'body', 'message', 'hint', 'chip', 'text', 'subtitle', 'heading', 'caption', 'cta']);
 
@@ -91,9 +94,9 @@ export function copyPieces(path: string, text: string): Piece[] {
 }
 
 export function copyWords(f: SourceFile): Violation[] {
-  // The website's components too (ADR-0020). Its stored examples (src/data/examples.ts) quote a published note word
+  // The website's components too (ADR-0020). Its stored examples (QUOTED) quote a published note word
   // for word, straight apostrophes included, so they are data, not copy.
-  const copy = /^apps\/learner\/.+\.tsx?$/.test(f.path) || (/^apps\/website\/(app|src)\/.+\.tsx?$/.test(f.path) && f.path !== 'apps/website/src/data/examples.ts');
+  const copy = /^apps\/learner\/.+\.tsx?$/.test(f.path) || (/^apps\/website\/(app|src)\/.+\.tsx?$/.test(f.path) && !QUOTED.has(f.path));
   if (!copy || /\.test\.tsx?$/.test(f.path)) return [];
   const pieces = copyPieces(f.path, f.text);
   const out: Violation[] = [];

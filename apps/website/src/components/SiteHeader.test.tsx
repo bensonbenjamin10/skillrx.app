@@ -22,7 +22,11 @@ describe('the header, signed in on this browser or not', () => {
     expect(t).toContain('Open SkillRx');
     expect(t).not.toMatch(/Sign in|Start free|minutes free every day/);
     expect(html).toContain('href="https://app.test/"');
-    for (const page of ['Plan my reading', 'Try Rx', 'Plans', 'Get the app', 'Contact and support']) expect(t).toContain(page);
+    for (const page of ['Plan my exam', 'Inside a note', 'All notes', 'Daily updates', 'Cost', 'Get the app', 'Contact and support']) expect(t).toContain(page);
+  });
+
+  it('marks the page you are on', () => {
+    expect(renderToStaticMarkup(<SiteHeader links={links} page="notes" freeMinutes={null} />)).toMatch(/aria-current="page"[^>]*>All notes</);
   });
 
   it('trusts only the hint\'s own value', () => {

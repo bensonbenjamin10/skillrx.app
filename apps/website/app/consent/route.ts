@@ -1,7 +1,7 @@
 import { cookies, headers } from 'next/headers';
 import { readConfig } from '../../src/config';
 import { CONSENT_COOKIE, CONSENT_MAX_AGE_S, parseConsent } from '../../src/consent';
-import { readJson, sameSite } from '../../src/demo-request';
+import { readJson, sameSite } from '../../src/own-request';
 
 export const dynamic = 'force-dynamic';
 

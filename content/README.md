@@ -75,6 +75,12 @@ chapters) is from the publisher's page, not the print, so one note teaches sever
 placeholder 1. Facts not confirmed against a source are marked UNCHECKED in each note's `.media.md`. Shared doses are kept in
 one sheet so that notes agree: `content/chapter-maps/paediatrics-run/DOSES.md` in the project's shared files.
 
+## Orthopaedics (25 Dec 2026)
+
+`orthopaedics/` (`apley-solomon-10e`) is written the same way, without the book. Its 32 chapter names and three parts are from the
+publisher's listing, which prints no numbers; every page is the placeholder 1. A dose, limit or angle that changes care was confirmed
+in a source or left out of the note; what is standard teaching is listed in each `.media.md`. Status: `docs/handoff/2026-12-25-orthopaedics-notes.md`.
+
 ## Anaesthesiology (26 Dec 2026)
 
 `anaesthesiology/` (`morgan-mikhail-7e`) is written the same way: without the book, its 59 chapters from two public listings that

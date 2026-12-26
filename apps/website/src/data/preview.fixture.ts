@@ -29,6 +29,11 @@ export const PREVIEW: PublicPathPreview = {
   ],
   live: { count: 5, line: '5 Medicine notes are live now. Your plan uses the full course.' },
   finish: null,
-  finishes: [],
+  finishes: [
+    { minutes: 15, by: '2028-08-02', after: true },
+    { minutes: 30, by: '2027-10-07', after: false },
+    { minutes: 45, by: '2027-07-09', after: false },
+    { minutes: 60, by: '2027-05-26', after: false },
+  ],
   preview: { monthsLeft: 17, daysLeft: 519, rounds: 1, pathDoneBy: '2027-11-20', firstMock: '2027-01-03', roundsByMinutes: [{ minutes: 15, rounds: 1 }], provisional: true },
 };

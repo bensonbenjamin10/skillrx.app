@@ -1,0 +1,17 @@
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; margin-top: 30px; }
+.label, .wide, .times legend { font-size: 15px; font-weight: 500; color: var(--on-ink); padding: 0; min-width: 0; }
+.wide { grid-column: 1 / -1; }
+@media (min-width: 600px) { .wide { grid-column: auto; } .form { gap: 16px; } }
+@media (min-width: 1024px) { .form { grid-template-columns: minmax(0, 1fr); } }
+.control { position: relative; display: block; margin-top: 6px; color: var(--surface); }
+.control svg { position: absolute; right: 16px; top: 21px; pointer-events: none; }
+.select {
+  display: block; width: 100%; min-height: 50px; padding: 0 42px 0 14px; border-radius: 12px; border: 1.5px solid var(--ink-field-edge);
+  background: var(--ink-field); color: var(--surface); font: inherit; font-size: 17px; appearance: none; text-overflow: ellipsis;
+}
+.select option { background: var(--ink-field); }
+.times { grid-column: 1 / -1; border: 0; margin: 0; padding: 0; min-width: 0; }
+.segments { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin-top: 6px; padding: 4px; border-radius: 14px; background: var(--ink-field); }
+.time, .timeOn { min-height: 46px; border: 0; border-radius: 10px; background: none; color: var(--surface); font-size: 16px; font-weight: 600; cursor: pointer; }
+.time:hover { background: var(--session-line); }
+.timeOn { background: var(--surface); color: var(--ink); }

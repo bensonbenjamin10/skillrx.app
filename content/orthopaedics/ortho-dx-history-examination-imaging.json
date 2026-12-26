@@ -1,0 +1,1806 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "ortho-dx-history-examination-imaging",
+    "title": "Reaching an orthopaedic diagnosis: history, examination, imaging, bloods, biopsy and arthroscopy",
+    "book": "apley-solomon-10e",
+    "chapter": 1,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 25
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 18
+      }
+    ],
+    "aliases": [
+      "Look feel move",
+      "Clinical examination of a joint",
+      "Gait",
+      "Limb length measurement",
+      "Trendelenburg",
+      "Bone scan",
+      "MRI sequences",
+      "Synovial fluid analysis",
+      "Bone biopsy",
+      "Arthroscopy",
+      "Beighton score",
+      "DXA"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "NICE CG124: Hip fracture",
+      "ISCD official positions (2023)",
+      "British Sarcoma Group: bone sarcoma guidelines (2025)",
+      "ICMR Standard Treatment Workflow: musculoskeletal TB (2022)",
+      "BMJ Rapid Recommendation: arthroscopic surgery for degenerative knee disease (2017)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:16:34+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-odx-lag",
+    "q-odx-short"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-odx-history",
+      "level": 1,
+      "text": "The history: pain, function and red flags",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-odx-story",
+      "content": [
+        {
+          "text": "Let the patient tell it, then fill the gaps in a fixed order: "
+        },
+        {
+          "text": "pain, stiffness, swelling, deformity, weakness, instability, change in feeling, loss of function.",
+          "bold": true
+        },
+        {
+          "text": " For each one ask when it began, how it began and whether it is getting worse. Add age, work, hand dominance, past injury and surgery, steroids, alcohol, smoking, diabetes, contact with tuberculosis and family history. End with the question that decides treatment: what do you need to do that you cannot do now?"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-odx-pain",
+      "caption": "What the pattern of pain suggests",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "Think of",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-load",
+          "cells": [
+            "Worse with use, eased by rest",
+            "Osteoarthritis, tendon disease, stress fracture",
+            "A loaded, damaged surface or tendon"
+          ]
+        },
+        {
+          "id": "r-rest",
+          "cells": [
+            "Morning stiffness for an hour or more, better with movement",
+            "Inflammatory arthritis, spondyloarthritis",
+            "Synovium or enthesis is inflamed"
+          ]
+        },
+        {
+          "id": "r-night",
+          "cells": [
+            "Constant, wakes the patient, not eased by rest",
+            "Infection, tumour, avascular necrosis",
+            "Pressure inside the bone"
+          ]
+        },
+        {
+          "id": "r-aspirin",
+          "cells": [
+            "Night pain clearly relieved by an NSAID, in the young",
+            "Osteoid osteoma",
+            "The nidus makes prostaglandins"
+          ]
+        },
+        {
+          "id": "r-ref",
+          "cells": [
+            "Pain in a joint that examines normally",
+            "Referred: hip to knee, neck to shoulder, back to buttock and leg",
+            "Shared nerve supply"
+          ]
+        },
+        {
+          "id": "r-burn",
+          "cells": [
+            "Burning or electric, in one nerve or root territory",
+            "Entrapment, radiculopathy",
+            "Nerve pain"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-odx-func",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-swell",
+          "text": [
+            {
+              "text": "Swelling after injury:",
+              "bold": true
+            },
+            {
+              "text": " within about 2 hours is blood (cruciate tear, fracture, dislocated patella). Overnight is an effusion."
+            }
+          ]
+        },
+        {
+          "id": "i-lock",
+          "text": [
+            {
+              "text": "True locking",
+              "bold": true
+            },
+            {
+              "text": " is a mechanical block to full extension that comes and goes suddenly: torn meniscus or loose body. A knee that is stiff after sitting is not locked."
+            }
+          ]
+        },
+        {
+          "id": "i-give",
+          "text": [
+            {
+              "text": "Giving way",
+              "bold": true
+            },
+            {
+              "text": " on twisting suggests ligament or meniscus. On stairs it may be only a weak, painful quadriceps."
+            }
+          ]
+        },
+        {
+          "id": "i-daily",
+          "text": [
+            {
+              "text": "Daily needs:",
+              "bold": true
+            },
+            {
+              "text": " squatting, sitting cross-legged, sitting on the floor and using a squat toilet matter as much as walking distance to many Indian patients."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-odx-flags",
+      "title": "Where people go wrong: a red flag heard and not acted on",
+      "content": "Fever, weight loss, night pain, past cancer, immune suppression, a child who will not bear weight, new bladder or bowel trouble, numbness of the saddle area, or a lump that grows. Any one of these changes the plan the same day: bloods, imaging and a senior opinion. A normal X-ray does not cancel a red flag."
+    },
+    {
+      "type": "heading",
+      "id": "h-odx-exam",
+      "level": 1,
+      "text": "Look, feel, move, measure",
+      "minutes": 10
+    },
+    {
+      "type": "list",
+      "id": "b-odx-steps",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-look",
+          "text": [
+            {
+              "text": "Look",
+              "bold": true
+            },
+            {
+              "text": " at the patient walking, standing and lying, from the front, side and back. Skin, scars, sinuses, swelling, wasting, posture. Always uncover the other limb."
+            }
+          ]
+        },
+        {
+          "id": "i-feel",
+          "text": [
+            {
+              "text": "Feel",
+              "bold": true
+            },
+            {
+              "text": " skin temperature with the back of the hand, then soft tissues, then bone. Find the most tender point with one finger, watching the face. Fluid in the knee: bulge test for a little, patellar tap for more."
+            }
+          ]
+        },
+        {
+          "id": "i-move",
+          "text": [
+            {
+              "text": "Move:",
+              "bold": true
+            },
+            {
+              "text": " active first, then passive, then against resistance, then stress for abnormal movement. Note pain, crepitus and range in degrees."
+            }
+          ]
+        },
+        {
+          "id": "i-nv",
+          "text": [
+            {
+              "text": "Then",
+              "bold": true
+            },
+            {
+              "text": " nerves, pulses, the joint above and the joint below, and the spine if the story allows."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-odx-compare",
+      "caption": "What the comparison of movements tells you",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-active",
+          "cells": [
+            "Active lost, passive kept",
+            "Torn tendon, weak muscle or nerve palsy"
+          ]
+        },
+        {
+          "id": "r-both",
+          "cells": [
+            "Active and passive lost equally",
+            "Joint surface or capsule: arthritis, contracture"
+          ]
+        },
+        {
+          "id": "r-one",
+          "cells": [
+            "Pain in one direction only",
+            "A single tendon or structure"
+          ]
+        },
+        {
+          "id": "r-all",
+          "cells": [
+            "Pain in every direction, joint held still by spasm",
+            "Synovitis; septic arthritis until the joint is aspirated"
+          ]
+        },
+        {
+          "id": "r-lag",
+          "cells": [
+            "Extension lag: cannot straighten the knee, but you can",
+            "Quadriceps mechanism is weak or torn"
+          ]
+        },
+        {
+          "id": "r-ffd",
+          "cells": [
+            "Fixed flexion: neither of you can straighten it",
+            "Posterior capsule contracture or a mechanical block"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-odx-terms",
+      "caption": "Words for deformity. Describe the far part relative to the near part",
+      "rowHeaders": true,
+      "columns": [
+        "Term",
+        "Meaning",
+        "Example"
+      ],
+      "rows": [
+        {
+          "id": "r-varus",
+          "cells": [
+            "Varus",
+            "Distal part points towards the midline",
+            "Bow legs; cubitus varus after a supracondylar fracture"
+          ]
+        },
+        {
+          "id": "r-valgus",
+          "cells": [
+            "Valgus",
+            "Distal part points away from the midline",
+            "Knock knees; hallux valgus"
+          ]
+        },
+        {
+          "id": "r-kyph",
+          "cells": [
+            "Kyphosis and lordosis",
+            "Curve convex backwards; curve convex forwards",
+            "Scheuermann disease; lumbar lordosis hiding a flexed hip"
+          ]
+        },
+        {
+          "id": "r-scol",
+          "cells": [
+            "Scoliosis",
+            "Sideways curve. If it is structural the vertebrae rotate, so the ribs stand out on bending forward",
+            "Idiopathic scoliosis"
+          ]
+        },
+        {
+          "id": "r-recurv",
+          "cells": [
+            "Recurvatum and procurvatum",
+            "Apex pointing backwards; apex pointing forwards",
+            "Hyperextended knee; anterior bow of the tibia"
+          ]
+        },
+        {
+          "id": "r-rot",
+          "cells": [
+            "Rotation (torsion)",
+            "Twist along the long axis",
+            "Femoral anteversion with in-toeing"
+          ]
+        },
+        {
+          "id": "r-fixed",
+          "cells": [
+            "Fixed deformity",
+            "Cannot be corrected by the examiner. It does not mean the joint does not move",
+            "Fixed flexion of 20 degrees with further flexion to 110"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-odx-lag",
+      "questionId": "q-odx-lag"
+    },
+    {
+      "type": "table",
+      "id": "b-odx-range",
+      "caption": "Normal adult range, measured from the neutral position (0 degrees). Compare with the other side",
+      "rowHeaders": true,
+      "columns": [
+        "Joint",
+        "Usual range in degrees",
+        "First movement lost"
+      ],
+      "rows": [
+        {
+          "id": "r-sh",
+          "cells": [
+            "Shoulder",
+            "Abduction and flexion 180, external rotation about 60",
+            "External rotation in frozen shoulder"
+          ]
+        },
+        {
+          "id": "r-el",
+          "cells": [
+            "Elbow",
+            "0 to 145; pronation and supination about 80 to 90",
+            "Extension, with an effusion"
+          ]
+        },
+        {
+          "id": "r-wr",
+          "cells": [
+            "Wrist",
+            "Extension 70, flexion 75 to 80",
+            "Extension"
+          ]
+        },
+        {
+          "id": "r-hip",
+          "cells": [
+            "Hip",
+            "Flexion 120 to 130, abduction 45, internal rotation 30 to 40",
+            "Internal rotation, in most hip disease"
+          ]
+        },
+        {
+          "id": "r-kn",
+          "cells": [
+            "Knee",
+            "0 to 140",
+            "Full extension, or flexion with an effusion"
+          ]
+        },
+        {
+          "id": "r-an",
+          "cells": [
+            "Ankle",
+            "Dorsiflexion 20, plantarflexion 45",
+            "Dorsiflexion"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-odx-gait",
+      "caption": "Read the walk: stance is about 60% of the cycle, swing about 40%",
+      "rowHeaders": true,
+      "columns": [
+        "Gait",
+        "What you see",
+        "Cause"
+      ],
+      "rows": [
+        {
+          "id": "r-ant",
+          "cells": [
+            "Antalgic",
+            "Short stance on the painful leg",
+            "Pain anywhere from the back to the toe"
+          ]
+        },
+        {
+          "id": "r-tren",
+          "cells": [
+            "Trendelenburg",
+            "Trunk leans over the standing leg; both sides: a waddle",
+            "Weak abductors, coxa vara, dislocated or painful hip"
+          ]
+        },
+        {
+          "id": "r-max",
+          "cells": [
+            "Gluteus maximus lurch",
+            "Trunk thrown back at heel strike",
+            "Weak hip extensors: inferior gluteal nerve, dystrophy"
+          ]
+        },
+        {
+          "id": "r-step",
+          "cells": [
+            "High-stepping",
+            "Foot slaps, knee lifted high",
+            "Foot drop: L5 root or common peroneal nerve"
+          ]
+        },
+        {
+          "id": "r-quad",
+          "cells": [
+            "Hand on thigh",
+            "The hand pushes the knee straight",
+            "Weak quadriceps, classically polio"
+          ]
+        },
+        {
+          "id": "r-circ",
+          "cells": [
+            "Circumduction or scissoring",
+            "Stiff leg swings round, or thighs cross",
+            "Stiff knee or hemiplegia; spastic diplegia"
+          ]
+        },
+        {
+          "id": "r-short",
+          "cells": [
+            "Short-leg",
+            "Shoulder dips on that side, heel may stay up",
+            "Length difference"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-odx-tren",
+      "content": [
+        {
+          "text": "Trendelenburg test.",
+          "bold": true
+        },
+        {
+          "text": " The patient stands on one leg, with the other hip only slightly flexed. Normally the pelvis stays level or rises on the lifted side. If it drops, or the trunk sways over the standing leg, the test is positive for the "
+        },
+        {
+          "text": "standing",
+          "bold": true
+        },
+        {
+          "text": " side. Watch for 30 seconds, because a weak muscle may hold for the first few. The test needs all three parts: a stable fulcrum (hip joint), a normal lever (neck of femur) and a working motor (gluteus medius and minimus, superior gluteal nerve). Pain, poor balance and a child under about 4 make it unreliable."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-odx-length",
+      "content": [
+        {
+          "text": "Limb length.",
+          "bold": true
+        },
+        {
+          "text": " Square the pelvis first. "
+        },
+        {
+          "text": "True length:",
+          "bold": true
+        },
+        {
+          "text": " anterior superior iliac spine to medial malleolus, with both legs in the same position. If one hip is fixed in adduction, put the other in the same adduction before you measure. "
+        },
+        {
+          "text": "Apparent length:",
+          "bold": true
+        },
+        {
+          "text": " xiphisternum or umbilicus to medial malleolus, with the legs parallel. Fixed adduction makes a leg look short; fixed abduction makes it look long. Standing on blocks until the pelvis is level gives the difference the patient feels."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-odx-where",
+      "caption": "True shortening: find the segment",
+      "rowHeaders": true,
+      "columns": [
+        "Sign",
+        "How",
+        "Reading"
+      ],
+      "rows": [
+        {
+          "id": "r-gal",
+          "cells": [
+            "Galeazzi",
+            "Hips and knees bent, heels together",
+            "Knee lower: tibia short. Knee further back: femur short or hip dislocated"
+          ]
+        },
+        {
+          "id": "r-bry",
+          "cells": [
+            "Bryant triangle",
+            "Supine: vertical from the iliac spine to the couch, and a horizontal from the tip of the trochanter to meet it",
+            "A shorter base means shortening above the trochanter"
+          ]
+        },
+        {
+          "id": "r-nel",
+          "cells": [
+            "Nelaton line",
+            "Iliac spine to ischial tuberosity, patient on the good side",
+            "The trochanter tip should not lie above it"
+          ]
+        },
+        {
+          "id": "r-sho",
+          "cells": [
+            "Shoemaker line",
+            "Trochanter tip through the iliac spine, carried to the midline",
+            "Crosses below the umbilicus if the trochanter has ridden up"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-odx-thomas",
+      "title": "Where people go wrong: missing a flexed hip",
+      "content": [
+        {
+          "text": "The patient lies flat and the hip looks straight, because the lumbar spine has arched to hide the deformity. "
+        },
+        {
+          "text": "Thomas test:",
+          "bold": true
+        },
+        {
+          "text": " put a hand under the back, flex the good hip until the lordosis is just gone, and no further. The angle between the other thigh and the couch is the fixed flexion. If you bend the good hip too far, the pelvis tilts and you invent a deformity. If the good knee is also stiff, or both hips are flexed, examine prone."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-odx-power",
+      "content": [
+        {
+          "text": "Muscle power (MRC):",
+          "bold": true
+        },
+        {
+          "text": " 0 nothing, 1 flicker, 2 moves with gravity removed, 3 moves against gravity, 4 against some resistance, 5 normal. Test one muscle, one root, one nerve. "
+        },
+        {
+          "text": "Loose joints (Beighton, out of 9):",
+          "bold": true
+        },
+        {
+          "text": " each little finger back past 90 degrees, each thumb to the forearm, each elbow and each knee past 10 degrees of hyperextension, and palms flat on the floor. A score of 5 or more is hypermobile from puberty to 50, 6 or more in younger children, 4 or more after 50. It matters before any operation for instability."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-odx-short",
+      "questionId": "q-odx-short"
+    },
+    {
+      "type": "question",
+      "id": "b-q-odx-tren",
+      "questionId": "q-odx-tren"
+    },
+    {
+      "type": "heading",
+      "id": "h-odx-image",
+      "level": 1,
+      "text": "Choose the picture that answers the question",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-odx-xray",
+      "content": [
+        {
+          "text": "The plain X-ray comes first.",
+          "bold": true
+        },
+        {
+          "text": " Rule of twos: two views at right angles, two joints, two sides in a child if in doubt, two occasions when a fracture is suspected but not seen. Read it in a fixed order: name, side and date; soft tissues; bone shape, density, cortex and periosteum; joint space, margins and alignment. Weight-bearing films show the true joint space in the hip, knee and foot, and the true angle of a flat foot or hallux valgus."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-odx-views",
+      "caption": "Views to ask for and lines to draw",
+      "rowHeaders": true,
+      "columns": [
+        "Region",
+        "View",
+        "Line or measurement"
+      ],
+      "rows": [
+        {
+          "id": "r-shoulder",
+          "cells": [
+            "Shoulder",
+            "True AP, scapular Y, axillary",
+            "Head centred on the glenoid. The axillary view finds a posterior dislocation"
+          ]
+        },
+        {
+          "id": "r-elbow",
+          "cells": [
+            "Elbow",
+            "AP, true lateral",
+            "Anterior humeral line through the middle third of the capitellum; radial neck points to the capitellum in every view"
+          ]
+        },
+        {
+          "id": "r-wrist",
+          "cells": [
+            "Wrist",
+            "PA, true lateral; scaphoid series",
+            "Radial height, inclination and palmar tilt; three smooth carpal arcs"
+          ]
+        },
+        {
+          "id": "r-pelvis",
+          "cells": [
+            "Pelvis and hip",
+            "AP pelvis, lateral of the hip; frog lateral in a child who can bear it; inlet, outlet and Judet views in trauma",
+            "Shenton line; in a child, Hilgenreiner and Perkins lines, and the Klein line for a slipped epiphysis"
+          ]
+        },
+        {
+          "id": "r-knee",
+          "cells": [
+            "Knee",
+            "Standing AP, flexed standing PA, lateral, skyline",
+            "Long-leg film: a line from the centre of the hip to the centre of the ankle passes close to the centre of the knee"
+          ]
+        },
+        {
+          "id": "r-foot",
+          "cells": [
+            "Ankle and foot",
+            "AP, lateral and mortise; standing foot films; axial heel",
+            "Equal clear space round the talus; Bohler angle 20 to 40 degrees; second metatarsal in line with the middle cuneiform"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-odx-tests",
+      "caption": "Which test for which question",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Best for",
+        "Limits"
+      ],
+      "rows": [
+        {
+          "id": "r-us",
+          "cells": [
+            "Ultrasound",
+            "Effusion, cuff and tendon tears, infant hip, guiding a needle",
+            "Depends on the operator; cannot see through bone"
+          ]
+        },
+        {
+          "id": "r-ct",
+          "cells": [
+            "CT",
+            "Joint fractures, spine and pelvis, union, sequestrum, planning",
+            "Radiation; poor for marrow and ligament"
+          ]
+        },
+        {
+          "id": "r-mri",
+          "cells": [
+            "MRI",
+            "Marrow, infection, tumour extent, avascular necrosis, cord, ligament, meniscus, hidden fracture",
+            "Pacemakers and some implants; metal artefact; sedation in small children"
+          ]
+        },
+        {
+          "id": "r-scan",
+          "cells": [
+            "Bone scan (technetium diphosphonate)",
+            "Whole skeleton: metastases, stress fracture, painful implant",
+            "Sensitive, not specific. Myeloma and purely lytic lesions can be cold"
+          ]
+        },
+        {
+          "id": "r-pet",
+          "cells": [
+            "PET-CT",
+            "Staging, unknown primary, infection around metal",
+            "Cost; inflammation also lights up"
+          ]
+        },
+        {
+          "id": "r-dxa",
+          "cells": [
+            "DXA",
+            "Bone density at the spine and hip",
+            "Falsely high with osteophytes, fractures or metal"
+          ]
+        },
+        {
+          "id": "r-ncs",
+          "cells": [
+            "Nerve conduction and EMG",
+            "Site of a nerve lesion, root or nerve, recovery after injury",
+            "Can look normal in the first 2 to 3 weeks after an injury"
+          ]
+        },
+        {
+          "id": "r-block",
+          "cells": [
+            "Local anaesthetic injection",
+            "Which joint or tendon makes the pain: hip or spine, cuff or neck",
+            "Guide the needle; relief is a clue, not proof"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-odx-mri",
+      "caption": "MRI in plain terms",
+      "rowHeaders": true,
+      "columns": [
+        "Tissue",
+        "T1",
+        "T2 with fat suppression or STIR"
+      ],
+      "rows": [
+        {
+          "id": "r-fat",
+          "cells": [
+            "Fat, normal adult marrow",
+            "Bright",
+            "Dark"
+          ]
+        },
+        {
+          "id": "r-water",
+          "cells": [
+            "Water, pus, oedema",
+            "Dark",
+            "Bright"
+          ]
+        },
+        {
+          "id": "r-cort",
+          "cells": [
+            "Cortex, tendon, meniscus, ligament",
+            "Dark",
+            "Dark; a bright line in it is a tear"
+          ]
+        },
+        {
+          "id": "r-tumour",
+          "cells": [
+            "Tumour or infection in marrow",
+            "Dark against bright fat",
+            "Bright"
+          ]
+        },
+        {
+          "id": "r-gad",
+          "cells": [
+            "After gadolinium",
+            "Living tissue enhances. An abscess shows an enhancing rim round a dark centre",
+            "Read on fat-suppressed T1 images"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-odx-phase",
+      "content": [
+        {
+          "text": "Three-phase bone scan.",
+          "bold": true
+        },
+        {
+          "text": " Phase 1 is flow (seconds), phase 2 is blood pool (minutes), phase 3 is bone uptake (2 to 4 hours). Cellulitis is hot in the first two and fades. Osteomyelitis and a fresh fracture are hot in all three. An old, healed lesion is cold early and may stay warm late. "
+        },
+        {
+          "text": "Metal nearby:",
+          "bold": true
+        },
+        {
+          "text": " titanium disturbs MRI less than stainless steel or cobalt-chrome. Tell the radiologist what is in place, so that metal-reduction sequences and STIR are used."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-odx-alg",
+      "title": "The X-ray does not explain the pain: what next?",
+      "nodes": [
+        {
+          "id": "n-flag",
+          "text": "Red flag, or a joint that is hot and will not move?",
+          "branches": [
+            {
+              "label": "Yes, a hot joint",
+              "outcome": "Bloods and aspirate the joint today, before antibiotics. Imaging must not delay it."
+            },
+            {
+              "label": "Yes, another red flag",
+              "to": "n-lesion"
+            },
+            {
+              "label": "No",
+              "to": "n-trauma"
+            }
+          ]
+        },
+        {
+          "id": "n-lesion",
+          "text": "Is a bone lesion seen or suspected?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "MRI of the whole bone, then stage. Biopsy last, planned by the team that will operate."
+            },
+            {
+              "label": "No",
+              "outcome": "MRI of the painful part. Cord or cauda equina signs: emergency MRI."
+            }
+          ]
+        },
+        {
+          "id": "n-trauma",
+          "text": "Was there an injury, or a sudden rise in training?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "MRI for a hidden fracture of hip or scaphoid or a stress fracture; CT if MRI cannot be had. Protect the limb meanwhile."
+            },
+            {
+              "label": "No",
+              "to": "n-soft"
+            }
+          ]
+        },
+        {
+          "id": "n-soft",
+          "text": "What do you suspect on examination?",
+          "branches": [
+            {
+              "label": "Tendon or fluid",
+              "outcome": "Ultrasound."
+            },
+            {
+              "label": "Inside the joint, marrow or nerve root",
+              "outcome": "MRI, if the answer would change treatment."
+            },
+            {
+              "label": "Nothing clear",
+              "outcome": "Examine again, look at the joint above and the spine, and review in 2 to 6 weeks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-odx-dxa",
+      "content": [
+        {
+          "text": "Bone density in three lines.",
+          "bold": true
+        },
+        {
+          "text": " T-score compares with a young adult: use it after menopause and in men of 50 or over; -2.5 or lower is osteoporosis. Z-score compares with the same age: use it in children, younger women and men under 50. A fragility fracture of the hip or spine makes the diagnosis whatever the T-score says."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-odx-mritrap",
+      "title": "Where people go wrong: treating the scan",
+      "content": "Meniscal tears, disc bulges and cuff tears are common on MRI in people with no pain, more so with age. Write the clinical question on the form, then ask whether the finding matches the side, the level and the test you found positive. If it does not, it is not the cause."
+    },
+    {
+      "type": "question",
+      "id": "b-q-odx-hip",
+      "questionId": "q-odx-hip"
+    },
+    {
+      "type": "question",
+      "id": "b-q-odx-mri",
+      "questionId": "q-odx-mri"
+    },
+    {
+      "type": "heading",
+      "id": "h-odx-tissue",
+      "level": 1,
+      "text": "Blood, needle, biopsy and scope",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-odx-bloods",
+      "caption": "Bloods that earn their place",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "Use",
+        "Caution"
+      ],
+      "rows": [
+        {
+          "id": "r-crp",
+          "cells": [
+            "CRP",
+            "Rises within hours, falls within days: follow infection with it",
+            "Peaks 2 to 3 days after any operation. Judge the trend, not one value"
+          ]
+        },
+        {
+          "id": "r-esr",
+          "cells": [
+            "ESR",
+            "Chronic infection, myeloma, polymyalgia",
+            "Slow to change; raised by age, anaemia and pregnancy"
+          ]
+        },
+        {
+          "id": "r-bone",
+          "cells": [
+            "Calcium, phosphate, alkaline phosphatase, vitamin D",
+            "Rickets, osteomalacia, Paget disease, hyperparathyroidism",
+            "Alkaline phosphatase is normally high in growing children"
+          ]
+        },
+        {
+          "id": "r-myel",
+          "cells": [
+            "Protein electrophoresis, free light chains",
+            "Over 40 with a lytic lesion or a crush fracture",
+            "A normal ESR does not exclude myeloma"
+          ]
+        },
+        {
+          "id": "r-rheum",
+          "cells": [
+            "Anti-CCP, rheumatoid factor, HLA-B27, uric acid",
+            "Only when the story fits",
+            "Uric acid can be normal in acute gout; HLA-B27 is common in healthy people"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-odx-fluid",
+      "caption": "Joint fluid. Send it for cell count, Gram stain, culture and crystals",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Look",
+        "White cells per µL",
+        "Neutrophils"
+      ],
+      "rows": [
+        {
+          "id": "r-normal",
+          "cells": [
+            "Normal",
+            "Clear, straw, stringy",
+            "Below 200",
+            "Below 25%"
+          ]
+        },
+        {
+          "id": "r-non",
+          "cells": [
+            "Osteoarthritis, trauma",
+            "Clear yellow, or blood",
+            "200 to 2,000",
+            "Below 25%"
+          ]
+        },
+        {
+          "id": "r-infl",
+          "cells": [
+            "Gout, rheumatoid",
+            "Cloudy, thin",
+            "2,000 to about 50,000",
+            "Over 50%"
+          ]
+        },
+        {
+          "id": "r-sept",
+          "cells": [
+            "Septic",
+            "Turbid or pus",
+            "Usually over 50,000",
+            "Over 90%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-odx-aspirate",
+      "content": [
+        {
+          "text": "Aspirating a joint.",
+          "bold": true
+        },
+        {
+          "text": " Full aseptic technique, through clean skin, never through cellulitis or psoriasis. Leave a prosthetic joint to the orthopaedic team, in theatre. Fat globules floating on blood mean a fracture into the joint. Warfarin need not be stopped: in 871 injections and aspirations done on warfarin, bleeding was seen in about 1.5%. Send tissue as well as fluid when the arthritis has lasted for weeks."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-odx-biopsy",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-last",
+          "text": [
+            {
+              "text": "Imaging first, biopsy last.",
+              "bold": true
+            },
+            {
+              "text": " MRI and staging come before the needle, because bleeding blurs the edges of the lesion."
+            }
+          ]
+        },
+        {
+          "id": "i-who",
+          "text": [
+            {
+              "text": "The surgeon who will resect plans the track.",
+              "bold": true
+            },
+            {
+              "text": " One compartment, away from the main vessels, nerves and joint, in the line of the later incision, so that it can be cut out with the tumour."
+            }
+          ]
+        },
+        {
+          "id": "i-how",
+          "text": [
+            {
+              "text": "Image-guided core needle",
+              "bold": true
+            },
+            {
+              "text": " gives the answer in about nine bone lesions out of ten. Take several cores from the living edge, not the dead centre."
+            }
+          ]
+        },
+        {
+          "id": "i-open",
+          "text": [
+            {
+              "text": "If open:",
+              "bold": true
+            },
+            {
+              "text": " a small longitudinal cut, no flaps, perfect haemostasis, drain in line with the wound. Seal a bone window with cement."
+            }
+          ]
+        },
+        {
+          "id": "i-both",
+          "text": [
+            {
+              "text": "Culture every tumour and send every infection for histology.",
+              "bold": true
+            },
+            {
+              "text": " Hold antibiotics until the sample is taken, if the patient is stable."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-odx-whoops",
+      "title": "Where people go wrong: a transverse cut over a lump",
+      "content": "A lump in the calf is taken out through a neat transverse incision under local anaesthetic. The report says sarcoma. Now both ends of the scar, every plane that was opened and the drain hole are contaminated, and a limb that could have been saved may need a flap or an amputation. A lump that is deep, large or growing gets an MRI and a referral first."
+    },
+    {
+      "type": "text",
+      "id": "b-odx-scope",
+      "content": [
+        {
+          "text": "Arthroscopy",
+          "bold": true
+        },
+        {
+          "text": " is now a treatment more than a test, because MRI answers most questions. It removes loose bodies, repairs menisci and cuffs, rebuilds ligaments, and washes out infection. For a worn knee it does not help: the BMJ Rapid Recommendation (2017) advises strongly against it in degenerative disease, meniscal tear included. "
+        },
+        {
+          "text": "Nerves at the portals:",
+          "bold": true
+        },
+        {
+          "text": " knee, infrapatellar branch of the saphenous; shoulder, axillary below and musculocutaneous in front; ankle, superficial peroneal at the anterolateral portal; elbow, radial and posterior interosseous; hip, lateral cutaneous nerve of the thigh. Other harms are blood in the joint, clots, infection, broken instruments, scuffed cartilage, and fluid leaking into a compartment."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-odx-india",
+      "content": [
+        {
+          "text": "One joint that has been swollen or stiff for weeks, with wasted muscle and little heat, is tuberculosis until tissue says otherwise. ICMR asks for tissue for a molecular test, culture and histology "
+        },
+        {
+          "text": "before",
+          "bold": true
+        },
+        {
+          "text": " the first dose. A chest X-ray that looks normal does not exclude it. In a livestock handler or a drinker of raw milk with back, sacroiliac or hip pain, send Brucella serology too. A patient who has already had two weeks of antibiotics from outside may have quiet blood tests and still have pus."
+        }
+      ],
+      "sources": [
+        "ICMR Standard Treatment Workflow: musculoskeletal tuberculosis (2022)",
+        "Afaque SF et al. Low Kocher-Caird scores, Lucknow. J Orthop Case Rep 2026"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-odx-biopsy",
+      "questionId": "q-odx-biopsy"
+    },
+    {
+      "type": "question",
+      "id": "b-q-odx-scope",
+      "questionId": "q-odx-scope"
+    },
+    {
+      "type": "summary",
+      "id": "b-odx-summary",
+      "points": [
+        {
+          "id": "p-hist",
+          "text": "Pain at night and at rest is infection, tumour or dead bone until shown otherwise."
+        },
+        {
+          "id": "p-exam",
+          "text": "Look, feel, move, measure. Active lost with passive kept is a motor problem; both lost is the joint."
+        },
+        {
+          "id": "p-tren",
+          "text": "Trendelenburg: the weak side is the one the patient stands on. Thomas unmasks a flexed hip."
+        },
+        {
+          "id": "p-len",
+          "text": "True length from the iliac spine with the legs in matching positions; then find the segment."
+        },
+        {
+          "id": "p-img",
+          "text": "X-ray first, two views and two joints. CT for bone detail, MRI for marrow and soft tissue."
+        },
+        {
+          "id": "p-mri",
+          "text": "T1 shows anatomy: diseased marrow is dark. STIR shows water: disease is bright."
+        },
+        {
+          "id": "p-tissue",
+          "text": "Fluid before antibiotics. Imaging before biopsy. Culture and histology on everything."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-odx-lag",
+      "stem": "A man of 55 cannot lift his straight leg after a stumble. Lying down, he cannot straighten the knee from 40 degrees, but you can straighten it fully and easily. What does this show?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Posterior capsule contracture"
+        },
+        {
+          "key": "B",
+          "text": "A torn meniscus locking the knee"
+        },
+        {
+          "key": "C",
+          "text": "Failure of the extensor mechanism"
+        },
+        {
+          "key": "D",
+          "text": "Severe osteoarthritis"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A knee that does not straighten looks like a contracture.",
+          "B": "A locked knee also lacks extension.",
+          "D": "He is of the age, and arthritis does limit extension."
+        },
+        "whyRight": "Passive extension is full, so the joint is free. Active extension is lost, so the motor has failed: quadriceps tendon, patella, patellar tendon or femoral nerve. After a stumble in a man over 40, think first of a torn quadriceps tendon, and feel for the gap above the patella.",
+        "memoryCues": [
+          "You can, he cannot: the motor. Neither can: the joint."
+        ],
+        "allOptions": {
+          "A": "A contracture blocks your hand as well as his muscle.",
+          "B": "A mechanical block would stop you too, with a springy end.",
+          "C": "Correct: an extension lag with free passive movement.",
+          "D": "Stiffness from arthritis is the same whoever moves the joint."
+        },
+        "references": [
+          {
+            "source": "Apley & Solomon 10e, Diagnosis in orthopaedics (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "examination",
+        "extensor mechanism"
+      ],
+      "teaches": [
+        "b-odx-compare"
+      ]
+    },
+    {
+      "id": "q-odx-short",
+      "stem": "A girl of 14 with old hip disease seems to have a short right leg. Umbilicus to medial malleolus is 4 cm less on the right. With the left hip placed in the same adducted position, iliac spine to malleolus is equal on both sides. What is wrong?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The right femur is short"
+        },
+        {
+          "key": "B",
+          "text": "The right hip is fixed in adduction"
+        },
+        {
+          "key": "C",
+          "text": "The right tibia is short"
+        },
+        {
+          "key": "D",
+          "text": "The left hip is fixed in adduction"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The leg looks short, and old hip disease can damage the growth plate.",
+          "C": "A short tibia also lowers the malleolus on that side less.",
+          "D": "Adduction is the right idea."
+        },
+        "whyRight": "True lengths are equal, so no bone is short. The apparent difference comes from pelvic tilt. A hip fixed in adduction can only be brought parallel with the other leg by hitching that side of the pelvis up, so the leg looks short.",
+        "memoryCues": [
+          "Adducted looks short. Abducted looks long."
+        ],
+        "allOptions": {
+          "A": "A short femur would show in the measurement from the iliac spine.",
+          "B": "Correct: the pelvis is hitched up on the adducted side.",
+          "C": "A short tibia would also show as true shortening.",
+          "D": "That would make the left leg look short."
+        },
+        "references": [
+          {
+            "source": "Apley & Solomon 10e, The hip (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "limb length",
+        "hip"
+      ],
+      "teaches": [
+        "b-odx-length"
+      ]
+    },
+    {
+      "id": "q-odx-tren",
+      "stem": "A woman walks with a lurch after a hip operation through a lateral approach. When she stands on the left leg, the right side of the pelvis drops. When she stands on the right leg it stays level. Which nerve is most likely injured?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Right superior gluteal"
+        },
+        {
+          "key": "B",
+          "text": "Left inferior gluteal"
+        },
+        {
+          "key": "C",
+          "text": "Left femoral"
+        },
+        {
+          "key": "D",
+          "text": "Left superior gluteal"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The right side is the one that drops.",
+          "B": "It is on the correct side and supplies a gluteal muscle.",
+          "C": "Femoral nerve injury also follows hip surgery."
+        },
+        "whyRight": "The test is positive for the side she stands on. The left gluteus medius and minimus, supplied by the superior gluteal nerve, fail to hold the pelvis. The nerve crosses the deep surface of gluteus medius above the trochanter and is at risk when the muscle is split too far upwards.",
+        "memoryCues": [
+          "The sound side sags."
+        ],
+        "allOptions": {
+          "A": "She stands well on the right leg, so its abductors work.",
+          "B": "It supplies gluteus maximus: she would lurch backwards.",
+          "C": "It would weaken the knee, not the pelvis.",
+          "D": "Correct: abductors of the standing leg."
+        },
+        "references": [
+          {
+            "source": "Hardcastle and Nade: the significance of the Trendelenburg test (J Bone Joint Surg Br, 1985)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "gait",
+        "superior gluteal nerve"
+      ],
+      "teaches": [
+        "b-odx-tren",
+        "b-odx-gait"
+      ]
+    },
+    {
+      "id": "q-odx-hip",
+      "stem": "A woman of 78 falls and has groin pain. She can take two steps with great pain. AP pelvis and lateral hip films look normal. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MRI of the hip"
+        },
+        {
+          "key": "B",
+          "text": "Discharge with analgesia and review in 2 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Bone scan tomorrow"
+        },
+        {
+          "key": "D",
+          "text": "Diagnostic arthroscopy"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "She can walk a little and the films are clean.",
+          "C": "A bone scan does find hidden fractures.",
+          "D": "It would show the inside of the joint."
+        },
+        "whyRight": "A few hip fractures do not show on the first films. Pain on bearing weight after a fall is a fracture until shown otherwise. NICE advises MRI, or CT if MRI is not available quickly or cannot be done. If she walks on it, an undisplaced neck fracture may shift, and a simple fixation becomes a replacement.",
+        "memoryCues": [
+          "Normal film, painful step: scan."
+        ],
+        "allOptions": {
+          "A": "Correct: MRI shows the fracture line and the marrow oedema at once.",
+          "B": "She may come back with a displaced fracture.",
+          "C": "In the old it can stay normal for the first days, and it is not specific.",
+          "D": "Invasive, and it does not show the bone."
+        },
+        "references": [
+          {
+            "source": "NICE CG124: Hip fracture: management"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "hidden fracture",
+        "MRI"
+      ],
+      "teaches": [
+        "b-odx-alg",
+        "b-odx-tests"
+      ]
+    },
+    {
+      "id": "q-odx-mri",
+      "stem": "A boy of 9 has fever and pain above the knee. On MRI, the distal femoral metaphysis is dark on T1 and bright on STIR. After gadolinium a rim enhances around a dark centre under the periosteum. What does this describe?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Normal red marrow in a child"
+        },
+        {
+          "key": "B",
+          "text": "Marrow oedema with a subperiosteal abscess"
+        },
+        {
+          "key": "C",
+          "text": "A fresh bruise of the bone"
+        },
+        {
+          "key": "D",
+          "text": "A fatty tumour"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Red marrow in a child is darker than fat on T1.",
+          "C": "A bruise is also dark on T1 and bright on STIR.",
+          "D": "T1 and fat go together in the memory."
+        },
+        "whyRight": "Dark T1 with bright STIR means water has replaced marrow fat. Rim enhancement around a centre that does not enhance is pus. The place, under the periosteum of the metaphysis, and the fever make it osteomyelitis that needs drainage.",
+        "memoryCues": [
+          "T1 fat is bright. STIR water is bright. Pus has a bright rim."
+        ],
+        "allOptions": {
+          "A": "Red marrow does not form a collection with an enhancing rim.",
+          "B": "Correct: oedema plus a rim-enhancing collection.",
+          "C": "A bruise has no enhancing rim and no fever.",
+          "D": "Fat is bright on T1 and dark on STIR, the opposite."
+        },
+        "references": [
+          {
+            "source": "PIDS/IDSA: acute hematogenous osteomyelitis in pediatrics (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "MRI",
+        "osteomyelitis"
+      ],
+      "teaches": [
+        "b-odx-mri"
+      ]
+    },
+    {
+      "id": "q-odx-biopsy",
+      "stem": "A boy of 15 has a destructive lesion of the distal femur with a sunburst periosteal reaction. You work in a district hospital with an operation theatre and a CT scanner. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Open biopsy through a transverse incision today"
+        },
+        {
+          "key": "B",
+          "text": "Fine needle aspiration in the clinic"
+        },
+        {
+          "key": "C",
+          "text": "Curettage and bone graft"
+        },
+        {
+          "key": "D",
+          "text": "MRI of the whole femur and referral, with no biopsy"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Tissue is needed, and quickly.",
+          "B": "It is quick and looks harmless.",
+          "C": "Filling a hole in bone is familiar surgery."
+        },
+        "whyRight": "This is an osteosarcoma until proved otherwise. MRI of the whole bone shows the extent and any skip lesion, and it must come before the needle. The biopsy belongs to the team that will do the resection. A badly placed track can cost the boy his limb.",
+        "memoryCues": [
+          "Image, refer, then the needle."
+        ],
+        "allOptions": {
+          "A": "A transverse cut contaminates planes that cannot be removed with the tumour.",
+          "B": "It gives too little tissue to type a bone sarcoma, and still seeds a track.",
+          "C": "Curettage spreads a malignant tumour through the thigh.",
+          "D": "Correct: image the whole bone and send him to the centre."
+        },
+        "references": [
+          {
+            "source": "British Sarcoma Group: bone sarcoma guidelines (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "biopsy",
+        "bone tumour"
+      ],
+      "teaches": [
+        "b-odx-biopsy",
+        "b-odx-whoops"
+      ]
+    },
+    {
+      "id": "q-odx-scope",
+      "stem": "A teacher of 58 has 5 months of medial knee pain on stairs. The knee has never locked. Standing films show narrowing of the medial space. MRI reports a degenerative tear of the medial meniscus. She asks for keyhole surgery. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Arthroscopic partial meniscectomy"
+        },
+        {
+          "key": "B",
+          "text": "Arthroscopic washout"
+        },
+        {
+          "key": "C",
+          "text": "Exercise, weight loss and pain relief, no arthroscopy"
+        },
+        {
+          "key": "D",
+          "text": "Meniscal repair"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The scan shows a tear, and tears are trimmed every day.",
+          "B": "Washing out debris sounds gentle and sensible.",
+          "D": "Saving the meniscus is modern practice."
+        },
+        "whyRight": "In a worn knee the tear is part of the arthritis, and such tears are common in people with no pain. Trials show that arthroscopic surgery gives no lasting gain over exercise. The BMJ Rapid Recommendation is a strong one against it.",
+        "memoryCues": [
+          "Worn knee, worn meniscus: strengthen, do not trim."
+        ],
+        "allOptions": {
+          "A": "No lasting benefit, and a risk of clots and infection.",
+          "B": "It has been no better than placebo surgery.",
+          "C": "Correct: treat the arthritis, not the scan.",
+          "D": "Repair suits a fresh peripheral tear in a young knee."
+        },
+        "references": [
+          {
+            "source": "BMJ Rapid Recommendation: arthroscopic surgery for degenerative knee arthritis and meniscal tears (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "arthroscopy",
+        "osteoarthritis"
+      ],
+      "teaches": [
+        "b-odx-scope",
+        "b-odx-mritrap"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-odx-night",
+      "front": "Pain that is constant, wakes the patient and is not eased by rest: three causes?",
+      "back": "Infection, tumour, avascular necrosis.",
+      "sourceBlockId": "b-odx-pain",
+      "kind": "manual",
+      "sourcePart": "r-night"
+    },
+    {
+      "id": "c-odx-lock",
+      "front": "What is true locking of the knee?",
+      "back": "A sudden mechanical block to full extension that comes and goes: meniscal tear or loose body.",
+      "sourceBlockId": "b-odx-func",
+      "kind": "manual",
+      "sourcePart": "i-lock"
+    },
+    {
+      "id": "c-odx-lag",
+      "front": "Extension lag or fixed flexion: how do you tell?",
+      "back": "Lag: you can straighten it, the patient cannot (weak extensors). Fixed: nobody can.",
+      "sourceBlockId": "b-odx-compare",
+      "kind": "manual",
+      "sourcePart": "r-lag"
+    },
+    {
+      "id": "c-odx-hiprot",
+      "front": "Which movement goes first in most hip disease?",
+      "back": "Internal rotation.",
+      "sourceBlockId": "b-odx-range",
+      "kind": "manual",
+      "sourcePart": "r-hip"
+    },
+    {
+      "id": "c-odx-tren",
+      "front": "Trendelenburg positive: which side is weak?",
+      "back": "The side the patient stands on.",
+      "sourceBlockId": "b-odx-tren",
+      "kind": "manual"
+    },
+    {
+      "id": "c-odx-app",
+      "front": "Hip fixed in adduction: apparent length?",
+      "back": "The leg looks short although true length may be equal.",
+      "sourceBlockId": "b-odx-length",
+      "kind": "manual"
+    },
+    {
+      "id": "c-odx-thomas",
+      "front": "When do you stop flexing the good hip in the Thomas test?",
+      "back": "When the lumbar lordosis has just gone.",
+      "sourceBlockId": "b-odx-thomas",
+      "kind": "manual"
+    },
+    {
+      "id": "c-odx-twos",
+      "front": "Rule of twos for an X-ray?",
+      "back": "Two views, two joints, two sides if in doubt in a child, two occasions if a hidden fracture is suspected.",
+      "sourceBlockId": "b-odx-xray",
+      "kind": "manual"
+    },
+    {
+      "id": "c-odx-post",
+      "front": "Which view finds a posterior shoulder dislocation?",
+      "back": "Axillary.",
+      "sourceBlockId": "b-odx-views",
+      "kind": "manual",
+      "sourcePart": "r-shoulder"
+    },
+    {
+      "id": "c-odx-cold",
+      "front": "Which cancer may be cold on a bone scan?",
+      "back": "Myeloma, and other purely lytic lesions.",
+      "sourceBlockId": "b-odx-tests",
+      "kind": "manual",
+      "sourcePart": "r-scan"
+    },
+    {
+      "id": "c-odx-t1",
+      "front": "Marrow replaced by tumour or pus on T1?",
+      "back": "Dark against bright normal fat.",
+      "sourceBlockId": "b-odx-mri",
+      "kind": "manual",
+      "sourcePart": "r-tumour"
+    },
+    {
+      "id": "c-odx-z",
+      "front": "When do you use the Z-score?",
+      "back": "Children, premenopausal women, and men under 50.",
+      "sourceBlockId": "b-odx-dxa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-odx-fatblood",
+      "front": "Fat globules on a bloody aspirate?",
+      "back": "A fracture into the joint.",
+      "sourceBlockId": "b-odx-aspirate",
+      "kind": "manual"
+    },
+    {
+      "id": "c-odx-crp",
+      "front": "Which follows infection better, CRP or ESR, and why?",
+      "back": "CRP: it rises in hours and falls in days. ESR lags for weeks.",
+      "sourceBlockId": "b-odx-bloods",
+      "kind": "manual",
+      "sourcePart": "r-crp"
+    },
+    {
+      "id": "c-odx-track",
+      "front": "Why must a biopsy cut be longitudinal and in line with the later incision?",
+      "back": "The track is contaminated and must be removed with the tumour.",
+      "sourceBlockId": "b-odx-biopsy",
+      "kind": "manual",
+      "sourcePart": "i-open"
+    },
+    {
+      "id": "c-odx-saph",
+      "front": "Which nerve do knee arthroscopy portals and medial cuts endanger?",
+      "back": "Infrapatellar branch of the saphenous nerve.",
+      "sourceBlockId": "b-odx-scope",
+      "kind": "manual"
+    }
+  ]
+}
