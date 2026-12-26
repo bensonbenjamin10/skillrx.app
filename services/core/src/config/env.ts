@@ -51,6 +51,12 @@ const Env = z.object({
    * it). Unset: GEMINI_MODEL does those too. The Gemini 4 models need a key on a paid plan.
    */
   GEMINI_CAREFUL_MODEL: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, 'GEMINI_CAREFUL_MODEL is a model code, like gemini-4-neon').optional()),
+  /**
+   * Claude (Anthropic), the backup for every written call when Gemini gives no reply to use (ADR-0049); search's vectors stay
+   * with Gemini. Unset: no backup. The model code: https://platform.claude.com/docs/en/about-claude/models
+   */
+  ANTHROPIC_API_KEY: z.preprocess((v) => (typeof v === 'string' ? v.trim() || undefined : v), z.string().optional()),
+  ANTHROPIC_MODEL: z.string().regex(/^claude-[a-z0-9-]+$/, 'ANTHROPIC_MODEL is a model code, like claude-opus-5-6').default('claude-opus-5-6'),
   /** The embedding model for search (Gemini embeddings, 768 numbers per vector). Changing it re-embeds the index. */
   GEMINI_EMBED_MODEL: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, 'GEMINI_EMBED_MODEL is a model code, like gemini-embedding-001').default('gemini-embedding-001'),
   /**
@@ -225,6 +231,16 @@ const Env = z.object({
   UPDATES_LOAD_SHIPPED: flagOn,
   /** The specialties the engine writes for, comma-separated ids from the catalogue. */
   UPDATES_SPECIALTIES: z.string().default('').transform((s) => (s.trim() ? s.split(',').map((x) => x.trim()).filter(Boolean) : ['general-medicine'])),
+  /** How many updates each specialty should have, for the catch-up to fill from the past year: `anaesthesiology:10,paediatrics:10`. Empty: no catch-up. */
+  UPDATES_CATCH_UP: z.string().default('').transform((s, ctx) => {
+    const wanted = new Map<string, number>();
+    for (const part of s.split(',').map((x) => x.trim()).filter(Boolean)) {
+      const m = /^([a-z-]+):(\d{1,2})$/.exec(part);
+      if (m) wanted.set(m[1]!, Number(m[2]));
+      else ctx.addIssue({ code: 'custom', message: `"${part}" is not a specialty and a number, like paediatrics:10` });
+    }
+    return wanted;
+  }),
   /** The WhatsApp sender for reminders: `whatsapp:+<number>`, `+<number>` or a Messaging Service SID (MG…). */
   TWILIO_WHATSAPP_FROM: z.string().optional(),
   /** The approved WhatsApp reminder template's Content SID (HX…), docs/domains/messaging.md. */

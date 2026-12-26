@@ -54,7 +54,7 @@ export function useDeleteAccount() {
       .catch((e: unknown) => {
         if (!live) return;
         // Already deleted (a token in its last minutes): nothing to ask; sign out to Welcome.
-        if (e instanceof ApiCallError && e.code === 'ACCOUNT_DELETED') void signOut().catch(() => undefined);
+        if (e instanceof ApiCallError && e.code === 'ACCOUNT_DELETED') void signOut({ accountGone: true }).catch(() => undefined);
         else setLoad({ state: 'failed', message: onboardingError(e) });
       });
     return () => {

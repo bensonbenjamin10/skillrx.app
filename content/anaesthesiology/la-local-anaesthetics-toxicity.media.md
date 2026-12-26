@@ -22,4 +22,9 @@ No picture was imported: none was placed.
 - Plain lignocaine 3 mg/kg is the owner's choice.
 - Corrected: EMLA sentence that joined two groups of babies; second India source (now the National List of Essential Medicines 2022).
 - Added: chloroprocaine exception, why bupivacaine is worse, cuff limits, reasons to avoid a Bier block, two questions (mixed drugs, methaemoglobinaemia).
-- UNCHECKED: chloroprocaine pKa 9; protein binding figures; durations of action; sickle cell disease as a reason to avoid a Bier block; repeat midazolam 1 to 2 mg.
+- Sources for the open facts, 26 Dec 2026:
+  - Corrected: Chloroprocaine pKa 9. Sodium channels and local anesthetics 2022, PMC8996304 (8.7). Change: now 8.7 to 9.
+  - Confirmed: Protein binding: bupivacaine 95%, lignocaine about 65%. US labels (95%; 60 to 80%); PMC6283528 (lignocaine 64%).
+  - Confirmed: No Bier block in sickle cell disease. NYSORA intravenous regional block page; PMC8259182, 2021 (homozygous disease).
+  - Corrected: Midazolam 1 to 2 mg for a fit. International Pain and Spine Intervention Society emergency protocol 2026, PMC13276539 (2 to 5 mg IV). Change: now 2 to 5 mg IV in small steps.
+- STILL OPEN: Durations of action (chloroprocaine up to 60 min seen in the US label; the ranges for lignocaine, prilocaine and plexus bupivacaine not seen; safe to keep: common teaching, not a dose or limit).

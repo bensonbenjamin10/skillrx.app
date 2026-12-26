@@ -75,3 +75,22 @@ they show on Today only to doctors who study those, so not on the admin account,
 - 26 Dec, 5:46 am: the same morning, deploys of other merges stopped the engine three times in the middle of a run (Medicine twice, Paediatrics once, its
   draft nearly done), each leaving the day locked for 30 minutes. R1-311 also makes a run say every minute that it is at work, and one silent for five minutes is taken over. Until it is live, a merge
   that deploys core between 5 and 6:30 am IST costs a specialty its morning.
+- 26 Dec, 6:50 am: R1-311 is live (PR 304). Neon left three drafts, each read against its original with no mistakes found: neuraxial or general anaesthesia
+  (Anaesthesiology), WHO's sepsis guideline for children and the CORDMILK trial (Paediatrics); Orthopaedics had nothing worth writing. Real cost with
+  Neon: about $0.90 to $2.30 an update, more than first estimated. Benson has been asked: keep Neon with lighter writing, as it is, or back to Flash.
+  Still with Benson: signing these off, and the meningioma and liver SBRT corrections.
+- 26 Dec, 10:25 am: Benson chose to keep Neon as it is, for all seven specialties. `GEMINI_CAREFUL_MODEL` stays gemini-4-neon; the writing instructions do not change.
+- By 10:25 am the same day Benson had signed off all three Neon drafts and the meningioma and liver SBRT corrections (amniocentesis on 25 Dec): 11 updates are live and none wait.
+  Next for this feature: no sign-offs owed; `react-native-svg` and `expo-asset` go in the next
+  store build, and the films' music is still to be heard on a real iPhone. After it come live and recorded classes, then topic discussions.
+- 26 Dec, 11:50 am: Benson wants up to 10 strong updates in each of the seven specialties, counting those live (first said 10 to 15). R1-320 (ADR-0048): a
+  catch-up over the past year, started by `UPDATES_CATCH_UP` on core. Order: one specialty first, its drafts read against their papers, then the other six.
+- 26 Dec, 12:35 pm: R1-320 is merged and live (PR 320). Orthopaedics' papers of the past year are gathered, but nothing is chosen or written: Google has refused
+  every Gemini call with "You exceeded your current quota, please check your plan and billing details" since about 10:30 am, on both models (Ask Rx too; search's
+  embeddings still answer). Benson has been asked to check the account. `UPDATES_CATCH_UP` is empty meanwhile, so the day's ten tries are not used up.
+  When `check_ai` answers: set it to `orthopaedics:10`, read those drafts against their papers, then `:10` for all seven.
+- 26 Dec, 1:05 pm: Benson wants Claude as the backup, Gemini preferred (R1-321, ADR-0049). `ANTHROPIC_API_KEY` is on core as `REPLACE_ME` (counts as unset)
+  for Benson to replace. Benson then agreed to the same behind Ask Rx, with the privacy page and terms changed first (R1-321's
+  PR 324 changes them; R1-322 follows once they are live).
+
+**26 Dec, 1:50 pm IST.** #324 is live, privacy page and terms with it. Benson's Anthropic key is set and in use, but Anthropic answers 400 "credit balance is too low", and Google still answers 429 and 503. Benson was asked to add credit. `UPDATES_CATCH_UP` is set empty, so the day's 10 pauses are not used up; when credit is in, set it to `orthopaedics:10` on core (a deploy starts it), read the drafts, then the other six.

@@ -17,6 +17,7 @@ https://claude.ai/artifact/ErowUkdWWZM4g5Xx5ZTZU3, approved the same day (privat
 | `updates.saves` | A doctor's bookmarks |
 | `updates.asks` | Rx's answers used, by India day: the ask's id and the doctor, never the words |
 | `updates.questions` | Questions for a reviewing doctor and their answers: whether Rx passed it on (`by_rx`), when the reviewing doctors were told, and one left without an answer (`closed_at`) |
+| `updates.catch_ups` | Each specialty's last catch-up |
 | `updates.finds`, `updates.engine_days` | What the engine found and chose, and each specialty's day |
 
 The format is `packages/contracts/src/update-doc.ts` (parts, source, claims, notes touched) and `update-scene.ts`
@@ -53,6 +54,9 @@ no sign-in, cached five minutes: every live update for all subjects, newest firs
   two servers never both run it: the run holds the day by an id, says every minute that it is still at work, and stops if another took over. One silent for five minutes (a deploy cut it off) is taken over at the next tick.
   A document whose original cannot be opened gives its place to the next best one the same day. One that failed is offered again, three times at most; one whose writing was cut off, eight. A draft is saved only over the very draft the run read. At most two drafts a day, none while six wait. A draft sent back is written again with
   the reason. It has no path to `publish`. Env: `UPDATES_ENGINE_ENABLED` (off), `UPDATES_SPECIALTIES`.
+- **The catch-up (ADR-0048).** `service/catch-up.service.ts`: a specialty with fewer updates than `UPDATES_CATCH_UP` asks for is filled from the best of the
+  past year, on its own clock, once a day until it has them, three specialties at once. Picks wait as `planned` finds; `updates.catch_ups` holds the claim. It writes
+  through `service/drafting.service.ts`, which the morning's run shares. Its drafts do not count towards the six that make the morning wait.
 - **The film.** The words' writer gives each scene its title, line, a sentence and an idea; one call a scene then draws it
   (`domain/film-drawing.ts`), asked once more with what was wrong. A scene that cannot be drawn keeps its words over a
   plain picture of ours (`stockScene`), and an update where only the film's words are refused goes without a film.

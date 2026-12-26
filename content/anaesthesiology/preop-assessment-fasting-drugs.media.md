@@ -25,4 +25,8 @@ Review, 25 Dec 2026 (second agent).
 - Removed: "stent clotting kills about a third or more" (no source).
 - Added: findings that postpone surgery, frailty, aspirin, dabigatran, sulfonylurea, herbal rows; three questions (child with a cold, GLP-1, DOAC).
 - Noted: a 2026 review (PMC13568165) reports that ESAIC still advises holding weekly GLP-1 drugs for 1 to 2 weeks. The original was not seen, so the note does not state it.
-- UNCHECKED: wait of 60 days after an infarct without a stent; metoclopramide 10 mg and sodium citrate 30 mL; midazolam 1 to 2 mg IV; herbal medicine 2 weeks.
+- Sources read on 26 Dec 2026 for facts that were open:
+  - Confirmed: 60 days after an infarct without a stent. 2014 ACC/AHA guideline, as reported by the University of Rochester Medical Center; the original and a 2024 repeat of it were not seen.
+  - Confirmed: Metoclopramide 10 mg and sodium citrate 30 mL. Norfolk and Norwich obstetric antacid guideline: citrate 30 mL; both doses used in PMC12439861 (2025, case report).
+  - Confirmed: Midazolam 1 to 2 mg IV. UK product information, emc 13192: premedication 1 to 2 mg IV, repeated; first dose 0.5 mg in the old or ill.
+  - Confirmed: Herbal medicine 2 weeks. American Society of Anesthesiologists patient leaflet on supplements: at least two weeks.

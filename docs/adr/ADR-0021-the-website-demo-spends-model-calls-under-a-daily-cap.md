@@ -2,6 +2,7 @@
 
 - **Status:** Accepted (Benson, 13 Dec 2026, 22:22 IST, on a decision card: "Allow, up to 500 answers a day" to "Allow
   website visitors to ask Rx their own questions, which costs money per answer?"; Decision Log D-66).
+- **Changed by:** ADR-0049: when Gemini gives no reply, one question may cost a second call, to Claude, at about 4 US cents (an estimate)
 - **Not called by the site since 26 Dec 2026** ([ADR-0047](ADR-0047-notes-by-name-and-updates-are-public.md) §6): the new home page shows one
   stored, reviewed answer, and nobody can type a question there. The route and its caps stay as they are, unused.
 - **Date:** 2026-12-13

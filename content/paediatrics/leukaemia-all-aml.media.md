@@ -30,3 +30,6 @@ Reviewer (26 Dec 2026):
 - Corrected: tumour lysis "within 3 days of starting" to most within 3 days, risk to 7 days (Cairo-Bishop window, PMC10829167). Induction steroid: T-ALL changes to dexamethasone 10 mg/m2/day after the first week (PMC8805436).
 - Added: ALL against AML in the laboratory (`b-leu-lab`); principles of treatment and drug leaks (`b-leu-princ`, leaks PMC13551316).
 - UNCHECKED: co-trimoxazole prevention maximum 320 mg trimethoprim a day. Liposomal amphotericin 3 mg/kg is the low end of the IAP range of 3 to 5. Shares: leukaemia a third of childhood cancer, AML 15 to 20%, half with a count below 10,000, inherited risk 1 in 10. Live vaccines about 6 months after treatment. Marrow blast cut-offs (25% and 20%), stains, FAB names, outlook lists: standard teaching. ELN 2019, Cairo and Coiffier 2010 and the late effects guideline are cited but were not opened.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Co-trimoxazole prevention: Perth Children's Hospital monograph gives at most 160 mg trimethoprim a dose in children on cancer treatment.

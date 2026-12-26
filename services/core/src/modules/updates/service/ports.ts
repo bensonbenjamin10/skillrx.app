@@ -4,6 +4,8 @@ import type { FoundItem } from '../domain/model';
 export interface NewsFeeds {
   /** What was published since `since`, newest first, and the sources that did not answer. */
   latest(specialtyId: string, since: Date): Promise<{ items: FoundItem[]; silent: string[] }>;
+  /** The most telling of a longer time (a year), newest first: guidance, and the most cited trials of each two months. */
+  best(specialtyId: string, since: Date): Promise<{ items: FoundItem[]; silent: string[] }>;
 }
 export const NEWS_FEEDS = Symbol('NEWS_FEEDS');
 

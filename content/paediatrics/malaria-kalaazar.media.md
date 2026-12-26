@@ -28,3 +28,6 @@ Reviewer (26 Dec 2026):
 - Confirmed: packed cells 10 mL/kg (or whole blood 20 mL/kg) over 4 h (WHO severe malaria handbook 2012); rectal artesunate 10 mg/kg once under 6 years (MSF). IAP bands, thresholds and prophylaxis reopened: agree.
 - Added: `b-mal-slpq`, the haemolysis risk of the single dose and WHO's 0.25 mg/kg (PMC10114449, PMC9479278); `b-mal-again`, malaria that returns before or after 28 days (IAP STG).
 - UNCHECKED: artesunate mixing volumes (standard label, sums correct); rectal artesunate supply in India; WHO advice under 5 kg; amphotericin 10 mg/kg "at any age"; babesiosis 7 to 10 days and fexinidazole limits (agree with the medicine notes); clindamycin or a different ACT after failure uses WHO teaching beside IAP; an ACT for vivax that fails.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Artesunate mixing (1 mL bicarbonate, then 5 mL saline IV or 2 mL IM): Perth Children's Hospital monograph.

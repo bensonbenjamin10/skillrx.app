@@ -84,7 +84,7 @@ describe('every page', () => {
     async (_, page) => {
       const html = await render(page);
       expect(text(html)).toContain(`© 2026 ${COMPANY.legalName}`);
-      expect(html).toContain('href="/terms/2026-12-10"');
+      expect(html).toContain('href="/terms/2026-12-26"');
       expect(html).toContain('href="/privacy"');
       expect(html).not.toMatch(/Refunds|Shipping|\bRex\b/);
       expect(text(html)).toContain('15 minutes free every day. No card.');
@@ -98,11 +98,11 @@ describe('a legal page', () => {
     const { resolve } = await import('node:path');
     const { parseLegal } = await import('../legal/parse');
     const { LegalPage } = await import('./LegalPage');
-    const doc = parseLegal(readFileSync(resolve(__dirname, '../../../learner/public/legal/terms-2026-12-10.html'), 'utf8'))!;
+    const doc = parseLegal(readFileSync(resolve(__dirname, '../../../learner/public/legal/terms-2026-12-26.html'), 'utf8'))!;
     const html = await render((p) => LegalPage({ ...p, doc }));
     const t = text(html);
     expect(t).toContain('Terms of use');
-    expect(t).toContain('Version 2026-12-10');
+    expect(t).toContain('Version 2026-12-26');
     for (const s of doc.sections) {
       expect(html).toContain(`id="${s.id}"`);
       expect(html).toContain(`href="#${s.id}"`);

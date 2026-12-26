@@ -30,3 +30,6 @@ Reviewer (26 Dec 2026):
 - Added: single-gene hypertension table (Liddle and Gordon: PMC11426401; the other rows are standard teaching), 24-hour monitor limits.
 - UNCHECKED: amlodipine 5 mg ceiling under 6 years (AAP 2017, recalled; IAP prints 10 mg for all); ABPM from about 5 years; visit gaps of 4 to 6 weeks then 3 to 4 months; treating a newborn above the 99th centile; creatinine rise of about 30%.
 - Enalapril: the hypertension maximum of 40 mg a day (IAP, AAP) is higher than the 20 mg a day in the heart notes, which is for heart failure.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Amlodipine 5 mg a day at 1 to 5 years, 10 mg from 6 years: AAP 2017 table, as printed by American Family Physician 2018. Kinderformularium (Dutch paediatric formulary) allows 20 mg.

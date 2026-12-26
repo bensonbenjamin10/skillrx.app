@@ -42,3 +42,6 @@ UNCHECKED (standard teaching, not opened):
 - Hydrocortisone 50 to 100 mg/m2/day (only a 50 mg/m2/day trial and definition seen, PMC11676778); ceftriaxone limit of 4 g a day; newborn breathing rate 30 to 60; ice for 15 seconds; verapamil in infants; WHO triage list; F-IMNCI.
 
 Settled after the review (26 Dec 2026), so no longer UNCHECKED: hydrocortisone 50 to 100 mg/m2/day (PMC11676778); ceftriaxone limit of 4 g a day (IAP STG 2022, enteric fever).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Ice to the face for 15 to 30 seconds: Royal Children's Hospital Melbourne.

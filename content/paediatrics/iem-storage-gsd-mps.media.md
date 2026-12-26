@@ -30,3 +30,6 @@ Reviewer (26 Dec 2026):
 - Added: `b-ist-zell` (Zellweger syndrome and lipoprotein lipase deficiency), no longer left out of the coverage map.
 - The December 2026 additions to the rare-disease policy do not touch the diseases in this note.
 - UNCHECKED: allopurinol limit of 300 mg a day in GSD I (found only for stones and other urate disorders, PMC13501462); no IV carnitine in long-chain defects; ages at death, white matter clues, the type table and the new block (standard teaching).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Allopurinol in glycogen storage disease: Kinderformularium (Dutch paediatric formulary) gives 10 to 20 mg/kg/day, at most 600 mg, so 300 mg is a cautious limit.

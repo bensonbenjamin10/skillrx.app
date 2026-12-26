@@ -93,7 +93,7 @@ export function appLinks(appUrl: string) {
     open: `${base}/`,
     start: `${base}/sign-in`,
     signIn: `${base}/sign-in`,
-    terms: `${base}/terms/2026-12-10`,
+    terms: `${base}/terms/2026-12-26`,
     privacy: `${base}/privacy`,
   } as const;
 }

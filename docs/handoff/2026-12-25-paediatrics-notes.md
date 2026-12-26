@@ -1,4 +1,4 @@
-# Paediatrics notes: status, 25 Dec 2026
+# Paediatrics notes: status, 26 Dec 2026
 
 - **What:** notes for Nelson Textbook of Pediatrics 22e (`content/paediatrics`), written without the book, on Benson's request of
   25 Dec 2026 to do the departments with the most seats next. The coordinator chose the book; Benson may change it.
@@ -7,48 +7,44 @@
 - **Second set, 26 Dec 2026 IST:** 30 more notes (newborn, growth and nutrition, chest and heart, infections), written by ten agents and reviewed by ten others.
   With the first 8 that is 38 notes over 157 of the 770 chapters. Unconfirmed facts for these 30 are in each note's `.media.md`, under Reviewer.
   Benson chose on 26 Dec 2026 to have the other 91 written too.
+- **All 129 notes** are written, each reviewed by a different agent, and merged (PRs 292, 297, 308, 311, 312, 315).
 - **Plan:** 129 notes in 10 waves cover all 770 chapters. Plan, brief, dose sheet and tools are in the project's shared files,
-  `content/chapter-maps/paediatrics-run/` (`PLAN.md`, `BRIEF.md`, `DOSES.md`, `build.py`).
-- **Before the notes can be loaded:** the Paediatrics specialty (R1-299, PR 291) must be merged and deployed. Then the book is
-  created with `pagesVerified: false`, and Benson presses the contents import on SkillRx's own card.
-- **Nothing is loaded or live.** Benson reads the notes and publishes.
+  `content/chapter-maps/paediatrics-run/` (`PLAN.md`, `WRITER.md`, `REVIEWER.md`, `BRIEF.md`, `DOSES.md`, `build.py`).
+- **On staging (26 Dec 2026, finished 10:33 IST), on Benson's choice "By SQL, then load all 129 as drafts":** the book (`pagesVerified: false`), its 33 parts, 63 sections
+  and 770 chapters by SQL (one transaction, checked against the reviewed file, one audit row, trace id `sql-contents-import-20261226-np22`), and
+  all 129 notes as drafts. Production was not touched.
+- **Nothing is live. Next:** Benson reads the notes and publishes (`publish_topics`, up to 50 a card, so three cards).
+- **To correct a note** (merge the correction first): while its draft is open, use `replace_topic_draft` with the whole document. Once it is
+  published, redeploy `core`, then use `load_topic_drafts` with its slug; that tool never overwrites an open draft.
 
-<!-- run-state -->
-## Where the run stands (updated with each save)
+## Dose check, 26 Dec 2026 (Benson: "research the doses and confirm it from standard sources")
 
-- Reviewed: 101 of 129.
-- Written, review still to do (10): genetics-basics-dysmorphology, neuro-cp-motor-delay, cns-malform-hydrocephalus-ntd, raisedicp-headache-stroke, neurocut-movement-demyel, floppy-dmd-sma-gbs, eye-child, eye-rop-orbit-injury, ear-hearing, skin-newborn-birthmarks.
-- Still to write (18): skin-common, skin-appendages, ortho-hip-foot-spine, ortho-fracture-sport, dysplasia-oi-marfan, rehab-disability, poison-child, envenom-bites, trauma-burn-drown-cold, sedation-pain-anaesthesia, emergency-systems, bruesids, lung-rest, adol-health-contraception-sti, gynae-child, community-screening-health, palliative-integrative, environment-disaster-lab.
-- To carry on: read `WRITER.md`, `REVIEWER.md`, `BRIEF.md`, `DOSES.md` and `PLAN.md` in the shared folder `content/chapter-maps/paediatrics-run/`. Give a writer
-  agent three notes, then a different agent the review. Save to the branch after each group; open a pull request when a batch is reviewed.
-<!-- /run-state -->
+- Read: the Dutch national children's formulary (Kinderformularium), Perth Children's Hospital monographs, Royal Children's Hospital Melbourne, US product labels,
+  CDC, NICE, Resuscitation Council UK 2025, the Government of India snake bite guideline and the national leprosy guideline. BNF for Children and the New Zealand
+  formulary are closed to readers here. Each note's `.media.md` names its source under "Dose check".
+- **Changed:** F-100 under 6 months (WHO 2023); first breaths in drowning; diazepam 40 mg a day in spasticity; indomethacin 150 mg a day and amiloride 10 mg a day;
+  first naloxone dose at most 0.4 mg (two notes). From the review: morphine in sickle pain (first dose at most 5 mg, and a stated repeat dose); linezolid 12-hourly from
+  12 years; amikacin gaps in preterm babies to day 14; aciclovir 20 mg/kg named first in the febrile status question. Differences left as they are, with both figures in the
+  media file: griseofulvin 20 to 25 mg/kg (Perth and Dutch 10 to 20), newborn glucagon 300 microgram/kg (Sydney 200), enalapril to 0.5 mg/kg (Dutch 0.3 in heart failure).
 
-## Facts still not confirmed against a source (doses first)
+## Still not confirmed after the dose check
 
-- Seizures: aciclovir 10 to 15 mg/kg as the other dose.
-- Shock: ice for 15 seconds in SVT.
-- Diarrhoea: maximum doses of cefixime, ceftriaxone and metronidazole.
-- Fluids: potassium in stomach-loss replacement;
-  12% more fluid for each degree of fever; ceiling of 2,400 mL a day.
-- Malnutrition: halving the feed in refeeding syndrome; furosemide for feed-related heart failure; no undiluted F-100 under 6 months.
-- Newborn: mask, blade and tube sizes; suction pressure; pressure limit of 40 cmH2O; lower limit of tracheal adrenaline.
-- Jaundice: late anaemia plan; exchange in 5 mL/kg portions; repeat G6PD at 3 months.
-- Vaccines: 3 months after immunoglobulin; MR and varicella in HIV with
-  a CD4 share below 15%; 2 weeks before splenectomy.
+- **Our own cautious ceilings; no source prints a child limit:** prednisolone 60 mg in immune haemolysis and anti-factor H disease, and 40 mg in urticaria and serum sickness;
+  prazosin 0.5 mg; neostigmine 1.5 mg and atropine 0.6 mg (Indian adult doses, for snake bite); propranolol 40 mg a dose in thyroid disease; aspirin 4 g a day in rheumatic fever;
+  ibuprofen 600 mg in pericarditis; acetazolamide 1 g in periodic paralysis; DEC 300 mg a day; dapsone 100 mg.
+- **No limit in mg found, and none stated:** vinblastine, prednisolone, dexamethasone and etoposide in LCH and HLH; trihexyphenidyl.
+- **Weak source:** WHO 2025 contraceptive age table (read through the US version); dexamethasone for swelling round a brain tumour (one UK series; the Dutch formulary gives far more in acute brain swelling).
+- **Text not open to us:** ISPAD 2026 ketoacidosis (subscribers only; abstract fits), ISPGHAN 2024 liver failure (subscribers only), the 2019 rabies guideline, the 2026 surveillance guideline.
+- **Not found in print:** halving the feed and furosemide 1 mg/kg in refeeding; 30-minute magnesium load in tetanus; 12% more fluid for each degree of fever; mannitol 0.5 g/kg
+  as the upper figure in dengue and encephalitis; plasma 10 to 15 mL/kg in vitamin K bleeding; folinic acid for 1 week after toxoplasmosis treatment; 5 mL/kg exchange portions,
+  late anaemia plan and G6PD repeat in jaundice; tracheal adrenaline lower limit; vaccine gaps (3 months after immunoglobulin, CD4 below 15%, 2 weeks before splenectomy).
+- **India supply and law:** dolutegravir 10 mg under 20 kg; adrenaline auto-injectors; children's wording of brain-death Form 10; no Supreme Court ruling on genital cutting that we could find.
+- **Not doses, not searched again:** laboratory normals, ammonia by age, CSF cut-offs and the teaching points listed UNCHECKED in each `.media.md`.
 
 ## Settled on 26 Dec 2026
 
 Phenytoin limit 1,500 mg, KCl at most 0.5 mmol/kg an hour, hydrocortisone in shock, ceftriaxone limit 4 g a day, hepatitis B immunoglobulin
 0.5 mL, and live vaccines 4 weeks after high-dose steroid. Sources are in each `.media.md`.
-
-## Second set: unconfirmed doses and limits to read first
-
-- Amikacin for newborn sepsis, 15 mg/kg a day (an Australasian formulary gives 12 mg/kg at term; NCDC 2025 text would not open). CSF protein 150 and glucose
-  30 mg/dL lines. Dopamine and dobutamine 5 to 10 mcg/kg/min.
-- Limits taken from adult doses: paracetamol 1 g, amoxicillin 1 g, linezolid 600 mg, meropenem 1 g, furosemide 40 mg, enalapril 20 mg a day, digoxin 250 mcg a day,
-  aspirin 4 g a day.
-- Mannitol 0.5 g/kg. Magnesium over 30 minutes in tetanus. Plasma 10 to 15 mL/kg for a vitamin K bleed. Folinic acid tail in toxoplasmosis.
-- Whether NACO now supplies dolutegravir 10 mg for children under 20 kg: the note says to ask the ART centre.
 
 ## Medicine and obstetrics notes our reviewers think need a look (not edited)
 

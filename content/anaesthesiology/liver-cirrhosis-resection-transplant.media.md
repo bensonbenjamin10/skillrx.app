@@ -25,4 +25,7 @@ No picture was placed.
 - Confirmed: portopulmonary limits 35, 45 to 50 mmHg (PMC13742359, PMC13730752); postreperfusion syndrome (PMC12783009); venous pressure under 5 mmHg (PMC12876652); Pringle 15 and 5 minutes (PMC12612778); sodium 145 to 155 in acute liver failure (PMC12285479); vitamin K no faster than 1 mg a minute (US label); Baveno VIII exists, J Hepatol 2026;85:993; living donors 8 in 10 (content/surgery transplant note, NOTTO); causes of cirrhosis in India (PMC13671633).
 - Agrees with the analgesics note: 3 g a day or less in liver disease, and 2 g in cirrhosis.
 - Corrected: Baveno VII replaced by VIII; ISTH reference replaced by EASL 2022; airway tube for every variceal bleed (only if drowsy or vomiting blood); fibrinogen "over 1.5"; "potassium under 4 before unclamping" removed.
-- UNCHECKED: go ahead when enzymes are under twice normal without symptoms; isoflurane and sevoflurane hardly change liver flow; tube in acute liver failure at the stage named.
+- Sources for the open facts, 26 Dec 2026:
+  - Corrected: Go ahead when enzymes are under twice normal. University of Washington perioperative medicine sheet 2016 (go ahead without symptoms under 3 times normal; look further above it). Change: now two to three times normal.
+  - Confirmed: Isoflurane and sevoflurane hardly change liver flow. PMC4558465, 2015 (less effect on liver blood flow than other volatile agents).
+  - Confirmed: Tube in acute liver failure when he cannot be roused properly. Intensive care of severe acute liver failure 2015, PMC7121699 (grade III or IV, or GCS under 8).

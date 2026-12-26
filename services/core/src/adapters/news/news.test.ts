@@ -48,6 +48,24 @@ describe('the public sources', () => {
     }
     expect(await asked('a-new-one')).not.toContain('[tiab] OR neonat');
   });
+  it('looks back over a year in parts, the most cited first, and asks WHO for its guidelines alone', async () => {
+    const asked: string[] = [];
+    const record = (id: number) => PUBMED.replace('>42<', `>${id}<`).replace(/<\/?PubmedArticleSet>/g, '');
+    const spy = async (url: string) => {
+      asked.push(url);
+      const at = new URL(url).searchParams;
+      if (url.includes('icite')) return new TextEncoder().encode(JSON.stringify({ data: [{ pmid: 2, citation_count: 9 }, { pmid: 1, citation_count: null }] }));
+      if (url.includes('esearch')) return new TextEncoder().encode(JSON.stringify({ esearchresult: { idlist: at.get('maxdate')! >= '2026/12/05' ? ['1', '2'] : [] } }));
+      if (url.includes('efetch')) return new TextEncoder().encode(at.get('id')!.split(',').map((n) => record(Number(n))).join(''));
+      return get()(url);
+    };
+    const { items, silent } = await new PublicFeeds(spy).best('general-medicine', new Date('2026-09-01T00:00:00Z'));
+    expect(silent).toEqual([]);
+    expect(asked.find((u) => u.includes('id=2,1'))).toBeTruthy();
+    expect(items.find((i) => i.url.endsWith('/2/'))!.snippet).toMatch(/^Cited 9 times so far\. We randomly/);
+    expect(items.find((i) => i.url.endsWith('/1/'))!.snippet).toMatch(/^We randomly/);
+    expect(asked.filter((u) => u.includes('who.int'))).toEqual([expect.stringContaining("contains(Title,'guideline')%20and%20PublicationDateAndTime%20gt%202026-09-01T00:00:00Z")]);
+  });
   it('marks an Indian body, and goes on when a source is down', async () => {
     const { items, silent } = await new PublicFeeds(get(/rss|who/)).latest('general-medicine', new Date('2025-12-01T00:00:00Z'));
     expect(silent.sort()).toEqual(['FDA', 'WHO']);

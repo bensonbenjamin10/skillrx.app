@@ -7,12 +7,14 @@ import { DRAW_EXAMPLE, DRAW_SYSTEM, type Drawn, drawingOf, type FlatDrawing } fr
 import { FILM_DRAW_EXAMPLE, FILM_DRAW_SYSTEM, filmSceneOf, type FlatFilmDrawing, type SceneWords, stockScene } from '../domain/film-drawing';
 import type { StoredFind } from '../domain/model';
 import { NEUTRAL, STOCK_HEROES } from '../domain/stock';
-import { CHOOSE_SYSTEM, documentOf, type FlatUpdate, mendPrompt, type Pictures, plain, sceneWordsOf, stepsOf, WRITE_SYSTEM, type WriteFrom, writePrompt } from '../domain/writing';
+import { CHOOSE_BEST_SYSTEM, CHOOSE_SYSTEM, documentOf, type FlatUpdate, mendPrompt, type Pictures, plain, sceneWordsOf, stepsOf, WRITE_SYSTEM, type WriteFrom, writePrompt } from '../domain/writing';
 
 const TIMEOUT_MS = 120_000;
 /** The words are written with care: the stronger model where there is one, which thinks for longer.
  * Under five minutes: a fetch gives up on its own there. */
 const WORDS = { careful: true, maxOutputTokens: 60_000, timeoutMs: 290_000 } as const;
+/** The model's own trouble, and not the document's: a refused key or an empty account is no paper's fault. */
+const SILENT: ReadonlySet<string> = new Set(['AI_UNAVAILABLE', 'AI_RATE_LIMITED', 'AI_NOT_CONFIGURED', 'AI_REJECTED']);
 const nullable = <T extends z.ZodType>(t: T) => t.nullable();
 const FlatUpdateSchema: z.ZodType<FlatUpdate> = z.object({
   worth: z.boolean(),
@@ -61,7 +63,7 @@ const FlatDrawingSchema: z.ZodType<FlatDrawing> = z.object({
 });
 const ChoiceSchema = z.object({ chosen: z.array(z.object({ number: z.number().int(), why: z.string() })) });
 
-export type Written = { kind: 'written'; document: UpdateDocument } | { kind: 'notWorth'; why: string } | { kind: 'failed'; why: string };
+export type Written = { kind: 'written'; document: UpdateDocument } | { kind: 'notWorth'; why: string } | { kind: 'failed'; why: string; /** The model could not be asked: nothing is known of the document. */ silent?: boolean };
 
 /** Who reads the words before they are drawn, with the original at hand. */
 export interface Reader {
@@ -83,11 +85,20 @@ export class UpdatesWriterService {
 
   /** At most two of these to write today, with why. Null: the model could not be asked. */
   async choose(subject: string, finds: readonly StoredFind[], written: readonly string[]): Promise<Array<{ find: StoredFind; why: string }> | null> {
+    return (await this.pick({ system: CHOOSE_SYSTEM, maxOutputTokens: 8_000, timeoutMs: TIMEOUT_MS }, '', subject, finds, written))?.slice(0, 2) ?? null;
+  }
+
+  /** The `most` that matter most of a year, best first: asked once for many days' work, so with care. */
+  async chooseBest(subject: string, finds: readonly StoredFind[], written: readonly string[], most: number): Promise<Array<{ find: StoredFind; why: string }> | null> {
+    return (await this.pick({ system: CHOOSE_BEST_SYSTEM, ...WORDS }, `Choose at most ${most}.\n`, subject, finds, written))?.slice(0, most) ?? null;
+  }
+
+  private async pick(how: { system: string; maxOutputTokens: number; timeoutMs: number; careful?: boolean }, ask: string, subject: string, finds: readonly StoredFind[], written: readonly string[]): Promise<Array<{ find: StoredFind; why: string }> | null> {
     const list = finds.map((f, i) => ({ number: i + 1, source: f.sourceName, date: f.publishedOn, title: f.title, about: f.snippet.slice(0, 500) }));
-    const reply = await this.ai.structured({ purpose: 'updates.choose', system: CHOOSE_SYSTEM, prompt: `Specialty: ${subject}\nAlready written (JSON): ${JSON.stringify(written)}\nNew documents (JSON): ${JSON.stringify(list)}`, schema: ChoiceSchema, maxOutputTokens: 8_000, timeoutMs: TIMEOUT_MS });
+    const reply = await this.ai.structured({ purpose: 'updates.choose', prompt: `${ask}Specialty: ${subject}\nAlready written (JSON): ${JSON.stringify(written)}\nNew documents (JSON): ${JSON.stringify(list)}`, schema: ChoiceSchema, ...how });
     if (!reply.ok) return null;
     const seen = new Set<number>();
-    return reply.value.chosen.flatMap((c) => (finds[c.number - 1] && !seen.has(c.number) && seen.add(c.number) ? [{ find: finds[c.number - 1]!, why: c.why }] : [])).slice(0, 2);
+    return reply.value.chosen.flatMap((c) => (finds[c.number - 1] && !seen.has(c.number) && seen.add(c.number) ? [{ find: finds[c.number - 1]!, why: c.why }] : []));
   }
 
   /**
@@ -97,11 +108,13 @@ export class UpdatesWriterService {
    */
   async write(w: WriteFrom, slug: string | null, reader: Reader): Promise<Written> {
     let issues: string[] = [];
+    let silent = false;
     let last: FlatUpdate | null = null;
     /** An update is not lost for its film: right in all but that, it goes without one. */
     let bare: Words | null = null;
     for (let go = 0; go < 2; go++) {
       const reply: Structured<FlatUpdate> = await this.ai.structured({ purpose: 'updates.write', system: WRITE_SYSTEM, prompt: writePrompt(w, issues, last), schema: FlatUpdateSchema, ...WORDS });
+      silent = !reply.ok && SILENT.has(reply.code);
       if (!reply.ok) {
         issues = ['it was cut short or not in the asked form'];
         continue;
@@ -122,7 +135,7 @@ export class UpdatesWriterService {
       return this.finish({ u, film: undrawn.film, document: words.document }, w, slug, reader);
     }
     if (bare) return this.finish(bare, w, slug, reader);
-    return { kind: 'failed', why: issues.join('; ') };
+    return { kind: 'failed', why: silent ? 'Rx’s model did not answer' : issues.join('; '), silent };
   }
 
   /** Read, mended if there was something to mend, and drawn. `film` null: its film's words were refused. */

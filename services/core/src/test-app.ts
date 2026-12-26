@@ -26,6 +26,7 @@ export async function buildTestApp(
     NUDGE_AI_LINES: 'shadow', // the real default: lines are written and logged, the fixed words go out
     DEV_CHECKOUT: false,
     GEMINI_MODEL: 'gemini-3.8-flash',
+    ANTHROPIC_MODEL: 'claude-opus-5-6',
     GEMINI_EMBED_MODEL: 'gemini-embedding-001',
     STORAGE_S3_REGION: 'auto',
     STORAGE_S3_URL_STYLE: 'virtual-host',
@@ -48,6 +49,7 @@ export async function buildTestApp(
     UPDATES_ENGINE_ENABLED: false,
     UPDATES_LOAD_SHIPPED: false, // tests call UpdatesReviewService.loadShipped() themselves
     UPDATES_SPECIALTIES: ['general-medicine'],
+    UPDATES_CATCH_UP: new Map(),
     REMINDERS_ENABLED: false, // the scheduler's timer stays off in tests; they call RemindersService.tick(now)
     ...env,
   };

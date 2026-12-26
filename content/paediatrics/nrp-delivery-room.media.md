@@ -41,3 +41,6 @@ Removed: EEG as an absolute condition for a cooling unit; the blanket ban on ice
 
 UNCHECKED (plain standard teaching, no source opened):
 - Mask, blade and tube sizes; suction 80 to 100 mmHg; pressure to 40 cmH2O at term; heart rate check after 15 seconds; tracheal adrenaline 0.5 mL/kg as the lower limit (IAP gives 1 mL/kg); saturation 91 to 95% as an upper limit after asphyxia.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Blades 00, 0 and 1, tubes 2.5, 3.0 and 3.5 mm, suction 100 mmHg: Royal Hospital for Women, Sydney. Pressure rarely above 40 cm H2O: Resuscitation Council UK 2025. Mask sizes stay standard teaching.

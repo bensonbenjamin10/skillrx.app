@@ -30,3 +30,6 @@ Reviewer (26 Dec 2026):
 - Confirmed: Pneumocystis prevention for the whole period at risk (ECIL, J Antimicrob Chemother 2016 abstract). The 6-month minimum is UNCHECKED.
 - Added: engraftment and graft failure definitions (PMC13781682), conditioning harms (busulfan seizures: PMC13893907), GVHD prevention with a calcineurin inhibitor and methotrexate (PMC13643674, PMC13737386).
 - UNCHECKED (usual practice): defibrotide for at least 21 days (product label); weekly CMV PCR to day 100; inactivated vaccines from 6 to 12 months; lung function at every visit for 2 years; yearly TSH, eye and dental review; mesna with cyclophosphamide; radiation harms.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Defibrotide for at least 21 days: US label 2025.

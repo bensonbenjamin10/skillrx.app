@@ -86,6 +86,27 @@ describe('clips', () => {
     await new Promise((r) => setTimeout(r, 0));
     expect(failed).toHaveBeenCalled();
   });
+
+  it('stops a clip when the app is left, and says none while away', async () => {
+    const log: string[] = [];
+    const sayer = createSayer(
+      () => ({ load: () => log.push('load'), prime: () => {}, play: () => {}, pause: () => log.push('pause'), seek: () => {}, setRate: () => {}, release: () => {} }),
+      async (p) => p,
+    );
+    const done = vi.fn();
+    void sayer.say({ path: '/x', span: [0, 1000] }, 1).then(done);
+    await new Promise((r) => setTimeout(r, 0));
+    sayer.setAway(true);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(done).toHaveBeenCalled();
+    await sayer.say({ path: '/x', span: [0, 1000] }, 1);
+    expect(log).toEqual(['load', 'pause']);
+    sayer.setAway(false);
+    void sayer.say({ path: '/x', span: [0, 1000] }, 1);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(log).toEqual(['load', 'pause', 'load']);
+    sayer.release();
+  });
 });
 
 describe('the meter while listening', () => {
