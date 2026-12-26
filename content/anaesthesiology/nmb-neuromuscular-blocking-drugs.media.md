@@ -24,4 +24,9 @@ No picture was imported: none was placed.
 - Corrected: vecuronium and atracurium times; organophosphates no longer said to lower the enzyme "only a little"; head-lift ratio.
 - Removed: cost of a monitor against a day in intensive care.
 - Added: phase II block, ED95 and obesity, post-tetanic count, two questions, two cards.
-- UNCHECKED: halving the relaxant with magnesium; receptor shares of 70 to 75% and 90 to 95%; paralysis of 4 to 8 hours in cholinesterase deficiency; suxamethonium kept to the first 24 h after spinal cord injury (the 24 h figure was seen for burns).
+- Sources read on 26 Dec 2026 for facts that were open:
+  - Corrected: Halve the relaxant with magnesium. Fuchs-Buder, Br J Anaesth 1995 (PMID 7734259, abstract): vecuronium ED50 and ED90 25% lower, clinical duration 43 against 25 min. No source gives "half". Change: table row, right option and cue now say a smaller dose with a monitor.
+  - Confirmed: Receptor shares 70 to 75% and 90 to 95%. Textbook chapter 13 on relaxants (faculty.washington.edu/ramaiahr): over 70% before the twitch falls, 90% when it is gone; PMC12955984 (2026): 75%. Upper figure of 95% not seen.
+  - Confirmed: 4 to 8 hours of paralysis with two abnormal genes. OpenAnesthesia, Pseudocholinesterase deficiency: up to 8 hours or more; case of about 5 hours, PMC12778881 (2025). The lower end of 4 is not quoted as such.
+  - Confirmed: Suxamethonium kept to the first 24 h after spinal cord injury. PMC13246191 (2026): spinal cord injury or burns over 24 hours old; OpenAnesthesia, Spinal cord injury: contraindicated from 48 h. The note gives both.
+- Second check, 26 Dec 2026: Magnesium wording now says a quarter less vecuronium, not "a quarter stronger" (PMID 7734259).

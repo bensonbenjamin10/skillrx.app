@@ -21,4 +21,9 @@ No picture was imported: none was placed.
 - Checked by arithmetic: 660 L at 2,000 psi, 165 L at 500 psi, 16 min at 10 L/min; 167 mL added to a breath at 6 L/min, rate 12, 1 to 2.
 - Corrected: the wrong-gas question now rests on a block that teaches pipeline failure.
 - Removed: the claim that many smaller Indian hospitals still use bare Boyle's machines (no source).
-- UNCHECKED (standard teaching, no open source read): 660 L and 137 bar, 1,590 L and 51 bar, a quarter left when the nitrous oxide gauge falls; flush 35 to 75 L/min; hypoxic guard about 25%; leak test 30 cmH2O for 10 seconds.
+- Sources for the open facts, 26 Dec 2026:
+  - Confirmed: Oxygen 660 L at 2,000 psi; nitrous oxide 1,590 L at 745 psi. OpenAnesthesia, Medical gas systems.
+  - Corrected: A quarter left when the nitrous oxide gauge falls. OpenAnesthesia, Medical gas systems (about 250 L, 16%). Change: now "less than a quarter", in the table and the card.
+  - Confirmed: Oxygen flush 35 to 75 L/min. PMC3695256, 2013; University of Florida Virtual Anesthesia Machine.
+  - Confirmed: Hypoxic guard about 25%. University of Detroit Mercy, Anesthesia Gas Machine (25% with nitrous oxide).
+  - Confirmed: Leak test 30 cmH2O for 10 seconds. PMC9373492, 2021.

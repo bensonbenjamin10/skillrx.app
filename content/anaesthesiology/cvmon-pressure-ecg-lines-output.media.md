@@ -22,4 +22,10 @@ No picture was imported: none was placed.
 - Checked by arithmetic: 10 cm of water is 7.4 mmHg; 20 cm gives about 15 mmHg.
 - Corrected: wedge 5 to 12 changed to 4 to 12; one algorithm label reworded ("Yes: arterial line").
 - Removed: claims on the cost and reuse of transducer sets in India (no source).
-- UNCHECKED: CM5 electrode positions (standard teaching); lead sensitivities (II with V5 about 80%, over 90% with V4); right heart and pulmonary artery pressures other than the wedge; mixed venous saturation 65 to 75%; cuff bladder 40% and 80%; 300 mL shifted by a leg raise.
+- Sources for the open facts, 26 Dec 2026:
+- Confirmed: CM5 electrode positions, lead I. ECG monitoring in theatre, Update in Anaesthesia 2000, https://e-safe-anaesthesia.org/e_library/05/ECG_monitoring_in_theatre_Update_2000.pdf (third electrode may sit anywhere, often the clavicle).
+- Confirmed: II with V5 80%; with V4 over 90%. London, Anesthesiology 1988, abstract: 80% and 96%, https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_78385993.
+- Confirmed: Right heart and pulmonary artery pressures. Reference ranges in PMC13653367, 2026 (0 to 8; 15 to 30 over 1 to 7; 15 to 30 over 4 to 12); Edwards card agrees within 1 to 5 mmHg.
+- Confirmed: Mixed venous saturation 65 to 75%. OpenAnesthesia, mixed venous oxygen, https://www.openanesthesia.org/cv_physiology_mixed_venous_oxygen/ (StatPearls and Edwards say 60 to 80%).
+- Confirmed: Cuff bladder 40% and 80%. Measuring blood pressure accurately, 2026, PMC13107338.
+- Confirmed: Leg raise moves about 300 mL. PMC12941753, 2026; PMC11706070, 2024.
