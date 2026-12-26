@@ -1,0 +1,1678 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "aki-ckd-hus",
+    "title": "Kidney failure: acute injury, haemolytic uraemic syndrome, chronic disease and transplant",
+    "chapter": 572,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 20
+      }
+    ],
+    "aliases": [
+      "Acute kidney injury",
+      "AKI",
+      "Acute renal failure",
+      "HUS",
+      "Haemolytic uraemic syndrome",
+      "Atypical HUS",
+      "Anti-factor H antibody",
+      "Chronic kidney disease in children",
+      "CKD",
+      "Peritoneal dialysis",
+      "Uraemia",
+      "Anuria"
+    ],
+    "alsoCovers": [
+      573
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "IAP Standard Treatment Guidelines 2022: acute kidney injury",
+      "ISPN: haemolytic uraemic syndrome, key messages (2020)",
+      "KDIGO: acute kidney injury (2012)",
+      "KDIGO: chronic kidney disease (2024)",
+      "KDIGO: anaemia in CKD (2026)",
+      "ICMR Standard Treatment Workflows: nephrology (2026)",
+      "MoHFW: Pradhan Mantri National Dialysis Programme operational guidelines",
+      "ISPD: peritoneal dialysis for AKI in children (2020)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-akc-hyperkq",
+    "q-akc-ckdq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-akc-find",
+      "level": 1,
+      "text": "The child who has stopped passing urine",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-akc-def",
+      "content": [
+        {
+          "text": "Acute kidney injury",
+          "bold": true
+        },
+        {
+          "text": " means any one of these: creatinine up by "
+        },
+        {
+          "text": "0.3 mg/dL within 48 hours",
+          "bold": true
+        },
+        {
+          "text": "; creatinine "
+        },
+        {
+          "text": "1.5 times",
+          "bold": true
+        },
+        {
+          "text": " the usual within 7 days; or urine "
+        },
+        {
+          "text": "below 0.5 mL/kg/hour for 6 hours",
+          "bold": true
+        },
+        {
+          "text": ". A normal toddler's creatinine is only 0.2 to 0.4 mg/dL. So a report of 0.8, printed as \"normal\", can mean that more than half the kidney function is gone."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-akc-stage",
+      "caption": "Stage it (KDIGO)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Creatinine",
+        "Urine"
+      ],
+      "rows": [
+        {
+          "id": "r-s1",
+          "cells": [
+            [
+              {
+                "text": "1",
+                "bold": true
+              }
+            ],
+            "1.5 to 1.9 times, or up by 0.3 mg/dL",
+            "Below 0.5 mL/kg/hour for 6 to 12 hours"
+          ]
+        },
+        {
+          "id": "r-s2",
+          "cells": [
+            [
+              {
+                "text": "2",
+                "bold": true
+              }
+            ],
+            "2 to 2.9 times",
+            "Below 0.5 for 12 hours or more"
+          ]
+        },
+        {
+          "id": "r-s3",
+          "cells": [
+            [
+              {
+                "text": "3",
+                "bold": true
+              }
+            ],
+            "3 times, or 4 mg/dL, or eGFR below 35, or on dialysis",
+            [
+              {
+                "text": "Below 0.3 for 24 hours, or "
+              },
+              {
+                "text": "none for 12 hours",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-akc-why",
+      "caption": "Three places to look",
+      "rowHeaders": true,
+      "columns": [
+        "Where",
+        "Causes in Indian wards",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r-pre",
+          "cells": [
+            [
+              {
+                "text": "Before the kidney",
+                "bold": true
+              }
+            ],
+            "Diarrhoea, sepsis, heart failure, nephrotic syndrome",
+            "Dry or cold child; urine sodium low (fractional excretion below 1%)"
+          ]
+        },
+        {
+          "id": "r-in",
+          "cells": [
+            [
+              {
+                "text": "In the kidney",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Long shock, malaria, scrub typhus, leptospirosis, "
+              },
+              {
+                "text": "snake bite",
+                "bold": true
+              },
+              {
+                "text": ", G6PD crisis; gentamicin, NSAIDs; toxic syrup; nephritis; "
+              },
+              {
+                "text": "HUS",
+                "bold": true
+              }
+            ],
+            "Muddy casts, fractional excretion of sodium above 2%; dark urine; pallor; puffiness"
+          ]
+        },
+        {
+          "id": "r-post",
+          "cells": [
+            [
+              {
+                "text": "After the kidney",
+                "bold": true
+              }
+            ],
+            "Posterior urethral valves, both-sided stones or narrowing, neurogenic bladder",
+            "Bladder you can feel, poor stream, wide kidneys on scan"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-akc-test",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Feel the bladder. Pass a catheter if it is full or if you doubt the urine count."
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "ECG at once",
+              "bold": true
+            },
+            {
+              "text": ", then potassium, sodium, calcium, bicarbonate, creatinine, glucose."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Blood count and "
+            },
+            {
+              "text": "smear",
+              "bold": true
+            },
+            {
+              "text": ": fragments and low platelets mean HUS. Malaria test in fever."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "Urine microscopy. Ultrasound the same day."
+        },
+        {
+          "id": "i-e",
+          "text": "Ask about medicines in the last week, with the bottle in your hand."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-akc-first",
+      "title": "Little urine: fluid or no fluid?",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Is the bladder full, or are both kidneys wide on scan?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Drain it now, then expect a flood of urine and replace it"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Is the child dry or in shock: cold hands, fast pulse, sunken eyes, no puffiness?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Balanced fluid or normal saline 10 to 20 mL/kg, and look again after each bolus. Urine should follow within hours"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Is he full: puffy, high BP, crackles, big liver?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "No bolus. Furosemide 1 to 2 mg/kg IV once, at most 40 mg to start. No urine in 2 hours? Plan dialysis"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Normal volume, still little urine: established kidney injury. Any potassium of 6.5 or ECG change?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat potassium first, and call for dialysis"
+            },
+            {
+              "label": "No",
+              "outcome": "Insensible loss plus urine, stop harmful drugs, repeat tests in 6 to 12 hours"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-akc-stageq",
+      "questionId": "q-akc-stageq"
+    },
+    {
+      "type": "heading",
+      "id": "h-akc-care",
+      "level": 1,
+      "text": "Keeping him alive until the kidney wakes",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-akc-fluid",
+      "content": [
+        {
+          "text": "Fluid in = what he loses.",
+          "bold": true
+        },
+        {
+          "text": " Insensible loss is about "
+        },
+        {
+          "text": "400 mL/m2/day",
+          "bold": true
+        },
+        {
+          "text": " (300 to 400), given as 5% dextrose or as feeds. Add yesterday's urine, replaced with normal saline. Weigh him twice a day: he should "
+        },
+        {
+          "text": "lose 0.5 to 1% a day",
+          "bold": true
+        },
+        {
+          "text": ". A steady weight means he is getting fat on water. No potassium in any bag."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-akc-k",
+      "caption": "Potassium 6.5 or more, or any ECG change",
+      "rowHeaders": true,
+      "columns": [
+        "Step",
+        "Drug",
+        "Dose"
+      ],
+      "rows": [
+        {
+          "id": "r-heart",
+          "cells": [
+            [
+              {
+                "text": "1. Protect the heart",
+                "bold": true
+              }
+            ],
+            "10% calcium gluconate",
+            [
+              {
+                "text": "0.5 mL/kg, at most 20 mL",
+                "bold": true
+              },
+              {
+                "text": ", IV over 5 to 10 minutes on ECG. Repeat if the ECG is no better"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ins",
+          "cells": [
+            [
+              {
+                "text": "2. Shift",
+                "bold": true
+              }
+            ],
+            "Regular insulin with dextrose",
+            [
+              {
+                "text": "0.1 unit/kg, at most 10 units, with 10% dextrose 5 mL/kg",
+                "bold": true
+              },
+              {
+                "text": " over 30 minutes. Glucose every 30 minutes, then hourly, for 6 hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sal",
+          "cells": [
+            "Shift",
+            "Salbutamol nebuliser",
+            "2.5 mg under 25 kg, 5 mg above"
+          ]
+        },
+        {
+          "id": "r-bic",
+          "cells": [
+            "Shift, if acidotic",
+            "Sodium bicarbonate",
+            "1 mmol/kg over 30 to 60 minutes, never in the line with calcium"
+          ]
+        },
+        {
+          "id": "r-out",
+          "cells": [
+            [
+              {
+                "text": "3. Remove",
+                "bold": true
+              }
+            ],
+            "Furosemide if urine passes; sodium polystyrene; dialysis",
+            "Furosemide 1 mg/kg; polystyrene 1 g/kg, at most 30 g, not in newborns or a silent gut"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-akc-other",
+      "caption": "The other problems",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-lung",
+          "cells": [
+            "Lung oedema",
+            "Sit up, oxygen or CPAP, furosemide 1 to 2 mg/kg IV; dialysis if it fails"
+          ]
+        },
+        {
+          "id": "r-bp",
+          "cells": [
+            "High BP",
+            "Amlodipine 0.1 mg/kg a day (at most 5 mg under 6 years, 10 mg from 6). A fit or drowsiness: labetalol 0.2 to 1 mg/kg IV, at most 40 mg a dose"
+          ]
+        },
+        {
+          "id": "r-na",
+          "cells": [
+            "Sodium low",
+            "Usually too much water: restrict. A fit: 3% saline 2 mL/kg, at most 100 mL"
+          ]
+        },
+        {
+          "id": "r-ca",
+          "cells": [
+            "Phosphate high, calcium low",
+            "Low-phosphate food, calcium carbonate with feeds. A fit or spasm: 10% calcium gluconate 2 mL/kg, at most 20 mL, diluted, over 10 to 20 minutes on ECG"
+          ]
+        },
+        {
+          "id": "r-hb",
+          "cells": [
+            "Hb below 7 g/dL",
+            "Red cells 5 to 10 mL/kg over 3 to 4 hours, fresh as possible, with a potassium check"
+          ]
+        },
+        {
+          "id": "r-food",
+          "cells": [
+            "Hunger",
+            "At least 50 to 60 kcal/kg a day. Do not starve him of protein once dialysis starts"
+          ]
+        },
+        {
+          "id": "r-drug",
+          "cells": [
+            "Drugs",
+            "Stop NSAIDs, gentamicin, ACE inhibitors. Re-dose the rest for kidney function"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-akc-dial",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Fluid more than 15% over dry weight",
+              "bold": true
+            },
+            {
+              "text": " that does not answer furosemide, or lung oedema."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Potassium above 6 or ECG change that returns after drugs."
+        },
+        {
+          "id": "i-c",
+          "text": "pH below 7.2 in spite of bicarbonate."
+        },
+        {
+          "id": "i-d",
+          "text": "Drowsiness, fits or pericarditis from uraemia; urea above about 160 to 200 mg/dL."
+        },
+        {
+          "id": "i-e",
+          "text": "To make room for blood, drugs and food. To clear a poison."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-akc-pd",
+      "content": [
+        {
+          "text": "Peritoneal dialysis",
+          "bold": true
+        },
+        {
+          "text": " suits a small or unstable child, and needs no vein and no heparin. Start with "
+        },
+        {
+          "text": "10 mL/kg",
+          "bold": true
+        },
+        {
+          "text": " a cycle, raise to "
+        },
+        {
+          "text": "20 mL/kg",
+          "bold": true
+        },
+        {
+          "text": " if there is no leak or breathlessness, and cycle about every hour. Stronger dextrose pulls more water. Watch glucose, potassium (it falls: add it to the bag later) and cloudy fluid, which means peritonitis. Haemodialysis clears poison and potassium fastest. Continuous filtration is for the ICU child who cannot stand quick shifts."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-akc-hyperkq",
+      "questionId": "q-akc-hyperkq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-akc-fluidq",
+      "questionId": "q-akc-fluidq"
+    },
+    {
+      "type": "text",
+      "id": "b-akc-syrup",
+      "content": [
+        {
+          "text": "Think of the bottle.",
+          "bold": true
+        },
+        {
+          "text": " Cough syrups contaminated with "
+        },
+        {
+          "text": "diethylene glycol",
+          "bold": true
+        },
+        {
+          "text": " have caused kidney failure and death in Indian children: vomiting, then no urine, then coma and weakness. Several children from one area should ring a bell. Keep the bottle, report it, and dialyse early. In October 2025 the health ministry advised no cough and cold medicines under 2 years, and generally none under 5."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-akc-hus",
+      "level": 1,
+      "text": "Pale, bruised, no urine: haemolytic uraemic syndrome",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-akc-husdef",
+      "content": [
+        {
+          "text": "Damage to the lining of small vessels strips platelets and slices red cells, and clots choke the glomeruli. ISPN asks for all three: "
+        },
+        {
+          "text": "Hb below 10 g/dL with broken red cells and LDH above 450 IU/L; platelets below 150,000; creatinine up by half",
+          "bold": true
+        },
+        {
+          "text": ". PT and aPTT are normal: long times mean DIC. The direct Coombs test is negative, except in pneumococcal disease."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-akc-hustype",
+      "caption": "Which HUS?",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Clue",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-stec",
+          "cells": [
+            [
+              {
+                "text": "Shiga toxin",
+                "bold": true
+              },
+              {
+                "text": " (E. coli O157, Shigella dysenteriae)"
+              }
+            ],
+            "Usually under 5; bloody stool in the last 2 weeks",
+            [
+              {
+                "text": "Supportive. "
+              },
+              {
+                "text": "No antibiotic for E. coli O157, no loperamide.",
+                "bold": true
+              },
+              {
+                "text": " Treat Shigella"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fh",
+          "cells": [
+            [
+              {
+                "text": "Atypical, anti-factor H antibody",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "5 to 15 years, no dysentery.",
+                "bold": true
+              },
+              {
+                "text": " About half of atypical HUS in Indian children"
+              }
+            ],
+            [
+              {
+                "text": "Plasma exchange early",
+                "bold": true
+              },
+              {
+                "text": " plus immune suppression"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gene",
+          "cells": [
+            "Atypical, complement gene fault",
+            "Under 1 year, family, relapse",
+            "Eculizumab or ravulizumab; plasma if none"
+          ]
+        },
+        {
+          "id": "r-pn",
+          "cells": [
+            "Pneumococcal",
+            "Pneumonia with pus, or meningitis; Coombs positive",
+            "Antibiotic, washed red cells, avoid plasma"
+          ]
+        },
+        {
+          "id": "r-cob",
+          "cells": [
+            "Cobalamin C defect",
+            "Infant, poor feeding, big red cells, high homocysteine",
+            "Hydroxocobalamin injections"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-akc-huscare",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Fluid by the rules above. In early E. coli diarrhoea, before the kidney fails, good hydration protects."
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Red cells for Hb below about 7 g/dL, slowly. "
+            },
+            {
+              "text": "Platelets only for real bleeding or an operation.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": "BP, potassium, glucose, fits. Dialysis early: about half of the Shiga toxin group need it."
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Before any plasma or blood",
+              "bold": true
+            },
+            {
+              "text": ": C3, anti-factor H antibody, and a stored sample for ADAMTS13 and homocysteine."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-akc-fhtx",
+      "caption": "Anti-factor H disease (ISPN)",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-pex",
+          "cells": [
+            "Plasma exchange",
+            [
+              {
+                "text": "60 to 75 mL/kg daily",
+                "bold": true
+              },
+              {
+                "text": ", with fresh frozen plasma, until platelets pass 100,000 and LDH is normal for 2 days. Then taper over 4 to 6 weeks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ster",
+          "cells": [
+            "Prednisolone, once the antibody is proven",
+            "1 mg/kg/day (adult limit 60 mg) for 4 weeks, then alternate days, tapered over 10 to 12 months"
+          ]
+        },
+        {
+          "id": "r-cyc",
+          "cells": [
+            "Cyclophosphamide IV",
+            "500 mg/m2 every 4 weeks, 5 doses (or rituximab)"
+          ]
+        },
+        {
+          "id": "r-main",
+          "cells": [
+            "Maintenance",
+            "Mycophenolate or azathioprine for 18 to 24 months. Relapse in 15 to 30 of 100: watch antibody levels"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-akc-husp",
+      "content": [
+        {
+          "text": "Plasma "
+        },
+        {
+          "text": "infusion",
+          "bold": true
+        },
+        {
+          "text": " does not replace plasma "
+        },
+        {
+          "text": "exchange",
+          "bold": true
+        },
+        {
+          "text": " in antibody disease, because it leaves the antibody in place. If you have no exchange, send the child the same day. Good results depend on starting within days."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-akc-ecu",
+      "content": [
+        {
+          "text": "Eculizumab",
+          "bold": true
+        },
+        {
+          "text": " blocks C5, the last step of complement. It was launched in India in September 2025 for atypical HUS in adults and children, but cost keeps it from most families, so plasma exchange stays the usual first step. It opens the door to "
+        },
+        {
+          "text": "meningococcal infection",
+          "bold": true
+        },
+        {
+          "text": ": give MenACWY and MenB vaccines, 2 weeks ahead if you can. If treatment cannot wait, vaccinate now and cover with an antibiotic. Any fever on this drug is an emergency."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-akc-husq",
+      "questionId": "q-akc-husq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-akc-stecq",
+      "questionId": "q-akc-stecq"
+    },
+    {
+      "type": "heading",
+      "id": "h-akc-ckd",
+      "level": 1,
+      "text": "Chronic kidney disease and transplant",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-akc-ckddef",
+      "content": [
+        {
+          "text": "Chronic kidney disease",
+          "bold": true
+        },
+        {
+          "text": " is a fault in structure or function for "
+        },
+        {
+          "text": "3 months or more",
+          "bold": true
+        },
+        {
+          "text": ". In children it starts mainly from malformed or blocked kidneys and reflux, then from glomerular disease. It hides behind other labels: a short child, rickets that does not heal with vitamin D, anaemia that does not answer iron, thirst and bed-wetting, high BP."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-akc-egfr",
+      "caption": "Estimate and stage: eGFR = 0.413 x height (cm) / creatinine (mg/dL)",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "eGFR (mL/min/1.73 m2)",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-g1",
+          "cells": [
+            [
+              {
+                "text": "G1, G2",
+                "bold": true
+              }
+            ],
+            "90 or more; 60 to 89",
+            "Treat the cause, BP and protein"
+          ]
+        },
+        {
+          "id": "r-g3",
+          "cells": [
+            [
+              {
+                "text": "G3a, G3b",
+                "bold": true
+              }
+            ],
+            "45 to 59; 30 to 44",
+            "Anaemia, bone, acid, growth every 3 to 6 months"
+          ]
+        },
+        {
+          "id": "r-g4",
+          "cells": [
+            [
+              {
+                "text": "G4",
+                "bold": true
+              }
+            ],
+            "15 to 29",
+            "Save arm veins. Vaccines. Plan dialysis or transplant"
+          ]
+        },
+        {
+          "id": "r-g5",
+          "cells": [
+            [
+              {
+                "text": "G5",
+                "bold": true
+              }
+            ],
+            "Below 15",
+            "Dialysis or transplant, by symptoms and growth"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-akc-ckdcare",
+      "caption": "What slows it, and what makes the child feel well",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-bp",
+          "cells": [
+            "BP and protein",
+            [
+              {
+                "text": "24-hour mean BP at or below the "
+              },
+              {
+                "text": "50th centile",
+                "bold": true
+              },
+              {
+                "text": ". Enalapril from 0.08 mg/kg/day, at most 5 mg to start. Check potassium and creatinine in 1 to 2 weeks"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-food",
+          "cells": [
+            "Food",
+            [
+              {
+                "text": "Do not cut protein.",
+                "bold": true
+              },
+              {
+                "text": " Enough energy, by tube if needed. Low salt, unless he is a salt loser (many malformed kidneys): then give salt"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-acid",
+          "cells": [
+            "Acidosis",
+            "Sodium bicarbonate, about 1 to 2 mmol/kg/day, to bring bicarbonate to about 22"
+          ]
+        },
+        {
+          "id": "r-bone",
+          "cells": [
+            "Bone",
+            "Less phosphate (cola, packet food, processed cheese), calcium carbonate with meals, correct vitamin D, then calcitriol if PTH stays high"
+          ]
+        },
+        {
+          "id": "r-hb",
+          "cells": [
+            "Anaemia",
+            [
+              {
+                "text": "Iron first",
+                "bold": true
+              },
+              {
+                "text": " if ferritin is below 100 with saturation below 40%, or ferritin 100 to 300 with saturation below 25%. Then erythropoietin under the skin at the lowest dose that works"
+              },
+              {
+                "text": ". Raise Hb by no more than about 1 g/dL in 2 weeks. The adult range is 10 to 11.5; a child's target is set one by one"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-grow",
+          "cells": [
+            "Growth",
+            "Fix food, acid and bone, then growth hormone"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-akc-ckdtrap",
+      "title": "Where people go wrong: the rickets that is really the kidney",
+      "content": [
+        {
+          "text": "A child with bowed legs who is given one vitamin D injection after another may have kidney failure. "
+        },
+        {
+          "text": "Check creatinine, phosphate and BP in any rickets.",
+          "bold": true
+        },
+        {
+          "text": " Phosphate is low in nutritional rickets and high in kidney failure. Repeated large vitamin D doses then add a dangerous calcium."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-akc-ckdq",
+      "questionId": "q-akc-ckdq"
+    },
+    {
+      "type": "text",
+      "id": "b-akc-tx",
+      "content": [
+        {
+          "text": "Transplant is the best treatment for a child",
+          "bold": true
+        },
+        {
+          "text": ", best of all before dialysis. Most units want a weight of about 10 kg. In India the donor is usually a parent, under the transplant act. Before it: a safe bladder, clear infection, all vaccines, and "
+        },
+        {
+          "text": "live vaccines at least 4 weeks before",
+          "bold": true
+        },
+        {
+          "text": ". After it: "
+        },
+        {
+          "text": "tacrolimus, mycophenolate and prednisolone, every day for life",
+          "bold": true
+        },
+        {
+          "text": ". Missed tablets in the teens are a leading cause of a lost kidney."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-akc-txprob",
+      "caption": "Fever or a rising creatinine after a transplant",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-early",
+          "cells": [
+            "First weeks",
+            "Clot in the vessels, blocked or leaking ureter, rejection, urine infection"
+          ]
+        },
+        {
+          "id": "r-mid",
+          "cells": [
+            "1 to 6 months",
+            [
+              {
+                "text": "Rejection",
+                "bold": true
+              },
+              {
+                "text": ", cytomegalovirus, BK virus, tacrolimus too high"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-late",
+          "cells": [
+            "Later",
+            "Missed doses, slow rejection, EBV-driven lymphoma, first disease back (FSGS, atypical HUS, oxalosis)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-akc-case",
+      "title": "The syrup",
+      "presentation": "A 4-year-old had a cold 6 days ago. His mother bought a loose cough syrup. He vomited for 2 days and has not passed urine since yesterday. He is sleepy and breathes deeply. BP 118/80.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What do you do in the first 10 minutes?",
+          "reveal": "Feel the bladder (empty), ECG, blood gas, potassium, glucose. Potassium is 6.8 with tall T waves; pH 7.08."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you give?",
+          "reveal": "Calcium gluconate 0.5 mL/kg, insulin with dextrose, salbutamol. No fluid bolus unless he is dry."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "Why the deep breathing?",
+          "reveal": "A high-gap acidosis: kidney failure plus a toxic glycol."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "What next?",
+          "reveal": "Haemodialysis today, which clears poison as well. Ask a poison centre about fomepizole. Keep the bottle and inform the district health officer and drug inspector. Ask about other children."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-akc-india",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "Pradhan Mantri National Dialysis Programme",
+          "bold": true
+        },
+        {
+          "text": " gives free dialysis to families below the poverty line at district hospitals; its guideline covers haemodialysis from "
+        },
+        {
+          "text": "5 years",
+          "bold": true
+        },
+        {
+          "text": ". A smaller child needs a centre that does peritoneal dialysis. ICMR asks you to complete the national vaccines and check hepatitis B protection as soon as chronic kidney disease is found."
+        }
+      ],
+      "sources": [
+        "MoHFW: Pradhan Mantri National Dialysis Programme operational guidelines",
+        "ICMR Standard Treatment Workflow: chronic kidney disease (2026)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-akc-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Judge creatinine against the child's age and past value. Three times is stage 3."
+        },
+        {
+          "id": "p-b",
+          "text": "Full bladder: drain. Dry: fill. Puffy: no bolus."
+        },
+        {
+          "id": "p-c",
+          "text": "Potassium 6.5 or ECG change: calcium 0.5 mL/kg, insulin with dextrose, remove it."
+        },
+        {
+          "id": "p-d",
+          "text": "HUS without dysentery at school age: anti-factor H antibody and plasma exchange. No platelets unless bleeding."
+        },
+        {
+          "id": "p-e",
+          "text": "Chronic disease: eGFR 0.413 x height / creatinine. BP at the 50th centile, full protein, iron first, early transplant."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-akc-stageq",
+      "stem": "A 2-year-old with severe diarrhoea has a creatinine of 0.9 mg/dL. The report says normal. It was 0.3 last month. Which statement is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No kidney injury, since 0.9 is in the printed range"
+        },
+        {
+          "key": "B",
+          "text": "Stage 3 kidney injury"
+        },
+        {
+          "key": "C",
+          "text": "Stage 1 kidney injury"
+        },
+        {
+          "key": "D",
+          "text": "It cannot be judged without a 24-hour urine"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Laboratories print adult ranges",
+          "C": "It has gone up by more than 0.3",
+          "D": "Old teaching used clearance"
+        },
+        "whyRight": "Compare with the child's own value, or a normal value for the age. Small children have little muscle and so little creatinine.",
+        "memoryCues": [
+          "Three times is three."
+        ],
+        "allOptions": {
+          "A": "A toddler's normal is 0.2 to 0.4",
+          "B": "Creatinine is 3 times the baseline",
+          "C": "The higher stage counts, and this is a threefold rise",
+          "D": "The rise in creatinine is enough"
+        },
+        "references": [
+          {
+            "source": "KDIGO: acute kidney injury (2012)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute kidney injury"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "AKI"
+      ],
+      "teaches": [
+        "b-akc-def",
+        "b-akc-stage"
+      ]
+    },
+    {
+      "id": "q-akc-hyperkq",
+      "stem": "A 20 kg girl with no urine for a day has potassium 7.4 mmol/L. The ECG shows tall T waves and a wide QRS. What do you give first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Salbutamol 2.5 mg by nebuliser"
+        },
+        {
+          "key": "B",
+          "text": "Insulin 2 units with 10% dextrose 100 mL"
+        },
+        {
+          "key": "C",
+          "text": "Sodium polystyrene 20 g"
+        },
+        {
+          "key": "D",
+          "text": "10% calcium gluconate 10 mL IV over 5 to 10 minutes"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is quick and needs no vein",
+          "B": "This is the right shift dose",
+          "C": "It removes potassium"
+        },
+        "whyRight": "Calcium does not lower potassium. It buys 30 to 60 minutes in which to give insulin, salbutamol and arrange dialysis.",
+        "memoryCues": [
+          "Calcium for the heart, insulin for the shift, dialysis for the exit."
+        ],
+        "allOptions": {
+          "A": "It shifts potassium in 20 to 30 minutes. A wide QRS cannot wait",
+          "B": "It comes second, after the heart is safe",
+          "C": "It takes hours",
+          "D": "0.5 mL/kg steadies the heart within minutes"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute kidney injury"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hyperkalaemia"
+      ],
+      "teaches": [
+        "b-akc-k"
+      ]
+    },
+    {
+      "id": "q-akc-fluidq",
+      "stem": "A 20 kg boy (0.8 m2) with kidney injury after a snake bite is puffy, BP 128/88. He passed 100 mL of urine in the last 24 hours. How much fluid in the next 24 hours?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 420 mL"
+        },
+        {
+          "key": "B",
+          "text": "About 1,500 mL"
+        },
+        {
+          "key": "C",
+          "text": "400 mL as a bolus, then 1,500 mL"
+        },
+        {
+          "key": "D",
+          "text": "Nothing until urine returns"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "That is normal maintenance for 20 kg",
+          "C": "A bolus may bring urine",
+          "D": "He is overloaded"
+        },
+        "whyRight": "Normal maintenance has two parts. The part meant for urine is paid out only as urine really passed.",
+        "memoryCues": [
+          "Skin and breath, plus yesterday's urine."
+        ],
+        "allOptions": {
+          "A": "400 mL/m2 is 320 mL, plus the 100 mL of urine",
+          "B": "Maintenance assumes that the kidney passes most of it",
+          "C": "He is puffy and hypertensive, so it will go to his lungs",
+          "D": "He still loses water through skin and breath, and needs sugar"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute kidney injury"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "AKI",
+        "fluid"
+      ],
+      "teaches": [
+        "b-akc-fluid",
+        "b-akc-first"
+      ]
+    },
+    {
+      "id": "q-akc-husq",
+      "stem": "An 8-year-old has 5 days of vomiting, no diarrhoea, and now pallor and little urine. Hb 6.2, platelets 38,000, broken red cells, LDH 2,900, creatinine 5.1, PT normal, C3 low. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Platelets, red cells and wait for recovery"
+        },
+        {
+          "key": "B",
+          "text": "Ceftriaxone and stool culture as the main treatment"
+        },
+        {
+          "key": "C",
+          "text": "Send anti-factor H antibody, dialyse, and start plasma exchange within a day"
+        },
+        {
+          "key": "D",
+          "text": "Kidney biopsy before any treatment"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "That is the care for the diarrhoeal type, and the platelets look dangerous",
+          "B": "Shigella causes HUS",
+          "D": "It would prove the vessel damage"
+        },
+        "whyRight": "The antibody report takes 1 to 2 weeks. ISPN advises exchange on suspicion, with steroids and cyclophosphamide only after the antibody is confirmed.",
+        "memoryCues": [
+          "School child, no dysentery: think antibody, think exchange."
+        ],
+        "allOptions": {
+          "A": "Platelets feed the clots, and waiting loses the kidney",
+          "B": "There is no dysentery, and age and C3 point elsewhere",
+          "C": "School age, no dysentery and low C3 suggest the antibody type",
+          "D": "It is seldom needed, and it bleeds at 38,000"
+        },
+        "references": [
+          {
+            "source": "ISPN: haemolytic uraemic syndrome, key messages (2020)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "HUS",
+        "atypical HUS"
+      ],
+      "teaches": [
+        "b-akc-hustype",
+        "b-akc-huscare"
+      ]
+    },
+    {
+      "id": "q-akc-stecq",
+      "stem": "A 3-year-old had bloody diarrhoea last week. Now Hb is 7.8, platelets 42,000 and creatinine 2.4. She has a few bruises but no bleeding. Stool grows E. coli O157. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Careful fluid, BP and potassium care, and dialysis if needed"
+        },
+        {
+          "key": "B",
+          "text": "Platelets to bring the count above 50,000"
+        },
+        {
+          "key": "C",
+          "text": "Ciprofloxacin for 5 days"
+        },
+        {
+          "key": "D",
+          "text": "Plasma exchange every day"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Bruises and 42,000 feel unsafe",
+          "C": "The stool grew a germ",
+          "D": "It saves children with atypical HUS"
+        },
+        "whyRight": "Most of these children recover kidney function with good support. Check BP and urine protein yearly afterwards.",
+        "memoryCues": [
+          "Dysentery type: support. Antibody type: exchange."
+        ],
+        "allOptions": {
+          "A": "This is Shiga toxin HUS. Support is the treatment",
+          "B": "Without real bleeding, platelets may add to the clots",
+          "C": "Antibiotics do not help this germ once HUS has begun, and may release toxin",
+          "D": "It has little benefit in proven Shiga toxin HUS without brain or heart disease"
+        },
+        "references": [
+          {
+            "source": "ISPN: haemolytic uraemic syndrome, key messages (2020)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "HUS",
+        "Shiga toxin"
+      ],
+      "teaches": [
+        "b-akc-huscare",
+        "b-akc-hustype"
+      ]
+    },
+    {
+      "id": "q-akc-ckdq",
+      "stem": "A boy of 7 is 104 cm tall, pale and has bowed legs. BP is 126/84. Creatinine is 2.1 mg/dL, bicarbonate 14, phosphate high. What are his eGFR and first steps?",
+      "options": [
+        {
+          "key": "A",
+          "text": "50: vitamin D 6 lakh units and review in 3 months"
+        },
+        {
+          "key": "B",
+          "text": "About 20: ultrasound, bicarbonate, BP drug, phosphate binder, iron studies, and transplant planning"
+        },
+        {
+          "key": "C",
+          "text": "About 20: strict low-protein diet"
+        },
+        {
+          "key": "D",
+          "text": "104: iron and a tonic"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Bowed legs suggest nutritional rickets",
+          "C": "Less protein means less urea",
+          "D": "Pallor is common"
+        },
+        "whyRight": "Height 104 cm at 7 years is short, and with pallor, acidosis and bone disease this is long-standing. A scan often shows small or blocked kidneys.",
+        "memoryCues": [
+          "0.413 times height over creatinine."
+        ],
+        "allOptions": {
+          "A": "Phosphate is high. The dose can poison him, and the sum is wrong",
+          "B": "0.413 x 104 / 2.1 is 20, stage G4",
+          "C": "It stunts growth. Children keep normal protein",
+          "D": "Height divided by creatinine is not the formula"
+        },
+        "references": [
+          {
+            "source": "KDIGO: chronic kidney disease (2024)"
+          },
+          {
+            "source": "KDIGO: anaemia in CKD (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "CKD",
+        "eGFR"
+      ],
+      "teaches": [
+        "b-akc-egfr",
+        "b-akc-ckdcare"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-akc-1",
+      "front": "Three ways to define acute kidney injury?",
+      "back": "Creatinine up 0.3 in 48 hours; 1.5 times in 7 days; urine below 0.5 mL/kg/hour for 6 hours.",
+      "sourceBlockId": "b-akc-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-akc-2",
+      "front": "Stage 3 by urine?",
+      "back": "Below 0.3 mL/kg/hour for 24 hours, or none for 12 hours.",
+      "sourceBlockId": "b-akc-stage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-akc-3",
+      "front": "No urine and a full bladder in a baby boy?",
+      "back": "Posterior urethral valves: drain now.",
+      "sourceBlockId": "b-akc-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-akc-4",
+      "front": "Daily fluid in anuric kidney injury?",
+      "back": "About 400 mL/m2 plus urine passed.",
+      "sourceBlockId": "b-akc-fluid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-akc-5",
+      "front": "First drug when a high potassium changes the ECG?",
+      "back": "10% calcium gluconate 0.5 mL/kg, at most 20 mL, over 5 to 10 minutes.",
+      "sourceBlockId": "b-akc-k",
+      "kind": "manual"
+    },
+    {
+      "id": "c-akc-6",
+      "front": "Insulin for high potassium?",
+      "back": "0.1 unit/kg, at most 10, with 10% dextrose 5 mL/kg.",
+      "sourceBlockId": "b-akc-k",
+      "kind": "manual"
+    },
+    {
+      "id": "c-akc-7",
+      "front": "How much fluid overload calls for dialysis?",
+      "back": "More than 15% and not answering furosemide.",
+      "sourceBlockId": "b-akc-dial",
+      "kind": "manual"
+    },
+    {
+      "id": "c-akc-8",
+      "front": "First cycle volume in acute peritoneal dialysis?",
+      "back": "10 mL/kg, rising to 20 mL/kg.",
+      "sourceBlockId": "b-akc-pd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-akc-9",
+      "front": "Triad of HUS?",
+      "back": "Broken-cell anaemia, low platelets, kidney injury.",
+      "sourceBlockId": "b-akc-husdef",
+      "kind": "manual"
+    },
+    {
+      "id": "c-akc-10",
+      "front": "Commonest cause of atypical HUS in Indian school children?",
+      "back": "Anti-factor H antibody.",
+      "sourceBlockId": "b-akc-hustype",
+      "kind": "manual"
+    },
+    {
+      "id": "c-akc-11",
+      "front": "Platelet transfusion in HUS?",
+      "back": "Only for real bleeding or an operation.",
+      "sourceBlockId": "b-akc-huscare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-akc-12",
+      "front": "Plasma exchange volume in anti-factor H disease?",
+      "back": "60 to 75 mL/kg a day.",
+      "sourceBlockId": "b-akc-fhtx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-akc-13",
+      "front": "eGFR in a child?",
+      "back": "0.413 x height in cm / creatinine in mg/dL.",
+      "sourceBlockId": "b-akc-egfr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-akc-14",
+      "front": "BP target in chronic kidney disease?",
+      "back": "24-hour mean at or below the 50th centile.",
+      "sourceBlockId": "b-akc-ckdcare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-akc-15",
+      "front": "Live vaccines and transplant?",
+      "back": "At least 4 weeks before. Not on immune suppression.",
+      "sourceBlockId": "b-akc-tx",
+      "kind": "manual"
+    }
+  ]
+}

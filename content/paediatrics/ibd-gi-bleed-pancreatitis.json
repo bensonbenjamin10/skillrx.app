@@ -1,0 +1,1579 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "ibd-gi-bleed-pancreatitis",
+    "title": "Blood, bowel inflammation and the pancreas: GI bleeding, IBD, pancreatitis and the gullet",
+    "chapter": 382,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 24
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "IBD in children",
+      "Crohn disease",
+      "Ulcerative colitis",
+      "Haematemesis",
+      "Melaena",
+      "Rectal bleeding",
+      "Juvenile polyp",
+      "Acute pancreatitis in children",
+      "Pseudocyst",
+      "Eosinophilic oesophagitis",
+      "EoE",
+      "PUCAI"
+    ],
+    "alsoCovers": [
+      399,
+      400,
+      401,
+      393,
+      370,
+      371,
+      372
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ECCO and ESPGHAN: paediatric ulcerative colitis, parts 1 and 2 (2025)",
+      "ECCO and ESPGHAN: medical management of paediatric Crohn's disease",
+      "IAP Standard Treatment Guidelines 2022: acute gastrointestinal bleed",
+      "APSPGHAN statement: endoscopic variceal bleeding haemostasis (2026)",
+      "NASPGHAN: nutrition in paediatric pancreatitis (2018)",
+      "BSPGHAN: swallowed topical steroids in eosinophilic oesophagitis (2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-igp-bleed",
+    "q-igp-panc"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-igp-bleed",
+      "level": 1,
+      "text": "The child who bleeds",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-igp-first",
+      "content": [
+        {
+          "text": "Two questions before the cause: "
+        },
+        {
+          "text": "is it blood, and is the child stable?",
+          "bold": true
+        },
+        {
+          "text": " Beetroot, red syrup and iron tablets mislead. In a newborn it may be the mother's blood. Then look at the pulse, hands and refill. A fast pulse comes early; a low blood pressure comes late. Haemoglobin is normal in the first hours."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-igp-causes",
+      "caption": "Think by age and by colour",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Vomited blood or black stool",
+        "Red blood from below"
+      ],
+      "rows": [
+        {
+          "id": "r-nb",
+          "cells": [
+            "Newborn",
+            "Swallowed maternal blood, vitamin K deficiency, stress ulcer",
+            "Necrotising enterocolitis, volvulus, fissure"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "Infant",
+            "Oesophagitis, gastritis, milk allergy",
+            "Fissure, cow's milk protein allergy, intussusception, infective colitis"
+          ]
+        },
+        {
+          "id": "r-tod",
+          "cells": [
+            "1 to 5 years",
+            [
+              {
+                "text": "Swallowed nosebleed, ulcer after ibuprofen, "
+              },
+              {
+                "text": "varices",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Fissure; "
+              },
+              {
+                "text": "juvenile polyp",
+                "bold": true
+              },
+              {
+                "text": " (painless, bright, on the stool); "
+              },
+              {
+                "text": "Meckel's diverticulum",
+                "bold": true
+              },
+              {
+                "text": " (painless, large)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-old",
+          "cells": [
+            "Over 5 years",
+            [
+              {
+                "text": "Mallory-Weiss tear, ulcer, "
+              },
+              {
+                "text": "varices",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Dysentery, polyp, "
+              },
+              {
+                "text": "inflammatory bowel disease",
+                "bold": true
+              },
+              {
+                "text": ", IgA vasculitis"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-igp-spleen",
+      "content": [
+        {
+          "text": "Feel for the spleen in every child who vomits blood.",
+          "bold": true
+        },
+        {
+          "text": " A big spleen in a well child with a normal liver points to a blocked portal vein with varices, a leading cause of large bleeds in Indian children. Platelets are low because the spleen holds them. No ibuprofen or aspirin for this child, ever."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-igp-algo",
+      "title": "Large bleed from the upper gut",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Airway, oxygen, two lines. Count, group and crossmatch, clotting, liver tests, glucose. Shock?",
+          "branches": [
+            {
+              "label": "Yes: bolus 10 to 20 mL/kg while blood comes; protect the airway if drowsy",
+              "to": "n-n2"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Transfuse if Hb is under 7 g/dL and aim for 7 to 9. Do not overfill. Big spleen, jaundice, ascites or known liver disease?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-n3"
+            },
+            {
+              "label": "No",
+              "outcome": "IV pantoprazole. Endoscopy within 24 hours once stable"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Octreotide and IV ceftriaxone now, vitamin K if the INR is long. Endoscopy within 24 hours. Did banding or glue stop it?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Octreotide for 2 to 5 days. Repeat banding until the veins are gone"
+            },
+            {
+              "label": "No",
+              "outcome": "Second endoscopy, balloon tube as a bridge under anaesthesia, then shunt surgery or TIPS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-igp-drugs",
+      "caption": "Doses for the bleeding child",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-oct",
+          "cells": [
+            [
+              {
+                "text": "Octreotide",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "1 to 2 micrograms/kg IV (at most 50 micrograms), then "
+              },
+              {
+                "text": "1 to 2 micrograms/kg an hour",
+                "bold": true
+              },
+              {
+                "text": ", at most 50 an hour"
+              }
+            ],
+            "IAP allows up to 4 micrograms/kg an hour. Watch glucose and pulse"
+          ]
+        },
+        {
+          "id": "r-pan",
+          "cells": [
+            [
+              {
+                "text": "Pantoprazole",
+                "bold": true
+              },
+              {
+                "text": ", 5 to 15 kg"
+              }
+            ],
+            "2 mg/kg IV, then 0.2 mg/kg an hour",
+            "IAP dose. At most 72 hours"
+          ]
+        },
+        {
+          "id": "r-pan2",
+          "cells": [
+            "Over 15 to 40 kg",
+            "1.8 mg/kg IV, then 0.18 mg/kg an hour",
+            "The same"
+          ]
+        },
+        {
+          "id": "r-pan3",
+          "cells": [
+            "Over 40 kg",
+            "80 mg IV, then 8 mg an hour",
+            "The same"
+          ]
+        },
+        {
+          "id": "r-cef",
+          "cells": [
+            "Ceftriaxone in variceal bleeding",
+            "50 mg/kg IV once a day, at most 1 g",
+            "For 5 to 7 days in cirrhosis, where infection brings rebleeding and death. With a healthy liver the gain is unproven: stop early if there is no infection"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-igp-varic",
+      "content": [
+        {
+          "text": "Oesophageal varices.",
+          "bold": true
+        },
+        {
+          "text": " Most bleeding stops with drugs and endoscopy. Banding is preferred once the instrument fits, from about 10 kg; below that, sclerotherapy. Glue is used for gastric veins. A child whose portal vein is blocked but whose liver is healthy may be cured by a "
+        },
+        {
+          "text": "meso-Rex bypass",
+          "bold": true
+        },
+        {
+          "text": ", so refer early. In children there is too little proof for a routine beta-blocker."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-igp-bleed",
+      "questionId": "q-igp-bleed"
+    },
+    {
+      "type": "text",
+      "id": "b-igp-polyp",
+      "content": [
+        {
+          "text": "Juvenile polyp",
+          "bold": true
+        },
+        {
+          "text": " is the usual cause of painless bright bleeding at 2 to 8 years. Most are single, benign, and low in the colon: a finger may feel it. Colonoscopy removes it. "
+        },
+        {
+          "text": "Five or more, or any with a family history",
+          "bold": true
+        },
+        {
+          "text": ", suggests juvenile polyposis, which carries cancer risk and needs gene tests. Dark spots on the lips with polyps mean Peutz-Jeghers syndrome."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-igp-tumour",
+      "content": [
+        {
+          "text": "Gut tumours are rare. "
+        },
+        {
+          "text": "Burkitt lymphoma",
+          "bold": true
+        },
+        {
+          "text": " leads: a fast-growing belly mass, or intussusception in a child over 5 years. Send a count, LDH, uric acid and potassium, start fluids, and call the cancer team the same day. Give no steroid before the biopsy."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-igp-polyp",
+      "questionId": "q-igp-polyp"
+    },
+    {
+      "type": "heading",
+      "id": "h-igp-ibd",
+      "level": 1,
+      "text": "Inflammatory bowel disease",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-igp-ibdwhen",
+      "content": [
+        {
+          "text": "Suspect it with bloody or night-time stools for "
+        },
+        {
+          "text": "more than 4 weeks",
+          "bold": true
+        },
+        {
+          "text": ", weight loss, anaemia, mouth ulcers, a sore anus or arthritis. In Crohn disease the first sign may be "
+        },
+        {
+          "text": "slow growth or late puberty",
+          "bold": true
+        },
+        {
+          "text": ", with little diarrhoea. Plot height in every child with long-standing belly pain."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-igp-ucd",
+      "caption": "Ulcerative colitis or Crohn disease?",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Ulcerative colitis",
+        "Crohn disease"
+      ],
+      "rows": [
+        {
+          "id": "r-site",
+          "cells": [
+            "Site",
+            "Colon only, from the rectum up. In children usually the whole colon",
+            "Mouth to anus, with gaps"
+          ]
+        },
+        {
+          "id": "r-deep",
+          "cells": [
+            "Depth",
+            "Lining",
+            "Whole wall: strictures, fistulas"
+          ]
+        },
+        {
+          "id": "r-sign",
+          "cells": [
+            "Main sign",
+            "Bloody diarrhoea",
+            "Pain, weight loss, poor growth, anal tags or fistula"
+          ]
+        },
+        {
+          "id": "r-bx",
+          "cells": [
+            "Biopsy",
+            "Crypt abscesses, no granuloma",
+            "Granuloma without caseation in some"
+          ]
+        },
+        {
+          "id": "r-ser",
+          "cells": [
+            "Outside the gut",
+            "Sclerosing cholangitis",
+            "Mouth ulcers, erythema nodosum"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-igp-ibdtests",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Count, CRP, albumin, liver tests with GGT. Stool culture, C. difficile, amoeba."
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Faecal calprotectin",
+              "bold": true
+            },
+            {
+              "text": " separates inflamed gut from functional pain. It cannot tell IBD from infection."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": "Endoscopy of both ends with biopsies from every segment, and MR enterography."
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Exclude tuberculosis",
+              "bold": true
+            },
+            {
+              "text": " before you say Crohn: chest film, biopsy for Xpert and culture, CT for necrotic nodes. Ring-shaped ulcers and a gaping ileocaecal valve favour TB."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": "Under 6 years: ask about cousin marriage and infections. Send immune tests and genes, since a single-gene immune defect may need a transplant."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-igp-rx",
+      "caption": "Treatment in outline",
+      "rowHeaders": true,
+      "columns": [
+        "Situation",
+        "First choice",
+        "Details"
+      ],
+      "rows": [
+        {
+          "id": "r-cd",
+          "cells": [
+            [
+              {
+                "text": "Crohn, mild to moderate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Only liquid formula by mouth for 6 to 8 weeks",
+                "bold": true
+              }
+            ],
+            "Works as well as steroid and helps growth. Then food slowly"
+          ]
+        },
+        {
+          "id": "r-cdhi",
+          "cells": [
+            "Crohn with fistula, deep ulcers or severe growth failure",
+            "Anti-TNF early",
+            "Screen for TB and hepatitis B first"
+          ]
+        },
+        {
+          "id": "r-uc",
+          "cells": [
+            [
+              {
+                "text": "UC, mild to moderate",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Mesalazine 50 to 70 mg/kg/day, at most 4.8 g",
+                "bold": true
+              },
+              {
+                "text": ", with an enema 25 mg/kg, at most 1 g"
+              }
+            ],
+            "No gain in 7 to 14 days: step up"
+          ]
+        },
+        {
+          "id": "r-st",
+          "cells": [
+            "UC, not settling",
+            [
+              {
+                "text": "Prednisolone "
+              },
+              {
+                "text": "1 mg/kg/day, at most 40 mg",
+                "bold": true
+              },
+              {
+                "text": ", 1 to 2 weeks, then taper over up to 7 weeks"
+              }
+            ],
+            "Steroids start remission. They never maintain it"
+          ]
+        },
+        {
+          "id": "r-main",
+          "cells": [
+            "Keep well",
+            "Mesalazine in UC. Azathioprine 2 to 3 mg/kg/day, or a biologic",
+            "Check TPMT and NUDT15 where possible: NUDT15 variants are common in Asians"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-igp-asc",
+      "caption": "Severe attack of colitis: PUCAI (symptom score, 0 to 85) of 65 or more",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-d0",
+          "cells": [
+            [
+              {
+                "text": "Day 0",
+                "bold": true
+              }
+            ],
+            "Admit. Stool culture and C. difficile. Plain film: a dilated colon or free air needs antibiotics, no feeds and the surgeon now"
+          ]
+        },
+        {
+          "id": "r-iv",
+          "cells": [
+            [
+              {
+                "text": "Start",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "IV methylprednisolone "
+              },
+              {
+                "text": "1 mg/kg once a day, at most 40 mg",
+                "bold": true
+              },
+              {
+                "text": " (1.5 mg/kg, at most 60 mg, if very severe). Food as tolerated. Enoxaparin 1 mg/kg once a day, at most 40 mg, to prevent clots"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            [
+              {
+                "text": "Avoid",
+                "bold": true
+              }
+            ],
+            "Opioids, loperamide, ibuprofen"
+          ]
+        },
+        {
+          "id": "r-d3",
+          "cells": [
+            [
+              {
+                "text": "Day 3",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "PUCAI "
+              },
+              {
+                "text": "above 45",
+                "bold": true
+              },
+              {
+                "text": ": plan the next step. Sigmoidoscopy for CMV, TB and hepatitis B screen, surgeon"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d5",
+          "cells": [
+            [
+              {
+                "text": "Day 5",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "PUCAI "
+              },
+              {
+                "text": "65 or more",
+                "bold": true
+              },
+              {
+                "text": ": infliximab 10 mg/kg, or colectomy. Below that, go on and review daily. Home once below 35"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-igp-clots",
+      "content": [
+        {
+          "text": "A severe attack thickens the blood. New headache, a fit or a swollen leg in a child with colitis is a "
+        },
+        {
+          "text": "clot",
+          "bold": true
+        },
+        {
+          "text": " until imaging says otherwise. Rectal bleeding is no reason to withhold enoxaparin."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-igp-asc",
+      "questionId": "q-igp-asc"
+    },
+    {
+      "type": "question",
+      "id": "b-q-igp-cd",
+      "questionId": "q-igp-cd"
+    },
+    {
+      "type": "heading",
+      "id": "h-igp-panc",
+      "level": 1,
+      "text": "The pancreas",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-igp-pdx",
+      "content": [
+        {
+          "text": "Acute pancreatitis",
+          "bold": true
+        },
+        {
+          "text": " needs two of three: typical pain, "
+        },
+        {
+          "text": "amylase or lipase at least 3 times the upper limit",
+          "bold": true
+        },
+        {
+          "text": ", or a scan that shows it. Toddlers may only vomit and refuse food. So send a lipase in a vomiting child with a tender upper belly and no diarrhoea."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-igp-pcause",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Injury: a bicycle handlebar. If the story does not fit, think of abuse."
+        },
+        {
+          "id": "i-b",
+          "text": "Gallstones or sludge, choledochal cyst, pancreas divisum."
+        },
+        {
+          "id": "i-c",
+          "text": "Drugs: valproate, asparaginase, azathioprine, steroids."
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Mumps and other viruses, dengue, hepatitis A, scrub typhus. "
+            },
+            {
+              "text": "Roundworm in the duct.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": "High triglycerides, high calcium, ketoacidosis."
+        },
+        {
+          "id": "i-f",
+          "text": "A second attack: genes (PRSS1, SPINK1, CFTR), sweat test, MRCP."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-igp-prx",
+      "caption": "The first 48 hours",
+      "rowHeaders": true,
+      "columns": [
+        "Do",
+        "Detail"
+      ],
+      "rows": [
+        {
+          "id": "r-fl",
+          "cells": [
+            [
+              {
+                "text": "Fluid",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Ringer lactate or normal saline 10 to 20 mL/kg if dry, then about "
+              },
+              {
+                "text": "1.5 times maintenance",
+                "bold": true
+              },
+              {
+                "text": ", checked against urine and breathing"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pain",
+          "cells": [
+            [
+              {
+                "text": "Pain",
+                "bold": true
+              }
+            ],
+            "Paracetamol 15 mg/kg (at most 1 g); if not enough, morphine 0.05 to 0.1 mg/kg IV (at most 5 mg)"
+          ]
+        },
+        {
+          "id": "r-feed",
+          "cells": [
+            [
+              {
+                "text": "Feed early",
+                "bold": true
+              }
+            ],
+            "Mild: normal diet within 48 hours. Severe: mouth or tube within 72 hours once the pulse and pressure are stable"
+          ]
+        },
+        {
+          "id": "r-abx",
+          "cells": [
+            [
+              {
+                "text": "No antibiotic",
+                "bold": true
+              },
+              {
+                "text": " as prevention"
+              }
+            ],
+            "Only for proven or strongly suspected infection"
+          ]
+        },
+        {
+          "id": "r-scan",
+          "cells": [
+            "Ultrasound first",
+            "CT with contrast after 72 to 96 hours, if the child is not improving"
+          ]
+        },
+        {
+          "id": "r-watch",
+          "cells": [
+            "Watch",
+            "Breathing, urine, calcium, glucose and urea. Organ failure in the first 2 days marks a severe attack: intensive care"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-igp-npo",
+      "title": "Where people go wrong: nil by mouth until the amylase is normal",
+      "content": "Amylase and lipase do not track recovery, and starving the child does not rest the gland. It thins the gut wall and lengthens the stay. Feed by hunger, not by the enzyme. A normal diet is safe in mild disease."
+    },
+    {
+      "type": "question",
+      "id": "b-q-igp-panc",
+      "questionId": "q-igp-panc"
+    },
+    {
+      "type": "text",
+      "id": "b-igp-fluid",
+      "content": [
+        {
+          "text": "Collections.",
+          "bold": true
+        },
+        {
+          "text": " In the first 4 weeks fluid round a swollen pancreas usually goes by itself. After 4 weeks it may form a wall: a "
+        },
+        {
+          "text": "pseudocyst",
+          "bold": true
+        },
+        {
+          "text": ", or walled-off necrosis if there is dead tissue. Size alone is no reason to drain. Pain, vomiting, jaundice, infection or bleeding are, by an endoscope through the stomach wall in most centres."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-igp-pchron",
+      "content": [
+        {
+          "text": "Chronic pancreatitis",
+          "bold": true
+        },
+        {
+          "text": " gives repeated pain, then greasy stools and diabetes. In South India look for stones in the duct in thin young patients (tropical pancreatitis). Treat with enzymes, fat-soluble vitamins, pain care and duct drainage. "
+        },
+        {
+          "text": "Tumours are rare",
+          "bold": true
+        },
+        {
+          "text": ": a teenage girl with a well-edged mass has a solid pseudopapillary tumour, cured by surgery in most. A baby with severe low glucose may have insulin excess, not a tumour."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-igp-oesoph",
+      "level": 1,
+      "text": "The gullet",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-igp-eoe",
+      "content": [
+        {
+          "text": "Eosinophilic oesophagitis",
+          "bold": true
+        },
+        {
+          "text": ": food refusal and vomiting in a toddler, pain at school age, "
+        },
+        {
+          "text": "food sticking",
+          "bold": true
+        },
+        {
+          "text": " in a teenager. He chews long, drinks with every bite and has asthma or eczema. Biopsy shows "
+        },
+        {
+          "text": "15 or more eosinophils per high-power field",
+          "bold": true
+        },
+        {
+          "text": ", after other causes are excluded. Take several samples, even from a normal-looking lining."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-igp-eoerx",
+      "caption": "Three first choices, one at a time",
+      "rowHeaders": true,
+      "columns": [
+        "Choice",
+        "Dose",
+        "Check"
+      ],
+      "rows": [
+        {
+          "id": "r-ppi",
+          "cells": [
+            "Proton pump inhibitor",
+            "Omeprazole 1 to 2 mg/kg/day in 2 doses, at most 40 mg a day",
+            "Works in about 4 in 10"
+          ]
+        },
+        {
+          "id": "r-ste",
+          "cells": [
+            "Swallowed budesonide",
+            [
+              {
+                "text": "0.5 mg twice a day under 10 years, 1 mg twice a day from 10 years",
+                "bold": true
+              },
+              {
+                "text": ", for 3 months. Nothing by mouth for 30 minutes after"
+              }
+            ],
+            "Oral thrush"
+          ]
+        },
+        {
+          "id": "r-diet",
+          "cells": [
+            "Food removal",
+            "Milk first, then wheat, egg and soya if needed",
+            "Dietitian, growth"
+          ]
+        },
+        {
+          "id": "r-all",
+          "cells": [
+            "After any of them",
+            "Repeat endoscopy at about 3 months",
+            "Feeling better does not prove healing"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-igp-other",
+      "content": [
+        {
+          "text": "Pill oesophagitis",
+          "bold": true
+        },
+        {
+          "text": ": sudden pain on swallowing after doxycycline taken dry at bedtime. Take pills upright with a full glass of water. "
+        },
+        {
+          "text": "Infective",
+          "bold": true
+        },
+        {
+          "text": ": white plaques mean Candida, so test for HIV; small punched ulcers mean herpes. "
+        },
+        {
+          "text": "Perforation",
+          "bold": true
+        },
+        {
+          "text": ": pain, fever and crackling under the neck skin after a scope, a battery or violent vomiting. Nil by mouth, antibiotics, contrast study, surgeon."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-igp-case",
+      "title": "A bicycle fall, three days late",
+      "presentation": "An 8-year-old fell on a handlebar three days ago. He now vomits and lies curled up. Lipase is 6 times normal.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What has happened?",
+          "reveal": "The pancreas was crushed against the spine. The duct may be torn."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "Which scan?",
+          "reveal": "CT with contrast. MRCP or ERCP if the duct looks broken."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "First orders?",
+          "reveal": "Fluid by hourly review, morphine, a surgeon's opinion, early tube feeding once stable."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "At 6 weeks he has fullness and a 7 cm cyst. Now?",
+          "reveal": "A pseudocyst with symptoms: drain by endoscope. Without symptoms it could wait."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-igp-india",
+      "content": [
+        {
+          "text": "In India a bloody stool is first "
+        },
+        {
+          "text": "dysentery",
+          "bold": true
+        },
+        {
+          "text": ", long-standing bloody diarrhoea may be "
+        },
+        {
+          "text": "amoebic",
+          "bold": true
+        },
+        {
+          "text": ", and ileal ulcers may be "
+        },
+        {
+          "text": "tuberculosis",
+          "bold": true
+        },
+        {
+          "text": ": steroids given for \"IBD\" can spread both. Portal vein block is a leading cause of large variceal bleeds in children here. IAP gives octreotide and pantoprazole doses for a district hospital to start before transfer. Tuberculosis is notifiable to NTEP."
+        }
+      ],
+      "sources": [
+        "IAP Standard Treatment Guidelines 2022: acute gastrointestinal bleed",
+        "National TB Elimination Programme, MoHFW"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-igp-eoe",
+      "questionId": "q-igp-eoe"
+    },
+    {
+      "type": "summary",
+      "id": "b-igp-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Bleeding: pulse first, then the spleen. Big spleen: octreotide, ceftriaxone, endoscopy within 24 hours."
+        },
+        {
+          "id": "p-b",
+          "text": "Painless bright blood on the stool: polyp. Painless large bleed: Meckel's diverticulum."
+        },
+        {
+          "id": "p-c",
+          "text": "Falling height with belly pain: Crohn disease. Exclude TB, then liquid formula for 6 to 8 weeks."
+        },
+        {
+          "id": "p-d",
+          "text": "Severe colitis: PUCAI over 45 on day 3, plan. 65 or more on day 5, infliximab or surgery."
+        },
+        {
+          "id": "p-e",
+          "text": "Pancreatitis: fluids, pain relief, early food, no routine antibiotic."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-igp-bleed",
+      "stem": "A 6-year-old boy vomits a cup of fresh blood. He is not jaundiced. The spleen is 6 cm below the ribs. After one bolus his pulse is 110 and Hb 8.2 g/dL. What comes next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral omeprazole and discharge if he stops"
+        },
+        {
+          "key": "B",
+          "text": "Transfuse to Hb 12 g/dL"
+        },
+        {
+          "key": "C",
+          "text": "CT angiogram before any drug"
+        },
+        {
+          "key": "D",
+          "text": "Octreotide infusion, IV ceftriaxone, and endoscopy within 24 hours"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Ulcers are common in adults",
+          "B": "He has lost blood",
+          "C": "Imaging will be needed"
+        },
+        "whyRight": "Portal vein block with a healthy liver gives big bleeds and a big spleen without jaundice.",
+        "memoryCues": [
+          "Blood plus spleen equals varices."
+        ],
+        "allOptions": {
+          "A": "A big spleen with a big bleed means varices. They bleed again",
+          "B": "Overfilling raises portal pressure and restarts the bleed",
+          "C": "It comes after control. Drug and endoscopy save the first day",
+          "D": "This is the variceal plan, and blocked portal vein is the likely cause"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute gastrointestinal bleed"
+          },
+          {
+            "source": "APSPGHAN statement: endoscopic variceal bleeding haemostasis (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "variceal bleeding",
+        "octreotide"
+      ],
+      "teaches": [
+        "b-igp-spleen",
+        "b-igp-algo",
+        "b-igp-drugs"
+      ]
+    },
+    {
+      "id": "q-igp-polyp",
+      "stem": "A well 4-year-old has passed bright blood on the surface of soft stools for a month, with no pain. Growth, blood count and the anus are normal. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Laxatives for a fissure"
+        },
+        {
+          "key": "B",
+          "text": "Metronidazole for amoebic dysentery"
+        },
+        {
+          "key": "C",
+          "text": "Rectal examination, then colonoscopy with removal of the polyp"
+        },
+        {
+          "key": "D",
+          "text": "Technetium scan for a Meckel's diverticulum"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Fissure is the usual cause at this age",
+          "B": "Blood in stool is often called amoebic",
+          "D": "It also bleeds without pain"
+        },
+        "whyRight": "One low polyp explains it, and the scope both proves and cures. Count the polyps and ask about the family.",
+        "memoryCues": [
+          "Painless streak, seek a polyp."
+        ],
+        "allOptions": {
+          "A": "A fissure hurts, and the stools are hard",
+          "B": "He has no diarrhoea, mucus or cramps",
+          "C": "Painless bright blood on a soft stool fits a juvenile polyp",
+          "D": "That bleed is large, dark or brick-red, and the child is pale"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: acute gastrointestinal bleed"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "rectal bleeding",
+        "polyp"
+      ],
+      "teaches": [
+        "b-igp-polyp",
+        "b-igp-causes"
+      ]
+    },
+    {
+      "id": "q-igp-asc",
+      "stem": "An 11-year-old with a severe attack of ulcerative colitis has had IV methylprednisolone for 5 days. Stools are still bloody, 9 a day. PUCAI is 70. Stool tests are negative and the belly film is normal. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Five more days of the same steroid"
+        },
+        {
+          "key": "B",
+          "text": "Infliximab 10 mg/kg, with the surgeon involved"
+        },
+        {
+          "key": "C",
+          "text": "Mesalazine 100 mg/kg/day"
+        },
+        {
+          "key": "D",
+          "text": "Loperamide to cut the stools"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He may be a slow responder",
+          "C": "It is a drug for colitis",
+          "D": "Nine stools a day exhaust him"
+        },
+        "whyRight": "Day 3 is for planning and day 5 is for acting. Colectomy is a good treatment too, not a failure.",
+        "memoryCues": [
+          "Over 45 on day 3, plan. 65 on day 5, act."
+        ],
+        "allOptions": {
+          "A": "At PUCAI 65 or more on day 5, waiting only raises the surgical risk",
+          "B": "It is the preferred second-line drug in a child who has not had it",
+          "C": "It is too weak for a severe attack",
+          "D": "It can bring on toxic megacolon"
+        },
+        "references": [
+          {
+            "source": "ECCO and ESPGHAN: paediatric ulcerative colitis, parts 1 and 2 (2025)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "ulcerative colitis",
+        "rescue therapy"
+      ],
+      "teaches": [
+        "b-igp-asc",
+        "b-igp-rx"
+      ]
+    },
+    {
+      "id": "q-igp-cd",
+      "stem": "A 12-year-old has pain, weight loss and height that has fallen from the 50th to the 10th centile. Biopsies show granulomas without caseation, and TB tests are negative. Disease is in the ileum only, with no fistula. Which first treatment serves him best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only liquid formula by mouth for 6 to 8 weeks"
+        },
+        {
+          "key": "B",
+          "text": "Prednisolone for a year"
+        },
+        {
+          "key": "C",
+          "text": "Six months of TB drugs as a trial"
+        },
+        {
+          "key": "D",
+          "text": "Removal of the ileum"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Steroids do bring remission",
+          "C": "TB is the great mimic in India",
+          "D": "It removes the disease"
+        },
+        "whyRight": "Growth is the aim that sets children apart. Food-based treatment gives remission without steroid.",
+        "memoryCues": [
+          "Crohn child: feed first."
+        ],
+        "allOptions": {
+          "A": "It brings remission, heals the gut and lets him grow",
+          "B": "A long course stops growth and does not keep him well",
+          "C": "The tests are negative and the picture is Crohn disease. An untargeted trial delays care and growth",
+          "D": "It comes back at the join. Keep surgery for a stricture or a complication"
+        },
+        "references": [
+          {
+            "source": "ECCO and ESPGHAN: medical management of paediatric Crohn's disease"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Crohn disease",
+        "growth"
+      ],
+      "teaches": [
+        "b-igp-rx",
+        "b-igp-ibdtests"
+      ]
+    },
+    {
+      "id": "q-igp-panc",
+      "stem": "A 10-year-old with mild acute pancreatitis is comfortable on day 2 and asks for food. Lipase is still 900 U/L. What do you order?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing by mouth until lipase is normal"
+        },
+        {
+          "key": "B",
+          "text": "Feeding into a vein"
+        },
+        {
+          "key": "C",
+          "text": "A normal diet, with fluids tapered as he eats"
+        },
+        {
+          "key": "D",
+          "text": "Meropenem for 7 days"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Resting the gland was old teaching",
+          "B": "It avoids the pancreas",
+          "D": "It reaches the pancreas"
+        },
+        "whyRight": "Pain and hunger decide. Go on with feeds if he tolerates them.",
+        "memoryCues": [
+          "Treat the child, not the lipase."
+        ],
+        "allOptions": {
+          "A": "The level can stay high for days with no harm",
+          "B": "It brings infection and has no benefit when the gut works",
+          "C": "Early food is safe and shortens the stay",
+          "D": "Mild disease is not an infection. It breeds resistance"
+        },
+        "references": [
+          {
+            "source": "NASPGHAN: nutrition in paediatric pancreatitis (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "pancreatitis",
+        "feeding"
+      ],
+      "teaches": [
+        "b-igp-prx",
+        "b-igp-pdx"
+      ]
+    },
+    {
+      "id": "q-igp-eoe",
+      "stem": "A 14-year-old with asthma has had food stuck three times. Biopsies show 40 eosinophils per high-power field in the upper and lower oesophagus. Which plan is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inhaled budesonide, breathed in as for asthma"
+        },
+        {
+          "key": "B",
+          "text": "Prednisolone for a year"
+        },
+        {
+          "key": "C",
+          "text": "Dilate at once and stop there"
+        },
+        {
+          "key": "D",
+          "text": "A PPI, swallowed budesonide 1 mg twice a day, or milk removal, then biopsies at about 3 months"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The same drug is used",
+          "B": "It clears eosinophils fast",
+          "C": "It opens the pipe"
+        },
+        "whyRight": "It is a chronic allergic disease, so it comes back when treatment stops. Left alone it scars.",
+        "memoryCues": [
+          "Swallow it, then scope again."
+        ],
+        "allOptions": {
+          "A": "It must be swallowed to coat the oesophagus",
+          "B": "Side effects are too great. Keep a short course for severe narrowing",
+          "C": "It leaves the inflammation. Treat first, dilate if a stricture stays",
+          "D": "Any of the three can be first, and only a biopsy shows healing"
+        },
+        "references": [
+          {
+            "source": "BSPGHAN: swallowed topical steroids in eosinophilic oesophagitis (2024)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "eosinophilic oesophagitis"
+      ],
+      "teaches": [
+        "b-igp-eoe",
+        "b-igp-eoerx"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-igp-1",
+      "front": "Large haematemesis, big spleen, no jaundice?",
+      "back": "Varices from portal vein block.",
+      "sourceBlockId": "b-igp-spleen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-igp-2",
+      "front": "Octreotide dose in a child?",
+      "back": "1 to 2 micrograms/kg IV (at most 50), then 1 to 2 micrograms/kg an hour (at most 50 an hour).",
+      "sourceBlockId": "b-igp-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-igp-3",
+      "front": "Hb target in a variceal bleed?",
+      "back": "Transfuse under 7 g/dL, aim for 7 to 9. More raises portal pressure.",
+      "sourceBlockId": "b-igp-algo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-igp-4",
+      "front": "When does a juvenile polyp suggest polyposis?",
+      "back": "Five or more, or any with a family history.",
+      "sourceBlockId": "b-igp-polyp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-igp-5",
+      "front": "Crohn disease with little diarrhoea: what gives it away?",
+      "back": "Slow growth or late puberty.",
+      "sourceBlockId": "b-igp-ibdwhen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-igp-6",
+      "front": "First treatment for mild to moderate Crohn disease in a child?",
+      "back": "Only liquid formula by mouth for 6 to 8 weeks.",
+      "sourceBlockId": "b-igp-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-igp-7",
+      "front": "Mesalazine dose in UC?",
+      "back": "50 to 70 mg/kg/day, at most 4.8 g.",
+      "sourceBlockId": "b-igp-rx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-igp-8",
+      "front": "Steroid in severe colitis?",
+      "back": "IV methylprednisolone 1 mg/kg once a day, at most 40 mg (1.5, at most 60, if very severe).",
+      "sourceBlockId": "b-igp-asc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-igp-9",
+      "front": "PUCAI cut-offs on day 3 and day 5?",
+      "back": "Above 45: plan the next drug. 65 or more: give it.",
+      "sourceBlockId": "b-igp-asc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-igp-10",
+      "front": "Enzyme level that supports pancreatitis?",
+      "back": "Amylase or lipase at least 3 times the upper limit.",
+      "sourceBlockId": "b-igp-pdx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-igp-11",
+      "front": "When to feed in severe pancreatitis?",
+      "back": "By mouth or tube within 72 hours, once stable.",
+      "sourceBlockId": "b-igp-prx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-igp-12",
+      "front": "When does a pseudocyst need draining?",
+      "back": "Pain, vomiting, jaundice, infection or bleeding. Not size alone.",
+      "sourceBlockId": "b-igp-fluid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-igp-13",
+      "front": "Biopsy limit for eosinophilic oesophagitis?",
+      "back": "15 or more eosinophils per high-power field.",
+      "sourceBlockId": "b-igp-eoe",
+      "kind": "manual"
+    },
+    {
+      "id": "c-igp-14",
+      "front": "Swallowed budesonide dose?",
+      "back": "0.5 mg twice a day under 10 years, 1 mg twice a day from 10.",
+      "sourceBlockId": "b-igp-eoerx",
+      "kind": "manual"
+    }
+  ]
+}
