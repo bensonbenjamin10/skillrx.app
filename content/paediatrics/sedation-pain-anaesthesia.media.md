@@ -36,4 +36,4 @@ Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 
 Morphine dose lowered, 26 Dec 2026, on Benson's yes (same as the Anaesthesiology note):
 - IV morphine over 1 year of age. Old: 0.05 to 0.1 mg/kg, at most 5 mg. New: 25 to 50 microgram/kg, at most 2 mg a dose, every 15 minutes if needed. Perth Children's Hospital monograph: 25 to 50 microgram/kg, 1 to 2 mg above 40 kg, at most 5 doses in 60 minutes. Royal Children's Hospital Melbourne: 2 mg at most, as recorded in the Anaesthesiology note. This replaces any older morphine line above.
-- Not changed, for Benson to decide: 0.05 mg/kg IV at 1 to 12 months. Perth gives 25 microgram/kg at 6 to 12 months; Melbourne 10 to 20 under 12 months.
+- Dose not changed, only written in micrograms like its neighbour, for Benson to decide: 50 microgram/kg (0.05 mg/kg) IV at 1 to 12 months. Perth gives 25 microgram/kg at 6 to 12 months; Melbourne 10 to 20 under 12 months.
