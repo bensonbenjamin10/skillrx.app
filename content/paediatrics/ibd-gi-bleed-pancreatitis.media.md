@@ -33,3 +33,6 @@ Reviewer (26 Dec 2026):
 
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Ceftriaxone 50 mg/kg once a day is the usual child dose (Perth Children's Hospital monograph, at most 2 g); 1 g is the adult dose for variceal bleeding. Enoxaparin for prevention: Perth Children's Hospital monograph gives 0.5 mg/kg twice a day, at most 20 mg a dose, the same 40 mg a day. Morphine 0.05 to 0.1 mg/kg IV, at most 5 mg: the IV loading dose in the Perth Children's Hospital monograph.
+
+Morphine dose lowered, 26 Dec 2026, on Benson's yes (same as the Anaesthesiology note):
+- IV morphine over 1 year of age. Old: 0.05 to 0.1 mg/kg, at most 5 mg. New: 25 to 50 microgram/kg, at most 2 mg a dose, every 15 minutes if needed. Perth Children's Hospital monograph: 25 to 50 microgram/kg, 1 to 2 mg above 40 kg, at most 5 doses in 60 minutes. Royal Children's Hospital Melbourne: 2 mg at most, as recorded in the Anaesthesiology note. This replaces any older morphine line above.

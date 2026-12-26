@@ -29,6 +29,10 @@
   12 years; amikacin gaps in preterm babies to day 14; aciclovir 20 mg/kg named first in the febrile status question. Differences left as they are, with both figures in the
   media file: griseofulvin 20 to 25 mg/kg (Perth and Dutch 10 to 20), newborn glucagon 300 microgram/kg (Sydney 200), enalapril to 0.5 mg/kg (Dutch 0.3 in heart failure).
 
+- **Children's IV morphine lowered on Benson's yes (26 Dec):** over 1 year, 25 to 50 microgram/kg, at most 2 mg a dose, in sedation, GI bleed and pancreatitis, fractures,
+  surgical abdomen, and trauma and burns. **For Benson to check:** sickle pain and tet spells stay at 0.1 mg/kg; babies of 1 to 12 months stay at 0.05 mg/kg in the sedation note,
+  although Perth gives 25 microgram/kg at 6 to 12 months and Melbourne 10 to 20 under 12 months.
+
 ## Still not confirmed after the dose check
 
 - **Our own cautious ceilings; no source prints a child limit:** prednisolone 60 mg in immune haemolysis and anti-factor H disease, and 40 mg in urticaria and serum sickness;
