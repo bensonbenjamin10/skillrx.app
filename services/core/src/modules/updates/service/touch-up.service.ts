@@ -3,6 +3,7 @@ import { type ClaimCheck, rewordUpdate, type UpdateDocument } from '@skillrx/con
 import { z } from 'zod';
 import { log } from '../../../platform/log';
 import { AiService } from '../../ai';
+import { addsNumber } from '../domain/claims';
 import { placesOf } from '../domain/places';
 import { ARTICLES, type Articles } from '../repository/articles';
 import { FINDS, type Finds } from '../repository/finds';
@@ -12,8 +13,12 @@ import { hashUpdate } from './hash';
 /** A label on a picture has the room it was drawn with, and little more. */
 const LABEL_GROWS = 2;
 const TIMEOUT_MS = 290_000;
-/** The model could not be asked: the draft may be tried again later. */
-const SILENT: ReadonlySet<string> = new Set(['AI_UNAVAILABLE', 'AI_RATE_LIMITED', 'AI_NOT_CONFIGURED', 'AI_REJECTED']);
+/** A draft the model could not be asked about, or that could not be saved, is tried again: so often, for one server. */
+const TRIES = 3;
+/** So many in a row that got no answer: the model is down, and the rest wait for the next tick. */
+const MISSES = 2;
+/** Not to be reworded: a bar and a great number are drawn from their figure, and a wrong answer is meant to be wrong. */
+const fixed = (p: { at: string; where: string }): boolean => /\.(shown|value)$/.test(p.at) || (/^Quick check, answer/.test(p.where) && !p.where.endsWith('(right)'));
 
 const SYSTEM = [
   'You correct single lines of a medical update for doctors in India. A second reader compared the update with its original document and would not sign',
@@ -39,6 +44,8 @@ const doubted = (claims: readonly ClaimCheck[]): ClaimCheck[] => claims.filter((
  */
 @Injectable()
 export class UpdatesTouchUpService {
+  private readonly tries = new Map<string, number>();
+
   constructor(
     @Inject(AiService) private readonly ai: AiService,
     @Inject(UpdatesCheckingService) private readonly checking: UpdatesCheckingService,
@@ -46,10 +53,13 @@ export class UpdatesTouchUpService {
     @Inject(FINDS) private readonly finds: Finds,
   ) {}
 
-  /** The draft with fewer doubts, or as it was. `tried` false: the model could not be asked. */
+  /** The draft with fewer doubts, or as it was. `tried` false: the model gave no answer, or no second reading. */
   async touchUp(was: Read, originals: ReadonlyMap<string, string>): Promise<Read & { tried: boolean }> {
     const places = placesOf(was.document, was.claims);
-    const lines = was.claims.flatMap((c) => (places[c.id] ? [{ line: c.text, why: c.why, places: places[c.id]!.map((p) => ({ at: p.at, where: p.where, words: p.words, most: roomAt(p) })) }] : []));
+    const lines = was.claims.flatMap((c) => {
+      const open = (places[c.id] ?? []).filter((p) => !fixed(p));
+      return open.length ? [{ line: c.text, why: c.why, places: open.map((p) => ({ at: p.at, where: p.where, words: p.words, most: roomAt(p) })) }] : [];
+    });
     if (!lines.length) return { ...was, tried: true };
     const reply = await this.ai.structured({
       purpose: 'updates.touch',
@@ -60,30 +70,50 @@ export class UpdatesTouchUpService {
       careful: true,
       timeoutMs: TIMEOUT_MS,
     });
-    if (!reply.ok) return { ...was, tried: !SILENT.has(reply.code) };
-    const room = new Map(lines.flatMap((l) => l.places.map((p) => [p.at, p.most])));
+    if (!reply.ok) return { ...was, tried: false };
+    const open = new Map(lines.flatMap((l) => l.places.map((p) => [p.at, p])));
     let document = was.document;
     for (const c of reply.value.changes) {
-      if (c.words.trim().length > (room.get(c.at) ?? 0)) continue;
-      const next = rewordUpdate(document, [c]);
+      const place = open.get(c.at);
+      const words = c.words.replace(/\p{Cc}+/gu, ' ').trim();
+      // A number is never the model's to bring in; a quote's are looked for in the original, letter for letter.
+      if (!place || words.length > place.most || (!c.at.endsWith('.quote') && addsNumber(words, place.words))) continue;
+      const next = rewordUpdate(document, [{ at: c.at, words }]);
       if (next.ok) document = next.document;
     }
-    const claims = hashUpdate(document) === hashUpdate(was.document) ? null : await this.checking.second(document, originals);
-    const better = !!claims && doubted(claims).length < doubted(was.claims).length;
-    log.info('UPDATE_TOUCHED_UP', better ? 'the new words are kept' : 'the old words are kept', { before: doubted(was.claims).length, after: claims && doubted(claims).length, kept: better });
+    if (hashUpdate(document) === hashUpdate(was.document)) return { ...was, tried: true };
+    const claims = await this.checking.second(document, originals, was.claims);
+    if (!claims) return { ...was, tried: false };
+    const better = doubted(claims).length < doubted(was.claims).length;
+    log.info('UPDATE_TOUCHED_UP', better ? 'the new words are kept' : 'the old words are kept', { before: doubted(was.claims).length, after: doubted(claims).length, kept: better });
     return better ? { document, claims, tried: true } : { ...was, tried: true };
   }
 
   /** Every draft of the engine's that waits with lines to look at, that no doctor has touched and this has not tried. */
   async tidy(now: Date): Promise<void> {
-    for (const u of await this.articles.untidy()) {
-      const [draft, find] = [u.draft!, await this.finds.byId(u.findId!)];
-      if (!find?.text) continue;
-      const after = await this.touchUp(draft, new Map([[find.textUrl ?? find.url, find.text]]));
-      if (!after.tried) return; // the model is down: the next tick goes on
-      // A doctor may have acted meanwhile: theirs stands, decided under the row's lock.
-      await this.articles.saveDraft({ document: after.document, hash: hashUpdate(after.document), claims: after.claims, reading: 'done', origin: 'engine', findId: u.findId, actorId: null, tidied: true }, now, { hash: draft.hash, sentBackFor: null });
+    let missed = 0;
+    for (const { id } of await this.articles.untidy()) {
+      const tries = this.tries.get(id) ?? 0;
+      if (tries >= TRIES) continue;
+      this.tries.set(id, tries + 1);
+      const answered = await this.tidyOne(id, now).catch((e: unknown) => (log.error('UPDATE_NOT_TIDIED', e instanceof Error ? e.name : 'unknown', { articleId: id }), true));
+      missed = answered ? 0 : missed + 1;
+      if (missed === MISSES) return;
     }
+  }
+
+  /** False: the model gave no answer. */
+  private async tidyOne(id: string, now: Date): Promise<boolean> {
+    // The one before may have taken minutes: a draft a doctor has acted on since is not read for nothing.
+    const u = (await this.articles.untidy()).find((x) => x.id === id);
+    const find = u?.findId ? await this.finds.byId(u.findId) : null;
+    if (!u?.draft || !find?.text) return true;
+    const { draft } = u;
+    const after = await this.touchUp(draft, new Map([[find.textUrl ?? find.url, find.text]]));
+    if (!after.tried) return false;
+    // A doctor may have acted meanwhile: theirs stands, decided under the row's lock.
+    await this.articles.saveDraft({ document: after.document, hash: hashUpdate(after.document), claims: after.claims, reading: 'done', origin: 'engine', findId: u.findId, actorId: null, tidied: true }, now, { hash: draft.hash, sentBackFor: null });
+    return true;
   }
 }
 

@@ -210,11 +210,11 @@ it('puts right the doubted lines of drafts that wait, once each, and never one a
   };
   try {
     await tick(); // the model is down: nothing is marked, and the rest wait
-    expect(seen).toEqual(['mended']);
+    expect(seen).toEqual(['mended', 'stubborn']);
     up = true;
     await tick();
     await tick();
-    expect(seen.slice(1)).toEqual(['mended', 'stubborn', 'discarded-meanwhile']);
+    expect(seen.slice(2)).toEqual(['mended', 'stubborn', 'discarded-meanwhile']);
     const rows = await sql`select slug, draft->>'title' as title, draft_claims as claims from updates.articles order by slug`;
     expect(rows.find((r) => r.slug === 'mended')).toMatchObject({ title: 'Consider stopping', claims: [] });
     expect(rows.find((r) => r.slug === 'stubborn')).toMatchObject({ title: 'stubborn', claims: look });

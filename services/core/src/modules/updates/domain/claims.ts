@@ -44,6 +44,11 @@ export function numbersOf(text: string): string[] {
 export const saysNumber = (line: string, n: string): boolean => numbersOf(line).includes(n) || wordNumbers(line, 3).includes(n);
 /** The numbers written as words. "One", "two" and "none" mostly count nothing ("one of these"): `from` leaves them out. */
 const wordNumbers = (text: string, from: number): string[] => (text.toLowerCase().match(/[a-z]+/g) ?? []).flatMap((w) => (WORDS[w] && Number(WORDS[w]) >= from ? [WORDS[w]] : []));
+/** Whether words write a number, in digits or in a word, that the old words did not. */
+export const addsNumber = (words: string, old: string): boolean => {
+  const had = numbersIn([old]);
+  return [...numbersOf(words), ...wordNumbers(words, 2)].some((n) => !had.has(n));
+};
 const numbersIn = (sources: readonly string[]): Set<string> => {
   const have = new Set<string>();
   for (const s of sources) {
@@ -64,6 +69,9 @@ const NOT_FOUND = 'These words were not found in the original';
 const NOT_QUOTED = 'not in the words quoted';
 /** Whether what is wrong with a claim is the words copied from the original, not what is said of them. */
 export const quoteAtFault = (c: ClaimCheck): boolean => c.why === NOT_FOUND || c.why.includes(NOT_QUOTED);
+/** Whether a doubt of an earlier reading is about this line, which still says the same. A quote or a number at fault is looked up again, not remembered. */
+export const sameDoubt = (c: ClaimCheck, line: { claimId: string | null; words: string }): boolean =>
+  c.state === 'look' && !quoteAtFault(c) && (line.claimId ? c.id === line.claimId && c.text === line.words : c.id.startsWith('line-') && c.text === short(line.words));
 const checkOf = (c: UpdateClaim, state: ClaimCheck['state'], why: string): ClaimCheck => ({ id: c.id, text: c.text, state, why, quote: c.quote, url: c.url, sourceName: c.sourceName });
 
 function oneClaim(c: UpdateClaim, originals: ReadonlyMap<string, string>, doubt: Doubt | undefined): ClaimCheck {

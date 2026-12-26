@@ -298,7 +298,8 @@ describe('the content engine', () => {
     const f = (o: object) => ({ ...s({ fade: null, count: null, w: 200, h: 200 }), ...o });
     // The second scene cannot be drawn: it keeps its words over a plain picture of ours.
     replies['updates.film'] = (p) => (p.includes('Point two') ? undefined : { shapes: [f({}), f({ layer: 'level', fill: 'sky' }), f({ layer: 'port' })], motions: [{ layer: 'level', enter: 'up', after: 0.5, loop: 'float', every: 2, far: null, clip: null, then: null }] });
-    replies['updates.check'] = () => ({ doubts: [] });
+    replies['updates.check'] = (p) => ({ doubts: JSON.parse(p.split('Lines (JSON):\n')[1]!).filter((l: Json) => l.words.startsWith('Give about 250 mL, then')).map((l: Json) => ({ line: l.line, why: 'Firmer than the original' })) });
+    replies['updates.touch'] = () => ({ changes: [{ at: 'change', words: 'Consider about 250 mL, then look at the patient again.' }] });
     expect((await start()).started).toBe(true);
     const list = (await call('GET', A, undefined, admin)).json;
     expect(list.engine.days[0]).toMatchObject({ specialtyId: 'general-medicine', state: 'done', found: 2, written: 1, note: 'Chose 1 of 2. ICMR did not answer.' });
@@ -306,11 +307,10 @@ describe('the content engine', () => {
     expect(d).toMatchObject({ slug: `give-fluid-slowly-in-sepsis-${FRESH}`, draft: { look: 0, unsourced: 0 } });
     const full = (await call('GET', `${A}/${d!.id}`, undefined, admin)).json;
     expect(full.review.article.blocks.map((b: Json) => b.type)).toEqual(['para', 'heading', 'animation']);
-    expect(full.review.article.summary).toBe('Small, repeated amounts of fluid in adults with suspected sepsis, looked at after each.');
+    expect(full.review.article).toMatchObject({ summary: 'Small, repeated amounts of fluid in adults with suspected sepsis, looked at after each.', change: 'Consider about 250 mL, then look at the patient again.' });
+    expect((await sql`select detail->>'tidied' as tidied from updates.events where article_id = ${d!.id}`)[0]!.tidied).toBe('true');
     expect(await feedSlugs()).not.toContain(d!.slug);
-    const { film } = full.review.article;
-    expect(film.scenes.map((x: Json) => [x.title, x.layers[0].id])).toEqual([['Point one', 'bag'], ['Point two', 'card'], ['Point last', 'bag']]);
-
+    expect(full.review.article.film.scenes.map((x: Json) => [x.title, x.layers[0].id])).toEqual([['Point one', 'bag'], ['Point two', 'card'], ['Point last', 'bag']]);
     // The film shows its sentences for a moment each; the doctor who checks it reads them in a list too.
     expect(full.review.unseen.map((x: Json) => x.where)).toEqual(expect.arrayContaining(['The sentence on scene 1 of the film', 'The sentence on scene 3 of the film']));
   });
