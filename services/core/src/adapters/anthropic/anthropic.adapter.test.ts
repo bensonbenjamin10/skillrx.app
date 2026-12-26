@@ -42,12 +42,17 @@ describe('AnthropicAdapter', () => {
     expect(f).toHaveBeenCalledTimes(3);
     expect(body(2).output_config).toEqual({ effort: 'low' });
   });
+  it('keeps the words of both models when a second goes on from the first', async () => {
+    expect(await adapter(() => answer(['{"n":', '1}'])).a.generate(req)).toMatchObject({ ok: true, text: '{"n":1}' });
+  });
   it('gives each failure our code', async () => {
-    const codes: Array<[number, string, string]> = [[400, 'invalid_request_error', 'AI_REJECTED'], [401, 'authentication_error', 'AI_REJECTED'], [402, 'billing_error', 'AI_REJECTED'], [404, 'not_found_error', 'AI_REJECTED'], [429, 'rate_limit_error', 'AI_RATE_LIMITED'], [529, 'overloaded_error', 'AI_UNAVAILABLE']];
+    const codes: Array<[number, string, string]> = [[400, 'invalid_request_error', 'AI_REJECTED'], [401, 'authentication_error', 'AI_REJECTED'], [402, 'billing_error', 'AI_REJECTED'], [404, 'not_found_error', 'AI_REJECTED'], [413, 'request_too_large', 'AI_BAD_OUTPUT'], [429, 'rate_limit_error', 'AI_RATE_LIMITED'], [529, 'overloaded_error', 'AI_UNAVAILABLE']];
     for (const [status, type, code] of codes) expect(await adapter(() => refused(status, type)).a.generate(req)).toEqual({ ok: false, code });
     expect(await adapter(() => answer(['{"n":'], 'max_tokens')).a.generate(req)).toEqual({ ok: false, code: 'AI_BAD_OUTPUT' });
     expect(await adapter(() => answer([], 'schema_enforcement_failed')).a.generate(req)).toEqual({ ok: false, code: 'AI_BAD_OUTPUT' });
     expect(await adapter(() => answer([], 'refusal', { stop_details: { type: 'refusal', category: 'bio', explanation: null } })).a.generate(req)).toEqual({ ok: false, code: 'AI_REFUSED' });
+    const cut = () => sse([{ type: 'message_start', message: { id: 'm', type: 'message', role: 'assistant', model: 'claude-opus-5-6', content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 } } }]);
+    expect(await adapter(cut).a.generate(req)).toEqual({ ok: false, code: 'AI_UNAVAILABLE' });
     const begun = () => sse([{ type: 'error', error: { type: 'overloaded_error', message: 'busy' } }]);
     expect(await adapter(begun).a.generate(req)).toEqual({ ok: false, code: 'AI_UNAVAILABLE' });
   });

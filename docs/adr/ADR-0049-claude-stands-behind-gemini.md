@@ -16,7 +16,8 @@ account should not stop the work.
 
 1. **Gemini first, always.** `AiWithBackup` asks Gemini (the careful model, then the usual one) and only when that gives no reply to
    use asks Claude, with the call's time again. What Gemini withheld for safety stays withheld.
-2. **Only the daily updates' own calls** (`updates.*`) have the backup. They hold published papers. Our privacy page tells doctors that
+2. **Only the daily updates' own calls** (`updates.*`) have the backup. They hold published papers, and the
+   reviewing doctor's own words when a draft is sent back or reworded; nothing a learner typed. Our privacy page tells doctors that
    Google receives their questions and names nobody else, so Ask Rx, recall and reminders stay with Gemini until that page says
    otherwise, which is Benson's to decide.
 3. **Claude Opus 5.6** (`ANTHROPIC_MODEL`), through Anthropic's SDK in `adapters/anthropic`, at medium effort. `ANTHROPIC_API_KEY` switches
@@ -27,5 +28,8 @@ account should not stop the work.
 
 - An update may be written by either model; `AI_CALL` names it, and `AI_BACKUP_ASKED` says why the backup was asked.
 - Claude costs $4/$20 per million tokens (Neon $3/$15), and unlike Gemini's drawings on Flash it draws at that price too.
-- A refused key or an empty account counts as the model's trouble, not the paper's (`AI_REJECTED` is now silent), so no paper is lost for it.
+- A refused key or an empty account counts as the model's trouble, not the paper's (`AI_REJECTED` is now silent), so a catch-up's
+  papers keep their tries. If Claude itself is out, Gemini's own answer stands. A morning's paper still spends one of its three tries.
+- A reply that reads as JSON but not as our schema fails after the vendors are done, so the other is not asked for it.
+- `check_ai` asks Gemini only: a wrong Claude key shows as `ANTHROPIC_FAILED` in the logs when the backup is first needed.
 - Claude Opus 5.6 keeps what it is sent for 30 days; here that is published text.

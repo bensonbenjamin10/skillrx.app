@@ -16,6 +16,10 @@ describe('AiWithBackup', () => {
     for (const code of ['AI_RATE_LIMITED', 'AI_UNAVAILABLE', 'AI_TIMEOUT', 'AI_REJECTED', 'AI_BAD_OUTPUT'] as const) expect(await new AiWithBackup(port({ ok: false, code }), port(said('claude'))).generate(req('updates.check'))).toMatchObject({ model: 'claude' });
     expect(await new AiWithBackup(null, port(said('claude'))).generate(req('updates.draw'))).toMatchObject({ model: 'claude' });
   });
+  it('lets the first answer stand when the backup itself is out: a paper that failed must not be tried for ever', async () => {
+    for (const code of ['AI_REJECTED', 'AI_RATE_LIMITED', 'AI_UNAVAILABLE', 'AI_NOT_CONFIGURED'] as const) expect(await new AiWithBackup(port({ ok: false, code: 'AI_BAD_OUTPUT' }), port({ ok: false, code })).generate(req('updates.write'))).toEqual({ ok: false, code: 'AI_BAD_OUTPUT' });
+    expect(await new AiWithBackup(port({ ok: false, code: 'AI_RATE_LIMITED' }), port({ ok: false, code: 'AI_BAD_OUTPUT' })).generate(req('updates.write'))).toEqual({ ok: false, code: 'AI_BAD_OUTPUT' });
+  });
   it('never sends the backup what was withheld for safety, nor anything a doctor asked', async () => {
     const backup = port(said('claude'));
     expect(await new AiWithBackup(port({ ok: false, code: 'AI_REFUSED' }), backup).generate(req('updates.write'))).toEqual({ ok: false, code: 'AI_REFUSED' });

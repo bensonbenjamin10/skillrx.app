@@ -72,7 +72,8 @@ export class AnthropicAdapter implements AiPort {
       log.warn('ANTHROPIC_REPLY_WITHHELD', 'claude declined', { purpose: req.purpose, reason: message.stop_details?.type === 'refusal' ? message.stop_details.category : null });
       return { ok: false, code: 'AI_REFUSED' };
     }
-    const text = message.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).at(-1) ?? '';
+    // More than one block only where a second model went on from the words of a first that declined.
+    const text = message.content.map((b) => (b.type === 'text' ? b.text : '')).join('');
     if (message.stop_reason !== 'end_turn' || !text.trim()) {
       log.warn('ANTHROPIC_REPLY_INCOMPLETE', 'claude reply cut off, empty or not the schema', { purpose: req.purpose, reason: message.stop_reason });
       return { ok: false, code: 'AI_BAD_OUTPUT' };
@@ -96,9 +97,10 @@ function codeOf(e: unknown): AiFailureCode {
   if (e instanceof Anthropic.APIConnectionTimeoutError) return 'AI_TIMEOUT';
   if (e instanceof Anthropic.APIConnectionError) return 'AI_UNAVAILABLE';
   if (e instanceof Anthropic.RateLimitError) return 'AI_RATE_LIMITED';
-  // A stream that has begun can still carry an error: it has a type and no status.
-  if (e instanceof Anthropic.APIError) return (e.status ?? 500) >= 500 ? 'AI_UNAVAILABLE' : 'AI_REJECTED';
-  return e instanceof Anthropic.AnthropicError ? 'AI_BAD_OUTPUT' : 'AI_UNAVAILABLE';
+  // Too long is the document's trouble; any other refusal is ours or the account's.
+  if (e instanceof Anthropic.ContentTooLargeError) return 'AI_BAD_OUTPUT';
+  // A stream that has begun can still carry an error: it has a type and no status. One that ends early has neither.
+  return e instanceof Anthropic.APIError && (e.status ?? 500) < 500 ? 'AI_REJECTED' : 'AI_UNAVAILABLE';
 }
 
 /** Asked for bare JSON, a model may still fence it. */
