@@ -206,15 +206,16 @@ it('puts right the doubted lines of drafts that wait, once each, and never one a
     const slug = r.document.slug;
     seen.push(slug);
     if (slug === 'discarded-meanwhile') await sql`update updates.articles set draft = null, draft_hash = null, draft_claims = null, draft_reading = null where slug = ${slug}`;
-    return slug === 'mended' && up ? { document: { ...r.document, title: 'Consider stopping' }, claims: [], tried: true } : { ...r, tried: up };
+    return slug === 'mended' && up ? { document: { ...r.document, title: 'Consider stopping' }, claims: [], tried: true } : { ...r, tried: up, down: !up };
   };
   try {
-    await tick(); // the model is down: nothing is marked, and the rest wait
-    expect(seen).toEqual(['mended', 'stubborn']);
+    // The model is down, for longer than a draft has tries: nothing is marked or used up, and the rest wait.
+    for (let i = 0; i < 4; i += 1) await tick();
+    expect(new Set(seen.splice(0))).toEqual(new Set(['mended', 'stubborn']));
     up = true;
     await tick();
     await tick();
-    expect(seen.slice(2)).toEqual(['mended', 'stubborn', 'discarded-meanwhile']);
+    expect(seen).toEqual(['mended', 'stubborn', 'discarded-meanwhile']);
     const rows = await sql`select slug, draft->>'title' as title, draft_claims as claims from updates.articles order by slug`;
     expect(rows.find((r) => r.slug === 'mended')).toMatchObject({ title: 'Consider stopping', claims: [] });
     expect(rows.find((r) => r.slug === 'stubborn')).toMatchObject({ title: 'stubborn', claims: look });

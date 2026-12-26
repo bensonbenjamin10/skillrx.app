@@ -36,7 +36,8 @@ describe('the last doubted lines of a draft', () => {
   });
   it('asks for no second reading when nothing changed, and is tried again when the model gave no answer', async () => {
     expect(await touch([], [])).toEqual({ res: { ...was, tried: true }, read: [] });
-    expect((await touch('AI_RATE_LIMITED', [])).res).toEqual({ ...was, tried: false });
+    expect((await touch('AI_RATE_LIMITED', [])).res).toEqual({ ...was, tried: false, down: true });
+    expect((await touch('AI_TIMEOUT', [])).res).toEqual({ ...was, tried: false });
   });
   it('takes no new number, in digits or in words, and no letter the database refuses', async () => {
     for (const words of ['Treat for 999 days.', 'Treat for eleven days.']) expect((await touch([{ at: 'change', words }], [])).read).toEqual([]);

@@ -15,6 +15,8 @@ const LABEL_GROWS = 2;
 const TIMEOUT_MS = 290_000;
 /** A draft the model could not be asked about, or that could not be saved, is tried again: so often, for one server. */
 const TRIES = 3;
+/** Nothing was asked, so nothing was spent: it does not count as a try. */
+const DOWN: ReadonlySet<string> = new Set(['AI_UNAVAILABLE', 'AI_RATE_LIMITED', 'AI_NOT_CONFIGURED']);
 /** So many in a row that got no answer: the model is down, and the rest wait for the next tick. */
 const MISSES = 2;
 /** Not to be reworded: a bar and a great number are drawn from their figure, and a wrong answer is meant to be wrong. */
@@ -23,7 +25,7 @@ const fixed = (p: { at: string; where: string }): boolean => /\.(shown|value)$/.
 const SYSTEM = [
   'You correct single lines of a medical update for doctors in India. A second reader compared the update with its original document and would not sign',
   'the lines you are given; `why` says what is wrong with each. For each, change the words at one or more of its `places` so that they say exactly what the',
-  'original says, no more and no firmer: a trial arm is not a recommendation, "discouraged" is not "never", "no difference shown" is not "equal". Change as',
+  'original says, no more and no firmer: a trial arm is not a recommendation, "discouraged" is not "never", "no difference shown" is not "equal". When a fact in the list is changed, change what the page says of it too. Change as',
   'little as you can. Keep the numbers, and use no number that is not there already. Plain short sentences, Indian English spelling, no long dashes, no markdown.',
   '`most` is the most letters a place holds, spaces counted: a longer answer is thrown away. A place that ends in .quote holds words copied from the original:',
   'copy them again, letter for letter. Answer with only the places you change, each `at` exactly as given, `words` the whole new text of that place.',
@@ -54,7 +56,7 @@ export class UpdatesTouchUpService {
   ) {}
 
   /** The draft with fewer doubts, or as it was. `tried` false: the model gave no answer, or no second reading. */
-  async touchUp(was: Read, originals: ReadonlyMap<string, string>): Promise<Read & { tried: boolean }> {
+  async touchUp(was: Read, originals: ReadonlyMap<string, string>): Promise<Read & { tried: boolean; down?: boolean }> {
     const places = placesOf(was.document, was.claims);
     const lines = was.claims.flatMap((c) => {
       const open = (places[c.id] ?? []).filter((p) => !fixed(p));
@@ -70,7 +72,7 @@ export class UpdatesTouchUpService {
       careful: true,
       timeoutMs: TIMEOUT_MS,
     });
-    if (!reply.ok) return { ...was, tried: false };
+    if (!reply.ok) return { ...was, tried: false, ...(DOWN.has(reply.code) ? { down: true } : {}) };
     const open = new Map(lines.flatMap((l) => l.places.map((p) => [p.at, p])));
     let document = was.document;
     for (const c of reply.value.changes) {
@@ -93,9 +95,8 @@ export class UpdatesTouchUpService {
   async tidy(now: Date): Promise<void> {
     let missed = 0;
     for (const { id } of await this.articles.untidy()) {
-      const tries = this.tries.get(id) ?? 0;
-      if (tries >= TRIES) continue;
-      this.tries.set(id, tries + 1);
+      if ((this.tries.get(id) ?? 0) >= TRIES) continue;
+      this.tries.set(id, (this.tries.get(id) ?? 0) + 1);
       const answered = await this.tidyOne(id, now).catch((e: unknown) => (log.error('UPDATE_NOT_TIDIED', e instanceof Error ? e.name : 'unknown', { articleId: id }), true));
       missed = answered ? 0 : missed + 1;
       if (missed === MISSES) return;
@@ -110,6 +111,7 @@ export class UpdatesTouchUpService {
     if (!u?.draft || !find?.text) return true;
     const { draft } = u;
     const after = await this.touchUp(draft, new Map([[find.textUrl ?? find.url, find.text]]));
+    if (after.down) this.tries.set(id, this.tries.get(id)! - 1);
     if (!after.tried) return false;
     // A doctor may have acted meanwhile: theirs stands, decided under the row's lock.
     await this.articles.saveDraft({ document: after.document, hash: hashUpdate(after.document), claims: after.claims, reading: 'done', origin: 'engine', findId: u.findId, actorId: null, tidied: true }, now, { hash: draft.hash, sentBackFor: null });
