@@ -9,8 +9,9 @@
 - **Known clashes in other subjects, not edited here:** `content/medicine/net-gep-neuroendocrine.json` gives octreotide first in carcinoid
   crisis (ours: vasopressor first); the surgery spine note allows suxamethonium until 48 hours after injury (ours: 24); the surgery and medicine
   transfusion notes predate the 2025 AABB advice for an acute infarct.
-- **To load:** once the specialty (R1-299) and these files are deployed, create the book with `pagesVerified: false`; Benson presses the
-  contents import on SkillRx's own card; then the notes load as drafts. **Nothing is loaded or live.** Benson publishes.
+- **Loaded:** on 26 Dec 2026, on Benson's yes, the book and its 59 chapters went on staging (chapters by SQL, with an audit row) and 57 notes were
+  loaded as drafts. `cardiac-arrest-cpr-theatre` was refused, as one of its other names repeated the chapter's own; fixed, it loads once the server carries
+  the fix. **Nothing is live.** Benson publishes.
 - **Left out on purpose:** the atropine regimen for organophosphate poisoning (the autonomic note does not teach it).
 
 ## Facts still not confirmed against a source
