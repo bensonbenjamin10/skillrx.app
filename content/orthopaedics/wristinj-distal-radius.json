@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 26
+        "minutes": 38
       },
       {
         "segment": "practice",
-        "minutes": 17
+        "minutes": 27
       },
       {
         "segment": "pg",
-        "minutes": 22
+        "minutes": 32
       },
       {
         "segment": "mbbs",
-        "minutes": 16
+        "minutes": 25
       }
     ],
     "aliases": [
@@ -56,8 +56,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:52:06+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T16:35:29+05:30"
   },
   "warmup": [
     "q-dr-eld",
@@ -69,7 +68,12 @@
       "id": "h-dr-read",
       "level": 1,
       "text": "Read the wrist, then the film",
-      "minutes": 6
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-dr-intro",
+      "content": "A broken wrist is likely to be one of the first fractures you treat with your own hands, often at night and without a senior beside you. After reading this note you should be able to examine the hand, read both films, numb and straighten the fracture, put on a cast that holds it, and say who needs an operation."
     },
     {
       "type": "text",
@@ -83,21 +87,21 @@
           "bold": true
         },
         {
-          "text": " is the styloid: it stops the carpus sliding outwards. The "
+          "text": " is the styloid, the bony point on the thumb side: it stops the carpus (the small wrist bones) sliding outwards. The "
         },
         {
           "text": "middle column",
           "bold": true
         },
         {
-          "text": " is the lunate facet and the notch for the ulna: it carries most of the load, so a step here matters most. The "
+          "text": " is the lunate facet and the notch for the ulna. It carries most of the load, so a step here matters most. The "
         },
         {
           "text": "ulnar column",
           "bold": true
         },
         {
-          "text": " is the ulnar head with the triangular fibrocartilage, the pivot for rotation. The strongest ligaments of the wrist hang from the palmar lip of the radius. If the small palmar corner under the lunate breaks off and is missed, the whole carpus slides forwards with it."
+          "text": " is the ulnar head with the triangular fibrocartilage (the disc that ties radius to ulna), the pivot for turning the palm. The strongest wrist ligaments hang from the palmar lip of the radius. If its small corner under the lunate breaks off and is missed, the whole carpus slides forwards with it."
         }
       ]
     },
@@ -106,14 +110,88 @@
       "id": "b-dr-exam",
       "content": [
         {
-          "text": "A fall on the outstretched hand is the usual story: a low fall in an older woman, a motorcycle in a young man. Look for a wound on the ulnar side, where the ulna comes through. Test the "
+          "text": "The usual story is a fall on the outstretched hand: a low fall in an older woman, a motorcycle crash in a young man. Take rings off now. Look for a wound on the ulnar side, where the ulna comes through. Press the scaphoid, forearm and elbow for a second injury. Then test nerves and tendon, "
         },
         {
-          "text": "median nerve before and after",
+          "text": "before and after",
           "bold": true
         },
         {
-          "text": " you touch the wrist, and write both down. Ask the patient to lift the thumb off the table (extensor pollicis longus) and to bend its tip. Press the scaphoid, the elbow and the shaft. Take rings off now."
+          "text": " you touch the wrist, and write both down."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dr-nerves",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-nmed",
+          "text": [
+            {
+              "text": "Median nerve,",
+              "bold": true
+            },
+            {
+              "text": " the one most at risk: touch on the pulp of the index finger."
+            }
+          ]
+        },
+        {
+          "id": "i-nain",
+          "text": [
+            {
+              "text": "Anterior interosseous nerve,",
+              "bold": true
+            },
+            {
+              "text": " its deep branch: an OK sign, with the thumb tip bent."
+            }
+          ]
+        },
+        {
+          "id": "i-nuln",
+          "text": [
+            {
+              "text": "Ulnar nerve:",
+              "bold": true
+            },
+            {
+              "text": " touch on the little finger; spread and cross the fingers. "
+            },
+            {
+              "text": "Radial nerve:",
+              "bold": true
+            },
+            {
+              "text": " touch on the back of the hand near the thumb; a thumbs-up."
+            }
+          ]
+        },
+        {
+          "id": "i-nepl",
+          "text": [
+            {
+              "text": "Extensor pollicis longus",
+              "bold": true
+            },
+            {
+              "text": " (long extensor of the thumb): palm on the table, lift the thumb off it."
+            }
+          ]
+        },
+        {
+          "id": "i-ncomp",
+          "text": [
+            {
+              "text": "Forearm muscles:",
+              "bold": true
+            },
+            {
+              "text": " severe pain when you straighten the fingers warns of compartment syndrome (pressure that starves the muscles)."
+            }
+          ]
         }
       ]
     },
@@ -123,60 +201,147 @@
       "rowHeaders": true,
       "columns": [
         "Line to draw",
-        "Normal",
+        "Normal value",
         "What a bad value means"
       ],
       "rows": [
         {
           "id": "r-incl",
           "cells": [
-            "Radial inclination (front view)",
-            "About 22 degrees",
-            "Flat: the radius has shortened"
+            "Radial inclination: the slope of the joint on the front view",
+            "About 22 degrees to a line square to the shaft",
+            "Flat: the thumb side has collapsed and the radius has shortened"
           ]
         },
         {
           "id": "r-height",
           "cells": [
-            "Radial height (front view)",
+            "Radial height: tip of the styloid to the ulnar corner, front view",
             "About 11 to 12 mm",
-            "Lost height loads the ulna"
+            "Lost height passes more of the load to the ulna"
           ]
         },
         {
           "id": "r-tilt",
           "cells": [
-            "Palmar tilt (side view)",
-            "About 11 degrees to the palm",
-            "Tilted back over 10 degrees: weak grip, stiff rotation"
+            "Palmar tilt: the line joining the two lips, side view",
+            "About 11 degrees, facing the palm",
+            "Tilted back over 10 degrees: expect a weak grip and stiff rotation"
           ]
         },
         {
           "id": "r-var",
           "cells": [
-            "Ulnar variance (front view, forearm neutral)",
-            "About level; compare the other side",
-            "Radius over 3 mm short: ulnar pain"
+            "Ulnar variance: how far the ulna stands beyond the radius, front view",
+            "About level; people differ, so compare the other side",
+            "A radius over 3 mm short: the ulna presses on the wrist and hurts"
           ]
         },
         {
           "id": "r-step",
           "cells": [
-            "Joint step or gap",
-            "None",
-            "Over 2 mm: risk of arthritis"
+            "Step or gap in the joint, both views",
+            "None: the surface is one smooth curve",
+            "Over 2 mm brings a risk of arthritis"
           ]
         },
         {
           "id": "r-druj",
           "cells": [
             "Radius and ulna on a true side view",
-            "Overlap",
-            "Ulna standing out: lower radio-ulnar joint injury"
+            "The two bones lie over each other",
+            "An ulna standing out: the lower radio-ulnar joint is injured"
           ]
         }
       ],
-      "caption": "Order a front and a true side view centred on the wrist. Ask for CT when the joint is in pieces and the picture would change the operation."
+      "caption": "Order a front view and a true side view centred on the wrist. These numbers decide between cast and operation. Ask for CT when the joint is in pieces and the picture would change the operation."
+    },
+    {
+      "type": "image",
+      "id": "b-dr-linespic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "dfb11cc72ead2eb777cf499e96cbe94cbff8043fc08681a39943c20c46f9e18d",
+        "width": 685,
+        "height": 217
+      },
+      "alt": "Four X-rays of one uninjured wrist with lines drawn on them. First, a side view with the angle of the joint surface marked V towards the palm and D towards the back. Then three front views: the slope of the joint surface, the level of the ulna against the radius, and the height of the radial styloid. Each has a line at 90 degrees to the shaft.",
+      "caption": "The lines on a normal wrist. Each starts the same way: draw the long axis of the radius, then a line at 90 degrees to it. V is the normal tilt to the palm; D is the backward tilt of a Colles fracture.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Wrist radiographs, uninjured: how to measure tilt, inclination, ulnar variance and radial height (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12420767/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Eur J Trauma Emerg Surg 2025;51(1):291, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "list",
+      "id": "b-dr-readfilm",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ftrue",
+          "text": [
+            {
+              "text": "Is the side view true?",
+              "bold": true
+            },
+            {
+              "text": " The front of the pisiform (the pea-shaped bone) lies midway between the fronts of the capitate and the scaphoid. If not, do not trust the tilt."
+            }
+          ]
+        },
+        {
+          "id": "i-fway",
+          "text": [
+            {
+              "text": "Which way did the wrist end go,",
+              "bold": true
+            },
+            {
+              "text": " back or palm?"
+            }
+          ]
+        },
+        {
+          "id": "i-fjoint",
+          "text": [
+            {
+              "text": "Does a crack enter the joint",
+              "bold": true
+            },
+            {
+              "text": " with the carpus, or the notch for the ulna?"
+            }
+          ]
+        },
+        {
+          "id": "i-fcrush",
+          "text": [
+            {
+              "text": "Is the bone crushed at the back?",
+              "bold": true
+            },
+            {
+              "text": " Then it can tilt again."
+            }
+          ]
+        },
+        {
+          "id": "i-fcarp",
+          "text": [
+            {
+              "text": "Look past the fracture",
+              "bold": true
+            },
+            {
+              "text": " at the ulna, the scaphoid, and the gap between scaphoid and lunate."
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "image",
@@ -212,16 +377,16 @@
           "id": "r-colles",
           "cells": [
             "Colles",
-            "Outside the joint, within about 2.5 cm of it; wrist end goes back, out, up and turns palm-up: dinner fork",
-            "Reduce and cast; fix if it will not stay"
+            "Outside the joint, within about 2.5 cm of it. The wrist end goes back, out and up, and turns palm-up, like a dinner fork",
+            "Reduce it and hold it in a cast. Fix it if it will not stay"
           ]
         },
         {
           "id": "r-smith",
           "cells": [
             "Smith",
-            "Wrist end goes to the palm: garden spade",
-            "Unstable: BOAST advises thinking of a plate at once. Palmar plate for most adults"
+            "The wrist end goes to the palm, like a garden spade",
+            "Unstable. BOAST, the British Orthopaedic Association's standard, advises thinking of a plate at once. Palmar plate for most adults"
           ]
         },
         {
@@ -230,41 +395,69 @@
             "Barton",
             [
               {
-                "text": "The palmar or dorsal lip breaks off and "
+                "text": "The back lip of the joint breaks off and "
               },
               {
                 "text": "takes the carpus with it",
                 "bold": true
+              },
+              {
+                "text": ". If the front lip goes, it is a palmar (reverse) Barton"
               }
             ],
-            "A joint dislocation. Buttress plate"
+            "A fracture and a dislocation together. A buttress plate props the lip like a shelf"
           ]
         },
         {
           "id": "r-chauf",
           "cells": [
             "Chauffeur (Hutchinson)",
-            "Oblique break of the radial styloid",
-            "Look for a scapholunate tear; screws or wires"
+            "A slanting break of the radial styloid",
+            "Look for a torn scapholunate ligament. Screws or wires"
           ]
         },
         {
           "id": "r-die",
           "cells": [
             "Die-punch",
-            "The lunate drives in its facet",
-            "Hidden on plain films: CT, then lift and support it"
+            "The lunate is driven down into its facet",
+            "Hidden on plain films: get a CT, then lift the piece and support it"
           ]
         },
         {
           "id": "r-gal",
           "cells": [
             "Galeazzi",
-            "Shaft of radius, with the lower radio-ulnar joint out",
+            "The shaft of the radius breaks, and the lower radio-ulnar joint dislocates",
             "Plate the radius, then test the joint"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-dr-bartonpic",
+      "kind": "scan",
+      "asset": {
+        "sha256": "0f487e39d4fc7c1e308d55da13c0c2112b62227a35b78a0772dbf9c18d5282c1",
+        "width": 778,
+        "height": 316
+      },
+      "alt": "Side and front X-rays of two right wrists. A and B: the back lip of the radius is broken off and the hand has moved backwards with it. C and D: the front lip is broken off and the hand has moved forwards, so that the carpus lies in front of the end of the radius.",
+      "caption": "Find the lunate on each side view and ask whether it still sits on the radius. A and B: Barton, carpus gone to the back. C and D: palmar (reverse) Barton, carpus gone to the palm. The front views alone look almost harmless.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Wrist radiographs: Barton and reverse Barton fractures, side and front views (Figure 6)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4519440/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Int J Emerg Med 2015;8:27, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "question",
+      "id": "b-q-dr-barton",
+      "questionId": "q-dr-barton"
     },
     {
       "type": "text",
@@ -275,42 +468,42 @@
           "bold": true
         },
         {
-          "text": " AO/OTA is the one to use: "
+          "text": " Use AO/OTA (AO group and Orthopaedic Trauma Association). "
         },
         {
-          "text": "A",
+          "text": "A:",
           "bold": true
         },
         {
-          "text": " outside the joint, "
+          "text": " outside the joint, mostly cast or wires. "
         },
         {
-          "text": "B",
+          "text": "B:",
           "bold": true
         },
         {
-          "text": " part of the joint still joined to the shaft (Barton, chauffeur), "
+          "text": " part of the joint still joined to the shaft (Barton, chauffeur), a buttress or screws. "
         },
         {
-          "text": "C",
+          "text": "C:",
           "bold": true
         },
         {
-          "text": " no part of the joint joined to the shaft. A is mostly cast or wires, B needs a buttress or screws, C often needs a plate. "
+          "text": " no part joined to the shaft, often a plate. "
         },
         {
           "text": "Frykman",
           "bold": true
         },
         {
-          "text": " (I to VIII) counts which joints are entered and adds one for a broken ulnar styloid; it does not guide treatment. "
+          "text": " (I to VIII) counts the joints entered: none, wrist, lower radio-ulnar, or both. Each even number adds a broken ulnar styloid. It does not guide treatment. "
         },
         {
           "text": "Fernandez",
           "bold": true
         },
         {
-          "text": " sorts by force: bending, shearing, compression, avulsion, and high-energy combined. It reminds you to reverse the force and to expect ligament injury in the last two."
+          "text": " (I to V) sorts by force: bending, shearing, compression, avulsion, and high-energy combined."
         }
       ],
       "segments": [
@@ -320,16 +513,16 @@
       ]
     },
     {
-      "type": "question",
-      "id": "b-q-dr-barton",
-      "questionId": "q-dr-barton"
-    },
-    {
       "type": "heading",
       "id": "h-dr-hold",
       "level": 1,
       "text": "Reduce, hold, or operate",
-      "minutes": 6
+      "minutes": 12
+    },
+    {
+      "type": "text",
+      "id": "b-dr-why",
+      "content": "Reduction takes the stretch off the nerve and skin, eases pain and brings back length. Do it for a displaced fracture that you plan to hold in a cast, and for any with a numb hand or tight skin, even if surgery will follow."
     },
     {
       "type": "text",
@@ -340,7 +533,64 @@
           "bold": true
         },
         {
-          "text": " The British standard (BOAST 2017) prefers regional anaesthesia to a haematoma block, because trials show less pain and fewer repeat reductions with it. A haematoma block is still the everyday choice where no trained person or monitor is free. Clean the skin well, draw back blood from the fracture to prove the needle is in, then give plain lignocaine, at most 3 mg/kg and never over 200 mg (20 ml of 1%). It turns a closed fracture into one with a needle track, so sterility is not optional."
+          "text": " BOAST prefers regional anaesthesia (numbing the whole forearm) to a haematoma block, because trials show less pain and fewer repeat reductions with it. A "
+        },
+        {
+          "text": "haematoma block",
+          "bold": true
+        },
+        {
+          "text": ", local anaesthetic put into the blood clot at the fracture, is still the everyday choice where no trained person or monitor is free. It gives a closed fracture a needle track, so be sterile, and do not use it for an open fracture."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dr-blockhow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-hdose",
+          "text": [
+            {
+              "text": "Work out the dose first: plain lignocaine, at most "
+            },
+            {
+              "text": "3 mg/kg and never over 200 mg",
+              "bold": true
+            },
+            {
+              "text": " (20 ml of 1%). You need only 5 to 10 ml."
+            }
+          ]
+        },
+        {
+          "id": "i-hfind",
+          "text": "Palm down, feel for the step on the back of the wrist. Clean the skin well."
+        },
+        {
+          "id": "i-hneedle",
+          "text": "Enter 1 to 3 cm above the step with a 21-gauge needle, pointing towards the fingers at 30 to 45 degrees, until it drops into the gap."
+        },
+        {
+          "id": "i-hblood",
+          "text": [
+            {
+              "text": "Draw back.",
+              "bold": true
+            },
+            {
+              "text": " Dark blood tells you that the tip is in the fracture. No blood: move it."
+            }
+          ]
+        },
+        {
+          "id": "i-hinj",
+          "text": "Inject slowly. A numb mouth, a metal taste, ringing in the ears or confusion means drug in the blood: stop and call for help."
+        },
+        {
+          "id": "i-hwait",
+          "text": "Wait 5 to 10 minutes."
         }
       ]
     },
@@ -353,11 +603,11 @@
           "id": "i-trac",
           "text": [
             {
-              "text": "Pull",
+              "text": "Pull.",
               "bold": true
             },
             {
-              "text": " in line for some minutes, with an assistant holding above the bent elbow. Length comes back first."
+              "text": " Patient lying, elbow bent to a right angle, an assistant holding the upper arm. Pull in line on the thumb and fingers for some minutes. Or hang the fingers in finger traps, with 2 to 5 kg over the upper arm, for about 15 minutes. Length comes back first."
             }
           ]
         },
@@ -365,11 +615,11 @@
           "id": "i-incr",
           "text": [
             {
-              "text": "Increase the deformity",
+              "text": "Increase the deformity.",
               "bold": true
             },
             {
-              "text": " to unlock the back edges if it is stuck."
+              "text": " Still pulling, bend the wrist end further back for a moment. This frees the back edges from the periosteum, the tough skin of the bone."
             }
           ]
         },
@@ -377,23 +627,23 @@
           "id": "i-push",
           "text": [
             {
-              "text": "Push",
+              "text": "Push.",
               "bold": true
             },
             {
-              "text": " the wrist end towards the palm and the ulna with your thumb, and turn the hand palm-down."
+              "text": " With both thumbs on the back of the wrist end, slide it towards the fingers, then to the palm and the ulna, turning the hand palm-down."
             }
           ]
         },
         {
-          "id": "i-mould",
+          "id": "i-feel",
           "text": [
             {
-              "text": "Mould",
+              "text": "Feel.",
               "bold": true
             },
             {
-              "text": " a plaster at three points: over the back of the wrist end, on the palmar side of the shaft, and over the radial styloid."
+              "text": " The step on the back should be gone, and stay gone when you ease the pull a little."
             }
           ]
         },
@@ -401,24 +651,186 @@
           "id": "i-pos",
           "text": [
             {
-              "text": "Wrist close to "
-            },
-            {
-              "text": "neutral",
+              "text": "Hold the wrist close to neutral",
               "bold": true
             },
             {
-              "text": ", never pushed into full flexion with ulnar tilt. That old position squeezes the median nerve and stiffens the fingers."
+              "text": " while the plaster goes on. Full flexion with ulnar tilt, the old position, squeezes the median nerve and stiffens the fingers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dr-stop",
+      "content": [
+        {
+          "text": "A Smith fracture is the mirror image:",
+          "bold": true
+        },
+        {
+          "text": " pull, bend a little further to the palm, then push backwards. "
+        },
+        {
+          "text": "When to stop:",
+          "bold": true
+        },
+        {
+          "text": " if one good attempt under good pain relief fails, splint the arm and call your senior. Repeats rarely improve the film."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-dr-cast-how",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-pad",
+          "text": [
+            {
+              "text": "Pad",
+              "bold": true
+            },
+            {
+              "text": " with 3 to 4 layers of wool, without creases, and more over the ulnar styloid."
+            }
+          ]
+        },
+        {
+          "id": "i-wet",
+          "text": [
+            {
+              "text": "Wet the plaster in water at room temperature.",
+              "bold": true
+            },
+            {
+              "text": " Warmer water, or more than about 10 layers, can burn the skin."
+            }
+          ]
+        },
+        {
+          "id": "i-lay",
+          "text": [
+            {
+              "text": "Lay it on",
+              "bold": true
+            },
+            {
+              "text": " from just below the elbow to just short of the knuckles behind. The wrist will swell for days, so use a slab under a loose bandage, or a full cast "
+            },
+            {
+              "text": "split down to the skin",
+              "bold": true
+            },
+            {
+              "text": " at once."
+            }
+          ]
+        },
+        {
+          "id": "i-mould",
+          "text": [
+            {
+              "text": "Mould it at three points",
+              "bold": true
+            },
+            {
+              "text": " with flat palms, never fingertips, until it sets. One hand presses the back of the wrist end towards the palm. The other presses the palm side of the forearm just above the fracture, the opposite way. The third point is the back of the upper forearm."
+            }
+          ]
+        },
+        {
+          "id": "i-flat",
+          "text": [
+            {
+              "text": "Flatten the forearm part",
+              "bold": true
+            },
+            {
+              "text": " front to back, so that it is oval, not round."
             }
           ]
         },
         {
           "id": "i-free",
-          "text": "Stop the cast short of the palm crease. The knuckles must bend fully."
+          "text": [
+            {
+              "text": "Stop the cast short of the palm crease. "
+            },
+            {
+              "text": "The knuckles must bend fully",
+              "bold": true
+            },
+            {
+              "text": " and the thumb must move."
+            }
+          ]
         },
         {
           "id": "i-check",
-          "text": "Film it, and test the median nerve again."
+          "text": [
+            {
+              "text": "Film it and measure again.",
+              "bold": true
+            },
+            {
+              "text": " The two edges of the palmar cortex (the hard front wall) should meet: a gap there warns of a slip. Test the median nerve again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-dr-mouldpic",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "9eb4f634a8bb4c6e21753902722c9efef2348ee85db8c2c70dadbd5354898ad8",
+        "width": 670,
+        "height": 790
+      },
+      "alt": "Drawing of a forearm in a cast that ends below the elbow, with the fingers and thumb free. Two hands with interlocked fingers press the cast flat from front and back. Beside it, a cross-section: the cast is oval, arrows press on it from front and back, and the radius and ulna are pushed apart.",
+      "longDescription": "Pressure from front and back makes the cast oval. This spreads the radius and ulna and tightens the membrane between them, which helps to hold the fracture.",
+      "caption": [
+        {
+          "text": "Moulding the forearm part with flat palms. The oval shape spreads the radius and ulna. On film, divide the inner width of the cast on the side view by that on the front view (the "
+        },
+        {
+          "text": "cast index",
+          "bold": true
+        },
+        {
+          "text": "). In children aim for 0.8 or less; in adults it predicts little."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Drawing: moulding a forearm cast into an oval with the flat hands (Figure 7)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137532/",
+        "licence": "cc-by-4.0",
+        "credit": "Drawing: Oper Orthop Traumatol 2025;37(3-4):195-212, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-dr-home",
+      "content": [
+        {
+          "text": "Before the patient goes home",
+          "bold": true
+        },
+        {
+          "text": ", say it and write it: keep the hand raised, and bend every finger to the palm many times a day. Come back "
+        },
+        {
+          "text": "at once",
+          "bold": true
+        },
+        {
+          "text": " for growing pain, a tight cast, or fingers that go numb, blue or white. Then split the cast and wool down to the skin without delay."
         }
       ]
     },
@@ -431,7 +843,7 @@
           "bold": true
         },
         {
-          "text": " Hardly displaced: about 3 weeks, in a cast or a removable splint once pain allows. Reduced: about 4 weeks. Trials show no gain from 5 or 6. Film at "
+          "text": " Hardly displaced: about 3 weeks, in a cast or a removable splint once pain allows. Reduced: about 4 weeks; trials show no gain from 5 or 6. At least a third of reduced fractures in adults slip in the cast. Film at "
         },
         {
           "text": "1 and 2 weeks",
@@ -522,7 +934,7 @@
       "type": "trap",
       "id": "b-dr-eld",
       "title": "Where people go wrong: operating on the film of a 75-year-old",
-      "content": "At a year, older people with crooked wrists do as well by their own report as those with plates, although their films and grip look worse. Trials and the AAOS/ASSH guideline agree from about 65. Age is a stand-in for demand: a fit woman of 70 who farms or works with her hands deserves the same talk as a woman of 50. Say plainly that the wrist may look bent and work well."
+      "content": "At a year, older people with crooked wrists do as well by their own report as those with plates, although films and grip look worse. Trials and the AAOS/ASSH (American surgeons') guideline agree from about 65. Age stands in for demand: a fit woman of 70 who farms deserves the same talk as a woman of 50."
     },
     {
       "type": "question",
@@ -534,7 +946,7 @@
       "id": "h-dr-fix",
       "level": 1,
       "text": "The operation and its hazards",
-      "minutes": 5
+      "minutes": 7
     },
     {
       "type": "table",
@@ -543,39 +955,39 @@
       "columns": [
         "Method",
         "Best for",
-        "Watch"
+        "What to watch"
       ],
       "rows": [
         {
           "id": "r-kw",
           "cells": [
-            "Wires (2 or 3, 1.6 mm), with a cast",
-            "Dorsal fracture that reduces closed, fair bone",
-            "Superficial radial nerve, pin infection, slip in soft bone. Out at about 4 to 6 weeks"
+            "Kirschner wires (2 or 3 smooth pins, 1.6 mm), with a cast",
+            "A dorsal fracture that reduces closed, in fair bone",
+            "Superficial radial nerve injury, pin infection, a slip in soft bone. Out at about 4 to 6 weeks"
           ]
         },
         {
           "id": "r-vlp",
           "cells": [
-            "Palmar locking plate",
+            "Palmar locking plate: screws lock into it, so it holds soft bone",
             "Smith, palmar Barton, joint fractures, bone crushed at the back",
-            "Tendon rupture, screws in the joint or out of the back"
+            "Tendon rupture; screws in the joint or out of the back"
           ]
         },
         {
           "id": "r-exf",
           "cells": [
             "External fixator across the wrist",
-            "Open or very swollen, polytrauma",
-            "Overpulling gives stiff fingers and regional pain; pins injure the superficial radial nerve"
+            "Open or very swollen wrists, polytrauma",
+            "Overpulling gives stiff fingers and regional pain; pins can injure the superficial radial nerve"
           ]
         },
         {
           "id": "r-span",
           "cells": [
             "Bridge plate over the back, radius to metacarpal",
-            "Joint in many pieces, polytrauma, very poor bone",
-            "A second operation to take it out"
+            "A joint in many pieces, polytrauma, very poor bone",
+            "A second operation is needed to take it out"
           ]
         },
         {
@@ -583,7 +995,7 @@
           "cells": [
             "Small plates by fragment, or a dorsal plate",
             "Lunate facet corner, dorsal lip, die-punch",
-            "Extensor tendons"
+            "Extensor tendons can fray over a dorsal plate"
           ]
         }
       ],
@@ -595,6 +1007,23 @@
     },
     {
       "type": "text",
+      "id": "b-dr-kwhow",
+      "content": [
+        {
+          "text": "Wires, step by step.",
+          "bold": true
+        },
+        {
+          "text": " Reduce first, under live X-ray: wires hold a reduction, they do not make one. Cut the skin over the styloid and spread bluntly to bone, so that the superficial radial nerve slides away. Pass one wire from the styloid across the fracture into the far cortex, and a second from the back of the lunate facet. Check both views, move the fingers to prove that no tendon is caught, and put on a moulded cast."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-dr-evid",
       "content": [
         {
@@ -602,7 +1031,7 @@
           "bold": true
         },
         {
-          "text": " In DRAFFT, wires gave the same function at 1 year as a palmar plate when the joint could be reduced closed. In DRAFFT2, a moulded cast gave the same function as wires, but 13% of the cast group (about 1 in 8) needed surgery in the first 6 weeks because the fracture slipped. So a cast is a fair first choice if you can film and act early. A plate gives earlier use, which matters to a wage earner, and most of that lead has gone by a year."
+          "text": " In DRAFFT, wires gave the same function at 1 year as a palmar plate when the joint could be reduced closed. In DRAFFT2, a moulded cast gave the same function as wires, but 13% of the cast group slipped and needed surgery in the first 6 weeks. So a cast is a fair first choice if you can film and act early. A plate gives earlier use, but most of that lead has gone by a year."
         }
       ]
     },
@@ -615,7 +1044,7 @@
           "id": "i-skin",
           "text": [
             {
-              "text": "Cut over flexor carpi radialis. Open its sheath and draw the tendon "
+              "text": "Cut over flexor carpi radialis, the tendon beside the pulse. Open its sheath and draw the tendon "
             },
             {
               "text": "towards the ulna",
@@ -632,7 +1061,7 @@
         },
         {
           "id": "i-pq",
-          "text": "Lift pronator quadratus from its radial edge. Release brachioradialis if the styloid stays pulled."
+          "text": "Lift pronator quadratus, the flat muscle on the bone, from its radial edge. Release brachioradialis if the styloid stays pulled."
         },
         {
           "id": "i-red",
@@ -649,13 +1078,13 @@
               "bold": true
             },
             {
-              "text": ", the ridge where the flexor tendons ride. First screw in the oval hole of the shaft, then check on film."
+              "text": ", the ridge at the end of the radius where the flexor tendons ride over bone. First screw in the oval hole of the shaft, then check on film."
             }
           ]
         },
         {
           "id": "i-pegs",
-          "text": "Put locking screws just under the joint, a little shorter than the bone. Tilt the beam along the slope of the joint (about 22 degrees) on the side view to prove none is inside it. A skyline view shows any screw out of the back."
+          "text": "Put locking screws just under the joint, a little shorter than the bone. On the side view, tilt the beam along the slope of the joint (about 22 degrees) to prove that none is inside it. A skyline view, along the back of the bent wrist, shows any screw out of the back."
         },
         {
           "id": "i-drujt",
@@ -676,7 +1105,7 @@
           "bold": true
         },
         {
-          "text": " A broken ulnar styloid beside a well-fixed radius can be left alone. Fix it, or repair the deep fibres of the triangular fibrocartilage, only if the lower radio-ulnar joint is still loose at the end. Otherwise hold the forearm palm-up in an above-elbow cast for 4 to 6 weeks. Look at the scapholunate gap in every fracture that enters the joint between scaphoid and lunate facets."
+          "text": " A broken ulnar styloid beside a well-fixed radius can be left alone. Fix it, or repair the deep fibres of the triangular fibrocartilage, only if the lower radio-ulnar joint is still loose at the end. Otherwise hold the forearm palm-up in an above-elbow cast for 4 to 6 weeks."
         }
       ],
       "segments": [
@@ -699,7 +1128,7 @@
           "bold": true
         },
         {
-          "text": " no cast is needed if the fixation is sound. Fingers move the same day, the wrist within days, light use through the first 6 weeks, and load once the bone has healed on film. Grip goes on improving for a year."
+          "text": " no cast is needed if the fixation is sound. Fingers move the same day and the wrist within days, with light use for the first 6 weeks. Load it once the bone has healed on film."
         }
       ]
     },
@@ -708,7 +1137,7 @@
       "id": "h-dr-comp",
       "level": 1,
       "text": "What goes wrong",
-      "minutes": 5
+      "minutes": 6
     },
     {
       "type": "table",
@@ -723,7 +1152,7 @@
         {
           "id": "r-cts",
           "cells": [
-            "Acute carpal tunnel syndrome",
+            "Acute carpal tunnel syndrome (the median nerve squeezed at the wrist)",
             [
               {
                 "text": "Numb thumb to ring finger that "
@@ -736,15 +1165,15 @@
                 "text": " after reduction"
               }
             ],
-            "Loosen everything, reduce; if no better, release the tunnel and fix the bone the same day"
+            "Loosen everything and reduce. If no better, release the tunnel and fix the bone the same day"
           ]
         },
         {
           "id": "r-comps",
           "cells": [
             "Forearm compartment syndrome",
-            "Growing pain, pain on stretching the fingers",
-            "Fasciotomy with the carpal tunnel"
+            "Growing pain, and pain on stretching the fingers, in a tense forearm",
+            "Split the cast to skin, then fasciotomy with the carpal tunnel"
           ]
         },
         {
@@ -753,7 +1182,7 @@
             "Extensor pollicis longus rupture",
             [
               {
-                "text": "Thumb tip will not lift, weeks after a "
+                "text": "The thumb tip will not lift, weeks after a "
               },
               {
                 "text": "hardly displaced",
@@ -763,7 +1192,7 @@
                 "text": " fracture, often painless"
               }
             ],
-            "Transfer extensor indicis. The frayed ends cannot be sewn"
+            "Transfer extensor indicis, a spare tendon. The frayed ends cannot be sewn"
           ]
         },
         {
@@ -771,31 +1200,31 @@
           "cells": [
             "Flexor pollicis longus rupture",
             "Crackle or pain at the wrist, then the thumb tip will not bend, months or years after a plate",
-            "Take the plate out at the first warning"
+            "Take the plate out at the first warning, before the tendon goes"
           ]
         },
         {
           "id": "r-crps",
           "cells": [
-            "Complex regional pain syndrome",
-            "Burning pain, swelling, colour and sweat change over weeks",
-            "Move, explain, treat early; no new cast"
+            "Complex regional pain syndrome (pain that outgrows the injury)",
+            "Burning pain, swelling, and changes in colour and sweating over weeks",
+            "Keep the hand moving, explain, and get a therapist early. No new cast"
           ]
         },
         {
           "id": "r-mal",
           "cells": [
-            "Malunion",
+            "Malunion (healed in a bent position)",
             "Bent wrist, weak grip, ulnar pain, poor rotation",
-            "Below"
+            "Often nothing; in an active patient, cut and reset the bone, as below"
           ]
         },
         {
           "id": "r-stiff",
           "cells": [
             "Stiff fingers and shoulder",
-            "The commonest and the most avoidable",
-            "Free knuckles, exercise from day 1"
+            "No fist when the cast comes off: the commonest problem, and the most avoidable",
+            "Free knuckles, and exercise from day 1"
           ]
         }
       ]
@@ -803,7 +1232,7 @@
     {
       "type": "text",
       "id": "b-dr-nerve",
-      "content": "A median nerve that tingles before reduction and clears after it can be watched. A nerve that is normal at first and fails hours later is under rising pressure and needs release. No trial fixes the number of hours, so treat it as an emergency. Do not add a carpal tunnel release to every plate as a routine."
+      "content": "A median nerve that tingles before reduction and clears after it can be watched. One that is normal at first and fails hours later is under rising pressure and needs release. No trial fixes the number of hours, so treat it as an emergency. Do not add a carpal tunnel release to every plate as a routine."
     },
     {
       "type": "text",
@@ -814,7 +1243,7 @@
           "bold": true
         },
         {
-          "text": " Most crooked wrists in older people need nothing. In an active patient with pain or lost function, correct the radius: common reasons are a dorsal tilt over about 20 degrees or a short radius with ulnar pain. Cut at the old fracture, open it, fill with graft and plate it. If the radius is straight and only short, shorten the ulna instead. Once the joint is worn, a bone cut will not cure pain."
+          "text": " Most crooked wrists in older people need nothing. In an active patient with pain or lost function, correct the radius: common reasons are a dorsal tilt over about 20 degrees or a short radius with ulnar pain. Cut at the old fracture, open it, graft and plate it. If the radius is straight and only short, shorten the ulna instead. A worn joint will still hurt."
         }
       ],
       "segments": [
@@ -837,7 +1266,7 @@
           "bold": true
         },
         {
-          "text": " A wrist broken by a simple fall after 50 is often the first warning of osteoporosis. Before the patient leaves the clinic, arrange a bone density scan or treat by risk, check vitamin D and calcium, look for a second cause, and ask about falls, eyesight and tablets."
+          "text": " A wrist broken by a simple fall after 50 is often the first warning of osteoporosis. Arrange a bone density scan or treat by risk, check vitamin D and calcium, and ask about falls, eyesight and tablets."
         }
       ]
     },
@@ -850,14 +1279,14 @@
           "bold": true
         },
         {
-          "text": " Trials abroad disagree. In a 2026 Indian study of 244 older patients, given in turn and not randomised, 500 mg a day for 3 months went with less regional pain syndrome (15.5% against 35.2%). It is cheap and safe for most, but not proven. "
+          "text": " Trials abroad disagree. In a 2026 Indian study of 244 older patients, not randomised, 500 mg a day for 3 months went with less regional pain syndrome (15.5% against 35.2%). It is not proven. "
         },
         {
           "text": "The bonesetter's splint:",
           "bold": true
         },
         {
-          "text": " many patients arrive after a tight bamboo or cloth wrap. Take it all off, look at the skin, test the fingers for pain on stretching, and only then send for films."
+          "text": " many patients arrive in a tight bamboo or cloth wrap. Take it all off, look at the skin, stretch the fingers to test for pain, and only then send for films."
         }
       ],
       "sources": [
@@ -880,7 +1309,23 @@
       "id": "h-dr-child",
       "level": 1,
       "text": "The child's wrist",
-      "minutes": 4
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-dr-kidwhy",
+      "content": [
+        {
+          "text": "The growth plate at the lower end of the radius is the busiest in the arm. So a bend often straightens as the child grows: this is "
+        },
+        {
+          "text": "remodelling",
+          "bold": true
+        },
+        {
+          "text": ". It works best in a young child, close to the plate, for a bend to the front or back."
+        }
+      ]
     },
     {
       "type": "table",
@@ -888,41 +1333,54 @@
       "rowHeaders": true,
       "columns": [
         "Injury",
-        "Clue",
+        "Clue on the film",
         "Care"
       ],
       "rows": [
         {
           "id": "r-buckle",
           "cells": [
-            "Buckle (torus)",
-            "Small bump on one side, both edges intact",
+            "Buckle (torus) fracture",
+            "A small bump on one side of the bone, with both edges unbroken",
             "Soft bandage or removable splint, no clinic visit, no repeat film (NICE, FORCE)"
           ]
         },
         {
           "id": "r-green",
           "cells": [
-            "Greenstick",
-            "One edge broken, the other bent",
-            "Accept or straighten by age and angle; moulded cast; it can bend again, so film at a week"
+            "Greenstick fracture",
+            "One edge is broken and the other is only bent",
+            "Accept or straighten by the limits below, then a moulded cast. It can bend again, so film at a week"
           ]
         },
         {
           "id": "r-meta",
           "cells": [
             "Broken through, often overlapped",
-            "Bayonet shape, alarming film",
+            "The ends lie side by side, like a bayonet on a rifle: an alarming film",
             "See below: under about 11, cast first"
           ]
         },
         {
           "id": "r-phys",
           "cells": [
-            "Growth plate, usually Salter-Harris II",
-            "Wrist end shifted back with a corner of metaphysis",
-            "One gentle reduction, early. Follow for growth arrest"
+            "Growth plate injury, usually Salter-Harris II",
+            "The wrist end has shifted back with a corner of the shaft side attached",
+            "One gentle reduction, early. Then follow the child for growth arrest, when the plate closes too soon"
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-dr-kidlim",
+      "content": [
+        {
+          "text": "How much bend can stay?",
+          "bold": true
+        },
+        {
+          "text": " Just above the plate, with at least 2 years of growth left, a 2026 review accepts up to about 20 degrees to the front or back and under 1 cm of shortening below 10 years, and about 15 degrees in a teenager. The evidence is old: decide with a senior."
         }
       ]
     },
@@ -942,7 +1400,7 @@
           "bold": true
         },
         {
-          "text": " with surgical reduction in severely displaced fractures. Reduction gave slightly better arm function at 3 months, so the trial did not formally prove the cast equal. The gap was smaller than families call meaningful, and it faded. Surgery brought wound infection and scars and cost more. The authors support a cast first for most children of that age."
+          "text": " with surgical reduction in severely displaced fractures. Reduction gave slightly better arm function at 3 months, so the cast was not formally proved equal. But the gap was small and faded, and surgery brought infection and scars. The authors support a cast first for most."
         }
       ]
     },
@@ -950,7 +1408,7 @@
       "type": "trap",
       "id": "b-dr-phys",
       "title": "Where people go wrong: one more pull on a growth plate",
-      "content": "Each hard pull on a growth plate scrapes the cells that make bone. If a physeal fracture comes back late or slips, leave it: the growth beside it will correct most tilt. Correct what remains when the child is older. Rotation does not remodel, and a child near the end of growth has little remodelling left. Threatened skin, a failing nerve or a poor blood supply still needs urgent reduction at any age."
+      "content": "Each hard pull on a growth plate scrapes the cells that make bone. If a physeal fracture comes back late or slips, leave it: the growth beside it will correct most tilt. Rotation does not remodel, and a child near the end of growth has little remodelling left. Threatened skin, a failing nerve or a poor blood supply still needs urgent reduction at any age."
     },
     {
       "type": "question",
@@ -963,11 +1421,11 @@
       "points": [
         {
           "id": "p-lines",
-          "text": "22 degrees across, 11 to the palm, 11 to 12 mm high. Test the median nerve before and after."
+          "text": "Measure slope 22 degrees, palmar tilt 11 degrees, height 11 to 12 mm. Test the median nerve before and after."
         },
         {
           "id": "p-name",
-          "text": "Back is Colles, palm is Smith, lip with the carpus is Barton. Smith and Barton get a plate."
+          "text": "Back is Colles, palm is Smith, a lip with the carpus is Barton. Smith and Barton get a plate."
         },
         {
           "id": "p-lim",
@@ -975,11 +1433,11 @@
         },
         {
           "id": "p-cast",
-          "text": "Neutral wrist, free knuckles, 4 weeks. Films at 1 and 2 weeks."
+          "text": "Pull, unlock, push, mould at three points. Neutral wrist, free knuckles, 4 weeks, films at 1 and 2 weeks."
         },
         {
           "id": "p-plate",
-          "text": "Plate short of the watershed line, no screw through the back, test the lower radio-ulnar joint."
+          "text": "Keep a plate short of the watershed line, then test the lower radio-ulnar joint."
         },
         {
           "id": "p-nerve",

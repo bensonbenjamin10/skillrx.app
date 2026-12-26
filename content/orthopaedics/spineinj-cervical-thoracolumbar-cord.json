@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 30
+        "minutes": 38
       },
       {
         "segment": "practice",
-        "minutes": 22
+        "minutes": 30
       },
       {
         "segment": "pg",
-        "minutes": 28
+        "minutes": 34
       },
       {
         "segment": "mbbs",
-        "minutes": 18
+        "minutes": 24
       }
     ],
     "aliases": [
@@ -54,8 +54,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T05:23:09+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T17:30:00+05:30"
   },
   "warmup": [
     "q-spi-tlics",
@@ -67,7 +66,12 @@
       "id": "h-spi-clear",
       "level": 1,
       "text": "Clear the neck, and image the rest",
-      "minutes": 5
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-spi-intro",
+      "content": "A broken spine may arrive on a trolley with limp legs, or walk in after a small fall with a film that looks normal. You will meet both in your first weeks on trauma call. After reading this you should be able to protect a neck, decide who needs a scan, name the common fractures and say which are unstable, chart an injured cord, and start the care that keeps the damage from growing."
     },
     {
       "type": "text",
@@ -78,7 +82,74 @@
           "bold": true
         },
         {
-          "text": " can carry normal loads without new deformity, new nerve damage or lasting pain. Think of two supports. The front column (bodies and discs) resists squeezing. The back tension band (facet capsules, ligamentum flavum, interspinous and supraspinous ligaments) resists bending open. Denis described three columns, and called an injury unstable when two failed. Today the question is more exact: is the tension band torn, has the spine shifted, and is a nerve hurt?"
+          "text": " carries normal loads without new deformity, nerve damage or lasting pain. The front column (bodies and discs) resists squeezing. The posterior tension band (facet capsules, ligamentum flavum, interspinous and supraspinous ligaments) stops the spine folding forward. Denis described three columns and called an injury unstable when two failed. Today we ask: is the tension band torn, has one vertebra shifted on another, and is a nerve hurt?"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-spi-hands",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-hd-head",
+          "text": [
+            {
+              "text": "Hold the head",
+              "bold": true
+            },
+            {
+              "text": " from the top end with both hands, nose in line with the breastbone. Tell the patient not to nod. Support a stuck or already bent neck as you find it. Do not force it straight."
+            }
+          ]
+        },
+        {
+          "id": "i-hd-collar",
+          "text": [
+            {
+              "text": "Collar.",
+              "bold": true
+            },
+            {
+              "text": " A second person fits it while you hold. The chin rests in the chin piece, the front opening sits over the sternal notch, and the mouth can still open. Check the airway again. Use blocks or pillows and no collar if the airway is at risk or the spine is deformed, as in ankylosing spondylitis."
+            }
+          ]
+        },
+        {
+          "id": "i-hd-roll",
+          "text": [
+            {
+              "text": "Log roll",
+              "bold": true
+            },
+            {
+              "text": " with at least four people: one at the head, who gives the count, two along the trunk and legs, one to examine. The common fault is a head that lags behind the shoulders."
+            }
+          ]
+        },
+        {
+          "id": "i-hd-look",
+          "text": [
+            {
+              "text": "Examine the back.",
+              "bold": true
+            },
+            {
+              "text": " Press each spinous process for pain, a step, a gap or a boggy swelling. Test feeling around the anus now, while you can reach it."
+            }
+          ]
+        },
+        {
+          "id": "i-hd-off",
+          "text": [
+            {
+              "text": "Take the long board away",
+              "bold": true
+            },
+            {
+              "text": " in the same roll. It is for lifting out, not for lying on. Look under the collar at least twice a day: about 7% of patients in prolonged collars get a pressure sore."
+            }
+          ]
         }
       ]
     },
@@ -95,17 +166,17 @@
         {
           "id": "r-nexus",
           "cells": [
-            "Alert, stable: NEXUS",
-            "None of the five: midline tenderness, focal deficit, reduced alertness, intoxication, painful distracting injury",
-            "CT"
+            "Alert and stable: NEXUS rule",
+            "None of five: midline tenderness, focal nerve deficit, reduced alertness, intoxication, another injury painful enough to distract",
+            "CT of the neck"
           ]
         },
         {
           "id": "r-ccr",
           "cells": [
-            "Alert, GCS 15, aged 16 or over: Canadian rule",
-            "No high-risk factor (age 65 or over, dangerous mechanism, tingling in the limbs), one low-risk factor present, and turns the head 45 degrees each way",
-            "CT"
+            "Alert, Glasgow Coma Scale 15, aged 16 or over: Canadian C-spine rule",
+            "No high-risk factor (age 65 or over, dangerous mechanism such as a dive or a fall from 1 metre, tingling limbs), one low-risk factor (such as has walked since), and turns the head 45 degrees each way",
+            "CT of the neck"
           ]
         },
         {
@@ -113,13 +184,13 @@
           "cells": [
             "Unconscious adult",
             "Never cleared by examination",
-            "Thin-slice CT. EAST (2015) conditionally supports removing the collar after a normal high-quality CT. Add MRI if a limb does not move normally"
+            "Thin-slice CT. If a high-quality scan is normal the collar may come off (EAST trauma society, 2015, conditional advice). Add MRI if a limb does not move normally"
           ]
         },
         {
           "id": "r-stiff",
           "cells": [
-            "Stiff spine: ankylosing spondylitis or DISH",
+            "Stiff spine: ankylosing spondylitis, or DISH (diffuse idiopathic skeletal hyperostosis, bony bridges along the front of the spine)",
             "Never",
             "CT of the whole spine after any fall, however small"
           ]
@@ -131,19 +202,118 @@
       "id": "b-spi-film",
       "content": [
         {
-          "text": "Read the lateral film in order.",
+          "text": "Reading the lateral film.",
           "bold": true
         },
         {
-          "text": " It must show the top of T1. Follow four smooth curves: front of the bodies, back of the bodies, the junction of laminae and spinous processes, and the spinous tips. Then look at the gap between the atlas and the odontoid (3 mm or less in an adult, up to 5 mm in a child), the soft tissue in front of the bodies, the facets, and any fanning of the spinous processes. The open-mouth view shows the odontoid and the lateral masses of C1. In adults CT has replaced films as the first test. MRI shows the cord, the disc, blood and torn ligaments."
+          "text": " CT has replaced films as the first test in adults, but many hospitals still start with one. Read it in the same order each time."
         }
       ]
+    },
+    {
+      "type": "list",
+      "id": "b-spi-lines",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ln-ad",
+          "text": [
+            {
+              "text": "Is it complete?",
+              "bold": true
+            },
+            {
+              "text": " You must see the top of T1. If the shoulders hide it, the neck is not cleared: get a CT."
+            }
+          ]
+        },
+        {
+          "id": "i-ln-al",
+          "text": [
+            {
+              "text": "Four smooth curves:",
+              "bold": true
+            },
+            {
+              "text": " front of the bodies, back of the bodies, junction of laminae and spinous processes, spinous tips. In an adult a step of over 3.5 mm between two bodies, or a tilt of over 11 degrees, means instability."
+            }
+          ]
+        },
+        {
+          "id": "i-ln-bo",
+          "text": [
+            {
+              "text": "Each bone:",
+              "bold": true
+            },
+            {
+              "text": " body height, the odontoid peg, the laminae and spinous processes."
+            }
+          ]
+        },
+        {
+          "id": "i-ln-jt",
+          "text": [
+            {
+              "text": "Joints and gaps:",
+              "bold": true
+            },
+            {
+              "text": " facets overlap like roof tiles. The gap between the atlas and the odontoid is 3 mm or less in an adult, up to 5 mm in a child. Fanned spinous processes mean a torn tension band."
+            }
+          ]
+        },
+        {
+          "id": "i-ln-st",
+          "text": [
+            {
+              "text": "Soft tissue in front:",
+              "bold": true
+            },
+            {
+              "text": " over about 7 mm at C2 or 22 mm at C7 in an adult suggests a haematoma. A normal width does not exclude a fracture."
+            }
+          ]
+        },
+        {
+          "id": "i-ln-om",
+          "text": [
+            {
+              "text": "Open-mouth view:",
+              "bold": true
+            },
+            {
+              "text": " the peg should be whole and central, and the lateral masses of C1 should not overhang C2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-spi-facetimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "40344c02b84b844687a6ad89033eefa49ad5b2ad3548ae500fe353d1f6759cc6",
+        "width": 750,
+        "height": 1407
+      },
+      "alt": "Lateral X-ray of the skull and neck. A red arrow points to a step where C4 has slipped forward on C5. The shoulders hide the lowest cervical vertebrae.",
+      "caption": "Follow the front line of the bodies down: it steps at C4 on C5 (arrow), because both facets are dislocated. The shoulders hide C7 and T1, so this film does not clear the neck.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Bilateral C4/C5 facet dislocation on lateral cervical X-ray (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10722344/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2023;15(11):e48846, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
     },
     {
       "type": "trap",
       "id": "b-spi-second",
       "title": "Where people go wrong: stopping at the first fracture",
-      "content": "About 1 in 10 patients with one spinal fracture has another at a different level, so image the whole spine. The second common miss is the cervicothoracic junction, hidden behind the shoulders. The third is the old, stiff spine: he walks in after a small fall, the film looks fused and normal, and he is paralysed that night when he is laid flat on a hard board."
+      "content": "About 1 in 10 patients with one spinal fracture has another at a different level, so image the whole spine. The next miss is the cervicothoracic junction, hidden behind the shoulders. The third is the old, stiff spine: he walks in after a small fall, the film looks fused and normal, and he is paralysed that night after lying flat on a hard board."
     },
     {
       "type": "text",
@@ -154,7 +324,14 @@
           "bold": true
         },
         {
-          "text": " Under about 8 years the head is large and the ligaments are loose, so injuries sit high, from the skull to C3. Lying flat bends the neck forward: raise the trunk on a pad, or use a board with a dip for the head. C2 may seem to slide forward on C3. This is normal if the front of the C2 arch lies within 2 mm of a line joining the fronts of the C1 and C3 arches (the Swischuk line). In SCIWORA there is a cord deficit, with normal films and CT. MRI usually shows the damage and guides the outlook."
+          "text": " Under about 8 years the head is large and the ligaments are loose, so injuries sit high, from the skull to C3. Lying flat bends the neck forward: raise the trunk on a pad. C2 may seem to slide forward on C3. This is normal if the front of the C2 arch lies within 2 mm of a line joining the fronts of the C1 and C3 arches (the Swischuk line). "
+        },
+        {
+          "text": "SCIWORA",
+          "bold": true
+        },
+        {
+          "text": " (spinal cord injury without radiographic abnormality) is a deficit with normal films and CT. MRI usually shows the damage."
         }
       ],
       "segments": [
@@ -173,7 +350,23 @@
       "id": "h-spi-neck",
       "level": 1,
       "text": "Named fractures of the neck",
-      "minutes": 9
+      "minutes": 12
+    },
+    {
+      "type": "text",
+      "id": "b-spi-necklead",
+      "content": [
+        {
+          "text": "The name of a neck fracture tells you how it happened and whether it will hold. The atlas (C1) is a ring with no body, held to the odontoid peg of C2 by the transverse ligament. The canal is wide here, so power may be normal while the neck is unstable. A "
+        },
+        {
+          "text": "halo",
+          "bold": true
+        },
+        {
+          "text": " is a ring pinned to the skull and joined to a chest vest: it holds the upper neck better than a collar."
+        }
+      ]
     },
     {
       "type": "table",
@@ -189,37 +382,37 @@
         {
           "id": "r-aod",
           "cells": [
-            "Skull off the atlas (atlanto-occipital dissociation)",
+            "Atlanto-occipital dissociation: the skull is torn off the atlas",
             "High-speed distraction; often fatal",
-            "On CT a gap between basion and odontoid tip over 8.5 mm, or wide condyle to C1 joints",
-            "No traction. Fuse occiput to C2"
+            "On CT over 8.5 mm between the basion (front edge of the foramen magnum) and the tip of the odontoid",
+            "Never traction. Fuse the occiput to C2"
           ]
         },
         {
           "id": "r-jeff",
           "cells": [
-            "Jefferson: C1 ring burst",
-            "Load on the top of the head",
-            "Torn transverse ligament. Lateral masses overhang C2 by a total over 6.9 mm (rule of Spence), or a wide gap in front of the odontoid",
-            "Stable: collar. Unstable: halo or C1 to C2 fusion"
+            "Jefferson fracture: the C1 ring bursts outward",
+            "Load on the top of the head, as in diving",
+            "A torn transverse ligament. The lateral masses overhang C2 by a total of over 6.9 mm (rule of Spence), or the gap in front of the odontoid is wide",
+            "Ligament whole: collar. Ligament torn: halo, or C1 to C2 fusion"
           ]
         },
         {
           "id": "r-hang",
           "cells": [
-            "Hangman: both pars of C2",
+            "Hangman fracture: both pars of C2 (the bone bridge between its upper and lower facets)",
             "Extension with load in crashes; true hanging adds distraction",
-            "Shift and tilt of C2 on C3, or dislocated facets",
-            "See the types below"
+            "C2 shifts or tilts on C3, or the facets dislocate",
+            "By type: see the hangman table below"
           ]
         },
         {
           "id": "r-tear",
           "cells": [
             "Extension teardrop",
-            "Hyperextension; ligament pulls a corner from C2",
-            "Usually stable",
-            "Collar"
+            "Hyperextension: the ligament pulls a corner off the front of C2",
+            "Usually stable, unlike the flexion teardrop lower down",
+            "Collar and follow-up films"
           ]
         }
       ],
@@ -231,32 +424,32 @@
       "rowHeaders": true,
       "columns": [
         "Odontoid type (Anderson and D'Alonzo)",
-        "Where",
+        "Where it breaks",
         "Care"
       ],
       "rows": [
         {
           "id": "r-od1",
           "cells": [
-            "I",
-            "Tip, pulled off by the alar ligament",
-            "Rare. Collar, once a skull to C1 injury is excluded"
+            "Type I",
+            "The tip, pulled off by the alar ligament",
+            "Rare. Collar, once a skull to C1 dissociation is excluded"
           ]
         },
         {
           "id": "r-od2",
           "cells": [
-            "II",
+            "Type II",
             "Through the base, where blood supply and bone contact are poor",
-            "The one that fails to unite. Collar, screw or C1 to C2 fusion, by age and displacement"
+            "The one that fails to unite. Hard collar or halo for about 3 months, a screw, or C1 to C2 fusion, by age and displacement"
           ]
         },
         {
           "id": "r-od3",
           "cells": [
-            "III",
+            "Type III",
             "Down into the body of C2",
-            "Cancellous bone, so most unite in a collar or halo"
+            "Broad cancellous bone, so most unite in a collar or halo"
           ]
         }
       ]
@@ -270,8 +463,8 @@
         "width": 729,
         "height": 363
       },
-      "alt": "Two CT slices of the neck seen from the side. In the left one the odontoid peg has broken off at its base and tilts backward on the body of C2. In the right one a metal screw runs up through C2 into the peg, which is back in line.",
-      "caption": "Odontoid fracture, type II. Before surgery (a) the peg is broken at its base, shifted and tilted. After surgery (b) one front screw holds it in line.",
+      "alt": "Two side-view CT slices of the neck. Left: the odontoid peg has broken off at its base and tilts backward. Right: a metal screw runs up through C2 into the peg, which is back in line.",
+      "caption": "Type II odontoid fracture. Before surgery (a) the peg has broken at its base. After surgery (b) one screw from the front holds it in line.",
       "source": {
         "origin": "open-licence",
         "title": "Type II odontoid fracture before and after anterior screw fixation, sagittal CT (Figure 1)",
@@ -290,7 +483,7 @@
           "bold": true
         },
         {
-          "text": " Non-union is more likely with a shift of over 6 mm, a wide gap, marked tilt, age over about 50, smoking and a late start. In a young patient, a reducible transverse fracture, or one that slopes from high in front to low behind, suits one front screw, which keeps rotation. A line that slopes the other way lets the screw slide, so fuse C1 to C2 from behind. Fuse also when the bone is poor, the transverse ligament is torn, or the fracture will not reduce. In the frail elderly a collar for comfort is accepted: many end with a stable fibrous union and little pain. In a population series of 282 patients neck pain did not differ clearly between groups, though more bones united after surgery. Avoid the halo in the old: it brings pneumonia, falls and pin trouble."
+          "text": " Non-union is more likely with a shift of over 6 mm, a wide gap, marked tilt, age over about 50, smoking and a late start. In a young patient a fracture that reduces, and runs transversely or slopes from high in front to low behind, suits one front screw, which keeps rotation. If it slopes the other way the peg slides along the screw, so fuse C1 to C2 from behind. Fuse also when the bone is poor, the transverse ligament is torn, or the fracture will not reduce. In the frail elderly a collar for comfort is accepted: many end with a stable fibrous union and little pain, and in a series of 282 patients surgery united more bones without a clear change in neck pain. Avoid the halo in the old: it brings pneumonia, falls and pin trouble."
         }
       ],
       "segments": [
@@ -305,31 +498,31 @@
       "rowHeaders": true,
       "columns": [
         "Hangman type (Levine and Edwards)",
-        "Film",
+        "What the film shows",
         "Care"
       ],
       "rows": [
         {
           "id": "r-h1",
           "cells": [
-            "I",
-            "Shift under 3 mm, no tilt",
+            "Type I",
+            "Shift under 3 mm and no tilt",
             "Collar"
           ]
         },
         {
           "id": "r-h2",
           "cells": [
-            "II",
+            "Type II",
             "Shift over 3 mm, with tilt",
-            "Reduce by gentle traction in slight extension, then halo; fix if it will not hold"
+            "Reduce by gentle traction in slight extension, then halo. Fix it if the position is lost"
           ]
         },
         {
           "id": "r-h2a",
           "cells": [
-            "IIa",
-            "Little shift, much tilt. The disc is torn from behind",
+            "Type IIa",
+            "Little shift but much tilt (over 11 degrees), because the disc is torn open from behind",
             [
               {
                 "text": "No traction",
@@ -344,8 +537,8 @@
         {
           "id": "r-h3",
           "cells": [
-            "III",
-            "Shift and tilt with C2 to C3 facets dislocated",
+            "Type III",
+            "Shift and tilt with the C2 to C3 facets dislocated",
             "Open reduction and fusion"
           ]
         }
@@ -361,9 +554,9 @@
       "id": "b-spi-sub",
       "rowHeaders": true,
       "columns": [
-        "Below C2: pattern",
+        "Pattern below C2",
         "Mechanism",
-        "Points to know"
+        "What it looks like and what it means"
       ],
       "rows": [
         {
@@ -371,7 +564,7 @@
           "cells": [
             "Wedge compression",
             "Flexion",
-            "Stable if the back ligaments are whole"
+            "The front of the body is squashed and the back wall is whole. Stable if the posterior ligaments are intact"
           ]
         },
         {
@@ -379,15 +572,15 @@
           "cells": [
             "Burst",
             "Load along the spine",
-            "Bone goes back into the canal"
+            "The whole body shatters and bone goes back into the canal"
           ]
         },
         {
           "id": "r-ftear",
           "cells": [
             "Flexion teardrop",
-            "Diving, flexion with load",
-            "A large front corner, and the body pushed back. Very unstable; often an anterior cord syndrome"
+            "Diving; flexion with load",
+            "A large front corner breaks off and the body is pushed back. Very unstable, often with an anterior cord syndrome"
           ]
         },
         {
@@ -395,7 +588,7 @@
           "cells": [
             "One facet dislocated",
             "Flexion with rotation",
-            "About 25% forward slip, spinous process turned towards that side. Root pain more often than cord damage"
+            "About 25% forward slip, with the spinous process turned towards that side. Root pain is commoner than cord damage"
           ]
         },
         {
@@ -403,15 +596,15 @@
           "cells": [
             "Both facets dislocated",
             "Flexion with distraction",
-            "About 50% slip. Cord damage is common"
+            "About 50% forward slip. Cord damage is common"
           ]
         },
         {
           "id": "r-clay",
           "cells": [
-            "Clay shoveller",
-            "Sudden pull on a spinous process, C7 most often",
-            "Stable. Pain relief only"
+            "Clay shoveller fracture",
+            "Sudden pull on a spinous process, most often C7",
+            "The tip breaks off. Stable: pain relief only"
           ]
         }
       ]
@@ -461,9 +654,125 @@
       ]
     },
     {
+      "type": "list",
+      "id": "b-spi-traction",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-tr-set",
+          "text": [
+            {
+              "text": "Set up.",
+              "bold": true
+            },
+            {
+              "text": " A spinal surgeon leads. The patient lies supine and awake, monitored, under an image intensifier. Chart power and feeling first."
+            }
+          ]
+        },
+        {
+          "id": "i-tr-land",
+          "text": [
+            {
+              "text": "Landmark for Gardner-Wells tongs:",
+              "bold": true
+            },
+            {
+              "text": " 1 cm above the top of the ear, in line with the ear canal. Inject plain lignocaine down to bone (up to 3 mg/kg, at most 200 mg)."
+            }
+          ]
+        },
+        {
+          "id": "i-tr-pin",
+          "text": [
+            {
+              "text": "Tighten both pins together",
+              "bold": true
+            },
+            {
+              "text": " until the indicator stem stands out by 1 mm. Too loose and they slip; too tight and they pierce the inner table of the skull."
+            }
+          ]
+        },
+        {
+          "id": "i-tr-wt",
+          "text": [
+            {
+              "text": "Load.",
+              "bold": true
+            },
+            {
+              "text": " Start with about 4.5 kg and add about 2.5 kg at a time, waiting up to 20 minutes. After each weight ask about tingling, test power, and take a lateral film. The upper limit differs between units: the surgeon sets it."
+            }
+          ]
+        },
+        {
+          "id": "i-tr-ok",
+          "text": [
+            {
+              "text": "It has worked",
+              "bold": true
+            },
+            {
+              "text": " when the step in the body line goes and the patient is no worse. Leave about 5 kg on, with slight extension, and get the MRI."
+            }
+          ]
+        },
+        {
+          "id": "i-tr-stop",
+          "text": [
+            {
+              "text": "Stop and unload",
+              "bold": true
+            },
+            {
+              "text": " for new numbness or weakness, a disc gap over 5 mm, a slow pulse, a falling pressure, or no reduction at the limit."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-spi-tractimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "a82fc7014dabf447e1166a60a4b492c881460590521932638cabfe0ef0f318ca",
+        "width": 750,
+        "height": 245
+      },
+      "alt": "Four lateral X-rays of the same neck in a row: one without a marked weight, then 25, 41 and 49 pounds. In each a red arrow points to the injured level low in the neck, just above the shadow of the shoulders.",
+      "caption": "Closed reduction in steps: one lateral film after each weight, here 25, 41 and 49 pounds (about 11, 19 and 22 kg). Look at the injured level (arrow), the disc gaps above, and the patient, before you add more.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Closed reduction of a cervical fracture dislocation: lateral X-rays with rising traction (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11461171/",
+        "licence": "cc-by-4.0",
+        "credit": "X-rays: Cureus 2024;16(9):e68955, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
       "type": "text",
       "id": "b-spi-facettext",
-      "content": "About 80% of dislocated facets reduce with awake traction, and lasting harm follows in about 1% (North American guideline review). An MRI before traction is not needed in a testable patient and costs time. It is needed when he cannot be examined, or when traction fails, because a disc may lie behind the body. Pulling the neck straight would then push it into the cord. Such a neck is opened from the front and the disc removed first. The vertebral artery may be torn too: do a CT angiogram of the neck after any subluxation or facet dislocation, a fracture of C1 to C3, or a break into the foramen transversarium. The stroke can come hours to days later.",
+      "content": [
+        {
+          "text": "Why awake?",
+          "bold": true
+        },
+        {
+          "text": " Because he can tell you the moment he gets worse. About 80% of dislocated facets reduce with awake traction, and lasting harm follows in about 1% (North American guideline review). MRI comes first when he cannot be examined, or when traction fails, because a disc may lie behind the body and would be pushed into the cord. Such a neck is opened from the front and the disc removed first. A facet dislocation, any subluxation, a fracture of C1 to C3, or a break into the foramen transversarium can tear the vertebral artery: do a CT angiogram, because the stroke can come days later."
+        }
+      ],
       "segments": [
         "resident",
         "practice",
@@ -475,18 +784,18 @@
       "id": "b-spi-slic",
       "rowHeaders": true,
       "columns": [
-        "SLIC score for C3 to C7",
-        "0",
-        "1",
-        "2",
-        "3",
-        "4"
+        "SLIC: Subaxial Cervical Spine Injury Classification, C3 to C7",
+        "0 points",
+        "1 point",
+        "2 points",
+        "3 points",
+        "4 points"
       ],
       "rows": [
         {
           "id": "r-slm",
           "cells": [
-            "Shape",
+            "Shape of the injury",
             "Normal",
             "Compression",
             "Burst",
@@ -497,12 +806,12 @@
         {
           "id": "r-sll",
           "cells": [
-            "Disc and ligaments",
+            "Disc and ligaments on MRI",
             "Intact",
             "Doubtful",
             "Torn",
-            "None",
-            "None"
+            "Not used",
+            "Not used"
           ]
         },
         {
@@ -510,10 +819,10 @@
           "cells": [
             "Nerves",
             "Intact",
-            "Root",
-            "Complete cord",
-            "Incomplete cord",
-            "None"
+            "Root injury",
+            "Complete cord injury",
+            "Incomplete cord injury",
+            "Not used"
           ]
         }
       ],
@@ -522,7 +831,7 @@
         "practice",
         "pg"
       ],
-      "caption": "Add 1 if the cord is still pressed on in a patient with a deficit. Total 3 or less: collar. 4: either. 5 or more: operate."
+      "caption": "Pick one box in each row and add them. Add 1 if the cord is still pressed on in a patient with a deficit. Total 3 or less: collar. 4: either. 5 or more: operate. An incomplete cord scores more because it has more to lose."
     },
     {
       "type": "question",
@@ -534,7 +843,12 @@
       "id": "h-spi-tl",
       "level": 1,
       "text": "Thoracic and lumbar fractures",
-      "minutes": 7
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-spi-tllead",
+      "content": "Two questions decide treatment: has the tension band failed, and is a nerve hurt? Most of these fractures lie between T12 and L2, where the stiff chest meets the mobile lumbar spine. The cord ends at about L1 or L2, so cord, conus or roots can be hurt. AO Spine names the injury by what failed."
     },
     {
       "type": "table",
@@ -550,53 +864,53 @@
         {
           "id": "r-aoa",
           "cells": [
-            "A: compression",
-            "Front only; tension band whole",
+            "Type A: compression",
+            "The front only. The tension band is whole",
             "A1 wedge, A2 split, A3 burst through one end plate, A4 burst through both",
-            "A1 1, A2 2, A3 3, A4 5"
+            "A1 scores 1, A2 2, A3 3, A4 5"
           ]
         },
         {
           "id": "r-aob",
           "cells": [
-            "B: distraction",
-            "Tension band",
-            "B1 through bone (Chance), B2 through ligaments behind, B3 through the front in extension (stiff spine)",
-            "B1 5, B2 6, B3 7"
+            "Type B: distraction",
+            "The tension band",
+            "B1 through bone (Chance), B2 through the ligaments behind, B3 through the front in extension, as in a stiff spine",
+            "B1 scores 5, B2 6, B3 7"
           ]
         },
         {
           "id": "r-aoc",
           "cells": [
-            "C: shift",
-            "Everything",
+            "Type C: shift",
+            "Everything, so one vertebra moves on the next",
             "Fracture dislocation",
-            "C 8"
+            "Scores 8"
           ]
         }
       ],
-      "caption": "Add nerves: root 2, cord or cauda equina 4, passing signs 1, cannot be examined 3. Add 1 if the back ligaments are doubtful."
+      "caption": "Then add nerves: signs that have passed 1, root 2, cannot be examined 3, incomplete cord or cauda equina 4, complete cord 4. Add 1 if the posterior ligaments are doubtful. Under 4 is treated without surgery, over 5 with it, and 4 to 5 is a choice."
     },
     {
       "type": "table",
       "id": "b-spi-tlics",
       "rowHeaders": true,
       "columns": [
-        "TLICS",
+        "TLICS: Thoracolumbar Injury Classification and Severity score",
         "Points"
       ],
       "rows": [
         {
           "id": "r-tls",
           "cells": [
-            "Shape",
+            "Shape of the injury",
             "Compression 1, burst 2, shift or rotation 3, distraction 4"
           ]
         },
         {
           "id": "r-tll",
           "cells": [
-            "Back ligaments",
+            "Posterior ligaments on MRI",
             "Intact 0, doubtful 2, torn 3"
           ]
         },
@@ -613,7 +927,7 @@
         "practice",
         "pg"
       ],
-      "caption": "3 or less: no operation. 4: either. 5 or more: operate. On the AO Spine score, under 4 is treated without surgery, over 5 with it, and 4 to 5 is a choice."
+      "caption": "An older score, still asked in examinations. Add the three. 3 or less: no operation. 4: either. 5 or more: operate."
     },
     {
       "type": "text",
@@ -624,9 +938,36 @@
           "bold": true
         },
         {
-          "text": " Most lie between T12 and L2, where the stiff chest meets the mobile lumbar spine. On the front view the pedicles spread apart; on the side view the back wall of the body bulges into the canal. The amount of bone in the canal predicts the nerve deficit poorly, and it is slowly absorbed. An intact patient with sound back ligaments can get up early. In a randomised trial of A3 fractures from T10 to L3 with kyphosis under 35 degrees, a brace was no better than no brace. Take a standing film before discharge: new collapse on standing changes the plan."
+          "text": " A fall on the feet drives the disc into the body, which bursts outward. On the front view the pedicles spread apart; on the side view the back wall bulges into the canal. Look for a broken heel too. The bone in the canal predicts the nerve deficit poorly and is slowly absorbed. "
+        },
+        {
+          "text": "With no deficit and sound posterior ligaments, get him up early.",
+          "bold": true
+        },
+        {
+          "text": " In a randomised trial of A3 fractures from T10 to L3 with kyphosis under 35 degrees, a brace was no better than none. Take a standing film before discharge: new collapse on standing changes the plan. Tell him to return at once for weak legs, a numb saddle or trouble passing urine."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-spi-burstimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "8f455d14e11c776449ec92b3a5b840eaf2e9c8aacb1565563bc0f40f0756ada4",
+        "width": 800,
+        "height": 687
+      },
+      "alt": "Two CT images. Left, a side view of the lumbar spine: the L1 body is crushed and its upper back corner sticks into the canal. Right, a cross-section of the same vertebra: the front rim is broken and part of the back wall bulges into the canal.",
+      "caption": "Burst fracture of L1. Left: a crushed body with its back corner in the canal. Right: the ring of the body is broken in front and behind. About half the canal was filled, yet power in the legs was normal.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT: L1 burst fracture with a bone fragment in the spinal canal, sagittal and axial (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9857445/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Medicine (Baltimore) 2023;102(3):e32712, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "text",
@@ -637,7 +978,7 @@
           "bold": true
         },
         {
-          "text": " A lap belt acts as a hinge in front, and the vertebra is pulled apart from behind, through bone, ligament or both. Look for a belt bruise, a gap between spinous processes, and an empty-looking body on the front view. A bowel, mesenteric or pancreatic injury is present in up to half, more often in children, and the first CT may miss it. A pure bone injury in good position can heal in an extension cast or brace. An injury through ligament will not heal, so fix it with a compression construct from behind."
+          "text": " A lap belt acts as a hinge in front, and the vertebra is pulled apart from behind, through bone, ligament or both. Look for a belt bruise, a gap between two spinous processes, and an empty-looking body on the front view. Up to half have a bowel, mesenteric or pancreatic injury, which the first CT may miss: examine the abdomen again and again. A pure bone injury in good position can heal in an extension cast or brace. A tear through ligament will not heal: fix it from behind, in compression."
         }
       ]
     },
@@ -653,23 +994,63 @@
       "items": [
         {
           "id": "i-pos",
-          "text": "Prone on bolsters with the abdomen free and hips extended: much of the kyphosis reduces by itself. Count levels with the image intensifier before and after the cut."
+          "text": [
+            {
+              "text": "Position.",
+              "bold": true
+            },
+            {
+              "text": " Prone on bolsters with the abdomen free and the hips extended: much of the kyphosis reduces by itself. Count levels with the image intensifier before and after the cut."
+            }
+          ]
         },
         {
           "id": "i-ped",
-          "text": "Pedicle screws. Thoracolumbar entry: where the middle of the transverse process meets the outer edge of the facet. Angle inwards along the pedicle and feel all walls with a probe."
+          "text": [
+            {
+              "text": "Pedicle screws.",
+              "bold": true
+            },
+            {
+              "text": " Lumbar entry: where a line through the middle of the transverse process meets the outer edge of the superior facet. Angle inwards along the pedicle and feel all walls with a probe. A soft spot means a breach."
+            }
+          ]
         },
         {
           "id": "i-red",
-          "text": "One level above and one below suits a compact burst. Add levels, or a front support, if the body is badly crushed. Stiff spines need long constructs, about three levels each side, because the bone is a long lever."
+          "text": [
+            {
+              "text": "Levels.",
+              "bold": true
+            },
+            {
+              "text": " One above and one below suits a compact burst. Add levels, or a front support, if the body is badly crushed. Stiff spines need about three levels each side, because the bone is a long lever."
+            }
+          ]
         },
         {
           "id": "i-dec",
-          "text": "Decompress when there is a deficit with cord or root compression. Distraction pulls fragments back only if the ligament behind the body is whole. Never remove laminae alone: it takes away the last support."
+          "text": [
+            {
+              "text": "Decompress",
+              "bold": true
+            },
+            {
+              "text": " when there is a deficit with compression. Distraction pulls fragments back only if the posterior longitudinal ligament is whole. Never remove laminae alone: it takes away the last support."
+            }
+          ]
         },
         {
           "id": "i-risk",
-          "text": "At risk: the root just below and medial to the pedicle, the dura, the aorta and vena cava in front, and the segmental artery to the cord at T8 to L1."
+          "text": [
+            {
+              "text": "At risk:",
+              "bold": true
+            },
+            {
+              "text": " the root just below and medial to the pedicle, the dura, the aorta and vena cava in front, and the segmental artery to the cord at T8 to L1."
+            }
+          ]
         }
       ],
       "segments": [
@@ -681,73 +1062,145 @@
       "type": "trap",
       "id": "b-spi-trapstiff",
       "title": "Where people go wrong: treating a stiff spine like a normal one",
-      "content": "A spine fused by ankylosing spondylitis or DISH breaks right through, like a long bone. Do not straighten a neck that was bent for years: support it in its usual position with pillows. Flat on a board, the fracture opens and the cord is stretched. Epidural blood can cause a delayed deficit, so repeat the examination for days. Fix with long constructs from behind."
+      "content": "A spine fused by ankylosing spondylitis or DISH breaks right through, like a long bone. Do not straighten a neck that was bent for years: support it on pillows. Flat on a board, the fracture opens and stretches the cord. Epidural blood can cause a late deficit, so examine again for days."
     },
     {
       "type": "heading",
       "id": "h-spi-cord",
       "level": 1,
       "text": "The injured cord",
-      "minutes": 9
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-spi-cordlead",
+      "content": "The first blow to the cord cannot be undone. The second, from low pressure, low oxygen and continued squeezing, can be prevented. That is your job on the first day, and it starts with a good chart."
+    },
+    {
+      "type": "list",
+      "id": "b-spi-exam",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ex-pow",
+          "text": [
+            {
+              "text": "Power.",
+              "bold": true
+            },
+            {
+              "text": " Test the ten key muscles below on each side and grade them: 0 nothing, 1 a flicker, 2 moves with gravity removed, 3 lifts against gravity, 4 holds against some resistance, 5 normal."
+            }
+          ]
+        },
+        {
+          "id": "i-ex-feel",
+          "text": [
+            {
+              "text": "Feeling.",
+              "bold": true
+            },
+            {
+              "text": " Use cotton and a pin from C2 down to S4 and S5. Compare with the cheek. Score 0 absent, 1 altered, 2 normal."
+            }
+          ]
+        },
+        {
+          "id": "i-ex-per",
+          "text": [
+            {
+              "text": "Perineum.",
+              "bold": true
+            },
+            {
+              "text": " Test pinprick beside the anus. Then, with a gloved finger, ask if he feels the pressure and ask him to squeeze."
+            }
+          ]
+        },
+        {
+          "id": "i-ex-bcr",
+          "text": [
+            {
+              "text": "Bulbocavernosus reflex.",
+              "bold": true
+            },
+            {
+              "text": " With the finger still in place, squeeze the glans or tug the catheter gently. The anus should tighten. If it does not, spinal shock may still be present."
+            }
+          ]
+        },
+        {
+          "id": "i-ex-time",
+          "text": [
+            {
+              "text": "Write the time",
+              "bold": true
+            },
+            {
+              "text": " on every chart, and repeat it after each transfer and whenever he feels different."
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "table",
       "id": "b-spi-key",
-      "rowHeaders": true,
+      "rowHeaders": false,
       "columns": [
-        "Root",
-        "Key muscle",
-        "Root",
-        "Key muscle"
+        "Arm root",
+        "Ask him to",
+        "Leg root",
+        "Ask him to"
       ],
       "rows": [
         {
           "id": "r-k1",
           "cells": [
             "C5",
-            "Elbow flexors",
+            "Bend the elbow (elbow flexors)",
             "L2",
-            "Hip flexors"
+            "Lift the thigh (hip flexors)"
           ]
         },
         {
           "id": "r-k2",
           "cells": [
             "C6",
-            "Wrist extensors",
+            "Cock the wrist up (wrist extensors)",
             "L3",
-            "Knee extensors"
+            "Straighten the knee (knee extensors)"
           ]
         },
         {
           "id": "r-k3",
           "cells": [
             "C7",
-            "Elbow extensors",
+            "Straighten the elbow (elbow extensors)",
             "L4",
-            "Ankle dorsiflexors"
+            "Pull the foot up (ankle dorsiflexors)"
           ]
         },
         {
           "id": "r-k4",
           "cells": [
             "C8",
-            "Finger flexors",
+            "Curl the fingers (finger flexors)",
             "L5",
-            "Long toe extensor"
+            "Lift the big toe (long toe extensor)"
           ]
         },
         {
           "id": "r-k5",
           "cells": [
             "T1",
-            "Little finger abductor",
+            "Spread the little finger (its abductor)",
             "S1",
-            "Ankle plantar flexors"
+            "Push the foot down (ankle plantar flexors)"
           ]
         }
       ],
-      "caption": "The ten muscles of the international (ASIA) chart, tested on both sides. Skin landmarks: C4 top of shoulder, T4 nipple, T10 umbilicus, S4 and S5 around the anus."
+      "caption": "The key muscles of the international chart from the American Spinal Injury Association (ASIA). Skin landmarks: C4 top of the shoulder, T4 nipple, T10 umbilicus, S4 and S5 around the anus."
     },
     {
       "type": "text",
@@ -758,7 +1211,7 @@
           "bold": true
         },
         {
-          "text": " is the lowest segment with normal feeling and at least grade 3 power on both sides, with everything above it normal. Then ask one question: is there any feeling or squeeze at S4 and S5? If not, the injury is complete ("
+          "text": " is the lowest segment with normal feeling and at least grade 3 power on both sides, with everything above it normal. It often differs from the broken bone. Then grade the injury on the ASIA scale. Is there any feeling or squeeze at S4 and S5? If not, the injury is complete ("
         },
         {
           "text": "A",
@@ -793,7 +1246,7 @@
           "bold": true
         },
         {
-          "text": ". Spinal shock hides reflexes and tone for days, so do not call an injury complete until it passes. The bulbocavernosus reflex is among the first to return."
+          "text": ". Sacral sparing matters most, because an incomplete injury can recover. Do not call an injury complete while spinal shock lasts."
         }
       ]
     },
@@ -802,8 +1255,8 @@
       "id": "b-spi-synd",
       "rowHeaders": true,
       "columns": [
-        "Syndrome",
-        "Setting",
+        "Incomplete pattern",
+        "Usual setting",
         "What is lost",
         "Outlook"
       ],
@@ -811,55 +1264,55 @@
         {
           "id": "r-cen",
           "cells": [
-            "Central",
-            "Old neck, hyperextension fall",
-            "Arms worse than legs, hands worst",
-            "Fair: legs first, hands last"
+            "Central cord",
+            "Older person with a narrow canal who falls on the chin",
+            "Arms weaker than legs, hands worst",
+            "Fair: the legs recover first, the hands last"
           ]
         },
         {
           "id": "r-ant",
           "cells": [
-            "Anterior",
-            "Flexion, burst, or loss of the anterior spinal artery",
-            "Power, pain and temperature; position and vibration kept",
+            "Anterior cord",
+            "Flexion or burst injury, or loss of the anterior spinal artery",
+            "Power, pain and temperature. Position and vibration are kept, because the posterior columns survive",
             "Poor"
           ]
         },
         {
           "id": "r-bro",
           "cells": [
-            "Brown-Sequard",
-            "Stab, half the cord",
-            "Same side: power, position. Other side: pain, temperature",
-            "Best"
+            "Brown-Sequard: half the cord",
+            "Stab wound",
+            "On the same side, power and position. On the other side, pain and temperature, because those fibres cross soon after they enter",
+            "The best of all"
           ]
         },
         {
           "id": "r-pos",
           "cells": [
-            "Posterior",
+            "Posterior cord",
             "Rare",
-            "Position and vibration",
-            "Walks badly in the dark"
+            "Position and vibration only",
+            "Walks, but badly in the dark"
           ]
         },
         {
           "id": "r-con",
           "cells": [
-            "Conus",
-            "T12 to L1",
-            "Early bladder and saddle loss, both sides alike, mixed signs",
-            "Bladder recovers poorly"
+            "Conus medullaris: the tip of the cord",
+            "Fracture at T12 to L1",
+            "Bladder and saddle feeling early, both sides alike, with mixed brisk and absent reflexes",
+            "The bladder recovers poorly"
           ]
         },
         {
           "id": "r-cau",
           "cells": [
-            "Cauda equina",
-            "Below L1",
-            "Roots: uneven, flaccid, absent jerks",
-            "Better than cord, if decompressed early"
+            "Cauda equina: the roots below the cord",
+            "Fracture below L1",
+            "Uneven, floppy weakness with absent jerks",
+            "Better than cord injury, if decompressed early"
           ]
         }
       ]
@@ -878,11 +1331,11 @@
           "id": "i-shock",
           "text": [
             {
-              "text": "Pressure.",
+              "text": "Low pressure",
               "bold": true
             },
             {
-              "text": " Low pressure is bleeding until proved otherwise. Neurogenic shock needs a level at T6 or above: warm skin, slow pulse. Give small amounts of fluid, then noradrenaline."
+              "text": " with a fast pulse and cold skin is bleeding, even without belly pain: chest film, pelvic film, bedside ultrasound. Neurogenic shock needs a level at T6 or above, and gives a slow pulse and warm skin: small fluid volumes, then noradrenaline. Spinal shock is different: reflexes and tone are lost, not pressure."
             }
           ]
         },
@@ -890,11 +1343,11 @@
           "id": "i-map",
           "text": [
             {
-              "text": "Mean pressure",
+              "text": "Mean arterial pressure",
               "bold": true
             },
             {
-              "text": " at least 75 to 80 and not above 90 to 95 mmHg for 3 to 7 days (AO Spine and Praxis 2024; weak evidence)."
+              "text": " at least 75 to 80 and not above 90 to 95 mmHg for 3 to 7 days, so that blood reaches the swollen cord (AO Spine and Praxis 2024; weak evidence)."
             }
           ]
         },
@@ -906,7 +1359,7 @@
               "bold": true
             },
             {
-              "text": " C3 to C5 drive the diaphragm. Follow vital capacity: a C6 patient who is well at noon can tire by night."
+              "text": " C3 to C5 supply the diaphragm. A C6 patient who is well at noon can tire by night, so measure vital capacity several times a day. Below about 15 mL/kg, or with a rising carbon dioxide, call the anaesthetist."
             }
           ]
         },
@@ -918,7 +1371,7 @@
               "bold": true
             },
             {
-              "text": " of injury when medically feasible, at any level."
+              "text": " of injury when medically feasible, at any level. Call the spinal surgeon as soon as you have charted a deficit."
             }
           ]
         },
@@ -930,7 +1383,7 @@
               "bold": true
             },
             {
-              "text": " Do not start it by reflex: the gain was small and doubtful, and infection and bleeding rose."
+              "text": " The gain in old trials was small and doubtful, and infection and bleeding rose."
             }
           ]
         },
@@ -942,7 +1395,19 @@
               "bold": true
             },
             {
-              "text": " Avoid suxamethonium from 48 hours after injury: it can release a lethal amount of potassium."
+              "text": " Avoid suxamethonium from 48 hours after injury: denervated muscle can release a lethal amount of potassium."
+            }
+          ]
+        },
+        {
+          "id": "i-gut",
+          "text": [
+            {
+              "text": "Tubes.",
+              "bold": true
+            },
+            {
+              "text": " A bladder catheter, and a nasogastric tube, because the stomach stops emptying and he may vomit lying flat. Start protection against stress ulcers. Keep him warm: he cannot shiver below the level."
             }
           ]
         }
@@ -961,7 +1426,7 @@
               "bold": true
             },
             {
-              "text": " Off the board on arrival. Turn every 2 hours from the first hour."
+              "text": " A sacral sore can cost months. Turn every 2 hours from the first hour, and look at the heels and sacrum each time."
             }
           ]
         },
@@ -973,7 +1438,7 @@
               "bold": true
             },
             {
-              "text": " Indwelling catheter first, then clean intermittent catheterisation. Bowel routine from the first week."
+              "text": " Indwelling catheter first, then clean intermittent catheterisation, usually every 4 to 6 hours so that the bladder holds under 500 mL. Start a bowel routine in the first week."
             }
           ]
         },
@@ -985,7 +1450,7 @@
               "bold": true
             },
             {
-              "text": " Pumps at once; low-molecular-weight heparin within 72 hours if bleeding is controlled. Continue for at least 8 weeks, longer in complete injury."
+              "text": " Pneumatic pumps at once; low-molecular-weight heparin within 72 hours if bleeding is controlled. Continue for at least 8 weeks, longer in complete injury."
             }
           ]
         },
@@ -997,7 +1462,7 @@
               "bold": true
             },
             {
-              "text": " Daily movement and splints. In a C6 patient let the finger flexors stay a little tight: when he lifts the wrist the fingers close (tenodesis grip). Later tendon transfers can restore elbow extension and pinch."
+              "text": " Daily movement and splints. In a C6 patient let the finger flexors stay a little tight: when he lifts the wrist the fingers close (tenodesis grip)."
             }
           ]
         },
@@ -1009,7 +1474,7 @@
               "bold": true
             },
             {
-              "text": " think of new bone around the joint, a clot, infection or a fracture."
+              "text": " think of heterotopic ossification (new bone around the joint), a clot, infection or a fracture."
             }
           ]
         },
@@ -1021,7 +1486,7 @@
               "bold": true
             },
             {
-              "text": " MRI for a syrinx."
+              "text": " MRI for a syrinx (a cavity in the cord)."
             }
           ]
         }
@@ -1036,7 +1501,7 @@
           "bold": true
         },
         {
-          "text": " is an emergency in anyone with an old injury at T6 or above: pounding headache, sweating above the level, a slow pulse and a very high pressure. Sit him up, loosen everything, then unblock the catheter and empty the rectum. If the systolic pressure stays at 150 mmHg or more, give a short-acting drug: a nitrate, or nifedipine 10 mg to bite and swallow."
+          "text": " is an emergency in anyone with an old injury at T6 or above. A full bladder or bowel fires sympathetic nerves that the brain can no longer calm. The signs are a pounding headache, sweating above the level, a slow pulse and a very high pressure. Sit him up, loosen everything, then unblock the catheter and empty the rectum. If the systolic pressure stays at 150 mmHg or more, give a short-acting drug: a nitrate, or nifedipine 10 mg to bite and swallow. Ask about sildenafil or tadalafil first: after one of these in the last 48 hours, do not give a nitrate."
         }
       ]
     },
@@ -1048,7 +1513,7 @@
     {
       "type": "india",
       "id": "b-spi-india",
-      "content": "Road crashes and falls from a height lead in Indian series: about 42% and 33% in 120 patients studied in Puducherry. In that series plain films found only about 6 in 10 of the injuries seen on MRI. Many patients are carried in by the arms and legs. Teach attendants to keep the head, trunk and legs in one line, and send the patient with a written nerve chart and the time. Ask about months of back pain, fever or a gibbus: a small fall can uncover spinal tuberculosis. Lasting cord injury counts as a locomotor disability under the Rights of Persons with Disabilities Act, 2016. Arrange the certificate and Unique Disability ID before discharge. Where rehabilitation beds are few, teach the family skin care and clean catheterisation on the ward.",
+      "content": "Road crashes and falls from a height lead in Indian series: about 42% and 33% in 120 patients studied in Puducherry, where plain films found only about 6 in 10 of the injuries seen on MRI. Many patients are carried in by the arms and legs: teach attendants to keep head, trunk and legs in one line. Ask about months of back pain, fever or a gibbus (a sharp hump): a small fall can uncover spinal tuberculosis. Lasting cord injury counts as a locomotor disability under the Rights of Persons with Disabilities Act, 2016: arrange the certificate and Unique Disability ID before discharge. Teach the family skin care and clean catheterisation on the ward.",
       "sources": [
         "Rights of Persons with Disabilities Act, 2016",
         "Multimodality imaging of acute spinal trauma, Puducherry (2026)",
@@ -1066,23 +1531,23 @@
       "points": [
         {
           "id": "p-1",
-          "text": "Alert and low risk: clear by NEXUS or the Canadian rule. Everyone else: CT, whole spine if one fracture is found."
+          "text": "Alert and low risk: NEXUS or the Canadian rule. Everyone else: CT. One fracture found: image the whole spine."
         },
         {
           "id": "p-2",
-          "text": "Odontoid type II fails to unite. Hangman IIa: no traction."
+          "text": "Odontoid type II often fails to unite. Hangman type IIa: no traction."
         },
         {
           "id": "p-3",
-          "text": "SLIC and TLICS: 3 or less collar or brace, 5 or more surgery, 4 is a choice."
+          "text": "SLIC and TLICS: 3 or less is treated without surgery, 5 or more with it, and 4 is a choice."
         },
         {
           "id": "p-4",
-          "text": "Chance fracture: look for the bowel. Ligament injury needs fixation."
+          "text": "Chance fracture: look for a bowel injury. A tear through ligament needs fixation."
         },
         {
           "id": "p-5",
-          "text": "S4 and S5 decide complete or incomplete."
+          "text": "Feeling or squeeze at S4 and S5 separates an incomplete from a complete cord injury."
         },
         {
           "id": "p-6",
@@ -1090,7 +1555,7 @@
         },
         {
           "id": "p-7",
-          "text": "Stiff spine: CT everything, keep its usual bend, fix long."
+          "text": "Stiff spine: CT all of it, keep its usual bend, fix long."
         }
       ]
     }

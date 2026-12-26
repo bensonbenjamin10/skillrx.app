@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 38
+        "minutes": 57
       },
       {
         "segment": "practice",
-        "minutes": 30
+        "minutes": 44
       },
       {
         "segment": "pg",
-        "minutes": 34
+        "minutes": 46
       },
       {
         "segment": "mbbs",
-        "minutes": 21
+        "minutes": 30
       }
     ],
     "aliases": [
@@ -55,8 +55,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:55:00+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T12:30:00+05:30"
   },
   "warmup": [
     "q-ptd-binder",
@@ -68,21 +67,26 @@
       "id": "h-ptd-first",
       "level": 1,
       "text": "The primary survey, from where the orthopaedic surgeon stands",
-      "minutes": 8
+      "minutes": 13
+    },
+    {
+      "type": "text",
+      "id": "b-ptd-intro",
+      "content": "A patient with several injuries arrives, and the trauma team works around you. You will be called for the pelvis, the femur and the open wounds, and later asked, \"Can this femur be nailed tonight?\" After this note you should be able to put on a tourniquet, a pelvic binder and a traction splint, read the first pelvic film, choose between early fixation and a quick external fixator, and find the injuries that others missed."
     },
     {
       "type": "text",
       "id": "b-ptd-role",
       "content": [
         {
-          "text": "A broken femur is seldom what kills in the first ten minutes, but bleeding from a pelvis, a thigh or an open wound can. In the trauma bay you have three jobs: "
+          "text": "A broken femur seldom kills in the first ten minutes, but bleeding from a pelvis, a thigh or an open wound can. In the trauma bay you have three jobs: "
         },
         {
           "text": "stop limb and pelvic bleeding, straighten and splint, and find what others miss.",
           "bold": true
         },
         {
-          "text": " Follow the ATLS order, xABCDE. The dramatic open ankle waits for the silent chest."
+          "text": " Follow the ATLS (Advanced Trauma Life Support) order, xABCDE, which treats first what kills first. The dramatic open ankle waits for the silent chest."
         }
       ]
     },
@@ -93,57 +97,57 @@
       "rowHeaders": true,
       "columns": [
         "Step",
-        "Threat",
+        "What threatens life",
         "What you do"
       ],
       "rows": [
         {
           "id": "r-x",
           "cells": [
-            "x: pouring blood",
-            "Limb artery, amputation",
-            "Direct pressure. If it still pours, a tourniquet 5 to 7 cm above the wound, off the joint, tight, with the time written on it. Pack the groin or axilla"
+            "x: exsanguinating (pouring) blood",
+            "A torn limb artery or an amputation",
+            "Press directly on it. If it still pours, put a tourniquet 5 to 7 cm above the wound, off the joint, with the time written on it. Pack the groin or axilla, where no tourniquet fits"
           ]
         },
         {
           "id": "r-a",
           "cells": [
             "A: airway and neck",
-            "Obstruction, GCS 8 or less",
-            "Jaw thrust and suction, neck held in line. Do not let limb work delay the tube"
+            "A blocked airway, or a Glasgow Coma Scale (GCS) of 8 or less",
+            "Lift the jaw, suck out the mouth and hold the neck in line. Do not let limb work delay the tube"
           ]
         },
         {
           "id": "r-b",
           "cells": [
             "B: breathing",
-            "Tension, open or massive haemothorax",
-            "Release tension on clinical signs: finger or needle, 4th or 5th space just in front of the mid-axillary line, then a drain"
+            "Air under pressure (tension), an open chest wound, or a chest full of blood",
+            "Release tension on clinical signs, without a film: finger or needle in the 4th or 5th space just in front of the mid-axillary line, then a drain"
           ]
         },
         {
           "id": "r-c",
           "cells": [
             "C: circulation",
-            "Five sites: floor, chest, abdomen, pelvis, long bones",
-            "Pelvic binder, traction splint, blood, tranexamic acid. Chest film, pelvic film, eFAST"
+            "Bleeding at one of five sites: floor, chest, abdomen, pelvis, long bones",
+            "Put on the pelvic binder and the femoral splint. Give blood and tranexamic acid. Get a chest film, a pelvic film and eFAST (bedside ultrasound for blood and air)"
           ]
         },
         {
           "id": "r-d",
           "cells": [
             "D: disability",
-            "Head and cord",
+            "Head and spinal cord injury",
             [
               {
-                "text": "GCS, pupils, and movement of all four limbs "
+                "text": "Record GCS, pupils, and movement of all four limbs "
               },
               {
                 "text": "before",
                 "bold": true
               },
               {
-                "text": " sedation"
+                "text": " sedation, as you cannot test them after it"
               }
             ]
           ]
@@ -152,8 +156,8 @@
           "id": "r-e",
           "cells": [
             "E: exposure",
-            "Missed wounds, cold",
-            "Log-roll once, look at back and perineum, cover open fractures, then warm the patient"
+            "Missed wounds, and cold, which stops blood clotting",
+            "Undress fully and look at the perineum. After a blunt injury, wait for imaging to clear the pelvis before a full log-roll, which can dislodge clot. Cover open fractures and warm the patient"
           ]
         }
       ]
@@ -165,34 +169,149 @@
       "items": [
         {
           "id": "i-look",
-          "text": "Look for deformity, wounds and colour. Compare pulses and feeling with the other side, and write the time."
+          "text": [
+            {
+              "text": "Look",
+              "bold": true
+            },
+            {
+              "text": " for deformity, wounds and colour. Compare pulses and feeling with the other side, and write the time."
+            }
+          ]
         },
         {
           "id": "i-pull",
           "text": [
             {
-              "text": "Give analgesia. Pull a deformed limb straight, then check the pulse and nerves "
+              "text": "Straighten.",
+              "bold": true
+            },
+            {
+              "text": " Give analgesia, then pull steadily in the line of the limb. Check the pulse and nerves "
             },
             {
               "text": "again",
               "bold": true
             },
             {
-              "text": " and record both findings."
+              "text": " and record both findings. A pulse often returns once the limb is straight."
             }
           ]
         },
         {
           "id": "i-splint",
-          "text": "Splint the joint above and below. A traction splint suits a femoral shaft fracture. Do not use one with a broken pelvis or an injury at the knee or ankle on that side."
+          "text": [
+            {
+              "text": "Splint",
+              "bold": true
+            },
+            {
+              "text": " the joints above and below the fracture. This eases pain and slows bleeding."
+            }
+          ]
         },
         {
           "id": "i-joint",
-          "text": "Reduce dislocated joints early: a hip within 6 hours, a knee or ankle that threatens skin or pulse at once."
+          "text": [
+            {
+              "text": "Reduce dislocated joints early:",
+              "bold": true
+            },
+            {
+              "text": " a hip within 6 hours, a knee or ankle that threatens skin or pulse at once."
+            }
+          ]
         },
         {
           "id": "i-open",
-          "text": "Open fracture: IV antibiotic within 1 hour, tetanus cover, one photograph, saline gauze and film."
+          "text": [
+            {
+              "text": "Open fracture:",
+              "bold": true
+            },
+            {
+              "text": " IV antibiotic within 1 hour, tetanus cover, one photograph, saline gauze and a film dressing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ptd-tsplint",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-check",
+          "text": [
+            {
+              "text": "Check that it suits.",
+              "bold": true
+            },
+            {
+              "text": " A traction splint is for a femoral shaft fracture. Do not use one with a broken pelvis, or an injury at the knee or ankle on that side; use a long padded splint."
+            }
+          ]
+        },
+        {
+          "id": "i-pulse",
+          "text": [
+            {
+              "text": "Record",
+              "bold": true
+            },
+            {
+              "text": " the pulse, feeling and ankle movement. Give analgesia or a femoral nerve block."
+            }
+          ]
+        },
+        {
+          "id": "i-ring",
+          "text": [
+            {
+              "text": "Fit it.",
+              "bold": true
+            },
+            {
+              "text": " While a helper pulls steadily on the foot, slide the padded ring up until it rests on the sitting bone (ischial tuberosity). Free the genitals."
+            }
+          ]
+        },
+        {
+          "id": "i-ankle",
+          "text": [
+            {
+              "text": "Fix the padded ankle strap or skin traction,",
+              "bold": true
+            },
+            {
+              "text": " keeping the head of the fibula free: the common peroneal nerve lies there."
+            }
+          ]
+        },
+        {
+          "id": "i-len",
+          "text": [
+            {
+              "text": "Tighten",
+              "bold": true
+            },
+            {
+              "text": " until pain falls and the leg is about as long as the other. Support the thigh and calf on slings."
+            }
+          ]
+        },
+        {
+          "id": "i-stop",
+          "text": [
+            {
+              "text": "Recheck",
+              "bold": true
+            },
+            {
+              "text": " the pulse, ankle movement and the skin under the ring, now and often. If the foot turns cold or numb, loosen it."
+            }
+          ]
         }
       ]
     },
@@ -201,13 +320,44 @@
       "id": "b-ptd-mech",
       "content": [
         {
-          "text": "Read the mechanism and look for the partner injury.",
+          "text": "Ask how it happened, and look for the partner injury.",
           "bold": true
         },
         {
-          "text": " Fall on the heels: calcaneum, tibial plateau, hip, lumbar spine. Dashboard knee: posterior cruciate, patella, posterior hip dislocation, acetabulum. High-energy femoral shaft: look hard at the femoral neck on the same side, with thin CT cuts. Scapula or first rib: chest and great vessels."
+          "text": " Force travels along the skeleton, so one fracture predicts another. A fall on the heels: calcaneum, tibial plateau, hip and lumbar spine. A knee hitting the dashboard: posterior cruciate ligament, patella, posterior hip dislocation and acetabulum. A high-energy femoral shaft: look hard at the femoral neck on the same side, with thin CT cuts, as this crack has been missed in up to 3 in 10. A scapula or first rib: chest and great vessels."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-ptd-neckimg",
+      "kind": "photo",
+      "asset": {
+        "sha256": "a716b4cdacefa2f9de0ca4a84249c25a2aaa61ba10e930d5265eba4b102416b6",
+        "width": 771,
+        "height": 321
+      },
+      "alt": "Two X-rays. A: front view of the pelvis and both thighs, with an orange arrow on a break in the right femoral shaft and a black arrow on the right femoral neck. B: side view of the right thigh with the two shaft ends overlapping (orange arrow) and a black arrow on the femoral neck, where a faint line is hard to see.",
+      "caption": [
+        {
+          "text": "The orange arrows show the obvious break in the femoral shaft. The black arrows show the injury that gets missed: a faint, undisplaced crack in the "
+        },
+        {
+          "text": "neck of the same femur",
+          "bold": true
+        },
+        {
+          "text": ". CT confirmed it. Look here before every femoral nail, because nailing can displace it."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Femoral shaft fracture with an undisplaced neck fracture on the same side (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12637190/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: Int J Surg Case Rep 2025;137:112093, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "question",
@@ -217,7 +367,7 @@
     {
       "type": "table",
       "id": "b-ptd-score",
-      "caption": "Scores: what each one is for",
+      "caption": "Scores: what each one is for. AIS is the Abbreviated Injury Scale, which grades one injury from 1 (minor) to 6 (fatal)",
       "rowHeaders": true,
       "columns": [
         "Score",
@@ -228,24 +378,24 @@
         {
           "id": "r-iss",
           "cells": [
-            "ISS",
-            "Worst injury (AIS 1 to 6) in each of the three worst body regions, squared and added. Over 15 is major trauma; the most is 75",
-            "Audit and research. Known only after all scans"
+            "Injury Severity Score (ISS)",
+            "Take the worst AIS in each of the three worst body regions, square them and add. Over 15 is major trauma; the most is 75",
+            "Audit and research. It is known only after all the scans"
           ]
         },
         {
           "id": "r-niss",
           "cells": [
             "New ISS",
-            "The three worst injuries, whatever the region",
-            "Better when one limb region holds several bad injuries, such as two broken femurs"
+            "Uses the three worst injuries, whatever the region",
+            "Fairer when one region holds several bad injuries, such as two broken femurs"
           ]
         },
         {
           "id": "r-rts",
           "cells": [
             "Revised Trauma Score",
-            "GCS, systolic pressure and breathing rate",
+            "Combines GCS, systolic pressure and breathing rate",
             "Bedside physiology"
           ]
         },
@@ -253,7 +403,7 @@
           "id": "r-berlin",
           "cells": [
             "Berlin definition of polytrauma",
-            "AIS 3 or more in at least two regions, plus one of five: systolic 90 mmHg or less, GCS 8 or less, base excess -6 or worse, INR 1.4 or more, age 70 or more",
+            "AIS 3 or more in at least two regions, plus one of five: systolic 90 mmHg or less, GCS 8 or less, base excess -6 or worse, INR (clotting ratio) 1.4 or more, age 70 or more",
             "Adds the state of the patient to the anatomy"
           ]
         }
@@ -269,21 +419,21 @@
       "id": "h-ptd-bleed",
       "level": 1,
       "text": "Bleeding from bone and pelvis",
-      "minutes": 8
+      "minutes": 14
     },
     {
       "type": "text",
       "id": "b-ptd-blood",
       "content": [
         {
-          "text": "Bone bleeds into closed spaces and you see little of it. A femoral shaft fracture can hide up to 1.5 litres in the thigh, and an unstable pelvis can hold far more. Shock after injury is bleeding until proved otherwise. Resuscitate with "
+          "text": "Most of the bleeding that kills is out of sight. A femoral shaft fracture can hide up to 1.5 litres in the thigh, and an unstable pelvis far more. Shock after injury is bleeding until proved otherwise. Resuscitate with "
         },
         {
           "text": "blood, not saline",
           "bold": true
         },
         {
-          "text": ": red cells, plasma and platelets near 1:1:1, calcium replaced, the patient warm. Cold, acid blood, poor clotting and low calcium feed one another (the lethal diamond; the older triad left out calcium). Until bleeding is controlled accept a systolic of 80 to 90 mmHg, but keep it at 100 to 110 mmHg or more if the head may be injured."
+          "text": ": red cells, plasma and platelets near 1:1:1. Saline dilutes the clotting factors. Replace calcium, which the citrate in stored blood binds, and keep the patient warm. Cold, acid blood, poor clotting and low calcium feed one another (the lethal diamond; the older triad left out calcium). Until bleeding is controlled accept a systolic of 80 to 90 mmHg, so as not to push off fresh clot, but keep it at 100 to 110 mmHg or more if the head may be injured."
         }
       ]
     },
@@ -304,8 +454,8 @@
           "cells": [
             "I",
             "Below 15% (under 750 mL)",
-            "Near normal",
-            "Watch"
+            "Pulse and pressure near normal",
+            "Watch closely"
           ]
         },
         {
@@ -313,7 +463,7 @@
           "cells": [
             "II",
             "15 to 30%",
-            "Fast pulse, narrow pulse pressure, normal systolic",
+            "A fast pulse and a narrow pulse pressure, but a normal systolic",
             "Fluid, possibly blood"
           ]
         },
@@ -322,7 +472,7 @@
           "cells": [
             "III",
             "31 to 40%",
-            "Systolic falls, confusion, little urine",
+            "Systolic falls, with confusion and little urine",
             "Blood"
           ]
         },
@@ -331,7 +481,7 @@
           "cells": [
             "IV",
             "Above 40% (over 2 L)",
-            "Profound shock, drowsy",
+            "Profound shock in a drowsy patient",
             "Massive transfusion and surgery"
           ]
         }
@@ -347,11 +497,85 @@
       "id": "b-ptd-txa",
       "content": [
         {
-          "text": "Tranexamic acid:",
+          "text": "Tranexamic acid",
           "bold": true
         },
         {
-          "text": " 1 g IV over 10 minutes, started within 3 hours of injury, then 1 g over 8 hours. Child: 15 mg/kg (maximum 1 g), then 2 mg/kg an hour for 8 hours. The sooner the better, and after 3 hours it can do harm."
+          "text": " stops the body dissolving its own clots. Give 1 g IV over 10 minutes, started within 3 hours of injury, then 1 g over 8 hours. Child: 15 mg/kg (maximum 1 g), then 2 mg/kg an hour for 8 hours. The sooner the better, and after 3 hours it can do harm."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ptd-tq",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-where",
+          "text": [
+            {
+              "text": "Place",
+              "bold": true
+            },
+            {
+              "text": " the tourniquet on bare skin, 5 to 7 cm above the wound and never over a joint. Empty the pocket under it."
+            }
+          ]
+        },
+        {
+          "id": "i-strap",
+          "text": [
+            {
+              "text": "Pull the strap fully tight",
+              "bold": true
+            },
+            {
+              "text": " before you touch the rod. A slack strap cannot be made tight by the rod."
+            }
+          ]
+        },
+        {
+          "id": "i-twist",
+          "text": [
+            {
+              "text": "Twist the rod",
+              "bold": true
+            },
+            {
+              "text": " until the bleeding stops "
+            },
+            {
+              "text": "and",
+              "bold": true
+            },
+            {
+              "text": " the pulse beyond it is gone. Lock the rod. It hurts, so give analgesia."
+            }
+          ]
+        },
+        {
+          "id": "i-second",
+          "text": [
+            {
+              "text": "Still bleeding?",
+              "bold": true
+            },
+            {
+              "text": " Tighten it, then add a second one just above the first."
+            }
+          ]
+        },
+        {
+          "id": "i-write",
+          "text": [
+            {
+              "text": "Write the time",
+              "bold": true
+            },
+            {
+              "text": " on the patient and say it at handover. Aim for surgical control within 2 hours."
+            }
+          ]
         }
       ]
     },
@@ -362,34 +586,70 @@
       "items": [
         {
           "id": "i-when",
-          "text": "Any shocked patient with a blunt mechanism that could break the pelvis: put it on before the film. Never spring the pelvis to test it."
+          "text": [
+            {
+              "text": "When:",
+              "bold": true
+            },
+            {
+              "text": " any shocked patient with a blunt mechanism that could break the pelvis. Put it on before the film. Never spring the pelvis to test it: that restarts bleeding."
+            }
+          ]
         },
         {
           "id": "i-where",
           "text": [
             {
-              "text": "Centre it on the "
+              "text": "How:",
+              "bold": true
+            },
+            {
+              "text": " bring the knees together and turn the feet in. Feel for the "
             },
             {
               "text": "greater trochanters",
               "bold": true
             },
             {
-              "text": ", not the iliac crests. Bring the knees together and turn the feet in."
+              "text": ". Pass the binder, or a folded bedsheet, under the knees and shuffle it up until it is centred on them, not on the iliac crests. One person on each side pulls it tight; then lock it. A binder on the crests squeezes the belly and leaves the ring open."
             }
           ]
         },
         {
           "id": "i-film",
-          "text": "Take a pelvic film with it on. A good binder can hide an open ring completely, even on CT, so film again after it comes off, once the patient is stable."
+          "text": [
+            {
+              "text": "Film it",
+              "bold": true
+            },
+            {
+              "text": " with the binder on. A good binder can hide an open ring completely, even on CT, so film again after it comes off, once the patient is stable."
+            }
+          ]
         },
         {
           "id": "i-off",
-          "text": "Remove it early, ideally within 24 hours of injury (BOAST), because skin dies under it. Check the skin meanwhile."
+          "text": [
+            {
+              "text": "Remove it early,",
+              "bold": true
+            },
+            {
+              "text": " ideally within 24 hours of injury (BOAST, the British Orthopaedic Association's standards), because skin dies under it. Check the skin meanwhile."
+            }
+          ]
         },
         {
           "id": "i-ureth",
-          "text": "Blood at the meatus, a perineal bruise or a high prostate: most books ask for a urethrogram before a catheter. BOAST accepts one gentle try by an experienced doctor. Look in the rectum and vagina for a bone wound."
+          "text": [
+            {
+              "text": "Look for a torn urethra:",
+              "bold": true
+            },
+            {
+              "text": " blood at the meatus, a perineal bruise or a high prostate. Most books ask for a urethrogram (dye film) before a catheter. BOAST accepts one gentle try by an experienced doctor. Look in the rectum and vagina for a bone wound."
+            }
+          ]
         }
       ]
     },
@@ -429,6 +689,111 @@
       }
     },
     {
+      "type": "list",
+      "id": "b-ptd-film",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-qual",
+          "text": [
+            {
+              "text": "Is it straight?",
+              "bold": true
+            },
+            {
+              "text": " The spinous processes should line up with the symphysis. A turned film fakes a difference between the sides."
+            }
+          ]
+        },
+        {
+          "id": "i-rings",
+          "text": [
+            {
+              "text": "Trace three rings:",
+              "bold": true
+            },
+            {
+              "text": " the pelvic brim, then each obturator foramen. A ring rarely breaks in only one place, so find the second break."
+            }
+          ]
+        },
+        {
+          "id": "i-front",
+          "text": [
+            {
+              "text": "Front:",
+              "bold": true
+            },
+            {
+              "text": " the symphysis should be narrow and level. A gap over 2.5 cm means torn ligaments behind as well."
+            }
+          ]
+        },
+        {
+          "id": "i-back",
+          "text": [
+            {
+              "text": "Back:",
+              "bold": true
+            },
+            {
+              "text": " compare the two sacroiliac joints and the curved lines of the sacral foramina. A broken L5 transverse process, or one half of the pelvis higher, means an unstable back."
+            }
+          ]
+        },
+        {
+          "id": "i-hips",
+          "text": [
+            {
+              "text": "Hips last:",
+              "bold": true
+            },
+            {
+              "text": " both heads in their sockets, and both femoral necks whole."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ptd-hideimg",
+      "kind": "photo",
+      "asset": {
+        "sha256": "840f6900983503cc73f0bfa89101699810dce93a084fc306413bce6e3fbe094a",
+        "width": 705,
+        "height": 300
+      },
+      "alt": "Two pictures of the same pelvis. A: front X-ray with a very wide gap between the pubic bones. B: three-dimensional CT from the front, with the pubic bones much closer together and both sacroiliac joints looking level.",
+      "caption": [
+        {
+          "text": "The same patient before and after a binder. "
+        },
+        {
+          "text": "A:",
+          "bold": true
+        },
+        {
+          "text": " the symphysis is 60 mm apart. "
+        },
+        {
+          "text": "B:",
+          "bold": true
+        },
+        {
+          "text": " with the binder on, the gap is 16 mm and the joints at the back look normal. The CT hid how unstable the back was, and the first fixation, at the front only, failed."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Open-book pelvis before (X-ray) and after (CT) a pelvic binder (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12986503/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray and CT: J Clin Med 2026;15(5):1729, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "algorithm",
       "id": "b-ptd-pelvalg",
       "title": "Shocked patient with a broken pelvis, binder on",
@@ -439,7 +804,7 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Contrast CT. Embolise a blush. Plan fixation when resuscitated."
+              "outcome": "Contrast CT. If it shows a blush (dye leaking from an artery), block that artery through a catheter (embolisation). Plan fixation when resuscitated."
             },
             {
               "label": "No",
@@ -467,7 +832,7 @@
           "branches": [
             {
               "label": "Theatre",
-              "outcome": "Preperitoneal packing with an external fixator. Then angiography if shock persists."
+              "outcome": "External fixator, then preperitoneal packing (swabs pressed against the pelvic wall, outside the peritoneum). Angiography if shock persists."
             },
             {
               "label": "Angiography at once",
@@ -485,7 +850,7 @@
       "type": "trap",
       "id": "b-ptd-traptq",
       "title": "Where people go wrong: a tourniquet nobody owns",
-      "content": "A tourniquet too loose blocks only the veins and makes bleeding worse. One left on and forgotten costs the limb. Write the time on the patient, say it at handover, and aim for surgical control within 2 hours. Do not swap it for a clamp pushed blindly into the wound: the nerve lies beside the artery."
+      "content": "A tourniquet too loose blocks only the veins and makes bleeding worse. One left on and forgotten costs the limb, because nobody thought it was theirs to remove. Name the person who owns it. Do not swap it for a clamp pushed blindly into the wound: the nerve lies beside the artery."
     },
     {
       "type": "question",
@@ -502,25 +867,28 @@
       "id": "h-ptd-when",
       "level": 1,
       "text": "Fix now, or buy time?",
-      "minutes": 9
+      "minutes": 11
     },
     {
       "type": "text",
       "id": "b-ptd-hits",
       "content": [
         {
+          "text": "The question for the femur is not whether to fix it but when. "
+        },
+        {
           "text": "The first hit",
           "bold": true
         },
         {
-          "text": " is the injury. It releases inflammatory signals, and shock and dead tissue amplify them. "
+          "text": " is the injury. It releases inflammatory signals, and shock and dead tissue amplify them. White cells stick in the lungs and vessels leak. "
         },
         {
           "text": "The second hit",
           "bold": true
         },
         {
-          "text": " is what we add: a long operation, blood loss, cold, and marrow pushed into the lungs by reaming. Two hits close together can tip a patient into respiratory distress syndrome and organ failure. But leaving a femur in traction is also a hit: pain, clots, pneumonia and fat embolism. The answer lies between the two."
+          "text": " is what we add: a long operation, blood loss, cold, and marrow pushed into the lungs by reaming. Two hits close together can tip a patient into acute respiratory distress syndrome (ARDS: stiff, wet lungs) and organ failure. But leaving a femur in traction is also a hit: pain, clots, pneumonia and fat embolism. The answer lies between the two."
         }
       ]
     },
@@ -540,15 +908,15 @@
           "cells": [
             "Early total care",
             "Fix every long bone within 24 hours",
-            "Good for the stable patient. Harmed some of the sickest"
+            "Good for the stable patient, but it harmed some of the sickest"
           ]
         },
         {
           "id": "r-dco",
           "cells": [
             "Damage control orthopaedics",
-            "External fixator now, nail later",
-            "For the patient who is not resuscitated. Costs an extra operation and more pin problems"
+            "Put on an external fixator now, and nail later",
+            "For the patient who is not resuscitated. It costs an extra operation and more pin problems"
           ]
         },
         {
@@ -572,7 +940,7 @@
     {
       "type": "table",
       "id": "b-ptd-grade",
-      "caption": "Grading the patient (after Pape): bands overlap, and no single value decides",
+      "caption": "Grading the patient (after Pape). Bands overlap, and no single value decides. PaO2/FiO2 is arterial oxygen over the fraction breathed in: the lower, the worse the lungs",
       "rowHeaders": true,
       "columns": [
         "Measure",
@@ -626,7 +994,7 @@
           "id": "r-plan",
           "cells": [
             "Plan",
-            "Definitive fixation",
+            "Definitive fixation (nail or plate)",
             "Resuscitate, reassess; fix if improving, one bone at a time",
             "Damage control",
             "Life-saving steps only; splint or fixator in intensive care"
@@ -637,6 +1005,19 @@
         "resident",
         "practice",
         "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ptd-lactate",
+      "content": [
+        {
+          "text": "Why lactate and base excess?",
+          "bold": true
+        },
+        {
+          "text": " Tissue that gets too little oxygen makes lactic acid. Lactate rises, and base excess goes negative as acid uses up the blood's buffer. Both can be abnormal while the pressure looks normal, because a young patient clamps down the vessels of skin, gut and muscle. Take a blood gas on arrival and repeat it every few hours: a falling lactate shows that resuscitation is working."
+        }
       ]
     },
     {
@@ -668,7 +1049,7 @@
             },
             {
               "label": "No",
-              "outcome": "External fixator under the same anaesthetic if it is quick, or a splint. Go to intensive care."
+              "outcome": "External fixator under the same anaesthetic if it is quick, or a splint. Then intensive care."
             }
           ]
         },
@@ -707,7 +1088,7 @@
       "id": "b-ptd-evidence",
       "content": [
         {
-          "text": "What the trials show.",
+          "text": "What the studies show.",
           "bold": true
         },
         {
@@ -741,7 +1122,12 @@
       "id": "h-ptd-how",
       "level": 1,
       "text": "Damage control in theatre, and the days after",
-      "minutes": 9
+      "minutes": 12
+    },
+    {
+      "type": "text",
+      "id": "b-ptd-howwhy",
+      "content": "Damage control aims to stop the harm and get out. The frame must hold the length, spare the lungs and leave clean skin for the later nail. It need not look perfect on the film."
     },
     {
       "type": "list",
@@ -750,29 +1136,133 @@
       "items": [
         {
           "id": "i-order",
-          "text": "Order: stop bleeding, restore flow to a limb, open tight compartments, clean open wounds, then stabilise pelvis and femur, then tibia. Reduce dislocations on the way. Arms can usually wait in splints."
+          "text": [
+            {
+              "text": "Order.",
+              "bold": true
+            },
+            {
+              "text": " Stop bleeding, restore flow to a limb, open tight compartments, clean open wounds, then stabilise pelvis and femur, then tibia. Reduce dislocations on the way. Arms can usually wait in splints."
+            }
+          ]
         },
         {
           "id": "i-team",
-          "text": "Set the time aloud before you start, about an hour in all. Work as two teams on two limbs if you can."
+          "text": [
+            {
+              "text": "Clock.",
+              "bold": true
+            },
+            {
+              "text": " Patient supine on a radiolucent table. Set the time aloud before you start, about an hour in all. Work as two teams on two limbs if you can."
+            }
+          ]
         },
         {
           "id": "i-femur",
-          "text": "Femur: two 5 mm threaded pins in each fragment, front or front-outer side. Keep clear of the zone of injury, of the knee joint, and of the line of any plate you may need later."
+          "text": [
+            {
+              "text": "Femur.",
+              "bold": true
+            },
+            {
+              "text": " Two 5 mm threaded pins in each fragment, front or front-outer side, away from the femoral vessels on the inner side. Keep clear of the zone of injury, of the knee joint, and of the line of any plate you may need later."
+            }
+          ]
         },
         {
           "id": "i-tibia",
-          "text": "Tibia: pins in the front-inner surface. The proximal ones stay at least 2 cm below the joint line, outside the capsule. Span the knee or ankle if the fracture is close to it."
+          "text": [
+            {
+              "text": "Tibia.",
+              "bold": true
+            },
+            {
+              "text": " Pins in the front-inner surface, where bone lies under the skin. The proximal ones stay at least 2 cm below the joint line, outside the capsule, so that an infected pin does not infect the knee. Span the knee or ankle if the fracture is close to it."
+            }
+          ]
         },
         {
           "id": "i-tech",
-          "text": "Cut skin, spread to bone, drill through a sleeve with cooling, turn the pin in by hand, and grip both cortices. Pull to length and tighten."
+          "text": [
+            {
+              "text": "Each pin.",
+              "bold": true
+            },
+            {
+              "text": " Cut the skin, spread to bone, drill through a sleeve with cooling (heat kills bone, and the pin loosens), and turn the pin in by hand until it grips both cortices. Join two pins above and two below to a bar, pull to length, correct rotation by the kneecap and foot, and tighten."
+            }
+          ]
         },
         {
           "id": "i-check",
-          "text": "Feel the pulses and the compartments before the drapes come off."
+          "text": [
+            {
+              "text": "Before the drapes come off,",
+              "bold": true
+            },
+            {
+              "text": " feel the pulses and the compartments, shake the frame, and leave room between bar and skin for swelling."
+            }
+          ]
         }
       ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ptd-dcoimg",
+      "kind": "photo",
+      "asset": {
+        "sha256": "f6a94f2c73b19eb4d4219ef5abc8a4d17d35769963a91bdfde0d1ba89a63dbea",
+        "width": 1600,
+        "height": 1106
+      },
+      "alt": "Six pictures of one patient. a: three-dimensional CT of a broken pelvis and a right femoral shaft fracture. b: X-ray of the right femur with four pins from the outer side joined to a bar. c: X-ray of the pelvis with a long screw across the back and one in each pubic bone, and the top of a nail in the right femur. d: X-ray of the whole nail with locking screws. e and f: later X-rays of the pelvis and the healed femur.",
+      "caption": [
+        {
+          "text": "Damage control in one patient. "
+        },
+        {
+          "text": "a:",
+          "bold": true
+        },
+        {
+          "text": " broken pelvis and femur. "
+        },
+        {
+          "text": "b:",
+          "bold": true
+        },
+        {
+          "text": " the quick frame: two pins above the break, two below, one bar. Here they enter from the outer side. "
+        },
+        {
+          "text": "c, d:",
+          "bold": true
+        },
+        {
+          "text": " later, when she was fit, the pelvis was fixed with screws and the femur nailed. "
+        },
+        {
+          "text": "e, f:",
+          "bold": true
+        },
+        {
+          "text": " healed."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Femoral shaft fracture: temporary external fixator, then nail and pelvic screws (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13586100/",
+        "licence": "cc-by-4.0",
+        "credit": "CT and X-rays: J Orthop Traumatol 2026;27:50, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
       "segments": [
         "resident",
         "practice"
@@ -787,7 +1277,7 @@
           "bold": true
         },
         {
-          "text": " when the patient is warm, clotting, breathing well, and lactate is near normal. Older teaching avoids major surgery on days 2 to 4, when inflammation peaks, and aims at days 5 to 10. Do it within about 2 weeks: after that bacteria in the pin tracks threaten the nail. With clean pins, take the frame off and nail in one operation. With an infected pin, remove it, clean the track, splint and wait."
+          "text": " when the patient is warm, clotting, breathing well, and lactate is near normal. Older teaching avoids major surgery on days 2 to 4, when inflammation peaks, and aims at days 5 to 10. Do it within about 2 weeks: after that, bacteria living in the pin tracks can infect the nail. With clean pins, take the frame off and nail in one operation. With an infected pin, remove it, clean the track, splint and wait."
         }
       ]
     },
@@ -805,7 +1295,7 @@
           "id": "r-head",
           "cells": [
             "Head injury",
-            "Never let pressure or oxygen fall: one episode harms the brain. Delay long surgery until GCS and CT are steady. If pressure is monitored, keep it at 22 mmHg or less in the skull, with a perfusion pressure of 60 to 70 mmHg (Brain Trauma Foundation)"
+            "Never let blood pressure or oxygen fall: even one episode harms the brain. Delay long surgery until GCS and CT are steady. If skull pressure is monitored, keep it at 22 mmHg or less, with a perfusion pressure (mean arterial minus skull pressure) of 60 to 70 mmHg (Brain Trauma Foundation)"
           ]
         },
         {
@@ -851,7 +1341,7 @@
               "bold": true
             },
             {
-              "text": " within 24 hours and again when the patient is awake and walking. Feel every bone, move every joint, re-read every film. Hands, feet, wrists, knee ligaments and the femoral neck are the usual misses."
+              "text": " within 24 hours and again when the patient is awake and walking. The first survey looks for what kills, this one for what cripples. Go from scalp to toes: feel every bone, move every joint, test each nerve, stress the knees, and re-read every film. Hands, feet, wrists, knee ligaments and the femoral neck are the usual misses. If something hurts, film it."
             }
           ]
         },
@@ -873,7 +1363,15 @@
         },
         {
           "id": "i-feed",
-          "text": "Feed within a day or two, sit up early, move free joints, and screen for low mood. Many never return to the same work: start rehabilitation on the ward."
+          "text": [
+            {
+              "text": "Recovery:",
+              "bold": true
+            },
+            {
+              "text": " feed within a day or two, sit up early, move free joints, and screen for low mood. Many never return to the same work: start rehabilitation on the ward."
+            }
+          ]
         }
       ]
     },
@@ -887,7 +1385,7 @@
       "id": "h-ptd-crush",
       "level": 1,
       "text": "Crushed limbs and many casualties",
-      "minutes": 6
+      "minutes": 7
     },
     {
       "type": "text",
@@ -898,7 +1396,7 @@
           "bold": true
         },
         {
-          "text": " is the illness of the whole body after a crushed muscle is freed. A thigh trapped for an hour can do it, and the risk climbs steeply after about 4 hours. Potassium, acid and myoglobin wash out while litres of fluid leak into the muscle: shock, a potassium arrest, then kidney failure with dark urine. In disasters it also follows lying under rubble, and at home it follows a long lie after a fall or overdose."
+          "text": " is the illness of the whole body after a crushed muscle is freed. A thigh trapped for an hour can do it, and the risk climbs steeply after about 4 hours. Potassium, acid and myoglobin (the muscle pigment that blocks the kidney) wash out while litres of fluid leak into the muscle: shock, a potassium arrest, then kidney failure with dark urine. In disasters it also follows lying under rubble, and at home it follows a long lie after a fall or overdose."
         }
       ]
     },
@@ -916,21 +1414,21 @@
           "id": "r-before",
           "cells": [
             "Before release",
-            "IV line in a free limb. 0.9% saline 1 L an hour (child 15 to 20 mL/kg an hour). No Ringer's lactate: it contains potassium"
+            "Put an IV line in a free limb. Give 0.9% saline 1 L an hour (child 15 to 20 mL/kg an hour). No Ringer's lactate: it contains potassium"
           ]
         },
         {
           "id": "r-after",
           "cells": [
             "After release",
-            "ECG and potassium at once and often. Halve the rate after 2 hours and follow urine, aiming at 200 to 300 mL an hour if closely watched"
+            "ECG and potassium at once and often. Halve the rate after 2 hours and follow urine, aiming at 200 to 300 mL an hour if closely watched. Creatine kinase, a muscle enzyme, shows how much muscle has died"
           ]
         },
         {
           "id": "r-k",
           "cells": [
-            "ECG changes",
-            "10% calcium gluconate 30 mL IV over 5 to 10 minutes, insulin 10 units with 25 g glucose, salbutamol. Then dialysis"
+            "ECG changes (tall T waves, wide QRS)",
+            "10% calcium gluconate 30 mL IV over 5 to 10 minutes protects the heart. Insulin 10 units with 25 g glucose, and salbutamol, move potassium into cells. Then dialysis"
           ]
         },
         {
@@ -951,7 +1449,7 @@
           "bold": true
         },
         {
-          "text": " The aim changes from the best for each to the most good for the most. The most senior surgeon sorts and does not operate. START sorts by four checks: walks (green); breathing, over 30 a minute is red; radial pulse absent or refill over 2 seconds is red; does not obey is red. All others are yellow. Not breathing after the airway is opened is black. Sort again at the door and before theatre. In theatre, damage control for all: tourniquet, shunt, washout, fixator, leave wounds open."
+          "text": " The aim changes from the best for each to the most good for the most. The most senior surgeon sorts and does not operate. START (simple triage and rapid treatment) sorts by four checks: walks (green); breathing, over 30 a minute is red; radial pulse absent or refill over 2 seconds is red; does not obey is red. All others are yellow. Not breathing after the airway is opened is black. Sort again at the door and before theatre. In theatre, damage control for all: tourniquet, shunt, washout, fixator, leave wounds open."
         }
       ]
     },

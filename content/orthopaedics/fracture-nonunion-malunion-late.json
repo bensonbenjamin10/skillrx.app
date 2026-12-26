@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 35
+        "minutes": 44
       },
       {
         "segment": "practice",
-        "minutes": 25
+        "minutes": 33
       },
       {
         "segment": "pg",
-        "minutes": 30
+        "minutes": 38
       },
       {
         "segment": "mbbs",
-        "minutes": 18
+        "minutes": 25
       }
     ],
     "aliases": [
@@ -53,7 +53,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:57:43+05:30",
+    "draftedAt": "2026-12-26T17:00:00+05:30",
     "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
@@ -66,7 +66,12 @@
       "id": "h-nu-union",
       "level": 1,
       "text": "Has it united, and if not, why?",
-      "minutes": 9
+      "minutes": 12
+    },
+    {
+      "type": "text",
+      "id": "b-nu-intro",
+      "content": "Some fractures do not join, and some join crooked. You will meet them in the review clinic, often on the day the patient expected to be told that all is well. After reading this note you should be able to say whether a fracture has united, work out why one has not, start the right tests, and explain the plan. You will also know the late trouble a fracture can cause in growth plate, muscle, tendon and nerve."
     },
     {
       "type": "text",
@@ -91,7 +96,86 @@
           "bold": true
         },
         {
-          "text": ", in the usual FDA wording, is no union at 9 months with no progress for 3 months. Do not wait for the calendar when the answer is plain: a fracture with a bone gap, or a loose and infected plate, will not join without you. The RUST score counts callus and fracture line on four cortices, from 4 to 12. Many trials call 10 or more united. The \"diamond\" is a checklist for healing: living cells, a scaffold, growth signals and stability, all with a blood supply."
+          "text": ", in the usual wording of the US Food and Drug Administration (FDA), is no union at 9 months with no progress for 3 months. Do not wait for the calendar when the answer is plain: a fracture with a bone gap, or a loose and infected plate, will not join without you."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nu-read",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ask",
+          "text": [
+            {
+              "text": "Ask.",
+              "bold": true
+            },
+            {
+              "text": " Does it hurt to load the limb? Pain that returns is a warning."
+            }
+          ]
+        },
+        {
+          "id": "i-feel",
+          "text": [
+            {
+              "text": "Feel.",
+              "bold": true
+            },
+            {
+              "text": " Press on the fracture. Then stress it gently: movement or sharp pain means it is not united."
+            }
+          ]
+        },
+        {
+          "id": "i-four",
+          "text": [
+            {
+              "text": "Count four cortices",
+              "bold": true
+            },
+            {
+              "text": " on the film: inner and outer on the front view, front and back on the side view. Does bone cross each one? The RUST score gives each cortex 1 to 3 points, so it runs from 4 to 12; many trials call 10 or more united."
+            }
+          ]
+        },
+        {
+          "id": "i-ends",
+          "text": [
+            {
+              "text": "Look at the bone ends.",
+              "bold": true
+            },
+            {
+              "text": " Are they wide or tapered? Is there a gap, or a white cap over the canal?"
+            }
+          ]
+        },
+        {
+          "id": "i-metal",
+          "text": [
+            {
+              "text": "Look at the metal.",
+              "bold": true
+            },
+            {
+              "text": " A dark line round a screw, or a broken plate, means movement or infection."
+            }
+          ]
+        },
+        {
+          "id": "i-old",
+          "text": [
+            {
+              "text": "Lay the old films beside the new one.",
+              "bold": true
+            },
+            {
+              "text": " Progress matters more than one film. If you cannot tell, ask for CT."
+            }
+          ]
         }
       ]
     },
@@ -109,24 +193,24 @@
           "id": "r-mech",
           "cells": [
             "Is it stable?",
-            "Loose fixation, a nail too thin, a gap held open by a plate, a short cast",
-            "Add stability; close the gap"
+            "The fixation is loose, the nail is too thin, a plate holds the gap open, or the cast is too short",
+            "Add stability and close the gap"
           ]
         },
         {
           "id": "r-bio",
           "cells": [
             "Is it alive?",
-            "Open fracture, stripped periosteum, bone loss, a bone with poor supply",
-            "Bring living cells: graft, and sometimes a flap"
+            "An open fracture, stripped periosteum, lost bone, or a bone with a poor blood supply",
+            "Bring living cells: bone graft, and sometimes a flap of muscle or skin"
           ]
         },
         {
           "id": "r-inf",
           "cells": [
             "Is it infected?",
-            "Old open wound, sinus, loose metal, raised CRP. It may be silent",
-            "Prove it and treat it first"
+            "An old open wound, a sinus (a track that drains pus), loose metal, or a raised C-reactive protein (CRP). It may be silent",
+            "Prove it, and treat it first"
           ]
         },
         {
@@ -138,7 +222,7 @@
           ]
         }
       ],
-      "caption": "Ask four questions of every fracture that is slow."
+      "caption": "Ask four questions of every fracture that is slow. They follow the \"diamond\" of healing: cells, a scaffold, growth signals and stability, all with a blood supply."
     },
     {
       "type": "table",
@@ -160,7 +244,7 @@
                 "bold": true
               }
             ],
-            "Wide callus like an elephant foot, line still open",
+            "Wide callus, flared like an elephant's foot, with the fracture line still open",
             "Stability. The blood supply is good",
             "Fix it more firmly. No graft is needed"
           ]
@@ -169,7 +253,7 @@
           "id": "r-oligo",
           "cells": [
             "Oligotrophic",
-            "Little callus, ends not resorbed",
+            "Little callus, but the ends have not been resorbed",
             "Contact between the ends",
             "Reduce and compress; graft if in doubt"
           ]
@@ -183,30 +267,51 @@
                 "bold": true
               }
             ],
-            "Thin, tapered ends, sclerosis, a gap",
-            "Biology",
+            "Thin, tapered or white (sclerotic) ends with a gap",
+            "Living cells",
             "Freshen the ends, graft and fix"
           ]
         },
         {
           "id": "r-pseud",
           "cells": [
-            "Synovial pseudarthrosis",
+            "Synovial pseudarthrosis (false joint)",
             "Rounded, capped ends that move like a joint",
-            "Both; fluid lies between the ends",
-            "Excise the false joint, open the canal, compress and graft"
+            "Both stability and living cells; fluid lies between the ends",
+            "Cut out the false joint, open the canal, compress and graft"
           ]
         },
         {
           "id": "r-infn",
           "cells": [
             "Infected",
-            "Lysis, loose screws, dead bone",
-            "A clean bed",
-            "Debride first, then stability, then bone"
+            "Bone eaten away, loose screws, dead white bone",
+            "A clean, living bed",
+            "Remove dead tissue first, then stabilise, then rebuild the bone"
           ]
         }
-      ]
+      ],
+      "caption": "Read the type from the bone ends. Much callus means the bone is alive but moving; none means it has stopped trying (Weber and Cech)"
+    },
+    {
+      "type": "image",
+      "id": "b-nu-hyperimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "8fcb2059e0919864bfba53db48868738a68cd93177a063a87ebe9afc9d4d649f",
+        "width": 1417,
+        "height": 1440
+      },
+      "alt": "Eight X-rays of one right femur with a nail, numbered 1 to 8. In 1 and 2 the bone ends flare outwards at mid-shaft and a dark line runs between them. In 3 and 4 a small plate lies beside the nail. In 5 to 8 the line fades and disappears.",
+      "caption": "Hypertrophic non-union of the femur. In 1 and 2 the ends are flared, yet a dark line crosses the bone: it is alive, but it moves round the nail. A plate was added beside the nail (3 and 4). At 3 months bone bridges the line (5 and 6), and at 6 months it is gone (7 and 8).",
+      "source": {
+        "origin": "open-licence",
+        "title": "Hypertrophic femoral non-union before and after added plating (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13503584/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Front Med (Lausanne) 2026;13:1877644, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "image",
@@ -246,7 +351,7 @@
               "bold": true
             },
             {
-              "text": " The first injury, open or closed; every operation; wound trouble; smoking; NSAID and steroid use. What can he not do?"
+              "text": " The first injury, open or closed; every operation; wound trouble; smoking; anti-inflammatory painkillers (NSAIDs) and steroids. What can the patient not do?"
             }
           ]
         },
@@ -270,7 +375,7 @@
               "bold": true
             },
             {
-              "text": " Two views plus obliques, compared with the old films. CT shows whether bone really bridges. Full-length standing films if the leg is crooked."
+              "text": " Two views plus oblique views, compared with the old films. CT shows whether bone really bridges. Ask for full-length standing films if the leg is crooked."
             }
           ]
         },
@@ -282,7 +387,7 @@
               "bold": true
             },
             {
-              "text": " Full count, CRP, ESR, HbA1c, vitamin D, calcium, phosphate, alkaline phosphatase, thyroid function and albumin."
+              "text": " Full count, CRP and erythrocyte sedimentation rate (ESR); HbA1c; vitamin D, calcium, phosphate, alkaline phosphatase, thyroid function and albumin."
             }
           ]
         },
@@ -294,7 +399,7 @@
               "bold": true
             },
             {
-              "text": " At least five deep samples, each with a clean instrument, plus histology. Stop antibiotics about 2 weeks before if it is safe, and give the first dose after sampling. Ask for a 14-day culture."
+              "text": " At least five deep samples, each with a clean instrument, plus histology. Stop antibiotics about 2 weeks before if it is safe, and give the first dose after sampling, so that slow bacteria can grow. Ask for a 14-day culture."
             }
           ]
         }
@@ -327,24 +432,24 @@
           "id": "r-fn",
           "cells": [
             "Femoral neck, young adult",
-            "Vertical line shears; blood comes from below",
-            "Exact reduction. Late: valgus osteotomy if the head is alive, or replacement in the old"
+            "A vertical fracture line slides under load, and the blood supply comes from below",
+            "Exact reduction. Late: valgus osteotomy if the head is alive, or joint replacement in the old"
           ]
         },
         {
           "id": "r-sc",
           "cells": [
             "Scaphoid, proximal pole",
-            "Blood enters from the far end",
-            "Early fixation; graft when late"
+            "Its blood enters from the far end, so a fracture cuts it off",
+            "Early fixation; bone graft when late"
           ]
         },
         {
           "id": "r-ti",
           "cells": [
-            "Lower third of tibia",
-            "Little muscle around it; often open",
-            "Early cover, a stable nail"
+            "Lower third of the tibia",
+            "There is little muscle around it, and it is often open",
+            "Early soft tissue cover and a stable nail"
           ]
         },
         {
@@ -358,16 +463,16 @@
         {
           "id": "r-jo",
           "cells": [
-            "Base of the fifth metatarsal (Jones)",
-            "Watershed blood supply",
-            "No weight, or a screw in an athlete"
+            "Base of the fifth metatarsal (Jones fracture)",
+            "It lies between two blood supplies",
+            "Keep weight off it, or use a screw in an athlete"
           ]
         },
         {
           "id": "r-lc",
           "cells": [
-            "Lateral condyle of humerus, child",
-            "Bathed in joint fluid; extensors pull it",
+            "Lateral condyle of the humerus, child",
+            "It is bathed in joint fluid, and the extensor muscles pull it",
             "Fix if displaced more than 2 mm"
           ]
         }
@@ -389,7 +494,12 @@
       "id": "h-nu-treat",
       "level": 1,
       "text": "Making a non-union join",
-      "minutes": 9
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-nu-treatwhy",
+      "content": "Clear infection first, then give the bone whatever it lacks: a firmer hold, living cells, or both. Tell the patient plainly that this may take many months and more than one operation."
     },
     {
       "type": "algorithm",
@@ -467,16 +577,16 @@
         {
           "id": "r-dyn",
           "cells": [
-            "Dynamise a nail: remove the static screw",
-            "Axially stable shaft fracture, distracted, within some months",
-            "Shortens if comminuted. A weak answer later on"
+            "Dynamise a nail: remove a locking screw at one end, so that the ends can close under load",
+            "A shaft fracture that is stable in length but held apart, within some months",
+            "The bone shortens if it is in many pieces. A weak answer later on"
           ]
         },
         {
           "id": "r-exn",
           "cells": [
-            "Exchange nail: ream more, put in a thicker one",
-            "Aseptic shaft of femur or tibia, no large gap",
+            "Exchange nail: take the nail out, ream the canal wider and put in a thicker one",
+            "Uninfected shaft of femur or tibia with no large gap",
             "In a multicentre tibial series 75% united after it. Poor for the humerus"
           ]
         },
@@ -484,40 +594,40 @@
           "id": "r-pl",
           "cells": [
             "Compression plate, with or without graft",
-            "Forearm, humerus, clavicle, ends of long bones",
-            "Needs good skin; strips tissue"
+            "Forearm, humerus, clavicle, and the ends of long bones",
+            "Needs good skin, and strips more tissue"
           ]
         },
         {
           "id": "r-ap",
           "cells": [
-            "Plate added over a nail",
-            "Femur near its ends, where the nail wobbles",
-            "Unicortical or angled screws around the nail"
+            "Plate added beside a nail",
+            "Femur near its wide ends, where the nail wobbles",
+            "Screws must miss the nail: short ones, or angled round it"
           ]
         },
         {
           "id": "r-ring",
           "cells": [
-            "Ring fixator: compress, or transport bone",
-            "Infection, poor skin, shortening, crooked leg",
-            "Months in a frame; pin infection"
+            "Ring fixator (Ilizarov): compress, or cut the bone higher up and slowly move a segment down (bone transport)",
+            "Infection, poor skin, shortening, a crooked leg",
+            "About 1 mm a day after a wait of 5 to 7 days, so months in a frame. Pin infection is common"
           ]
         },
         {
           "id": "r-mem",
           "cells": [
-            "Induced membrane (Masquelet)",
-            "Gaps",
-            "Needs a clean bed and a great deal of graft"
+            "Induced membrane (Masquelet), in two stages: a cement spacer, then graft",
+            "Gaps across the whole shaft",
+            "A living membrane grows round the cement. After 6 to 8 weeks it is opened and packed with graft. Needs a clean bed and a great deal of graft"
           ]
         },
         {
           "id": "r-us",
           "cells": [
             "Low-intensity ultrasound",
-            "Stable, aligned, aseptic non-union in a patient who cannot have surgery",
-            "Evidence is weak"
+            "A stable, straight, uninfected non-union in a patient who cannot have surgery",
+            "The evidence is weak"
           ]
         }
       ],
@@ -525,7 +635,8 @@
         "resident",
         "practice",
         "pg"
-      ]
+      ],
+      "caption": "The methods, and the patient each one suits"
     },
     {
       "type": "question",
@@ -539,35 +650,99 @@
       "items": [
         {
           "id": "i-pl",
-          "text": "Plan the approach through healthy skin, with old scars in mind. Find the nerve before the bone: in the humerus the radial nerve is stuck in scar."
+          "text": [
+            {
+              "text": "Plan",
+              "bold": true
+            },
+            {
+              "text": " the approach through healthy skin, with old scars in mind. Find the nerve before the bone: in the humerus the radial nerve is stuck in scar."
+            }
+          ]
         },
         {
           "id": "i-sa",
-          "text": "Take samples, then give the antibiotic: cefazolin 2 g IV, or 3 g at 120 kg or more."
+          "text": [
+            {
+              "text": "Take samples, then give the antibiotic:",
+              "bold": true
+            },
+            {
+              "text": " cefazolin 2 g IV, or 3 g at 120 kg or more."
+            }
+          ]
         },
         {
           "id": "i-de",
-          "text": "Take out the old metal and all fibrous tissue between the ends. Cut back to bone that bleeds."
+          "text": [
+            {
+              "text": "Clear the gap.",
+              "bold": true
+            },
+            {
+              "text": " Take out the old metal and all fibrous tissue between the ends. Cut back to bone that bleeds in small points."
+            }
+          ]
         },
         {
           "id": "i-ca",
-          "text": "Drill through the closed canal on both sides, so that marrow reaches the gap."
+          "text": [
+            {
+              "text": "Open the canal",
+              "bold": true
+            },
+            {
+              "text": " by drilling through its closed ends on both sides, so that marrow reaches the gap."
+            }
+          ]
         },
         {
           "id": "i-pt",
-          "text": "Petal the cortex: lift thin chips with their muscle still attached (decortication)."
+          "text": [
+            {
+              "text": "Petal the cortex",
+              "bold": true
+            },
+            {
+              "text": " (decortication): with a sharp chisel lift thin chips of bone, 1 to 3 mm thick, with their periosteum and muscle still attached. They act as living graft."
+            }
+          ]
         },
         {
           "id": "i-co",
-          "text": "Correct angle and rotation, then compress. A little shortening is a fair price for contact."
+          "text": [
+            {
+              "text": "Correct",
+              "bold": true
+            },
+            {
+              "text": " angle and rotation, then compress. A little shortening is a fair price for contact."
+            }
+          ]
         },
         {
           "id": "i-gr",
-          "text": "Pack cancellous graft from the iliac crest around the site, not under the plate."
+          "text": [
+            {
+              "text": "Graft.",
+              "bold": true
+            },
+            {
+              "text": " Pack spongy bone from the iliac crest around the site, not under the plate."
+            }
+          ]
         },
         {
           "id": "i-af",
-          "text": "Start joint movement within days. Load according to the hold."
+          "text": [
+            {
+              "text": "Afterwards",
+              "bold": true
+            },
+            {
+              "text": " start joint movement within days. Let the patient load the limb as far as the hold allows."
+            }
+          ]
         }
       ],
       "segments": [
@@ -579,7 +754,7 @@
       "type": "trap",
       "id": "b-nu-gadget",
       "title": "Where people go wrong: buying a machine instead of an operation",
-      "content": "Ultrasound and other stimulators sell hope. In acute tibial fractures treated with a nail, the TRUST trial was stopped because ultrasound gave no benefit, and AAOS (2022) advises against it in fresh clavicle fractures. NICE supports one device for long bone fractures that have failed to heal after 9 months, on weaker evidence, and calls its value uncertain between 3 and 9 months. No wave closes a gap, steadies a loose plate or cures infection. Teriparatide for a slow fracture is also off-label."
+      "content": "In fresh tibial fractures treated with a nail, the TRUST trial was stopped because ultrasound gave no benefit, and the American Academy of Orthopaedic Surgeons (AAOS, 2022) advises against it in fresh clavicle fractures. NICE, the UK guideline body, supports one device for long bone fractures that have failed to heal after 9 months, on weaker evidence, and calls its value uncertain between 3 and 9 months. No wave closes a gap, steadies a loose plate or cures infection. Teriparatide, an osteoporosis drug, is off-label for a slow fracture."
     },
     {
       "type": "text",
@@ -590,7 +765,7 @@
           "bold": true
         },
         {
-          "text": " Infection control and stability come before bone. Remove metal that is loose, excise dead bone until it bleeds, take samples, fill the space with an antibiotic carrier or cement spacer, and hold the limb in a frame or on an antibiotic cement-coated nail. Cover with live muscle or skin. Rebuild the bone once the bed is clean, by graft inside the membrane or by transport. It may be done in one stage when the bug is known, the tissue is good and the gap is small. Discuss amputation honestly when the foot has no feeling, the joints are ruined, or the patient cannot face more years of surgery."
+          "text": " Infection control and stability come before bone, because graft placed in pus dies. Remove metal that is loose, and cut out dead bone until it bleeds. Take samples. Fill the space with cement that carries antibiotic. Hold the limb in a frame, or on a nail coated with antibiotic cement. Cover it with living muscle or skin. Rebuild the bone once the bed is clean, by graft inside the membrane or by transport. It may be done in one stage when the organism is known, the tissue is good and the gap is small. Discuss amputation honestly when the foot has no feeling, the joints are ruined, or the patient cannot face more years of surgery."
         }
       ]
     },
@@ -621,7 +796,7 @@
       "id": "h-nu-mal",
       "level": 1,
       "text": "Malunion and the damaged growth plate",
-      "minutes": 9
+      "minutes": 11
     },
     {
       "type": "text",
@@ -632,14 +807,74 @@
           "bold": true
         },
         {
-          "text": " is a fracture that has joined in a position that harms function, looks or the next joint. The film alone does not make the diagnosis; ask what the patient cannot do. Causes: poor reduction, a cast that let it slip, early loading, or weak fixation in thin bone. Examine angle in both planes, "
+          "text": " is a fracture that has joined in a position that harms function, looks or the next joint. The film alone does not make the diagnosis; ask what the patient cannot do. Causes: poor reduction, a cast that let it slip, early loading, or weak fixation in thin bone."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-nu-rot",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ang",
+          "text": [
+            {
+              "text": "Angle:",
+              "bold": true
+            },
+            {
+              "text": " measure it on both views, because a bend can hide in one. Use full-length films for a leg."
+            }
+          ]
         },
         {
-          "text": "rotation",
-          "bold": true
+          "id": "i-len",
+          "text": [
+            {
+              "text": "Length:",
+              "bold": true
+            },
+            {
+              "text": " put blocks under the short leg until the pelvis is level."
+            }
+          ]
         },
         {
-          "text": ", and length. Compare hip rotation on both sides for a femur, the line from thigh to foot for a tibia, and the direction of the bent fingers for a metacarpal. CT slices through both ends measure rotation."
+          "id": "i-hip",
+          "text": [
+            {
+              "text": "Rotation of a femur:",
+              "bold": true
+            },
+            {
+              "text": " lay the patient prone, bend both knees to a right angle, and let the feet fall outwards, then inwards. Compare the two hips."
+            }
+          ]
+        },
+        {
+          "id": "i-thf",
+          "text": [
+            {
+              "text": "Rotation of a tibia:",
+              "bold": true
+            },
+            {
+              "text": " in the same position look down on the line of the foot against the line of the thigh, and compare sides. For a metacarpal, ask for a fist: no finger should cross its neighbour."
+            }
+          ]
+        },
+        {
+          "id": "i-ct",
+          "text": [
+            {
+              "text": "CT slices",
+              "bold": true
+            },
+            {
+              "text": " through both ends of the bone measure the twist. A plain film does not show it."
+            }
+          ]
         }
       ]
     },
@@ -650,14 +885,14 @@
       "columns": [
         "Bone",
         "Usually tolerated",
-        "Hurts early"
+        "What hurts early"
       ],
       "rows": [
         {
           "id": "r-hum",
           "cells": [
             "Humeral shaft",
-            "About 20 degrees front to back, 30 degrees of varus, 3 cm short",
+            "About 20 degrees front to back, 30 degrees of varus (tilt towards the body), 3 cm short",
             "Very little; the shoulder covers for it"
           ]
         },
@@ -666,7 +901,7 @@
           "cells": [
             "Forearm shafts",
             "Almost none in an adult",
-            "Loss of the bow of the radius: rotation is lost"
+            "Loss of the natural bow of the radius: the palm no longer turns fully up and down"
           ]
         },
         {
@@ -674,7 +909,7 @@
           "cells": [
             "Femoral shaft",
             "Up to about 5 to 10 degrees of tilt, 10 degrees of rotation, 1 to 2 cm short",
-            "Rotation; knee pain, limp"
+            "Rotation, which gives knee pain and a limp"
           ]
         },
         {
@@ -682,7 +917,7 @@
           "cells": [
             "Tibial shaft",
             "Under 5 degrees of varus or valgus, under 10 degrees of rotation, under 1 cm short",
-            "Varus near the ankle"
+            "Varus near the ankle, which overloads one side of the joint"
           ]
         },
         {
@@ -690,7 +925,7 @@
           "cells": [
             "Joint surface",
             "A step under about 2 mm in most joints",
-            "Arthritis, faster with instability"
+            "Arthritis, faster if the joint is also unstable"
           ]
         }
       ],
@@ -709,7 +944,7 @@
               "bold": true
             },
             {
-              "text": " pain, limp, block to movement, unstable joint, or an axis that loads one side of a joint. Not a crooked film in a happy patient."
+              "text": " a patient with pain, a limp, a block to movement, an unstable joint, or a line of load that falls on one side of a joint. Not a crooked film in a happy patient."
             }
           ]
         },
@@ -733,7 +968,7 @@
               "bold": true
             },
             {
-              "text": " full-length films of both sides, find where the two axes cross, and correct angle, rotation and length together. Cut there or in healing metaphysis."
+              "text": " take full-length films of both sides and find where the two axes of the bone cross. Cut there or in nearby metaphysis, and correct angle, rotation and length together."
             }
           ]
         },
@@ -745,7 +980,7 @@
               "bold": true
             },
             {
-              "text": " plate or nail for a one-step correction; a frame for a large, short or badly scarred limb."
+              "text": " a plate or nail for a correction in one step; a frame for a large correction, or a short or badly scarred limb."
             }
           ]
         },
@@ -757,7 +992,7 @@
               "bold": true
             },
             {
-              "text": " nerve stretch (common peroneal when a valgus knee is straightened), compartment syndrome, non-union, stiffness."
+              "text": " nerve stretch (common peroneal when a valgus knee is straightened), compartment syndrome, non-union and stiffness."
             }
           ]
         }
@@ -782,14 +1017,14 @@
           "bold": true
         },
         {
-          "text": " When a growth plate is crushed or crossed by a fracture, a bar of bone can tie epiphysis to metaphysis. A bar at the edge tilts the joint. A bar in the centre holds the middle back while the rim grows, so the end becomes cone-shaped. Complete arrest gives shortening alone. Look for the "
+          "text": " When a growth plate is crushed or crossed by a fracture, a bar of bone can tie the epiphysis to the metaphysis. A bar at the edge tilts the joint. A bar in the centre holds the middle back while the rim grows, so the end becomes cone-shaped. Complete arrest gives shortening alone. Look for the "
         },
         {
           "text": "Park-Harris line",
           "bold": true
         },
         {
-          "text": ": a thin white line laid down at the time of injury. Parallel to the plate, it means even growth. Slanting into the plate, it points to the bar. Film every 3 to 6 months for 12 to 24 months after a risky injury, then map a bar with CT or MRI."
+          "text": ", a thin white line laid down when growth paused at the injury. Parallel to the plate, it means even growth. Slanting into the plate, it points to the bar. Film every 3 to 6 months for 12 to 24 months after a risky injury, then map a bar with CT or MRI."
         }
       ]
     },
@@ -799,42 +1034,42 @@
       "rowHeaders": true,
       "columns": [
         "Situation",
-        "Do"
+        "What to do"
       ],
       "rows": [
         {
           "id": "r-res",
           "cells": [
-            "Bar under half the plate, and at least 2 years of growth left",
+            "The bar covers under half the plate, and at least 2 years of growth are left",
             "Cut out the bar and fill the hole with fat or cement so that it does not come back. Results are best when it is small"
           ]
         },
         {
           "id": "r-ang",
           "cells": [
-            "Tilt as well",
-            "Guided growth with a tension-band plate on the longer side, or an osteotomy"
+            "The bone is tilted as well",
+            "Guided growth, with a small tension-band plate that slows the longer side, or an osteotomy"
           ]
         },
         {
           "id": "r-big",
           "cells": [
-            "Bar over half the plate",
+            "The bar covers over half the plate",
             "Finish the arrest on that side of the plate, correct the angle, and deal with length"
           ]
         },
         {
           "id": "r-pair",
           "cells": [
-            "Forearm or leg: one bone stops",
-            "Its partner overgrows and pushes the joint: stop or shorten the partner"
+            "Forearm or leg: one of the two bones stops growing",
+            "Its partner overgrows and pushes the joint. Stop or shorten the partner"
           ]
         },
         {
           "id": "r-len",
           "cells": [
-            "Length gap at maturity",
-            "Under 2 cm: shoe raise or nothing. 2 to 5 cm: stop the longer side at the right age. Over 5 cm: lengthen"
+            "Difference in length expected at maturity",
+            "Under 2 cm: shoe raise or nothing. 2 to 5 cm: stop the longer side at the right age. Over 5 cm: lengthen the short one"
           ]
         }
       ],
@@ -842,7 +1077,8 @@
         "resident",
         "practice",
         "pg"
-      ]
+      ],
+      "caption": "What to do depends on how big the bar is and how much growth is left"
     },
     {
       "type": "image",
@@ -874,7 +1110,7 @@
       "id": "h-nu-soft",
       "level": 1,
       "text": "Late trouble in muscle, tendon, nerve and joint",
-      "minutes": 8
+      "minutes": 10
     },
     {
       "type": "text",
@@ -885,16 +1121,36 @@
           "bold": true
         },
         {
-          "text": " (post-traumatic ectopic bone) is bone formed in muscle after a bruise, a dislocation or repeated surgery. The usual places are brachialis at the elbow, quadriceps, and the abductors after hip surgery. Head injury, spinal cord injury, burns and forceful stretching add to the risk. At 3 to 6 weeks the part is warm, swollen and stiffer by the week, which can look like infection, a clot or a sarcoma. The X-ray is at first empty, then shows cloudy bone that matures from the outside in: a "
+          "text": " (one form of heterotopic ossification) is bone formed in muscle after a bruise, a dislocation or repeated surgery. The usual places are brachialis at the elbow, quadriceps, and the abductors after hip surgery. Head injury, spinal cord injury, burns and forceful stretching add to the risk. At 3 to 6 weeks the part is warm, swollen and stiffer by the week, which can look like infection, a clot or a sarcoma. The X-ray is at first empty, then shows cloudy bone that matures from the outside in: a "
         },
         {
           "text": "dense rim with a pale centre",
           "bold": true
         },
         {
-          "text": ". A surface osteosarcoma is densest in the middle. Round the hip, Brooker grades it: I islands, II spurs 1 cm or more apart, III under 1 cm apart, IV bridged. If imaging is not typical, scan again in a few weeks before a biopsy, because early tissue looks alarming under the microscope."
+          "text": ". A surface osteosarcoma is densest in the middle. If the picture is not typical, scan again in a few weeks before a biopsy, because early tissue looks alarming under the microscope. Round the hip, Brooker grades it: I islands, II spurs 1 cm or more apart, III under 1 cm apart, IV bridged."
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-nu-moimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "0fc1fc4891c382caefcb0cc52918dcbc178ead34a807a8cdff30d65f9c557701",
+        "width": 709,
+        "height": 552
+      },
+      "alt": "Axial CT of a right shoulder on bone settings. Behind the humeral head and the socket, three yellow arrowheads surround a small oval patch of bone in the muscle. A curved arrow points to its centre, which is darker than its edge.",
+      "caption": "Myositis ossificans in the infraspinatus muscle of a man of 53. Compare the edge with the centre: the rim (arrowheads) is denser than the middle (curved arrow). He recalled no injury, so do not rule it out for want of a story.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT: myositis ossificans of infraspinatus with a denser rim (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6878087/",
+        "licence": "cc-by-4.0",
+        "credit": "CT: Clin Case Rep 2019;7(11):2260-2, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "table",
@@ -909,36 +1165,37 @@
         {
           "id": "r-prev",
           "cells": [
-            "Prevent",
-            "Reduce dislocations early, handle muscle gently, move actively. In high-risk hip surgery a single 7 Gy dose or a short NSAID course. After elbow fixation, indomethacin 25 mg three times a day for 3 weeks is an option",
-            "Radiotherapy soon after an elbow fracture: more non-union"
+            "Prevent it",
+            "Reduce dislocations early, handle muscle gently, move actively. In high-risk hip surgery a single 7 Gy dose of radiotherapy or a short NSAID course. After elbow fixation, indomethacin 25 mg three times a day for 3 weeks is an option",
+            "Give radiotherapy soon after an elbow fracture: more fractures fail to unite"
           ]
         },
         {
           "id": "r-act",
           "cells": [
-            "Hot stage",
+            "Hot stage: warm, swollen, painful",
             "Rest in a splint for a few days, then active movement within comfort",
-            "Massage, stretching under anaesthetic, early excision"
+            "Massage it, stretch it under anaesthetic, or cut it out early"
           ]
         },
         {
           "id": "r-mat",
           "cells": [
-            "Mature bone, function good",
-            "Leave it",
-            "Operate on an X-ray"
+            "Mature bone, and function is good",
+            "Leave it alone",
+            "Operate because of an X-ray"
           ]
         },
         {
           "id": "r-exc",
           "cells": [
-            "Mature bone, movement blocked",
-            "Excise it, usually from about 6 months, when the edge is sharp on CT. Protect the nerve, stop bleeding, move at once, and give prophylaxis",
-            "Wait more than a year: the capsule only tightens"
+            "Mature bone that blocks movement",
+            "Excise it, usually from about 6 months, when the edge is sharp on CT. Protect the nerve, stop bleeding, start movement at once, and give prophylaxis",
+            "Wait more than a year: the joint capsule only tightens"
           ]
         }
-      ]
+      ],
+      "caption": "Match the treatment to the stage of the new bone"
     },
     {
       "type": "table",
@@ -953,15 +1210,15 @@
         {
           "id": "r-epl",
           "cells": [
-            "Rupture of extensor pollicis longus",
+            "Rupture of extensor pollicis longus, the tendon that lifts the thumb tip",
             "Weeks after an undisplaced wrist fracture, the thumb tip drops",
-            "Transfer extensor indicis. The frayed ends cannot be sewn"
+            "Transfer extensor indicis, the spare extensor of the index finger. The frayed ends cannot be sewn"
           ]
         },
         {
           "id": "r-uln",
           "cells": [
-            "Tardy ulnar palsy",
+            "Tardy (late) ulnar palsy",
             "Years after a childhood lateral condyle fracture, a valgus elbow and a numb little finger",
             "Free the nerve and move it forward; correct the elbow if needed"
           ]
@@ -969,44 +1226,45 @@
         {
           "id": "r-volk",
           "cells": [
-            "Volkmann contracture",
-            "Missed compartment syndrome: fingers straighten only when the wrist is bent",
-            "Splint, then slide or release the muscles, later tendon transfer"
+            "Volkmann contracture: forearm muscle replaced by scar",
+            "A missed compartment syndrome. The fingers straighten only when the wrist is bent",
+            "Splint, then slide or release the muscles; later, tendon transfer"
           ]
         },
         {
           "id": "r-avn",
           "cells": [
-            "Dead bone",
-            "Femoral head, proximal scaphoid, body of talus: pain returns after months",
-            "MRI; protect, then rebuild or replace"
+            "Dead bone (avascular necrosis)",
+            "Pain returns after months in the femoral head, proximal scaphoid or body of the talus",
+            "MRI; protect the bone, then rebuild or replace it"
           ]
         },
         {
           "id": "r-stiff",
           "cells": [
             "Stiffness",
-            "The commonest of all: long casts, joint fractures",
-            "Active movement from day 1; release only after therapy fails"
+            "The commonest of all, after long casts and joint fractures",
+            "Active movement from day 1; surgical release only after therapy fails"
           ]
         },
         {
           "id": "r-oa",
           "cells": [
             "Arthritis after a joint fracture",
-            "A step, an unstable joint or cartilage killed on the day",
-            "Unload, simple analgesia, then fuse or replace"
+            "A step, an unstable joint, or cartilage killed on the day of injury",
+            "Unload the joint, simple pain relief, then fuse or replace it"
           ]
         },
         {
           "id": "r-met",
           "cells": [
-            "Metal trouble",
             "Broken plate or nail",
-            "It means non-union until you prove otherwise"
+            "New pain after months of walking on it, because the bone never took over the load",
+            "Treat it as a non-union until you prove otherwise"
           ]
         }
-      ]
+      ],
+      "caption": "Late problems: the story that should make you think of each"
     },
     {
       "type": "question",
@@ -1018,11 +1276,11 @@
       "id": "b-nu-crps",
       "content": [
         {
-          "text": "Regional pain syndrome is a diagnosis you make over weeks.",
+          "text": "Complex regional pain syndrome is a diagnosis you make over weeks.",
           "bold": true
         },
         {
-          "text": " The Budapest criteria need pain out of proportion plus changes in four groups: sensation, colour or temperature, sweating or swelling, and movement or nails and hair. The patient reports at least one in three groups, and you find at least one in two. First exclude a tight cast, infection, a clot, malunion and a trapped nerve. Explain, relieve pain, and get the limb used. Do not put it back in plaster."
+          "text": " The limb hurts far more than the injury explains. The Budapest criteria look for changes in four groups: sensation, colour or temperature, sweating or swelling, and movement or nails and hair. The patient reports at least one in three groups, and you find at least one in two. First exclude a tight cast, infection, a clot, malunion and a trapped nerve. Explain, relieve pain, and get the limb used. Do not put it back in plaster."
         }
       ]
     },

@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 34
+        "minutes": 47
       },
       {
         "segment": "practice",
-        "minutes": 27
+        "minutes": 38
       },
       {
         "segment": "pg",
-        "minutes": 28
+        "minutes": 37
       },
       {
         "segment": "mbbs",
-        "minutes": 20
+        "minutes": 27
       }
     ],
     "aliases": [
@@ -55,7 +55,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:44:49+05:30",
+    "draftedAt": "2026-12-26T18:30:00+05:30",
     "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
@@ -68,21 +68,26 @@
       "id": "h-tib-plateau",
       "level": 1,
       "text": "Tibial plateau: read the fracture and the soft tissues",
-      "minutes": 9
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-tib-intro",
+      "content": "You will meet the broken tibia on most trauma nights: the pedestrian hit by a bumper, the motorcyclist with bone showing through the shin, the toddler who will not walk. What threatens the leg in the first two days is seldom the bone. It is the artery, the compartments and the skin. After this note you will be able to examine and splint such a leg, decide when to wait, and follow the main operations."
     },
     {
       "type": "text",
       "id": "b-tib-mech",
       "content": [
         {
-          "text": "The tibial plateau breaks when the femoral condyle is driven into it. The "
+          "text": "The plateau is the flat top of the tibia, with a medial and a lateral half that carry the femoral condyles. It breaks when a condyle is driven into it. The "
         },
         {
           "text": "lateral",
           "bold": true
         },
         {
-          "text": " side goes more often: the knee sits in slight valgus, a car bumper or a fall pushes it further in, and the lateral plateau is the weaker of the two. Young dense bone splits; old soft bone sinks. The medial plateau is stronger, so breaking it takes far more force, and the knee may have dislocated and gone back. The lateral plateau is convex and sits a little higher than the concave medial one, which helps you tell them apart on a lateral film."
+          "text": " side goes more often: the knee sits in slight valgus, a car bumper or a fall pushes it further in, and the lateral plateau is the weaker of the two. Young dense bone splits; old soft bone sinks. The medial plateau is stronger, so breaking it takes far more force, and the knee may have dislocated and gone back. On a lateral film the lateral plateau is the convex one, a little higher than the concave medial one."
         }
       ]
     },
@@ -91,7 +96,7 @@
       "id": "b-tib-schatz",
       "rowHeaders": true,
       "columns": [
-        "Type",
+        "Schatzker type",
         "Pattern",
         "What it changes"
       ],
@@ -100,8 +105,8 @@
           "id": "r-s1",
           "cells": [
             "I",
-            "Lateral split in young bone",
-            "The lateral meniscus may be trapped in the split. Lag screws, with a buttress plate if the bone is soft"
+            "A split of the lateral plateau, in young bone",
+            "The lateral meniscus may be trapped in the split. Fix with lag screws, and add a buttress plate if the bone is soft"
           ]
         },
         {
@@ -120,7 +125,7 @@
                 "text": " (commonest)"
               }
             ],
-            "Lift the surface, fill the hole below it, buttress plate"
+            "Lift the sunken surface, fill the hole below it, and hold the edge with a buttress plate"
           ]
         },
         {
@@ -128,7 +133,7 @@
           "cells": [
             "III",
             "Lateral depression only, in older bone",
-            "Lift through a window below, with the joint watched by arthroscope or image intensifier"
+            "Lift the surface through a window in the bone below, with the joint watched by arthroscope or image intensifier"
           ]
         },
         {
@@ -141,30 +146,50 @@
                 "bold": true
               },
               {
-                "text": " plateau, sometimes with the spines"
+                "text": " plateau, sometimes with the tibial spines"
               }
             ],
-            "Treat as a knee dislocation: check the popliteal artery, peroneal nerve and ligaments. Medial buttress plate"
+            "Treat as a knee dislocation: check the popliteal artery, the peroneal nerve and the ligaments. Needs a medial buttress plate"
           ]
         },
         {
           "id": "r-s5",
           "cells": [
             "V",
-            "Both condyles, with the shaft still joined to the joint surface",
-            "Expect swollen skin. Often two plates"
+            "Both condyles, with part of the joint surface still joined to the shaft",
+            "Expect swollen skin. Often needs two plates"
           ]
         },
         {
           "id": "r-s6",
           "cells": [
             "VI",
-            "Shaft separated from the joint block",
-            "High energy: compartment syndrome and open wounds. Span first, then plates or a ring fixator"
+            "The shaft is separated from the whole joint block",
+            "High energy: expect compartment syndrome and open wounds. Span first, then plates or a ring fixator"
           ]
         }
       ],
-      "caption": "Schatzker types. They are read from the front view, so CT often shows a fragment at the back that the type does not mention."
+      "caption": "The types are read from the front view, so CT often shows a fragment at the back that the type does not mention. A buttress plate props a fragment from the side."
+    },
+    {
+      "type": "image",
+      "id": "b-tib-platimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "f4438db21b9b07bb5001f416d8c723769822a57489fe59d994d5fe9f50d439ad",
+        "width": 750,
+        "height": 740
+      },
+      "alt": "Two radiographs of a right knee: front view A and oblique view B. Red arrows point into the lateral half of the upper tibia, where the joint surface has sunk and broken up. Yellow arrows point to the lower tip of a long fragment split off the inner side.",
+      "caption": "Fracture of both plateaus (Schatzker V). Red arrows: the lateral joint surface has sunk into the bone. Yellow arrows: the lower tip of a separate medial fragment.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Radiographs: Schatzker V tibial plateau fracture (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11693410/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: Cureus 2024;16(12):e74982, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "list",
@@ -191,7 +216,7 @@
               "bold": true
             },
             {
-              "text": " Feel both foot pulses and measure the ankle-brachial index, above all in type IV and VI. Below 0.9, get a CT angiogram. No pulse after straightening the limb means theatre."
+              "text": " Feel both foot pulses, but a pulse does not exclude an injury. Measure the ankle-brachial index, above all in types IV and VI: inflate a cuff above the ankle, find the pressure at which the foot artery is heard again with a Doppler probe, and divide it by the higher arm systolic pressure. Below 0.9, get a CT angiogram. No pulse after straightening the limb means theatre."
             }
           ]
         },
@@ -199,11 +224,11 @@
           "id": "i-nerve",
           "text": [
             {
-              "text": "Common peroneal nerve.",
+              "text": "Common peroneal nerve",
               "bold": true
             },
             {
-              "text": " Ask for toe and ankle lift and test the first web space."
+              "text": ", which winds round the neck of the fibula. Ask for toe and ankle lift and test feeling in the first web space."
             }
           ]
         },
@@ -215,7 +240,7 @@
               "bold": true
             },
             {
-              "text": " Compartment syndrome was found in 4 to 15% of plateau fractures. In one small series of type IV it was 39%. Look again and again for 48 hours."
+              "text": " Press the calf and shin, move the toes up and down gently, and ask about pain. Compartment syndrome was found in 4 to 15% of plateau fractures. In one small series of type IV it was 39%. Look again and again for 48 hours."
             }
           ]
         },
@@ -227,7 +252,7 @@
               "bold": true
             },
             {
-              "text": " Test stability under anaesthetic. The lateral meniscus is torn in about half and the anterior cruciate in about a third of cases on MRI series."
+              "text": " Test stability under anaesthetic, when it does not hurt. The lateral meniscus is torn in about half and the anterior cruciate in about a third of cases on MRI series."
             }
           ]
         }
@@ -242,7 +267,7 @@
           "bold": true
         },
         {
-          "text": " Front and lateral films, and both obliques if there is no CT. Fat floating on blood in a horizontal-beam film means a hidden fracture. Get a "
+          "text": " Front and lateral films, and both obliques if there is no CT. On the front view follow each joint line, then drop a line from the edge of each femoral condyle: tibia lying outside it means that the plateau is wide. On a side view taken with the patient lying flat, a level line above the patella is marrow fat floating on blood, which means a fracture even if you cannot see one. Get a "
         },
         {
           "text": "CT",
@@ -284,7 +309,7 @@
       "id": "h-tib-fixplateau",
       "level": 1,
       "text": "Treating the plateau fracture",
-      "minutes": 9
+      "minutes": 12
     },
     {
       "type": "text",
@@ -295,7 +320,7 @@
           "bold": true
         },
         {
-          "text": " suits a stable knee with little displacement. Use a hinged brace, move the knee from the first days, and keep full weight off for about 6 to 12 weeks. Film it weekly at first, because lateral fragments sink. Age alone is not a reason to avoid surgery, but in a frail patient who walks little a small step is well tolerated."
+          "text": " suits a stable knee with little displacement. Use a hinged brace and move the knee from the first days so that it does not stiffen. Keep full weight off for about 6 to 12 weeks. Film it weekly at first, because lateral fragments sink. Age alone is no reason to avoid surgery, but a frail patient who walks little tolerates a small step well."
         }
       ]
     },
@@ -367,12 +392,67 @@
     },
     {
       "type": "list",
+      "id": "b-tib-span",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-frame",
+          "text": [
+            {
+              "text": "The frame.",
+              "bold": true
+            },
+            {
+              "text": " Put two pins in the front outer femur and two in the front inner tibia, well below the fracture and outside the planned cuts. Join them with bars, pull the leg out to length, check the film, then tighten."
+            }
+          ]
+        },
+        {
+          "id": "i-blister",
+          "text": [
+            {
+              "text": "Blisters.",
+              "bold": true
+            },
+            {
+              "text": " Leave them whole under a non-stick dressing. If one has burst, clean it and cover the raw bed. Keep cuts away from blood-filled ones, because the skin under them breaks down more often."
+            }
+          ]
+        },
+        {
+          "id": "i-ready",
+          "text": [
+            {
+              "text": "Ready?",
+              "bold": true
+            },
+            {
+              "text": " The swelling has gone down and the skin wrinkles when pinched."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "list",
       "id": "b-tib-steps",
       "style": "number",
       "items": [
         {
           "id": "i-pos",
-          "text": "Supine with the knee bent over a support. Cefazolin 2 g before the cut (3 g if 120 kg or more). Bone graft or substitute ready."
+          "text": [
+            {
+              "text": "Set up.",
+              "bold": true
+            },
+            {
+              "text": " Supine with the knee bent over a support. Cefazolin 2 g before the cut (3 g if 120 kg or more). Bone graft or substitute ready."
+            }
+          ]
         },
         {
           "id": "i-al",
@@ -382,7 +462,7 @@
               "bold": true
             },
             {
-              "text": " cut over Gerdy tubercle, lift tibialis anterior off the bone, and open the joint below the lateral meniscus so you can see the surface. The common peroneal nerve lies behind, round the fibular neck."
+              "text": " cut over Gerdy tubercle, the bump on the front outer tibia where the iliotibial band ends. Lift tibialis anterior off the bone, and open the joint below the lateral meniscus so you can see the surface. The common peroneal nerve lies behind, round the fibular neck."
             }
           ]
         },
@@ -394,27 +474,71 @@
               "bold": true
             },
             {
-              "text": " between the medial gastrocnemius and the pes tendons. Protect the saphenous vein and nerve. Keep the bridge of skin between two cuts as wide as you can, and never use one long midline cut to reach both sides."
+              "text": " between the medial gastrocnemius and the pes tendons (sartorius, gracilis and semitendinosus). Protect the saphenous vein and nerve. Keep the bridge of skin between two cuts as wide as you can, and never use one long midline cut to reach both sides."
             }
           ]
         },
         {
           "id": "i-lift",
-          "text": "Lift the sunken surface from below in one block, a little too high rather than too low. Fill the hole with graft or calcium phosphate cement."
+          "text": [
+            {
+              "text": "Lift",
+              "bold": true
+            },
+            {
+              "text": " the sunken surface from below in one block, a little too high rather than too low. Fill the hole with graft or calcium phosphate cement, or the surface sinks again."
+            }
+          ]
         },
         {
           "id": "i-raft",
-          "text": "Put a row of screws just under the surface, like rafters, through a buttress plate. In a bicondylar fracture fix the medial or posteromedial side first, as it is the simpler half and restores length."
+          "text": [
+            {
+              "text": "Hold",
+              "bold": true
+            },
+            {
+              "text": " it with a row of screws just under the surface, like the rafters under a roof, through a buttress plate. In a bicondylar fracture fix the medial or posteromedial side first, as it is the simpler half and restores length."
+            }
+          ]
         },
         {
           "id": "i-men",
-          "text": "Repair the meniscus; do not remove it. Then check alignment, stability and the compartments before you close."
+          "text": [
+            {
+              "text": "Finish.",
+              "bold": true
+            },
+            {
+              "text": " Repair the meniscus; do not remove it. Then check alignment, stability and the compartments before you close."
+            }
+          ]
         }
       ],
       "segments": [
         "resident",
         "practice"
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-tib-plateimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "e91f52c4e458445df1a62d9eeed90bceef79311b267bed8c467772afcd35cfb0",
+        "width": 750,
+        "height": 683
+      },
+      "alt": "Two radiographs of a knee after surgery. On the front view a long plate lies on the outer side of the upper tibia and a shorter plate on the inner side, with a fan of screws just below the joint line. The side view shows one plate at the front and the shorter plate at the back.",
+      "caption": "The same knee at three months. Two plates, one for each side: a long lateral plate, and a shorter one at the back of the inner side. The screws just below the joint are the rafters that hold up the lifted surface.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Radiographs: lateral and posteromedial plates on a tibial plateau fracture (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11693410/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: Cureus 2024;16(12):e74982, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "pearl",
@@ -425,7 +549,7 @@
           "bold": true
         },
         {
-          "text": " use a ring fixator with a few screws placed through small cuts for the joint. Results are similar to two plates. It avoids large wounds, at the price of pin infection. Keep wires far enough from the joint line to stay out of the capsule, or a pin infection becomes a septic knee."
+          "text": " use a ring fixator: thin wires and pins held on rings round the leg, with a few screws placed through small cuts for the joint. Pooled studies found similar rates of deep infection and reoperation to plates, but more infections in all, mostly at the pins. Keep wires far enough from the joint line to stay out of the capsule, or a pin infection becomes a septic knee."
         }
       ],
       "segments": [
@@ -464,7 +588,7 @@
       "id": "h-tib-shaft",
       "level": 1,
       "text": "Tibial shaft and fibula",
-      "minutes": 10
+      "minutes": 15
     },
     {
       "type": "text",
@@ -478,7 +602,62 @@
           "bold": true
         },
         {
-          "text": ". Blood reaches the shaft from the nutrient artery, which enters the back of the upper third, and from the periosteum. The lower third has little muscle round it and heals slowest. A twist gives a spiral fracture with the fibula broken at another level. A direct blow gives a transverse or comminuted one with both bones broken at the same level."
+          "text": ". Blood reaches the shaft from the nutrient artery, which enters the back of the upper third, and from the periosteum. The lower third has little muscle round it and heals slowest. A twist gives a spiral fracture with the fibula broken at another level. A direct blow gives a transverse or crushed one with both bones broken at the same level."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-tib-first",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-look",
+          "text": [
+            {
+              "text": "Uncover the whole leg.",
+              "bold": true
+            },
+            {
+              "text": " Look for a wound. Feel the pulses, test toe movement and feeling, and write them down."
+            }
+          ]
+        },
+        {
+          "id": "i-line",
+          "text": [
+            {
+              "text": "Straighten it.",
+              "bold": true
+            },
+            {
+              "text": " Give pain relief. One person holds the knee, the other pulls steadily on the heel until the big toe, the kneecap and the front of the hip are in line."
+            }
+          ]
+        },
+        {
+          "id": "i-slab",
+          "text": [
+            {
+              "text": "Splint, do not encase.",
+              "bold": true
+            },
+            {
+              "text": " Pad well, more over the heel, malleoli and fibular neck. Put a back slab from the upper thigh to the toes, with the knee a little bent and the ankle at a right angle. A closed cast on a swollen leg can bring on compartment syndrome."
+            }
+          ]
+        },
+        {
+          "id": "i-again",
+          "text": [
+            {
+              "text": "Check again:",
+              "bold": true
+            },
+            {
+              "text": " pulses, feeling and films. Then examine the leg again and again through the first night. Pain that needs more and more opioid is a warning."
+            }
+          ]
         }
       ]
     },
@@ -511,14 +690,14 @@
           "bold": true
         },
         {
-          "text": " still suit a closed, low-energy fracture that sits well. A common standard is less than 5 degrees of varus or valgus, less than 10 degrees forwards or backwards, less than 5 degrees of rotation, less than 1 cm of shortening, and at least half the bone ends in contact. Start with a cast above the knee, change to one that bears on the patellar tendon, then a functional brace. Film every week for the first month and wedge the cast if it drifts. If the "
+          "text": " still suit a closed, low-energy fracture that sits well. A common standard is less than 5 degrees of varus or valgus, less than 10 degrees forwards or backwards, less than 5 degrees of rotation, less than 1 cm of shortening, and at least half the bone ends in contact. Start with a cast above the knee for about 4 to 6 weeks, change to one that bears on the patellar tendon, then a functional brace. Film every week for the first month and wedge the cast if it drifts. If the "
         },
         {
           "text": "fibula is intact",
           "bold": true
         },
         {
-          "text": ", the tibia tends to drift into varus. In one series of 333 fractures started in a cast, 70% ended in surgery, so tell the patient at the start."
+          "text": ", it props the outer side and the tibia tends to drift into varus. In one series of 333 fractures started in a cast, 70% ended in surgery, so tell the patient at the start."
         }
       ]
     },
@@ -539,6 +718,9 @@
               {
                 "text": "Locked nail",
                 "bold": true
+              },
+              {
+                "text": ": a rod down the marrow, with screws through each end"
               }
             ],
             "Most displaced adult shaft fractures, closed or cleanly debrided",
@@ -548,8 +730,8 @@
         {
           "id": "r-plate",
           "cells": [
-            "Plate through small cuts",
-            "Fractures too near the joint for a nail, narrow canal, open growth plates",
+            "Plate slid in through small cuts",
+            "Fractures too near the joint for a nail, a narrow canal, open growth plates",
             "Skin problems over the inner shin"
           ]
         },
@@ -557,8 +739,8 @@
           "id": "r-exfix",
           "cells": [
             "External fixator",
-            "Dirty wound, unstable patient, arterial repair",
-            "Pin infection. Change to a nail early, if at all"
+            "A dirty wound, an unstable patient, an arterial repair",
+            "Pin infection. Change to a nail early, if at all, before the pin holes are infected"
           ]
         },
         {
@@ -566,15 +748,15 @@
           "cells": [
             "Ring fixator",
             "Bone loss, infection, severe open fractures",
-            "Long treatment, needs a patient who can cope"
+            "Long treatment that the patient must be able to cope with"
           ]
         },
         {
           "id": "r-fib",
           "cells": [
-            "Fibula",
-            "Fix only if it affects the ankle or helps to set length in a low fracture",
-            "Peroneal nerve at the neck"
+            "Fibula plate",
+            "Only if the break affects the ankle, or helps to set length in a low fracture",
+            "The common peroneal nerve at the neck"
           ]
         }
       ]
@@ -588,14 +770,18 @@
           "id": "i-pos",
           "text": [
             {
-              "text": "Knee bent for the approach beside or through the patellar tendon. For the "
+              "text": "Position.",
+              "bold": true
+            },
+            {
+              "text": " Knee bent for the approach beside or through the patellar tendon. For the "
             },
             {
               "text": "suprapatellar",
               "bold": true
             },
             {
-              "text": " approach, the knee is only slightly bent. This helps in upper and lower third fractures, and several studies report less knee pain."
+              "text": " approach, above the kneecap, the knee is only slightly bent. This helps in upper and lower third fractures, and several studies report less knee pain."
             }
           ]
         },
@@ -607,13 +793,33 @@
               "bold": true
             },
             {
-              "text": " just medial to the lateral tibial spine on the front view, and at the front edge of the plateau on the side view."
+              "text": " just medial to the lateral tibial spine on the front view, and at the front edge of the plateau on the side view. Check both views before you open the bone. Too far back damages the joint; too far medial pushes the upper piece into valgus."
             }
           ]
         },
         {
           "id": "i-reduce",
-          "text": "Reduce before you ream. The nail does not reduce a fracture in the wide upper or lower metaphysis."
+          "text": [
+            {
+              "text": "Reduce before you ream",
+              "bold": true
+            },
+            {
+              "text": ", by traction, a clamp or a small plate. Pass the guide wire across the break and check it on two views. The nail straightens the narrow middle of the shaft, but it does not reduce a fracture in the wide upper or lower metaphysis."
+            }
+          ]
+        },
+        {
+          "id": "i-ream",
+          "text": [
+            {
+              "text": "Ream",
+              "bold": true
+            },
+            {
+              "text": " in steps to 1 to 1.5 mm wider than the nail, so that it does not jam, and measure the length."
+            }
+          ]
         },
         {
           "id": "i-upper",
@@ -623,7 +829,7 @@
               "bold": true
             },
             {
-              "text": " the fragment tips into valgus and bends forwards at the front. Prevent it with a semi-extended knee, a slightly lateral entry point, blocking screws or a small plate."
+              "text": " the patellar tendon pulls the top piece, so it tips into valgus and bends forwards at the front. Prevent it with a semi-extended knee, a slightly lateral entry point, a small plate, or blocking screws, which narrow the canal and steer the nail."
             }
           ]
         },
@@ -641,7 +847,15 @@
         },
         {
           "id": "i-lock",
-          "text": "Lock at both ends. Compare rotation with the other leg before you leave theatre, and check the compartments."
+          "text": [
+            {
+              "text": "Lock at both ends.",
+              "bold": true
+            },
+            {
+              "text": " Compare rotation with the other leg before you leave theatre, and check the compartments."
+            }
+          ]
         }
       ],
       "segments": [
@@ -658,7 +872,7 @@
           "bold": true
         },
         {
-          "text": " In the SPRINT trial of 1,226 patients, closed fractures had fewer events with a reamed nail (11%) than an unreamed one (17%). There was no such gain in open fractures. The trial also forbade reoperation for non-union before "
+          "text": " Reaming lets you use a thicker, stronger nail but strips the inner blood supply. In the SPRINT trial of 1,226 patients, closed fractures had fewer events with a reamed nail (11%) than an unreamed one (17%). There was no such gain in open fractures. The trial also forbade reoperation for non-union before "
         },
         {
           "text": "6 months",
@@ -683,7 +897,7 @@
           "bold": true
         },
         {
-          "text": " Give cefazolin 2 g (3 g if 120 kg or more) within 1 hour and every 8 hours. For type III add gentamicin 5 mg/kg once a day, or use ceftriaxone 2 g a day instead if the kidneys are at risk. Add benzylpenicillin or metronidazole for farm soil or sewage. Debride at once if there is such soiling or no blood supply, within 12 hours if high energy, and within 24 hours otherwise. Cover the bone within 72 hours. The upper third is covered with a gastrocnemius flap, the middle third with soleus, and the lower third usually needs a free flap."
+          "text": " Give cefazolin 2 g (3 g if 120 kg or more) within 1 hour and every 8 hours. For type III add gentamicin 5 mg/kg once a day, or use ceftriaxone 2 g a day instead if the kidneys are at risk. Add benzylpenicillin or metronidazole for farm soil or sewage. Debride at once if there is such soiling or no blood supply, within 12 hours if high energy, and within 24 hours otherwise. Cover the bone within 72 hours. A muscle flap reaches only as far as its own vessel allows, so cover goes by thirds: gastrocnemius for the upper, soleus for the middle, and usually a free flap (its vessels joined under a microscope) for the lower."
         }
       ]
     },
@@ -706,7 +920,7 @@
           "bold": true
         },
         {
-          "text": " The leg is the classic site and a young man with a shaft fracture the classic patient. Pain out of proportion and pain on passive toe movement come first. Split everything to skin. Look again within 30 minutes. If the pain has not settled, operate. If he cannot be examined, a "
+          "text": " The leg is the classic site and a young man with a shaft fracture the classic patient. Swelling inside a tight sleeve of fascia shuts the small vessels, and muscle and nerve die while the pulse is still felt. Pain out of proportion, and pain when you move the toes, come first. Split everything to skin. Look again within 30 minutes. If the pain has not settled, operate. If he cannot be examined, a "
         },
         {
           "text": "delta pressure of 30 mmHg or less",
@@ -733,7 +947,7 @@
           "cells": [
             "Lateral",
             "About 2 cm in front of the fibula, roughly midway to the tibial crest",
-            "Anterior and lateral compartments, on each side of the septum",
+            "Anterior and lateral compartments. Find the septum between them and open the fascia on each side of it",
             "Superficial peroneal nerve, which comes through the fascia about 10 to 12 cm above the lateral malleolus"
           ]
         },
@@ -758,7 +972,7 @@
           ]
         }
       ],
-      "caption": "Two-cut, four-compartment fasciotomy of the leg. Make both cuts long enough to open the whole length of each compartment. UK guidance puts the medial cut a little nearer the bone, to stay in front of the perforating vessels that a later flap may need. Look again within 72 hours.",
+      "caption": "Two-cut, four-compartment fasciotomy of the leg. Make both cuts long enough to open the whole length of each compartment. UK guidance puts the medial cut a little nearer the bone, to stay in front of the perforating vessels that a later flap may need. Leave the skin open. Look again within 72 hours.",
       "segments": [
         "resident",
         "practice",
@@ -783,6 +997,26 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-tib-nailimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "51f87e377215db78caa3aa41f8d8cf2f43d0fa2a26190fb1e4f19aa642b5d65d",
+        "width": 750,
+        "height": 843
+      },
+      "alt": "Front view A and side view B of a leg after surgery. A long metal nail fills the tibia from just below the knee to just above the ankle, with several screws across it at each end. The shaft fracture is in line. Rows of small metal staples lie over the skin on both sides of the leg.",
+      "caption": "Locked nail of a shaft fracture in a patient who also had fasciotomies. The nail runs the length of the bone; the screws at each end stop the leg turning or shortening. The staples mark the skin cuts.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Radiographs: tibial shaft fracture with a locked nail, front and side views (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8610431/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: Cureus 2021;13(10):e19083, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "text",
       "id": "b-tib-fibula",
       "content": [
@@ -791,7 +1025,7 @@
           "bold": true
         },
         {
-          "text": " alone breaks from a direct blow; it carries little weight, so a boot and walking are enough once the ankle and knee are proved stable. A high fibular fracture after a twist is an ankle injury until shown otherwise (Maisonneuve). A fracture of the neck or a pulled-off tip threatens the common peroneal nerve and may be part of a posterolateral corner injury of the knee."
+          "text": " alone breaks from a direct blow. It carries little weight, so a boot and walking are enough once the ankle and knee are proved stable. A high fibular fracture after a twist is an ankle injury until shown otherwise (Maisonneuve). A fracture of the neck or a pulled-off tip threatens the common peroneal nerve and may mean torn ligaments at the back outer corner of the knee."
         }
       ]
     },
@@ -809,14 +1043,14 @@
           "bold": true
         },
         {
-          "text": " A stress fracture at the inner back edge of the tibia is on the compression side and heals with rest from impact. One in the "
+          "text": " Suspect a stress fracture, a crack from repeated load; the first film is often normal and MRI shows it. One at the inner back edge of the tibia is squeezed at each step and heals with rest from impact. One in the "
         },
         {
           "text": "front cortex",
           "bold": true
         },
         {
-          "text": " is on the tension side: the film shows a dark line across the cortex, the dreaded black line. It heals badly. Keep weight off; many need a nail."
+          "text": " is pulled apart at each step: the film shows a dark line across the cortex, the dreaded black line. It heals badly. Keep weight off; many need a nail."
         }
       ]
     },
@@ -825,7 +1059,7 @@
       "id": "h-tib-child",
       "level": 1,
       "text": "The child, late problems and India",
-      "minutes": 8
+      "minutes": 9
     },
     {
       "type": "table",
@@ -846,8 +1080,8 @@
                 "bold": true
               }
             ],
-            "9 months to 4 years, a small twist, stops walking. Undisplaced spiral line in the lower tibia; the first film may be normal",
-            "A walking boot for up to 3 weeks was as good as a cast for pain in a 2025 trial. Check the skin under it for pressure marks. New bone shows at 7 to 10 days. Exclude infection"
+            "A child of 9 months to 4 years twists the leg a little and stops walking. A fine spiral line runs through the lower tibia without displacement; the first film may be normal",
+            "A walking boot for up to 3 weeks was as good as a cast for pain in a 2025 trial. Check the skin under it for pressure marks. New bone shows at 7 to 10 days. Exclude infection: fever, or a child who is ill"
           ]
         },
         {
@@ -862,7 +1096,7 @@
                 "text": " (Cozen)"
               }
             ],
-            "Greenstick crack on the inner side, age about 3 to 6",
+            "A greenstick crack on the inner side, at about 3 to 6 years",
             "Mould into varus in a long cast. Warn the parents that the leg may grow into valgus over the next year and usually corrects in 1 to 3 years. Do not rush to osteotomy"
           ]
         },
@@ -875,8 +1109,8 @@
                 "bold": true
               }
             ],
-            "Forced hyperextension. The shaft goes backwards",
-            "Treat as a knee dislocation: the popliteal artery is tied down here. Reduce, pin, watch the pulse"
+            "The knee is forced backwards. The shaft moves back against the popliteal artery",
+            "Treat as a knee dislocation, because the artery is tied down here. Reduce, pin, and watch the pulse"
           ]
         },
         {
@@ -888,8 +1122,8 @@
                 "bold": true
               }
             ],
-            "Boy of 13 to 16 who jumps or lands",
-            "Ogden types I to V, by how far the crack runs up into the joint. Fix if displaced. Compartment syndrome in 2 to 20%, from the anterior tibial recurrent artery"
+            "A boy of 13 to 16 jumps or lands, and the patellar tendon pulls its bone off",
+            "Ogden types I to V, by how far the crack runs up into the joint. Fix if displaced. Compartment syndrome in 2 to 20%, from bleeding of the anterior tibial recurrent artery"
           ]
         },
         {
@@ -899,13 +1133,10 @@
               {
                 "text": "Tibial spine",
                 "bold": true
-              },
-              {
-                "text": " (Meyers and McKeever I to III)"
               }
             ],
-            "Bicycle fall; a child's version of a cruciate tear",
-            "Undisplaced: cast near full extension. Hinged or detached: usually reduce and fix"
+            "A fall from a bicycle: the anterior cruciate ligament pulls off its bone instead of tearing",
+            "Meyers and McKeever type I is undisplaced: cast near full extension. Type II (hinged at the back) and type III (loose): usually reduce and fix"
           ]
         },
         {
@@ -917,7 +1148,7 @@
                 "bold": true
               }
             ],
-            "Twist or road injury",
+            "A twist or a road injury",
             "Most do well in a cast. Elastic nails if unstable, open or with other injuries"
           ]
         }
@@ -932,7 +1163,7 @@
           "bold": true
         },
         {
-          "text": " Under 8 years, up to about 10 degrees of angulation and 10 mm of shortening. Over 8, up to about 5 degrees and 5 mm. Rotation does not correct with growth. With the fibula intact, expect a drift into varus in the first weeks and wedge the cast. A spiral fracture of the tibia in a baby who does not yet walk needs a child protection assessment."
+          "text": " Under 8 years, up to about 10 degrees of angulation and 10 mm of shortening. Over 8, up to about 5 degrees and 5 mm. The young bone straightens as it grows, but rotation does not correct. With the fibula intact, expect a drift into varus in the first weeks and wedge the cast. A spiral fracture of the tibia in a baby who does not yet walk needs a child protection assessment."
         }
       ]
     },
@@ -970,7 +1201,7 @@
           "bold": true
         },
         {
-          "text": " Non-union is commonest here of all long bones: check for infection, then ask whether the fracture lacks stability or biology. Malunion of 5 degrees or more in varus or valgus loads the ankle and knee unevenly. Knee pain is common after a nail, so warn anyone who kneels for work or prayer. Other problems are a stiff ankle, clawed toes from a missed compartment syndrome, and complex regional pain syndrome. Assess every patient for clot risk. After an operated leg fracture, aspirin 81 mg twice daily was non-inferior to enoxaparin 30 mg twice daily for death at 90 days in PREVENT CLOT."
+          "text": " Non-union is commonest here of all long bones: check for infection, then ask whether the fracture lacks stability or biology (living bone and blood supply). Malunion of 5 degrees or more in varus or valgus loads the ankle and knee unevenly. Knee pain is common after a nail, so warn anyone who kneels for work or prayer. Other problems are a stiff ankle, clawed toes from a missed compartment syndrome, and complex regional pain syndrome (burning pain, swelling and colour change). Assess every patient for clot risk. After an operated leg fracture, aspirin 81 mg twice daily was non-inferior to enoxaparin 30 mg twice daily for death at 90 days in the PREVENT CLOT trial."
         }
       ]
     },
@@ -1133,7 +1364,8 @@
         "staged surgery"
       ],
       "teaches": [
-        "b-tib-alg"
+        "b-tib-alg",
+        "b-tib-span"
       ]
     },
     {

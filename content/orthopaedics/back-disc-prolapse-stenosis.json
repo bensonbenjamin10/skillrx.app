@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 36
+        "minutes": 41
       },
       {
         "segment": "practice",
-        "minutes": 28
+        "minutes": 33
       },
       {
         "segment": "pg",
-        "minutes": 30
+        "minutes": 36
       },
       {
         "segment": "mbbs",
-        "minutes": 21
+        "minutes": 26
       }
     ],
     "aliases": [
@@ -53,8 +53,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:22:27+05:30",
-    "reviewModel": "claude-opus-5-6"
+    "draftedAt": "2026-12-26T17:30:00+05:30"
   },
   "warmup": [
     "q-bk-ces",
@@ -66,14 +65,19 @@
       "id": "h-bk-exam",
       "level": 1,
       "text": "Sort it, then examine it",
-      "minutes": 7
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-bk-intro",
+      "content": "Back pain will fill your clinic from the first week. Most of it is harmless and gets better, a little of it needs an operation, and one kind can cost a patient his bladder overnight. After reading this you should be able to sort a back pain in five minutes, examine the lumbar roots, decide who needs an MRI, explain a disc prolapse and its treatment, act on a possible cauda equina syndrome at night, and tell a tight canal from a blocked artery."
     },
     {
       "type": "text",
       "id": "b-bk-sort",
       "content": [
         {
-          "text": "Every back pain goes into one of three boxes in the first five minutes. "
+          "text": "Put every back pain into one of three boxes. "
         },
         {
           "text": "Mechanical,",
@@ -83,18 +87,18 @@
           "text": " about 9 in 10: worse with movement, better with rest. "
         },
         {
-          "text": "Root pain:",
+          "text": "Root pain (sciatica):",
           "bold": true
         },
         {
-          "text": " leg worse than back, below the knee. "
+          "text": " worse in the leg than in the back, and running below the knee. "
         },
         {
           "text": "Serious cause,",
           "bold": true
         },
         {
-          "text": " a few in 100: cancer, infection, fracture, cauda equina syndrome or inflammatory disease. Ask one more thing: is it really the back? The aorta, kidney, pancreas and hip all refer pain there."
+          "text": " a few in 100: cancer, infection, fracture, cauda equina syndrome or inflammatory disease. Then ask if it is really the back. The aorta, kidney, pancreas and hip all refer pain there."
         }
       ]
     },
@@ -103,25 +107,25 @@
       "id": "b-bk-flags",
       "rowHeaders": true,
       "columns": [
-        "Warning",
+        "Warning sign (red flag)",
         "Think of",
-        "Do"
+        "What to do"
       ],
       "rows": [
         {
           "id": "r-ca",
           "cells": [
-            "Past cancer, weight loss, pain at night or in the thoracic spine",
-            "Metastasis, myeloma",
-            "MRI of the whole spine; blood count, calcium, ESR, protein electrophoresis"
+            "Past cancer, weight loss, or pain at night or in the thoracic spine",
+            "Metastasis or myeloma",
+            "MRI of the whole spine; blood count, calcium, ESR (erythrocyte sedimentation rate) and protein electrophoresis"
           ]
         },
         {
           "id": "r-inf",
           "cells": [
-            "Fever, diabetes, dialysis, injected drugs; or weeks of pain with night sweats",
-            "Discitis, epidural abscess, tuberculosis",
-            "CRP, blood cultures, MRI with contrast, biopsy"
+            "Fever, diabetes, dialysis or injected drugs; or weeks of pain with night sweats",
+            "Discitis, epidural abscess or tuberculosis",
+            "CRP (C-reactive protein), blood cultures, MRI with contrast, then biopsy"
           ]
         },
         {
@@ -136,22 +140,22 @@
           "id": "r-ces",
           "cells": [
             "Numb saddle, or a bladder, bowel or sexual change, above all with sciatica on both sides",
-            "Cauda equina syndrome",
-            "Emergency MRI"
+            "Cauda equina syndrome: the roots below the cord are crushed",
+            "Emergency MRI today"
           ]
         },
         {
           "id": "r-spa",
           "cells": [
             "Under 45, slow start, morning stiffness over 30 minutes, eased by exercise",
-            "Axial spondyloarthritis",
-            "CRP, HLA-B27, MRI of the sacroiliac joints"
+            "Axial spondyloarthritis (inflammatory back disease)",
+            "CRP, the HLA-B27 blood test, MRI of the sacroiliac joints"
           ]
         },
         {
           "id": "r-cord",
           "cells": [
-            "Stiff legs, brisk reflexes",
+            "Stiff legs and brisk reflexes",
             "Cord compression above L1",
             "Emergency MRI of the whole spine"
           ]
@@ -168,7 +172,20 @@
           "bold": true
         },
         {
-          "text": " predict who will not get back to work: fear that movement harms, belief that the spine is \"slipped\" or \"worn out\", low mood, trouble at work, a claim. The surgeon's own words can plant them. A short screening score such as STarT Back shows who needs only advice and who needs physiotherapy with psychological support."
+          "text": " predict who will not get back to work: fear that movement harms, belief that the spine is \"slipped\" or \"worn out\", low mood, trouble at work, a claim. The surgeon's own words can plant them. A short questionnaire such as STarT Back shows who needs only advice and who needs physiotherapy with psychological support."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bk-rootlead",
+      "content": [
+        {
+          "text": "Which root?",
+          "bold": true
+        },
+        {
+          "text": " Each root has a muscle, a patch of skin and sometimes a reflex. Two that agree name the root. Test both sides, and grade power from 0 to 5. Quick tests on the feet find weakness that a hand on the couch will miss."
         }
       ]
     },
@@ -177,29 +194,29 @@
       "id": "b-bk-roots",
       "rowHeaders": true,
       "columns": [
-        "Root (usual disc)",
+        "Root (disc that usually hits it)",
         "Weakness",
         "Numbness",
-        "Reflex",
+        "Reflex lost",
         "Quick test"
       ],
       "rows": [
         {
           "id": "r-l4",
           "cells": [
-            "L4 (L3/4)",
-            "Knee extension",
+            "L4 (L3/4 disc)",
+            "Straightening the knee",
             "Inner shin",
-            "Knee",
+            "Knee jerk",
             "Rise from a chair or step up on one leg"
           ]
         },
         {
           "id": "r-l5",
           "cells": [
-            "L5 (L4/5)",
-            "Big toe and ankle up, hip abduction",
-            "Top of the foot, first web",
+            "L5 (L4/5 disc)",
+            "Lifting the big toe and ankle, and hip abduction",
+            "Top of the foot and first web space",
             "None usual",
             "Walk on the heels"
           ]
@@ -207,10 +224,10 @@
         {
           "id": "r-s1",
           "cells": [
-            "S1 (L5/S1)",
-            "Push-off",
+            "S1 (L5/S1 disc)",
+            "Pushing off with the calf",
             "Outer foot and sole",
-            "Ankle",
+            "Ankle jerk",
             "Ten heel raises on one leg"
           ]
         }
@@ -229,7 +246,7 @@
               "bold": true
             },
             {
-              "text": " from behind and the side: a list, a step, a hump, a hairy patch, scars. Bend forward and back."
+              "text": " from behind and the side for a sideways list, a step between spinous processes, a hump, a hairy patch and scars. Then watch the patient bend forward and back."
             }
           ]
         },
@@ -237,11 +254,11 @@
           "id": "i-schober",
           "text": [
             {
-              "text": "Schober (modified):",
+              "text": "Modified Schober test",
               "bold": true
             },
             {
-              "text": " mark 10 cm above and 5 cm below the dimples of Venus. The 15 cm should grow by 5 cm or more on bending forward. Less suggests ankylosing spondylitis."
+              "text": " (does the lumbar spine bend?): mark 10 cm above and 5 cm below the dimples of Venus. The 15 cm should grow by 5 cm or more on bending forward. Less suggests ankylosing spondylitis."
             }
           ]
         },
@@ -249,11 +266,11 @@
           "id": "i-slr",
           "text": [
             {
-              "text": "Straight-leg raise:",
+              "text": "Straight-leg raise",
               "bold": true
             },
             {
-              "text": " leg pain below the knee between about 30 and 70 degrees. Sensitive for L5 and S1. Bending the ankle up makes it worse. Tight hamstrings only pull behind the thigh."
+              "text": " (stretches L5 and S1). Patient flat, other leg flat. Hold the heel, keep the knee straight, lift slowly and stop at the first leg pain. Positive: pain shooting below the knee between about 30 and 70 degrees. Lower the leg a little and bend the ankle up: root pain comes back. Tight hamstrings only pull behind the thigh. It is sensitive but not specific."
             }
           ]
         },
@@ -265,7 +282,7 @@
               "bold": true
             },
             {
-              "text": " lifting the good leg hurts the bad one. Less common, much more specific: often a large or free fragment."
+              "text": " lifting the good leg hurts the bad one. It is present in only about 3 in 10 with a prolapse, but much more specific, and often means a large or free fragment."
             }
           ]
         },
@@ -273,11 +290,11 @@
           "id": "i-fem",
           "text": [
             {
-              "text": "Femoral stretch:",
+              "text": "Femoral stretch",
               "bold": true
             },
             {
-              "text": " prone, bend the knee and lift the thigh. Front-of-thigh pain means L2 to L4."
+              "text": " (L2 to L4): with the patient prone, hold the pelvis down, bend the knee and lift the thigh. Pain in the front of the thigh is positive."
             }
           ]
         },
@@ -285,11 +302,11 @@
           "id": "i-hip",
           "text": [
             {
-              "text": "Always turn the hip",
+              "text": "Always finish",
               "bold": true
             },
             {
-              "text": " inwards, squeeze the sacroiliac joints, feel the foot pulses, and test pinprick round the anus if there is any doubt."
+              "text": " by turning the hip inwards, squeezing the sacroiliac joints and feeling the foot pulses. Test pinprick round the anus if there is any doubt about the bladder or saddle."
             }
           ]
         }
@@ -307,7 +324,7 @@
           "bold": true
         },
         {
-          "text": ". Weak in an L5 lesion, spared when the common peroneal nerve is caught at the neck of the fibula."
+          "text": ". Both are weak in an L5 lesion, because tibialis posterior and gluteus medius are L5 muscles on other nerves. Both are spared when the common peroneal nerve is caught at the neck of the fibula."
         }
       ]
     },
@@ -316,7 +333,12 @@
       "id": "h-bk-care",
       "level": 1,
       "text": "Pain without a root: what helps and what does not",
-      "minutes": 5
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-bk-carelead",
+      "content": "This is the largest group, and the one most often harmed by treatment. The skill is to explain, to keep the patient moving, and to hold back scans, belts and operations that do not help."
     },
     {
       "type": "text",
@@ -327,7 +349,7 @@
           "bold": true
         },
         {
-          "text": " Disc bulges and degeneration are seen in about a third of pain-free people in their 20s and in most in their 60s. MRI is for red flags, for a growing deficit, or for root pain past about 6 weeks when surgery or injection is on the table. Say it in good words: \"wear like grey hair\", not \"degenerative disc disease\"."
+          "text": " Disc bulges and degeneration are seen in about a third of pain-free people in their 20s and in most in their 60s, so a scan finds something in almost everyone. Ask for an MRI for red flags, for a growing deficit, or for root pain past about 6 weeks when surgery or an injection is being considered. Choose good words: \"wear like grey hair\", not \"degenerative disc disease\"."
         }
       ]
     },
@@ -348,40 +370,40 @@
         {
           "id": "r-1",
           "cells": [
-            "Explain, reassure, keep moving, go back to work early",
-            "Bed rest, corsets, traction"
+            "Explain, reassure, keep moving, and go back to work early",
+            "Bed rest, corsets or traction"
           ]
         },
         {
           "id": "r-2",
           "cells": [
-            "Exercise programme; manual therapy only as part of one",
-            "Repeated passive heat and machines"
+            "An exercise programme; manual therapy only as part of one",
+            "Repeated passive heat and electrical treatment"
           ]
         },
         {
           "id": "r-3",
           "cells": [
-            "Short course of an oral NSAID at the lowest dose that works; protect the stomach if at risk",
+            "A short course of an oral NSAID (non-steroidal anti-inflammatory drug) at the lowest dose that works. Check the kidneys, stomach and heart first, and protect the stomach if at risk",
             "Paracetamol alone; gabapentin or pregabalin; opioids for chronic pain"
           ]
         },
         {
           "id": "r-4",
           "cells": [
-            "Combined physical and psychological programme if yellow flags or failure",
+            "A combined physical and psychological programme if there are yellow flags or simple care has failed",
             "Disc replacement, or fusion outside a trial, for back pain alone"
           ]
         },
         {
           "id": "r-5",
           "cells": [
-            "Radiofrequency denervation in chosen patients: pain 5 or more out of 10, and a positive medial branch block",
+            "Radiofrequency denervation (heating the small nerves to the facet joints) in chosen patients: pain 5 or more out of 10, and relief from a test block of the medial branch nerves",
             "Spinal injections for non-specific back pain"
           ]
         }
       ],
-      "caption": "From NICE NG59, updated 2020. WHO (2023) likewise puts education, exercise and psychological support first for chronic pain."
+      "caption": "From the English NICE guideline NG59, updated 2020. The World Health Organization (2023) likewise puts education, exercise and psychological support first for chronic pain."
     },
     {
       "type": "text",
@@ -392,14 +414,14 @@
           "bold": true
         },
         {
-          "text": " Facet: worse on bending back and twisting, no reliable sign; only a block tells. Sacroiliac: below L5, several provocation tests together. Disc: worse on sitting and bending forward. "
+          "text": " Facet joint pain is worse on bending back and twisting, but no sign is reliable: only a block tells. Sacroiliac pain sits below L5, and several provocation tests together suggest it. Disc pain is worse on sitting and bending forward. "
         },
         {
           "text": "Modic changes",
           "bold": true
         },
         {
-          "text": " are signal changes in the bone beside a disc: type 1 swelling, type 2 fat, type 3 sclerosis. Three months of antibiotic was tried for type 1 and for disc prolapse; later blinded trials showed no useful gain and more side effects, so do not prescribe it."
+          "text": " are signal changes in the bone beside a disc on MRI: type 1 swelling, type 2 fat, type 3 sclerosis. Three months of antibiotic was tried for type 1 and for disc prolapse. Later blinded trials showed no useful gain and more side effects, so do not prescribe it."
         }
       ],
       "segments": [
@@ -419,14 +441,14 @@
       "title": "Where people go wrong: calling it \"functional\"",
       "content": [
         {
-          "text": "Waddell's signs (pain on light touch, on pressing the head, relief when distracted, numbness of a whole leg, over-reaction) show "
+          "text": "Waddell's signs are pain on light touch, pain on pressing the head, relief when distracted, numbness of a whole leg, and over-reaction. They show "
         },
         {
           "text": "distress",
           "bold": true
         },
         {
-          "text": ", not lying. They do not exclude disease. Three or more mean that surgery alone will disappoint and that the patient needs wider help."
+          "text": ", not lying, and they do not exclude disease. Several together mean that surgery alone will disappoint and that the patient needs wider help."
         }
       ]
     },
@@ -435,7 +457,30 @@
       "id": "h-bk-disc",
       "level": 1,
       "text": "Disc prolapse",
-      "minutes": 8
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-bk-anat",
+      "content": [
+        {
+          "text": "A disc is a soft nucleus held inside a tough ring, the annulus. At each level two roots matter. The "
+        },
+        {
+          "text": "exiting",
+          "bold": true
+        },
+        {
+          "text": " root leaves through the foramen, high under the pedicle: at L4/5 this is L4. The "
+        },
+        {
+          "text": "traversing",
+          "bold": true
+        },
+        {
+          "text": " root runs down behind the disc to leave one level lower: at L4/5 this is L5. Learn this pair and you can predict the signs from the scan, and the scan from the signs."
+        }
+      ]
     },
     {
       "type": "text",
@@ -446,15 +491,75 @@
           "bold": true
         },
         {
-          "text": " The nucleus works through a tear in the annulus, usually just beside the midline where the posterior ligament is thin. That fragment hits the root on its way to the next level down: "
+          "text": " The nucleus works through a tear in the annulus, usually just beside the midline, where the posterior longitudinal ligament is thin. There it meets the traversing root: "
         },
         {
           "text": "L4/5 hits L5, L5/S1 hits S1",
           "bold": true
         },
         {
-          "text": ". A far lateral prolapse is the exception: L4/5 then hits L4, with severe thigh and shin pain and little on straight-leg raise. Chemical inflammation hurts as much as pressure does. In a teenager, a fragment of the ring apophysis may come with the disc."
+          "text": ". A far lateral prolapse is the exception. It lies in or beyond the foramen and hits the exiting root, so L4/5 then hits L4, with severe thigh and shin pain and little on straight-leg raise. Chemical inflammation hurts as much as pressure does. In a teenager a fragment of the ring apophysis (the growing rim of the vertebra) may come with the disc."
         }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bk-mri",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-mr-id",
+          "text": [
+            {
+              "text": "Check the name, the date and the numbering.",
+              "bold": true
+            },
+            {
+              "text": " Count up from the sacrum. A lumbarised or sacralised vertebra is a common cause of the wrong level."
+            }
+          ]
+        },
+        {
+          "id": "i-mr-sag",
+          "text": [
+            {
+              "text": "Sagittal T2 images:",
+              "bold": true
+            },
+            {
+              "text": " fluid is white. A healthy disc is grey-white, a dry one black. Look for dark disc pushing into the white column, and look at the conus, the bodies and the end plates."
+            }
+          ]
+        },
+        {
+          "id": "i-mr-ax",
+          "text": [
+            {
+              "text": "Axial images at that level:",
+              "bold": true
+            },
+            {
+              "text": " which side, and which root is pushed or hidden? Then look at the foramen and beyond it, where a far lateral fragment is easily missed."
+            }
+          ]
+        },
+        {
+          "id": "i-mr-fit",
+          "text": [
+            {
+              "text": "Ask if it fits.",
+              "bold": true
+            },
+            {
+              "text": " Operate on the patient, not the scan: side, level and signs must agree."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
       ]
     },
     {
@@ -471,7 +576,7 @@
           "id": "r-bulge",
           "cells": [
             "Bulge",
-            "The whole rim spreads; not a prolapse",
+            "The whole rim spreads evenly. This is not a prolapse",
             "Not applicable"
           ]
         },
@@ -479,7 +584,7 @@
           "id": "r-prot",
           "cells": [
             "Protrusion",
-            "Base wider than the bulging tip",
+            "A local bump whose base is wider than its tip",
             "About 4 in 10"
           ]
         },
@@ -487,7 +592,7 @@
           "id": "r-ext",
           "cells": [
             "Extrusion",
-            "Tip wider than the neck; through the annulus",
+            "Disc has come through the annulus, and the tip is wider than the neck",
             "About 2 in 3"
           ]
         },
@@ -495,12 +600,32 @@
           "id": "r-seq",
           "cells": [
             "Sequestration",
-            "Loose fragment, may move up or down",
+            "A loose fragment, which may move up or down",
             "Nearly 9 in 10"
           ]
         }
       ],
       "caption": "The scan that looks worst often has the best natural history. Figures from one meta-analysis; others are similar."
+    },
+    {
+      "type": "image",
+      "id": "b-bk-resorbimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "75256aa41eb58865e3da860ea93c781c462d97261b904e2b14250b101d17b06e",
+        "width": 781,
+        "height": 779
+      },
+      "alt": "Four T2 MRI images of one lumbar spine. Top row: a side view (A) shows a dark round lump of disc behind the lowest spaces, bulging into the white fluid; a cross-section (B) shows dark disc filling one side of the canal and pushing the white sac aside. Bottom row, the same views later (C, D): the lump has gone and the white sac is full and round.",
+      "caption": "A large extrusion that went away without surgery. Before (A, B): dark disc crosses the white fluid column and pushes the sac to one side. After five months of conservative care (C, D): the sac is round again.",
+      "source": {
+        "origin": "open-licence",
+        "title": "T2 MRI of a lumbar disc herniation before and after spontaneous resorption (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13010770/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: NeuroSci 2026;7(2):30, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "text",
@@ -511,14 +636,14 @@
           "bold": true
         },
         {
-          "text": " most sciatica settles within 6 to 12 weeks. Keep him active. An NSAID helps a little. Do not give gabapentinoids, oral steroids or benzodiazepines for sciatica (NICE): pregabalin was no better than placebo in a large trial. An "
+          "text": " most sciatica settles within 6 to 12 weeks. Say so on the first day, keep him active, and give a date to come back. An NSAID helps a little. Do not give gabapentinoids, oral steroids or benzodiazepines for sciatica (NICE): pregabalin was no better than placebo in a large trial. An "
         },
         {
           "text": "epidural",
           "bold": true
         },
         {
-          "text": " steroid with local anaesthetic may be considered for acute severe root pain; the gain is modest and short. "
+          "text": " injection of steroid with local anaesthetic may be considered for acute severe root pain; the gain is modest and short. "
         },
         {
           "text": "Surgery",
@@ -542,7 +667,7 @@
               "bold": true
             },
             {
-              "text": " cauda equina syndrome."
+              "text": " cauda equina syndrome (next section)."
             }
           ]
         },
@@ -578,7 +703,7 @@
               "bold": true
             },
             {
-              "text": " for back pain alone, for a bulge, or for numbness that is fading."
+              "text": " for back pain alone, for a bulge, or for numbness that is fading. Discectomy treats leg pain."
             }
           ]
         }
@@ -598,11 +723,11 @@
           "id": "i-pos",
           "text": [
             {
-              "text": "Prone, belly hanging free,",
+              "text": "Prone with the belly hanging free,",
               "bold": true
             },
             {
-              "text": " so that the epidural veins empty. Guard the eyes, elbows and knees. Cefazolin 2 g within 60 minutes before the cut (3 g if 120 kg or more)."
+              "text": " so that the epidural veins empty and bleed less. Guard the eyes, elbows and knees. Cefazolin 2 g within 60 minutes before the cut (3 g if 120 kg or more)."
             }
           ]
         },
@@ -614,7 +739,7 @@
               "bold": true
             },
             {
-              "text": " before the cut and again before opening the canal."
+              "text": " with a marker before the cut and again before opening the canal. Wrong level is the error that cannot be excused."
             }
           ]
         },
@@ -622,11 +747,11 @@
           "id": "i-app",
           "text": [
             {
-              "text": "Small midline cut,",
+              "text": "Small midline cut.",
               "bold": true
             },
             {
-              "text": " strip muscle on one side, open the ligamentum flavum, trim lamina if needed. Keep the pars and at least half of the facet, or the level becomes unstable. A far lateral fragment is reached from outside the facet, between the muscles (Wiltse)."
+              "text": " Strip muscle on one side, open the ligamentum flavum, and trim lamina if needed. Keep the pars and at least half of the facet, or the level becomes unstable. A far lateral fragment is reached from outside the facet, between the muscles (Wiltse approach)."
             }
           ]
         },
@@ -634,11 +759,11 @@
           "id": "i-root",
           "text": [
             {
-              "text": "Find the root,",
+              "text": "Find the root",
               "bold": true
             },
             {
-              "text": " move it gently towards the midline, and take the loose fragment. Look for a second one under the root."
+              "text": " before you cut anything. Move it gently towards the midline and take the loose fragment. Look for a second one under the root. The job is done when the root is slack and moves freely."
             }
           ]
         },
@@ -650,7 +775,7 @@
               "bold": true
             },
             {
-              "text": " The iliac vessels and aorta lie in front of the annulus. Sudden shock: turn him over and open the belly."
+              "text": " The iliac vessels and aorta lie in front of the annulus, and bleeding there may not show in the wound. Sudden shock: turn him over and open the belly."
             }
           ]
         },
@@ -658,11 +783,11 @@
           "id": "i-out",
           "text": [
             {
-              "text": "Afterwards:",
+              "text": "Afterwards",
               "bold": true
             },
             {
-              "text": " walk the same day, go home early. Tubular and endoscopic methods give similar long-term results."
+              "text": " let him walk the same day and go home early. Tubular and endoscopic methods give similar long-term results. In a 2026 trial, two weeks of limits on sitting, lifting and hard effort gave no better result at one year, so let comfort guide him."
             }
           ]
         }
@@ -670,6 +795,19 @@
       "segments": [
         "resident",
         "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bk-ward",
+      "content": [
+        {
+          "text": "Your evening round after spinal surgery.",
+          "bold": true
+        },
+        {
+          "text": " Check four things and write the time: power in both feet, feeling in the saddle, urine passed, and the wound. Compare with the chart from before surgery. Pain that climbs despite analgesia, new weakness or a numb saddle is an epidural haematoma until MRI shows otherwise. Call your senior at once: recovery is better when it is emptied within hours."
+        }
       ]
     },
     {
@@ -686,31 +824,31 @@
           "id": "r-dura",
           "cells": [
             "Dural tear",
-            "Clear fluid at operation; later a headache on standing or a wet wound",
-            "Repair at once; outcome is then usually good"
+            "Clear fluid at operation; later a headache on standing, or a wet wound",
+            "Repair at once; the outcome is then usually good"
           ]
         },
         {
           "id": "r-haem",
           "cells": [
             "Epidural haematoma",
-            "Severe pain, new weakness or numb saddle within hours",
+            "Severe pain, new weakness or a numb saddle within hours",
             "Emergency MRI and evacuation"
           ]
         },
         {
           "id": "r-dis",
           "cells": [
-            "Discitis",
-            "Fierce back pain some weeks after early relief; CRP climbs again",
-            "MRI, biopsy, antibiotics"
+            "Discitis (infected disc space)",
+            "Fierce back pain some weeks after early relief; the CRP climbs again",
+            "MRI, biopsy, then antibiotics"
           ]
         },
         {
           "id": "r-rec",
           "cells": [
-            "Recurrence, about 5 to 11%",
-            "Leg pain returns after a clear gap",
+            "Recurrent prolapse, about 5 to 11%",
+            "Leg pain returns after a clear pain-free gap",
             "MRI with contrast: scar lights up, disc does not. Repeat discectomy if severe"
           ]
         },
@@ -726,8 +864,8 @@
           "id": "r-chr",
           "cells": [
             "Persistent pain",
-            "Same or new pain, clean scan",
-            "Pain programme; not one operation after another"
+            "Same or new pain with a clean scan",
+            "Pain programme, and not one operation after another"
           ]
         }
       ]
@@ -742,14 +880,14 @@
       "id": "h-bk-ces",
       "level": 1,
       "text": "Cauda equina syndrome: the one you must not miss",
-      "minutes": 6
+      "minutes": 8
     },
     {
       "type": "text",
       "id": "b-bk-ces",
       "content": [
         {
-          "text": "The cord ends at about L1/2. Below it the sac holds only roots, and a big central prolapse, most often at L4/5 or L5/S1, can crush them all. "
+          "text": "The cord ends at about L1/2. Below it the sac holds only roots, the cauda equina, which supply the bladder, bowel, saddle and legs. A big central prolapse, most often at L4/5 or L5/S1, can crush them all, and function lost for long does not return. "
         },
         {
           "text": "Five features:",
@@ -770,7 +908,7 @@
         "height": 464
       },
       "alt": "Three sagittal T2-weighted MRI images of the lumbar spine, labelled a, b and c. In the middle image (b) an orange arrow points to a large disc herniation at L4-L5 that bulges backwards and fills the spinal canal, compressing the bright fluid column and the nerve roots.",
-      "caption": "Large central L4/5 prolapse (arrow, b) in a patient with cauda equina syndrome. The bright fluid column stops at the disc: every root below is squeezed.",
+      "caption": "Large central L4/5 prolapse (arrow, b) in a patient with cauda equina syndrome. Follow the white fluid down: it stops at the disc, so every root below is squeezed.",
       "source": {
         "origin": "open-licence",
         "title": "Sagittal T2 MRI: large L4-L5 disc herniation causing cauda equina syndrome (Figure 1)",
@@ -781,12 +919,79 @@
       }
     },
     {
+      "type": "list",
+      "id": "b-bk-cesexam",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-ce-ask",
+          "text": [
+            {
+              "text": "Ask plainly,",
+              "bold": true
+            },
+            {
+              "text": " in private: Does wiping feel normal? Do you feel the urine pass? Has the stream changed? Any leak? Any change in erection or sexual feeling?"
+            }
+          ]
+        },
+        {
+          "id": "i-ce-pin",
+          "text": [
+            {
+              "text": "Test the saddle.",
+              "bold": true
+            },
+            {
+              "text": " Patient on the side, with a chaperone. Use a clean pin beside the anus, on the perineum and on the inner buttock, right and left. Compare with the thigh."
+            }
+          ]
+        },
+        {
+          "id": "i-ce-leg",
+          "text": [
+            {
+              "text": "Test power and reflexes",
+              "bold": true
+            },
+            {
+              "text": " in both legs."
+            }
+          ]
+        },
+        {
+          "id": "i-ce-scan",
+          "text": [
+            {
+              "text": "Scan the bladder.",
+              "bold": true
+            },
+            {
+              "text": " Ask him to pass urine, then measure what is left with the ultrasound scanner straight after."
+            }
+          ]
+        },
+        {
+          "id": "i-ce-call",
+          "text": [
+            {
+              "text": "Write each time and call",
+              "bold": true
+            },
+            {
+              "text": " radiology and the spinal surgeon yourself. Keep him fasted."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "table",
       "id": "b-bk-stage",
       "rowHeaders": true,
       "columns": [
         "Stage",
-        "Bladder",
+        "What you find",
         "Outlook"
       ],
       "rows": [
@@ -794,15 +999,15 @@
           "id": "r-sus",
           "cells": [
             "Suspected",
-            "Sciatica on both sides, or first change in feeling",
-            "Nothing lost yet"
+            "Sciatica on both sides, or a first change in feeling. The bladder is normal",
+            "Nothing is lost yet"
           ]
         },
         {
           "id": "r-inc",
           "cells": [
             "Incomplete (CES-I)",
-            "Altered: poor stream, straining, less urge, but still passes by will",
+            "Poor stream, straining or less urge, but he still passes urine by will",
             "Good if decompressed now"
           ]
         },
@@ -810,7 +1015,7 @@
           "id": "r-ret",
           "cells": [
             "With retention (CES-R)",
-            "Painless retention with overflow",
+            "Painless full bladder with overflow",
             "Often lasting bladder and sexual loss; still operate early"
           ]
         }
@@ -878,7 +1083,7 @@
           "bold": true
         },
         {
-          "text": " A residual over 200 mL after voiding makes the diagnosis about 20 times more likely; a small residual does not exclude it, and must not stop the scan. Over 600 mL needs a catheter. Lax anal tone is an unreliable sign, and the English pathway (2023) no longer requires a rectal examination: perianal pinprick matters more. For incomplete syndrome it asks for surgery as fast as possible; with retention, within 24 hours of the scan. Studies favour decompression within 24 to 48 hours of the first bladder sign."
+          "text": " A residual over 200 mL after voiding makes the diagnosis about 20 times more likely. A smaller residual does not exclude it, and must not stop the scan. Over 600 mL needs a catheter. Lax anal tone is an unreliable sign, and the English pathway (2023) no longer requires a rectal examination: perianal pinprick matters more. For the incomplete syndrome it asks for surgery as fast as possible; with retention, within 24 hours of the scan. Studies favour decompression within 24 to 48 hours of the first bladder sign."
         }
       ]
     },
@@ -921,7 +1126,7 @@
           "bold": true
         },
         {
-          "text": " Conus: sudden, on both sides alike, early bladder, little pain, mixed upper and lower motor neurone signs. Cauda equina: root pain, uneven weakness, absent jerks, bladder later."
+          "text": " The conus is the tip of the cord, so it gives sudden signs, on both sides alike, with early bladder loss, little pain, and mixed upper and lower motor neurone signs. The cauda equina is roots only: root pain, uneven weakness, absent jerks, and a later bladder."
         }
       ]
     },
@@ -930,21 +1135,21 @@
       "id": "h-bk-sten",
       "level": 1,
       "text": "Lumbar canal stenosis",
-      "minutes": 5
+      "minutes": 6
     },
     {
       "type": "text",
       "id": "b-bk-sten",
       "content": [
         {
-          "text": "Thick ligamentum flavum, big facets and a bulging disc close in on the sac, mostly at L4/5, in people over 60. Earlier onset suggests a canal narrow from birth, achondroplasia or fluorosis. "
+          "text": "The canal narrows with age. Thick ligamentum flavum, big facets and a bulging disc close in on the sac, mostly at L4/5, in people over 60. Earlier onset suggests a canal narrow from birth, achondroplasia or fluorosis. "
         },
         {
-          "text": "Neurogenic claudication:",
+          "text": "Neurogenic claudication",
           "bold": true
         },
         {
-          "text": " heaviness, tingling and pain from buttock to calf on standing or walking, relieved by sitting or leaning on a trolley. Examination at rest may be normal."
+          "text": " is heaviness, tingling and pain from buttock to calf on standing or walking. Bending forward opens the canal, so it eases on sitting or leaning on a trolley. Examination at rest may be normal: walk the patient until it comes on."
         }
       ]
     },
@@ -954,40 +1159,40 @@
       "rowHeaders": true,
       "columns": [
         "Feature",
-        "Neurogenic",
-        "Vascular"
+        "Neurogenic (tight canal)",
+        "Vascular (blocked artery)"
       ],
       "rows": [
         {
           "id": "r-ease",
           "cells": [
-            "Eases with",
-            "Sitting or bending, over minutes",
+            "What eases it",
+            "Sitting or bending forward, over minutes",
             "Standing still, quickly"
           ]
         },
         {
           "id": "r-hill",
           "cells": [
-            "Uphill, cycling",
-            "Easier",
-            "Brings on pain"
+            "Walking uphill or cycling",
+            "Easier, because the back is bent",
+            "Brings on the pain"
           ]
         },
         {
           "id": "r-pain",
           "cells": [
-            "Pain moves",
-            "From above downwards",
-            "Calf upwards"
+            "Where the pain starts",
+            "Buttock, moving down",
+            "Calf, moving up"
           ]
         },
         {
           "id": "r-pulse",
           "cells": [
-            "Pulses and skin",
+            "Foot pulses and skin",
             "Normal",
-            "Weak pulses, shiny skin"
+            "Weak pulses; shiny, hairless skin"
           ]
         }
       ],
@@ -1002,14 +1207,14 @@
           "bold": true
         },
         {
-          "text": " Central canal: claudication. Lateral recess, under the facet: the root of the "
+          "text": " Central canal: claudication. Lateral recess, under the facet: the traversing root, which belongs to the "
         },
         {
           "text": "lower",
           "bold": true
         },
         {
-          "text": " vertebra (L5 at L4/5). Foramen: the root of the "
+          "text": " vertebra (L5 at L4/5). Foramen: the exiting root of the "
         },
         {
           "text": "upper",
@@ -1023,9 +1228,34 @@
           "bold": true
         },
         {
-          "text": " grades the sac: A, fluid still seen; B, roots fill the sac but show; C, roots cannot be told apart, fat still behind; D, no fat behind either. Grades C and D are less likely to settle without surgery."
+          "text": " grades the sac. A: fluid still seen. B: roots fill the sac but show one by one. C: roots cannot be told apart, but fat is still seen behind. D: no fat behind either. Grades C and D are severe."
         }
       ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-bk-schizasimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "fabe93b924db59633d695cf3ce747e388d91731e5f0f1fbbab14ffe1e8e629e9",
+        "width": 1600,
+        "height": 974
+      },
+      "alt": "A chart of T2 MRI pairs. The left half grades the neck from 0 to 3. The right half, headed Schizas, grades the lumbar canal from A to D, with a cross-section beside a side view for each. From A to D the bright sac behind the disc gets smaller and darker, until in D it can hardly be seen.",
+      "caption": "Use the right half. A: bright fluid around the roots. B: grey roots fill the sac. C: one dark mass, with bright fat still behind it. D: sac and fat both nearly gone. The left half is the similar Muhle scale for the neck.",
+      "source": {
+        "origin": "open-licence",
+        "title": "MRI grading of spinal stenosis: Muhle scale (cervical) and Schizas scale (lumbar) (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13499192/",
+        "licence": "cc-by-4.0",
+        "credit": "MRI: Brain Spine 2026;6:106279, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
       "segments": [
         "resident",
         "practice",
@@ -1041,14 +1271,14 @@
           "bold": true
         },
         {
-          "text": " Exercises in flexion, stationary cycling, a stick or walker, simple analgesia. Epidural steroid is not advised for claudication from central stenosis (NICE). Decompress when walking stays limited and MRI agrees; it helps leg symptoms more than back pain. "
+          "text": " Start with exercises that bend the back forward, stationary cycling, a stick or walker, and simple analgesia. In mild to moderate stenosis about a third get better, a third stay the same and a third slowly worsen. Epidural steroid is not advised for claudication from central stenosis (NICE). Decompress when walking stays limited and MRI agrees: remove the thick ligament and the inner edge of the facets, and keep the rest. It helps leg symptoms more than back pain. "
         },
         {
           "text": "Do not add a fusion as a habit:",
           "bold": true
         },
         {
-          "text": " in NORDSTEN, decompression alone was as good at 5 years even with a degenerative slip. Fuse for clear instability, a growing deformity, or when the facets must be removed."
+          "text": " in the Norwegian NORDSTEN trial, decompression alone was as good at 5 years even with a degenerative slip. Fuse for clear instability, a growing deformity, or when the facets must be removed."
         }
       ]
     },
@@ -1090,7 +1320,7 @@
       "points": [
         {
           "id": "p-three",
-          "text": "Mechanical, root, serious. Scan for red flags or for surgery."
+          "text": "Three boxes: mechanical, root, serious. Scan for red flags or when you plan surgery."
         },
         {
           "id": "p-root",
@@ -1098,7 +1328,7 @@
         },
         {
           "id": "p-nice",
-          "text": "Exercise, short NSAID, no belt, no traction, no gabapentinoids, no fusion for back pain alone."
+          "text": "For back pain alone: exercise and a short NSAID course. No belt, traction, gabapentinoid or fusion."
         },
         {
           "id": "p-disc",
@@ -1110,7 +1340,7 @@
         },
         {
           "id": "p-sten",
-          "text": "Relief on sitting or bending is stenosis. Decompress; fuse only if unstable."
+          "text": "Leg pain on walking that eases on sitting or bending is stenosis. Decompress; fuse only if unstable."
         }
       ]
     }

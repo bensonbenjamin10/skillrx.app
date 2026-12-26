@@ -1,9 +1,13 @@
 # Media plan: non-union, malunion, growth arrest and late effects
 
-- `h-nu-union`: image `b-nu-clavimg` (atrophic non-union of the clavicle, child).
+- `h-nu-union`: images `b-nu-hyperimg` (hypertrophic femoral non-union, plate beside the nail, to union) and `b-nu-clavimg` (atrophic non-union of the clavicle, child).
 - `h-nu-treat`: algorithm `b-nu-alg`; no picture. The operations are taught by a table and steps.
 - `h-nu-mal`: image `b-nu-barimg` (bar across the lower femoral plate, CT).
-- `h-nu-soft`: none. No open picture of the dense rim of myositis ossificans was found in the time allowed.
+- `h-nu-soft`: image `b-nu-moimg` (CT, myositis ossificans, rim denser than centre).
+
+Drawings wanted:
+- After `b-nu-bar`: distal femur with a parallel Park-Harris line, a slanting one, and a bar at the edge and in the centre.
+- After `b-nu-rot`: patient prone, knees bent, comparing hip rotation on both sides.
 
 ## Coverage map
 
@@ -41,6 +45,18 @@ Reviewer (a different agent), 26 Dec 2026:
 - Corrected, removed: nothing. Pictures: downloaded, looked at, sha256 and CC BY licence match, caption and alt agree with the image. The boy with the physeal bar had no known injury; the caption does not claim one.
 - UNCHECKED: decortication steps, late effects table (standard teaching).
 
+### Second pass, 26 Dec 2026 (builder B)
+
+- New: introduction, reading a film for union, bedside tests of angle, length and rotation, induced membrane and bone transport explained, two pictures.
+- Decortication (Judet): sharp chisel, chips 1 to 3 mm thick with periosteum and muscle attached, canal reopened, cancellous graft: PMC13382154.
+- Weber and Cech types: PMC13382154, PMC11201148. RUST 4 to 12 over four cortices gives 1 to 3 points a cortex (PMC13809927).
+- Induced membrane 6 to 8 weeks, transport 1 mm a day after 5 to 7 days: repo (operations note, bone infection note); PMC13471246, PMC13847193.
+- Extensor indicis transfer after rupture of extensor pollicis longus: PMC13769502, PMC12369508. Tardy ulnar palsy after lateral condyle non-union, transposition: PMC13740918, PMC10749235.
+- Joint step of about 2 mm: PMC13561054, PMC13495416 (ankle; the figure varies by joint).
+- Rotation over 10 degrees goes with worse function after femoral nailing: PMC12636791.
+- Corrected, removed: no fact. No answer key, dose or limit changed. Clipped cells written out.
+- Still standard teaching, not opened: Volkmann treatment steps, prone test for rotation, block test for length.
+
 ## Pictures to import
 
 All CC BY (licence read in the PMC open-data JSON), looked at at full size, no faces, names or brands. Hashes checked against the image register: not used before.
@@ -49,3 +65,12 @@ All CC BY (licence read in the PMC open-data JSON), looked at at full size, no f
 |---|---|---|---|---|
 | clavicle-atrophic-nonunion-child-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC12728091.1/cureus-0017-00000097854-i06.jpg | Clavicle radiograph: atrophic non-union in a child (Figure 6) | X-ray: Cureus 2025;17(11):e97854, CC BY 4.0, via PMC | 413050eaa34e581fa3b07279602b7108584436584b1e30710721a532a7ca631a |
 | distal-femur-physeal-bar-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC12681248.1/rjaf972f1.jpg | X-rays and CT: physeal bar of the distal femur with valgus knee (Figure 1) | X-ray and CT: J Surg Case Rep 2025;2025(12):rjaf972, CC BY 4.0, via PMC | 9d6a2a4e622790fdcdc3841d6db199b8e0c8be0d0bd9102ff28584dc2236d066 |
+
+`femur-hypertrophic-nonunion-plate-xray` is shared with the surgery note `extrem-fractures-open-compartment`, registered first there: its title and credit must be identical in both notes before import.
+
+Added 26 Dec 2026 (looked at at full size, CC BY 4.0 read in the article XML):
+
+| Library id | File | sha256 | Size | Title | Credit | Licence | From | Retrieved |
+|---|---|---|---|---|---|---|---|---|
+| femur-hypertrophic-nonunion-plate-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13503584.1/fmed-13-1877644-g0001.webp | 8fcb2059e0919864bfba53db48868738a68cd93177a063a87ebe9afc9d4d649f | 1417x1440 | Hypertrophic femoral non-union before and after added plating (Figure 1) | X-ray: Front Med (Lausanne) 2026;13:1877644, CC BY 4.0, via PMC | cc-by-4.0 | https://pmc.ncbi.nlm.nih.gov/articles/PMC13503584/ | 2026-12-26 |
+| infraspinatus-myositis-ossificans-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC6878087.1/CCR3-7-2260-g003.jpg | 0fc1fc4891c382caefcb0cc52918dcbc178ead34a807a8cdff30d65f9c557701 | 709x552 | CT: myositis ossificans of infraspinatus with a denser rim (Figure 3) | CT: Clin Case Rep 2019;7(11):2260-2, CC BY 4.0, via PMC | cc-by-4.0 | https://pmc.ncbi.nlm.nih.gov/articles/PMC6878087/ | 2026-12-26 |

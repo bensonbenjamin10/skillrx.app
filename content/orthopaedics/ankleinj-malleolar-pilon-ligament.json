@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 36
+        "minutes": 47
       },
       {
         "segment": "practice",
-        "minutes": 29
+        "minutes": 38
       },
       {
         "segment": "pg",
-        "minutes": 29
+        "minutes": 37
       },
       {
         "segment": "mbbs",
-        "minutes": 21
+        "minutes": 28
       }
     ],
     "aliases": [
@@ -55,7 +55,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:44:57+05:30",
+    "draftedAt": "2026-12-26T18:30:00+05:30",
     "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
@@ -68,7 +68,12 @@
       "id": "h-ank-read",
       "level": 1,
       "text": "Read the ankle: ring, films and patterns",
-      "minutes": 9
+      "minutes": 13
+    },
+    {
+      "type": "text",
+      "id": "b-ank-intro",
+      "content": "A twisted ankle is one of the injuries you will see most on call. Most are sprains, some need only a boot, and a few must be reduced at once. After this note you will be able to tell them apart, reduce and splint a dislocated ankle, say why an ankle is or is not stable, and plan the first two weeks for a crushed joint, a teenager's fracture and a torn Achilles tendon."
     },
     {
       "type": "text",
@@ -82,21 +87,78 @@
           "bold": true
         },
         {
-          "text": " round the talus: the tibial plafond, the medial malleolus and deltoid ligament, the heel bone, the lateral ligaments, the fibula and the syndesmosis. A ring broken in one place holds. Broken in two places, it lets the talus slide. The "
+          "text": " round the talus, the bone that sits in the socket (the "
+        },
+        {
+          "text": "mortise",
+          "bold": true
+        },
+        {
+          "text": "). The ring is made of the tibial plafond (the ceiling of the joint), the medial malleolus and its "
+        },
+        {
+          "text": "deltoid ligament",
+          "bold": true
+        },
+        {
+          "text": ", the heel bone, the lateral ligaments, the fibula and the "
         },
         {
           "text": "syndesmosis",
           "bold": true
         },
         {
-          "text": " is four structures: the anterior and posterior inferior tibiofibular ligaments, the transverse ligament and the interosseous ligament. The "
+          "text": ", the four ligaments that tie the fibula to the tibia. A ring broken in one place holds. Broken in two places, it lets the talus slide. Even a small slide puts the load on a smaller patch of cartilage, and arthritis follows. The deep part of the deltoid is what keeps the talus under the tibia, so the inner side decides whether an ankle is stable."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ank-exam",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-feel",
+          "text": [
+            {
+              "text": "Look",
+              "bold": true
+            },
+            {
+              "text": " at the shape, the skin and any wound. "
+            },
+            {
+              "text": "Feel",
+              "bold": true
+            },
+            {
+              "text": " the whole fibula from the knee down, the back edge of both malleoli, the base of the fifth metatarsal and the navicular, then the deltoid below the medial malleolus."
+            }
+          ]
         },
         {
-          "text": "deep deltoid",
-          "bold": true
+          "id": "i-nv",
+          "text": [
+            {
+              "text": "Check",
+              "bold": true
+            },
+            {
+              "text": " both foot pulses, feeling in the sole and the first web space, and whether the toes lift and push."
+            }
+          ]
         },
         {
-          "text": " is what keeps the talus under the tibia."
+          "id": "i-ask",
+          "text": [
+            {
+              "text": "Ask",
+              "bold": true
+            },
+            {
+              "text": " how the foot turned, and about diabetes, smoking and blood thinners."
+            }
+          ]
         }
       ]
     },
@@ -113,7 +175,7 @@
               "bold": true
             },
             {
-              "text": " for pain near the malleoli plus any one of: tenderness along the back edge or tip of the lower 6 cm of the lateral malleolus; the same on the medial malleolus; inability to take 4 steps, both at the time and in the emergency room."
+              "text": " for pain near the malleoli plus any one of these: tenderness along the back edge or tip of the lower 6 cm of the lateral malleolus; the same on the medial malleolus; or inability to take 4 steps, both at the time and in the emergency room."
             }
           ]
         },
@@ -125,7 +187,7 @@
               "bold": true
             },
             {
-              "text": " for midfoot pain plus tenderness over the fifth metatarsal base or the navicular, or the same inability to walk."
+              "text": " for midfoot pain plus tenderness over the base of the fifth metatarsal or over the navicular, or the same inability to walk."
             }
           ]
         },
@@ -137,9 +199,22 @@
               "bold": true
             },
             {
-              "text": " in a drunk patient, a numb foot, or with another painful injury."
+              "text": " in a patient who is drunk, has a numb foot or has another painful injury: they may not feel the tenderness."
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ank-read",
+      "content": [
+        {
+          "text": "Read the film in the same order each time.",
+          "bold": true
+        },
+        {
+          "text": " On the mortise view the space round the talus should be the same width on top and on both sides. Trace the medial malleolus, the plafond and the fibula. On the lateral view look at the back lip of the tibia. Then measure the four lines below, and ask whether the ring is broken once or twice."
         }
       ]
     },
@@ -156,37 +231,89 @@
         {
           "id": "r-mcs",
           "cells": [
-            "Medial clear space",
+            [
+              {
+                "text": "Medial clear space",
+                "bold": true
+              },
+              {
+                "text": ": the gap between the medial malleolus and the talus"
+              }
+            ],
             "4 mm or less, and equal to the space above the talus",
-            "Over 4 mm and more than 1 mm wider than the space above: deltoid torn, ankle unstable"
+            "Over 4 mm and more than 1 mm wider than the space above: the deltoid is torn and the ankle is unstable"
           ]
         },
         {
           "id": "r-tfcs",
           "cells": [
-            "Tibiofibular clear space, 1 cm above the joint",
-            "Under 6 mm on front and mortise views",
-            "Syndesmosis torn"
+            [
+              {
+                "text": "Tibiofibular clear space",
+                "bold": true
+              },
+              {
+                "text": ": the gap between the two bones, measured 1 cm above the joint"
+              }
+            ],
+            "Under 6 mm on the front and mortise views",
+            "The syndesmosis is torn"
           ]
         },
         {
           "id": "r-over",
           "cells": [
-            "Tibiofibular overlap",
+            [
+              {
+                "text": "Tibiofibular overlap",
+                "bold": true
+              },
+              {
+                "text": ": how far the fibula lies across the tibia"
+              }
+            ],
             "Over 6 mm on the front view, over 1 mm on the mortise view",
-            "Syndesmosis torn; depends on rotation, so compare with the other ankle"
+            "The syndesmosis is torn. The overlap changes with rotation, so compare with the other ankle"
           ]
         },
         {
           "id": "r-tca",
           "cells": [
-            "Talocrural angle",
+            [
+              {
+                "text": "Talocrural angle",
+                "bold": true
+              },
+              {
+                "text": ": between the line of the tibial joint surface and a line joining the tips of the malleoli"
+              }
+            ],
             "About 83 degrees, 4 either way",
-            "A larger angle means a short fibula"
+            "A larger angle means that the fibula has healed or been fixed too short"
           ]
         }
       ],
-      "caption": "Order front, lateral and mortise views. The mortise view is taken with the leg turned in 15 to 20 degrees."
+      "caption": "Order front, lateral and mortise views. The mortise view is a front view taken with the leg turned in 15 to 20 degrees, so that the fibula no longer hides the joint space."
+    },
+    {
+      "type": "image",
+      "id": "b-ank-tfcsimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "acdddc71c979d51b09cc4c6ced214fc2a4325af030b4a7f1cb96763493dd3f54",
+        "width": 648,
+        "height": 556
+      },
+      "alt": "Two mortise radiographs of ankles. In a, a short red bar marked A and B crosses a narrow gap between tibia and fibula, and the space round the talus is even. In b, seen through a splint, the red bar is marked 7 mm, and the gap on the inner side of the talus is much wider than the gap above it.",
+      "caption": "Mortise views. In (a) the gap between tibia and fibula is narrow and the space round the talus is even. In (b) the gap is 7 mm and the medial clear space is wide: the syndesmosis and the deltoid are both torn. Measure 1 cm above the joint.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Mortise radiographs: normal and widened tibiofibular clear space (Figure 5)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13198512/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: Skeletal Radiol 2026;55(7):1487-511, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "table",
@@ -194,7 +321,7 @@
       "rowHeaders": true,
       "columns": [
         "Weber type",
-        "Fibula breaks",
+        "Where the fibula breaks",
         "What it means"
       ],
       "rows": [
@@ -203,15 +330,15 @@
           "cells": [
             "A",
             "Below the syndesmosis",
-            "Usually stable: brace or boot, walk"
+            "Usually one break only, so stable. Brace or boot, and let the patient walk"
           ]
         },
         {
           "id": "r-b",
           "cells": [
             "B (commonest)",
-            "At the syndesmosis",
-            "Stable only if the medial side holds"
+            "At the level of the syndesmosis",
+            "Stable only if the medial side holds, so test it"
           ]
         },
         {
@@ -219,19 +346,52 @@
           "cells": [
             "C",
             "Above the syndesmosis",
-            "Syndesmosis usually torn: unstable, fix"
+            "The syndesmosis is usually torn, so the ankle is unstable and needs fixing"
           ]
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "b-ank-wb",
+      "content": [
+        {
+          "text": "Test the medial side by standing.",
+          "bold": true
+        },
+        {
+          "text": " For an isolated Weber B, take a mortise view with the patient standing on the leg, about a week after injury, when pain allows. If the deep deltoid holds, body weight seats the talus square in the mortise, and a boot is enough. Bruising on the inner side does not prove a deltoid tear. Films with the foot pulled out by gravity or by hand open many ankles that prove stable on standing."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-ank-wbimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "3a3094ffa9b5c742d482a8aa054d51dc4cf909333b99ae8c264ef4445e7b7778",
+        "width": 685,
+        "height": 366
+      },
+      "alt": "Two mortise radiographs of the same ankle side by side, each with an oblique crack through the lower fibula. In the left film the dark gap between the medial malleolus and the talus is wider than the gap above the talus. In the right film the gap is even all round.",
+      "caption": "One ankle with a lateral malleolar fracture. Left: not standing, the medial clear space looks wide. Right: standing, the talus sits square and the space is even. This ankle is stable and can be treated without surgery.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Radiographs: lateral malleolar fracture without and with weight-bearing (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12529812/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: Acta Orthop 2025;96:780-7, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "table",
       "id": "b-ank-lauge",
       "rowHeaders": true,
       "columns": [
-        "Lauge-Hansen",
+        "Lauge-Hansen type",
         "Order in which things break",
-        "Fingerprint"
+        "What to look for on the film"
       ],
       "rows": [
         {
@@ -243,14 +403,17 @@
                 "bold": true
               }
             ],
-            "1 lateral ligament, or fibula straight across below the joint; 2 medial malleolus",
+            "1 lateral ligament, or the fibula straight across below the joint; 2 medial malleolus",
             [
               {
-                "text": "Vertical",
+                "text": "A "
+              },
+              {
+                "text": "vertical",
                 "bold": true
               },
               {
-                "text": " medial malleolus, often with a crushed corner of the plafond"
+                "text": " crack of the medial malleolus, often with a crushed inner corner of the plafond"
               }
             ]
           ]
@@ -267,14 +430,17 @@
                 "text": " (over half)"
               }
             ],
-            "1 anterior tibiofibular ligament; 2 fibula; 3 posterior ligament or malleolus; 4 medial malleolus or deltoid",
+            "1 anterior tibiofibular ligament; 2 fibula; 3 posterior tibiofibular ligament or posterior malleolus; 4 medial malleolus or deltoid",
             [
               {
-                "text": "Spiral fibula at the joint, "
+                "text": "A spiral crack of the fibula at the joint, "
               },
               {
                 "text": "low in front and high behind",
                 "bold": true
+              },
+              {
+                "text": " on the side view"
               }
             ]
           ]
@@ -288,17 +454,17 @@
                 "bold": true
               }
             ],
-            "1 medial side; 2 anterior tibiofibular ligament; 3 fibula; 4 posterior ligament or malleolus",
+            "1 medial malleolus or deltoid; 2 anterior tibiofibular ligament; 3 fibula; 4 posterior tibiofibular ligament or posterior malleolus",
             [
               {
-                "text": "Fibula breaks "
+                "text": "The fibula breaks "
               },
               {
                 "text": "above",
                 "bold": true
               },
               {
-                "text": " the joint, sometimes at the neck"
+                "text": " the joint, sometimes as high as its neck"
               }
             ]
           ]
@@ -312,20 +478,23 @@
                 "bold": true
               }
             ],
-            "1 medial side; 2 both tibiofibular ligaments; 3 fibula",
+            "1 medial malleolus or deltoid; 2 tibiofibular ligaments; 3 fibula",
             [
               {
-                "text": "Transverse or crushed",
+                "text": "A "
+              },
+              {
+                "text": "transverse or crushed",
                 "bold": true
               },
               {
-                "text": " fibula at or just above the joint"
+                "text": " fracture of the fibula at or just above the joint"
               }
             ]
           ]
         }
       ],
-      "caption": "The first word is the position of the foot, the second the direction of the force. Supination starts on the lateral side, pronation on the medial side.",
+      "caption": "The first word is the position of the foot, the second the direction of the force. The side under tension goes first: lateral in supination, medial in pronation. A late stage implies every stage before it.",
       "segments": [
         "resident",
         "practice",
@@ -342,7 +511,7 @@
       "id": "h-ank-treat",
       "level": 1,
       "text": "Treating malleolar fractures",
-      "minutes": 11
+      "minutes": 14
     },
     {
       "type": "list",
@@ -357,17 +526,57 @@
               "bold": true
             },
             {
-              "text": " Reduce it now. Film first only if that causes no delay. Bend the knee to relax the calf, pull the heel, and bring the foot back under the leg."
+              "text": " Reduce it now, because stretched skin can die. Take a film first only if that causes no delay. Record pulses and feeling. Give sedation and pain relief with monitoring."
+            }
+          ]
+        },
+        {
+          "id": "i-relax",
+          "text": [
+            {
+              "text": "Relax the calf",
+              "bold": true
+            },
+            {
+              "text": ", which pulls against you: an assistant holds the hip and knee bent to 90 degrees. If alone, let the leg hang over the edge of the bed."
+            }
+          ]
+        },
+        {
+          "id": "i-pull",
+          "text": [
+            {
+              "text": "Pull, then push.",
+              "bold": true
+            },
+            {
+              "text": " Hold the heel and pull steadily. For the usual talus shifted outwards, put one hand on the inner shin and push the lower leg out, and the other on the outer heel and push the foot in. If the foot lies behind, draw it forwards. A clunk, and skin that is no longer white, tell you it is in."
             }
           ]
         },
         {
           "id": "i-splint",
-          "text": "Splint, then check pulses and feeling again and write both down."
+          "text": [
+            {
+              "text": "Splint while the position is held.",
+              "bold": true
+            },
+            {
+              "text": " Put on two to three layers of padding, more over the heel and malleoli. Add a back slab from below the knee to beyond the toes, and a U-slab under the heel and up both sides, stopping 2 to 3 cm below the fibular head to spare the common peroneal nerve. Use cool water. Keep the ankle at a right angle and go on pushing with flat palms until the plaster sets."
+            }
+          ]
         },
         {
           "id": "i-film",
-          "text": "Repeat the film and accept only a talus that sits square under the tibia."
+          "text": [
+            {
+              "text": "Check again",
+              "bold": true
+            },
+            {
+              "text": " and write down pulses and feeling. Repeat all three views. Accept only a talus that sits square under the tibia."
+            }
+          ]
         },
         {
           "id": "i-fail",
@@ -377,7 +586,7 @@
               "bold": true
             },
             {
-              "text": " think of the deltoid or tibialis posterior trapped on the inner side, or the fibula caught behind the tibia (Bosworth). Go to theatre."
+              "text": " do not keep pulling. The deltoid or tibialis posterior may be trapped inside, or the fibula caught behind the tibia (Bosworth injury). Go to theatre."
             }
           ]
         }
@@ -455,7 +664,7 @@
           "bold": true
         },
         {
-          "text": " In AIM (2016), patients over 60 had the same function at 6 months with a close-contact cast as with surgery. They had fewer wound problems (1% against 10%) but more malunion (15% against 3%). In SUPER-FIN (2026), a Weber B that sat square and opened only on a stress film did as well in a cast as with surgery at 2 years. In WAX (2024), walking from "
+          "text": " In AIM (2016), patients over 60 had the same function at 6 months with a close-contact cast (thinly padded, moulded under anaesthetic) as with surgery. Wound problems were fewer (1% against 10%) but malunion commoner (15% against 3%). In SUPER-FIN (2026), a Weber B that opened only on a stress film did as well in a cast as with surgery at 2 years. In WAX (2024), walking from "
         },
         {
           "text": "2 weeks",
@@ -482,13 +691,13 @@
               "bold": true
             },
             {
-              "text": " first in most: length, rotation, then a lag screw and plate. A plate on the back of the fibula resists sliding in soft bone."
+              "text": " first in most. The talus follows it, so length and rotation must be exact. A lag screw squeezes a spiral break together, and a plate protects it. In soft bone, a plate on the back of the fibula stops the lower piece sliding."
             }
           ]
         },
         {
           "id": "i-nerves",
-          "text": "Lateral cut: the superficial peroneal nerve crosses at the front and the sural nerve runs behind."
+          "text": "Lateral cut: look for the superficial peroneal nerve crossing at the front and the sural nerve behind."
         },
         {
           "id": "i-medial",
@@ -498,20 +707,20 @@
               "bold": true
             },
             {
-              "text": " clear the trapped periosteum, then two part-threaded screws. A "
+              "text": " pull out the flap of periosteum that is usually folded into the crack, then use two part-threaded screws at right angles to the break. A "
             },
             {
               "text": "vertical",
               "bold": true
             },
             {
-              "text": " (supination-adduction) fracture needs screws parallel to the joint or a buttress plate, and the crushed corner lifted."
+              "text": " (supination-adduction) fracture would slide on such screws. It needs screws parallel to the joint or a buttress plate, and the crushed corner lifted first."
             }
           ]
         },
         {
           "id": "i-tension",
-          "text": "A small medial piece: tension band wire. A torn deltoid with a square talus needs no routine repair."
+          "text": "A medial piece too small for screws is held by a tension band wire. A torn deltoid with a square talus needs no routine repair."
         },
         {
           "id": "i-post",
@@ -533,9 +742,33 @@
               "bold": true
             },
             {
-              "text": " pull the fibula outwards under the image intensifier. If it opens, fix the syndesmosis."
+              "text": " pull the fibula outwards with a bone hook under the image intensifier. If the gap opens, fix the syndesmosis. It misses some injuries, so turn the foot outwards too and watch the medial side."
             }
           ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ank-after",
+      "content": [
+        {
+          "text": "After fixation.",
+          "bold": true
+        },
+        {
+          "text": " Splint, raise the leg and keep the toes and knee moving. At "
+        },
+        {
+          "text": "2 weeks",
+          "bold": true
+        },
+        {
+          "text": ", if the wound is dry, feeling is normal and the fixation is sound, let the patient walk in a boot and take it off to move the ankle. Go slower with soft bone or a numb foot. New pain on walking calls for a film."
         }
       ],
       "segments": [
@@ -552,7 +785,7 @@
           "bold": true
         },
         {
-          "text": " The old rule was to fix it only if it carried more than 25% of the joint surface. Size on a plain film is unreliable. Now CT decides: fix a fragment that is displaced, holds a step or trapped piece, or involves the notch for the fibula, because the posterior syndesmotic ligament is attached to it. Haraguchi type I is an oblique posterolateral piece, type II runs across to the medial malleolus, and type III is a thin shell. Fixing it often steadies the syndesmosis without a screw."
+          "text": " This is the back lip of the tibia. The old rule was to fix it only if it carried more than 25% of the joint surface, but size on a plain film is unreliable. Now CT decides. Fix a fragment that is displaced, holds a step or trapped piece, or involves the notch for the fibula, because the posterior syndesmotic ligament is attached to it. Fixing it often steadies the syndesmosis without a screw. The Haraguchi types are read on the axial CT: type I is an oblique posterolateral piece, type II runs across to the medial malleolus, and type III is a thin shell."
         }
       ],
       "segments": [
@@ -570,7 +803,7 @@
           "bold": true
         },
         {
-          "text": " Reduce it exactly, and compare with the other ankle, because a fibula fixed in the wrong place is the main avoidable cause of a poor result. Put the screw just above the tibiofibular joint, parallel to the plafond, aimed about 30 degrees forwards because the fibula lies behind the tibia. It is a holding screw, not a lag screw. A suture button probably gives fewer malreductions. It also saves the second operation where screws are removed by routine. Function is much the same. "
+          "text": " Reduce it exactly and compare with the other ankle, because a fibula fixed in the wrong place is the main avoidable cause of a poor result. Put the screw just above the tibiofibular joint, parallel to the plafond, aimed about 30 degrees forwards because the fibula lies behind the tibia. It holds the position and does not squeeze: thread it in both bones. A suture button, a strong cord between two metal buttons, probably gives fewer malreductions. Function is much the same. "
         },
         {
           "text": "Do not remove screws as a routine:",
@@ -599,7 +832,7 @@
           "bold": true
         },
         {
-          "text": " A break near the neck with a torn syndesmosis is a Maisonneuve injury. The high fracture needs no plate; the syndesmosis does need fixing. Restore length and rotation first. Test the common peroneal nerve."
+          "text": " The force can pass up through the syndesmosis and break the fibula near its neck: a Maisonneuve injury. The high fracture needs no plate; the syndesmosis does need fixing, once length and rotation are right. Test the common peroneal nerve at the fibular neck."
         }
       ]
     },
@@ -637,14 +870,14 @@
           "bold": true
         },
         {
-          "text": " changes every step. Infection, loss of fixation and a Charcot ankle are the risks. Stable fractures need a well-padded cast, longer protection and frequent looks at the skin. Unstable ones need stronger fixation, such as several screws through both bones or a nail from heel to tibia, and about "
+          "text": " changes every step, because pain no longer warns the patient to stop. The risks are infection, loss of fixation and a Charcot ankle (a joint that crumbles without pain). A stable fracture needs a well-padded cast, longer protection and frequent looks at the skin. An unstable fracture needs stronger fixation, such as several screws through both bones or a nail from heel to tibia, and about "
         },
         {
           "text": "double the usual time",
           "bold": true
         },
         {
-          "text": " off the foot. Check the foot pulses before you cut; if the artery is blocked, restore flow first. In frail older people a hindfoot nail allows earlier weight, with fewer superficial infections and similar rates of reoperation. The price is a stiff hindfoot and, in some series, a lower function score than plates."
+          "text": " off the foot. Check the foot pulses before you cut; if the artery is blocked, restore flow first. In frail older people a hindfoot nail allows earlier weight and has fewer superficial infections, at the price of a stiff hindfoot and, in some series, a lower function score than plates."
         }
       ]
     },
@@ -657,7 +890,7 @@
           "bold": true
         },
         {
-          "text": " Early: wound breakdown, infection, clots, and nerve damage from the cuts. Later: malunion with a short, turned fibula (the talocrural angle is large), a widened syndesmosis, stiffness, and arthritis. Most arthritis follows a talus left out of place, not the break itself. A short fibula found late can be lengthened by osteotomy before the joint is worn. Once it is worn, the choices are fusion or replacement. Assess clot risk in everyone in a cast or boot who cannot take weight."
+          "text": " Early: wound breakdown, infection, clots and nerve damage. Later: malunion with a short, turned fibula, a widened syndesmosis, stiffness and arthritis, most of which follows a talus left out of place. A short fibula can be lengthened by osteotomy before the joint is worn; after that the choices are fusion or replacement. Assess clot risk in everyone in a cast or boot who cannot take weight."
         }
       ]
     },
@@ -671,7 +904,7 @@
       "id": "h-ank-pilon",
       "level": 1,
       "text": "Pilon fractures and the growing ankle",
-      "minutes": 9
+      "minutes": 10
     },
     {
       "type": "text",
@@ -685,7 +918,7 @@
           "bold": true
         },
         {
-          "text": " fracture is the plafond crushed by the talus in a fall or road crash. The bone breaks into three main pieces, each still held by a ligament: "
+          "text": " fracture is the plafond crushed by the talus in a fall or road crash. Cartilage and skin suffer as much as bone, so the result is worse than after a twist. The bone breaks into three main pieces, each still held by a ligament: "
         },
         {
           "text": "anterolateral",
@@ -706,7 +939,7 @@
           "bold": true
         },
         {
-          "text": ". Between them lies crushed joint surface. Ruedi and Allgower type I is a crack without displacement, II is displaced with little crushing, and III is displaced and crushed. In AO/OTA terms these are 43B (part of the joint) and 43C (all of it)."
+          "text": ". Ruedi and Allgower type I is a crack without displacement, type II is displaced with little crushing, and type III is displaced and crushed. In the AO/OTA number code these are 43B (part of the joint) and 43C (all of it)."
         }
       ]
     },
@@ -723,7 +956,7 @@
               "bold": true
             },
             {
-              "text": " If the fracture is open, debride it first. Put on a fixator across the ankle and pull it to length. Keep pins out of the zone of the later plates."
+              "text": " If the fracture is open, debride it first. Then put an external fixator (pins in the bone joined by a frame outside) across the ankle and pull the leg to length. The ligaments pull the main pieces into line. Keep pins out of the zone of the later plates."
             }
           ]
         },
@@ -735,7 +968,7 @@
               "bold": true
             },
             {
-              "text": " after spanning. The CT shows which window leads to which fragment."
+              "text": " after spanning. The CT shows which cut leads to which fragment."
             }
           ]
         },
@@ -747,7 +980,7 @@
               "bold": true
             },
             {
-              "text": " This usually takes 1 to 2 weeks, sometimes longer. Early definitive surgery through swollen skin is what gave this fracture its bad name."
+              "text": " Raise the leg. The skin is ready when it creases as you move the ankle or pinch it, usually after 1 to 2 weeks, sometimes longer. Do not cut through a blood-filled blister, which marks deeper skin damage."
             }
           ]
         },
@@ -759,7 +992,7 @@
               "bold": true
             },
             {
-              "text": " fibular length, then the joint surface piece by piece from back to front, then graft for the gap, then a plate that buttresses the side which failed."
+              "text": " fibular length first, then the joint surface piece by piece from back to front, then bone graft for the gap that is left, then a plate that props the side which failed."
             }
           ]
         },
@@ -799,7 +1032,7 @@
           "bold": true
         },
         {
-          "text": ". During that time the outer front corner is the only open part, and it is tied to the fibula by the anterior tibiofibular ligament. Outward rotation pulls it off."
+          "text": ". During that time the outer front corner is the only open part, and it is tied to the fibula by the anterior tibiofibular ligament. When the foot turns outwards, the ligament pulls the corner off."
         }
       ]
     },
@@ -809,24 +1042,24 @@
       "rowHeaders": true,
       "columns": [
         "Injury",
-        "Films",
+        "What the films show",
         "Treatment"
       ],
       "rows": [
         {
           "id": "r-sh",
           "cells": [
-            "Salter-Harris I and II, tibia or fibula",
-            "Tenderness over the plate; a metaphyseal corner in II",
-            "Closed reduction once or twice, never by force; cast. Follow for growth arrest"
+            "Salter-Harris I and II of the tibia or fibula: the crack stays in the growth plate, or leaves through the metaphysis",
+            "I: tenderness over the plate, often with a normal film. II: a corner of metaphysis comes away with the epiphysis",
+            "Closed reduction once or twice, never by force, because each attempt scrapes the plate. Then a cast. Follow for growth arrest"
           ]
         },
         {
           "id": "r-mm",
           "cells": [
-            "Medial malleolus, type III or IV",
-            "Adduction injury in a younger child",
-            "High risk of growth arrest and varus. Fix exactly, with screws kept inside the epiphysis"
+            "Medial malleolus, Salter-Harris III or IV: the crack crosses into the joint",
+            "A break of the inner epiphysis after an adduction injury, in a younger child",
+            "High risk of growth arrest and of the ankle tilting into varus. Fix exactly, with screws that stay inside the epiphysis"
           ]
         },
         {
@@ -836,10 +1069,13 @@
               {
                 "text": "Tillaux",
                 "bold": true
+              },
+              {
+                "text": ", a type III"
               }
             ],
-            "Type III of the anterolateral epiphysis",
-            "CT. Fix if displaced more than 2 mm"
+            "A square piece of the outer front epiphysis is pulled off; the metaphysis is whole",
+            "CT to measure the gap. Fix if displaced more than 2 mm"
           ]
         },
         {
@@ -849,27 +1085,50 @@
               {
                 "text": "Triplane",
                 "bold": true
+              },
+              {
+                "text": ", a type IV"
               }
             ],
-            "Looks like type III from the front and type II from the side; it is a type IV",
-            "CT. Fix if displaced more than 2 mm"
+            "Looks like type III from the front and type II from the side, because the crack runs in three planes",
+            "CT to measure the gap. Fix if displaced more than 2 mm"
           ]
         }
       ]
+    },
+    {
+      "type": "image",
+      "id": "b-ank-tripimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "7ad9fc52eb8a7fc546ad656d17258de750f95c8c5c7a5e2059196c82de92db83",
+        "width": 750,
+        "height": 786
+      },
+      "alt": "Five panels of one left ankle. A, CT from the front: a wide vertical split in the lower tibial epiphysis, opening into the joint. B, CT from the side: a wedge of tibia at the back, broken off through the metaphysis. C to E, radiographs after surgery: screws in the metaphysis and one across the epiphysis, with the joint line level.",
+      "caption": "Triplane fracture. From the front (A) the split runs through the epiphysis into the joint, like type III. From the side (B) a wedge of metaphysis is broken off at the back, like type II. C to E: the screws lie above and below the growth plate and do not cross it.",
+      "source": {
+        "origin": "open-licence",
+        "title": "CT and radiographs: triplane fracture of the distal tibia, before and after screws (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8790107/",
+        "licence": "cc-by-4.0",
+        "credit": "CT and radiographs: Cureus 2021;13(12):e20723, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "pearl",
       "id": "b-ank-kidcare",
       "content": [
         {
-          "text": "In a child whose ankle is tender over the fibular growth plate with a normal film, MRI usually shows a sprain and not a growth plate fracture. A brace and early walking are enough. After any injury of the lower tibial plate, keep filming until growth is proved, and look at the "
+          "text": "In a child whose ankle is tender over the fibular growth plate with a normal film, MRI usually shows a sprain. A brace and early walking are enough. After any injury of the lower tibial plate, keep filming until growth is proved, and look at the "
         },
         {
           "text": "growth arrest lines",
           "bold": true
         },
         {
-          "text": ": a tilted line means part of the plate has closed."
+          "text": ", the pale lines left across the bone when growth paused: a tilted line means that part of the plate has closed."
         }
       ],
       "segments": [
@@ -888,7 +1147,7 @@
       "id": "h-ank-soft",
       "level": 1,
       "text": "Sprains, syndesmosis and tendons",
-      "minutes": 9
+      "minutes": 10
     },
     {
       "type": "text",
@@ -899,21 +1158,60 @@
           "bold": true
         },
         {
-          "text": " The "
+          "text": " The foot turns in, and the "
         },
         {
           "text": "anterior talofibular ligament",
           "bold": true
         },
         {
-          "text": " goes first, then the calcaneofibular; the posterior talofibular rarely tears. Grade I is a stretch, II a partial tear and III a complete one with a loose ankle. Test the anterior drawer (first ligament) and talar tilt (second) at about "
+          "text": " goes first, then the calcaneofibular; the posterior talofibular rarely tears. Grade I is a stretch, II a partial tear and III a complete one with a loose ankle. Give a semi-rigid brace, early walking and balance training, which restore movement and position sense. Rest in plaster slows recovery. If it still hurts at 6 weeks, look for what was missed."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ank-tests",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-when",
+          "text": [
+            {
+              "text": "Rule out a fracture, then test at about "
+            },
+            {
+              "text": "5 days",
+              "bold": true
+            },
+            {
+              "text": ". On the first day pain and spasm hold even a torn ankle still."
+            }
+          ]
         },
         {
-          "text": "5 days",
-          "bold": true
+          "id": "i-drawer",
+          "text": [
+            {
+              "text": "Anterior drawer",
+              "bold": true
+            },
+            {
+              "text": ", for the anterior talofibular ligament. Let the leg hang with the knee bent and the foot relaxed. Hold the shin still with one hand, cup the heel in the other and draw it forwards. More travel than on the other side means a torn ligament."
+            }
+          ]
         },
         {
-          "text": ", when pain has eased. Give a semi-rigid brace, early walking and balance training. Rest in plaster slows recovery. If it still hurts at 6 weeks, look for what was missed."
+          "id": "i-tilt",
+          "text": [
+            {
+              "text": "Talar tilt",
+              "bold": true
+            },
+            {
+              "text": ", for the calcaneofibular ligament. Hold the shin, take the heel and tilt it inwards. Compare the two sides."
+            }
+          ]
         }
       ]
     },
@@ -924,23 +1222,23 @@
       "items": [
         {
           "id": "i-talus",
-          "text": "A lesion of the talar dome, or a fracture of the lateral or posterior process of the talus"
+          "text": "Damage to the talar dome, or a fracture of the lateral or posterior process of the talus"
         },
         {
           "id": "i-ant",
-          "text": "A fracture of the anterior process of the calcaneus or the base of the fifth metatarsal"
+          "text": "A fracture of the anterior process of the calcaneus or of the base of the fifth metatarsal"
         },
         {
           "id": "i-synd",
-          "text": "A syndesmosis injury"
+          "text": "A syndesmosis injury, with pain above the joint"
         },
         {
           "id": "i-tend",
-          "text": "A torn or slipping peroneal tendon"
+          "text": "A torn or slipping peroneal tendon, with pain behind the lateral malleolus"
         },
         {
           "id": "i-coal",
-          "text": "In a teenager who sprains again and again, a tarsal coalition"
+          "text": "In a teenager who sprains again and again, a tarsal coalition: two bones of the hindfoot joined, so that the foot cannot tilt"
         }
       ]
     },
@@ -949,11 +1247,11 @@
       "id": "b-ank-high",
       "content": [
         {
-          "text": "High ankle sprain.",
+          "text": "High ankle sprain",
           "bold": true
         },
         {
-          "text": " Pain sits above the joint. Squeezing the calf bones together, or turning the foot out with the knee bent, brings it on. The squeeze test is specific but misses many. Stable injuries go into a boot and take longer than an ordinary sprain. If the space opens on a weight-bearing film or under the image intensifier, fix it."
+          "text": " is a sprain of the syndesmosis. Pain sits above the joint. Squeezing the tibia and fibula together at mid-calf brings it on, and so does turning the foot out with the knee bent. The squeeze test is specific but misses many, so a negative test does not clear the ankle. Stable injuries go into a boot and take longer than an ordinary sprain. If the space opens on a weight-bearing film or under the image intensifier, fix it."
         }
       ]
     },
@@ -971,7 +1269,14 @@
           "bold": true
         },
         {
-          "text": " A kick in the calf from nobody, a gap 2 to 6 cm above the heel, and no foot movement when you squeeze the calf (Simmonds, Thompson). With the patient prone and the knee bent, the foot on that side hangs less pointed (Matles). About a fifth are missed, because the long toe flexors still push the foot down. Start at once with the foot pointing down. Most do well in a functional boot with early walking and heel wedges taken out over about 8 weeks. In the 2022 Norwegian trial function at 1 year was the same with or without surgery. Rerupture was 6.2% without surgery and 0.6% with it, but nerve injury was commoner after surgery."
+          "text": " The patient feels a kick in the calf when nobody was there. Lay him prone, feet over the end of the couch, and feel for a gap 2 to 6 cm above the heel. "
+        },
+        {
+          "text": "Squeeze the calf",
+          "bold": true
+        },
+        {
+          "text": " (Simmonds or Thompson test): the foot should point; if it does not move, the tendon is torn. Then bend both knees to a right angle: the foot on the torn side hangs less pointed (Matles). About a fifth are missed, because the long toe flexors still push the foot down. Start at once with the foot pointing down, which brings the ends together. Most do well in a functional boot with early walking and heel wedges taken out over about 8 weeks. In the 2022 Norwegian trial function at 1 year was the same with or without surgery. Rerupture was 6.2% without surgery and 0.6% with it, but nerve injury was commoner after surgery."
         }
       ]
     },
@@ -991,7 +1296,7 @@
           "bold": true
         },
         {
-          "text": " the rupture counts as chronic and the ends have parted. Gaps under about 5 cm can often be closed with a V-Y advancement; larger ones need a turned-down flap or a flexor hallucis longus transfer."
+          "text": " the rupture counts as chronic: the ends have parted. Gaps under about 5 cm can often be closed with a V-Y advancement. Larger ones need a turned-down flap or a transfer of flexor hallucis longus, the big toe flexor."
         }
       ],
       "segments": [
@@ -1028,7 +1333,7 @@
     {
       "type": "india",
       "id": "b-ank-india",
-      "content": "Squatting, floor sitting and the squat toilet need about full upward movement of the ankle. Start ankle movement early after stable fixation, and ask about it at review. Many patients with a broken ankle have diabetes that nobody has looked for. Check a blood glucose, test the sole with a 10 g monofilament and feel both foot pulses before choosing the treatment. Massage and tight bandaging of a 'sprain' by a bonesetter can hide a fracture for weeks: film any ankle that still cannot take weight.",
+      "content": "Squatting, floor sitting and the squat toilet need about full upward movement of the ankle, so start movement early after stable fixation. Many patients with a broken ankle have diabetes that nobody has looked for. Check a blood glucose, test the sole with a 10 g monofilament and feel both foot pulses before choosing the treatment. A bonesetter's massage and tight bandage can hide a fracture for weeks: film any ankle that still cannot take weight.",
       "sources": [
         "ICMR Guidelines for Management of Type 2 Diabetes (2018)"
       ]
@@ -1132,7 +1437,8 @@
       ],
       "teaches": [
         "b-ank-lines",
-        "b-ank-weber"
+        "b-ank-weber",
+        "b-ank-wb"
       ]
     },
     {
@@ -1352,6 +1658,7 @@
       ],
       "teaches": [
         "b-ank-sprain",
+        "b-ank-tests",
         "b-ank-ottawa"
       ]
     },
@@ -1512,7 +1819,7 @@
       "id": "c-ank-atfl",
       "front": "Which ligament does the anterior drawer test?",
       "back": "Anterior talofibular ligament. The talar tilt tests the calcaneofibular.",
-      "sourceBlockId": "b-ank-sprain",
+      "sourceBlockId": "b-ank-tests",
       "kind": "manual"
     },
     {

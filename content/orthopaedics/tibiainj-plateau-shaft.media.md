@@ -1,8 +1,8 @@
 # Media plan: tibiainj-plateau-shaft
 
-- `h-tib-plateau`: none. The surgery knee note has a fat-fluid CT; the plateau radiographs found were small or taken at a tilt.
-- `h-tib-fixplateau`: algorithm `b-tib-alg`.
-- `h-tib-shaft`: none. Tables and an ordered list teach the choice and the steps.
+- `h-tib-plateau`: `b-tib-platimg`, Schatzker V, front and oblique views.
+- `h-tib-fixplateau`: algorithm `b-tib-alg`; `b-tib-plateimg`, the same knee with two plates.
+- `h-tib-shaft`: `b-tib-nailimg`, locked nail on two views, with fasciotomy staples.
 - `h-tib-child`: `b-tib-tubimg`, tibial tubercle fracture, front view nearly normal and side view clear.
 
 No active lesson: the algorithm carries the decision.
@@ -29,14 +29,18 @@ No active lesson: the algorithm carries the decision.
 - Toddler, boot up to 3 weeks, 9 months to 4 years: PMC12013458. Periosteal bone at 7 to 10 days and child limits (10 degrees and 10 mm under 8, 5 and 5 over 8): rch.org.au tibial shaft guideline.
 - Cozen, peak about 12 months: PMC7302407; correction 1 to 3 years, guided growth: PMC13515140.
 - Tubercle, compartment syndrome 2 to 20%: PMC10427568, PMC13504616. Tibial spine type II usually fixed: PMC13112782.
-- Standard teaching: Schatzker, approaches, nail entry point, flap by thirds, Meyers and McKeever, popliteal tether, tension side stress fracture, immediate weight after a stable nail, ring fixator results similar to plates.
+- Second pass, now sourced. Schatzker I to VI: PMC10076678 (Figure 1). Posteromedial approach and saphenous vein and nerve: PMC9395202, PMC5367528. Nail entry point: PMC13274257, PMC11035435. Flap by thirds: PMC10777235, PMC11149747. Meyers and McKeever I to III and treatment: PMC13361917, PMC13657265. Popliteal tether at the upper growth plate: PMC10715849. Front cortex stress fracture and black line: PMC10487173. Ring fixator against plates: PMC4633424.
+- Second pass, new. Fixator pins, two front outer femur and two front inner tibia, traction then tighten; blisters left whole under a non-stick dressing; wrinkle sign: PMC13240633. Cuts through blood-filled blisters: PMC11896682. Above-knee cast 4 to 6 weeks, then patellar tendon cast: PMC8873430. No closed long cast on a very swollen leg, splint first: PMC12345343. Reaming 1 to 1.5 mm over the nail: PMC13274257. Upper third, medial entry point and valgus, blocking screws: PMC10392440. Ankle-brachial index method, Doppler and higher arm pressure: PMC13030045, PMC12164304.
 - Left out for want of a source: a minimum skin bridge in centimetres for the plateau, weight limit for elastic nails, rate of knee pain after nailing.
 
 ## Pictures to import
 
-| Library id | S3 file | Title | Credit | sha256 |
-|---|---|---|---|---|
-| tibia-tubercle-ogden-v-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC10301650.1/medicina-59-01061-g001.jpg | Radiographs: tibial tubercle avulsion fracture, Ogden type V (Figure 1) | Radiographs: Medicina (Kaunas) 2023;59(6):1061, CC BY 4.0, via PMC | 4a55bb89c4f46450cf89b7d95c204a7be8c2b2180594b69fc2f1f0c0748c4529 |
+| Library id | S3 file | Title | Credit | sha256 | WxH | Licence | From | retrievedAt |
+|---|---|---|---|---|---|---|---|---|
+| tibia-tubercle-ogden-v-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC10301650.1/medicina-59-01061-g001.jpg | Radiographs: tibial tubercle avulsion fracture, Ogden type V (Figure 1) | Radiographs: Medicina (Kaunas) 2023;59(6):1061, CC BY 4.0, via PMC | 4a55bb89c4f46450cf89b7d95c204a7be8c2b2180594b69fc2f1f0c0748c4529 | 729x653 | cc-by-4.0 | https://pmc.ncbi.nlm.nih.gov/articles/PMC10301650/ | 2026-12-25 |
+| tibia-plateau-schatzker-v-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC11693410.1/cureus-0016-00000074982-i01.jpg | Radiographs: Schatzker V tibial plateau fracture (Figure 1) | Radiographs: Cureus 2024;16(12):e74982, CC BY 4.0, via PMC | f4438db21b9b07bb5001f416d8c723769822a57489fe59d994d5fe9f50d439ad | 750x740 | cc-by-4.0 | https://pmc.ncbi.nlm.nih.gov/articles/PMC11693410/ | 2026-12-26 |
+| tibia-plateau-two-plates-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC11693410.1/cureus-0016-00000074982-i04.jpg | Radiographs: lateral and posteromedial plates on a tibial plateau fracture (Figure 4) | Radiographs: Cureus 2024;16(12):e74982, CC BY 4.0, via PMC | e91f52c4e458445df1a62d9eeed90bceef79311b267bed8c467772afcd35cfb0 | 750x683 | cc-by-4.0 | https://pmc.ncbi.nlm.nih.gov/articles/PMC11693410/ | 2026-12-26 |
+| tibia-shaft-locked-nail-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC8610431.1/cureus-0013-00000019083-i02.jpg | Radiographs: tibial shaft fracture with a locked nail, front and side views (Figure 2) | Radiographs: Cureus 2021;13(10):e19083, CC BY 4.0, via PMC | 51f87e377215db78caa3aa41f8d8cf2f43d0fa2a26190fb1e4f19aa642b5d65d | 750x843 | cc-by-4.0 | https://pmc.ncbi.nlm.nih.gov/articles/PMC8610431/ | 2026-12-26 |
 
 ### Review
 
@@ -48,3 +52,16 @@ Reviewed 26 Dec 2026 by a different agent. Every block, question, distractor and
 - Removed: fasciotomy length of 15 cm (no primary source).
 - Picture: sha256 matches, CC BY 4.0, looked at, caption and alt match.
 - UNCHECKED: usual ages for Cozen and tubercle fractures; flap by thirds; results of ring fixator against plates (standard teaching).
+
+## Drawings wanted
+
+- After `b-tib-schatz`: the six Schatzker types, front view, with the broken part shaded and one word under each.
+- After `b-tib-fascio`: cross-section of the leg at mid-calf. Four compartments, tibia, fibula, the two cuts, superficial peroneal nerve, saphenous vein, tibial nerve and vessels, and the soleus attachment to free.
+- After `b-tib-nailsteps`: nail entry point on the front and side views of the knee.
+
+### Second pass, 26 Dec 2026 (builder)
+
+- Added: introduction, how to measure the ankle-brachial index, how to read the knee film, frame and blister care, first care and splint of a broken leg, reaming step; terms spelled out; table cells written in full.
+- Corrected: ring fixator results. The note said "similar to two plates" from memory. A meta-analysis (PMC4633424) found similar deep infection and reoperation but more infections in all with external fixation.
+- No dose, limit, angle or answer key changed. Ids kept.
+- Standard teaching, no paper opened: line dropped from the femoral condyle to judge width; big toe, kneecap and front of hip in line when straightening the leg; usual ages for Cozen and tubercle fractures.

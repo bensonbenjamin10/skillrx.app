@@ -10,19 +10,19 @@
     "segments": [
       {
         "segment": "resident",
-        "minutes": 36
+        "minutes": 46
       },
       {
         "segment": "practice",
-        "minutes": 26
+        "minutes": 33
       },
       {
         "segment": "pg",
-        "minutes": 31
+        "minutes": 39
       },
       {
         "segment": "mbbs",
-        "minutes": 20
+        "minutes": 26
       }
     ],
     "aliases": [
@@ -54,7 +54,7 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:57:43+05:30",
+    "draftedAt": "2026-12-26T17:30:00+05:30",
     "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
@@ -67,21 +67,47 @@
       "id": "h-cs-bone",
       "level": 1,
       "text": "Why a child's bone breaks and heals differently",
-      "minutes": 7
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-cs-intro",
+      "content": "Three fractures do not follow the adult rules: the child's fracture, the stress fracture of an overworked bone, and the fracture through diseased bone. You will meet the first almost every day in casualty. After reading, you should be able to accept or reject a position, mould a cast, name a growth plate injury, spot abuse, and know when to wait before fixing."
     },
     {
       "type": "text",
       "id": "b-cs-why",
       "content": [
         {
-          "text": "A child's bone is softer, more porous and wrapped in a "
+          "text": "A child's bone is softer and more porous than an adult's, and is wrapped in a "
         },
         {
           "text": "thick, active periosteum",
           "bold": true
         },
         {
-          "text": ". So it can bend, buckle or crack on one side only. The periosteum often stays whole on the side towards which the bone is bent; that hinge helps you reduce the fracture and hold it. Healing is fast, and non-union is rare. The growth plate is weaker than the ligaments, so an injury that would sprain an adult separates a plate in a child. Bone hidden in cartilage cannot be seen on film: know the ossification centres, and scan or film the other side if in doubt."
+          "text": " (the living sleeve around the bone). So it can bend, buckle or crack on one side. The periosteum often stays whole on the inner side of the bend, and this hinge helps you to reduce and hold the fracture. Healing is fast. The "
+        },
+        {
+          "text": "growth plate, or physis",
+          "bold": true
+        },
+        {
+          "text": ", is a disc of cartilage between the end of the bone ("
+        },
+        {
+          "text": "epiphysis",
+          "bold": true
+        },
+        {
+          "text": ") and the flare beside the shaft ("
+        },
+        {
+          "text": "metaphysis",
+          "bold": true
+        },
+        {
+          "text": "). It is weaker than the ligaments, so a force that sprains an adult separates a plate in a child. Cartilage does not show on film, so film the other side if you are in doubt."
         }
       ]
     },
@@ -91,7 +117,7 @@
       "rowHeaders": true,
       "columns": [
         "Pattern",
-        "What you see",
+        "What you see on the film",
         "What to do"
       ],
       "rows": [
@@ -99,40 +125,40 @@
           "id": "r-buck",
           "cells": [
             "Buckle (torus)",
-            "A bulge in one cortex near the metaphysis",
-            "A removable splint or bandage. NICE: no rigid cast, and no routine review"
+            "A small bulge in one cortex near the wrist, with no line across the bone",
+            "Removable splint or bandage. NICE (the British guideline body) advises no rigid cast and no routine review"
           ]
         },
         {
           "id": "r-plas",
           "cells": [
             "Plastic bowing",
-            "A bent forearm bone, no line",
-            "Straighten with slow force if rotation is lost. Look for a dislocated radial head"
+            "A forearm bone that is bent like a bow, with no fracture line",
+            "Straighten it with slow, steady force if rotation is lost. Look for a dislocated radial head"
           ]
         },
         {
           "id": "r-green",
           "cells": [
             "Greenstick",
-            "One cortex broken, one bent",
-            "Reduce by turning as well as bending; cast with three-point mould; film weekly at first"
+            "One cortex is broken and the opposite cortex is only bent",
+            "Reduce it by turning the forearm as well as bending it, then hold it in a moulded cast. Film weekly at first"
           ]
         },
         {
           "id": "r-comp",
           "cells": [
             "Complete",
-            "Both cortices",
-            "Cast if it can be held; wires, nails or plate if not"
+            "Both cortices are broken, and the ends may overlap",
+            "Use a cast if it can hold the position. Use wires, nails or a plate if it cannot"
           ]
         },
         {
           "id": "r-phy",
           "cells": [
             "Growth plate",
-            "A widened plate or a corner of metaphysis",
-            "See the next section"
+            "A widened dark line, or a corner of metaphysis that has moved with the epiphysis",
+            "Reduce gently and once only. See the next section"
           ]
         }
       ]
@@ -146,14 +172,14 @@
           "bold": true
         },
         {
-          "text": " Correction is best in a young child, close to a fast-growing plate, and when the bend lies in the plane of movement of the nearest joint. The fast plates are at the shoulder and wrist in the arm, and at the knee in the leg. The upper humeral plate gives about 80% of that bone's length. "
+          "text": " Remodelling means that growth straightens a bent bone. It works best in a young child, near a fast-growing plate, with the bend in the plane of movement of the nearest joint. The fast plates are at the shoulder and wrist in the arm, and at the knee in the leg. The upper humeral plate gives about 80% of that bone's length. "
         },
         {
           "text": "Rotation does not correct.",
           "bold": true
         },
         {
-          "text": " Varus and valgus correct poorly. A step in a joint surface stays. With less than 2 years of growth left, treat the child as an adult."
+          "text": " Varus and valgus (sideways tilt) correct poorly. A step in a joint stays. With less than 2 years of growth left, treat the child as an adult."
         }
       ]
     },
@@ -163,16 +189,16 @@
       "rowHeaders": true,
       "columns": [
         "Fracture",
-        "Younger child",
-        "Older child"
+        "Accept in a younger child",
+        "Accept in an older child"
       ],
       "rows": [
         {
           "id": "r-dr",
           "cells": [
             "Distal radius, metaphysis",
-            "Up to about 30 degrees under 10 years",
-            "About 20 degrees"
+            "Up to about 30 degrees of tilt under 10 years",
+            "Up to about 20 degrees of tilt"
           ]
         },
         {
@@ -180,7 +206,7 @@
           "cells": [
             "Forearm shafts",
             "Up to about 15 degrees (10 near the elbow) and 1 cm short under 10 years",
-            "About 10 degrees"
+            "Up to about 10 degrees of tilt"
           ]
         },
         {
@@ -188,22 +214,22 @@
           "cells": [
             "Upper humerus",
             "Up to about 60 degrees under 12 years",
-            "About 40 degrees"
+            "Up to about 40 degrees of tilt"
           ]
         },
         {
           "id": "r-fe",
           "cells": [
             "Femoral shaft, 2 to 10 years",
-            "10 to 15 degrees of varus or valgus, 15 to 20 front to back, 15 mm short",
-            "Teenager: 5 to 10 degrees, 10 mm short"
+            "10 to 15 degrees of varus or valgus, 15 to 20 degrees front to back, and 15 mm short",
+            "In a teenager, 5 to 10 degrees of tilt and 10 mm short"
           ]
         },
         {
           "id": "r-ti",
           "cells": [
             "Tibial shaft",
-            "5 to 10 degrees, under 1 cm short",
+            "5 to 10 degrees of tilt and under 1 cm short",
             "Under 5 degrees of varus or valgus"
           ]
         },
@@ -211,8 +237,8 @@
           "id": "r-lc",
           "cells": [
             "Lateral condyle of humerus",
-            "2 mm or less, joint surface whole",
-            "The same"
+            "2 mm or less, with the joint surface whole",
+            "The same limit, because joint surfaces do not remodel"
           ]
         }
       ],
@@ -232,7 +258,7 @@
           "bold": true
         },
         {
-          "text": " by about 0.6 to 1 cm, because the extra blood flow wakes the growth plates. Most of it happens within 18 months. So a little shortening in the cast is welcome in a child of 2 to 10 years. Measure the legs at follow-up, and warn the family before they notice."
+          "text": " by about 0.6 to 1 cm, because the extra blood flow wakes the growth plates. Most of it happens within 18 months. So a little shortening in the cast is welcome at 2 to 10 years. Warn the family, and measure the legs at follow-up."
         }
       ]
     },
@@ -246,21 +272,28 @@
       "id": "h-cs-phys",
       "level": 1,
       "text": "The growth plate",
-      "minutes": 9
+      "minutes": 10
     },
     {
       "type": "text",
       "id": "b-cs-anat",
       "content": [
         {
-          "text": "The plate has four layers from epiphysis to metaphysis: resting, dividing, swelling (hypertrophic) and calcifying. A simple separation runs through the "
+          "text": "Future growth depends on which cells were hurt. The plate has four layers from epiphysis to metaphysis: resting, dividing, swelling ("
         },
         {
-          "text": "hypertrophic layer",
+          "text": "hypertrophic",
           "bold": true
         },
         {
-          "text": ", so the dividing cells stay with the epiphysis and growth goes on. Blood reaches those cells from the epiphyseal side. A fracture that crosses all layers, or crushes them, lets bone grow across and tie the plate. The harm depends on five things: the site, the force, the displacement, the age, and what we do to it."
+          "text": ") and calcifying. The hypertrophic layer is the weakest, so a simple separation runs through it. The dividing cells stay with the epiphysis, and growth goes on. Blood reaches those cells from the epiphyseal side. A fracture that crosses all the layers, or crushes them, lets bone grow across and tie the plate. This is a "
+        },
+        {
+          "text": "physeal bar",
+          "bold": true
+        },
+        {
+          "text": ". A bar at the edge makes the bone grow crooked; a complete arrest leaves it short. The harm depends on site, force, displacement, age, and what we do."
         }
       ]
     },
@@ -270,7 +303,7 @@
       "rowHeaders": true,
       "columns": [
         "Type",
-        "Line",
+        "Where the line runs",
         "What it means",
         "Treatment"
       ],
@@ -280,8 +313,8 @@
           "cells": [
             "I",
             "Through the plate only",
-            "The film may look normal: tender over the plate",
-            "Gentle reduction, cast"
+            "The film may look normal. The plate is tender",
+            "Gentle reduction if it has moved, then a cast"
           ]
         },
         {
@@ -296,49 +329,90 @@
                 "text": ", commonest"
               }
             ],
-            "Plate, then out through the metaphysis (Thurston-Holland corner)",
-            "Usually grows well. The femur is the exception",
-            "Closed reduction; fix if unstable, with screws in the metaphyseal piece"
+            "Along the plate, then out through the metaphysis, breaking off a corner (Thurston-Holland fragment)",
+            "It usually grows well. The distal femur is the exception",
+            "Closed reduction. If it is unstable, fix it with screws in the metaphyseal piece"
           ]
         },
         {
           "id": "r-3",
           "cells": [
             "III",
-            "Plate, then through the epiphysis into the joint",
-            "Joint surface broken",
-            "Exact reduction; screw within the epiphysis"
+            "Along the plate, then through the epiphysis into the joint",
+            "The joint surface is broken",
+            "Exact reduction, held with a screw within the epiphysis"
           ]
         },
         {
           "id": "r-4",
           "cells": [
             "IV",
-            "Metaphysis, plate and epiphysis",
-            "Joint broken and plate crossed: high risk of a bar",
-            "Exact open reduction; screws parallel to the plate"
+            "Through metaphysis, plate and epiphysis",
+            "The joint is broken and the plate is crossed, so the risk of a bar is high",
+            "Exact open reduction, with screws parallel to the plate"
           ]
         },
         {
           "id": "r-5",
           "cells": [
             "V",
-            "Plate crushed",
-            "Often seen only later, as arrest",
-            "Follow every hard axial injury"
+            "No line: the plate is crushed",
+            "Often seen only later, when growth stops",
+            "Follow every hard injury along the length of the limb"
           ]
         },
         {
           "id": "r-6",
           "cells": [
             "VI (added by Rang)",
-            "Rim of the plate torn off, as in a lawnmower or spoke wound",
-            "A bar at the edge and a tilt",
-            "Clean, cover, watch"
+            "The rim of the plate is torn off, as in a lawnmower or wheel spoke wound",
+            "A bar forms at the edge and the bone tilts",
+            "Clean the wound, cover it, and watch growth"
           ]
         }
       ],
-      "caption": "Salter and Harris. A useful memory line: Straight across, Above, Lower, Through, Everything crushed."
+      "caption": "Salter and Harris types. A memory line: Straight across, Above, Lower, Through, Everything crushed."
+    },
+    {
+      "type": "image",
+      "id": "b-cs-shimg",
+      "kind": "diagram",
+      "asset": {
+        "sha256": "d4f73a75c4dcdf691198914e64c21f6a5a6b83909e50dc4209acbab9181b430b",
+        "width": 785,
+        "height": 719
+      },
+      "alt": "Five line drawings of the upper end of a child's tibia and fibula, labelled Type I to Type V. A dotted line shows the fracture: along the growth plate, down into the shaft side, up into the joint, through all three parts, and a thick double line along the plate for a crush.",
+      "caption": "The Salter-Harris types, drawn at the knee. Follow the dotted line. In type II it leaves on the shaft side. In types III and IV it reaches the joint, so these need an exact reduction.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Salter-Harris classification of growth plate fractures (Figure 1)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9221780/",
+        "licence": "cc-by-4.0",
+        "credit": "Drawing: Children (Basel) 2022;9(6):914, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      },
+      "longDescription": "Five outline drawings of the upper tibia, with the fibula beside it and the growth plate as a grey band near the top. Type I: the dotted line runs along the whole growth plate. Type II: it runs along part of the plate, then turns down through the metaphysis and leaves at the side of the shaft. Type III: it runs along part of the plate, then turns up through the epiphysis into the knee joint. Type IV: it starts at the joint, passes down through the epiphysis, crosses the plate and leaves through the metaphysis. Type V: a thick double dotted line lies along the whole plate, which is crushed."
+    },
+    {
+      "type": "image",
+      "id": "b-cs-sh2img",
+      "kind": "scan",
+      "asset": {
+        "sha256": "7354945a0e2b4461a219359fa9ba7e8cf1dcdaa908a82454a4b1461d03b49ebb",
+        "width": 768,
+        "height": 564
+      },
+      "alt": "Two X-rays of a child's left wrist. In the front view (a) the thin end piece of the radius has shifted towards the thumb with a small rounded piece of bone under it. In the side view (b) the end piece sits off the end of the shaft.",
+      "caption": "Salter-Harris II fracture of the distal radius. In (a) the epiphysis has slid towards the thumb and carried a corner of the metaphysis with it: the Thurston-Holland fragment. In (b) it sits off the end of the shaft.",
+      "source": {
+        "origin": "open-licence",
+        "title": "X-rays: Salter-Harris II fracture of the distal radius in a child (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7182974/",
+        "licence": "cc-by-4.0",
+        "credit": "X-rays: Case Rep Orthop 2020;2020:7834969, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
     },
     {
       "type": "table",
@@ -346,7 +420,7 @@
       "rowHeaders": true,
       "columns": [
         "Plate",
-        "Risk of arrest",
+        "Risk that growth stops",
         "Remember"
       ],
       "rows": [
@@ -360,15 +434,15 @@
               }
             ],
             "High, about 30 to 50%, even in type II",
-            "Reduce exactly and fix. Follow to 2 years. Displacement can injure the popliteal artery"
+            "Reduce it exactly and fix it. Follow to 2 years"
           ]
         },
         {
           "id": "r-pt",
           "cells": [
             "Proximal tibia",
-            "High",
-            "The popliteal artery is tied close behind: treat it as a knee dislocation"
+            "High, as at the distal femur",
+            "The popliteal artery is tied close behind. Check the foot pulses as for a knee dislocation"
           ]
         },
         {
@@ -376,7 +450,7 @@
           "cells": [
             "Distal tibia, types III and IV",
             "Moderate to high in a young child, low near maturity",
-            "Reduce any gap over 2 mm"
+            "Reduce any gap over 2 mm in the joint"
           ]
         },
         {
@@ -384,15 +458,15 @@
           "cells": [
             "Distal radius",
             "Low, about 1 to 7%",
-            "Rises with repeated manipulation"
+            "The risk rises with repeated manipulation"
           ]
         },
         {
           "id": "r-ph",
           "cells": [
             "Proximal humerus",
-            "Low",
-            "Remodels better than anywhere"
+            "Low, with many years of growth",
+            "It remodels better than any other site"
           ]
         }
       ],
@@ -407,11 +481,11 @@
       "id": "b-cs-trans",
       "content": [
         {
-          "text": "The closing plate of the ankle.",
+          "text": "The closing ankle plate.",
           "bold": true
         },
         {
-          "text": " The distal tibial plate closes from the middle, then the inner side, and last the outer front corner. In the year or so when only that corner is open, a twist tears it off through the anterior tibiofibular ligament: the "
+          "text": " The distal tibial plate closes over about 18 months: first the middle, then the inner side, last the outer front corner. While that corner is open, a twist can pull it off by the anterior tibiofibular ligament: the "
         },
         {
           "text": "Tillaux",
@@ -425,7 +499,7 @@
           "bold": true
         },
         {
-          "text": " looks like a type III on the front view and a type II on the side view, and is really a type IV in three planes. Get a CT. Displacement over 2 mm at the joint is reduced and fixed. Arrest matters little, because growth is nearly over; the joint matters."
+          "text": " looks like type III from the front and type II from the side, and is really a type IV. The fibula can hide the piece: add a mortise view (leg turned slightly inwards) and a CT. Displacement over 2 mm at the joint is reduced and fixed. Growth is nearly over, so the joint is what matters."
         }
       ],
       "segments": [
@@ -440,14 +514,14 @@
       "title": "Where people go wrong: one more pull on a late growth plate fracture",
       "content": [
         {
-          "text": "A distal radial plate fracture is seen at 9 days with 15 degrees of tilt. The temptation is to pull again. By then the plate is healing, and force shears the growing cells. "
+          "text": "A distal radial plate fracture is seen at 9 days with 15 degrees of tilt. Do not pull again. The plate is already healing, and force shears the growing cells. "
         },
         {
           "text": "One gentle reduction, early, under good anaesthesia.",
           "bold": true
         },
         {
-          "text": " The Melbourne children's hospital guideline advises no closed reduction once more than 5 days have passed. Accept the tilt, let it remodel, and correct what is left by osteotomy later. A displaced type III or IV is different: the joint surface may still need a late open reduction by a senior surgeon."
+          "text": " The Melbourne children's hospital advises no closed reduction after more than 5 days. Accept the tilt, let it remodel, and correct what is left by osteotomy. A displaced type III or IV is different: the joint may still need a late open reduction by a senior."
         }
       ]
     },
@@ -463,11 +537,11 @@
       "items": [
         {
           "id": "i-nerv",
-          "text": "Check pulse, nerves and compartments, then film the joint above and below."
+          "text": "Check pulse, nerves and compartments, then film the joints above and below."
         },
         {
           "id": "i-gent",
-          "text": "Reduce by traction first, then correction. Never lever inside the plate with an instrument."
+          "text": "Pull first, then correct the tilt. Never lever inside the plate with an instrument."
         },
         {
           "id": "i-scr",
@@ -480,7 +554,7 @@
               "bold": true
             },
             {
-              "text": "."
+              "text": ", so that they do not cross it."
             }
           ]
         },
@@ -495,17 +569,21 @@
               "bold": true
             },
             {
-              "text": " wires, near its centre, passed once, and take them out early."
+              "text": " wires near its centre, passed once, and take them out early."
             }
           ]
         },
         {
           "id": "i-per",
-          "text": "Take periosteum out of the gap; leave the ring around the plate alone."
+          "text": "Take folded periosteum out of the gap. Leave the ring around the plate alone."
         },
         {
           "id": "i-fu",
-          "text": "Film every 3 to 6 months for 1 to 2 years after a risky injury. Look for a Park-Harris line parallel to the plate."
+          "text": "Film every 3 to 6 months for 1 to 2 years after a risky injury. Look for a Park-Harris line, a white line left by the pause in growth. Parallel to the plate means even growth; slanting means a bar."
+        },
+        {
+          "id": "i-bar",
+          "text": "If a bar forms, refer early. The choices are to watch, remove the bar, stop the remaining growth, or correct the bone by osteotomy."
         }
       ],
       "segments": [
@@ -522,45 +600,136 @@
       "type": "heading",
       "id": "h-cs-care",
       "level": 1,
-      "text": "Holding the shaft, and the fracture that does not fit",
-      "minutes": 8
+      "text": "Reducing and holding, and the fracture that does not fit",
+      "minutes": 11
+    },
+    {
+      "type": "text",
+      "id": "b-cs-hold",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "shape",
+          "bold": true
+        },
+        {
+          "text": " of a cast holds the bone, not its thickness. These steps are for a distal forearm fracture tilted backwards, the one that you will reduce most often."
+        }
+      ]
     },
     {
       "type": "list",
-      "id": "b-cs-esin",
+      "id": "b-cs-reduce",
       "style": "number",
       "items": [
         {
-          "id": "i-who",
+          "id": "i-pain",
           "text": [
             {
-              "text": "Elastic nails",
+              "text": "Stop the pain first.",
               "bold": true
             },
             {
-              "text": " suit a transverse or short oblique shaft fracture of femur, forearm or tibia. For the femur, NICE (UK) says 4 to 12 years and not over 50 kg; AAOS (US, 2026) says 5 to 11 years and warns of poor results over 49 kg. Beyond that prefer a plate or a rigid nail with an entry through the greater trochanter."
+              "text": " Use sedation or anaesthesia with a trained person at the airway. An older child who keeps still may have a haematoma block: clean the skin, pass the needle into the fracture until you draw back blood, and inject 1% plain lignocaine, never above 3 mg/kg (0.3 mL/kg). Wait 5 to 10 minutes."
             }
           ]
         },
         {
-          "id": "i-size",
-          "text": "For the femur choose two nails of the same width, each about 40% of the narrowest canal, so that together they fill about 80%."
+          "id": "i-count",
+          "text": "An assistant holds the upper arm, elbow bent. Pull steadily on the hand in the line of the deformity."
         },
         {
-          "id": "i-bend",
-          "text": "Bend each into a smooth bow with its top at the fracture. Two bows facing each other press on the cortex at three points."
+          "id": "i-unlock",
+          "text": [
+            {
+              "text": "In a complete metaphyseal fracture, tilt the far piece a little further back to unlock it, then push it over and forwards with your thumb. "
+            },
+            {
+              "text": "Not at a growth plate:",
+              "bold": true
+            },
+            {
+              "text": " there, use traction and a gentle push only."
+            }
+          ]
         },
         {
-          "id": "i-ent",
-          "text": "Enter through the metaphysis on both sides, clear of the growth plate and seen on the image intensifier."
+          "id": "i-turn",
+          "text": [
+            {
+              "text": "For a greenstick, also turn the forearm: "
+            },
+            {
+              "text": "move the palm towards the point of the bend",
+              "bold": true
+            },
+            {
+              "text": ". If the bend points to the palm side, turn the palm down. If it points to the back, turn the palm up."
+            }
+          ]
         },
         {
-          "id": "i-end",
-          "text": "Leave the ends short and flat against the bone. Long ends hurt the skin, and in the wrist they fray the superficial radial nerve."
+          "id": "i-chk",
+          "text": "It worked if the wrist looks straight and both film views are within the limits above. If one good attempt fails, stop and call your senior."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cs-cast",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-pad",
+          "text": "Lay thin, even padding, with a little more over bony points. Too much lets the bone slip."
         },
         {
-          "id": "i-aft",
-          "text": "Long oblique or broken in many pieces: the nails telescope. Add a cast, or choose a plate."
+          "id": "i-three",
+          "text": [
+            {
+              "text": "Mould with the flat of your hands at "
+            },
+            {
+              "text": "three points",
+              "bold": true
+            },
+            {
+              "text": ": over the back of the far piece, on the palm side just above the fracture, and on the back of the upper forearm."
+            }
+          ]
+        },
+        {
+          "id": "i-oval",
+          "text": "Press from front to back so that the cast is oval, not round. This keeps the two bones apart."
+        },
+        {
+          "id": "i-index",
+          "text": [
+            {
+              "text": "Check the "
+            },
+            {
+              "text": "cast index",
+              "bold": true
+            },
+            {
+              "text": " on the films at the fracture: inside width on the side view divided by inside width on the front view. Aim for about 0.7 to 0.8. Above 0.8 the fracture is more likely to slip."
+            }
+          ]
+        },
+        {
+          "id": "i-safe2",
+          "text": "Check colour, refill, feeling and finger movement. Growing pain, numbness, or blue or still fingers bring the child back at once, and the cast is split down to skin."
+        },
+        {
+          "id": "i-rev",
+          "text": "Film at 1 week and 2 weeks, because most slips happen early."
         }
       ],
       "segments": [
@@ -577,7 +746,63 @@
           "bold": true
         },
         {
-          "text": " Up to 6 months: Pavlik harness or gallows traction. 3 to 18 months, not over 15 kg: gallows traction. 1 to 6 years: straight skin traction, often changed to a hip spica. 4 to 12 years, not over 50 kg: elastic nails. From 11 years and over 50 kg: a rigid nail through the side of the trochanter, a plate under the muscle, or elastic nails with end caps. AAOS draws the lines elsewhere: spica from 6 months to 5 years, elastic nails from 5 to 11. Never pass an adult nail through the piriformis fossa in a child with open plates, because the vessels to the femoral head lie there."
+          "text": " Up to 6 months: Pavlik harness (soft straps) or gallows traction (legs hung up by skin tapes), which also suits 3 to 18 months if not over 15 kg. 1 to 6 years: straight skin traction, often changed to a hip spica (a cast from waist to leg). 4 to 12 years, not over 50 kg: elastic nails. From 11 years and over 50 kg: a rigid nail through the side of the trochanter, a plate under the muscle, or elastic nails with end caps. The American academy (AAOS, 2026) says spica from 6 months to 5 years, then elastic nails to 11, with a warning over 49 kg. Never pass a nail through the piriformis fossa while the plates are open: the vessels to the femoral head lie there."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cs-esin",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-who",
+          "text": [
+            {
+              "text": "Elastic nails",
+              "bold": true
+            },
+            {
+              "text": " are thin, springy rods that hold a shaft from inside without crossing a plate. They suit a transverse or short oblique fracture of femur, forearm or tibia, within the ages and weights above."
+            }
+          ]
+        },
+        {
+          "id": "i-size",
+          "text": "For the femur choose two nails of the same width, each about 40% of the narrowest canal, so that together they fill about 80%."
+        },
+        {
+          "id": "i-bend",
+          "text": "Bend each into a smooth bow with its top at the fracture, so that it presses on the cortex at three points."
+        },
+        {
+          "id": "i-ent",
+          "text": "Open the bone with an awl on both sides, about 2 to 3 cm above the lower femoral plate, on the image intensifier. Pass both to the fracture, reduce it, then cross one at a time. Stop short of the upper plates."
+        },
+        {
+          "id": "i-end",
+          "text": "Leave the ends short and flat on the bone. Long ends hurt the skin and, at the wrist, the superficial radial nerve."
+        },
+        {
+          "id": "i-aft",
+          "text": "In a long oblique fracture, or one in many pieces, the nails telescope. Add a cast, or choose a plate."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-naiwhy",
+      "content": [
+        {
+          "text": "The fracture that does not fit its story.",
+          "bold": true
+        },
+        {
+          "text": " You may be the only person who can protect this child. Ask every time: can this child walk, and could this fall do this?"
         }
       ]
     },
@@ -594,31 +819,32 @@
           "id": "r-age",
           "cells": [
             "A long bone fracture in a baby who does not walk",
-            "A spiral tibial fracture in a toddler who tripped"
+            "A spiral tibial crack in a toddler who tripped (toddler's fracture)"
           ]
         },
         {
           "id": "r-site",
           "cells": [
-            "Back of the ribs, metaphyseal corner or bucket-handle fracture, scapula, sternum",
-            "Clavicle, buckle fracture of the wrist"
+            "Back of the ribs, metaphyseal corner or bucket-handle fracture, scapula or sternum",
+            "Clavicle, or a buckle fracture of the wrist"
           ]
         },
         {
           "id": "r-many",
           "cells": [
             "Several fractures at different stages of healing",
-            "One fracture"
+            "One fracture that looks as fresh as the story says"
           ]
         },
         {
           "id": "r-story",
           "cells": [
-            "Late arrival; a story that changes or does not match",
-            "Prompt arrival; the same story each time"
+            "The family comes late, or the story changes or does not match",
+            "The family comes promptly and tells the same story each time"
           ]
         }
-      ]
+      ],
+      "caption": "A corner fracture is a chip at the edge of the plate, made by pulling or shaking. Seen at a slant, it looks like a bucket handle."
     },
     {
       "type": "question",
@@ -651,7 +877,7 @@
         },
         {
           "id": "i-surv",
-          "text": "Full skeletal survey under 2 years, repeated 11 to 14 days later. Under 1 year, or with neurological signs: CT head."
+          "text": "Under 2 years: full skeletal survey, repeated 11 to 14 days later, when healing shows hidden fractures. Under 1 year, or with neurological signs, add a CT of the head."
         },
         {
           "id": "i-bone",
@@ -663,25 +889,25 @@
         },
         {
           "id": "i-team",
-          "text": "Tell your senior and the child protection team. Do not accuse anyone, and do not let the child go home to wait."
+          "text": "Tell your senior and the child protection team. Accuse nobody, and do not send the child home to wait."
         }
       ]
     },
     {
       "type": "india",
       "id": "b-cs-ind",
+      "sources": [
+        "POCSO Act 2012, sections 19 and 21",
+        "Juvenile Justice (Care and Protection of Children) Act 2015, section 75"
+      ],
       "content": [
         {
           "text": "Know the duty before you need it.",
           "bold": true
         },
         {
-          "text": " Register a medico-legal case, inform the police and call Childline 1098. Any person may bring a child in need of care before the Child Welfare Committee. If sexual abuse is known or suspected, the report is compulsory under section 19 of the POCSO Act, and treatment does not wait for papers. Cruelty by a person in charge of a child is an offence under section 75 of the Juvenile Justice Act. Rickets is common here, so test for it. But a corner fracture needs the full assessment even when vitamin D is low."
+          "text": " Register a medico-legal case, inform the police and call Childline 1098. Any person may bring such a child before the Child Welfare Committee. If sexual abuse is known or suspected, the report is compulsory under section 19 of the POCSO Act (Protection of Children from Sexual Offences), and treatment does not wait for papers. Cruelty by a person in charge of a child is an offence under section 75 of the Juvenile Justice Act. Rickets is common here, so test for it, but a corner fracture needs the full assessment even when vitamin D is low."
         }
-      ],
-      "sources": [
-        "POCSO Act 2012, sections 19 and 21",
-        "Juvenile Justice (Care and Protection of Children) Act 2015, section 75"
       ]
     },
     {
@@ -701,25 +927,41 @@
       "id": "b-cs-sf",
       "content": [
         {
-          "text": "Fatigue fracture:",
+          "text": "Most stress fractures heal with rest, but a missed one in the femoral neck can cost a young adult the hip. A "
+        },
+        {
+          "text": "fatigue fracture",
           "bold": true
         },
         {
-          "text": " normal bone, too much load, too soon. "
+          "text": " is normal bone given too much load, too soon. An "
         },
         {
-          "text": "Insufficiency fracture:",
+          "text": "insufficiency fracture",
           "bold": true
         },
         {
-          "text": " weak bone, ordinary load. Loading opens tiny cracks faster than bone can mend them, usually 3 to 8 weeks after a jump in training. Pain comes with running, then with walking, then at rest. One spot is tender. Hopping on that leg hurts, but do not ask for a hop if the pain is in the groin: a femoral neck may displace. Shin splints ache along a hand's breadth of the inner shin; a stress fracture hurts at one point. Early films are often normal. "
+          "text": " is weak bone under ordinary load. Loading opens tiny cracks faster than bone can mend them, usually 3 to 8 weeks after a jump in training. Pain comes with running, then with walking, then at rest. One spot is tender. Hopping on that leg hurts, but do not ask for a hop if the pain is in the groin: a femoral neck may displace. Shin splints ache along a hand's breadth of the inner shin instead."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-mri",
+      "content": [
+        {
+          "text": "Imaging.",
+          "bold": true
+        },
+        {
+          "text": " Early films are often normal; later ones show a grey line, a fluffy cortex or callus. "
         },
         {
           "text": "MRI",
           "bold": true
         },
         {
-          "text": " is the best test and shows marrow oedema before a line appears. Fredericson graded it by MRI, from oedema of the periosteum (1) through marrow oedema (2 and 3) to a cortical line (4); the higher the grade, the slower the return. Later films show a grey line, a fluffy cortex or callus."
+          "text": " is the best test, because it shows oedema (fluid) in the marrow before a line appears. Fredericson graded it: 1, fluid at the periosteum only; 2 and 3, fluid in the marrow as well; 4, a fracture line. The higher the grade, the slower the return to sport."
         }
       ]
     },
@@ -745,8 +987,8 @@
                 "text": " squeezed side, good blood supply"
               }
             ],
-            "Inner back border of the tibia, fibula, shafts of second to fourth metatarsals, calcaneus, sacrum, pubic rami",
-            "Rest from impact until walking is painless, cross-train, then return by steps"
+            "Inner back border of the tibia, fibula, shafts of second to fourth metatarsals, calcaneus, sacrum and pubic rami",
+            "Rest from impact until walking is painless, keep fit by swimming, then return by steps"
           ]
         },
         {
@@ -761,15 +1003,15 @@
                 "text": " stretched side or poor blood supply"
               }
             ],
-            "Upper side of the femoral neck, front cortex of the tibia, medial malleolus, navicular, talus, base of the fifth metatarsal, patella, big toe sesamoids",
-            "MRI at once, no weight, early surgical opinion"
+            "Upper side of the femoral neck, front cortex of the tibia, medial malleolus, navicular, talus, base of the fifth metatarsal, patella and big toe sesamoids",
+            "Order an MRI at once, allow no weight, and get an early surgical opinion"
           ]
         },
         {
           "id": "r-spec",
           "cells": [
             "By activity",
-            "Pars of the lumbar spine in fast bowlers and gymnasts; ribs in rowers; metatarsals in dancers and recruits",
+            "Pars (back arch) of a lumbar vertebra in fast bowlers and gymnasts; ribs in rowers; metatarsals in dancers and recruits",
             "Ask about the sport before you order the film"
           ]
         }
@@ -794,6 +1036,19 @@
         "credit": "X-ray: Cureus 2022;14(10):e30537, CC BY 4.0, via PMC",
         "retrievedAt": "2026-12-25"
       }
+    },
+    {
+      "type": "text",
+      "id": "b-cs-neck",
+      "content": [
+        {
+          "text": "Why the side matters.",
+          "bold": true
+        },
+        {
+          "text": " Body weight bends the femoral neck like a bracket. A crack on the lower side is squeezed shut. One on the upper side opens with every step and can displace, which may kill the head."
+        }
+      ]
     },
     {
       "type": "algorithm",
@@ -853,6 +1108,26 @@
       ]
     },
     {
+      "type": "image",
+      "id": "b-cs-fnimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "43daeeb82089bbbfb4c306cff6d2b49e179fd697ee888214db65270304146615",
+        "width": 798,
+        "height": 1905
+      },
+      "alt": "Three images. A: X-ray of the pelvis with normal-looking hips. B and C: MRI slices of the left hip, with an arrow at the inner lower side of the femoral neck. The marrow there is dark in B and bright in C, with a faint line.",
+      "caption": "Stress fracture of the left femoral neck in a man of 35. The film (A) is normal. On MRI a month later the arrow marks the lower, compression side: oedema is dark in B (T1), bright in C (T2), with a faint line. A normal film does not end the search.",
+      "source": {
+        "origin": "open-licence",
+        "title": "X-ray and MRI: stress fracture of the left femoral neck (Figure 2)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13326886/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray and MRI: EFORT Open Rev 2026;11(7):791-802, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-26"
+      }
+    },
+    {
       "type": "text",
       "id": "b-cs-why2",
       "content": [
@@ -861,7 +1136,7 @@
           "bold": true
         },
         {
-          "text": " Training load, shoes and surface; diet and weight loss; missed periods; earlier stress fractures. Low energy intake switches off the ovaries and bone formation. The syndrome is called relative energy deficiency in sport (RED-S), and it affects men too. Check vitamin D and calcium. For pain use paracetamol: NSAID use went with more stress fractures in a large American army study, though that does not prove cause. In a patient over 50, on a bisphosphonate, or with a lateral femoral cortex line, think of insufficiency, an atypical fracture or a metastasis."
+          "text": " Ask about training, shoes, diet, weight loss, missed periods and earlier stress fractures. Low energy intake switches off the ovaries and bone formation: relative energy deficiency in sport (RED-S). It affects men too. Check vitamin D and calcium. For pain use paracetamol: anti-inflammatory drugs went with more stress fractures in a large American army study, though that does not prove cause. Over 50, on a bisphosphonate (a drug that slows bone loss), or with a line in the lateral femoral cortex, think of insufficiency, an atypical fracture or a metastasis."
         }
       ]
     },
@@ -875,18 +1150,28 @@
       "id": "h-cs-path",
       "level": 1,
       "text": "The bone that was already weak",
-      "minutes": 6
+      "minutes": 7
     },
     {
       "type": "text",
       "id": "b-cs-rec",
       "content": [
         {
-          "text": "Suspect a pathological fracture",
+          "text": "A "
+        },
+        {
+          "text": "pathological fracture",
           "bold": true
         },
         {
-          "text": " when the force was small, pain came before the break, the site is odd, the line is straight across a thick shaft, or the bone beside the fracture looks wrong. Then stop and look at the edges of the lesion, the matrix, the cortex and the soft tissue. Ask about cancer, weight loss, night pain and fever. Splint the limb. The operation can wait days; a wrong nail cannot be undone."
+          "text": " is a break through bone that was already diseased. "
+        },
+        {
+          "text": "Suspect it",
+          "bold": true
+        },
+        {
+          "text": " when the force was small, pain came before the break, the site is odd, the line runs straight across a thick shaft, or the bone beside it looks wrong. Look at the edges, any calcium inside, the cortex and the soft tissue. A sharp white rim suggests a slow, benign lesion; a blurred or moth-eaten edge suggests a fast one, tumour or infection. Ask about cancer, weight loss, night pain and fever. Splint the limb: the operation can wait days, but a wrong nail cannot be undone."
         }
       ]
     },
@@ -904,8 +1189,8 @@
           "id": "r-inf",
           "cells": [
             "Infant",
-            "Osteogenesis imperfecta, rickets, infection, abuse",
-            "Several fractures, sclerae, cupped metaphyses"
+            "Brittle bone disease (osteogenesis imperfecta), rickets, infection, abuse",
+            "Several fractures, blue sclerae, or cupped metaphyses in rickets"
           ]
         },
         {
@@ -913,15 +1198,15 @@
           "cells": [
             "Child",
             "Simple bone cyst, non-ossifying fibroma, fibrous dysplasia, aneurysmal cyst; also osteosarcoma and Ewing sarcoma",
-            "Fallen fragment in a cyst; a rimmed scalloped cortex in fibroma; a broken cortex with a mass in sarcoma"
+            "A chip of cortex fallen into the cavity of a cyst; a rimmed scalloped cortex in fibroma; a broken cortex with a mass in sarcoma"
           ]
         },
         {
           "id": "r-adu",
           "cells": [
             "Young adult",
-            "Giant cell tumour, enchondroma (hand), infection, sarcoma",
-            "Lesion reaching the joint; specks of calcium"
+            "Giant cell tumour, enchondroma (cartilage tumour, usually in the hand), infection, sarcoma",
+            "A giant cell tumour reaches the joint; an enchondroma has specks of calcium"
           ]
         },
         {
@@ -929,7 +1214,7 @@
           "cells": [
             "Over 50",
             "Osteoporosis, metastasis, myeloma, Paget disease",
-            "Several lytic areas, anaemia, raised calcium"
+            "Several lytic (eaten-away) areas, anaemia, raised calcium"
           ]
         }
       ]
@@ -950,19 +1235,19 @@
               "bold": true
             },
             {
-              "text": " and the joint at each end."
+              "text": " and the joint at each end, so that a second lesion is not missed."
             }
           ]
         },
         {
           "id": "i-ben",
-          "text": "Classic benign look in a child (cyst, fibroma)? Treat the fracture first, in a sling or cast. It will usually join. Exception: the femoral neck, which needs fixing."
+          "text": "A classic benign look in a child (cyst, fibroma)? Treat the fracture first, in a sling or cast; it usually joins. The femoral neck is the exception and needs fixing."
         },
         {
           "id": "i-any",
           "text": [
             {
-              "text": "Any doubt, or a single lesion in an adult: MRI of the bone, CT of the chest, blood count, calcium, electrophoresis, then "
+              "text": "Any doubt, or a single lesion in an adult: MRI of the bone, CT of the chest, blood count, calcium and protein electrophoresis (for myeloma), then "
             },
             {
               "text": "biopsy before metal",
@@ -975,11 +1260,11 @@
         },
         {
           "id": "i-ex",
-          "text": "Biopsy in the line of the later operation, in the unit that will do it, with tissue for culture as well as histology."
+          "text": "Biopsy in the line of the later operation, in the unit that will do it, because the track is cut out with the tumour. Send tissue for culture too."
         },
         {
           "id": "i-kno",
-          "text": "Known metastases: fix to outlast the patient. Protect the whole bone, use cement for a hole, replace a broken neck, and give radiotherapy when the wound has healed. The Mirels score guides the unbroken bone."
+          "text": "Known metastases: fix to outlast the patient, protect the whole bone, and give radiotherapy when the wound has healed. The Mirels score (site, pain, type, size) guides the unbroken bone."
         }
       ]
     },
@@ -987,7 +1272,7 @@
       "type": "trap",
       "id": "b-cs-nail",
       "title": "Where people go wrong: nailing first and asking later",
-      "content": "A boy of 14 breaks his femur stepping off a kerb. The film shows a hazy, moth-eaten area at the fracture. A nail tonight would spread a sarcoma from hip to knee and could cost the limb. Traction or a splint tonight, MRI tomorrow, and a call to the tumour unit. Many sarcomas with a fracture can still be treated without amputation if nobody has opened them first."
+      "content": "A boy of 14 breaks his femur stepping off a kerb. The film shows a hazy, moth-eaten area at the fracture. A nail tonight would spread a sarcoma from hip to knee and could cost the limb. Splint or traction tonight, MRI tomorrow, and a call to the tumour unit. Many such limbs can still be saved, if nobody has opened them first."
     },
     {
       "type": "question",
@@ -1004,11 +1289,11 @@
         },
         {
           "id": "p-sh",
-          "text": "Salter-Harris II is commonest. III and IV cross the joint: exact reduction."
+          "text": "Salter-Harris II is commonest. III and IV cross the joint, so reduce them exactly."
         },
         {
           "id": "p-df",
-          "text": "Distal femur: arrest in about 30 to 50%, even in type II."
+          "text": "Distal femur: growth stops in about 30 to 50%, even in type II."
         },
         {
           "id": "p-late",
@@ -1016,7 +1301,7 @@
         },
         {
           "id": "p-esin",
-          "text": "Elastic nails for the femur: 4 to 12 years and not over 50 kg (NICE), 5 to 11 years (AAOS). Two nails, each 40% of the canal."
+          "text": "Femoral elastic nails: 4 to 12 years and not over 50 kg (NICE). Two nails, each 40% of the canal."
         },
         {
           "id": "p-nai",
@@ -1024,7 +1309,7 @@
         },
         {
           "id": "p-str",
-          "text": "Upper side of the femoral neck: fix. Lower side under half: no weight. Black line in the front of the tibia: high risk."
+          "text": "Femoral neck, upper side: fix. Lower side under half: no weight."
         },
         {
           "id": "p-path",
