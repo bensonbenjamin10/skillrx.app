@@ -1,0 +1,1326 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "vol-inhalation-anaesthetics-mac",
+    "title": "Inhalation anaesthetics: uptake, MAC and choosing a gas",
+    "chapter": 8,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 25
+      },
+      {
+        "segment": "practice",
+        "minutes": 22
+      },
+      {
+        "segment": "pg",
+        "minutes": 24
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 17
+      }
+    ],
+    "aliases": [
+      "MAC",
+      "Minimum alveolar concentration",
+      "Sevoflurane",
+      "Isoflurane",
+      "Desflurane",
+      "Halothane",
+      "Nitrous oxide",
+      "Blood gas partition coefficient",
+      "Volatile anaesthetics",
+      "Second gas effect"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Sevoflurane, isoflurane and desflurane product information",
+      "European Union fluorinated gas regulation (2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T01:20:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-vl-mask",
+    "q-vl-old"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-vl-uptake",
+      "level": 1,
+      "text": "How the gas reaches the brain",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-vl-fafi",
+      "content": [
+        {
+          "text": "The brain follows the "
+        },
+        {
+          "text": "alveolus",
+          "bold": true
+        },
+        {
+          "text": ". At steady state the partial pressure in brain, blood and alveolar gas is the same, so the end-tidal reading is your window on the brain. The speed of induction is the speed at which alveolar concentration (FA) climbs towards inspired concentration (FI). Whatever carries gas away from the alveolus slows that climb."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vl-factors",
+      "caption": "What moves FA towards FI",
+      "rowHeaders": true,
+      "columns": [
+        "Change",
+        "Alveolar level",
+        "Induction"
+      ],
+      "rows": [
+        {
+          "id": "r-higher-inspired-concentration",
+          "cells": [
+            "Higher inspired concentration and fresh gas flow",
+            "Climbs faster",
+            "Faster"
+          ]
+        },
+        {
+          "id": "r-more-alveolar-ventilation",
+          "cells": [
+            "More alveolar ventilation",
+            "Climbs faster, most for soluble agents",
+            "Faster"
+          ]
+        },
+        {
+          "id": "r-agent-more-soluble",
+          "cells": [
+            "Agent more soluble in blood",
+            "Climbs slowly: blood is a sink",
+            "Slower"
+          ]
+        },
+        {
+          "id": "r-higher-cardiac-output",
+          "cells": [
+            "Higher cardiac output",
+            "Climbs slowly: more blood carries gas away",
+            "Slower"
+          ]
+        },
+        {
+          "id": "r-low-cardiac-output",
+          "cells": [
+            "Low cardiac output, shock",
+            "Climbs fast",
+            "Faster, with a risk of overdose"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vl-bg",
+      "content": [
+        {
+          "text": "The "
+        },
+        {
+          "text": "blood/gas partition coefficient",
+          "bold": true
+        },
+        {
+          "text": " tells you how much gas blood will hold at equilibrium. A low number means an insoluble gas: the alveolar level rises fast, and induction and waking are quick. "
+        },
+        {
+          "text": "Potency",
+          "bold": true
+        },
+        {
+          "text": " is a separate matter. It follows solubility in oil. Desflurane is the quickest of the volatile agents and also the weakest."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vl-props",
+      "caption": "Learn these five side by side",
+      "rowHeaders": true,
+      "columns": [
+        "Agent",
+        "Blood/gas",
+        "MAC in a middle-aged adult",
+        "Metabolised"
+      ],
+      "rows": [
+        {
+          "id": "r-desflurane",
+          "cells": [
+            "Desflurane",
+            "0.42",
+            "about 6%",
+            "0.02%"
+          ]
+        },
+        {
+          "id": "r-nitrous-oxide",
+          "cells": [
+            "Nitrous oxide",
+            "0.47",
+            "about 104%",
+            "Almost none"
+          ]
+        },
+        {
+          "id": "r-sevoflurane",
+          "cells": [
+            "Sevoflurane",
+            "0.65",
+            "about 2%",
+            "about 5%"
+          ]
+        },
+        {
+          "id": "r-isoflurane",
+          "cells": [
+            "Isoflurane",
+            "1.4",
+            "1.15%",
+            "0.2%"
+          ]
+        },
+        {
+          "id": "r-halothane",
+          "cells": [
+            "Halothane",
+            "2.4",
+            "0.75%",
+            "about 20%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-vl-kids",
+      "content": "Children go off fast on a mask. They breathe more for each kilogram, their functional residual capacity is small beside that ventilation, and a larger share of their blood goes to the brain. The same reasons make them easy to overdose."
+    },
+    {
+      "type": "question",
+      "id": "b-q-vl-shock",
+      "questionId": "q-vl-shock"
+    },
+    {
+      "type": "text",
+      "id": "b-vl-how",
+      "content": [
+        {
+          "text": "How they work.",
+          "bold": true
+        },
+        {
+          "text": " No single receptor explains it. Volatile agents strengthen GABA-A and glycine inhibition and open potassium channels that quieten nerve cells. Nitrous oxide and xenon mainly block the NMDA receptor, which is why nitrous oxide relieves pain and volatile agents hardly do."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vl-second",
+      "content": [
+        {
+          "text": "Nitrous oxide does two extra things.",
+          "bold": true
+        },
+        {
+          "text": " Used at a high concentration, it leaves the alveolus in large volumes, so the gases left behind become more concentrated and more is drawn in. This is the "
+        },
+        {
+          "text": "second gas effect",
+          "bold": true
+        },
+        {
+          "text": ": it slightly speeds the volatile agent. At the end the reverse happens. Nitrous oxide floods out and dilutes alveolar oxygen: "
+        },
+        {
+          "text": "diffusion hypoxia",
+          "bold": true
+        },
+        {
+          "text": ". Give 100% oxygen for 5 to 10 minutes after you turn it off."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-vl-mac",
+      "level": 1,
+      "text": "MAC: the common ruler",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-vl-macdef",
+      "content": [
+        {
+          "text": "MAC",
+          "bold": true
+        },
+        {
+          "text": " is the alveolar concentration, at one atmosphere, at which half of patients do not move to a skin cut. It is a measure of the spinal cord's response, not of sleep. Fractions add up: half a MAC of nitrous oxide with half a MAC of sevoflurane is one MAC."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vl-levels",
+      "caption": "Fractions of MAC worth knowing",
+      "rowHeaders": true,
+      "columns": [
+        "Level",
+        "About",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-mac-awake",
+          "cells": [
+            "MAC awake",
+            "0.3 to 0.5 for most volatiles",
+            "Half open their eyes to command"
+          ]
+        },
+        {
+          "id": "r-alarm-level-against",
+          "cells": [
+            "Alarm level against awareness",
+            "0.7, age-adjusted",
+            "The usual lower limit in protocols that prevent awareness"
+          ]
+        },
+        {
+          "id": "r-1-3-mac",
+          "cells": [
+            "1.3 MAC",
+            "1.3",
+            "About 95% do not move"
+          ]
+        },
+        {
+          "id": "r-mac-bar",
+          "cells": [
+            "MAC-BAR",
+            "1.5 to 2",
+            "Blocks the adrenaline response to the cut"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vl-macshift",
+      "caption": "What shifts MAC",
+      "columns": [
+        "Lowers it: give less",
+        "Raises it: may need more",
+        "No real effect"
+      ],
+      "rows": [
+        {
+          "id": "r-age-about-6",
+          "cells": [
+            "Age: about 6% less for each decade after 40",
+            "Infancy: highest at about 6 months for most agents (sevoflurane: in the newborn)",
+            "Sex"
+          ]
+        },
+        {
+          "id": "r-opioids-propofol-midazolam",
+          "cells": [
+            "Opioids, propofol, midazolam, dexmedetomidine",
+            "Raised temperature, up to about 42 °C",
+            "Length of anaesthesia"
+          ]
+        },
+        {
+          "id": "r-hypothermia-pregnancy-acute",
+          "cells": [
+            "Hypothermia, pregnancy, acute alcohol",
+            "Long-term heavy alcohol",
+            "Thyroid disease itself"
+          ]
+        },
+        {
+          "id": "r-severe-hypoxia-anaemia",
+          "cells": [
+            "Severe hypoxia, anaemia or hypotension, low sodium",
+            "Acute cocaine or amphetamine; high sodium",
+            "Carbon dioxide in the usual range"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-vl-still",
+      "title": "\"He is not moving, so he is asleep\"",
+      "content": "A paralysed patient cannot move whatever the depth. MAC describes movement; once a relaxant is in, only end-tidal concentration or a processed EEG tells you the patient is being anaesthetised. An empty vaporiser is a classic cause of awareness."
+    },
+    {
+      "type": "question",
+      "id": "b-q-vl-old",
+      "questionId": "q-vl-old"
+    },
+    {
+      "type": "heading",
+      "id": "h-vl-body",
+      "level": 1,
+      "text": "What each gas does to the body",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-vl-common",
+      "content": [
+        {
+          "text": "All volatile agents",
+          "bold": true
+        },
+        {
+          "text": " lower blood pressure in step with dose, make breathing fast and shallow with a rise in carbon dioxide, blunt the response to hypoxia even at a tenth of a MAC, relax the bronchi and the uterus, deepen muscle relaxants, and raise brain blood flow while lowering brain metabolism. All of them, but not nitrous oxide, can trigger "
+        },
+        {
+          "text": "malignant hyperthermia",
+          "bold": true
+        },
+        {
+          "text": ". In a child with Duchenne dystrophy they can also release potassium and stop the heart."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vl-brainlung",
+      "content": [
+        {
+          "text": "Two effects that change your choice.",
+          "bold": true
+        },
+        {
+          "text": " Above about 1 MAC the brain vessels widen and pressure in the skull rises, so in neurosurgery stay below 1 MAC, keep carbon dioxide normal, or use propofol. In one-lung anaesthesia high doses blunt the narrowing of vessels in the collapsed lung and saturation falls; at 1 MAC or less this effect is small."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-vl-chars",
+      "caption": "The character of each",
+      "rowHeaders": true,
+      "columns": [
+        "Agent",
+        "Good for",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-sevoflurane",
+          "cells": [
+            "Sevoflurane",
+            "Mask induction: sweet, does not irritate",
+            "Agitated waking in small children; longer QT; compound A with old absorbents"
+          ]
+        },
+        {
+          "id": "r-isoflurane",
+          "cells": [
+            "Isoflurane",
+            "Cheap, stable, long cases",
+            "Pungent: not for mask induction; slower waking"
+          ]
+        },
+        {
+          "id": "r-desflurane",
+          "cells": [
+            "Desflurane",
+            "Fast waking, long cases in obesity",
+            "Pungent: cough, laryngospasm; a rapid rise gives fast pulse and high pressure; climate harm"
+          ]
+        },
+        {
+          "id": "r-halothane",
+          "cells": [
+            "Halothane",
+            "Smooth mask induction where nothing else exists",
+            "Slow pulse, weak heart, rhythm trouble with adrenaline; hepatitis"
+          ]
+        },
+        {
+          "id": "r-nitrous-oxide",
+          "cells": [
+            "Nitrous oxide",
+            "Pain relief, helps the volatile",
+            "Expands gas spaces; vitamin B12; nausea"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-vl-n2o",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-gas-is-trapped",
+          "text": [
+            {
+              "text": "Gas is trapped: pneumothorax, blocked bowel, air embolism, recent gas in the eye, middle ear surgery. It enters "
+            },
+            {
+              "text": "about 30 times faster",
+              "bold": true
+            },
+            {
+              "text": " than nitrogen leaves; in animal work 75% doubled a pneumothorax in 10 minutes. Gas can stay in the eye for weeks after retinal surgery, and nitrous oxide has blinded patients: ask"
+            }
+          ]
+        },
+        {
+          "id": "i-vitamin-b12-is",
+          "text": "Vitamin B12 is low or folate metabolism is disturbed: it inactivates methionine synthase. Repeated use or abuse can damage the spinal cord"
+        },
+        {
+          "id": "i-the-patient-is",
+          "text": "The patient is very prone to vomiting, or needs a high inspired oxygen"
+        },
+        {
+          "id": "i-pressure-in-the",
+          "text": "Pressure in the pulmonary circulation is already high"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vl-mask",
+      "questionId": "q-vl-mask"
+    },
+    {
+      "type": "pearl",
+      "id": "b-vl-agit",
+      "content": [
+        {
+          "text": "A small child who wakes thrashing after sevoflurane may be in pain, hypoxic or simply agitated. Check the first two. "
+        },
+        {
+          "text": "Propofol 0.5 mg/kg",
+          "bold": true
+        },
+        {
+          "text": " at the end of the case, or dexmedetomidine, makes agitation less likely."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vl-liver",
+      "content": [
+        {
+          "text": "The liver.",
+          "bold": true
+        },
+        {
+          "text": " Halothane caused a mild rise in enzymes in many adults, and rarely a massive necrosis, through an immune reaction to its trifluoroacetylated protein products. Risk rose with repeat exposure within weeks, obesity, middle age and female sex. Isoflurane and desflurane make the same kind of product in tiny amounts, so cases are very rare. Sevoflurane does not make it. Unexplained jaundice or fever after a volatile agent is a reason to avoid halothane for life."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vl-kidney",
+      "content": [
+        {
+          "text": "The kidney.",
+          "bold": true
+        },
+        {
+          "text": " Sevoflurane reacts with older absorbents that contain strong bases and forms "
+        },
+        {
+          "text": "compound A",
+          "bold": true
+        },
+        {
+          "text": ", which harms rat kidneys. No such harm has been shown in people. The US label still limits exposure to "
+        },
+        {
+          "text": "2 MAC-hours at 1 to under 2 L/min",
+          "bold": true
+        },
+        {
+          "text": " and advises against flows below 1 L/min. Many European departments run lower flows, and absorbents without strong base make very little compound A."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-vl-co",
+      "content": [
+        {
+          "text": "Dried-out soda lime with "
+        },
+        {
+          "text": "desflurane",
+          "bold": true
+        },
+        {
+          "text": ", and less so isoflurane, makes "
+        },
+        {
+          "text": "carbon monoxide",
+          "bold": true
+        },
+        {
+          "text": ". The classic case is the first patient on Monday morning after oxygen was left running all weekend. The oximeter reads normal. Change absorbent that may have dried."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vl-gap",
+      "questionId": "q-vl-gap"
+    },
+    {
+      "type": "trap",
+      "id": "b-vl-wrongfill",
+      "title": "\"Any vapour will do in this vaporiser\"",
+      "content": [
+        {
+          "text": "A vaporiser is built for one vapour pressure. At 20 °C that is about 160 mmHg for sevoflurane, 240 for isoflurane and halothane, and "
+        },
+        {
+          "text": "670 for desflurane",
+          "bold": true
+        },
+        {
+          "text": ", which boils at 23 °C. Isoflurane or halothane in a sevoflurane vaporiser gives an overdose. Desflurane needs its own heated, pressurised vaporiser. Use keyed fillers and read the agent monitor."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-vl-choice",
+      "level": 1,
+      "text": "Choosing, and wasting less",
+      "minutes": 5
+    },
+    {
+      "type": "algorithm",
+      "id": "b-vl-pick",
+      "title": "Which maintenance agent?",
+      "nodes": [
+        {
+          "id": "n-s",
+          "text": "History of malignant hyperthermia, a muscle disease linked to it, or Duchenne dystrophy?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "No volatile agent and no suxamethonium: total intravenous anaesthesia."
+            },
+            {
+              "label": "No",
+              "to": "n-m"
+            }
+          ]
+        },
+        {
+          "id": "n-m",
+          "text": "Mask induction needed?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Sevoflurane. Halothane only where nothing else exists."
+            },
+            {
+              "label": "No",
+              "to": "n-l"
+            }
+          ]
+        },
+        {
+          "id": "n-l",
+          "text": "What matters most?",
+          "branches": [
+            {
+              "label": "Low cost in a long case",
+              "outcome": "Isoflurane at low flow; turn it down early."
+            },
+            {
+              "label": "Quick waking, day case",
+              "outcome": "Sevoflurane or propofol."
+            },
+            {
+              "label": "High risk of vomiting",
+              "outcome": "Propofol infusion instead of a volatile."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-vl-lowflow",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-wash-in-at",
+          "text": "Wash in at a high flow until end-tidal agent reaches the target"
+        },
+        {
+          "id": "i-turn-fresh-gas",
+          "text": [
+            {
+              "text": "Turn fresh gas down to about "
+            },
+            {
+              "text": "1 L/min",
+              "bold": true
+            },
+            {
+              "text": " (lower only with a gas monitor, and see the sevoflurane label limit above) and keep watching inspired oxygen: it falls as the patient takes it up"
+            }
+          ]
+        },
+        {
+          "id": "i-check-that-the",
+          "text": "Check that the absorbent is fresh and that inspired carbon dioxide stays at zero"
+        },
+        {
+          "id": "i-raise-the-flow",
+          "text": "Raise the flow again when you need a quick change, and at the end to wash out"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-vl-green",
+      "content": [
+        {
+          "text": "Exhaled agent goes into the air. Over 100 years desflurane warms the planet about "
+        },
+        {
+          "text": "2,500 times",
+          "bold": true
+        },
+        {
+          "text": " as much as the same weight of carbon dioxide, far more than sevoflurane. Nitrous oxide lasts for over a century, and leaking pipelines waste most of it. Since "
+        },
+        {
+          "text": "1 January 2026",
+          "bold": true
+        },
+        {
+          "text": " the European Union prohibits desflurane unless it is strictly required on medical grounds and no other agent will do; the hospital must keep the evidence. Low flow and a propofol or regional technique are the simplest savings."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-vl-india",
+      "content": [
+        {
+          "text": "India's essential medicines list (2022) still holds "
+        },
+        {
+          "text": "halothane",
+          "bold": true
+        },
+        {
+          "text": ", beside isoflurane, sevoflurane and nitrous oxide; desflurane is not on it. If you must use halothane, keep infiltrated adrenaline under "
+        },
+        {
+          "text": "1.5 micrograms/kg",
+          "bold": true
+        },
+        {
+          "text": " and carbon dioxide normal, and keep atropine ready. Do not repeat halothane within "
+        },
+        {
+          "text": "3 months",
+          "bold": true
+        },
+        {
+          "text": ", and never give it again after unexplained jaundice or fever. With isoflurane, sevoflurane or desflurane, adrenaline up to 5 micrograms/kg did not disturb the rhythm in trials."
+        }
+      ],
+      "sources": [
+        "National List of Essential Medicines, India (2022)",
+        "Johnston (1976), Moore (1993) and Navarro (1994): adrenaline with inhaled agents",
+        "Halothane product information"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-vl-monday",
+      "questionId": "q-vl-monday"
+    },
+    {
+      "type": "question",
+      "id": "b-q-vl-wakeq",
+      "questionId": "q-vl-wakeq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-vl-haloq",
+      "questionId": "q-vl-haloq"
+    },
+    {
+      "type": "summary",
+      "id": "b-vl-sum",
+      "points": [
+        {
+          "id": "p-low-blood-gas",
+          "text": "Low blood/gas number means fast in and fast out; oil solubility means potency."
+        },
+        {
+          "id": "p-high-cardiac-output",
+          "text": "High cardiac output slows induction; shock speeds it and invites overdose."
+        },
+        {
+          "id": "p-mac-half-do",
+          "text": "MAC: half do not move. It falls about 6% for each decade after 40, and fractions add."
+        },
+        {
+          "id": "p-sevoflurane-for-the",
+          "text": "Sevoflurane for the mask; desflurane and isoflurane irritate the airway."
+        },
+        {
+          "id": "p-nitrous-oxide-expands",
+          "text": "Nitrous oxide expands closed gas spaces and harms vitamin B12."
+        },
+        {
+          "id": "p-volatile-agents-trigger",
+          "text": "Volatile agents trigger malignant hyperthermia; nitrous oxide does not."
+        },
+        {
+          "id": "p-low-flow-saves",
+          "text": "Low flow saves money and the climate. Never use dry absorbent."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-vl-shock",
+      "stem": "A man in haemorrhagic shock is given the sevoflurane setting you use for healthy patients. His pressure falls further within a minute. Which feature of shock best explains such a fast effect?",
+      "options": [
+        {
+          "key": "A",
+          "text": "His blood holds more sevoflurane"
+        },
+        {
+          "key": "B",
+          "text": "Low cardiac output carries less gas away, so the alveolar level climbs quickly"
+        },
+        {
+          "key": "C",
+          "text": "His liver cannot break the drug down"
+        },
+        {
+          "key": "D",
+          "text": "He is breathing less"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Something about the blood seems to have changed.",
+          "C": "Shock does reduce liver flow.",
+          "D": "Sick patients may breathe poorly."
+        },
+        "whyRight": "In shock both uptake and tolerance change the same way. Start low and watch the end-tidal value.",
+        "memoryCues": [
+          "Low output, fast overdose."
+        ],
+        "allOptions": {
+          "A": "Solubility is a property of the gas and hardly changes here.",
+          "B": "Correct: the remaining flow goes mostly to brain and heart, which get a high dose early.",
+          "C": "Metabolism of sevoflurane is small and has no part in the first minute.",
+          "D": "Less ventilation would slow the rise."
+        },
+        "references": [
+          {
+            "source": "Sevoflurane product information"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "uptake"
+      ],
+      "teaches": [
+        "b-vl-factors"
+      ]
+    },
+    {
+      "id": "q-vl-old",
+      "stem": "You keep a 40-year-old at 2% end-tidal sevoflurane. The next patient is 80. With nothing else given, about what end-tidal value gives the same depth?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2.6%"
+        },
+        {
+          "key": "B",
+          "text": "2.0%"
+        },
+        {
+          "key": "C",
+          "text": "1.5%"
+        },
+        {
+          "key": "D",
+          "text": "0.5%"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Older patients seem fragile, so depth might need to be deeper.",
+          "B": "MAC is often learned as one fixed number.",
+          "D": "Being cautious feels safe."
+        },
+        "whyRight": "Modern monitors show age-adjusted MAC. Check that the age has been entered.",
+        "memoryCues": [
+          "Six per cent a decade."
+        ],
+        "allOptions": {
+          "A": "Need falls with age.",
+          "B": "It is quoted for middle age.",
+          "C": "Correct: about 6% less for each decade over four decades takes off roughly a quarter. The US label gives a MAC of 2.1% at 40 and 1.4% at 80.",
+          "D": "That is near the waking level and risks awareness."
+        },
+        "references": [
+          {
+            "source": "Sevoflurane product information"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "MAC"
+      ],
+      "teaches": [
+        "b-vl-macshift",
+        "b-vl-props"
+      ]
+    },
+    {
+      "id": "q-vl-mask",
+      "stem": "A frightened 3-year-old without a drip needs a gas induction. Which agent?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Desflurane, as it has the lowest blood/gas number"
+        },
+        {
+          "key": "B",
+          "text": "Isoflurane, as it is cheap and stable"
+        },
+        {
+          "key": "C",
+          "text": "Sevoflurane"
+        },
+        {
+          "key": "D",
+          "text": "Nitrous oxide 70% alone"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The quickest gas should be the quickest induction.",
+          "B": "It works well once asleep.",
+          "D": "It is odourless and often used first."
+        },
+        "whyRight": "Induction by mask needs a gas that is both quick and kind to the airway.",
+        "memoryCues": [
+          "Fast is not enough; it must also be kind."
+        ],
+        "allOptions": {
+          "A": "It is pungent: coughing, breath-holding and laryngospasm.",
+          "B": "It irritates the airway too.",
+          "C": "Correct: it is sweet-smelling, does not irritate the airway and is fairly insoluble.",
+          "D": "Its MAC is above 100%, so it cannot anaesthetise by itself."
+        },
+        "references": [
+          {
+            "source": "Desflurane and sevoflurane product information"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "paediatrics"
+      ],
+      "teaches": [
+        "b-vl-chars",
+        "b-vl-bg"
+      ]
+    },
+    {
+      "id": "q-vl-gap",
+      "stem": "A trauma patient with three broken ribs is anaesthetised with oxygen, 60% nitrous oxide and isoflurane. Twenty minutes later airway pressure climbs, saturation falls to 86% and pressure to 70/40 mmHg. Air entry is poor on the right. First action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop nitrous oxide, give 100% oxygen and decompress the right chest"
+        },
+        {
+          "key": "B",
+          "text": "Deepen isoflurane for bronchospasm"
+        },
+        {
+          "key": "C",
+          "text": "Ask for a chest film before doing anything"
+        },
+        {
+          "key": "D",
+          "text": "Give a fluid bolus and wait"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "High airway pressure suggests a tight chest.",
+          "C": "It would prove the diagnosis.",
+          "D": "Trauma patients bleed."
+        },
+        "whyRight": "Any closed gas space grows with nitrous oxide. In rib fractures leave it out from the start.",
+        "memoryCues": [
+          "Broken ribs: no nitrous."
+        ],
+        "allOptions": {
+          "A": "Correct: nitrous oxide has expanded a small pneumothorax into a tense one.",
+          "B": "One-sided signs with falling pressure are not bronchospasm.",
+          "C": "Tension pneumothorax is a clinical diagnosis; he may arrest in the meantime.",
+          "D": "Bleeding does not raise airway pressure."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: Quick Reference Handbook (2023)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "nitrous-oxide"
+      ],
+      "teaches": [
+        "b-vl-n2o",
+        "b-vl-common"
+      ]
+    },
+    {
+      "id": "q-vl-monday",
+      "stem": "Oxygen was left flowing at 10 L/min through the circle from Saturday to Monday. The first patient will have desflurane. Which step prevents the specific danger?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Flush the circuit with oxygen for a minute"
+        },
+        {
+          "key": "B",
+          "text": "Raise inspired oxygen to 100%"
+        },
+        {
+          "key": "C",
+          "text": "Rely on the pulse oximeter to warn you"
+        },
+        {
+          "key": "D",
+          "text": "Replace the absorbent before the case"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Flushing clears old gas.",
+          "B": "More oxygen treats poisoning.",
+          "C": "It is always on."
+        },
+        "whyRight": "Turn the gas off when the list ends, and change absorbent whenever you doubt how long it has been drying.",
+        "memoryCues": [
+          "Dry lime and desflurane: carbon monoxide."
+        ],
+        "allOptions": {
+          "A": "It dries the absorbent further.",
+          "B": "It does not stop the gas being made.",
+          "C": "It reads carbon monoxide haemoglobin as if it were oxygenated.",
+          "D": "Correct: dry absorbent turns desflurane into carbon monoxide."
+        },
+        "references": [
+          {
+            "source": "Desflurane product information"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "equipment"
+      ],
+      "teaches": [
+        "b-vl-co",
+        "b-vl-lowflow"
+      ]
+    },
+    {
+      "id": "q-vl-wakeq",
+      "stem": "After an hour of 65% nitrous oxide with isoflurane, the gases are turned off and the patient is put straight on room air. Two minutes later saturation is 86%. He is breathing well and the chest is clear. What is the cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Compound A"
+        },
+        {
+          "key": "B",
+          "text": "Methaemoglobin"
+        },
+        {
+          "key": "C",
+          "text": "Bronchospasm"
+        },
+        {
+          "key": "D",
+          "text": "Nitrous oxide pouring into the alveoli and diluting oxygen"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is a known product inside the circuit.",
+          "B": "It lowers the oximeter reading.",
+          "C": "Waking patients can wheeze."
+        },
+        "whyRight": "It lasts only minutes, but adds to weak breathing and shivering at the same moment.",
+        "memoryCues": [
+          "Nitrous off, oxygen on."
+        ],
+        "allOptions": {
+          "A": "It affects rat kidneys, not oxygen levels, and comes from sevoflurane.",
+          "B": "Nitrous oxide does not cause it.",
+          "C": "The chest is clear.",
+          "D": "Correct: this is diffusion hypoxia; it is prevented by 5 to 10 minutes of 100% oxygen."
+        },
+        "references": [
+          {
+            "source": "Morgan & Mikhail 7e, Inhalation Anesthetics"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "nitrous-oxide"
+      ],
+      "teaches": [
+        "b-vl-second",
+        "b-vl-n2o"
+      ]
+    },
+    {
+      "id": "q-vl-haloq",
+      "stem": "At a district hospital a 50 kg woman is breathing halothane. The surgeon wants to infiltrate the scalp with adrenaline 1 in 200,000 (5 micrograms/mL). What is the most he may use at first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "15 mL"
+        },
+        {
+          "key": "B",
+          "text": "50 mL"
+        },
+        {
+          "key": "C",
+          "text": "70 mL"
+        },
+        {
+          "key": "D",
+          "text": "None: adrenaline is forbidden with halothane"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is 5 micrograms/kg, the figure for sevoflurane or isoflurane.",
+          "C": "It comes from the 7 mg/kg limit for lignocaine with adrenaline.",
+          "D": "Avoiding it is the simplest rule."
+        },
+        "whyRight": "In one human study half of the patients had ventricular ectopics at 2.1 micrograms/kg with halothane, against 6.7 with isoflurane.",
+        "memoryCues": [
+          "Halothane: 1.5 micrograms/kg."
+        ],
+        "allOptions": {
+          "A": "Correct: 1.5 micrograms/kg for 50 kg is 75 micrograms, and each mL holds 5.",
+          "B": "Halothane makes the heart far more sensitive to adrenaline.",
+          "C": "That limit guards against lignocaine toxicity, not halothane arrhythmia.",
+          "D": "A small dose is acceptable with the ECG on and carbon dioxide normal."
+        },
+        "references": [
+          {
+            "source": "Johnston (1976): epinephrine with enflurane, isoflurane and halothane"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "halothane"
+      ],
+      "teaches": [
+        "b-vl-chars",
+        "b-vl-india"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-what-does-a",
+      "front": "What does a low blood/gas coefficient mean?",
+      "back": "Low solubility in blood, so fast induction and fast waking.",
+      "sourceBlockId": "b-vl-bg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-does-potency",
+      "front": "What does potency follow?",
+      "back": "Solubility in oil.",
+      "sourceBlockId": "b-vl-bg",
+      "kind": "manual"
+    },
+    {
+      "id": "c-effect-of-high",
+      "front": "Effect of high cardiac output on gas induction?",
+      "back": "Slower: more agent is carried away from the alveolus.",
+      "sourceBlockId": "b-vl-factors",
+      "kind": "manual"
+    },
+    {
+      "id": "c-mac-of-sevoflurane",
+      "front": "MAC of sevoflurane, isoflurane and desflurane?",
+      "back": "About 2%, 1.15% and 6%.",
+      "sourceBlockId": "b-vl-props",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-prevents-diffusion",
+      "front": "What prevents diffusion hypoxia?",
+      "back": "100% oxygen for 5 to 10 minutes after nitrous oxide is stopped.",
+      "sourceBlockId": "b-vl-second",
+      "kind": "manual"
+    },
+    {
+      "id": "c-define-mac",
+      "front": "Define MAC.",
+      "back": "Alveolar concentration at one atmosphere at which half of patients do not move to a skin cut.",
+      "sourceBlockId": "b-vl-macdef",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-does-age",
+      "front": "How does age change MAC?",
+      "back": "About 6% less for each decade after 40.",
+      "sourceBlockId": "b-vl-macshift",
+      "kind": "manual"
+    },
+    {
+      "id": "c-usual-lower-alarm",
+      "front": "Usual lower alarm limit against awareness?",
+      "back": "0.7 MAC, age-adjusted.",
+      "sourceBlockId": "b-vl-levels",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-inhaled-agent",
+      "front": "Which inhaled agent is safe in malignant hyperthermia?",
+      "back": "Nitrous oxide.",
+      "sourceBlockId": "b-vl-common",
+      "kind": "manual"
+    },
+    {
+      "id": "c-three-places-where",
+      "front": "Three places where nitrous oxide is dangerous?",
+      "back": "Pneumothorax, blocked bowel, gas in the eye.",
+      "sourceBlockId": "b-vl-n2o",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-volatile-agent",
+      "front": "Which volatile agent does not form trifluoroacetylated proteins?",
+      "back": "Sevoflurane.",
+      "sourceBlockId": "b-vl-liver",
+      "kind": "manual"
+    },
+    {
+      "id": "c-dry-absorbent-plus",
+      "front": "Dry absorbent plus desflurane makes what?",
+      "back": "Carbon monoxide.",
+      "sourceBlockId": "b-vl-co",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-must-you",
+      "front": "What must you watch at low flow?",
+      "back": "Inspired oxygen, inspired carbon dioxide and end-tidal agent.",
+      "sourceBlockId": "b-vl-lowflow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-eu-rule-on",
+      "front": "EU rule on desflurane from 2026?",
+      "back": "Prohibited unless strictly required on medical grounds, with evidence kept.",
+      "sourceBlockId": "b-vl-green",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adrenaline-limit-under",
+      "front": "Adrenaline limit under halothane?",
+      "back": "1.5 micrograms/kg by infiltration.",
+      "sourceBlockId": "b-vl-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-soon-may",
+      "front": "How soon may halothane be repeated?",
+      "back": "Not within 3 months, and never after unexplained jaundice or fever.",
+      "sourceBlockId": "b-vl-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-does-desflurane",
+      "front": "Why does desflurane need a heated vaporiser?",
+      "back": "It boils at 23 °C; its vapour pressure is about 670 mmHg at 20 °C.",
+      "sourceBlockId": "b-vl-wrongfill",
+      "kind": "manual"
+    }
+  ]
+}
