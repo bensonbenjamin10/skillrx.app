@@ -1,0 +1,1280 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "kidney-aki-dialysis-anaesthesia",
+    "title": "Kidneys: protecting them, and anaesthesia when they have failed",
+    "chapter": 31,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "practice",
+        "minutes": 19
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "alsoCovers": [
+      30
+    ],
+    "aliases": [
+      "Acute kidney injury",
+      "AKI",
+      "Chronic kidney disease anaesthesia",
+      "Dialysis patient",
+      "Renal transplant anaesthesia",
+      "Hyperkalaemia",
+      "Oliguria",
+      "Uraemia",
+      "AV fistula surgery",
+      "Contrast nephropathy",
+      "Diuretics"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "KDIGO: acute kidney injury (2012)",
+      "KDIGO: acute kidney injury and disease, public review draft (March 2026)",
+      "KDIGO: chronic kidney disease (2024)",
+      "Resuscitation Council UK (2025)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T09:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-ki-oligq",
+    "q-ki-kq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-ki-phys",
+      "level": 1,
+      "text": "What anaesthesia does to the kidney",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-ki-flow",
+      "content": [
+        {
+          "text": "The kidneys take "
+        },
+        {
+          "text": "20 to 25% of cardiac output",
+          "bold": true
+        },
+        {
+          "text": ", nearly all of it to the cortex. The medulla lives on the edge: low flow and hard work in the thick ascending limb. So a kidney with a good total flow can still be injured in its middle. Autoregulation holds flow steady over a wide range of pressure, classically a mean of about 80 to 180 mmHg, and the whole range sits higher in chronic hypertension. NSAIDs and ACE inhibitors take away its two tools: a wide vessel going in and a tight vessel going out."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ki-effect",
+      "content": [
+        {
+          "text": "Every anaesthetic lowers filtration and urine for a time, through lower pressure, stress hormones (ADH, renin, cortisol) and positive pressure in the chest or belly. "
+        },
+        {
+          "text": "Little urine in theatre is expected.",
+          "bold": true
+        },
+        {
+          "text": " Under a volatile agent even a well-filled patient makes little."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ki-diur",
+      "caption": "Diuretics and the anaesthetist",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Where it works",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-acetazolamide",
+          "cells": [
+            "Acetazolamide",
+            "First part of the tubule",
+            "Loss of bicarbonate: acidosis, low potassium"
+          ]
+        },
+        {
+          "id": "r-furosemide",
+          "cells": [
+            [
+              {
+                "text": "Furosemide",
+                "bold": true
+              }
+            ],
+            "Thick ascending limb",
+            "Low potassium, low volume; deafness if pushed fast"
+          ]
+        },
+        {
+          "id": "r-thiazide",
+          "cells": [
+            "Thiazide",
+            "Distal tubule",
+            [
+              {
+                "text": "Low sodium",
+                "bold": true
+              },
+              {
+                "text": ", low potassium, high calcium"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-spironolactone-amiloride",
+          "cells": [
+            "Spironolactone, amiloride",
+            "Collecting duct",
+            [
+              {
+                "text": "High potassium",
+                "bold": true
+              },
+              {
+                "text": ", worse with an ACE inhibitor"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mannitol",
+          "cells": [
+            "Mannitol",
+            "Draws water from cells into blood",
+            "Lung water first, then a dry patient"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ki-oligq",
+      "questionId": "q-ki-oligq"
+    },
+    {
+      "type": "heading",
+      "id": "h-ki-aki",
+      "level": 1,
+      "text": "Injury around surgery",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-ki-kdigo",
+      "caption": "KDIGO: how bad is it?",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Creatinine",
+        "Urine"
+      ],
+      "rows": [
+        {
+          "id": "r-1",
+          "cells": [
+            "1",
+            "1.5 to 1.9 times the start, or up by 0.3 mg/dL in 48 h",
+            "Under 0.5 mL/kg/h for 6 to 12 h"
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            "2",
+            "2 to 2.9 times",
+            "Under 0.5 for 12 h or more"
+          ]
+        },
+        {
+          "id": "r-3",
+          "cells": [
+            "3",
+            "3 times, or 4 mg/dL or more, or dialysis",
+            "Under 0.3 for 24 h, or none for 12 h"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ki-cause",
+      "content": [
+        {
+          "text": "Sort it in three: "
+        },
+        {
+          "text": "before, inside, after",
+          "bold": true
+        },
+        {
+          "text": ". Before the kidney: bleeding, low pressure, a weak heart, a belly blown up with gas or blood (over 20 mmHg the kidneys stop). Inside: tubules starved of oxygen, poisoned, or blocked by myoglobin. After: a kinked catheter or a tied ureter. Creatinine lags by a day or two and falls with dilution, so a normal value on the first evening proves nothing."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ki-risk",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-kidney-disease-before",
+          "text": "Kidney disease before, diabetes, heart failure, old age, sepsis"
+        },
+        {
+          "id": "i-heart-aortic-liver",
+          "text": "Heart, aortic, liver and emergency surgery"
+        },
+        {
+          "id": "i-low-pressure-nsaid",
+          "text": [
+            {
+              "text": "Low pressure, NSAID, ACE inhibitor, contrast, aminoglycoside",
+              "bold": true
+            },
+            {
+              "text": ", together"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ki-prev",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-mean-pressure-at",
+          "text": [
+            {
+              "text": "Mean pressure at "
+            },
+            {
+              "text": "65 mmHg or more",
+              "bold": true
+            },
+            {
+              "text": "; higher in chronic hypertension"
+            }
+          ]
+        },
+        {
+          "id": "i-balanced-crystalloid-first",
+          "text": [
+            {
+              "text": "Balanced crystalloid",
+              "bold": true
+            },
+            {
+              "text": " first, not saline, gelatin or albumin. "
+            },
+            {
+              "text": "No starch",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-major-abdominal-surgery",
+          "text": "Major abdominal surgery: do not run him dry. In the RELIEF trial a zero-balance plan brought more kidney injury (8.6% against 5%). The KDIGO 2026 draft aims for 1 to 2 kg above the starting weight at 24 hours"
+        },
+        {
+          "id": "i-stop-the-poisons",
+          "text": "Stop the poisons: NSAID, aminoglycoside, ACE inhibitor while pressure is low"
+        },
+        {
+          "id": "i-glucose-under-180",
+          "text": "Glucose under 180 mg/dL, and no lows"
+        },
+        {
+          "id": "i-recheck-creatinine-at",
+          "text": "Recheck creatinine at 24 and 48 hours in those at risk"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ki-nodrug",
+      "content": [
+        {
+          "text": "Furosemide, mannitol and dopamine do "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " prevent kidney injury. Furosemide is for overload only. The one infusion with a good trial behind it is "
+        },
+        {
+          "text": "amino acids in heart surgery",
+          "bold": true
+        },
+        {
+          "text": ": less kidney injury (PROTECTION, 2024), though not fewer deaths."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ki-aceq",
+      "questionId": "q-ki-aceq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-ki-contrast",
+      "content": [
+        {
+          "text": "Contrast",
+          "bold": true
+        },
+        {
+          "text": " worries us more than it should. The risk is real mainly when eGFR is "
+        },
+        {
+          "text": "below 30",
+          "bold": true
+        },
+        {
+          "text": " or kidney injury is already there: give isotonic fluid before and after, and the smallest dose. Never hold back a scan that decides an emergency."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-ki-ckd",
+      "level": 1,
+      "text": "The patient with failed kidneys",
+      "minutes": 8
+    },
+    {
+      "type": "list",
+      "id": "b-ki-body",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-potassium-acid-water",
+          "text": [
+            {
+              "text": "Potassium, acid, water: when was the last "
+            },
+            {
+              "text": "dialysis",
+              "bold": true
+            },
+            {
+              "text": ", and what is his dry weight? Best the "
+            },
+            {
+              "text": "day before",
+              "bold": true
+            },
+            {
+              "text": " surgery: in a large American study deaths rose with each extra day of waiting. Just after a session he is dry, low in potassium and may still have heparin on board"
+            }
+          ]
+        },
+        {
+          "id": "i-anaemia-long-standing",
+          "text": "Anaemia: long-standing, well tolerated. Transfusion before a transplant can raise antibodies"
+        },
+        {
+          "id": "i-platelets-that-do",
+          "text": "Platelets that do not stick. A normal count does not reassure"
+        },
+        {
+          "id": "i-coronary-disease-thick",
+          "text": "Coronary disease, thick heart, pericarditis"
+        },
+        {
+          "id": "i-slow-stomach-hepatitis",
+          "text": "Slow stomach; hepatitis B and C, so protect yourself"
+        },
+        {
+          "id": "i-fistula-arm-no",
+          "text": [
+            {
+              "text": "Fistula arm",
+              "bold": true
+            },
+            {
+              "text": ": no cuff, no needle, padded, and feel the thrill before and after. Save the other forearm veins too: use the back of the hand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ki-drugs",
+      "caption": "Drugs",
+      "rowHeaders": true,
+      "columns": [
+        "Safe",
+        "With care or not at all"
+      ],
+      "rows": [
+        {
+          "id": "r-atracurium-cisatracurium",
+          "cells": [
+            [
+              {
+                "text": "Atracurium, cisatracurium",
+                "bold": true
+              }
+            ],
+            "Pancuronium; repeat doses of vecuronium, rocuronium"
+          ]
+        },
+        {
+          "id": "r-suxamethonium-if-potassium",
+          "cells": [
+            "Suxamethonium if potassium is under about 5.5",
+            "Suxamethonium with high potassium or nerve damage"
+          ]
+        },
+        {
+          "id": "r-propofol-volatile-agents",
+          "cells": [
+            "Propofol, volatile agents",
+            "Midazolam: smaller doses"
+          ]
+        },
+        {
+          "id": "r-remifentanil-fentanyl-buprenorphine",
+          "cells": [
+            "Remifentanil, fentanyl, buprenorphine",
+            [
+              {
+                "text": "Morphine, pethidine",
+                "bold": true
+              },
+              {
+                "text": ", codeine"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-paracetamol",
+          "cells": [
+            "Paracetamol",
+            [
+              {
+                "text": "NSAID",
+                "bold": true
+              },
+              {
+                "text": " if some function is left"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-balanced-crystalloid",
+          "cells": [
+            "Balanced crystalloid",
+            "Magnesium; enoxaparin at full dose"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-ki-k",
+      "caption": "High potassium before surgery (common practice, not a trial limit)",
+      "rowHeaders": true,
+      "columns": [
+        "Level",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-under-5-5",
+          "cells": [
+            "Under 5.5",
+            "Go ahead; suxamethonium may be used"
+          ]
+        },
+        {
+          "id": "r-5-5-to",
+          "cells": [
+            "5.5 to 6",
+            "Often his usual level. Look at the ECG and the urgency; no suxamethonium"
+          ]
+        },
+        {
+          "id": "r-over-6-or",
+          "cells": [
+            "Over 6, or any ECG change",
+            "Treat. Planned surgery waits for dialysis"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ki-ind",
+      "content": [
+        {
+          "text": "Induction.",
+          "bold": true
+        },
+        {
+          "text": " He is often dry after dialysis, on an ACE inhibitor, with a stiff heart, so a normal dose of propofol can halve his pressure. Give small steps and have a vasopressor running. Slow stomach or not fasted: rapid sequence. A spinal is a good choice for a leg or fistula case if clotting allows; the same dry patient drops his pressure there too. Replace losses, then stop: he cannot pass what you add."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-ki-saline",
+      "title": "Saline, because it has no potassium",
+      "content": [
+        {
+          "text": "It sounds logical in a man with no kidneys, and it is still written on many charts. Large volumes of saline bring chloride acidosis, and "
+        },
+        {
+          "text": "acidosis drives potassium out of the cells",
+          "bold": true
+        },
+        {
+          "text": ". In transplant trials potassium was no higher with balanced fluid. Hang Ringer's lactate or acetate; count the volume, not the 4 mmol/L."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ki-drugq",
+      "questionId": "q-ki-drugq"
+    },
+    {
+      "type": "list",
+      "id": "b-ki-ktx",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-protect-the-heart",
+          "text": [
+            {
+              "text": "Protect the heart",
+              "bold": true
+            },
+            {
+              "text": ": calcium chloride 10% 10 mL over 5 min, or gluconate 10% 30 mL over 10 min"
+            }
+          ]
+        },
+        {
+          "id": "i-shift-insulin-10",
+          "text": [
+            {
+              "text": "Shift",
+              "bold": true
+            },
+            {
+              "text": ": insulin 10 units with glucose 25 g; salbutamol 10 to 20 mg nebulised (less in heart disease); bicarbonate only in acidosis. Ventilate well: a rising carbon dioxide pushes potassium up"
+            }
+          ]
+        },
+        {
+          "id": "i-remove-dialysis-diuretic",
+          "text": [
+            {
+              "text": "Remove",
+              "bold": true
+            },
+            {
+              "text": ": dialysis, diuretic if urine flows, binder"
+            }
+          ]
+        },
+        {
+          "id": "i-look-again-after",
+          "text": "Look again after 1, 2, 4 and 6 hours: sugar can crash and potassium come back"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-ki-bleed",
+      "content": [
+        {
+          "text": "Uraemic bleeding",
+          "bold": true
+        },
+        {
+          "text": ": dialysis, correct the anaemia, "
+        },
+        {
+          "text": "desmopressin 0.3 micrograms/kg",
+          "bold": true
+        },
+        {
+          "text": " IV over 20 to 30 minutes. It works within an hour, lasts some hours and wears out with repeats; watch the sodium. A spinal is possible if platelets and clotting are fine and the dialysis heparin has worn off (about 4 to 6 hours)."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ki-kq",
+      "questionId": "q-ki-kq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-ki-bleedq",
+      "questionId": "q-ki-bleedq"
+    },
+    {
+      "type": "heading",
+      "id": "h-ki-tx",
+      "level": 1,
+      "text": "Kidney transplant and fistula",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-ki-txdo",
+      "content": [
+        {
+          "text": "Transplant.",
+          "bold": true
+        },
+        {
+          "text": " The new kidney needs flow: a mean pressure of about "
+        },
+        {
+          "text": "80 to 95 mmHg",
+          "bold": true
+        },
+        {
+          "text": " when the clamps come off, in a well filled patient. Use "
+        },
+        {
+          "text": "balanced crystalloid",
+          "bold": true
+        },
+        {
+          "text": ": in BEST-Fluids (deceased donors, 2023) 30% needed early dialysis against 40% with saline. Central venous pressure guides filling poorly; use stroke volume or the response to a test dose. If fluid is not enough, noradrenaline in a small dose is accepted. No starch, no NSAID."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-ki-txwatch",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-antithymocyte-globulin-fever",
+          "text": "Antithymocyte globulin: fever, rash, low pressure. Give it slowly, after steroid, paracetamol and an antihistamine"
+        },
+        {
+          "id": "i-steroid-and-mannitol",
+          "text": "Steroid and mannitol or furosemide only by the unit's plan"
+        },
+        {
+          "id": "i-pain-an-abdominal",
+          "text": "Pain: an abdominal wall block with paracetamol and fentanyl. No morphine by reflex"
+        },
+        {
+          "id": "i-urine-stops-suddenly",
+          "text": [
+            {
+              "text": "Urine stops suddenly afterwards: flush the catheter, check pressure, then "
+            },
+            {
+              "text": "Doppler at once",
+              "bold": true
+            },
+            {
+              "text": " for a clotted vessel"
+            }
+          ]
+        },
+        {
+          "id": "i-a-living-donor",
+          "text": "A living donor is a healthy person: his safety comes before the graft"
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-ki-fist",
+      "content": [
+        {
+          "text": "Fistula surgery",
+          "bold": true
+        },
+        {
+          "text": ": a brachial plexus block widens the vessels, keeps more fistulas open than local infiltration, and spares a sick heart a general anaesthetic. Keep him warm and his pressure up afterwards: a low pressure clots a new fistula."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-ki-txq",
+      "questionId": "q-ki-txq"
+    },
+    {
+      "type": "algorithm",
+      "id": "b-ki-alg",
+      "title": "Creatinine is climbing on day 1 after surgery",
+      "nodes": [
+        {
+          "id": "n-a",
+          "text": "Could the outflow be blocked: catheter, bladder, both ureters?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Flush the catheter, ultrasound"
+            },
+            {
+              "label": "No",
+              "to": "n-b"
+            }
+          ]
+        },
+        {
+          "id": "n-b",
+          "text": "Empty or low flow?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Fluid by test doses, vasopressor"
+            },
+            {
+              "label": "No",
+              "to": "n-c"
+            }
+          ]
+        },
+        {
+          "id": "n-c",
+          "text": "Poison, sepsis, muscle breakdown?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Stop, treat, look at urine and creatine kinase"
+            },
+            {
+              "label": "No",
+              "outcome": "Kidney team; dialysis for potassium, acid, water or uraemia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-ki-india",
+      "content": [
+        {
+          "text": "In Indian centres that have reported it, "
+        },
+        {
+          "text": "most dialysis patients come twice a week",
+          "bold": true
+        },
+        {
+          "text": ", not three times, so potassium and water run higher by the time of surgery. Ask for the "
+        },
+        {
+          "text": "date",
+          "bold": true
+        },
+        {
+          "text": " of the last session, not whether he \"is on dialysis\", and look for overload and a wide QRS before you accept him. The Pradhan Mantri National Dialysis Programme runs units in district hospitals, free for patients below the poverty line. Fix his slot with the unit for the day before planned surgery."
+        }
+      ],
+      "sources": [
+        "Adequacy of twice weekly hemodialysis, Indian Journal of Nephrology (2015)",
+        "Pradhan Mantri National Dialysis Programme, MoHFW"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-ki-sum",
+      "points": [
+        {
+          "id": "p-low-urine-alone",
+          "text": "Low urine alone in theatre is not a reason to give fluid or furosemide."
+        },
+        {
+          "id": "p-mean-pressure-65",
+          "text": "Mean pressure 65 or more, balanced fluid, no starch, no NSAID in those at risk."
+        },
+        {
+          "id": "p-dialysis-the-day",
+          "text": "Dialysis the day before surgery. Guard the fistula."
+        },
+        {
+          "id": "p-cisatracurium-fentanyl-paracetamol",
+          "text": "Cisatracurium, fentanyl, paracetamol, blocks. No morphine or pethidine."
+        },
+        {
+          "id": "p-potassium-with-ecg",
+          "text": "Potassium with ECG change: calcium first."
+        },
+        {
+          "id": "p-new-kidney-well",
+          "text": "New kidney: well filled, mean pressure over 80."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ki-oligq",
+      "stem": "Two hours into a bowel resection a fit woman has made 20 mL of urine an hour (60 kg). Mean pressure is 78, stroke volume does not rise with 250 mL of fluid, lactate is 1.2. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Furosemide 20 mg"
+        },
+        {
+          "key": "B",
+          "text": "1.5 L of crystalloid quickly"
+        },
+        {
+          "key": "C",
+          "text": "Nothing more: keep pressure and flow, and watch the trend"
+        },
+        {
+          "key": "D",
+          "text": "Dopamine"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It makes urine.",
+          "B": "Low urine suggests an empty patient.",
+          "D": "It used to be given for kidneys."
+        },
+        "whyRight": "Urine under 0.3 mL/kg/h for hours, or with a rising lactate or falling pressure, is another matter.",
+        "memoryCues": [
+          "Treat flow, not the bag."
+        ],
+        "allOptions": {
+          "A": "It treats the number, not the kidney, and dries her out.",
+          "B": "She did not respond to fluid; more swells the bowel wound.",
+          "C": "Correct: low urine alone in theatre is a normal answer to stress.",
+          "D": "It protects nothing and brings arrhythmia."
+        },
+        "references": [
+          {
+            "source": "KDIGO: acute kidney injury (2012)"
+          },
+          {
+            "source": "Intraoperative oliguria and kidney injury: cohort study (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "oliguria"
+      ],
+      "teaches": [
+        "b-ki-flow",
+        "b-ki-effect"
+      ]
+    },
+    {
+      "id": "q-ki-aceq",
+      "stem": "A man of 70 takes ramipril and a thiazide. On day 1 after a hip replacement he has diclofenac by the clock, pressure 88/50 and creatinine up from 1.1 to 1.8 mg/dL. The bladder is empty on scan. What is the best first step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Furosemide 40 mg to restart the urine"
+        },
+        {
+          "key": "B",
+          "text": "Stop diclofenac, ramipril and the thiazide, restore volume and pressure, recheck creatinine"
+        },
+        {
+          "key": "C",
+          "text": "Dopamine at a low dose"
+        },
+        {
+          "key": "D",
+          "text": "Dialysis today"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Urine is low and it makes urine.",
+          "C": "It was once the drug \"for the kidneys\".",
+          "D": "Creatinine is climbing."
+        },
+        "whyRight": "The rise of 0.7 mg/dL, 1.6 times the start, is stage 1. Caught now, it usually turns round.",
+        "memoryCues": [
+          "ACE inhibitor, diuretic, NSAID: the triple hit."
+        ],
+        "allOptions": {
+          "A": "He is dry and low in pressure; it makes both worse.",
+          "B": "Correct: three drugs have removed the kidney's own defence, and low pressure did the rest.",
+          "C": "KDIGO advises against it: no protection.",
+          "D": "Nothing here is urgent: no high potassium, overload or uraemia is described."
+        },
+        "references": [
+          {
+            "source": "KDIGO: acute kidney injury (2012)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "kidney injury"
+      ],
+      "teaches": [
+        "b-ki-risk",
+        "b-ki-prev"
+      ]
+    },
+    {
+      "id": "q-ki-drugq",
+      "stem": "A dialysis patient has an open appendicectomy. Potassium is 4.9. Which mix fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Suxamethonium is forbidden in every kidney patient, so mask ventilation"
+        },
+        {
+          "key": "B",
+          "text": "Vecuronium and morphine"
+        },
+        {
+          "key": "C",
+          "text": "Pancuronium and pethidine"
+        },
+        {
+          "key": "D",
+          "text": "Propofol, suxamethonium or rocuronium with sugammadex, then cisatracurium, fentanyl and an abdominal wall block"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is a common belief.",
+          "B": "They are cheap and known.",
+          "C": "They used to be standard."
+        },
+        "whyRight": "Sugammadex stays in the body in kidney failure, but clinical reports are reassuring; the label still advises against it below 30 mL/min.",
+        "memoryCues": [
+          "Kidney out: cisatracurium, fentanyl, block."
+        ],
+        "allOptions": {
+          "A": "Potassium goes up by about 0.5 as in others; 4.9 allows it.",
+          "B": "Both build up.",
+          "C": "Both build up; norpethidine brings fits.",
+          "D": "Correct: each is safe or cleared outside the kidney."
+        },
+        "references": [
+          {
+            "source": "KDIGO: chronic kidney disease (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "dialysis"
+      ],
+      "teaches": [
+        "b-ki-drugs",
+        "b-ki-body"
+      ]
+    },
+    {
+      "id": "q-ki-kq",
+      "stem": "A dialysis patient with a strangled hernia has potassium 7.1 and broad QRS complexes. Dialysis needs two hours to set up. What comes first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Calcium IV now, then insulin with glucose, and dialysis while theatre gets ready"
+        },
+        {
+          "key": "B",
+          "text": "Insulin alone"
+        },
+        {
+          "key": "C",
+          "text": "Bicarbonate 50 mmol"
+        },
+        {
+          "key": "D",
+          "text": "Rapid induction with suxamethonium"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It lowers potassium.",
+          "C": "It is an old first step.",
+          "D": "The hernia is urgent."
+        },
+        "whyRight": "Calcium lasts 30 to 60 minutes. Repeat if the ECG is still broad.",
+        "memoryCues": [
+          "Broad QRS: calcium."
+        ],
+        "allOptions": {
+          "A": "Correct: it steadies the heart in minutes; the rest buys time.",
+          "B": "It takes 15 to 30 minutes and he may arrest before.",
+          "C": "It works poorly in kidney failure and loads him with salt and water.",
+          "D": "Another 0.5 to 1 mmol/L can stop the heart."
+        },
+        "references": [
+          {
+            "source": "Resuscitation Council UK (2025)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "hyperkalaemia"
+      ],
+      "teaches": [
+        "b-ki-ktx",
+        "b-ki-k"
+      ]
+    },
+    {
+      "id": "q-ki-bleedq",
+      "stem": "A woman on dialysis oozes from every surface during an open hysterectomy. Platelets are 210, INR 1.0, clotting time normal, temperature 36.4 °C. She was last dialysed three days ago. What do you give?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Four units of plasma"
+        },
+        {
+          "key": "B",
+          "text": "Platelets"
+        },
+        {
+          "key": "C",
+          "text": "Protamine"
+        },
+        {
+          "key": "D",
+          "text": "Desmopressin 0.3 micrograms/kg over 20 to 30 minutes, and red cells if she is anaemic"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She is bleeding.",
+          "B": "Platelets are the problem.",
+          "C": "Dialysis uses heparin."
+        },
+        "whyRight": "Dialysis the day before surgery is the better answer: prevent this.",
+        "memoryCues": [
+          "Normal count, uraemic blood: desmopressin."
+        ],
+        "allOptions": {
+          "A": "Her clotting factors are normal; it only adds water she cannot pass.",
+          "B": "Not their number. New ones soon stop sticking in uraemic blood.",
+          "C": "Three days ago; it has long gone.",
+          "D": "Correct: it releases von Willebrand factor, which makes her platelets stick."
+        },
+        "references": [
+          {
+            "source": "Desmopressin in intensive care: review (2025)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "uraemic bleeding"
+      ],
+      "teaches": [
+        "b-ki-bleed",
+        "b-ki-body"
+      ]
+    },
+    {
+      "id": "q-ki-txq",
+      "stem": "In a living-donor transplant the clamps are about to come off. Mean pressure is 66 mmHg. What do you aim for?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Furosemide 200 mg and wait"
+        },
+        {
+          "key": "B",
+          "text": "Phenylephrine by large boluses"
+        },
+        {
+          "key": "C",
+          "text": "Fill with balanced crystalloid, lighten the anaesthetic, add a little noradrenaline if needed, mean pressure over 80"
+        },
+        {
+          "key": "D",
+          "text": "Normal saline 3 L"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is given in many units.",
+          "B": "It raises the number fast.",
+          "D": "It has no potassium."
+        },
+        "whyRight": "The 4 to 5 mmol/L of potassium in a balanced solution does not make high potassium more likely; saline does, through acidosis.",
+        "memoryCues": [
+          "New kidney: full, warm, well driven."
+        ],
+        "allOptions": {
+          "A": "Without pressure there is no filtrate to drive.",
+          "B": "It tightens the graft's vessels.",
+          "C": "Correct: the graft has no autoregulation yet.",
+          "D": "It causes acidosis, which raises potassium more than a balanced fluid does."
+        },
+        "references": [
+          {
+            "source": "BEST-Fluids trial (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "transplant"
+      ],
+      "teaches": [
+        "b-ki-txdo",
+        "b-ki-prev"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-why-can-saline",
+      "front": "Why can saline raise potassium?",
+      "back": "Chloride acidosis moves potassium out of the cells.",
+      "sourceBlockId": "b-ki-saline",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-diuretics-raise",
+      "front": "Which diuretics raise potassium?",
+      "back": "Spironolactone and amiloride.",
+      "sourceBlockId": "b-ki-diur",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kdigo-stage-3",
+      "front": "KDIGO stage 3 by creatinine?",
+      "back": "3 times the start, 4 mg/dL or more, or dialysis.",
+      "sourceBlockId": "b-ki-kdigo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-below-which-egfr",
+      "front": "Below which eGFR does contrast carry a real risk?",
+      "back": "30 mL/min.",
+      "sourceBlockId": "b-ki-contrast",
+      "kind": "manual"
+    },
+    {
+      "id": "c-share-of-cardiac",
+      "front": "Share of cardiac output that goes to the kidneys?",
+      "back": "20 to 25%.",
+      "sourceBlockId": "b-ki-flow",
+      "kind": "manual"
+    },
+    {
+      "id": "c-smallest-creatinine-rise",
+      "front": "Smallest creatinine rise that defines injury?",
+      "back": "0.3 mg/dL within 48 hours, or 1.5 times.",
+      "sourceBlockId": "b-ki-kdigo",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-drugs-do",
+      "front": "Which drugs do not prevent kidney injury?",
+      "back": "Furosemide, mannitol, dopamine.",
+      "sourceBlockId": "b-ki-nodrug",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fluid-to-avoid",
+      "front": "Fluid to avoid in kidney risk?",
+      "back": "Starch, and large amounts of saline.",
+      "sourceBlockId": "b-ki-prev",
+      "kind": "manual"
+    },
+    {
+      "id": "c-relaxants-of-choice",
+      "front": "Relaxants of choice in kidney failure?",
+      "back": "Atracurium and cisatracurium.",
+      "sourceBlockId": "b-ki-drugs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-when-should-the",
+      "front": "When should the last dialysis be?",
+      "back": "The day before surgery.",
+      "sourceBlockId": "b-ki-body",
+      "kind": "manual"
+    },
+    {
+      "id": "c-first-drug-in",
+      "front": "First drug in high potassium with ECG change?",
+      "back": "Calcium.",
+      "sourceBlockId": "b-ki-ktx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-desmopressin-dose-for",
+      "front": "Desmopressin dose for uraemic bleeding?",
+      "back": "0.3 micrograms/kg over 20 to 30 minutes.",
+      "sourceBlockId": "b-ki-bleed",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fluid-of-choice",
+      "front": "Fluid of choice in kidney transplant?",
+      "back": "Balanced crystalloid.",
+      "sourceBlockId": "b-ki-txdo",
+      "kind": "manual"
+    }
+  ]
+}

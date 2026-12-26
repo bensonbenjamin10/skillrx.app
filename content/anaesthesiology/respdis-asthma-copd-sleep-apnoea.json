@@ -1,0 +1,1213 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "respdis-asthma-copd-sleep-apnoea",
+    "title": "Anaesthesia with bad lungs: asthma, COPD, embolism and infection",
+    "chapter": 24,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Asthma anaesthesia",
+      "Bronchospasm",
+      "COPD",
+      "Smoking cessation",
+      "Pulmonary embolism",
+      "Restrictive lung disease",
+      "Upper respiratory infection child",
+      "Postoperative pulmonary complications",
+      "ARISCAT",
+      "Auto PEEP"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "GINA: asthma strategy (2025)",
+      "GOLD: COPD report",
+      "ESC: pulmonary embolism (2019)",
+      "AHA and ACC: acute pulmonary embolism (2026)",
+      "Resuscitation Council UK: special circumstances (2025)",
+      "WHO: tobacco and postsurgical outcomes (2020)",
+      "Association of Anaesthetists: Quick Reference Handbook (2023)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T06:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-rd-spasmq",
+    "q-rd-autoq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-rd-risk",
+      "level": 1,
+      "text": "Who will have lung trouble?",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-rd-who",
+      "content": [
+        {
+          "text": "Lung trouble after surgery depends most on the operation: "
+        },
+        {
+          "text": "upper abdomen and chest",
+          "bold": true
+        },
+        {
+          "text": " lead. Old age, poor general state, heart failure, low albumin, COPD, smoking and sleep apnoea add to it."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rd-ariscat",
+      "caption": "ARISCAT score: under 26 low, 26 to 44 middle, 45 or more high risk",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Points"
+      ],
+      "rows": [
+        {
+          "id": "r-age-51-to",
+          "cells": [
+            "Age 51 to 80; over 80",
+            "3; 16"
+          ]
+        },
+        {
+          "id": "r-saturation-on-air",
+          "cells": [
+            "Saturation on air 91 to 95%; 90% or less",
+            "8; 24"
+          ]
+        },
+        {
+          "id": "r-chest-infection-in",
+          "cells": [
+            "Chest infection in the last month",
+            "17"
+          ]
+        },
+        {
+          "id": "r-haemoglobin-10-g",
+          "cells": [
+            "Haemoglobin 10 g/dL or less",
+            "11"
+          ]
+        },
+        {
+          "id": "r-cut-in-the",
+          "cells": [
+            "Cut in the upper abdomen; in the chest",
+            "15; 24"
+          ]
+        },
+        {
+          "id": "r-surgery-2-to",
+          "cells": [
+            "Surgery 2 to 3 hours; over 3 hours",
+            "16; 23"
+          ]
+        },
+        {
+          "id": "r-emergency",
+          "cells": [
+            "Emergency",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rd-tests",
+      "content": [
+        {
+          "text": "Lung function tests and chest films do "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " help everyone. Ask how far he walks and whether today is his best. Do spirometry when breathlessness has no explanation, or before lung resection. No single value forbids surgery outside the chest."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rd-prep",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-stop-smoking-any",
+          "text": [
+            {
+              "text": "Stop "
+            },
+            {
+              "text": "smoking",
+              "bold": true
+            },
+            {
+              "text": ": any time helps. Carbon monoxide halves in hours; sputum and healing take 4 weeks or more. Stopping late does no harm"
+            }
+          ]
+        },
+        {
+          "id": "i-breathing-exercises-before",
+          "text": "Breathing exercises before surgery, taught by a physiotherapist"
+        },
+        {
+          "id": "i-treat-infection-and",
+          "text": "Treat infection and wheeze first; carry on inhalers, on the morning too"
+        },
+        {
+          "id": "i-regional-technique-or",
+          "text": "Regional technique or keyhole surgery where it fits"
+        },
+        {
+          "id": "i-after-surgery-head",
+          "text": "After surgery: head up, pain relief, walking, no routine gastric tube"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rd-inf",
+      "content": "A cough with green sputum, a new wheeze or a fever means it is not his best day. Two weeks of treatment before a planned operation costs little."
+    },
+    {
+      "type": "question",
+      "id": "b-q-rd-smokeq",
+      "questionId": "q-rd-smokeq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-rd-ariq",
+      "questionId": "q-rd-ariq"
+    },
+    {
+      "type": "heading",
+      "id": "h-rd-asthma",
+      "level": 1,
+      "text": "Asthma and spasm",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-rd-asthmap",
+      "content": [
+        {
+          "text": "Is it controlled? Ask about night waking, reliever use, steroid tablets, and any stay in intensive care. If he wheezes, delay planned surgery. Carry on every inhaler, and give a reliever 20 to 30 minutes before. For poor control give a short course as for a flare, "
+        },
+        {
+          "text": "prednisolone 40 mg a day for 5 days",
+          "bold": true
+        },
+        {
+          "text": " before. Steroid tablets for "
+        },
+        {
+          "text": "more than 2 weeks in the last 6 months",
+          "bold": true
+        },
+        {
+          "text": ", or long high-dose inhaled steroid: GINA advises "
+        },
+        {
+          "text": "hydrocortisone",
+          "bold": true
+        },
+        {
+          "text": " cover (100 mg IV at induction)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rd-choose",
+      "caption": "What to choose",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Good",
+        "Avoid"
+      ],
+      "rows": [
+        {
+          "id": "r-induction",
+          "cells": [
+            "Induction",
+            "Propofol; ketamine if unstable",
+            "Thiopentone at a light depth"
+          ]
+        },
+        {
+          "id": "r-volatile",
+          "cells": [
+            "Volatile",
+            "Sevoflurane",
+            "Desflurane; isoflurane turned up fast"
+          ]
+        },
+        {
+          "id": "r-relaxant",
+          "cells": [
+            "Relaxant",
+            "Rocuronium, vecuronium",
+            "Atracurium in a big fast dose"
+          ]
+        },
+        {
+          "id": "r-reversal",
+          "cells": [
+            "Reversal",
+            "Sugammadex; neostigmine with full glycopyrrolate",
+            "Neostigmine alone"
+          ]
+        },
+        {
+          "id": "r-pain",
+          "cells": [
+            "Pain",
+            "Fentanyl, paracetamol, blocks",
+            "NSAID if aspirin has set off asthma"
+          ]
+        },
+        {
+          "id": "r-airway",
+          "cells": [
+            "Airway",
+            "Block or supraglottic airway if safe",
+            "Tube at a light depth"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rd-spasm",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-100-oxygen-by",
+          "text": "100% oxygen, by hand; feel the lung. Call for help"
+        },
+        {
+          "id": "i-rule-out-tube",
+          "text": [
+            {
+              "text": "Rule out: tube in one bronchus, blocked tube, aspiration, pneumothorax, "
+            },
+            {
+              "text": "anaphylaxis",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-deepen-sevoflurane-or",
+          "text": "Deepen: sevoflurane or propofol, or ketamine 20 mg"
+        },
+        {
+          "id": "i-salbutamol-by-inhaler",
+          "text": [
+            {
+              "text": "Salbutamol",
+              "bold": true
+            },
+            {
+              "text": " by inhaler into the circuit (4 to 10 puffs) or 5 mg nebulised, with the filter taken out of the way; then ipratropium 0.5 mg. Second line: salbutamol 250 micrograms IV, slowly"
+            }
+          ]
+        },
+        {
+          "id": "i-magnesium-2-g",
+          "text": "Magnesium 2 g over 20 minutes; hydrocortisone 200 mg (works in hours)"
+        },
+        {
+          "id": "i-adrenaline-10-to",
+          "text": [
+            {
+              "text": "Adrenaline 10 to 100 micrograms IV",
+              "bold": true
+            },
+            {
+              "text": " by steps if he is getting worse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rd-spasmq",
+      "questionId": "q-rd-spasmq"
+    },
+    {
+      "type": "text",
+      "id": "b-rd-asplan",
+      "content": [
+        {
+          "text": "Best plan for an asthmatic.",
+          "bold": true
+        },
+        {
+          "text": " A block or spinal keeps the airway untouched. If a tube is needed, go deep first: propofol, an opioid, full relaxation, and time. Suck out and extubate deep only if the airway is easy and the stomach empty; otherwise awake, after another reliever and lignocaine 1 to 1.5 mg/kg IV. Avoid drugs that release histamine (morphine or atracurium given fast) and beta blockers."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rd-silent",
+      "content": [
+        {
+          "text": "A tight chest "
+        },
+        {
+          "text": "without wheeze",
+          "bold": true
+        },
+        {
+          "text": " is worse than a noisy one: no air moves. A normal carbon dioxide in a tired asthmatic is a danger sign too: it should be low."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-rd-copd",
+      "level": 1,
+      "text": "COPD and trapped gas",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-rd-copdv",
+      "content": [
+        {
+          "text": "In COPD air leaves slowly. Give it time: "
+        },
+        {
+          "text": "6 to 10 breaths a minute",
+          "bold": true
+        },
+        {
+          "text": ", tidal volume 6 to 8 mL/kg, inspiration to expiration 1 to 3 or longer, low PEEP. Accept a higher carbon dioxide if pH stays above about 7.25. Do not pull carbon dioxide down to 35 in a man who lives at 55: he will not breathe at the end."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-rd-auto",
+      "title": "The next breath comes before the last one has left",
+      "content": [
+        {
+          "text": "Auto-PEEP",
+          "bold": true
+        },
+        {
+          "text": ": gas piles up, chest pressure climbs, the veins cannot fill the heart, and pressure crashes, even to arrest. The flow trace does not return to zero. "
+        },
+        {
+          "text": "Disconnect the tube from the ventilator for 10 to 30 seconds",
+          "bold": true
+        },
+        {
+          "text": " and press gently on the chest. If pressure returns, that was it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rd-oxy",
+      "content": [
+        {
+          "text": "Oxygen in COPD",
+          "bold": true
+        },
+        {
+          "text": ": aim for a saturation of "
+        },
+        {
+          "text": "88 to 92%",
+          "bold": true
+        },
+        {
+          "text": " on the ward if he retains carbon dioxide. Too much oxygen upsets the match of blood and air, and sheds carbon dioxide from haemoglobin. Never leave a patient hypoxic for fear of this."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rd-leave",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-awake-warm-pain",
+          "text": "Awake, warm, pain controlled, ratio of 0.9 or more on the twitch monitor"
+        },
+        {
+          "id": "i-carbon-dioxide-close",
+          "text": [
+            {
+              "text": "Carbon dioxide close to "
+            },
+            {
+              "text": "his own",
+              "bold": true
+            },
+            {
+              "text": " normal, not to 40"
+            }
+          ]
+        },
+        {
+          "id": "i-bronchodilator-given-airway",
+          "text": "Bronchodilator given, airway sucked clear, sitting up"
+        },
+        {
+          "id": "i-if-in-doubt",
+          "text": "If in doubt, extubate straight onto non-invasive ventilation, in a place with staff to watch it"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rd-oxyq",
+      "questionId": "q-rd-oxyq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-rd-autoq",
+      "questionId": "q-rd-autoq"
+    },
+    {
+      "type": "text",
+      "id": "b-rd-bulla",
+      "content": [
+        {
+          "text": "Bullae.",
+          "bold": true
+        },
+        {
+          "text": " Nitrous oxide swells them, and high pressure bursts them. Keep pressures low, prefer his own breathing or a block, and have a needle and drain ready: sudden low pressure with one silent side is tension pneumothorax."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rd-restrict",
+      "content": [
+        {
+          "text": "Stiff lungs",
+          "bold": true
+        },
+        {
+          "text": " (fibrosis, scoliosis, big belly): small fast breaths, tidal volume about 6 mL/kg, 14 to 20 a minute, plateau under 30. In a patient who has had "
+        },
+        {
+          "text": "bleomycin",
+          "bold": true
+        },
+        {
+          "text": ", use the lowest oxygen that keeps saturation safe (88 to 92% is often accepted), for life."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rd-osa",
+      "content": [
+        {
+          "text": "Sleep apnoea",
+          "bold": true
+        },
+        {
+          "text": ": sleeping drugs and opioids close the airway hours after surgery. Bring his own CPAP to the ward, use blocks and few opioids, reverse fully, wake sitting up, and watch saturation overnight if opioids are needed."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-rd-pe",
+      "level": 1,
+      "text": "Embolism and the child with a cold",
+      "minutes": 6
+    },
+    {
+      "type": "pearl",
+      "id": "b-rd-pepre",
+      "content": [
+        {
+          "text": "Prevent it: score the risk before surgery, start leg pumps before induction, give low-molecular-weight heparin at the time that fits the spinal or epidural, and walk the patient the same day. After a proven clot delay planned surgery for "
+        },
+        {
+          "text": "3 months",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rd-pes",
+      "content": [
+        {
+          "text": "Pulmonary embolism under anaesthesia",
+          "bold": true
+        },
+        {
+          "text": ": end-tidal carbon dioxide drops suddenly, saturation falls, pulse up, pressure down, right heart swollen on echo. Think of it in hip surgery, cancer, long bed rest and after a tourniquet."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-rd-pea",
+      "title": "Suspected embolism in theatre",
+      "nodes": [
+        {
+          "id": "n-s",
+          "text": "Is the pressure holding?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Oxygen, tell the surgeon; unfractionated heparin when bleeding allows; CT as soon as surgery is done"
+            },
+            {
+              "label": "No",
+              "to": "n-u"
+            }
+          ]
+        },
+        {
+          "id": "n-u",
+          "text": "Can he have clot-dissolving drugs?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Alteplase 10 mg IV, then 90 mg over 2 h (total 1.5 mg/kg at most under 65 kg)"
+            },
+            {
+              "label": "In arrest",
+              "outcome": "Alteplase 50 mg as a bolus; go on with CPR for 60 to 90 minutes"
+            },
+            {
+              "label": "No, fresh surgery",
+              "outcome": "Surgical or catheter removal; ECMO where there is a team"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rd-rv",
+      "content": [
+        {
+          "text": "Support the right heart: "
+        },
+        {
+          "text": "noradrenaline first",
+          "bold": true
+        },
+        {
+          "text": ", little fluid (steps of 250 mL, 500 mL at most), low PEEP, avoid high carbon dioxide. Big fluid loads burst what is already stretched."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rd-urti",
+      "content": [
+        {
+          "text": "A child with a cold.",
+          "bold": true
+        },
+        {
+          "text": " Trouble is two to three times as frequent, and the airway stays twitchy for 2 weeks or more. "
+        },
+        {
+          "text": "Go ahead",
+          "bold": true
+        },
+        {
+          "text": " with a clear runny nose in a well child. "
+        },
+        {
+          "text": "Postpone",
+          "bold": true
+        },
+        {
+          "text": " until at least 2 weeks after it clears with fever, green sputum, wheeze, a wet cough or a child who is off colour, more so under 1 year or with airway surgery."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rd-peq",
+      "questionId": "q-rd-peq"
+    },
+    {
+      "type": "india",
+      "id": "b-rd-india",
+      "content": [
+        {
+          "text": "In India \"COPD\" in a woman who never smoked is often from years of cooking over "
+        },
+        {
+          "text": "wood or dung smoke",
+          "bold": true
+        },
+        {
+          "text": ", and old tuberculosis leaves scarred, bleeding or destroyed lungs. Ask about both. In anyone with a cough for 2 weeks or more, get a chest film and a molecular test on sputum before planned surgery: it protects the theatre team and your breathing circuit as well."
+        }
+      ],
+      "sources": [
+        "National Tuberculosis Elimination Programme"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rd-urtiq",
+      "questionId": "q-rd-urtiq"
+    },
+    {
+      "type": "summary",
+      "id": "b-rd-sum",
+      "points": [
+        {
+          "id": "p-upper-abdominal-and",
+          "text": "Upper abdominal and chest surgery carry the greatest lung risk."
+        },
+        {
+          "id": "p-stop-smoking-today",
+          "text": "Stop smoking today, whatever the date of surgery."
+        },
+        {
+          "id": "p-ariscat-45-or",
+          "text": "ARISCAT 45 or more: high risk; plan pain relief, breathing exercises and a watched bed."
+        },
+        {
+          "id": "p-asthma-controlled-dilated",
+          "text": "Asthma: controlled, dilated, deep before the tube."
+        },
+        {
+          "id": "p-copd-slow-rate",
+          "text": "COPD: slow rate, long expiration. Low pressure: disconnect."
+        },
+        {
+          "id": "p-embolism-carbon-dioxide",
+          "text": "Embolism: carbon dioxide drops suddenly; noradrenaline, then dissolve or remove."
+        },
+        {
+          "id": "p-child-with-a",
+          "text": "Child with a clear runny nose and no fever: go ahead with care."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-rd-smokeq",
+      "stem": "A man smokes 20 a day and has a hernia repair in ten days. He has heard that stopping \"just before\" is dangerous. What do you tell him?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Carry on; stop after surgery"
+        },
+        {
+          "key": "B",
+          "text": "Stop only if there are eight weeks"
+        },
+        {
+          "key": "C",
+          "text": "Stop today, with nicotine replacement and support"
+        },
+        {
+          "key": "D",
+          "text": "Cut to ten a day"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is an old belief.",
+          "B": "Longer is better.",
+          "D": "It feels like a compromise."
+        },
+        "whyRight": "Surgery is the best moment in life to stop. Two minutes from you make a difference.",
+        "memoryCues": [
+          "The best day to stop is today."
+        ],
+        "allOptions": {
+          "A": "Studies do not bear it out.",
+          "B": "Shorter still helps.",
+          "C": "Correct: wound and oxygen supply gain within days, and he may stop for good.",
+          "D": "He will draw harder on each one."
+        },
+        "references": [
+          {
+            "source": "WHO: tobacco and postsurgical outcomes (2020)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "smoking"
+      ],
+      "teaches": [
+        "b-rd-prep"
+      ]
+    },
+    {
+      "id": "q-rd-ariq",
+      "stem": "A man of 72 is booked for open removal of the stomach, about 4 hours. Saturation on air is 94%, haemoglobin 12 g/dL, no recent infection. What is his ARISCAT risk, and what follows?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low: a normal ward bed"
+        },
+        {
+          "key": "B",
+          "text": "Middle: order lung function tests"
+        },
+        {
+          "key": "C",
+          "text": "High: teach breathing exercises now, plan an epidural or block, and book closer care afterwards"
+        },
+        {
+          "key": "D",
+          "text": "So high that surgery is refused"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He looks well.",
+          "B": "Tests feel like action.",
+          "D": "The number is alarming."
+        },
+        "whyRight": "You cannot change his age or the cut. You can change pain, position, breathing exercises and where he sleeps the first night.",
+        "memoryCues": [
+          "45 and over: high."
+        ],
+        "allOptions": {
+          "A": "Age 3, saturation 8, cut 15 and time 23 make 49.",
+          "B": "He is above 44, and spirometry would not change the plan.",
+          "C": "Correct: 49 points is 45 or more.",
+          "D": "The score guides care; no score forbids an operation he needs."
+        },
+        "references": [
+          {
+            "source": "ARISCAT study (2010)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "risk"
+      ],
+      "teaches": [
+        "b-rd-ariscat",
+        "b-rd-prep"
+      ]
+    },
+    {
+      "id": "q-rd-spasmq",
+      "stem": "A minute after intubation the bag is stiff, the capnogram slopes like a shark fin and both lungs wheeze. The tube is at 22 cm and a catheter passes. Pressure is 118/70 and there is no rash. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pull the tube out"
+        },
+        {
+          "key": "B",
+          "text": "100% oxygen, deepen with sevoflurane or propofol, and salbutamol into the circuit"
+        },
+        {
+          "key": "C",
+          "text": "Aminophylline first"
+        },
+        {
+          "key": "D",
+          "text": "More PEEP and faster breaths"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It may be the trigger.",
+          "C": "It is a well-known asthma drug.",
+          "D": "Oxygen must go in."
+        },
+        "whyRight": "If pressure had dropped, treat as anaphylaxis: adrenaline.",
+        "memoryCues": [
+          "Deepen, dilate, wait for the breath out."
+        ],
+        "allOptions": {
+          "A": "You lose the airway in a patient you cannot ventilate.",
+          "B": "Correct: light depth with a tube in reactive airways is the commonest cause.",
+          "C": "It adds little and brings arrhythmia.",
+          "D": "It traps gas."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: Quick Reference Handbook (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bronchospasm"
+      ],
+      "teaches": [
+        "b-rd-choose",
+        "b-rd-asthmap"
+      ]
+    },
+    {
+      "id": "q-rd-oxyq",
+      "stem": "Two hours after a bowel operation a man with COPD is drowsy on 10 L/min by mask. Saturation is 99%, pH 7.24, PaCO2 78 mmHg. He had 4 mg of morphine. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Leave the oxygen: saturation is perfect"
+        },
+        {
+          "key": "B",
+          "text": "Bring oxygen down to a saturation of 88 to 92%, sit him up, and start non-invasive ventilation if the gas is no better soon"
+        },
+        {
+          "key": "C",
+          "text": "Take the oxygen off"
+        },
+        {
+          "key": "D",
+          "text": "Bicarbonate"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A good number is comforting.",
+          "C": "If oxygen did it, remove it.",
+          "D": "The pH is low."
+        },
+        "whyRight": "Look for the other causes too: opioid (small naloxone steps), relaxant left over, pain that stops deep breaths. Not improving or not rousable: intubate.",
+        "memoryCues": [
+          "88 to 92, then a gas."
+        ],
+        "allOptions": {
+          "A": "It hides the failure, and is part of the cause.",
+          "B": "Correct: he has acute acidosis from high carbon dioxide.",
+          "C": "He would fall into deep hypoxia within minutes.",
+          "D": "It adds carbon dioxide he cannot breathe out."
+        },
+        "references": [
+          {
+            "source": "GOLD: COPD report"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "COPD"
+      ],
+      "teaches": [
+        "b-rd-oxy"
+      ]
+    },
+    {
+      "id": "q-rd-autoq",
+      "stem": "A man with severe COPD is intubated for a bleeding ulcer and ventilated 20 times a minute. Pressure drops from 110 to 55, neck veins are full, and there is wheeze on both sides. What do you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fluid 1 L"
+        },
+        {
+          "key": "B",
+          "text": "Needle in the chest"
+        },
+        {
+          "key": "C",
+          "text": "Noradrenaline"
+        },
+        {
+          "key": "D",
+          "text": "Take him off the ventilator and let him breathe out"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He has been bleeding.",
+          "B": "Tension pneumothorax fits too.",
+          "C": "Pressure is dangerously low."
+        },
+        "whyRight": "Then start again at 8 breaths a minute with a long expiration.",
+        "memoryCues": [
+          "Low pressure in COPD: disconnect."
+        ],
+        "allOptions": {
+          "A": "Full neck veins point to a blocked return.",
+          "B": "It is next if the simple test fails; signs are the same on both sides.",
+          "C": "It does not free the trapped gas.",
+          "D": "Correct: trapped gas is the commonest cause after intubation in COPD, and this test also cures it."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: Quick Reference Handbook (2023)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "auto-PEEP"
+      ],
+      "teaches": [
+        "b-rd-auto",
+        "b-rd-copdv"
+      ]
+    },
+    {
+      "id": "q-rd-peq",
+      "stem": "A woman of 68 with pelvic cancer is ten minutes into a planned laparotomy. End-tidal carbon dioxide falls from 35 to 14 mmHg, pressure to 62/40, saturation to 84%. Airway pressure is normal. Echo: a huge right ventricle and a small left one. What do you do first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Two litres of fluid fast"
+        },
+        {
+          "key": "B",
+          "text": "Salbutamol and magnesium"
+        },
+        {
+          "key": "C",
+          "text": "CT of the lung arteries"
+        },
+        {
+          "key": "D",
+          "text": "100% oxygen, stop surgery, noradrenaline, and decide with the team between thrombolysis and removal of the clot"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Shock on the table is usually bleeding.",
+          "B": "Carbon dioxide and saturation fell.",
+          "C": "It is the proper test."
+        },
+        "whyRight": "With only a small wound open, thrombolysis may still be weighed up if she is dying; after major surgery removal of the clot or ECMO is safer.",
+        "memoryCues": [
+          "Right heart big, carbon dioxide gone: noradrenaline."
+        ],
+        "allOptions": {
+          "A": "The right ventricle is already overstretched and will fail.",
+          "B": "Airway pressure is normal.",
+          "C": "She will not survive the trip; echo is enough here.",
+          "D": "Correct: this is high-risk embolism with a failing right heart."
+        },
+        "references": [
+          {
+            "source": "ESC: pulmonary embolism (2019)"
+          },
+          {
+            "source": "AHA and ACC: acute pulmonary embolism (2026)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "embolism"
+      ],
+      "teaches": [
+        "b-rd-pes",
+        "b-rd-rv",
+        "b-rd-pea"
+      ]
+    },
+    {
+      "id": "q-rd-urtiq",
+      "stem": "A 3-year-old for a hernia repair has a clear runny nose, no fever, and is running round the ward. Chest is clear. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Go ahead, with a mask or supraglottic airway, salbutamol before, and an experienced anaesthetist"
+        },
+        {
+          "key": "B",
+          "text": "Cancel every child with a cold"
+        },
+        {
+          "key": "C",
+          "text": "Intubate for safety"
+        },
+        {
+          "key": "D",
+          "text": "Antibiotics for 5 days, then operate"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It feels safest.",
+          "C": "A tube protects the lungs.",
+          "D": "Families often ask."
+        },
+        "whyRight": "Tell the parents about the added risk and note it. Any doubt about the chest: postpone.",
+        "memoryCues": [
+          "Runny nose, running child: go."
+        ],
+        "allOptions": {
+          "A": "Correct: a mild cold in a well child is an acceptable risk.",
+          "B": "Small children have a cold for much of the winter; you would never operate.",
+          "C": "It is the strongest irritant to a twitchy airway.",
+          "D": "It is a virus."
+        },
+        "references": [
+          {
+            "source": "APRICOT study (2017)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "paediatrics"
+      ],
+      "teaches": [
+        "b-rd-urti"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-which-operations-hurt",
+      "front": "Which operations hurt the lungs most?",
+      "back": "Upper abdominal and thoracic.",
+      "sourceBlockId": "b-rd-who",
+      "kind": "manual"
+    },
+    {
+      "id": "c-steroid-before-surgery",
+      "front": "Steroid before surgery in poorly controlled asthma?",
+      "back": "Prednisolone 40 mg a day for 5 days.",
+      "sourceBlockId": "b-rd-asthmap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-when-does-an",
+      "front": "When does an asthmatic need hydrocortisone cover (GINA)?",
+      "back": "Steroid tablets for over 2 weeks in the last 6 months, or long high-dose inhaled steroid.",
+      "sourceBlockId": "b-rd-asthmap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-volatile-agent-to",
+      "front": "Volatile agent to avoid in asthma?",
+      "back": "Desflurane.",
+      "sourceBlockId": "b-rd-choose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-drug-when-bronchospasm",
+      "front": "Drug when bronchospasm gets worse in spite of all?",
+      "back": "Adrenaline, 10 to 100 micrograms IV by steps.",
+      "sourceBlockId": "b-rd-spasm",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-does-a",
+      "front": "What does a silent chest mean?",
+      "back": "Hardly any air is moving.",
+      "sourceBlockId": "b-rd-silent",
+      "kind": "manual"
+    },
+    {
+      "id": "c-breathing-rate-for",
+      "front": "Breathing rate for a ventilated COPD patient?",
+      "back": "6 to 10 a minute with a long expiration.",
+      "sourceBlockId": "b-rd-copdv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-test-and-cure",
+      "front": "Test and cure for auto-PEEP?",
+      "back": "Disconnect the ventilator for 10 to 30 seconds.",
+      "sourceBlockId": "b-rd-auto",
+      "kind": "manual"
+    },
+    {
+      "id": "c-saturation-target-in",
+      "front": "Saturation target in COPD with high carbon dioxide?",
+      "back": "88 to 92%.",
+      "sourceBlockId": "b-rd-oxy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-ariscat-score-for",
+      "front": "ARISCAT score for high risk?",
+      "back": "45 or more.",
+      "sourceBlockId": "b-rd-ariscat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-first-monitor-to",
+      "front": "First monitor to show embolism?",
+      "back": "A sudden drop in end-tidal carbon dioxide.",
+      "sourceBlockId": "b-rd-pes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-first-vasopressor-in",
+      "front": "First vasopressor in embolism?",
+      "back": "Noradrenaline.",
+      "sourceBlockId": "b-rd-rv",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-long-does",
+      "front": "How long does the airway stay irritable after a cold?",
+      "back": "Two weeks or more.",
+      "sourceBlockId": "b-rd-urti",
+      "kind": "manual"
+    }
+  ]
+}
