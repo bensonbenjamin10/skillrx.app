@@ -26,7 +26,7 @@ const day = async (shut: string[], answers = 9, faulty = '') => {
   const catalogue = { specialty: () => ({}), subject: () => 'Paediatrics' } as never;
   const drafting = new UpdatesDraftingService(
     finds as never, articles, { read: async (u: string) => (shut.some((id) => u.endsWith(`/${id.slice(1)}`)) ? null : 'Words') } as never,
-    writer as never, { second: async () => [], first: () => [] } as never, catalogue, { liveMaps: async () => [] } as never,
+    writer as never, { second: async () => [], first: () => [] } as never, catalogue, { liveMaps: async () => [] } as never, { touchUp: async (r: object) => ({ ...r, tried: true }) } as never,
   );
   const engine = new UpdatesEngineService(finds as never, articles, { latest: async () => ({ items: [], silent: [] }) } as never, writer as never, drafting, catalogue, { UPDATES_ENGINE_ENABLED: true } as never);
   await engine.start('paediatrics');

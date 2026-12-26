@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { type ClaimCheck, type UpdateDocument, updateLines, WRONG_OPTION } from '@skillrx/contracts';
 import { z } from 'zod';
 import { AiService } from '../../ai';
-import { checkClaims, type Doubt } from '../domain/claims';
+import { checkClaims, type Doubt, sameDoubt } from '../domain/claims';
 import { ORIGINALS, type Originals } from './ports';
 
 /** How much of the originals the second reader is given. */
@@ -52,8 +52,11 @@ export class UpdatesCheckingService {
     return checkClaims(d, originals);
   }
 
-  /** The whole check. Null: the second reader could not be asked, so the first check stands alone. */
-  async second(d: UpdateDocument, originals: ReadonlyMap<string, string>): Promise<ClaimCheck[] | null> {
+  /**
+   * The whole check. Null: the second reader could not be asked, so the first check stands alone. `before`: an earlier
+   * reading's doubts. One about words that still stand is kept, whether or not this reading saw it again.
+   */
+  async second(d: UpdateDocument, originals: ReadonlyMap<string, string>, before: readonly ClaimCheck[] = []): Promise<ClaimCheck[] | null> {
     if (!this.ai.available || !originals.size) return null;
     const lines: Array<{ claimId: string | null; where: string; words: string }> = [
       ...d.claims.map((c) => ({ claimId: c.id, where: 'claim', words: c.text })),
@@ -74,6 +77,10 @@ export class UpdatesCheckingService {
     const doubts: Doubt[] = reply.value.doubts.flatMap((x) => {
       const l = lines[x.line - 1];
       return l && !told.has(x.line) && told.add(x.line) ? [{ claimId: l.claimId, words: l.words, why: x.why.trim().slice(0, 200) || 'The second reader was not sure of this' }] : [];
+    });
+    lines.forEach((l, i) => {
+      const old = told.has(i + 1) ? undefined : before.find((c) => sameDoubt(c, l));
+      if (old && !doubts.some((x) => x.claimId === l.claimId && x.words === l.words)) doubts.push({ claimId: l.claimId, words: l.words, why: old.why });
     });
     return checkClaims(d, originals, doubts);
   }

@@ -7,6 +7,7 @@ import { ARTICLES, type Articles } from '../repository/articles';
 import { FINDS, type Finds } from '../repository/finds';
 import { beating, type Hold, STALE_MS, Stopped, UpdatesDraftingService } from './drafting.service';
 import { NEWS_FEEDS, type NewsFeeds } from './ports';
+import { UpdatesTouchUpService } from './touch-up.service';
 import { UpdatesWriterService } from './writer.service';
 
 const DAY_MS = 86_400_000;
@@ -42,12 +43,20 @@ export class UpdatesCatchUpService {
     @Inject(UpdatesWriterService) private readonly writer: UpdatesWriterService,
     @Inject(UpdatesDraftingService) private readonly drafting: UpdatesDraftingService,
     @Inject(CatalogueService) private readonly catalogue: CatalogueService,
+    @Inject(UpdatesTouchUpService) private readonly touching: UpdatesTouchUpService,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
   /** The clock's tick: every specialty that has too few, a few at a time. Again while any was filled: one that a restart had cut off may have been too fresh to take over the first time round. */
   async tick(at?: Date): Promise<void> {
     if (!this.env.UPDATES_ENGINE_ENABLED || !this.writer.available) return;
+    // Drafts already waiting are put right beside the writing: that may take hours.
+    const tidied = this.touching.tidy(at ?? new Date()).catch((e: unknown) => log.error('UPDATES_NOT_TIDIED', e instanceof Error ? e.name : 'unknown'));
+    await this.fillAll(at);
+    await tidied;
+  }
+
+  private async fillAll(at?: Date): Promise<void> {
     const all = [...this.env.UPDATES_CATCH_UP].filter(([id]) => {
       // The morning's run writes again what a doctor sends back, so a specialty needs both.
       const known = !!this.catalogue.specialty(id) && this.env.UPDATES_SPECIALTIES.includes(id);

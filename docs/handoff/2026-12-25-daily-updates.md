@@ -94,3 +94,7 @@ they show on Today only to doctors who study those, so not on the admin account,
   PR 324 changes them; R1-322 follows once they are live).
 
 **26 Dec, 1:50 pm IST.** #324 is live, privacy page and terms with it. Benson's Anthropic key is set and in use, but Anthropic answers 400 "credit balance is too low", and Google still answers 429 and 503. Benson was asked to add credit. `UPDATES_CATCH_UP` is set empty, so the day's 10 pauses are not used up; when credit is in, set it to `orthopaedics:10` on core (a deploy starts it), read the drafts, then the other six.
+
+**26 Dec, 4 pm IST.** Gemini answers again (Benson, 2:24 pm). Orthopaedics is written: 10 drafts, read against their papers, sent to Benson to sign off; about $13 in all (Gemini 4 Neon $10.6, Flash $2.6). `UPDATES_CATCH_UP` now names all seven at 10; about 49 drafts to come, roughly $65. Next: read each specialty's drafts against `updates.finds.text`, send Benson the review links one specialty at a time. The Anthropic account still has no credit, so the backup cannot answer yet.
+
+**26 Dec, 10:40 UTC.** R1-323 (PR 334): the engine rewords the lines its last reading still doubts (`updates.touch`), new drafts and waiting ones alike, once each. After it is live: re-read Orthopaedics 6 to 10 (SOLARIO, RACER-Knee, retatrutide, SUPER-FIN, SCIENCE), then the other six specialties as they finish. Benson signs every one.
