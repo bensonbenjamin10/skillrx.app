@@ -16,9 +16,9 @@
 <!-- run-state -->
 ## Where the run stands (updated with each save)
 
-- Reviewed: 111 of 129.
-- Written, review still to do (15): skin-common, skin-appendages, ortho-hip-foot-spine, ortho-fracture-sport, dysplasia-oi-marfan, rehab-disability, poison-child, envenom-bites, trauma-burn-drown-cold, sedation-pain-anaesthesia, emergency-systems, bruesids, lung-rest, adol-health-contraception-sti, gynae-child.
-- Still to write (3): community-screening-health, palliative-integrative, environment-disaster-lab.
+- Reviewed: 126 of 129.
+- Written, review still to do (3): community-screening-health, palliative-integrative, environment-disaster-lab.
+- Still to write (0): none.
 - To carry on: read `WRITER.md`, `REVIEWER.md`, `BRIEF.md`, `DOSES.md` and `PLAN.md` in the shared folder `content/chapter-maps/paediatrics-run/`. Give a writer
   agent three notes, then a different agent the review. Save to the branch after each group; open a pull request when a batch is reviewed.
 <!-- /run-state -->
