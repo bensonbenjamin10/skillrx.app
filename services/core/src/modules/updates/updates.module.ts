@@ -5,6 +5,7 @@ import { CurriculumModule } from '../curriculum';
 import { MessagingModule } from '../messaging';
 import { AdminUpdateQuestionsController } from './http/admin-update-questions.controller';
 import { AdminUpdatesController } from './http/admin-updates.controller';
+import { PublicUpdatesController } from './http/public-updates.controller';
 import { UpdatesController } from './http/updates.controller';
 import { ARTICLES } from './repository/articles';
 import { DrizzleArticles } from './repository/articles.repository';
@@ -20,6 +21,7 @@ import { UpdatesCheckingService } from './service/checking.service';
 import { UpdatesEngineScheduler } from './service/engine.scheduler';
 import { UpdatesEngineService } from './service/engine.service';
 import { UpdatesOriginalService } from './service/original.service';
+import { UpdatesPublicReadingService } from './service/public-reading.service';
 import { UpdatesQuestionsScheduler } from './service/questions.scheduler';
 import { UpdatesQuestionsService } from './service/questions.service';
 import { UpdatesReadingService } from './service/reading.service';
@@ -34,9 +36,10 @@ import { UpdatesWriterService } from './service/writer.service';
  */
 @Module({
   imports: [AiModule, ContentModule, CurriculumModule, MessagingModule],
-  controllers: [UpdatesController, AdminUpdatesController, AdminUpdateQuestionsController],
+  controllers: [UpdatesController, PublicUpdatesController, AdminUpdatesController, AdminUpdateQuestionsController],
   providers: [
     UpdatesReadingService,
+    UpdatesPublicReadingService,
     UpdatesAskingService,
     UpdatesOriginalService,
     UpdatesQuestionsService,
