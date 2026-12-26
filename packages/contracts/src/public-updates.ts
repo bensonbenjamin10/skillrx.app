@@ -6,7 +6,7 @@ import { UpdateArticle, UpdateCard, UpdateCorrected } from './updates';
  * app, without what belongs to a doctor (saves, questions, what they opened) and without the checking doctor's name,
  * because no doctor is named on the site (ADR-0020 §3).
  */
-export const PUBLIC_UPDATES_MAX = 60;
+export const PUBLIC_UPDATES_MAX = 150;
 
 /** The subjects an update is for, as headings say them ("Medicine"). */
 const Subjects = z.array(z.object({ id: z.string(), name: z.string() }));

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { StoredFind } from '../domain/model';
+import { UpdatesDraftingService } from './drafting.service';
 import { UpdatesEngineService } from './engine.service';
 
 const find = (n: number): StoredFind => ({ id: `f${n}`, specialtyId: 'paediatrics', sourceName: 'WHO', url: `https://example.org/${n}`, textUrl: null, title: `Document ${n}`, snippet: '', publishedOn: '2026-12-20', india: false, state: 'new', text: null });
@@ -20,11 +21,13 @@ const day = async (shut: string[], answers = 9, faulty = '') => {
     choose: async (_: string, rest: StoredFind[], titles: string[]) => (offered.push(rest.map((f) => f.id)), told.push([...titles]), offered.length > answers ? null : rest.slice(0, 2).map((f) => ({ find: f, why: 'Changes care' }))),
     write: async (w: { find: StoredFind }) => w.find.id === faulty ? Promise.reject(new Error('fault')) : ({ kind: 'written', document: { slug: w.find.id } }),
   };
-  const engine = new UpdatesEngineService(
-    finds as never, { list: async () => [], saveDraft: async () => ({ slug: 's' }) } as never, { latest: async () => ({ items: [], silent: [] }) } as never,
-    { read: async (u: string) => (shut.some((id) => u.endsWith(`/${id.slice(1)}`)) ? null : 'Words') } as never, writer as never, { second: async () => [], first: () => [] } as never,
-    { specialty: () => ({}), subject: () => 'Paediatrics' } as never, { liveMaps: async () => [] } as never, { UPDATES_ENGINE_ENABLED: true } as never,
+  const articles = { list: async () => [], saveDraft: async () => ({ slug: 's' }) } as never;
+  const catalogue = { specialty: () => ({}), subject: () => 'Paediatrics' } as never;
+  const drafting = new UpdatesDraftingService(
+    finds as never, articles, { read: async (u: string) => (shut.some((id) => u.endsWith(`/${id.slice(1)}`)) ? null : 'Words') } as never,
+    writer as never, { second: async () => [], first: () => [] } as never, catalogue, { liveMaps: async () => [] } as never,
   );
+  const engine = new UpdatesEngineService(finds as never, articles, { latest: async () => ({ items: [], silent: [] }) } as never, writer as never, drafting, catalogue, { UPDATES_ENGINE_ENABLED: true } as never);
   await engine.start('paediatrics');
   await engine.idle();
   const as = (state: string) => settled.filter(([, s]) => s === state).map(([id]) => id);
@@ -62,8 +65,8 @@ describe('the engine’s day', () => {
       let answer = (_: { items: never[]; silent: never[] }) => {};
       const engine = new UpdatesEngineService(
         { claimDay: async () => 'run', renewDay: renewed, keep: async () => 0, undecided: async () => [], endDay: async () => undefined } as never,
-        { list: async () => [] } as never, { latest: () => new Promise((r) => (answer = r)) } as never, {} as never, { available: true } as never, {} as never,
-        { specialty: () => ({}) } as never, { liveMaps: async () => [] } as never, { UPDATES_ENGINE_ENABLED: true } as never,
+        { list: async () => [] } as never, { latest: () => new Promise((r) => (answer = r)) } as never, { available: true } as never, { notes: async () => [] } as never,
+        { specialty: () => ({}) } as never, { UPDATES_ENGINE_ENABLED: true } as never,
       );
       await engine.start('paediatrics');
       await vi.advanceTimersByTimeAsync(3 * 60_000);

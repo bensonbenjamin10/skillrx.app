@@ -83,7 +83,7 @@ export const finds = updates.table(
     snippet: text('snippet').notNull(),
     publishedOn: date('published_on', { mode: 'string' }).notNull(),
     india: boolean('india').notNull().default(false),
-    /** 'new', 'chosen', 'skipped', 'written' or 'failed'. */
+    /** 'new', 'planned' (picked by a catch-up, to be written), 'chosen', 'skipped', 'written' or 'failed'. */
     state: text('state').notNull().default('new'),
     why: text('why'),
     /** Times it was chosen: one that failed is offered again, up to a few times. */
@@ -94,7 +94,7 @@ export const finds = updates.table(
   (t) => [
     uniqueIndex('finds_specialty_url_uq').on(t.specialtyId, t.url),
     index('finds_state_idx').on(t.specialtyId, t.state),
-    check('finds_state_ck', sql`${t.state} in ('new', 'chosen', 'skipped', 'written', 'failed')`),
+    check('finds_state_ck', sql`${t.state} in ('new', 'planned', 'chosen', 'skipped', 'written', 'failed')`),
   ],
 );
 
@@ -114,6 +114,22 @@ export const engineDays = updates.table(
     note: text('note').notNull().default(''),
   },
   (t) => [primaryKey({ columns: [t.specialtyId, t.day] }), check('engine_days_state_ck', sql`${t.state} in ('running', 'done', 'failed')`)],
+);
+
+/** One row per specialty: its last catch-up (the best of the past year, until it has enough updates), and the claim that lets one replica run it. */
+export const catchUps = updates.table(
+  'catch_ups',
+  {
+    specialtyId: text('specialty_id').primaryKey(),
+    /** The India day it last ran: once a day, until there are enough. */
+    day: date('day', { mode: 'string' }).notNull(),
+    state: text('state').notNull().default('running'),
+    runId: uuid('run_id').notNull(),
+    claimedAt: timestamp('claimed_at', { withTimezone: true }).notNull(),
+    written: integer('written').notNull().default(0),
+    note: text('note').notNull().default(''),
+  },
+  (t) => [check('catch_ups_state_ck', sql`${t.state} in ('running', 'done', 'failed')`)],
 );
 
 /** An update a doctor saved. */

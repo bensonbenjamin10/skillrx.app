@@ -8,9 +8,19 @@ export interface Finds {
   /** Undecided ones, and those chosen before that came to nothing (a few times at most), published since `since` (YYYY-MM-DD), newest first; never an address another specialty's update was written from. */
   undecided(specialtyId: string, since: string, max: number): Promise<StoredFind[]>;
   byId(id: string): Promise<StoredFind | null>;
-  settle(id: string, to: { state: 'chosen' | 'skipped' | 'written' | 'failed' | 'new'; why: string; text?: string }): Promise<void>;
+  settle(id: string, to: { state: 'planned' | 'chosen' | 'skipped' | 'written' | 'failed' | 'new'; why: string; text?: string }): Promise<void>;
   /** The day's claim for a specialty, as the id of this run: null when it was claimed (and, unless `again`, however it ended). A claim left running since before `stale` is taken over. */
   claimDay(specialtyId: string, day: string, again: boolean, stale: Date, now: Date): Promise<string | null>;
+  /** What a catch-up may pick from: never read, by any specialty's writer or this one's, published since `since`. */
+  pickable(specialtyId: string, since: string, max: number): Promise<StoredFind[]>;
+  /** Picked by a catch-up and still to be written, those never begun first; one whose writing was cut off many times is left out. */
+  planned(specialtyId: string): Promise<StoredFind[]>;
+  /** Its writing begins: counted, so that one that ends the server each time is not begun for ever. */
+  begin(id: string): Promise<void>;
+  /** The specialty's catch-up for the day, as the id of this run: null when another has it, or it was done today. One left running since before `stale` is taken over. */
+  claimCatchUp(specialtyId: string, day: string, stale: Date, now: Date): Promise<string | null>;
+  renewCatchUp(runId: string, now: Date): Promise<boolean>;
+  endCatchUp(runId: string, end: { state: 'done' | 'failed'; written: number; note: string }): Promise<void>;
   /** The run says it is still at work. False: another took the day over, so this one stops. */
   renewDay(runId: string, now: Date): Promise<boolean>;
   /** Only the run that holds the day ends it. */

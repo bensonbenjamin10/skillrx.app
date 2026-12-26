@@ -17,7 +17,9 @@ import { DrizzleFinds } from './repository/finds.repository';
 import { SHIPPED } from './repository/shipped';
 import { FileShippedUpdates } from './repository/shipped.files';
 import { UpdatesAskingService } from './service/asking.service';
+import { UpdatesCatchUpService } from './service/catch-up.service';
 import { UpdatesCheckingService } from './service/checking.service';
+import { UpdatesDraftingService } from './service/drafting.service';
 import { UpdatesEngineScheduler } from './service/engine.scheduler';
 import { UpdatesEngineService } from './service/engine.service';
 import { UpdatesOriginalService } from './service/original.service';
@@ -47,7 +49,9 @@ import { UpdatesWriterService } from './service/writer.service';
     UpdatesReviewService,
     UpdatesCheckingService,
     UpdatesWriterService,
+    UpdatesDraftingService,
     UpdatesEngineService,
+    UpdatesCatchUpService,
     UpdatesEngineScheduler,
     UpdatesEraser,
     { provide: ARTICLES, useClass: DrizzleArticles },

@@ -225,6 +225,16 @@ const Env = z.object({
   UPDATES_LOAD_SHIPPED: flagOn,
   /** The specialties the engine writes for, comma-separated ids from the catalogue. */
   UPDATES_SPECIALTIES: z.string().default('').transform((s) => (s.trim() ? s.split(',').map((x) => x.trim()).filter(Boolean) : ['general-medicine'])),
+  /** How many updates each specialty should have, for the catch-up to fill from the past year: `anaesthesiology:10,paediatrics:10`. Empty: no catch-up. */
+  UPDATES_CATCH_UP: z.string().default('').transform((s, ctx) => {
+    const wanted = new Map<string, number>();
+    for (const part of s.split(',').map((x) => x.trim()).filter(Boolean)) {
+      const m = /^([a-z-]+):(\d{1,2})$/.exec(part);
+      if (m) wanted.set(m[1]!, Number(m[2]));
+      else ctx.addIssue({ code: 'custom', message: `"${part}" is not a specialty and a number, like paediatrics:10` });
+    }
+    return wanted;
+  }),
   /** The WhatsApp sender for reminders: `whatsapp:+<number>`, `+<number>` or a Messaging Service SID (MG…). */
   TWILIO_WHATSAPP_FROM: z.string().optional(),
   /** The approved WhatsApp reminder template's Content SID (HX…), docs/domains/messaging.md. */

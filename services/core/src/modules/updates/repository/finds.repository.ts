@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import type { EngineDay } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
-import { articles, engineDays, finds } from '@skillrx/db/schema/updates';
-import { and, desc, eq, gte, lt, ne, notExists, or, sql } from 'drizzle-orm';
+import { articles, catchUps, engineDays, finds } from '@skillrx/db/schema/updates';
+import { and, desc, eq, gte, inArray, isNull, lt, ne, notExists, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { DB } from '../../../platform/database.module';
 import type { FoundItem, StoredFind } from '../domain/model';
@@ -45,7 +45,7 @@ export class DrizzleFinds implements Finds {
 
   async undecided(specialtyId: string, since: string, max: number): Promise<StoredFind[]> {
     const other = alias(finds, 'other');
-    const taken = this.handle.db.select({ one: sql`1` }).from(other).where(and(eq(other.url, finds.url), ne(other.id, finds.id), eq(other.state, 'written')));
+    const taken = this.handle.db.select({ one: sql`1` }).from(other).where(and(eq(other.url, finds.url), ne(other.id, finds.id), inArray(other.state, ['written', 'planned'])));
     // Written already, though the run ended before it could say so.
     const drafted = this.handle.db.select({ one: sql`1` }).from(articles).where(eq(articles.findId, finds.id));
     const rows = await this.handle.db
@@ -55,6 +55,47 @@ export class DrizzleFinds implements Finds {
       .orderBy(desc(finds.publishedOn), desc(finds.foundAt))
       .limit(max);
     return rows.map(toFind);
+  }
+
+  async pickable(specialtyId: string, since: string, max: number): Promise<StoredFind[]> {
+    const other = alias(finds, 'other');
+    const taken = this.handle.db.select({ one: sql`1` }).from(other).where(and(eq(other.url, finds.url), ne(other.id, finds.id), inArray(other.state, ['written', 'planned', 'chosen'])));
+    const drafted = this.handle.db.select({ one: sql`1` }).from(articles).where(eq(articles.findId, finds.id));
+    const rows = await this.handle.db
+      .select()
+      .from(finds)
+      // One passed over on its day may still be among the best of the year; one passed over after it was read is not.
+      .where(and(eq(finds.specialtyId, specialtyId), inArray(finds.state, ['new', 'skipped']), isNull(finds.text), gte(finds.publishedOn, since), notExists(taken), notExists(drafted)))
+      .orderBy(desc(finds.publishedOn), desc(finds.foundAt))
+      .limit(max);
+    return rows.map(toFind);
+  }
+
+  async planned(specialtyId: string): Promise<StoredFind[]> {
+    const rows = await this.handle.db.select().from(finds).where(and(eq(finds.specialtyId, specialtyId), eq(finds.state, 'planned'), lt(finds.tries, CUT_OFF_MAX))).orderBy(finds.tries, desc(finds.publishedOn));
+    return rows.map(toFind);
+  }
+
+  async begin(id: string): Promise<void> {
+    await this.handle.db.update(finds).set({ tries: sql`${finds.tries} + 1` }).where(eq(finds.id, id));
+  }
+
+  async claimCatchUp(specialtyId: string, day: string, stale: Date, now: Date): Promise<string | null> {
+    const fresh = { day, state: 'running', runId: randomUUID(), claimedAt: now, written: 0, note: '' };
+    const rows = await this.handle.db
+      .insert(catchUps)
+      .values({ specialtyId, ...fresh })
+      .onConflictDoUpdate({ target: catchUps.specialtyId, set: fresh, setWhere: or(and(eq(catchUps.state, 'running'), lt(catchUps.claimedAt, stale)), and(ne(catchUps.state, 'running'), lt(catchUps.day, day))) })
+      .returning({ runId: catchUps.runId });
+    return rows[0]?.runId ?? null;
+  }
+
+  async renewCatchUp(runId: string, now: Date): Promise<boolean> {
+    return (await this.handle.db.update(catchUps).set({ claimedAt: now }).where(and(eq(catchUps.runId, runId), eq(catchUps.state, 'running'))).returning({ id: catchUps.specialtyId })).length > 0;
+  }
+
+  async endCatchUp(runId: string, end: { state: 'done' | 'failed'; written: number; note: string }): Promise<void> {
+    await this.handle.db.update(catchUps).set({ ...end, note: end.note.slice(0, 500) }).where(eq(catchUps.runId, runId));
   }
 
   async byId(id: string): Promise<StoredFind | null> {
