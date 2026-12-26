@@ -309,5 +309,5 @@ export const type = {
   small: { size: 13, line: 18 },
 } as const;
 
-export { siteColor, siteBreakpoint, siteLayout, siteShadow } from './site';
+export { siteColor, siteBreakpoint, siteLayout, sitePages, sitePens, siteShadow } from './site';
 export { drawing, filmLook, filmWords, onDrawing, updateType } from './updates';

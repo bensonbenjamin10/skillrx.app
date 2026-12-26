@@ -1,0 +1,1263 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "opi-opioids-nsaids-paracetamol",
+    "title": "Painkillers in theatre: opioids, NSAIDs and paracetamol",
+    "chapter": 10,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "practice",
+        "minutes": 19
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 14
+      }
+    ],
+    "aliases": [
+      "Opioids",
+      "Morphine",
+      "Fentanyl",
+      "Remifentanil",
+      "Naloxone",
+      "Tramadol",
+      "Paracetamol",
+      "Ketorolac",
+      "Diclofenac",
+      "Buprenorphine",
+      "Pethidine",
+      "Opioid induced respiratory depression"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "APSF: opioid-induced ventilatory impairment",
+      "PROSPECT: procedure-specific pain guidelines",
+      "Faculty of Pain Medicine: surgery and opioids (2021)",
+      "Drug product information"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T01:55:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-op-slowq",
+    "q-op-remiq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-op-act",
+      "level": 1,
+      "text": "What opioids do, wanted and unwanted",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-op-mu",
+      "content": [
+        {
+          "text": "Opioids act mainly at the "
+        },
+        {
+          "text": "mu receptor",
+          "bold": true
+        },
+        {
+          "text": ", a G-protein receptor in the brain, spinal cord and gut. They close calcium channels before the synapse and open potassium channels after it, so the pain signal is damped. They dull the suffering of pain more than they stop its detection. They do "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " produce reliable sleep or amnesia, even at huge doses."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-op-effects",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-breathing-slower-rate",
+          "text": [
+            {
+              "text": "Breathing",
+              "bold": true
+            },
+            {
+              "text": ": slower rate, weaker response to carbon dioxide. This is what kills"
+            }
+          ]
+        },
+        {
+          "id": "i-small-pupils-nausea",
+          "text": "Small pupils; nausea; itch"
+        },
+        {
+          "id": "i-slow-pulse-by",
+          "text": "Slow pulse, by the vagus, except pethidine, which can speed it"
+        },
+        {
+          "id": "i-slow-gut-held",
+          "text": "Slow gut, held urine, spasm at the sphincter of Oddi"
+        },
+        {
+          "id": "i-stiff-chest-after",
+          "text": [
+            {
+              "text": "Stiff chest",
+              "bold": true
+            },
+            {
+              "text": " after a fast large bolus of a fentanyl-type drug: the patient cannot be ventilated until a relaxant is given"
+            }
+          ]
+        },
+        {
+          "id": "i-tolerance-to-nearly",
+          "text": "Tolerance to nearly everything except small pupils and constipation"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-op-co2",
+      "content": [
+        {
+          "text": "Carbon dioxide is the early signal and saturation the late one. A patient on "
+        },
+        {
+          "text": "oxygen",
+          "bold": true
+        },
+        {
+          "text": " can keep a saturation of 97% while carbon dioxide climbs to dangerous levels. Watch the sedation level and the breathing rate."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-op-slowq",
+      "questionId": "q-op-slowq"
+    },
+    {
+      "type": "heading",
+      "id": "h-op-drugs",
+      "level": 1,
+      "text": "Choosing the opioid",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-op-table",
+      "caption": "The common ones, against 10 mg of IV morphine",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Rough equal dose IV",
+        "Peak",
+        "What marks it out"
+      ],
+      "rows": [
+        {
+          "id": "r-morphine",
+          "cells": [
+            "Morphine",
+            "10 mg",
+            "15 to 20 min",
+            "Active metabolite (M6G) builds up in kidney failure; releases histamine"
+          ]
+        },
+        {
+          "id": "r-fentanyl",
+          "cells": [
+            "Fentanyl",
+            "100 micrograms",
+            "3 to 5 min",
+            "One dose is short by redistribution; long infusions pile up"
+          ]
+        },
+        {
+          "id": "r-remifentanil",
+          "cells": [
+            "Remifentanil",
+            "Infusion only",
+            "1 to 2 min",
+            "Gone in minutes: broken down by plasma and tissue esterases"
+          ]
+        },
+        {
+          "id": "r-sufentanil",
+          "cells": [
+            "Sufentanil",
+            "10 micrograms",
+            "3 to 5 min",
+            "The most potent in regular use"
+          ]
+        },
+        {
+          "id": "r-pethidine",
+          "cells": [
+            "Pethidine",
+            "75 to 100 mg",
+            "5 to 15 min",
+            "Norpethidine causes fits; deadly with MAO inhibitors, even 14 days after the last dose; helps shivering"
+          ]
+        },
+        {
+          "id": "r-tramadol",
+          "cells": [
+            "Tramadol",
+            "100 mg",
+            "Slower",
+            "Weak mu action plus serotonin and noradrenaline; fits, serotonin syndrome"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-op-equal",
+      "content": [
+        {
+          "text": "Equal-dose tables are rough guides. When you change from one opioid to another in a tolerant patient, begin with "
+        },
+        {
+          "text": "half to two-thirds",
+          "bold": true
+        },
+        {
+          "text": " of the calculated dose: tolerance does not carry over fully."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-op-remi",
+      "content": [
+        {
+          "text": "Remifentanil",
+          "bold": true
+        },
+        {
+          "text": " runs at 0.05 to 2 micrograms/kg/min in maintenance. Kidney and liver failure hardly matter. It leaves "
+        },
+        {
+          "text": "no",
+          "bold": true
+        },
+        {
+          "text": " pain relief behind, so give a longer-acting drug before you stop it. High doses can leave the patient more sensitive to pain afterwards. The vial contains "
+        },
+        {
+          "text": "glycine",
+          "bold": true
+        },
+        {
+          "text": ": never put it in the spine. Never give it as a quick bolus to an unprotected airway."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-op-kidney",
+      "content": [
+        {
+          "text": "Kidney failure.",
+          "bold": true
+        },
+        {
+          "text": " Avoid morphine and pethidine: their active products pile up for days. Fentanyl in small doses, remifentanil and buprenorphine are safer. "
+        },
+        {
+          "text": "Liver failure",
+          "bold": true
+        },
+        {
+          "text": " lengthens most opioids; use small doses and longer gaps."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-op-dose",
+      "caption": "Starting doses for a healthy adult",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Dose",
+        "Limit or warning"
+      ],
+      "rows": [
+        {
+          "id": "r-fentanyl-induction",
+          "cells": [
+            "Fentanyl, induction",
+            "1 to 2 micrograms/kg IV",
+            "Halve in the old"
+          ]
+        },
+        {
+          "id": "r-morphine-recovery-room",
+          "cells": [
+            "Morphine, recovery room",
+            "2 to 3 mg IV every 5 min until comfortable",
+            "Stop if sleepy or breathing under 10"
+          ]
+        },
+        {
+          "id": "r-morphine-pump-set",
+          "cells": [
+            "Morphine pump, set by the patient",
+            "1 mg, lockout 6 min",
+            "No background rate in a patient new to opioids"
+          ]
+        },
+        {
+          "id": "r-tramadol",
+          "cells": [
+            "Tramadol",
+            "50 to 100 mg every 4 to 6 h",
+            [
+              {
+                "text": "400 mg a day",
+                "bold": true
+              },
+              {
+                "text": "; 50 to 100 mg every 12 h, 200 mg a day, in severe kidney disease"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-op-kids",
+      "content": [
+        {
+          "text": "Tramadol and codeine are not for children under 12",
+          "bold": true
+        },
+        {
+          "text": ", nor under 18 after tonsillectomy. Some children turn them into the active drug very fast and stop breathing."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-op-remiq",
+      "questionId": "q-op-remiq"
+    },
+    {
+      "type": "text",
+      "id": "b-op-partial",
+      "content": [
+        {
+          "text": "Partial agonists.",
+          "bold": true
+        },
+        {
+          "text": " Buprenorphine holds the mu receptor very tightly and lets go slowly. "
+        },
+        {
+          "text": "Continue",
+          "bold": true
+        },
+        {
+          "text": " a patient's regular buprenorphine around surgery and add other methods; stopping it risks both pain and relapse. Butorphanol and nalbuphine act mostly at kappa receptors, block mu, and can bring on withdrawal in someone who takes a full agonist."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-op-spine",
+      "content": [
+        {
+          "text": "Opioids in the spine.",
+          "bold": true
+        },
+        {
+          "text": " Fentanyl is fat-soluble: fast, short, and acts near the injection. Morphine is water-soluble: slow, lasts up to 24 hours, and drifts up towards the brain, so breathing can fail "
+        },
+        {
+          "text": "late",
+          "bold": true
+        },
+        {
+          "text": ". Itch is the commonest complaint. Use preservative-free morphine only."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-op-renalq",
+      "questionId": "q-op-renalq"
+    },
+    {
+      "type": "heading",
+      "id": "h-op-rescue",
+      "level": 1,
+      "text": "Rescue and monitoring",
+      "minutes": 5
+    },
+    {
+      "type": "list",
+      "id": "b-op-naloxone",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-call-for-help",
+          "text": "Call for help, open the airway, give oxygen, and breathe for the patient if the rate is under 8. Ventilation saves life; naloxone helps"
+        },
+        {
+          "id": "i-after-surgery-give",
+          "text": [
+            {
+              "text": "After surgery, give "
+            },
+            {
+              "text": "naloxone in small steps",
+              "bold": true
+            },
+            {
+              "text": ": 40 to 100 micrograms IV every 2 to 3 minutes (product labels say 100 to 200), until breathing is safe and pain relief is still there"
+            }
+          ]
+        },
+        {
+          "id": "i-in-arrest-or",
+          "text": "In arrest or outside hospital, 400 micrograms and repeat"
+        },
+        {
+          "id": "i-stay-with-the",
+          "text": [
+            {
+              "text": "Stay with the patient. Naloxone lasts "
+            },
+            {
+              "text": "30 to 90 minutes",
+              "bold": true
+            },
+            {
+              "text": ", less than most opioids, so another dose may be needed within 1 to 2 hours, or an infusion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-op-naloxbig",
+      "title": "A full ampoule of naloxone for a surgical patient",
+      "content": [
+        {
+          "text": "400 micrograms at once takes away all pain relief. The surge of adrenaline can bring severe hypertension, rhythm trouble and "
+        },
+        {
+          "text": "pulmonary oedema",
+          "bold": true
+        },
+        {
+          "text": ", even in the young. If the patient still breathes, dilute it and go step by step."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-op-risk",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-sleep-apnoea-known",
+          "text": "Sleep apnoea, known or likely; obesity"
+        },
+        {
+          "id": "i-age-60-or",
+          "text": "Age 60 or over, male sex, heart failure"
+        },
+        {
+          "id": "i-first-time-with",
+          "text": "First time with opioids, or a very high regular dose"
+        },
+        {
+          "id": "i-benzodiazepines-gabapentin-or",
+          "text": "Benzodiazepines, gabapentin or pregabalin, antihistamines on top"
+        },
+        {
+          "id": "i-morphine-in-the",
+          "text": "Morphine in the spine: watch for 24 hours"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-op-naloxq",
+      "questionId": "q-op-naloxq"
+    },
+    {
+      "type": "heading",
+      "id": "h-op-non",
+      "level": 1,
+      "text": "The non-opioid base",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-op-para",
+      "content": [
+        {
+          "text": "Paracetamol",
+          "bold": true
+        },
+        {
+          "text": " is the base for almost everyone: 1 g every 6 hours, at most "
+        },
+        {
+          "text": "4 g a day",
+          "bold": true
+        },
+        {
+          "text": ". Under 50 kg give "
+        },
+        {
+          "text": "15 mg/kg",
+          "bold": true
+        },
+        {
+          "text": " a dose, at most "
+        },
+        {
+          "text": "60 mg/kg a day",
+          "bold": true
+        },
+        {
+          "text": " and never over 3 g. Keep to 3 g a day or less in malnutrition, dehydration, heavy drinking or liver disease. Give it by the clock."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-op-nsaid",
+      "content": [
+        {
+          "text": "NSAIDs",
+          "bold": true
+        },
+        {
+          "text": " block cyclo-oxygenase and cut opioid need by about a third. Ketorolac 15 to 30 mg IV every 6 hours (120 mg a day at most), for "
+        },
+        {
+          "text": "no more than 5 days",
+          "bold": true
+        },
+        {
+          "text": " by all routes together. Use 15 mg, and at most 60 mg a day, from age 65, under 50 kg or with a mildly raised creatinine; do not give it at all in advanced kidney disease, in labour or around coronary bypass. COX-2 selective drugs such as parecoxib spare platelets and stomach but not the kidney, and are avoided after coronary bypass."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-op-nsaidno",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-kidney-impairment-dehydration",
+          "text": "Kidney impairment, dehydration, or an ACE inhibitor with a diuretic on board"
+        },
+        {
+          "id": "i-active-or-recent",
+          "text": "Active or recent peptic ulcer; high bleeding risk"
+        },
+        {
+          "id": "i-heart-failure-recent",
+          "text": "Heart failure, recent heart attack, coronary bypass"
+        },
+        {
+          "id": "i-asthma-that-has",
+          "text": "Asthma that has flared with aspirin"
+        },
+        {
+          "id": "i-pregnancy-avoid-from",
+          "text": [
+            {
+              "text": "Pregnancy: avoid from "
+            },
+            {
+              "text": "20 weeks",
+              "bold": true
+            },
+            {
+              "text": " (low liquor, fetal kidney) unless a specialist advises it, and do not use from about "
+            },
+            {
+              "text": "30 weeks",
+              "bold": true
+            },
+            {
+              "text": " (the duct may close). Low-dose aspirin for pre-eclampsia is a separate matter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-op-ladder",
+      "title": "Plan pain relief before the first cut",
+      "nodes": [
+        {
+          "id": "n-b",
+          "text": "Paracetamol and an NSAID both safe?",
+          "branches": [
+            {
+              "label": "Yes: give both by the clock",
+              "to": "n-r"
+            },
+            {
+              "label": "NSAID unsafe: paracetamol alone",
+              "to": "n-r"
+            }
+          ]
+        },
+        {
+          "id": "n-r",
+          "text": "Can a nerve block, spinal, epidural or wound infiltration cover the cut?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Do it; keep a small opioid dose for rescue"
+            },
+            {
+              "label": "No",
+              "to": "n-o"
+            }
+          ]
+        },
+        {
+          "id": "n-o",
+          "text": "Expected pain?",
+          "branches": [
+            {
+              "label": "Mild or moderate",
+              "outcome": "Low-dose oral opioid only if needed"
+            },
+            {
+              "label": "Severe",
+              "outcome": "Patient-controlled opioid with sedation scoring; think of ketamine or dexamethasone as add-ons"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-op-adj",
+      "content": [
+        {
+          "text": "Add-ons.",
+          "bold": true
+        },
+        {
+          "text": " Dexamethasone 4 to 8 mg helps pain and vomiting. Ketamine in small doses (about 0.25 to 0.5 mg/kg) helps in the opioid-tolerant and after very painful surgery. "
+        },
+        {
+          "text": "Gabapentin and pregabalin are no longer given to everyone",
+          "bold": true
+        },
+        {
+          "text": ": little gain, more dizziness and slow breathing, above all in the old."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-op-nsaidq",
+      "questionId": "q-op-nsaidq"
+    },
+    {
+      "type": "india",
+      "id": "b-op-india",
+      "content": [
+        {
+          "text": "India's 2014 amendment and the 2015 rules made one set of central rules for six "
+        },
+        {
+          "text": "essential narcotic drugs",
+          "bold": true
+        },
+        {
+          "text": ": morphine, fentanyl, methadone, oxycodone, codeine and hydrocodone. A "
+        },
+        {
+          "text": "Recognised Medical Institution",
+          "bold": true
+        },
+        {
+          "text": " needs one recognition from the State Controller of Drugs, not a string of licences. Government hospitals with a doctor trained in pain relief and palliative care are deemed recognised; others apply, get an answer within 60 days, and renew within 3 years. The hospital names a trained doctor, keeps a record for each patient and stock, and sends a yearly estimate. Fear of paperwork still leaves patients with tramadol or pentazocine alone."
+        }
+      ],
+      "sources": [
+        "NDPS (Amendment) Act (2014)",
+        "NDPS (Third Amendment) Rules (2015), G.S.R. 359(E)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-op-paraq",
+      "questionId": "q-op-paraq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-op-tramq",
+      "questionId": "q-op-tramq"
+    },
+    {
+      "type": "summary",
+      "id": "b-op-sum",
+      "points": [
+        {
+          "id": "p-opioids-act-at",
+          "text": "Opioids act at mu receptors; death comes from breathing failure."
+        },
+        {
+          "id": "p-sedation-level-warns",
+          "text": "Sedation level warns before saturation does, above all on oxygen."
+        },
+        {
+          "id": "p-morphine-and-pethidine",
+          "text": "Morphine and pethidine products build up in kidney failure."
+        },
+        {
+          "id": "p-remifentanil-leaves-no",
+          "text": "Remifentanil leaves no pain relief: plan ahead."
+        },
+        {
+          "id": "p-naloxone-after-surgery",
+          "text": "Naloxone after surgery: 40 to 100 micrograms at a time, and watch for its short action."
+        },
+        {
+          "id": "p-start-with-paracetamol",
+          "text": "Start with paracetamol, an NSAID if safe, and a block. Opioids fill the gap."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-op-slowq",
+      "stem": "Six hours after a hysterectomy a woman on patient-controlled morphine and 3 L/min of oxygen has a saturation of 96%. She wakes to a shake, then falls asleep in mid-sentence. Breathing is 8 a minute. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She has opioid-induced respiratory depression: stop the pump, support breathing, get ready with naloxone"
+        },
+        {
+          "key": "B",
+          "text": "She is comfortable: carry on"
+        },
+        {
+          "key": "C",
+          "text": "She needs a bigger dose at longer intervals"
+        },
+        {
+          "key": "D",
+          "text": "She needs only more oxygen"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "A good saturation and no pain look like success.",
+          "C": "It would mean fewer presses.",
+          "D": "Oxygen seems harmless."
+        },
+        "whyRight": "Falling asleep while talking is a stop sign, whatever the oximeter says.",
+        "memoryCues": [
+          "Asleep in mid-sentence: stop the opioid."
+        ],
+        "allOptions": {
+          "A": "Correct: drifting off in mid-sentence is the warning that comes before arrest.",
+          "B": "Added oxygen hides a failing drive.",
+          "C": "She has had too much already.",
+          "D": "It keeps the number up while carbon dioxide climbs."
+        },
+        "references": [
+          {
+            "source": "APSF: opioid-induced ventilatory impairment"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "respiratory-depression"
+      ],
+      "teaches": [
+        "b-op-effects"
+      ]
+    },
+    {
+      "id": "q-op-remiq",
+      "stem": "A patient had propofol and remifentanil for two hours of ear surgery and nothing else. Five minutes after the pumps stop he is awake and in severe pain. What went wrong?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Remifentanil had been given too slowly"
+        },
+        {
+          "key": "B",
+          "text": "No longer-acting analgesic was given before the end"
+        },
+        {
+          "key": "C",
+          "text": "He is tolerant to all opioids"
+        },
+        {
+          "key": "D",
+          "text": "Propofol causes pain on waking"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Not enough drug would explain pain.",
+          "C": "Tolerance does occur with high doses.",
+          "D": "It stings on injection."
+        },
+        "whyRight": "Give paracetamol, an NSAID if safe, a block or a dose of morphine 20 to 30 minutes before the finish.",
+        "memoryCues": [
+          "Remifentanil leaves nothing behind."
+        ],
+        "allOptions": {
+          "A": "He was comfortable until it stopped.",
+          "B": "Correct: remifentanil's effect is gone within minutes, however long it ran.",
+          "C": "Two hours does not make him unresponsive to morphine.",
+          "D": "It has no such effect at the end."
+        },
+        "references": [
+          {
+            "source": "Remifentanil product information"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "remifentanil"
+      ],
+      "teaches": [
+        "b-op-remi",
+        "b-op-table"
+      ]
+    },
+    {
+      "id": "q-op-renalq",
+      "stem": "A man on dialysis had fixed-dose morphine for two days after a fracture. He is now drowsy with small pupils and jerking muscles. What is the best explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Morphine allergy"
+        },
+        {
+          "key": "B",
+          "text": "A stroke in the pons"
+        },
+        {
+          "key": "C",
+          "text": "Dialysis washes out calcium"
+        },
+        {
+          "key": "D",
+          "text": "Active morphine metabolites have built up"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Morphine releases histamine.",
+          "B": "Pinpoint pupils are described there.",
+          "C": "Low calcium causes twitching."
+        },
+        "whyRight": "Choose fentanyl or buprenorphine, use small doses, and avoid fixed-dose morphine.",
+        "memoryCues": [
+          "Kidneys gone: morphine stays."
+        ],
+        "allOptions": {
+          "A": "Allergy gives rash and wheeze, not drowsiness with small pupils.",
+          "B": "The two days of morphine and the kidney failure explain it all.",
+          "C": "It does not give small pupils and sedation.",
+          "D": "Correct: M6G and M3G leave by the kidney."
+        },
+        "references": [
+          {
+            "source": "Morphine product information"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "renal"
+      ],
+      "teaches": [
+        "b-op-kidney",
+        "b-op-table"
+      ]
+    },
+    {
+      "id": "q-op-naloxq",
+      "stem": "In recovery an obese man breathes 6 a minute and hardly rouses, after 15 mg of morphine. You support him with a mask. What naloxone plan fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 mg IV at once"
+        },
+        {
+          "key": "B",
+          "text": "None: wait for the morphine to wear off"
+        },
+        {
+          "key": "C",
+          "text": "40 to 100 micrograms IV, repeated every few minutes, then watch for hours with an infusion ready"
+        },
+        {
+          "key": "D",
+          "text": "400 micrograms IM, then back to the ward"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It works for overdose on the street.",
+          "B": "It avoids side effects.",
+          "D": "IM lasts longer."
+        },
+        "whyRight": "Titrate to breathing, not to full wakefulness.",
+        "memoryCues": [
+          "Small steps, long watch."
+        ],
+        "allOptions": {
+          "A": "It brings severe pain, a surge in pressure and possible pulmonary oedema.",
+          "B": "Morphine lasts for hours.",
+          "C": "Correct: it restores breathing and keeps pain relief, and allows for its short action.",
+          "D": "He may stop breathing again on the ward, unwatched."
+        },
+        "references": [
+          {
+            "source": "Naloxone product information"
+          },
+          {
+            "source": "APSF: opioid-induced ventilatory impairment"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "naloxone"
+      ],
+      "teaches": [
+        "b-op-naloxone",
+        "b-op-naloxbig"
+      ]
+    },
+    {
+      "id": "q-op-nsaidq",
+      "stem": "A 70-year-old on ramipril and furosemide has a creatinine of 1.9 mg/dL. After a hernia repair under spinal, which plan is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ketorolac 30 mg every 6 hours for a week"
+        },
+        {
+          "key": "B",
+          "text": "Pethidine 75 mg IM as needed"
+        },
+        {
+          "key": "C",
+          "text": "Paracetamol by the clock with a wound block, and a small oral opioid for rescue"
+        },
+        {
+          "key": "D",
+          "text": "Diclofenac suppositories, since they spare the stomach"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is strong and spares opioids.",
+          "B": "It is a familiar ward drug.",
+          "D": "The rectal route sounds gentler."
+        },
+        "whyRight": "Old age, an ACE inhibitor, a diuretic and an NSAID together are a recipe for acute kidney injury.",
+        "memoryCues": [
+          "Three hits on the kidney: do not add a fourth."
+        ],
+        "allOptions": {
+          "A": "Wrong dose, too long, and dangerous for these kidneys.",
+          "B": "Norpethidine builds up in kidney disease and causes fits.",
+          "C": "Correct: it treats pain without touching the kidney.",
+          "D": "It reaches the kidney all the same."
+        },
+        "references": [
+          {
+            "source": "PROSPECT: procedure-specific pain guidelines"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "NSAID"
+      ],
+      "teaches": [
+        "b-op-nsaidno",
+        "b-op-nsaid",
+        "b-op-para"
+      ]
+    },
+    {
+      "id": "q-op-paraq",
+      "stem": "A 42 kg woman is written up for IV paracetamol 1 g every 6 hours after a hysterectomy. What do you change?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing: 1 g is the adult dose"
+        },
+        {
+          "key": "B",
+          "text": "Give about 630 mg every 6 hours"
+        },
+        {
+          "key": "C",
+          "text": "Give 1 g every 8 hours"
+        },
+        {
+          "key": "D",
+          "text": "Stop it and give ketorolac 30 mg every 6 hours"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is printed on every chart.",
+          "C": "The daily total falls to 3 g.",
+          "D": "An NSAID avoids the liver."
+        },
+        "whyRight": "Many Indian adults weigh under 50 kg. Weigh before you write.",
+        "memoryCues": [
+          "Under 50 kg: 15 mg/kg."
+        ],
+        "allOptions": {
+          "A": "It gives her 24 mg/kg a dose and 95 mg/kg a day.",
+          "B": "Correct: 15 mg/kg for 42 kg, which is 60 mg/kg a day.",
+          "C": "Each dose is still too big, and the total is 71 mg/kg.",
+          "D": "Under 50 kg the ketorolac dose is 15 mg, and paracetamol is still the base."
+        },
+        "references": [
+          {
+            "source": "Paracetamol infusion product information (Ireland, 2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "paracetamol"
+      ],
+      "teaches": [
+        "b-op-para",
+        "b-op-nsaid"
+      ]
+    },
+    {
+      "id": "q-op-tramq",
+      "stem": "A woman on sertraline had tramadol 100 mg three times in 12 hours. She is now agitated and sweating, pulse 124, with brisk knee jerks and jerking ankles. What is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Opioid withdrawal"
+        },
+        {
+          "key": "B",
+          "text": "Opioid overdose"
+        },
+        {
+          "key": "C",
+          "text": "Malignant hyperthermia"
+        },
+        {
+          "key": "D",
+          "text": "Serotonin syndrome: stop tramadol and sertraline, cool and sedate"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Agitation and sweating fit.",
+          "B": "She has had a lot of tramadol.",
+          "C": "Sweating and a fast pulse fit."
+        },
+        "whyRight": "Tramadol, pethidine, fentanyl and methylene blue can all do this with an SSRI or MAO inhibitor. Benzodiazepines are the first treatment.",
+        "memoryCues": [
+          "Clonus plus tramadol: serotonin."
+        ],
+        "allOptions": {
+          "A": "She has just started an opioid, and clonus is not part of withdrawal.",
+          "B": "Overdose makes people drowsy with slow breathing.",
+          "C": "It needs a volatile agent or suxamethonium and makes muscles rigid, not jerky.",
+          "D": "Correct: clonus with a serotonin drug pair makes the diagnosis."
+        },
+        "references": [
+          {
+            "source": "Tramadol product information"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "serotonin"
+      ],
+      "teaches": [
+        "b-op-table",
+        "b-op-dose"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-which-receptor-do",
+      "front": "Which receptor do most opioids use?",
+      "back": "Mu, a G-protein coupled receptor.",
+      "sourceBlockId": "b-op-mu",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-two-opioid",
+      "front": "Which two opioid effects show almost no tolerance?",
+      "back": "Small pupils and constipation.",
+      "sourceBlockId": "b-op-effects",
+      "kind": "manual"
+    },
+    {
+      "id": "c-best-early-sign",
+      "front": "Best early sign of opioid respiratory depression?",
+      "back": "Rising sedation, before saturation falls.",
+      "sourceBlockId": "b-op-co2",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fentanyl-dose-roughly",
+      "front": "Fentanyl dose roughly equal to 10 mg IV morphine?",
+      "back": "100 micrograms.",
+      "sourceBlockId": "b-op-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-is-pethidine",
+      "front": "Why is pethidine a poor ward analgesic?",
+      "back": "Norpethidine builds up and causes fits.",
+      "sourceBlockId": "b-op-table",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-must-remifentanil",
+      "front": "Why must remifentanil never go into the spine?",
+      "back": "The vial contains glycine.",
+      "sourceBlockId": "b-op-remi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-regular-buprenorphine-before",
+      "front": "Regular buprenorphine before surgery: stop or continue?",
+      "back": "Continue, and add other methods.",
+      "sourceBlockId": "b-op-partial",
+      "kind": "manual"
+    },
+    {
+      "id": "c-naloxone-step-after",
+      "front": "Naloxone step after surgery?",
+      "back": "40 to 100 micrograms IV every 2 to 3 minutes.",
+      "sourceBlockId": "b-op-naloxone",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-watch-after",
+      "front": "Why watch after naloxone works?",
+      "back": "It lasts 30 to 90 minutes, less than most opioids.",
+      "sourceBlockId": "b-op-naloxone",
+      "kind": "manual"
+    },
+    {
+      "id": "c-danger-of-a",
+      "front": "Danger of a large naloxone bolus after surgery?",
+      "back": "Severe pain, hypertension, pulmonary oedema.",
+      "sourceBlockId": "b-op-naloxbig",
+      "kind": "manual"
+    },
+    {
+      "id": "c-paracetamol-dose-under",
+      "front": "Paracetamol dose under 50 kg?",
+      "back": "15 mg/kg every 6 hours, at most 60 mg/kg a day.",
+      "sourceBlockId": "b-op-para",
+      "kind": "manual"
+    },
+    {
+      "id": "c-longest-course-of",
+      "front": "Longest course of ketorolac?",
+      "back": "5 days.",
+      "sourceBlockId": "b-op-nsaid",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-two-opioids",
+      "front": "Which two opioids are barred under 12 years?",
+      "back": "Tramadol and codeine.",
+      "sourceBlockId": "b-op-kids",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nsaid-limits-in",
+      "front": "NSAID limits in pregnancy?",
+      "back": "Avoid from 20 weeks; do not use from about 30 weeks.",
+      "sourceBlockId": "b-op-nsaidno",
+      "kind": "manual"
+    },
+    {
+      "id": "c-are-gabapentinoids-still",
+      "front": "Are gabapentinoids still routine before surgery?",
+      "back": "No: little benefit, more sedation and slow breathing.",
+      "sourceBlockId": "b-op-adj",
+      "kind": "manual"
+    }
+  ]
+}

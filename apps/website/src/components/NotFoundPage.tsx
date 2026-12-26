@@ -7,9 +7,9 @@ import { SiteShell } from './SiteShell';
 import ui from './ui.module.css';
 
 const PAGES = [
-  ['Plan my reading', sitePaths.plan],
-  ['Try Rx on a note', sitePaths.tryRx],
-  ['Plans', sitePaths.plans],
+  ['Plan my exam', sitePaths.plan],
+  ['All notes', sitePaths.notes],
+  ['Daily updates', sitePaths.updates],
   ['Contact and support', sitePaths.contact],
 ] as const;
 

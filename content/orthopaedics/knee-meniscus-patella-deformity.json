@@ -1,0 +1,1853 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "knee-meniscus-patella-deformity",
+    "title": "The knee: bow legs and knock knees, meniscus, patella, swellings and loose bodies",
+    "book": "apley-solomon-10e",
+    "chapter": 20,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 42
+      },
+      {
+        "segment": "practice",
+        "minutes": 30
+      },
+      {
+        "segment": "pg",
+        "minutes": 38
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 25
+      }
+    ],
+    "aliases": [
+      "Genu varum",
+      "Genu valgum",
+      "Blount disease",
+      "Tibia vara",
+      "Discoid meniscus",
+      "Meniscal root tear",
+      "Bucket-handle tear",
+      "MPFL reconstruction",
+      "Patellar instability",
+      "TT-TG distance",
+      "Baker cyst",
+      "Synovial chondromatosis"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ESSKA: degenerative meniscus (2016)",
+      "BMJ Rapid Recommendation: arthroscopy for degenerative knee disease (2017)",
+      "FIDELITY (2013)",
+      "ESSKA-AOSSM-AASPT: meniscus rehabilitation consensus (2024)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T01:10:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-kmp-toddler",
+    "q-kmp-root"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-kmp-align",
+      "level": 1,
+      "text": "Bow legs and knock knees",
+      "minutes": 9
+    },
+    {
+      "type": "table",
+      "id": "b-kmp-normal",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Normal shape",
+        "Worry if"
+      ],
+      "rows": [
+        {
+          "id": "r-1",
+          "cells": [
+            "Birth to about 2 years",
+            "Bowed, both sides alike",
+            "One side only; getting worse after 2; short child"
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            "3 to 6 years",
+            "Knock-kneed. Peak valgus was about 7° at 5 to 6 years in South Indian children",
+            "Still bowed; one side; very wide gap"
+          ]
+        },
+        {
+          "id": "r-3",
+          "cells": [
+            "From about 7 years to adult",
+            "Slight valgus, about 3° by 18 in the same study",
+            "New knock knees in the growth spurt; ankles more than 8 cm apart"
+          ]
+        }
+      ],
+      "caption": "Clinical tibiofemoral angle. Indian children in this study had already turned from bow legs to knock knees by the age of 2."
+    },
+    {
+      "type": "text",
+      "id": "b-kmp-exam",
+      "content": [
+        {
+          "text": "Look for the cause before the angle.",
+          "bold": true
+        },
+        {
+          "text": " Ask about diet, sun, kidney disease, injury and infection. Plot the height. Measure the gap between the knees with the ankles together, or between the ankles with the knees together, with the kneecaps facing forwards. Look at both legs: one bowed and one knocked is windswept. Valgus that appears in the months after a fracture just below the knee (Cozen) usually corrects itself over 1 to 3 years: watch it. Test rotation: a leg that turns in can look bowed. Then feel the wrists for rickets, and watch the walk for a "
+        },
+        {
+          "text": "thrust",
+          "bold": true
+        },
+        {
+          "text": ", a sudden sideways jerk of the knee as weight comes on. A thrust means the ligaments are giving way and the matter is more urgent."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-kmp-lines",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-film",
+          "text": "One standing film from hip to ankle, kneecaps forward."
+        },
+        {
+          "id": "i-axis",
+          "text": [
+            {
+              "text": "Mechanical axis:",
+              "bold": true
+            },
+            {
+              "text": " centre of the femoral head to centre of the ankle. It should pass through the middle of the knee, or just to the inner side. Outer side: valgus. Inner side: varus."
+            }
+          ]
+        },
+        {
+          "id": "i-ldfa",
+          "text": [
+            {
+              "text": "Which bone?",
+              "bold": true
+            },
+            {
+              "text": " Lateral distal femoral angle about 88° and medial proximal tibial angle about 87° (each 85 to 90). A low femoral angle puts valgus in the femur, the usual site. A low tibial angle puts varus in the tibia, the usual site."
+            }
+          ]
+        },
+        {
+          "id": "i-joint",
+          "text": "The two joint lines should be parallel. If they open by more than about 2°, part of the deformity is in the ligaments or cartilage."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-kmp-alignalg",
+      "title": "The child with crooked legs",
+      "nodes": [
+        {
+          "id": "n-phys",
+          "text": "Is it symmetrical, mild and right for the age, in a child of normal height?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Reassure, measure, see again in 6 months. No splint, no special shoes."
+            },
+            {
+              "label": "No",
+              "to": "n-ric"
+            }
+          ]
+        },
+        {
+          "id": "n-ric",
+          "text": "Does the film show wide, frayed growth plates?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Rickets: treat first. Correct what is left only after the bone has healed."
+            },
+            {
+              "label": "No",
+              "to": "n-grow"
+            }
+          ]
+        },
+        {
+          "id": "n-grow",
+          "text": "Is the deformity real on the long film (axis well outside the middle of the knee), and is there growth left?",
+          "branches": [
+            {
+              "label": "Yes, at least 1 to 2 years left",
+              "outcome": "Guided growth, on the bone and side that is at fault."
+            },
+            {
+              "label": "No, growth is over",
+              "outcome": "Osteotomy of the bone at fault if it hurts, or the axis is far off."
+            },
+            {
+              "label": "The plate is dead or a bony bar has formed",
+              "outcome": "Guided growth will fail. Remove a small bar, or do an osteotomy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-kmp-guided",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-side",
+          "text": [
+            {
+              "text": "Plate the "
+            },
+            {
+              "text": "convex",
+              "bold": true
+            },
+            {
+              "text": " side: inner side of the plate for knock knees, outer side for bow legs. Two screws and a small plate, outside the periosteum, with the growth plate between the screws."
+            }
+          ]
+        },
+        {
+          "id": "i-perio",
+          "text": "Never strip the periosteum. That stops growth for good."
+        },
+        {
+          "id": "i-when",
+          "text": "Usual reasons: more than about 10° of valgus on the film or ankles more than 8 cm apart with symptoms, in a child near the growth spurt."
+        },
+        {
+          "id": "i-fu",
+          "text": "Film every 3 to 4 months. Correction took about 13 months on average in one review. Missed visits mean over-correction."
+        },
+        {
+          "id": "i-reb",
+          "text": [
+            {
+              "text": "Take the plate out when the axis is central, or slightly past it in a young child, and follow to maturity. "
+            },
+            {
+              "text": "Rebound",
+              "bold": true
+            },
+            {
+              "text": " is common."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-kmp-toddler",
+      "questionId": "q-kmp-toddler"
+    },
+    {
+      "type": "image",
+      "id": "b-kmp-guideimg",
+      "kind": "scan",
+      "asset": {
+        "sha256": "81cae67d408ffc8173db314028b1c9f9be710f7c275293c25d3305f1e7ddf0d7",
+        "width": 1600,
+        "height": 1207
+      },
+      "alt": "Three standing X-rays of both legs of one patient from hips to ankles, with drawn axis lines and printed angles. In a, the lateral distal femoral angles are 81 and 82 degrees. In b, a small two-screw plate sits on the inner side of each lower femur and the angles are 87 degrees. In c, the plates are gone, growth has ended and the angles are 85 degrees.",
+      "caption": [
+        {
+          "text": "Guided growth for knock knees. "
+        },
+        {
+          "text": "a:",
+          "bold": true
+        },
+        {
+          "text": " the fault is in the femur (angle 81 to 82°, normal about 88). "
+        },
+        {
+          "text": "b:",
+          "bold": true
+        },
+        {
+          "text": " plates on the inner side have straightened it to 87°. "
+        },
+        {
+          "text": "c:",
+          "bold": true
+        },
+        {
+          "text": " after removal and the end of growth it has drifted back to 85°. That is rebound."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Guided growth for genu valgum: long-leg X-rays before, during and after femoral plating (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13513711/",
+        "licence": "cc-by-4.0",
+        "credit": "Radiographs: J Clin Med 2026;15(16):6367, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "text",
+      "id": "b-kmp-osteo",
+      "content": [
+        {
+          "text": "After growth ends",
+          "bold": true
+        },
+        {
+          "text": ", cut the bone that is at fault. Valgus is nearly always corrected in the lower femur: an opening wedge from the outer side or a closing wedge from the inner side. Correcting it in the tibia tilts the joint line. Varus is corrected in the upper tibia. Any sudden correction of a bent, knocked knee can stretch the "
+        },
+        {
+          "text": "common peroneal nerve",
+          "bold": true
+        },
+        {
+          "text": ". Test toe lift in recovery, and correct a severe deformity slowly in a frame."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-kmp-blount",
+      "level": 1,
+      "text": "Blount disease, back-knee and the knee that will not bend",
+      "minutes": 5
+    },
+    {
+      "type": "table",
+      "id": "b-kmp-blount",
+      "rowHeaders": true,
+      "columns": [
+        "Feature",
+        "Infantile (starts before 4)",
+        "Adolescent (after 10)"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "Who",
+            "Early walker, heavy; often both legs",
+            "Obese teenager; often one leg"
+          ]
+        },
+        {
+          "id": "r-xr",
+          "cells": [
+            "Film",
+            "Beak and fragments on the inner upper tibia. Metaphyseal-diaphyseal angle over 16° is abnormal; 11 to 15° needs watching",
+            "Less beaking; the lower femur may be in varus too"
+          ]
+        },
+        {
+          "id": "r-def",
+          "cells": [
+            "Deformity",
+            "Varus, inward twist, front bow, later a sunken inner plateau",
+            "Varus, milder twist"
+          ]
+        },
+        {
+          "id": "r-rx",
+          "cells": [
+            "Treatment",
+            "Brace by day under 3 in early stages. If it does not correct: osteotomy, best before 4",
+            "Guided growth if light enough with growth left; otherwise osteotomy"
+          ]
+        }
+      ],
+      "caption": "Langenskiöld grades the infantile form I to VI. In VI a bony bar has closed the inner side of the plate."
+    },
+    {
+      "type": "text",
+      "id": "b-kmp-blountop",
+      "content": [
+        {
+          "text": "Timing decides the result.",
+          "bold": true
+        },
+        {
+          "text": " In one series the deformity came back in 31% after osteotomy before four and a half years and in 76% after it. Cut below the tibial tubercle, correct varus, twist and front bow together, and aim for slight valgus. Cut the fibula too, away from its neck. Late cases also need the bar removed, the sunken plateau lifted, or the rest of the plate stopped and the leg lengthened. "
+        },
+        {
+          "text": "Compartment syndrome and peroneal palsy are the feared complications:",
+          "bold": true
+        },
+        {
+          "text": " many surgeons open the anterior compartment at the same time, and nobody should mask pain with a dense block."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-kmp-recur",
+      "rowHeaders": true,
+      "columns": [
+        "Knee that goes too far back, or will not bend",
+        "Clue",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-lax",
+          "cells": [
+            "General laxity",
+            "Both sides, high Beighton score",
+            "Strength and control, no surgery"
+          ]
+        },
+        {
+          "id": "r-polio",
+          "cells": [
+            "Weak quadriceps, tight calf",
+            "Polio: the patient locks the knee back to walk",
+            "Do not simply correct it; without it the knee collapses. Brace, treat equinus"
+          ]
+        },
+        {
+          "id": "r-plate",
+          "cells": [
+            "Front of the upper tibial plate stopped growing",
+            "Injury, infection or traction pin; the joint slopes forwards",
+            "Opening wedge osteotomy in front"
+          ]
+        },
+        {
+          "id": "r-cdk",
+          "cells": [
+            "Congenital dislocation of the knee",
+            "Newborn with the knee bent the wrong way. Look at the hips and feet too",
+            "Gentle serial casts from the first days; lengthen the quadriceps if it does not bend"
+          ]
+        },
+        {
+          "id": "r-quad",
+          "cells": [
+            "Quadriceps contracture",
+            "Many thigh injections in infancy: knee will not bend, dimpled thigh, high or dislocating patella",
+            "Release and lengthen the scarred muscle, then early movement. Expect some extension lag"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-kmp-india",
+      "content": [
+        {
+          "text": "Three Indian points.",
+          "bold": true
+        },
+        {
+          "text": " Knock knees in our adolescents are often late rickets from lack of vitamin D and calcium, or fluorosis in endemic districts. Check calcium, phosphate, alkaline phosphatase and vitamin D before any plate or saw. Second, use Indian charts for the normal angle: valgus came by 2 years and peaked near 6 in the South, near 7 in the North-East. Third, ask about injections in a child whose knee will not bend. Drugs given into the front of an infant's thigh again and again leave a scarred quadriceps. If an injection cannot be avoided, change the site."
+        }
+      ],
+      "sources": [
+        "Clinical tibiofemoral angle in South Indian children, 2013 (PMC3746208)",
+        "Tibiofemoral angle in north-east Indian children, 2017 (PMC5643927)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-kmp-blount",
+      "questionId": "q-kmp-blount"
+    },
+    {
+      "type": "heading",
+      "id": "h-kmp-menisc",
+      "level": 1,
+      "text": "The meniscus",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-kmp-menanat",
+      "content": [
+        {
+          "text": "The menisci spread load, steady the knee and help to spread joint fluid. They turn the push of the femur into tension along their rim (hoop stress), and this works only while the rim and both "
+        },
+        {
+          "text": "roots",
+          "bold": true
+        },
+        {
+          "text": " hold. The medial meniscus is C-shaped and tied to the deep medial ligament, so it moves little and tears more. The lateral is nearly round and more mobile. Blood reaches only the outer part: "
+        },
+        {
+          "text": "red-red",
+          "bold": true
+        },
+        {
+          "text": " heals, "
+        },
+        {
+          "text": "red-white",
+          "bold": true
+        },
+        {
+          "text": " may heal, "
+        },
+        {
+          "text": "white-white",
+          "bold": true
+        },
+        {
+          "text": " does not. In children the vessels reach further in."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-kmp-mentest",
+      "rowHeaders": true,
+      "columns": [
+        "Test",
+        "How",
+        "Reads as"
+      ],
+      "rows": [
+        {
+          "id": "r-jlt",
+          "cells": [
+            "Joint line tenderness",
+            "Press along the line with the knee at 90°",
+            "Most sensitive simple sign"
+          ]
+        },
+        {
+          "id": "r-mcm",
+          "cells": [
+            "McMurray",
+            "Bend fully, turn the foot, straighten with a finger on the joint line. Foot out tests the medial side, foot in the lateral",
+            "A click with pain. Often absent in true tears"
+          ]
+        },
+        {
+          "id": "r-thes",
+          "cells": [
+            "Thessaly",
+            "Stand on one leg, knee at 20°, twist the body",
+            "Pain or catching at the joint line"
+          ]
+        },
+        {
+          "id": "r-apl",
+          "cells": [
+            "Apley",
+            "Prone, knee at 90°, press down and twist; then lift and twist",
+            "Pain on pressing: meniscus. Pain on lifting: ligament"
+          ]
+        },
+        {
+          "id": "r-lock",
+          "cells": [
+            "Block to full extension",
+            "Compare heel heights with the patient prone",
+            "A bucket handle, a loose body, or muscle spasm"
+          ]
+        }
+      ],
+      "caption": "No single test is enough. Two or three positive tests with the right story are."
+    },
+    {
+      "type": "table",
+      "id": "b-kmp-types",
+      "rowHeaders": true,
+      "columns": [
+        "Tear",
+        "Who",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-vert",
+          "cells": [
+            "Vertical, outer third; bucket handle if long",
+            "Young, twist, often with an ACL tear",
+            "Reduce and repair"
+          ]
+        },
+        {
+          "id": "r-ramp",
+          "cells": [
+            "Ramp: the back of the medial meniscus comes off the capsule",
+            "ACL tear. MRI may miss it",
+            "Look into the back of the knee at every ACL reconstruction; repair if unstable"
+          ]
+        },
+        {
+          "id": "r-rad",
+          "cells": [
+            "Radial",
+            "Cuts the hoop fibres",
+            "Repair if deep; a full one acts like no meniscus"
+          ]
+        },
+        {
+          "id": "r-root",
+          "cells": [
+            "Posterior root",
+            "Woman over 50: a pop on squatting or stairs",
+            "Repair if the cartilage is good and the leg is straight"
+          ]
+        },
+        {
+          "id": "r-hor",
+          "cells": [
+            "Horizontal",
+            "Middle age; may feed a cyst at the joint line, usually lateral",
+            "Exercise; treat tear and cyst together if it fails"
+          ]
+        },
+        {
+          "id": "r-deg",
+          "cells": [
+            "Frayed, complex",
+            "Worn knee",
+            "Exercise. Trimming does no better than sham"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-kmp-root",
+      "content": [
+        {
+          "text": "A root tear is a silent meniscectomy.",
+          "bold": true
+        },
+        {
+          "text": " MRI: a gap at the root, the meniscus missing on one sagittal slice (ghost sign), and the body pushed out by more than 3 mm. The bone beneath may then crack (insufficiency fracture). Repair pulls the root down to bone through a tibial tunnel or on an anchor. It slows arthritis but does not stop it: in cohorts, 21 to 33% had a replacement by 10 years."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-kmp-menalg",
+      "title": "A meniscal tear on MRI: now what?",
+      "nodes": [
+        {
+          "id": "n-lock",
+          "text": "Is the knee truly locked: it will not straighten, even under gentle traction?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Arthroscopy within days. Repair if you can."
+            },
+            {
+              "label": "No",
+              "to": "n-worn"
+            }
+          ]
+        },
+        {
+          "id": "n-worn",
+          "text": "Is there arthritis on a standing film, or a frayed or horizontal tear in middle age?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Exercise for at least 3 months. Not the arthroscope."
+            },
+            {
+              "label": "No",
+              "to": "n-rootq"
+            }
+          ]
+        },
+        {
+          "id": "n-rootq",
+          "text": "Is it a root tear, or a vertical tear in the outer part in an active patient?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Offer early repair, with ACL reconstruction if the ligament is torn."
+            },
+            {
+              "label": "No: small, stable, or in the inner part",
+              "outcome": "Rehabilitate. Trim the least possible only if it still catches."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-kmp-repair",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-prep",
+          "text": "Probe it. Rasp both edges and the synovium to make them bleed."
+        },
+        {
+          "id": "i-io",
+          "text": [
+            {
+              "text": "Inside-out",
+              "bold": true
+            },
+            {
+              "text": " sutures, vertical, every few millimetres: the standard for a long tear of the body and back. Medial side: protect the "
+            },
+            {
+              "text": "saphenous nerve",
+              "bold": true
+            },
+            {
+              "text": ". Lateral side: stay in front of biceps with the knee bent, to protect the "
+            },
+            {
+              "text": "common peroneal nerve",
+              "bold": true
+            },
+            {
+              "text": ". Behind both lies the popliteal artery."
+            }
+          ]
+        },
+        {
+          "id": "i-ai",
+          "text": [
+            {
+              "text": "All-inside",
+              "bold": true
+            },
+            {
+              "text": " anchors suit the back horn. "
+            },
+            {
+              "text": "Outside-in",
+              "bold": true
+            },
+            {
+              "text": " suits the front."
+            }
+          ]
+        },
+        {
+          "id": "i-blood",
+          "text": "Repair does best with an ACL reconstruction. An isolated repair can be helped by needling the notch to release marrow blood."
+        },
+        {
+          "id": "i-reh",
+          "text": "The EU-US consensus (2024): bend limited to 90° for 4 to 6 weeks after radial, horizontal and root repairs. Keep weight off a full radial repair for 4 to 6 weeks and a root repair for 6. No deep squat or pivoting sport for several months."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-kmp-disc",
+      "content": [
+        {
+          "text": "Discoid meniscus",
+          "bold": true
+        },
+        {
+          "text": " is a thick plate of cartilage, nearly always lateral, often on both sides and commoner in East Asia. A child of 5 to 10 has a knee that snaps near full extension, without injury. Later it tears. Watanabe types: "
+        },
+        {
+          "text": "I complete, II incomplete, III Wrisberg",
+          "bold": true
+        },
+        {
+          "text": ", which has no firm attachment at the back and slips about. The film may show a wide outer joint space. MRI: the body joins front and back horns on "
+        },
+        {
+          "text": "three or more consecutive 5 mm sagittal slices",
+          "bold": true
+        },
+        {
+          "text": " (bow-tie sign). Leave a painless one alone. If it hurts or locks, shape it to a rim of 6 to 8 mm and stitch any loose edge. Never remove it all."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-kmp-root",
+      "questionId": "q-kmp-root"
+    },
+    {
+      "type": "trap",
+      "id": "b-kmp-mentrap",
+      "title": "Where people go wrong: the clicking knee and the scan",
+      "content": [
+        {
+          "text": "A man of 54 has an ache on the inner side of the knee, and MRI says \"complex tear of the medial meniscus\". The tear is part of the worn knee, not the cause of his pain. Trials with sham surgery showed no useful gain from trimming it, and removal speeds arthritis. Clicking alone is not locking. "
+        },
+        {
+          "text": "Locked means it cannot be straightened.",
+          "bold": true
+        },
+        {
+          "text": " Take a standing film before you order the MRI."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-kmp-disc",
+      "questionId": "q-kmp-disc"
+    },
+    {
+      "type": "heading",
+      "id": "h-kmp-patella",
+      "level": 1,
+      "text": "The patella: slipping, and pain in front",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-kmp-patanat",
+      "content": [
+        {
+          "text": "The patella enters its groove at about 20 to 30° of bend. Before that only soft tissue holds it, chiefly the "
+        },
+        {
+          "text": "medial patellofemoral ligament (MPFL)",
+          "bold": true
+        },
+        {
+          "text": ", which runs from the inner edge of the patella to a point between the medial epicondyle and the adductor tubercle. It tears in nearly every outward dislocation. After that the outer wall of the groove holds it. So the patella slips in the first part of bending, and it slips again when the groove is flat or the patella rides high and enters late."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-kmp-patrisk",
+      "rowHeaders": true,
+      "columns": [
+        "Risk factor",
+        "How to measure",
+        "What corrects it"
+      ],
+      "rows": [
+        {
+          "id": "r-troch",
+          "cells": [
+            "Flat or domed groove (Dejour A to D)",
+            "True lateral film: crossing sign, bump, double contour; MRI",
+            "Trochleoplasty, in few expert hands, closed plates only"
+          ]
+        },
+        {
+          "id": "r-alta",
+          "cells": [
+            "High patella",
+            "Caton-Deschamps ratio over 1.2 (patella to tibia, over length of patellar cartilage)",
+            "Move the tibial tubercle down"
+          ]
+        },
+        {
+          "id": "r-tt",
+          "cells": [
+            "Tubercle too far out",
+            "TT-TG distance: over 20 mm on CT is high, 15 to 20 is borderline.",
+            "Move the tubercle inwards"
+          ]
+        },
+        {
+          "id": "r-rot",
+          "cells": [
+            "Twisted femur or knock knee",
+            "Rotation on examination and CT; long film",
+            "Osteotomy or guided growth"
+          ]
+        },
+        {
+          "id": "r-lax",
+          "cells": [
+            "Loose tissues, young age",
+            "Beighton score; open plates",
+            "Strength; graft rather than repair"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-kmp-patexam",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-app",
+          "text": [
+            {
+              "text": "Apprehension:",
+              "bold": true
+            },
+            {
+              "text": " knee at 20 to 30°, push the patella outwards. The patient grabs your hand."
+            }
+          ]
+        },
+        {
+          "id": "i-j",
+          "text": [
+            {
+              "text": "J sign:",
+              "bold": true
+            },
+            {
+              "text": " as the knee straightens, the patella jumps outwards at the end."
+            }
+          ]
+        },
+        {
+          "id": "i-gl",
+          "text": [
+            {
+              "text": "Glide:",
+              "bold": true
+            },
+            {
+              "text": " more than half the width of the patella outwards is loose. "
+            },
+            {
+              "text": "Tilt:",
+              "bold": true
+            },
+            {
+              "text": " an outer edge that cannot be lifted to level is tight."
+            }
+          ]
+        },
+        {
+          "id": "i-hab",
+          "text": [
+            {
+              "text": "Which pattern?",
+              "bold": true
+            },
+            {
+              "text": " Recurrent: now and then, with a twist. Habitual: every time the knee bends, from a short quadriceps. Fixed: always out, seen from early childhood."
+            }
+          ]
+        },
+        {
+          "id": "i-q",
+          "text": [
+            {
+              "text": "Q angle:",
+              "bold": true
+            },
+            {
+              "text": " between the line of pull of the quadriceps and the patellar tendon. Normal is about 10 to 15° in men and 15 to 20° in women. The patella moves as you measure, so do not plan surgery on it; use TT-TG."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-kmp-first",
+      "content": [
+        {
+          "text": "The first dislocation.",
+          "bold": true
+        },
+        {
+          "text": " Extend the knee and guide the patella in. Film with a skyline view, then MRI to look for a loose piece of bone and cartilage: fix it or remove it early. Without one, splint for comfort, move early, and strengthen the thigh and hip. The chance of a second one adds up with the risk factors: under 14% with none, over 70% with three or more. Repairing or reconstructing after the first event lowers repeats in trials, but the evidence is weak, so keep it for a loose piece or a patient at high risk."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-kmp-mpfl",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-graft",
+          "text": [
+            {
+              "text": "Recurrent dislocation: "
+            },
+            {
+              "text": "MPFL reconstruction",
+              "bold": true
+            },
+            {
+              "text": " is the base operation. Gracilis or semitendinosus tendon."
+            }
+          ]
+        },
+        {
+          "id": "i-pat",
+          "text": "Fix it to the upper half of the inner edge of the patella. Small sockets or anchors: a tunnel right across weakens the bone and it may break."
+        },
+        {
+          "id": "i-schot",
+          "text": [
+            {
+              "text": "Find the femoral point on a "
+            },
+            {
+              "text": "true lateral",
+              "bold": true
+            },
+            {
+              "text": " image (Schöttle point): just in front of the line of the back cortex, close to the back end of the line of the notch roof."
+            }
+          ]
+        },
+        {
+          "id": "i-tens",
+          "text": "A checkrein, not a tow rope. Set the length at about 30° of bend, with the patella in the groove and free to move outwards a little. A point too high or too far forward tightens as the knee bends: pain, stiffness, worn cartilage."
+        },
+        {
+          "id": "i-add",
+          "text": [
+            {
+              "text": "Add a tubercle transfer when TT-TG is over 20 mm or the patella is clearly high. "
+            },
+            {
+              "text": "Not with an open growth plate:",
+              "bold": true
+            },
+            {
+              "text": " the front of the tibia stops growing and the knee goes into recurvatum."
+            }
+          ]
+        },
+        {
+          "id": "i-lat",
+          "text": "Lateral release alone does not treat instability, and too much of it makes the patella slip inwards."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-kmp-patfirst",
+      "questionId": "q-kmp-patfirst"
+    },
+    {
+      "type": "table",
+      "id": "b-kmp-akp",
+      "rowHeaders": true,
+      "columns": [
+        "Pain in front of the knee",
+        "Clue",
+        "Care"
+      ],
+      "rows": [
+        {
+          "id": "r-pfp",
+          "cells": [
+            "Patellofemoral pain",
+            "Young woman; stairs, squatting, sitting long. Films normal",
+            "Hip and thigh exercises, kept up for some months; taping or insoles for short relief. No surgery"
+          ]
+        },
+        {
+          "id": "r-cm",
+          "cells": [
+            "Softened cartilage (chondromalacia)",
+            "A finding at arthroscopy or MRI, not a diagnosis",
+            "As above"
+          ]
+        },
+        {
+          "id": "r-plica",
+          "cells": [
+            "Medial plica",
+            "Tender band beside the patella, snaps on bending",
+            "Exercise; cut it only if it clearly rubs the condyle"
+          ]
+        },
+        {
+          "id": "r-jump",
+          "cells": [
+            "Jumper's knee",
+            "Tender lower pole, jumping sport",
+            "Slow heavy loading; no steroid into the tendon"
+          ]
+        },
+        {
+          "id": "r-bip",
+          "cells": [
+            "Bipartite patella",
+            "Rounded fragment at the upper outer corner, often both sides",
+            "Usually harmless. A fracture has sharp edges"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-kmp-mpfl",
+      "questionId": "q-kmp-mpfl"
+    },
+    {
+      "type": "heading",
+      "id": "h-kmp-swell",
+      "level": 1,
+      "text": "Lumps, fluid and loose bodies",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-kmp-lumps",
+      "rowHeaders": true,
+      "columns": [
+        "Where",
+        "Swelling",
+        "Point to know"
+      ],
+      "rows": [
+        {
+          "id": "r-pre",
+          "cells": [
+            "Front, over the patella",
+            "Prepatellar bursitis (housemaid's knee): kneeling forwards",
+            "The joint still moves. Red and hot: aspirate, staphylococcal antibiotic; drain if it does not settle"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "Front, below the patella",
+            "Infrapatellar bursitis (clergyman's knee)",
+            "Kneeling upright"
+          ]
+        },
+        {
+          "id": "r-pes",
+          "cells": [
+            "Inner side, below the joint line",
+            "Pes anserine bursa",
+            "Often a worn or overweight knee. Swelling here in a teenager: film it for an osteochondroma"
+          ]
+        },
+        {
+          "id": "r-men",
+          "cells": [
+            "On the joint line, outer side",
+            "Meniscal cyst",
+            "Firm, seen best at 45° of bend, goes with a horizontal tear"
+          ]
+        },
+        {
+          "id": "r-bak",
+          "cells": [
+            "Behind, inner side",
+            "Baker cyst, between semimembranosus and medial gastrocnemius",
+            "Hard in extension, soft in flexion (Foucher sign). Treat the joint. In a child it goes by itself"
+          ]
+        },
+        {
+          "id": "r-pop",
+          "cells": [
+            "Behind, in the middle, beats",
+            "Popliteal aneurysm",
+            "Feel for the pulse before any needle"
+          ]
+        },
+        {
+          "id": "r-bone",
+          "cells": [
+            "Hard, fixed, growing",
+            "Tumour",
+            "X-ray first. The knee is the usual site of osteosarcoma"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-kmp-whole",
+      "content": [
+        {
+          "text": "The whole joint is swollen.",
+          "bold": true
+        },
+        {
+          "text": " Within 2 hours of injury it is blood. Hot with fever, it is pus until aspirated. Over months with a thick, boggy feel and a wasted thigh, think of "
+        },
+        {
+          "text": "tuberculosis",
+          "bold": true
+        },
+        {
+          "text": ", rheumatoid disease, or a "
+        },
+        {
+          "text": "tenosynovial giant cell tumour",
+          "bold": true
+        },
+        {
+          "text": " (pigmented villonodular synovitis): brown fluid, and dark tissue on all MRI sequences from iron. The nodular kind is cut out and seldom returns. The diffuse kind comes back in about 4 to 6 of 10; where surgery would do too much harm, a tablet that blocks the CSF1 receptor (vimseltinib) shrank tumours in the MOTION trial."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-kmp-loose",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-from",
+          "text": [
+            {
+              "text": "Where do loose bodies come from?",
+              "bold": true
+            },
+            {
+              "text": " One: osteochondritis dissecans, or a chip after a patellar dislocation. Two or three: osteoarthritis. Dozens, alike in size: "
+            },
+            {
+              "text": "synovial chondromatosis",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-story",
+          "text": "The knee locks suddenly in different positions, then frees itself. The patient may feel a \"mouse\" that moves."
+        },
+        {
+          "id": "i-film",
+          "text": "Film: AP, lateral, skyline and notch views. Pure cartilage does not show; use MRI. The fabella, behind the outer condyle, is not a loose body."
+        },
+        {
+          "id": "i-out",
+          "text": "Remove it through the arthroscope, and look in both gutters, the notch and the back of the knee. Then treat the place it came from. A fresh large piece is fixed back, not thrown away."
+        },
+        {
+          "id": "i-chon",
+          "text": "Synovial chondromatosis: remove the bodies and the diseased synovium. It can return, and rarely becomes a chondrosarcoma."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-kmp-tap",
+      "content": [
+        {
+          "text": "Little, medium, large.",
+          "bold": true
+        },
+        {
+          "text": " Bulge test: a few millilitres; empty the inner side, stroke the outer side, and watch the wave. Patellar tap: a moderate effusion. Cross-fluctuation: a large one. A very tense knee hides the tap, so it can be falsely negative."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-kmp-loose",
+      "questionId": "q-kmp-loose"
+    },
+    {
+      "type": "summary",
+      "id": "b-kmp-summary",
+      "points": [
+        {
+          "id": "p-al",
+          "text": "Bowed to 2, knocked at 3 to 6, nearly straight by 7. One side, short child or getting worse: film."
+        },
+        {
+          "id": "p-gg",
+          "text": "Guided growth: plate on the convex side, leave periosteum alone, film every 3 to 4 months, expect rebound."
+        },
+        {
+          "id": "p-bl",
+          "text": "Blount: angle over 16°. Osteotomy before 4 lowers recurrence. Watch the compartments."
+        },
+        {
+          "id": "p-me",
+          "text": "Vertical outer tear and root tear: repair. Degenerate tear: exercise. Locked: days, not months."
+        },
+        {
+          "id": "p-di",
+          "text": "Discoid: lateral, child, snapping. Bow tie on three slices. Keep a rim of 6 to 8 mm."
+        },
+        {
+          "id": "p-pa",
+          "text": "First patellar dislocation: look for a loose piece. Recurrent: MPFL, and add bone work for a cause you have measured."
+        },
+        {
+          "id": "p-sw",
+          "text": "Popliteal lump: feel the pulse. Monthly swelling with a wasted thigh: biopsy."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-kmp-toddler",
+      "stem": "A girl of 4 is brought for knock knees. Both sides are alike, the ankles are 5 cm apart, her height is normal and her wrists are normal. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure and measure again in 6 months"
+        },
+        {
+          "key": "B",
+          "text": "Night splints and medial shoe wedges"
+        },
+        {
+          "key": "C",
+          "text": "Vitamin D injection"
+        },
+        {
+          "key": "D",
+          "text": "Guided growth plates on both femurs"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Shoes and splints are widely sold for this.",
+          "C": "Rickets is common in India.",
+          "D": "Plates do correct knock knees."
+        },
+        "whyRight": "Valgus is normal from about 3 to 6 years and peaks near 5 to 7. She is symmetrical, of normal height, and has no sign of rickets. Nature will straighten her.",
+        "memoryCues": [
+          "Bowed at 1, knocked at 4, straight at 7."
+        ],
+        "allOptions": {
+          "A": "Correct: normal for her age. Show the parents the pattern.",
+          "B": "No splint or shoe changes the natural course.",
+          "C": "No sign of rickets, and large injected doses are best avoided.",
+          "D": "For a true deformity near the growth spurt, not normal growth."
+        },
+        "references": [
+          {
+            "source": "Clinical tibiofemoral angle in South Indian children, 2013 (PMC3746208)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "genu valgum"
+      ],
+      "teaches": [
+        "b-kmp-normal",
+        "b-kmp-alignalg"
+      ]
+    },
+    {
+      "id": "q-kmp-blount",
+      "stem": "A heavy boy of 3 years and 9 months has a bowed left leg that is getting worse in spite of a year in a brace. The knee jerks outwards as he walks. The metaphyseal-diaphyseal angle is 19°. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Another year of bracing"
+        },
+        {
+          "key": "B",
+          "text": "Reassure: he will be straight by 7"
+        },
+        {
+          "key": "C",
+          "text": "Tibial osteotomy now"
+        },
+        {
+          "key": "D",
+          "text": "Wait for maturity, then one osteotomy"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Bracing is the treatment under 3.",
+          "B": "Bow legs do correct in most toddlers.",
+          "D": "One operation sounds better than several."
+        },
+        "whyRight": "One-sided, progressive, with a thrust and an angle over 16°: infantile Blount disease that has failed bracing. After about four and a half years the recurrence rate after osteotomy more than doubles.",
+        "memoryCues": [
+          "Blount: before the fourth birthday."
+        ],
+        "allOptions": {
+          "A": "The brace has failed, and he is past the age for it.",
+          "B": "Normal bowing is over by 2 and is on both sides.",
+          "C": "Correct: correct varus and twist, into slight valgus.",
+          "D": "The plate will bar and the plateau will sink."
+        },
+        "references": [
+          {
+            "source": "Recurrence after surgery for Blount disease in children: systematic review, 2023 (PMC10607610)"
+          },
+          {
+            "source": "Apley & Solomon 10e, The knee (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Blount disease"
+      ],
+      "teaches": [
+        "b-kmp-blount",
+        "b-kmp-blountop"
+      ]
+    },
+    {
+      "id": "q-kmp-root",
+      "stem": "A woman of 56 felt a pop behind the knee when she rose from a squat. Films show normal joint space and a straight leg. MRI shows the medial meniscus pushed out by 4 mm and missing on one sagittal slice near its back attachment. What is this, and what should be discussed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Degenerate tear: arthroscopic trimming"
+        },
+        {
+          "key": "B",
+          "text": "Baker cyst rupture: compression stocking"
+        },
+        {
+          "key": "C",
+          "text": "Bone bruise: return in 6 months"
+        },
+        {
+          "key": "D",
+          "text": "Posterior root tear: early root repair"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "At 56 most tears are degenerate.",
+          "B": "The pop was behind the knee.",
+          "C": "MRI often shows bone oedema with such a story."
+        },
+        "whyRight": "The ghost sign and extrusion over 3 mm mean the root has come off. The meniscus no longer carries load. With good cartilage and a straight leg, repair gives better joint survival than trimming or leaving it.",
+        "memoryCues": [
+          "Ghost on the slice: root."
+        ],
+        "allOptions": {
+          "A": "Trimming a root tear finishes off the meniscus.",
+          "B": "That gives a swollen calf and fluid between the muscles.",
+          "C": "The bone may collapse while you wait.",
+          "D": "Correct: this is the knee worth repairing."
+        },
+        "references": [
+          {
+            "source": "Meniscal root repair with centralisation, 2026 (PMC13287401)"
+          },
+          {
+            "source": "Apley & Solomon 10e, The knee (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "meniscus",
+        "root tear"
+      ],
+      "teaches": [
+        "b-kmp-types",
+        "b-kmp-root"
+      ]
+    },
+    {
+      "id": "q-kmp-disc",
+      "stem": "A boy of 7 has a knee that snaps loudly on straightening, with pain and a block for two months. There was no injury. MRI shows the lateral meniscus as a bow tie on five slices in a row, with a tear. What is the right operation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Total lateral meniscectomy"
+        },
+        {
+          "key": "B",
+          "text": "Shaping to a rim of 6 to 8 mm, with repair of any loose edge"
+        },
+        {
+          "key": "C",
+          "text": "No operation until growth ends"
+        },
+        {
+          "key": "D",
+          "text": "Knee brace in extension for 6 weeks"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It removes the whole abnormal structure.",
+          "C": "Painless discoid menisci are left alone.",
+          "D": "Rest may calm a sore knee."
+        },
+        "whyRight": "This is a symptomatic discoid meniscus. The aim is a near-normal shape that is firmly held. A rim about 6 to 8 mm wide keeps load on the meniscus; probe the edge, because instability is common and is why simple trimming fails.",
+        "memoryCues": [
+          "Shape it, stitch it, keep it."
+        ],
+        "allOptions": {
+          "A": "It leads to early arthritis of the outer side.",
+          "B": "Correct: saucerisation, with stabilisation if it moves.",
+          "C": "He has pain and a block. Waiting harms the cartilage.",
+          "D": "It cannot change the shape of the meniscus."
+        },
+        "references": [
+          {
+            "source": "Classifications of the discoid meniscus, 2026 (PMC13603630)"
+          },
+          {
+            "source": "Apley & Solomon 10e, The knee (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "discoid meniscus"
+      ],
+      "teaches": [
+        "b-kmp-disc"
+      ]
+    },
+    {
+      "id": "q-kmp-patfirst",
+      "stem": "A girl of 15 dislocates her patella for the first time while dancing. It went back by itself. The knee is tense with blood. The AP and lateral films look normal. What matters most in the next few days?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MPFL reconstruction this week"
+        },
+        {
+          "key": "B",
+          "text": "Plaster cylinder for 6 weeks"
+        },
+        {
+          "key": "C",
+          "text": "Skyline view and MRI for a loose osteochondral piece"
+        },
+        {
+          "key": "D",
+          "text": "Lateral release"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The ligament is torn.",
+          "B": "A torn ligament seems to need rest.",
+          "D": "The patella is pulled to the outer side."
+        },
+        "whyRight": "A chip from the inner facet of the patella or the outer condyle is often missed on plain films, and a large one can only be fixed while it is fresh. Without one, she starts early movement and strengthening.",
+        "memoryCues": [
+          "Blood in the knee: look for the chip."
+        ],
+        "allOptions": {
+          "A": "Usually reserved for repeats, a loose piece or very high risk.",
+          "B": "It leaves a stiff, weak knee and does not prevent repeats.",
+          "C": "Correct: the loose piece decides whether she needs surgery now.",
+          "D": "It does not treat instability."
+        },
+        "references": [
+          {
+            "source": "Risk-stratified management of first-time patellar dislocation, 2026 (PMC13863295)"
+          },
+          {
+            "source": "Apley & Solomon 10e, The knee (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "patellar dislocation"
+      ],
+      "teaches": [
+        "b-kmp-first"
+      ]
+    },
+    {
+      "id": "q-kmp-mpfl",
+      "stem": "A boy of 13 with open growth plates has had five patellar dislocations. TT-TG is 21 mm. The patella is not high. Which operation should be avoided?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transfer of the tibial tubercle"
+        },
+        {
+          "key": "B",
+          "text": "MPFL reconstruction with a femoral socket clear of the plate"
+        },
+        {
+          "key": "C",
+          "text": "Guided growth if he has true knock knees"
+        },
+        {
+          "key": "D",
+          "text": "A soft tissue transfer of the patellar tendon"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Any graft near a growth plate sounds risky.",
+          "C": "Plates on the growing femur sound dangerous.",
+          "D": "Moving the tendon seems the same as moving the bone."
+        },
+        "whyRight": "Cutting the tubercle while its growth plate is open stops growth at the front of the tibia. The back goes on growing and the knee bends backwards. Until then use soft tissue operations that spare the plate.",
+        "memoryCues": [
+          "Open plate: leave the tubercle."
+        ],
+        "allOptions": {
+          "A": "Correct: it risks recurvatum. Wait until the plate has closed.",
+          "B": "It is the main operation at this age if the plate is spared.",
+          "C": "It treats a cause and is made for growing bone.",
+          "D": "It moves the pull inwards without cutting the plate."
+        },
+        "references": [
+          {
+            "source": "Apley & Solomon 10e, The knee (background reading)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "patellar instability",
+        "children"
+      ],
+      "teaches": [
+        "b-kmp-mpfl",
+        "b-kmp-patrisk"
+      ]
+    },
+    {
+      "id": "q-kmp-loose",
+      "stem": "A man of 38 has a swollen knee that locks in different positions. The film shows about 30 small calcified bodies, much alike, with a normal joint space. What is the diagnosis and the treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Osteoarthritis: knee replacement"
+        },
+        {
+          "key": "B",
+          "text": "Osteochondritis dissecans: fix the piece"
+        },
+        {
+          "key": "C",
+          "text": "Gout: allopurinol"
+        },
+        {
+          "key": "D",
+          "text": "Synovial chondromatosis: remove bodies and diseased synovium"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Worn knees shed loose bodies.",
+          "B": "It is the usual cause of a loose body in a young adult.",
+          "C": "Crystals do calcify in joints."
+        },
+        "whyRight": "Many bodies of like size in a joint with normal space come from synovium that makes cartilage. Take out the bodies and the active synovium, send it for histology, and follow him, because it can return.",
+        "memoryCues": [
+          "Many and alike: synovium."
+        ],
+        "allOptions": {
+          "A": "The joint space is normal, and arthritis gives a few.",
+          "B": "That gives one, with a matching crater.",
+          "C": "Tophi do not lie loose as 30 round bodies.",
+          "D": "Correct: look in front, in the notch and at the back."
+        },
+        "references": [
+          {
+            "source": "Synovial chondromatosis: narrative review, 2026 (PMC13414048)"
+          },
+          {
+            "source": "Apley & Solomon 10e, The knee (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "loose bodies"
+      ],
+      "teaches": [
+        "b-kmp-loose"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-kmp-norm",
+      "front": "Normal knee shape by age?",
+      "back": "Bowed to about 2, knock-kneed at 3 to 6, nearly adult by 7.",
+      "sourceBlockId": "b-kmp-normal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kmp-ang",
+      "front": "Normal joint angles at the knee?",
+      "back": "Lateral distal femoral 88°, medial proximal tibial 87°.",
+      "sourceBlockId": "b-kmp-lines",
+      "kind": "manual",
+      "sourcePart": "i-ldfa"
+    },
+    {
+      "id": "c-kmp-gg",
+      "front": "Guided growth for knock knees: which side gets the plate?",
+      "back": "The inner (convex) side, usually on the lower femur.",
+      "sourceBlockId": "b-kmp-guided",
+      "kind": "manual",
+      "sourcePart": "i-side"
+    },
+    {
+      "id": "c-kmp-reb",
+      "front": "What happens after guided growth plates come out?",
+      "back": "Rebound is common. Follow to maturity.",
+      "sourceBlockId": "b-kmp-guided",
+      "kind": "manual",
+      "sourcePart": "i-reb"
+    },
+    {
+      "id": "c-kmp-mda",
+      "front": "Metaphyseal-diaphyseal angle in Blount disease?",
+      "back": "Over 16° is abnormal; watch 11 to 15°.",
+      "sourceBlockId": "b-kmp-blount",
+      "kind": "manual",
+      "sourcePart": "r-xr"
+    },
+    {
+      "id": "c-kmp-blt",
+      "front": "When is osteotomy for infantile Blount disease best done?",
+      "back": "Before 4 years. Recurrence rises steeply after four and a half.",
+      "sourceBlockId": "b-kmp-blountop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kmp-quad",
+      "front": "Stiff straight knee, dimpled thigh, many injections in infancy?",
+      "back": "Quadriceps contracture.",
+      "sourceBlockId": "b-kmp-recur",
+      "kind": "manual",
+      "sourcePart": "r-quad"
+    },
+    {
+      "id": "c-kmp-zone",
+      "front": "Which part of the meniscus heals?",
+      "back": "The outer, red-red zone.",
+      "sourceBlockId": "b-kmp-menanat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kmp-ghost",
+      "front": "What is the ghost sign?",
+      "back": "The meniscus is missing on one sagittal slice near its root: root tear.",
+      "sourceBlockId": "b-kmp-root",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kmp-nerve",
+      "front": "Nerves at risk in inside-out meniscal repair?",
+      "back": "Medial: saphenous. Lateral: common peroneal.",
+      "sourceBlockId": "b-kmp-repair",
+      "kind": "manual",
+      "sourcePart": "i-io"
+    },
+    {
+      "id": "c-kmp-bow",
+      "front": "MRI sign of a discoid meniscus?",
+      "back": "Bow tie on three or more consecutive 5 mm sagittal slices.",
+      "sourceBlockId": "b-kmp-disc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kmp-wat",
+      "front": "Watanabe types?",
+      "back": "I complete, II incomplete, III Wrisberg (no firm back attachment).",
+      "sourceBlockId": "b-kmp-disc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kmp-mpfl",
+      "front": "What holds the patella in the first 20 to 30° of bend?",
+      "back": "The medial patellofemoral ligament.",
+      "sourceBlockId": "b-kmp-patanat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-kmp-tt",
+      "front": "TT-TG and patellar height cut-offs?",
+      "back": "TT-TG over 20 mm on CT; Caton-Deschamps over 1.2.",
+      "sourceBlockId": "b-kmp-patrisk",
+      "kind": "manual",
+      "sourcePart": "r-tt"
+    },
+    {
+      "id": "c-kmp-tub",
+      "front": "Why not move the tibial tubercle in a growing child?",
+      "back": "The front of the plate stops growing and the knee goes into recurvatum.",
+      "sourceBlockId": "b-kmp-mpfl",
+      "kind": "manual",
+      "sourcePart": "i-add"
+    },
+    {
+      "id": "c-kmp-bak",
+      "front": "Between which tendons does a Baker cyst come out?",
+      "back": "Semimembranosus and the medial head of gastrocnemius.",
+      "sourceBlockId": "b-kmp-lumps",
+      "kind": "manual",
+      "sourcePart": "r-bak"
+    },
+    {
+      "id": "c-kmp-pvns",
+      "front": "Brown fluid and dark tissue on every MRI sequence?",
+      "back": "Tenosynovial giant cell tumour (PVNS).",
+      "sourceBlockId": "b-kmp-whole",
+      "kind": "manual"
+    }
+  ]
+}

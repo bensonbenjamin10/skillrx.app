@@ -10,31 +10,31 @@ export interface LlmsFacts {
   appUrl: string;
   /** The free reading per day, from GET /v1/public/plans; null when the API cannot be read. */
   freeMinutes: number | null;
-  /** The server's line on what is live, e.g. "5 Medicine notes are live now."; null when unknown. */
-  liveLine: string | null;
+  /** The live notes over all subjects, and those subjects; null when the API cannot be read. */
+  live: { count: number; subjects: readonly string[] } | null;
 }
 
-/** Up to the first full stop that ends a sentence (a space or the end follows it), so "2.5" stays whole. */
-export const firstSentence = (s: string) => s.match(/^.*?\.(?=\s|$)/)?.[0] ?? s;
-
-export function llmsText({ siteUrl, appUrl, freeMinutes, liveLine }: LlmsFacts): string {
+export function llmsText({ siteUrl, appUrl, freeMinutes, live }: LlmsFacts): string {
   const free = freeMinutes ? `${freeMinutes} minutes of reading a day` : 'some reading every day';
   const app = appUrl.replace(/\/$/, '');
   return [
     '# SkillRx',
     '',
-    '> SkillRx is a learning companion for doctors: residents and PG aspirants. It lays the standard textbook of your specialty across the days you have left to your exam, one short note a night. Rx, its reading assistant, reads it with you and answers only from your notes.',
+    '> SkillRx is a learning companion for doctors in India: MBBS students, PG aspirants, residents and practising doctors. It turns the textbook of a specialty into short notes, spreads them over the days left to the exam, and asks a question right where each point is made. Rx, its AI tutor, answers from those notes.',
     '',
     '- Paced to your date: your path re-plans when you fall behind or move your exam.',
-    '- Only from your book: notes come from the standard textbook of your specialty, and Rx stays inside them.',
+    '- Notes first: each note says where Indian practice parts from the textbook, and Rx answers from the notes.',
     '- Signed off by a doctor: no note reaches you before a doctor has reviewed it.',
     `- Free: ${free}, your path and recall, and ${RX_ASKS_PER_DAY} answers from Rx. A plan removes the daily reading limit.`,
     '- It runs in the browser on phone, tablet and computer. Nothing to download.',
-    ...(liveLine ? [`- ${liveLine}`] : []),
+    ...(live ? [`- Live now: ${live.count} notes, in ${live.subjects.join(', ')}.`] : []),
+    '- Daily updates: new guidelines, trials and approvals, each checked by a doctor against the original, with a link to it.',
     '',
     '## Pages',
     '',
-    `- [Home](${siteUrl}/): what SkillRx does, an example plan, and Rx answering on a real note`,
+    `- [Home](${siteUrl}/): what SkillRx does, a planner for your exam, and what a note holds`,
+    `- [All notes](${siteUrl}/notes): the title of every live note, by subject, with its reading time`,
+    `- [Daily updates](${siteUrl}/updates): recent changes in practice, each to read in full`,
     `- [Plans](${siteUrl}/plans): free reading and the paid plans`,
     `- [Get the app](${siteUrl}/get-the-app): open SkillRx on any device`,
     `- [Contact and support](${siteUrl}/contact): support email and the Grievance Officer`,

@@ -59,7 +59,7 @@ const NEAREST: Record<SegmentId, SegmentId[]> = {
   practice: ['practice', 'resident', 'pg', 'mbbs'],
 };
 
-export function noteMinutes(t: MapTopic, segment: SegmentId): number {
+export function noteMinutes(t: Pick<MapTopic, 'segments'>, segment: SegmentId): number {
   for (const s of NEAREST[segment]) {
     const m = t.segments.find((x) => x.segment === s)?.minutes;
     if (m) return m;

@@ -1,0 +1,1889 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "orthop-operations-implants-safety",
+    "title": "Orthopaedic operations: preparation, implants, grafts, osteotomy and joint replacement principles",
+    "book": "apley-solomon-10e",
+    "chapter": 12,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 45
+      },
+      {
+        "segment": "practice",
+        "minutes": 31
+      },
+      {
+        "segment": "pg",
+        "minutes": 38
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "Tourniquet",
+      "Ilizarov",
+      "Bone graft",
+      "Distraction osteogenesis",
+      "Limb lengthening",
+      "Masquelet technique",
+      "Arthrodesis position",
+      "Bone cement implantation syndrome",
+      "Biomaterials",
+      "Metal-on-metal hip",
+      "Osteotomy principles",
+      "Implant metallurgy"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "BOAST: Safe use of intraoperative tourniquets (2021)",
+      "WHO: Prevention of surgical site infection",
+      "EPCAT II (2018)",
+      "PREVENT CLOT (2023)",
+      "Medical Devices Rules 2017 (India)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:19:59+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-opx-abx",
+    "q-opx-ilz"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-opx-ready",
+      "level": 1,
+      "text": "Make the patient ready",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-opx-plan",
+      "content": [
+        {
+          "text": "The operation is won before the first cut.",
+          "bold": true
+        },
+        {
+          "text": " Write down four things: why this patient needs it, what happens without it, what will be done step by step with a fallback, and what the patient expects. Template on calibrated films. Check that the implant, one size either side, the instruments, the image intensifier and blood are in the building. Look at the skin, the pulses and every nerve in the limb, and record them."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-opx-opt",
+      "caption": "What to put right before an elective implant",
+      "rowHeaders": true,
+      "columns": [
+        "Risk",
+        "Aim",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-dm",
+          "cells": [
+            "Diabetes",
+            "HbA1c below about 7.5 to 8%",
+            "Infection rises above this"
+          ]
+        },
+        {
+          "id": "r-smoke",
+          "cells": [
+            "Smoking",
+            "Stop at least 4 weeks before",
+            "Wound and chest problems; slower union"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "Skin, teeth, urine symptoms",
+            "Treat active infection first. Do not treat bacteria in urine without symptoms",
+            "Blood-borne seeding"
+          ]
+        },
+        {
+          "id": "r-staph",
+          "cells": [
+            "Nasal S. aureus",
+            "Screen and decolonise before joint replacement",
+            "Its own strain infects the wound"
+          ]
+        },
+        {
+          "id": "r-steroid",
+          "cells": [
+            "Steroid injection in that joint",
+            "No replacement within 3 months",
+            "More infection"
+          ]
+        },
+        {
+          "id": "r-mtx",
+          "cells": [
+            "Rheumatoid drugs",
+            "Continue methotrexate; plan biologics with the rheumatologist",
+            "A flare does harm too"
+          ]
+        },
+        {
+          "id": "r-anaemia",
+          "cells": [
+            "Anaemia, poor nutrition",
+            "Find the cause and correct it",
+            "Transfusion and wound failure"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-opx-readyalg",
+      "title": "Elective implant surgery: go ahead?",
+      "nodes": [
+        {
+          "id": "n-inf",
+          "text": "Any active infection: skin near the wound, foot ulcer, urine with symptoms, teeth?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat it and rebook."
+            },
+            {
+              "label": "No",
+              "to": "n-inj"
+            }
+          ]
+        },
+        {
+          "id": "n-inj",
+          "text": "Steroid injection into this joint within the last 3 months?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Wait until 3 months have passed."
+            },
+            {
+              "label": "No",
+              "to": "n-sugar"
+            }
+          ]
+        },
+        {
+          "id": "n-sugar",
+          "text": "HbA1c above about 8%, or still smoking?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Delay with a plan and a date: glucose control, and 4 weeks or more without tobacco."
+            },
+            {
+              "label": "No",
+              "to": "n-know"
+            }
+          ]
+        },
+        {
+          "id": "n-know",
+          "text": "Does the patient understand the benefit, the main risks and the time to recover?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Go ahead. Mark the limb with the patient awake."
+            },
+            {
+              "label": "No",
+              "outcome": "Explain again in their own language, with a relative if they wish."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-opx-abx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-drug",
+          "text": [
+            {
+              "text": "Cefazolin 2 g IV, or 3 g at 120 kg or more, within 60 minutes before the cut.",
+              "bold": true
+            },
+            {
+              "text": " Child: 30 mg/kg, maximum 2 g."
+            }
+          ]
+        },
+        {
+          "id": "i-cuff",
+          "text": [
+            {
+              "text": "All of it in before the tourniquet goes up.",
+              "bold": true
+            },
+            {
+              "text": " Otherwise it never reaches the wound."
+            }
+          ]
+        },
+        {
+          "id": "i-again",
+          "text": "Repeat after 4 hours of surgery, or after blood loss above 1500 mL."
+        },
+        {
+          "id": "i-allergy",
+          "text": "Anaphylaxis to penicillin: clindamycin 900 mg, or vancomycin 15 mg/kg started early because it runs in slowly."
+        },
+        {
+          "id": "i-stop",
+          "text": "Stop at the end of the operation, and never beyond 24 hours for a clean case."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-opx-clot",
+      "content": [
+        {
+          "text": "Blood and clots.",
+          "bold": true
+        },
+        {
+          "text": " Tranexamic acid 1 g IV before the incision lowers blood loss in joint replacement; topical and oral routes work too. For clots after hip surgery: enoxaparin 40 mg under the skin once daily, less if the kidneys are poor, for 4 to 5 weeks. After knee replacement a tested plan is rivaroxaban 10 mg daily for 5 days, then aspirin 75 to 81 mg daily for 9 days. For limb, pelvic and acetabular fractures, PREVENT CLOT found aspirin 81 mg twice daily no worse than enoxaparin 30 mg twice daily for death at 90 days, with slightly more clots in the calf. A patient with a previous clot or cancer needs an anticoagulant, not aspirin. Early walking counts in all."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-opx-fever",
+      "title": "Where people go wrong: five days of antibiotics to be safe",
+      "content": [
+        {
+          "text": "The wound of an implant leaks on day 6, and the ward gives an oral antibiotic. It hides the organism and wastes the days in which the implant could be saved. "
+        },
+        {
+          "text": "A leaking wound over metal needs a surgeon, deep samples and early debridement.",
+          "bold": true
+        },
+        {
+          "text": " Long courses after a clean operation do not lower infection either. They breed resistance."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-opx-abx",
+      "questionId": "q-opx-abx"
+    },
+    {
+      "type": "heading",
+      "id": "h-opx-theatre",
+      "level": 1,
+      "text": "In theatre: the field, the cuff and the approach",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-opx-time",
+      "content": [
+        {
+          "text": "Three pauses: sign in, time out, sign out.",
+          "bold": true
+        },
+        {
+          "text": " At time out read aloud the name, side, site, implant and antibiotic, with films on view. Before you open an implant, read its "
+        },
+        {
+          "text": "size, side and expiry date",
+          "bold": true
+        },
+        {
+          "text": " aloud. Alcohol-based chlorhexidine must be dry before drapes and diathermy go on: pooled alcohol burns. Clip hair, never shave. Keep the core temperature at 36 °C or more. In implant surgery limit people and door opening, and change gloves before you handle the implant."
+        },
+        {
+          "text": " Sharps:",
+          "bold": true
+        },
+        {
+          "text": " use a neutral tray and double gloves. After a needlestick wash with soap and water, do not squeeze, and report at once. Start HIV prophylaxis within 2 hours if you can, and no later than 72 hours; check hepatitis B and C too."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-opx-position",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ulnar",
+          "text": [
+            {
+              "text": "Elbow:",
+              "bold": true
+            },
+            {
+              "text": " pad the ulnar nerve and do not leave the elbow sharply bent."
+            }
+          ]
+        },
+        {
+          "id": "i-arm",
+          "text": [
+            {
+              "text": "Arm board:",
+              "bold": true
+            },
+            {
+              "text": " do not over-abduct the arm or let it fall back; it stretches the plexus."
+            }
+          ]
+        },
+        {
+          "id": "i-fib",
+          "text": [
+            {
+              "text": "Fibular neck:",
+              "bold": true
+            },
+            {
+              "text": " keep it off the leg holder. Pressure there gives a foot drop."
+            }
+          ]
+        },
+        {
+          "id": "i-post",
+          "text": [
+            {
+              "text": "Traction table:",
+              "bold": true
+            },
+            {
+              "text": " pad the post well and keep traction time short. The pudendal nerve suffers."
+            }
+          ]
+        },
+        {
+          "id": "i-prone",
+          "text": [
+            {
+              "text": "Prone:",
+              "bold": true
+            },
+            {
+              "text": " nothing on the eyes; abdomen free, which also lowers bleeding."
+            }
+          ]
+        },
+        {
+          "id": "i-xray",
+          "text": [
+            {
+              "text": "Image intensifier:",
+              "bold": true
+            },
+            {
+              "text": " X-ray tube below the table, receiver close to the patient, short pulses, lead and a thyroid shield. Step back: distance protects best."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-opx-cuff",
+      "caption": "The tourniquet (BOAST and shared SkillRx limits)",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-size",
+          "cells": [
+            "Cuff",
+            "Wide, over smooth padding, on the fattest part of the limb. Seal the edge so that no skin preparation runs under it"
+          ]
+        },
+        {
+          "id": "r-arm",
+          "cells": [
+            "Arm pressure, adult",
+            [
+              {
+                "text": "Systolic plus "
+              },
+              {
+                "text": "50 to 100 mmHg",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-leg",
+          "cells": [
+            "Leg pressure, adult",
+            [
+              {
+                "text": "Systolic plus "
+              },
+              {
+                "text": "70 to 130 mmHg",
+                "bold": true
+              },
+              {
+                "text": ", or set from the measured occlusion pressure, which is safer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-time",
+          "cells": [
+            "Time",
+            [
+              {
+                "text": "Aim for "
+              },
+              {
+                "text": "under 2 hours",
+                "bold": true
+              },
+              {
+                "text": ". Have it called out, and record both pressure and time"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-empty",
+          "cells": [
+            "Emptying the limb",
+            [
+              {
+                "text": "Wrap it from the fingers or toes up. With "
+              },
+              {
+                "text": "infection or tumour, only raise it",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-avoid",
+          "cells": [
+            "Avoid or think twice",
+            "Poor arteries, a bypass graft, sickle cell disease, a crushed limb"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-opx-cuffharm",
+      "content": [
+        {
+          "text": "What the cuff does.",
+          "bold": true
+        },
+        {
+          "text": " Pressure injures nerve under its edge, more than lack of blood does further down; the radial nerve is the usual victim in the arm. It also adds thigh pain and weakness, and skin burns from trapped alcohol. When it comes down, blood pressure falls as acid and potassium wash back, so warn the anaesthetist. Take it down before you close if you have worked near a large vessel. A forgotten finger tourniquet costs a finger, so clip it to the drape or use one that cannot be missed."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-opx-approach",
+      "content": [
+        {
+          "text": "A good approach",
+          "bold": true
+        },
+        {
+          "text": " goes between muscles with different nerve supplies, so that neither is paralysed. It can be made longer at both ends, and it leaves thick skin flaps with a blood supply. Use old scars where you can, and avoid narrow bridges between parallel cuts, above all in front of the knee and at the ankle. Know the nerve at risk before you cut: radial (posterior arm), posterior interosseous (neck of radius), superior gluteal (lateral hip), sciatic (posterior hip), superficial peroneal (lateral ankle)."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-opx-cuff",
+      "questionId": "q-opx-cuff"
+    },
+    {
+      "type": "heading",
+      "id": "h-opx-material",
+      "level": 1,
+      "text": "Metals, plastics, cement and bone graft",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-opx-mech",
+      "content": [
+        {
+          "text": "Five words the examiner wants.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Stress",
+          "bold": true
+        },
+        {
+          "text": " is load per area; "
+        },
+        {
+          "text": "strain",
+          "bold": true
+        },
+        {
+          "text": " is the change in length for that stress. The slope between them is the "
+        },
+        {
+          "text": "elastic modulus",
+          "bold": true
+        },
+        {
+          "text": ", which is stiffness of the material. "
+        },
+        {
+          "text": "Yield",
+          "bold": true
+        },
+        {
+          "text": " is where it bends and stays bent. "
+        },
+        {
+          "text": "Fatigue",
+          "bold": true
+        },
+        {
+          "text": " is failure from many small loads, each below the breaking point: this is how plates and nails break. Every fracture fixation is a race between bone healing and metal fatigue. Shape matters more than material: the bending stiffness of a plate rises with the "
+        },
+        {
+          "text": "cube of its thickness",
+          "bold": true
+        },
+        {
+          "text": ", and of a solid nail with the "
+        },
+        {
+          "text": "fourth power of its radius",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-opx-metals",
+      "caption": "Materials in an implant",
+      "rowHeaders": true,
+      "columns": [
+        "Material",
+        "Stiffness (GPa)",
+        "Good for",
+        "Weakness"
+      ],
+      "rows": [
+        {
+          "id": "r-bone",
+          "cells": [
+            "Cortical bone",
+            "About 7 to 30",
+            "For comparison",
+            "Weak in tension"
+          ]
+        },
+        {
+          "id": "r-steel",
+          "cells": [
+            "Stainless steel (316L)",
+            "About 200",
+            "Plates, screws, wires. Cheap, tough, can be bent to fit",
+            "Corrodes in crevices; contains nickel; disturbs MRI"
+          ]
+        },
+        {
+          "id": "r-ti",
+          "cells": [
+            "Titanium alloy",
+            "About 110",
+            [
+              {
+                "text": "Nails, locking plates, uncemented stems. "
+              },
+              {
+                "text": "Closest to bone",
+                "bold": true
+              },
+              {
+                "text": ", bone grows on to it, less MRI artefact"
+              }
+            ],
+            "Notches weaken it; wears badly, so never a bearing surface"
+          ]
+        },
+        {
+          "id": "r-cocr",
+          "cells": [
+            "Cobalt-chromium",
+            "About 220 to 230",
+            "Heads and femoral components: hard, resists wear",
+            "Stiffest: more stress shielding; releases ions"
+          ]
+        },
+        {
+          "id": "r-pe",
+          "cells": [
+            "Polyethylene, highly cross-linked",
+            "Very low",
+            "Sockets and tibial inserts. Wears far less than the older kind",
+            "Cross-linking lowers its toughness"
+          ]
+        },
+        {
+          "id": "r-ceram",
+          "cells": [
+            "Ceramic",
+            "Very high",
+            "Heads and liners; lowest wear",
+            "Brittle: may fracture. May squeak"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-opx-metalrules",
+      "content": [
+        {
+          "text": "Rules that follow.",
+          "bold": true
+        },
+        {
+          "text": " Bone needs load: a stiff stem carries the load itself, and the bone beside it thins ("
+        },
+        {
+          "text": "stress shielding",
+          "bold": true
+        },
+        {
+          "text": "). Do not mix metals in contact, such as a steel screw in a titanium plate: the pair corrodes. Do not bend a locking hole or bend a titanium plate back and forth. Nickel allergy is a reason to choose titanium in a patient with a strong history, though proof that it causes failure is poor."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-opx-graft",
+      "caption": "Bone graft: three jobs, and who does them",
+      "rowHeaders": true,
+      "columns": [
+        "Graft",
+        "Living cells (osteogenic)",
+        "Signal (osteoinductive)",
+        "Scaffold (osteoconductive)"
+      ],
+      "rows": [
+        {
+          "id": "r-canc",
+          "cells": [
+            "Own cancellous bone (iliac crest)",
+            [
+              {
+                "text": "Yes",
+                "bold": true
+              }
+            ],
+            "Yes",
+            "Yes: fills quickly, no strength at first"
+          ]
+        },
+        {
+          "id": "r-cort",
+          "cells": [
+            "Own cortical strut",
+            "Few",
+            "Little",
+            "Strong at first, then weakens as it is remodelled"
+          ]
+        },
+        {
+          "id": "r-vasc",
+          "cells": [
+            "Vascularised fibula",
+            [
+              {
+                "text": "Yes, stays alive",
+                "bold": true
+              }
+            ],
+            "Yes",
+            "Heals like a fracture and thickens: long gaps, irradiated or infected beds"
+          ]
+        },
+        {
+          "id": "r-allo",
+          "cells": [
+            "Allograft",
+            "No",
+            "Little",
+            "Yes; small risk of infection and slow to be replaced"
+          ]
+        },
+        {
+          "id": "r-dbm",
+          "cells": [
+            "Demineralised matrix",
+            "No",
+            "Some",
+            "Weak"
+          ]
+        },
+        {
+          "id": "r-bmp",
+          "cells": [
+            "Bone morphogenetic protein (BMP-2)",
+            "No",
+            [
+              {
+                "text": "Strong",
+                "bold": true
+              }
+            ],
+            "Needs a carrier; costly; swelling and stray bone"
+          ]
+        },
+        {
+          "id": "r-cer",
+          "cells": [
+            "Calcium phosphate or sulphate",
+            "No",
+            "No",
+            "Yes: a filler for contained holes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-opx-harvest",
+      "content": [
+        {
+          "text": "Iliac crest harvest.",
+          "bold": true
+        },
+        {
+          "text": " In front, stay well behind the anterior superior spine, to protect the lateral femoral cutaneous nerve and avoid an avulsion of the spine. Take the inner table or cancellous bone between the tables and leave the rim. At the back there is more bone: stay near the posterior superior spine, off the cluneal nerves to the side, and clear of the sciatic notch, where the superior gluteal artery lies. Warn about pain at the donor site, which may outlast the pain of the main operation. Reaming the femur is another source of graft, with a risk of fracture and blood loss."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-opx-gap",
+      "content": [
+        {
+          "text": "Filling a gap.",
+          "bold": true
+        },
+        {
+          "text": " A contained hole takes cancellous graft or a ceramic. A gap through the whole shaft needs more. "
+        },
+        {
+          "text": "Induced membrane (Masquelet):",
+          "bold": true
+        },
+        {
+          "text": " debride, hold the bone, fill the gap with cement; about "
+        },
+        {
+          "text": "6 to 8 weeks",
+          "bold": true
+        },
+        {
+          "text": " later open the membrane that has formed, take the cement out and pack in cancellous graft. Other choices are bone transport and a vascularised fibula. None of them works in an infected or unstable bed."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-opx-metal",
+      "questionId": "q-opx-metal"
+    },
+    {
+      "type": "question",
+      "id": "b-q-opx-graft",
+      "questionId": "q-opx-graft"
+    },
+    {
+      "type": "heading",
+      "id": "h-opx-osteo",
+      "level": 1,
+      "text": "Osteotomy, Ilizarov lengthening and fusion",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-opx-osteotomy",
+      "content": [
+        {
+          "text": "An osteotomy",
+          "bold": true
+        },
+        {
+          "text": " straightens a bone, moves load to healthy cartilage or changes length and rotation. Plan it on full-length standing films. Draw the axes: where they cross is the "
+        },
+        {
+          "text": "centre of rotation of angulation (CORA)",
+          "bold": true
+        },
+        {
+          "text": ". Cut and hinge at that point and the bone comes straight. Cut elsewhere, and you must also shift it or you make a second deformity. An "
+        },
+        {
+          "text": "opening wedge",
+          "bold": true
+        },
+        {
+          "text": " adds length but leaves a gap; a "
+        },
+        {
+          "text": "closing wedge",
+          "bold": true
+        },
+        {
+          "text": " is stable but shortens. A "
+        },
+        {
+          "text": "dome",
+          "bold": true
+        },
+        {
+          "text": " corrects a large angle with little change in length. Check rotation clinically before and after. The general risks are under- or over-correction, non-union, nerve palsy and compartment syndrome."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-opx-ilz",
+      "content": [
+        {
+          "text": "Ilizarov: slow, steady stretch makes new bone.",
+          "bold": true
+        },
+        {
+          "text": " Low-energy corticotomy that spares periosteum and marrow; stable ring frame with tensioned wires; "
+        },
+        {
+          "text": "wait 5 to 7 days",
+          "bold": true
+        },
+        {
+          "text": "; then stretch "
+        },
+        {
+          "text": "1 mm a day in four steps of 0.25 mm",
+          "bold": true
+        },
+        {
+          "text": "; use the limb throughout. Then hold until it hardens, about twice as long as the stretching took. As a rule of thumb the frame stays on for 30 to 50 days per centimetre gained, and longer if healing is slow."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-opx-ilzimg",
+      "kind": "photo",
+      "asset": {
+        "sha256": "68e00664fb23291bd6b87854fb34da3ec3fcdf0a60ec52bcf9380b917177c156",
+        "width": 1489,
+        "height": 1895
+      },
+      "alt": "Six panels of one lower leg in a circular ring frame. A: front X-ray of the tibia with rings and wires and a gap above the ankle that holds small round beads. B: the leg in the frame with a wound at the ankle. C: X-ray with the middle segment of tibia moved down and a gap higher up. D: the wound is smaller and pale pink. E: the skin at the ankle is nearly healed. F: X-ray showing cloudy new bone filling the upper gap.",
+      "caption": [
+        {
+          "text": "Bone transport in a ring frame after about 10 cm of infected tibia was removed. "
+        },
+        {
+          "text": "A and B:",
+          "bold": true
+        },
+        {
+          "text": " the gap above the ankle, just after surgery. "
+        },
+        {
+          "text": "C and D:",
+          "bold": true
+        },
+        {
+          "text": " at one month the middle segment is moving down, and new bone is starting behind it. "
+        },
+        {
+          "text": "E and F:",
+          "bold": true
+        },
+        {
+          "text": " at about four months the skin has nearly closed, and streaky new bone fills the upper gap."
+        }
+      ],
+      "source": {
+        "origin": "open-licence",
+        "title": "Bone transport with a circular frame: serial films and photographs (Figure 3)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13471246/",
+        "licence": "cc-by-4.0",
+        "credit": "Photo and X-ray: BMC Musculoskelet Disord 2026;27:689, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "table",
+      "id": "b-opx-ilzprob",
+      "caption": "Problems on the way",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "How you see it",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "id": "r-pin",
+          "cells": [
+            "Pin site infection (the commonest)",
+            "Red, sore, leaking pin",
+            "Clean, oral antistaphylococcal antibiotic, re-tension; remove a loose pin"
+          ]
+        },
+        {
+          "id": "r-joint",
+          "cells": [
+            "Joint contracture or slipping",
+            "Equinus with tibial lengthening; knee stiff or slipping back with femoral",
+            "Splint and stretch from day 1; slow down; extend the frame across the joint"
+          ]
+        },
+        {
+          "id": "r-nerve",
+          "cells": [
+            "Nerve stretch",
+            "Tingling, then weak toe extension",
+            [
+              {
+                "text": "Slow or stop, and look for a cause the same day",
+                "bold": true
+              },
+              {
+                "text": "; release the nerve if it does not recover"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-early",
+          "cells": [
+            "Early union",
+            "Pain, wires bend, no gap on X-ray",
+            "Repeat the corticotomy; faster rate"
+          ]
+        },
+        {
+          "id": "r-poor",
+          "cells": [
+            "Poor new bone",
+            "Thin or hourglass column",
+            "Slow, stop, or squeeze and stretch again; graft if it fails"
+          ]
+        },
+        {
+          "id": "r-dock",
+          "cells": [
+            "Docking site fails to join",
+            "Gap or sclerosis where the ends meet",
+            "Freshen, graft and compress"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-opx-fusion",
+      "caption": "Fusion: put it where the patient can use it",
+      "rowHeaders": true,
+      "columns": [
+        "Joint",
+        "Position",
+        "Remember"
+      ],
+      "rows": [
+        {
+          "id": "r-fsh",
+          "cells": [
+            "Shoulder",
+            "About 30 degrees each of abduction, flexion and internal rotation",
+            "Hand to mouth. Needs working scapular muscles"
+          ]
+        },
+        {
+          "id": "r-fhip",
+          "cells": [
+            "Hip",
+            "Flexion 15 to 30, adduction 5 to 10, external rotation 0 to 10 degrees",
+            "Never abducted: it wrecks the back and the knee"
+          ]
+        },
+        {
+          "id": "r-fknee",
+          "cells": [
+            "Knee",
+            "Slightly bent, in slight valgus",
+            "A little short, so that the foot clears the ground"
+          ]
+        },
+        {
+          "id": "r-fank",
+          "cells": [
+            "Ankle",
+            "Neutral flexion, heel in 0 to 5 degrees of valgus, 5 to 10 of external rotation",
+            "Not in equinus: the knee is forced back"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-opx-ilz",
+      "questionId": "q-opx-ilz"
+    },
+    {
+      "type": "heading",
+      "id": "h-opx-replace",
+      "level": 1,
+      "text": "Joint replacement principles, and what goes wrong",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-opx-fix",
+      "content": [
+        {
+          "text": "Two ways to hold an implant.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Cement",
+          "bold": true
+        },
+        {
+          "text": " (polymethyl methacrylate) is a grout, not a glue: it locks into bone and is strong in compression but weak in tension. Modern technique washes the canal with pulsed lavage, plugs it, dries it, mixes under vacuum, fills from below with a gun, and pressurises. It gives fixation on the same day, which suits thin old bone. "
+        },
+        {
+          "text": "Uncemented",
+          "bold": true
+        },
+        {
+          "text": " implants need a tight press-fit first, and then bone grows on to or into a rough or porous surface. That needs live bone and almost no movement; too much movement gives fibrous tissue. In older patients with a hip fracture, cement gives fewer fractures round the stem."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-opx-bearing",
+      "caption": "Bearings and how each one fails",
+      "rowHeaders": true,
+      "columns": [
+        "Bearing",
+        "Failure",
+        "Lesson"
+      ],
+      "rows": [
+        {
+          "id": "r-mop",
+          "cells": [
+            "Metal or ceramic on polyethylene",
+            [
+              {
+                "text": "Wear particles are eaten by macrophages, which drive osteoclasts: "
+              },
+              {
+                "text": "osteolysis",
+                "bold": true
+              },
+              {
+                "text": ", then loosening without infection"
+              }
+            ],
+            "Highly cross-linked polyethylene has made this much rarer"
+          ]
+        },
+        {
+          "id": "r-coc",
+          "cells": [
+            "Ceramic on ceramic",
+            "Squeak; rare fracture",
+            "A broken ceramic must not be replaced by a metal head: fragments grind it"
+          ]
+        },
+        {
+          "id": "r-mom",
+          "cells": [
+            "Metal on metal",
+            [
+              {
+                "text": "Cobalt and chromium debris: "
+              },
+              {
+                "text": "soft tissue mass, muscle loss, painful hip",
+                "bold": true
+              }
+            ],
+            "Large-head versions have been largely given up. Existing ones need follow-up"
+          ]
+        },
+        {
+          "id": "r-trun",
+          "cells": [
+            "Any modular head",
+            "Corrosion at the head and neck junction",
+            "Think of it when a metal-on-plastic hip has a mass and raised cobalt"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-opx-ions",
+      "title": "Where people go wrong: trusting a normal film in a metal-on-metal hip",
+      "content": [
+        {
+          "text": "The film can look perfect while tissue is dying round the joint. In a painful hip exclude infection first, then measure blood "
+        },
+        {
+          "text": "cobalt and chromium",
+          "bold": true
+        },
+        {
+          "text": " and order ultrasound or metal-artefact-reduction MRI. The UK regulator uses 7 micrograms per litre (7 ppb) as a flag; other countries act at lower values. A level below it does not clear a painful hip, and a mass on imaging matters more than the number."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-opx-bcis",
+      "content": [
+        {
+          "text": "Bone cement implantation syndrome",
+          "bold": true
+        },
+        {
+          "text": " strikes at reaming, cementing, insertion of the stem or reduction of the joint. Marrow, fat and air are forced into the veins, and pressure rises in the lungs. The first sign under general anaesthetic is often a "
+        },
+        {
+          "text": "fall in end-tidal carbon dioxide",
+          "bold": true
+        },
+        {
+          "text": "; an awake patient becomes breathless or confused. Grade 1 is a fall in systolic pressure of more than 20% or a moderate fall in saturation. Grade 2 is a fall of more than 40%, saturation below 88%, or loss of consciousness. Grade 3 is cardiac arrest. "
+        },
+        {
+          "text": "Prevent it:",
+          "bold": true
+        },
+        {
+          "text": " say \"cementing now\", wash and dry the canal, vent it, do not force the pressure in a frail patient with a bad heart or lungs. "
+        },
+        {
+          "text": "Treat it",
+          "bold": true
+        },
+        {
+          "text": " as right heart failure: 100% oxygen, fluid with care, vasopressors."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-opx-comp",
+      "caption": "Complications of any orthopaedic operation by time",
+      "rowHeaders": true,
+      "columns": [
+        "When",
+        "Think of",
+        "Act"
+      ],
+      "rows": [
+        {
+          "id": "r-hours",
+          "cells": [
+            "Hours",
+            "Bleeding, compartment syndrome, nerve or vessel injury, tight cast",
+            "Split dressings, examine, return to theatre"
+          ]
+        },
+        {
+          "id": "r-13",
+          "cells": [
+            "Days 1 to 3",
+            "Fat embolism, chest infection, delirium, heart attack",
+            "Oxygen, look for the cause"
+          ]
+        },
+        {
+          "id": "r-weeks",
+          "cells": [
+            "Days 5 to weeks",
+            "Wound leak, deep infection, clots, dislocation",
+            "Aspirate or explore before antibiotics; scan"
+          ]
+        },
+        {
+          "id": "r-months",
+          "cells": [
+            "Months",
+            "Non-union, implant failure, stiffness, regional pain, bone in muscle",
+            "Exclude infection first; bone in muscle after hip surgery can be prevented in high-risk patients by a single 7 Gy dose or a short NSAID course"
+          ]
+        },
+        {
+          "id": "r-years",
+          "cells": [
+            "Years",
+            "Loosening, wear, fracture round the implant, late infection",
+            [
+              {
+                "text": "A loose joint is infected until shown otherwise",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-opx-bcis",
+      "questionId": "q-opx-bcis"
+    },
+    {
+      "type": "question",
+      "id": "b-q-opx-mom",
+      "questionId": "q-opx-mom"
+    },
+    {
+      "type": "india",
+      "id": "b-opx-india",
+      "content": [
+        {
+          "text": "Write down which implant you used, and keep the sticker.",
+          "bold": true
+        },
+        {
+          "text": " The metal-on-metal ASR hip was recalled worldwide in 2010. India cancelled its import licence in 2012, about 4,700 operations had been done here, and most of those patients could not be traced. There is still no national register of everyone who carries an implant. Implants are now regulated under the "
+        },
+        {
+          "text": "Medical Devices Rules 2017",
+          "bold": true
+        },
+        {
+          "text": ", which place devices in classes A to D by risk; adverse events go to the Materiovigilance Programme. Paste the lot stickers in the notes, give the patient a copy, and enter the case in the Indian joint registry. The price of knee implants is capped by the NPPA; hip implants have no such cap."
+        }
+      ],
+      "sources": [
+        "Medical Devices Rules 2017; ASR hip in India (PMC11686521)",
+        "NPPA: ceiling prices for orthopaedic knee implants, 2017 and later renewals"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-opx-sum",
+      "points": [
+        {
+          "id": "p-1",
+          "text": "Delay the implant for infection, a steroid injection within 3 months, HbA1c above about 8%, or smoking."
+        },
+        {
+          "id": "p-2",
+          "text": "Cefazolin 2 g (3 g at 120 kg or more), all in before the cuff. Stop by 24 hours."
+        },
+        {
+          "id": "p-3",
+          "text": "Cuff: arm systolic plus 50 to 100, leg plus 70 to 130, under 2 hours. Infection or tumour: raise the limb, do not squeeze it."
+        },
+        {
+          "id": "p-4",
+          "text": "Titanium is closest to bone; cobalt-chromium is stiffest. Do not mix metals."
+        },
+        {
+          "id": "p-5",
+          "text": "Living cells come only from the patient. BMP is a signal; ceramic is a scaffold."
+        },
+        {
+          "id": "p-6",
+          "text": "Ilizarov: wait 5 to 7 days, then 1 mm a day in four steps. Weak toes: slow or stop."
+        },
+        {
+          "id": "p-7",
+          "text": "Polyethylene wear: osteolysis. Metal wear: soft tissue mass. Pressure falls at cementing: cement syndrome. Loose: infected until shown otherwise."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-opx-abx",
+      "stem": "A man of 124 kg is on the table for a knee replacement. He has no allergies. The surgeon wants the thigh cuff inflated now. The antibiotic is still in the drawer. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inflate, then give cefazolin 2 g during the approach"
+        },
+        {
+          "key": "B",
+          "text": "Inflate, then give cefazolin 3 g just before cementing"
+        },
+        {
+          "key": "C",
+          "text": "Give cefazolin 3 g, let it all run in, then inflate"
+        },
+        {
+          "key": "D",
+          "text": "Skip the first dose and give cefazolin for 5 days afterwards"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The dose is familiar and goes in near the time of the cut.",
+          "B": "The dose is right for his weight.",
+          "D": "Longer cover sounds safer for an implant."
+        },
+        "whyRight": "At 120 kg or more the dose is 3 g. It must be in the tissue of the leg before the cuff shuts the artery, and within 60 minutes before the cut. Nothing given later reaches the wound in time.",
+        "memoryCues": [
+          "Drug first, cuff second, knife third."
+        ],
+        "allOptions": {
+          "A": "Dose too small, and it cannot reach the leg.",
+          "B": "The leg has no blood flow by then.",
+          "C": "Correct.",
+          "D": "The dose that counts is the one before the cut; long courses add only harm."
+        },
+        "references": [
+          {
+            "source": "WHO: Global guidelines for the prevention of surgical site infection"
+          },
+          {
+            "source": "Apley & Solomon 10e, Principles of Orthopaedic Operations (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "antibiotic prophylaxis",
+        "tourniquet"
+      ],
+      "teaches": [
+        "b-opx-abx"
+      ]
+    },
+    {
+      "id": "q-opx-cuff",
+      "stem": "You are about to drain and debride an abscess of the forearm in an adult whose systolic pressure is 120 mmHg. How do you use the arm cuff?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wrap the limb tightly, inflate to 300 mmHg"
+        },
+        {
+          "key": "B",
+          "text": "Raise the arm, inflate to about 190 mmHg"
+        },
+        {
+          "key": "C",
+          "text": "Wrap the limb tightly, inflate to 190 mmHg"
+        },
+        {
+          "key": "D",
+          "text": "Raise the arm, inflate to 130 mmHg"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A round, high number is a common habit and gives a dry field.",
+          "C": "The pressure is right, and wrapping empties the arm best.",
+          "D": "A low pressure sounds gentle."
+        },
+        "whyRight": "The arm cuff is set at systolic plus 50 to 100 mmHg: here 170 to 220. In infection or tumour the limb is only raised, because a tight wrap may push pus or tumour cells into the circulation.",
+        "memoryCues": [
+          "Arm: plus 50 to 100. Pus or tumour: lift, do not squeeze."
+        ],
+        "allOptions": {
+          "A": "Too high, which injures the nerve, and wrapping is wrong here.",
+          "B": "Correct.",
+          "C": "Right pressure, wrong way to empty the limb.",
+          "D": "Too close to systolic: veins fill and the wound bleeds more."
+        },
+        "references": [
+          {
+            "source": "BOAST: The safe use of intraoperative tourniquets (British Orthopaedic Association, 2021)"
+          },
+          {
+            "source": "Apley & Solomon 10e, Principles of Orthopaedic Operations (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tourniquet"
+      ],
+      "teaches": [
+        "b-opx-cuff"
+      ]
+    },
+    {
+      "id": "q-opx-metal",
+      "stem": "Two uncemented femoral stems have the same shape and size. One is cobalt-chromium and the other titanium alloy. Which causes less bone loss round the upper femur, and why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cobalt-chromium, because it is stiffer and protects the bone"
+        },
+        {
+          "key": "B",
+          "text": "Cobalt-chromium, because it resists wear"
+        },
+        {
+          "key": "C",
+          "text": "Neither, because only the coating matters"
+        },
+        {
+          "key": "D",
+          "text": "Titanium alloy, because its stiffness is closer to bone and it passes on more load"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Protection of the bone sounds helpful.",
+          "B": "It is indeed the better bearing surface.",
+          "C": "Coating does decide how bone bonds."
+        },
+        "whyRight": "Bone that is not loaded is removed. Titanium alloy has about half the stiffness of cobalt-chromium, so more load passes to the femur and there is less stress shielding. It is still several times stiffer than bone, so some thinning is seen with any stem.",
+        "memoryCues": [
+          "Stiffer stem, thinner bone."
+        ],
+        "allOptions": {
+          "A": "That protection is what thins the bone.",
+          "B": "True for a bearing, but a stem is not a bearing.",
+          "C": "With shape equal, stiffness still matters.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "Apley & Solomon 10e, Principles of Orthopaedic Operations (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "biomaterials",
+        "stress shielding"
+      ],
+      "teaches": [
+        "b-opx-metals",
+        "b-opx-metalrules"
+      ]
+    },
+    {
+      "id": "q-opx-graft",
+      "stem": "An atrophic non-union of the tibial shaft is not infected and will be fixed with a new plate. The bone ends are thin with no callus. Which graft brings living bone-forming cells, a signal and a scaffold?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Own cancellous bone from the iliac crest"
+        },
+        {
+          "key": "B",
+          "text": "Freeze-dried allograft"
+        },
+        {
+          "key": "C",
+          "text": "Calcium phosphate granules"
+        },
+        {
+          "key": "D",
+          "text": "BMP-2 on a collagen sponge"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is real bone and avoids a second wound.",
+          "C": "It fills gaps well and is easy to use.",
+          "D": "It is the strongest signal for bone."
+        },
+        "whyRight": "An atrophic non-union lacks biology. Fresh cancellous autograft is the only one of these with living cells, along with growth factors and a scaffold. The others supply one or two parts and rely on the patient to supply the rest.",
+        "memoryCues": [
+          "Cells, signal, scaffold: only your own bone has all three."
+        ],
+        "allOptions": {
+          "A": "Correct.",
+          "B": "Processing kills its cells.",
+          "C": "Scaffold only.",
+          "D": "Signal only; no cells of its own."
+        },
+        "references": [
+          {
+            "source": "Apley & Solomon 10e, Principles of Orthopaedic Operations (background reading)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "bone graft",
+        "non-union"
+      ],
+      "teaches": [
+        "b-opx-graft"
+      ]
+    },
+    {
+      "id": "q-opx-ilz",
+      "stem": "On day 24 of tibial lengthening at 1 mm a day, a girl of 14 has tingling on the top of the foot. She now lifts her big toe weakly. The pins are clean and the calf is soft. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase the rate, to finish sooner"
+        },
+        {
+          "key": "B",
+          "text": "Slow or stop the lengthening today, and look for a tight or trapped nerve"
+        },
+        {
+          "key": "C",
+          "text": "Give an antibiotic and see her in 2 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Remove the frame and apply a cast"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Less time in the frame seems kind.",
+          "C": "Pin problems are the commonest trouble.",
+          "D": "It takes away the cause at once."
+        },
+        "whyRight": "Tingling followed by weakness means the peroneal nerve is being overstretched, or a wire presses on it. Nerve stretch recovers if you act on the day. Slow or stop, check the wires, bend the knee, and decompress the nerve if power does not return. Lengthening can go on later at a slower rate.",
+        "memoryCues": [
+          "Toes weak: stop the clock."
+        ],
+        "allOptions": {
+          "A": "More stretch means more damage.",
+          "B": "Correct.",
+          "C": "Nothing here is infected, and 2 weeks may cost her the nerve.",
+          "D": "The new bone has no strength yet and would collapse."
+        },
+        "references": [
+          {
+            "source": "Apley & Solomon 10e, Principles of Orthopaedic Operations (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Ilizarov",
+        "peroneal nerve"
+      ],
+      "teaches": [
+        "b-opx-ilz",
+        "b-opx-ilzprob"
+      ]
+    },
+    {
+      "id": "q-opx-bcis",
+      "stem": "A woman of 86 is having a cemented hemiarthroplasty under general anaesthetic. A minute after the stem goes in, end-tidal carbon dioxide falls sharply. Systolic pressure drops from 130 to 70 mmHg and saturation to 85%. What is happening?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Blood loss from the femoral canal"
+        },
+        {
+          "key": "B",
+          "text": "Allergy to the antibiotic given an hour ago"
+        },
+        {
+          "key": "C",
+          "text": "Bone cement implantation syndrome, grade 2"
+        },
+        {
+          "key": "D",
+          "text": "Total spinal block"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Bleeding is the usual cause of low pressure in theatre.",
+          "B": "Anaphylaxis also drops pressure and saturation.",
+          "D": "Regional blocks lower blood pressure."
+        },
+        "whyRight": "Timing and the fall in end-tidal carbon dioxide point to emboli in the lungs from a pressurised canal. A fall of more than 40% with saturation below 88% is grade 2. Give 100% oxygen, support the right heart with vasopressors, give fluid with care, and stop working until she is stable.",
+        "memoryCues": [
+          "Cement in, carbon dioxide down: say it aloud."
+        ],
+        "allOptions": {
+          "A": "It is slower and does not drop the saturation like this.",
+          "B": "An hour is late, and there is no rash or wheeze.",
+          "C": "Correct.",
+          "D": "She had a general anaesthetic."
+        },
+        "references": [
+          {
+            "source": "Donaldson et al: Bone cement implantation syndrome, Br J Anaesth 2009"
+          },
+          {
+            "source": "Apley & Solomon 10e, Principles of Orthopaedic Operations (background reading)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bone cement implantation syndrome"
+      ],
+      "teaches": [
+        "b-opx-bcis"
+      ]
+    },
+    {
+      "id": "q-opx-mom",
+      "stem": "A man of 58 has a large-head metal-on-metal hip from 2008. He has had groin pain for 4 months. The film is normal and CRP is 3 mg/L. Cobalt is 5 micrograms per litre. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure him: the level is below 7"
+        },
+        {
+          "key": "B",
+          "text": "Steroid injection into the joint"
+        },
+        {
+          "key": "C",
+          "text": "Repeat the film in 2 years"
+        },
+        {
+          "key": "D",
+          "text": "Metal-artefact-reduction MRI or ultrasound for a soft tissue reaction"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Seven is the figure used as a flag.",
+          "B": "It eases groin pain in arthritis.",
+          "C": "The film shows no loosening."
+        },
+        "whyRight": "Pain in a metal-on-metal hip needs cross-sectional imaging whatever the film or the ion level shows. Metal debris may destroy the abductors silently. The level of 7 is a flag for follow-up, not a safety line. A mass or growing damage means early revision to another bearing.",
+        "memoryCues": [
+          "Painful metal on metal: scan it."
+        ],
+        "allOptions": {
+          "A": "A lower level does not exclude a reaction.",
+          "B": "It adds infection risk and hides the cause.",
+          "C": "Tissue can be lost in that time.",
+          "D": "Correct."
+        },
+        "references": [
+          {
+            "source": "MHRA: advice on metal-on-metal hip replacements (2017)"
+          },
+          {
+            "source": "Apley & Solomon 10e, Principles of Orthopaedic Operations (background reading)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "metal on metal",
+        "joint replacement"
+      ],
+      "teaches": [
+        "b-opx-ions",
+        "b-opx-bearing"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-opx-hba",
+      "front": "What HbA1c do you aim for before an elective joint replacement?",
+      "back": "Below about 7.5 to 8%.",
+      "sourceBlockId": "b-opx-opt",
+      "kind": "manual",
+      "sourcePart": "r-dm"
+    },
+    {
+      "id": "c-opx-3g",
+      "front": "Cefazolin before surgery: dose and time?",
+      "back": "2 g IV (3 g at 120 kg or more) within 60 minutes before the cut, and all in before the cuff goes up.",
+      "sourceBlockId": "b-opx-abx",
+      "kind": "manual",
+      "sourcePart": "i-drug"
+    },
+    {
+      "id": "c-opx-inj",
+      "front": "How long do you wait after a steroid injection before replacing that joint?",
+      "back": "At least 3 months.",
+      "sourceBlockId": "b-opx-opt",
+      "kind": "manual",
+      "sourcePart": "r-steroid"
+    },
+    {
+      "id": "c-opx-armcuff",
+      "front": "Tourniquet pressure in an adult arm and leg?",
+      "back": "Arm: systolic plus 50 to 100 mmHg. Leg: plus 70 to 130, or from the occlusion pressure.",
+      "sourceBlockId": "b-opx-cuff",
+      "kind": "manual",
+      "sourcePart": "r-arm"
+    },
+    {
+      "id": "c-opx-empty",
+      "front": "Which limbs are raised, not wrapped, before the cuff?",
+      "back": "Those with infection or tumour.",
+      "sourceBlockId": "b-opx-cuff",
+      "kind": "manual",
+      "sourcePart": "r-empty"
+    },
+    {
+      "id": "c-opx-cube",
+      "front": "How does the bending stiffness of a plate change with its thickness?",
+      "back": "With the cube of the thickness. A solid nail: with the fourth power of the radius.",
+      "sourceBlockId": "b-opx-mech",
+      "kind": "manual"
+    },
+    {
+      "id": "c-opx-ti",
+      "front": "Why is titanium never a bearing surface?",
+      "back": "It wears badly.",
+      "sourceBlockId": "b-opx-metals",
+      "kind": "manual",
+      "sourcePart": "r-ti"
+    },
+    {
+      "id": "c-opx-mix",
+      "front": "Why not put a steel screw in a titanium plate?",
+      "back": "Two different metals in contact corrode.",
+      "sourceBlockId": "b-opx-metalrules",
+      "kind": "manual"
+    },
+    {
+      "id": "c-opx-bmp",
+      "front": "Which graft material is mainly a signal?",
+      "back": "Bone morphogenetic protein.",
+      "sourceBlockId": "b-opx-graft",
+      "kind": "manual",
+      "sourcePart": "r-bmp"
+    },
+    {
+      "id": "c-opx-masq",
+      "front": "What are the two stages of the Masquelet method?",
+      "back": "Debride, fix and fill with cement. About 6 to 8 weeks later, remove the cement and pack graft inside the membrane.",
+      "sourceBlockId": "b-opx-gap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-opx-cora",
+      "front": "What happens if an osteotomy and its hinge are not at the CORA?",
+      "back": "You must also shift the bone, or you create a second deformity.",
+      "sourceBlockId": "b-opx-osteotomy",
+      "kind": "manual"
+    },
+    {
+      "id": "c-opx-rate",
+      "front": "Ilizarov: latency, rate and rhythm?",
+      "back": "Wait 5 to 7 days; 1 mm a day; four steps of 0.25 mm.",
+      "sourceBlockId": "b-opx-ilz",
+      "kind": "manual"
+    },
+    {
+      "id": "c-opx-hipfuse",
+      "front": "In what position is a hip fused?",
+      "back": "Flexion 15 to 30, adduction 5 to 10, external rotation 0 to 10 degrees. Never abducted.",
+      "sourceBlockId": "b-opx-fusion",
+      "kind": "manual",
+      "sourcePart": "r-fhip"
+    },
+    {
+      "id": "c-opx-lysis",
+      "front": "How does polyethylene wear loosen a hip?",
+      "back": "Macrophages eat the particles and drive osteoclasts: osteolysis.",
+      "sourceBlockId": "b-opx-bearing",
+      "kind": "manual",
+      "sourcePart": "r-mop"
+    },
+    {
+      "id": "c-opx-etco2",
+      "front": "What is often the first sign of bone cement implantation syndrome under general anaesthetic?",
+      "back": "A sudden fall in end-tidal carbon dioxide.",
+      "sourceBlockId": "b-opx-bcis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-opx-loose",
+      "front": "A replacement looks loose on X-ray. What must you exclude?",
+      "back": "Infection: CRP, then aspirate off antibiotics.",
+      "sourceBlockId": "b-opx-comp",
+      "kind": "manual",
+      "sourcePart": "r-years"
+    }
+  ]
+}

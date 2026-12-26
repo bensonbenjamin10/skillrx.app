@@ -32,6 +32,10 @@ Learner (`updates.*`): `GET /v1/updates` · `GET /v1/updates/:slug` · `PUT …/
 `POST …/:slug/questions` · `DELETE /v1/update-questions/:id`. Admin (`updatesAdmin.*`): list, detail, save a draft,
 discard, publish, send back, withdraw, run the engine; questions, answer one, leave one without an answer.
 
+Public (`publicSite.updates`, `publicSite.update`; R1-306, ADR-0047): `GET /v1/public/updates` · `GET /v1/public/updates/:slug`,
+no sign-in, cached five minutes: every live update for all subjects, newest first, at most 60, and one whole. Held a minute in memory
+(`PUBLIC_UPDATES_HOLD_MS`). Without saves, questions, the next update or the checking doctor's name and line on a correction (`domain/public-view.ts`).
+
 ## Rules
 
 - **Who sees what.** The feed is the specialty the doctor is learning, published in the last 90 days, and what they

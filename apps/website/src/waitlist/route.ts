@@ -1,6 +1,6 @@
 import { WaitlistJoinBody, WaitlistLeaveBody } from '@skillrx/contracts';
 import { readConfig } from '../config';
-import { clientIp, readJson, sameSite } from '../demo-request';
+import { clientIp, readJson, sameSite } from '../own-request';
 import { WAITLIST_CONSENT_VERSION, type WaitReply } from './reply';
 import { waitlistVia } from './source';
 

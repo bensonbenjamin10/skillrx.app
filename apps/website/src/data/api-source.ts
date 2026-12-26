@@ -1,25 +1,22 @@
 import { createClient } from '@skillrx/api-client';
-import type { PublicPathPreview, PublicPlansResponse } from '@skillrx/contracts';
-import { askDemoVia } from './ask-source';
+import type { PublicNotes, PublicPathPreview, PublicPlansResponse } from '@skillrx/contracts';
+import { codeOf, TIMEOUT_MS } from './read';
 import { REFUSED, type PublicSource } from './source';
+import { updatesVia } from './updates-source';
 
 /** Next keeps a public read for five minutes (the route says it may be cached that long), then fetches it again. */
 const REVALIDATE_SECONDS = 300;
-/** A page never waits longer than this for the API (one try, no retries): past it, the section's last good answer or its fallback. */
-const TIMEOUT_MS = 2_500;
 /**
  * The default plan's words name days ("Tonight", "Mon") and a time left: a stored copy is served in an outage only
- * for an hour, then the labelled example stands in.
+ * for an hour, then the planner says it is not loading.
  */
 const PREVIEW_MAX_AGE_MS = 60 * 60 * 1000;
 
-/** Only a GET may be cached: a POST (the Ask Rx demo, later) must reach the server every time, for its cap. */
+/** Only a GET may be cached. */
 const cachedFetch: typeof fetch = (input, init) =>
   !init?.method || init.method === 'GET'
     ? fetch(input, { ...init, next: { revalidate: REVALIDATE_SECONDS } } as RequestInit)
     : fetch(input, init);
-
-const codeOf = (e: unknown): string => (e && typeof e === 'object' && 'code' in e ? String((e as { code: unknown }).code) : 'UNKNOWN');
 
 /**
  * The adapter: the public routes through the typed client. A failure is logged with its typed code; the page then
@@ -30,10 +27,19 @@ const codeOf = (e: unknown): string => (e && typeof e === 'object' && 'code' in 
 export function apiSource(
   apiUrl: string | null,
   client = apiUrl ? createClient({ baseUrl: apiUrl, fetch: cachedFetch, timeoutMs: TIMEOUT_MS, readRetries: 0 }) : null,
-  websiteKey: string | null = null,
+  updates = updatesVia(apiUrl),
 ): PublicSource {
   return {
-    askDemo: askDemoVia(apiUrl, websiteKey),
+    ...updates,
+    async notes() {
+      if (!client) return lastGood.notes;
+      try {
+        lastGood.notes = await client.publicSite.notes();
+      } catch (e) {
+        console.error(`website.notes_unavailable code=${codeOf(e)} stale=${lastGood.notes ? 'served' : 'none'}`);
+      }
+      return lastGood.notes;
+    },
     async plans() {
       if (!client) {
         console.error('website.plans_unavailable code=NO_API_URL');
@@ -76,9 +82,10 @@ export function apiSource(
 }
 
 /** Per process. Reset between tests by `resetLastGood`. */
-const lastGood: { plans: PublicPlansResponse | null; preview: PublicPathPreview | null; previewAt: number } = { plans: null, preview: null, previewAt: 0 };
+const lastGood: { plans: PublicPlansResponse | null; notes: PublicNotes | null; preview: PublicPathPreview | null; previewAt: number } = { plans: null, notes: null, preview: null, previewAt: 0 };
 export const resetLastGood = () => {
   lastGood.plans = null;
+  lastGood.notes = null;
   lastGood.preview = null;
   lastGood.previewAt = 0;
 };
