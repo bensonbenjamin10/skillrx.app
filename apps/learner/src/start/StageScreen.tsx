@@ -6,6 +6,7 @@ import { AFTER_STAGE, FIRST_LINE, MOOD } from '../open/moods';
 import { OpenLoading } from '../open/OpenLoading';
 import { OpenTitle } from '../open/OpenTitle';
 import { StageCards } from '../open/StageCards';
+import { isClosed } from '../pickers/stages';
 import { useSession } from '../session/context';
 import { setStartDraft, useStartDraft, type StartDraft } from './draft';
 import { LeaveStart } from './LeaveStart';
@@ -28,7 +29,7 @@ export function StageScreen() {
   const options = plan.state === 'ready' ? plan.plan.options : (plan.last?.options ?? null);
 
   // Answers kept from before a stage closed (ADR-0050): it is no longer among the choices, so she is asked again.
-  const chosen = !!draft.segment && (!options || options.segments.some((x) => x.id === draft.segment));
+  const chosen = !!draft.segment && !(options && isClosed(options, draft.segment));
 
   const pick = (id: NonNullable<StartDraft['segment']>) => {
     if (id === draft.segment) return;

@@ -36,6 +36,8 @@ interface Props {
 const ASK: Say = { line: 'What are you aiming for now?' };
 const NEW: Say = { line: 'New goal. Your finished notes come with you.' };
 const NEW_TIME: Say = { line: 'New daily time. Your finished notes stay.' };
+/** Leaving a stage that has closed (ADR-0050): said before she saves. */
+const ONE_WAY = (stage: string): Say => ({ line: `New goal. Your finished notes come with you. ${stage} is closed for now, so you can’t switch back yet.` });
 const NO_STAGE: Say = { line: 'Your last goal isn’t offered any more. Where do you stand now?' };
 
 /**
@@ -57,7 +59,7 @@ export function ChangeGoal({ initial, list, onList, onSaving, onClose, onSwitche
     );
   }
 
-  const { options, names, saved, finishBy, earlier } = s.load.data;
+  const { options, names, closed, saved, finishBy, earlier } = s.load.data;
   const shown = shownGoal(p, preview, s.lastGood?.profile ?? null, saved);
   const needs = stillNeeds(options.segments, p);
   const segment = options.segments.find((x) => x.id === (p.segment ?? saved.segment));
@@ -74,8 +76,9 @@ export function ChangeGoal({ initial, list, onList, onSaving, onClose, onSwitche
   const minutesOnly = preview.state === 'ready' && !preview.data.restarts;
   // While the server works on the next change its last answer stays up, quieter; undoing everything takes it away.
   const diff = changed ? preview.data : preview.state === 'loading' && s.lastGood?.changed ? s.lastGood : null;
+  const leaves = closed && p.segment && p.segment !== saved.segment ? options.segments.find((x) => x.id === saved.segment)?.title : undefined;
   const refused = s.saveError ?? (preview.state === 'error' ? preview.message : null);
-  const say: Say = refused ? { line: refused, warn: true } : needs ? { line: NEEDS[needs] } : diff ? (diff.restarts ? NEW : NEW_TIME) : segment ? ASK : NO_STAGE;
+  const say: Say = refused ? { line: refused, warn: true } : needs ? { line: NEEDS[needs] } : diff ? (!diff.restarts ? NEW_TIME : leaves ? ONE_WAY(leaves) : NEW) : segment ? ASK : NO_STAGE;
   const flag = exam && date ? { exam: exam.name, month: formatMonthYear(date) } : null;
 
   const replan = async () => {

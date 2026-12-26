@@ -19,13 +19,15 @@ exam weight, no question bank or mocks, and no pre-clinical or para-clinical sub
    AMC MCQ), is not offered in the opening, in Change my goal, on the website's planner or in its answers. The server refuses
    a sign-up, a switch or a public plan for it.
 3. A doctor who finished setting up on a closed stage keeps the account, plan and reading, sees their stage in Change my goal
-   and can change its exam, date and time. Once they move to an open stage they cannot go back. One who had not finished is
+   and can change its exam, date and time. Once they move to an open stage they cannot go back,
+   and the app says so before they save. One who had not finished is
    asked for a stage again.
 4. The website and `llms.txt` say SkillRx is for residents and practising doctors.
 
 ## Consequences
 
-- To open a stage: add it to `STAGES_OPEN` on the API service, and put it back in the words of `Hero.tsx` and `llms.ts`.
+- To open a stage: set `STAGES_OPEN` on the API service to every open stage (`resident,practice,pg`; the list replaces the
+  default), and put it back in the words of `Hero.tsx` and `llms.ts`.
 - The terms and the privacy page still name all four groups: doctors in the closed ones hold accounts, and new terms ask
   everyone to accept again. They change with the next terms version, if Benson wants it.
 

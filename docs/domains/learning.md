@@ -1340,7 +1340,9 @@ saved (`PUT …/listen-place`) at each section change, about every 30 s, on paus
 at the end of the last section; the note's top offers "Resume listening from <section>" from `state.listening`, and a
 tap listens on from that sentence (its section's first when the sentence is gone). *The end:* "That's the note", the
 minutes listened (the device's count, v2 L8) and the checks right of the checks the voice asked, Back to Today | Finish
-topic (the finish accepts the listen place). Not yet: the lock screen and screen-off play, a recogniser, Watch later (P6),
+topic (the finish accepts the listen place). On a phone or tablet the voice, and
+any clip Rx is saying, pauses when the screen locks or the app is left, and waits for play (`useQuietWhenAway`, R1-325); the
+web plays on in another tab. Not yet: the lock screen and screen-off play, a recogniser, Watch later (P6),
 Today's resume line (P7), the "spoken" label and "Heard" mark on the question card.
 
 *After review (R1-162):* a beat that failed is sent again on every tick, also across a change of kind (`meterTick`), and

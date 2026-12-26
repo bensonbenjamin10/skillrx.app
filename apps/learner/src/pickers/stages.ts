@@ -7,6 +7,9 @@ export function withClosed(o: PublicPreviewOptions): PublicPreviewOptions {
   return o.closed ? { ...o, segments: [...o.closed.segments, ...o.segments], exams: [...o.closed.exams, ...o.exams] } : o;
 }
 
+/** A stage no one can move to now. */
+export const isClosed = (o: PublicPreviewOptions, segment: string | null): boolean => !!segment && !o.segments.some((s) => s.id === segment);
+
 /** What this doctor can choose: the open stages, and her own if it has closed since she chose it. */
 export function choicesFor(o: PublicPreviewOptions, segment: string | null): PublicPreviewOptions {
   const own = o.closed?.segments.find((s) => s.id === segment);
