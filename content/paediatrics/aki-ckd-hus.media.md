@@ -30,3 +30,6 @@ Reviewer (26 Dec 2026):
 - Confirmed: cough syrup advice, Union Health Ministry letter to States, October 2025: not under 2 years, generally not under 5 (newsonair.gov.in, 4 October 2025). The letter itself was not opened.
 - Added: eculizumab in `b-akc-ecu`: approved by CDSCO January 2025, launched September 2025 for adults and children (BioSpectrum India); meningococcal risk and vaccines 2 weeks ahead (PMC13253509). High phosphate with low calcium row. Fractional excretion above 2%. Hb rise no more than 1 g/dL in 2 weeks and adult range 10 to 11.5 (KDIGO 2026).
 - UNCHECKED: prednisolone limit 60 mg in anti-factor H disease (ISPN prints none; 60 mg is the usual adult limit). Sodium bicarbonate 1 to 2 mmol/kg/day in CKD. Transplant weight about 10 kg. Toddler creatinine 0.2 to 0.4 mg/dL. Fractional excretion above 2%. All are standard teaching.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Prednisolone 1 mg/kg/day in anti-factor H disease: Indian guideline (Indian Pediatr 2020;57:744), which prints no limit in mg. 60 mg stays an adult limit.

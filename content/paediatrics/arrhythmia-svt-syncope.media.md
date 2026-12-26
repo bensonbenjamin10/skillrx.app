@@ -29,3 +29,6 @@ Reviewer (26 Dec 2026):
 - Corrected: stable, regular, monomorphic wide QRS may have adenosine with a cardiologist (AHA 2025), which was missing.
 - Added: `b-arr-lqtypes` (LQT1 to 3 triggers, deafness, defibrillator); second-degree block; shock for flutter (IAP).
 - UNCHECKED (standard teaching): flecainide limit of 300 mg a day; QTc limits of 440 and 460 ms; the QT drug list; fever adding 10 beats per degree; IV amiodarone barred in WPW with atrial fibrillation; LQT type triggers and defibrillator indications; a daily maximum for propranolol in long QT is not stated.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Flecainide 300 mg a day in SVT: European product text quoted by Kinderformularium (Dutch paediatric formulary). For ventricular rhythms it and Perth Children's Hospital monograph allow 400 mg.

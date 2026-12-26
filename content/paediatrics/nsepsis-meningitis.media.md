@@ -29,3 +29,7 @@ Reviewer (26 Dec 2026):
 - Confirmed: meropenem 40 mg/kg every 12 hours under 32 weeks and under 14 days, else 8-hourly (PMC11275925). CSF over 20 cells (PMC13750973); IAP normal values fit the protein and glucose lines. Bone and joint infection 4 to 6 weeks (PMC13313743, PMC12727324). INIS trial, 3,493 infants (PMC4309652). Deaths 36.6% and 70% Gram-negative (PMC12021664). Aciclovir 20 mg/kg 8-hourly (torch note, IAP).
 - Added: five-test sepsis screen with cut-offs (PMC13577043); germs and harm of meningitis.
 - UNCHECKED (standard teaching): cefotaxime 12-hourly in week 1; protein 150 and glucose 30 mg/dL as cut-offs; up to half of survivors disabled; dopamine and dobutamine 5 to 10 mcg/kg/min; more deaths with gentamicin into the ventricles; ceftriaxone cautions; Staphylococcus aureus 14 days; brain abscess with Citrobacter and Cronobacter.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Amikacin 15 mg/kg once a day at term, 15 to 16 mg/kg every 36 to 48 hours in small preterm babies: Kinderformularium (Dutch paediatric formulary). Cefotaxime 12-hourly in week 1: Kinderformularium (Dutch paediatric formulary). Dopamine and dobutamine 5 to 10 microgram/kg/min: inside the Kinderformularium (Dutch paediatric formulary) range of 2 to 20.
+- Corrected: amikacin after week 1. Old: every 36 hours in very preterm babies. New: every 36 to 48 hours until day 14 (Kinderformularium: 48 hours under 1,200 g, 36 hours at 1,200 to 2,800 g, to day 14).

@@ -48,3 +48,6 @@ Added:
 UNCHECKED:
 - Phosphorus: the exact 5 days of tests. Anion gap list and which poisons dialysis removes (standard teaching). Atropine and potassium care in digoxin poisoning (standard teaching).
 - IAP suggests stomach wash within 1 hour, and potassium permanganate in phosphorus poisoning; international advice is against routine wash. The note follows the latter and says so for the wash.
+
+Dose check, later on 26 Dec 2026:
+- Added: first naloxone dose at most 0.4 mg (Perth Children's Hospital monograph; Kinderformularium).

@@ -25,3 +25,6 @@ Reviewer (25 Dec 2026):
 - UNCHECKED (standard teaching): 12% per degree of fever; stomach losses with potassium 10 to 20 mmol/L; ceiling of 2,400 mL (NICE: rarely above 2,500 in males, 2,000 in females); the 0.5 mmol/kg an hour cap (between RCH 0.4 and the PMC11363364 dose); magnesium for torsades is from the review only.
 
 Settled after the review (26 Dec 2026), so no longer UNCHECKED: KCl no faster than 0.5 mmol/kg an hour with cardiac monitoring (PMC13740183).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Stomach losses: saline with potassium chloride 20 mmol/L: Royal Children's Hospital Melbourne, January 2026. Ceiling: NICE NG29 (rarely over 2,500 mL in males, 2,000 mL in females). Still UNCHECKED: 12% more fluid for each degree of fever.

@@ -45,3 +45,6 @@ UNCHECKED (standard teaching, not opened):
 - Phenytoin limit of 1,500 mg; ceftriaxone limit of 4 g a day; aciclovir 10 to 15 mg/kg at this age; valproate caution under 2 years; pyridoxine trial under 2 years of age; silent status after 30 to 60 minutes; ages and clues in the mimics table.
 
 Settled after the review (26 Dec 2026), so no longer UNCHECKED: phenytoin limit of 1,500 mg (PMC12922249; another review allows 2,000 mg, PMC9491331, so 1,500 is the lower and safer figure); ceftriaxone limit of 4 g a day (IAP STG 2022, enteric fever).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Aciclovir 10 mg/kg 8-hourly from 3 months, 20 mg/kg under 3 months: Kinderformularium (Dutch paediatric formulary). Perth Children's Hospital monograph gives 20 mg/kg to 12 years. So do IAP and the US label (3 months to 12 years). UCSF uses 15 mg/kg. The note now puts 20 mg/kg first.

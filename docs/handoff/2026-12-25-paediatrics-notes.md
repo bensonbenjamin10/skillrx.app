@@ -17,47 +17,34 @@
 - **To correct a note** (merge the correction first): while its draft is open, use `replace_topic_draft` with the whole document. Once it is
   published, redeploy `core`, then use `load_topic_drafts` with its slug; that tool never overwrites an open draft.
 
-## Facts still not confirmed against a source (doses first)
+## Dose check, 26 Dec 2026 (Benson: "research the doses and confirm it from standard sources")
 
-- Seizures: aciclovir 10 to 15 mg/kg as the other dose.
-- Shock: ice for 15 seconds in SVT.
-- Diarrhoea: maximum doses of cefixime, ceftriaxone and metronidazole.
-- Fluids: potassium in stomach-loss replacement;
-  12% more fluid for each degree of fever; ceiling of 2,400 mL a day.
-- Malnutrition: halving the feed in refeeding syndrome; furosemide for feed-related heart failure; no undiluted F-100 under 6 months.
-- Newborn: mask, blade and tube sizes; suction pressure; pressure limit of 40 cmH2O; lower limit of tracheal adrenaline.
-- Jaundice: late anaemia plan; exchange in 5 mL/kg portions; repeat G6PD at 3 months.
-- Vaccines: 3 months after immunoglobulin; MR and varicella in HIV with
-  a CD4 share below 15%; 2 weeks before splenectomy.
+- Read: the Dutch national children's formulary (Kinderformularium), Perth Children's Hospital monographs, Royal Children's Hospital Melbourne, US product labels,
+  CDC, NICE, Resuscitation Council UK 2025, the Government of India snake bite guideline and the national leprosy guideline. BNF for Children and the New Zealand
+  formulary are closed to readers here. Each note's `.media.md` names its source under "Dose check".
+- **Changed:** F-100 under 6 months (WHO 2023); first breaths in drowning; diazepam 40 mg a day in spasticity; indomethacin 150 mg a day and amiloride 10 mg a day;
+  first naloxone dose at most 0.4 mg (two notes). From the review: morphine in sickle pain (first dose at most 5 mg, and a stated repeat dose); linezolid 12-hourly from
+  12 years; amikacin gaps in preterm babies to day 14; aciclovir 20 mg/kg named first in the febrile status question. Differences left as they are, with both figures in the
+  media file: griseofulvin 20 to 25 mg/kg (Perth and Dutch 10 to 20), newborn glucagon 300 microgram/kg (Sydney 200), enalapril to 0.5 mg/kg (Dutch 0.3 in heart failure).
 
-### From the last 91 notes (doses and limits first; every note's full list is in its `.media.md`)
+## Still not confirmed after the dose check
 
-- Heart and pressure: flecainide 300 mg/day, bosentan 125 mg, amlodipine 5 mg under 6 years.
-- Infection: DEC 300 mg/day; griseofulvin 6 to 8 weeks; leprosy reaction prednisolone 40 mg; Legionella azithromycin has no child maximum; full 2019 rabies and 2026 surveillance texts did not open.
-- Gut and liver: ISPGHAN 2024 liver failure text not opened; ceftriaxone in variceal bleeding; cholestyramine 8 g; rifampicin 600 mg for itch.
-- Kidney: prednisolone 60 mg in anti-factor H disease; amiloride and indomethacin ceilings in mg.
-- Blood and cancer: prednisolone 60 mg in immune haemolysis; no maximum doses found for the LCH and HLH drugs.
-- Immune, joints, diabetes: prednisolone 40 mg in urticaria; adrenaline auto-injector supply in India; ISPAD 2026 ketoacidosis text read as an abstract only.
-- Hormones and metabolism: newborn methimazole 0.2 mg/kg/day; allopurinol 300 mg in GSD I; ammonia normals by age.
-- Brain and nerve: promethazine 0.5 mg/kg; children's wording of brain-death Form 10.
-- Skin, bone, eye: dapsone 100 mg; PHACE starting dose of propranolol; atenolol 100 mg in Marfan syndrome (a trial allowed 250 mg).
-- Emergency: two rescue breaths in drowning (Europe asks for five; both are given); lipid emulsion 100 mL; prazosin 0.5 mg, neostigmine 1.5 mg and atropine 0.6 mg are adult doses used as the ceiling.
-- Teenagers and law: the WHO 2025 contraceptive table was read through the US version; the Supreme Court had given no ruling on genital cutting that we could find; the 2026 judgment on life support gives no rule for under-18s.
-- Community and laboratory: several laboratory normals; anthrax doses.
+- **Our own cautious ceilings; no source prints a child limit:** prednisolone 60 mg in immune haemolysis and anti-factor H disease, and 40 mg in urticaria and serum sickness;
+  prazosin 0.5 mg; neostigmine 1.5 mg and atropine 0.6 mg (Indian adult doses, for snake bite); propranolol 40 mg a dose in thyroid disease; aspirin 4 g a day in rheumatic fever;
+  ibuprofen 600 mg in pericarditis; acetazolamide 1 g in periodic paralysis; DEC 300 mg a day; dapsone 100 mg.
+- **No limit in mg found, and none stated:** vinblastine, prednisolone, dexamethasone and etoposide in LCH and HLH; trihexyphenidyl.
+- **Weak source:** WHO 2025 contraceptive age table (read through the US version); dexamethasone for swelling round a brain tumour (one UK series; the Dutch formulary gives far more in acute brain swelling).
+- **Text not open to us:** ISPAD 2026 ketoacidosis (subscribers only; abstract fits), ISPGHAN 2024 liver failure (subscribers only), the 2019 rabies guideline, the 2026 surveillance guideline.
+- **Not found in print:** halving the feed and furosemide 1 mg/kg in refeeding; 30-minute magnesium load in tetanus; 12% more fluid for each degree of fever; mannitol 0.5 g/kg
+  as the upper figure in dengue and encephalitis; plasma 10 to 15 mL/kg in vitamin K bleeding; folinic acid for 1 week after toxoplasmosis treatment; 5 mL/kg exchange portions,
+  late anaemia plan and G6PD repeat in jaundice; tracheal adrenaline lower limit; vaccine gaps (3 months after immunoglobulin, CD4 below 15%, 2 weeks before splenectomy).
+- **India supply and law:** dolutegravir 10 mg under 20 kg; adrenaline auto-injectors; children's wording of brain-death Form 10; no Supreme Court ruling on genital cutting that we could find.
+- **Not doses, not searched again:** laboratory normals, ammonia by age, CSF cut-offs and the teaching points listed UNCHECKED in each `.media.md`.
 
 ## Settled on 26 Dec 2026
 
 Phenytoin limit 1,500 mg, KCl at most 0.5 mmol/kg an hour, hydrocortisone in shock, ceftriaxone limit 4 g a day, hepatitis B immunoglobulin
 0.5 mL, and live vaccines 4 weeks after high-dose steroid. Sources are in each `.media.md`.
-
-## Second set: unconfirmed doses and limits to read first
-
-- Amikacin for newborn sepsis, 15 mg/kg a day (an Australasian formulary gives 12 mg/kg at term; NCDC 2025 text would not open). CSF protein 150 and glucose
-  30 mg/dL lines. Dopamine and dobutamine 5 to 10 mcg/kg/min.
-- Limits taken from adult doses: paracetamol 1 g, amoxicillin 1 g, linezolid 600 mg, meropenem 1 g, furosemide 40 mg, enalapril 20 mg a day, digoxin 250 mcg a day,
-  aspirin 4 g a day.
-- Mannitol 0.5 g/kg. Magnesium over 30 minutes in tetanus. Plasma 10 to 15 mL/kg for a vitamin K bleed. Folinic acid tail in toxoplasmosis.
-- Whether NACO now supplies dolutegravir 10 mg for children under 20 kg: the note says to ask the ART centre.
 
 ## Medicine and obstetrics notes our reviewers think need a look (not edited)
 

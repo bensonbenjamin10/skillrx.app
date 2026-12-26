@@ -38,3 +38,6 @@ Added: crepe bandage with splint for a likely neurotoxic bite, trained person, o
 
 UNCHECKED:
 - Scorpion: beta-blocker warning, overnight watch for young children (standard teaching). Eye wash 15 to 20 minutes. Pituitary damage after Russell's viper bite in children.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Atropine 0.05 mg/kg then neostigmine 0.04 mg/kg in a child; adult doses 0.6 mg and 1.5 mg: Government of India snake bite guideline (NCDC). It prints no child limit, so the adult dose is the ceiling. Prazosin 30 microgram/kg every 3 hours: Indian Pediatrics 2015, no limit printed; the adult 0.5 mg stays as the ceiling, UNCHECKED.

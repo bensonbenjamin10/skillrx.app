@@ -29,3 +29,6 @@ Reviewer (26 Dec 2026):
 - Corrected: repeat smears "at 12 to 24 hours, up to 3" to "every 12 to 24 hours, up to 3 over 48 hours" (CDC: 2 or 3 times over 24 to 48 hours).
 - Added: Japanese encephalitis, polio and influenza row; danger signs of altitude illness.
 - UNCHECKED: azithromycin maximum of 500 mg for travel diarrhoea (agrees with DOSES.md; CDC page gives none); net rather than repellent under 2 months; ivermectin from 15 kg (agrees with `worms-filaria-hydatid`); drug mechanisms; hepatitis A extra dose from 6 months (US advice).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Azithromycin 10 mg/kg, at most 500 mg: Perth Children's Hospital monograph.

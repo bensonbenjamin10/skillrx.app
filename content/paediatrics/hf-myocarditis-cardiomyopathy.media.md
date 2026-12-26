@@ -31,3 +31,6 @@ Reviewer (26 Dec 2026):
 - Corrected: transplant survival "90% at 5 years and 70% at 10" to about 9 in 10 at 1 year and a little over 8 in 10 at 5 years (PMC10281816: 92% at 1 year; the 90.5% at 5 years is only for those who lived past the first year). 10-year figure removed. PMC13131168 is a single-centre series (96% at 5 and 10 years) and does not support the old figure.
 - Added: prostaglandin dose in the algorithm; digoxin less per kg in older children; `b-hf-digtox` (digoxin poisoning, level 0.5 to 0.9 ng/mL PMC12270045; IAP prints nmol/L; sacubitril with valsartan from 1 year PMC12681002, PMC13136529, 36-hour gap PMC10716201; losartan IAP).
 - UNCHECKED (standard teaching): heart size limits on the film; levocarnitine 3 g and bosentan 125 mg limits; ibuprofen 600 mg a dose; 5 mL/kg packed cells; no milrinone loading dose (practice varies); no live vaccines after transplant; RBSK wording.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Bosentan 125 mg twice a day over 40 kg: US label 2025 and Perth Children's Hospital monograph. Levocarnitine 3 g a day: US label 2024. Ibuprofen 600 mg a dose: Kinderformularium prints it for joint disease from 12 years, and 400 mg under 12. In pericarditis it is still UNCHECKED.

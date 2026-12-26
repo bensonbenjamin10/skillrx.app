@@ -29,3 +29,6 @@ Reviewer (26 Dec 2026):
 - The 2024 nephrogenic diabetes insipidus consensus is real (Levtchenko, Nat Rev Nephrol, doi 10.1038/s41581-024-00897-z) and was read in full (erknet.org PDF). Corrected from it: drip rate "a little above urine output" to "maintenance rate, then adjust", never a 5% dextrose bolus; sodium fall 0.5 mmol/L an hour to at most 8 mmol/L in a day; ultrasound every year to at least every 2 years; copeptin "small infant studies agree" to "not validated in children"; "water every 2 hours, many need a tube" to normal milk feeds plus water often, about 1 in 4 needs a tube; early gene test.
 - Added: no extra salt in Bartter with high sodium (2021 consensus); `b-trn-rare` (acid loading, type 3 RTA, cystinuria, Dent disease; standard teaching).
 - UNCHECKED: potassium citrate syrup about 2 mmol/mL (brands differ); urine chloride below 20 mmol/L; no ceiling in mg found for amiloride or indomethacin; the thiazide and amiloride figures come from PMC13587170, as the consensus text gives no doses; first sentence of the India block.
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Added limits: indomethacin 150 mg a day (Kinderformularium (Dutch paediatric formulary), from its pain dose), and amiloride seldom over 10 mg a day (US adult label). No child limit is printed for amiloride.

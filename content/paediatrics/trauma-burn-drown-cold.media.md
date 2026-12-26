@@ -32,3 +32,6 @@ Reviewer (26 Dec 2026):
 - Corrected: silver sulfadiazine avoided "in a newborn" to "under 2 months" (IAP); intubation now says GCS 8 or less; severe fall defined (above 0.9 m under 2 years, 1.5 m from 2, PECARN); a single vomit "risk 1 in 100" to the risk of the whole middle group; 30 to 35 C "drugs at twice the gap" to adrenaline every 8 minutes with shocks as usual; reference of the frostbite question, European life support to Wilderness Medical Society.
 - Added: `b-tbd-belly` (belly and pelvis), `b-tbd-special` (cyanide, high voltage, chemical).
 - UNCHECKED: two first breaths as the American number (the AHA instructor papers opened name no number; no Indian figure for drowning found); a week of levetiracetam or phenytoin; core temperature bands and signs in children; urine above 1 mL/kg an hour for dark urine after high voltage; care of a stable torn spleen or liver without surgery (standard teaching).
+
+Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
+- Corrected: 2 first breaths "American" to "American Red Cross", as the AHA papers name no number. Red Cross guideline database: 2. Resuscitation Council UK 2025: 5 for any child. No Indian number was found.
