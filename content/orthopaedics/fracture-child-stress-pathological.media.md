@@ -33,6 +33,8 @@ Standard teaching, from knowledge: Salter-Harris types, layers of the plate, ord
 
 ### Review
 
+- Consistency check, 26 Dec 2026: forearm shafts under 10 years, 20 degrees changed to 15 (10 near the elbow), to agree with forearm-elbow-monteggia-galeazzi. Source: PMC13027949 (mid-shaft 15 or less under 10 years, 10 or less after), PMC13713147 (under 10 near the elbow); PMC13515140 allows up to 20, so the stricter limit is used. Caption on rotation reworded to fit the femoral limit of 10 degrees in femurinj.
+
 Reviewer (a different agent), 26 Dec 2026:
 
 - Confirmed (source opened): NICE NG38 1.3.3, 1.3.4 and 1.4.9; AAOS 2026 (spica 6 months to 5 years, flexible nails 5 to 11, risk over 49 kg, abuse work-up under 36 months); limits in a cast PMC13515140, PMC12362666, PMC13713147; nail 40% PMC13471317, 80% PMC11469767; no closed reduction after 5 days (RCH Melbourne); over 2 mm PMC13667890; survey under 2 years, repeat 11 to 14 days, CT head under 1 year (RCR; PMC11914366); femoral neck half width and 6 weeks PMC13605015, PMC13735411.

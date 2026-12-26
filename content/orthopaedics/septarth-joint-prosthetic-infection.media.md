@@ -40,6 +40,8 @@ Checked 25 Dec 2026:
 
 ### Review
 
+- Consistency check, 26 Dec 2026: adult native joint, "2 to 4 weeks" changed to 3 to 6 weeks in all (text and card). EBJIS SANJO 2023 (PMC9901514, question 14) gives 1 to 2 weeks by vein and then 2 to 4 weeks by mouth. The S. aureus and small hand joint limits agree with surgery/boneinf. The medicine note septicarthritis still says 2 to 4 weeks.
+
 Independent review, 25 Dec 2026.
 
 - Confirmed by opening the source: EBJIS DAIR limits, 4 to 6 samples, 12 weeks with 1 week by vein (PMC12132041); DATIPO 18.1 and 9.4% (PMC13799069); INFORM (PMC9645409); ICM scoring (PMC8559719, PMC7171844); 10,000 and 90% in the first 6 weeks (PMC13830961); EBJIS cut-offs (PMC11784516); Lucknow series (PMC13552155); repeat surgery 11 to 40% (PMC13831888); Gachter (PMC12876799). Doses equal FACTS.md and the surgery and medicine notes.
